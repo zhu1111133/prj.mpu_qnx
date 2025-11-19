@@ -22,7 +22,11 @@
 #include "hobot_remoteproc.h"
 
 #define VDSP_SUPPORT_ID_MAX (1)
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define VDSP_HWSPINLOCK_ID (140)
+#else
 #define VDSP_HWSPINLOCK_ID (144)
+#endif
 #define VDSP_SYSFS_BUF_SIZE (4096)
 // should equal to log shm size otherwise may be heap overflow while log show
 #define VDSP_LOG_BUF_SIZE (8192)

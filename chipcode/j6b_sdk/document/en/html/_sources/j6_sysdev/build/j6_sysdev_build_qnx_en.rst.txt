@@ -608,7 +608,7 @@ The partition table is divided into the flash partition table and the eMMC/UFS p
 \           \                          IVT_HOST_a               0x4200             512B         IVT a partition image info for Host.
 \           \                          IVT_HOST_b               0x4400             512B         IVT b partition image info for Host.
 \           \                          IVT_HOST_R               0x4600             512B         IVT recovery partition image info for Host.
-\           \                          IVT_HSM_RAW_a            0x4800             128B         Plaintext copy of the IVT_HSM partition image. This image exists only in the non-secure version.
+\           \                          IVT_HSM_RAW              0x4800             128B         Plaintext copy of the IVT_HSM partition image. This image exists only in the non-secure version.
 \           \                          IVT_HSM_RAW_bak          0x4880             128B         Plaintext copy of the IVT_HSM_bak partition image. This image exists only in the non-secure version.
 2           IVF                                                 0x8000             32K          Stores jump information and other related data.
 3           IVF_BAK                                             0x10000            32K          Stores jump information and other related data.
@@ -928,9 +928,7 @@ During the build process, to facilitate tracing the software version, you can sp
 
     ${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')
 
-    ${SW_version} $(date '+%Y%m%d-%H%M%S')
-    
-Simply assign values to the relevant environment variables in the configuration file, for example, in j6b_release_defconfig:
+Firstly define TAG_NAME in project_Kconfig and then assign values to the relevant environment variables in the configuration file, for example, in j6b_release_defconfig:
 
 
 .. code:: shell

@@ -74,7 +74,7 @@ Details:
 ========================= ========================================================================= ======================================================== ===========================================================================
  libsecure_storage        Secure storage external interface                                         Key generation, destruction, import, export, etc.        Users can refer to :ref:`SecureStorage API <securestorage_api>`
  openssl                  Cryptographic algorithm external interface                                AES, SM4, RSA, ECC, etc.                                 Users can refer to the official OpenSSL documentation
- libhb_crypto             Cryptographic algorithm external interface (not supported by OpenSSL)     SM9/ECIES/GMAC.                                          Users can refer to :ref:`hb_crypto API <hb_crypto_api>`
+ libhb_crypto             Cryptographic algorithm external interface (not supported by OpenSSL)     ECIES/GMAC.                                              Users can refer to :ref:`hb_crypto API <hb_crypto_api>`
  hb_secure_save TA        Secure storage TA, including customized functionalities                   Customized TA for user business.                         Users can use it directly, or add their own customized services based on it
  hb_secure_storage TA     Secure storage TA, providing basic file read and write operations         Basic operations for secure storage file systems.        Users can use it directly, usually without modification
  Keymanager pta                                                                                     Key management PTA, not open to the public.              Users do not need to modify

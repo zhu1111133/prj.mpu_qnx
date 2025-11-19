@@ -53,7 +53,8 @@ typedef struct poc_info_s {
 	char *poc_name;
 	void *poc_ops;
 	void *poc_fd;
-	uint32_t reserved[16];
+	uint32_t poc_mode;
+	uint32_t reserved[15];
 } poc_info_t;
 
 #ifdef __cplusplus

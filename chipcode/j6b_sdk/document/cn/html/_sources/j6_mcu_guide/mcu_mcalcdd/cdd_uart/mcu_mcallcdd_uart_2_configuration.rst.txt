@@ -72,7 +72,7 @@ EB Tresos配置
 +--------------------------------+-----------------------------------------------+
 | **Module Name**                | Uart                                          |
 +================================+===============================================+
-| **Module Description**         | Set up the Uart (Universal Asynchronous       |
+| **Module Description**         | Set up the UART (Universal Asynchronous       |
 |                                | Receiver Launcher) module                     |
 +--------------------------------+-----------------------------------------------+
 | **Post-Build Variant Support** | True                                          |
@@ -85,7 +85,7 @@ EB Tresos配置
 +===============================+==================+=====================================================================================================+
 | **Container Name**            | **Multiplicity** | **Scope / Dependency**                                                                              |
 +-------------------------------+------------------+-----------------------------------------------------------------------------------------------------+
-| **GGeneralConfiguration**     | 1                | This section covers the overall configuration parameters of the Non Autosar Uart driver.            |
+| **GGeneralConfiguration**     | 1                | This section covers the overall configuration parameters of the Non Autosar UART driver.            |
 |                               |                  | Explanation: These parameters are specific to the specific implementation.                          |
 +-------------------------------+------------------+-----------------------------------------------------------------------------------------------------+
 | **UartGlobalConfig**          | 1                | This container is a MultipleConfigurationContainer, meaning that for each configuration set and its |
@@ -98,7 +98,7 @@ EB Tresos配置
 | **Container     | GeneralConfiguration                                                                               |
 | Name**          |                                                                                                    |
 +=================+====================================================================================================+
-| **Description** | This section covers the overall configuration parameters of the Non Autosar Uart driver.           |
+| **Description** | This section covers the overall configuration parameters of the Non Autosar UART driver.           |
 |                 | Explanation: These parameters are specific to the specific implementation.                         |
 +-----------------+----------------------------------------------------------------------------------------------------+
 | **Configuration |                                                                                                    |
@@ -146,7 +146,7 @@ EB Tresos配置
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Name**          | UartDmaEnable                                                                                    |
 +===================+==================================================================================================+
-| **Description**   | After checking UartDmaEnable, DMA can be used in the Uart driver.                                |
+| **Description**   | After checking UartDmaEnable, DMA can be used in the UART driver.                                |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+
@@ -236,7 +236,7 @@ EB Tresos配置
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Name**          | UartCallbackCapability                                                                           |
 +===================+==================================================================================================+
-| **Description**   | When this parameter is enabled, Callback feature will be used in Uart driver.                    |
+| **Description**   | When this parameter is enabled, Callback feature will be used in UART driver.                    |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+
@@ -273,7 +273,7 @@ EB Tresos配置
 | **Container     | UartGlobalConfig                                                                                   |
 | Name**          |                                                                                                    |
 +=================+====================================================================================================+
-| **Description** | This container contains the global configuration parameters of the Uart driver. As a               |
+| **Description** | This container contains the global configuration parameters of the UART driver. As a               |
 |                 | MultipleConfigurationContainer, it means that this container and its child containers only exist   |
 |                 | once in each configuration set.                                                                    |
 +-----------------+----------------------------------------------------------------------------------------------------+
@@ -299,7 +299,7 @@ EB Tresos配置
 | **Container     | UartChannel                                                                                        |
 | Name**          |                                                                                                    |
 +=================+====================================================================================================+
-| **Description** | It includes the configuration of the Uart controller..                                             |
+| **Description** | It includes the configuration of the UART controller..                                             |
 +-----------------+----------------------------------------------------------------------------------------------------+
 | **Configuration |                                                                                                    |
 | Parameters**    | --                                                                                                 |
@@ -310,7 +310,7 @@ EB Tresos配置
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Name**          | UartHwChannel                                                                                    |
 +===================+==================================================================================================+
-| **Description**   | Select the physical channel of Uart.                                                             |
+| **Description**   | Select the physical channel of UART.                                                             |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+

@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -419,7 +426,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -525,6 +532,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -569,7 +590,7 @@
 <section id="assumptions-and-limitations">
 <h2 id="assumptions-and-limitations"><span class="section-number">3.9.2.1. </span>Assumptions and Limitations<a class="headerlink" href="#assumptions-and-limitations" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>The J6 MCU ICU module depends on several other modules: MCU, PORT, and EcuM.</p></li>
+<li><p>The J6 MCU ICU module depends on several other modules: MCU, PORT, and EcuC.</p></li>
 <li><p>The ICU driver depends on the system clock, pre-divider, and PLL. Therefore, the length of the ICU timer scale depends on the clock settings in the MCU module.</p></li>
 <li><p>The ICU driver is not responsible for setting the global clock, global pre-divider, and PLL registers during initialization. This must be done by the MCU module. The ICU driver only configures local (ICU peripheral-specific) clocks, pre-dividers, etc.</p></li>
 <li><p>The ICU driver uses interrupts, so it depends on the OS for configuring the interrupt source. The OS will only provide callback function.</p></li>
@@ -698,7 +719,7 @@
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

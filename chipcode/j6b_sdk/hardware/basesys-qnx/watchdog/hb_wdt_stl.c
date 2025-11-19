@@ -18,7 +18,7 @@
 #endif
 
 #include "hb_wdt_stl.h"
-#include "hb_wdt_stl_info_j6e.h"
+#include "hb_wdt_stl_info.h"
 
 #ifdef CONFIG_HOBOT_STL_WATCHDOG
 /**
@@ -302,7 +302,7 @@ void hb_wdt_stl_code_detect_switch(uint32_t err_type, uint16_t wdt_index,
 				   int8_t flag)
 {
 	uint16_t fchm_err_code = 0;
-	uint16_t fchm_id;
+	uint16_t fchm_id = 0;
 	if ((uint16_t)wdt_index < (uint16_t)CPU_MP4_WDT_NUM) {
 		fchm_id = (uint16_t)FchmId_Cpu_Mp4;
 		if (err_type == WDT_INT_ERR) {
@@ -313,6 +313,7 @@ void hb_wdt_stl_code_detect_switch(uint32_t err_type, uint16_t wdt_index,
 		} else {
 			/* do nothing */
 		}
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 	} else {
 		fchm_id = (uint16_t)FchmId_Cpu_Mp2;
 		wdt_index %= (uint16_t)(CPU_MP4_WDT_NUM);
@@ -324,6 +325,7 @@ void hb_wdt_stl_code_detect_switch(uint32_t err_type, uint16_t wdt_index,
 		} else {
 			/* do nothing */
 		}
+#endif
 	}
 	(void)fchm_code_detect_switch(fchm_id, fchm_err_code, flag);
 }
@@ -347,16 +349,18 @@ void hb_wdt_stl_code_detect_switch(uint32_t err_type, uint16_t wdt_index,
 void	hb_wdt_stl_set_answer_core(uint16_t wdt_index, int8_t answer_core)
 {
 	uint16_t fchm_err_code = 0;
-	uint16_t fchm_id;
+	uint16_t fchm_id = 0;
 	if ((uint16_t)wdt_index < (uint16_t)CPU_MP4_WDT_NUM) {
 		fchm_id = (uint16_t)FchmId_Cpu_Mp4;
 		fchm_err_code =
 			wdt_index + CPU_MP4_TIMEOUT_ERRCODE_OFFSET;
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 	} else {
 		fchm_id = (uint16_t)FchmId_Cpu_Mp2;
 		wdt_index %= (uint16_t)(CPU_MP4_WDT_NUM);
 		fchm_err_code =
 			wdt_index + CPU_MP2_TIMEOUT_ERRCODE_OFFSET;
+#endif
 	}
 	(void)fchm_code_set_answer_core(fchm_id, fchm_err_code, answer_core);
 }

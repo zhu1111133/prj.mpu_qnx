@@ -6,170 +6,115 @@ Log Process
 
 1. Process Information
 
-   -  Runtime information of the log process on the board side:
+   -  The operational information of the board-side log process is as follows. The log processes may vary across different devices; please refer to the actual command results for accuracy:
+
+
 
       .. code:: bash
 
-         root@hobot:/# pidin ar | grep log | grep -v grep
-               2 slogger2 -s512k
-          335903 dumper -d /log/coredump -N 5
-          352285 bl31_log
-          352297 bootloader_log
-          356392 /bin/bash /system/bin/hobot-log
-         2347063 /bin/bash /system/bin/hobot-log-start dsp0
-         2347065 /bin/bash /system/bin/hobot-log-start mcu
-         2347069 /bin/bash /system/bin/hobot-log-start qnx
-         2347070 /bin/bash /system/bin/hobot-log-start qnx_app
-         2347072 /bin/bash /system/bin/hobot-log-start bpu
-         2347073 /bin/bash /system/bin/hobot-log-start bl31
-         2347075 hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc1/log -f /log/dsp0/message -r 2048 -n 200
-         2347078 slog2info -w
-         2347080 hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc0/log -f /log/mcu/message -r 2048 -n 200
-         2351178 slog2info -w
-         2367557 hrut_remoteproc_log -b /proc/bpu0_msg -f /log/bpu/message -r 2048 -n 200
-         2371657 hrut_remoteproc_log -b /dev/bl31_log_dev -f /log/bl31/message -r 2048 -n 200
+         root@hobot:/root# pidin ar | grep log | grep -v grep
+         4100 /bin/slogger2
+         344089 /usr/sbin/dumper -d /log/coredump -N 5
+         344094 /system/sbin/bl31_log
+         344097 /system/sbin/bootloader_log
+         360491 /bin/sh /system/bin/hobot-log
+         1908790 /system/usr/bin/python3 /system/bin/hobot-log-rename.py /log -m auto
+         1912876 /bin/sh /system/bin/hobot-log-start qnx_all
+         1912888 /bin/sh /system/bin/hobot-log-start bl31
+         1912895 /bin/sh /system/bin/hobot-log-start dsp0
+         1912897 /bin/sh /system/bin/hobot-log-start mcu
+         1912899 /bin/sh /system/bin/hobot-log-start bpu0
+         1912900 /bin/sh /system/bin/hobot-log-start optee
+         1986631 /bin/sh /system/bin/hobot-qnx-log.sh -f /log/kernel/message -r 2048 -n 50
+         1986633 hrut_remoteproc_log -b /dev/bl31_log_dev -f /log/bl31/message -r 1024 -n 30
+         1986638 hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc1/log -f /log/dsp0/message -r 1024 -n 30
+         1986639 hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc0/log -f /log/mcu/message -r 2048 -n 30
+         1986640 hrut_remoteproc_log -b /proc/bpu0_msg -f /log/bpu0/message -r 1024 -n 30
+         1986641 optee_log -f /log/optee/message -r 1024 -n 30
+         1440759839 slog2info -W -S
+
 
    -  kernel: slogger2+slog2info
 
-      -  Obtains messages recorded by the kernel driver and dumps them into files.
+      -  Retrieves kernel, driver, and ALOG messages, and archive the message data into files.
 
-   -  usr: ALOG(libalog.so)+slog2info
+   -  remoteproc_log: hrut_remoteproc_log, hsm_log, optee_log processes
 
-      -  Logs are written to the log buffer via the ALOG interface using pr_*, and slog2info retrieves the logs from the buffer and writes them to files.
+      -  Retrieves log information from MCU, DSP, BL31, BPU, HSM, and OPTEE via the remoteproc node and writes it into files.
 
-   -  remoteproc_log: hrut_remoteproc_log and hsm_log processes
+   -  Log management: hobot-log and hobot-log-rename.py
 
-      -  Log information from the MCU, DSP, BL31, BPU, and HSM is obtained via the remoteproc node and written to files.
+      -  Log recording: Records reset and uboot log information.
 
-   -  Log management: hobot-log
+      -  Log management: Periodically dumps raw log files into fixed-format files every 10 minutes, manages storage space for each partition directory, and deletes the earliest generated files if the fixed capacity is exceeded.
 
-      -  Log recording: Records logs from reset and U-Boot stages.
+2. Startup sequence
 
-      -  Log management: Every 10 minutes, the original log files are converted into fixed-format files. The system manages the storage space of each partition directory. When the space usage exceeds a fixed limit, older files are deleted based on their creation time.
-
-2. Startup Sequence
-
-   -  The hobot-log service starts automatically at boot. It launches the hobot-log daemon, which starts the relevant logging services and manages log files. The startup sequence is as follows:
+   -  The hobot-log service starts automatically on boot, initiating the hobot-log daemon to launch related log services and manage logs. The startup sequence is as follows:
 
       .. code:: bash
 
-         |- /usr/bin/hobot-log
-               |- wait_for_timesync(shell function)
-               |- record_reset_reason(shell function)
+         |- /system/bin/hobot-log
                |- record_reset_count(shell function)
+               |- record_reset_reason(shell function)
+               |- message_rotate_and_add_resetcount(shell function)
+               |- wait_for_timesync(shell function)
                |- set_uboot(shell function)
-               |- check_first_log(shell function)
-               |- Start related log processes, /usr/bin/hobot-log-start
-                     |- hrut_remoteproc_log -b /dev/bl31_log_dev -f /log/bl31/message -r 2048 -n 200
-                     |- hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc1/log -f /log/dsp0/message -r 2048 -n 200
-                     |- hrut_remoteproc_log -b /proc/bpu0_msg -f /log/bpu/message -r 2048 -n 200
-                     |- hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc0/log -f /log/mcu/message -r 2048 -n 200
-                     |- slog2info -w | grep "ALOG" > /log/usr/message.1 -r2048 -n 200
-                     |- slog2info -w | grep -v "ALOG" > /log/kernel/message.1 -s 2048 -b 200
-                     |- hsm_log -f /log/hsm/message -r 2048 -n 200
-               |- check_log(shell function, major cycle)
+               |- Start related log services and launch log recording processes for each module
+               |- hobot-log-rename.py script performs log renaming, archiving, and space management
 
 
 Log Management Method
-----------------------------------------------------------------
+--------------------------
 
-Log file generation and directory space management are mainly handled by the hobot-log script.
+The generation of log files and the control of directory space are mainly managed by hobot-log and hobot-log-rename.py.
 
-1. hobot-log
-
-   -  Log Generation:
-
-      -  Each time the system starts up, the log file is dumped and named in the following format:
-
-         -  J6X_Uboot-count-time.Log: When the system starts up, the U-Boot log is dumped to the archive directory of U-Boot.
-
-      -  At system runtime, logs are dumped every 10 minutes to the archive directory of each module, and the log files are named in the following format:
-
-         -  J6X_Kernel-count-time_<inode>.Log
-
-         -  J6X_Usr-count-time_<inode>.Log
-
-         -  J6X_Bl31-count-time_<inode>.Log
-
-         -  J6X_Dsp0-count-time_<inode>.Log
-
-         -  J6X_Bpu-count-time_<inode>.Log
-
-         -  J6X_Mcu-count-time_<inode>.Log
-
-         -  J6X_Hsm-count-time_<inode>.Log
-
-      -   Parsing example of log file naming format: J6X_Kernel-0003-2022_05_01_08_01_00_131599.Log
-
-         -  Naming Rule: [board]_[module]-[count]-[time]_<inode>.Log
-
-            -  board: J6X
-
-            -  modulee: Capitalize the first letter, e.g., Kernel, Usr, Uboot, etc.
-
-            -  count: A 4-digit number ranging from 0000 to 9999. In the example, it represents the third reboot.
-
-            -  time: Formatted as 2022_05_01_08_01_00.
-
-            -  inode: E.g., 131599. Normally, the inode is not included. It is only added when multiple files are dumped at the same time and have naming conflicts, to help distinguish between them.
+1. Log Management
 
    -  Capacity Control:
 
-      -  Initially, different log directory spaces are allocated specific capacities and the space is searched for the specified directory capacity every 10 minutes. If the capacity is exceeded, files are sorted by creation time, and the oldest files are deleted first.
+      -  In the hobot-log script, the size and quantity limits of log files for each module are configured. These limits are passed as parameters to the log processes of each module. For details of log file limits by module, see: :ref:`Log Partition <log_partition>`
 
-      -  hobot-log
+      -  Each module’s process manages its own log file size and quantity limits. Once the limits are exceeded, the oldest files are deleted.
 
-         Manages the space usage of usr, kernel, remoteproc_log,  and uboot. The corresponding quantity limits are set by internal parameters.
+   -  Log File Renaming and Archiving:
 
-         For details on the size of each type of log file, refer to: :ref:`Log Partition <log_partition>`. By default, the maximum number of log files is 200 for usr, kernel, and remoteproc_log, and 100 for uboot.
+      -  During startup: The uboot log is dumped with the following naming format:
 
-      -  remoteproc_log:
+         -  J6X_Uboot-count-time.Log: When the system starts, the uboot log is dumped into the uboot/archive directory.
 
-         The size of the logs is managed by the process itself, and the corresponding configuration parameters are set in the hobot-log.
+      -  During runtime, log files are renamed and archived by the hobot-log-rename.py process. Every 10 minutes, message.\* files in each module directory are renamed and archived into that module’s archive directory. Old files in the archive directory are deleted based on capacity control rules.
 
-2. User-Customized Log System
+         -  This process is started by the hobot-log-renm service and is managed according to the configuration file /log/hb_log_rename.conf generated by hobot-log.
+
+         -  The log file renaming format is as follows:
+
+            -  Example: J6X_Kernel-0003-2025_05_06_08_01_00_131599.Log
+
+            -  Naming convention: [board]_[module]-[count]-[time]_<inode>.Log
+
+               -  board: J6X
+
+               -  module: Kernel, Uboot, etc. (capitalized)
+
+               -  count: 4-digit number, 0000-9999; in the example, it indicates the 3rd reboot
+
+               -  time: e.g., 2025_05_06_08_01_00
+
+               -  inode: e.g., 131599; normally not included, only added when multiple files are archived within the same second to avoid naming conflicts.
+
+2. Customized Log System
 
    -  Modification of Log Size and Quantity
 
-      -  Log size can be modified in hobot-log by changing the definition of the ROTATESIZE variable, which is measured in KB. The current value is 2048.
+      -  Log size is modified in hobot-log by changing the definitions of the variables ROTATESIZE and ROTATESIZE_REMOTE (unit: KB).
 
-      -  Log quantity limits can be modified in hobot-log by changing the definitions of the variables ROTATEGENS_KER, ROTATEGENS_USR, ROTATEGENS_REMOTE, and UBOOT_LOGMAX, which correspond to the log count limits for kernel, usr, remoteproc_log, and uboot respectively. The current values are 200, 200, 200, and 100 respectively.
+      -  Log quantity is modified in hobot-log by changing the definitions of ROTATEGENS_KER, ROTATEGENS_REMOTE, and UBOOT_LOGMAX, which correspond to the limits for kernel, remoteproc_log, and U-Boot logs respectively.
 
-   -  Log Naming Modification
+   -  Modification of Log Naming
 
-      -  Log naming can be modified in hobot-log. The specific modification logic is implemented by the check_log function:
+      -  The current naming convention is [board]_[module]-[count]-[time]_<inode>.Log. The prefix and suffix (i.e., [board]_[module] and .Log) can be modified in the hobot-log script. The [count] and [time] fields can be modified in the hobot-log-rename.py script via the get_reset_count and get_file_time functions.
 
-         -  $1: The original directory where the log was generated
+   -  Trimming of Log Processes:
 
-         -  $2: The directory where the logs are dumped
-
-         -  $3: Prefix of log file name
-
-         -  $4: Suffix of log file name
-
-         -  $5: Maximum number of log files
-
-            .. code:: bash
-
-               #$1 origin log dir
-               #$2 save log dir
-               #$3 filename prefix
-               #$4 filename suffix
-               #$5 maximum log count
-               function check_log()
-               {
-                  local origin_dir="$1"
-                  local save_dir="$2"
-                  local prefix="$3"
-                  local suffix="$4"
-                  local log_cnt_max="$5"
-
-      -  Usage Example
-
-         You can use the 3rd, 4th, and 5th parameters of check_log to define the log file naming format and set the maximum number of log files. For example, for kernel and usr logs:
-
-            .. code:: bash
-
-               check_log ${KER_ORI_LOG_DIR}   ${KER_SAVE_LOG_DIR}   "${SOC}_Kernel-${RESET_COUNT}-" ".Log" ${ROTATEGENS_KER}
-               check_log ${USR_ORI_LOG_DIR}   ${USR_SAVE_LOG_DIR}   "${SOC}_Usr-${RESET_COUNT}-"    ".Log" ${ROTATEGENS_USR}
-
+      -  Log services can be increased or reduced to adjust log processes. This can be achieved by modifying the file: hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc.

@@ -1,6 +1,13 @@
+/*************************************************************************
+ *                     COPYRIGHT NOTICE
+ *            Copyright 2025 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ *************************************************************************/
+
 #include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include <fcntl.h>
 #include <unistd.h>
 #include <getopt.h>
@@ -11,13 +18,15 @@
 #include <sys/stat.h>
 #include <sys/mman.h>
 #include <limits.h>
+
 #include "gdc_json_parser.h"
 #include "hb_vin_data_info.h"
 #include "hb_vpm_data_info.h"
 #include "hb_vio_interface.h"
+#include "hb_mem_mgr.h"
 
-#define OK  (0)
-#define ERR (-1)
+#define RUN_OK  (0)
+#define RUN_ERR (-1)
 
 #define gdc_print_err(format, ...) printf("[ERR] gdc: " format, ##__VA_ARGS__)
 #define gdc_print_info(format, ...) printf("[INFO] gdc: " format, ##__VA_ARGS__)
@@ -40,8 +49,34 @@ int g_loop_count = 0;
 static int g_gdc_process_status = 1;
 int g_gdc_degree = 0;
 
+static void get_exit_signal(int signal);
+static int get_opts_for_gdc(int argc, char *argv[]);
+static int gdc_gdcfeedback_sample(void);
 
-static void get_exit_signal(int signal) {
+int main(int argc, char *argv[])
+{
+    int ret = EXIT_SUCCESS;
+
+    signal(SIGINT, get_exit_signal);
+
+    // get opts
+    ret = get_opts_for_gdc(argc, argv);
+    if (ret < 0) {
+        gdc_print_err("get opts err!\n");
+        return EXIT_FAILURE;
+    }
+
+    ret = gdc_gdcfeedback_sample();
+    if (ret < 0) {
+        gdc_print_err("gdc test err!test mode = %d, ret = %d\n", g_gdc_mode, ret);
+        return EXIT_FAILURE;
+    }
+
+    return ret;
+}
+
+static void get_exit_signal(int signal)
+{
     if (signal == SIGINT) {
         gdc_print_info("\nCtrl+C Exit gdc test...\n");
         g_gdc_process_status = 0;
@@ -62,19 +97,19 @@ static void print_opts(const char *prog)
          "Example: \n"
          "   ./gdc_sample -v vpm.json -g gdc.json -y 1080p.yuv -p 0 -l 10 -s 1 -d 0\n");
          printf("********************show help end********************\n");
-    exit(1);
+    exit(EXIT_FAILURE);
 }
 
 int get_opts_for_gdc(int argc, char *argv[])
 {
-    int ret = OK;
+    int ret = RUN_OK;
 
     if (argc < 2) {
         print_opts(argv[0]);
-        return ERR;
+        return RUN_ERR;
     }
 
-    while (1) {
+    while (true) {
         static const char short_options[] =
         "v:g:y:p:l:s:d:";
         static const struct option long_options[] = {
@@ -136,100 +171,160 @@ int get_opts_for_gdc(int argc, char *argv[])
 int dumpToFile2plane(char *filename, char *srcBuf, char *srcBuf1,
                      unsigned int size, unsigned int size1)
 {
+    int ret = RUN_OK;
     FILE *yuvFd = NULL;
     char *buffer = NULL;
 
     yuvFd = fopen(filename, "w+");
 
     if (yuvFd == NULL) {
-        gdc_print_dbg("open(%s) fail", filename);
-        return -1;
+        gdc_print_err("open(%s) fail", filename);
+        return RUN_ERR;
     }
 
     buffer = (char *)malloc(size + size1);  // NOLINT
-
     if (buffer == NULL) {
-        gdc_print_dbg("ERR:malloc file");
-        fclose(yuvFd);
-        return -1;
+        gdc_print_err("ERR:malloc file");
+        ret = RUN_ERR;
+        goto clean;
     }
 
     memcpy(buffer, srcBuf, size);
     memcpy(buffer + size, srcBuf1, size1);
 
-    fflush(stdout);
+    if (fwrite(buffer, 1, size + size1, yuvFd) <= 0u) {
+        gdc_print_err("fwrite less than 0.\n");
+        ret = RUN_ERR;
+        goto clean;
+    }
 
-    fwrite(buffer, 1, size + size1, yuvFd);
+    if (fflush(yuvFd)) {
+        gdc_print_err("fflush failed for %s\n", filename);
+        ret = RUN_ERR;
+        goto clean;
+    }
 
-    fflush(yuvFd);
+    gdc_print_dbg("filedump(%s, size(%d) is successed\n", filename, size);
 
+clean:
     if (yuvFd)
         fclose(yuvFd);
     if (buffer)
         free(buffer);
 
-    gdc_print_dbg("filedump(%s, size(%d) is successed\n", filename, size);
-
-    return 0;
+    return ret;
 }
 
-int read_yuv420_file(const char *filename, char *addr0, char *addr1, uint32_t y_size)
+int read_yuv420_file(const char *filename, char *addr0, char *addr1, uint32_t y_size, bool y_2_byties)
 {
-    if (filename == NULL || addr0 == NULL || y_size == 0) {
-            gdc_print_dbg("ERR(%s):null param.\n", __func__);
-            return -1;
-    }
-
-    FILE *Fd = NULL;
-    Fd = fopen(filename, "r");
+    int ret = RUN_OK;
+    uint32_t uv_size = y_size / 2;
     char *buffer = NULL;
+    FILE *file_fd = NULL;
 
-    if (Fd == NULL) {
-        gdc_print_dbg("ERR(%s):open(%s) fail\n", __func__, filename);
-        return -1;
+    if (filename == NULL || addr0 == NULL || y_size == 0) {
+        gdc_print_err("ERR(%s):null param.\n", __func__);
+        return RUN_ERR;
     }
 
-    buffer = (char *)malloc(y_size + y_size / 2);  // NOLINT
-
-    if (fread(buffer, 1, y_size, Fd) != y_size) {
-        gdc_print_dbg("read bin(%s) to addr fail\n", filename);
-        return -1;
+    if (y_2_byties) {
+        uv_size /= 2;
     }
 
-    if (fread(buffer + y_size, 1, y_size/2, Fd) != y_size/2) {
-        gdc_print_dbg("read bin(%s) to addr fail\n", filename);
-        return -1;
+    file_fd = fopen(filename, "r");
+    if (file_fd == NULL) {
+        gdc_print_err("ERR(%s):open(%s) fail\n", __func__, filename);
+        ret = RUN_ERR;
+        goto clean;
+    }
+
+    buffer = (char *)malloc(y_size + uv_size);
+    if (buffer == NULL) {
+        gdc_print_err("ERR:malloc file");
+        ret = RUN_ERR;
+        goto clean;
+    }
+
+    if (fread(buffer, 1, y_size, file_fd) != y_size) {
+        gdc_print_err("read bin(%s) to addr fail\n", filename);
+        ret = RUN_ERR;
+        goto clean;
+    }
+
+    if (fread(buffer + y_size, sizeof(char), uv_size, file_fd) != uv_size) {
+        gdc_print_err("read bin(%s) to addr fail\n", filename);
+        ret = RUN_ERR;
+        goto clean;
     }
 
     memcpy(addr0, buffer, y_size);
-    memcpy(addr1, buffer + y_size, y_size/2);
+    memcpy(addr1, buffer + y_size, uv_size);
 
-    fflush(Fd);
+    if (fflush(file_fd)) {
+        gdc_print_err("read bin(%s) to addr fail\n", filename);
+        ret = RUN_ERR;
+        goto clean;
+    }
 
-    if (Fd)
-        fclose(Fd);
+    gdc_print_dbg("(%s):file read(%s), y_size(%d), uv_size(%d)\n", __func__, filename, y_size, uv_size);
+
+clean:
+    if (file_fd)
+        fclose(file_fd);
     if (buffer)
         free(buffer);
 
-    gdc_print_dbg("(%s):file read(%s), size(%d)\n", __func__, filename, y_size);
-    return 0;
+    return ret;
 }
 
 int gdc_dst_show_and_save(hb_vio_buffer_t* src_buf, hb_vio_buffer_t* dst_buf, int loop_cnt)
 {
-    int ret = OK;
-    char file_name[100];
+    int ret = RUN_OK;
+    char file_name[100] = {0};
 
     if (loop_cnt <= g_gdc_save) {
         snprintf(file_name, sizeof(file_name),
                 "./gdc_out_%dx%d_%d.yuv",
                 dst_buf->img_addr.stride_size,
                 dst_buf->img_addr.height, loop_cnt);
-        dumpToFile2plane(file_name,
-                        dst_buf->img_addr.addr[0],
-                        dst_buf->img_addr.addr[1],
-                        dst_buf->img_addr.stride_size * dst_buf->img_addr.height,
-                        dst_buf->img_addr.stride_size * dst_buf->img_addr.height / 2);
+        ret = dumpToFile2plane(file_name,
+                               dst_buf->img_addr.addr[0],
+                               dst_buf->img_addr.addr[1],
+                               dst_buf->img_info.size[0],
+                               dst_buf->img_info.size[1]);
+        if (ret != RUN_OK) {
+            gdc_print_err("dumpToFile2plane failed with returned value: %d\n", ret);
+            return RUN_ERR;
+        }
+
+        if (dst_buf->img_info.img_format != HB_YUV420SP) {
+            char* y8bit_mem = NULL;
+            uint32_t y8bti_size = dst_buf->img_info.size[0] / 2;
+
+            y8bit_mem = malloc(y8bti_size);
+            if (y8bit_mem == NULL) {
+                gdc_print_err("malloc failed to alloc buffer %d\n", y8bti_size);
+                return RUN_ERR;
+            }
+
+            for (int i = 0; i < y8bti_size; ++i) {
+                // y8bit_mem[i] = dst_buf->img_addr.addr[0][2 * i + 1];
+                y8bit_mem[i] = (char)(((uint16_t *)(dst_buf->img_addr.addr[0]))[i] >> 8);
+            }
+
+            memset(file_name, 0, 100);
+            snprintf(file_name, sizeof(file_name),
+                    "./gdc_out_%dx%d_y8bit_%d.yuv",
+                    dst_buf->img_addr.stride_size / 2,
+                    dst_buf->img_addr.height, loop_cnt);
+            ret = dumpToFile2plane(file_name,
+                                   y8bit_mem,
+                                   dst_buf->img_addr.addr[1],
+                                   y8bti_size,
+                                   dst_buf->img_info.size[1]);
+
+            free(y8bit_mem);
+        }
     }
 
     return ret;
@@ -237,44 +332,73 @@ int gdc_dst_show_and_save(hb_vio_buffer_t* src_buf, hb_vio_buffer_t* dst_buf, in
 
 static int gdc_cfg_bin_gen(const char *layout_file, char* config_file, void **cfg_buf, uint64_t *config_size)
 {
-    int ret = 0;
+    int ret = RUN_OK;
     window_t* windows = NULL;
     uint32_t  wnd_num = 0;
-    param_t gdc_param;
+    int32_t json_sz = 0;
+    char* json = NULL;
+    FILE* file = NULL;
+    param_t gdc_param = {0};
 
-    FILE* f = fopen(layout_file, "r");
-    if (!f) {
-        gdc_print_err("Can't open gdc layout file %s\n", layout_file);
-        return -1;
+    if (layout_file == NULL || config_file == NULL || cfg_buf == NULL || config_size == NULL) {
+        gdc_print_err("Invalid parameter: layout_file(%p), config_file(%p), cfg_buf(%p), config_size(%p),\n",
+                      layout_file, config_file, cfg_buf, config_size);
+        return RUN_ERR;
     }
 
-    fseek(f, 0, SEEK_END);
-    size_t json_sz = ftell(f);
-    char* json = (char*)malloc(json_sz+1);  // NOLINT
-    rewind(f);
-    json[fread(json, sizeof(char), json_sz, f)] = 0;
-    fclose(f);
-    memset(&gdc_param, 0, sizeof(gdc_param));
+    file = fopen(layout_file, "r");
+    if (!file) {
+        gdc_print_err("Can't open gdc layout file %s\n", layout_file);
+        return RUN_ERR;
+    }
+
+    ret = fseek(file, 0, SEEK_END);
+    if (ret != 0) {
+        gdc_print_err("fseek failed with return value %d\n", ret);
+        ret = RUN_ERR;
+        goto clean;
+    }
+
+    json_sz = ftell(file);
+    if (json_sz < 0) {
+        gdc_print_err("ftell failed with return value %d\n", json_sz);
+        ret = RUN_ERR;
+        goto clean;
+    }
+
+    json = (char*)calloc(sizeof(char),json_sz + 1);
+    if (json == NULL) {
+        gdc_print_err("No enough space for %d\n", json_sz);
+        ret = RUN_ERR;
+        goto clean;
+    }
+
+    rewind(file);
+
+    if (json_sz != fread(json, sizeof(char), json_sz, file)) {
+        ret = RUN_ERR;
+        goto clean;
+    }
+
+    fclose(file);
+    file = NULL;
 
     if (gdc_parse_json(json, &gdc_param, &windows, &wnd_num)) {
         gdc_print_err("ERROR: Can't process json\n");
-        gdc_parse_json_clean(&windows, wnd_num);
-        return -1;
+        ret = RUN_ERR;
+        goto clean;
     }
-
-    free(json);
-    json = NULL;
 
     if(gdc_param.format == FMT_UNKNOWN) {
         gdc_print_err("Can't process json: unknown frame format.\n");
-        gdc_parse_json_clean(&windows, wnd_num);
-        return -1;
+        ret = RUN_ERR;
+        goto clean;
     }
 
     if(wnd_num == 0) {
         gdc_print_err("Warning: no windows are specified.\n");
-        gdc_parse_json_clean(&windows, wnd_num);
-        return -1;
+        ret = RUN_ERR;
+        goto clean;
     }
 
     ret = hb_vio_gen_gdc_cfg(&gdc_param,
@@ -282,51 +406,64 @@ static int gdc_cfg_bin_gen(const char *layout_file, char* config_file, void **cf
                             wnd_num,
                             cfg_buf,
                             config_size);
-
-    if (ret == 0 && config_file != NULL) {
-        FILE *f = fopen(config_file, "wb");
-        if (f != NULL) {
-            fwrite(*cfg_buf, sizeof(char), *config_size, f);
-            fclose(f);
-        }
+    if (ret != 0) {
+        gdc_print_err("hb_vio_gen_gdc_cfg failed with returned value %d.\n", ret);
+        ret = RUN_ERR;
+        goto clean;
     }
+
+    file = fopen(config_file, "wb");
+    if (file == NULL) {
+        gdc_print_err("fopen %s file failed.\n", config_file);
+        ret = RUN_ERR;
+        goto clean;
+    }
+
+    fwrite(*cfg_buf, sizeof(char), *config_size, file);
+
     gdc_print_info("gdc gen cfg_buf %p, size %lu \n", *cfg_buf, *config_size);
-    gdc_parse_json_clean(&windows, wnd_num);
+
+clean:
+    if (file)
+        fclose(file);
+    if (json)
+        free(json);
+    if (windows)
+        gdc_parse_json_clean(&windows, wnd_num);
+
     return ret;
 }
 
 static int gdc_cfg_bin_update(uint32_t pipe_id, const char *layout_file)
 {
-    int ret = 0;
+    int ret = RUN_OK;
     uint32_t *cfg_buf = NULL;
     uint64_t config_size = 0;
-    ret = gdc_cfg_bin_gen(layout_file, (char *)"./gdc.bin", (void **)&cfg_buf, &config_size);  // NOLINT
 
-    if (ret == 0) {
-        gdc_print_info("pipe(%u) cfg_buf(%p) size(%lu)\n",
-                                pipe_id, cfg_buf, config_size);
-        ret = hb_vio_set_gdc_cfg(pipe_id, cfg_buf, config_size);
-        if (cfg_buf) {
-                hb_vio_free_gdc_cfg(cfg_buf);
-                gdc_print_info("free config_buf %p size(%lu). \n", cfg_buf, config_size);
-                cfg_buf = NULL;
-        }
-        if (ret < 0) {
-                gdc_print_err("gdc cfg bin set failed.\n");
-                return -1;
-        }
-    } else {
-        gdc_print_err("gdc cfg bin gen failed.\n");
-        return -1;
+    ret = gdc_cfg_bin_gen(layout_file, (char *)"./gdc.bin", (void **)&cfg_buf, &config_size);
+    if (ret != 0 || cfg_buf == NULL) {
+        gdc_print_err("gdc_cfg_bin_gen failed with return value %d, config buffer address %p.\n", ret, cfg_buf);
+        return RUN_ERR;
     }
-    gdc_print_info("pipe(%u)gdc bin update done.File %s size %lu\n", pipe_id, layout_file, config_size);
+
+    gdc_print_info("pipe(%u) cfg_buf(%p) size(%lu)\n", pipe_id, cfg_buf, config_size);
+
+    ret = hb_vio_set_gdc_cfg(pipe_id, cfg_buf, config_size);
+    if (ret < 0) {
+        gdc_print_err("gdc cfg bin set failed.\n");
+        ret = RUN_ERR;
+    }
+
     hb_vio_free_gdc_cfg(cfg_buf);
+
+    gdc_print_info("pipe(%u)gdc bin update done.File %s size %lu\n", pipe_id, layout_file, config_size);
+
     return ret;
 }
 
 int gdc_gdcfeedback_sample(void)
 {
-    int ret = OK;
+    int ret = RUN_OK;
     int loop_cnt = 0;
     hb_vio_buffer_t src_buf = {0};
     hb_vio_buffer_t dst_buf = {0};
@@ -337,6 +474,7 @@ int gdc_gdcfeedback_sample(void)
         gdc_print_err("hb_vio_init err\n");
         goto err1;
     }
+
     ret = hb_vio_start_pipeline(g_gdc_default_pipe);
     if (ret < 0) {
         gdc_print_err("vpm start %d err!, ret = %d\n", g_gdc_default_pipe, ret);
@@ -347,7 +485,7 @@ int gdc_gdcfeedback_sample(void)
     ret = gdc_cfg_bin_update(g_gdc_default_pipe, g_gdc_config);
     if (ret < 0) {
         gdc_print_err("gdc_cfg_bin_update err\n");
-        return -1;
+        return RUN_ERR;
     }
 
     /* 3. start gdc process */
@@ -361,25 +499,32 @@ int gdc_gdcfeedback_sample(void)
                 continue;
         }
         // push yuv data to src_buf
-        int img_size = src_buf.img_addr.stride_size * src_buf.img_addr.height;
-        read_yuv420_file(g_yuv_file,
-                        src_buf.img_addr.addr[0],
-                        src_buf.img_addr.addr[1],
-                        img_size);
+        if (g_gdc_save > 0) {
+            read_yuv420_file(g_yuv_file,
+                            src_buf.img_addr.addr[0],
+                            src_buf.img_addr.addr[1],
+                            src_buf.img_info.size[0],
+                            src_buf.img_info.img_format != HB_YUV420SP);
+            hb_mem_flush_buf_with_vaddr((uint64_t)src_buf.img_addr.addr[0], src_buf.img_info.size[0]);
+            hb_mem_flush_buf_with_vaddr((uint64_t)src_buf.img_addr.addr[1], src_buf.img_info.size[1]);
+        }
 
         // run gdc
         ret = hb_vio_run_gdc(g_gdc_default_pipe, &src_buf, &dst_buf, g_gdc_degree);
         if (ret < 0) {
                 gdc_print_err("hb_vio_run_gdc error! ret = %d\n", ret);
-                return -1;
+                return RUN_ERR;
         }
 
         // show or save buf
-        gdc_dst_show_and_save(&src_buf, &dst_buf, loop_cnt);
+        if (g_gdc_save > 0) {
+            hb_mem_invalidate_buf_with_vaddr((uint64_t)dst_buf.img_addr.addr[0], dst_buf.img_info.size[0]);
+            hb_mem_invalidate_buf_with_vaddr((uint64_t)dst_buf.img_addr.addr[1], dst_buf.img_info.size[1]);
+            gdc_dst_show_and_save(&src_buf, &dst_buf, loop_cnt);
+        }
         // free buffer
         hb_vio_free_gdcbuf(g_gdc_default_pipe, &src_buf);
         hb_vio_free_gdcbuf(g_gdc_default_pipe, &dst_buf);
-        usleep(100);
     }
 
 err1:
@@ -387,29 +532,7 @@ err1:
     ret = hb_vio_deinit();
     if (ret < 0) {
         gdc_print_err("hb_vin_deinit err\n");
-        return ERR;
-    }
-
-    return ret;
-}
-
-int main(int argc, char *argv[])
-{
-    int ret = 0;
-
-    signal(SIGINT, get_exit_signal);
-
-    // get opts
-    ret = get_opts_for_gdc(argc, argv);
-    if (ret < 0) {
-        gdc_print_err("get opts err!\n");
-        return ERR;
-    }
-
-    ret = gdc_gdcfeedback_sample();
-    if (ret < 0) {
-        gdc_print_err("gdc test err!test mode = %d, ret = %d\n", g_gdc_mode, ret);
-        return ERR;
+        return RUN_ERR;
     }
 
     return ret;

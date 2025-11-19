@@ -176,6 +176,7 @@ static const struct vio_field_def pym_fields[NUM_OF_PYM_FIELD] = {
 	{(u32)PYM_CTRL, (u32)PYM_F_AXI_BURST_LEN,  2,  4, 7},
 	{(u32)PYM_CTRL, (u32)PYM_F_DATA_FORMAT,  1,  1, 0},
 	{(u32)PYM_CTRL, (u32)PYM_F_INPUT_MODE,  0,  1, 0},
+	{(u32)PYM_DMA_CTRL, (u32)PYM_F_DROP_DMA_RESET,  0,  2, 0},
 	{(u32)PYM_S_DISP_PARAM,	 (u32)PYM_F_PIXEL_NUM,	16, 13, 0x500},
 	{(u32)PYM_S_DISP_PIC_PARAM0, (u32)PYM_F_PIC_HEIGHT, 16, 13, 0x870},
 	{(u32)PYM_S_DISP_PIC_PARAM0, (u32)PYM_F_PIC_WIDTH,  0, 13, 0xF00},
@@ -380,7 +381,8 @@ void pym_select_input_path(void __iomem *base_reg, u8 mode)
  */
 void pym_set_dma_reset(void __iomem *base_reg)
 {
-	vio_hw_set_reg(base_reg, &pym_cmn_regs[PYM_DMA_CTRL], 0x1);
+	vio_hw_set_field(base_reg, &pym_cmn_regs[PYM_DMA_CTRL],
+			 &pym_fields[PYM_F_DROP_DMA_RESET], 0x1);
 }
 
 /**
@@ -399,7 +401,8 @@ void pym_set_dma_reset(void __iomem *base_reg)
  */
 void pym_set_force_drop(void __iomem *base_reg)
 {
-	vio_hw_set_reg(base_reg, &pym_cmn_regs[PYM_DMA_CTRL], 0x2);
+	vio_hw_set_field(base_reg, &pym_cmn_regs[PYM_DMA_CTRL],
+			 &pym_fields[PYM_F_DROP_DMA_RESET], 0x2);
 }
 
 /**

@@ -142,7 +142,8 @@ static void hsm_aead_free(void *ctx)
 
 		aead_req->ReqType = HSM_CRYPTO_REQUEST_DESTROY;
 		aead_req->ReqId = c->hsm_req_id;
-
+		aead_req->AeadAlgo = HSM_ALGO_AES;
+		aead_req->AuthMode = HSM_AUTH_CIPHER_MODE_GCM;
 		ret = hsm_crypto_ipc(&aead_msg, &reply_msg);
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		if (ret != TEE_SUCCESS) {

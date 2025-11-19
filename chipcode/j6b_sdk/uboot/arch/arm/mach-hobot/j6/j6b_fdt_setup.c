@@ -525,7 +525,7 @@ int ft_board_setup(void *blob, struct bd_info *bd)
 	console_tables.start = (u64)(gd->console_out.start);
 	console_tables.end = (u64)(gd->console_out.start) + CONFIG_CONSOLE_RECORD_OUT_SIZE - 1;
 	fdtdec_add_reserved_memory(blob, "bootloader-recoder", &console_tables, NULL, 0, NULL, 0);
-	membuff_setup(blob);
+	membuff_setup(blob);	
 #endif
 	bonding_setup(blob);
 	hb_fdt_setup_board_info(blob);

@@ -456,6 +456,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
       
     
@@ -492,6 +499,20 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
     </li>
@@ -544,7 +565,7 @@
 <h1 id="j6-sysdev-timesync-j6-pps-en--page-root"><span class="section-number">12.5. </span>PPS Descriptions<a class="headerlink" href="#j6-sysdev-timesync-j6-pps-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="j6x-pps-introduction">
 <h2 id="j6x-pps-introduction"><span class="section-number">12.5.1. </span>J6X PPS Introduction<a class="headerlink" href="#j6x-pps-introduction" title="Link to this heading">¶</a></h2>
-<img alt="" class="align-center" src="../../_images/image431.png"/>
+<img alt="" class="align-center" src="../../_images/image43.png"/>
 <p>As shown above, the PPS on J6X is divided into PPS Source and PPS Target. The PPS Source generates PPS, which is sent through the Trigger Bus to the PPS Target. The PPS Target uses the incoming PPS to generate a snapshot or LPWM waveform.</p>
 </section>
 <section id="pps-target">
@@ -590,7 +611,7 @@ Modifications, if needed, should be made in the MCU-side Port module.</p>
 <li><p>If there is a need to output PPS at the exact second in flex mode, the PPS output should be configured after the gPTP time synchronization is completed.</p></li>
 <li><p>If there is a need to output PPS at the exact second in fixed mode, you can refer to the diagram below and adjust the LPWM offset. For example, in the case of a camera with 30 frames per second, the PPS rising edge occurs at 537ms, and the falling edge is at the 1-second mark. To output at the exact second, the offset = 463, and the remainder of 463 modulo 33.333 = 29.671ms.</p></li>
 </ul>
-<img alt="" class="align-center" src="../../_images/image441.png"/>
+<img alt="" class="align-center" src="../../_images/image44.png"/>
 </section>
 <section id="acore-eth-pps-output-configurations">
 <h3 id="acore-eth-pps-output-configurations"><span class="section-number">12.5.5.2. </span>Acore Eth PPS Output Configurations<a class="headerlink" href="#acore-eth-pps-output-configurations" title="Link to this heading">¶</a></h3>
@@ -668,7 +689,7 @@ Configure<span class="w"> </span>Eth1<span class="w"> </span>PPS<span class="w">
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

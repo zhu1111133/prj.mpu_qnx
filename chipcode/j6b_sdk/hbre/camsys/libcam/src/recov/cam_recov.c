@@ -192,11 +192,14 @@ static void *cam_queue_manage_thread(void *queue_manage_work)
 	queue_manage_work_t *work = (queue_manage_work_t *)queue_manage_work;
 	cam_recov_mgr_t *mgr = work->mgr;
 	int32_t ret;
+	char tname[32];
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	int32_t workbit = (int32_t)((uint32_t)0x1u << (uint32_t)work->work_id);
 
 	vin_info("enter queue manage work%d: 0x%x\n", work->work_id, work->port_mask);
 	work->thread_running = 1;
+	snprintf(tname, sizeof(tname), "recov_q:bus%d", work->work_id);
+	camera_prctl_setname(tname);
 
 	while (((uint32_t)mgr->queue_manage_run & (uint32_t)workbit) != 0u) {
 		sem_wait(&work->queue_sem);
@@ -234,11 +237,14 @@ static void *cam_recov_thread(void *recov_work)
 	recov_list_t *list = &work->list;
 	recov_node_info_t *rnode = NULL;
 	int32_t ret;
+	char tname[32];
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	int32_t workbit = (int32_t)((uint32_t)0x1u << (uint32_t)work->work_id);
 
 	vin_info("enter work%d: 0x%x\n", work->work_id, work->port_mask);
 	work->thread_running = 1;
+	snprintf(tname, sizeof(tname), "recov:bus%d", work->work_id);
+	camera_prctl_setname(tname);
 	while (((uint32_t)mgr->recov_run & (uint32_t)workbit) != 0u) {
 		sem_wait(&work->recov_sem);
 

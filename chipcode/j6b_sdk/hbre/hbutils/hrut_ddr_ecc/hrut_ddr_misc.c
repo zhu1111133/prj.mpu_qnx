@@ -164,6 +164,7 @@ int main(int argc, char **argv)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			  (unsigned int)O_RDWR);
 #else
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			  (unsigned int)O_RDWR | (unsigned int)O_SYNC);
 #endif
 	if (ddr_para_fd < 0) {

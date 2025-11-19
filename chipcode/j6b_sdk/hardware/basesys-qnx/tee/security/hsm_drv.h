@@ -23,7 +23,11 @@
 #endif
 
 #define HSM_BANNER_SIZE              (64U)
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define HSM_OPENINFO_BASE           (0x3FFF3000u)
+#else
 #define HSM_OPENINFO_BASE            (0xCDF7000U)
+#endif
 
 /**
  * @struct hsm_open_info

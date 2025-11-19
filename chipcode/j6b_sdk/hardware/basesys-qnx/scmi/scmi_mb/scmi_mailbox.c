@@ -1,4 +1,3 @@
-
 #include <errno.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -29,6 +28,7 @@
 #define IPCMRISx(m) (PL320_INT_OFF + PL320_INT_SIZE * (m) + 0x4) /**< Mailbox Raw Interrupt Status Registers */
 
 #define CHAN_MASK(n) ((unsigned int)1 << (n))	/**< Mailbox channel mask */
+#define SCMI_VERSION_MAGIC (0xdead0001U)
 
 /**
  * @struct scmi_mailbox
@@ -43,6 +43,7 @@ struct scmi_mailbox {
 	void __iomem *base; /**< Mailbox register base address */
 	uint32_t tx_chn_id; /**< Mailbox tx channel index */
 	uint32_t rx_chn_id; /**< Mailbox rx channel index */
+	uint32_t version; /**< Mailbox version magic */
 };
 
 /**
@@ -106,6 +107,17 @@ static int32_t scmi_mb_chan_init(struct scmi_mailbox *scmi_mb, struct device_nod
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t scmi_mb_shm_chan_init(struct scmi_mailbox *scmi_mb)
+{
+	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS] ## violation reason SYSSW_V_11.2_01
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_01
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
+	writel(0U, ((uintptr_t)scmi_mb->shmem));
+
+	return 0;
+}
+
 /**
  * @NO{S15E03C01U}
  * @ASIL{B}
@@ -143,15 +155,6 @@ static int scmi_mb_chan_setup(struct scmi_chan *cinfo, struct device *dev, bool 
 	if (scmi_mb == NULL)
 		return -ENOMEM;
 
-	ret = scmi_mb_chan_init(scmi_mb, dev->of_node);
-	if (ret != 0) {
-		osal_pr_err("%s, failed to initialize scmi_mb channel\n", __func__);
-		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
-		free(scmi_mb);
-		scmi_mb = NULL;
-		return ret;
-	}
-
 	np = of_parse_phandle(dev->of_node, "shmem", 0);
 	if (of_device_is_compatible(np, "arm,scmi-shmem") == 0) {
 		of_node_put(np);
@@ -181,6 +184,21 @@ static int scmi_mb_chan_setup(struct scmi_chan *cinfo, struct device *dev, bool 
 		free(scmi_mb);
 		scmi_mb = NULL;
 		return -EADDRNOTAVAIL;
+	}
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_01
+	scmi_mb->version = readl(((uintptr_t)scmi_mb->shmem + 8U));
+	if (scmi_mb->version == SCMI_VERSION_MAGIC)
+		ret = scmi_mb_shm_chan_init(scmi_mb);
+	else
+		ret = scmi_mb_chan_init(scmi_mb, dev->of_node);
+
+	if (ret != 0) {
+		osal_pr_err("%s, failed to initialize scmi_mb channel\n", __func__);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(scmi_mb);
+		scmi_mb = NULL;
+		return ret;
 	}
 
 	cinfo->poll_completion = true;
@@ -260,7 +278,15 @@ static int scmi_mb_send_message(struct scmi_chan *cinfo,
 	osal_mutex_lock(&scmi_mb->shm_lock);
 	shm_tx_prepare(scmi_mb->shmem, xfer, cinfo);
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-	out32((_Uintptrt)scmi_mb->base + (_Uintptrt)IPCMxSEND(scmi_mb->tx_chn_id), 0x1);
+	if (scmi_mb->version == SCMI_VERSION_MAGIC) {
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+		writel(0x1U, (_Uintptrt)(scmi_mb->shmem));
+	} else {
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+		writel(0x1U, (_Uintptrt)scmi_mb->base + (_Uintptrt)IPCMxSEND(scmi_mb->tx_chn_id));
+	}
 
 	return 0;
 }
@@ -316,7 +342,8 @@ static void scmi_mb_mark_txdone(struct scmi_chan *cinfo, int ret,
 	struct scmi_mailbox *scmi_mb = cinfo->trans_info;
 
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-	out32((_Uintptrt)scmi_mb->base + (_Uintptrt)IPCMxSEND(scmi_mb->tx_chn_id), 0);
+	if (scmi_mb->version != SCMI_VERSION_MAGIC)
+		out32((_Uintptrt)scmi_mb->base + (_Uintptrt)IPCMxSEND(scmi_mb->tx_chn_id), 0);
 
 	osal_mutex_unlock(&scmi_mb->shm_lock);
 }

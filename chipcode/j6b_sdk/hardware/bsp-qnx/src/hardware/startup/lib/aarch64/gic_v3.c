@@ -927,19 +927,17 @@ void gic_v3_set_lpi_pendtbl_params(const gic_tbl_params_t * const params)
 	}
 }
 
-#define MCUSYS_AON_RTC_TRIGGER_PPS_INTR 195
-#define MCUSYS_PPS_SYNC_INTR_0 196
-#define MCUSYS_PPS_SYNC_INTR_1 197
-#define MCUSYS_PPS_SYNC_INTR_2 198
-#define MCUSYS_MCU_EMAC_GPS_PPS_INTR 205
+#define MCUSYS_AON_RTC_INTR 56
+#define MCUSYS_PPS_IN0_INTR 57
+#define MCUSYS_PPS_IN1_INTR 58
+#define MCUSYS_MCU_GMAC_PTP_PPS_INTR 59
 
 void pps_set_intr_trig_mode(void)
 {
-    gic_v3_set_intr_trig_mode(MCUSYS_AON_RTC_TRIGGER_PPS_INTR + 32, 1);
-    gic_v3_set_intr_trig_mode(MCUSYS_PPS_SYNC_INTR_0 + 32, 1);
-    gic_v3_set_intr_trig_mode(MCUSYS_PPS_SYNC_INTR_1 + 32, 1);
-    gic_v3_set_intr_trig_mode(MCUSYS_PPS_SYNC_INTR_2 + 32, 1);
-    gic_v3_set_intr_trig_mode(MCUSYS_MCU_EMAC_GPS_PPS_INTR + 32, 1);
+    gic_v3_set_intr_trig_mode(MCUSYS_AON_RTC_INTR + 32, 1);
+    gic_v3_set_intr_trig_mode(MCUSYS_PPS_IN0_INTR + 32, 1);
+    gic_v3_set_intr_trig_mode(MCUSYS_PPS_IN1_INTR + 32, 1);
+    gic_v3_set_intr_trig_mode(MCUSYS_MCU_GMAC_PTP_PPS_INTR + 32, 1);
 }
 
 /**
@@ -1178,8 +1176,8 @@ kprintf("writing GICD_ICENABLER/ICPENDR/IGROUPR/IGRPMODERn<%u> @ 0x%P/%P/%P/%P\n
 			}
 		}
 
-		/* set pps irq to dege triggered */
-		// pps_set_intr_trig_mode();
+		/* set pps irq to edge triggered */
+		pps_set_intr_trig_mode();
 
 		add_interrupt(intrinfo);
 	}

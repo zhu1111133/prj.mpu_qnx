@@ -28,14 +28,16 @@ static void help(void)
 	printf("Example: \n");
 	printf("    hrut_ddr_ssmod g\n");
 	printf("    hrut_ddr_ssmod s on|off|invalid\n");
-	printf("    hrut_ddr_ssmod s option 0\n");
+	printf("    hrut_ddr_ssmod s down 0\n");
+	printf("    hrut_ddr_ssmod s div 1\n");
+	printf("    hrut_ddr_ssmod s spread 1\n");
 	printf("Options:\n");
 	printf("    g   Get ddr ssmod config\n");
 	printf("    s   Set ddr ssmod config\n");
 	printf("    h   Display this help text\n");
 	printf("Target:\n");
 	printf("    [ on|off|invalid]  Enable or disable or invalid downspread function, default off\n");
-	printf("    [ downspread ]  DDR downspread option\n");
+	printf("    [ down ]  DDR downspread option\n");
 	printf("            0 : Center spread\n");
 	printf("            1 : Down spread\n");
 	printf("    [ div ]  Define Modulation Rate(MR), Max val is 0x3F.\n");
@@ -247,6 +249,7 @@ int main(int argc, char **argv)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			  (unsigned int)O_RDWR);
 #else
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			  (unsigned int)O_RDWR | (unsigned int)O_SYNC);
 #endif
 	if (ddr_para_fd < 0) {

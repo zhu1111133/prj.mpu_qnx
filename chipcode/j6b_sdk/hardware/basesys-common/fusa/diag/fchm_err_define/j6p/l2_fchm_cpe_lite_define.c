@@ -30,7 +30,7 @@ struct errcode_struct l2_fchm_errcode_info_cpe_lite[] = {
     {  12U,  12U,    (uint16_t)ModuleId_Pyramid4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pym0, fusa_bus_pym0[3]*/
     {  13U,  13U,    (uint16_t)ModuleId_Pyramid4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pym0, fusa_bus_pym0[4]*/
     {  14U,  14U,    (uint16_t)ModuleId_Pyramid4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pym0, fusa_bus_pym0[5]*/
-    {  15U,  15U,    (uint16_t)ModuleId_Pyramid4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pym0, fusa_bus_pym0[6]*/
+    {  15U,  15U,    (uint16_t)ModuleId_Pyramid4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_pym0, fusa_bus_pym0[6]*/
     {  16U,  16U,    (uint16_t)ModuleId_Pyramid4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pym0, fusa_bus_pym0[7]*/
     {  17U,  17U,    (uint16_t)ModuleId_Pyramid4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pym0, fusa_bus_pym0[8]*/
     {  18U,  18U,    (uint16_t)ModuleId_Pyramid4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pym0, fusa_bus_pym0[9]*/
@@ -54,11 +54,11 @@ struct errcode_struct l2_fchm_errcode_info_cpe_lite[] = {
     {  44U,  44U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[18]*/
     {  46U,  46U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[20]*/
     {  48U,  48U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[22]*/
-    {  49U,  49U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[23]*/
-    {  50U,  50U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[24]*/
+    {  49U,  49U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 6,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[23]*/
+    {  50U,  50U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[24]*/
     {  51U,  51U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[25]*/
-    {  52U,  52U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[26]*/
-    {  53U,  53U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[27]*/
+    {  52U,  52U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[26]*/
+    {  53U,  53U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[27]*/
     {  54U,  54U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[28]*/
     {  55U,  55U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[29]*/
     {  56U,  56U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[0]*/
@@ -74,11 +74,11 @@ struct errcode_struct l2_fchm_errcode_info_cpe_lite[] = {
     {  74U,  74U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[18]*/
     {  76U,  76U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[20]*/
     {  78U,  78U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[22]*/
-    {  79U,  79U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[23]*/
-    {  80U,  80U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[24]*/
+    {  79U,  79U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 6,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[23]*/
+    {  80U,  80U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[24]*/
     {  81U,  81U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[25]*/
-    {  82U,  82U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[26]*/
-    {  83U,  83U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[27]*/
+    {  82U,  82U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[26]*/
+    {  83U,  83U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[27]*/
     {  84U,  84U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[28]*/
     {  85U,  85U,        (uint16_t)ModuleId_Cim5, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap1, fusa_ bus_cim1[29]*/
     {  87U,  87U,     (uint16_t)ModuleId_Mipirx4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_rx_ctrl_wrap0, fusa_bus_mipi_rx0[1]*/

@@ -16,9 +16,7 @@
 #include "hb_mipi_csi_device_ops.h"
 #include "hb_mipi_csi_device_debug.h"
 #include "hb_ide_wrapper_drv.h"
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 #include "hobot_camsys_ops.h"
-#endif
 
 #ifdef  MIPI_PRINT_INFO
 #undef MIPI_PRINT_INFO
@@ -524,7 +522,7 @@ static int32_t mipi_csi_dev_wait_phy_ready(uint32_t id, void *regbase, uint32_t 
 				mipi_csi_dev_get_field_val(status, MIPI_CSI_DEV_R_PHY_STATUS_F_PLL_LOCK) == 1U &&
 				mipi_csi_dev_get_field_val(status, MIPI_CSI_DEV_R_PHY_STATUS_F_LANE_MAX_NUM) == (MAX_OF_PHY_LANES - 1U))) {
 			ncount++;
-			osal_msleep(100);
+			osal_msleep(10);
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
@@ -539,7 +537,7 @@ static int32_t mipi_csi_dev_wait_phy_ready(uint32_t id, void *regbase, uint32_t 
 		}
 		ncount++;
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-		osal_msleep(100);
+		osal_msleep(10);
 	} while (mipi_csi_dev_notimeout || ncount <= MAX_OF_MIPI_CHECK);
 	MIPI_ERR("[P%d]Timeout of 5s to wait PHY ready, status: 0x%x\n", id, status);
 
@@ -609,6 +607,7 @@ static int32_t mipi_csi_dev_connector_start(uint32_t id, void *regbase, struct m
 	}
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #if IS_ENABLED(CONFIG_HOBOT_IDE_WRAPPER)
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	ret = hb_ide_wrapper_path_cfg((uint32_t)id, TX_IDI, (int8_t)RGB2YUV_OUT_DT_YUV422_8BIT, 0);	//close ipi wait phy stop
 	if (0 != ret) {
 		MIPI_ERR("ide data path cfg failed.[%d]\n", ret);
@@ -640,6 +639,7 @@ static int32_t mipi_csi_dev_connector_start(uint32_t id, void *regbase, struct m
 	}
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #if IS_ENABLED(CONFIG_HOBOT_IDE_WRAPPER)
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	ret = hb_ide_wrapper_path_cfg((uint32_t)id, TX_IPI, (int8_t)RGB2YUV_OUT_DT_YUV422_8BIT, 0);
 	if (0 != ret) {
 		MIPI_ERR("ide data path cfg failed.[%d]\n", ret);
@@ -685,6 +685,16 @@ static int32_t mipi_csi_dev_stop(uint32_t id, void *regbase)
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_VPG_CTRL_F_VPG_EN, DISABLE);
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_LPCLK_CTRL, NON_CONTI_CLK_MODE);
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_CSI2_RESETN, 0);
+
+	if(csi_priv[id].cfg.idi_enable) {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		hb_ide_wrapper_path_cfg(id, TX_IPI, RGB2YUV_OUT_DT_RGB888, 0);
+		osal_msleep(5);
+#endif
+		hb_ide_wrppaer_reset_dpi(id);
+	}
+
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	csi_priv[id].status = BIT(MIPI_CSI_DEV_STOP);
 
@@ -859,6 +869,7 @@ static int32_t mipi_csi_dev_dphy_initialize(uint32_t id, void *regbase, void *ph
 
 	MIPI_INFO("[P%d]dphy initialize begin\n", id);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	camsys_set_tx_fun(id, 0);
 	mipi_csi_dev_dphy_dummy_testclk(id, regbase);
 #endif
 
@@ -882,6 +893,7 @@ static void mipi_csi_dev_dphy_reset(uint32_t id)
 static int32_t mipi_csi_dev_init(uint32_t id, void *regbase, void *phy_regbase, struct mipi_csi_dev_cfg_t *config)
 {
 	int32_t ret = 0;
+	int32_t i;
 
 	if (BIT(MIPI_CSI_DEV_STOP) != csi_priv[id].status && BIT(MIPI_CSI_DEV_DEINIT) != csi_priv[id].status) {
 		MIPI_ERR("[P%d]mipi dev can't init, becaus status=0x%x\n", id, csi_priv[id].status);
@@ -926,20 +938,67 @@ static int32_t mipi_csi_dev_init(uint32_t id, void *regbase, void *phy_regbase, 
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_LPCLK_CTRL, NON_CONTI_CLK_MODE);
 	// if(!mipi_csi_dev_cntmode)
 	// 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_PHY_SWITCH_TIME, 0x2020);
+	if (config->idi_enable) {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+		hb_ide_wrapper_path_cfg(id, TX_IDI, -1, 0);	//ide idi enable
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
+		camsys_set_tx_fun(id, config->rx_select << 2U);	//config rx sel
+#else
+		if (config->rx_select == 4U) {
+			camsys_set_tx_fun(id, 8);	//config rx sel
+		} else {
+			//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
+			camsys_set_tx_fun(id, config->rx_select << 2U);	//config rx sel
+		}
+#endif
 
-	if (0U == config->vpg) {
-		if (0 != mipi_csi_dev_initialize_ipi(id, regbase, config)) {
-			mipi_csi_dev_uninit(id, regbase);
-			MIPI_ERR("[P%d]mipi dev initialize ipi error!\n", id);
-			return -1;
+
+		// config vc mask
+		for (i = 0; i < (int32_t)VC_ID_MAX; i++) {
+			if ((config->vc_mask & BIT((uint32_t)i)) != 0U) {
+				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+				hb_ide_wrapper_idi_vc_mask(id, i, 1);
+				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+				hb_ide_wrapper_idi_frame_id_en(id, i, 0);
+			} else {
+				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+				hb_ide_wrapper_idi_vc_mask(id, i, 0);
+				if (config->frmid_enable) {
+					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+					hb_ide_wrapper_idi_frame_id_en(id, i, 1);
+					if (config->frmid_val[i] != 0U) {
+						//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+						hb_ide_wrapper_idi_frame_id_set(id, i, 1);
+						//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+						hb_ide_wrapper_idi_frame_id_init(id, i, config->frmid_val[i]);
+					} else {
+						//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+						hb_ide_wrapper_idi_frame_id_set(id, i, 0);
+					}
+				} else {
+					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+					hb_ide_wrapper_idi_frame_id_en(id, i, 0);
+				}
+			}
 		}
 	} else {
-		if (0 != mipi_csi_dev_initialize_vpg(id, regbase, config)) {
-			mipi_csi_dev_uninit(id, regbase);
-			MIPI_ERR("[P%d]mipi dev initialize vpg error!\n", id);
-			return -1;
+		if (0U == config->vpg) {
+			if (0 != mipi_csi_dev_initialize_ipi(id, regbase, config)) {
+				mipi_csi_dev_uninit(id, regbase);
+				MIPI_ERR("[P%d]mipi dev initialize ipi error!\n", id);
+				return -1;
+			}
+		} else {
+			if (0 != mipi_csi_dev_initialize_vpg(id, regbase, config)) {
+				mipi_csi_dev_uninit(id, regbase);
+				MIPI_ERR("[P%d]mipi dev initialize vpg error!\n", id);
+				return -1;
+			}
 		}
 	}
+
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	csi_priv[id].status = BIT(MIPI_CSI_DEV_INIT);
 

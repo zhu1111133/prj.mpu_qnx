@@ -125,6 +125,8 @@ The following table lists the APIs available for user use:
 +---------------------+-------------------------------------------------+---------------+-------------------+
 
 
+The hb_vdsp_get_status interface does not support concurrent use of multiple processes and multiple threads.
+
 
 Message Connection and Transmission
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -179,6 +181,9 @@ hb_rpmsg_disconnect_server     Disconnect server rpmsg_lib.h      librpmsg.so
 hb_rpmsg_send                  Send message      rpmsg_lib.h      librpmsg.so
 hb_rpmsg_recv                  Receive message   rpmsg_lib.h      librpmsg.so
 ============================== ================= ================ ===============
+
+
+The same service channel does not support concurrent receiving or sending by multiple processes or threads.
 
 
 Heap-related Development

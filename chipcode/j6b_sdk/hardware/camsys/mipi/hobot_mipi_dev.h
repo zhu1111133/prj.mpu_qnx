@@ -58,6 +58,11 @@
  * @ipi_lines:	lines setting of ipi channel to send, 0 as height+1.
  * @channle_num:	ipi channel number to be used, Range: 0:4.
  * @channle_sel:	vc index of each ipi channel to recive, Range: 0:3.
+ * @idi_enable:		idi enable for bypass, Range: 0:1.
+ * @rx_select:		idi bypass sleect rx, Range: 0:5.
+ * @vc_mask:		idi bypass vc mask to disable, Range: 0:15.
+ * @frameid_enable:	idi bypass frame id enable, Range: 0:1.
+ * @frameid_vc:		idi bypass frame id init value, Range: 0:65535.
  *
  */
 typedef struct mipi_dev_cfg_s {
@@ -76,6 +81,11 @@ typedef struct mipi_dev_cfg_s {
 	uint16_t ipi_lines;
 	uint16_t channel_num;
 	uint16_t channel_sel[MIPIDEV_CHANNEL_NUM];
+	uint16_t idi_enable;
+	uint16_t rx_select;
+	uint16_t vc_mask;
+	uint16_t frameid_enable;
+	uint16_t frameid_vc[MIPIDEV_CHANNEL_NUM];
 } mipi_dev_cfg_t;
 #define MIPI_DEV_CFG_NUM	((uint32_t)(sizeof(mipi_dev_cfg_t)/sizeof(uint16_t)))
 
@@ -98,6 +108,14 @@ typedef struct mipi_dev_cfg_s {
 	"channel_sel1", \
 	"channel_sel2", \
 	"channel_sel3", \
+	"idi_enable", \
+	"rx_select", \
+	"vc_mask", \
+	"frameid_enable", \
+	"frameid_vc0", \
+	"frameid_vc1", \
+	"frameid_vc2", \
+	"frameid_vc3", \
 }
 
 /**

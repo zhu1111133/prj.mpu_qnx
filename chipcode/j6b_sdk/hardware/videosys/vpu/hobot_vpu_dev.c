@@ -8215,7 +8215,7 @@ int32_t vpu_remove(struct platform_device *pdev) /* PRQA S 3673 */
 //coverity[HIS_metric_violation:SUPPRESS]
 static int32_t vpu_suspend(struct device *pdev) /* PRQA S 3673 */
 {
-	uint32_t core;
+	// uint32_t core;
 	int32_t ret;
 	hb_vpu_dev_t *dev;
 
@@ -8234,28 +8234,36 @@ static int32_t vpu_suspend(struct device *pdev) /* PRQA S 3673 */
 		return -EINVAL;
 	}
 #endif
-
+	osal_spin_lock(&dev->vpu_spinlock);
 	if (dev->vpu_open_ref_count > 0) {
-#ifdef SUPPORT_MULTI_CORE_IN_ONE_DRIVER
-		uint32_t core_num = MAX_NUM_VPU_CORE;
-#else
-		uint32_t core_num = 1;
-#endif
-		for (core = 0; core < core_num; core++) {
-			if (dev->bit_fm_info[core].size == 0U)
-				continue;
-			ret = vpu_sleep_wake(dev, core, VPU_SLEEP_MODE);
-			if (ret != (int32_t)VPUAPI_RET_SUCCESS) {
-				VPU_ERR_DEV(dev->device, "vpu_sleep_wake(VPU_SLEEP_MODE) failed.\n");
-				return -EINVAL;
-			}
-		}
+		VPU_INFO_DEV(dev->device, "vpu_suspend fail, ref_count=%d\n", dev->vpu_open_ref_count);
+		osal_spin_unlock(&dev->vpu_spinlock);
+		return -EBUSY;
 	}
+	osal_spin_unlock(&dev->vpu_spinlock);
+
+	// Notes: no need to put fw to sleep, as videosys will be powered down.
+// #ifdef SUPPORT_MULTI_CORE_IN_ONE_DRIVER
+// 	uint32_t core_num = MAX_NUM_VPU_CORE;
+// #else
+// 	uint32_t core_num = 1;
+// #endif
+// 	for (core = 0; core < core_num; core++) {
+// 		if (dev->bit_fm_info[core].size == 0U)
+// 			continue;
+// 		ret = vpu_sleep_wake(dev, core, VPU_SLEEP_MODE);
+// 		if (ret != (int32_t)VPUAPI_RET_SUCCESS) {
+// 			VPU_ERR_DEV(dev->device, "vpu%d: vpu_sleep_wake(VPU_SLEEP_MODE) failed.\n", dev->hw_idx);
+// 			return -EINVAL;
+// 		}
+// 	}
+
 #ifdef VPU_ENABLE_CLOCK
 	if (hb_vpu_clk_disable(dev) != 0) {
 		VPU_ERR_DEV(dev->device, "failed to disable clock.\n");
 	}
 #endif
+	osal_disable_irq(dev->irq);
 	VPU_INFO_DEV(dev->device, "[-]vpu_suspend leave\n");
 	return 0;
 }
@@ -8263,7 +8271,7 @@ static int32_t vpu_suspend(struct device *pdev) /* PRQA S 3673 */
 //coverity[HIS_metric_violation:SUPPRESS]
 static int32_t vpu_resume(struct device *pdev) /* PRQA S 3673 */
 {
-	uint32_t core;
+	// uint32_t core;
 #ifdef VPU_ENABLE_CLOCK
 	int32_t ret;
 #endif
@@ -8284,27 +8292,30 @@ static int32_t vpu_resume(struct device *pdev) /* PRQA S 3673 */
 		return -EINVAL;
 	}
 #endif
-#ifdef SUPPORT_MULTI_CORE_IN_ONE_DRIVER
-	uint32_t core_num = MAX_NUM_VPU_CORE;
-#else
-	uint32_t core_num = 1;
-#endif
-	for (core = 0; core < core_num; core++) {
-		if (dev->bit_fm_info[core].size == 0U) {
-			continue;
-		}
-		// already power down, no need to wake up
-		/*ret = vpu_sleep_wake(dev, core, VPU_WAKE_MODE);
-		if (ret != VPUAPI_RET_SUCCESS) {
-			VPU_ERR_DEV(dev->device, "vpu_sleep_wake(VPU_WAKE_MODE) failed.\n");
-				return -EINVAL;
-		}*/
-	}
+
+// #ifdef SUPPORT_MULTI_CORE_IN_ONE_DRIVER
+// 	uint32_t core_num = MAX_NUM_VPU_CORE;
+// #else
+// 	uint32_t core_num = 1;
+// #endif
+// 	for (core = 0; core < core_num; core++) {
+// 		if (dev->bit_fm_info[core].size == 0U) {
+// 			continue;
+// 		}
+// 		// already power down, no need to wake up
+// 		/*ret = vpu_sleep_wake(dev, core, VPU_WAKE_MODE);
+// 		if (ret != VPUAPI_RET_SUCCESS) {
+// 			VPU_ERR_DEV(dev->device, "vpu_sleep_wake(VPU_WAKE_MODE) failed.\n");
+// 				return -EINVAL;
+// 		}*/
+// 	}
+
 #ifdef VPU_ENABLE_CLOCK
 	if (hb_vpu_clk_disable(dev) != 0) {
 		VPU_ERR_DEV(dev->device, "failed to disable clock.\n");
 	}
 #endif
+	osal_enable_irq(dev->irq);
 	VPU_INFO_DEV(dev->device, "[-]vpu_resume leave\n");
 
 	return 0;

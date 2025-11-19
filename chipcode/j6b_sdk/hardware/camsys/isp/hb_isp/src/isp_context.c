@@ -34,7 +34,7 @@ static isp_context_node_t *context_get_free_node(isp_ctx_t *p_isp_ctx)
 	if (LIST_EMPTY_TURE == osal_list_empty(&p_isp_ctx->isp_context_buf.stFreeList)) {
 		return NULL;
 	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	isp_context_node =
@@ -112,7 +112,7 @@ static isp_context_node_t *context_get_busy_node(isp_ctx_t *p_isp_ctx)
 	if (LIST_EMPTY_TURE == osal_list_empty(&p_isp_ctx->isp_context_buf.stBusyList)) {
 		return NULL;
 	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	isp_context_node =
@@ -140,7 +140,7 @@ static isp_context_node_t *context_get_busy_node(isp_ctx_t *p_isp_ctx)
 static isp_context_node_t *context_get_busy_node_by_frameid(isp_ctx_t *p_isp_ctx, uint32_t frame_id)
 {
 	isp_context_node_t *isp_context_node = NULL;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(isp_context_node, &p_isp_ctx->isp_context_buf.stBusyList, list) { /*PRQA S 2810,0497*/
@@ -246,7 +246,7 @@ static isp_context_node_t *context_get_user_node(isp_ctx_t *p_isp_ctx)
 	if (LIST_EMPTY_TURE == osal_list_empty(&p_isp_ctx->isp_context_buf.stUserList)) {
 		return NULL;
 	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	isp_context_node =
@@ -305,7 +305,7 @@ static isp_context_node_t *context_get_temp_node(isp_ctx_t *p_isp_ctx)
 	if (LIST_EMPTY_TURE == osal_list_empty(&p_isp_ctx->isp_context_buf.stTempList)) {
 		return NULL;
 	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	isp_context_node =
@@ -415,8 +415,8 @@ int32_t isp_context_mem_init(uint32_t hw_id, uint32_t slot_id)
 	osal_waitqueue_init(&p_isp_ctx->isp_context_buf.context_wait);
 
 	for (i = 0; i < PER_ZONE_NODES; i++) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 		p_isp_context_node = (isp_context_node_t *)osal_kzalloc(sizeof(isp_context_node_t), OSAL_KMALLOC_KERNEL);
 		if (p_isp_context_node == (isp_context_node_t *)HB_NULL) {
 			LOG(LOG_ERR, "[hw%d][slot%d]isp kmalloc failed", hw_id, slot_id);
@@ -711,7 +711,7 @@ isp_context_node_t *isp_get_context_timeout(uint32_t hw_id, uint32_t slot_id, in
 	}
 
 	// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
-	// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
+	// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 	// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02

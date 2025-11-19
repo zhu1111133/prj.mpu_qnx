@@ -75,7 +75,7 @@ Acore安全存储方案，通过libsecure_storage库对外提供API，完成密�
 ========================= =========================================== ================================= ==========================================================================
  libsecure_storage         安全存储对外接口                                密钥生成、销毁、导入、导出等        用户可以参考 :ref:`SecureStorage API <securestorage_api>`
  openssl                   密码学算法对外接口                            aes/sm4/rsa/ecc等                   用户可以参考openssl官方文档
- libhb_crypto              密码学算法对外接口(openssl不支持)              sm9/ecies/gmac                      用户可以参考 :ref:`hb_crypto API <hb_crypto_api>`
+ libhb_crypto              密码学算法对外接口(openssl不支持)              ecies/gmac                      用户可以参考 :ref:`hb_crypto API <hb_crypto_api>`
  hb_secure_save TA         安全存储TA，包含定制化功能                      用户定制业务的TA                  用户可以直接使用，也可以在此基础增加自己的定制业务
  hb_secure_storage TA       安全存储TA，提供基本的文件读、写等操作          安全存储文件系统基本操作              用户可直接使用，一般不需要修改
  Keymanager pta                                                         密钥管理pta，不对外开放              用户不需要修改
@@ -366,6 +366,8 @@ J6X keyimage方案使用ktk对软件包中的keyimage.img 进行机密性保护�
 sdk包中的ktk密钥替换。
 
 
+替换路径：device/horizon/j6/secure_keys_files/keyimage/header_keyimage_sm4.key
+
 打包命令
 ********************
 
@@ -377,17 +379,17 @@ sdk包中的ktk密钥替换。
    :alt:
 
 编译keyimage.bin。
-默认提供了两组json配置，key_image.json对应fips，key_image_oscca.json对应oscca
+默认提供了两组json配置，key_image.json对应fips，key_image_oscca.json对应oscca。
 
-编译命令./key_image.sh debug key_image_oscca.json
+编译命令：./key_image.sh debug key_image_oscca.json
 
 生成镜像：keyimage.bin
 
-用新生成的keyimage.bin替换 hbbin/keyimage当中的keyimage.bin文件。
-fips替换hbbin/keyimage/fips/keyimage.bin
-oscca替换hbbin/keyimage/oscca/keyimage.bin
+用新生成的keyimage.bin替换hbbin/keyimage当中的keyimage.bin文件。
+fips替换hbbin/keyimage/fips/keyimage.bin。
+oscca替换hbbin/keyimage/oscca/keyimage.bin。
 
-重新打包J6X镜像，即可生成keyimage.img
+重新打包J6X镜像，即可生成keyimage.img。
 
 升级
 ~~~~~~~~~~~~~

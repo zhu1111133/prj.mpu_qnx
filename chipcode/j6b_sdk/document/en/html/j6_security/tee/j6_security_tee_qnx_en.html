@@ -214,6 +214,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
       
     
@@ -419,42 +426,77 @@
     <li class="md-nav__item">
     
     
-      <a href="../crypto_algo/index.html" class="md-nav__link">4. Cryptography Algorithm</a>
+      <a href="../fbe/index.html" class="md-nav__link">4. FBE File Encryption</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_boot/index.html" class="md-nav__link">5. Secure Boot</a>
+      <a href="../crypto_algo/index.html" class="md-nav__link">5. Cryptography Algorithm</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../efuse/index.html" class="md-nav__link">6. efuse</a>
+      <a href="../Security_Policies/index.html" class="md-nav__link">6. Security Policy</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">7. Lifecycle</a>
+      <a href="../secure_boot/index.html" class="md-nav__link">7. Secure Boot</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../key_manager/index.html" class="md-nav__link">8. key manager</a>
+      <a href="../efuse/index.html" class="md-nav__link">8. efuse</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">9. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      <a href="../lifecycle/index.html" class="md-nav__link">9. Lifecycle</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../key_manager/index.html" class="md-nav__link">10. key manager</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_log/index.html" class="md-nav__link">11. hsm log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">12. optee log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">13. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">14. Secure Debug</a>
       
     
     </li></ul>
@@ -478,6 +520,20 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
     </li>
@@ -563,7 +619,7 @@
 <h1 id="op-tee-overall-architecture"><span class="section-number">2.2. </span>OP-TEE Overall Architecture<a class="headerlink" href="#op-tee-overall-architecture" title="Link to this heading">¶</a></h1>
 <p>From a system architecture perspective, the following figure illustrates the 64-bit platform system architecture with ARM TrustZone technology enabled. The entire system is divided into two worlds: the non-secure world on the left and the secure world on the right. The secure world can access all resources of both worlds, while the non-secure world can only access its own resources. If the non-secure world attempts to access secure world resources, system hardware bus errors or other exceptions will occur, making the access to the resources impossible.</p>
 <p>Transition between these two worlds requires ARM Trusted Firmware as a bridge. When the CPU is in the non-secure world and needs to enter the secure world, it first enters ARM Trusted Firmware (via ARM’s SMC hardware instruction). In ARM Trusted Firmware, the Secure Monitor code switches the CPU from a non-secure identity to a secure identity, allowing it to enter the secure world. The reverse process also applies. This identity transition between secure and non-secure is completely performed at the hardware level.</p>
-<img alt="" class="align-center" src="../../_images/image01.png"/>
+<img alt="" class="align-center" src="../../_images/image011.png"/>
 <p>Currently, the most widely used open-source project for ARM TrustZone technology is OP-TEE. OP-TEE is an open-source project that fully implements a TEE (Trusted Execution Environment) and can run alongside a non-secure Linux kernel. OP-TEE consists of three main components: optee_os, optee_client, and optee_linuxdriver. The overall architecture figure is shown below:</p>
 <img alt="" class="align-center" src="../../_images/image02.png"/>
 </section>
@@ -914,7 +970,7 @@ includes signature verification, encryption/decryption, and supports algorithms:
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>
