@@ -57,6 +57,8 @@ uint32_t mipi_dsi_host_notimeout = 0;
 uint32_t mipi_dsi_host_vpgmode = 0;
 uint32_t mipi_dsi_host_vid_send_cmd = 0; // 1: send cmds in video mode, 0: send cmds in command mode
 uint32_t mipi_dsi_host_vid_lpcmd_en = 0; // 1: send cmds in LP state of video mode, 0: send cmds in HS video mode
+uint32_t mipi_dsi_host_vid_chunks_num = 0;
+uint32_t mipi_dsi_host_vid_null_size = 0;
 module_param(mipi_dsi_host_nocheck, uint, S_IRUGO | S_IWUSR);
 module_param(mipi_dsi_host_notimeout, uint, S_IRUGO | S_IWUSR);
 module_param(mipi_dsi_host_vpgmode, uint, S_IRUGO | S_IWUSR);
@@ -64,6 +66,8 @@ module_param(mipi_dsi_host_debug, uint, S_IRUGO | S_IWUSR);
 module_param(mipi_dsi_host_hsi_debug, uint, S_IRUGO | S_IWUSR);
 module_param(mipi_dsi_host_vid_send_cmd, uint, S_IRUGO | S_IWUSR);
 module_param(mipi_dsi_host_vid_lpcmd_en, uint, S_IRUGO | S_IWUSR);
+module_param(mipi_dsi_host_vid_chunks_num, uint, S_IRUGO | S_IWUSR);
+module_param(mipi_dsi_host_vid_null_size, uint, S_IRUGO | S_IWUSR);
 
 #define  DSI_DEFAULT_LANES 4
 

@@ -20,8 +20,10 @@
  */
 typedef enum bpu_fusa_role {
        ROLE_HP = 0,
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
        ROLE_0,
        ROLE_1,
+#endif
        ROLE_NUM
 } bpu_fusa_role_t;
 

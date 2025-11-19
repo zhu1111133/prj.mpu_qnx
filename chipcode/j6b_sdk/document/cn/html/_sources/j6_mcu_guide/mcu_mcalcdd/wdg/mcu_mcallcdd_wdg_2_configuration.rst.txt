@@ -88,7 +88,7 @@ EB Tresos配置
 | **Module Name** | Wdg                  |     |     |
 +-----------------+----------------------+-----+-----+
 | **Module        | Configuration of the |     |     |
-| Description**   | Wdg(Watchdog driver) |     |     |
+| Description**   | WDG(Watchdog)        |     |     |
 |                 | module.              |     |     |
 +-----------------+----------------------+-----+-----+
 | **Post-Build    | TRUE                 |     |     |
@@ -123,7 +123,7 @@ EB Tresos配置
 | WdgGeneral                  | 1                | All general parameters of the         |
 |                             |                  | watchdog driver are collected here.   |
 +-----------------------------+------------------+---------------------------------------+
-|                             | 1                | Container holding all Wdg specific    |
+|                             | 1                | Container holding all WDG specific    |
 | WdgPublishedInformation     |                  | published information parameters      |
 +-----------------------------+------------------+---------------------------------------+
 | WdgSettingsConfig           | 1                | Configuration items for the different |
@@ -648,7 +648,7 @@ EB Tresos配置
 +------------------+--------------------------+-----+--------------+
 | **Name**         | WdgEcucPartitionRef      |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Description**  | Maps the Wdg driver to                        |
+| **Description**  | Maps the WDG driver to                        |
 |                  | zero or one ECUC                              |
 |                  | partitions to make the                        |
 |                  | modules API available in                      |
@@ -739,14 +739,14 @@ EB Tresos配置
 | **Description**  | Decide whether to use                         |
 |                  | the timing time of the                        |
 |                  | Gpt module or the                             |
-|                  | timeout time of the Wdg                       |
+|                  | timeout time of the WDG                       |
 |                  | hardware itself as the                        |
 |                  | time for                                      |
 |                  | Wdg_SetTriggerCondition                       |
 |                  | flush.                                        |
 |                  |                                               |
 |                  | TRUE: Use the timeout                         |
-|                  | time of the Wdg hardware                      |
+|                  | time of the WDG hardware                      |
 |                  | to flush.                                     |
 |                  |                                               |
 |                  | FALSE: Use the timing                         |
@@ -788,7 +788,7 @@ EB Tresos配置
 +------------------+-----------------------+-----+---------------------+
 | **Description**  | The Gpt Source Clock                              |
 |                  | Frequency(kHz) used                               |
-|                  | for Wdg.                                          |
+|                  | for WDG.                                          |
 +------------------+-----------------------+-----+---------------------+
 | **Source**       | Horizon Robotics      |     |                     |
 |                  | specification         |     |                     |
@@ -823,13 +823,13 @@ EB Tresos配置
 +------------------+--------------------------+-----+--------------+
 | **Name**         | WdgEnableMonitorTask     |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Description**  | Decide whether Wdg                            |
+| **Description**  | Decide whether WDG                            |
 |                  | Monitor Task is enabled.                      |
 |                  |                                               |
-|                  | TRUE: Wdg Monitor Task                        |
+|                  | TRUE: WDG Monitor Task                        |
 |                  | is enabled.                                   |
 |                  |                                               |
-|                  | FALSE: Wdg Monitor Task                       |
+|                  | FALSE: WDG Monitor Task                       |
 |                  | is disabled.                                  |
 +------------------+--------------------------+-----+--------------+
 | **Source**       | Horizon Robotics         |     |              |
@@ -865,13 +865,13 @@ EB Tresos配置
 +------------------+--------------------------+-----+--------------+
 | **Name**         | WdgEnableDebugMode       |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Description**  | Decide whether Wdg                            |
+| **Description**  | Decide whether WDG                            |
 |                  | Debug mode is enaled.                         |
 |                  |                                               |
-|                  | TRUE: Wdg Debug mdoe                          |
+|                  | TRUE: WDG Debug mdoe                          |
 |                  | is enabled.                                   |
 |                  |                                               |
-|                  | FALSE: Wdg Debug mode                         |
+|                  | FALSE: WDG Debug mode                         |
 |                  | is disabled.                                  |
 +------------------+--------------------------+-----+--------------+
 | **Source**       | Horizon Robotics         |     |              |
@@ -928,7 +928,7 @@ EB Tresos配置
 |                  | condition to be                                        |
 |                  | initialized during Init                                |
 |                  | function for specific                                  |
-|                  | Wdg instacne. It shall be                              |
+|                  | WDG instacne. It shall be                              |
 |                  | not larger than                                        |
 |                  | WdgInstanceMaxTimeout.                                 |
 +------------------+----------------------------+-----+---------------------+
@@ -1012,7 +1012,7 @@ EB Tresos配置
 |                  | enabled. Users can customize                                |
 |                  | the name and content of this                                |
 |                  | callback function, which will                               |
-|                  | be called when the Wdg triggers                             |
+|                  | be called when the WDG triggers                             |
 |                  | an interrupt for the first                                  |
 |                  | timeout.                                                    |
 +------------------+---------------------------------+-----+---------------------+
@@ -1095,15 +1095,15 @@ EB Tresos配置
 +------------------+--------------------------+-----+--------------+
 | **Name**         | WdgWindowMode            |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Description**  | Decide whether Wdg                            |
+| **Description**  | Decide whether WDG                            |
 |                  | hardware setting is                           |
 |                  | window mode or normal                         |
 |                  | mode.                                         |
 |                  |                                               |
-|                  | TRUE: Wdg hardware                            |
+|                  | TRUE: WDG hardware                            |
 |                  | setting is window mode.                       |
 |                  |                                               |
-|                  | FALSE: Wdg hardware                           |
+|                  | FALSE: WDG hardware                           |
 |                  | setting is normal mode.                       |
 +------------------+--------------------------+-----+--------------+
 | **Source**       | Horizon Robotics         |     |              |
@@ -1206,7 +1206,7 @@ EB Tresos配置
 +------------------+----------------------------+-----+---------------------+
 | **Name**         | WdgTimeoutPeriod           |     |                     |
 +------------------+----------------------------+-----+---------------------+
-| **Description**  | Wdg hardware timeout                                   |
+| **Description**  | WDG hardware timeout                                   |
 |                  | period.                                                |
 +------------------+----------------------------+-----+---------------------+
 | **Source**       | Horizon Robotics           |     |                     |
@@ -1256,7 +1256,7 @@ EB Tresos配置
 +------------------+----------------------------+-----+---------------------+
 | **Name**         | WdgTimeoutPeriod           |     |                     |
 +------------------+----------------------------+-----+---------------------+
-| **Description**  | Wdg hardware timeout                                   |
+| **Description**  | WDG hardware timeout                                   |
 |                  | period.                                                |
 +------------------+----------------------------+-----+---------------------+
 | **Source**       | Horizon Robotics           |     |                     |

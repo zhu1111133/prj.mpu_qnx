@@ -5,7 +5,11 @@ include $(QCONFIG)
 
 include $(MKFILES_ROOT)/qmacros.mk
 
-LIBS+=diaglib of mmc_stl vdsp_stl hwspinlock_stl alog gpio_stl mailbox_stl mdma_stl eth_stl xpcs_stl
+LIBS+=diaglib of mmc_stl vdsp_stl hwspinlock_stl alog gpio_stl mailbox_stl mdma_stl eth_stl
+
+ifdef J6E
+LIBS+=xpcs_stl
+endif
 
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin

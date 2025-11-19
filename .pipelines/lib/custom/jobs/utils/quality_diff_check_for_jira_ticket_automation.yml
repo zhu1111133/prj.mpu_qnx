@@ -44,10 +44,13 @@ steps:
   - bash: |
       set -exo pipefail
       echo "Install Quality check for JIRA ticket automation package..."
-      python -m pip install --editable tools/jira_quality_diff_ticket_creation \
+      python -m ensurepip --default-pip
+
+      python -m pip install --editable tools/jira_quality_diff_ticket_creation tomli \
         --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/dx-pypi-release-virtual/simple \
         --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/sofa-pypi-local/simple \
         --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/tcc-pypi-remote/simple \
+        --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/tcc-pypi-local/simple \
         --no-cache-dir
     displayName: Install JIRA ticket automation for quality check package
 

@@ -132,5 +132,9 @@ Fastboot udp
 ::
 
    Release版本：cat /etc/version
+   SDK版本：cat /etc/hb_sdk_version
+   SPL版本：strings /dev/mtd12 | grep "U-Boot SPL"
+   OPTEE版本：cat /proc/version_optee
+   UBOOT版本：cat /proc/bootloader_log | grep U-Boot | head -n 1
    BPU版本，启动BPU后查看版本：cat /sys/devices/system/bpu/bpu0/fw_version
    VDSP版本，启动VDSP后查看版本：cat /sys/class/remoteproc/remoteproc1/version

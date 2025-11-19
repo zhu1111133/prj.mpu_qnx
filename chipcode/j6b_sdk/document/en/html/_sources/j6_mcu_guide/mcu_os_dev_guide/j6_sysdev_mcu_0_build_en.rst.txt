@@ -6,7 +6,7 @@ Basic Information
 
 1. The MCU compilation toolchain currently supports the GreenHills toolchain. For the GreenHills toolchain, Horizon has tested versions 2021.01.04 and 2022.01.04 internally. In principle, any GreenHills version supporting ARMV8-R Cortex-R52 can be used.
 2. MCAL development follows the AUTOSAR 4.4 standard.
-3. The MCU core is ARM R52+. You can refer to the ARM R52 technical reference manual, please visit the ARM website for details.
+3. The MCU core is ARM R52+. You can refer the ARM website for details: `Arm® Cortex®-R52+ Processor Technical Reference Manual <https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation>`_ .
 
 MCU Compilation Environment Installation Description
 -----------------------------------------------------------------------------------------------

@@ -32,10 +32,9 @@
 #include "hobot_diag.h"
 #include <regmap.h>
 #endif
-
 #include <osal.h>
+#include "../diag/diag.h"
 #include "fusa_regmap_dev.h"
-
 #ifdef __linux__
 static struct class *g_regmap_dev_class = NULL;
 static int32_t hobot_regmap_dev_major;
@@ -101,13 +100,13 @@ static int32_t hobot_fusa_regmap_read(uint16_t module_id, uint32_t offset, uint3
         return REGMAP_ADDR_ERR;
     }
 
-    osal_pr_debug("[%s, %d]module_id(%d) begin read addr_offset(0x%x)!\n", __func__, __LINE__, module_id, offset);
+    diag_debug_info("[%s, %d]module_id(%d) begin read addr_offset(0x%x)!\n", __func__, __LINE__, module_id, offset);
     ret = regmap_read(g_regmap_map[module_id].map, offset, val);
     if (ret) {
         osal_pr_err("[%s, %d]regmap_read failed, ret:%d!\n", __func__, __LINE__, ret);
         return ret;
     }
-    osal_pr_debug("[%s, %d]module_id(%d) end read addr_offset(0x%x), the val:%u!\n", __func__, __LINE__, module_id, offset, *val);
+    diag_debug_info("[%s, %d]module_id(%d) end read addr_offset(0x%x), the val:%u!\n", __func__, __LINE__, module_id, offset, *val);
     return 0;
 }
 
@@ -130,7 +129,7 @@ static int32_t hobot_fusa_regmap_write(uint16_t module_id, uint32_t offset, uint
         osal_pr_err("[%s, %d]module_id(%d) dosn't access addr(0x%x)!\n", __func__, __LINE__, module_id, offset);
         return REGMAP_ADDR_ERR;
     }
-    osal_pr_debug("[%s, %d]module_id(%d) begin write addr_offset(0x%x), the value:%u!\n", __func__, __LINE__, module_id, offset, value);
+    diag_debug_info("[%s, %d]module_id(%d) begin write addr_offset(0x%x), the value:%u!\n", __func__, __LINE__, module_id, offset, value);
     ret = regmap_write(g_regmap_map[module_id].map, offset, value);
     if (ret) {
         osal_pr_err("[%s, %d]regmap_write failed, ret:%d!\n", __func__, __LINE__, ret);
@@ -158,7 +157,7 @@ static int32_t hobot_fusa_regmap_write_bits(uint16_t module_id, uint32_t offset,
         osal_pr_err("[%s, %d]module_id(%d) dosn't access addr(0x%x)!\n", __func__, __LINE__, module_id, offset);
         return REGMAP_ADDR_ERR;
     }
-    osal_pr_debug("[%s, %d]module_id(%d) begin write addr_offset(0x%x), the mask:%d, the value:%d!\n", __func__, __LINE__, module_id, offset, mask, value);
+    diag_debug_info("[%s, %d]module_id(%d) begin write addr_offset(0x%x), the mask:%d, the value:%d!\n", __func__, __LINE__, module_id, offset, mask, value);
     ret = regmap_write_bits(g_regmap_map[module_id].map, offset, mask, value);
     if (ret) {
         osal_pr_err("[%s, %d]regmap_update_bits failed, ret:%d!\n", __func__, __LINE__, ret);

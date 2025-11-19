@@ -72,6 +72,7 @@ typedef struct {
     unsigned char  	buf[HSM_DGST_MAX_BLOCK_SIZE];	/**< The remaining buffer */
     size_t          buflen;							/**< The data left in buffer */
 	size_t 			block_size;		/**< block size */
+	size_t 			digest_len;		/**< digest length */
 } hb_hsm_dgst_ctx;
 
 /**

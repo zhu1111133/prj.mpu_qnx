@@ -103,13 +103,13 @@ SpiExternalDevice
 * SpiShiftClockIdleLevel ：Spi Clock初始电平状态，CPOL，极性
 * SpiDataShiftEdge ：Spi在第几个边沿移位，CPHA，相位
 * SpiCsIdentifier ：Spi所用的cs
-* SpiBaudrate ：Spi传输使用的波特率
+* SpiBaudrate ：配置Spi传输使用的波特率，时钟源是200M，分频系数需要为偶数，即200M/波特率需要为偶数
 * SpiHwUnit ：对应映射到的硬件Spi的Index号
 * SpiEnableCs：是否是能对cs配置的修改（Ip不支持），不关注
 * SpiCsToggleEnable：Spi传输完一个frame后，拉高CS引脚，仅支持TRAILING模式，LEADING模式不支持。
 * SpiCsPolarity ：Spi cs的默认初始电平（Ip不支持配置），不关注
 * SpiCsSelection ：SpiCsSelection（Ip不支持配置），不关注
-* SpiTimeClk2Cs (0 -> 0.0001)：Spi CS间隔（Ip不支持配置），不关注
+* SpiTimeClk2Cs (0 -> 0.0001)：Spi CS间隔（Ip不支持配置），不可配置，硬件固定为1.5个时钟周期。
 
 
 SpiChannel 页面
@@ -267,6 +267,37 @@ Memmap
 |                                       | Variable      | End of above section.   |
 | SPI_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
 +---------------------------------------+---------------+-------------------------+
+
+
+中断处理
+---------------------------------------------------------------------
+
+
+
++----------------------------------+-----------+-------------------+
+|        **ISR Function**          |  **IRQ**  | **Description**   |
++----------------------------------+-----------+-------------------+
+|       Spi_IrqHandler_0           |   119     |    Spi0 Irq       |
++----------------------------------+-----------+-------------------+
+|       Spi_IrqHandler_1           |   120     |    Spi1 Irq       |
++----------------------------------+-----------+-------------------+
+|       Dma_Lld_PdmaISRMask(xxx)   |   138     |   Pdma Core0 Irq  |
++----------------------------------+-----------+-------------------+
+|       Dma_Lld_PdmaISRMask(xxx)   |   139     |   Pdma Core1 Irq  |
++----------------------------------+-----------+-------------------+
+|       Dma_Lld_PdmaISRMask(xxx)   |   140     |   Pdma Core2 Irq  |
++----------------------------------+-----------+-------------------+
+|       Dma_Lld_PdmaISRMask(xxx)   |   141     |   Pdma Core3 Irq  |
++----------------------------------+-----------+-------------------+
+|       Dma_Lld_PdmaISRMask(xxx)   |   142     |   Pdma Core4 Irq  |
++----------------------------------+-----------+-------------------+
+
+Spi中断非DMA模式: 只需添加Spi中断。
+
+Spi中断DMA模式: 需添加Spi中断和Pdma中断。
+
+Dma_Lld_PdmaISRMask(xxx): 通过设置不同的mask值, 选择需要处理的外设中断。
+
 
 多核支持
 ---------------------------------------------------------------------

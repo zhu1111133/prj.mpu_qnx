@@ -85,14 +85,15 @@ static struct pym_fusa_reg_map cpe_inject_map[] = {
 	{CPE_PYM_MISSION_WDMA, (u32)MISSION_INT_1_SET, (u32)MISSION_INT_1_ST, 4, 12, (u16)EventId_Ecc2BitErr},
 	{CPE_PYM_MISSION_RDMA, (u32)MISSION_INT_1_SET, (u32)MISSION_INT_1_ST, 2, 2, (u16)EventId_Ecc2BitErr},
 	{CPE_PYM_MISSION_LBUF, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 19, 3, (u16)EventId_Ecc2BitErr},
-	{CPE_PYM_MISSION_LBUF, (u32)MISSION_INT_1_SET, (u32)MISSION_INT_1_ST, 0, 2, (u16)EventId_Ecc2BitErr},
 	{CPE_PYM_MISSION_BL_LBUF, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 11, 8, (u16)EventId_Ecc2BitErr},
 	{CPE_PYM_MISSION_CRC_DMA, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 27, 1, (u16)EventId_Ecc2BitErr},
 	{CPE_PYM_MISSION_CRC_FRAME, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 25, 2, (u16)EventId_Ecc2BitErr},
 	{CPE_PYM_MISSION_DATA_PARITY, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 23, 2, (u16)EventId_DataErr},
 	{CPE_PYM_MISSION_REG_PARITY, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 22, 1, (u16)EventId_ParityErr},
-	{CPE_PYM_MISSION_REG_PARITY, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 1, 10, (u16)EventId_ParityErr},
 	{CPE_PYM_MISSION_DUAL_LOCK, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 0, 1, (u16)EventId_LockstepErr},
+	/* note: following error_code selfcheck are duplicated and can be skiped */
+	{CPE_PYM_MISSION_LBUF, (u32)MISSION_INT_1_SET, (u32)MISSION_INT_1_ST, 0, 2, (u16)EventId_Ecc2BitErr},
+	{CPE_PYM_MISSION_REG_PARITY, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 1, 10, (u16)EventId_ParityErr},
 };
 
 /**
@@ -110,14 +111,15 @@ static struct pym_fusa_reg_map cpel_inject_map[] = {
 	{CPEL_PYM_MISSION_WDMA, (u32)MISSION_INT_1_SET, (u32)MISSION_INT_1_ST, 4, 12, (u16)EventId_Ecc2BitErr},
 	{CPEL_PYM_MISSION_RDMA, (u32)MISSION_INT_1_SET, (u32)MISSION_INT_1_ST, 2, 2, (u16)EventId_Ecc2BitErr},
 	{CPEL_PYM_MISSION_LBUF, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 19, 3, (u16)EventId_Ecc2BitErr},
-	{CPEL_PYM_MISSION_LBUF, (u32)MISSION_INT_1_SET, (u32)MISSION_INT_1_ST, 0, 2, (u16)EventId_Ecc2BitErr},
 	{CPEL_PYM_MISSION_BL_LBUF, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 11, 8, (u16)EventId_Ecc2BitErr},
 	{CPEL_PYM_MISSION_CRC_DMA, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 27, 1, (u16)EventId_Ecc2BitErr},
 	{CPEL_PYM_MISSION_CRC_FRAME, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 25, 2, (u16)EventId_Ecc2BitErr},
 	{CPEL_PYM_MISSION_DATA_PARITY, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 23, 2, (u16)EventId_DataErr},
 	{CPEL_PYM_MISSION_REG_PARITY, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 22, 1, (u16)EventId_ParityErr},
-	{CPEL_PYM_MISSION_REG_PARITY, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 1, 10, (u16)EventId_ParityErr},
 	{CPEL_PYM_MISSION_DUAL_LOCK, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 0, 1, (u16)EventId_LockstepErr},
+	/* note: following error_code selfcheck are duplicated and can be skiped */
+	{CPEL_PYM_MISSION_LBUF, (u32)MISSION_INT_1_SET, (u32)MISSION_INT_1_ST, 0, 2, (u16)EventId_Ecc2BitErr},
+	{CPEL_PYM_MISSION_REG_PARITY, (u32)MISSION_INT_0_SET, (u32)MISSION_INT_0_ST, 1, 10, (u16)EventId_ParityErr},
 };
 
 /**
@@ -772,7 +774,7 @@ static s32 pym_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
 
 	vio_info("%s: pym%d start\n", __func__, pym->hw_id);
 	pym_stl_enable(pym);
-	for (i = 0; i < size; i++) {
+	for (i = 0; i < size-2u; i++) {
 		vio_selfcheck_init(pym->vstl, (u16)inject_map[i].err_code);
 		vio_hw_set_reg(pym->base_reg,
 			&pym_cmn_stl_regs[inject_map[i].reg_set], (u32)1u << inject_map[i].bit_start);

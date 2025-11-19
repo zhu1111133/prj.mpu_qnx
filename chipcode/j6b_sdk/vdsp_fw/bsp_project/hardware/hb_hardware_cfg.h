@@ -223,10 +223,9 @@ extern "C" {
 #define CPU_TRIG_VDSP_INTERRUPT2			(12U)
 #define CPU_TRIG_VDSP_INTERRUPT3			(13U)
 #elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
-// TODO
-#define CPUSYS_ROUTER_TRIG_VDSP_OFFSET 		(0x1000U + (uint32_t)xthal_get_prid() * 8u)
-#define CPUSYS_ROUTER_TRIG_ACORE_OFFSET 		(0x1010U + (uint32_t)xthal_get_prid() * 4u)
-#define CPU_TRIG_VDSP_INTERRUPT0			(36U)
+#define CPUSYS_ROUTER_TRIG_VDSP_OFFSET 		(0x6004U)
+#define CPUSYS_ROUTER_TRIG_ACORE_OFFSET 		(0x4000U)
+#define CPU_TRIG_VDSP_INTERRUPT0			(15U)
 #else
 #error "unsupport CONFIG_ARCH_HOBOT_SOC"
 #endif

@@ -51,6 +51,14 @@ uint32_t max9295_pipeline_raw12_emb_setting[] = {
 	0x0057u, 0x00u,
 };
 
+uint32_t max9295_pipeline_raw8_setting[] = {
+	0x0002u, 0x43u,    // Enable pipe Z
+	0x0308u, 0x64u,    // Enable CSI B and select pipe Z
+	0x0311u, 0x40u,    // Start Video Pipe Z form mipi csi B
+	0x0318u, 0x6au,    // Enalbe datatype routing, and set datatype raw
+	0x0057u, 0x00u,
+};
+
 uint32_t max9295_pipeline_raw10_setting[] = {
 	0x0002u, 0x43u,    // Enable pipe Z
 	0x0308u, 0x64u,    // Enable CSI B and select pipe Z
@@ -109,8 +117,21 @@ uint32_t max96717_bpp10dbl_setting[] = {
 	0x031Eu, 0x34u,
 };
 
+uint32_t max96717_bpp8dbl_setting[] = {
+	0x0312u, 0x4u,
+	0x031Eu, 0x30u,
+};
+
 uint32_t max96717_oneshot_reset_setting[] = {
 	0x0010u, 0x21u,
+};
+
+uint32_t max96717_pipeline_raw8_setting[] = {
+	0x0002u, 0x43u,    // Enable pipe Z
+	0x0308u, 0x64u,    // Enable CSI B and select pipe Z
+	0x0311u, 0x40u,    // Start Video Pipe Z form mipi csi B
+	0x0318u, 0x6au,    // Enalbe datatype routing, and set datatype raw
+	0x0383u, 0x00u,    // Default Pixel mode
 };
 
 uint32_t max96717_pipeline_raw10_setting[] = {
@@ -195,6 +216,7 @@ int32_t poc_reset(sensor_info_t *sensor_info, uint8_t slave_addr, uint8_t reset_
 	int32_t val;
 	uint32_t bus = sensor_info->bus_num;
 	deserial_info_t *deserial_if = sensor_info->deserial_info;
+	uint32_t poc_bus = deserial_if->poc_bus;
 	int32_t lock_timeout;
 	deserial_pipe_info_t epipe_info;
 	maxdes_ops_t *maxops;
@@ -211,21 +233,21 @@ int32_t poc_reset(sensor_info_t *sensor_info, uint8_t slave_addr, uint8_t reset_
 	if (maxops->get_pipe_info)
 	(void)maxops->get_pipe_info(deserial_if, &epipe_info);
 	lock_timeout = epipe_info.pipe_num * 500 - 100 + (20 * sensor_info->deserial_port);
-	ret = hb_vin_i2c_try_lock(bus, lock_timeout);
+	ret = hb_vin_i2c_try_lock(poc_bus, lock_timeout);
 	if (ret < 0)
 		return -1;
-	val = hb_vin_i2c_read_reg8_data8(bus, slave_addr, POC_REG_ADDR);
+	val = hb_vin_i2c_read_reg8_data8(poc_bus, slave_addr, POC_REG_ADDR);
 	if (val < 0) {
-		vin_err("read %d@0x%x reg 0x%x fail\n", bus, slave_addr, POC_REG_ADDR);
-		hb_vin_i2c_unlock(bus);
+		vin_err("read %d@0x%x reg 0x%x fail\n", poc_bus, slave_addr, POC_REG_ADDR);
+		hb_vin_i2c_unlock(poc_bus);
 		return -1;
 	}
 	val &= (~reset_mask);
-	ret = hb_vin_i2c_write_reg8_data8(bus, slave_addr, POC_REG_ADDR, (uint8_t)val);
+	ret = hb_vin_i2c_write_reg8_data8(poc_bus, slave_addr, POC_REG_ADDR, (uint8_t)val);
 	if (ret < 0) {
-		vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n", bus,
+		vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n", poc_bus,
 				slave_addr, POC_REG_ADDR, val);
-		hb_vin_i2c_unlock(bus);
+		hb_vin_i2c_unlock(poc_bus);
 		return -1;
 	}
 	if (!strcmp(deserial_if->deserial_name, "max9296")) {
@@ -244,29 +266,29 @@ int32_t poc_reset(sensor_info_t *sensor_info, uint8_t slave_addr, uint8_t reset_
 	}
 	vin_info("desreial%d %s poc power down 0x%x, set val: 0x%02x\n",
 		deserial_if->index, deserial_if->deserial_name, reset_mask, val);
-	hb_vin_i2c_unlock(bus);
+	hb_vin_i2c_unlock(poc_bus);
 	usleep(100 *1000);
 	/* POC Powern Up*/
-	ret = hb_vin_i2c_try_lock(bus, lock_timeout);
+	ret = hb_vin_i2c_try_lock(poc_bus, lock_timeout);
 	if (ret < 0)
 		return -1;
-	val = hb_vin_i2c_read_reg8_data8(bus, slave_addr, (uint8_t)POC_REG_ADDR);
+	val = hb_vin_i2c_read_reg8_data8(poc_bus, slave_addr, (uint8_t)POC_REG_ADDR);
 	if (val < 0) {
-		vin_err("read %d@0x%x reg 0x%x fail\n", bus, slave_addr, POC_REG_ADDR);
-		hb_vin_i2c_unlock(bus);
+		vin_err("read %d@0x%x reg 0x%x fail\n", poc_bus, slave_addr, POC_REG_ADDR);
+		hb_vin_i2c_unlock(poc_bus);
 		return -1;
 	}
 	val |= reset_mask;
-	ret = hb_vin_i2c_write_reg8_data8(bus, slave_addr, POC_REG_ADDR, (uint8_t)val);
+	ret = hb_vin_i2c_write_reg8_data8(poc_bus, slave_addr, POC_REG_ADDR, (uint8_t)val);
 	if (ret < 0) {
-		vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n", bus,
+		vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n", poc_bus,
 				slave_addr, POC_REG_ADDR, val);
-		hb_vin_i2c_unlock(bus);
+		hb_vin_i2c_unlock(poc_bus);
 		return -1;
 	}
 	vin_info("desreial%d %s poc power up 0x%x, set val: 0x%02x\n",
 		deserial_if->index, deserial_if->deserial_name, reset_mask, val);
-	hb_vin_i2c_unlock(bus);
+	hb_vin_i2c_unlock(poc_bus);
 	usleep(100 *1000);
 	return ret;
 }
@@ -322,6 +344,10 @@ int32_t max9295_pipeline_init(uint32_t bus, uint8_t slave_addr,
 		case EMODE_RAW10:
 			pdata = max9295_pipeline_raw10_setting;
 			setting_size = sizeof(max9295_pipeline_raw10_setting)/sizeof(uint32_t)/2;
+			break;
+		case EMODE_RAW8:
+			pdata = max9295_pipeline_raw8_setting;
+			setting_size = sizeof(max9295_pipeline_raw8_setting)/sizeof(uint32_t)/2;
 			break;
 		default:
 			vin_err("Don't support datatype 0x%x", datatype);
@@ -393,6 +419,19 @@ int32_t max96717_pipeline_init(uint32_t bus, uint8_t slave_addr, uint8_t datatyp
 			pdata = max96717_pipeline_raw10_setting;
 			setting_size = sizeof(max96717_pipeline_raw10_setting)/sizeof(uint32_t)/2;
 			break;
+		case EMODE_RAW8:
+			if (des_if->opt_mode & EMODE_OPT_DBL_MODE) {
+				pdata = max96717_bpp8dbl_setting;
+       				setting_size = sizeof(max96717_bpp8dbl_setting) / sizeof(uint32_t) / 2;
+      				ret = vin_write_array(bus, slave_addr, REG16_VAL8, setting_size, pdata);
+				if (ret < 0) {
+               				vin_err("serial %d@0x%02x pipeline max96717_bpp8dbl_setting fail\n", bus, slave_addr);
+               				return ret;
+       				}
+			}
+			pdata = max96717_pipeline_raw8_setting;
+			setting_size = sizeof(max96717_pipeline_raw8_setting)/sizeof(uint32_t)/2;
+			break;
 		default:
 			vin_err("Don't support datatype 0x%x", datatype);
 			return -1;
@@ -417,23 +456,27 @@ int32_t max96717_pipe_tunnel_init(uint32_t bus, uint8_t slave_addr)
 	return ret;
 }
 
-int32_t max_serial_lane_config(uint32_t bus, uint8_t slave_addr, int32_t lane_num)
+int32_t max_serial_lane_config(uint32_t bus, uint8_t slave_addr, int32_t lane_num, int32_t deskew_en)
 {
 	int32_t ret = RET_OK, val;
 	if (lane_num == -FLAG_NOT_FIND) {
 		vin_dbg("serial %d@0x%02x lane_num using defalut value\n", bus, slave_addr);
-		return RET_OK;
+		if (deskew_en == 0)
+			return RET_OK;
 	}
 
-	if ((lane_num > 0) && (lane_num <= SERIAL_LANE_MAX)) {
+	if (((lane_num > 0) && (lane_num <= SERIAL_LANE_MAX)) || (deskew_en > 0)) {
 		val = vin_i2c_read_retry(bus, slave_addr, REG16_VAL8, SRRIAL_MIPI_RX1_REG);
 		if (val < 0) {
 			vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
 				slave_addr, SRRIAL_MIPI_RX1_REG);
 			return val;
 		}
-		val &= 0xcf;
-		val |= (lane_num - 1) << 4;
+		if (lane_num > 0) {
+			val &= 0xcf;
+			val |= (lane_num - 1) << 4;
+		}
+		val |= (deskew_en << 6);
 		ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8, SRRIAL_MIPI_RX1_REG, val);
 		if (ret < 0) {
 			vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
@@ -443,8 +486,50 @@ int32_t max_serial_lane_config(uint32_t bus, uint8_t slave_addr, int32_t lane_nu
 		vin_dbg("serial %d@0x%02x lane_num = %d, SRRIAL_MIPI_RX1_REG = 0x%x\n",
 			bus, slave_addr, lane_num, val);
 	} else {
-		vin_err("serial %d@0x%02x lane_num %d error\n", bus, slave_addr, lane_num);
+		vin_err("serial %d@0x%02x lane_num %d deskew_en %d error\n", bus, slave_addr, lane_num, deskew_en);
 		return -1;
+	}
+
+	return ret;
+}
+
+int32_t max_serial_csi_config(uint32_t bus, uint8_t slave_addr, int32_t nonconticlk, int32_t reset_en)
+{
+	int32_t ret = RET_OK, val;
+	if ((nonconticlk == 0) && (reset_en == 0)) {
+		vin_dbg("serial %d@0x%02x csi_config as defalut\n", bus, slave_addr);
+		return RET_OK;
+	}
+
+	val = vin_i2c_read_retry(bus, slave_addr, REG16_VAL8, SRRIAL_MIPI_RX0_REG);
+	if (val < 0) {
+		vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+			slave_addr, SRRIAL_MIPI_RX0_REG);
+		return val;
+	}
+	val &= 0xbf;
+	val |= (nonconticlk << 6);
+	val |= ((reset_en != 0) ? 0x08 : 0x00);
+
+	ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8, SRRIAL_MIPI_RX0_REG, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+			slave_addr, SRRIAL_MIPI_RX0_REG, val);
+		return ret;
+	}
+	vin_dbg("serial %d@0x%02x nonconticlk = %d reset_en = %d, SRRIAL_MIPI_RX0_REG = 0x%x\n",
+		bus, slave_addr, nonconticlk, reset_en, val);
+
+	if (reset_en != 0) {
+		val &= 0xf7;
+		ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8, SRRIAL_MIPI_RX0_REG, val);
+		if (ret < 0) {
+			vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+				slave_addr, SRRIAL_MIPI_RX0_REG, val);
+			return ret;
+		}
+		vin_dbg("serial %d@0x%02x nonconticlk = %d reset_en = %d, SRRIAL_MIPI_RX0_REG = 0x%x\n",
+			bus, slave_addr, nonconticlk, 0, val);
 	}
 
 	return ret;
@@ -456,6 +541,7 @@ int32_t serial_pipeline_init(sensor_info_t *sensor_info)
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
 	uint32_t bus = sensor_info->bus_num;
 	int32_t datatype, ser_model, lane_num;
+	int32_t csi_mode, nonconticlk = 0, deskew_en = 0, reset_en = 0;
 	uint32_t emb_flag = 0;
 	deserial_info_t *deserial_if = sensor_info->deserial_info;
 
@@ -501,10 +587,22 @@ int32_t serial_pipeline_init(sensor_info_t *sensor_info)
 				sensor_info->port, sensor_info->sensor_name, ser_model);
 			return -1;
 	}
+	csi_mode = vin_sensor_emode_parse(sensor_info, 'C');
+	if (csi_mode >= 0) {
+		nonconticlk = (csi_mode & EMODE_CSI_NONCONTICLK) ? 1 : 0;
+		deskew_en = (csi_mode & EMODE_CSI_DESKEW_EN) ? 1 : 0;
+		reset_en = (csi_mode & EMODE_CSI_RESET_EN) ? 1 : 0;
+	}
 	lane_num = vin_sensor_emode_parse(sensor_info, 'N');
-	ret = max_serial_lane_config(bus, slave_addr, lane_num);
+	ret = max_serial_lane_config(bus, slave_addr, lane_num, deskew_en);
 	if (ret < 0) {
 		vin_err("sensor%d %s max_serial_lane_config fail\n",
+			sensor_info->port, sensor_info->sensor_name);
+			return -1;
+	}
+	ret = max_serial_csi_config(bus, slave_addr, nonconticlk, reset_en);
+	if (ret < 0) {
+		vin_err("sensor%d %s max_serial_csi_config fail\n",
 			sensor_info->port, sensor_info->sensor_name);
 			return -1;
 	}
@@ -1114,6 +1212,10 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 	uint32_t bus = sensor_info->bus_num;
 	int32_t rst_mfp, intf_type;
 	int32_t setting_size;
+	int32_t poc_mode;
+	uint32_t poc_opbit;
+	uint32_t poc_opbits[] = POC_MODE_OPBITS;
+	uint32_t poc_addrdft[] = POC_MODE_ADDR_DEFT;
 
 	if (deserial_if == NULL) {
 		vin_err("sensor%d %s no deserial here error\n",
@@ -1126,13 +1228,24 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 		sensor_info->port, sensor_info->sensor_name);
 	/* POC reset */
 	if (deserial_if->poc_addr != INVALID_POC_ADDR) {
-		poc_addr = deserial_if->poc_addr ? deserial_if->poc_addr : POC_MPQ_ADDR_DEFT;
-		poc_map = deserial_if->poc_map ? deserial_if->poc_map : MPQ5864_POC_MAP_DEFT;
-		if (poc_addr == POC_MPQ_ADDR_DEFT) {
-			poc_mask = MPQ5864_POC_MASK(poc_map, sensor_info->deserial_port);
-		} else {
-			poc_mask = POC_MASK(poc_map, sensor_info->deserial_port);
+		if (deserial_if->poc_mode >= ARRAY_SIZE(poc_opbits)) {
+			vin_err("sensor%d %s poc_mode %d not support\n",
+				sensor_info->port, sensor_info->sensor_name, deserial_if->poc_mode);
+			return -1;
 		}
+		poc_mode = deserial_if->poc_mode;
+		poc_addr = deserial_if->poc_addr ? deserial_if->poc_addr : poc_addrdft[poc_mode];
+		poc_map = deserial_if->poc_map ? deserial_if->poc_map : POC_MAP_DEFT;
+
+		if ((poc_addr == POC_MPQ_ADDR_DEFT) && (deserial_if->poc_mode == POC_MODE_MAX20087)) {
+			/* set once, TODO: delete after J6B evm config set poc_mode=1 */
+			vin_info("deserial%d %s poc_mode set as %d with poc_addr 0x%x\n",
+			deserial_if->index, deserial_if->deserial_name, deserial_if->poc_mode, poc_addr);
+			poc_mode = POC_MODE_MPQ5862;
+			deserial_if->poc_mode = poc_mode;
+		}
+		poc_opbit = poc_opbits[poc_mode];
+		poc_mask = POC_OP_MASK(poc_map, poc_opbit, sensor_info->deserial_port);
 		vin_info("deserial%d %s poc_map = 0x%x, poc_mask = 0x%x\n",
 			deserial_if->index, deserial_if->deserial_name, poc_map, poc_mask);
 		ret = poc_reset(sensor_info, (uint8_t)poc_addr, poc_mask);

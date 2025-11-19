@@ -11,14 +11,12 @@ Header File: hb_crypto.h
 Library: libhb_crypto.so.1
 
 Description:
-
-libhb_crypto.so.1 provides interfaces to call the following J6X hardware encryption engine algorithms: GMAC, ECIES, SM9, and TRNG.
+libhb_crypto.so.1 provides interfaces to call the following J6X hardware encryption engine algorithms: GMAC, ECIES and TRNG.
 
 GMAC supports AES and SM4.
 
 ECIES (Elliptic Curve Integrated Encryption Scheme) follows the ANSI X9.63 standard and supports the following curve types: NIST-P-256, NIST-P-384, and NIST-P-521.
 
-The SM9 algorithm is an elliptic curve public-key cryptographic algorithm based on bilinear pairing, issued by the State Cryptography Administration of China. As an IBC (Identity-Based Cryptography) algorithm, it supports encryption/decryption, digital signature/verification, and key agreement.
 
 .. _libhb_crypto error code:
 
@@ -50,7 +48,6 @@ The SM9 algorithm is an elliptic curve public-key cryptographic algorithm based 
    #define TEEC_ERROR_TARGET_DEAD             0xFFFF3024
    #define TEEC_ERROR_STORAGE_NO_SPACE        0xFFFF3041
 
-
 .. _libhb_crypto data structure definition:
 
 **Data Structure Definitions**
@@ -64,10 +61,6 @@ The SM9 algorithm is an elliptic curve public-key cryptographic algorithm based 
    #define TA_ALGO_ECIES_P256              0x100
    #define TA_ALGO_ECIES_P384              0x101
    #define TA_ALGO_ECIES_P521              0x102
-
-   #define TA_ALGO_SM9_PKE                 0x100
-   #define TA_ALGO_SM9_DSA                 0x101
-   #define TA_ALGO_SM9_KEP                 0x102
 
    struct hb_crypto_st {
       TEEC_Context ctx;              /**< represents a connection between CA and TEE */
@@ -124,31 +117,6 @@ The SM9 algorithm is an elliptic curve public-key cryptographic algorithm based 
       struct ecies_param_t ecies_param;        /**< ecies encrypt/decrypt params, follow ANSI X9.63 standard */
       uint8_t              reserve[4];         /**< reserved */
    } hb_ecies_config;
-
-   #define SM9_INITIATOR        0             /**< initiator role of SM9 key exchange */
-   #define SM9_RESPONDER        1             /**< responder role of SM9 key exchange */
-
-   typedef struct hb_sm9_config {
-      uint32_t             algo;              /**< sm9 algo */
-      enum op_mode         mode;              /**< operation mode, encrypt or decrypt, sign or verify, derive */
-      uint8_t              *master_key;       /**< master key id, provided by key management module */
-      uint8_t              *id;               /**< id buffer, for sm9 encrypt/sign/derive */
-      uint32_t             master_keylen;     /**< master key length, keylen = sizeof(key_id) */
-      size_t               id_len;            /**< id length, range: [1, 8192) */
-      uint8_t              reserve[4];        /**< reserved */
-   } hb_sm9_config;
-
-   typedef struct sm9_kep_param_t {
-      int                 role;              /**< api user role, SM9_INITIATOR/SM9_RESPONDER */
-      uint8_t             *own_eph_key;      /**< own ephemeral key id, provided by key management module */
-      uint8_t             *peer_eph_key;     /**< peer ephemeral key id, provided by key management module */
-      uint32_t            own_eph_keylen;    /**< own ephemeral key length, keylen = sizeof(key_id) */
-      uint32_t            peer_eph_keylen;   /**< peer ephemeral key length, keylen = sizeof(key_id) */
-      uint8_t             *peer_id;          /**< peer id buffer */
-      size_t              peer_idlen;        /**< peer id length, range: [1, 8192) */
-   } sm9_kep_param;
-
-
 
 hb_crypto_gmac_generate
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -358,379 +326,6 @@ ECIES decryption interface.
 
    return ret;
 
-
-
-hb_crypto_sm9_init
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-[Function Declaration]
-
-TEEC_Result hb_crypto_sm9_init(struct hb_crypto_st \*context,
-hb_sm9_config \*sm9_config);
-
-[Parameter Description]
-
-[IN] context: Context for communication with the TEE.
-
-[IN]
-sm9_config: SM9 algorithm parameters, including algorithm type, operation mode, key, ID, etc. The ID length must be less than 8192 bytes. Refer to :ref:`Data Structure Definitions <libhb_crypto data structure definition>`.
-
-[Return Value]
-
-TEEC_SUCCESS: Success.
-
-Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
-
-[Feature Description]
-
-SM9 algorithm initialization interface.
-
-[Sample Code]
-
-
-.. code:: c
-
-   TEEC_Result ret;
-   hb_sm9_config sm9_config;
-   key_serial_t masterkeyid;
-   struct hb_crypto_st ctx;
-   hb_sm9_config sm9_config;
-   uint8_t *id;
-   size_t id_len;
-
-   /* Initialize parameters */
-
-   sm9_config.algo = TA_ALGO_SM9_PKE;
-   sm9_config.mode = EN_MODE_ENCRYPT;
-   sm9_config.master_key = (uint8_t *)&masterkeyid;
-   sm9_config.master_keylen = sizeof(masterkeyid);
-   sm9_config.id = id;
-   sm9_config.id_len = id_len;
-
-   ret = hb_crypto_sm9_init(&ctx, &sm9_config);
-   if (ret != TEEC_SUCCESS) {
-       printf("%s %d: sm9 encrypt init fail\n", __func__, __LINE__);
-   }
-
-   return ret;
-
-
-hb_crypto_sm9_destroy
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-[Function Declaration]
-
-void hb_crypto_sm9_destroy(struct hb_crypto_st \*context);
-
-[Parameter Description]
-
-[IN] context: Context for communication with the TEE.
-
-[Return Value]
-
-None.
-
-[Feature Description]
-
-SM9 algorithm resource release interface.
-
-[Sample Code]
-
-
-.. code:: c
-
-   struct hb_crypto_st ctx;
-
-   hb_crypto_sm9_destroy(&ctx);
-
-   return;
-
-
-hb_crypto_sm9_encrypt
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-[Function Declaration]
-
-TEEC_Result hb_crypto_sm9_encrypt(struct hb_crypto_st \*context,
-uint8_t \*in, size_t inlen,
-
-uint8_t \*out, size_t \*outlen);
-
-[Parameter Description]
-
-[IN] context: Context for communication with the TEE.
-
-[IN] in: Address of the plaintext.
-
-[IN] inlen: Length of the plaintext, ranging from 1 to 16,384 bytes.
-
-[OUT] out: Address of the ciphertext.
-
-[INOUT]
-outlen: On input, specifies the allocated memory length for out. On output, indicates the actual length of the ciphertext in out, which must be at least inlen+96 bytes.
-
-[Return Value]
-
-TEEC_SUCCESS: Success.
-
-Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
-
-[Feature Description]
-
-SM9 encryption interface.
-
-[Sample Code]
-
-
-.. code:: c
-
-   TEEC_Result ret;
-   struct hb_crypto_st ctx;
-   uint8_t *plain;
-   size_t plain_len;
-   uint8_t *cipher;
-   size_t cipher_len;
-
-   /* Initialize parameters */
-
-   ret = hb_crypto_sm9_encrypt(&ctx, plain, plain_len, cipher, &cipher_len);
-   if (ret != TEEC_SUCCESS) {
-       printf("%s %d: sm9 encrypt fail\n", __func__, __LINE__);
-   }
-
-   return ret;
-
-
-hb_crypto_sm9_decrypt
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-[Function Declaration]
-
-TEEC_Result hb_crypto_sm9_decrypt(struct hb_crypto_st \*context,
-uint8_t \*in, size_t inlen,
-
-uint8_t \*out, size_t \*outlen);
-
-[Parameter Description]
-
-[IN] context: Context for communication with the TEE.
-
-[IN] in: Address of the ciphertext.
-
-[IN] inlen: Length of the ciphertext, ranging from 97 to 16,480 bytes.
-
-[OUT] out: Address of the plaintext.
-
-[INOUT]
-outlen: On input, specifies the allocated memory length for out. On output, indicates the actual length of the plaintext in out. The length must be at least inlen-96 bytes.
-
-[Return Value]
-
-TEEC_SUCCESS: Success.
-
-Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
-
-[Feature Description]
-
-SM9 decryption interface.
-
-[Sample Code]
-
-
-.. code:: c
-
-   TEEC_Result ret;
-   struct hb_crypto_st ctx;
-   uint8_t *plain;
-   size_t plain_len;
-   uint8_t *cipher;
-   size_t cipher_len;
-
-   /* Initialize parameters */
-
-   ret = hb_crypto_sm9_decrypt(&ctx, cipher, cipher_len, plain, &plain_len);
-   if (ret != TEEC_SUCCESS) {
-       printf("%s %d: sm9 decrypt fail\n", __func__, __LINE__);
-   }
-
-   return ret;
-
-
-hb_crypto_sm9_sign
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-[Function Declaration]
-
-TEEC_Result hb_crypto_sm9_sign(struct hb_crypto_st \*context,
-uint8_t \*data, size_t data_len,
-
-uint8_t \*sig, size_t \*sig_len);
-
-[Parameter Description]
-
-[IN] context: Context for communication with the TEE.
-
-[IN] data: Address of the data.
-
-[IN] inlen: Length of the data, ranging from 1 to 1,024 bytes.
-
-[OUT] sig: Address to store the signature.
-
-[INOUT]
-sig_len: On input, specifies the allocated memory length for sig. On output, indicates the actual length of the signature in sig. The length must be at least 97 bytes.
-
-[Return Value]
-
-TEEC_SUCCESS: Success.
-
-Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
-
-[Feature Description]
-
-SM9 signature interface.
-
-[Sample Code]
-
-
-.. code:: c
-
-   TEEC_Result ret;
-   struct hb_crypto_st ctx;
-   uint8_t *message;
-   size_t message_len;
-   uint8_t signature[97];
-   size_t signature_len = sizeof(signature);
-
-   /* Initialize parameters */
-
-   ret = hb_crypto_sm9_sign(&ctx, message, message_len, signature, &signature_len);
-   if (ret != TEEC_SUCCESS) {
-       printf("%s %d: sm9 sign fail\n", __func__, __LINE__);
-   }
-
-   return ret;
-
-
-hb_crypto_sm9_verify
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-[Function Declaration]
-
-TEEC_Result hb_crypto_sm9_verify(struct hb_crypto_st \*context,
-uint8_t \*data, size_t data_len,
-
-uint8_t \*sig, size_t sig_len, uint8_t \*result);
-
-[Parameter Description]
-
-[IN] context: Context for communication with the TEE.
-
-[IN] data: Address of the data.
-
-[IN] inlen: Length of the data, ranging from 1 to 1,024 bytes.
-
-[IN] sig: Address to store the signature.
-
-[IN] sig_len: Length of the signature, in bytes.
-
-[OUT] result: Signature verification result (0: success, 1: failure).
-
-[Return Value]
-
-TEEC_SUCCESS: Success.
-
-Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
-
-[Feature Description]
-
-SM9 signature verification interface.
-
-[Sample Code]
-
-
-.. code:: c
-
-   TEEC_Result ret;
-   struct hb_crypto_st ctx;
-   uint8_t *message;
-   size_t message_len;
-   uint8_t signature[97];
-   size_t signature_len = sizeof(signature);
-   uint8_t uint8_t *result;
-
-   /* Initialize parameters */
-
-   ret = hb_crypto_sm9_verify(&ctx, message, message_len, signature, signature_len, &result);
-   if (ret != TEEC_SUCCESS || result != 0) {
-       printf("%s %d: sm9 verify fail\n", __func__, __LINE__);
-   }
-
-   return ret;
-
-
-hb_crypto_sm9_keyexchange
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-[Function Declaration]
-
-TEEC_Result hb_crypto_sm9_keyexchange(struct hb_crypto_st \*context,
-sm9_kep_param \*params,
-
-uint8_t \*out_keyid_data, uint32_t \*out_keyid_len);
-
-[Parameter Description]
-
-[IN] context: Context for communication with the TEE.
-
-[IN]
-params: Key agreement parameters, including the caller's role, temporary keys, peer ID, etc. Refer to :ref:`Data Structure Definitions <libhb_crypto data structure definition>`.
-
-[OUT] out_keyid_data: Address of the agreement key.
-
-[INOUT]
-out_keyid_len: On input, specifies the length of the agreement key. On output, indicates the length of the negotiated key ID, in bytes.
-
-[Return Value]
-
-TEEC_SUCCESS: Success.
-
-Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
-
-[Feature Description]
-
-SM9 key agreement interface, outputs the key ID of the negotiated key.
-
-[Sample Code]
-
-
-.. code:: c
-
-   TEEC_Result ret;
-   struct hb_crypto_st ctx;
-   sm9_kep_param kep_params;
-   key_serial_t derivekeyid;
-   uint32_t derivekeylen;
-   key_serial_t own_ephkeyid;
-   key_serial_t peer_ephkeyid;
-   uint8_t *peerid;
-   size_t  peeridlen;
-
-   /* Initialize parameters */
-
-   kep_params.role = SM9_INITIATOR;
-   kep_params.own_eph_key = (uint8_t *)&own_ephkeyid;
-   kep_params.own_eph_keylen = siezof(own_ephkeyid);
-   kep_params.peer_eph_key = (uint8_t *)&peer_ephkeyid;
-   kep_params.peer_eph_keylen = siezof(peer_ephkeyid);
-   kep_params.peer_id = peerid;
-   kep_params.peer_idlen = peeridlen;
-
-   ret = hb_crypto_sm9_keyexchange(&ctx, &kep_params, (uint8_t *)&derivekeyid, &derivekeylen);
-   if (ret != TEEC_SUCCESS) {
-       printf("%s %d: sm9 key exchange fail\n", __func__, __LINE__);
-   }
-
-   return ret;
 
 
 hb_get_hwrng
@@ -1057,14 +652,6 @@ Description: libsecure_storage is the external interface library for J6's secure
    TEE_TYPE_SM2_KEP_KEYPAIR	= 0xA1000046,
    TEE_TYPE_SM2_PKE_PUBLIC_KEY        = 0xA0000047,
    TEE_TYPE_SM2_PKE_KEYPAIR      = 0xA1000047,
-   TEE_TYPE_SM9_DSA_PUBLIC_KEY   = 0xA000004a,
-   TEE_TYPE_SM9_DSA_KEYPAIR      = 0xA100004a,
-   TEE_TYPE_SM9_KEP_PUBLIC_KEY   = 0xA000004b,
-   TEE_TYPE_SM9_KEP_KEYPAIR      = 0xA100004b,
-   TEE_TYPE_SM9_PKE_PUBLIC_KEY   = 0xA000004c,
-   TEE_TYPE_SM9_PKE_KEYPAIR      = 0xA100004c,
-   TEE_TYPE_SM9_TEM_KEP_PUBLIC_KEY    = 0xA000004d,
-   TEE_TYPE_SM9_TEM_KEP_KEYPAIR       = 0xA100004d,
 
    TEE_TYPE_GENERIC_SECRET       = 0xA0000000,
    TEE_TYPE_ED448_PUBLIC_KEY     = 0xA0000048,
@@ -1078,7 +665,6 @@ Description: libsecure_storage is the external interface library for J6's secure
    TEE_TYPE_HMAC_SHA3_384             = 0xA000000A,
    TEE_TYPE_HMAC_SHA3_512             = 0xA000000B,
    } hb_key_type;
-
 
 hb_st_key_add
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -1567,8 +1153,8 @@ The user service program saves the key_data into the file specified by key_name.
 [Parameter Description]
 
 - [IN] char \*key_name: Name of the file to save the key.
-
-- [IN] key_data: Key data. The plaintext content of the payload in key_data supports only raw (unformatted) keys for symmetric and SM9 keys, and only PEM-formatted keys for other types of asymmetric keys.
+  
+- [IN] key_data: Key data. The plaintext content of the payload in key_data supports only raw (unformatted) keys for symmetric keys, and only PEM-formatted keys for other types of asymmetric keys.
 
 ..
 
@@ -1765,7 +1351,7 @@ Import a key read from the secure storage area into the TEE.
 
 - [IN] char \*key_name: Key storage path when key_name!=NULL. If key_name==NULL, key_data must be fully populated.
 
-- [IN] key_data: Key information. In the payload of key_data, the plaintext content supports only raw (unformatted) keys for symmetric keys and SM9 keys, and only PEM-formatted keys for other types of asymmetric keys.
+- [IN] key_data: Key information. In the payload of key_data, the plaintext content supports only raw (unformatted) keys for symmetric keys, and only PEM-formatted keys for other types of asymmetric keys.
 
 ..
 
@@ -1828,7 +1414,7 @@ Import a key read from the secure storage area into the TEE.
 
 - [IN] char \*key_name: Key storage path when key_name!=NULL. If key_name==NULL, key_data must be fully populated.
 
-- [IN] key_data: Key information. In the payload of key_data, the plaintext content supports only raw (unformatted) keys for symmetric keys and SM9 keys, and only PEM-formatted keys for other types of asymmetric keys.
+- [IN] key_data: Key information. In the payload of key_data, the plaintext content supports only raw (unformatted) keys for symmetric keys, and only PEM-formatted keys for other types of asymmetric keys.
 
 - [IN] const char \*description: Descriptor of the key.
 

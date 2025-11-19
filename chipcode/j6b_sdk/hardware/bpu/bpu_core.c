@@ -415,6 +415,7 @@ static int32_t bpu_core_tasklet_with_hw_id(struct bpu_core *core,
 	osal_spin_unlock_irqrestore(core_spin_lock, &flags);
 	core->running_task_num--;
 	if (core->running_task_num <= 0) {
+		core->running_task_num = 0;
 		osal_complete(&core->no_task_comp);
 	}
 	bpu_prio_trig_out(core->prio_sched);
@@ -807,6 +808,7 @@ int32_t bpu_core_ioctl_iommu_map(struct bpu_core *core, struct bpu_iommu_map *bc
 	struct ion_dma_buf_data host_dma = { 0 };
 	struct ion_dma_buf_data device_dma = { 0 };
 #endif
+
 	osal_mutex_lock(core_m_lock);
 
 	if (core->hw_enabled == 0u) {
@@ -2294,19 +2296,25 @@ static int32_t bpu_core_cancel_user_tasks(struct bpu_core *core, struct bpu_user
 #ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
 					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 					if (osal_complete_wait_uninterruptible_timeout(&task->done_comp, 100ULL) == 0) {
-						osal_pr_info("wait for task %lld incomplete when release\n", cancel_task.info.id);
+						osal_pr_info("core%d wait for task %lld incomplete when release\n", core->index, cancel_task.info.id);
 					}
 #else
 					osal_udelay(500);
 #endif
+					bpu_core_update(core, &cancel_task);
 					bpu_task_clear(task);
 					osal_spin_lock_irqsave(core_spin_lock, &flags);
 					osal_spin_lock(hw_io_spin_lock);
 				}
 			}
-			osal_spin_unlock(hw_io_spin_lock);
-			buser->running_task_num--;
+			if (buser->running_task_num > 0) {
+				buser->running_task_num--;
+				if (core->running_task_num > 0) {
+					core->running_task_num--;
+				}
+			}
 			task->user_id = 0;
+			osal_spin_unlock(hw_io_spin_lock);
 		}
 	}
 	osal_spin_unlock_irqrestore(core_spin_lock, &flags);

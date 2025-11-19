@@ -408,6 +408,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -444,6 +451,13 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
       
     
     </li>
@@ -489,7 +503,7 @@
 <th class="head"><p>存储位置</p></th>
 <th class="head"><p>单个log
 最大大小</p></th>
-<th class="head"><p>log数量</p></th>
+<th class="head"><p>log文件数量</p></th>
 <th class="head"><p>是否压缩</p></th>
 <th class="head"><p>内容</p></th>
 </tr>
@@ -501,7 +515,7 @@
 <td><p>2M</p></td>
 <td><p>50</p></td>
 <td><p>否</p></td>
-<td><p>内核和驱动和alog的log信息</p></td>
+<td><p>内核、驱动、ALOG的log信息</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>coredump</p></td>
@@ -517,7 +531,7 @@
 <td><p>1M</p></td>
 <td><p>30</p></td>
 <td><p>否</p></td>
-<td><p>DSP0输出的log信息</p></td>
+<td><p>DSP0固件输出的log信息</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
@@ -525,7 +539,7 @@
 <td><p>1M</p></td>
 <td><p>30</p></td>
 <td><p>否</p></td>
-<td><p>BL31输出的log信息</p></td>
+<td><p>BL31固件输出的log信息</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td></td>
@@ -533,7 +547,7 @@
 <td><p>2M</p></td>
 <td><p>30</p></td>
 <td><p>否</p></td>
-<td><p>mcu输出的log信息</p></td>
+<td><p>mcu固件输出的log信息</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
@@ -541,7 +555,7 @@
 <td><p>1M</p></td>
 <td><p>30</p></td>
 <td><p>否</p></td>
-<td><p>bpu输出的log信息</p></td>
+<td><p>bpu固件输出的log信息</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td></td>
@@ -549,7 +563,7 @@
 <td><p>1M</p></td>
 <td><p>30</p></td>
 <td><p>否</p></td>
-<td><p>hsm输出的log信息</p></td>
+<td><p>hsm固件输出的log信息</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
@@ -584,6 +598,8 @@
 <li><p>Kernel log</p>
 <ul class="simple">
 <li><p>内核log：通过slog2info转存到/log/kernel目录下</p></li>
+<li><p>驱动log：通过slog2info转存到/log/kernel目录下</p></li>
+<li><p>ALOG log：通过slog2info转存到/log/kernel目录下，日志信息带有”ALOG”标签</p></li>
 </ul>
 </li>
 <li><p>启动原因log</p>
@@ -625,11 +641,11 @@
 </li>
 <li><p>remoteproc log</p>
 <ul class="simple">
-<li><p>dsp0：DSP0输出的log信息</p></li>
-<li><p>bl31：BL31输出的log信息</p></li>
-<li><p>mcu：mcu输出的log信息</p></li>
-<li><p>bpu：bpu输出的log信息</p></li>
-<li><p>hsm：hsm输出的log信息，加密保存</p></li>
+<li><p>dsp0：DSP0固件输出的log信息</p></li>
+<li><p>bl31：BL31固件输出的log信息</p></li>
+<li><p>mcu：mcu固件输出的log信息</p></li>
+<li><p>bpu0：bpu固件输出的log信息</p></li>
+<li><p>hsm：hsm固件输出的log信息</p></li>
 </ul>
 </li>
 <li><p>ALOG系统</p>

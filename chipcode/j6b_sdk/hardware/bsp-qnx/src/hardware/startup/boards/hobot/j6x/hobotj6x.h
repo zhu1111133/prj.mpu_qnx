@@ -37,13 +37,19 @@
 #define HOBOT_J6X_GICD_ADDR       (0x21600000UL)
 #define HOBOT_J6X_GICR_ADDR       (0x21640000UL)
 
-
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define J6X_WWDT0_BASE            (0x30100000UL)
 #define J6X_WWDT1_BASE            (0x30110000UL)
 #define J6X_WWDT2_BASE            (0x30120000UL)
 #define J6X_WWDT3_BASE            (0x30130000UL)
 #define J6X_WWDT4_BASE            (0x308E0000UL)
 #define J6X_WWDT5_BASE            (0x308F0000UL)
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define J6X_WWDT0_BASE            (0x21090000UL)
+#define J6X_WWDT1_BASE            (0x210A0000UL)
+#define J6X_WWDT2_BASE            (0x210B0000UL)
+#define J6X_WWDT3_BASE            (0x210C0000UL)
+#endif
 
 #define WDT_REG_CR                (0x00UL)
 #define WDT_REG_TORR              (0x04UL)

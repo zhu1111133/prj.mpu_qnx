@@ -119,10 +119,11 @@ vmsg(const char *fmt, va_list args) {
 void
 kprintf(const char *fmt, ...) {
 	va_list args;
-	
-	va_start(args, fmt);
-	vmsg(fmt, args);
-	va_end(args);
+	if (debug_flag > 5) {
+		va_start(args, fmt);
+		vmsg(fmt, args);
+		va_end(args);
+	}
 }	
 
 static char *string_ptr;

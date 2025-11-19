@@ -10,7 +10,7 @@
 			},
 			"sbl_pkg": {
 				"addr": "0x3FE03000",
-				"file": "sbl_1B_B0.pkg"
+				"file": "sbl.pkg"
 			},
 			"cmd_exit": {
 				"addr": "0x3FE00000",

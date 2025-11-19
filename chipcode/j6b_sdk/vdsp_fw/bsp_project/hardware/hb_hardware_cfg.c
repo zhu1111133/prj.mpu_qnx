@@ -18,11 +18,32 @@
 #include "hb_hardware_cfg.h"
 #include "rpmsg_env.h"
 #include "hb_time_sync.h"
+#include "wwdt.h"
+#include "stl_utils.h"
 
 static uint32_t g_write_index = 0;
 static uint32_t g_mbox_log_inited = 0U;
 static XosEvent g_event_sync;
 
+static void xthal_mpu_set_region_attribute_with_rc_check(
+	void* vaddr, uint32_t size, uint32_t accessRights, uint32_t memoryType, uint32_t flags)
+{
+	int32_t err;
+	err = xthal_mpu_set_region_attribute(vaddr, size, accessRights, memoryType, flags);
+	if (err != 0) {
+		hb_stl_inject_pfatal();
+	}
+}
+
+#undef xthal_mpu_set_region_attribute
+#define xthal_mpu_set_region_attribute(...) xthal_mpu_set_region_attribute_with_rc_check(__VA_ARGS__)
+
+/**
+ * Hardware diff comments:
+ *   1. mpu entry number: J6E,J6P->32 | J6B->16
+ * MPU Config NOTES:
+ *   1. XTHAL_CAFLAG_EXACT: need size align with 4096 otherwise set API return -2
+ */
 void config_reg_mpu_region_attr(void)
 {
 	/* config mpu region attr for mcu uart0 */
@@ -45,9 +66,11 @@ void config_reg_mpu_region_attr(void)
 	/* config mpu region attr for cpu mbox1 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	xthal_mpu_set_region_attribute((void*)CPU_MBOX1_REG_BASE, CPU_MBOX1_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+#if !defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 	/* config mpu region attr for cpu RTC */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	xthal_mpu_set_region_attribute((void*)CPU_RTC_REG_BASE, CPU_RTC_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+#endif
 	/* config mpu region attr for cpu hwspinlock ins0 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	xthal_mpu_set_region_attribute((void*)CPU_HWSPINLOCK_INS0_REG_BASE, CPU_HWSPINLOCK_INS0_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
@@ -389,7 +412,7 @@ void hb_vdsp_sync_stop(void)
 	*(volatile uint32_t *)(CPUSYS_ROUTER_REG_BASE + CPUSYS_ROUTER_TRIG_ACORE_OFFSET) = (1U);
 }
 
-// register interrupt for waiti
+// trigger vdsp trap to waiti via interrupt
 void hb_vdsp_reginter_trig(uint32_t intidx)
 {
 	uint32_t retint_trigrreg = CPUSYS_ROUTER_REG_BASE + CPUSYS_ROUTER_TRIG_VDSP_OFFSET + (intidx - CPU_TRIG_VDSP_INTERRUPT0) * 4U;
@@ -438,6 +461,7 @@ int32_t hb_vdsp_reg_interrupt_for_waiti(void)
 	int32_t ret = 0;
 	uint32_t irq = 0;
 
+#if !defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 	//CPU_TRIG_VDSP_INTERRUPT0
 	irq = CPU_TRIG_VDSP_INTERRUPT0;
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
@@ -451,8 +475,21 @@ int32_t hb_vdsp_reg_interrupt_for_waiti(void)
 		DSP_ERR("xos_interrupt_enable %d failed\n", irq);
 		return -1;
 	}
+else
+	// SIGIB trigger vdsp intr type is nmi and no need register handler
+	// replaced by NMI_Handler(xthal weak function)
+#endif
 
 	DSP_DBG("%s ret is %d.\n", __func__, ret);
 
 	return ret;
 }
+
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+void NMI_Handler()
+{
+	printf("NMI_Handler WWDT_READ_COUNTDOWN=0x%x\n", WWDT_READ_COUNTDOWN());
+	xthal_set_intclear(1 << XCHAL_NMILEVEL);
+	hb_vdsp_reginter_handler0((void*)CPU_TRIG_VDSP_INTERRUPT0);
+}
+#endif

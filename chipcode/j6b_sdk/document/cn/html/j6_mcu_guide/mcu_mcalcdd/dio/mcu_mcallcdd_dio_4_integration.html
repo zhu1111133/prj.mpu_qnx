@@ -216,6 +216,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU指导手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -434,7 +441,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC用户手册</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc用户手册</a>
       
     
     </li>
@@ -540,6 +547,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -603,7 +617,7 @@
 <img alt="../../../_images/image94.png" class="align-center" src="../../../_images/image94.png"/>
 <p>双击DioPort对应的Index，进入该DioPort子页面。</p>
 <p>点击DioChannel选项卡。点击下图右上角“+”按钮，添加一个DioChannel子项。可以在下图页面或者子项页面中编辑DioChannel的符号名和Id。</p>
-<img alt="../../../_images/image102.png" class="align-center" src="../../../_images/image102.png"/>
+<img alt="../../../_images/image103.png" class="align-center" src="../../../_images/image103.png"/>
 <p>点击DioChannelGroup选项卡。点击下图右上角“+”按钮，添加一个DioChannelGroup子项。可以在下图页面或者子项页面中编辑DioChannelGroup的符号名和Id、Offset、Bit
 Number、Mask。</p>
 <p>channel group仅需配置Offset和Bit Number即可。Mask可通过点击配置项右侧“笔”状图标，使其变成“计算器”状图标，再点击该图标自动生成。</p>
@@ -611,8 +625,8 @@ Number、Mask。</p>
 <p class="admonition-title">注意</p>
 <p>根据Autosar官方文档要求和说明，DIO channel group仅支持对同一port中相邻channel进行配置。</p>
 </div>
-<img alt="../../../_images/image112.png" class="align-center" src="../../../_images/image112.png"/>
-<img alt="../../../_images/image121.png" class="align-center" src="../../../_images/image121.png"/>
+<img alt="../../../_images/image114.png" class="align-center" src="../../../_images/image114.png"/>
+<img alt="../../../_images/image123.png" class="align-center" src="../../../_images/image123.png"/>
 </section>
 </section>
 <section id="id3">
@@ -627,15 +641,15 @@ DIO 模块没有需要调度的函数。</p>
 <p>如下序列图来自 AUTOSAR_SWS_DIODriver.pdf。</p>
 <section id="i-o-1">
 <h3 id="i-o-1"><span class="section-number">3.4.5.3.1. </span>读I/O通道-1<a class="headerlink" href="#i-o-1" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image35.png" class="align-center" src="../../../_images/image35.png"/>
+<img alt="../../../_images/image39.png" class="align-center" src="../../../_images/image39.png"/>
 </section>
 <section id="i-o-2">
 <h3 id="i-o-2"><span class="section-number">3.4.5.3.2. </span>读I/O通道-2<a class="headerlink" href="#i-o-2" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image44.png" class="align-center" src="../../../_images/image44.png"/>
+<img alt="../../../_images/image45.png" class="align-center" src="../../../_images/image45.png"/>
 </section>
 <section id="id5">
 <h3 id="id5"><span class="section-number">3.4.5.3.3. </span>写I/O通道-1<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image54.png" class="align-center" src="../../../_images/image54.png"/>
+<img alt="../../../_images/image55.png" class="align-center" src="../../../_images/image55.png"/>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.4.5.3.4. </span>写I/O通道-2<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
@@ -719,9 +733,9 @@ DIO 模块没有需要调度的函数。</p>
 <li><p>在列表DioEcucPartitionRef中至少引用一个Ecuc分区；</p></li>
 </ul>
 <p>如要配置Ecuc Partition，首先需要在Ecuc模块如下位置添加Partition。</p>
-<img alt="../../../_images/image20.png" class="align-center" src="../../../_images/image20.png"/>
+<img alt="../../../_images/image202.png" class="align-center" src="../../../_images/image202.png"/>
 <p>然后在DIO模块里的DioEcucPartionRef添加对应Partition，下图示例添加了Partition 0和Partition 2。</p>
-<img alt="../../../_images/image211.png" class="align-center" src="../../../_images/image211.png"/>
+<img alt="../../../_images/image213.png" class="align-center" src="../../../_images/image213.png"/>
 </section>
 <section id="dio">
 <span id="id8"></span><h2 id="dio"><span class="section-number">3.4.5.6. </span>其它<a class="headerlink" href="#dio" title="Link to this heading">¶</a></h2>

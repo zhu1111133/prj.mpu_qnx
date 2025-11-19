@@ -459,6 +459,7 @@ void vio_chain_path_show(struct vio_chain *vchain)
  * @callergraph
  * @design
  */
+//Must check return value. On qnx, the flow device node will close before the module device node
 struct vio_node *vio_get_vnode(u32 flow_id, u32 module_id)
 {
 	u32 i;

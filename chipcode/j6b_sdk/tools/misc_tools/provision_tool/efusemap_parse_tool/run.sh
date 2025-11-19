@@ -21,7 +21,7 @@ func_efusemap_pack()
 	rm -rf $EFUSEMAP_PATH
 	$PARSE_TOOL
 	if [ -e "$EFUSEMAP_PATH" ]; then
-		python3.8 efusemap_pack.py $EFUSEMAP_PATH
+		python3 efusemap_pack.py $EFUSEMAP_PATH
 	else
 		echo "$EFUSEMAP_PATH not exist"
 		exit

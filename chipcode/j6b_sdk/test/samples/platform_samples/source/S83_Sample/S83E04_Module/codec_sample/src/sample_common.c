@@ -43,6 +43,24 @@ int release_ion_mem(int fd, ion_buffer_t *vb)
 	return ret;
 }
 
+static uint32_t calculate_input_frame_size(media_codec_context_t *context)
+{
+	mc_video_codec_enc_params_t *params;
+	params = &context->video_enc_params;
+	float pixfmt_multiplier = 1.5;
+	mc_pixel_10bit_format_t p10_ret;
+	p10_ret = (context->codec_id == MEDIA_CODEC_ID_H265)? params->h265_enc_config.extended_sequential:params->h264_enc_config.extended_sequential;
+	if (p10_ret == FORMAT_P10_16BIT_LSB || p10_ret == FORMAT_P10_16BIT_MSB) {
+		pixfmt_multiplier = 3.0;
+	}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	else if (params->pix_fmt >= MC_PIXEL_FORMAT_NV12_Y10C8 && params->pix_fmt <= MC_PIXEL_FORMAT_NV21_Y10C8_LSB) {
+		pixfmt_multiplier = 2.5;
+	}
+#endif
+	return params->width * params->height * pixfmt_multiplier;
+}
+
 int check_and_init_test(MediaCodecTestContext *ctx)
 {
 	int32_t ret = 0;
@@ -93,10 +111,9 @@ int check_and_init_test(MediaCodecTestContext *ctx)
 			for (Uint32 i=0; i<ctx->context->video_enc_params.frame_buf_count; i++) {
 				/* simulate previous module prepare buffer */
 				if (ctx->crop_align_test == 0) {
-					ctx->exFb[i].buf.size = ctx->context->video_enc_params.width
-						* ctx->context->video_enc_params.height * 3/2; // only for yuv420;
+					ctx->exFb[i].buf.size = calculate_input_frame_size(ctx->context); // only for yuv420 8bit/y10c8/10bit;
 				} else {
-					ctx->exFb[i].buf.size = ctx->orign_w * ctx->orign_h * 3/2;
+					ctx->exFb[i].buf.size = ctx->orign_w * ctx->orign_h * 3/2;	// only for yuv420 8bit.
 				}
 				ret = allocate_ion_mem(ctx->ionFd, &ctx->exFb[i].buf);
 				if (ret != 0) {

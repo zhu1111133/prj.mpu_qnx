@@ -21,6 +21,7 @@
 			pxe_label = "j6b-mpc4-1b-b0-kernel";  /* pxe_label: the kernel boot label in extlinux conf. limit no more than 31 character */
 			bootsrc = "emmc";             /* bootsrc: support <strappin> <ufs> <emmc>. limit no more than 15 character */
 		};
+		
 		j6b_mpc4_2b_b0 {
 			u-boot,dm-spl;
 			boardid = <0x0000004>;

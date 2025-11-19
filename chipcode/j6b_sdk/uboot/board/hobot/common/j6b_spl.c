@@ -18,18 +18,14 @@
 
 DECLARE_GLOBAL_DATA_PTR;
 
-#define ADDR_DDRC_RAW_INFO 0x50000280
-#define ADDR_DDRP_RAW_INFO 0x50000300
-#define ADDR_DDRINFO_T     0x90000000
+#define ADDR_CONF_REGION_RAW   0x4287f000
+#define ADDR_CONF_T            0x90000000
 void spl_dram_init(void)
 {
 	printf("%s\n", __func__);
-	/*get ddrc info */
-	memcpy((void *)ADDR_DDRINFO_T, (void *)ADDR_DDRC_RAW_INFO, SZ_256);
-	memcpy((void *)DDRC_VERSION_INFO_ADDR, (void *)ADDR_DDRINFO_T, SZ_256);
-	/*get ddrp info */
-	memcpy((void *)ADDR_DDRINFO_T, (void *)ADDR_DDRP_RAW_INFO, SZ_256);
-	memcpy((void *)DDRP_VERSION_INFO_ADDR, (void *)ADDR_DDRINFO_T, SZ_256);
+	/*get conf region info */
+	memcpy((void *)ADDR_CONF_T, (void *)ADDR_CONF_REGION_RAW, SZ_4K);
+	memcpy((void *)SCI_BOOT_FLAGS_BASE, (void *)ADDR_CONF_T, SZ_4K);
 
 	return;
 }
@@ -47,12 +43,44 @@ static void hb_reserved_mmu(void)
 	debug("TLB table from %08lx to %08lx\n", gd->arch.tlb_addr, gd->arch.tlb_addr + gd->arch.tlb_size);
 }
 
+#define PIN_STRAP_BOOTSRC(x)	(((x) >> 1) & 0x3)
+#define BOOTSRC_NOR     0x0
+#define BOOTSRC_SERIAL  0x1
+#define BOOTSRC_EMMC    0x2
+#define BOOTSRC_NAND    0x3
+
+#define PIN_STRAP_SERIALSRC(x) 	 	((x) & 0x1)
+#define SERIALSRC_UART  0x0
+#define SERIALSRC_CAN   0x1
+
+static u32 hb_spl_get_bootmode(void)
+{
+	uint32_t strap_pin = U32_VAL(BOOTSTRAP_REG);
+	uint32_t ret = BOOT_MODE_FLASH;
+
+	if (PIN_STRAP_BOOTSRC(strap_pin) == BOOTSRC_SERIAL) {
+		switch (PIN_STRAP_SERIALSRC(strap_pin)) {
+			case SERIALSRC_UART:
+				ret = BOOT_MODE_UART;
+				break;
+			case SERIALSRC_CAN:
+				ret = BOOT_MODE_CAN;
+				break;
+			default:
+				ret = BOOT_MODE_UART;
+				break;
+		}
+	}
+	return ret;
+}
+
 void hb_enable_mmu_cache(void)
 {
 	printf("%s\n", __func__);
 
 	icache_enable();
-	dcache_enable();
+	if (hb_spl_get_bootmode() == BOOT_MODE_UART)
+		dcache_enable();
 }
 
 static void hb_blkcache_configure(void)
@@ -134,6 +162,7 @@ u32 spl_boot_device(void)
 		case BOOT_MODE_FLASH:
 			return BOOT_DEVICE_HB_BLK;
 		case BOOT_MODE_CAN:
+			return BOOT_DEVICE_HB_CAN;
 		case BOOT_MODE_UART:
 			return BOOT_DEVICE_UART;
 	}
@@ -142,9 +171,9 @@ u32 spl_boot_device(void)
 
 void reset_cpu(void)
 {
-	/* cpu_mp4 (1, 77) fchm err code*/
-//	writel(0xffffffff, 0x32898410);
-//	writel(0x1, 0x32898714);
+	/* cpu_mp4 (11, 151) fchm err */
+	writel(0xffffffff, 0x21048418);
+	writel(0x80, 0x21048710);
 }
 
 void spl_perform_fixups(struct spl_image_info *spl_image)

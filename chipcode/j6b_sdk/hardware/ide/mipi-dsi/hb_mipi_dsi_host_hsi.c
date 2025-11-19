@@ -290,17 +290,10 @@ void mipi_dsi_host_config_pkt(uint32_t id, void *regbase, struct mipi_dsi_host_p
 {
 	uint32_t vid_null_size = 0;
 	uint32_t vid_num_chunks = 1;
-	uint32_t bytes_left = 0;
 	uint32_t width = cfg->width;
 	uint32_t vid_pkt_size = width;
-	uint32_t hline = cfg->hline;
-	uint32_t pixel_clock = cfg->pixel_clock;
-	uint32_t mipiclk = cfg->mipiclk;
 	uint32_t align_factor = cfg->align_factor;
-	uint32_t bpp = cfg->bpp;
-	uint32_t remained = 0, more_than_total = 0;
-	uint32_t total_bits = hline * bpp;
-	uint32_t chunks_bits = 0;
+	uint32_t remained = 0;
 
 	/* known conditions:
 	 * (1) lanebyteclkperiod = 1 / (mipiclk * PRECISION_FACTOR / number_of_lanes / BITS_PER_BYTE)
@@ -333,39 +326,27 @@ void mipi_dsi_host_config_pkt(uint32_t id, void *regbase, struct mipi_dsi_host_p
 	 * */
 
 	if (cfg->video_mode != MIPI_DSI_MODE_VIDEO_BURST_M) {
-		/* Assume no null packets*/
-		vid_pkt_size = (width * VIDEO_PACKET_OVERHEAD * pixel_clock * (uint32_t)BITS_PER_BYTE)
-			/ (hline * mipiclk * PRECISION_FACTOR  - width * bpp * pixel_clock);
-		if (vid_pkt_size <= width) {
-			if (0U == vid_pkt_size)
-				vid_pkt_size = 1;
-			vid_num_chunks = cfg->width / vid_pkt_size;
-			chunks_bits = (vid_pkt_size * bpp + VIDEO_PACKET_OVERHEAD * (uint32_t)BITS_PER_BYTE) * vid_num_chunks;
-			remained = ((vid_pkt_size % align_factor != 0U) || (cfg->width % vid_pkt_size != 0U)) ? 1u : 0u;
-			more_than_total = (chunks_bits > total_bits) ? 1u : 0u;
-
-			while (more_than_total != 0U || remained != 0U) {
-				vid_pkt_size++;
-				vid_num_chunks = cfg->width / vid_pkt_size;
-				chunks_bits = (vid_pkt_size * bpp + VIDEO_PACKET_OVERHEAD * (uint32_t)BITS_PER_BYTE) * vid_num_chunks;
-				remained = ((vid_pkt_size % align_factor != 0U) || (cfg->width % vid_pkt_size != 0U)) ? 1u : 0u;
-				more_than_total = (chunks_bits > total_bits) ? 1u : 0u;
-			}
-
-			bytes_left = (total_bits - chunks_bits) / (uint32_t)BITS_PER_BYTE;
-			if (bytes_left > (NULL_PACKET_OVERHEAD * vid_num_chunks)) {
-				vid_null_size = bytes_left / vid_num_chunks - NULL_PACKET_OVERHEAD;
-				vid_null_size = vid_null_size > MAX_NULL_SIZE ? MAX_NULL_SIZE : vid_null_size;
-			}
-		} else {
-			vid_pkt_size = width;
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		vid_num_chunks = mipi_dsi_host_vid_chunks_num ? mipi_dsi_host_vid_chunks_num : 1U;
+		vid_pkt_size = width / vid_num_chunks;
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		remained = vid_pkt_size % align_factor || width % vid_pkt_size;
+		while (remained) {
+			vid_num_chunks++;
+			vid_pkt_size = width / vid_num_chunks;
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			remained = vid_pkt_size % align_factor || width % vid_pkt_size;
 		}
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		vid_null_size = mipi_dsi_host_vid_null_size ? mipi_dsi_host_vid_null_size : 0U;
 	}
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
-	MIPI_DBG("[P%d]video mode:%d, pkt_size:%d, chunk_num:%d, null_size:%d\n", id,
+	MIPI_INFO("[P%d]video mode:%d, pkt_size:%d, chunk_num:%d, null_size:%d\n", id,
 			cfg->video_mode, vid_pkt_size, vid_num_chunks, vid_null_size);
 	mipi_dsi_write_reg(id, regbase, MIPI_DSI_HOST_R_VID_PKT_SIZE, vid_pkt_size);
 	mipi_dsi_write_reg(id, regbase, MIPI_DSI_HOST_R_VID_NUM_CHUNKS, vid_num_chunks);

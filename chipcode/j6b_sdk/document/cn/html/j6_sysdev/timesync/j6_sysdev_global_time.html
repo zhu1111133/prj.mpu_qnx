@@ -392,6 +392,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -431,6 +438,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -461,8 +475,8 @@
 </ol>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">globaltime</span><span class="p">:</span> <span class="n">globaltime</span> <span class="p">{</span>
                     <span class="n">compatible</span> <span class="o">=</span> <span class="s2">"hobot,globaltime"</span><span class="p">;</span>
-                    <span class="n">globaltime</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">2</span><span class="o">&gt;</span><span class="p">;</span>   <span class="o">/*</span> <span class="mi">0</span><span class="o">-</span><span class="n">systime</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="n">phc</span><span class="p">,</span> <span class="mi">2</span><span class="o">-</span><span class="n">rtc</span> <span class="o">*/</span>
-                    <span class="n">phc</span><span class="o">-</span><span class="n">index</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span><span class="p">;</span>    <span class="o">/*</span> <span class="n">phc</span> <span class="n">index</span> <span class="o">*/</span>
+                    <span class="n">globaltime</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">;</span>   <span class="o">/*</span> <span class="mi">0</span><span class="o">-</span><span class="n">systime</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="n">phc</span><span class="p">,</span> <span class="mi">2</span><span class="o">-</span><span class="n">rtc</span> <span class="o">*/</span>
+                    <span class="n">phc</span><span class="o">-</span><span class="n">index</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">;</span>    <span class="o">/*</span> <span class="n">phc</span> <span class="n">index</span> <span class="o">*/</span>
                     <span class="n">status</span> <span class="o">=</span> <span class="s2">"okay"</span><span class="p">;</span>
     <span class="p">};</span>
 </pre></div>
@@ -482,12 +496,30 @@
 <li><p>向应用层提供/sys接口用来设置或者获取当前系统全局的timeline的选择，命令如下：</p></li>
 </ol>
 <p>查看当前系统全局的timeline的配置：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">globaltime</span>
+</pre></div>
+</div>
 <p>设置系统全局timeline的选项：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">echo</span> <span class="mi">0</span> <span class="o">&gt;/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">globaltime</span>
+<span class="n">或</span>
+<span class="n">echo</span> <span class="mi">1</span> <span class="o">&gt;/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">globaltime</span>
+<span class="n">或</span>
+<span class="n">echo</span> <span class="mi">2</span> <span class="o">&gt;/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">globaltime</span>
+</pre></div>
+</div>
 <ol class="arabic simple" start="3">
 <li><p>向应用层提供/sys接口用来设置或者获取当前选中的phc编号</p></li>
 </ol>
 <p>查看当前选中的phc编号：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">phcindex</span>
+</pre></div>
+</div>
 <p>设置phc编号：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">echo</span> <span class="mi">0</span> <span class="o">&gt;/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">phcindex</span>
+<span class="n">或</span>
+<span class="n">echo</span> <span class="mi">1</span> <span class="o">&gt;/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">phcindex</span>
+</pre></div>
+</div>
 <p>注意，phcindex设置不要超过网卡实际数量。</p>
 <ol class="arabic simple" start="4">
 <li><p>向内核其他模块提供接口，查看当前系统用的哪个timeline，以及使用的是哪个phc，如下：</p></li>
@@ -497,7 +529,7 @@
 <span class="n">int32_t</span> <span class="n">hobot_get_phc_index</span><span class="p">(</span><span class="n">uint32_t</span> <span class="o">*</span><span class="n">phc_index</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>源码目录位于：hobot-drivers/global_time。</p>
+<p>源码目录位于：hardware/basesys-qnx/global_time。</p>
 </section>
 
 

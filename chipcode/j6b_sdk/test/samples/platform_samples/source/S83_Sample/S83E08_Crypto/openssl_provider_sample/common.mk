@@ -10,7 +10,7 @@ include $(MKFILES_ROOT)/qmacros.mk
 
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sample/S83_Sample/S83E08_Crypto/openssl_provider_sample/bin/
-LIBS += gtest teec secure_storage crypto alog hsm_provider
+LIBS += gtest teec secure_storage crypto alog
 
 #CFLAGS += -w -O0
 #CXXFLAGS += -w -O0

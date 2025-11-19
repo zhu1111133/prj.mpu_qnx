@@ -78,6 +78,7 @@ OPTEE_LOG_NODE=support
 LANTIN_ORI_LOG_DIR=${LOG_SOURCE_DIR}/lantin
 LANTIN_LOG_PREFIX="${SOC}_Lantin"
 LANTIN_LOG_NODE=/dev/lantin_log
+LANTIN_LOG_PREV_BOOT_FILE="/proc/lantin_log/prev_boot_log"
 #uboot log information
 UBOOT_FS="/proc/bootloader_log"
 UBOOT_LOG=${LOG_SOURCE_DIR}/uboot
@@ -103,7 +104,7 @@ JOURNAL_LOG_DIR=${LOG_SOURCE_DIR}/journal
 JOURNAL_SIZE=102400		#KB, only for calculated capacity occupancy
 #wait timesync
 WAIT_FOR_TIMESYNC_TIMEOUT=24	#second
-YEAR_LIMIT=20250519
+YEAR_LIMIT=20250826
 
 output()
 {
@@ -225,6 +226,9 @@ set_pstore()
 		output "pstore log to ${pstore_log_dir}"
 		cp ${PSTORE_FS}/* ${pstore_log_dir}/
 		hrut_sched_log_parse ${PSTORE_FS}/sched-ramoops-0 > ${pstore_log_dir}/sched-ramoops-0
+		if [ -f "${LANTIN_LOG_PREV_BOOT_FILE}" ]; then
+			cp ${LANTIN_LOG_PREV_BOOT_FILE} ${pstore_log_dir}/lantinhv-ramoops-0
+		fi
 		optee_log -p ${pstore_log_dir}/optee-ramoops-0
 
 		del_by_resetcount_and_time ${PSTORE_LOG} ${PSTORE_LOGMAX}

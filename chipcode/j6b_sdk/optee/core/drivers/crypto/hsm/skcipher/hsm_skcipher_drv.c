@@ -166,6 +166,7 @@ static void hsm_skcipher_free(void *ctx)
 
 		cipher_req->ReqType = HSM_CRYPTO_REQUEST_DESTROY;
 		cipher_req->ReqId = c->hsm_req_id;
+		cipher_req->SkcipherAlgo = HSM_ALGO_AES;
 
 		ret = hsm_crypto_ipc(&cipher_msg, &reply_msg);
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01

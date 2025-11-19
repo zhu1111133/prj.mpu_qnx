@@ -953,9 +953,13 @@ static int32_t hb_idu_vnode_suspend(struct device *dev)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct hobot_idu_dev *idu = dev_get_drvdata(dev);
 
-	vio_info("idu%d suspend.\n", idu->port);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (osal_atomic_read(&idu->open_cnt) != 0U) {
+		IDU_VNODE_WARN("suspend stop, device node cnt = %d\n", osal_atomic_read(&idu->open_cnt));
+		return -1;
+	}
 
-	disable_irq(idu->irq);
+	vio_info("idu%d suspend.\n", idu->port);
 
 	return 0;
 }
@@ -966,8 +970,6 @@ static int32_t hb_idu_vnode_resume(struct device *dev)
 	struct hobot_idu_dev *idu = dev_get_drvdata(dev);
 
 	vio_info("idu%d resume.\n", idu->port);
-
-	enable_irq(idu->irq);
 
 	return 0;
 }

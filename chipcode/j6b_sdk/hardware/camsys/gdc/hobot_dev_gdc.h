@@ -22,7 +22,13 @@
 
 #define GDC0_HW_ID  0u
 #define GDC1_HW_ID  1u
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+#define GDC_MAX_HW_ID  1u
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #define GDC_MAX_HW_ID  2u
+#else
+#error "Unknown board type!"
+#endif
 
 #define GDC_CTX_MAXIMUM 24u
 /**

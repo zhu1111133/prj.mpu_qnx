@@ -418,6 +418,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -454,6 +461,13 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
       
     
     </li>
@@ -602,6 +616,10 @@ fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
 <h1 id="id9"><span class="section-number">4.3. </span>版本号获取<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h1>
 <p>指定镜像版本号获取，在内核命令行执行以下命令：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Release版本：cat /etc/version
+SDK版本：cat /etc/hb_sdk_version
+SPL版本：strings /dev/mtd12 | grep "U-Boot SPL"
+OPTEE版本：cat /proc/version_optee
+UBOOT版本：cat /proc/bootloader_log | grep U-Boot | head -n 1
 BPU版本，启动BPU后查看版本：cat /sys/devices/system/bpu/bpu0/fw_version
 VDSP版本，启动VDSP后查看版本：cat /sys/class/remoteproc/remoteproc1/version
 </pre></div>

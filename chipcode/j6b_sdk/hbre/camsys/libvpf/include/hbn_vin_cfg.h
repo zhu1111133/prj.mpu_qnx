@@ -8,7 +8,7 @@
 #define __HBN_VIN_CFG_H__
 
 #define LPWM_CHN_NUM 4u
-#define SENSOR_ERR_PIN_NUM 4
+#define SENSOR_ERR_PIN_NUM 4u
 
 #define LPWM_CHN_INVALID 0xffffu
 
@@ -217,6 +217,11 @@ typedef struct mipi_dev_cfg_s {
 	uint16_t channel_num;
 	// uint16_t channel_sel[MIPIDEV_CHANNEL_NUM];
 	uint16_t channel_sel[4];
+	uint16_t idi_enable;
+	uint16_t rx_select;
+	uint16_t vc_mask;
+	uint16_t frameid_enable;
+	uint16_t frameid_vc[MIPIDEV_CHANNEL_NUM];
 } mipi_dev_cfg_t;
 #define MIPI_DEV_CFG_NUM ((uint32_t)(sizeof(mipi_dev_cfg_t) / (uint32_t)sizeof(uint16_t)))
 
@@ -238,6 +243,14 @@ typedef struct mipi_dev_cfg_s {
 	"channel_sel1", \
 	"channel_sel2", \
 	"channel_sel3", \
+	"idi_enable", \
+	"rx_select", \
+	"vc_mask", \
+	"frameid_enable", \
+	"frameid_vc0", \
+	"frameid_vc1", \
+	"frameid_vc2", \
+	"frameid_vc3", \
 }
 
 typedef struct mipi_attr_s {

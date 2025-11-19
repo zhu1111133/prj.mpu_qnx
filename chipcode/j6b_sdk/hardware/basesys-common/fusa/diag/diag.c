@@ -60,6 +60,9 @@ static uint32_t g_stl_selfcheck_time = 10U;
 bool send_switch = true;
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 bool print_switch = true;
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+bool debug_switch = false;
 //coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 static osal_fifo_t fchm_kfifo;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
@@ -188,6 +191,21 @@ void diag_log_open_switch(void)
     print_switch = true;
     osal_pr_info("[%s, %d]Open diag print log!\n", __func__, __LINE__);
 }
+
+void diag_send_close_debug_switch(void)
+{
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+    debug_switch = false;
+    osal_pr_info("[%s, %d]Close diag debug function!\n", __func__, __LINE__);
+}
+
+void diag_send_open_debug_switch(void)
+{
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+    debug_switch = true;
+    osal_pr_info("[%s, %d]Open diag debug function!\n", __func__, __LINE__);
+}
+
 
 void diag_log_close_switch(void)
 {
@@ -333,7 +351,7 @@ int32_t diag_unregister_error_send(uint16_t module_id, struct fchm_info errcode)
     int32_t ret = 0;
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-    osal_pr_debug("[%s, %d]Please check! module_id = %hu is not register\n", __func__, __LINE__,
+    diag_debug_info("[%s, %d]Please check! module_id = %hu is not register\n", __func__, __LINE__,
         module_id);
     err_level = diag_get_level_by_errcode(errcode.fchm_id, errcode.fchm_err_code);
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -408,7 +426,7 @@ static int32_t diag_driver_handle_cb(uint16_t module_id, uint16_t fchm_id, uint1
             }
             //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
             //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-            osal_pr_debug("[%s, %d]run clear callback of module_id = %hu,magic1_id = %d, magic2_id=%hu, "
+            diag_debug_info("[%s, %d]run clear callback of module_id = %hu,magic1_id = %d, magic2_id=%hu, "
                 "fchm_fault_sequence=%hu\n", __func__, __LINE__, module_id, fchm_id, fchm_err_code,
                 fchm_fault_sequence);
             ret = diag_module_t->clear_cb(diag_module_t->data, &error);
@@ -443,12 +461,12 @@ static int32_t diag_driver_handle_cb(uint16_t module_id, uint16_t fchm_id, uint1
             } else if (ret == CLEAR_INCOMPLETE) {
                 //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
                 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-                osal_pr_debug("[%s, %d]module_id (%hu) jump out interrupt clear error \n", __func__, __LINE__,
+                diag_debug_info("[%s, %d]module_id (%hu) jump out interrupt clear error \n", __func__, __LINE__,
                     module_id);
             } else {
                 //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
                 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-                osal_pr_debug("[%s, %d]clear_cb of module_id (%hu) id failed\n", __func__, __LINE__, module_id);
+                diag_debug_info("[%s, %d]clear_cb of module_id (%hu) id failed\n", __func__, __LINE__, module_id);
             }
             osal_raw_spin_unlock_irqrestore(&g_diag_info->module_list_spinlock, &flags);
             return ret;
@@ -456,20 +474,20 @@ static int32_t diag_driver_handle_cb(uint16_t module_id, uint16_t fchm_id, uint1
         if(diag_module_t->fusa_handler_cb != NULL) {
             //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
             //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-            osal_pr_debug("[%s, %d](warn)run fusa_handler_cb module_id = %hu,magic1_id = %d, magic2_id=%hu,"
+            diag_debug_info("[%s, %d](warn)run fusa_handler_cb module_id = %hu,magic1_id = %d, magic2_id=%hu,"
                 "fchm_fault_sequence=%hu\n", __func__, __LINE__, module_id, fchm_id, fchm_err_code,
                 fchm_fault_sequence);
             ret = diag_module_t->fusa_handler_cb(diag_module_t->data, &error);
             if (ret != 0) {
                 //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
                 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-                osal_pr_debug("[%s, %d]Fusa handler cb failed, ret:%d, module_id (%hu)\n", __func__, __LINE__,
+                diag_debug_info("[%s, %d]Fusa handler cb failed, ret:%d, module_id (%hu)\n", __func__, __LINE__,
                     ret, module_id);
             }
         } else {
             //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
             //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-            osal_pr_debug("[%s, %d](warn)fusa_handler_cb is NULL, module_id:%d\n", __func__, __LINE__, module_id);
+            diag_debug_info("[%s, %d](warn)fusa_handler_cb is NULL, module_id:%d\n", __func__, __LINE__, module_id);
         }
         osal_raw_spin_unlock_irqrestore(&g_diag_info->module_list_spinlock, &flags);
         return ret;
@@ -701,6 +719,7 @@ static int32_t diag_ncf_handler_thread(void *arg)
     struct sched_param param = { 0 };
     int32_t ret;
 
+    pr_info("[%s,%d]thread starts running\n", __func__, __LINE__);
     param.sched_priority = DIAG_THREAD_SCHED_PRIORITY;
     (void)sched_setscheduler(current, SCHED_FIFO, &param);
     set_freezable();
@@ -726,6 +745,8 @@ static int32_t diag_ncf_handler_thread(void *arg)
             break;
     }
     g_diag_info->ncf_event_handle_thread = NULL;
+    pr_info("[%s:%d]ncf_event_handle_thread exit!\n",
+        __func__, __LINE__);
     return 0;
 }
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
@@ -734,10 +755,10 @@ static int32_t diag_cf_handler_thread(void *arg)
     struct sched_param param = { 0 };
     int32_t ret;
 
+    pr_info("[%s,%d]thread starts running\n", __func__, __LINE__);
     param.sched_priority = DIAG_THREAD_SCHED_PRIORITY;
     (void)sched_setscheduler(current, SCHED_FIFO, &param);
     set_freezable();
-
     while(!kthread_should_stop()) {
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
@@ -759,6 +780,8 @@ static int32_t diag_cf_handler_thread(void *arg)
             break;
     }
     g_diag_info->cf_event_handle_thread = NULL;
+    pr_info("[%s:%d]cf_event_handle_thread exit!\n",
+        __func__, __LINE__);
     return 0;
 }
 
@@ -769,6 +792,7 @@ static int32_t eventfd_handler_thread(void *arg)
     struct sched_param param = { 0 };
     int32_t ret;
 
+    pr_info("[%s,%d]thread starts running\n", __func__, __LINE__);
     param.sched_priority = DIAG_THREAD_SCHED_PRIORITY;
     (void)sched_setscheduler(current, SCHED_FIFO, &param);
     set_freezable();
@@ -793,6 +817,8 @@ static int32_t eventfd_handler_thread(void *arg)
             break;
     }
     g_diag_info->eventfd_handle_thread = NULL;
+    pr_info("[%s:%d]eventfd_handler_thread exit!\n",
+        __func__, __LINE__);
     return 0;
 }
 
@@ -847,7 +873,7 @@ static void diag_inform_stl_service(void)
 #else
     schedule_work(&g_diag_info->eventfd_work);
 #endif
-    osal_pr_debug("[%s:%d]diag_inform_stl_service ok\n", __func__, __LINE__);
+    diag_debug_info("[%s:%d]diag_inform_stl_service ok\n", __func__, __LINE__);
     return;
 }
 
@@ -958,7 +984,7 @@ int32_t diag_begin_fchm_callback(uint16_t fchm_id, uint16_t fchm_err_code,
     if (diag_stl->stl_status[module_id].stl_location == (int8_t)USER_SPACE_STL) {
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-        osal_pr_debug("[%s:%d]user space stl begin to callback, module_id:%d, magic1_id:%d"
+        diag_debug_info("[%s:%d]user space stl begin to callback, module_id:%d, magic1_id:%d"
             ", magic2_id:%d, f_id:%d\n", __func__, __LINE__,  module_id, fchm_id,
             fchm_err_code, fchm_fault_sequence);
         fk_info.module_id = module_id;
@@ -974,12 +1000,12 @@ int32_t diag_begin_fchm_callback(uint16_t fchm_id, uint16_t fchm_err_code,
     } else if (diag_stl->stl_status[module_id].stl_location == KERNEL_SPACE_STL) {
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-        osal_pr_debug("[%s:%d]kernel space stl begin to callback, module_id:%d, magic1_id:%d,"
+        diag_debug_info("[%s:%d]kernel space stl begin to callback, module_id:%d, magic1_id:%d,"
             "magic2_id:%d, fchm_fault_sequence:%d\n", __func__, __LINE__,
             module_id, fchm_id, fchm_err_code, fchm_fault_sequence);
         ret = diag_driver_handle_cb(module_id, fchm_id, fchm_err_code, fchm_fault_sequence);
     } else {
-        osal_pr_debug("[%s:%d]wrong stl location!\n", __func__, __LINE__);
+        diag_debug_info("[%s:%d]wrong stl location!\n", __func__, __LINE__);
         errcode.fchm_id = fchm_id;
         errcode.fchm_err_code = fchm_err_code;
         errcode.fchm_fault_sequence = fchm_fault_sequence;
@@ -1746,7 +1772,9 @@ void diag_check_selfcheck_result(uint16_t module_id)
     if (osal_list_empty(&diag_stl->stl_status[module_id].errcode_list)) {
         osal_raw_spin_unlock_irqrestore(&diag_stl->stl_info_spinlock, &flags);
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-        osal_pr_debug("[%s, %d]module_id: %d stl doesn't configurate error code definition\n", __func__, __LINE__, module_id);
+        diag_debug_info("[%s, %d]module_id: %d stl doesn't configurate error code definition\n", __func__, __LINE__, module_id);
+        /* Set STL run phase */
+        diag_set_stl_phase(module_id, (uint8_t)NO_SELFCHECK_PHASE);
         return;
     }
     /* Traverse all error codes in this module */
@@ -1782,7 +1810,7 @@ static void diag_fusa_run_selfcheck(const struct diag_fusa_register *register_in
     cb_info.data = 0;
     ret = register_info->selfcheck_cb(register_info->data, &cb_info);
     if (ret) {
-        osal_pr_err("[%s, %d]module: %d selfcheck_cb failed\n", __func__, __LINE__, register_info->module_id);
+        osal_pr_warn("[%s, %d]module: %d selfcheck_cb return : %d\n", __func__, __LINE__, register_info->module_id, ret);
     } else {
         osal_pr_info("[%s, %d]module: %d end selfcheck_cb\n", __func__, __LINE__, register_info->module_id);
     }
@@ -2441,7 +2469,7 @@ static int32_t diag_resume(struct device *dev)
 
     ret = diag_rt_handle_thread_init();
     if (ret != 0) {
-        pr_err("[%s,%d]polling_check_service_init fail! ret=%d\n", __func__, __LINE__, ret);
+        pr_err("[%s,%d]diag_rt_handle_thread_init fail! ret=%d\n", __func__, __LINE__, ret);
     }
     ret = diag_polling_check_service_init();
     if (ret != 0) {

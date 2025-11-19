@@ -2245,7 +2245,6 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 			return FALSE;
 		}
 		if (encOutputInfo.result != RETCODE_SUCCESS) {
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 			// Notes: if watchdog timeout, drop this frame.
 			if (encOutputInfo.errorReason == WAVE5_SYSERR_WATCHDOG_TIMEOUT) {
 				VLOG(WARN, "%s[core%02d]%02d Fail to encode error = %d, 0x%x\n",
@@ -2254,7 +2253,6 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 				//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 				result = RETCODE_SUCCESS;
 			} else {
-#endif
 				/* ERROR */
 				VLOG(ERR, "%s[core%02d]%02d Fail to encode error = %d, 0x%x\n", FILE_TAG, com->coreIdx, com->instIdx,
 					encOutputInfo.result, encOutputInfo.errorReason);
@@ -2265,9 +2263,7 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 					ctx->handle);
 				ctx->stateDoing = FALSE;
 				return FALSE;
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 			}
-#endif
 		}
 	}
 	if (ctx->productID == PRODUCT_ID_420) {
@@ -2353,15 +2349,11 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 	if (ctx->encOpenParam.ringBufferEnable != 0) {
 		out->buf.phys_addr = (PhysicalAddress)encOutputInfo.rdPtr;
 		out->size = encOutputInfo.bitstreamSize;
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 		if (encOutputInfo.errorReason == WAVE5_SYSERR_WATCHDOG_TIMEOUT) {
 			out->reuse = FALSE;
 		} else {
-#endif
 			out->reuse = (out->size == 0U) ? TRUE : FALSE;
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 		}
-#endif
 	} else {
 		if (findEsBuffer(ctx, encOutputInfo.bitstreamBuffer, &out->buf) == FALSE) {
 			VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to find buffer(0x%llx)\n",
@@ -2407,15 +2399,11 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 			}
 		}
 		out->size = encOutputInfo.bitstreamSize;
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 		if (encOutputInfo.errorReason == WAVE5_SYSERR_WATCHDOG_TIMEOUT) {
 			out->reuse = FALSE;
 		} else {
-#endif
 			out->reuse = (out->size == 0U) ? TRUE : FALSE;
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 		}
-#endif
 		if (ctx->productID == PRODUCT_ID_420 &&
 			ctx->sliceBufTrigger != 0) {
 			out->rdPtr = ctx->slicePaWrPtr;

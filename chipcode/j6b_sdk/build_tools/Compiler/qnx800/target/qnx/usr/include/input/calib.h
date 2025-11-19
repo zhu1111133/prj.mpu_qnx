@@ -155,8 +155,3 @@ typedef struct mtouch_scaling_params {
 int read_scaling_conf(char* filename, mtouch_scaling_params_t* scaling_params, int screen_width, int screen_height);
 
 #endif /* __INPUT_CALIB_H_ */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/lib/input/mtouch-calib/public/input/calib.h $ $Rev: 680336 $")
-#endif

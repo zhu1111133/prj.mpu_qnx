@@ -2096,6 +2096,7 @@ TEE_Result hobot_km_suspend(void)
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		if (RetVal != TEE_SUCCESS) {
 			EMSG("fill param failed %d %ld", RetVal, entry->optee_key_id);
+			hobot_km_keyid_list[entry->optee_key_id - MAX_KEYID_SLOT] = NULL;
 			hobot_km_key_destroy(&g_ctx.key_ctxes, entry);
 			continue;
 		}
@@ -2106,6 +2107,7 @@ TEE_Result hobot_km_suspend(void)
 		entry->key_data = malloc((size_t)entry->data_len + 16u);
 		if (entry->key_data == NULL) {
 			EMSG("Malloc fail %ld", entry->optee_key_id);
+			hobot_km_keyid_list[entry->optee_key_id - MAX_KEYID_SLOT] = NULL;
 			hobot_km_key_destroy(&g_ctx.key_ctxes, entry);
 			continue;
 		}
@@ -2113,6 +2115,7 @@ TEE_Result hobot_km_suspend(void)
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		if (RetVal != TEE_SUCCESS) {
 			EMSG("fill param failed %d %ld", RetVal, entry->optee_key_id);
+			hobot_km_keyid_list[entry->optee_key_id - MAX_KEYID_SLOT] = NULL;
 			hobot_km_key_destroy(&g_ctx.key_ctxes, entry);
 			continue;
 		}
@@ -2127,6 +2130,7 @@ TEE_Result hobot_km_suspend(void)
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		if (RetVal != TEE_SUCCESS) {
 			EMSG("export failed %d %ld", RetVal, entry->optee_key_id);
+			hobot_km_keyid_list[entry->optee_key_id - MAX_KEYID_SLOT] = NULL;
 			hobot_km_key_destroy(&g_ctx.key_ctxes, entry);
 			continue;
 		}

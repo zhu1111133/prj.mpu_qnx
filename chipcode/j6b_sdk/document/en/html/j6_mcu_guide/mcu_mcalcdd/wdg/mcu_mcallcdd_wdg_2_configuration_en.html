@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -505,7 +512,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -608,6 +615,20 @@
     
     
       <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
     </li>
@@ -738,8 +759,10 @@
             
   <section id="configuration-description">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-wdg-mcu-mcallcdd-wdg-2-configuration-en--page-root"><span class="section-number">3.13.3. </span>Configuration Description<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-wdg-mcu-mcallcdd-wdg-2-configuration-en--page-root" title="Link to this heading">¶</a></h1>
-<p>Wdg-Cfg_Sefines. h mainly includes macro switches for all functions.</p>
-<p>Wdg-Cfg. h, Wdgx_PBcfg. h, and Wdgx_PBcfg. c contain defined symbol names and contents.</p>
+<p>This chapter describes all configuration parameters related to the WDG module,
+including the AUTOSAR WDG module standard document requirements and the configuration options provided by the J6X chip characteristics.</p>
+<p>Wdg_Cfg_Defines.h mainly includes macro switches for all functions.</p>
+<p>Wdg_Cfg.h, Wdgx_PBcfg.h and Wdgx_PBcfg.c contain defined symbol names and contents.</p>
 <section id="configuration-concept">
 <h2 id="configuration-concept"><span class="section-number">3.13.3.1. </span>Configuration Concept<a class="headerlink" href="#configuration-concept" title="Link to this heading">¶</a></h2>
 <section id="configuration-classes">
@@ -871,7 +894,7 @@ The actual content is supplemented according to the EB configuration parameters 
 <tr class="row-even"><td><p><strong>Module
 Description</strong></p></td>
 <td><p>Configuration of the
-Wdg(Watchdog driver)
+WDG (Watchdog)
 module.</p></td>
 <td></td>
 <td></td>
@@ -926,7 +949,7 @@ watchdog driver are collected here.</p></td>
 </tr>
 <tr class="row-odd"><td><p>WdgPublishedInformation</p></td>
 <td><p>1</p></td>
-<td><p>Container holding all Wdg specific
+<td><p>Container holding all WDG specific
 published information parameters</p></td>
 </tr>
 <tr class="row-even"><td><p>WdgSettingsConfig</p></td>
@@ -1900,7 +1923,7 @@ Class</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Maps the Wdg driver to
+<td colspan="3"><p>Maps the WDG driver to
 zero or one ECUC
 partitions to make the
 modules API available in
@@ -2073,13 +2096,13 @@ Class</strong></p></td>
 <td colspan="3"><p>Decide whether to use
 the timing time of the
 Gpt module or the
-timeout time of the Wdg
+timeout time of the WDG
 hardware itself as the
 time for
 Wdg_SetTriggerCondition
 flush.</p>
 <p>TRUE: Use the timeout
-time of the Wdg hardware
+time of the WDG hardware
 to flush.</p>
 <p>FALSE: Use the timing
 time of the Gpt module
@@ -2161,7 +2184,7 @@ Class</strong></p></td>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="3"><p>The Gpt Source Clock
 Frequency(kHz) used
-for Wdg.</p></td>
+for WDG.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
 <td><p>Horizon Robotics
@@ -2236,11 +2259,11 @@ Class</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Decide whether Wdg
+<td colspan="3"><p>Decide whether WDG
 Monitor Task is enabled.</p>
-<p>TRUE: Wdg Monitor Task
+<p>TRUE: WDG Monitor Task
 is enabled.</p>
-<p>FALSE: Wdg Monitor Task
+<p>FALSE: WDG Monitor Task
 is disabled.</p>
 </td>
 </tr>
@@ -2317,11 +2340,11 @@ Class</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Decide whether Wdg
+<td colspan="3"><p>Decide whether WDG
 Debug mode is enaled.</p>
-<p>TRUE: Wdg Debug mdoe
+<p>TRUE: WDG Debug mdoe
 is enabled.</p>
-<p>FALSE: Wdg Debug mode
+<p>FALSE: WDG Debug mode
 is disabled.</p>
 </td>
 </tr>
@@ -2424,7 +2447,7 @@ Parameters</strong></p></td>
 condition to be
 initialized during Init
 function for specific
-Wdg instacne. It shall be
+WDG instacne. It shall be
 not larger than
 WdgInstanceMaxTimeout.</p></td>
 </tr>
@@ -2588,7 +2611,7 @@ WdgInterruptMode are all
 enabled. Users can customize
 the name and content of this
 callback function, which will
-be called when the Wdg triggers
+be called when the WDG triggers
 an interrupt for the first
 timeout.</p></td>
 </tr>
@@ -2743,13 +2766,13 @@ allowed.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Decide whether Wdg
+<td colspan="3"><p>Decide whether WDG
 hardware setting is
 window mode or normal
 mode.</p>
-<p>TRUE: Wdg hardware
+<p>TRUE: WDG hardware
 setting is window mode.</p>
-<p>FALSE: Wdg hardware
+<p>FALSE: WDG hardware
 setting is normal mode.</p>
 </td>
 </tr>
@@ -2935,7 +2958,7 @@ Parameters</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Wdg hardware timeout
+<td colspan="3"><p>WDG hardware timeout
 period.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
@@ -3027,7 +3050,7 @@ Parameters</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Wdg hardware timeout
+<td colspan="3"><p>WDG hardware timeout
 period.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
@@ -3546,7 +3569,7 @@ list</p></td>
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

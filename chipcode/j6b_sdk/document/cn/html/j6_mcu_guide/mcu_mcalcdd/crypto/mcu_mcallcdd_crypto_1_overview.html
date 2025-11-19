@@ -216,6 +216,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU指导手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -422,7 +429,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC用户手册</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc用户手册</a>
       
     
     </li>
@@ -528,6 +535,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -583,7 +597,8 @@
 <li><p>不允许多个task同时使用同一个JobId的Job进行Crypto运算。</p></li>
 <li><p>生成RSA密钥耗时可能会达到秒级，请合理安排任务调度。</p></li>
 <li><p>由于篇幅原因，其他限制见 <a class="reference internal" href="mcu_mcallcdd_crypto_4_integration.html"><span class="doc">集成指导</span></a> 的 <a class="reference internal" href="mcu_mcallcdd_crypto_4_integration.html#section-constraints"><span class="std std-ref">算法输入输出限制</span></a> 章节。</p></li>
-<li><p>驱动不支持Crypto_CertificateVerify, Crypto_CertificateParse, Crypto_RandomSeed功能。</p></li>
+<li><p>驱动实现Crypto_CertificateVerify, Crypto_CertificateParse, Crypto_RandomSeed的接口只会返回E_NOT_OK，不支持实际功能。</p></li>
+<li><p>CRYPTO_MACVERIFY服务中，输入参数secondaryInputLength（用于传递MAC的长度）的单位是比特，而不是字节。比如：待传递的MAC长度为16字节，则secondaryInputLength参数应为128比特。</p></li>
 </ul>
 </section>
 <section id="id3">
@@ -610,6 +625,15 @@
 </ul>
 </div></blockquote>
 <ul class="simple">
+<li><p>HSM log Files</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p>Service/HsmLog/inc/HsmLog.h</p></li>
+<li><p>Service/HsmLog/src/HsmLog.c</p></li>
+</ul>
+</div></blockquote>
+<ul class="simple">
 <li><p>Crypto Generated Files （以j6b_onebox_evm为例，根据具体板块类型确定目录）</p></li>
 </ul>
 <blockquote>
@@ -621,7 +645,14 @@
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.3.2.3.2. </span>文件关系图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Crypto关系图</p></li>
+</ul>
 <img alt="../../../_images/file_struct.png" class="align-center" src="../../../_images/file_struct.png"/>
+<ul class="simple">
+<li><p>HSM log关系图</p></li>
+</ul>
+<img alt="../../../_images/hsmlog_file_struct.png" class="align-center" src="../../../_images/hsmlog_file_struct.png"/>
 </section>
 </section>
 <section id="id7">

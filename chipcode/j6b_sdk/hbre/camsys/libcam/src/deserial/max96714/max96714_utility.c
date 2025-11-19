@@ -522,7 +522,7 @@ static int32_t max96714_diag_mode_config(deserial_info_t *deserial_if, uint8_t d
 		return ret;
 	}
 	// modify max96714 mfp5 uart mode to gpio mode
-	if (gpio_index == 5) {
+	if (gpio_index == 2) {
 		reg_addr = GMSL_MASK;
 		val = (uint8_t)hb_vin_i2c_read_reg16_data8(bus, slave_addr, reg_addr);
 		val &= (uint8_t)(~UART_1_EN);
@@ -621,6 +621,25 @@ static int32_t max96714_phy_lane_mode_cfg(deserial_info_t *deserial_if)
 	return ret;
 }
 
+int32_t max96714_soft_rst_dpll_config(deserial_info_t *deserial_if, uint32_t num)
+{
+	int32_t ret = RET_OK;
+	uint32_t *pdata = NULL;
+	uint32_t setting_size = 0;
+
+	pdata = phy_speed_reset_dpll_config[num];
+	setting_size = sizeof(phy_speed_reset_dpll_config[num]) / sizeof(uint32_t) / 2;
+	ret = vin_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
+						REG16_VAL8, setting_size, pdata);
+	if (ret < 0) {
+		vin_err("deserial%d %s phy speed reset dpll hold reg set fail\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return ret;
+	}
+
+	return ret;
+}
+
 static int32_t max96714_phy_speed_cfg(deserial_info_t *deserial_if, uint32_t link_num)
 {
 	int32_t ret = RET_OK;
@@ -646,7 +665,9 @@ static int32_t max96714_phy_speed_cfg(deserial_info_t *deserial_if, uint32_t lin
 			vin_warn("deserial%d %s phy deskew setting wrong\n",
 				deserial_if->index, deserial_if->deserial_name);
 	}
+
 	/* phy speed config */
+	max96714_soft_rst_dpll_config(deserial_if, MAX96714_DPLL_HOLD);
 	reg = (uint16_t)(MIPICSIA_SPEED_REG);
 	val = (int8_t)hb_vin_i2c_read_reg16_data8(bus, slave_addr, reg);
 	if (val < 0) {
@@ -663,6 +684,7 @@ static int32_t max96714_phy_speed_cfg(deserial_info_t *deserial_if, uint32_t lin
 				slave_addr, reg, val);
 		return -1;
 	}
+	max96714_soft_rst_dpll_config(deserial_if, MAX96714_DPLL_REL);
 
 	return ret;
 }
@@ -1455,6 +1477,18 @@ static int32_t lcrc_fault_clear(struct diag_node_info_s * node)
 	return 0;
 }
 
+static int32_t tun_crc_fault_clear(struct diag_node_info_s * node)
+{
+	uint8_t i, j, num;
+	int32_t bus, dev, reg;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+
+	vin_i2c_read_retry(bus, dev, REG16_VAL8, MAX96714_MIPITX_STATUS);
+
+	return 0;
+}
+
 static int32_t test_lcrc_fault_inject(struct diag_node_info_s * node, int32_t inject)
 {
 	uint8_t i;
@@ -1465,6 +1499,7 @@ static int32_t test_lcrc_fault_inject(struct diag_node_info_s * node, int32_t in
 		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
 			switch (i) {
 			case 3:
+			case 5:
 				sen = (sensor_info_t*)des_info->sensor_info[0];
 				if(sen == NULL)
 					sen = (sensor_info_t*)des_info->sensor_info[1];
@@ -1480,6 +1515,25 @@ static int32_t test_lcrc_fault_inject(struct diag_node_info_s * node, int32_t in
 		}
 	}
 	return 0;
+}
+
+static void video_tun_crc_diag_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node)
+{
+	node_info_t sub_node_info;
+	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
+	sub_node_info.mask = 0x20;  // bit5
+	sub_node_info.reg_addr = 0x341;  // tun crc
+	sub_node_info.subid = MAX96714_TUN_CRC_ERR;
+	sub_node_info.subevent_id = LINK_ALL_FLAG;
+	sub_node_info.subtype = DES_VID_PXL_CRC_ERR_0;
+	sub_node_info.fault_clear = tun_crc_fault_clear;
+	sub_node_info.cb_data = (void*)max96714_info;
+	sub_node_info.test_fault_inject = test_lcrc_fault_inject;	//inject fault use serial inject, same as lcrc
+	if (parent_node == NULL) {
+		node_init(max96714_info, sub_node_info);
+	} else {
+		sub_node_init(max96714_info, parent_node, sub_node_info);
+	}
 }
 
 static void video_line_crc_diag_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node)
@@ -1633,6 +1687,14 @@ static int32_t max96714_diag_enable(deserial_info_t *max96714_info)
 	if (ret < 0)
 		vin_err("deserial init fail!\n");
 
+	if (max96714_info->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
+		pdata = max96714_tunnel_diag_cfg;
+		setting_size = sizeof(max96714_tunnel_diag_cfg)/sizeof(uint32_t)/2;
+		ret = vin_write_array(bus, deserial_addr, REG16_VAL8, setting_size, pdata);
+		if (ret < 0)
+			vin_err("deserial tunnel diag init fail!\n");
+	}
+
 	return ret;
 }
 
@@ -1684,6 +1746,9 @@ static int32_t deserializer_diag_nodes_init(deserial_info_t *max96714_info)
 	arq_max_rtra_diag_init(max96714_info, parent_node);
 	vid_pxl_crc_diag_init(max96714_info, parent_node);
 	video_line_crc_diag_init(max96714_info, parent_node);
+	if (max96714_info->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
+		video_tun_crc_diag_init(max96714_info, parent_node);
+	}
 
 	/****************************link lock*************************/
 	gpio_index = LOCK_PIN(max96714_info);

@@ -157,6 +157,8 @@ struct ipc_shm_channel_t {
 	/* statistic info */
 	struct ipc_statistic_t datalink_tx;
 	struct ipc_statistic_t datalink_rx;
+	struct ipc_recv_ts_t datalink_ts;
+	int32_t datalink_ts_enable;
 };
 
 struct ipc_shm_data_t {
@@ -171,6 +173,7 @@ struct ipc_shm_data_t {
 	int32_t wdump;
 	int32_t tsdump;
 	uint32_t dumplen;
+	int32_t datalink_ts_pre_enable;
 };
 
 struct ipcfhal_res_t {
@@ -570,7 +573,63 @@ static const struct file_operations dev_statistic_ops = {
 	.llseek 	= default_llseek,
 #endif
 };
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t dev_get_recvtimestamp(struct seq_file *s, void *unused)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	struct ipc_shm_data_t *ipcfhal_ins = (struct ipc_shm_data_t *)s->private;
+
+	seq_printf(s, "datalink_ts pre status: %s\n", (ipcfhal_ins->datalink_ts_pre_enable > 0) ? "enabled" : "disabled");
+	seq_printf(s, "%s\n", "DataLink:");
+	seq_printf(s, "\t\t\t%20s %20s %20s %20s %20s\n", "read_before_ts/ns", "callback_ts/ns", "read_after_ts/ns", "read_wait_time/ns", "max_ts_diff/ns");
+	for (uint32_t ch = 0; ch < ipcfhal_ins->num_chans; ch++) {
+		seq_printf(s, "\tINS%uCH%u RX:\t%20llu %20llu %20llu %20llu %20llu\n",
+				ipcfhal_ins->instance, ch,
+				ipcfhal_ins->channel[ch].datalink_ts.max_rd_before_ts,
+				ipcfhal_ins->channel[ch].datalink_ts.max_cb_ts,
+				ipcfhal_ins->channel[ch].datalink_ts.max_rd_after_ts,
+				ipcfhal_ins->channel[ch].datalink_ts.max_ts_wait,
+				ipcfhal_ins->channel[ch].datalink_ts.max_ts_diff
+		);
+	}
+
+	return 0;
+}
+
+static ssize_t dev_set_recvtimestamp(struct file *filp, const char __user *buf,
+				 size_t len, loff_t *ppos)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	struct seq_file *s = (struct seq_file *)filp->private_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	struct ipc_shm_data_t *ipcfhal_ins = (struct ipc_shm_data_t *)s->private;
+
+	if (kstrtoint_from_user(buf, len, 10, &ipcfhal_ins->datalink_ts_pre_enable) != 0) {
+		shm_err("[%u][x]Failed to parse datalink_ts_pre_enable.\n", ipcfhal_ins->instance);
+		return -EINVAL;
+	}
+
+	return (ssize_t)len;
+}
+
+static int32_t dev_debug_recvtimestamp_open(struct inode *inodep, struct file *filp)
+{
+	return single_open(filp, dev_get_recvtimestamp, inodep->i_private);
+}
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+static const struct file_operations dev_recvtimestamp_ops = {
+	.owner		= THIS_MODULE,
+	.open		= dev_debug_recvtimestamp_open,
+	.read		= seq_read,
+	.write		= dev_set_recvtimestamp,
+	.release	= single_release,
+	.llseek 	= seq_lseek,
+};
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static int32_t dev_debugfs_init(struct ipc_shm_data_t *ipcfhal_ins)
 {
 	struct dentry *dentry_pointer;
@@ -631,6 +690,16 @@ static int32_t dev_debugfs_init(struct ipc_shm_data_t *ipcfhal_ins)
 			ipcfhal_ins->debugfs, ipcfhal_ins, &dev_statistic_ops);
 	if (IS_ERR_OR_NULL((const void *)dentry_pointer)) {
 		shm_err("[%u][x]Create file[statistic] failed\n", ipcfhal_ins->instance);
+		debugfs_remove_recursive(ipcfhal_ins->debugfs);
+		ipcfhal_ins->debugfs = NULL;
+		return 0;
+	}
+
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	dentry_pointer = debugfs_create_file("recvtimestamp", S_IFREG | S_IRUGO,
+			ipcfhal_ins->debugfs, ipcfhal_ins, &dev_recvtimestamp_ops);
+	if (IS_ERR_OR_NULL((const void *)dentry_pointer)) {
+		shm_err("[%u][x]Create file[recvtimestamp] failed\n", ipcfhal_ins->instance);
 		debugfs_remove_recursive(ipcfhal_ins->debugfs);
 		ipcfhal_ins->debugfs = NULL;
 		return 0;
@@ -787,6 +856,13 @@ static int32_t hal_channel_manage_init(struct ipc_shm_data_t *ipcfhal_ins,
 		osal_mutex_unlock(&channel->channel_lock);
 		return -ENOMEM;
 	}
+
+	/*for debug*/
+	channel->datalink_ts_enable = ipcfhal_ins->datalink_ts_pre_enable;
+	if (channel->datalink_ts_enable <= 0) {
+		memset(&channel->datalink_ts, 0, sizeof(struct ipc_recv_ts_t));
+	}
+
 	/*init sem read*/
 	osal_spin_lock_irqsave(&channel->rxfifo_lock, &spinlock_flags);
 	osal_sema_init(&channel->sem_read, 0);//init sem to 0
@@ -921,6 +997,7 @@ static int32_t check_callback_param(struct ipc_shm_data_t *ipcfhal_ins, int32_t 
 	return 0;
 }
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t put_data_tofifo(struct ipc_shm_data_t *ipcfhal_ins, int32_t instance, int32_t chan_id,
 			       uint8_t *buf, uint64_t size)
 {
@@ -967,6 +1044,11 @@ static int32_t put_data_tofifo(struct ipc_shm_data_t *ipcfhal_ins, int32_t insta
 	}
 
 	if (save_sta) {
+		/* for debug */
+		if (channel->datalink_ts_enable > 0) {
+			channel->datalink_ts.cur_cb_ts = osal_time_get_ns();
+		}
+
 		osal_sema_up(&channel->sem_read);
 		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 		shm_dbg("[%d][%d] success fifo in len %llu\n", instance, chan_id, size);
@@ -1413,9 +1495,13 @@ static int32_t read_data_tobuf(struct ipcfhal_read_data_t *data, struct ipc_shm_
 
 #ifdef __QNX__
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static ssize_t _hal_ipc_shm_read(struct ipcfhal_file_chan_t *hal_file_chan, char __user *buf,
 				size_t count, loff_t *ppos)
 #else
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 static ssize_t hal_ipc_shm_read(struct file *filp, char __user *buf,
 				size_t count, loff_t *ppos)
 #endif
@@ -1431,6 +1517,8 @@ static ssize_t hal_ipc_shm_read(struct file *filp, char __user *buf,
 	struct ipc_shm_channel_t *channel = NULL;
 	const char *cur_comm = current->comm;
 	int32_t cur_pid = task_pid_nr(current);
+	uint64_t ts_diff = 0llu;
+	struct ipc_recv_ts_t *datalink_ts = NULL;
 
 #ifdef __QNX__
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
@@ -1468,6 +1556,13 @@ static ssize_t hal_ipc_shm_read(struct file *filp, char __user *buf,
 	if (ipcfhal_ins->tsdump == (int32_t)ch) {
 		dev_print_timestamp("rx sm sta", ins, ch);
 	}
+
+	//for debug
+	datalink_ts = &channel->datalink_ts;
+	if (channel->datalink_ts_enable > 0) {
+		datalink_ts->cur_rd_before_ts = osal_time_get_ns();
+	}
+
 	if (unlikely(pdata->timeout == 0)) {
 #ifdef __QNX__
 		if (sem_trywait((sem_t *)&channel->sem_read)) {
@@ -1496,6 +1591,11 @@ static ssize_t hal_ipc_shm_read(struct file *filp, char __user *buf,
 		}
 	}
 
+	//for debug
+	if (channel->datalink_ts_enable > 0) {
+		datalink_ts->cur_rd_after_ts = osal_time_get_ns();
+	}
+
 	if (ipcfhal_ins->tsdump == (int32_t)ch) {
 		dev_print_timestamp("rx sm end", ins, ch);
 	}
@@ -1512,6 +1612,19 @@ static ssize_t hal_ipc_shm_read(struct file *filp, char __user *buf,
 	if (ipcfhal_ins->tsdump == (int32_t)ch) {
 		dev_print_timestamp("rx rd end", ins, ch);
 	}
+
+	//for debug
+	if (channel->datalink_ts_enable > 0) {
+		ts_diff = datalink_ts->cur_rd_after_ts - datalink_ts->cur_cb_ts;
+		if (ts_diff > datalink_ts->max_ts_diff) {
+			datalink_ts->max_ts_diff = ts_diff;
+			datalink_ts->max_ts_wait = datalink_ts->cur_rd_after_ts - datalink_ts->cur_rd_before_ts;
+			datalink_ts->max_rd_before_ts = datalink_ts->cur_rd_before_ts;
+			datalink_ts->max_cb_ts = datalink_ts->cur_cb_ts;
+			datalink_ts->max_rd_after_ts = datalink_ts->cur_rd_after_ts;
+		}
+	}
+
 	shm_dbg("[%u][%u] %s(%d) channel thread priority:\n"
 		"static_prio[%d] normal_prio[%d] rt_priority[%d].\n",
 		ins, ch, cur_comm, cur_pid,

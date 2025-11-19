@@ -3,7 +3,7 @@
  * @
  * @NO{S17E10C02}
  * @ASIL{B}
- * @Requirement ID {SSR-S09E04C04-00004, SSR-S09E04C04-00006, SSR-S09E04C04-00014}
+ * @Requirement ID {SYSSW-SSR-S17E10C02-00005}
  * @Copyright (c) 2023 by horizon, All Rights Reserved.
  */
 /***************************************************************************
@@ -46,44 +46,74 @@
 
 #define HOBOT_IOMMU_LSW_MASK_BIT		(0x4U)
 #define HOBOT_IOMMU_LSR_MASK_BIT		(0x2U)
-#define HOBOT_IOMMU_LS_MASK_BIT			HOBOT_IOMMU_LSW_MASK_BIT | HOBOT_IOMMU_LSW_MASK_BIT
+#define HOBOT_IOMMU_LS_MASK_BIT			HOBOT_IOMMU_LSW_MASK_BIT | HOBOT_IOMMU_LSR_MASK_BIT
 #define HOBOT_IOMMU_PARITY_MASK_BIT		(0x1U)
 
 #define HOBOT_IOMMU_FUSA_MASK			HOBOT_IOMMU_LS_MASK_BIT | HOBOT_IOMMU_PARITY_MASK_BIT
 
-#define HOBOT_LITEMMU_VDSP_IDMA_HWID	(0x0U)
-#define HOBOT_LITEMMU_VDSP_CORE_HWID	(0x1U)
+#define HOBOT_LITEMMU_VDSP_CORE_HWID	(0x0U)
+#define HOBOT_LITEMMU_VDSP_IDMA_HWID	(0x1U)
 #define HOBOT_LITEMMU_CAM_HWID			(0x2U)
+
+#define HOBOT_LITEMMU_TIMEOUT			(200)
+#define HOBOT_LITEMMU_SELFCHECK_TIMEOUT	(10)
+
+#define LITEMMU_REG_CHECK_TIME			(3u)
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct hobot_iommu_stl_map g_vdsp_idma_litemmu_stl_map [] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	{"parity error", HOBOT_IOMMU_PARITY_MASK_BIT, 0, 0, EventId_ParityErr},
+	{"parity error", HOBOT_IOMMU_PARITY_MASK_BIT, 10, 27, EventId_ParityErr, true},
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	{"lock step read error", HOBOT_IOMMU_LSR_MASK_BIT, 0, 0, EventId_LockstepErr},
+	{"lock step read error", HOBOT_IOMMU_LSR_MASK_BIT, 10, 26, EventId_LockstepErr, true},
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	{"lock step write error", HOBOT_IOMMU_LSW_MASK_BIT, 0, 0, EventId_LockstepErr},
+	{"lock step write error", HOBOT_IOMMU_LSW_MASK_BIT, 10, 26, EventId_LockstepErr, false},
 };
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct hobot_iommu_stl_map g_vdsp_core_litemmu_stl_map [] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	{"parity error", HOBOT_IOMMU_PARITY_MASK_BIT, 0, 0, EventId_ParityErr},
+	{"parity error", HOBOT_IOMMU_PARITY_MASK_BIT, 10, 25, EventId_ParityErr, true},
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	{"lock step read error", HOBOT_IOMMU_LSR_MASK_BIT, 0, 0, EventId_LockstepErr},
+	{"lock step read error", HOBOT_IOMMU_LSR_MASK_BIT, 10, 24, EventId_LockstepErr, true},
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	{"lock step write error", HOBOT_IOMMU_LSW_MASK_BIT, 0, 0, EventId_LockstepErr},
+	{"lock step write error", HOBOT_IOMMU_LSW_MASK_BIT, 10, 24, EventId_LockstepErr, false},
 };
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct hobot_iommu_stl_map g_cam_litemmu_stl_map [] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	{"parity error", HOBOT_IOMMU_PARITY_MASK_BIT, 0, 0, EventId_ParityErr},
+	{"parity error", HOBOT_IOMMU_PARITY_MASK_BIT, 7, 158, EventId_ParityErr, true},
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	{"lock step read error", HOBOT_IOMMU_LSR_MASK_BIT, 0, 0, EventId_LockstepErr},
+	{"lock step read error", HOBOT_IOMMU_LSR_MASK_BIT, 7, 157, EventId_LockstepErr, true},
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	{"lock step write error", HOBOT_IOMMU_LSW_MASK_BIT, 0, 0, EventId_LockstepErr},
+	{"lock step write error", HOBOT_IOMMU_LSW_MASK_BIT, 7, 157, EventId_LockstepErr, false},
 };
+
+static void hobot_litemmu_readlcheck(struct hobot_iommu *iommu, void __iomem* reg_addr, uint32_t data)
+{
+	uint32_t i = 0;
+	uint32_t readback_val = 0;
+	int32_t ret = 0;
+
+	for (i = 0; i < LITEMMU_REG_CHECK_TIME; i++) {
+		readback_val = readl(reg_addr);
+
+		if (readback_val == data) {
+			/* update reg value record */
+			break;
+		}
+	}
+
+	if (LITEMMU_REG_CHECK_TIME == i) {
+		osal_pr_err("Litemmu write-readback ckecking failed:[0x%pK] wish[0x%x] but[0x%x].\n",
+				reg_addr, data, readback_val);
+		ret = diag_send_event_software((uint16_t)iommu->module_id, (uint16_t)EventId_RBackErr, (uint8_t)CF_LEVEL, (uint8_t)EventStaFail);
+		if (ret != 0) {
+			osal_pr_err("Litemmu diag send event software failed\n");
+		}
+	}
+}
 
 static void hb_iommu_fusa_reg_set(struct hobot_iommu *iommu, uint32_t offset, uint32_t input_value)
 {
@@ -93,8 +123,7 @@ static void hb_iommu_fusa_reg_set(struct hobot_iommu *iommu, uint32_t offset, ui
 	value = readl(iommu->reg + offset);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	writel(HOBOT_IOMMU_STL_PWD_EN, iommu->reg + HOBOT_IOMMU_STL_PWD_OFFSET);
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-	writel((value & input_value), iommu->reg + offset);
+	writel((value | input_value), iommu->reg + offset);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	writel(HOBOT_IOMMU_STL_PWD_DEFAULT, iommu->reg + HOBOT_IOMMU_STL_PWD_OFFSET);
 }
@@ -109,6 +138,7 @@ static void hb_iommu_fusa_reg_clear(struct hobot_iommu *iommu, uint32_t offset, 
 	writel(HOBOT_IOMMU_STL_PWD_EN, iommu->reg + HOBOT_IOMMU_STL_PWD_OFFSET);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	writel(value & (~input_value), iommu->reg + offset);
+	hobot_litemmu_readlcheck(iommu, iommu->reg + offset, value & (~input_value));
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	writel(HOBOT_IOMMU_STL_PWD_DEFAULT, iommu->reg + HOBOT_IOMMU_STL_PWD_OFFSET);
 }
@@ -130,9 +160,9 @@ static void hobot_iommu_stl_clear_irq(struct hobot_iommu *iommu)
 static void hobot_iommu_stl_enable_irq(struct hobot_iommu *iommu, uint32_t enable)
 {
 	if (enable == 0U) {
-		hb_iommu_fusa_reg_clear(iommu, HOBOT_IOMMU_IRQ_MASK_OFFSET, HOBOT_IOMMU_FUSA_MASK);
-	} else {
 		hb_iommu_fusa_reg_set(iommu, HOBOT_IOMMU_IRQ_MASK_OFFSET, HOBOT_IOMMU_FUSA_MASK);
+	} else {
+		hb_iommu_fusa_reg_clear(iommu, HOBOT_IOMMU_IRQ_MASK_OFFSET, HOBOT_IOMMU_FUSA_MASK);
 	}
 }
 
@@ -182,7 +212,7 @@ static u16 hobot_iommu_hw_err_check(struct hobot_iommu *iommu, u16 err_code, u8 
 			match_flag = 1;
 			hb_iommu_fusa_reg_get(iommu, HOBOT_IOMMU_STATUS_MASK_OFFSET, &status);
 			status &= inject_map[i].mask_bit;
-			hb_iommu_fusa_reg_clear(iommu, HOBOT_IOMMU_STATUS_MASK_OFFSET, status);
+			hb_iommu_fusa_reg_set(iommu, HOBOT_IOMMU_STATUS_MASK_OFFSET, status);
 			if (status != 0u)
 				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 				event_id = inject_map[i].event_id;
@@ -193,8 +223,9 @@ static u16 hobot_iommu_hw_err_check(struct hobot_iommu *iommu, u16 err_code, u8 
 	if (match_flag == 0u) {
 		event_id = (u16)EventId_IrqErr;
 	} else {
-		if (tmp_status == 0u)
+		if (tmp_status == 0u) {
 			event_id = (u16)EventId_IntMisinfoErr;
+		}
 	}
 
 	(void)memcpy(payload, (u8 *)&tmp_status, sizeof(tmp_status));
@@ -215,7 +246,7 @@ static s32 hobot_iommu_hw_injection(struct hobot_iommu *iommu, u16 err_code, u16
 		return -EFAULT;
 	}
 	if (inject_map[source_id].err_code != err_code) {
-		osal_pr_err("%s wrong err_code %d\n", __func__, err_code);
+		osal_pr_err("%s wrong err_code %d, should be %d\n", __func__, err_code, inject_map[source_id].err_code);
 		return -EFAULT;
 	}
 	hb_iommu_fusa_reg_set(iommu, HOBOT_IOMMU_SET_MASK_OFFSET, inject_map[source_id].mask_bit);
@@ -299,7 +330,11 @@ static int32_t hb_iommu_stl_inject_cb(void *dev, struct diag_cb_info* cb_info)
 	iommu->hb_iommu_stl->stl_ops.stl_enable(iommu);
 
 	ret = hobot_iommu_hw_injection(iommu, fchm_err_code, err_source_id);
+#ifdef __linux__
 	osal_msleep(2);
+#else
+	osal_msleep(100);
+#endif
 
 	iommu->hb_iommu_stl->stl_ops.stl_disable(iommu);
 	osal_pr_debug("%s: litemmu %d err_code %d source_id %d done\n", __func__,
@@ -329,6 +364,7 @@ static int32_t hb_iommu_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info
 	u32 size;
 	struct hobot_iommu *iommu;
 	struct hobot_iommu_stl_map *inject_map;
+	int32_t ret;
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	iommu = (struct hobot_iommu *) dev;
@@ -337,19 +373,24 @@ static int32_t hb_iommu_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info
 	osal_pr_info("%s: litemmu%d start\n", __func__, iommu->hw_id);
 
 	iommu->hb_iommu_stl->stl_ops.stl_enable(iommu);
-	osal_complete_reinit(&iommu->hb_iommu_stl->selfcheck_comp);
 	for (i = 0; i < size; i++) {
+		if (!inject_map[i].selfcheck)
+			continue;
+		osal_complete_reinit(&iommu->hb_iommu_stl->selfcheck_comp);
 		hb_iommu_fusa_reg_set(iommu, HOBOT_IOMMU_SET_MASK_OFFSET, inject_map[i].mask_bit);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-		if (osal_complete_wait_interruptible_timeout(&iommu->hb_iommu_stl->selfcheck_comp, (uint64_t)(HZ)) == 0u) {
+		ret = osal_complete_wait_interruptible_timeout(&iommu->hb_iommu_stl->selfcheck_comp, (uint64_t)HOBOT_LITEMMU_TIMEOUT);
+		if (ret == 0) {
 			osal_pr_err("Selfcheck get inject(%d %d) timeout\n", inject_map[i].fchm_id, inject_map[i].err_code);
-			return -EFAULT;
+		} else if (ret < 0) {
+			osal_pr_err("Selfcheck get inject(%d %d) interrupted\n", inject_map[i].fchm_id, inject_map[i].err_code);
+		} else {
+			osal_pr_debug("Selfcheck get inject(%d %d) done\n", inject_map[i].fchm_id, inject_map[i].err_code);
 		}
 	}
 
 	iommu->hb_iommu_stl->stl_ops.stl_disable(iommu);
-	osal_pr_info("%s: litemmu%d done\n", __func__, iommu->hw_id);	
+	osal_pr_info("%s: litemmu%d done\n", __func__, iommu->hw_id);
 
 	return 0;
 }
@@ -579,15 +620,17 @@ static int32_t hobot_iommu_stl_register(uint32_t hw_id)
 	diag_info.clear_cb = hb_iommu_stl_clear_cb;
 	diag_info.periodic_check_cb = hb_iommu_stl_periodic_check_cb;
 	diag_info.data = iommu;
+	osal_complete_init(&hb_iommu_stl->selfcheck_comp);
 
 	(void)diag_set_stl_location(diag_info.module_id, (s8)KERNEL_SPACE_STL);
 	ret = diag_fusa_func_register(&diag_info);
 	if (ret < 0) {
 		osal_pr_err("%s: diag_fusa_func_register fail, ret(%d)\n", __func__, ret);
 		osal_kfree((void *)hb_iommu_stl);
+		iommu->hb_iommu_stl = NULL;
 		return -EFAULT;
 	}
-	osal_complete_init(&hb_iommu_stl->selfcheck_comp);
+	iommu->hb_iommu_stl->stl_ops.stl_enable(iommu);
 
 	osal_pr_info("%s: litemmu%d done\n", __func__, hw_id);
 
@@ -600,6 +643,7 @@ static void hobot_iommu_stl_unregister(uint32_t hw_id)
 
 	iommu = hobot_iommu_get_drvdata(hw_id);
 	if (iommu != NULL) {
+		iommu->hb_iommu_stl->stl_ops.stl_disable(iommu);
 		hobot_iommu_stl_ops_deinit(iommu->hb_iommu_stl);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		diag_fusa_func_unregister(hobot_iommu_stl_get_module_id(hw_id));
@@ -623,7 +667,8 @@ static void hobot_iommu_stl_unregister(uint32_t hw_id)
  * @callergraph
  * @design
  */
-static int32_t __init hobot_iommu_stl_init(void)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t hobot_iommu_stl_init(void)
 {
 	s32 ret = 0;
 	u32 i, j;
@@ -654,7 +699,8 @@ static int32_t __init hobot_iommu_stl_init(void)
  * @callergraph
  * @design
  */
-static void __exit hobot_iommu_stl_exit(void)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+void hobot_iommu_stl_exit(void)
 {
 	u32 i;
 

@@ -159,7 +159,7 @@ static int32_t isp_set_attach_by_flow(uint32_t flow_id, isp_attach_pipe_t *ctx_a
 		return HB_FAILURE;
 	}
 
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 	isp_pipe = ctx_attach->hw_id * (((uint32_t)ISP_SOC_SLOTS_MAX / ISP_IP_MAX)) + ctx_attach->slot_id;
 
 	p_fw_ctx->attach.logic_attach[flow_id].hw_id = ctx_attach->hw_id;
@@ -176,7 +176,7 @@ static int32_t isp_set_attach_by_flow(uint32_t flow_id, isp_attach_pipe_t *ctx_a
 
 	acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr = (acamera_isp_ctx_ptr_t)get_ctx_ptr(
 		p_fw_ctx->attach.logic_attach[flow_id].hw_id, p_fw_ctx->attach.logic_attach[flow_id].slot_id);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	sensor_private_t *priv = (sensor_private_t *)acamera_isp_ctx_ptr->fsmgr.sensor_fsm.drv_priv;
 	sensor_param_t *cfg = &priv->param;
 	if ((sensor_param_t *)HB_NULL == cfg) {
@@ -531,7 +531,7 @@ static int32_t isp_set_output_attr(struct vio_video_ctx *vctx, isp_ochn_attr_t *
 	isp_ctx_t *p_isp_ctx = (isp_ctx_t *)HB_NULL;
 	isp_attach_pipe_t *ctx_attach = HB_NULL;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
 		LOG(LOG_ERR, "[flow%d]p_hw_ctx is = %pK null", vctx->flow_id, p_hw_ctx);
@@ -722,6 +722,7 @@ static int32_t isp_pipe_exit_internal(uint32_t hw_id, uint32_t slot_id, isp_ctx_
 * @callergraph
 * @design
 */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t isp_pipe_exit_update_isp_fw_ctx_t(isp_hw_ctx_t *p_hw_ctx, const uint32_t slot_id)
 {
 	uint32_t isp_pipe;
@@ -735,7 +736,7 @@ static int32_t isp_pipe_exit_update_isp_fw_ctx_t(isp_hw_ctx_t *p_hw_ctx, const u
 		return HB_FAILURE;
 	}
 
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 	isp_pipe = p_hw_ctx->hw_id * (((uint32_t)ISP_SOC_SLOTS_MAX / ISP_IP_MAX)) + slot_id;
 	ret = isp_get_isp_flow_id(p_hw_ctx->hw_id, slot_id, &flow_id);
 	if (ret < 0)
@@ -814,7 +815,7 @@ static int32_t isp_slot_exit(uint32_t hw_id, uint32_t slot_id)
 		return HB_FAILURE;
 	}
 	acamera_isp_ctx_ptr = (acamera_isp_ctx_ptr_t)get_ctx_ptr(p_hw_ctx->hw_id, slot_id);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	priv = (sensor_private_t *)acamera_isp_ctx_ptr->fsmgr.sensor_fsm.drv_priv;
 	cfg = &priv->param;
 
@@ -1078,7 +1079,7 @@ static int32_t isp_pipe_stop(struct vio_video_ctx *vctx)
 	uint32_t counter_sensor;
 	uint8_t status;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
 		LOG(LOG_ERR, "[flow%d]p_hw_ctx is = %pK null", vctx->flow_id, p_hw_ctx);
@@ -1177,7 +1178,7 @@ static int32_t isp_video_streamoff(struct vio_video_ctx *vctx)
 	if (vdev->id == VNODE_ID_SRC) {
 		ret = isp_pipe_stop(vctx);
 		isp_get_slot_by_ctx(vctx, &slot_id);
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		p_hw_ctx = vctx->device;
 		LOG_PR_INFO("[hw%d][slot%d][S%d]isp_video_streamoff", p_hw_ctx->hw_id, slot_id, vctx->flow_id);
 	}
@@ -1208,7 +1209,7 @@ static int32_t isp_slot_start(struct vio_video_ctx *vctx)
 	isp_hw_ctx_t *p_hw_ctx = HB_NULL;
 	uint32_t slot_id;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
 		LOG(LOG_ERR, "[flow%d]p_hw_ctx is = %pK null", vctx->flow_id, p_hw_ctx);
@@ -1425,7 +1426,7 @@ static int32_t isp_video_reqbufs_src(struct vio_video_ctx *vctx, uint32_t slot_i
 	if (p_isp_ctx->is_sensor ) {
 		p_acamera_ctx = (acamera_isp_ctx_ptr_t)get_ctx_ptr(p_hw_ctx->hw_id, slot_id);
 		p_fsm = &p_acamera_ctx->fsmgr.sensor_fsm;
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		sensor_private_t *priv = (sensor_private_t *)p_acamera_ctx->fsmgr.sensor_fsm.drv_priv;
 		sensor_param_t *cfg = &priv->param;
 		if ((sensor_param_t *)HB_NULL == cfg) {
@@ -1531,7 +1532,7 @@ static int32_t isp_video_reqbufs_src(struct vio_video_ctx *vctx, uint32_t slot_i
 static int32_t isp_video_reqbufs(struct vio_video_ctx *vctx, struct vbuf_group_info *group_attr)
 {
 	int32_t ret = HB_SUCCESS;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	isp_hw_ctx_t *p_hw_ctx = vctx->device;
 	uint32_t slot_id;
 	uint32_t ochn_data_width;
@@ -1594,11 +1595,14 @@ static int32_t isp_video_reqbufs(struct vio_video_ctx *vctx, struct vbuf_group_i
 		group_attr->info[0].buf_attr.vstride = group_attr->info[0].buf_attr.height;
 
 		if (p_isp_ctx->ochn_attr.stream_output_mode == STREAM_OUTPUT_MODE_DISABLE) {
-			p_isp_ctx->ochn_wstride = group_attr->info[0].buf_attr.wstride;
 			p_isp_ctx->ochn_format = group_attr->info[0].buf_attr.format;
 		} else {
+			//J6E ISP-otf-YNR-otf-PYM format YUV420 or ISP-otf-PYM YUV422
+			//J6P ISP-otf-YNR-otf-PYM format YUV420
+			//J6B ISP-otf-PYM format YUV422_y12bit
 			p_isp_ctx->ochn_format = (int32_t)MEM_PIX_FMT_NV12;
 		}
+		p_isp_ctx->ochn_wstride = group_attr->info[0].buf_attr.wstride;
 	}
 
 	LOG(LOG_NOTICE,
@@ -1635,7 +1639,7 @@ static int32_t isp_get_pub_attr(struct vio_video_ctx *vctx, isp_attr_t *isp_attr
 	isp_hw_ctx_t *p_hw_ctx;
 	uint32_t slot_id;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
 		LOG(LOG_ERR, "[flow%d]p_hw_ctx is = %pK null", vctx->flow_id, p_hw_ctx);
@@ -1685,7 +1689,7 @@ static int32_t isp_get_ochn_attr(struct vio_video_ctx *vctx, isp_ochn_attr_t *oc
 	isp_hw_ctx_t *p_hw_ctx;
 	uint32_t slot_id;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
 		LOG(LOG_ERR, "[flow%d]p_hw_ctx is = %pK null", vctx->flow_id, p_hw_ctx);
@@ -1735,7 +1739,7 @@ static int32_t isp_get_ichn_attr(struct vio_video_ctx *vctx, isp_ichn_attr_t *ic
 	isp_hw_ctx_t *p_hw_ctx;
 	uint32_t slot_id;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
 		LOG(LOG_ERR, "[flow%d]p_hw_ctx is = %pK null", vctx->flow_id, p_hw_ctx);
@@ -1856,7 +1860,7 @@ static int32_t isp_set_output_crop_enable(uint32_t hw_id, uint32_t slot_id, cons
 		return HB_FAILURE;
 	}
 
-	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],  ## violation reason 10_5_violation
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],  ## violation reason SYSSW_V_10.5_01
 	u8ret = application_command_impl_with_id(hw_id, slot_id, TIMAGE, IMAGE_CROP_ENABLE_ID,
 						 (uint32_t)output_crop_cfg->enable, COMMAND_SET, &ret_value);
 	if (u8ret != (uint8_t)HB_SUCCESS) {
@@ -1899,7 +1903,7 @@ static int32_t isp_set_output_crop(uint32_t hw_id, uint32_t slot_id, const crop_
 		return HB_FAILURE;
 	}
 
-	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],	## violation reason 10_5_violation
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],	## violation reason SYSSW_V_10.5_01
 	u8ret = application_command_impl_with_id(hw_id, slot_id, TIMAGE, IMAGE_CROP_ENABLE_ID,
 						 (uint32_t)output_crop_cfg->enable, COMMAND_SET, &ret_value);
 	if (u8ret != (uint8_t)HB_SUCCESS) {
@@ -1951,7 +1955,7 @@ static int32_t isp_set_preset_mode(uint32_t hw_id, uint32_t slot_id, const senso
 	sensor_param_t *cfg = (sensor_param_t *)HB_NULL;
 
 	acamera_isp_ctx_ptr = (acamera_isp_ctx_ptr_t)get_ctx_ptr(hw_id, slot_id);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	priv = (sensor_private_t *)acamera_isp_ctx_ptr->fsmgr.sensor_fsm.drv_priv;
 	cfg = &priv->param;
 
@@ -2288,12 +2292,12 @@ static int32_t isp_streamon_crossbar_cfg(struct vio_video_ctx *vctx, isp_hw_ctx_
 {
 	if (SCHED_MODE_PASS_THRU == p_hw_ctx->sched_mode) {
 		if (p_isp_ctx->isp_attr.channel.slot_id != p_isp_ctx->cim_channel) {
-			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
-			//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason 10_7_violation
-			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason 20_7_violation
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason SYSSW_V_10.4_01
+			//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason SYSSW_V_10.7_01
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_01
 			camsys_set_wt_ctrl(p_hw_ctx->hw_id, WT_CFG(slot_id, p_isp_ctx->cim_channel));
 
-			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 			acamera_frontend_stream_crossbar_stream1_source_write(phy_addr_isp(p_hw_ctx->hw_id),
 									      p_isp_ctx->cim_channel);
 		} else {
@@ -2359,8 +2363,6 @@ static int32_t isp_streamon_fsm_cfg_start(struct vio_video_ctx *vctx)
 	int32_t ret;
 	uint32_t hw_id;
 	uint32_t slot_id;
-	uint32_t i;
-	uint32_t count;
 	uint64_t flags = 0;
 	struct vio_subdev *vdev;
 	struct vio_node *vnode;
@@ -2371,11 +2373,11 @@ static int32_t isp_streamon_fsm_cfg_start(struct vio_video_ctx *vctx)
 	acamera_isp_ctx_ptr_t p_acamera_ctx;
 	isp_attach_pipe_t *ctx_attach = HB_NULL;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	vdev = vctx->vdev;
 	vnode = vdev->vnode;
 	framemgr = &vdev->framemgr;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	hw_id = p_hw_ctx->hw_id;
 	isp_get_slot_by_ctx(vctx, &slot_id);
@@ -2456,11 +2458,8 @@ static int32_t isp_streamon_fsm_cfg_start(struct vio_video_ctx *vctx)
 		LOG_PR_INFO("[hw%d][slot%d]isp restart after stop", hw_id, slot_id);
 		if (HB_FALSE == p_isp_ctx->is_remote && p_hw_ctx->sched_mode != SCHED_MODE_PASS_THRU) {
 			vio_e_barrier_irqs(framemgr, flags);
-			count = framemgr->queued_count[FS_FREE];
-			for (i = 0; i < count; i++) {
-				vframe = peek_frame(framemgr, FS_FREE);
-				trans_frame(framemgr, vframe, FS_USED);
-			}
+			vframe = peek_frame(framemgr, FS_FREE);
+			trans_frame(framemgr, vframe, FS_USED);
 			vio_x_barrier_irqr(framemgr, flags);
 			framemgr_print_queues(framemgr);
 		}
@@ -2521,7 +2520,7 @@ static int32_t isp_video_streamon(struct vio_video_ctx *vctx)
 	if (vctx->id == VNODE_ID_SRC) {
 		vdev = vctx->vdev;
 		vnode = vdev->vnode;
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		p_hw_ctx = vctx->device;
 		if (p_hw_ctx == HB_NULL) {
 			LOG(LOG_ERR, "[flow%d][ctx%d]p_hw_ctx is null", vctx->flow_id, vctx->ctx_id);
@@ -2688,7 +2687,7 @@ static int32_t isp_set_attr_save_param(struct vio_video_ctx *vctx, isp_hw_ctx_t 
 	ctx_attach->slot_id = isp_attr->channel.slot_id;
 	ctx_attach->ctx_id = vctx->ctx_id;
 
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 	ctx_attach->isp_pipe =
 		isp_attr->channel.hw_id * ((uint32_t)(ISP_SOC_SLOTS_MAX / ISP_IP_MAX)) + isp_attr->channel.slot_id;
 
@@ -2741,7 +2740,7 @@ static int32_t isp_set_attr(struct vio_video_ctx *vctx, const isp_attr_t *isp_at
 		return ret;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
 		LOG(LOG_ERR, "[flow%d][ctx%d]p_hw_ctx is = %pK null", vctx->flow_id, vctx->ctx_id, p_hw_ctx);
@@ -2829,7 +2828,7 @@ static int32_t isp_set_ichn_attr(struct vio_video_ctx *vctx, const isp_ichn_attr
 	isp_ctx_t *p_isp_ctx;
 	uint32_t slot_id;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
 		LOG(LOG_ERR, "[flow%d]p_hw_ctx is = %pK null", vctx->flow_id, p_hw_ctx);
@@ -2918,7 +2917,7 @@ static int32_t isp_set_ochn_attr(struct vio_video_ctx *vctx, isp_ochn_attr_t *oc
 	isp_ctx_t *p_isp_ctx;
 	uint32_t slot_id;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
 		LOG(LOG_ERR, "[ctx%d]p_hw_ctx is = %pK null", vctx->ctx_id, p_hw_ctx);
@@ -3130,7 +3129,7 @@ static int32_t isp_vpf_set_attr(struct vio_video_ctx *vctx, unsigned long arg)
 			return ret;
 		}
 
-		//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS],	## violation reason
+		//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS],## violation reason SYSSW_V_4.14_01
 		ret = isp_set_attr(vctx, &isp_attr);
 		if (HB_SUCCESS != ret) {
 			return ret;
@@ -3166,7 +3165,7 @@ static int32_t isp_vpf_set_inter_attr(struct vio_video_ctx *vctx, unsigned long 
 	isp_hw_ctx_t *p_hw_ctx = HB_NULL;
 	isp_attach_pipe_t *ctx_attach = HB_NULL;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	vdev = vctx->vdev;
 	vnode = vdev->vnode;
@@ -3232,9 +3231,11 @@ static int32_t isp_ochn_check_param(struct vio_subdev *vdev, isp_ctx_t* p_isp_ct
 		vdev->chn_attr.width = p_isp_ctx->isp_attr.size.width;
 		vdev->chn_attr.height = p_isp_ctx->isp_attr.size.height;
 	}
-	vdev->chn_attr.wstride = vdev->chn_attr.width;
+	vdev->chn_attr.wstride = p_isp_ctx->ochn_wstride;
 	vdev->chn_attr.vstride = vdev->chn_attr.height;
 	vdev->chn_attr.format = p_isp_ctx->ochn_format;
+	LOG_PR_INFO("[hw%d][slot%d]ochn_vdev format=%d width=%d wstride=%d", hw_id, slot_id,
+						p_isp_ctx->ochn_format, vdev->chn_attr.width, vdev->chn_attr.wstride);
 
 	if (bind_type == CHN_BIND_OTF && p_isp_ctx->ochn_attr.stream_output_mode == STREAM_OUTPUT_MODE_DISABLE) {
 		LOG(LOG_ERR, "[hw%d][slot%d]bind check steam output mode failed", hw_id, slot_id);
@@ -3388,7 +3389,7 @@ static int32_t isp_allow_bind(struct vio_subdev *vdev, struct vio_subdev *remote
 	uint32_t slot_id;
 
 	vctx = vdev->vctx[0];
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
 		LOG(LOG_ERR, "[slot%d]p_hw_ctx is = %pK null", slot_id, p_hw_ctx);
@@ -3445,7 +3446,7 @@ static int32_t isp_vpf_open(struct vio_video_ctx *vctx)
 		return HB_SUCCESS;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
 		LOG(LOG_ERR, "[flow%d]p_hw_ctx is = %pK null", vctx->flow_id, p_hw_ctx);
@@ -3569,7 +3570,7 @@ static int32_t isp_vpf_close(struct vio_video_ctx *vctx)
 
 	isp_get_slot_by_ctx(vctx, &slot_id);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
 		LOG(LOG_ERR, "[flow%d]p_hw_ctx is = %pK null", vctx->flow_id, p_hw_ctx);
@@ -3823,7 +3824,7 @@ int32_t isp_all_ctx_init(uint32_t hw_id)
 		return HB_FAILURE;
 	}
 
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 	for (i = (uint32_t)(hw_id * ISP_IP_SLOTS); i < (uint32_t)((hw_id * ISP_IP_SLOTS) + ISP_IP_SLOTS); i++) {
 		p_fw_ctx->attach.pipe_attach[i].hw_id = ISP_INVAILD_VALUE;
 		p_fw_ctx->attach.pipe_attach[i].slot_id = ISP_INVAILD_VALUE;
@@ -3832,7 +3833,7 @@ int32_t isp_all_ctx_init(uint32_t hw_id)
 		p_fw_ctx->attach.pipe_attach[i].isp_pipe = ISP_INVAILD_VALUE;
 	}
 
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 	for (i = 0; i < (uint32_t)ISP_SOC_SLOTS_MAX; i++) {
 		if ((hw_id == p_fw_ctx->attach.logic_attach[i].hw_id)
 		     || ((p_fw_ctx->attach.logic_attach[i].isp_pipe >= (uint32_t)(hw_id * ISP_IP_SLOTS))
@@ -3846,7 +3847,7 @@ int32_t isp_all_ctx_init(uint32_t hw_id)
 		}
 	}
 
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 	for (i = 0u; i < ISP_IP_SLOTS; i++) {
 		p_fw_ctx->attach.ctx_attach[hw_id][i].hw_id = ISP_INVAILD_VALUE;
 		p_fw_ctx->attach.ctx_attach[hw_id][i].slot_id = ISP_INVAILD_VALUE;
@@ -3855,7 +3856,7 @@ int32_t isp_all_ctx_init(uint32_t hw_id)
 		p_fw_ctx->attach.ctx_attach[hw_id][i].isp_pipe = ISP_INVAILD_VALUE;
 	}
 
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 	(HB_VOID) system_memset((HB_VOID *)p_hw_ctx->isp_ctx, 0x00,
 				(uint32_t)((uint32_t)ISP_IP_SLOTS * (uint32_t)sizeof(isp_ctx_t)));
 
@@ -3878,6 +3879,7 @@ int32_t isp_all_ctx_init(uint32_t hw_id)
 
 		//mutex lock init
 		osal_mutex_init(&p_isp_ctx->interrupt_ctx_mutex); /* [0, 11] */
+		osal_mutex_init(&p_isp_ctx->interlock_mutex); /* [0, 11] */
 
 		p_isp_ctx->run_algo = OPT_MODE_AUTO;
 		ret = isp_all_ctx_init_internal(hw_id, i);
