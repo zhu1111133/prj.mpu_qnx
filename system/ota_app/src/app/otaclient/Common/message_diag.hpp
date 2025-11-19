@@ -228,6 +228,17 @@ public:
 private:
 };
 
+class STMDiagUpgradeStartRes : public MessageDiag
+{
+public:
+    STMDiagUpgradeStartRes()
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kStmEnterUpdateMode)}
+    {
+    }
+
+private:
+};
+
 class DiagGetResultInd : public MessageDiag
 {
 public:
