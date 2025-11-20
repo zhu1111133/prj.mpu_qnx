@@ -54,6 +54,7 @@
 #endif
 
 #define IGNORE_PKG_VER_LOW_ERROR
+#define IGNORE_PKG_VER_FORMAT_ERROR
 
 #define AVB_ANTIROLLBACK_OFFSET \
 	0x70 /**< antirollback version offset in avb image*/
@@ -2367,7 +2368,12 @@ static int32_t parse_version_info(const char *in_version, char *out_version)
 	strtmp = strstr(in_version, "20");
 	if (strtmp == NULL) {
 		OTA_LOGERR("version:%s is format error!\n", in_version);
-		return -1;
+#ifdef IGNORE_PKG_VER_FORMAT_ERROR
+        OTA_LOGINFO("Ignore package version format error!\n");
+        return 0;
+#else
+        return -1;
+#endif
 	}
 
 	token = strsep(&strtmp, " ");
