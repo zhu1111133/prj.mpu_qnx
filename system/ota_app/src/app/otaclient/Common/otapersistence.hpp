@@ -333,6 +333,18 @@ public:
         std::ignore = per->StoreValue(FINGERPRINT, value);
     }
 
+    static String getPublicSrvData(const Persistence::Ptr& per, const String& defaultValue)
+    {
+        const String PUBLIC_SRV_DATA{"DID_F011_PublicSrvDataField"};
+        return per->GetValue(PUBLIC_SRV_DATA, defaultValue);
+    }
+
+    static void setPublicSrvData(const Persistence::Ptr& per, const String& value)
+    {
+        const String PUBLIC_SRV_DATA{"DID_F011_PublicSrvDataField"};
+        std::ignore = per->StoreValue(PUBLIC_SRV_DATA, value);
+    }
+
     static String getPackageHashTemp(const Persistence::Ptr& per, const String& defaultValue)
     {
         const String FLAG{"PackageHashTempField"};
