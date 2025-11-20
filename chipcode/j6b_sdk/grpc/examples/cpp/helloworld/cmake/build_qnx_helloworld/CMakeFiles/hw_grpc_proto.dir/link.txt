@@ -1,0 +1,2 @@
+/home/yea4sgh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/ntoaarch64-gcc-ar qc libhw_grpc_proto.a CMakeFiles/hw_grpc_proto.dir/helloworld.grpc.pb.cc.o CMakeFiles/hw_grpc_proto.dir/helloworld.pb.cc.o
+/home/yea4sgh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/ntoaarch64-gcc-ranlib libhw_grpc_proto.a

@@ -1,0 +1,2 @@
+# Hashes of file build rules.
+fa2913442bf7182cdbc16ba350050c19 helloworld.pb.cc

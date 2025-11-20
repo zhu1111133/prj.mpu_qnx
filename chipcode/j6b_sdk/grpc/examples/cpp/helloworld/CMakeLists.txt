@@ -32,15 +32,17 @@ set(hw_proto_srcs "${CMAKE_CURRENT_BINARY_DIR}/helloworld.pb.cc")
 set(hw_proto_hdrs "${CMAKE_CURRENT_BINARY_DIR}/helloworld.pb.h")
 set(hw_grpc_srcs "${CMAKE_CURRENT_BINARY_DIR}/helloworld.grpc.pb.cc")
 set(hw_grpc_hdrs "${CMAKE_CURRENT_BINARY_DIR}/helloworld.grpc.pb.h")
-# add_custom_command(
-#       OUTPUT "${hw_proto_srcs}" "${hw_proto_hdrs}" "${hw_grpc_srcs}" "${hw_grpc_hdrs}"
-#       COMMAND ${_PROTOBUF_PROTOC}
-#       ARGS --grpc_out "${CMAKE_CURRENT_BINARY_DIR}"
-#         --cpp_out "${CMAKE_CURRENT_BINARY_DIR}"
-#         -I "${hw_proto_path}"
-#         --plugin=protoc-gen-grpc="${_GRPC_CPP_PLUGIN_EXECUTABLE}"
-#         "${hw_proto}"
-#       DEPENDS "${hw_proto}")
+if(NOT CMAKE_CROSSCOMPILING)
+add_custom_command(
+      OUTPUT "${hw_proto_srcs}" "${hw_proto_hdrs}" "${hw_grpc_srcs}" "${hw_grpc_hdrs}"
+      COMMAND ${_PROTOBUF_PROTOC}
+      ARGS --grpc_out "${CMAKE_CURRENT_BINARY_DIR}"
+        --cpp_out "${CMAKE_CURRENT_BINARY_DIR}"
+        -I "${hw_proto_path}"
+        --plugin=protoc-gen-grpc="${_GRPC_CPP_PLUGIN_EXECUTABLE}"
+        "${hw_proto}"
+      DEPENDS "${hw_proto}")
+endif()
 
 # Include generated *.pb.h files
 include_directories("${CMAKE_CURRENT_BINARY_DIR}")
@@ -65,11 +67,11 @@ foreach(_target
   )
   add_executable(${_target} "${_target}.cc")
 
-  link_directories(${MY_INSTALL_DIR}/target/lib)
+  link_directories(${MY_INSTALL_DIR}/lib)
 
   target_link_libraries(${_target}
-    ${MY_INSTALL_DIR}/target/lib/libgrpc++_unsecure.a
-    ${MY_INSTALL_DIR}/target/lib/libgrpc_unsecure.a
+    ${MY_INSTALL_DIR}/lib/libgrpc++_unsecure.a
+    ${MY_INSTALL_DIR}/lib/libgrpc_unsecure.a
     hw_grpc_proto
     absl::check
     absl::flags

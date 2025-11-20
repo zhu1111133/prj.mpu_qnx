@@ -24,7 +24,7 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
 
 # ---------- gRPC 依赖库 ----------
-# set(gRPC_SSL_PROVIDER none CACHE STRING "Disable SSL provider" FORCE)
+set(gRPC_SSL_PROVIDER none CACHE STRING "Disable SSL provider" FORCE)
 # set(gRPC_ZLIB_PROVIDER none CACHE STRING "Disable ZLIB provider" FORCE)
 # set(gRPC_CARES_PROVIDER none CACHE STRING "Disable c-ares provider" FORCE)
 # set(gRPC_RE2_PROVIDER none CACHE STRING "Disable RE2 provider" FORCE)

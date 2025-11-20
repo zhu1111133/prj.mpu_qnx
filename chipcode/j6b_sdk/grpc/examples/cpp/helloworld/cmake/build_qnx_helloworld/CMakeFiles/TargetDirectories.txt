@@ -1,0 +1,5 @@
+/home/yea4sgh/mnt/ws/chipcode/j6b_sdk/grpc/examples/cpp/helloworld/cmake/build_qnx_helloworld/CMakeFiles/hw_grpc_proto.dir
+/home/yea4sgh/mnt/ws/chipcode/j6b_sdk/grpc/examples/cpp/helloworld/cmake/build_qnx_helloworld/CMakeFiles/greeter_client.dir
+/home/yea4sgh/mnt/ws/chipcode/j6b_sdk/grpc/examples/cpp/helloworld/cmake/build_qnx_helloworld/CMakeFiles/greeter_server.dir
+/home/yea4sgh/mnt/ws/chipcode/j6b_sdk/grpc/examples/cpp/helloworld/cmake/build_qnx_helloworld/CMakeFiles/edit_cache.dir
+/home/yea4sgh/mnt/ws/chipcode/j6b_sdk/grpc/examples/cpp/helloworld/cmake/build_qnx_helloworld/CMakeFiles/rebuild_cache.dir
