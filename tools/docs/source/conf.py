@@ -34,9 +34,9 @@ from das_metamodel import DAS
 # NOT intended to be overwritten, but extendable.
 
 # path config
-mcu_repo = str(Path(subprocess.check_output("git rev-parse --show-toplevel".split()).decode().strip()))
-build_path = Path(f"{mcu_repo}/tools/docs/build/")
-sys.path.append(mcu_repo)
+mpu_repo = str(Path(subprocess.check_output("git rev-parse --show-toplevel".split()).decode().strip()))
+build_path = Path(f"{mpu_repo}/tools/docs/build/")
+sys.path.append(mpu_repo)
 metamodel_path = build_path / "metamodel"
 ontology_path = metamodel_path / "ontologies"
 build_rdf_path = build_path / "rdf"
@@ -113,7 +113,7 @@ extensions = [
 ]
 
 # Plantuml
-plantuml = "java -Djava.awt.headless=true -jar "+mcu_repo+ "docs/plantuml/plantuml-mit-1.2025.0.jar"
+plantuml = "java -Djava.awt.headless=true -jar "+mpu_repo+ "/tools/docs/plantuml/plantuml-mit-1.2025.0.jar"
 plantuml_output_format = "svg"
 
 # Myst

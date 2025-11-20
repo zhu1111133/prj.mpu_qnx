@@ -1,107 +1,85 @@
 .. _sec_Introduction_and_Goals:
 
-1.Introduction and Goals
-=========================
+######################
+Introduction and Goals
+######################
 
-1.1.Requirements Overview
---------------------------
+This document outlines the platform software architecture of the A520AE processor for the J6B SOC control unit in the MPC4 project.
 
+The artifacts covered in this documentation are:
 
-
-1.2.Quality Goals
------------------
-
-1.2.1.SWE 2 Software Architectural design guidelines
-----------------------------------------------------
-To define and document the software architecture that meets the software requirements and enables efficient development, integration, and maintenance.
-
-1.2.1.1.Main Activities
------------------------
-- **Develop Software Architecture**
- 
-    - Identify software components and their responsibilities.
-    - Define the structure and relationships between components.
-    - Consider non-functional requirements (performance, safety, security, etc.).
-
-- **Define Interfaces**
-  
-    - Specify interfaces between software components.
-    - Ensure interfaces are consistent and complete.
-
-- **Traceability**
-  
-    - Ensure all architectural elements trace back to software requirements (SWE.1).
-    - Maintain traceability for future changes and impact analysis.
-
-- **Evaluate and Review Architecture**
-  
-    - Assess architecture for correctness, completeness, and feasibility.
-    - Review with stakeholders and update as needed.
-
-- **Document Architecture**
-  
-    - Create architecture diagrams, interface specifications, and rationale.
-    - Ensure documentation is clear and accessible.
-
-1.2.1.2.Typical Work Products
------------------------------
-
-- Software Architecture Document
-- Interface Specifications
-- Traceability Matrix (requirements ↔ architecture)
-- Architecture Review Records
-
-1.2.2.SWE 2 UML Diagrams
-------------------------
-
-In the Software Architectural Design phase (SWE.2) of Automotive SPICE, the following UML diagrams are commonly used
-
-- **Component Diagram**
-
-    - Shows the high-level structure of software components and their relationships.
-    - Useful for visualizing the overall architecture.
-    
-- **Class Diagram**
-
-    - Details the internal structure of components, including classes, attributes, and methods.
-    - Helps define interfaces and data structures.
-    
-- **Sequence Diagram**
-
-    - Illustrates interactions between components over time.
-    - Useful for showing how components collaborate to fulfill requirements.
-    
-- **Deployment Diagram**
-
-    - Maps software components to hardware nodes.
-    - Important for embedded and distributed systems.
-    
-- **Package Diagram**
-
-    - Organizes components or classes into packages/modules.
-    - Helps manage complexity and dependencies.
-    
-- **Optional Diagrams**
-
-    - **State Machine Diagram:** For components with complex states.
-    - **Activity Diagram:** For workflow or process logic.
-    
-These diagrams help ensure clarity, traceability, and completeness in the architectural design phase of ASPICE SWE.2
-
-1.2.3 Project Development Guideline
------------------------------------
-.. :download:`MPC4SoftwareDevelopmentAndDetailDesign(PDF) <_static/MPC4SoftwareDevelopmentAndDetailDesign.pdf>`
-
-1.3.Stakeholders
-----------------
-
-.. list-table::
+.. list-table:: Overview
+   :widths: 50 50 50
    :header-rows: 1
-   :widths: 10 30
 
-   * - Stakeholder
-     - Expectations
-   * - **SW Arch Team**
-     - :term: Follow the Guidelines
-   * - **Development Team**
-     - :term: Follow the Guidelines
+   * - Item
+     - Location
+     - Scope
+
+   * - Runtime View
+     - :ref:`sec_Runtime_View`
+     - Refer Runtime view
+   * - Deployment View
+     - :ref:`sec_Deployment_View`
+     - Defines the Deployment of the Software on various core's.
+   * - Building Block  View
+     - :ref:`sec_Building_Block_View`
+     - Container for Feature view and Logical architecture view.
+   * - Feature View
+     - :ref:`sec_Feature_View`
+     - Definition of static and dynamic view, and verification criteria for the interface for the defined feature.
+   * - Logical static Architecture APU
+     - :ref:`sec_Logical_Static_Architecture_APU`
+     - Defines the Building Blocks (Composites, Components) of the A520AE Cores, interface definition of the components.
+   * - Crosscutting Concepts
+     - :ref:`sec_Crosscutting_Concepts`
+     - Definition of Feature independent, cross cutting concepts like Memory Management or Variant Management.
+
+
+.. Describes the relevant requirements and the driving forces that software architects and development team must consider. These include
+..    underlying business goals, essential features and functional requirements for the system,
+..    quality goals for the architecture,
+..    relevant stakeholders and their expectations
+
+*********************
+Requirements Overview
+*********************
+
+.. The requirements are defined in
+
+.. Doors Folder Path: /FD3_Sys_TolimanECU/20 - Bosch Specs/40 - SWRS/L4_SW_ACP
+
+
+*************
+Quality Goals
+*************
+
+Quality Goals are defined in `ISO-25010 <https://rb-normen.bosch.com/NormMaster/DirectLink.do?ACTION=VIEW_STANDARD&doknr=ISO%2FIEC+25010>`_
+
+
+***********
+Stakeholder
+***********
+
+.. list-table:: Stakeholder Overview
+   :widths: 50 50
+   :header-rows: 1
+
+   * - Role
+     - Description
+   * - Project Software Architect
+     - * knows the System Architecture and System Concepts
+       * Does the Software Break Down
+       * Is the interface to the customer for overall software architecture topics
+   * - Software Feature Architect
+     - * has excellent and detailed feature know-how
+       * knows and understands the project needs and requirements for the owned feature
+       * Identifies and forces feature concepts within the project
+   * - Software Project Manager SW-PCM
+     - The software project manager is the overall responsible for the project software.
+   * - Chief Product Owner
+     - The Product Owner is responsible for planning and delivering a software feature
+   * - Security Manager
+     - Is responsible for releasing a security approved product
+   * - Safety Manager
+     - Is responsible for releasing a safety approved product.

@@ -1,11 +1,31 @@
-.. _sec_building_block_view:
+.. _sec_Building_Block_View:
 
-5.Building Block View
-=====================
+###################
+Building Block View
+###################
 
-.. toctree::
-   :maxdepth: 1
+| The MPC4 (Multi Purpose camera Gen 4) project includes software clusters from different Bosch Work streams.
+| The overall APU Static Architecture of the  project is as shown below:
 
-   01_Staticarchitecture/Staticblockdiagram.rst
-   Socmajorsubsystem/Socmajorsubsystem.rst
-   Memorylayout/Memorylayout.rst
+.. image:: drawio_designs/mpc4_apu_sw_arc.drawio.svg
+   :scale: 100%
+
+| The MPC4 Sw Arch documentation consumes the software architecture documentation from the Work streams listed below:
+|     - Parking SW
+|     - Driving SW
+|     - BSW SW
+|     - HSW SW
+
+
+APU Static Architecture
+-----------------------
+Following are the software clusters on the APU:
+
+.. note::
+
+   Draft : To be updated
+
+
+APU Resource Budgets
+~~~~~~~~~~~~~~~~~~~~
+.. note:: The CPU Budget to be updated.
