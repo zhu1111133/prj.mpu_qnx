@@ -89,13 +89,13 @@ void DiagDownloadDid::handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8
 void DiagDownloadDid::handlePublicSrvDataRead(String& data)
 {
     if (data.empty()) {
-        // Set default value of 10 bytes filled with zero (0x00)
-        const String defaultData(UDS_F011CMD_PUBLIC_SRV_DATA_TOTAL_LEN, '\0');
+        // Set default value of 10 bytes filled with hex 0x30 ('0')
+        const String defaultData(UDS_F011CMD_PUBLIC_SRV_DATA_TOTAL_LEN, '\x30');
         data = defaultData;
     }
     else if (data.size() < UDS_F011CMD_PUBLIC_SRV_DATA_TOTAL_LEN) {
-        // Pad with zeros if data is shorter than expected length
-        const String fillData(UDS_F011CMD_PUBLIC_SRV_DATA_TOTAL_LEN - data.size(), '\0');
+        // Pad with 0x30 if data is shorter than expected length
+        const String fillData(UDS_F011CMD_PUBLIC_SRV_DATA_TOTAL_LEN - data.size(), '\x30');
         data = data + fillData;
     }
 }
