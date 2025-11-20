@@ -92,7 +92,7 @@ stages:
                 },
                 "sourceBranch": "refs/heads/develop",
                 "templateParameters": {
-                  "test_selection": "test/test_management/test_selections/testplan_regression.tl.yaml",
+                  "test_selection": "test/test_management/test_selections/testplan_smoketest.tl.yaml",
                   "test_suite": "test/test_management/test_suites",
                   "fastPoolName": "pfint_testbench",
                   "ctConfPaths": "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest",
