@@ -30,6 +30,12 @@
 parameters:
 - name: VARIANT
   type: object
+- name: USE_ONPREM_AGENT
+  type: boolean
+  default: false
+- name: USE_BUILD_ARTIFACTS
+  type: boolean
+  default: false
 - name: ARTIFACTORY_UPLOAD
   type: boolean
   default: false
