@@ -30,11 +30,22 @@
 parameters:
 - name: VARIANT
   type: object
+- name: ARTIFACTORY_UPLOAD
+  type: boolean
+  default: false
 
 steps:
 
   - ${{ if ne(parameters.VARIANT.doxygen.setup_env, 'none') }}:
     - template: ${{ parameters.VARIANT.doxygen.setup_env }}
+
+  - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
+    - template: ../../utils/download_and_prepare_release_artifacts.yml
+      parameters:
+        USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+        VARIANT: ${{ parameters.VARIANT }}
+        ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
+        USE_BUILD_ARTIFACTS: ${{ parameters.USE_BUILD_ARTIFACTS }}
 
   - bash: |
       set -exo pipefail
@@ -68,3 +79,9 @@ steps:
       artifact_name: doxygen_${{ parameters.VARIANT.name }}
       path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
       publish_on_fail: true
+
+  - ${{ if eq(parameters.VARIANT.doxygen.artifactory_upload, true) }}:
+    - template: ../../utils/publish_artifacts_to_artifactory.yml
+      parameters:
+        source_file_pattern: "${{ parameters.VARIANT.name }}/**"
+        target_repo_path: mpc4-generic-release-local/prj.mpu_qnx/release_quality_artifacts/$(RELEASE_VERSION)/doxygen/

@@ -31,6 +31,9 @@ parameters:
 - name: USE_ONPREM_AGENT
   type: boolean
   default: false
+- name: ARTIFACTORY_UPLOAD
+  type: boolean
+  default: false
 
 steps:
 
@@ -45,6 +48,14 @@ steps:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
       ITEM_PATTERN: "**/compile_commands_combined.json"
+
+- ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
+  - template: ../../utils/download_and_prepare_release_artifacts.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+      ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
+      USE_BUILD_ARTIFACTS: true # <-- to download build artifacts from artifactory
 
 - bash: |
     set -eo pipefail
@@ -85,3 +96,9 @@ steps:
     artifact_name: qac_full_${{parameters.QAC_VARIANT}}
     path: $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
     publish_on_fail: true
+
+- ${{ if eq(parameters.VARIANT.qac.artifactory_upload, true) }}:
+  - template: ../../utils/publish_artifacts_to_artifactory.yml
+    parameters:
+      source_file_pattern: "${{ parameters.QAC_VARIANT }}/**"
+      target_repo_path: mpc4-generic-release-local/prj.mpu_qnx/release_quality_artifacts/$(RELEASE_VERSION)/qac/
