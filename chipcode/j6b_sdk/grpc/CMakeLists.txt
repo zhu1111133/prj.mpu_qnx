@@ -80,8 +80,11 @@ set_property(CACHE gRPC_CARES_PROVIDER PROPERTY STRINGS "module" "package")
 set(gRPC_RE2_PROVIDER "module" CACHE STRING "Provider of re2 library")
 set_property(CACHE gRPC_RE2_PROVIDER PROPERTY STRINGS "module" "package")
 
-set(gRPC_SSL_PROVIDER "module" CACHE STRING "Provider of ssl library")
-set_property(CACHE gRPC_SSL_PROVIDER PROPERTY STRINGS "module" "package")
+set(gRPC_SSL_PROVIDER "none" CACHE STRING "Disable SSL provider" FORCE)
+add_definitions(-DGRPC_SSL_PROVIDER_NONE)
+add_definitions(-DBORINGSSL_NO_SSL)
+# set(gRPC_SSL_PROVIDER "module" CACHE STRING "Provider of ssl library")
+# set_property(CACHE gRPC_SSL_PROVIDER PROPERTY STRINGS "module" "package")
 
 set(gRPC_PROTOBUF_PROVIDER "module" CACHE STRING "Provider of protobuf library")
 set_property(CACHE gRPC_PROTOBUF_PROVIDER PROPERTY STRINGS "module" "package")
@@ -390,7 +393,7 @@ include(cmake/benchmark.cmake)
 include(cmake/cares.cmake)
 include(cmake/protobuf.cmake)
 include(cmake/re2.cmake)
-include(cmake/ssl.cmake)
+# include(cmake/ssl.cmake)
 include(cmake/upb.cmake)
 include(cmake/xxhash.cmake)
 include(cmake/zlib.cmake)
@@ -3001,12 +3004,12 @@ add_library(grpc
   src/core/tsi/alts/zero_copy_frame_protector/alts_zero_copy_grpc_protector.cc
   src/core/tsi/fake_transport_security.cc
   src/core/tsi/local_transport_security.cc
-  src/core/tsi/ssl/key_logging/ssl_key_logging.cc
-  src/core/tsi/ssl/session_cache/ssl_session_boringssl.cc
-  src/core/tsi/ssl/session_cache/ssl_session_cache.cc
-  src/core/tsi/ssl/session_cache/ssl_session_openssl.cc
-  src/core/tsi/ssl_transport_security.cc
-  src/core/tsi/ssl_transport_security_utils.cc
+  # src/core/tsi/ssl/key_logging/ssl_key_logging.cc
+  # src/core/tsi/ssl/session_cache/ssl_session_boringssl.cc
+  # src/core/tsi/ssl/session_cache/ssl_session_cache.cc
+  # src/core/tsi/ssl/session_cache/ssl_session_openssl.cc
+  # src/core/tsi/ssl_transport_security.cc
+  # src/core/tsi/ssl_transport_security_utils.cc
   src/core/tsi/transport_security.cc
   src/core/tsi/transport_security_grpc.cc
   src/core/util/backoff.cc
