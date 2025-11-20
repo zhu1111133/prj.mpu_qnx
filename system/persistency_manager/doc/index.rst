@@ -1,4 +1,4 @@
-SYSTEM::PERSISTENCY documentation
+SYSTEM::PERSISTENCY documentation TEST
 ========================
 
 Complete documentation of the SYSTEM::PERSISTENCY component.
