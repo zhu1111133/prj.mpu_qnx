@@ -130,14 +130,15 @@ typedef enum {
     FchmId_Bpu_Top          =    5, /*Don't change this enum!!!*/
     FchmId_Cpe              =    6, /*Don't change this enum!!!*/
     FchmId_Cam              =    7, /*Don't change this enum!!!*/
-    FchmId_Ddr              =    8, /*Don't change this enum!!!*/
+    FchmId_Rsved4           =    8, /*Don't change this enum!!!*/
     FchmId_Peri             =    9, /*Don't change this enum!!!*/
     FchmId_Vdsp             =   10, /*Don't change this enum!!!*/
     FchmId_Cpu_Mp4          =   11, /*Don't change this enum!!!*/
     FchmId_Mcu              =   12, /*Don't change this enum!!!*/
     FchmId_Mcu_Peri         =   13, /*Don't change this enum!!!*/
-    FchmId_Hsm              =   14, /*Don't change this enum!!!*/
-}Hobot_FchmId;
+    FchmId_Ddr              =   14, /*Don't change this enum!!!*/
+    FchmId_Hsm              =   15, /*Don't change this enum!!!*/
+}Hobot_FchmId_J6B;
 #endif
 
 /** @brief Autogen:typedef_ModuleId */

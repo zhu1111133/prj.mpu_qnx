@@ -32,6 +32,10 @@
 		i2c3 = &i2c3;
 		ethernet0 = &ethernet0;
 		ethernet1 = &ethernet1;
+		watchdog0 = &watchdog0;
+		watchdog1 = &watchdog1;
+		watchdog2 = &watchdog2;
+		watchdog3 = &watchdog3;
 	};
 
 	chosen {
@@ -59,8 +63,13 @@
 			no-map;
 		};
 
-		optee_region@42A10000 {
-			reg = <0x0 0x42A10000 0x0 0x1DF0000>;
+		mcu_ddr_region@40000000 {
+			reg = <0x0 0x40000000 0x0 0x04800000>;
+			no-map;
+		};
+
+		scmi_region@405FD400 {
+			reg = <0x0 0x405FD400 0x0 0x1000>;
 			no-map;
 		};
 
@@ -234,6 +243,7 @@
 			scl-gpios = <&peri_gpio0 3 GPIO_ACTIVE_HIGH>;
 			sda-gpios = <&peri_gpio0 4 GPIO_ACTIVE_HIGH>;
 			i2c-gpios = <483 484>;
+			module-id = <ModuleId_I2c0>;
 			//i2c-sda-hold-time-ns = <300>;
 		};
 
@@ -254,6 +264,7 @@
 			scl-gpios = <&peri_gpio0 5 GPIO_ACTIVE_HIGH>;
 			sda-gpios = <&peri_gpio0 6 GPIO_ACTIVE_HIGH>;
 			i2c-gpios = <485 486>;
+			module-id = <ModuleId_I2c1>;
 		};
 
 		i2c2: i2c2 {
@@ -273,6 +284,7 @@
 			scl-gpios = <&peri_gpio0 1 GPIO_ACTIVE_HIGH>;
 			sda-gpios = <&peri_gpio0 2 GPIO_ACTIVE_HIGH>;
 			i2c-gpios = <481 482>;
+			module-id = <ModuleId_I2c2>;
 		};
 
 		i2c3: i2c3 {
@@ -292,6 +304,7 @@
 			scl-gpios = <&peri_gpio0 13 GPIO_ACTIVE_HIGH>;
 			sda-gpios = <&peri_gpio0 14 GPIO_ACTIVE_HIGH>;
 			i2c-gpios = <492 493>;
+			module-id = <ModuleId_I2c3>;
 		};
 
 		spi0: spi0 {
@@ -324,6 +337,14 @@
 		optee {
 			compatible = "linaro,optee-tz";
 			method = "smc";
+		};
+
+		bpu_stl0: bpu_stl@0x22190000 {
+			compatible = "hobot,hobot-bpu-stl";
+			reg = <0x0 0x2210A000 0x0 0x2000>;
+			reg-names = "hp";
+			id = <0>;
+			status = "okay";
 		};
 
 		bpu_hp0: bpu_hp@22100000 {
@@ -365,12 +386,127 @@
 			index = <1>;
 		};
 
-		ethernet0: ethernet@0x25012000 {
+		watchdog0: wdt@21090000 {
+				status = "okay";
+				compatible = "snps,hb_wdt";
+				reg = <0x0 0x21090000 0x0 0x100>;
+				interrupt-parent = <&gic>;
+				interrupts = <GIC_SPI CPUSYS_WWDT0_INTR IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_SPI CPUSYS_WWDT0_SYS_RST_INTR IRQ_TYPE_EDGE_RISING>;
+				clocks = <&clk_25m>;
+				resets = <&smc_reset RST_IDX_CPU0_WWDT_PAUSE0>,
+								<&smc_reset RST_IDX_CPU0_WWDT_0>;
+				snps,mode = "sw";
+				usage = "default";
+				timeout = <20648>;
+				moduleid-ofst = <4>;
+				regmap-reg = <&cpu_cluster_sys_reg>;
+		};
+
+		watchdog1: wdt@210A0000 {
+				status = "okay";
+				compatible = "snps,hb_wdt";
+				reg = <0x0 0x210A0000 0x0 0x100>;
+				interrupt-parent = <&gic>;
+				interrupts = <GIC_SPI CPUSYS_WWDT1_INTR IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_SPI CPUSYS_WWDT1_SYS_RST_INTR IRQ_TYPE_EDGE_RISING>;
+				clocks = <&clk_25m>;
+				resets = <&smc_reset RST_IDX_CPU0_WWDT_PAUSE1>,
+								<&smc_reset RST_IDX_CPU0_WWDT_1>;
+				snps,mode = "sw";
+				usage = "irq_mon";
+				timeout = <161>;
+				moduleid-ofst = <5>;
+				regmap-reg = <&cpu_cluster_sys_reg>;
+		};
+
+		watchdog2: wdt@210B0000 {
+				status = "okay";
+				compatible = "snps,hb_wdt";
+				reg = <0x0 0x210B0000 0x0 0x100>;
+				interrupt-parent = <&gic>;
+				interrupts = <GIC_SPI CPUSYS_WWDT2_INTR IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_SPI CPUSYS_WWDT2_SYS_RST_INTR IRQ_TYPE_EDGE_RISING>;
+				clocks = <&clk_25m>;
+				resets = <&smc_reset RST_IDX_CPU0_WWDT_PAUSE2>,
+								<&smc_reset RST_IDX_CPU0_WWDT_2>;
+				snps,mode = "sw";
+				usage = "kthread_mon";
+				timeout = <5162>;
+				moduleid-ofst = <6>;
+				regmap-reg = <&cpu_cluster_sys_reg>;
+		};
+
+		watchdog3: wdt@210C0000 {
+				status = "okay";
+				compatible = "snps,hb_wdt";
+				reg = <0x0 0x210C0000 0x0 0x100>;
+				interrupt-parent = <&gic>;
+				interrupts = <GIC_SPI CPUSYS_WWDT3_INTR IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_SPI CPUSYS_WWDT3_SYS_RST_INTR IRQ_TYPE_EDGE_RISING>;
+				clocks = <&clk_25m>;
+				resets = <&smc_reset RST_IDX_CPU0_WWDT_PAUSE3>,
+								<&smc_reset RST_IDX_CPU0_WWDT_3>;
+				snps,mode = "sw";
+				usage = "default";
+				timeout = <20648>;
+				moduleid-ofst = <7>;
+				regmap-reg = <&cpu_cluster_sys_reg>;
+		};
+
+		ethernet0: ethernet@0x25014000 {
+			status = "okay";
+			compatible = "hobot,hobot_gmac";
+			reg = <0 0x25014000 0 0x2000>;
+			interrupts = <GIC_SPI PERISYS_ETH1_SBD_INTR PERISYS_ETH1_SBD_INTR_TRIG_TYPE>;
+			clocks = <&clk_6m>, <&scmi_smc_clk CLK_IDX_ETH1_MAC_TX_CLK>, <&clk_250m>, <&clk_25m>;
+			clock-names = "eth_bus_clk", "eth_tx_clk", "eth_ptp_clk", "eth_mac_clk";
+			phy-mode = "rgmii";
+			phy-handle = <&phy1>;
+			phy-reset = <479>;
+			index = <1>;
+			// pinctrl-names = "default";
+			// pinctrl-0 = <&peri_emac1>;
+			//local-mac-address = [ 00 11 22 33 44 00 ];
+			hobot,write-requests = <8>;
+			hobot,read-requests = <8>;
+			hobot,txpbl = <4>;
+			hobot,rxpbl = <4>;
+			hobot,clk_csr = <2>;
+			hobot,pps = <1>;
+			hobot,tso = <1>;
+			hobot,vlan_ins = <1>;
+			//resets = <&rst_safty 0x0 2>;
+			hobot,force_sf_dma_mode = <1>;
+			hobot,mtl-rx-config {
+					hobot,rx-queues-to-use = <1>;
+					hobot,rx-sched-sp;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			hobot,mtl-tx-config {
+					hobot,tx-queues-to-use = <1>;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			mdio {
+				compatible = "snps,dwmac-mdio";
+				#address-cells = <1>;
+				#size-cells = <0>;
+				phy1: ethernet-phy@1 {
+					reg = <0x1>; //phy num
+				};
+			};
+		};
+		
+		ethernet1: ethernet@0x25012000 {
 			status = "okay";
 			compatible = "hobot,hobot_gmac";
 			reg = <0 0x25012000 0 0x2000>;
 			interrupts = <GIC_SPI PERISYS_ETH0_SBD_INTR PERISYS_ETH0_SBD_INTR_TRIG_TYPE>;
-			clocks = <&clk_6m>, <&clk_25m>, <&clk_250m>, <&clk_25m>;
+			clocks = <&clk_6m>, <&scmi_smc_clk CLK_IDX_ETH0_MAC_TX_CLK>, <&clk_250m>, <&clk_25m>;
 			clock-names = "eth_bus_clk", "eth_tx_clk", "eth_ptp_clk", "eth_mac_clk";
 			phy-mode = "rgmii";
 			phy-handle = <&phy0>;
@@ -384,7 +520,7 @@
 			hobot,txpbl = <4>;
 			hobot,rxpbl = <4>;
 			hobot,clk_csr = <2>;
-			hobot,pps = <0>;
+			hobot,pps = <1>;
 			hobot,tso = <1>;
 			hobot,vlan_ins = <1>;
 			//resets = <&rst_safty 0x0 2>;
@@ -412,64 +548,19 @@
 			};
 		};
 
-		ethernet1: ethernet@0x25014000 {
-			status = "okay";
-			compatible = "hobot,hobot_gmac";
-			reg = <0 0x25014000 0 0x2000>;
-			interrupts = <GIC_SPI PERISYS_ETH1_SBD_INTR PERISYS_ETH1_SBD_INTR_TRIG_TYPE>;
-			clocks = <&clk_6m>, <&clk_25m>, <&clk_250m>, <&clk_25m>;
-			clock-names = "eth_bus_clk", "eth_tx_clk", "eth_ptp_clk", "eth_mac_clk";
-			phy-mode = "rgmii";
-			phy-handle = <&phy1>;
-			phy-reset = <479>;
-			index = <1>;
-			// pinctrl-names = "default";
-			// pinctrl-0 = <&peri_emac1>;
-			//local-mac-address = [ 00 11 22 33 44 00 ];
-			hobot,write-requests = <8>;
-			hobot,read-requests = <8>;
-			hobot,txpbl = <4>;
-			hobot,rxpbl = <4>;
-			hobot,clk_csr = <2>;
-			hobot,pps = <0>;
-			hobot,tso = <1>;
-			hobot,vlan_ins = <1>;
-			//resets = <&rst_safty 0x0 2>;
-			hobot,force_sf_dma_mode = <1>;
-			hobot,mtl-rx-config {
-					hobot,rx-queues-to-use = <1>;
-					hobot,rx-sched-sp;
-					queue0 {
-							hobot,dcb-algorithm;
-					};
-			};
-			hobot,mtl-tx-config {
-					hobot,tx-queues-to-use = <1>;
-					queue0 {
-							hobot,dcb-algorithm;
-					};
-			};
-			mdio {
-				compatible = "snps,dwmac-mdio";
-				#address-cells = <1>;
-				#size-cells = <0>;
-				phy1: ethernet-phy@1 {
-					reg = <0x1>; //phy num
-				};
-			};
-		};
-
-		litemmu_cpe0: iommu@0x24030000{
+		litemmu_vdsp_core: iommu@0x22260000{
 			status = "okay";
 			compatible = "hobot,hobot-iommu";
-			reg = <0x0 0x24030000 0x0 0x2000>;
+			reg = <0x0 0x22260000 0x0 0x2000>;
 			#iommu-cells = <1>;    //后续需要对齐使用0还是1
 			work_mode = <1>;
 			reg_cfg = <0x0>, <0x1>, <0x2>, <0x3>,    //cfg0-3
 					<0x4>, <0x5>, <0x6>, <0x7>,    //cfg4-7
 					<0x8>, <0x9>, <0xA>, <0xB>,    //cfg8-11
 					<0xC>, <0xD>, <0xE>, <0xF>;    //cfg12-15
-			//stl-name="litemmu-cpe0";
+			module-id = <337>;
+			hw-id = <0>;
+			//stl-name="litemmu-vdsp-core";
 			//power-domains = <&pmu PD_CAM_TOP>;
 		};
 
@@ -483,21 +574,25 @@
 					<0x4>, <0x5>, <0x6>, <0x7>,    //cfg4-7
 					<0x8>, <0x9>, <0xA>, <0xB>,    //cfg8-11
 					<0xC>, <0xD>, <0xE>, <0xF>;    //cfg12-15
+			module-id = <917>;
+			hw-id = <1>;
 			//stl-name="litemmu-vdsp-idma";
 			//power-domains = <&pmu PD_CAM_TOP>;
 		};
 
-		litemmu_vdsp_core: iommu@0x22260000{
+		litemmu_cpe0: iommu@0x24030000{
 			status = "okay";
 			compatible = "hobot,hobot-iommu";
-			reg = <0x0 0x22260000 0x0 0x2000>;
+			reg = <0x0 0x24030000 0x0 0x2000>;
 			#iommu-cells = <1>;    //后续需要对齐使用0还是1
 			work_mode = <1>;
 			reg_cfg = <0x0>, <0x1>, <0x2>, <0x3>,    //cfg0-3
 					<0x4>, <0x5>, <0x6>, <0x7>,    //cfg4-7
 					<0x8>, <0x9>, <0xA>, <0xB>,    //cfg8-11
 					<0xC>, <0xD>, <0xE>, <0xF>;    //cfg12-15
-			//stl-name="litemmu-vdsp-core";
+			module-id = <918>;
+			hw-id = <2>;
+			//stl-name="litemmu-cpe0";
 			//power-domains = <&pmu PD_CAM_TOP>;
 		};
 
@@ -585,6 +680,27 @@
 			#size-cells = <2>;
 			compatible = "hobot,vdsp0";
 			iommus = <&litemmu_vdsp_core 0x01>;
+		};
+
+		mcusys_router: mcusys_router@202A0000 {
+			compatible = "hobot,irq-router";
+			idx = <0>;
+			reg = <0x0 0x202A0000 0x0 0x9030>;
+			sw_trig_base = <0x4000>;
+		};
+
+		mediatopsys_router: mediatopsys_router@23c02000 {
+			compatible = "hobot,irq-router";
+			idx = <1>;
+			reg = <0x0 0x23c02000 0x0 0x9030>;
+			sw_trig_base = <0x4000>;
+		};
+
+		nocsys_router: nocsys_router@25830000 {
+			compatible = "hobot,irq-router";
+			idx = <2>;
+			reg = <0x0 0x25830000 0x0 0x9030>;
+			sw_trig_base = <0x4000>;
 		};
 	};
 };
@@ -709,7 +825,7 @@
 		     stl_tee_regmap {
 		         compatible = "syscon";
 		         services = <&tee_regmap>;
-		         reg = <0x0 0x23217414 0x0 0x18>;
+		         reg = <0x0 0x3fffe414 0x0 0x18>;
 		     };
 		};
 

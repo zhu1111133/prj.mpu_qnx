@@ -198,6 +198,11 @@ Initialization and Scheduling
 The initialization of general I/O pins is outside the scope of the PWM driver. The port driver should first complete the IO initialization and then use the PWM driver. The PWM driver initialization function is Pwm_Init(…).
 When the initialization is completed, call Pwm_SetDutyCycle and other interfaces to modify the period or duty cycle,and enable PWM pulse output.
 
+.. note::
+
+   It's best to run Pwm_Init before Safety_FchmRelatedInit because Safety_FchmRelatedInit enables PWM-related clock monitoring. Pwm_Init triggers a software reset of the PWM IP, resetting the clk_gating register to 0.
+   If the clock is being monitored at this time, the clock monitoring CMM module may generate a false CF Fusa error.
+
 Sequence
 ---------------------------------------------------------------------
 

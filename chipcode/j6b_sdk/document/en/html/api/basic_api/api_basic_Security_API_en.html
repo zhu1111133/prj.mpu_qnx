@@ -214,6 +214,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
       
     
@@ -271,21 +278,7 @@
         </li>
         <li class="md-nav__item"><a href="#hb-crypto-ecies-decrypt" class="md-nav__link">1.4.1.3. hb_crypto_ecies_decrypt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-init" class="md-nav__link">1.4.1.4. hb_crypto_sm9_init</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-destroy" class="md-nav__link">1.4.1.5. hb_crypto_sm9_destroy</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-encrypt" class="md-nav__link">1.4.1.6. hb_crypto_sm9_encrypt</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-decrypt" class="md-nav__link">1.4.1.7. hb_crypto_sm9_decrypt</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-sign" class="md-nav__link">1.4.1.8. hb_crypto_sm9_sign</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-verify" class="md-nav__link">1.4.1.9. hb_crypto_sm9_verify</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-keyexchange" class="md-nav__link">1.4.1.10. hb_crypto_sm9_keyexchange</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-get-hwrng" class="md-nav__link">1.4.1.11. hb_get_hwrng</a>
+        <li class="md-nav__item"><a href="#hb-get-hwrng" class="md-nav__link">1.4.1.4. hb_get_hwrng</a>
         </li></ul>
             </nav>
         </li>
@@ -451,6 +444,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -475,21 +482,7 @@
         </li>
         <li class="md-nav__item"><a href="#hb-crypto-ecies-decrypt" class="md-nav__link">1.4.1.3. hb_crypto_ecies_decrypt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-init" class="md-nav__link">1.4.1.4. hb_crypto_sm9_init</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-destroy" class="md-nav__link">1.4.1.5. hb_crypto_sm9_destroy</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-encrypt" class="md-nav__link">1.4.1.6. hb_crypto_sm9_encrypt</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-decrypt" class="md-nav__link">1.4.1.7. hb_crypto_sm9_decrypt</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-sign" class="md-nav__link">1.4.1.8. hb_crypto_sm9_sign</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-verify" class="md-nav__link">1.4.1.9. hb_crypto_sm9_verify</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-crypto-sm9-keyexchange" class="md-nav__link">1.4.1.10. hb_crypto_sm9_keyexchange</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-get-hwrng" class="md-nav__link">1.4.1.11. hb_get_hwrng</a>
+        <li class="md-nav__item"><a href="#hb-get-hwrng" class="md-nav__link">1.4.1.4. hb_get_hwrng</a>
         </li></ul>
             </nav>
         </li>
@@ -570,11 +563,10 @@
 <span id="hb-crypto-api"></span><h2 id="libhb-crypto-api"><span class="section-number">1.4.1. </span>libhb_crypto API<a class="headerlink" href="#libhb-crypto-api" title="Link to this heading">¶</a></h2>
 <p>Header File: hb_crypto.h</p>
 <p>Library: libhb_crypto.so.1</p>
-<p>Description:</p>
-<p>libhb_crypto.so.1 provides interfaces to call the following J6X hardware encryption engine algorithms: GMAC, ECIES, SM9, and TRNG.</p>
+<p>Description:
+libhb_crypto.so.1 provides interfaces to call the following J6X hardware encryption engine algorithms: GMAC, ECIES and TRNG.</p>
 <p>GMAC supports AES and SM4.</p>
 <p>ECIES (Elliptic Curve Integrated Encryption Scheme) follows the ANSI X9.63 standard and supports the following curve types: NIST-P-256, NIST-P-384, and NIST-P-521.</p>
-<p>The SM9 algorithm is an elliptic curve public-key cryptographic algorithm based on bilinear pairing, issued by the State Cryptography Administration of China. As an IBC (Identity-Based Cryptography) algorithm, it supports encryption/decryption, digital signature/verification, and key agreement.</p>
 <p id="libhb-crypto-error-code"><strong>Error Codes</strong></p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define TEEC_SUCCESS                       0x00000000</span>
 <span class="cp">#define TEEC_ERROR_STORAGE_NOT_AVAILABLE   0xF0100003</span>
@@ -607,10 +599,6 @@
 <span class="cp">#define TA_ALGO_ECIES_P256              0x100</span>
 <span class="cp">#define TA_ALGO_ECIES_P384              0x101</span>
 <span class="cp">#define TA_ALGO_ECIES_P521              0x102</span>
-
-<span class="cp">#define TA_ALGO_SM9_PKE                 0x100</span>
-<span class="cp">#define TA_ALGO_SM9_DSA                 0x101</span>
-<span class="cp">#define TA_ALGO_SM9_KEP                 0x102</span>
 
 <span class="k">struct</span><span class="w"> </span><span class="nc">hb_crypto_st</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="n">TEEC_Context</span><span class="w"> </span><span class="n">ctx</span><span class="p">;</span><span class="w">              </span><span class="cm">/**&lt; represents a connection between CA and TEE */</span>
@@ -667,29 +655,6 @@
 <span class="w">   </span><span class="k">struct</span><span class="w"> </span><span class="nc">ecies_param_t</span><span class="w"> </span><span class="n">ecies_param</span><span class="p">;</span><span class="w">        </span><span class="cm">/**&lt; ecies encrypt/decrypt params, follow ANSI X9.63 standard */</span>
 <span class="w">   </span><span class="kt">uint8_t</span><span class="w">              </span><span class="n">reserve</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span><span class="w">         </span><span class="cm">/**&lt; reserved */</span>
 <span class="p">}</span><span class="w"> </span><span class="n">hb_ecies_config</span><span class="p">;</span>
-
-<span class="cp">#define SM9_INITIATOR        0             </span><span class="cm">/**&lt; initiator role of SM9 key exchange */</span>
-<span class="cp">#define SM9_RESPONDER        1             </span><span class="cm">/**&lt; responder role of SM9 key exchange */</span>
-
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">hb_sm9_config</span><span class="w"> </span><span class="p">{</span>
-<span class="w">   </span><span class="kt">uint32_t</span><span class="w">             </span><span class="n">algo</span><span class="p">;</span><span class="w">              </span><span class="cm">/**&lt; sm9 algo */</span>
-<span class="w">   </span><span class="k">enum</span><span class="w"> </span><span class="n">op_mode</span><span class="w">         </span><span class="n">mode</span><span class="p">;</span><span class="w">              </span><span class="cm">/**&lt; operation mode, encrypt or decrypt, sign or verify, derive */</span>
-<span class="w">   </span><span class="kt">uint8_t</span><span class="w">              </span><span class="o">*</span><span class="n">master_key</span><span class="p">;</span><span class="w">       </span><span class="cm">/**&lt; master key id, provided by key management module */</span>
-<span class="w">   </span><span class="kt">uint8_t</span><span class="w">              </span><span class="o">*</span><span class="n">id</span><span class="p">;</span><span class="w">               </span><span class="cm">/**&lt; id buffer, for sm9 encrypt/sign/derive */</span>
-<span class="w">   </span><span class="kt">uint32_t</span><span class="w">             </span><span class="n">master_keylen</span><span class="p">;</span><span class="w">     </span><span class="cm">/**&lt; master key length, keylen = sizeof(key_id) */</span>
-<span class="w">   </span><span class="kt">size_t</span><span class="w">               </span><span class="n">id_len</span><span class="p">;</span><span class="w">            </span><span class="cm">/**&lt; id length, range: [1, 8192) */</span>
-<span class="w">   </span><span class="kt">uint8_t</span><span class="w">              </span><span class="n">reserve</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span><span class="w">        </span><span class="cm">/**&lt; reserved */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">hb_sm9_config</span><span class="p">;</span>
-
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">sm9_kep_param_t</span><span class="w"> </span><span class="p">{</span>
-<span class="w">   </span><span class="kt">int</span><span class="w">                 </span><span class="n">role</span><span class="p">;</span><span class="w">              </span><span class="cm">/**&lt; api user role, SM9_INITIATOR/SM9_RESPONDER */</span>
-<span class="w">   </span><span class="kt">uint8_t</span><span class="w">             </span><span class="o">*</span><span class="n">own_eph_key</span><span class="p">;</span><span class="w">      </span><span class="cm">/**&lt; own ephemeral key id, provided by key management module */</span>
-<span class="w">   </span><span class="kt">uint8_t</span><span class="w">             </span><span class="o">*</span><span class="n">peer_eph_key</span><span class="p">;</span><span class="w">     </span><span class="cm">/**&lt; peer ephemeral key id, provided by key management module */</span>
-<span class="w">   </span><span class="kt">uint32_t</span><span class="w">            </span><span class="n">own_eph_keylen</span><span class="p">;</span><span class="w">    </span><span class="cm">/**&lt; own ephemeral key length, keylen = sizeof(key_id) */</span>
-<span class="w">   </span><span class="kt">uint32_t</span><span class="w">            </span><span class="n">peer_eph_keylen</span><span class="p">;</span><span class="w">   </span><span class="cm">/**&lt; peer ephemeral key length, keylen = sizeof(key_id) */</span>
-<span class="w">   </span><span class="kt">uint8_t</span><span class="w">             </span><span class="o">*</span><span class="n">peer_id</span><span class="p">;</span><span class="w">          </span><span class="cm">/**&lt; peer id buffer */</span>
-<span class="w">   </span><span class="kt">size_t</span><span class="w">              </span><span class="n">peer_idlen</span><span class="p">;</span><span class="w">        </span><span class="cm">/**&lt; peer id length, range: [1, 8192) */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">sm9_kep_param</span><span class="p">;</span>
 </pre></div>
 </div>
 <section id="hb-crypto-gmac-generate">
@@ -847,265 +812,8 @@ outlen: On input, specifies the allocated memory length for out. On output, indi
 </pre></div>
 </div>
 </section>
-<section id="hb-crypto-sm9-init">
-<h3 id="hb-crypto-sm9-init"><span class="section-number">1.4.1.4. </span>hb_crypto_sm9_init<a class="headerlink" href="#hb-crypto-sm9-init" title="Link to this heading">¶</a></h3>
-<p>[Function Declaration]</p>
-<p>TEEC_Result hb_crypto_sm9_init(struct hb_crypto_st *context,
-hb_sm9_config *sm9_config);</p>
-<p>[Parameter Description]</p>
-<p>[IN] context: Context for communication with the TEE.</p>
-<p>[IN]
-sm9_config: SM9 algorithm parameters, including algorithm type, operation mode, key, ID, etc. The ID length must be less than 8192 bytes. Refer to <a class="reference internal" href="#libhb-crypto-data-structure-definition"><span class="std std-ref">Data Structure Definitions</span></a>.</p>
-<p>[Return Value]</p>
-<p>TEEC_SUCCESS: Success.</p>
-<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a>.</p>
-<p>[Feature Description]</p>
-<p>SM9 algorithm initialization interface.</p>
-<p>[Sample Code]</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TEEC_Result</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="n">hb_sm9_config</span><span class="w"> </span><span class="n">sm9_config</span><span class="p">;</span>
-<span class="n">key_serial_t</span><span class="w"> </span><span class="n">masterkeyid</span><span class="p">;</span>
-<span class="k">struct</span><span class="w"> </span><span class="nc">hb_crypto_st</span><span class="w"> </span><span class="n">ctx</span><span class="p">;</span>
-<span class="n">hb_sm9_config</span><span class="w"> </span><span class="n">sm9_config</span><span class="p">;</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">id</span><span class="p">;</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="n">id_len</span><span class="p">;</span>
-
-<span class="cm">/* Initialize parameters */</span>
-
-<span class="n">sm9_config</span><span class="p">.</span><span class="n">algo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TA_ALGO_SM9_PKE</span><span class="p">;</span>
-<span class="n">sm9_config</span><span class="p">.</span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EN_MODE_ENCRYPT</span><span class="p">;</span>
-<span class="n">sm9_config</span><span class="p">.</span><span class="n">master_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">masterkeyid</span><span class="p">;</span>
-<span class="n">sm9_config</span><span class="p">.</span><span class="n">master_keylen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">masterkeyid</span><span class="p">);</span>
-<span class="n">sm9_config</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
-<span class="n">sm9_config</span><span class="p">.</span><span class="n">id_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id_len</span><span class="p">;</span>
-
-<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_crypto_sm9_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">sm9_config</span><span class="p">);</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">TEEC_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s %d: sm9 encrypt init fail</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">__func__</span><span class="p">,</span><span class="w"> </span><span class="n">__LINE__</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-</pre></div>
-</div>
-</section>
-<section id="hb-crypto-sm9-destroy">
-<h3 id="hb-crypto-sm9-destroy"><span class="section-number">1.4.1.5. </span>hb_crypto_sm9_destroy<a class="headerlink" href="#hb-crypto-sm9-destroy" title="Link to this heading">¶</a></h3>
-<p>[Function Declaration]</p>
-<p>void hb_crypto_sm9_destroy(struct hb_crypto_st *context);</p>
-<p>[Parameter Description]</p>
-<p>[IN] context: Context for communication with the TEE.</p>
-<p>[Return Value]</p>
-<p>None.</p>
-<p>[Feature Description]</p>
-<p>SM9 algorithm resource release interface.</p>
-<p>[Sample Code]</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">hb_crypto_st</span><span class="w"> </span><span class="n">ctx</span><span class="p">;</span>
-
-<span class="n">hb_crypto_sm9_destroy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ctx</span><span class="p">);</span>
-
-<span class="k">return</span><span class="p">;</span>
-</pre></div>
-</div>
-</section>
-<section id="hb-crypto-sm9-encrypt">
-<h3 id="hb-crypto-sm9-encrypt"><span class="section-number">1.4.1.6. </span>hb_crypto_sm9_encrypt<a class="headerlink" href="#hb-crypto-sm9-encrypt" title="Link to this heading">¶</a></h3>
-<p>[Function Declaration]</p>
-<p>TEEC_Result hb_crypto_sm9_encrypt(struct hb_crypto_st *context,
-uint8_t *in, size_t inlen,</p>
-<p>uint8_t *out, size_t *outlen);</p>
-<p>[Parameter Description]</p>
-<p>[IN] context: Context for communication with the TEE.</p>
-<p>[IN] in: Address of the plaintext.</p>
-<p>[IN] inlen: Length of the plaintext, ranging from 1 to 16,384 bytes.</p>
-<p>[OUT] out: Address of the ciphertext.</p>
-<p>[INOUT]
-outlen: On input, specifies the allocated memory length for out. On output, indicates the actual length of the ciphertext in out, which must be at least inlen+96 bytes.</p>
-<p>[Return Value]</p>
-<p>TEEC_SUCCESS: Success.</p>
-<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a>.</p>
-<p>[Feature Description]</p>
-<p>SM9 encryption interface.</p>
-<p>[Sample Code]</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TEEC_Result</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="k">struct</span><span class="w"> </span><span class="nc">hb_crypto_st</span><span class="w"> </span><span class="n">ctx</span><span class="p">;</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">plain</span><span class="p">;</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="n">plain_len</span><span class="p">;</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">cipher</span><span class="p">;</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="n">cipher_len</span><span class="p">;</span>
-
-<span class="cm">/* Initialize parameters */</span>
-
-<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_crypto_sm9_encrypt</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="n">plain</span><span class="p">,</span><span class="w"> </span><span class="n">plain_len</span><span class="p">,</span><span class="w"> </span><span class="n">cipher</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">cipher_len</span><span class="p">);</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">TEEC_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s %d: sm9 encrypt fail</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">__func__</span><span class="p">,</span><span class="w"> </span><span class="n">__LINE__</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-</pre></div>
-</div>
-</section>
-<section id="hb-crypto-sm9-decrypt">
-<h3 id="hb-crypto-sm9-decrypt"><span class="section-number">1.4.1.7. </span>hb_crypto_sm9_decrypt<a class="headerlink" href="#hb-crypto-sm9-decrypt" title="Link to this heading">¶</a></h3>
-<p>[Function Declaration]</p>
-<p>TEEC_Result hb_crypto_sm9_decrypt(struct hb_crypto_st *context,
-uint8_t *in, size_t inlen,</p>
-<p>uint8_t *out, size_t *outlen);</p>
-<p>[Parameter Description]</p>
-<p>[IN] context: Context for communication with the TEE.</p>
-<p>[IN] in: Address of the ciphertext.</p>
-<p>[IN] inlen: Length of the ciphertext, ranging from 97 to 16,480 bytes.</p>
-<p>[OUT] out: Address of the plaintext.</p>
-<p>[INOUT]
-outlen: On input, specifies the allocated memory length for out. On output, indicates the actual length of the plaintext in out. The length must be at least inlen-96 bytes.</p>
-<p>[Return Value]</p>
-<p>TEEC_SUCCESS: Success.</p>
-<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a>.</p>
-<p>[Feature Description]</p>
-<p>SM9 decryption interface.</p>
-<p>[Sample Code]</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TEEC_Result</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="k">struct</span><span class="w"> </span><span class="nc">hb_crypto_st</span><span class="w"> </span><span class="n">ctx</span><span class="p">;</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">plain</span><span class="p">;</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="n">plain_len</span><span class="p">;</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">cipher</span><span class="p">;</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="n">cipher_len</span><span class="p">;</span>
-
-<span class="cm">/* Initialize parameters */</span>
-
-<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_crypto_sm9_decrypt</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="n">cipher</span><span class="p">,</span><span class="w"> </span><span class="n">cipher_len</span><span class="p">,</span><span class="w"> </span><span class="n">plain</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">plain_len</span><span class="p">);</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">TEEC_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s %d: sm9 decrypt fail</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">__func__</span><span class="p">,</span><span class="w"> </span><span class="n">__LINE__</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-</pre></div>
-</div>
-</section>
-<section id="hb-crypto-sm9-sign">
-<h3 id="hb-crypto-sm9-sign"><span class="section-number">1.4.1.8. </span>hb_crypto_sm9_sign<a class="headerlink" href="#hb-crypto-sm9-sign" title="Link to this heading">¶</a></h3>
-<p>[Function Declaration]</p>
-<p>TEEC_Result hb_crypto_sm9_sign(struct hb_crypto_st *context,
-uint8_t *data, size_t data_len,</p>
-<p>uint8_t *sig, size_t *sig_len);</p>
-<p>[Parameter Description]</p>
-<p>[IN] context: Context for communication with the TEE.</p>
-<p>[IN] data: Address of the data.</p>
-<p>[IN] inlen: Length of the data, ranging from 1 to 1,024 bytes.</p>
-<p>[OUT] sig: Address to store the signature.</p>
-<p>[INOUT]
-sig_len: On input, specifies the allocated memory length for sig. On output, indicates the actual length of the signature in sig. The length must be at least 97 bytes.</p>
-<p>[Return Value]</p>
-<p>TEEC_SUCCESS: Success.</p>
-<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a>.</p>
-<p>[Feature Description]</p>
-<p>SM9 signature interface.</p>
-<p>[Sample Code]</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TEEC_Result</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="k">struct</span><span class="w"> </span><span class="nc">hb_crypto_st</span><span class="w"> </span><span class="n">ctx</span><span class="p">;</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">message</span><span class="p">;</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="n">message_len</span><span class="p">;</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="n">signature</span><span class="p">[</span><span class="mi">97</span><span class="p">];</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="n">signature_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">signature</span><span class="p">);</span>
-
-<span class="cm">/* Initialize parameters */</span>
-
-<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_crypto_sm9_sign</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="n">message</span><span class="p">,</span><span class="w"> </span><span class="n">message_len</span><span class="p">,</span><span class="w"> </span><span class="n">signature</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">signature_len</span><span class="p">);</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">TEEC_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s %d: sm9 sign fail</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">__func__</span><span class="p">,</span><span class="w"> </span><span class="n">__LINE__</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-</pre></div>
-</div>
-</section>
-<section id="hb-crypto-sm9-verify">
-<h3 id="hb-crypto-sm9-verify"><span class="section-number">1.4.1.9. </span>hb_crypto_sm9_verify<a class="headerlink" href="#hb-crypto-sm9-verify" title="Link to this heading">¶</a></h3>
-<p>[Function Declaration]</p>
-<p>TEEC_Result hb_crypto_sm9_verify(struct hb_crypto_st *context,
-uint8_t *data, size_t data_len,</p>
-<p>uint8_t *sig, size_t sig_len, uint8_t *result);</p>
-<p>[Parameter Description]</p>
-<p>[IN] context: Context for communication with the TEE.</p>
-<p>[IN] data: Address of the data.</p>
-<p>[IN] inlen: Length of the data, ranging from 1 to 1,024 bytes.</p>
-<p>[IN] sig: Address to store the signature.</p>
-<p>[IN] sig_len: Length of the signature, in bytes.</p>
-<p>[OUT] result: Signature verification result (0: success, 1: failure).</p>
-<p>[Return Value]</p>
-<p>TEEC_SUCCESS: Success.</p>
-<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a>.</p>
-<p>[Feature Description]</p>
-<p>SM9 signature verification interface.</p>
-<p>[Sample Code]</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TEEC_Result</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="k">struct</span><span class="w"> </span><span class="nc">hb_crypto_st</span><span class="w"> </span><span class="n">ctx</span><span class="p">;</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">message</span><span class="p">;</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="n">message_len</span><span class="p">;</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="n">signature</span><span class="p">[</span><span class="mi">97</span><span class="p">];</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="n">signature_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">signature</span><span class="p">);</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="p">;</span>
-
-<span class="cm">/* Initialize parameters */</span>
-
-<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_crypto_sm9_verify</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="n">message</span><span class="p">,</span><span class="w"> </span><span class="n">message_len</span><span class="p">,</span><span class="w"> </span><span class="n">signature</span><span class="p">,</span><span class="w"> </span><span class="n">signature_len</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">result</span><span class="p">);</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">TEEC_SUCCESS</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s %d: sm9 verify fail</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">__func__</span><span class="p">,</span><span class="w"> </span><span class="n">__LINE__</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-</pre></div>
-</div>
-</section>
-<section id="hb-crypto-sm9-keyexchange">
-<h3 id="hb-crypto-sm9-keyexchange"><span class="section-number">1.4.1.10. </span>hb_crypto_sm9_keyexchange<a class="headerlink" href="#hb-crypto-sm9-keyexchange" title="Link to this heading">¶</a></h3>
-<p>[Function Declaration]</p>
-<p>TEEC_Result hb_crypto_sm9_keyexchange(struct hb_crypto_st *context,
-sm9_kep_param *params,</p>
-<p>uint8_t *out_keyid_data, uint32_t *out_keyid_len);</p>
-<p>[Parameter Description]</p>
-<p>[IN] context: Context for communication with the TEE.</p>
-<p>[IN]
-params: Key agreement parameters, including the caller’s role, temporary keys, peer ID, etc. Refer to <a class="reference internal" href="#libhb-crypto-data-structure-definition"><span class="std std-ref">Data Structure Definitions</span></a>.</p>
-<p>[OUT] out_keyid_data: Address of the agreement key.</p>
-<p>[INOUT]
-out_keyid_len: On input, specifies the length of the agreement key. On output, indicates the length of the negotiated key ID, in bytes.</p>
-<p>[Return Value]</p>
-<p>TEEC_SUCCESS: Success.</p>
-<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a>.</p>
-<p>[Feature Description]</p>
-<p>SM9 key agreement interface, outputs the key ID of the negotiated key.</p>
-<p>[Sample Code]</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TEEC_Result</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="k">struct</span><span class="w"> </span><span class="nc">hb_crypto_st</span><span class="w"> </span><span class="n">ctx</span><span class="p">;</span>
-<span class="n">sm9_kep_param</span><span class="w"> </span><span class="n">kep_params</span><span class="p">;</span>
-<span class="n">key_serial_t</span><span class="w"> </span><span class="n">derivekeyid</span><span class="p">;</span>
-<span class="kt">uint32_t</span><span class="w"> </span><span class="n">derivekeylen</span><span class="p">;</span>
-<span class="n">key_serial_t</span><span class="w"> </span><span class="n">own_ephkeyid</span><span class="p">;</span>
-<span class="n">key_serial_t</span><span class="w"> </span><span class="n">peer_ephkeyid</span><span class="p">;</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">peerid</span><span class="p">;</span>
-<span class="kt">size_t</span><span class="w">  </span><span class="n">peeridlen</span><span class="p">;</span>
-
-<span class="cm">/* Initialize parameters */</span>
-
-<span class="n">kep_params</span><span class="p">.</span><span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SM9_INITIATOR</span><span class="p">;</span>
-<span class="n">kep_params</span><span class="p">.</span><span class="n">own_eph_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">own_ephkeyid</span><span class="p">;</span>
-<span class="n">kep_params</span><span class="p">.</span><span class="n">own_eph_keylen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">siezof</span><span class="p">(</span><span class="n">own_ephkeyid</span><span class="p">);</span>
-<span class="n">kep_params</span><span class="p">.</span><span class="n">peer_eph_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">peer_ephkeyid</span><span class="p">;</span>
-<span class="n">kep_params</span><span class="p">.</span><span class="n">peer_eph_keylen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">siezof</span><span class="p">(</span><span class="n">peer_ephkeyid</span><span class="p">);</span>
-<span class="n">kep_params</span><span class="p">.</span><span class="n">peer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">peerid</span><span class="p">;</span>
-<span class="n">kep_params</span><span class="p">.</span><span class="n">peer_idlen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">peeridlen</span><span class="p">;</span>
-
-<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_crypto_sm9_keyexchange</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">kep_params</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">derivekeyid</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">derivekeylen</span><span class="p">);</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">TEEC_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s %d: sm9 key exchange fail</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">__func__</span><span class="p">,</span><span class="w"> </span><span class="n">__LINE__</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-</pre></div>
-</div>
-</section>
 <section id="hb-get-hwrng">
-<h3 id="hb-get-hwrng"><span class="section-number">1.4.1.11. </span>hb_get_hwrng<a class="headerlink" href="#hb-get-hwrng" title="Link to this heading">¶</a></h3>
+<h3 id="hb-get-hwrng"><span class="section-number">1.4.1.4. </span>hb_get_hwrng<a class="headerlink" href="#hb-get-hwrng" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int hb_get_hwrng(void *buf, size_t len);</p>
 <p>[Parameter Description]</p>
@@ -1396,14 +1104,6 @@ out_keyid_len: On input, specifies the length of the agreement key. On output, i
 <span class="n">TEE_TYPE_SM2_KEP_KEYPAIR</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA1000046</span><span class="p">,</span>
 <span class="n">TEE_TYPE_SM2_PKE_PUBLIC_KEY</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA0000047</span><span class="p">,</span>
 <span class="n">TEE_TYPE_SM2_PKE_KEYPAIR</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA1000047</span><span class="p">,</span>
-<span class="n">TEE_TYPE_SM9_DSA_PUBLIC_KEY</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA000004a</span><span class="p">,</span>
-<span class="n">TEE_TYPE_SM9_DSA_KEYPAIR</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA100004a</span><span class="p">,</span>
-<span class="n">TEE_TYPE_SM9_KEP_PUBLIC_KEY</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA000004b</span><span class="p">,</span>
-<span class="n">TEE_TYPE_SM9_KEP_KEYPAIR</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA100004b</span><span class="p">,</span>
-<span class="n">TEE_TYPE_SM9_PKE_PUBLIC_KEY</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA000004c</span><span class="p">,</span>
-<span class="n">TEE_TYPE_SM9_PKE_KEYPAIR</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA100004c</span><span class="p">,</span>
-<span class="n">TEE_TYPE_SM9_TEM_KEP_PUBLIC_KEY</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA000004d</span><span class="p">,</span>
-<span class="n">TEE_TYPE_SM9_TEM_KEP_KEYPAIR</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA100004d</span><span class="p">,</span>
 
 <span class="n">TEE_TYPE_GENERIC_SECRET</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA0000000</span><span class="p">,</span>
 <span class="n">TEE_TYPE_ED448_PUBLIC_KEY</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA0000048</span><span class="p">,</span>
@@ -1730,7 +1430,7 @@ buflen);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] char *key_name: Name of the file to save the key.</p></li>
-<li><p>[IN] key_data: Key data. The plaintext content of the payload in key_data supports only raw (unformatted) keys for symmetric and SM9 keys, and only PEM-formatted keys for other types of asymmetric keys.</p></li>
+<li><p>[IN] key_data: Key data. The plaintext content of the payload in key_data supports only raw (unformatted) keys for symmetric keys, and only PEM-formatted keys for other types of asymmetric keys.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
@@ -1851,7 +1551,7 @@ buflen);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] char *key_name: Key storage path when key_name!=NULL. If key_name==NULL, key_data must be fully populated.</p></li>
-<li><p>[IN] key_data: Key information. In the payload of key_data, the plaintext content supports only raw (unformatted) keys for symmetric keys and SM9 keys, and only PEM-formatted keys for other types of asymmetric keys.</p></li>
+<li><p>[IN] key_data: Key information. In the payload of key_data, the plaintext content supports only raw (unformatted) keys for symmetric keys, and only PEM-formatted keys for other types of asymmetric keys.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
@@ -1895,7 +1595,7 @@ buflen);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] char *key_name: Key storage path when key_name!=NULL. If key_name==NULL, key_data must be fully populated.</p></li>
-<li><p>[IN] key_data: Key information. In the payload of key_data, the plaintext content supports only raw (unformatted) keys for symmetric keys and SM9 keys, and only PEM-formatted keys for other types of asymmetric keys.</p></li>
+<li><p>[IN] key_data: Key information. In the payload of key_data, the plaintext content supports only raw (unformatted) keys for symmetric keys, and only PEM-formatted keys for other types of asymmetric keys.</p></li>
 <li><p>[IN] const char *description: Descriptor of the key.</p></li>
 </ul>
 <p>[Return Value]</p>
@@ -2308,7 +2008,7 @@ If both main_prefix and backup_prefix are set to NULL, the default name prefixes
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

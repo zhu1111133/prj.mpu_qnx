@@ -1,6 +1,6 @@
 .. generated toc file
 
-IPC用户手册
+Ipc用户手册
 ============
 
 .. toctree::

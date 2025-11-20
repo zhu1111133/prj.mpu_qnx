@@ -54,9 +54,11 @@ int tja11xxphy_attach(device_t dev)
 #define ADD(m)          ifmedia_add(&sc->mii_pdata->mii_media, (m), 0, NULL)
 	if(sc->mii_mpd_model == MII_MODEL_xxNXP_1120){
 		ADD(IFM_MAKEWORD(IFM_ETHER, IFM_1000_T, IFM_FDX, sc->mii_inst));
+		dwceqos_set_tx_clk(0, 125000000);
 		device_printf(dev, "1000baseT1-FDX\n");
 	}else{
 		ADD(IFM_MAKEWORD(IFM_ETHER, IFM_100_TX, IFM_FDX, sc->mii_inst));
+		dwceqos_set_tx_clk(0, 25000000);
 		device_printf(dev, "100baseT1-FDX\n");
 	}
 #undef ADD
@@ -70,11 +72,11 @@ int tja11xxphy_service(struct mii_softc *sc, struct mii_data *mii, int cmd)
 
 	switch (cmd) {
 	case MII_POLLSTAT:
-			device_printf(sc->mii_dev, "MII_POLLSTAT\n");
+			//device_printf(sc->mii_dev, "MII_POLLSTAT\n");
 			break;
 
 	case MII_MEDIACHG:
-			device_printf(sc->mii_dev, "MII_MEDIACHG\n");
+			//device_printf(sc->mii_dev, "MII_MEDIACHG\n");
 			mii_phy_setmedia(sc);
 			break;
 
@@ -522,44 +524,6 @@ void tja11xxphy_c45_soft_reset(struct mii_softc *phy)
 // 	return ret;
 // }
 #ifdef DV_TEST 
-int phytool_ioctl(struct ifnet *ifp, caddr_t data){
-
-	struct ifdrv *ifd = (struct ifdrv *)data;
-	struct dwceqos_softc *sc;
-	sc = if_getsoftc(ifp);
-
-	if (!ifd)
-		return EFAULT;
-
-	if (strcmp(ifd->ifd_name, ifp->if_xname) != 0)
-		return EINVAL;
-
-	int ret;
-
-	switch (ifd->ifd_cmd) {
-		case DWCEQOS_CMD_TESTMODE1:
-		case DWCEQOS_CMD_TESTMODE2:
-		case DWCEQOS_CMD_TESTMODE4:
-		case DWCEQOS_CMD_TESTMODE5:
-			ret = tja11xx_enable_test_mode(sc, ifd->ifd_cmd - DWCEQOS_CMD_TESTMODE1 + 1);
-			break;
-		case DWCEQOS_CMD_EXITTESTMODE:
-			ret = tja11xx_disable_test_mode(sc);
-			break;
-		case DWCEQOS_CMD_LINKSTATUS:
-			ret = tja11xx_get_link_status(sc, ifd);
-			break;
-		case DWCEQOS_CMD_SQI:
-			ret = tja11xx_get_sqi(sc, ifd);
-			break;
-		default:
-			ret = EOPNOTSUPP;
-			break;
-	}
-
-	return ret;
-}
-
 int tja11xx_enable_test_mode(struct dwceqos_softc *sc, unsigned long cmd){
 
 	printf("enter phy testmode%lu\n", cmd);

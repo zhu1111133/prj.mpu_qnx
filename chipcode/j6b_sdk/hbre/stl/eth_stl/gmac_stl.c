@@ -20,7 +20,6 @@
 #include <errno.h>
 #include <log.h>
 #include <sys/time.h>
-#include <sys/shm.h>
 #include "logging.h"
 #include "gmac_stl.h"
 #include "diag_lib.h"
@@ -61,6 +60,22 @@ static struct gmac_uio_info gmac1_info = {
 	.node_uio_size = "/sys/class/uio/uio5/maps/map0/size",
 };
 
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+/* gmac0 no fusa err in J6B */
+static struct gmac_uio_info gmac0_info = {
+	//.node_uio_dev = "/dev/hbuio/uio_gmac0/dev_uio",
+	//.node_uio_size = "/dev/hbuio/uio_gmac0/class/maps/map0/size",
+	.node_uio_dev = "/dev/uio6",
+	.node_uio_size = "/sys/class/uio/uio6/maps/map0/size",
+};
+
+static struct gmac_uio_info gmac1_info = {
+	//.node_uio_dev = "/dev/hbuio/uio_gmac1/dev_uio",
+	//.node_uio_size = "/dev/hbuio/uio_gmac1/class/maps/map0/size",
+	.node_uio_dev = "/dev/uio7",
+	.node_uio_size = "/sys/class/uio/uio7/maps/map0/size",
+};
+
 #elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
 
 static struct gmac_uio_info gmac0_info = {
@@ -93,7 +108,11 @@ static struct gmac_uio_info gmac2_info = {
 #define MODULE_XGMAC0						(ModuleId_Xgmac0)
 #define MODULE_XGMAC1						(ModuleId_Xgmac1)
 #define MODULE_XGMAC2						(ModuleId_Xgmac2)
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define GMAC_FCHM_ID 						(FchmId_Peri)
+#else
 #define GMAC_FCHM_ID 						(FchmId_Hsi)
+#endif
 
 #define BIT(nr)								((unsigned int)1 << (nr))
 
@@ -376,161 +395,6 @@ static void gmac_safety_log_error(struct user_stl_func *stl_info, struct gmac_ui
 	return;
 }
 
-
-/**
- * @NO{S13E02C05U}
- * @ASIL{B}
- * @brief gmac safety config, enable/disable
- *
- * @param[in] uio_info: the gmac uio info
- * @param[in] enable: enable flag
- *
- * @return None
- *
- * @callgraph
- * @callergraph
- * @design
- */
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-static void gmac_safety_config(struct gmac_uio_info *uio_info, unsigned int enable)
-{
-	unsigned int clk_rate;
-	unsigned int val_mtl_ecc, val_mtl_ecc_irq, val_dma_ecc_irq,
-				val_mac_fsm, val_mtl_dpp, val_fsm_timer;
-
-	GMAC_STL_INFO("at:%s, enable is 0x%x\n", __func__, enable);
-	val_mtl_ecc = eth_uio_read_reg(uio_info, MTL_ECC_CONTROL);
-	val_mtl_ecc_irq = eth_uio_read_reg(uio_info, MTL_ECC_INT_ENABLE);
-	val_dma_ecc_irq = eth_uio_read_reg(uio_info, DMA_ECC_INT_ENABLE);
-	val_mtl_dpp = eth_uio_read_reg(uio_info, MTL_DPP_CONTROL);
-	val_mac_fsm = eth_uio_read_reg(uio_info, MAC_FSM_CONTROL);
-	val_fsm_timer = eth_uio_read_reg(uio_info, MAC_FSM_ACT_TIMER);
-	if (enable != 0U) {
-		/* 1. Enable Safety Features */
-		val_mtl_ecc |= TSOEE; /* TSO ECC */
-		val_mtl_ecc |= MESTEE; /* MTL EST ECC */
-		val_mtl_ecc |= MRXEE; /* MTL RX FIFO ECC */
-		val_mtl_ecc |= MTXEE; /* MTL TX FIFO ECC */
-
-		/* 2. Enable MTL Safety Interrupts */
-		val_mtl_ecc_irq |= ECEIE; /* EST Memory Correctable Error */
-		val_mtl_ecc_irq |= RXCEIE; /* RX Memory Correctable Error */
-		val_mtl_ecc_irq |= TXCEIE; /* TX Memory Correctable Error */
-
-		/* 3. Enable DMA Safety Interrupts */
-		val_dma_ecc_irq |= TCEIE; /* TSO Memory Correctable Error */
-
-		/* 4. Enable Parity and Timeout for FSM */
-		val_mac_fsm |= PRTYEN; /* FSM Parity Feature */
-		val_mac_fsm |= TMOUTEN; /* FSM Timeout Feature */
-
-		//clk_rate = (uint32_t)clk_get_rate(priv->plat->eth_bus_clk);
-		clk_rate = 300000000U; /* 300M */
-		val_fsm_timer |= NTMRMD(NTMRMD_64MS); /* FSM timeout value */
-		val_fsm_timer |= TMR(clk_rate/1000000U);/* number of CSR clocks per us*/ /*PRQA S 1891*/
-
-		/* 5. Enable Data Parity Protection */
-		val_mtl_dpp |= EDPP;
-	} else {
-		/* 1. Disable Safety Features */
-		val_mtl_ecc &= ~TSOEE; /* TSO ECC */
-		val_mtl_ecc &= ~MRXPEE; /* MTL RX Parser ECC */
-		val_mtl_ecc &= ~MESTEE; /* MTL EST ECC */
-		val_mtl_ecc &= ~MRXEE; /* MTL RX FIFO ECC */
-		val_mtl_ecc &= ~MTXEE; /* MTL TX FIFO ECC */
-
-		/* 2. Disable MTL Safety Interrupts */
-		val_mtl_ecc_irq &= ~ECEIE; /* EST Memory Correctable Error */
-		val_mtl_ecc_irq &= ~RXCEIE; /* RX Memory Correctable Error */
-		val_mtl_ecc_irq &= ~TXCEIE; /* TX Memory Correctable Error */
-
-		/* 3. Disable DMA Safety Interrupts */
-		val_dma_ecc_irq &= ~TCEIE; /* TSO Memory Correctable Error */
-
-		/* 4. Disable Data Parity Protection */
-		val_mtl_dpp &= ~EDPP;
-		val_mtl_dpp &= ~EPSI;
-
-		/* 5. disable Parity and Timeout for FSM */
-		val_mac_fsm &= ~PRTYEN; /* FSM Parity Feature */
-		val_mac_fsm &= ~TMOUTEN; /* FSM Timeout Feature */
-
-		val_fsm_timer |= NTMRMD(0U);
-		val_fsm_timer |= TMR(0U);
-	}
-	eth_uio_write_reg(uio_info, MTL_ECC_CONTROL, val_mtl_ecc);
-	eth_uio_write_reg(uio_info, MTL_ECC_INT_ENABLE, val_mtl_ecc_irq);
-	eth_uio_write_reg(uio_info, DMA_ECC_INT_ENABLE, val_dma_ecc_irq);
-	eth_uio_write_reg(uio_info, MTL_DPP_CONTROL, val_mtl_dpp);
-	eth_uio_write_reg(uio_info, MAC_FSM_CONTROL, val_mac_fsm);
-	eth_uio_write_reg(uio_info, MAC_FSM_ACT_TIMER, val_fsm_timer);
-}
-
-
-
-
-
-/**
- * @NO{S13E02C05U}
- * @ASIL{B}
- * @brief gmac uio stl init
- *
- * @param[in] uio_info: the gmac uio info
- *
- * @retval "= 0": success
- * @retval "< 0": Failure
- *
- * @data_read None
- * @data_updated None
- * @compatibility HW: J6
- * @compatibility SW: 1.0.0
- *
- * @callgraph
- * @callergraph
- * @design
- */
-//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
-static int32_t gmac_uio_stl_init(struct gmac_uio_info *uio_info)
-{
-	gmac_safety_config(uio_info, GMAC_SAFETY_ENABLE);
-	GMAC_STL_INFO("gmac uio stl driver init succeed, safety feature enable\n");
-
-	return 0;
-}
-
-
-/**
- * @NO{S13E02C05U}
- * @ASIL{B}
- * @brief gmac uio stl deinit
- *
- * @param[in] uio_info: the gmac uio info
- *
- * @retval "= 0": success
- * @retval "< 0": Failure
- *
- * @data_read None
- * @data_updated None
- * @compatibility HW: J6
- * @compatibility SW: 1.0.0
- *
- * @callgraph
- * @callergraph
- * @design
- */
-//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
-static int32_t gmac_uio_stl_deinit(struct gmac_uio_info *uio_info)
-{
-	gmac_safety_config(uio_info, GMAC_SAFETY_DISABLED);
-	GMAC_STL_INFO("gmac uio stl driver deinit succeed, safety feature disable\n");
-
-	return 0;
-}
-
-
-
-
-
 /**
  * @NO{S13E02C05U}
  * @ASIL{B}
@@ -555,6 +419,7 @@ static int32_t gmac_uio_stl_deinit(struct gmac_uio_info *uio_info)
 static int32_t gmac_uio_init(struct gmac_uio_info *uio_info, uint16_t module_id)
 {
 	int ret = 0;
+#ifndef __QNX__
 	int uio_fd, size_fd;
 	char uio_size_buf[MAX_REG_BIT];
 	int uio_size = 0;
@@ -595,18 +460,13 @@ static int32_t gmac_uio_init(struct gmac_uio_info *uio_info, uint16_t module_id)
 	uio_info->access_addr = access_addr;
 	uio_info->access_size = uio_size;
 
-	ret = gmac_uio_stl_init(uio_info);
-	if (ret != 0) {
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		goto err_exit;
-	}
-
 	close(uio_fd);
 	close(size_fd);
 	hb_stl_uio_lock(module_id);
-
+#endif
 	return 0;
 
+#ifndef __QNX__
 err_exit:
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	if (access_addr != MAP_FAILED) {
@@ -625,6 +485,7 @@ err_open:
 
 	hb_stl_uio_lock(module_id);
 	return -EIO;
+#endif
 }
 
 
@@ -650,10 +511,6 @@ err_open:
  */
 static int32_t gmac_uio_deinit(struct gmac_uio_info *uio_info)
 {
-
-	if(gmac_uio_stl_deinit(uio_info))
-		return -1;
-
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 	munmap(uio_info->access_addr, uio_info->access_size);
 	uio_info->access_addr = NULL;
@@ -746,6 +603,14 @@ static void gmac_fsm_control_update(struct gmac_uio_info *uio_info, uint16_t sou
 			break;
 		case HOBOT_GMAC_PARITY_ERR_FSM_RX:
 			bit = RPEIN;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			/* J6B need to do wa for this bit inject, because the ip have rmii interface */
+			value = eth_uio_read_reg(uio_info, MAC_FSM_CONTROL);
+			value |= bit;
+			eth_uio_write_reg(uio_info, MAC_FSM_CONTROL, value);
+			value &= ~bit;
+			eth_uio_write_reg(uio_info, MAC_FSM_CONTROL, value);
+#endif
 			break;
 		case HOBOT_GMAC_PARITY_ERR_FSM_TX:
 			bit = TPEIN;
@@ -1101,8 +966,16 @@ int32_t gmac_stl_init(struct user_stl_func *stl_info)
 
 	if (stl_info->module_id == (uint16_t)MODULE_GMAC1) {
 		uio_info = &gmac0_info;
+#ifdef __QNX__
+		uio_info->access_addr = stl_info->access_addr;
+		uio_info->access_size = stl_info->access_size;
+#endif
 	} else if (stl_info->module_id == (uint16_t)MODULE_GMAC2) {
 		uio_info = &gmac1_info;
+#ifdef __QNX__
+		uio_info->access_addr = stl_info->access_addr;
+		uio_info->access_size = stl_info->access_size;
+#endif
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	} else if (stl_info->module_id == (uint16_t)MODULE_GMAC3) {
 		uio_info = &gmac2_info;

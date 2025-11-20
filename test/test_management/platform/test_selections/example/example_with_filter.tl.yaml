@@ -1,0 +1,15 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+---
+test_selection_id: TEST_SELECTION_SW___EXAMPLE_FILTER_NIGHTLY
+test_suites:
+  - id: TEST_SUITE_SW___EXAMPLE_1
+  - id: TEST_SUITE_SW___EXAMPLE_2
+filter:
+  verifies: ["REQ_SW_SwCps_LongEmergency_Request"]
+  query: id.str.contains('COMPONENT_3')

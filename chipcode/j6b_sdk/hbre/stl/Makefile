@@ -39,12 +39,17 @@ clean:
 	rm -rf ${MODULE_OUT_DIR}/*
 
 ifneq (${MODULE_OUT_DIR},)
-	$(Q)rm -rf ${MODULE_OUT_DIR}/*    
+	$(Q)rm -rf ${MODULE_OUT_DIR}/*
 endif
 
 else
 #qnx
 LIST=HBRE_STL
-HBRE_STLLIST=mmc_stl
+ifdef J6B
+HBRE_STLLIST=mmc_stl mailbox_stl hwspinlock_stl gpio_stl vdsp_stl eth_stl
+endif
+ifdef J6E
+HBRE_STLLIST=mmc_stl mailbox_stl hwspinlock_stl gpio_stl vdsp_stl eth_stl xpcs_stl
+endif
 include recurse.mk
 endif

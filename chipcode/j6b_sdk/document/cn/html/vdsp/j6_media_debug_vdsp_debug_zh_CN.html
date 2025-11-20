@@ -214,6 +214,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -358,6 +365,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -403,8 +417,15 @@
 <span id="id1"></span><h1 id="vdsp-j6-media-debug-vdsp-debug-zh-cn--page-root"><span class="section-number">3. </span>调试指南<a class="headerlink" href="#vdsp-j6-media-debug-vdsp-debug-zh-cn--page-root" title="Link to this heading">¶</a></h1>
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.1. </span>日志查看<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<p>VDSP FW的日志默认输出到串口中，用户可直接查看串口。但是VDSP
-FW日志和kernel日志都会输出到串口中，存在相互干扰的问题，用户可通过降低kernel日志等级来防止日志干扰：</p>
+<p>VDSP FW的日志默认不输出到串口中，用户可以通过命令行配置启动参数选择是否输出日志到串口。配置命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># enabled vdsp fw log to uart</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"uartlog.state=1"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/module/hobot_remoteproc/parameters/bootargs
+<span class="c1"># disabled vdsp fw log to uart</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"uartlog.state=0"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/module/hobot_remoteproc/parameters/bootargs
+</pre></div>
+</div>
+<p>需要注意的是VDSP FW与其他模块共用一个串口，如BL31、optee，若VDSP FW输出日志太多，可能会阻塞这些模块的日志输出，引起watchdog。
+另外VDSP FW日志和kernel日志都输出到串口中，存在相互干扰的问题，用户可通过降低kernel日志等级来防止日志干扰：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>&gt;<span class="w"> </span>/proc/sys/kernel/printk
 </pre></div>
 </div>
@@ -484,46 +505,48 @@ python<span class="w"> </span>thread_aware_rtos.k.rtos_support.dump_analysis_mod
 b<span class="w"> </span>main
 run
 
-restore<span class="w"> </span>vdsp0_ddr_2024-05-06-02-50-03.hex<span class="w"> </span>binary<span class="w"> </span>0xf0000000
-restore<span class="w"> </span>vdsp0_iram_2024-05-06-02-50-03.hex<span class="w"> </span>binary<span class="w"> </span>0x08080000
-restore<span class="w"> </span>vdsp0_dram0_2024-05-06-02-50-03.hex<span class="w"> </span>binary<span class="w"> </span>0x08000000
-restore<span class="w"> </span>vdsp0_dram1_2024-05-06-02-50-03.hex<span class="w"> </span>binary<span class="w"> </span>0x08040000
+restore<span class="w"> </span>vdsp0_ddr_1970-01-07-00-31-06.hex<span class="w"> </span>binary<span class="w"> </span>0xB2400000
+restore<span class="w"> </span>vdsp0_dram0_1970-01-07-00-31-06.hex<span class="w"> </span>binary<span class="w"> </span>0x23080000
+restore<span class="w"> </span>vdsp0_dram1_1970-01-07-00-31-06.hex<span class="w"> </span>binary<span class="w"> </span>0x23080000
+restore<span class="w"> </span>vdsp0_iram_1970-01-07-00-31-06.hex<span class="w"> </span>binary<span class="w"> </span>0x23000000
 
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf00502a8
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf3fdded0
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf3fddd00
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x34
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x1b
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x5d
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar6</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x53
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x58
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf0050192
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar9</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf3fddeb0
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar10</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x4f
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar11</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf3fddd00
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb2432d4e
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e9a0
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x2
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e840
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x18
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e97c
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar6</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e9d0
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xfffffffe
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb2432e32
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar9</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e990
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar10</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x47
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar11</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e840
 <span class="nb">set</span><span class="w"> </span><span class="nv">$ar12</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar13</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf3fddee0
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar14</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf3fddce0
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar15</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf3fddd1b
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar16</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf0065978
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar17</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf3fddb60
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar18</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x4f
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar19</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf002bea4
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar20</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar21</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xffffffb1
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar22</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x4f
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar23</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xffffffff
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar24</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x808100f
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar25</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf3fddf00
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar26</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf3fddf10
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar27</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x53113
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar28</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf0050280
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar29</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xffffffff
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar30</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ar31</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf3fddf70
-<span class="nb">set</span><span class="w"> </span><span class="nv">$ps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x68
-<span class="nb">set</span><span class="w"> </span><span class="nv">$wb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x40000311
-<span class="nb">set</span><span class="w"> </span><span class="nv">$pc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xf0050057
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar13</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e858
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar14</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e820
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar15</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x8
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar16</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb244eb38
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar17</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e6e0
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar18</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x47
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar19</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb240cbd0
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar20</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xffffffff
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar21</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar22</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb244f84c
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar23</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xff
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar24</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x7244a475
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar25</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e9d0
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar26</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246ea00
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar27</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x6d3da
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar28</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x100
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar29</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246ea40
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar30</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb244f84c
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar31</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x10
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x60020
+<span class="nb">set</span><span class="w"> </span><span class="nv">$windowstart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x45
+<span class="nb">set</span><span class="w"> </span><span class="nv">$windowbase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x2
+<span class="nb">set</span><span class="w"> </span><span class="nv">$pc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb2432ae7
+
 python<span class="w"> </span>thread_aware_rtos.k.rtos_support.XOS_initialized<span class="w"> </span><span class="o">=</span><span class="w"> </span>True
 </pre></div>
 </div>
@@ -567,7 +590,7 @@ ctrl+c<span class="w"> </span>//取消运行
 <section id="id4">
 <h2 id="id4"><span class="section-number">3.6. </span>算子开发<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p>算子开发相关参考: <a class="reference external" href="http://j6.doc.oe.hobot.cc/guide/ucp/plugin/dsp_develop/dsp_intro.html">http://j6.doc.oe.hobot.cc/guide/ucp/plugin/dsp_develop/dsp_intro.html</a>，</p>
-<p>或者参考： <span class="xref std std-doc">vdsp sample</span>。</p>
+<p>或者参考： <a class="reference internal" href="../sample_doc/platform_samples/sample_doc_platform_samples_vdsp_sample.html"><span class="doc">vdsp sample</span></a>。</p>
 </section>
 <section id="cadence">
 <h2 id="cadence"><span class="section-number">3.7. </span>Cadence文档路径位置<a class="headerlink" href="#cadence" title="Link to this heading">¶</a></h2>

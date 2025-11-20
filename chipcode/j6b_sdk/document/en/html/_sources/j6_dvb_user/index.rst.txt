@@ -11,3 +11,5 @@
    ./j6_dvb_user_image_burning/index.rst
    ./boot_checking/index.rst
    ./j6_dvb_user_multi_console_en.rst
+   ./j6_dvb_user_camera_usage_en.rst
+   ./j6_dvb_bench_tools_qnx_en.rst

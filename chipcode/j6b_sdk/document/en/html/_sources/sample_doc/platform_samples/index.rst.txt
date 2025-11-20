@@ -6,4 +6,24 @@ Platform Sample
 .. toctree::
    :caption: Contents:
 
+   ./sample_doc_platform_samples_camera_sample_en.rst
+   ./sample_doc_platform_samples_camera_diag_sample_en.rst
+   ./sample_doc_platform_samples_ipc_sample_en.rst
+   ./sample_doc_platform_samples_high_temperature_sample_en.rst
+   ./sample_doc_platform_samples_mcu_construction_sample_en.rst
+   ./sample_doc_platform_samples_mcu_store_hsmlog_to_flash_en.rst
+   ./sample_doc_platform_samples_mcu_crypto_keystore_sample_en.rst
+   ./sample_doc_platform_samples_gdc_sample_en.rst
+   ./sample_doc_platform_samples_gdc_correctness_sample_qnx_en.rst
+   ./sample_doc_platform_samples_pym_sample_en.rst
+   ./sample_doc_platform_samples_isp_sample_qnx_en.rst
+   ./sample_doc_platform_samples_codec_decoder_sample_en.rst
+   ./sample_doc_platform_samples_codec_encoder_sample_en.rst
+   ./sample_doc_platform_samples_hbmem_sample_qnx_en.rst
+   ./sample_doc_platform_samples_can_sample_qnx_en.rst
    ./sample_doc_platform_samples_timesync_sample_qnx_en.rst
+   ./sample_doc_platform_samples_vdsp_sample_en.rst
+   ./sample_doc_platform_samples_chip_log_sample_qnx_en.rst
+   ./sample_doc_platform_samples_crypto_sample_qnx_en.rst
+   ./sample_doc_platform_samples_cert_sample_qnx_en.rst
+   ./sample_doc_platform_samples_secure_storage_sample_qnx_en.rst

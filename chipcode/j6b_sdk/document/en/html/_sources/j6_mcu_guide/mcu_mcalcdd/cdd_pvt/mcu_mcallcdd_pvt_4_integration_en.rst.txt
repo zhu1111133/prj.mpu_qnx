@@ -27,14 +27,42 @@ Due to the stability and functional safety requirements of the chip operation, t
 .. image:: media_en/image5.png
     :align: center
 
+
+Initialization
+---------------------------------------------------------------------
+
+
+The initialization of PVT resources for the MCU domain is implemented in `Pvt_Init`, while the initialization of resources for the NOC domain is handled in the **Power** callback.
+
+* Pvt_ReportPowerOnEventCallback() executes after “Power On Done”
+
+* Pvt_ReportPowerOffEventCallback() executes before “Power Off Start”
+
+.. image:: media_en/J6B_PVT.png
+    :align: center
+
+
+
+Hardware Monitoring Solution
+---------------------------------------------------------------------
+* Horizon's default temperature hardware alarm will trigger FCHM to report and restart the entire machine.
+
+
+* Horizon's default voltage hardware alarm only retains FCHM trigger and report, and users can create their own processing solutions in the corresponding 'CustomerHandler' provided by SafetyLib.
+
+* The temperature hardware alarm threshold can be configured in the EB tool, while the voltage hardware alarm threshold and base value horizon are not configurable by default
+
+
+Software Monitoring Solution
+---------------------------------------------------------------------
+* Temperature software alarm thresholds can be configured via the EB tool, while the voltage software alarm thresholds and base values are not allowed.
+
 .. _Example_Over Temperature Protection (OTP):
 
-Example: Over Temperature Protection (OTP)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Temperature monitoring and protection can be implemented by Software Monitoring Solution, calling the `Task_SoftAlarm()` function in `./Service/PvtMonitor/src/PvtM.c`.
 
 .. code:: c
-	
+
 	void Os_Entry_Core0_Task_50ms (void)
 	{
 	//...
@@ -46,48 +74,25 @@ Temperature monitoring and protection can be implemented by Software Monitoring 
 	#endif
 	//...
 	}
-	
-When the PVT subsystem is used, the Task_SoftAlarm() over temperature protection must be integrated into the system.
 
+.. attention::
 
-.. Details in: :doc:`PVT高温Sample <../../../sample_doc/platform_samples/sample_doc_platform_samples_high_temperature_sample>`
+	The latest PVT subsystem functionality of Horizon requires Task_SoftAlarm () software monitoring to be integrated into the system.
 
-
-When MCU starts SafetyLib, the hardware monitoring scheme itself will also carry out over temperature protection to achieve double safety.
-
-
-
-Initialization
----------------------------------------------------------------------
-The initialization of PVT resources for the MCU domain is implemented in `Pvt_Init`, while the initialization of resources for the CMN and BPU domains is handled in the **Power** callback.
-
-* Pvt_ReportPowerOnEventCallback() executes after “Power On Done”
-
-* Pvt_ReportPowerOffEventCallback() executes before “Power Off Start”
-
-.. image:: media_en/image0.png
-    :align: center
-
-
-Hardware Monitoring Solution
----------------------------------------------------------------------
-
-* Horizon's default temperature hardware alarm will trigger FCHM to report and restart the entire machine. During the restart phase, the MCU will start first to determine whether the temperature has recovered before deciding whether to start ACORE
-
-* Horizon's default voltage hardware alarm only retains FCHM reports, and users can create their own processing solutions in the corresponding 'CustomerHandler' provided by FCHM
-
-* The temperature hardware alarm threshold can be configured in the EB tool, while the voltage hardware alarm threshold and base value horizon are not configurable by default
-
-
-Software Monitoring Solution
----------------------------------------------------------------------
-
-* Each temperature and voltage software alarm line consists of one high and one low threshold.
-
-* Temperature software alarm thresholds can be configured via the EB tool, while Horizon does not allow configurations to voltage software alarm thresholds and base values.
+	In addition, when the MCU enables SafetyLib, the hardware monitoring scheme itself is running over temperature protection. Combining software and hardware to achieve dual insurance.
 
 
 System Integration Notes for Software Monitoring
 ---------------------------------------------------------------------
+
+
+* Horizon's default periodic scheduling PVT software monitoring feature is implemented in `Task_SoftAlarm()` within the file `./Service/PvtMonitor/src/PvtM.c`.
+
+* `Task_SoftAlarm()` must be integrated into the system. In addition to implementing software alarm monitoring for sensor data, `Task_SoftAlarm()` will also update the data to a cache array.
+
+* `Task_SoftAlarm()` directly accesses the sensor controllers in the MCU domain and Main domain.
+
+For users requiring additional sensor data, the `Pvt_ReadSensor()` interface can be called to fetch the latest values from the cache array.
+
 
 

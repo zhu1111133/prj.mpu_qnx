@@ -58,6 +58,8 @@ class NeedsPublisher:
         for _, subject in enumerate(ttl_data.subjects(unique=True)):
             data = Graph()
             [data.add(triple) for triple in ttl_data.triples((subject, None, None))]
+            for prefix, ttl_namespace in ttl_data.namespace_manager.namespaces():
+                data.bind(prefix=prefix, namespace=ttl_namespace)
             value = data.serialize(format="elefanto")
             print(f"Sending message: {value}")
             kafka_publisher.send_kafka_msg(

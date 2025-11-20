@@ -4515,7 +4515,7 @@ int32_t hb_mem_scatter_alloc_com_buf_with_label(uint64_t* sizes, int64_t* flags,
 
 - [IN] flags: the heap flag array ptr. Refer to :ref:`Hbmem Memory Allocation Attributes <hbmem_alloc_att>`.
 
-- [IN] num: the scatter buffer num, range [1,2]
+- [IN] num: the scatter buffer num, range [1,1]
 
 - [IN] label: Label to identify the memory space
 

@@ -30,8 +30,6 @@
 #include "diag_communication.h"
 #include "../acore_heart/acore_mcu_heart.h"
 
-//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
-extern bool print_switch;
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 int32_t g_diag_cf_instance;
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01

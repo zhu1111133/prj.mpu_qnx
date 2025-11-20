@@ -237,16 +237,16 @@ static u32 hobot_vpf_manager_poll(struct file *devfile, struct poll_table_struct
 	}
 	vio_x_barrier_irqr(framemgr, flags);
 
-	if (vctx->event == VIO_FRAME_NDONE) {
-		vctx->event = VIO_FRAME_NONE;
-		ret = EAGAIN;
-	}
-	
 	if (vctx->event == VIO_FRAME_HUP) {
 		vctx->event = VIO_FRAME_NONE;
 		ret = EBUSY;
 	}
 #endif
+
+	if (vctx->event == VIO_FRAME_NDONE) {
+		vctx->event = VIO_FRAME_NONE;
+		ret = EAGAIN;
+	}
 
 	return ret;
 }

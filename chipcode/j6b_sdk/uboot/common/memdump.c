@@ -41,6 +41,9 @@
 #include <part.h>
 #include <hb_ipi.h>
 #include <mach/hb_regmap.h>
+#if defined(HB_PKG_LANTINHV)
+#include <lantinhv_dump.h>
+#endif
 
 #ifndef MEMDUMP_PARTITION
 #define MEMDUMP_PARTITION            "ramdump"
@@ -318,6 +321,35 @@ static int memdump_dump_cpu_context(char *directory)
 	return ret;
 }
 
+#if defined(HB_PKG_LANTINHV)
+static int memdump_dump_lantinhv_vcpu_context(char *directory)
+{
+	uint8_t *buf_addr;
+	uint32_t buf_len;
+	char filename[100] = {0};
+	int ret;
+	loff_t len = 0;
+	ulong time;
+
+	ret = lantinhv_dump_get_vcpu_context(&buf_addr, &buf_len);
+	if (ret < 0)
+		return ret;
+
+	snprintf(filename, sizeof(filename), "%s/lantinhv-vm-vcpu-contexts.bin", directory);
+	time = get_timer(0);
+	ret = fs_write(filename, (ulong)buf_addr, 0, buf_len, &len);
+	time = get_timer(time);
+	if (ret < 0) {
+		printf("Fail to write lantinhv vm vcpu contexts to userdata:%s,ret=%d,len=%lld\n", filename, ret, len);
+		ret = -EIO;
+	} else {
+		printf("lantinhv vm vcpu core context dumped to %s\n", filename);
+		ret = 0;
+	}
+
+	return ret;
+}
+#endif
 
 int memdump_dump_ext4(char *intf, int dev, int part, char *directory)
 {
@@ -333,6 +365,13 @@ int memdump_dump_ext4(char *intf, int dev, int part, char *directory)
 	}
 
 	(void) memdump_dump_cpu_context(directory);
+
+#if defined(HB_PKG_LANTINHV)
+	if (fs_set_blk_dev(intf, dev_part_str, FS_TYPE_EXT)) {
+		return 1;
+	}
+	(void) memdump_dump_lantinhv_vcpu_context(directory);
+#endif
 
 	for (i = 0; i < CONFIG_NR_DRAM_BANKS; ++i) {
 		if (gd->bd->bi_dram[i].size == 0) {

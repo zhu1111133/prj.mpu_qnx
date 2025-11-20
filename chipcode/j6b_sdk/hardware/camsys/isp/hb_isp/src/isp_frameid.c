@@ -44,7 +44,7 @@ static isp_frameid_node_t *isp_frameid_get_free_node(isp_ctx_t *p_isp_ctx)
 		osal_raw_spin_unlock_irqrestore(&p_isp_ctx->isp_frameid_spinlock, &flags); /*PRQA S 2996*/
 		return NULL;
 	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	isp_frameid_node = osal_list_entry(p_isp_ctx->frameid_sets.isp_input_frameid.stFreeList.next, isp_frameid_node_t,
@@ -123,7 +123,7 @@ static isp_frameid_node_t *isp_get_input_frameid(isp_ctx_t *p_isp_ctx)
 		return NULL;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	isp_frameid_node = osal_list_entry(p_isp_ctx->frameid_sets.isp_input_frameid.stInputList.next, isp_frameid_node_t,
@@ -886,7 +886,7 @@ int32_t isp_update_frameid_via_frame_start(uint32_t hw_id, isp_ctx_t *p_isp_ctx,
 		return HB_FAILURE;
 	}
 
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 	frameid_vnode.flow_id = p_isp_ctx->flow_id;
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	if (p_hw_ctx->sched_mode == SCHED_MODE_PASS_THRU  && acamera_isp_ctx_ptr->slot_id != 0u) {
@@ -964,7 +964,7 @@ int32_t isp_frameid_init(uint32_t hw_id, uint32_t slot_id)
 	uint64_t flags;
 
 	acamera_isp_ctx_ptr_t p_acamera_ictx = (acamera_isp_ctx_ptr_t)get_ctx_ptr(hw_id, slot_id);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	sensor_private_t *priv = (sensor_private_t *)p_acamera_ictx->fsmgr.sensor_fsm.drv_priv;
 	sensor_param_t *cfg = &priv->param;
 	if (NULL == cfg) {

@@ -240,6 +240,7 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
 #endif
     struct errcode_info *err_info;
     int32_t log_sitch = 0;
+    int32_t debug_sitch = 0;
     int32_t send_sitch = 0;
     struct error_info_record *module_error;
     struct error_info_record *next;
@@ -282,7 +283,7 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
         ret = diag_out_fchm_kfifo(&to_user_fchm_info);
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-        osal_pr_debug("diag dev: get fchm info:module_id:%d, magic1_id:%d, magic2_id:%d\n",
+        diag_debug_info("diag dev: get fchm info:module_id:%d, magic1_id:%d, magic2_id:%d\n",
             to_user_fchm_info.module_id, to_user_fchm_info.fchm_id, to_user_fchm_info.fchm_err_code);
         //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
         if (osal_copy_to_app((void __user *)arg, &to_user_fchm_info, sizeof(struct diag_fchm_info))) {
@@ -298,7 +299,7 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
             ret = -EINVAL;
             break;
         }
-        //osal_pr_debug("diag dev: recv user event module_Id:%d, event_id:%d, fchm_err_code:%d, event_level:%d\n",
+        //diag_debug_info("diag dev: recv user event module_Id:%d, event_id:%d, fchm_err_code:%d, event_level:%d\n",
         //    user_event.module_id, user_event.event_id, user_event.fchm_err_code, user_event.event_level);
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
         if ((uint16_t)0xFFFF != user_event.fchm_err_code) {
@@ -348,6 +349,19 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
             diag_log_open_switch();
         if (log_sitch == 2)
             diag_log_close_switch();
+        break;
+
+    case IOCS_DEBUG_SWITCH:
+        //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+        if (osal_copy_from_app(&debug_sitch, (void __user *)arg, sizeof(int32_t))) {
+            osal_pr_err("[DEBBUG] IOCS_LOG_SWITCH copy from user error\n");
+            ret = -EINVAL;
+            break;
+        }
+        if (debug_sitch == 1)
+            diag_send_open_debug_switch();
+        if (debug_sitch == 2)
+            diag_send_close_debug_switch();
         break;
 
     case IOCS_SEND_SWITCH:
@@ -737,7 +751,7 @@ int32_t diag_add_inject_result(uint16_t module_id, uint16_t event_id, uint8_t ev
         osal_list_del(&result_record->list);
     } else {
         osal_spin_unlock_irqrestore(&reject_spinlock, &flags);
-        osal_pr_debug("[%s, %d]reject_empty_list is empty.\n", __func__, __LINE__);
+        diag_debug_info("[%s, %d]reject_empty_list is empty.\n", __func__, __LINE__);
         return -1;
     }
     result_record->module_id = module_id;
@@ -751,6 +765,10 @@ int32_t diag_add_inject_result(uint16_t module_id, uint16_t event_id, uint8_t ev
     return 0;
 }
 
+
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int8_t diag_get_inject_result(uint16_t module_id, uint16_t event_id, uint8_t event_status, uint8_t event_level, uint16_t fchm_id, uint16_t fchm_err_code)
 {
@@ -778,15 +796,21 @@ int8_t diag_get_inject_result(uint16_t module_id, uint16_t event_id, uint8_t eve
             }
         }
         osal_spin_unlock_irqrestore(&reject_spinlock, &flags);
+        diag_debug_info("[%s, %d]get ncf inject, %d-%d-%d-%d (%d, %d)\n", __func__, __LINE__,
+            module_id, event_id, event_level, event_status, fchm_id, fchm_err_code);
     } else { // CF check cf_time_1
         ret = regmap_read(inject_map, 0x0, (unsigned int *)&cf_info_1);
         if (cf_info_1.FchmId != fchm_id || cf_info_1.ErrCode != fchm_err_code) {
+            diag_debug_info("[%s, %d]get cf fchm_code, get (%d, %d), true (%d, %d)\n", __func__, __LINE__,
+                cf_info_1.FchmId, cf_info_1.ErrCode, fchm_id, fchm_err_code);
             return -2;
         }
         ret = regmap_read(inject_map, 0xc, (unsigned int *)&cf_info_1);
         ret = regmap_read(inject_map, 0x10, (unsigned int *)&cf_info_2);
         if (cf_info_1.FchmId != fchm_id || cf_info_1.ErrCode != fchm_err_code ||
                 cf_info_1.ModuleId != module_id || cf_info_2.EventId != event_id) {
+            diag_debug_info("[%s, %d]get cf module/event, get (%d, %d), true (%d, %d), get moduleid:%d,true moduleid:%d, get eventid；%d, true eventid:%d\n", __func__, __LINE__,
+                cf_info_1.FchmId, cf_info_1.ErrCode, fchm_id, fchm_err_code, cf_info_1.ModuleId, module_id, cf_info_2.EventId, event_id);
             return -3;
         }
         return 0;

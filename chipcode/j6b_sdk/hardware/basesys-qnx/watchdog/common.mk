@@ -7,9 +7,7 @@ LIBS+=drvr of regmap interrupt fusa-driver qh slog2
 NAME=watchdog
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
-ifeq ($(J6E),y)
 CCFLAGS+= -g -DCONFIG_HOBOT_FCHM_FUSA -DCONFIG_HOBOT_STL_WATCHDOG
-endif
 CCFLAGS+= -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"watchdog\""
 
 #include $(PROJECT_ROOT)/pinfo.mk

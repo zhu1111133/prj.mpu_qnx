@@ -593,7 +593,7 @@ Kbuild工具的Kconfig文件在源码根目录 ``./device/horizon/j6/kconfigs`` 
 \           \                 IVT_HOST_a         0x4200             512B         Host 的 ivt a 分区镜像信息
 \           \                 IVT_HOST_b         0x4400             512B         Host 的 ivt b 分区镜像信息
 \           \                 IVT_HOST_R         0x4600             512B         Host 的 ivt recovery 分区镜像信息
-\           \                 IVT_HSM_RAW_a      0x4800             128B         IVT_HSM分区镜像的明文副本，仅nonsecure版本存在该镜像
+\           \                 IVT_HSM_RAW        0x4800             128B         IVT_HSM分区镜像的明文，仅nonsecure版本存在该镜像
 \           \                 IVT_HSM_RAW_bak    0x4880             128B         IVT_HSM_bak分区镜像的明文副本，仅nonsecure版本存在该镜像
 2           IVF                                  0x8000             32K          存储跳转信息等
 3           IVF_BAK                              0x10000            32K          存储跳转信息等
@@ -916,9 +916,7 @@ Camera sensor驱动            /usr/hobot/lib/sensor
 
     ${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')
 
-    ${SW_version} $(date '+%Y%m%d-%H%M%S')
-
-只需要在配置文件中对相关环境变量赋值即可，如在j6b_release_defconfig中赋值：
+需要在project_Kconfig中定义TAG_NAME，并配置文件中对相关环境变量赋值即可，如在j6b_release_defconfig中赋值：
 
 
 .. code:: shell

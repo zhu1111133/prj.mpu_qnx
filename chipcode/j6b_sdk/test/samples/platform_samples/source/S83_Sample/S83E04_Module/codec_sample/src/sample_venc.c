@@ -52,22 +52,18 @@ static int read_input_frames(MediaCodecTestContext *ctx, media_codec_buffer_t *i
 		}
 		bufPtr = (void *)ctx->exFb[srcIdx].buf.virt_addr;
 		bufSize = inputBuffer->vframe_buf.size;
-		inputBuffer->vframe_buf.vir_ptr[0] =
-			(hb_u8 *)ctx->exFb[srcIdx].buf.virt_addr;
+		inputBuffer->vframe_buf.vir_ptr[0] = (hb_u8 *)ctx->exFb[srcIdx].buf.virt_addr;
+		inputBuffer->vframe_buf.phy_ptr[0] = ctx->exFb[srcIdx].buf.phys_addr;
 		inputBuffer->vframe_buf.vir_ptr[1] = (hb_u8 *)
-			ctx->exFb[srcIdx].buf.virt_addr + (inputBuffer->vframe_buf.size
-			* 2 / 3);
-		inputBuffer->vframe_buf.vir_ptr[2] = (hb_u8 *)
-			ctx->exFb[srcIdx].buf.virt_addr + (inputBuffer->vframe_buf.size
-			* 2 / 3 * 5 / 4);
-		inputBuffer->vframe_buf.phy_ptr[0] =
-			ctx->exFb[srcIdx].buf.phys_addr;
+			ctx->exFb[srcIdx].buf.virt_addr + inputBuffer->vframe_buf.compSize[0];
 		inputBuffer->vframe_buf.phy_ptr[1] =
-			ctx->exFb[srcIdx].buf.phys_addr + (inputBuffer->vframe_buf.size
-			* 2 / 3);
-		inputBuffer->vframe_buf.phy_ptr[2] =
-			ctx->exFb[srcIdx].buf.phys_addr + (inputBuffer->vframe_buf.size
-			* 2 / 3 * 5 / 4);
+			ctx->exFb[srcIdx].buf.phys_addr + inputBuffer->vframe_buf.compSize[0];
+		if (inputBuffer->vframe_buf.compSize[2] != 0U) {
+			inputBuffer->vframe_buf.vir_ptr[2] = (hb_u8 *)
+				inputBuffer->vframe_buf.vir_ptr[1] + inputBuffer->vframe_buf.compSize[1];
+			inputBuffer->vframe_buf.phy_ptr[2] =
+				inputBuffer->vframe_buf.phy_ptr[1] + inputBuffer->vframe_buf.compSize[1];
+		}
 		inputBuffer->vframe_buf.fd[0] = ctx->exFb[srcIdx].buf.fd;
 		if (ctx->readonce != 0) {
 			return bufSize;

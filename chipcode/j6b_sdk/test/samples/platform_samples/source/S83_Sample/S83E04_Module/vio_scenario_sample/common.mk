@@ -35,5 +35,6 @@ POST_INSTALL = \
     @echo "Copying vps test files to $(DEST_DIR)"; \
     mkdir -p $(DEST_DIR); \
     cp -r $(CFG_DIR) $(DEST_DIR); \
+    cp $(PROJECT_ROOT)/src/*.sh $(DEST_DIR)
 
 include $(MKFILES_ROOT)/qtargets.mk

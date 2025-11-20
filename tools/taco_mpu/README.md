@@ -72,7 +72,7 @@ taco manual -f "{\"query\": \"id.str.contains('4')\"}"
 ```
 
 ```
-taco manual -tp test/test_management/test_plans/example/example.tp.yaml
+taco manual -tp test/test_management/test_selections/example/example.tp.yaml
 ```
 
 Please note that only Test Cases with ":automation: Manual testing" will be considered valid for manual testing.

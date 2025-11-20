@@ -123,5 +123,21 @@
 			permission = <0x3>;
 			passwd = <0x300>;
 		};
+
+		stl_tee_regmap@3fffe414 {
+			reg = <0x0 0x3fffe414 0x0 0x18>;
+			permission = <0x3>;
+		};
+
+		regmap_ipc@25A00000 {
+			reg = <0x0 0x25A00000 0x0 0x10000>;
+			permission = <0x3>;
+			passwd = <0x300>;
+		};
+
+		acore_boot_count_regmap@20144008 {
+			reg = <0x0 0x20144008 0x0 0x4>;
+			permission = <0x3>;
+		};
 	};
 };

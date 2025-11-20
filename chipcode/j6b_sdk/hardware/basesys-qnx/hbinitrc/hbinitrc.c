@@ -109,6 +109,11 @@ resmgr_io_funcs_t io_funcs;
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 iofunc_attr_t io_attr;
+thread_pool_t* tpp;
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+thread_pool_attr_t pool_attr;
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_02
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static struct qnx_cdev cdev;
@@ -365,7 +370,9 @@ int io_write(resmgr_context_t *ctp, io_write_t *msg, iofunc_ocb_t *ocb) {
     if (nbytes == -1) return errno;
     buffer[nbytes] = '\0';
 
+    iofunc_attr_unlock(ocb->attr);
     handle_command(buffer);
+    iofunc_attr_lock(ocb->attr);
 
     // Confirm the write to the client
     _IO_SET_WRITE_NBYTES(ctp, nbytes);
@@ -1366,15 +1373,38 @@ void *service_control_thread(void *arg) {
     }
 
     osal_pr_info("Service control ready. Use `echo` to interact with %s.\n", DEVICE_NAME);
-    dispatch_context_t *ctp = dispatch_context_alloc(dpp);
 
-    while (1) {
-        if (dispatch_block(ctp) == NULL) {
-            perror("dispatch_block failed");
-            break;
-        }
-        dispatch_handler(ctp);
+    pool_attr.handle = dpp;
+    //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+    pool_attr.context_alloc = (void *) dispatch_context_alloc;
+    //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+    pool_attr.block_func = (void *) dispatch_block;
+    //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+    pool_attr.unblock_func = (void *) dispatch_unblock;
+    //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+    pool_attr.handler_func = (void *) dispatch_handler;
+    //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+    pool_attr.context_free = (void *) dispatch_context_free;
+    pool_attr.error_func = NULL;
+
+    if (pool_attr.lo_water == 0U)
+        pool_attr.lo_water = 1U;
+    if (pool_attr.hi_water == 0U)
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+        pool_attr.hi_water = sysconf(_SC_NPROCESSORS_CONF);
+    if (pool_attr.increment == 0U)
+        pool_attr.increment = 1U;
+    if (pool_attr.maximum == 0U)
+        pool_attr.maximum = 50U;
+
+    if((tpp = thread_pool_create(&pool_attr,
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+                POOL_FLAG_CALL_BLOCK_ERRF | POOL_FLAG_CALL_HANDLE_ERRF)) == NULL ) {
+        osal_pr_err( "Unable to initialize thread pool for initrc .\n");
+    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+        return -EFAULT;
     }
+    thread_pool_start(tpp);
 
     return NULL;
 }

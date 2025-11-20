@@ -1675,6 +1675,8 @@ static int32_t vcon_get_attr(struct vio_video_ctx *vctx, void *arg)
 			vcon_config_set(vcon_tx, NULL);
 		/* get tx vcon attr */
 		ret = vcon_get_attr_from(vcon_tx, config);
+		/* copy rx_phy_index to config for bypass */
+		config->rx_phy_index = vcon->config.rx_phy_index;
 	} else {
 		/* get rx vcon attr */
 		ret = vcon_get_attr_from(vcon, config);

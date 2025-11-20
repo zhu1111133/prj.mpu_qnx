@@ -573,6 +573,23 @@ static int32_t ufs_hobot_get_mphy_tx_equalization(struct ufs_hobot_host *host)
 	return 0;
 }
 
+static int32_t ufs_hobot_io_config(struct ufs_hobot_host *host)
+{
+	struct udevice *dev = host->hba->dev;
+	int32_t ret = 0;
+	uint32_t io_config[2] = {0};
+
+	pr_debug("%s start ...\n", __func__);
+
+	ret = ofnode_read_u32_array(dev->node_, "pinctrl-refclk-cfg-spl", io_config, ARRAY_SIZE(io_config));
+	if (ret == 0 && io_config[0] != 0) {
+		writel(io_config[1], (void *)(uint64_t)io_config[0]);
+		printf("ufs io ref clk: value: 0x%x\n", io_config[1]);
+	}
+
+	return 0;
+}
+
 /**
  * @NO{S03E02C02}
  * @ASIL{B}
@@ -923,6 +940,11 @@ static int32_t ufs_hobot_sigip_init(struct ufs_hba *hba)
 	ret = ufs_hobot_get_mphy_tx_equalization(host);
 	if (ret != 0) {
 		dev_info(dev, "mphy tx equalization use default value\n");
+	}
+
+	ret = ufs_hobot_io_config(host);
+	if (ret != 0) {
+		dev_err(dev, "ufs hobot io config failed\n");
 	}
 
 #ifdef BRING_UP

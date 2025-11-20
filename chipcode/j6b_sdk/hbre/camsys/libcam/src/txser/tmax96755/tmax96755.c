@@ -28,6 +28,7 @@
  */
 static emode_data_t emode_data[MODE_TYPE_MAX] = {
 	EMDATA_ADD("NOP", max96755_NOP_init_setting),
+	EMDATA_ADD("NOBURST", max96755_NOBURST_init_setting),
 };
 
 /**
@@ -36,6 +37,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
  */
 static const txser_emode_type_t txser_emode[MODE_TYPE_NUM] = {
 	TXSER_EMADD(MAX96755_NOP, "0.0.1", &emode_data[MAX96755_NOP]),
+	TXSER_EMADD(MAX96755_NOBURST, "0.0.1", &emode_data[MAX96755_NOBURST]),
 	TXSER_EMEND(),
 };
 /**

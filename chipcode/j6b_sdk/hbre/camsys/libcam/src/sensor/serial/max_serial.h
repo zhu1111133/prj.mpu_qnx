@@ -13,10 +13,27 @@
 #define POC_REG_ADDR			0x01
 #define POC_RESET_ALL			0x1F
 #define POC_MAP_DEFT			0x3210    // Link A~D POC chanel, Bit[0~3]:A, [4~7]:B, [8~11]:C, [12~15]:D
-#define MPQ5864_POC_MAP_DEFT	0x0123    // Link A~D POC chanel, Bit[0~3]:A, [4~7]:B, [8~11]:C, [12~15]:D
-#define POC_MASK(m, i)			((uint8_t)(1 << (((m) >> ((i) * 4)) & 0xf)))    // m:poc_map, i:Link_index
-#define MPQ5864_POC_MASK(m, i)	((uint8_t)(1 << (((m) >> ((i) * 4)) & 0xf)))    // m:poc_map, i:Link_index
-#define MPQ_POC_MASK(m, i)		((uint8_t)(1 << (1 + (2 * (((m) >> ((i) * 4)) & 0xf)))))    // m:poc_map, i:Link_index
+
+enum poc_common_mode {
+	POC_MODE_MAX20087,	/* 0: default */
+	POC_MODE_MPQ5862,
+	POC_MODE_MPQ77240,
+	POC_MODE_MPQ5864,
+	POC_MODE_COMM_MAX,
+};
+#define POC_MODE_ADDR_DEFT		{ \
+	POC_ADDR_DEFT, /* common poc mode 0: max20087 */ \
+	POC_MPQ_ADDR_DEFT, /* common poc mode 1: mpq5862 */ \
+	POC_MPQ_ADDR_DEFT, /* common poc mode 2: mpq77240 */ \
+	POC_MPQ_ADDR_DEFT, /* common poc mode 3: mpq5864 */ \
+	}
+#define POC_MODE_OPBITS			{ \
+	0x3210, /* common poc mode 0: max20087 */ \
+	0x7531, /* common poc mode 1: mpq5862 */ \
+	0x3210, /* common poc mode 2: mpq77240 */ \
+	0x0123, /* common poc mode 3: mpq5864 */ \
+	}
+#define POC_OP_MASK(m, op, i)		((uint8_t)(1 << (((op) >> ((((m) >> ((i) * 4)) & 0xf) * 4)) & 0xf)))    // m:poc_map, p:opbit, i:Link_index
 
 // deserial remote channel mask
 #define REMTCH_MASK(i)     ((uint8_t)(1 << ((i) * 2)))  // max96712 reg 0x03: bit 0/2/4/6 -- link A/B/C/D
@@ -34,6 +51,7 @@
 #define SENSOR_I2C_SRC_REG	((uint16_t)0x44)
 #define SENSOR_I2C_DST_REG	((uint16_t)0x45)
 #define SERIAL_PIPEZ_ID_REG	((uint16_t)0x5B)        // Pipe z stream_id reg
+#define SRRIAL_MIPI_RX0_REG	((uint16_t)0x330)
 #define SRRIAL_MIPI_RX1_REG	((uint16_t)0x331)
 #define SER_STRAME_ID_MASK	0x03        // Bit[1:0] set stream_id
 

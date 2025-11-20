@@ -12,6 +12,9 @@
 
 #include "mipi_dsi_host_reg.h"
 
+extern uint32_t mipi_dsi_host_vid_chunks_num;
+extern uint32_t mipi_dsi_host_vid_null_size;
+
 #define DSI_FMT_COMPRESS				(0x0b)
 #define DSI_FMT_YCC422_20_LOOSELY_PACKED		(0x0c)
 #define DSI_FMT_YCC422_24_PACKED			(0x1c)

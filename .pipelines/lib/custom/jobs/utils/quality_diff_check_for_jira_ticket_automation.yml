@@ -27,6 +27,10 @@ parameters:
   type: number
   default: 0
 
+- name: coverity_min_impact
+  type: string
+  default: 'Medium'
+
 - name: project_target
   type: string
   default: 'mpc4-bsw'
@@ -40,10 +44,13 @@ steps:
   - bash: |
       set -exo pipefail
       echo "Install Quality check for JIRA ticket automation package..."
-      uv pip install --editable tools/jira_quality_diff_ticket_creation \
+      python -m ensurepip --default-pip
+
+      python -m pip install --editable tools/jira_quality_diff_ticket_creation tomli \
         --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/dx-pypi-release-virtual/simple \
         --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/sofa-pypi-local/simple \
         --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/tcc-pypi-remote/simple \
+        --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/tcc-pypi-local/simple \
         --no-cache-dir
     displayName: Install JIRA ticket automation for quality check package
 
@@ -70,7 +77,7 @@ steps:
     displayName: "Download previous Nightly ${{ parameters.quality_artifact_name }} artifact from Azure Pipeline"
 
   - bash: |
-      set -exo pipefail
+      set -eo pipefail
 
       export APIKEYJIRA=$(technical-user-token-jira)
 
@@ -82,7 +89,10 @@ steps:
           --current_report_path ${{ parameters.current_quality_report_path }} \
           --previous_report_path $(Build.Repository.LocalPath)/artifacts/previous_report/${{ parameters.quality_report_name }} \
           --qac_min_severity ${{ parameters.qac_min_severity }} \
-          --warning_min_severity ${{ parameters.warning_min_severity }}
+          --warning_min_severity ${{ parameters.warning_min_severity }} \
+          --coverity_min_impact ${{ parameters.coverity_min_impact }}
+
+        echo "jira_ticket_automation option has been set to false. Skipping JIRA automation ticket creation."
 
       else
 
@@ -90,9 +100,9 @@ steps:
           --current_report_path ${{ parameters.current_quality_report_path }} \
           --previous_report_path $(Build.Repository.LocalPath)/artifacts/previous_report/${{ parameters.quality_report_name }} \
           --qac_min_severity ${{ parameters.qac_min_severity }} \
-          --warning_min_severity ${{ parameters.warning_min_severity }}
+          --warning_min_severity ${{ parameters.warning_min_severity }} \
+          --coverity_min_impact ${{ parameters.coverity_min_impact }}
 
-        echo "jira_ticket_automation option has been set to false. Skipping JIRA automation ticket creation."
       fi
     continueOnError: true
     displayName: "Check quality diff and create JIRA ticket based on result"

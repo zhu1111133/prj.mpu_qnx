@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../index.html" class="md-nav__link">J6X MCU指导手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -455,6 +462,13 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
       
     
     </li>
@@ -1522,7 +1536,7 @@ mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,
 </table>
 <p>通常用户使用TCM会有各种不同的形式，我们这里用两种典型的情况来举例说明。</p>
 <p>在ARM R52+上，一个核看到自己能访问的TCM是由这三个寄存器决定的：IMP_ATCMREGIONR, IMP_BTCMREGIONR, IMP_CTCMREGIONR。</p>
-<p>如果这三个寄存器没配，那么J6X上的TCM要访问就只能通过物理地址访问。如果配置了这三个寄存器，那么Core访问自身的TCM就以寄存器配置的地址为准，可以和上面提到的TCM空间物理地址不同的，相当于Core能通过这种私有的地址访问自己的TCM。</p>
+<p>如果这三个寄存器没配，那么J6X上的TCM要访问就只能通过物理地址访问。如果配置了这三个寄存器，那么Core访问自身的TCM就以寄存器配置的地址为准，可以和上面提到的TCM空间物理地址不同，相当于Core能通过这种私有的地址访问自己的TCM。</p>
 <p>比如对于Cluster0 Core0，假设配置了IMP_CTCMREGIONR寄存器设置CTCM是0x09018000，那么Core0访问0x09018000地址就是访问自己的ATCM。此时Cluster1 Core1还是可以通过访问0x09200000这个Core0的CTCM物理地址，访问的是Cluster0 Core0的CTCM区域。</p>
 <section id="tcm1">
 <span id="id9"></span><h3 id="tcm1"><span class="section-number">1.5.6.1. </span>TCM典型场景1<a class="headerlink" href="#tcm1" title="Link to this heading">¶</a></h3>

@@ -363,6 +363,11 @@ static int32_t mipi_dsi_host_init(uint8_t id, void *regbase, struct mipi_dsi_hos
 		MIPI_ERR("[P%d]failed to config dpi!\n", id);
 		return ret;
 	}
+	ret = mipi_dsi_host_dphy_init(id, regbase, config);
+	if (ret < 0) {
+		MIPI_ERR("mipi dsi host dphy initialize error!!!");
+		return ret;
+	}
 	/* Controller power-up*/
 	mipi_dsi_host_power_ctrl(id, regbase, ENABLE);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -463,13 +468,6 @@ static int32_t mipi_dsi_host_start(uint8_t id, void *regbase, struct mipi_dsi_ho
 	if (BIT(MIPI_DSI_HOST_INIT) != dsi_priv[id].status && BIT(MIPI_DSI_HOST_STOP) != dsi_priv[id].status) {
 		MIPI_WARN("[P%d]mipi dsi can't start, because status=0x%x\n", id, dsi_priv[id].status);
 		return -EBUSY;
-	}
-
-	/*Initialize the PHY*/
-	ret = mipi_dsi_host_dphy_init(id, regbase, config);
-	if (ret < 0) {
-		MIPI_ERR("[P%d]mipi dsi host dphy initialize error\n", id);
-		return ret;
 	}
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP

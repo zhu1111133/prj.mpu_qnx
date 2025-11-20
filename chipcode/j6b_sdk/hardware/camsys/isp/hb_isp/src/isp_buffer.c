@@ -54,7 +54,7 @@ void isp_frame_work(struct vio_node *vnode)
 	vdev = vnode->ich_subdev[0];
 	vctx = vdev->vctx[0];
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if (p_hw_ctx == HB_NULL) {
 		LOG(LOG_ERR, "[flow%d]ctx_id = %d, p_hw_ctx is null", vnode->flow_id, vctx->ctx_id);
@@ -132,10 +132,8 @@ void isp_frame_work(struct vio_node *vnode)
 			// (void)interlock_manual_trigger(p_hw_ctx, slot_id);
 			acamera_fsmgr_raise_event(p_fsmgr, event_id_interlock_trigger);
 		}
-		vio_e_barrier_irqs(framemgr, flags);
-		trans_frame(framemgr, vframe, FS_USED);
-		vio_x_barrier_irqr(framemgr, flags);
 	}
+	p_isp_ctx->frame_work_cnt++;
 }
 
 /**
@@ -721,9 +719,11 @@ int32_t isp_input_sync_vframe(uint32_t hw_id, uint32_t slot_id, uint32_t peek_co
 		aframe->state = AFRAME_STATE_EMPTY;
 		aframe->vframe = vframe;
 		frame_stream_put_frame(aframe);
-		vio_e_barrier_irqs(framemgr, flags);
-		trans_frame(framemgr, vframe, FS_USED);
-		vio_x_barrier_irqr(framemgr, flags);
+		if (i == 0u) {
+			vio_e_barrier_irqs(framemgr, flags);
+			trans_frame(framemgr, vframe, FS_USED);
+			vio_x_barrier_irqr(framemgr, flags);
+		}
 	}
 	return ret;
 }
@@ -787,14 +787,9 @@ void isp_local_sensor_qbuf(uint32_t hw_id, uint32_t slot_id)
 
 	if (vframe == HB_NULL) {
 		framemgr_print_queues(framemgr);
-		LOG(LOG_WARNING, "[hw%d][slot%d][S%d]local sensor no used frame to peek, receive fe_end after streamoff",
-				hw_id, slot_id, p_isp_ctx->flow_id);
-		return;
-	}
-
-	if (p_isp_ctx->frameid_sets.last_qbuf_frameid.frame_id == p_isp_ctx->frameid_sets.fe_end_frameid.frame_id) {
-		LOG(LOG_WARNING, "[hw%d][slot%d][S%d] last Q_frame_id=%d, this time frameid = %d is same, donot Q", hw_id, slot_id,
-			p_isp_ctx->flow_id, p_isp_ctx->frameid_sets.last_qbuf_frameid.frame_id, p_isp_ctx->frameid_sets.fe_end_frameid.frame_id);
+		LOG(LOG_WARNING, "[hw%d][slot%d][S%d]Heavy system load or receive fe_end after streamoff. counter:%u-%u-%u-%u",
+				hw_id, slot_id, p_isp_ctx->flow_id, p_isp_ctx->local_qbuf_cnt, p_isp_ctx->frame_work_cnt,
+				p_isp_ctx->interlock_before_cnt, p_isp_ctx->interlock_after_cnt);
 		return;
 	}
 
@@ -812,6 +807,7 @@ void isp_local_sensor_qbuf(uint32_t hw_id, uint32_t slot_id)
 		framemgr_print_queues(framemgr);
 		LOG(LOG_ERR, "[hw%d][slot%d][S%d]qbuf internel failed, ret=%d", hw_id, slot_id, p_isp_ctx->flow_id, ret);
 	}
+	p_isp_ctx->local_qbuf_cnt++;
 }
 
 /**

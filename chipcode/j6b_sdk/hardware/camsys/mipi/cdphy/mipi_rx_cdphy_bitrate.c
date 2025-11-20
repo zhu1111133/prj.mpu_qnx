@@ -100,6 +100,63 @@ static struct brate_table_t __maybe_unused val_ddlcal_max_phase[] = {
 	{0,	1500, VAL_NA}, /*ignore this lower or equal to 1500*/
 };
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+static struct brate_table_t __maybe_unused val_maximum_phase_bound_reg[] = {
+	{4500,	4500, 71},
+	{4000,	4499, 103},
+	{3600,	3999, 103},
+	{3230,	3599, 103},
+	{3000,	3229, 103},
+	{2700,	2999, 103},
+	{2455,	2699, 103},
+	{2250,	2454, 103},
+	{2077,	2249, 135},
+	{1929,	2076, 135},
+	{1800,	1928, 135},
+	{1688,	1799, 135},
+	{1588,	1687, 167},
+	{1501,	1587, 167},
+	{0,	1500, VAL_NA}, /*ignore this lower or equal to 1500*/
+};
+
+/* Refer to Table A-2 DDL and Deskew Algorithm Settings*/
+static struct brate_table_t __maybe_unused val_ddlcal_dll_fbk[] = {
+	{4500,	4500, 7},
+	{4000,	4499, 7},
+	{3600,	3999, 9},
+	{3230,	3599, 9},
+	{3000,	3229, 7},
+	{2700,	2999, 9},
+	{2455,	2699, 9},
+	{2250,	2454, 11},
+	{2077,	2249, 11},
+	{1929,	2076, 13},
+	{1800,	1928, 13},
+	{1688,	1799, 15},
+	{1588,	1687, 15},
+	{1501,	1587, 17},
+	{0,	1500, VAL_NA}, /*ignore this lower or equal to 1500*/
+};
+
+/* Refer to Table A-2 DDL and Deskew Algorithm Settings*/
+static struct brate_table_t __maybe_unused val_ddlcal_ddl_coarse_bank[] = {
+	{4500,	4500, 0},
+	{4000,	4499, 1},
+	{3600,	3999, 1},
+	{3230,	3599, 1},
+	{3000,	3229, 1},
+	{2700,	2999, 1},
+	{2455,	2699, 1},
+	{2250,	2454, 1},
+	{2077,	2249, 2},
+	{1929,	2076, 2},
+	{1800,	1928, 2},
+	{1688,	1799, 2},
+	{1588,	1687, 3},
+	{1501,	1587, 3},
+	{0,	1500, VAL_NA}, /*ignore this lower or equal to 1500*/
+};
+#else
 /* Refer to Table A-2 DDL and Deskew Algorithm Settings*/
 static struct brate_table_t __maybe_unused val_ddlcal_dll_fbk[] = {
 	{4500,	4500, 7},
@@ -137,6 +194,7 @@ static struct brate_table_t __maybe_unused val_ddlcal_ddl_coarse_bank[] = {
 	{1501,	1587, 3},
 	{0,	1500, VAL_NA}, /*ignore this lower or equal to 1500*/
 };
+#endif
 
 /* Refer to Table A-2 DDL and Deskew Algorithm Settings*/
 static struct brate_table_t __maybe_unused val_hs_rx_3_fjump_deskew_reg[] = {
@@ -368,7 +426,46 @@ static inline uint32_t cal_hsrx_cphy_equalizer(uint32_t bitrate)
 {
 	return (uint32_t)4;
 }
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+/* Refer to Table 11-5, 11-6*/
+static inline uint32_t cal_hsrx_cphy_gmode(uint32_t bitrate)
+{
+	return (bitrate <= (uint32_t)1500 ? (uint32_t)0 : (uint32_t)2);
+}
 
+/* Refer to Table 11-5, 11-6*/
+/* 0.92 Gsps > f: 0 */
+/* 1.03 Gsps > f > 0.92 Gsps: 1 */
+/* 1.17 Gsps > f > 1.03 Gsps: 2 */
+/* 1.35 Gsps > f > 1.17 Gsps: 3 */
+/* 1.59 Gsps > f > 1.35 Gsps: 4 */
+/* 1.95 Gsps > f > 1.59 Gsps: 5 */
+/* 2.5 Gsps > f > 1.95 Gsps: 6 */
+/* f > 2.5 Gsps: 7 */
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+static inline uint32_t cal_hsrx_cphy_cdr_fbk_cap_prog(uint32_t bitrate)
+{
+	uint32_t val = 0;
+	if (bitrate < (uint32_t)920) {
+		val = 0;
+	} else if (bitrate < (uint32_t)1030) {
+		val = 1;
+	} else if (bitrate < (uint32_t)1170) {
+		val = 2;
+	} else if (bitrate < (uint32_t)1350) {
+		val = 3;
+	} else if (bitrate < (uint32_t)1590) {
+		val = 4;
+	} else if (bitrate < (uint32_t)1950) {
+		val = 5;
+	} else if (bitrate < (uint32_t)2500) {
+		val = 6;
+	} else {
+		val = 7;
+	}
+	return val;
+}
+#else
 /* Refer to Table 11-5, 11-6*/
 static inline uint32_t cal_hsrx_cphy_gmode(uint32_t bitrate)
 {
@@ -407,6 +504,7 @@ static inline uint32_t cal_hsrx_cphy_cdr_fbk_cap_prog(uint32_t bitrate)
 	}
 	return val;
 }
+#endif
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct brate_cfg_table_t dphy_brate_tbl[] = {
@@ -439,11 +537,17 @@ static struct brate_cfg_table_t dphy_brate_tbl[] = {
 	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE2_CTRL_2_9_F_OA_LANE2_HSRX_HS_CLK_DIV,
 		ARRAY_INFO(val_oa_lane_n_hsrx_hs_clk_div)},
 #endif
-#ifndef CONFIG_ARCH_HOBOT_PLAT_FPGA
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{MIPI_RX_R_CORE_DIG_DLANE_0_RW_HS_RX_9_F_HS_RX_9_PHASE_BOUND_REG, ARRAY_INFO(val_maximum_phase_bound_reg)},
+	{MIPI_RX_R_CORE_DIG_DLANE_1_RW_HS_RX_9_F_HS_RX_9_PHASE_BOUND_REG, ARRAY_INFO(val_maximum_phase_bound_reg)},
+	{MIPI_RX_R_CORE_DIG_DLANE_2_RW_HS_RX_9_F_HS_RX_9_PHASE_BOUND_REG, ARRAY_INFO(val_maximum_phase_bound_reg)},
+	{MIPI_RX_R_CORE_DIG_DLANE_3_RW_HS_RX_9_F_HS_RX_9_PHASE_BOUND_REG, ARRAY_INFO(val_maximum_phase_bound_reg)},
+#else
 	{MIPI_RX_R_CORE_DIG_DLANE_0_RW_HS_RX_9_F_HS_RX_9_PHASE_BOUND_REG, ARRAY_INFO(val_ddlcal_max_phase)},
 	{MIPI_RX_R_CORE_DIG_DLANE_1_RW_HS_RX_9_F_HS_RX_9_PHASE_BOUND_REG, ARRAY_INFO(val_ddlcal_max_phase)},
 	{MIPI_RX_R_CORE_DIG_DLANE_2_RW_HS_RX_9_F_HS_RX_9_PHASE_BOUND_REG, ARRAY_INFO(val_ddlcal_max_phase)},
 	{MIPI_RX_R_CORE_DIG_DLANE_3_RW_HS_RX_9_F_HS_RX_9_PHASE_BOUND_REG, ARRAY_INFO(val_ddlcal_max_phase)},
+
 #endif
 };
 
@@ -566,15 +670,29 @@ static struct brate_cfg_func_table_t cphy_hs_receiver_registers[] = {
 	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE0_CTRL_2_9_F_OA_LANE0_HSRX_EQUALIZER, cal_hsrx_cphy_equalizer},
 	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE1_CTRL_2_9_F_OA_LANE1_HSRX_EQUALIZER, cal_hsrx_cphy_equalizer},
 	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE2_CTRL_2_9_F_OA_LANE2_HSRX_EQUALIZER, cal_hsrx_cphy_equalizer},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE3_CTRL_2_9_F_OA_LANE3_HSRX_EQUALIZER, cal_hsrx_cphy_equalizer},
+	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE4_CTRL_2_9_F_OA_LANE4_HSRX_EQUALIZER, cal_hsrx_cphy_equalizer},
+#endif
 	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE0_CTRL_2_9_F_OA_LANE0_HSRX_GMODE, cal_hsrx_cphy_gmode},
 	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE1_CTRL_2_9_F_OA_LANE1_HSRX_GMODE, cal_hsrx_cphy_gmode},
 	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE2_CTRL_2_9_F_OA_LANE2_HSRX_GMODE, cal_hsrx_cphy_gmode},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE3_CTRL_2_9_F_OA_LANE3_HSRX_GMODE, cal_hsrx_cphy_gmode},
+	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE4_CTRL_2_9_F_OA_LANE4_HSRX_GMODE, cal_hsrx_cphy_gmode},
+#endif
 	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE0_CTRL_2_7_F_OA_LANE0_HSRX_CPHY_CDR_FBK_CAP_PROG,
 		cal_hsrx_cphy_cdr_fbk_cap_prog},
 	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE1_CTRL_2_7_F_OA_LANE1_HSRX_CPHY_CDR_FBK_CAP_PROG,
 		cal_hsrx_cphy_cdr_fbk_cap_prog},
 	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE2_CTRL_2_7_F_OA_LANE2_HSRX_CPHY_CDR_FBK_CAP_PROG,
 		cal_hsrx_cphy_cdr_fbk_cap_prog},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE3_CTRL_2_7_F_OA_LANE3_HSRX_CPHY_CDR_FBK_CAP_PROG,
+	 cal_hsrx_cphy_cdr_fbk_cap_prog},
+	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE4_CTRL_2_7_F_OA_LANE4_HSRX_CPHY_CDR_FBK_CAP_PROG,
+	 cal_hsrx_cphy_cdr_fbk_cap_prog},
+#endif
 };
 #endif
 

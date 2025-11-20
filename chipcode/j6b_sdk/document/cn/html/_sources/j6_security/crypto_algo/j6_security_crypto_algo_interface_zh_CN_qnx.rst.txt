@@ -6,7 +6,7 @@ Extension（下文简称为ARM-CE）提供，一类由硬件安全模块（Hardw
 Module，下文简称为HSM）提供，一类为OP-TEE中软件算法库。
 
 其中，ARM-CE在OS中提供AES对称加解密和SHA2哈希算法；
-HSM中包含了hsm crypto，支持使用硬件加解密引擎来调用对称算法、哈希算法、非对称算法、密钥协商算法等，用户可以使用hsm crypto或者libhb_crypto来调用HSM算法，libhb_crypto用来补充一些算法类型：比如SM9、ECIES等；
+HSM中包含了hsm crypto，支持使用硬件加解密引擎来调用对称算法、哈希算法、非对称算法、密钥协商算法等，用户可以使用hsm crypto或者libhb_crypto来调用HSM算法，libhb_crypto用来补充一些算法类型：比如ECIES等；
 OP-TEE中的软件算法库为libtomcrypt。
 
 支持算法
@@ -212,17 +212,6 @@ HSM
                     <td>最大签名长度1KB</td>
                 </tr>
                 <tr>
-                    <td>SM9加解密</td>
-                    <td>sm9-pke</td>
-                    <td>最大加密长度16KB</td>
-                    <td rowspan="2">libhb_crypto</td>
-                </tr>
-                <tr>
-                    <td>SM9签名验签</td>
-                    <td>sm9-dsa</td>
-                    <td>最大签名长度1KB</td>
-                </tr>
-                <tr>
                     <td rowspan="5">密钥协商算法</td>
                     <td>ECDH</td>
                     <td>ecdh-p256、ecdh-p384、ecdh-p521</td>
@@ -244,16 +233,9 @@ HSM
                     <td>sm2-kep</td>
                     <td>/</td>
                 </tr>
-                <tr>
-                    <td>SM9</td>
-                    <td>sm9-kep</td>
-                    <td>/</td>
-                    <td>libhb_crypto</td>
-                </tr>
             </table>
          </body>
      </html>
-
 
 OP-TEE
 ------------
@@ -548,7 +530,7 @@ J6X提供三种方式调用HSM加解密算法：
 第一种为hsm crypto执行加解密相关操作，支持的算法包括AES、SM4、HASH、HMAC、CMAC、CCM、GCM、RSA、ECDSA等。
 
 第二种方式为libhb_crypto，libhb_crypto为地平线自主开发的动态库，用户可以通过此动态库来调用openssl
-API不支持的算法，例如：SM9、ECIES等。
+API不支持的算法，例如：ECIES等。
 
 第三种为hsm provider执行加解密相关操作，支持的算法包括AES、SM4、HASH、HMAC、CMAC、CCM、GCM、RSA、ECDSA等。
 
@@ -816,8 +798,7 @@ kpp
 
 libhb_crypto
 ~~~~~~~~~~~~~~~~~~~~
-
-对于openssl不支持的算法，我们提供了libhb_crypto动态库，支持的算法包括SM9、ECIES、GMAC、TRNG。用户可调用libhb_crypto中的对外API来使用HSM中的这几类算法。
+对于openssl不支持的算法，我们提供了libhb_crypto动态库，支持的算法包括ECIES、GMAC、TRNG。用户可调用libhb_crypto中的对外API来使用HSM中的这几类算法。
 
 调用流程如下：
 

@@ -3848,11 +3848,7 @@ RetCode Wave5VpuEncGetResult(CodecInst* instance, EncOutputInfo* result)
         if (result->errorReason == WAVE5_SYSERR_VLC_BUF_FULL) {
             return RETCODE_VLC_BUF_FULL;
         }
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
         ret = RETCODE_FAILURE;
-#else
-        return RETCODE_FAILURE;
-#endif
     } else {
         result->warnInfo = VpuReadReg(instance->coreIdx, W5_RET_ENC_WARN_INFO);
     }
@@ -3888,11 +3884,9 @@ RetCode Wave5VpuEncGetResult(CodecInst* instance, EncOutputInfo* result)
     result->releaseSrcFlag  = VpuReadReg(coreIdx, W5_RET_ENC_SRC_BUF_FLAG);
     pEncInfo->streamWrPtr   = VpuReadReg(coreIdx, pEncInfo->streamWrPtrRegAddr);
     pEncInfo->streamRdPtr   = VpuReadReg(coreIdx, pEncInfo->streamRdPtrRegAddr);
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
     if (result->errorReason == WAVE5_SYSERR_WATCHDOG_TIMEOUT) {
         pEncInfo->streamWrPtr = pEncInfo->streamRdPtr;  // set read bytes = 0.
     }
-#endif
 
     result->picDistortionLow    = VpuReadReg(coreIdx, W5_RET_ENC_PIC_DIST_LOW);
     result->picDistortionHigh   = VpuReadReg(coreIdx, W5_RET_ENC_PIC_DIST_HIGH);

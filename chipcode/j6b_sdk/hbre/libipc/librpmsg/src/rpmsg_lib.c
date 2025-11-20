@@ -667,6 +667,7 @@ static int32_t send_write_frame(const struct rpmsg_handle *handle, struct rpmsg_
 
 	return ret;
 }
+__attribute__((no_sanitize("address")))
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_rpmsg_send(const struct rpmsg_handle *handle, const char *buf, int32_t len)
 {
@@ -700,6 +701,7 @@ int32_t hb_rpmsg_send(const struct rpmsg_handle *handle, const char *buf, int32_
 
 	return ret;
 }
+__attribute__((no_sanitize("address")))
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 int32_t hb_rpmsg_send_timeout(const struct rpmsg_handle *handle, const char *buf, int32_t len, int32_t timeout)
@@ -784,6 +786,7 @@ static void recv_dump_error_message(int32_t error_index, int32_t error_no)
 {
 	rpmsg_err("%s, errno[%d]\n", recv_api_error_message[error_index].error_message, error_no);
 }
+__attribute__((no_sanitize("address")))
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_rpmsg_recv(const struct rpmsg_handle *handle, char *buf, int32_t len)
 {
@@ -863,6 +866,7 @@ int32_t hb_rpmsg_recv(const struct rpmsg_handle *handle, char *buf, int32_t len)
 
 	return ret;
 }
+__attribute__((no_sanitize("address")))
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 int32_t hb_rpmsg_recv_timeout(const struct rpmsg_handle *handle, char *buf, int32_t len, int32_t timeout)

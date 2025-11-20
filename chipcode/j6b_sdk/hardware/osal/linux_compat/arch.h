@@ -25,6 +25,15 @@
 } while (0)
 
 
+static inline u64 __arch_counter_get_cntvct(void)
+{
+        u64 cnt;
+
+        isb();
+        cnt = read_sysreg(cntvct_el0);
+        arch_counter_enforce_ordering(cnt);
+        return cnt;
+}
 
 static inline u64 __arch_counter_get_cntpct(void)
 {

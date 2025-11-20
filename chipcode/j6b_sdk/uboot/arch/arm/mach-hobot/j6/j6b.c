@@ -29,8 +29,8 @@ typedef enum mmap_region_type {
 
 /* SOC ASID 0x61100000UL is align to ASIB 0xC2200000UL, asid_addr *2 = asib_addr */
 /* FPGA ASID 0x61100000UL is align to ASIB 0xA1100000UL, asid_addr + 0x40000000 = asib_addr */
-#define MMAP_LOW_DDR_BASE0	0x61100000UL
-#define MMAP_LOW_DDR_SIZE0	0x00200000UL
+#define MMAP_LOW_DDR_BASE0	0x4287F000UL
+#define MMAP_LOW_DDR_SIZE0	0x00181000UL
 
 #define MMAP_LOW_DDR_BASE1	0x86000000UL
 #define MMAP_LOW_DDR_SIZE1	0x1A100000UL

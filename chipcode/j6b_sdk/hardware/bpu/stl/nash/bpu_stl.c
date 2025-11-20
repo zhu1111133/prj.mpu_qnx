@@ -44,6 +44,9 @@ module_param(disable_recovery, int, 0644);
 MODULE_PARM_DESC(disable_recovery, "If not recovery bpu when critical error");
 #endif
 
+#define __stringify_1(x...)    #x
+#define __stringify(x...)    __stringify_1(x)
+
 /**
  * @struct bpu_stl
  * Define the struct to bpu stl
@@ -77,12 +80,13 @@ struct bpu_stl {
 	struct device *dev;
 	uint64_t hp_fusa_base;
 	uint64_t hp_fusa_size;
-
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	uint64_t role0_fusa_base;
 	uint64_t role0_fusa_size;
 
 	uint64_t role1_fusa_base;
 	uint64_t role1_fusa_size;
+#endif
 	uint16_t inited;
 	struct diag_fusa_register diag_info;
 	uint32_t index;
@@ -752,10 +756,10 @@ static const bpu_excep_reg_info_t g_exception_reg_info[EXP_TYPE_NUM] = {
 	{EXP_TYPE_VPU0, {{0u, 0u, 0u, {0u}, {0u}},
 					{REG_BPU_SYS_VPU_EXCEPT_MASK, 654, 666,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-					{2, 2, 1, 2, 1, 2, 2, 2, 2, 1,  1,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+					{2, 2, 1, 2, 0, 2, 2, 2, 2, 0,  0,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
 					{REG_BPU_SYS_VPU_EXCEPT_MASK, 654, 666,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-					{2, 2, 1, 2, 1, 2, 2, 2, 2, 1,  1,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+					{2, 2, 1, 2, 0, 2, 2, 2, 2, 0,  0,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
 	{EXP_TYPE_TMU, {{0u, 0u, 0u, {0u}, {0u}},
 					{REG_BPU_SYS_TMU_EXCEPT_MASK, 763, 783,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -815,10 +819,10 @@ static const bpu_excep_reg_info_t g_exception_reg_info[EXP_TYPE_NUM] = {
 	{EXP_TYPE_VPU1, {{0u, 0u, 0u, {0u}, {0u}},
 					{REG_BPU_SYS_VPU1_EXCEPT_MASK, 860, 872,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-					{2, 2, 1, 2, 1, 2, 2, 2, 2, 1,  1,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+					{2, 2, 1, 2, 0, 2, 2, 2, 2, 0,  0,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
 					{REG_BPU_SYS_VPU1_EXCEPT_MASK, 860, 872,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-					{2, 2, 1, 2, 1, 2, 2, 2, 2, 1,  1,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+					{2, 2, 1, 2, 0, 2, 2, 2, 2, 0,  0,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
 	{EXP_TYPE_VAE2, {{0u, 0u, 0u, {0u}, {0u}},
 					{REG_BPU_SYS_VAE2_EXCEPT_MASK, 873, 888,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -878,10 +882,10 @@ static const bpu_excep_reg_info_t g_exception_reg_info[EXP_TYPE_NUM] = {
 	{EXP_TYPE_VPU2, {{0u, 0u, 0u, {0u}, {0u}},
 					{REG_BPU_SYS_VPU2_EXCEPT_MASK, 994, 1006,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-					{2, 2, 1, 2, 1, 2, 2, 2, 2, 1,  1,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+					{2, 2, 1, 2, 0, 2, 2, 2, 2, 0,  0,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
 					{REG_BPU_SYS_VPU2_EXCEPT_MASK, 994, 1006,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-					{2, 2, 1, 2, 1, 2, 2, 2, 2, 1,  1,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+					{2, 2, 1, 2, 0, 2, 2, 2, 2, 0,  0,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
 	{EXP_TYPE_AAE3, {{0u, 0u, 0u, {0u}, {0u}},
 					{REG_BPU_SYS_AAE3_EXCEPT_MASK, 1007, 1008,
 					{0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -932,7 +936,7 @@ static const bpu_excep_reg_info_t g_exception_reg_info[EXP_TYPE_NUM] = {
 					{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
 					{1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}}
 };
-#else
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 //coverity[misra_c_2012_rule_9_3_violation:SUPPRESS] ## violation reason SYSSW_V_9.3_01
 static const bpu_fusa_reg_info_t g_fusa_reg_info[FUSA_TYPE_NUM] = {
 	{TYPE_AAE0, {{0u, 0u, 0u, {0u}, {0u}},
@@ -1450,10 +1454,10 @@ static const bpu_excep_reg_info_t g_exception_reg_info[EXP_TYPE_NUM] = {
 	{EXP_TYPE_VPU0, {{0u, 0u, 0u, {0u}, {0u}},
 					{REG_BPU_SYS_VPU_EXCEPT_MASK, 610, 622,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-					{2, 2, 2, 2, 1, 2, 2, 2, 2, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+					{2, 2, 2, 2, 0, 2, 2, 2, 2, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
 					{REG_BPU_SYS_VPU_EXCEPT_MASK, 610, 622,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-					{2, 2, 2, 2, 1, 2, 2, 2, 2, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+					{2, 2, 2, 2, 0, 2, 2, 2, 2, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
 	{EXP_TYPE_TMU, {{0u, 0u, 0u, {0u}, {0u}},
 					{REG_BPU_SYS_TMU_EXCEPT_MASK, 718, 738,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -1513,10 +1517,10 @@ static const bpu_excep_reg_info_t g_exception_reg_info[EXP_TYPE_NUM] = {
 	{EXP_TYPE_VPU1, {{0u, 0u, 0u, {0u}, {0u}},
 					{REG_BPU_SYS_VPU1_EXCEPT_MASK, 807, 819,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-					{2, 2, 2, 2, 1, 2, 2, 2, 2, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+					{2, 2, 2, 2, 0, 2, 2, 2, 2, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
 					{REG_BPU_SYS_VPU1_EXCEPT_MASK, 807, 819,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-					{2, 2, 2, 2, 1, 2, 2, 2, 2, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+					{2, 2, 2, 2, 0, 2, 2, 2, 2, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
 	{EXP_TYPE_VAE2, {{0u, 0u, 0u, {0u}, {0u}},
 					{REG_BPU_SYS_VAE2_EXCEPT_MASK, 820, 831,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -1524,6 +1528,234 @@ static const bpu_excep_reg_info_t g_exception_reg_info[EXP_TYPE_NUM] = {
 					{REG_BPU_SYS_VAE2_EXCEPT_MASK, 820, 831,
 					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
 					{2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}}
+};
+#else
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS] ## violation reason SYSSW_V_9.3_01
+static const bpu_fusa_reg_info_t g_fusa_reg_info[FUSA_TYPE_NUM] = {
+	{TYPE_AAE0, {
+					{REG_BPU_SYS_AAE0_FUSA_MASK, 3, 14,
+					{18, 17, 16, 0, 9, 8, 10, 11, 5, 4, 12, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 2,  2,  2, 2, 2, 2,  1,  2, 2, 2,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_ACU, {
+					{REG_BPU_SYS_ACU_FUSA_MASK, 15, 26,
+					{28, 27, 26, 25, 24, 21, 18, 17, 0, 16, 15, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 1,  2,  2,  2,  2,  2,  2,  2, 2,  2,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_APM_SPU0, {
+					{REG_BPU_SYS_APM_SPU0_FUSA_MASK, 27, 32,
+					{23, 19, 18, 17, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 2,  2,  1,  2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_APM_SPU1, {
+					{REG_BPU_SYS_APM_SPU1_FUSA_MASK, 33, 37,
+					{0, 1, 2, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_APM_SPU2, {
+					{REG_BPU_SYS_APM_SPU2_FUSA_MASK, 208, 215,
+					{0, 1, 2, 3, 4, 5, 6, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_TOP_MEM, {
+					{REG_BPU_SYS_APM_TOP_MEM_FUSA_MASK, 38, 49,
+					{17, 16, 15, 14, 13, 12, 10, 8, 7, 6, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 2,  2,  2,  2,  2,  2, 2 , 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_LOAD0, {
+					{REG_BPU_SYS_LOAD0_FUSA_MASK, 50, 58,
+					{18, 17, 16, 5, 4, 0, 15, 14, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 2,  2,  2, 2, 2, 2,  2,  1,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_APM_SPU3, {
+					{REG_BPU_SYS_APM_SPU3_FUSA_MASK, 216, 225,
+					{24, 25, 20, 21, 16, 17, 12, 13, 8, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 2,  2,  2,  2,  2,  2,  2,  2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_STORE0, {
+					{REG_BPU_SYS_STORE0_FUSA_MASK, 59, 67,
+					{18, 17, 16, 11, 10, 9, 8, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 2,  2,  2,  2,  1, 2, 2, 2,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_STORE1, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{TYPE_TAE0, {
+					{REG_BPU_SYS_TAE0_FUSA_MASK, 68, 87,
+					{24, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 5, 4, 0, 21, 22, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 2,  2,  2,  1,  2,  2,  2,  1,  2,  2,  2,  1, 2, 2, 2, 2, 2,  0,  0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_TAE1, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{TYPE_TOP_NOC0, {
+					{REG_BPU_SYS_TOP_NOC0_FUSA_MASK, 88, 119,
+					{31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0},
+					{ 2,  2,  1,  2,  2,  2,  2,  2,  2,  2,  2,  1,  2,  2,  2,  2,  1,  2,  2,  2,  2,  1, 2, 2, 2, 2, 1, 0, 0, 0, 0, 0}}}},
+	{TYPE_TOP_NOC1, {
+					{REG_BPU_SYS_TOP_NOC1_FUSA_MASK, 120, 121,
+					{16, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_TRANS0, {
+					{REG_BPU_SYS_TRANS0_FUSA_MASK, 122, 132,
+					{17, 15, 0, 9, 8, 10, 11, 5, 4, 12, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 2,  2, 2, 2, 2,  1,  2, 2, 2,  0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_VAE0, {
+					{REG_BPU_SYS_VAE0_FUSA_MASK, 133, 148,
+					{20, 17, 15, 14, 13, 12, 11, 10, 9, 8, 5, 4, 0, 21, 22, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 2,  2,  2,  1,  2,  2,  2,  1, 2, 2, 2, 2, 2,  0,  0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_VPU0, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{TYPE_VDSP_TOP_NOC, {
+					{REG_BPU_SYS_VDSP_TOP_NOC_FUSA_MASK, 189, 207,
+					{20, 19, 18, 17, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 0,  0,  0,  0,  2,  2,  2,  1,  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_SYSREG, {
+					{REG_BPU_SYS_SYSREG_FUSA_MASK, 149, 149,
+					{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_SYSCTRL, {
+					{REG_BPU_SYS_SYSCTRL_FUSA_MASK, 150, 150,
+					{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_L1MPHYGRP0, {
+					{REG_BPU_SYS_L1MPHYGRP0_FUSA_MASK, 151, 166,
+					{16, 17, 18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 2,  2,  2,  2,  2,  2,  2,  2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_L1MPHYGRP1, {
+					{REG_BPU_SYS_L1MPHYGRP1_FUSA_MASK, 167, 174,
+					{0, 1, 2, 3, 4, 5, 6, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_L1MPHYGRP2, {
+					{REG_BPU_SYS_L1MPHYGRP2_FUSA_MASK, 175, 182,
+					{0, 1, 2, 3, 4, 5, 6, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_L1MPHYGRP3, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{TYPE_HPM, {
+					{REG_BPU_SYS_HPM_FUSA_MASK, 183, 187,
+					{25, 24, 23, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 1,  1,  1,  1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_OPM, {
+					{REG_BPU_SYS_OPM_FUSA_MASK, 188, 188,
+					{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_DBGIF, {
+					{REG_BPU_SYS_DBGIF_FUSA_MASK, 226, 230,
+					{6, 5, 4, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_TMU, {
+					{REG_BPU_SYS_TMU_FUSA_MASK, 231, 232,
+					{1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_IPC, {
+					{REG_BPU_SYS_IPC_FUSA_MASK, 233, 233,
+					{1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_SYSREG_EXCEPT_TOP, {
+					{REG_BPU_SYS_SYSREG_EXCEPT_TOP_FUSA_MASK, 234, 234,
+					{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_FUSA_ERR_TOP, {
+					{REG_BPU_SYS_FUSA_ERR_TOP_FUSA_MASK, 235, 235,
+					{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{TYPE_AAE1, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{TYPE_AAE2, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{TYPE_TRANS1, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{TYPE_VAE1, {
+					{REG_BPU_SYS_VAE1_FUSA_MASK, 236, 251,
+					{20, 17, 15, 14, 13, 12, 11, 10, 9, 8, 5, 4, 0, 21, 22, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{ 2,  2,  2,  1,  2,  2,  2,  1, 2, 2, 2, 2, 2,  0,  0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+};
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS] ## violation reason SYSSW_V_9.3_01
+static const bpu_excep_reg_info_t g_exception_reg_info[EXP_TYPE_NUM] = {
+	{EXP_TYPE_L1MPHYGRP0,{
+					{REG_BPU_SYS_L1MPHY0_EXCEPT_MASK, 407, 408,
+					{0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_L1MPHYGRP1, {
+					{REG_BPU_SYS_L1MPHY1_EXCEPT_MASK, 409, 410,
+					{0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_L1MPHYGRP2, {
+					{REG_BPU_SYS_L1MPHY2_EXCEPT_MASK, 411, 412,
+					{0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_L1MPHYGRP3, {
+					{REG_BPU_SYS_L1MPHY3_EXCEPT_MASK, 413, 414,
+					{0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_L1MPHYGRP4, {
+					{REG_BPU_SYS_L1MPHY4_EXCEPT_MASK, 415, 416,
+					{0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_L1MPHYGRP5, {
+					{REG_BPU_SYS_L1MPHY5_EXCEPT_MASK, 417, 418,
+					{0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_L1MPHYGRP6, {
+					{REG_BPU_SYS_L1MPHY6_EXCEPT_MASK, 419, 420,
+					{0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_L1MPHYGRP7, {
+					{REG_BPU_SYS_L1MPHY7_EXCEPT_MASK, 421, 422,
+					{0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_L1MPHYGRP8, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_L1MPHYGRP9, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_L1MPHYGRP10, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_L1MPHYGRP11, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_L1MPHYGRP12, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_L1MPHYGRP13, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_L1MPHYGRP14, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_L1MPHYGRP15, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_PIOPT, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_AAE0, {
+					{REG_BPU_SYS_AAE_EXCEPT_MASK, 258, 263,
+					{0, 1, 2, 3, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_ACU, {
+					{REG_BPU_SYS_ACU_EXCEPT_MASK, 264, 278,
+					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 2, 1, 2, 2, 2, 2, 2, 2,  2,  2,  2,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_APM, {
+					{REG_BPU_SYS_APM_EXCEPT_MASK, 279, 282,
+					{0, 1, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_TAE0, {
+					{REG_BPU_SYS_TAE0_EXCEPT_MASK, 283, 309,
+					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 0, 0, 0, 0, 0},
+					{2, 2, 2, 2, 1, 2, 1, 2, 1, 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_TAE1, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_TARNS0, {
+					{REG_BPU_SYS_TRANS_EXCEPT_MASK, 310, 317,
+					{0, 1, 2, 3, 4, 5, 6, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 2, 2, 2, 2, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_VAE0, {
+					{REG_BPU_SYS_VAE_EXCEPT_MASK, 318, 333,
+					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 2, 2, 2, 2, 2, 2, 2, 2,  1,  2,  2,  1,  1,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_LOAD0, {
+					{REG_BPU_SYS_LOAD0_EXCEPT_MASK, 350, 360,
+					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 2, 2, 2, 2, 2, 2, 2, 2,  1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_LOAD1, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_STORE0, {
+					{REG_BPU_SYS_STORE0_EXCEPT_MASK, 361, 372,
+					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 2, 2, 2, 2, 2, 2, 2, 2,  1,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_STORE1, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_HPM, {
+					{REG_BPU_SYS_HPM_EXCEPT_MASK, 373, 375,
+					{0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_TOPNOC,{
+					{REG_BPU_SYS_TOPNOC_EXCEPT_MASK, 376, 406,
+					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 0},
+					{2, 2, 2, 2, 2, 2, 2, 2, 0, 1,  2,  2,  2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2,  2,  0,  0,  2,  2, 0}}}},
+	{EXP_TYPE_VPU0, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_TMU, {
+					{REG_BPU_SYS_TMU_EXCEPT_MASK, 423, 443,
+					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 2, 2, 2, 2, 2, 2, 2, 2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  2,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_PVT, {
+					{REG_BPU_SYS_PVT_EXCEPT_MASK, 444, 448,
+					{0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+	{EXP_TYPE_AAE1, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_AAE2, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_TARNS1, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_TARNS2, {{0u, 0u, 0u, {0u}, {0u}}}},
+	{EXP_TYPE_VAE1, {
+					{REG_BPU_SYS_VAE_EXCEPT_MASK, 334, 349,
+					{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+					{2, 2, 2, 2, 2, 2, 2, 2, 2, 2,  1,  2,  2,  1,  1,  2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}}},
+
 };
 #endif
 
@@ -1551,7 +1783,7 @@ static void bpu_stl_config_lock(struct bpu_stl *stl)
 	if (stl->hp_fusa_base != 0U) {
 		bpu_stl_writel(0, stl->hp_fusa_base, 0x1000u + REG_BPU_SYS_REG_FUSA_PASSWORD);
 	}
-
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	if (stl->role0_fusa_base != 0U) {
 		bpu_stl_writel(0, stl->role0_fusa_base, 0x1000u + REG_BPU_SYS_REG_FUSA_PASSWORD);
 	}
@@ -1559,6 +1791,7 @@ static void bpu_stl_config_lock(struct bpu_stl *stl)
 	if (stl->role1_fusa_base != 0U) {
 		bpu_stl_writel(0, stl->role1_fusa_base, 0x1000u + REG_BPU_SYS_REG_FUSA_PASSWORD);
 	}
+#endif
 }
 
 /**
@@ -1582,7 +1815,7 @@ static void bpu_stl_config_unlock(struct bpu_stl *stl)
 	if (stl->hp_fusa_base != 0U) {
 		bpu_stl_writel(BPU_FUSA_PASSWORD, stl->hp_fusa_base, 0x1000u + REG_BPU_SYS_REG_FUSA_PASSWORD);
 	}
-
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	if (stl->role0_fusa_base != 0U) {
 		bpu_stl_writel(BPU_FUSA_PASSWORD, stl->role0_fusa_base, 0x1000u + REG_BPU_SYS_REG_FUSA_PASSWORD);
 	}
@@ -1590,6 +1823,7 @@ static void bpu_stl_config_unlock(struct bpu_stl *stl)
 	if (stl->role1_fusa_base != 0U) {
 		bpu_stl_writel(BPU_FUSA_PASSWORD, stl->role1_fusa_base, 0x1000u + REG_BPU_SYS_REG_FUSA_PASSWORD);
 	}
+#endif
 }
 
 static int32_t bpu_stl_module_id_get(struct bpu_stl *stl)
@@ -1644,7 +1878,7 @@ static void bpu_excep_config_lock(struct bpu_stl *stl)
 	if (stl->hp_fusa_base != 0U) {
 		bpu_stl_writel(0, stl->hp_fusa_base, REG_BPU_SYS_REG_FUSA_PASSWORD);
 	}
-
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	if (stl->role0_fusa_base != 0U) {
 		bpu_stl_writel(0, stl->role0_fusa_base, REG_BPU_SYS_REG_FUSA_PASSWORD);
 	}
@@ -1652,6 +1886,7 @@ static void bpu_excep_config_lock(struct bpu_stl *stl)
 	if (stl->role1_fusa_base != 0U) {
 		bpu_stl_writel(0, stl->role1_fusa_base, REG_BPU_SYS_REG_FUSA_PASSWORD);
 	}
+#endif
 }
 
 /**
@@ -1676,7 +1911,7 @@ static void bpu_excep_config_unlock(struct bpu_stl *stl)
 	if (stl->hp_fusa_base != 0U) {
 		bpu_stl_writel(BPU_FUSA_PASSWORD, stl->hp_fusa_base, REG_BPU_SYS_REG_FUSA_PASSWORD);
 	}
-
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	if (stl->role0_fusa_base != 0U) {
 		bpu_stl_writel(BPU_FUSA_PASSWORD, stl->role0_fusa_base, REG_BPU_SYS_REG_FUSA_PASSWORD);
 	}
@@ -1684,6 +1919,7 @@ static void bpu_excep_config_unlock(struct bpu_stl *stl)
 	if (stl->role1_fusa_base != 0U) {
 		bpu_stl_writel(BPU_FUSA_PASSWORD, stl->role1_fusa_base, REG_BPU_SYS_REG_FUSA_PASSWORD);
 	}
+#endif
 }
 
 /**
@@ -1718,12 +1954,14 @@ static int32_t bpu_stl_mask(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_fusa_
 	}
 
 	switch (role) {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	case ROLE_0:
 		base = stl->role0_fusa_base + 0x1000u;
 		break;
 	case ROLE_1:
 		base = stl->role1_fusa_base + 0x1000u;
 		break;
+#endif
 	case ROLE_HP:
 		base = stl->hp_fusa_base + 0x1000u;
 		break;
@@ -1769,7 +2007,8 @@ static int32_t bpu_stl_unmask(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_fus
 {
 	uint32_t set_offset, check_offset;
 	uint64_t base;
-	uint32_t tmp_val;
+	uint32_t tmp_val, check_mask = 0;
+	int32_t i;
 
 	set_offset = BPU_FUSA_REG_UNMASK(role, type);
 	check_offset = BPU_FUSA_REG_MASK(role, type);
@@ -1779,12 +2018,14 @@ static int32_t bpu_stl_unmask(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_fus
 	}
 
 	switch (role) {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	case ROLE_0:
 		base = stl->role0_fusa_base + 0x1000u;
 		break;
 	case ROLE_1:
 		base = stl->role1_fusa_base + 0x1000u;
 		break;
+#endif
 	case ROLE_HP:
 		base = stl->hp_fusa_base + 0x1000u;
 		break;
@@ -1796,11 +2037,17 @@ static int32_t bpu_stl_unmask(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_fus
 		return 0;
 	}
 
+	for (i = 0; i < 32; i++) {
+		if (g_fusa_reg_info[type].err_range[role].c_level[i] > 0u) {
+			check_mask |= (uint32_t)0x1u << g_fusa_reg_info[type].err_range[role].err_bit[i];
+		}
+	}
+
 	bpu_stl_config_unlock(stl);
-	bpu_stl_writel(g_fusa_reg_info[type].err_range[role].mask, base, set_offset);
+	bpu_stl_writel((g_fusa_reg_info[type].err_range[role].mask & check_mask), base, set_offset);
 	tmp_val = bpu_stl_readl(base, check_offset);
 	bpu_stl_config_lock(stl);
-	if ((tmp_val & g_fusa_reg_info[type].err_range[role].mask) != 0U) {
+	if ((tmp_val & (g_fusa_reg_info[type].err_range[role].mask & check_mask)) != 0U) {
 		return -EFAULT;
 	}
 
@@ -1837,12 +2084,14 @@ static uint32_t bpu_stl_status(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_fu
 	}
 
 	switch (role) {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	case ROLE_0:
 		base = stl->role0_fusa_base + 0x1000u;
 		break;
 	case ROLE_1:
 		base = stl->role1_fusa_base + 0x1000u;
 		break;
+#endif
 	case ROLE_HP:
 		base = stl->hp_fusa_base + 0x1000u;
 		break;
@@ -1891,12 +2140,14 @@ static uint32_t bpu_stl_clear(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_fus
 	}
 
 	switch (role) {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	case ROLE_0:
 		base = stl->role0_fusa_base + 0x1000u;
 		break;
 	case ROLE_1:
 		base = stl->role1_fusa_base + 0x1000u;
 		break;
+#endif
 	case ROLE_HP:
 		base = stl->hp_fusa_base + 0x1000u;
 		break;
@@ -1948,12 +2199,14 @@ static int32_t bpu_excep_mask(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_exc
 	}
 
 	switch (role) {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	case ROLE_0:
 		base = stl->role0_fusa_base;
 		break;
 	case ROLE_1:
 		base = stl->role1_fusa_base;
 		break;
+#endif
 	case ROLE_HP:
 		base = stl->hp_fusa_base;
 		break;
@@ -1999,7 +2252,8 @@ static int32_t bpu_excep_unmask(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_e
 {
 	uint32_t set_offset, check_offset;
 	uint64_t base;
-	uint32_t tmp_val;
+	uint32_t tmp_val, check_mask = 0;
+	int32_t i;
 
 	set_offset = BPU_EXCEP_REG_UNMASK(role, type);
 	check_offset = BPU_EXCEP_REG_MASK(role, type);
@@ -2009,12 +2263,14 @@ static int32_t bpu_excep_unmask(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_e
 	}
 
 	switch (role) {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	case ROLE_0:
 		base = stl->role0_fusa_base;
 		break;
 	case ROLE_1:
 		base = stl->role1_fusa_base;
 		break;
+#endif
 	case ROLE_HP:
 		base = stl->hp_fusa_base;
 		break;
@@ -2026,11 +2282,17 @@ static int32_t bpu_excep_unmask(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_e
 		return 0;
 	}
 
+	for (i = 0; i < 32; i++) {
+		if (g_exception_reg_info[type].err_range[role].c_level[i] > 0u) {
+			check_mask |= (uint32_t)0x1u << g_exception_reg_info[type].err_range[role].err_bit[i];
+		}
+	}
+
 	bpu_excep_config_unlock(stl);
-	bpu_stl_writel(g_exception_reg_info[type].err_range[role].mask, base, set_offset);
+	bpu_stl_writel((g_exception_reg_info[type].err_range[role].mask & check_mask), base, set_offset);
 	tmp_val = bpu_stl_readl(base, check_offset);
 	bpu_excep_config_lock(stl);
-	if ((tmp_val & g_exception_reg_info[type].err_range[role].mask) != 0U) {
+	if ((tmp_val & (g_exception_reg_info[type].err_range[role].mask & check_mask)) != 0U) {
 		return -EFAULT;
 	}
 
@@ -2067,12 +2329,14 @@ static uint32_t bpu_excep_status(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_
 	}
 
 	switch (role) {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	case ROLE_0:
 		base = stl->role0_fusa_base;
 		break;
 	case ROLE_1:
 		base = stl->role1_fusa_base;
 		break;
+#endif
 	case ROLE_HP:
 		base = stl->hp_fusa_base;
 		break;
@@ -2121,12 +2385,14 @@ static uint32_t bpu_excep_clear(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_e
 	}
 
 	switch (role) {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	case ROLE_0:
 		base = stl->role0_fusa_base;
 		break;
 	case ROLE_1:
 		base = stl->role1_fusa_base;
 		break;
+#endif
 	case ROLE_HP:
 		base = stl->hp_fusa_base;
 		break;
@@ -2176,12 +2442,14 @@ static int32_t bpu_stl_inject(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_fus
 	}
 
 	switch (role) {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	case ROLE_0:
 		base = stl->role0_fusa_base + 0x1000u;
 		break;
 	case ROLE_1:
 		base = stl->role1_fusa_base + 0x1000u;
 		break;
+#endif
 	case ROLE_HP:
 		base = stl->hp_fusa_base + 0x1000u;
 		break;
@@ -2231,12 +2499,14 @@ static int32_t bpu_excep_inject(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_e
 	}
 
 	switch (role) {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	case ROLE_0:
 		base = stl->role0_fusa_base;
 		break;
 	case ROLE_1:
 		base = stl->role1_fusa_base;
 		break;
+#endif
 	case ROLE_HP:
 		base = stl->hp_fusa_base;
 		break;
@@ -2292,12 +2562,14 @@ static uint32_t bpu_stl_mask_status(struct bpu_stl *stl, bpu_fusa_role_t role, b
 		return 0;
 	}
 	switch (role) {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	case ROLE_0:
 		base = stl->role0_fusa_base + 0x1000u;
 		break;
 	case ROLE_1:
 		base = stl->role1_fusa_base + 0x1000u;
 		break;
+#endif
 	case ROLE_HP:
 		base = stl->hp_fusa_base + 0x1000u;
 		break;
@@ -2366,6 +2638,18 @@ static int32_t bpu_stl_enable(struct bpu_stl *stl)
 	if (stl == NULL) {
 		bpu_pr_err("NO Real BPU stl to be enable\n");
 		return -ENODEV;
+	}
+
+	for (i = 0; i < (int32_t)ROLE_NUM; i++) {
+		for (j = 0; j < (int32_t)FUSA_TYPE_NUM; j++) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+			(void)bpu_stl_mask(stl, i, j);
+		}
+
+		for (j = 0; j < (int32_t)EXP_TYPE_NUM; j++) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+			(void)bpu_excep_mask(stl, i, j);
+		}
 	}
 
 	for (i = 0; i < (int32_t)ROLE_NUM; i++) {
@@ -2481,6 +2765,7 @@ static int32_t bpu_stl_init_use(struct device *dev)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 	stl = (struct bpu_stl *)dev_get_drvdata(dev);
 	if (stl == NULL) {
+		bpu_pr_err("Not valid BPU stl dev \n");
 		return -ENODEV;
 	}
 
@@ -2663,6 +2948,30 @@ static void bpu_stl_delay_tasklet(unsigned long data)
 }
 
 /**
+ * @brief Get syscount number
+ *
+ * @retval: syscount number value
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static inline uint64_t syscount_get(void)
+{
+	uint64_t value;
+#ifdef __linux__
+	asm volatile("mrs %0, cntpct_el0" : "=r" (value));
+#else 
+	asm volatile("mrs %0, " __stringify(cntvct_el0) : "=r" (value));
+#endif
+	return value;
+}
+
+/**
  * @brief BPU stl fusa error callback which register to diag
  *
  * @param[in] data: diag private data
@@ -2698,11 +3007,12 @@ static int32_t bpu_stl_fusa_handler_cb(void *data, struct diag_cb_info* cb_info)
 	}
 
 	if (stl->inited == 0U) {
+		bpu_pr_err("BPU Stl has not init \n");
 		return 0;
 	}
 
-	//coverity[misra_c_2012_directive_4_3_violation:SUPPRESS]
-	asm volatile("mrs %0, cntpct_el0" : "=r" (syscount));
+	syscount = syscount_get();
+
 #ifdef __linux__
 	pr_info("BPU%d stl fusa(%d, %d) occur syscount(%lld)\n",stl->index, cb_info->fchm_err.fchm_id, cb_info->fchm_err.fchm_err_code, syscount);
 #else
@@ -2711,7 +3021,6 @@ static int32_t bpu_stl_fusa_handler_cb(void *data, struct diag_cb_info* cb_info)
 	fchm_err.fchm_id = cb_info->fchm_err.fchm_id;
 	fchm_err.fchm_err_code = cb_info->fchm_err.fchm_err_code ;
 	fchm_err.fchm_fault_sequence = cb_info->fchm_err.fchm_fault_sequence;
-
 	switch (fchm_err.fchm_id) {
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
@@ -2722,13 +3031,17 @@ static int32_t bpu_stl_fusa_handler_cb(void *data, struct diag_cb_info* cb_info)
 	case FchmId_Bpu2_Hpy:
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	case FchmId_Bpu3_Hpy:
-#else
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	case FchmId_Bpu_Hpy:
+#else
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
+	case FchmId_Bpu:
 #endif
 	tmp_role = ROLE_HP;
 		break;
 
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	case FchmId_Bpu0_Vm0:
@@ -2760,11 +3073,11 @@ static int32_t bpu_stl_fusa_handler_cb(void *data, struct diag_cb_info* cb_info)
 #endif
 		tmp_role = ROLE_1;
 		break;
+#endif
 	default:
 		bpu_pr_err("Not valid BPU%d Stl inject fchm id(%d)\n", stl->index, fchm_err.fchm_id);
 		return -EINVAL;
 	}
-
 
 	for (i = 0; i < (int32_t)FUSA_TYPE_NUM; i++) {
 		err_range = &(g_fusa_reg_info[i].err_range[tmp_role]);
@@ -2804,7 +3117,6 @@ static int32_t bpu_stl_fusa_handler_cb(void *data, struct diag_cb_info* cb_info)
 
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
 	mask_val = bpu_stl_mask_status(stl, tmp_role, i, is_exception);
-
 	if (val != 0U) {
 		*(uint32_t *)payload = val;
 		*(uint32_t *)(&(payload[4])) = mask_val;
@@ -2927,13 +3239,17 @@ static int32_t bpu_stl_inject_cb(void *data, struct diag_cb_info *cb_info)
 	case FchmId_Bpu2_Hpy:
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	case FchmId_Bpu3_Hpy:
-#else
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	case FchmId_Bpu_Hpy:
+#else
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
+	case FchmId_Bpu:
 #endif
 	tmp_role = ROLE_HP;
 		break;
 
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	case FchmId_Bpu0_Vm0:
@@ -2965,6 +3281,7 @@ static int32_t bpu_stl_inject_cb(void *data, struct diag_cb_info *cb_info)
 #endif
 		tmp_role = ROLE_1;
 		break;
+#endif
 	default:
 		bpu_pr_err("Not valid BPU%d Stl inject fchm id(%d)\n", stl->index, fchm_err.fchm_id);
 		return -EINVAL;
@@ -3048,8 +3365,10 @@ static int32_t bpu_stl_selfcheck_cb(void *data, struct diag_cb_info *cb_info)
 										{(uint16_t)FchmId_Bpu1_Hpy, (uint16_t)FchmId_Bpu1_Vm0, (uint16_t)FchmId_Bpu1_Vm1} ,
 										{(uint16_t)FchmId_Bpu2_Hpy, (uint16_t)FchmId_Bpu2_Vm0, (uint16_t)FchmId_Bpu2_Vm1} ,
 										{(uint16_t)FchmId_Bpu3_Hpy, (uint16_t)FchmId_Bpu3_Vm0, (uint16_t)FchmId_Bpu3_Vm1}};
-#else
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	static uint16_t bpu_fchmid[3] = {(uint16_t)FchmId_Bpu_Hpy, (uint16_t)FchmId_Bpu_Vm0, (uint16_t)FchmId_Bpu_Vm1};
+#else
+	static uint16_t bpu_fchmid[1] = {(uint16_t)FchmId_Bpu};
 #endif
 
 	if (stl == NULL) {
@@ -3065,8 +3384,9 @@ static int32_t bpu_stl_selfcheck_cb(void *data, struct diag_cb_info *cb_info)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+
 	for (tmp_role = 0; tmp_role < ROLE_NUM; tmp_role++) {
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
 		for (i = 0; i < (int32_t)FUSA_TYPE_NUM; i++) {
 #else
 		for (i = 0; i < (int32_t)FUSA_TYPE_NUM - 1; i++) {
@@ -3097,8 +3417,15 @@ static int32_t bpu_stl_selfcheck_cb(void *data, struct diag_cb_info *cb_info)
 					stl->last_fchm_err.fchm_err_code = 0;
 			}
 #endif
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
-			(void)bpu_stl_inject(stl, tmp_role, i, err_bit_index);
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
+			if ((g_fusa_reg_info[i].err_range[tmp_role].c_level[0] != 0)) {
+				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+				(void)bpu_stl_inject(stl, tmp_role, i, err_bit_index);
+			} else {
+				continue;
+			}
 
 			do {
 				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
@@ -3109,9 +3436,9 @@ static int32_t bpu_stl_selfcheck_cb(void *data, struct diag_cb_info *cb_info)
 					status_val = bpu_stl_status(stl, tmp_role, i);
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
-					bpu_pr_err("Selfcheck get inject(%d %d) timeout status val(0x%x) mask val(0x%x)\n", bpu_fchmid[stl->index][tmp_role], err_range->errno_start, status_val, mask_val);
+					osal_pr_info("Selfcheck get inject(%d %d) timeout status val(0x%x) mask val(0x%x)\n", bpu_fchmid[stl->index][tmp_role], err_range->errno_start, status_val, mask_val);
 #else
-					bpu_pr_err("Selfcheck get inject(%d %d) timeout status val(0x%x) mask val(0x%x)\n", bpu_fchmid[tmp_role], err_range->errno_start, status_val, mask_val);
+					osal_pr_info("Selfcheck get inject(%d %d) timeout status val(0x%x) mask val(0x%x)\n", bpu_fchmid[tmp_role], err_range->errno_start, status_val, mask_val);
 #endif
 					retry_time++;
 					if (retry_time > RETRY_TIME) {
@@ -3182,13 +3509,17 @@ static int32_t bpu_stl_clear_cb(void *data, struct diag_cb_info *cb_info)
 	case FchmId_Bpu2_Hpy:
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	case FchmId_Bpu3_Hpy:
-#else
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	case FchmId_Bpu_Hpy:
+#else
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
+	case FchmId_Bpu:
 #endif
 	tmp_role = ROLE_HP;
 		break;
 
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	case FchmId_Bpu0_Vm0:
@@ -3220,6 +3551,7 @@ static int32_t bpu_stl_clear_cb(void *data, struct diag_cb_info *cb_info)
 #endif
 		tmp_role = ROLE_1;
 		break;
+#endif
 	default:
 		bpu_pr_err("Not valid BPU%d Stl inject fchm id(%d)\n", stl->index, fchm_err.fchm_id);
 		return -EINVAL;
@@ -3266,7 +3598,7 @@ static int32_t bpu_stl_clear_cb(void *data, struct diag_cb_info *cb_info)
 
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
 	if (val != 0) {
-		bpu_pr_err("Selfcheckcb clear BPU%d Stl inject fchm id(%d, %d) failed \n", stl->index, fchm_err.fchm_id,err_range->errno_start);
+		osal_pr_info("Selfcheckcb clear BPU%d Stl inject fchm id(%d, %d) failed \n", stl->index, fchm_err.fchm_id,err_range->errno_start);
 		if ((stl->last_fchm_err.fchm_err_code == 0U) && (c_level >= BPU_CF_LEVEL)) {
 			stl->last_fchm_err = fchm_err;
 		}
@@ -3316,7 +3648,7 @@ static int32_t bpu_stl_periodic_check_cb(void *data, struct diag_cb_info* cb_inf
 			return -EFAULT;
 		}
 	}
-
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	if (stl->role0_fusa_base != 0U) {
 		if (bpu_stl_readl(stl->role0_fusa_base, REG_BPU_SYS_REG_FUSA_PASSWORD) != 0U) {
 			return -EFAULT;
@@ -3328,7 +3660,7 @@ static int32_t bpu_stl_periodic_check_cb(void *data, struct diag_cb_info* cb_inf
 			return -EFAULT;
 		}
 	}
-
+#endif
 	return 0;
 }
 
@@ -3365,7 +3697,6 @@ static int32_t bpu_stl_probe(struct platform_device *pdev)
 	}
 	stl->dev = dev;
 	stl->inited = 0;
-
 	tmp_mem = bpu_get_resource_byname(pdev, "hp");
 	if (tmp_mem != NULL) {
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_01
@@ -3379,6 +3710,7 @@ static int32_t bpu_stl_probe(struct platform_device *pdev)
 		}
 	}
 
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	tmp_mem = bpu_get_resource_byname(pdev, "role0");
 	if (tmp_mem != NULL) {
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_01
@@ -3404,6 +3736,8 @@ static int32_t bpu_stl_probe(struct platform_device *pdev)
 			stl->role1_fusa_size = resource_size(tmp_mem);
 		}
 	}
+#endif
+
 	ret = bpu_property_read_u32(pdev->dev.of_node, "id", &stl->index);
 	if (ret < 0) {
 		osal_kfree(stl);
@@ -3465,6 +3799,7 @@ static int32_t bpu_stl_remove(struct platform_device *pdev)
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_01
 		devm_iounmap(dev, (void *)stl->hp_fusa_base);
 	}
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_01
 	if (stl->role0_fusa_base!= 0U) {
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_01
@@ -3475,6 +3810,7 @@ static int32_t bpu_stl_remove(struct platform_device *pdev)
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_01
 		devm_iounmap(dev, (void *)stl->role1_fusa_base);
 	}
+#endif
 	osal_kfree(stl);
 
 	return 0;

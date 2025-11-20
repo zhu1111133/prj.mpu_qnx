@@ -1,0 +1,41 @@
+{
+
+	"comment": "1v yuv422 1920x1080: dummystd as tx0-rx idu max96717-max96714 loopback",
+	"deserial_0": {
+		"deserial_name": "max96724",
+		"deserial_addr": "0x27",
+		"deserial_gpio": {
+			"camerr_pin": [10, 9, 8, 7],
+			"trig_pin": [5]
+		},
+		"lane_mode": 4,
+		"mipi": {
+			"host": {
+				"enable": 1,
+				"datatype": "0x1e"
+			}
+		},
+		"poc": {
+			"poc_addr": "0xFF",
+			"poc_map": "0x01"
+		}
+	},
+	"port_0": {
+		"sensor_name": "dummystd",
+		"calib_lname": "disable",
+		"serial_addr": "0xFF",
+		"sensor_addr": "0xFF",
+		"isp_addr": "0x40",
+		"sensor_mode": 1,
+		"fps": 30,
+		"width": 1920,
+		"height": 1080,
+		"extra_mode": 4,
+		"config_index": 0,
+		"format": 0,
+		"deserial_index": 0,
+		"deserial_port": 0
+	}
+
+}
+
