@@ -344,7 +344,9 @@ ARM-CE在qnx中提供AES对称加解密和SHA2哈希算法，用户也可以使�
 
 2） 由硬件安全模块（Hardware SecurityModule，下文简称为HSM）提供。
 
-HSM中包含了hsm crypto，支持使用硬件加解密引擎来调用对称算法、哈希算法、非对称算法、密钥协商算法等。
+HSM中包含了crypto provider，支持使用硬件加解密引擎来调用对称算法、哈希算法、非对称算法、密钥协商算法等。
+
+用户可以使用openssl标准API或者libhb_crypto来调用HSM算法，libhb_crypto用来补充当前openssl尚不支持的一些算法类型：比如ECIES等。
 
 .. image:: ./media/crypto_qnx.png
    :align: center

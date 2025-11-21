@@ -111,9 +111,15 @@ ErrorCode Node::RecvMsg(CanFramePack& data) {
     //coverity[autosar_cpp14_m5_0_4_violation:SUPPRESS]
     //coverity[autosar_cpp14_m5_0_21_violation:SUPPRESS]
 #if defined __QNX__
-    (void)ioctl(fd, PTP_CLOCK_GETTIME, &phc_timestamp);
+    if (ioctl(fd, PTP_CLOCK_GETTIME, &phc_timestamp) !=0) {
+      CAN_LOG_E("ioctl PTP_CLOCK_GETTIME failed\n");
+      return ErrorCode::ERROR_CODE_UNKNOWN;
+    }
 #else
-    clock_gettime(FD_TO_CLOCKID(fd), &phc_timestamp);
+    if (clock_gettime(FD_TO_CLOCKID(fd), &phc_timestamp) !=0 ) {
+      CAN_LOG_E("clock_gettime failed\n");
+      return ErrorCode::ERROR_CODE_UNKNOWN;
+    }
 #endif
     //coverity[autosar_cpp14_a4_7_1_violation:SUPPRESS]
     //coverity[autosar_cpp14_m5_0_3_violation:SUPPRESS]

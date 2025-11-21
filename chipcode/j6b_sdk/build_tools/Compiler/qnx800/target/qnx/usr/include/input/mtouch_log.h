@@ -170,8 +170,3 @@ void mtouch_log(int severity, const char* devname, const char* format, ...);
 __END_DECLS
 
 #endif /* MTOUCH_H_ */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/lib/input/inputevents/public/input/mtouch_log.h $ $Rev: 815947 $")
-#endif

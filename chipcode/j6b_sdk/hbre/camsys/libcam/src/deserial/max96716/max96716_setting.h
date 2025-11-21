@@ -61,6 +61,7 @@
 #define DEC_ERR_CNT_A_96716REG 		0x22
 #define DEC_ERR_CNT_B_96716REG		0x23
 #define IDLE_ERR_CNT_96716REG		0x24
+#define IDLE_ERR_CNT_B_96716REG		0x5024
 #define LCRC_ERR_CNT_0_96716REG		0x100
 #define LCRC_ERR_CNT_1_96716REG		0x112
 #define LCRC_ERR_CNT_2_96716REG		0x124
@@ -84,6 +85,8 @@
 #define MAX96716_PYH2_DPLL		0x323
 #define MAX96716_PYH3_DPLL		0x326
 
+#define MAX96714_MIPITX1_STATUS		0x442
+
 #define LINKA_LOCK_REG	0x13
 #define LINKB_LOCK_REG	0x5009
 #define LINK_LOCK_MASK	BIT(3)
@@ -100,6 +103,10 @@ uint8_t poc_reset_setting[] = {
 	0x00, 0x64,
 };
 #endif
+enum max96716_dpll_stat {
+	MAX96716_DPLL_HOLD,
+	MAX96716_DPLL_REL
+};
 
 uint32_t max96716_swap_data_lane[] = {
 	0x0333,0xB4,	//Map PHY0 D0 to Port A D0 | Map PHY0 D1 to Port A D1 | Map PHY1 D0 to Port A D3 | Map PHY1 D1 to Port A D2
@@ -118,6 +125,31 @@ uint8_t max96716_reset_setting[] = {
 
 uint32_t max96716_video_pipe_config[] = {
 	 0x0161, 0x31,     // CSI output disabled
+};
+
+uint32_t max96716_phy_deskew_config[2][2] = {
+	{
+		0x0443, 0x00,  // disable deskew
+	},
+	{
+		0x0443, 0x81,  // enable deskew
+	}
+};
+
+uint32_t max96716_dphy_timing_config[] = {
+	0x0331, 0x00,
+	0x0332, 0xf4,
+};
+
+uint32_t phy_speed_reset_dpll_config[2][4] = {
+	{
+		0x1D00, 0xF4,
+		0x1E00, 0xF4,
+	},
+	{
+		0x1D00, 0xF5,
+		0x1E00, 0xF5,
+	}
 };
 
 uint32_t max96716_raw_single_link_config[] = {
@@ -266,6 +298,10 @@ static uint32_t max96716_diag_cfg[] = {
 				   // LCRC_ERR(bit3), VID_PXL_CRC_ERR(bit0)
 };
 
+static uint32_t max96716_tunnel_diag_cfg[] = {
+	0x0340, 0x20,  // TUN_DATA_CRC_ERR_OEN
+};
+
 uint32_t max96716_err_fix_3g[2][6] = {
 	//  linka
 	{
@@ -375,6 +411,7 @@ enum max96716_subid_reg {
 	MAX96716_LCRC_ERR		= 9,
 	MAX96716_MEM_ECC		= 10,
 	MAX96716_LEFT_INT		= 11,
+	MAX96716_TUN_CRC_ERR		= 15,
 };
 
 enum max96716_subid_gpio {

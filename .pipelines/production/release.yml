@@ -158,6 +158,7 @@ stages:
               mkdir -p $(Build.ArtifactStagingDirectory)/ppj_fvg4_output
               OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/ppj_fvg4_output"
               BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
+              BUILD_INFO="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy"
 
               echo "Checking if BUILD_OUTPUT exists: $BUILD_OUTPUT"
               ls -lah "$(dirname "$BUILD_OUTPUT")"  # List parent directory for debugging
@@ -166,11 +167,19 @@ stages:
                   echo "Error: BUILD_OUTPUT directory does not exist."
                   exit 1
               fi
+              echo "Checking if BUILD_INFO exists: $BUILD_INFO"
+              ls -lah "$(dirname "$BUILD_INFO")"  # List parent directory for debugging
+
+              if [ ! -d "$BUILD_INFO" ]; then
+                  echo "Error: BUILD_INFO directory does not exist."
+                  exit 1
+              fi
 
               mkdir -p "$OUTPUT_DIR/img_packages"
               mkdir -p "$OUTPUT_DIR/xmodem_tools"
               cp -R "$BUILD_OUTPUT/img_packages"/* "$OUTPUT_DIR/img_packages"
               cp -R "$BUILD_OUTPUT/xmodem_tools"/* "$OUTPUT_DIR/xmodem_tools"
+              cp  "$BUILD_INFO/opt/version" "$OUTPUT_DIR/version.txt"
               mkdir -p "$OUTPUT_DIR/logs"
               cp -R "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/logs"/** "$OUTPUT_DIR/logs"
               cp "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
@@ -237,6 +246,8 @@ stages:
               --user="$(technical-user-name-artifactory-02)" \
               --password="$(technical-user-token-bdc-artifactory-02)" \
               --flat=true
+              PPJ_FGV4_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz"
+              echo "##vso[task.setvariable variable=ppj_fgv4_artifact;isOutput=true]PPJ_FGV4_ARTIFACT"
 
               echo "Uploading cpj nissan TAR file to Artifactory at: $ARTIFACT_PATH"
               jf rt upload "$(Build.ArtifactStagingDirectory)/cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz" "$ARTIFACT_PATH" \
@@ -244,4 +255,42 @@ stages:
               --user="$(technical-user-name-artifactory-02)" \
               --password="$(technical-user-token-bdc-artifactory-02)" \
               --flat=true
+              # CPJ_NISSAN_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz"
+              # echo "##vso[task.setvariable variable=cpj_nissan_artifact;isOutput=true]CPJ_NISSAN_ARTIFACT"
             displayName: "Publish artifact to Artifactory"
+
+          - script: |
+              echo "Trigger FAST pipeline"
+              set -euo pipefail
+              PAT=$(technical-user-token-azure-devops-trigger-pipelines)
+
+              ORG="bosch-sofa-mpc4"
+              PROJECT="mpc4-bsw"
+              DEFINITION_ID=28
+
+              cat > body.json << 'EOF'
+              {
+                "definition": {
+                  "id": DEFINITION_ID_PLACEHOLDER
+                },
+                "sourceBranch": "refs/heads/develop",
+                "templateParameters": {
+                  "test_selection": "test/test_management/test_selections/testplan_smoketest.tl.yaml",
+                  "test_suite": "test/test_management/test_suites",
+                  "fastPoolName": "pfint_testbench",
+                  "ctConfPaths": "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest",
+                  "ciParams": "COMPONENT: int_smoke\nSTATUS: nightly\nHW_VERSION: EV5.0\nSW_VERSION: nightly_develop\nARTIFACTORY_PATH: \"ARTIFACT_URL\"\nCOMMIT_HASH: 5678"
+                }
+              }
+              EOF
+              sed -i "s/DEFINITION_ID_PLACEHOLDER/$DEFINITION_ID/" body.json
+              sed -i "s#ARTIFACT_URL#$(ppj_fgv4_artifact)#" body.json
+
+              cat body.json
+
+              curl -X POST \
+                -u ":$PAT" \
+                -H "Content-Type: application/json" \
+                --data-binary @body.json \
+                "https://dev.azure.com/$ORG/$PROJECT/_apis/build/builds?api-version=7.1"
+            displayName: Trigger FAST pipeline for PPJ_FGV4

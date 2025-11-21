@@ -13,13 +13,21 @@ int g_pixfmt = 1;
 int g_threadnum = 1;
 char *codecName[] = {"h264", "h265", "mjpg", "jpg"};
 char *pixFmt[] = {"yuv420p", "nv12", "nv21", "yuv422p", "nv16", "nv61", "yuyv422", "yvyu422", "uyvy422", "vyuy422",
-				  "yuv444", "yuv444p", "nv24", "nv42", "yuv440p", "yuv400", };
+				  "yuv444", "yuv444p", "nv24", "nv42", "yuv440p", "yuv400",
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+				  "nv12_y10c8", "nv21_y10c8", "nv12_y10c8_lsb", "nv21_y10c8_lsb"
+#endif
+				};
 
 void print_usage(const char *prog)
 {
 	printf("Usage: %s \n", prog);
 	puts("  -m --samplemode sample mode, default encoder, {0-encoder, 1-decoder}\n"
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		"  -c --codecid codec id, default h264, {0-h264, 1-h265}\n"
+#else
 		"  -c --codecid codec id, default h264, {0-h264, 1-h265, 2-mjpeg, 3-jpeg}\n"
+#endif
 		"  -w --width width, default 3840\n"
 		"  -h --height height, default 2160\n"
 		"  -p --pixfmt pix fmt, default nv12, {0-yuv420p, 1-nv12, ..}\n"

@@ -1028,7 +1028,7 @@ int32_t get_ota_mount_path(char *const ota_dir){
 int32_t unzip_ota_file(const char *zip_path, const char *unzip_dir,
 		       uint64_t *img_size)
 {
-	int64_t ota_file_size, ota_need_size, ota_free_size;
+	int64_t ota_file_size, ota_need_size, ota_free_size; /* in KB */
 	char ota_file_path[MAX_LEN_128] = "/ota";
 
 	if (makedir(unzip_dir)) {
@@ -1038,7 +1038,7 @@ int32_t unzip_ota_file(const char *zip_path, const char *unzip_dir,
 	get_ota_mount_path(ota_file_path);
 
 	ota_file_size = hb_get_zip_size(zip_path, img_size);
-	ota_need_size = ota_file_size / 1024 + 1024 * 1024; // redundancy 1M
+	ota_need_size = ota_file_size / 1024 + 1024; // redundancy 1M
 	ota_free_size = get_free_space(ota_file_path) / 1024;
 	if (ota_free_size < 0) {
 		OTA_LOGERR("get ota file dir free space error!\n");
@@ -1048,7 +1048,7 @@ int32_t unzip_ota_file(const char *zip_path, const char *unzip_dir,
 		    ota_free_size, ota_need_size);
 	if (ota_free_size <= ota_need_size) {
 		OTA_LOGERR(
-			"ota file dir free space:%ld is not enough for file unzip need space:%ld!\n",
+			"ota file dir free space:%ld is not enough for file unzip need space:%ld! (in KB)\n",
 			ota_free_size, ota_need_size);
 		return -1;
 	}

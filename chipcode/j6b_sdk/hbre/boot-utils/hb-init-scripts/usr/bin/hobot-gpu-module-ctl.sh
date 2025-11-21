@@ -142,7 +142,7 @@ main()
 
 	if [ $no_lock -ne 1 ]; then
 		flock $gpu_rmmod_insmod_lock -c "$0 -c $control_type -n"
-		return 0
+		return $?
 	fi
 
 	case $control_type in

@@ -19,7 +19,7 @@ extern "C" {
 #define MAX_HEAP_NUM 3
 #define MAX_HW_NUM 12
 
-#define PID_NAME "sample_hbmem"
+#define PID_NAME "libhbmem_sample"
 
 uint64_t get_time_us(void);
 char * get_heap_name(int64_t heap_mask);

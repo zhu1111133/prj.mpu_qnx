@@ -42,8 +42,12 @@ The PVT subsystem is classified as a CDD module. It provides the following featu
 - Threshold configuration
 - Software and hardware alarms
 
-.. image:: ./media_en/image0.png
+
+
+.. image::  media_en/J6B_PVT.png
     :align: center
+
+
 
 
 Sensor
@@ -57,19 +61,60 @@ Temperature range: -40°C to 125°C
 
 Number of temperature channels: 3
 
-+------------+-------------------------+----------+
-| ID         | Name                    | 监测区域 |
-+============+=========================+==========+
-| 0x31000001 | PVT_CMN_PVTC1_T1_SENSOR | CMN SYS  |
-+------------+-------------------------+----------+
-| 0x41000001 | PVT_MCU_PVTC1_T1_SENSOR | MCU SYS  |
-+------------+-------------------------+----------+
-| 0x41000002 | PVT_MCU_PVTC1_T2_SENSOR | MCU SYS  |
-+------------+-------------------------+----------+
++------------+-------------------------+-----------------------------+
+| ID         | Name                    | 监测区域                    |
++============+=========================+=============================+
+| 0x31000001 | PVT_CMN_PVTC1_T1_SENSOR | NOC SYS                     |
++------------+-------------------------+-----------------------------+
+| 0x41000001 | PVT_MCU_PVTC1_T1_SENSOR | The junction of MCU and BPU |
++------------+-------------------------+-----------------------------+
+| 0x41000002 | PVT_MCU_PVTC1_T2_SENSOR | The junction of MCU and DDR |
++------------+-------------------------+-----------------------------+
 
 
 
 Voltage unit: Millivolts
+
+
+
+Number of voltage channels: 11
+
++------------+--------------------------+---------------+
+| ID         | Name                     | 监测区域      |
++============+==========================+===============+
+| 0x31000100 | PVT_CMN_PVTC1_V1_SENSOR  | VDDIO_MCU     |
++------------+--------------------------+---------------+
+| 0x31000200 | PVT_CMN_PVTC1_V2_SENSOR  | VDD_CAM       |
++------------+--------------------------+---------------+
+| 0x31000300 | PVT_CMN_PVTC1_V3_SENSOR  | VDDHV_TOP_PLL |
++------------+--------------------------+---------------+
+| 0x31000400 | PVT_CMN_PVTC1_V4_SENSOR  | VDDA_MCU_ADC  |
++------------+--------------------------+---------------+
+| 0x31000500 | PVT_CMN_PVTC1_V5_SENSOR  | VDD_BPU       |
++------------+--------------------------+---------------+
+| 0x31000600 | PVT_CMN_PVTC1_V6_SENSOR  | VDD_TOP       |
++------------+--------------------------+---------------+
+| 0x31000700 | PVT_CMN_PVTC1_V7_SENSOR  | NONE          |
++------------+--------------------------+---------------+
+| 0x31000800 | PVT_CMN_PVTC1_V8_SENSOR  | VDDIO_TOP1    |
++------------+--------------------------+---------------+
+| 0x31000900 | PVT_CMN_PVTC1_V9_SENSOR  | NONE          |
++------------+--------------------------+---------------+
+| 0x31000a00 | PVT_CMN_PVTC1_V10_SENSOR | VDDIO_TOP0    |
++------------+--------------------------+---------------+
+| 0x31000b00 | PVT_CMN_PVTC1_V11_SENSOR | VDD_CPU       |
++------------+--------------------------+---------------+
+| 0x31000c00 | PVT_CMN_PVTC1_V12_SENSOR | NONE          |
++------------+--------------------------+---------------+
+| 0x31000d00 | PVT_CMN_PVTC1_V13_SENSOR | VDD_MCU       |
++------------+--------------------------+---------------+
+| 0x31000e00 | PVT_CMN_PVTC1_V14_SENSOR | NONE          |
++------------+--------------------------+---------------+
+| 0x31000f00 | PVT_CMN_PVTC1_V15_SENSOR | VDD_DDR       |
++------------+--------------------------+---------------+
+| 0x31001000 | PVT_CMN_PVTC1_V16_SENSOR | NONE          |
++------------+--------------------------+---------------+
+
 
 
 Sensor Reading
@@ -81,6 +126,14 @@ MCU-Side Example
     pvtread 0x31000001 // Read the temperature
 
     pvtread 0x41000100 // Read the voltage
+
+
+Acore-Side Example
+The Acore side retrieves the latest data from the MCU via SCMI. If not explicitly triggered by a command, the data is updated every 10 minutes. 
+
+.. code:: shell
+
+    hrut_somstatus // Get all sensor information
 
 
 Hardware Alarm

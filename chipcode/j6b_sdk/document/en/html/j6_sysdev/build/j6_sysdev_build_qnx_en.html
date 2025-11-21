@@ -641,6 +641,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
       
     
@@ -677,6 +684,20 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
     </li>
@@ -1315,7 +1336,7 @@ For example, the boot partition requires adding its description first in the glo
 </tr>
 <tr class="row-even"><td><p></p></td>
 <td><p></p></td>
-<td><p>IVT_HSM_RAW_a</p></td>
+<td><p>IVT_HSM_RAW</p></td>
 <td><p>0x4800</p></td>
 <td><p>128B</p></td>
 <td><p>Plaintext copy of the IVT_HSM partition image. This image exists only in the non-secure version.</p></td>
@@ -1923,7 +1944,7 @@ endmenu
 <span class="si">${</span><span class="nv">TAG_NAME</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">HR_TARGET_MODE</span><span class="si">}</span><span class="w"> </span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%Y%m%d-%H%M%S'</span><span class="k">)</span>
 </pre></div>
 </div>
-<p>Simply assign values to the relevant environment variables in the configuration file, for example, in j6b_release_defconfig:</p>
+<p>Firstly define TAG_NAME in project_Kconfig and then assign values to the relevant environment variables in the configuration file, for example, in j6b_release_defconfig:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TAG_NAME</span><span class="o">=</span>xxxxx
 </pre></div>
 </div>
@@ -2100,7 +2121,7 @@ secondary partition)</p></td>
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

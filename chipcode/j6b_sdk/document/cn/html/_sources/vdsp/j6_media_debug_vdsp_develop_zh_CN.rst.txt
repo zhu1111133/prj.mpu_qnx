@@ -126,6 +126,8 @@ VDSP运行状态查看
 +---------------------+--------------------+---------------+------------+
 
 
+其中，hb_vdsp_get_status接口不支持多进程、多线程并发使用。
+
 
 消息连接和发送
 ~~~~~~~~~~~~~~~~~
@@ -180,6 +182,9 @@ hb_rpmsg_disconnect_server     断开服务 rpmsg_lib.h librpmsg.so
 hb_rpmsg_send                  发送消息 rpmsg_lib.h librpmsg.so
 hb_rpmsg_recv                  接收消息 rpmsg_lib.h librpmsg.so
 ============================== ======== =========== ===========
+
+
+其中，同一个服务通道，不支持多进程、多线程并发接收或发送。
 
 
 heap相关开发

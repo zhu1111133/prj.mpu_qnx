@@ -24,7 +24,9 @@ EXTRA_SRCVPATH += $(PROJECT_ROOT)/../ide/idu/hardware/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../ide/idu/
 
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../ide/mipi-csi-tx/
+ifeq ($(J6E),y)
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../ide/mipi-dsi/
+endif
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../ide/mipi-tx-dphy/
 
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../osal/common/src

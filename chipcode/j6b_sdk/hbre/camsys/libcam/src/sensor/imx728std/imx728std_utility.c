@@ -2022,7 +2022,7 @@ static int32_t camera_sony_diag_temperature(diag_node_info_t *node)
 	uint8_t dev_addr = node->diag_info.t.reg.reg_dev;
 	uint16_t reg_addr = node->diag_info.t.reg.reg_addr;
 	uint32_t port = DIAG_SNR_PORT(node->diag_id);
-	unsigned char value[2] = {0};
+	unsigned char value[4] = {0};
 	float avg_temp, sensor_temp0, sensor_temp1;
 
 	ret = vin_i2c_read_block_retry(bus, dev_addr, REG16_VAL16, reg_addr, value, 2);

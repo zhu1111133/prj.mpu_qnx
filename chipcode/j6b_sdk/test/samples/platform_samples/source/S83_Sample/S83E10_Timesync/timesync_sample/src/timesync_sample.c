@@ -311,7 +311,8 @@ void usage(char *progname) {
         "   -b      sync mcu stbm time to linux sys clock\n"
         "   -a      ap timesync\n"
         "   -p      set ptp id. -p 0: ptp0, -p 1: ptp1\n"
-        "   -w      set max offset value(ns) for warning.default 1ms\n"
+        "   -w      set max sys clock offset value(ns) for warning. default 1ms\n"
+        "   -n      set max phc offset value(ns) for warning. default 100us\n"
         "   -h      help message\n"
         "\n",
         progname);
@@ -326,7 +327,7 @@ void sigint_handler(int sig) {
 int main(int argc, char *argv[]) {
     int ret;
     int opt;
-    char *optstring = (char *)"Ddbhram:l:S:w:s:e:p:P:G";
+    char *optstring = (char *)"Ddbhram:l:S:w:n:s:e:p:P:G";
     uint8_t loglevel = 15;
     uint8_t sync_sys = 1;/*If sync_sys = 0, do not update sys clock. Otherwise, update sys clock*/
     uint8_t sync_rtc = 0;
@@ -337,7 +338,8 @@ int main(int argc, char *argv[]) {
     uint8_t use_servo = 1;
     int64_t offset;
     double interval = 1.0;
-    uint32_t warning_offset = 1000000; /*if time offset > 1ms, we should warning*/
+    uint32_t phc_warning_offset = 100000; /*if phc clock time offset > 100us, we should report warning*/
+    uint32_t sys_warning_offset = 1000000; /*if sys time offset > 1ms, we should report warning*/
 
     struct gps_monitor *gps_info;
 #ifdef __linux__
@@ -418,7 +420,10 @@ int main(int argc, char *argv[]) {
             servo_max_frequency = (double)atoi(optarg);
             break;
         case 'w':
-            warning_offset = (uint32_t)atoi(optarg);
+            sys_warning_offset = (uint32_t)atoi(optarg);
+            break;
+        case 'n':
+            phc_warning_offset = (uint32_t)atoi(optarg);
             break;
         case 'l':
             loglevel = atoi(optarg);
@@ -644,16 +649,16 @@ int main(int argc, char *argv[]) {
         offset = (source_ts.tv_sec * NS_PER_SEC + source_ts.tv_nsec) - \
                  (phc_ts.tv_sec * NS_PER_SEC + phc_ts.tv_nsec);
         pr_info("ptp%d  offset: %ld ns\n", ptp_id, offset);
-        if((phc_sync == 0) && (llabs(offset) < (warning_offset / 2)) && phc_lock) {
+        if((phc_sync == 0) && (llabs(offset) < (phc_warning_offset / 2)) && phc_lock) {
             phc_sync = 1;
             pr_info("phc%d sync lock. phc offset:%ld ns\n", ptp_id, offset);
         }
 
-        if (llabs(offset) >= warning_offset) {
+        if (llabs(offset) >= phc_warning_offset) {
             pr_warn("ptp%d offset warning:%lld ns\n", ptp_id, llabs(offset));
         }
 
-        if((phc_sync == 0) || (llabs(offset) < warning_offset)) {
+        if((phc_sync == 0) || (llabs(offset) < phc_warning_offset)) {
             if (use_servo) { /*adjust time with frequncy servo*/
                 update_clock(&pi_servo_phc, &phc_clock, offset, phc_ts);
             } else { /*adjust time with offset adj*/
@@ -675,14 +680,14 @@ int main(int argc, char *argv[]) {
 
         if(1 == sync_sys){/*sync system clock directly*/
             pr_info("systime offset: %ld ns\n", offset);
-            if((sys_sync == 0) && (llabs(offset) < (warning_offset / 2)) && sys_lock) {
+            if((sys_sync == 0) && (llabs(offset) < (sys_warning_offset / 2)) && sys_lock) {
                 sys_sync = 1;
                 pr_info("systime sync locked. systime offset:%ld ns\n", offset);
             }
-            if (llabs(offset) >= warning_offset) {
+            if (llabs(offset) >= sys_warning_offset) {
                 pr_warn("systime offset warning:%lld ns\n", llabs(offset));
             }
-            if ((sys_sync == 0) || (llabs(offset) < warning_offset)) {
+            if ((sys_sync == 0) || (llabs(offset) < sys_warning_offset)) {
                 if(use_servo){
                     update_clock(&pi_servo_sys, &sys_clock, offset, infobuf.assert_timestamp);
                 } else {

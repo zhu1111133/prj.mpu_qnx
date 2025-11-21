@@ -286,8 +286,8 @@ int32_t timesyncGetClockSnapshotTime(const timesyncClock \*hb_clock, struct time
 获取指定clock类型的snapshot时间
 
 
-timesyncClockGeneratePPS
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+timesyncClockGeneratePPS(暂不启用)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 【函数声明】
 
@@ -307,7 +307,7 @@ int32_t timesyncClockGeneratePPS(const timesyncClock \*hb_clock, int32_t enable)
 
 【功能描述】
 
-主动触发pps脉冲信号。
+主动触发pps脉冲信号。注意：网卡已提供ethtool工具进行精细化的pps配置，此接口暂不启用，防止冲突。
 
 
 timesyncOpenPPS

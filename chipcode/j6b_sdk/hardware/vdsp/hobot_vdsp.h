@@ -180,6 +180,7 @@ struct hobot_vdsp_dev_data
 	struct workqueue_struct *wq;			/**<vdsp singlethread workqueue*/
 	struct hobot_vdsp_state vdsp_state;		/**<vdsp state*/
 	struct list_head readers;			/**< poll reader list*/
+	osal_mutex_t rpmsg_lock;			/**< rpmsg mutex lock */
 	int32_t rpmsg_recv_timeout;			/**< timeout for rpmsg recv API using*/
 	// delay unmap feature
 	struct delayed_work dwork;			/**< delay work struct*/

@@ -4521,7 +4521,7 @@ int32_t hb_mem_scatter_alloc_com_buf_with_label(uint64_t* sizes, int64_t* flags,
 
 - [IN] flags: buffer属性数组，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`
 
-- [IN] num: scatter buffer数量，取值范围 [1,2]
+- [IN] num: scatter buffer数量，取值范围 [1,1]
 
 - [IN] label: 字符串以标识该内存空间
 

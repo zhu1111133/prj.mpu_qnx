@@ -20,8 +20,9 @@
 #include <errno.h>
 #include <log.h>
 #include <sys/time.h>
+#ifdef __linux__
 #include <sys/shm.h>
-
+#endif
 #include "logging.h"
 #include "diag_lib.h"
 #include "gpio_stl.h"
@@ -52,7 +53,12 @@
 
 #define GPIO_FCHM_ID 0
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define GPIO_DEV_NUM (3U)
+#else
 #define GPIO_DEV_NUM (4U)
+#endif
+
 #define GPIO_DEV_MAX_LINE 32
 
 typedef enum
@@ -85,6 +91,28 @@ struct gpio_uio_info
 	struct gpio_dev *devs;
 };
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static struct gpio_dev gpio_devs[GPIO_DEV_NUM] = {
+    {
+	//0x2500A000 uio_peri_gpio0
+	.dev_node = "/dev/uio6",
+	.size_node = "/sys/class/uio/uio6/maps/map0/size",
+	.reg_offset = 0,
+    },
+    {
+	//0x2500B000 uio_peri_gpio1
+	.dev_node = "/dev/uio7",
+	.size_node = "/sys/class/uio/uio7/maps/map0/size",
+	.reg_offset = 0,
+    },
+    {
+	//0x24063000 uio_cam_gpio0
+	.dev_node = "/dev/uio8",
+	.size_node = "/sys/class/uio/uio8/maps/map0/size",
+	.reg_offset = 0x5000,
+    },
+};
+#else
 static struct gpio_dev gpio_devs[GPIO_DEV_NUM] = {
     {
 	//0x394f0000
@@ -111,6 +139,7 @@ static struct gpio_dev gpio_devs[GPIO_DEV_NUM] = {
 	.reg_offset = 0,
     },
 };
+#endif
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct gpio_uio_info gpio_info = {
@@ -140,10 +169,12 @@ static unsigned int gpio_read_reg(unsigned int *reg)
 	return (*(volatile unsigned int *)reg);
 }
 
+#if 0
 static void gpio_write_reg(unsigned int *reg, unsigned int val)
 {
 	*(volatile unsigned int *)reg = val;
 }
+#endif
 
 static int32_t gpio_check(struct user_stl_func *stl_info)
 {
@@ -166,6 +197,7 @@ static int32_t gpio_check(struct user_stl_func *stl_info)
 	return 0;
 }
 
+#ifndef __QNX__
 static int gpio_get_size(const char *path)
 {
 	ssize_t ret;
@@ -214,6 +246,7 @@ static void *gpio_mmap_address(const char *path, uint32_t size)
 	close(mem_fd);
 	return access_address;
 }
+#endif
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t gpio_stl_init(struct user_stl_func *stl_info)
@@ -231,7 +264,7 @@ int32_t gpio_stl_init(struct user_stl_func *stl_info)
 		return -1;
 	}
 	module_id = stl_info->module_id;
-	// GPIO_STL_INFO("gpio module id %dload\n", module_id);
+	GPIO_STL_INFO("gpio module id %d load\n", module_id);
 	index = gpio_module_to_ip(module_id);
 	if (index < 0)
 	{
@@ -241,6 +274,7 @@ int32_t gpio_stl_init(struct user_stl_func *stl_info)
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	dev = gpiodevinfo->devs + index;
 
+#ifndef __QNX__
 	dev->uio_size = gpio_get_size(dev->size_node);
 	if (dev->uio_size < 0)
 	{
@@ -255,6 +289,10 @@ int32_t gpio_stl_init(struct user_stl_func *stl_info)
 		hb_stl_uio_lock(module_id);
 		return -1;
 	}
+#else
+	dev->access_address = stl_info->access_addr;
+	dev->uio_size = stl_info->access_size;
+#endif
 	hb_stl_uio_lock(module_id);
 	return 0;
 }
@@ -328,6 +366,7 @@ int32_t gpio_stl_periodic_check(struct user_stl_func *stl_info)
 	struct gpio_uio_info *gpiodevinfo = (struct gpio_uio_info *)stl_info->private_data;
 	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	int8_t index, i;
+
 	if (gpio_check(stl_info))
 	{
 		return -3;

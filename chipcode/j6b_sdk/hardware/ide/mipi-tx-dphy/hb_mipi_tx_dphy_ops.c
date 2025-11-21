@@ -938,7 +938,7 @@ void mipi_tx_phy_wrap_write_reg(void *reg_base, enum mipi_phy_wrap_reg_name reg,
 		return;
 	}
 
-	MIPI_DBG("Set register base[0x%p] offset[0x%x] val[0x%x]", reg_base,
+	MIPI_DBG("Set register base[0x%pK] offset[0x%x] val[0x%x]", reg_base,
 		mipi_tx_phy_wrap_regs[reg].offset, value);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
 	mipi_write_reg(reg_base, mipi_tx_phy_wrap_regs[reg].offset, value);

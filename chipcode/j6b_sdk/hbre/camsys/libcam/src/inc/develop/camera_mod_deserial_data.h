@@ -54,6 +54,7 @@ extern "C" {
  *
  */
 #define DES_LANE_MODE_CPHY_SET		(0x1U << 4U)
+#define DES_LANE_MODE2_LANE(v)		(((v) >> 16U) & 0x3U)
 #define DES_LANE_MODE_CP1_DST(v)	(((v) >> 14U) & 0x3U)
 #define DES_LANE_MODE_CP1_SRC(v)	(((v) >> 12U) & 0x3U)
 #define DES_LANE_MODE_CP0_DST(v)	(((v) >> 10U) & 0x3U)
@@ -62,11 +63,9 @@ extern "C" {
 #define DES_LANE_MODE_CPHY2(v)		(((v) >> 7U) & 0x1U)
 #define DES_LANE_MODE_MODE(v)		(((v) >> 5U) & 0x3U)
 #define DES_LANE_MODE_CPHY(v)		(((v) >> 4U) & 0x1U)
+#define DES_LANE_MODE_EN_PIPE_COPY(v)	(((v) >> 3U) & 0x1U)
 #define DES_LANE_MODE_LANE(v)		(((v) >> 0U) & 0x3U)
 
-#define DES_LANE_MODE_PIPE_COPY(v)	((((((v) >> 8U) & 0xFFU) != 0)) && \
-						DES_LANE_MODE_CPHY2(v) != DES_LANE_MODE_CPHY(v) \
-						 ? 1 : 0)
 /* get phy lane num to use by lane_mode:
  * cphy lane: 0->default:DES_CPHY_LANE_MAX, 1/2/3
  * dphy lane: 0->default:2x4mode=4,4x2mode=2, 1/2/3
@@ -76,6 +75,17 @@ extern "C" {
 			((DES_LANE_MODE_LANE(v) != 0U) ? DES_LANE_MODE_LANE(v) : (uint32_t)DES_CPHY_LANE_MAX) : \
 			((DES_LANE_MODE_LANE(v) != 0U) ? DES_LANE_MODE_LANE(v) : \
 			 (DES_LANE_MODE_MODE(v) == 1U) ? 2U : 4U))
+
+#define DES_LANE_MODE_LANE_NUM2(v) \
+		((DES_LANE_MODE_CPHY2(v) != 0U) ? \
+			((DES_LANE_MODE2_LANE(v) != 0U) ? DES_LANE_MODE2_LANE(v) : (uint32_t)DES_CPHY_LANE_MAX) : \
+			((DES_LANE_MODE2_LANE(v) != 0U) ? DES_LANE_MODE2_LANE(v) : \
+			 (DES_LANE_MODE_MODE(v) == 1U) ? 2U : 4U))
+
+#define DES_LANE_MODE_PIPE_COPY(v)	((((((v) >> 8U) & 0xFFU) != 0)) && \
+						((DES_LANE_MODE_CPHY2(v) != DES_LANE_MODE_CPHY(v)) || \
+						(DES_LANE_MODE_LANE_NUM2(v) != DES_LANE_MODE_LANE_NUM(v)))  \
+						 ? 1 : (DES_LANE_MODE_EN_PIPE_COPY(v) == 0) ? 0 : 1)
 
 #ifdef CAM_CONFIG_INFO_LEGACY_COMPATIBLE
 #define GPIO_NUMBER 6
@@ -147,7 +157,9 @@ typedef struct deserial_info_s {
 	int32_t reset_delay;
 	void *poc_info;
 	int8_t sensor_vc[DES_LINK_NUM_MAX];
-	uint32_t reserved[7];
+	uint32_t poc_bus;
+	uint32_t poc_mode;
+	uint32_t reserved[5];
 	void *deserial_param_root;
 } deserial_info_t;
 

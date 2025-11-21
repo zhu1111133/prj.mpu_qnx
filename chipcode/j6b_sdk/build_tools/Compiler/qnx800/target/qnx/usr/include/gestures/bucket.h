@@ -154,8 +154,3 @@ struct gesture_base* gestures_bucket_get(gestures_bucket_t* bucket, uint_t idx);
 __END_DECLS
 
 #endif /* GESTURES_BUCKET_H_ */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/lib/input/gestures/public/gestures/bucket.h $ $Rev: 812267 $")
-#endif

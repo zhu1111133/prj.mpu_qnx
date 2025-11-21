@@ -497,6 +497,9 @@ int64_t hb_st_key_clear_all(void);
  * @NO{S21E05C02I}
  * @brief show key list 输出所有key信息
  *
+ * @param[in] key_list: key info list 输出key信息的位置
+ * @param[in] key_list_size: key_list size 输出key_list可用大小以及实际使用大小
+ *
  * @compatibility HW: J6
  *
  * @compatibility SW: 1.1.0

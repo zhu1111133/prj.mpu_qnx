@@ -8,7 +8,7 @@ config HB_COMP_SAMPLE
 
 source "test/samples/platform_samples/source/S83_Sample/S83E01_SensorAccess/imu_sample/Kconfig"
 source "test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/Kconfig"
-#source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/display_sample/Kconfig"
+source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/display_sample/Kconfig"
 
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample/Kconfig"
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_sample/Kconfig"

@@ -509,3 +509,73 @@ gcm Cipher tag排布
 |                 |           |         |            |             |            | pad with zeros if  | pad with zeros if   |
 |                 |           |         |            |             |            | necessary          | necessary           |
 +-----------------+-----------+---------+------------+-------------+------------+--------------------+---------------------+
+
+HSM log功能限制和说明
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+硬件资源
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+HSM log默认使用以下资源。用户需要根据实际情况进行适配。
+
+.. code:: bash
+
+    #define HSM_LOG_SRAM_BUF_BASE_FORMCU       (0x3FFF6000u)   /* mcu sram address to store mcu log*/
+    #define HSM_LOG_SRAM_MCUBUF_SIZE           (0x1000u)       /* mcu sram size*/
+    #define HSM_LOG_FLASH_START                (0xE60000u)     /* flash address of log partition*/
+    #define HSM_LOG_FLASH_PART_SIZE            (0x40000u)      /* flash size of log partition*/
+
+擦写log分区
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+用户擦写log分区后，需要调用Log_HsmLogPartFormat接口获取分区头数据，然后调用flash接口写入flash。写完分区头后，如果不进行重启，则需要调用Log_HsmFlashLogSizeGet刷新内部状态后才可以正常存储log。
+
+将SRAM中的log写入flash中
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+用户想要将SRAM中的log写入flash的话，需要先调用Log_HsmLogRead接口获取SRAM中的log，然后将获取到的数据调用Log_HsmLogWriteFlash接口写入flash中。
+
+log异常
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Secure boot的场景下，当MCU串口出现以下log时，说明MCU SRAM中的HSM log出现异常。此时MCU会报错，丢弃当前MCU SRAM中所有log，且flash中的log可能出现不完整的情况。Nosecure boot场景下忽略以下log。
+
+.. code:: bash
+
+    [0540.714905 0]HSM logs out of order, discard
+
+API调用说明
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+- HSM log功能的API中含有flash读写操作，耗时较长。推荐放在低优任务中调用。flash有使用限制（见flash文档的 :ref:`假设和限制 <section-fls-constraints>` 章节和 :ref:`多核支持 <section-fls-Multicore>` 章节），因此HSM log功能需要和其他flash操作放到同一个task里。 
+- HSM log功能的API不支持并发操作，不支持多核部署。
+- HSM log功能的 Log_HsmLogWriteFlash在使用时需要保证最后一个入参的值为0。以下面代码段为例，Log_HsmLogWriteFlash的最后一个入参为&WrSize，需要保证WrSize为0。
+
+    .. code:: c
+
+            Std_ReturnType Ret = E_OK;
+            uint32 RdSize = 0U;
+            uint32 WrSize = 0U;
+            uint32 SramLogSize = 0u;
+            uint32 FlashLogTotalLen = 0U;
+            Ret = Log_HsmLogRead(Sam_LocalSramLogBuf, LOCAL_SRAM_BUF_SIZE, &RdSize);
+            if(Ret != E_OK && HsmLog_MaxPrintCount != 0u)
+            {
+                LogSync("Read sram log fail Ret = 0x%x.\r\n",Ret);
+                HsmLog_MaxPrintCount -= 1u;
+                return;
+            }
+            if(RdSize > 0)
+            {
+                Ret = Log_HsmLogWriteFlash(Sam_LocalSramLogBuf, RdSize, &WrSize);
+                if(Ret != E_OK && HsmLog_MaxPrintCount != 0u)
+                {
+                    if(Ret == HSMLOG_ERR_FLASHISFULL)
+                    {
+                        LogSync("hsm log flash is full.\r\n");
+                    }
+                    else
+                    {
+                        LogSync("Write hsm log to flash fail Ret = 0x%x.\r\n",Ret);
+                    }
+                    HsmLog_MaxPrintCount -= 1u;
+                    return;
+                }
+            }
+
+- HSM log功能的API需要在secure boot的环境下运行。Nosecure boot下HSM log功能无法正常使用。

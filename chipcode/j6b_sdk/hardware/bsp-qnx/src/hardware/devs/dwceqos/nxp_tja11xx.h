@@ -6,6 +6,7 @@
 #include <sys/errno.h>
 #include <sys/module.h>
 #include <sys/bus.h>
+#include <sys/bus_dma.h>  
 
 #include <stdlib.h>
 #include <unistd.h>
@@ -16,9 +17,10 @@
 #include <dev/mii/mii.h>
 #include <dev/mii/miivar.h>
 
-#include "if_dwceqosvar.h"
+#include <if_dwceqosvar.h>
 #include "miibus_if.h"
 #include "miidevs.h"
+#include "dwceqos_pinctrl.h"
 
 #ifndef BIT
 #define BIT(n) (1U << (n))
@@ -144,9 +146,6 @@ int tja11xxphy_service(struct mii_softc *, struct mii_data *, int);
 void tja11xxphy_status(struct mii_softc *);
 
 #ifdef DV_TEST 
-//phytool_ioctl
-int phytool_ioctl(struct ifnet *ifp, caddr_t data);
-
 //test mode
 int tja11xx_enable_test_mode(struct dwceqos_softc *sc, unsigned long cmd);
 int tja11xx_disable_test_mode(struct dwceqos_softc *sc);

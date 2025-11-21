@@ -102,7 +102,7 @@ extern int32_t diag_set_period_permit(struct diaglib_period_permit *permit_info)
 static void help_info(void)
 {
     (void)fprintf(stderr,
-        "  -F <function num> Based on parameter selection function  (Range:1~14)\n"
+        "  -F <function num> Based on parameter selection function  (Range:1~15)\n"
         "        1:  --Inject hardware error \n"
         "              #Example: stl_service_tool -F 1 -m 1 -f 21 -c 2 \n"
         "  -m  :Module_id  (Range:1~more)\n"
@@ -130,7 +130,7 @@ static void usage(char *progname)
 {
     (void)fprintf(stderr,
         "\npara: %s [options]\n\n"
-        "  -F <function num> Based on parameter selection function  (Range:1~14)\n"
+        "  -F <function num> Based on parameter selection function  (Range:1~15)\n"
         "        1:  --Inject hardware error \n"
         "              #Example: stl_service_tool -F 1 -m 1 -f 21 -c 2 \n"
         "  -m  :Module_id  (Range:1~more)\n"
@@ -234,6 +234,28 @@ static int32_t driver_inject_error(uint16_t module_id, uint16_t source_id, uint1
     ret = osal_ioctl(fd, IOCS_INJECT_ERR_INFO, &inject_info, sizeof(struct stl_inject_info));
     if (ret < 0) {
         pr_err("osal_ioctl diag dev IOCS_INJECT_ERR_INFO error, ret:%d\n", ret);
+        close(fd);
+        return -3;
+    }
+    close(fd);
+    return 0;
+}
+
+static int32_t diag_debug_switch(int32_t debug_switch)
+{
+    int32_t debugswitch = debug_switch;
+    int32_t fd;
+    int32_t ret;
+
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
+        pr_err("open diag dev error\n");
+        return -2;
+    }
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_DEBUG_SWITCH, &debugswitch, sizeof(int32_t));
+    if (ret < 0) {
+        pr_err("osal_ioctl diag dev IOCS_DEBUG_SWITCH error, ret:%d\n", ret);
         close(fd);
         return -3;
     }
@@ -356,6 +378,7 @@ int32_t stl_get_inject_result(uint16_t module_id, uint16_t event_id, uint8_t eve
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     ret = osal_ioctl(fd, IOCS_GET_INJECT_RESULT, &inject_info, sizeof(struct stl_inject_result));
     if (ret < 0) {
+        pr_err("osal_ioctl diag dev IOCS_GET_INJECT_RESULT error, ret:%d\n", ret);
         close(fd);
         return -2;
     }
@@ -482,6 +505,7 @@ int main(int argc, char **argv)
     uint8_t switch_flag = 0;
     int32_t log_switch = 0;
     int32_t print_switch = 0;
+    int32_t debug_switch = 0;
     uint8_t ans_core = 0;
     uint16_t fchm_id = 0;
     uint16_t fchm_err_code = 0;
@@ -537,6 +561,7 @@ int main(int argc, char **argv)
                 ans_core = (uint16_t)atoi(optarg);
                 log_switch = (uint16_t)atoi(optarg);
                 print_switch = (uint16_t)atoi(optarg);
+                debug_switch = (uint16_t)atoi(optarg);
                 all_period_permit = (uint16_t)atoi(optarg);
                 break;
             case 'b':
@@ -594,6 +619,8 @@ int main(int argc, char **argv)
                     pr_info("DIAG_LOG_PRINT_SWITCH!\n");
                 } else if (func_arg == 14) {
                     pr_info("DIAG_SEND_SWITCH!\n");
+                } else if (func_arg == 15) {
+                    pr_info("DIAG_LOG_DEBUG_SWITCH!\n");
                 } else if (func_arg == 100) {
                 } else if (func_arg == 101) {
                 } else if (func_arg == 102) {
@@ -645,7 +672,7 @@ int main(int argc, char **argv)
             }
             if (event_id != 0 && event_level != 0) {
                 usleep(20000);
-                ret = -1;
+                ret = 1;
                 ret = stl_get_inject_result(module_id, event_id, EventStaFail, event_level, fchm_id, fchm_err_code);
                 if (ret == 0) {
                     ret = stl_get_inject_result(module_id, event_id, EventStaSuccess, event_level, fchm_id, fchm_err_code);
@@ -653,12 +680,12 @@ int main(int argc, char **argv)
                         pr_info("[INJECT HW]stl_get_inject_result successfully!\n");
                     } else {
                         pr_err("[INJECT HW]stl_get_inject_result get EventStaSuccess fail\n");
-                        ret = -2;
+                        ret = 2;
                     }
                     break;
                 } else {
                     pr_err("[INJECT HW]stl_get_inject_result get EventStaFail fail, ret:%d\n", ret);
-                    ret = -1;
+                    ret = 3;
                 }
             }
             usleep(period_time);
@@ -858,6 +885,18 @@ int main(int argc, char **argv)
             break;
         }
         pr_info("[LOG_SWITCH] magic1_id(%d) magic2_id(%d) is %s!\n", fchm_id, fchm_err_code, ((ans_core == ACORE_ANS) ? "Acore" : "Rcore"));
+        break;
+
+    case 15:
+        if (debug_switch != 1 && debug_switch != 2) {
+            pr_err("[DEBUG_SWITCH] print switch failed! debug_switch:%d\n", debug_switch);
+            break;
+        }
+        ret = diag_debug_switch(debug_switch);
+        if (ret < 0) {
+            pr_err("[DEBUG_SWITCH] hb_set_fchm_answer_core fail, ret:%d !\n", ret);
+            break;
+        }
         break;
 
     // regmap cpu mp4 inject

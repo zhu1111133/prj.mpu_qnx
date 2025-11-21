@@ -1,15 +1,12 @@
 简介
 =====================================================================
-本用户文档旨在提供电源管理的相关信息，包括API及集成指导。
+本用户文档旨在介绍电源管理相关内容，包括API接口说明及系统集成指导，适用于地平线J6X芯片平台。重点阐述外部可调用的API及其功能，帮助开发者更高效地完成系统集成。
+具体包括：
 
-本文档将会着重介绍外部可调用的API及其功能，适用于地平线J6X芯片。
-
-scp主要实现J6X芯片的电源管理及部分系统控制功能，包括：
-
-- pmu/clock/reset等芯片power相关的寄存器操作
-- main domain power management，包括控制main domain on/off/reboot/suspend/resume等
-- SCMI service实现，与main domain通讯并给main domain提供power相关的控制
-- 整机重启/关机/休眠唤醒的控制
+- 电源相关寄存器操作：pmu/clock/reset等芯片power相关的寄存器操作。
+- Main域电源管理：包括控制main domain on/off/reboot/suspend/resume等。
+- SCMI service：与A核通讯并给main domain提供Power相关的控制。
+- 整机重启/关机/休眠唤醒的控制。
 
 范围
 ---------------------------------------------------------------------

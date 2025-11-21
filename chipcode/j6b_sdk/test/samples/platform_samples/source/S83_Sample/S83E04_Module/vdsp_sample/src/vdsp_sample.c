@@ -9,36 +9,45 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <signal.h>
+#include <sys/types.h>
+#include <unistd.h>
 #include <hb_rpmsg_interface.h>
 #include <hb_vdsp_mgr.h>
+#include "vdsp_sample.h"
 
-struct vdsp_sample_cxt_s {
+struct vdsp_sample_cxt {
+	int32_t running;
 	int32_t vdsp_id;
 	int32_t timeout;
 	const char* vdsp_pathname;
 	uint32_t type;
+	const char* case_name;
+	int32_t threadcnt;
+	int32_t testtime;
+	int32_t loading;
 };
 
-struct vdsp_call_params_s {
-	char cmd[40];
-	uint32_t type;
-	uint32_t buf_width;
-	uint32_t buf_height;
-	uint64_t vdsp_buf0;
-	uint64_t vdsp_buf1;
-};
-
-static struct vdsp_sample_cxt_s cxt = {
+static struct vdsp_sample_cxt cxt = {
+	.running = 0,
 	.vdsp_id = 0,
 	.timeout = 1000,
 	.vdsp_pathname = "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample",
 	.type = 1,
+	.case_name = "xi-sample-flip",
+	.threadcnt = 1,
+	.testtime = 5,
+	.loading = 80,
 };
 
-static const char short_options[] = "d:p:t:h";
+static const char short_options[] = "d:p:t:c:h";
 static const struct option long_options[] = {
 	{ "dsp_id", 1, 0, 'd' },
 	{ "dsp_pathname", 1, 0, 'p' },
+	{ "sample-type", 1, 0, 't' },
+	{ "case", 1, 0, 'c' },
+	{ "test_time", 1, 0, 0 },
+	{ "loading", 1, 0, 0 },
 	{ "help", 0, 0, 'h' },
 	{},
 };
@@ -47,25 +56,29 @@ static void usage(const char *prog)
 {
 	printf("Usage: %s \n", prog);
 	printf(
-		"\t-d --dsp_id          vdsp id\n"
-		"\t-p --vdsp_pathname    dump img\n"
+		"\t-d --dsp_id           vdsp core id\n"
+		"\t-p --dsp_pathname     vdsp fw path name\n"
 		"\t-t --sample-type      sample type, 0:basic/1:full\n"
+		"\t-c --case             case name, default(xi-sample-flip)\n"
+		"\t   --test_time        for stress, unit(s)\n"
+		"\t   --loading          for stress, percent(0-100)\n"
 		"\t-h --help             print usage\n"
-		"Example: %s -d 0 -p ./q8sample -t 1\n", prog
+		"Example: %s\n", prog
 	);
 	exit(1);
 }
 
-static void dump_vdsp_sample_cxt_s(struct vdsp_sample_cxt_s *cxt)
+static void dump_vdsp_sample_cxt(struct vdsp_sample_cxt *cxt)
 {
-	printf("vdsp_sample_cxt_s:\n");
+	printf("vdsp_sample_cxt:\n");
 	printf("\tvdsp_id:%d\n", cxt->vdsp_id);
-	printf("\tvdsp_pathname:%s\n", cxt->vdsp_pathname);
+	printf("\tcase_name:%s\n", cxt->case_name);
+	printf("\tdsp_pathname:%s\n", cxt->vdsp_pathname);
 }
 
-static void dump_vdsp_call_params_s(struct vdsp_call_params_s *params)
+static void dump_vdsp_call_params(struct vdsp_call_params *params)
 {
-	printf("vdsp_call_params_s:\n");
+	printf("vdsp_call_params:\n");
 	printf("\tcmd:%s\n", params->cmd);
 	printf("\ttype:%d\n", params->type);
 	printf("\tbuf_width:%d\n", params->buf_width);
@@ -78,7 +91,8 @@ static void parse_opts(int argc, char **argv)
 {
 	while (1) {
 		int ret;
-		ret = getopt_long(argc, argv, short_options, long_options, NULL);
+		int option_index = 0;
+		ret = getopt_long(argc, argv, short_options, long_options, &option_index);
 		if (ret == -1)
 			break;
 
@@ -92,26 +106,32 @@ static void parse_opts(int argc, char **argv)
 			case 't':
 				cxt.type = atoi(optarg);
 				break;
+			case 'c':
+				cxt.case_name = optarg;
+				break;
+			case 0:
+				const char *opt = long_options[option_index].name;
+				if (!strcmp(opt, "test_time")) {
+					cxt.testtime = atoi(optarg);
+				} else if (!strcmp(opt, "loading")) {
+					cxt.loading = atoi(optarg);
+				}
+				break;
 			default:
 				usage(argv[0]);
 				break;
 		}
 	}
-
-	if (!cxt.vdsp_pathname) {
-		usage(argv[0]);
-	}
-
-	dump_vdsp_sample_cxt_s(&cxt);
 }
 
-static int32_t vdsp_call(char *data, ssize_t data_size)
+static int32_t vdsp_call(int32_t vdsp_id, char *data, ssize_t data_size)
 {
 	int32_t ret = 0;
 	struct rpmsg_handle *handle = NULL;
-	const char *server_name = "dcore0_rpmsg_op";
+	char server_name[40];
 	char recv_buf[128] = {0};
 
+	snprintf(server_name, sizeof(server_name), "dcore%d_rpmsg_op", vdsp_id);
 	ret = hb_rpmsg_connect_server(server_name, RPMSG_F_BLOCK, 0, &handle);
 	if (0 != ret) {
 		printf("rpmsg connect to server(%s) fail:%d\n", server_name, ret);
@@ -129,7 +149,7 @@ static int32_t vdsp_call(char *data, ssize_t data_size)
 		printf("rpmsg recv fail:%d\n", ret);
 		return -3;
 	}
-	printf("recv_buf: %s\n", recv_buf);
+	printf("result: %s\n", recv_buf);
 
 	ret = hb_rpmsg_disconnect_server(handle);
 	if (0 != ret) {
@@ -152,10 +172,49 @@ void vdsp_bufs_setup(
 	}
 }
 
+static void vdsp_build_call_params(
+	struct vdsp_call_params *params, const char*cmd,
+	uint32_t buf_width, uint32_t buf_height, uint32_t input_vdspiova, uint32_t output_vdspiova)
+{
+	if (!strcmp(cmd, "xi-sample-flip")) {
+		struct vdsp_call_params tmp = {
+			.cmd = "xi-sample-flip",
+			.type = cxt.type,
+			.buf_width = buf_width,
+			.buf_height = buf_height,
+			.vdsp_buf0 = input_vdspiova,
+			.vdsp_buf1 = output_vdspiova,
+		};
+		*params = tmp;
+		dump_vdsp_call_params(params);
+	} else if (!strcmp(cmd, "flip_stress")) {
+		struct vdsp_call_params tmp = {
+			.cmd = "flip_stress",
+			.flip_stress = {
+				.src_img_va = input_vdspiova,
+				.dst_img_va = output_vdspiova,
+				.threadcnt = cxt.threadcnt,
+				.testtime = cxt.testtime,
+				.loading = cxt.loading,
+			},
+		};
+		*params = tmp;
+	} else if (!strcmp(cmd, "flops_stress")) {
+		struct vdsp_call_params tmp = {
+			.cmd = "flops_stress",
+			.flops_stress = {
+				.testtime = cxt.testtime,
+				.loading = cxt.loading,
+			},
+		};
+		*params = tmp;
+	}
+}
+
 static int32_t vdsp_sample()
 {
 	int32_t ret = 0;
-	int64_t hbmem_flags = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN | HB_MEM_USAGE_PRIV_HEAP_SRAM;
+	int64_t hbmem_flags = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
 	uint32_t buf_width = 128;
 	uint32_t buf_height = 128;
 	uint64_t buf_size = buf_width * buf_height * 1.5;  // NV12
@@ -187,16 +246,13 @@ static int32_t vdsp_sample()
 		return -4;
 	}
 
-	struct vdsp_call_params_s vdsp_call_params = {
-		.cmd = "xi-sample-flip",
-		.type = cxt.type,
-		.buf_width = buf_width,
-		.buf_height = buf_height,
-		.vdsp_buf0 = input_vdspiova,
-		.vdsp_buf1 = output_vdspiova,
-	};
-	dump_vdsp_call_params_s(&vdsp_call_params);
-	ret = vdsp_call((char *)&vdsp_call_params, sizeof(vdsp_call_params));
+	cxt.running = 1;
+
+	struct vdsp_call_params vdsp_call_params;
+	vdsp_build_call_params(&vdsp_call_params, cxt.case_name,
+		buf_width, buf_height, input_vdspiova, output_vdspiova);
+
+	ret = vdsp_call(cxt.vdsp_id, (char *)&vdsp_call_params, sizeof(vdsp_call_params));
 	if (0 != ret) {
 		printf("vdsp call fail:%d\n", ret);
 	}
@@ -224,9 +280,34 @@ static int32_t vdsp_sample()
 	return ret;
 }
 
+static void signal_handler(int32_t sig)
+{
+	signal(sig, SIG_IGN);
+	printf("pid(%d) handle signal(%d)\n", getpid(), sig);
+
+	if (cxt.running) {
+		printf("vdsp%d stop and deinit \n", cxt.vdsp_id);
+		(void)hb_vdsp_stop(cxt.vdsp_id);
+		(void)hb_vdsp_deinit(cxt.vdsp_id);
+		exit(0);
+	}
+}
+
+static void init_signal()
+{
+	int32_t signals[] = {SIGHUP, SIGINT, SIGTERM, SIGQUIT, SIGILL, SIGABRT, SIGFPE, SIGKILL, SIGSEGV, SIGPIPE};
+	for (int32_t i = 0; i < sizeof(signals)/sizeof(signals[0]); i++) {
+		signal(signals[i], signal_handler);
+	}
+}
+
 int main(int argc, char **argv)
 {
+	init_signal();
+
 	parse_opts(argc, argv);
+
+	dump_vdsp_sample_cxt(&cxt);
 
 	return vdsp_sample();
 }

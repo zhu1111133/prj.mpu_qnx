@@ -216,6 +216,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU指导手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -359,7 +366,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC用户手册</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc用户手册</a>
       
     
     </li>
@@ -499,6 +506,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -534,14 +548,13 @@
             
   <section id="id1">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-power-management-power-management-0-introduction--page-root"><span class="section-number">3.25.1. </span>简介<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-power-management-power-management-0-introduction--page-root" title="Link to this heading">¶</a></h1>
-<p>本用户文档旨在提供电源管理的相关信息，包括API及集成指导。</p>
-<p>本文档将会着重介绍外部可调用的API及其功能，适用于地平线J6X芯片。</p>
-<p>scp主要实现J6X芯片的电源管理及部分系统控制功能，包括：</p>
+<p>本用户文档旨在介绍电源管理相关内容，包括API接口说明及系统集成指导，适用于地平线J6X芯片平台。重点阐述外部可调用的API及其功能，帮助开发者更高效地完成系统集成。
+具体包括：</p>
 <ul class="simple">
-<li><p>pmu/clock/reset等芯片power相关的寄存器操作</p></li>
-<li><p>main domain power management，包括控制main domain on/off/reboot/suspend/resume等</p></li>
-<li><p>SCMI service实现，与main domain通讯并给main domain提供power相关的控制</p></li>
-<li><p>整机重启/关机/休眠唤醒的控制</p></li>
+<li><p>电源相关寄存器操作：pmu/clock/reset等芯片power相关的寄存器操作。</p></li>
+<li><p>Main域电源管理：包括控制main domain on/off/reboot/suspend/resume等。</p></li>
+<li><p>SCMI service：与A核通讯并给main domain提供Power相关的控制。</p></li>
+<li><p>整机重启/关机/休眠唤醒的控制。</p></li>
 </ul>
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.25.1.1. </span>范围<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>

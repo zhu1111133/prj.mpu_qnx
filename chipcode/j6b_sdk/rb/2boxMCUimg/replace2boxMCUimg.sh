@@ -1,1 +1,0 @@
-cp -f ./*.img ../../out/debug-qnx-64/target/product/img_packages/disk/

@@ -20,7 +20,6 @@
 #include <errno.h>
 #include <log.h>
 #include <sys/time.h>
-#include <sys/shm.h>
 
 #include "logging.h"
 #include "xpcs_stl.h"
@@ -364,6 +363,7 @@ static int32_t xpcs_uio_stl_deinit(struct xpcs_uio_info *uio_info)
 static int32_t xpcs_uio_init(struct xpcs_uio_info *uio_info, uint16_t module_id)
 {
 	int ret = 0;
+#ifndef __QNX__
 	int uio_fd, size_fd;
 	char uio_size_buf[MAX_BIT];
 	int uio_size = 0;
@@ -404,8 +404,11 @@ static int32_t xpcs_uio_init(struct xpcs_uio_info *uio_info, uint16_t module_id)
 	uio_info->access_addr = access_addr;
 	uio_info->access_size = uio_size;
 	//XPCS_STL_INFO("XPCS UIO mmap device (lenth %#x) can be access over logical address %p\n", uio_size, access_addr);
-
+#else
+	(void)module_id;
+#endif
 	ret = xpcs_uio_stl_init(uio_info);
+#ifndef __QNX__
 	if (ret != 0) {
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit;
@@ -436,6 +439,9 @@ err_open:
 
 	hb_stl_uio_lock(module_id);
 	return -EIO;
+#else
+	return ret;
+#endif
 }
 
 /**
@@ -697,8 +703,16 @@ int32_t xpcs_stl_init(struct user_stl_func *stl_info)
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	if (stl_info->module_id == (uint16_t)MODULE_XPCS0) {
 		uio_info = &xpcs0_info;
+#ifdef __QNX__
+		uio_info->access_addr = stl_info->access_addr;
+		uio_info->access_size = stl_info->access_size;
+#endif
 	} else if (stl_info->module_id == (uint16_t)MODULE_XPCS1) {
 		uio_info = &xpcs1_info;
+#ifdef __QNX__
+		uio_info->access_addr = stl_info->access_addr;
+		uio_info->access_size = stl_info->access_size;
+#endif
 	} else {
 		XPCS_STL_INFO("unknown module id [%d]\n", stl_info->module_id);
 		return -1;

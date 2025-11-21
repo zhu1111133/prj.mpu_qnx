@@ -60,10 +60,10 @@ osal_timer_fn_ret_t timer_handler_frame_rate_stat(void *arg)
 	uint32_t counter = 0;
 	uint32_t i;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	isp_hw_ctx_t *p_hw_ctx = (isp_hw_ctx_t *)arg;
 
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 	for (i = 0; i < (uint32_t)FIRMWARE_CONTEXT_NUMBER; i++) {
 		if (i < MODULE_MCFE_INPUT_PORT_MAX) {
 			p_isp_ctx = isp_drv_get_ctx(p_hw_ctx->hw_id, (uint32_t)i);
@@ -129,7 +129,7 @@ ssize_t isp_show_blanking(struct device *dev,
 				 struct device_attribute *attr, char *buf)
 {
 	isp_hw_ctx_t *p_hw_ctx = HB_NULL;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = (isp_hw_ctx_t *)dev_get_drvdata(dev);
 
 	return (ssize_t)snprintf(buf, 64, "%d\n", p_hw_ctx->isp_blanking);
@@ -160,7 +160,7 @@ ssize_t isp_set_blanking(struct device *dev,
 				struct device_attribute *attr, const char *buf, size_t size)
 {
 	isp_hw_ctx_t *p_hw_ctx = HB_NULL;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = (isp_hw_ctx_t *)dev_get_drvdata(dev);
 	p_hw_ctx->isp_blanking = (uint32_t)simple_strtoul(buf, NULL, 0);
 
@@ -204,7 +204,7 @@ ssize_t isp_set_cim_crc(struct device *dev,
 
 	int32_t ret = 0;
 	uint32_t flow_id;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = (isp_hw_ctx_t *)dev_get_drvdata(dev);
 	flow_id = (uint32_t)simple_strtoul(buf, NULL, 0);
 
@@ -658,7 +658,7 @@ static int32_t isp_seq_show(struct seq_file *p_file, void *v)
 	uint32_t i;
 	isp_ctx_t *p_isp_ctx = (isp_ctx_t *)HB_NULL;
 	uint32_t flow_id;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	isp_hw_ctx_t *p_hw_ctx = (isp_hw_ctx_t *)p_file->private;
 	uint32_t hw_id = p_hw_ctx->hw_id;
 
@@ -792,7 +792,7 @@ int32_t isp_proc_init(uint32_t hw_id)
 						};
 
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		p_hw_ctx->entry =
 			proc_create_data("hb_isp", 0, (HB_VOID *)HB_NULL, &hb_isp_proc_fops, (void *)p_hw_ctx);
 #else
@@ -800,19 +800,19 @@ int32_t isp_proc_init(uint32_t hw_id)
 
 	if (hw_id == ISP_HW0) {
 		p_hw_ctx->entry =
-			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 			proc_create_data("hb_isp", 0, (HB_VOID *)HB_NULL, &hb_isp_proc_fops, (void *)p_hw_ctx);
 	} else if (hw_id >= ISP_HW1 && hw_id < ISP_IP_MAX) {
 		snprintf(proc_name, ISP_PROC_NAME_MAX_LEN, "hb_isp_hw%d", hw_id);
 		p_hw_ctx->entry =
-			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 			proc_create_data(proc_name, 0, (HB_VOID *)HB_NULL, &hb_isp_proc_fops, (void *)p_hw_ctx);
 	} else {
 		LOG(LOG_ERR, "[hw%d]wrong hw id\n", hw_id);
 	}
 #endif
 
-	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS],	## violation reason 11_2_violation
+	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS],	## violation reason SYSSW_V_11.2_01
 	if (IS_ERR_OR_NULL(p_hw_ctx->entry)) {
 		LOG(LOG_ERR, "[hw%d]Create hb_isp proc fail!\n", hw_id);
 		return HB_FAILURE;
@@ -851,7 +851,7 @@ int32_t isp_proc_deinit(uint32_t hw_id)
 		return HB_FAILURE;
 	}
 
-	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS],	## violation reason 11_2_violation
+	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS],	## violation reason SYSSW_V_11.2_01
 	if (!IS_ERR_OR_NULL(p_hw_ctx->entry)) {
 		proc_remove(p_hw_ctx->entry);
 		p_hw_ctx->entry = NULL;

@@ -67,6 +67,14 @@ typedef struct irq_router_pthread {
  * @enum hobot_irq_router_subsys_enum
  * Describe router subsys
  */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+enum hobot_irq_router_subsys_enum {
+	ROUTER_MCUSYS_ENUM,		/**< mcusys index */
+	ROUTER_MEDIATOPSYS_ENUM,	/**< mediatopsys index */
+	ROUTER_NOCSYS_ENUM,		/**< nocsys index */
+	ROUTER_SYS_MAX			/**< max number of sys index */
+};
+#else /* CONFIG_ARCH_HOBOT_SOC_SIGIB */
 enum hobot_irq_router_subsys_enum {
 	ROUTER_GPUSYS_ENUM,		/**< gpusys index */
 	ROUTER_BPUSYS_ENUM,		/**< bpusys index */
@@ -85,6 +93,7 @@ enum hobot_irq_router_subsys_enum {
 	ROUTER_MEDIABOTSYS_ENUM,	/**< mediabotsys index */
 	ROUTER_SYS_MAX			/**< max number of sys index */
 };
+#endif
 
 /**
 * @struct hobot_irq_router
