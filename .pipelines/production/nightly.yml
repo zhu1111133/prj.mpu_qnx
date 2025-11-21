@@ -87,12 +87,14 @@ parameters:
           quality_diff_check: true
           jira_ticket_automation: false
           qac_min_severity: 8
+          artifactory_upload: false
         coverity:
           enabled: true
           setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
           docker_image: default_image
           pool: onprem_pool
           splunk_upload: false
+          artifactory_upload: false
         compiler_warnings:
           enabled: true
           setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
@@ -101,6 +103,7 @@ parameters:
           quality_diff_check: true
           jira_ticket_automation: false
           warning_min_severity: 0
+          artifactory_upload: false
         doxygen:
           enabled: false
           setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
@@ -112,6 +115,7 @@ parameters:
           docker_image: default_image
           pool: default_pool
           unittest_variants: ["dummy"]
+          artifactory_upload: false
 
       - name: cpj_nissan
         build:
@@ -129,12 +133,14 @@ parameters:
           quality_diff_check: false
           jira_ticket_automation: false
           qac_min_severity: 8
+          artifactory_upload: false
         coverity:
           enabled: true
           setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
           docker_image: default_image
           pool: onprem_pool
           splunk_upload: false
+          artifactory_upload: false
         compiler_warnings:
           enabled: true
           setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
@@ -143,6 +149,7 @@ parameters:
           quality_diff_check: false
           jira_ticket_automation: false
           warning_min_severity: 0
+          artifactory_upload: false
         doxygen:
           enabled: false
           setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
@@ -154,6 +161,7 @@ parameters:
           docker_image: default_image
           pool: default_pool
           unittest_variants: ["dummy"]
+          artifactory_upload: false
     
       - name: ppj_fvg4_dv
         build:
@@ -172,12 +180,14 @@ parameters:
           quality_diff_check: true
           jira_ticket_automation: false
           qac_min_severity: 8
+          artifactory_upload: false
         coverity:
           enabled: false
           setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
           docker_image: default_image
           pool: onprem_pool
           splunk_upload: false
+          artifactory_upload: false
         compiler_warnings:
           enabled: false
           setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
@@ -186,6 +196,7 @@ parameters:
           quality_diff_check: true
           jira_ticket_automation: false
           warning_min_severity: 0
+          artifactory_upload: false
         doxygen:
           enabled: false
           setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
@@ -197,6 +208,7 @@ parameters:
           docker_image: default_image
           pool: default_pool
           unittest_variants: ["dummy"]
+          artifactory_upload: false
 
 stages:
 - ${{ each variant in parameters.VARIANTS }}:
