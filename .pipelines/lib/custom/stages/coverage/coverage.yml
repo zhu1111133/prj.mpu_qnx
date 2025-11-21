@@ -79,6 +79,9 @@ stages:
     container: default_image
     condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
     steps:
+    - template: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
+      parameters:
+        VARIANT: ${{ parameters.VARIANT }}
     - template: ../../jobs/coverage/generate_summary_ut_and_coverage.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
