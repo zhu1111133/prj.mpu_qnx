@@ -5,9 +5,9 @@ DiagProvider Software Requirements
 
 The following chapter describes all requirements for `diagprovider`.
 
-.. req-sw:: Functionality of diagprovider - diagnostic service - $22
+.. req-sw:: Functionality of diagprovider - diagnostic service handing
    :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIAGPROVIDER_01
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
    :da_safety_relevance: No
@@ -16,57 +16,41 @@ The following chapter describes all requirements for `diagprovider`.
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
 
-   The software shall support the $22 service to read the DIDs in customer FOTA spec.
+   The software shall handle and give positive or negative response once ECU received the diagnostic service which defined by customer reprogramming requirement.
 
-.. req-sw:: Functionality of diagprovider - diagnostic service - $2E
+.. req-sw:: Functionality of diagprovider - diagnostic reprogramming sequence
    :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIAGPROVIDER_02
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
+   :da_verification_criteria: System testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
 
-   The software shall support the $2E service to write the DIDs in customer FOTA spec.
+   For the first release, the software shall support the reprogramming sequence defined by the FOTA team and customer. 
+   The supported download sequence is as follows:
 
-.. req-sw:: Functionality of diagprovider - diagnostic service - $34
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIAGPROVIDER_03
-   :da_safety_integrity: ASIL B
-   :derives:
-   :da_general_comment: No
-   :da_safety_relevance: No
-   :da_security_relevance: No
-   :da_status: Submitted
-   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
-   :da_cfr_index: Low
+      1. Enter reprogram session
+      2. Request download
+      3. Request data transfer
+      4. Request transfer exit
+      5. Request software install
+      6. Request read software install status
+      7. Request ECU reset
 
-   The software shall support the $34 service to handle the request download service.
+   Only positive cases are considered in this release.
 
-.. req-sw:: Functionality of diagprovider - diagnostic service - $36
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIAGPROVIDER_04
-   :da_safety_integrity: ASIL B
-   :derives:
-   :da_general_comment: No
-   :da_safety_relevance: No
-   :da_security_relevance: No
-   :da_status: Submitted
-   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
-   :da_cfr_index: Low
+Diagprovider Requirement Details
+--------------------------------------------------------
+.. toctree::
+   :maxdepth: 2
 
-   The software shall support the $36 service to handle the data transfer service.
+   ota_dia_session_control_service.rst
+   ota_dia_read_data_by_identifier.rst
+   ota_dia_upload_download_service.rst
+   ota_dia_routine_service.rst
 
-.. req-sw:: Functionality of diagprovider - diagnostic service - $37
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIAGPROVIDER_05
-   :da_safety_integrity: ASIL B
-   :derives:
-   :da_general_comment: No
-   :da_safety_relevance: No
-   :da_security_relevance: No
-   :da_status: Submitted
-   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
-   :da_cfr_index: Low
-
-   The software shall support the $37 service to handle the transfer exit service.
-
+.. note::
+   For first release, all diagnostic service only consider the positive case.

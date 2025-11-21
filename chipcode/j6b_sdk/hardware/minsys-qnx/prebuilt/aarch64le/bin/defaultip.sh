@@ -96,19 +96,48 @@ dec2hex(){
 # 	fi
 # done
 echo "Starting IP config ..."
+
+board_id=$(cat /sys/class/boardinfo/adc_boardid | tr -d ' \n')
+
+echo "Detected board_id = $board_id"
+
+case "$board_id" in
+    0x70)
+        echo "This is MPC4_1B_B0 board"
+		board_mac_addrss=02:50:51:00:00:0B
+		debug_mac_addrss=02:50:51:00:00:02
+		board_ip_addrss=10.44.0.28
+		debug_ip_addrss=10.43.0.28
+		board_netmask=255.255.255.0
+		debug_netmask=255.255.255.0
+        ;;
+    0x40)
+        echo "This is MPC4_2B_B0 board"
+		board_mac_addrss=02:50:51:00:00:0B
+		debug_mac_addrss=02:50:51:00:00:02
+		board_ip_addrss=10.44.0.28
+		debug_ip_addrss=10.43.0.28
+		board_netmask=255.255.255.0
+		debug_netmask=255.255.255.0
+        ;;
+    *)
+        echo "Unknown board id: $board_id"
+		exit 1
+        ;;
+esac
+
 ifconfig dwceqos0 down
-ifconfig dwceqos0 ether 02:50:51:00:00:0B
-ifconfig dwceqos0 10.44.0.28 netmask 255.255.255.0
+ifconfig dwceqos0 ether $board_mac_addrss
+ifconfig dwceqos0 $board_ip_addrss netmask $board_netmask
 ifconfig dwceqos0 up
 
 DEBUG_ETH_NODE="/dev/io-sock/devs-dwceqos.so/dwceqos1"
 
 if [ -e "$DEBUG_ETH_NODE" ]; then
 	ifconfig dwceqos1 down
-	ifconfig dwceqos1 ether 02:50:51:00:00:02
-	ifconfig dwceqos1 10.43.0.28 netmask 255.255.255.0
+	ifconfig dwceqos1 ether $debug_mac_addrss
+	ifconfig dwceqos1 $debug_ip_addrss netmask $debug_netmask
 	ifconfig dwceqos1 up
 fi
-
 
 exit 0
