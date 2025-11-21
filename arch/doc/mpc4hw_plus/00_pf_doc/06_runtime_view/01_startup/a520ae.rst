@@ -55,7 +55,7 @@ QNX-Startup
 
 ref:
 
-`SLM Configuration <https://www.qnx.com/developers/docs/7.1/index.html#com.qnx.doc.neutrino.utilities/topic/s/slm.html>`_
+`SLM Configuration <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/slm.html>`_
 
 `Execution Manifest <https://www.autosar.org/search?tx_solr%5Bfilter%5D%5B1%5D=category%3AR23-11&tx_solr%5Bfilter%5D%5B2%5D=platform%3AAP&tx_solr%5Bfilter%5D%5B3%5D=arhitectureElement%3ARuntime&tx_solr%5Bq%5D=>`_
 

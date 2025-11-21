@@ -7,8 +7,7 @@ A520AE
 For details of each composite or package:
 
 
-* rbHsw_APU
-* rbBsw_APU
+* :ref:`HSW_BSW SW<sec_Logical_Static_Architecture_APU>`
 * AOS
 * Driving SW
 * Parking SW

@@ -56,7 +56,7 @@ Design
 
 .. TODO: rendering, workaround to include png for now
 
-This chapter provides the dynamic behaviors diagrams on the R5F and A72 cores:
+This chapter provides the dynamic behaviors diagrams on the R52+ and A520AE cores:
 
 * `A520AE boot`_.
 
