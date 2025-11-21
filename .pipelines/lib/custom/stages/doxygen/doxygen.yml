@@ -61,3 +61,4 @@ stages:
     - template: ../../jobs/doxygen/doxygen.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
+        ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.doxygen.artifactory_upload }}

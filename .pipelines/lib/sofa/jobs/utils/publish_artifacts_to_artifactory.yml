@@ -1,0 +1,60 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+- name: source_file_pattern
+  type: string
+  displayName: 'Local Path or Pattern (e.g., **/*.log, reports/test.csv)'
+
+- name: target_repo_path
+  type: string
+  displayName: 'Target Artifactory Repository Path'
+
+steps:
+- script: |
+    echo "Validating upload parameters..."
+
+    # Check if the SOURCE PATTERN is empty
+    if [ -z "${{ parameters.source_file_pattern }}" ]; then
+        echo "❌ Error: Source file pattern cannot be empty."
+        exit 1
+    else
+        echo "✅ Source file pattern is set to: ${{ parameters.source_file_pattern }}"
+    fi
+
+    # Check if the TARGET PATH is empty
+    if [ -z "${{ parameters.target_repo_path }}" ]; then
+        echo "❌ Error: Target repository path is empty."
+        exit 1
+    else
+        echo "✅ Target repository path is set to: ${{ parameters.target_repo_path }}"
+    fi
+
+    echo "✅ Validation completed successfully."
+  displayName: 'Validate upload prerequisites'
+
+- script: |
+    echo "🐸 Starting JFrog CLI upload..."
+
+    cd $(Build.ArtifactStagingDirectory)
+
+    export CI=true
+
+    jf rt upload \
+      --url="$ARTIFACTORY02_SERVER_URL" \
+      --user="$ARTIFACTORY02_USER" \
+      --password="$ARTIFACTORY02_TOKEN" \
+      --flat=false \
+      "${{ parameters.source_file_pattern }}" "${{ parameters.target_repo_path }}"
+
+    echo "🚀 JFrog CLI upload completed."
+    echo "🔗 Link to Artifactory location: $ARTIFACTORY02_SERVER_URL/${{ parameters.target_repo_path }}"
+  displayName: 'Upload artifacts to Artifactory'
+  env:
+    ARTIFACTORY02_SERVER_URL: https://artifactory-02.boschdevcloud.com/artifactory/
+    ARTIFACTORY02_USER: $(technical-user-name-artifactory-02)
+    ARTIFACTORY02_TOKEN: $(technical-user-token-bdc-artifactory-02)

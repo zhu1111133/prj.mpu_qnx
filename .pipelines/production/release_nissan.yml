@@ -50,6 +50,21 @@ stages:
   - stage: build_mpu_qnx_J6B
     displayName: 'MPU QNX Build'
     jobs:
+      - job: archive_tag
+        displayName: 'Archive Release Version'
+        pool: mdp-mpc4-ubuntu-small
+        container: default_image
+        steps:
+          - checkout: none
+          - script: |
+              echo "${{ parameters.sw_release_version }}" > $(Build.ArtifactStagingDirectory)/version.txt
+            displayName: 'Store release version'
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish version artifact'
+            inputs:
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)/version.txt'
+              ArtifactName: 'VersionInfo'
+              publishLocation: 'Container'
       - job: build_job
         displayName: 'Run build script'
         pool: mdp-mpc4-ubuntu-large

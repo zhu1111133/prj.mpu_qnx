@@ -29,6 +29,9 @@ parameters:
 - name: USE_BUILD_ARTIFACTS
   type: boolean
   default: false
+- name: ARTIFACTORY_UPLOAD
+  type: boolean
+  default: false
 
 steps:
 
@@ -38,12 +41,34 @@ steps:
       VARIANT: ${{ parameters.VARIANT }}
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
 
-- ${{ if eq(parameters.USE_BUILD_ARTIFACTS, 'true') }}:
+- ${{ if not(parameters.ARTIFACTORY_UPLOAD) }}:
   - template: ../../utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
       ITEM_PATTERN: "**/compile_commands_combined.json"
+
+- ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
+  - template: ../../utils/download_and_prepare_release_artifacts.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+      ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
+      USE_BUILD_ARTIFACTS: true # <-- to download build artifacts from artifactory
+
+- bash: |
+    set -eo pipefail
+    echo Coverity analysis for variant_${{ parameters.VARIANT.name }}
+    # Activate qnx compiler
+    export FLEXLM_TIMEOUT=3000000
+    source chipcode/j6b_sdk/build_tools/Compiler/qnx800/qnxsdp-env.sh
+    source /opt/python/sofa-cli/bin/activate
+    $(cli_command) coverity full ${{ parameters.VARIANT.name }} --analyze-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+  workingDirectory: $(Build.Repository.LocalPath)
+  target: ${{ parameters.VARIANT.coverity.docker_image }}
+  displayName: Coverity full check ${{ parameters.VARIANT.name }}
+  continueOnError: true
+  condition: and(eq(${{ parameters.VARIANT.coverity.artifactory_upload }}, true), eq(${{ parameters.VARIANT.coverity.enabled }}, true))
 
 - bash: |
     set -eo pipefail
@@ -115,3 +140,9 @@ steps:
     artifact_name: coverity_full_${{ parameters.VARIANT.name }}
     path:  $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     publish_on_fail: true
+
+- ${{ if eq(parameters.VARIANT.coverity.artifactory_upload, true) }}:
+  - template: ../../utils/publish_artifacts_to_artifactory.yml
+    parameters:
+      source_file_pattern: "${{ parameters.VARIANT.name }}/**"
+      target_repo_path: mpc4-generic-release-local/prj.mpu_qnx/release_quality_artifacts/$(RELEASE_VERSION)/coverity/
