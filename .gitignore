@@ -9,3 +9,9 @@
 .env
 buildinfo.txt
 tools/docs/build/
+
+*.log
+system/ota_app/tests/build/
+system/ota_app/CMakeFiles/
+CMakeCache.txt
+
