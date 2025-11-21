@@ -1,6 +1,6 @@
-.. _rbDyBsw_APU:
+.. _rbBsw_APU:
 
-Composite rbDyBsw_APU
+Composite rbBsw_APU
 =====================
 
 Static View

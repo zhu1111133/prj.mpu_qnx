@@ -1,5 +1,5 @@
-A52
-####
+A520AE
+######
 
 Traceability
 ************
@@ -43,7 +43,7 @@ Software Designs and Implementation
 QNX-Startup
 ===========
 
-- Startup on A52 QNX partition is split into multiple stages as described below & in each stage a group of processes/services are instantiated in a specific order.
+- Startup on A520AE QNX partition is split into multiple stages as described below & in each stage a group of processes/services are instantiated in a specific order.
 - The order of process instantiation is controlled by a configuration file.
 - QNX startup manager does board level initialization and handover execution control to the next bootstrap application (filesystem verifier/kernel).
 - The QNX startup manager is responsible for setting the system page and starting the filesystem verifier and QNX kernel.
@@ -80,7 +80,7 @@ In static view, available groups in each startup stage are also shown.
 
 SLM
 ^^^^
-.. image:: _diagram/a52/qnx_partition_startup_static-slm.drawio.svg
+.. image:: _diagram/a520ae/qnx_partition_startup_static-slm.drawio.svg
    :scale: 100%
    :alt: QNX Partition Startup Static-SLM Diagram
 
@@ -93,7 +93,7 @@ Additionally, in the MPC4 context, SLM is also responsible for instantiating vrt
 ARA::EXM
 ^^^^^^^^
 
-.. image:: _diagram/a52/qnx_partition_startup_static-exm.drawio.svg
+.. image:: _diagram/a520ae/qnx_partition_startup_static-exm.drawio.svg
    :scale: 100%
    :alt: QNX Partition Startup Static-EXM Diagram
 
@@ -106,7 +106,7 @@ In the context of MPC4, the Execution Management (EXM) is primarily responsible 
 
 AOS-ESME
 ^^^^^^^^
-.. image:: _diagram/a52/qnx_partition_startup_static-esme.drawio.svg
+.. image:: _diagram/a520ae/qnx_partition_startup_static-esme.drawio.svg
    :scale: 100%
    :alt: QNX Partition Startup Static-esme Diagram
 
@@ -118,7 +118,7 @@ Furthermore, applications can be organized into run groups, which allow for grou
 
 Dynamic View
 -------------
-Dynamic view shows different stages on A52 QNX Partition.
+Dynamic view shows different stages on A520AE QNX Partition.
 It shows the intended sequence of processes/services that are started in each stage of startup.
 
 .. note::

@@ -12,7 +12,7 @@ Logical Static Architecture APU
 Overview Diagram
 ----------------
 
-The composite and the components, including the deployment are linked here :ref:`Building_Block_View`
+The composite and the components, including the deployment are linked here :ref:`sec_Building_Block_View`
 
 
 
@@ -33,7 +33,7 @@ Composites
 .. toctree::
    :maxdepth: 1
 
-   5_2_Logical_Static_Architecture/Composite_rbBsw_APU/Composite_rbBsw_APU.rst
-   5_2_Logical_Static_Architecture/Composite_rbHsw_APU/Composite_rbHsw_APU.rst
+   5_1_Logical_Static_Architecture/Composite_rbBsw_APU/Composite_rbBsw_APU.rst
+   5_1_Logical_Static_Architecture/Composite_rbHsw_APU/Composite_rbHsw_APU.rst
  
 

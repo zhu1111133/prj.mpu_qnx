@@ -1,6 +1,6 @@
-.. _rbDyHsw_APU:
+.. _rbHsw_APU:
 
-Composite rbDyHsw_APU
+Composite rbHsw_APU
 =====================
 
 Static View
@@ -8,19 +8,18 @@ Static View
 
 The composite and the components, including the deployment are linked here :ref:`sec_Building_Block_View`
 
-
+.. image:: drawio_designs/composite_rbHsw_APU.drawio.svg
+   :scale: 100%
 
 
 Executable Allocation
 ---------------------
 
+.. image:: drawio_designs/executable_rbHsw_APU.drawio.svg
+   :scale: 100%
 
 
 Components
 ----------
-
-
-.. toctree::
-   :maxdepth: 1
-
+ :ref:`rb_a<rb_a>`
 

@@ -1,5 +1,5 @@
-A52
-===============================================
+A520AE
+======
 
 Traceability
 ------------
@@ -58,14 +58,14 @@ Design
 
 This chapter provides the dynamic behaviors diagrams on the R5F and A72 cores:
 
-* `A52 boot`_.
+* `A520AE boot`_.
 
 
-.. _A52 boot:
+.. _A520AE boot:
 
-A52 boot
+A520AE boot
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The overview of initialization sequences of A52 cores are described as the following:
+The overview of initialization sequences of A520AE cores are described as the following:
 
-.. todo:: Add details of A52 boot... from SPL start, U-Boot execution and jump to QNX.
+.. todo:: Add details of A520AE boot... from SPL start, U-Boot execution and jump to QNX.

@@ -13,8 +13,7 @@ Building Block View
 | The MPC4 Sw Arch documentation consumes the software architecture documentation from the Work streams listed below:
 |     - Parking SW
 |     - Driving SW
-|     - BSW SW
-|     - HSW SW
+|     - :ref:`HSW_BSW SW<sec_Logical_Static_Architecture_APU>`
 
 
 APU Static Architecture

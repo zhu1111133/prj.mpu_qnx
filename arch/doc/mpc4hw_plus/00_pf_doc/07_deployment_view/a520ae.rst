@@ -1,7 +1,7 @@
-****
-A52
-****
-.. image:: drawio_designs/a520_deployment.drawio.png
+******
+A520AE
+******
+.. image:: drawio_designs/a520ae_deployment.drawio.png
    :scale: 100%
 
 For details of each composite or package:

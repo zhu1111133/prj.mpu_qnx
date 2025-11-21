@@ -47,8 +47,6 @@ Requirements Overview
 
 .. The requirements are defined in
 
-.. Doors Folder Path: /FD3_Sys_TolimanECU/20 - Bosch Specs/40 - SWRS/L4_SW_ACP
-
 
 *************
 Quality Goals
