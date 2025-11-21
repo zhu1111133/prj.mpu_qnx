@@ -112,6 +112,39 @@ stages:
               TERM: xterm-256color
               TERMINFO: /etc/terminfo
 
+          - bash: |
+              set -exo pipefail
+              # Combine all compile_commands.json files into one using the script
+              $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/compile_commands_combined.json'
+            displayName: Combine all compile_commands.json files inside boschadpter into one for archiving
+            continueOnError: true
+
+          - bash: |
+              set -exo pipefail
+              # Combine all build log files using the script
+
+              # Find the oldest datetime folder in log directory, in a build it usually have 2 logs folder, the build log and packing image log.
+              # The build log has older timestamp than the packing image log folder, that why we find the oldest one.
+              LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/log"
+              BUILD_LOG_DIR=$(find "$LOG_BASE_DIR" -maxdepth 1 -type d -name "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]" | sort | head -1)
+
+              if [ -n "$BUILD_LOG_DIR" ]; then
+                echo "Found build log directory: $BUILD_LOG_DIR"
+                INPUT_DIR="$BUILD_LOG_DIR/boschadpter/packages"
+                if [ -d "$INPUT_DIR" ]; then
+                  echo "Using input directory: $INPUT_DIR"
+                  $(LOG_COMBINE_SCRIPT) "$INPUT_DIR" "$(Build.ArtifactStagingDirectory)/compiler_warning_boschadpter.log"
+                else
+                  echo "Warning: Directory $INPUT_DIR does not exist"
+                  exit 1
+                fi
+              else
+                echo "Warning: No datetime folders found in $LOG_BASE_DIR"
+                exit 1
+              fi
+            displayName: Combine all boschadpter build log files
+            continueOnError: true
+
           - script: |
               OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/output"
               BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
@@ -123,6 +156,9 @@ stages:
                   echo "Error: BUILD_OUTPUT directory does not exist."
                   exit 1
               fi
+
+              cp "$(Build.ArtifactStagingDirectory)/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"compiler_warning_boschadpter.log" || { echo "Error copying compiler warning log"; }
+              cp "$(Build.ArtifactStagingDirectory)/compile_commands_combined.json" "$OUTPUT_DIR/compile_commands_combined.json" || { echo "Error copying compile commands JSON"; }
 
               mkdir -p "$OUTPUT_DIR/img_packages"
               mkdir -p "$OUTPUT_DIR/xmodem_tools"
