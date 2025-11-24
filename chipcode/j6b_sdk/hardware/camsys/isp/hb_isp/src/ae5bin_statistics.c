@@ -33,7 +33,7 @@ static isp_stat_node_t *ae5bin_get_free_node(isp_ctx_t *p_isp_ctx)
 		return NULL;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	isp_stat_node = osal_list_entry(p_isp_ctx->isp_ae5bin_stat.stFreeList.next, isp_stat_node_t, list);
@@ -93,7 +93,7 @@ isp_stat_node_t *ae5bin_get_busy_node(isp_ctx_t *p_isp_ctx)
 		return NULL;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	isp_stat_node = osal_list_entry(p_isp_ctx->isp_ae5bin_stat.stBusyList.next, isp_stat_node_t, list);
@@ -232,7 +232,7 @@ int32_t ae5bin_put_stat(uint32_t hw_id, uint32_t slot_id, void const *ae5bin_buf
 	}
 
 	acamera_isp_ctx_ptr = (acamera_isp_ctx_ptr_t)get_ctx_ptr(hw_id, slot_id);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	priv = (sensor_private_t *)acamera_isp_ctx_ptr->fsmgr.sensor_fsm.drv_priv;
 	cfg = &priv->param;
 

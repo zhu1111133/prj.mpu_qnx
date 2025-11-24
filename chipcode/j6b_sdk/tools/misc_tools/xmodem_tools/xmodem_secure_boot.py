@@ -305,9 +305,17 @@ if __name__ == "__main__":
 
         if "Hobot" in accumulated_data:
             accumulated_data = ""
+            print("console mode")
+            break
+
+        if "Listening for fastboot" in accumulated_data:
+            accumulated_data = ""
+            print("fastboot mode")
             break
 
         if time.time() - start_time > send_timeout:
             print(f"[load info] xmodem load failed, \
                       serial data: {accumulated_data}")
             exit(0)
+
+    print("All load done")

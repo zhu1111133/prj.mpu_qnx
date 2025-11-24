@@ -1,6 +1,8 @@
 Overview
 =====================================================================
 
+.. _section-fls-constraints-en:
+
 Assumptions and Limitations
 ---------------------------------------------------------------------
 - FLS can only erase or program entire FLASH sectors or pages, meaning it does not provide any rewrite strategies as it does not use any internal buffers.

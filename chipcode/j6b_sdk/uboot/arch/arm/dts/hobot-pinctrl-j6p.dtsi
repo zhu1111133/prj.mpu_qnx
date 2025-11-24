@@ -1302,7 +1302,7 @@
 				};
 				pinconf {
 					groups = "hsi_ufs_ref_clk", "hsi_ufs_rst_n";
-					drive-strength = <1>;
+					drive-strength = <4>;
 				};
 			};
 #if 0

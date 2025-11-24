@@ -18,10 +18,14 @@
 //coverity[misra_c_2012_rule_9_4_violation:SUPPRESS], ## violation reason SYSSW_V_9.4_01
 struct errcode_struct l2_fchm_errcode_info_noc[] = {
     {   2U,   2U,  (uint16_t)ModuleId_AcoreDiag0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*EX, u_l2_fchm, fusa_ctrl_rsv_wr[1:0]*/
+    {   4U,   4U, (uint16_t)ModuleId_Hwspinlock1,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cpu_spinlock, err_fusadcls_spinlock*/
+    {   5U,   5U,    (uint16_t)ModuleId_Mailbox4,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_ipc_fusa_wrapper, err_fusadcls_ipc_wrapper*/
+    {   6U,   6U,    (uint16_t)ModuleId_Mailbox3,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, , err_fusadcls_ipc_wrapper*/
+    {   7U,   7U, (uint16_t)ModuleId_Hwspinlock1,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_spinlock, mission_int*/
     { 148U, 148U,  (uint16_t)ModuleId_AcoreDiag0, (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)N, 4,},  /*TBD*/
 };
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-uint16_t l2_fchm_noc_index = 2U;
+uint16_t l2_fchm_noc_index = 6U;
 
 
 /* Autogen:Define_Fault_Index  */

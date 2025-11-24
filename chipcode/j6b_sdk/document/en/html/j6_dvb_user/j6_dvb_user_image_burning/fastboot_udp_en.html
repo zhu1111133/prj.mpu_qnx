@@ -46,7 +46,7 @@
   
   
   
-    <title>2.2. Fastboot(UDP)</title>
+    <title>2.3. Fastboot(UDP)</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -64,8 +64,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="2.3. Usage recommendations and frequently asked questions" href="faq_en.html" />
-    <link rel="prev" title="2.1. UART" href="uart_en.html" />
+    <link rel="next" title="2.4. Usage recommendations and frequently asked questions" href="faq_en.html" />
+    <link rel="prev" title="2.2. CAN" href="can_en.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 2.2. Fastboot(UDP) </span>
+          <span class="md-header-nav__topic"> 2.3. Fastboot(UDP) </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -217,30 +217,37 @@
     <li class="md-nav__item">
     
     
-    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 2.2. Fastboot(UDP) </label>
+      <a href="can_en.html" class="md-nav__link">2.2. CAN</a>
+      
     
-      <a href="#" class="md-nav__link md-nav__link--active">2.2. Fastboot(UDP)</a>
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 2.3. Fastboot(UDP) </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">2.3. Fastboot(UDP)</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-dvb-user-j6-dvb-user-image-burning-fastboot-udp-en--page-root" class="md-nav__link">2.2. Fastboot(UDP)</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-dvb-user-j6-dvb-user-image-burning-fastboot-udp-en--page-root" class="md-nav__link">2.3. Fastboot(UDP)</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#access-method" class="md-nav__link">2.2.1. Access method</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#access-method" class="md-nav__link">2.3.1. Access method</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">2.2.1.1. Kernel</a>
+        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">2.3.1.1. Kernel</a>
         </li>
-        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">2.2.1.2. Uboot</a>
+        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">2.3.1.2. Uboot</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#instructions" class="md-nav__link">2.2.2. Instructions</a>
+        <li class="md-nav__item"><a href="#instructions" class="md-nav__link">2.3.2. Instructions</a>
         </li>
-        <li class="md-nav__item"><a href="#command-line-interface" class="md-nav__link">2.2.3. Command line interface</a>
+        <li class="md-nav__item"><a href="#command-line-interface" class="md-nav__link">2.3.3. Command line interface</a>
         </li>
-        <li class="md-nav__item"><a href="#pc-terminal-command" class="md-nav__link">2.2.4. PC terminal command</a>
+        <li class="md-nav__item"><a href="#pc-terminal-command" class="md-nav__link">2.3.4. PC terminal command</a>
         </li></ul>
             </nav>
         </li>
@@ -250,28 +257,28 @@
     <li class="md-nav__item">
     
     
-      <a href="#access-method" class="md-nav__link">2.2.1. Access method</a>
+      <a href="#access-method" class="md-nav__link">2.3.1. Access method</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#instructions" class="md-nav__link">2.2.2. Instructions</a>
+      <a href="#instructions" class="md-nav__link">2.3.2. Instructions</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#command-line-interface" class="md-nav__link">2.2.3. Command line interface</a>
+      <a href="#command-line-interface" class="md-nav__link">2.3.3. Command line interface</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#pc-terminal-command" class="md-nav__link">2.2.4. PC terminal command</a>
+      <a href="#pc-terminal-command" class="md-nav__link">2.3.4. PC terminal command</a>
       
     
     </li></ul>
@@ -280,7 +287,7 @@
     <li class="md-nav__item">
     
     
-      <a href="faq_en.html" class="md-nav__link">2.3. Usage recommendations and frequently asked questions</a>
+      <a href="faq_en.html" class="md-nav__link">2.4. Usage recommendations and frequently asked questions</a>
       
     
     </li></ul>
@@ -299,6 +306,20 @@
       <a href="../j6_dvb_user_multi_console_en.html" class="md-nav__link">4. Multi-console Support</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_dvb_user_camera_usage_en.html" class="md-nav__link">5. Camera Usage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_dvb_bench_tools_qnx_en.html" class="md-nav__link">6. Introduction to Static Metrics Tools</a>
+      
+    
     </li></ul>
     
     </li>
@@ -313,6 +334,13 @@
     
     
       <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
       
     
     </li>
@@ -358,6 +386,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -372,21 +414,21 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-dvb-user-j6-dvb-user-image-burning-fastboot-udp-en--page-root" class="md-nav__link">2.2. Fastboot(UDP)</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-dvb-user-j6-dvb-user-image-burning-fastboot-udp-en--page-root" class="md-nav__link">2.3. Fastboot(UDP)</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#access-method" class="md-nav__link">2.2.1. Access method</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#access-method" class="md-nav__link">2.3.1. Access method</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">2.2.1.1. Kernel</a>
+        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">2.3.1.1. Kernel</a>
         </li>
-        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">2.2.1.2. Uboot</a>
+        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">2.3.1.2. Uboot</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#instructions" class="md-nav__link">2.2.2. Instructions</a>
+        <li class="md-nav__item"><a href="#instructions" class="md-nav__link">2.3.2. Instructions</a>
         </li>
-        <li class="md-nav__item"><a href="#command-line-interface" class="md-nav__link">2.2.3. Command line interface</a>
+        <li class="md-nav__item"><a href="#command-line-interface" class="md-nav__link">2.3.3. Command line interface</a>
         </li>
-        <li class="md-nav__item"><a href="#pc-terminal-command" class="md-nav__link">2.2.4. PC terminal command</a>
+        <li class="md-nav__item"><a href="#pc-terminal-command" class="md-nav__link">2.3.4. PC terminal command</a>
         </li></ul>
             </nav>
         </li>
@@ -400,29 +442,29 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="fastboot-udp">
-<h1 id="j6-dvb-user-j6-dvb-user-image-burning-fastboot-udp-en--page-root"><span class="section-number">2.2. </span>Fastboot(UDP)<a class="headerlink" href="#j6-dvb-user-j6-dvb-user-image-burning-fastboot-udp-en--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-dvb-user-j6-dvb-user-image-burning-fastboot-udp-en--page-root"><span class="section-number">2.3. </span>Fastboot(UDP)<a class="headerlink" href="#j6-dvb-user-j6-dvb-user-image-burning-fastboot-udp-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="access-method">
-<h2 id="access-method"><span class="section-number">2.2.1. </span>Access method<a class="headerlink" href="#access-method" title="Link to this heading">¶</a></h2>
+<h2 id="access-method"><span class="section-number">2.3.1. </span>Access method<a class="headerlink" href="#access-method" title="Link to this heading">¶</a></h2>
 <section id="kernel">
-<span id="id1"></span><h3 id="kernel"><span class="section-number">2.2.1.1. </span>Kernel<a class="headerlink" href="#kernel" title="Link to this heading">¶</a></h3>
+<span id="id1"></span><h3 id="kernel"><span class="section-number">2.3.1.1. </span>Kernel<a class="headerlink" href="#kernel" title="Link to this heading">¶</a></h3>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>reboot
 </pre></div>
 </div>
 <p>Press Enter to enter uboot</p>
 </section>
 <section id="uboot">
-<span id="id2"></span><h3 id="uboot"><span class="section-number">2.2.1.2. </span>Uboot<a class="headerlink" href="#uboot" title="Link to this heading">¶</a></h3>
+<span id="id2"></span><h3 id="uboot"><span class="section-number">2.3.1.2. </span>Uboot<a class="headerlink" href="#uboot" title="Link to this heading">¶</a></h3>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>udp
 </pre></div>
 </div>
 </section>
 </section>
 <section id="instructions">
-<h2 id="instructions"><span class="section-number">2.2.2. </span>Instructions<a class="headerlink" href="#instructions" title="Link to this heading">¶</a></h2>
+<h2 id="instructions"><span class="section-number">2.3.2. </span>Instructions<a class="headerlink" href="#instructions" title="Link to this heading">¶</a></h2>
 <p>The development board enters Fastboot mode through the above method and connects to the PC through Ethernet. Use Fastboot to flash the image.</p>
 </section>
 <section id="command-line-interface">
-<h2 id="command-line-interface"><span class="section-number">2.2.3. </span>Command line interface<a class="headerlink" href="#command-line-interface" title="Link to this heading">¶</a></h2>
+<h2 id="command-line-interface"><span class="section-number">2.3.3. </span>Command line interface<a class="headerlink" href="#command-line-interface" title="Link to this heading">¶</a></h2>
 <p>Configure board IP</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenv<span class="w"> </span>ipaddr<span class="w"> </span>xx.xx.xx.xx
 setenv<span class="w"> </span>gatewayip<span class="w"> </span>xx.xx.xx.xx
@@ -439,7 +481,7 @@ setenv<span class="w"> </span>netmask<span class="w"> </span>xx.xx.xx.x
 </div>
 </section>
 <section id="pc-terminal-command">
-<h2 id="pc-terminal-command"><span class="section-number">2.2.4. </span>PC terminal command<a class="headerlink" href="#pc-terminal-command" title="Link to this heading">¶</a></h2>
+<h2 id="pc-terminal-command"><span class="section-number">2.3.4. </span>PC terminal command<a class="headerlink" href="#pc-terminal-command" title="Link to this heading">¶</a></h2>
 <p>You can operate a partition individually. The “xx.xx.xx.xx” in the following command is the board IP.</p>
 <p>Update the partition related to norflash:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<span class="w"> </span>oem<span class="w"> </span>interface:mtd
@@ -471,7 +513,7 @@ fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<s
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="uart_en.html" title="2.1. UART"
+            <a href="can_en.html" title="2.2. CAN"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -480,17 +522,17 @@ fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<s
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">2.1. </span>UART </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">2.2. </span>CAN </span>
               </div>
             </a>
           
           
-            <a href="faq_en.html" title="2.3. Usage recommendations and frequently asked questions"
+            <a href="faq_en.html" title="2.4. Usage recommendations and frequently asked questions"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">2.3. </span>Usage recommendations and frequently asked questions </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">2.4. </span>Usage recommendations and frequently asked questions </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -508,7 +550,7 @@ fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<s
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

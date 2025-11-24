@@ -1,0 +1,103 @@
+diff --git a/device/horizon/j6/buildfile/asw.build b/device/horizon/j6/buildfile/asw.build
+new file mode 100644
+index 000000000..0a18fe99c
+--- /dev/null
++++ b/device/horizon/j6/buildfile/asw.build
+@@ -0,0 +1,3 @@
++# A sample buildfile for mkqnx6fsimg
++[num_sectors=384k]
++[sector_size=4096]
+\ No newline at end of file
+diff --git a/device/horizon/j6/buildfile/bsw.build b/device/horizon/j6/buildfile/bsw.build
+new file mode 100644
+index 000000000..590a61b7c
+--- /dev/null
++++ b/device/horizon/j6/buildfile/bsw.build
+@@ -0,0 +1,3 @@
++# A sample buildfile for mkqnx6fsimg
++[num_sectors=128k]
++[sector_size=4096]
+\ No newline at end of file
+diff --git a/device/horizon/j6/partition_config_files/j6b-gpt.json b/device/horizon/j6/partition_config_files/j6b-gpt.json
+index 240dbd0d4..6256876fc 100644
+--- a/device/horizon/j6/partition_config_files/j6b-gpt.json
++++ b/device/horizon/j6/partition_config_files/j6b-gpt.json
+@@ -30,7 +30,8 @@
+ 	"boot": "boot_common",
+ 	"system": "system_common",
+ 	"basesystem": "basesystem_common",
+-	"app": "app_common",
++	"asw": "asw_common",
++	"bsw": "bsw_common",
+ 	"ota": "ota_common",
+ 	"log": "log_common",
+ 	"userdata": "userdata_common"
+diff --git a/device/horizon/j6/partition_config_files/sub_config/asw.json b/device/horizon/j6/partition_config_files/sub_config/asw.json
+new file mode 100644
+index 000000000..db6739331
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config/asw.json
+@@ -0,0 +1,18 @@
++{
++	"asw_common": {
++		"pre_cmd": [
++			"[ -d ${DEPLOY_ASW_DIR}/ ] || mkdir -p ${DEPLOY_ASW_DIR}/",
++			"[ ! -d ${SRC_INSTALL_DIR}/testcase ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/testcase ${DEPLOY_ASW_DIR}",
++			"[ ! -d ${SRC_INSTALL_DIR}/sample ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/sample ${DEPLOY_ASW_DIR}",
++			"[ ! -d ${SRC_INSTALL_DIR}/utils ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/utils/* ${DEPLOY_ASW_DIR}/utils",
++			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/asw.build ${DEPLOY_ASW_DIR} ${PRODUCT_IMAGE_DIR}/asw.img"
++		],
++		"depends": ["boot_a"],
++		"medium": "emmc",
++		"is_rootfs": true,
++		"ota_is_update": true,
++		"ota_update_mode": "image",
++		"part_type": "AB",
++		"size": "1536m"
++	}
++}
+\ No newline at end of file
+diff --git a/device/horizon/j6/partition_config_files/sub_config/bsw.json b/device/horizon/j6/partition_config_files/sub_config/bsw.json
+new file mode 100644
+index 000000000..2e36c602b
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config/bsw.json
+@@ -0,0 +1,15 @@
++{
++	"bsw_common": {
++		"pre_cmd": [
++			"[ -d ${DEPLOY_BSW_DIR}/ ] || mkdir -p ${DEPLOY_BSW_DIR}/",
++			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/bsw.build ${DEPLOY_BSW_DIR} ${PRODUCT_IMAGE_DIR}/bsw.img"
++		],
++		"depends": ["boot_a"],
++		"medium": "emmc",
++		"is_rootfs": true,
++		"ota_is_update": true,
++		"ota_update_mode": "image",
++		"part_type": "AB",
++		"size": "512m"
++	}
++}
+\ No newline at end of file
+diff --git a/device/horizon/j6/partition_config_files/sub_config/vbmeta.json b/device/horizon/j6/partition_config_files/sub_config/vbmeta.json
+index f8236e517..42bdd26b3 100644
+--- a/device/horizon/j6/partition_config_files/sub_config/vbmeta.json
++++ b/device/horizon/j6/partition_config_files/sub_config/vbmeta.json
+@@ -1,7 +1,7 @@
+ {
+ 	"vbmeta_common": {
+ 		"components":[],
+-		"depends": ["boot_a", "system_a", "basesystem_a", "app_a"],
++		"depends": ["boot_a", "system_a", "basesystem_a", "asw_a"],
+ 		"pre_cmd": [
+ 			"pack_avb_img.sh vbmeta vbmeta"
+ 		],
+@@ -15,7 +15,7 @@
+ 	},
+ 	"vbmeta_starfish_common": {
+ 		"components":[],
+-		"depends": ["boot_a", "system_a", "basesystem_a", "app_a"],
++		"depends": ["boot_a", "system_a", "basesystem_a", "asw_a"],
+ 		"pre_cmd": [
+ 			"pack_avb_img.sh vbmeta vbmeta"
+ 		],

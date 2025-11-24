@@ -14,6 +14,7 @@
 #include "hb_vin_data_info.h"
 #include "hb_vpm_data_info.h"
 #include "hb_vio_interface.h"
+#include "hb_mem_mgr.h"
 
 char g_cam_config[PATH_MAX] = "no input cam json";    // cam config_file
 char g_vpm_config[PATH_MAX] = "no input vpm json";
@@ -25,7 +26,7 @@ int g_yuv_y_size = 0;
 int g_out_x_size = 0;
 int g_out_y_size = 0;
 int g_pym_save = 0;
-int g_port_mask = 0;
+uint64_t g_port_mask = 0;
 int g_loop_count = 0;
 static int g_process_status = 1;
 
@@ -250,7 +251,9 @@ void dump_pym_buf(uint32_t pipe_id, pym_buffer_v3_t *pym_buf, int count)
 			 pym_buf->pym_img_info.frame_id, loop_count);
 		size = pym_buf->ds_out[i].height * pym_buf->ds_out[i].stride_size;
 		if (pym_buf->ds_out[i].addr[0] != NULL) {
+			hb_mem_invalidate_buf_with_vaddr((uint64_t)pym_buf->ds_out[i].addr[0], size);
 			if (pym_buf->ds_out[i].addr[1] != NULL) {
+				hb_mem_invalidate_buf_with_vaddr((uint64_t)pym_buf->ds_out[i].addr[1], size / 2);
 				dumpToFile2plane(file_name, pym_buf->ds_out[i].addr[0], pym_buf->ds_out[i].addr[1],
 						 size, size / 2);
 			} else {
@@ -283,6 +286,9 @@ int pym_feedback_worker_func(uint32_t pipe_id, int loop_count)
 
 	read_yuv420_file(g_yuv_file, src_vpm_buf.img_addr.addr[0], src_vpm_buf.img_addr.addr[1],
 			 src_vpm_buf.img_info.size[0]);
+
+	hb_mem_flush_buf_with_vaddr((uint64_t)src_vpm_buf.img_addr.addr[0], src_vpm_buf.img_info.size[0]);
+	hb_mem_flush_buf_with_vaddr((uint64_t)src_vpm_buf.img_addr.addr[1], src_vpm_buf.img_info.size[1]);
 
 	ret = hb_vio_run_pym(pipe_id, &src_vpm_buf);
 	if (ret < 0) {

@@ -42,6 +42,25 @@
 		reg = <0x0 0xCFE10000 0x0 0x10000>;
 	};
 
+#if HB_PKG_LANTINHV == 1
+	lantinhv_reserved: lantinhv_reserved@80A00000 {
+		compatible = "lantinhv_reserved";
+		reg = <0x0 0x80A00000 0x0 0x600000>;
+		no-map;
+		status = "okay";
+	};
+
+	lantinhv_log {
+		compatible = "hobot,lantinhv_log";
+		memory-region = <&lantinhv_reserved>;
+		log_shm_offset = <0x0>;
+		log_shm_size = <0x402000>;
+		vcpu_context_shm_offset = <0x402000>;
+		vcpu_context_shm_size = <0x10000>;
+		status = "okay";
+	};
+#endif
+
 	gic: interrupt-controller {
 		compatible = "arm,gic-v3";
 		#interrupt-cells = <3>;
@@ -103,6 +122,7 @@
 					<0x0 0x33710000 0x0 0x1000>;    // ufs wrap reg
 			ref-clk-freq = <26000000>;
 			lanes-per-direction = <2>;
+			pinctrl-refclk-cfg-spl = <0x338050f0 0x34>;	//reg and value
 			pinctrl-names = "default";
 			pinctrl-0 = <&hsi_ufs>;
 			ufstrim_reg_pa = <0xCDF701C>;

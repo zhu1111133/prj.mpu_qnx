@@ -216,6 +216,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU指导手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -414,7 +421,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC用户手册</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc用户手册</a>
       
     
     </li>
@@ -520,6 +527,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -558,30 +572,30 @@
 <section id="resource">
 <h2 id="resource"><span class="section-number">3.15.5.1. </span>Resource 配置<a class="headerlink" href="#resource" title="Link to this heading">¶</a></h2>
 <p>（1）根据J6X芯片类型在EB工具新建工程选择Target：</p>
-<img alt="../../../_images/image0.png" class="align-center" src="../../../_images/image0.png"/>
-<p>ResourceSubderivative信息会被部分模块获取，不匹配会报错</p>
-<img alt="../../../_images/image31.png" class="align-center" src="../../../_images/image31.png"/>
+<img alt="../../../_images/image02.png" class="align-center" src="../../../_images/image02.png"/>
+<p>ResourceSubderivative信息会被部分模块获取，不匹配会报错：</p>
+<img alt="../../../_images/image314.png" class="align-center" src="../../../_images/image314.png"/>
 </section>
 <section id="ecuc">
 <h2 id="ecuc"><span class="section-number">3.15.5.2. </span>EcuC 配置<a class="headerlink" href="#ecuc" title="Link to this heading">¶</a></h2>
 <p>配置一个EcucHardware，例如：</p>
-<img alt="../../../_images/image4.png" class="align-center" src="../../../_images/image4.png"/>
+<img alt="../../../_images/image48.png" class="align-center" src="../../../_images/image48.png"/>
 <p>配置一个PartitionCollection，以及具体的Partition分配定义，例如：</p>
-<img alt="../../../_images/image5.png" class="align-center" src="../../../_images/image5.png"/>
-<img alt="../../../_images/image6.png" class="align-center" src="../../../_images/image6.png"/>
+<img alt="../../../_images/image58.png" class="align-center" src="../../../_images/image58.png"/>
+<img alt="../../../_images/image64.png" class="align-center" src="../../../_images/image64.png"/>
 <p>具体的外设模块通过reference配置项关联EcucPartition。例如：</p>
-<img alt="../../../_images/image71.png" class="align-center" src="../../../_images/image71.png"/>
-<img alt="../../../_images/image81.png" class="align-center" src="../../../_images/image81.png"/>
+<img alt="../../../_images/image77.png" class="align-center" src="../../../_images/image77.png"/>
+<img alt="../../../_images/image87.png" class="align-center" src="../../../_images/image87.png"/>
 </section>
 <section id="os">
 <h2 id="os"><span class="section-number">3.15.5.3. </span>Os 配置<a class="headerlink" href="#os" title="Link to this heading">¶</a></h2>
 <p>配置一个OsApplication，例如：</p>
-<img alt="../../../_images/image91.png" class="align-center" src="../../../_images/image91.png"/>
+<img alt="../../../_images/image97.png" class="align-center" src="../../../_images/image97.png"/>
 <p>外设模块在EcuC模块配置了EcucPartition的关联项之后，</p>
 <p>需要通过OsAppEcucPartitionRef和OsApplicationCoreRef，</p>
 <p>将EcucPartition和EcucCoreDefinition关联起来。例如：</p>
-<img alt="../../../_images/image10.png" class="align-center" src="../../../_images/image10.png"/>
-<img alt="../../../_images/image11.png" class="align-center" src="../../../_images/image11.png"/>
+<img alt="../../../_images/image106.png" class="align-center" src="../../../_images/image106.png"/>
+<img alt="../../../_images/image1110.png" class="align-center" src="../../../_images/image1110.png"/>
 <p>从而决定具体外设的硬件资源工作在哪个核上。</p>
 </section>
 </section>

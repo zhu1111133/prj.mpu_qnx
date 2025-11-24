@@ -16,4 +16,4 @@
    ./api_basic_powerctl.rst
    ./api_basic_timesynchal.rst
    ./api_basic_ipcf/index.rst
-   ./api_basic_diagnosis_qnx.rst
+   ./api_basic_diagnosis.rst

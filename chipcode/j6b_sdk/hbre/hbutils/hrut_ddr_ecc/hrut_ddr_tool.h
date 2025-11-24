@@ -24,7 +24,7 @@
 		#define QUICKBOOT_OFFSET	(0x20000)
 		#define WRITE_SIZE		(64U * 1024U)
 	#else
-#define PARTNAME		"/userdata/block/platform/by-name/quickboot"
+		#define PARTNAME "/userdata/block/platform/by-name/quickboot"
 	#endif
 #endif
 
@@ -73,8 +73,11 @@ struct ddr_user_config
 	uint32_t 		reserved[11];
 };
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 int hrut_ddr_check(struct ddr_user_config *config);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 int32_t read_ddr_user_config(int ddr_para_fd, struct ddr_user_config *config);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 int32_t write_ddr_user_config(int ddr_para_fd, struct ddr_user_config *config);
 
 #endif // HRUT_DDR_TOOL_H_

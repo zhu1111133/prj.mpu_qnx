@@ -164,7 +164,7 @@ int32_t isp_algo_sensor_sensor_param_init(uint32_t hw_id, uint32_t slot_id, stru
 	// update sensor param
     ret_value = isp_get_isp_flow_id(hw_id, slot_id, &flow_id);
 	if ((HB_NULL != isp_sensor_cb_ops) && (0 == ret_value) && (0 == ret) && (get_ae_quick_start_flag() != 0u)) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		((struct sensor_isp_ops_s *)isp_sensor_cb_ops->cops)->sensor_update(flow_id, update, 1);
 		LOG(LOG_DEBUG, "[hw%d][fw%d] flag %d, init line %d, again %d, dgain %d.", hw_id, slot_id, flag,
 			update->line_buf[0], update->gain_buf[0], update->dgain_buf[0]);
@@ -913,15 +913,15 @@ int32_t isp_tuning_param_change(cmos_fsm_ptr_t p_fsm)
 
 	// change tuning param
 	sensor_fsm_t* p_sensor_fsm = &acamera_isp_ctx_ptr->fsmgr.sensor_fsm;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	sensor_private_t *priv = (sensor_private_t *)(p_sensor_fsm->drv_priv);
 	sensor_param_t *param = &priv->param;
 	ret = isp_get_isp_flow_id(hw_id, slot_id, &flow_id);
 	if ((ret == 0) && (0u != flag) && (HB_NULL != p_fsm->isp_iq_ops) && (HB_NULL != param->isp_sensor_ops)) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		((struct sensor_iq_ops_s *)p_fsm->isp_iq_ops->cops)->p_sensor_iq_change_rgbir_mode(flow_id, p_fsm->tuning_status);
 		// change led brightness
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		((struct sensor_isp_ops_s *)param->isp_sensor_ops->cops)->sensor_set_led(flow_id, brightness);
 		p_sensor_fsm->reload_calib = 1u;
 	}
@@ -939,7 +939,7 @@ int32_t isp_ir_remove_ratio_ctrl(AWB_fsm_t *p_fsm)
 	// change tuning param
 	ret = isp_get_isp_flow_id(hw_id, slot_id, &flow_id);
 	if ((ret == 0) && (HB_NULL != p_fsm->isp_iq_ops)) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		((struct sensor_iq_ops_s *)p_fsm->isp_iq_ops->cops)->p_sensor_iq_set_ir_remove_ratio(flow_id,
 			p_fsm->ir_ratio_ctrl, p_fsm->ir_ratio_out_id);
 	}
@@ -1185,13 +1185,13 @@ int32_t isp_combine_sensor_ae_ctrl(uint32_t hw_id, uint32_t slot_id, uint32_t fl
 		if ((combine->sensor_ctrl_ae_share_enable == 0u) || (m_acamera_isp_ctx_ptr == NULL)) {
 			return -1;
 		}
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		sensor_private_t *priv = m_acamera_isp_ctx_ptr->fsmgr.sensor_fsm.drv_priv;
 		sensor_param_t *param = &priv->param;
 		uint32_t m_flow_id = priv->param.flow_id;
 
 		if ((HB_NULL != param->isp_sensor_ops) && (0u != param->param_enable)) {
-			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 			((struct sensor_isp_ops_s *)param->isp_sensor_ops->cops)->sensor_update(m_flow_id, update, 0);
 			LOG(LOG_DEBUG, "[hw%d][slot%d][flow%d] ae share to [hw%d][slot%d][flow%d].", hw_id, slot_id, flow_id,
 				m_hw_id, m_slot_id, m_flow_id);
@@ -1249,13 +1249,13 @@ int32_t isp_combine_sensor_awb_ctrl(uint32_t hw_id, uint32_t slot_id, uint32_t f
 		if ((combine->sensor_ctrl_awb_share_enable == 0u) || (m_acamera_isp_ctx_ptr == NULL)) {
 			return -1;
 		}
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		sensor_private_t *priv = m_acamera_isp_ctx_ptr->fsmgr.sensor_fsm.drv_priv;
 		sensor_param_t *param = &priv->param;
 		uint32_t m_flow_id = priv->param.flow_id;
 
 		if ((HB_NULL != param->isp_sensor_ops) && (0u != param->param_enable)) {
-			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 			((struct sensor_isp_ops_s *)param->isp_sensor_ops->cops)->sensor_awb_para(m_flow_id, gain[0], gain[3], gain[1], gain[2], gain[4]);
 			LOG(LOG_DEBUG, "[hw%d][slot%d][flow%d] awb share to [hw%d][slot%d][flow%d].", hw_id, slot_id, flow_id,
 				m_hw_id, m_slot_id, m_flow_id);
@@ -2107,19 +2107,19 @@ void isp_module_init_ops(void)
 	};
 
 	if (isp_iq_cb_ops == NULL) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		isp_iq_cb_ops = vio_get_callback_ops(&isp_sensor_iq_cops, VIN_MODULE, COPS_6);
 	}
 	if (isp_sensor_cb_ops == NULL) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		isp_sensor_cb_ops = vio_get_callback_ops(&isp_sensor_common_ops, VIN_MODULE, COPS_4);
 	}
 	if (isp_ynr_cb_ops == NULL) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		isp_ynr_cb_ops = vio_get_callback_ops(&ynr_interface_cops, YNR_MODULE, COPS_0);
 	}
 	if (isp_cim_cb_ops == NULL) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		isp_cim_cb_ops = vio_get_callback_ops(&cim_interface_cops, VIN_MODULE, COPS_0);
 	}
 }

@@ -7,11 +7,16 @@
  */
 #define pr_fmt(fmt)    "[CIM stl]:" fmt
 
+#ifdef __linux__
 #include <linux/platform_device.h>
 #include <linux/hobot_diag_id.h>
 #include <linux/hobot_diag.h>
 #include <linux/module.h>
 #include <linux/init.h>
+#else
+#include "hobot_diag.h"
+#endif
+
 #include "hobot_cim_stl.h"
 #include "hobot_dev_cim.h"
 
@@ -165,6 +170,10 @@ static const struct cim_fusa_reg_map cpe_inject_map[] = {
 			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 0, 1, (u16)EventId_ParityErr},
 
 	//RGBIR_MISSION_INT
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	{RGBIR_MISSION_INT, 0, IPI0_DROP, RGBIR_DOMAIN, IPI0_INDEX,
+			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 0, 1, (u16)EventId_ParityErr},
+#endif
 	{RGBIR_MISSION_INT, 128, IPI2_DROP, RGBIR_DOMAIN, IPI2_INDEX,
 			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 0, 1, (u16)EventId_ParityErr},
 	{RGBIR_MISSION_INT, 192, IPI3_DROP, RGBIR_DOMAIN, IPI3_INDEX,
@@ -407,6 +416,39 @@ static const struct cim_fusa_reg_map cpe_inject_map[] = {
 			(u32)FIFO_MISSION_INT_SET_1, (u32)FIFO_MISSION_INT_STATUS_1, 6, 26, (u16)EventId_DataErr},
 	{CIM_FIFO_DMA_1_MISSION_INT, 64, ALL_IPIS_DROP, FIFO_DMA_DOMAIN, IPI1_INDEX,
 			(u32)FIFO_MISSION_INT_SET_2, (u32)FIFO_MISSION_INT_STATUS_2, 0, 32, (u16)EventId_DataErr},
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//YUV422TO420_MEM_CRC_MISSION_INT
+	{YUV422TO420_MEM_CRC_MISSION_INT, 0, ALL_IPIS_DROP, IPI_DOMAIN, IPI0_INDEX,
+			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 27, 1, (u16)EventId_DataErr},
+	{YUV422TO420_MEM_CRC_MISSION_INT, 1, ALL_IPIS_DROP, IPI_DOMAIN, IPI1_INDEX,
+			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 27, 1, (u16)EventId_DataErr},
+	{YUV422TO420_MEM_CRC_MISSION_INT, 2, ALL_IPIS_DROP, IPI_DOMAIN, IPI2_INDEX,
+			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 27, 1, (u16)EventId_DataErr},
+	{YUV422TO420_MEM_CRC_MISSION_INT, 3, ALL_IPIS_DROP, IPI_DOMAIN, IPI3_INDEX,
+			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 27, 1, (u16)EventId_DataErr},
+
+	// YUV422TO420_MISSION_INT
+	{YUV422TO420_MISSION_INT, 0, ALL_IPIS_DROP, IPI_DOMAIN, IPI0_INDEX,
+			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 25, 2, (u16)EventId_DataErr},
+	{YUV422TO420_MISSION_INT, 2, ALL_IPIS_DROP, IPI_DOMAIN, IPI0_INDEX,
+			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 28, 1, (u16)EventId_DataErr},
+
+	{YUV422TO420_MISSION_INT, 3, ALL_IPIS_DROP, IPI_DOMAIN, IPI1_INDEX,
+			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 25, 2, (u16)EventId_DataErr},
+	{YUV422TO420_MISSION_INT, 5, ALL_IPIS_DROP, IPI_DOMAIN, IPI1_INDEX,
+			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 28, 1, (u16)EventId_DataErr},
+
+	{YUV422TO420_MISSION_INT, 6, ALL_IPIS_DROP, IPI_DOMAIN, IPI2_INDEX,
+			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 25, 2, (u16)EventId_DataErr},
+	{YUV422TO420_MISSION_INT, 8, ALL_IPIS_DROP, IPI_DOMAIN, IPI2_INDEX,
+			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 28, 1, (u16)EventId_DataErr},
+
+	{YUV422TO420_MISSION_INT, 9, ALL_IPIS_DROP, IPI_DOMAIN, IPI3_INDEX,
+			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 25, 2, (u16)EventId_DataErr},
+	{YUV422TO420_MISSION_INT, 10, ALL_IPIS_DROP, IPI_DOMAIN, IPI3_INDEX,
+			(u32)CIM_MISSION_INT_SET_0, (u32)CIM_MISSION_INT_STATUS_0, 28, 1, (u16)EventId_DataErr},
+#endif
 };
 
 /**
@@ -475,6 +517,10 @@ static u16 cim_stl_cov_ecode(struct j6_cim_dev *cim, u16 err_code)
 
 	switch (cim->hw_id) {
 	case CIM0_HW_ID:
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		ecode = err_code + CIM0_ERR_CODE_DIF;
+		break;
+	#endif
 	case CIM1_HW_ID:
 	case CIM2_HW_ID:
 	case CIM3_HW_ID:
@@ -483,6 +529,15 @@ static u16 cim_stl_cov_ecode(struct j6_cim_dev *cim, u16 err_code)
 	case CIM4_HW_ID:
 	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 		ecode = err_code + CIM4_ERR_CODE_DIF;
+	#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+		ecode = err_code - CIM4_ERR_CODE_DIF;
+		if (ecode == YUV422TO420_MEM_CRC_MISSION_INT) {
+			ecode = YUV422TO420_MISSION_INT;
+		} else if (ecode == YUV422TO420_MISSION_INT) {
+			ecode = YUV422TO420_MEM_CRC_MISSION_INT;
+		} else {
+			/* Do Nothing */
+		}
 	#else
 		ecode = err_code - CIM4_ERR_CODE_DIF;
 	#endif
@@ -697,6 +752,11 @@ static u16 cim_hw_stl_check(struct j6_cim_dev *cim, u16 err_code, u8 *payload)
 	size = cim_stl_get_inject_map(cim->hw_id, &inject_map);
 	for (i = 0; i < size; i++) {
 		if (inject_map[i].err_code == err_code) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		if (cim->hw_id == CIM0_HW_ID && inject_map[i].ipi_index > IPI1_INDEX) {
+			continue;
+		}
+#endif
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
 			status = vio_hw_get_reg(cim_get_stl_base(cim, inject_map[i].domain_id, inject_map[i].ipi_index),
 						&cim_stl_regs[inject_map[i].reg_status]);
@@ -709,7 +769,7 @@ static u16 cim_hw_stl_check(struct j6_cim_dev *cim, u16 err_code, u8 *payload)
 
 			if (status != 0u) {
 				if (err_code == CIM_TIMESTAMP_PARITY_MISSION_INT) //W/A:SIGIP-5886
-					udelay(50);
+					osal_udelay(50);
 				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
 				vio_hw_set_reg(cim_get_stl_base(cim, inject_map[i].domain_id, inject_map[i].ipi_index),
 						&cim_stl_regs[inject_map[i].reg_status], status);
@@ -1204,7 +1264,7 @@ static s32 cim_stl_inject_cb(void *dev, struct diag_cb_info* cb_info)
 	fchm_err_code = cim_stl_cov_ecode(cim, fchm_err_code);
 	ret = cim_hw_injection(cim, fchm_err_code, err_source_id);
 
-	msleep(2);
+	osal_msleep(2);
 	cim_ipi_stl_enable_all(cim, 0u);
 	cim_stl_disable(cim);
 
@@ -1229,7 +1289,9 @@ static s32 cim_stl_inject_cb(void *dev, struct diag_cb_info* cb_info)
  * @callergraph
  * @design
  */
-static s32 cim_stl_check_selfcheck(struct cim_capacity *cim_cap, u16 ecode, u16 *source_id)
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static s32 cim_stl_check_selfcheck(struct j6_cim_dev *cim, struct cim_capacity *cim_cap, u16 ecode, u16 *source_id)
 {
 	u16 i;
 	s32 support = 0;
@@ -1247,6 +1309,16 @@ static s32 cim_stl_check_selfcheck(struct cim_capacity *cim_cap, u16 ecode, u16 
 			}
 			break;
 		case RGBIR_MISSION_INT:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			for (i = 0; i < CIM_IPI_MAX_NUM; i++) {
+				if (cim_cap->rgbir_support[i] == 1u) {
+					*source_id = 0u;
+					support = 1;
+					break;
+				}
+			}
+			break;
+#endif
 		case RGBIR_DCLS_MISSION_INT:
 		case RGBIR_MEM_CRC_MISSION_INT:
 			for (i = 0; i < CIM_IPI_MAX_NUM; i++) {
@@ -1279,6 +1351,17 @@ static s32 cim_stl_check_selfcheck(struct cim_capacity *cim_cap, u16 ecode, u16 
 			break;
 		case CIM_TIMESTAMP_PARITY_MISSION_INT:
 			break;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		case RAWS_MISSION_INT:
+		case RAWS_DCLS_MISSION_INT:
+			break;
+		case CIM_FIFO_DMA_1_MISSION_INT:
+			if (cim->hw_id != CIM0_HW_ID) {
+				*source_id = 0u;
+				support = 1;
+			}
+			break;
+#endif
 		default:
 			*source_id = 0u;
 			support = 1;
@@ -1304,12 +1387,18 @@ static s32 cim_stl_check_selfcheck(struct cim_capacity *cim_cap, u16 ecode, u16 
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static s32 cim_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
 {
 	u16 i, source_id;
 	s32 ret = 0;
 	struct j6_cim_dev *cim = NULL;
 	struct cim_capacity *cim_cap = NULL;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	u16 selfcheck_num = YUV422TO420_MISSION_INT;
+#else
+	u16 selfcheck_num = CIM_FIFO_DMA_1_MISSION_INT;
+#endif
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	cim = (struct j6_cim_dev *)dev;
@@ -1319,8 +1408,8 @@ static s32 cim_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
 	cim->stl_selfcheck = 1u;
 	cim_stl_enable(cim);
 	cim_ipi_stl_enable_all(cim, 1u);
-	for (i = CIM_MISSION_INT; i <= CIM_FIFO_DMA_1_MISSION_INT; i++) {
-		ret = cim_stl_check_selfcheck(cim_cap, i, &source_id);
+	for (i = CIM_MISSION_INT; i <= selfcheck_num; i++) {
+		ret = cim_stl_check_selfcheck(cim, cim_cap, i, &source_id);
 		if (ret == 0)
 			continue;
 
@@ -1330,7 +1419,7 @@ static s32 cim_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
 		if (ret < 0)
 			vio_err("%s: cim%d ecode %d selfcheck failed\n", __func__, cim->hw_id, i);
 	}
-	msleep(5);
+	osal_msleep(5);
 	cim_ipi_stl_enable_all(cim, 0u);
 	cim_stl_disable(cim);
 	cim->stl_selfcheck = 0u;
@@ -1559,7 +1648,9 @@ static void cim_stl_unregister(u32 hw_id)
  * @callergraph
  * @design
  */
-static int __init hobot_cim_stl_init(void)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int __init hobot_cim_stl_init(void)
 {
 	s32 ret = 0;
 	u32 i, j;
@@ -1592,7 +1683,9 @@ static int __init hobot_cim_stl_init(void)
  * @callergraph
  * @design
  */
-static void __exit hobot_cim_stl_exit(void)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+void __exit hobot_cim_stl_exit(void)
 {
 	u32 i;
 
@@ -1602,9 +1695,11 @@ static void __exit hobot_cim_stl_exit(void)
 	vio_info("%s: done\n", __func__);
 }
 
+#ifdef __linux__
 module_init(hobot_cim_stl_init);
 module_exit(hobot_cim_stl_exit);
 
 MODULE_AUTHOR("Sun Kaikai<kaikai.sun@horizon.auto>");
 MODULE_DESCRIPTION("CIM STL driver");
 MODULE_LICENSE("GPL v2");
+#endif

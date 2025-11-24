@@ -274,5 +274,3 @@ static const struct pinreg sdemmc_pins[] = {
 #endif
 
 #endif  // HOBOT_MMC_PINMUX_H_
-
-

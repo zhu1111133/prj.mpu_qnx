@@ -54,7 +54,6 @@
 //#include "imx_ccm.h"
 #include "mdio_if.h"
 #include "miibus_if.h"
-
 extern int iolevel;
 extern int g_disable_iolevel_check;
 #define	FDT_MODEL_LEN	80
@@ -665,6 +664,7 @@ dwceqos_mmio_dump_phy_regs(device_t dev)
 	}
 }
 
+#if 0
 /* Get ptp clock rate from dtb file for j6x. */
 static uint32_t
 dwceqos_hobotj6x_clk(device_t dev)
@@ -744,6 +744,7 @@ dwceqos_hobotj6x_clk(device_t dev)
 
 	return clk_frequency;
 }
+#endif
 
 static unsigned long
 dwceqos_mmio_read_clock_from_pll(device_t dev, int type)
@@ -767,7 +768,7 @@ dwceqos_mmio_read_clock_from_pll(device_t dev, int type)
 		break;
 	case DEVICE_TYPE_HJ6:
 		if (type == DWCEQOS_MAC_PTP_CLK) {
-			val = dwceqos_hobotj6x_clk(dev);
+			val = (unsigned long)J6_PTP_CLK;
 		}
 		break;
 	default:

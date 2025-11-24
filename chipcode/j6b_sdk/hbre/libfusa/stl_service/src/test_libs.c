@@ -157,7 +157,10 @@ static void user_stl_load(void)
 static enum stl_run_permit_u user_stl_run_permit(uint16_t module_id, uint16_t *permit)
 {
 #ifdef __QNX__
-    if (module_id == (uint16_t)ModuleId_Mdma2 || module_id == (uint16_t)ModuleId_Mdma3) {
+    if (module_id == (uint16_t)ModuleId_Mdma2 || module_id == (uint16_t)ModuleId_Mdma3 ||
+        module_id == (uint16_t)ModuleId_Gmac1 || module_id == (uint16_t)ModuleId_Gmac2 ||
+        module_id == (uint16_t)ModuleId_Xpcs0 || module_id == (uint16_t)ModuleId_Xpcs1) {
+        *permit = (uint16_t)STL_RUN_OK;
         return STL_RUN_OK;
     }
 #endif

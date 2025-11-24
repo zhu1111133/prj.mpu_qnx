@@ -22,8 +22,8 @@
     # Options specific to this BSP:
     #
     # [+raw]
-    [+keeplinked] startup-hobotj6x-evm -u arg -vvvvv -P4 -c clst0:0x03,clst1:0x0C,clst2:0x07,clst3:0x0B,clst4:0x0D,clst5:0x0E
-    #kdumper -C -v -w external
+    [+keeplinked] startup-hobotj6x-evm -u arg -vvvvv -P4 -c clst0:0x03,clst1:0x0C,clst2:0x07,clst3:0x0B,clst4:0x0D,clst5:0x0E, -W20000
+    kdumper -C -v -w external
     #kdumper-mem -b0x480000000 -l384 -v -c
 
     #######################################################################
@@ -86,6 +86,7 @@
 [type=link] /var/log=/tmp
 [type=link] /usr/tmp=/tmp
 [type=link] /data=/userdata
+[type=link] /app=/asw
 
 # linux system tools in QNX
 [type=link] /bin/killall=/bin/slay
@@ -294,9 +295,6 @@ fi
 [uid=0 gid=0 perms=644] /etc/pf.os=../../../install/etc/pf.os
 [uid=0 gid=0 perms=644] /etc/pf.conf=../../../install/etc/pf.conf
 [uid=0 gid=0 perms=644] /etc/slm/init_qnx.rc=../../../install/etc/slm/init_qnx.rc
-
-
-[uid=0 gid=0 perms=644] /opt/version=../../../install/etc/sw_version
 ################################################################################################
 ## PCI
 ################################################################################################
@@ -520,7 +518,7 @@ libiconv.so.1
 ## CJSON MINIZIP LIBHPATCHZ
 ###########################################################################
 [uid=0 gid=0 perms=644] /lib/libminizip.so=../../../install/aarch64le/lib/libminizip.so.1
-[uid=0 gid=0 perms=644] /lib/libccjson.so=../../../install/aarch64le/lib/libccjson.so.1
+[uid=0 gid=0 perms=644] /lib/libcjson.so=../../../install/aarch64le/lib/libcjson.so.1
 [uid=0 gid=0 perms=644] /lib/libhpatchz.so=../../../install/aarch64le/lib/libhpatchz.so.1
 
 [uid=0 gid=0 perms=755] /sbin/boardinfo=../../../install/aarch64le/sbin/boardinfo

@@ -494,9 +494,9 @@ uint32_t hb_efuse_destroy_key(uint8_t \*nouce, uint32_t nouce_size,
     {
         uint32_t res;
 
-		res = hb_efuse_destroy_key(hsm_debug_nouce, 32,
-						hsm_debug_ktk_iv, 12,
-						hsm_debug_gmac, 16);
+        res = hb_efuse_destroy_key(hsm_debug_nouce, 32,
+                        hsm_debug_ktk_iv, 12,
+                        hsm_debug_gmac, 16);
         if(res != 0)
         {
             printf("hb_efuse_destroy_key fail,res=0x%x\n",res);
@@ -585,7 +585,7 @@ Unique Id获取：
             res = hb_autosense_read(bank_num, &((uint32_t *)rd_buf)[bank_num]);
             if(res != 0)
             {
-            printf("autosense wr bank(%d) fail,res=0x%x\n",bank_num,res);
+            printf("autosense rd bank(%d) fail,res=0x%x\n",bank_num,res);
             return res;
         }
         printf("autosense rd bank(%d) val=0x%x success\n",bank_num,((uint32_t *)rd_buf)[bank_num]);

@@ -183,8 +183,12 @@ Hrh 使用 Enhanced FIFO：
 FIFO的深度与关联的控制器所使用的CAN硬件通道相关。
 值得注意的是，FIFO资源并不可以拆分给多个Hrh进行使用，仅可配置给一个Hrh。
 
-CAN0~CAN3 FIFO 深度为 64byte*8；
-CAN4~CAN9 FIFO 深度为 64byte*32。
+
+
+
+CAN0~CAN2 FIFO 深度为 64byte*8；
+CAN3~CAN5 FIFO 深度为 64byte*32。
+
 
 Filter的配置说明详情见 `激活 FIFO 及 FIFO Filter类型配置（Optional）`_。
 

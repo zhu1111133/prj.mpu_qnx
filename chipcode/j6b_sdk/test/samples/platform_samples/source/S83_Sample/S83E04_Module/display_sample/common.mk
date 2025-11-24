@@ -36,7 +36,8 @@ DEST_DIR = $(PROJECT_ROOT)/../../../../../../../install/aarch64le/sample/S83_Sam
 POST_INSTALL = \
     @echo "Copying display test files to $(DEST_DIR)"; \
     mkdir -p $(DEST_DIR); \
+    mkdir -p $(DEST_DIR)/cfg; \
     mkdir -p $(DEST_DIR)/script; \
-    cp -r $(CFG_DIR) $(DEST_DIR); \
+    cp -r $(CFG_DIR)/j6b_qnx/* $(DEST_DIR)/cfg/; \
     cp -r $(RES_DIR) $(DEST_DIR); \
     cp $(PROJECT_ROOT)/display_sample.sh $(DEST_DIR)/script

@@ -29,7 +29,7 @@ int sample_share_pool()
 	hb_mem_share_pool_t pool = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_share_pool\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
@@ -90,7 +90,7 @@ int sample_share_pool()
 		printf("hb_mem_module_close failed\n");
 		return ret;
 	}
-	printf("sample_share_pool done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -106,7 +106,7 @@ int sample_share_pool_fork_process_scenario()
 	int32_t status;
 
 	printf("=================================================\n");
-	printf("Ready to sample_share_pool_fork_process_scenario\n");
+	printf("Ready to %s\n", __func__);
 
 	socketpair(AF_UNIX, SOCK_STREAM, 0, sd);
 
@@ -273,7 +273,7 @@ int sample_share_pool_fork_process_scenario()
 		close(sd[1]);
 		printf("[%d:%d] parent quit\n", getpid(), getppid());
 	}
-	printf("sample_share_pool_fork_process_scenario done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;

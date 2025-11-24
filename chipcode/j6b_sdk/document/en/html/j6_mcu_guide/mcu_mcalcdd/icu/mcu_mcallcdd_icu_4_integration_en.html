@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -343,17 +350,19 @@
         </li>
         <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.9.5.2. Memmap</a>
         </li>
-        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.9.5.3. Multicore Support</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#irq" class="md-nav__link">3.9.5.3. IRQ</a>
+        </li>
+        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.9.5.4. Multicore Support</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#limitations" class="md-nav__link">3.9.5.3.1. Limitations</a>
+        <li class="md-nav__item"><a href="#limitations" class="md-nav__link">3.9.5.4.1. Limitations</a>
         </li>
-        <li class="md-nav__item"><a href="#icu-interrupt-core-binding-instructions" class="md-nav__link">3.9.5.3.2. ICU Interrupt Core Binding Instructions</a>
+        <li class="md-nav__item"><a href="#icu-interrupt-core-binding-instructions" class="md-nav__link">3.9.5.4.2. ICU Interrupt Core Binding Instructions</a>
         </li>
-        <li class="md-nav__item"><a href="#icu-multicore-eb-configuration-method" class="md-nav__link">3.9.5.3.3. ICU Multicore EB Configuration Method</a>
+        <li class="md-nav__item"><a href="#icu-multicore-eb-configuration-method" class="md-nav__link">3.9.5.4.3. ICU Multicore EB Configuration Method</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.4. Other</a>
+        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.5. Other</a>
         </li></ul>
             </nav>
         </li>
@@ -423,7 +432,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -529,6 +538,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -549,17 +572,19 @@
         </li>
         <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.9.5.2. Memmap</a>
         </li>
-        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.9.5.3. Multicore Support</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#irq" class="md-nav__link">3.9.5.3. IRQ</a>
+        </li>
+        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.9.5.4. Multicore Support</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#limitations" class="md-nav__link">3.9.5.3.1. Limitations</a>
+        <li class="md-nav__item"><a href="#limitations" class="md-nav__link">3.9.5.4.1. Limitations</a>
         </li>
-        <li class="md-nav__item"><a href="#icu-interrupt-core-binding-instructions" class="md-nav__link">3.9.5.3.2. ICU Interrupt Core Binding Instructions</a>
+        <li class="md-nav__item"><a href="#icu-interrupt-core-binding-instructions" class="md-nav__link">3.9.5.4.2. ICU Interrupt Core Binding Instructions</a>
         </li>
-        <li class="md-nav__item"><a href="#icu-multicore-eb-configuration-method" class="md-nav__link">3.9.5.3.3. ICU Multicore EB Configuration Method</a>
+        <li class="md-nav__item"><a href="#icu-multicore-eb-configuration-method" class="md-nav__link">3.9.5.4.3. ICU Multicore EB Configuration Method</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.4. Other</a>
+        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.5. Other</a>
         </li></ul>
             </nav>
         </li>
@@ -699,10 +724,37 @@ every reset.</p></td>
 </tbody>
 </table>
 </section>
+<section id="irq">
+<h2 id="irq"><span class="section-number">3.9.5.3. </span>IRQ<a class="headerlink" href="#irq" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>ISR Function</strong></p></td>
+<td><p><strong>IRQ</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Gpio0_ExtIsr</p></td>
+<td><p>55</p></td>
+<td><p>Gpio Mode</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gpio1_ExtIsr</p></td>
+<td><p>56</p></td>
+<td><p>Gpio Mode</p></td>
+</tr>
+<tr class="row-even"><td><p>Gpio2_ExtIsr</p></td>
+<td><p>171</p></td>
+<td><p>Gpio Mode</p></td>
+</tr>
+<tr class="row-odd"><td><p>Icu_Lld_Pwm0Isr</p></td>
+<td><p>78</p></td>
+<td><p>Pwm Mode</p></td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="multicore-support">
-<h2 id="multicore-support"><span class="section-number">3.9.5.3. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
+<h2 id="multicore-support"><span class="section-number">3.9.5.4. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
 <section id="limitations">
-<h3 id="limitations"><span class="section-number">3.9.5.3.1. </span>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h3>
+<h3 id="limitations"><span class="section-number">3.9.5.4.1. </span>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>For J6B, there are three GPIO groups: GPIO0, GPIO1, and GPIO_AON. The IO pins within the same GPIO group can only be assigned to a single core and cannot be shared across cores.</p></li>
 <li><p>PWM channels corresponding to the same PWM IP can only be bound to a single core and cannot be shared across cores.</p></li>
@@ -712,18 +764,12 @@ every reset.</p></td>
 </ul>
 </section>
 <section id="icu-interrupt-core-binding-instructions">
-<h3 id="icu-interrupt-core-binding-instructions"><span class="section-number">3.9.5.3.2. </span>ICU Interrupt Core Binding Instructions<a class="headerlink" href="#icu-interrupt-core-binding-instructions" title="Link to this heading">¶</a></h3>
+<h3 id="icu-interrupt-core-binding-instructions"><span class="section-number">3.9.5.4.2. </span>ICU Interrupt Core Binding Instructions<a class="headerlink" href="#icu-interrupt-core-binding-instructions" title="Link to this heading">¶</a></h3>
 <p>The following figure illustrates an ICU interrupt core binding method based on the OS configuration tool, which customers can use as a reference:</p>
-<p>Examples:</p>
-<ul class="simple">
-<li><p>Core0 configures GPIO group 0 interrupt Gpio_Icu0ExtIsr, interrupt number: 68.</p></li>
-<li><p>Core1 configures GPIO group 1 interrupt Gpio_Icu1ExtIsr, interrupt number: 69.</p></li>
-<li><p>Core1 configures PWM interrupt Pwm_Generic0Isr, interrupt number: 111.</p></li>
-<li><p>Core2 configures GPIO group 2 (AON domain) interrupt Gpio_Icu3ExtIsr, interrupt number: 361.</p></li>
-</ul>
+<img alt="../../../_images/Icu_muticore1.png" class="align-center" src="../../../_images/Icu_muticore1.png"/>
 </section>
 <section id="icu-multicore-eb-configuration-method">
-<h3 id="icu-multicore-eb-configuration-method"><span class="section-number">3.9.5.3.3. </span>ICU Multicore EB Configuration Method<a class="headerlink" href="#icu-multicore-eb-configuration-method" title="Link to this heading">¶</a></h3>
+<h3 id="icu-multicore-eb-configuration-method"><span class="section-number">3.9.5.4.3. </span>ICU Multicore EB Configuration Method<a class="headerlink" href="#icu-multicore-eb-configuration-method" title="Link to this heading">¶</a></h3>
 <p>ICU supports configuring different GPIO groups or PWM IPs to specific cores using the EB tool. The configuration method is shown in the figure below:</p>
 <img alt="../../../_images/Icu_muticore2.png" class="align-center" src="../../../_images/Icu_muticore2.png"/>
 <ul class="simple">
@@ -733,7 +779,7 @@ every reset.</p></td>
 </section>
 </section>
 <section id="other">
-<h2 id="other"><span class="section-number">3.9.5.4. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
+<h2 id="other"><span class="section-number">3.9.5.5. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
 <p>None.</p>
 </section>
 </section>
@@ -785,7 +831,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

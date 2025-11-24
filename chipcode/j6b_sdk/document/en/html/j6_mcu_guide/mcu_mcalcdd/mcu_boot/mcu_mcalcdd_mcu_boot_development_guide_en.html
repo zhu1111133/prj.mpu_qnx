@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -358,7 +365,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -470,7 +477,9 @@
         </li>
         <li class="md-nav__item"><a href="#rom-bootcount-description" class="md-nav__link">3.24.5.13. ROM BootCount Description</a>
         </li>
-        <li class="md-nav__item"><a href="#sbl-board-level-customization-architecture" class="md-nav__link">3.24.5.14. SBL Board-Level Customization Architecture</a>
+        <li class="md-nav__item"><a href="#ivf-update-api-usage-instructions" class="md-nav__link">3.24.5.14. IVF Update API Usage Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl-board-level-customization-architecture" class="md-nav__link">3.24.5.15. SBL Board-Level Customization Architecture</a>
         </li></ul>
             </nav>
         </li>
@@ -497,6 +506,13 @@
     
     
       <a href="mcu_mcalcdd_mcu_boot_gpio_en.html" class="md-nav__link">3.24.8. MCU Boot GPIO Operation Instructions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_mcu_boot_hscp_en.html" class="md-nav__link">3.24.9. MCU Boot Configuration HSCP Description</a>
       
     
     </li></ul>
@@ -562,6 +578,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -604,7 +634,9 @@
         </li>
         <li class="md-nav__item"><a href="#rom-bootcount-description" class="md-nav__link">3.24.5.13. ROM BootCount Description</a>
         </li>
-        <li class="md-nav__item"><a href="#sbl-board-level-customization-architecture" class="md-nav__link">3.24.5.14. SBL Board-Level Customization Architecture</a>
+        <li class="md-nav__item"><a href="#ivf-update-api-usage-instructions" class="md-nav__link">3.24.5.14. IVF Update API Usage Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl-board-level-customization-architecture" class="md-nav__link">3.24.5.15. SBL Board-Level Customization Architecture</a>
         </li></ul>
             </nav>
         </li>
@@ -738,8 +770,20 @@ When image download or verification fails, the boot log will display the SBL ver
 <li><p>The ROM bootcount is only cleared to 0 when the system successfully enters the kernel. If a test case fails to enter the kernel normally, the MCU side must proactively call the <cite>Bl_ClearBootCount</cite> interface to clear the ROM bootcount to 0.</p></li>
 </ol>
 </section>
+<section id="ivf-update-api-usage-instructions">
+<h2 id="ivf-update-api-usage-instructions"><span class="section-number">3.24.5.14. </span>IVF Update API Usage Instructions<a class="headerlink" href="#ivf-update-api-usage-instructions" title="Link to this heading">¶</a></h2>
+<p>For more information about the API, please refer to: <a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#loadimage-updateivf"><span class="std std-ref">LoadImage_UpdateIVF</span></a>。</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>This interface will call the underlying Flash read and write interface during execution.
+Before calling this function, ensure that the Flash module is correctly initialized. During execution, avoid concurrent execution with other Flash operations to prevent resource conflicts or data anomalies.</p>
+</div>
+<p>API usage examples:</p>
+<p>To avoid concurrent execution of Flash operations, it is recommended to call this API in the <strong>Core0_OsTask_BswBg_10ms</strong> task.
+For specific usage, please refer to the <cite>Boot_UpdateIVF_Test</cite> function implementation, which is located in the following path: mcu/Service/Cmd_Utility/boot_cmd/src/BootIVF_cmd.c</p>
+</section>
 <section id="sbl-board-level-customization-architecture">
-<h2 id="sbl-board-level-customization-architecture"><span class="section-number">3.24.5.14. </span>SBL Board-Level Customization Architecture<a class="headerlink" href="#sbl-board-level-customization-architecture" title="Link to this heading">¶</a></h2>
+<h2 id="sbl-board-level-customization-architecture"><span class="section-number">3.24.5.15. </span>SBL Board-Level Customization Architecture<a class="headerlink" href="#sbl-board-level-customization-architecture" title="Link to this heading">¶</a></h2>
 <p id="id4">To meet functional configuration needs of specific IO and other board-level customization, SBL includes a board customization framework for customer use.</p>
 <ol class="arabic simple">
 <li><p>Framework Overview</p></li>
@@ -820,7 +864,7 @@ When image download or verification fails, the boot log will display the SBL ver
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>
