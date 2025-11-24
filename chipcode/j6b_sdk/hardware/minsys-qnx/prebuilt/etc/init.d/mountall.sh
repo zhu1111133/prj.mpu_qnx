@@ -123,31 +123,46 @@ function qtd_enable
 
 function mount_all
 {
-	qtd_enable
-	qtd_enable_ret=$?
-
-	get_slot_suffix
-	if [ "$qtd_enable_ret" -eq 1 ]; then
-		mount_part system"$slot_suffix" qtd
-	else
-		mount_part system"$slot_suffix"
-	fi
-	mount_part log
-	record_timestamp mount
-	mount_part asw"$slot_suffix"
-	mount_part bsw"$slot_suffix"
-	mount_part basesystem"$slot_suffix"
+    mount_part log
+    record_timestamp mount
 	mount_part ota
-	mount_part userdata
-	mount_part calib
-	#mount -ur /app
-	mkdir -p /userdata/tmp
-	mkdir -p /userdata/vrte_dlt
-	mkqnx6fs -q /dev/ram0
-	mount -t qnx6 /dev/ram0 /userdata/tmp
+    # Check if esme exists and execute it
+    mkqnx6fs -q /dev/ram0
+    mount -t qnx6 /dev/ram0 /userdata/tmp
 	mkdir -p /log/coredump/
-	rm -rf /tmp/initrc.pid
-	touch /tmp/initrc.pid
+	# After mount_part asw"$slot_suffix"
+	ESME_PATH="/ota/target_dir/start.sh"
+	LOGFILE="/ota/initrc.log"
+
+	if [ -x "$ESME_PATH" ]; then
+		echo "$(date '+%Y-%m-%d %H:%M:%S.%3N') [INFO] esme found at $ESME_PATH, executing..." >> $LOGFILE
+		"$ESME_PATH" || slog "Failed to execute esme script"
+	else
+		echo "$(date '+%Y-%m-%d %H:%M:%S.%3N') [WARN] esme not found at $ESME_PATH" >> $LOGFILE
+	fi
+	qtd_enable
+    qtd_enable_ret=$?
+
+    get_slot_suffix
+	
+    if [ "$qtd_enable_ret" -eq 1 ]; then
+        mount_part system"$slot_suffix" qtd
+    else
+        mount_part system"$slot_suffix"
+    fi
+
+	mount_part asw"$slot_suffix"
+    mount_part bsw"$slot_suffix"
+    mount_part basesystem"$slot_suffix"
+    mount_part userdata
+    mount_part calib
+
+    mkdir -p /userdata/tmp
+    mkdir -p /userdata/vrte_dlt
+
+
+    rm -rf /tmp/initrc.pid
+    touch /tmp/initrc.pid
 }
 
 function create_mtd_alias
