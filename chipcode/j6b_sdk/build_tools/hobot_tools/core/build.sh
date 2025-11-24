@@ -168,6 +168,42 @@ function docker_cleanup()
 	fi
 }
 
+function update_software_version()
+{
+HEADER_FILE="../../mcubin/ppj_fvg4/build_version_info.h"
+	if [ -f "$HEADER_FILE" ]; then
+    	MCU_commit=$(grep "RBVINFO_BUILD_GIT_COMMIT_ID" "$HEADER_FILE" \
+    	    | sed -E "s/.*\{(.*)\}.*/\1/" \
+    	    | tr -d " ',")
+	fi
+	MPU_commit="${MPU_commit:-$(git rev-parse HEAD | cut -c1-12)}"
+	# TODO Optimize the format of the software version number, "base version + commit id"
+	ID_NAME=$(id -u -n)
+	sw_version="$ID_NAME@$(hostname) "
+	if [ -n "${SW_version}" ]; then
+		sw_version="${SW_version}"
+	fi
+	if [ "$qnx" = "y" ]; then
+		if [ ! -f "${HR_TOP_DIR}/install/etc/sw_version" ]; then
+			touch "${HR_TOP_DIR}/install/etc/sw_version"
+		fi
+        echo "SW_Version: ${sw_version}" > "${HR_TOP_DIR}"/install/etc/sw_version
+		echo "MCU_commit: ${MCU_commit}" >> "${HR_TOP_DIR}"/install/etc/sw_version
+		echo "MPU_commit: ${MPU_commit}" >> "${HR_TOP_DIR}"/install/etc/sw_version
+		if [ ! -d "${TARGET_DEPLOY_DIR}/opt" ]; then
+			mkdir -p "${TARGET_DEPLOY_DIR}"/opt
+		fi
+		cp "${HR_TOP_DIR}"/install/etc/sw_version "${TARGET_DEPLOY_DIR}"/opt/version
+	else
+		if [ -d "${TARGET_DEPLOY_DIR}/opt" ]; then
+			echo "${version}" > "${TARGET_DEPLOY_DIR}"/opt/version
+		else
+			echo "Please . envsetup.sh to uncompress rootfs pkg"
+			exit 1
+		fi
+	fi
+}
+
 function update_system_version()
 {
 	# TODO Optimize the format of the system version number, "base version + date"
@@ -447,6 +483,7 @@ function build_img
 		PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
 		update_system_version
 		update_runtime_config
+		update_software_version
 	else
 		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/version ]; then
 			update_system_version
@@ -455,6 +492,10 @@ function build_img
 		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/runtime_config ] || [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/hb-fstab ]; then
 			update_runtime_config
 		fi
+
+		if [ ! -f "${TARGET_DEPLOY_DIR}"/opt/version ]; then
+            update_software_version
+        fi
 	fi
 
 	partitions.py -m "${@:1}"

@@ -294,6 +294,9 @@ fi
 [uid=0 gid=0 perms=644] /etc/pf.os=../../../install/etc/pf.os
 [uid=0 gid=0 perms=644] /etc/pf.conf=../../../install/etc/pf.conf
 [uid=0 gid=0 perms=644] /etc/slm/init_qnx.rc=../../../install/etc/slm/init_qnx.rc
+
+[uid=0 gid=0 perms=644] /opt/version=../../../install/etc/sw_version
+
 ################################################################################################
 ## PCI
 ################################################################################################
