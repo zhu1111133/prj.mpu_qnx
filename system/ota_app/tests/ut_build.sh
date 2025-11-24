@@ -17,7 +17,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # ------------------ set lib path
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../" && pwd)"
-COMPONENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../" && pwd)"
+OTA_APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../" && pwd)"
 OTA_UT_LIB_DIR="$PROJECT_DIR/autosar_adaptive/vrte_linux/prebuilds/x86_64/sdk/lib"
 
 # # ------------------ set UT package path
@@ -53,7 +53,7 @@ OTA_UT_LIB_DIR="$PROJECT_DIR/autosar_adaptive/vrte_linux/prebuilds/x86_64/sdk/li
 # export LD_LIBRARY_PATH="$OTA_UT_LIB_DIR:$LD_LIBRARY_PATH" ##export .so
 # echo "Exported LD_LIBRARY_PATH=$LD_LIBRARY_PATH"
 
-export CMAKE_PREFIX_PATH="$CMAKE_PREFIX_PATH:$PROJECT_DIR/autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/lib/cmake"
+export CMAKE_PREFIX_PATH="$PROJECT_DIR/autosar_adaptive/vrte_qnx/prebuilds/x86_64/sdk/lib/cmake"
 export CMAKE_PREFIX_PATH="$CMAKE_PREFIX_PATH:$PROJECT_DIR/autosar_adaptive/vrte_tool_qnx8/vrte_fs_processor_cli/lib/cmake"
 # export CMAKE_PREFIX_PATH="$CMAKE_PREFIX_PATH:/usr/local/lib/"
 echo "Exported CMAKE_PREFIX_PATH=$CMAKE_PREFIX_PATH"
@@ -81,11 +81,16 @@ cd "$BUILD_DIR" || exit 1
 CMAKE_MODULE_PATH="$CMAKE_MODULE_PATH;$PROJECT_DIR/autosar_adaptive/vrte_tool_qnx8/vrteb/bin/modules"
 echo "CMAKE_MODULE_PATH=$CMAKE_MODULE_PATH"
 
+MOCKS_DIR="$OTA_APP_DIR/tests/mocks"
+SDK_INCLUDE="$PROJECT_DIR/autosar_adaptive/vrte_qnx/prebuilds/x86_64/sdk/include"
+
 cmake \
     -DCMAKE_MODULE_PATH="$CMAKE_MODULE_PATH" \
-    -DENABLE_GTEST=ON \
-    -DCMAKE_CXX_FLAGS="-D__QNX__" \
-    "$COMPONENT_DIR" || {
+    -DCMAKE_CXX_FLAGS=" \
+        -I$SDK_INCLUDE \
+        -I$MOCKS_DIR \
+        " \
+    "$SCRIPT_DIR" || {
     echo "Config MARCO CMAKE with vrteb_fs_cli failed "
     exit 1
 }

@@ -1,11 +1,11 @@
-
-
 /// ==============================================================================
 /// C O P Y R I G H T
 /// ------------------------------------------------------------------------------
 /// Copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
 ///
 /// The reproduction, distribution and utilization of this file as
+/// well as the communication of its contents to others without express
+/// authorization is prohibited. Offenders will be held liable for the
 /// well as the communication of its contents to others without express
 /// authorization is prohibited. Offenders will be held liable for the
 /// payment of damages. All rights reserved in the event of the grant
@@ -26,58 +26,62 @@
 #pragma GCC diagnostic pop
 #include <memory>
 
-#define private public
+#include "FunctionManager_private_wrap.hpp"
 
-#include <thread>
-#include <chrono>
-#include "typesdefine.hpp"
-#include "logger.hpp"
-#include "consolechannel.hpp"
-#include "logcontextcapturer.hpp"
-#include "monkey.hpp"
-#include "jsonpersistence.hpp"
-///home/xbe3szh/Desktop/test/UT_SWupdate/SWUP_UT/Ucmm/mocks/requesterprovider/requesterprovider.hpp
+// #include <thread>
+// #include <chrono>
+// #include "typesdefine.hpp"
+// #include "logger.hpp"
+// #include "consolechannel.hpp"
+// #include "logcontextcapturer.hpp"
+// #include "monkey.hpp"
+// #include "jsonpersistence.hpp"
+// ///home/xbe3szh/Desktop/test/UT_SWupdate/SWUP_UT/Ucmm/mocks/requesterprovider/requesterprovider.hpp
 
-///home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/system/swupdate/src/app
-//#include "FunctionManager_UT.hpp"
-#include "otaclient/Common/componentParameterRef.hpp"
-//#include "Ucmm/Common/componentParameterRef.hpp"
-#include "system/swupdate/src/app/otaclient/Components/FunctionManager/inc/functionmanager.hpp"
-#include "system/swupdate/src/app/otaclient/Components/UcmmRequester/inc/ucmmrequester.hpp"
-#include "system/swupdate/src/app/otaclient/Components/StmRequester/inc/stmrequester.hpp"
+// ///home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/app
+// //#include "FunctionManager_UT.hpp"
+// #include "componentParameterRef.hpp"
+// //#include "Ucmm/Common/componentParameterRef.hpp"
+// // #include "functionmanager.hpp"
+// #include "ucmmrequester.hpp"
+// // #include "app/otaclient/Components/StmRequester/inc/stmrequester.hpp"
 
-#include "system/swupdate/src/app/otaclient/Common/message_fun.hpp"
-#include "system/swupdate/src/app/otaclient/Common/message_security.hpp"
-#include "system/swupdate/src/app/otaclient/Common/message_ucmm.hpp"
-#include "system/swupdate/src/app/otaclient/Common/message_da.hpp"
-#include "system/swupdate/src/app/otaclient/Common/message_diag.hpp"
-///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/VpkgFunctionManager/inc/functionmanager.hpp
-//src/app/Ucmm/Components/VpkgFunctionManager/inc/functionmanager.hpp
-#include "system/swupdate/src/app/Ucmm/Components/VpkgFunctionManager/inc/functionmanager.hpp"
+// #include "message_fun.hpp"
+// #include "message_security.hpp"
+// #include "message_ucmm.hpp"
+// #include "message_da.hpp"
+// #include "message_diag.hpp"
+// ///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/VpkgFunctionManager/inc/functionmanager.hpp
+// //src/app/Ucmm/Components/VpkgFunctionManager/inc/functionmanager.hpp
+// #include "app/Ucmm/Components/VpkgFunctionManager/inc/functionmanager.hpp"
 
-#include "system/swupdate/src/app/Ucm/Components/PkgFunctionManager/inc/functionmanager.hpp"
+// #include "app/Ucm/Components/PkgFunctionManager/inc/functionmanager.hpp"
 
-///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmRequester/inc/ucmrequestermanager.hpp
-#include "system/swupdate/src/app/Ucmm/Components/UcmRequester/inc/ucmrequestermanager.hpp"
+// ///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmRequester/inc/ucmrequestermanager.hpp
+// #include "app/Ucmm/Components/UcmRequester/inc/ucmrequestermanager.hpp"
 
-///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmmProvider/inc/ucmmprovider.hpp
-#include "system/swupdate/src/app/Ucmm/Components/UcmmProvider/inc/ucmmprovider.hpp"
-///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucm/Components/UcmProvider/inc/ucmprovider.hpp
-#include "system/swupdate/src/app/Ucm/Components/UcmProvider/inc/ucmprovider.hpp"
-///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucm/Components/UcmProvider/inc/ucmprovider.hpp
-//#include "src/app/Ucm/Components/UcmProvider/inc/ucmprovider.hpp"
+// ///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmmProvider/inc/ucmmprovider.hpp
+// #include "app/Ucmm/Components/UcmmProvider/inc/ucmmprovider.hpp"
+// ///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucm/Components/UcmProvider/inc/ucmprovider.hpp
+// #include "app/Ucm/Components/UcmProvider/inc/ucmprovider.hpp"
+// ///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucm/Components/UcmProvider/inc/ucmprovider.hpp
+// //#include "src/app/Ucm/Components/UcmProvider/inc/ucmprovider.hpp"
 
-///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmRequester/inc/ucmrequester.hpp
+// ///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmRequester/inc/ucmrequester.hpp
 
-//#include "src/app/Ucmm/Components/UcmRequester/inc/proxymanager.hpp"
-//#include "src/app/Ucmm/Components/UcmRequester/inc/ucmrequester.hpp"
+// //#include "src/app/Ucmm/Components/UcmRequester/inc/proxymanager.hpp"
+// //#include "src/app/Ucmm/Components/UcmRequester/inc/ucmrequester.hpp"
 
-///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmmProvider/inc/ucmmprovider.hpp
-//#include "src/app/Ucmm/Components/UcmmProvider/inc/ucmmprovider.hpp"
+// ///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmmProvider/inc/ucmmprovider.hpp
+// //#include "src/app/Ucmm/Components/UcmmProvider/inc/ucmmprovider.hpp"
 
-#include "system/swupdate/test_mpc4/SWUP_UT/Ucmm/mocks/requesterprovider/requesterprovider.hpp"
-//#include "eventbus.hpp"
-#include "system/swupdate/test_mpc4/SWUP_UT/Ucmm/mocks/requesterprovider/ucmrequesterprovider.hpp"
+// // #include "system/swupdate/test_mpc4/SWUP_UT/Ucmm/mocks/requesterprovider/requesterprovider.hpp"
+// //#include "eventbus.hpp"
+// // #include "system/swupdate/test_mpc4/SWUP_UT/Ucmm/mocks/requesterprovider/ucmrequesterprovider.hpp"
+
+namespace {
+inline const char* logComponentName() { return "FunctionManager_UT"; }
+}
 
 namespace Executable
 {
