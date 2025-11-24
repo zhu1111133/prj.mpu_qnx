@@ -1,0 +1,6 @@
+Package: PKG_NAME
+Version: PKG_VERSION
+Depends: PKG_DEPEND
+Architecture: PKG_ARCH
+Maintainer: tsp2kor@bosch.com
+Description: Contains DVR app. It is used to manager and run DVR app

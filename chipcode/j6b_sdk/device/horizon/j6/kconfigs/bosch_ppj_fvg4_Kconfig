@@ -16,6 +16,8 @@ source "boschadpter/packages/persistency_manager/Kconfig"
 
 source "boschadpter/packages/ota/Kconfig"
 
+source "boschadpter/packages/dvr/Kconfig"
+
 endmenu
 
 # Place Non-VRTE based app below
