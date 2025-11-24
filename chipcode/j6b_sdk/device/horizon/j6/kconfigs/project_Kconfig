@@ -49,4 +49,8 @@ config TAG_NAME
     string "TAG_NAME"
     default ""
 
+config SW_version
+    string "SW_version"
+    default ""
+
 endmenu
