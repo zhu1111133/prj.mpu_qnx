@@ -2,8 +2,9 @@
 #include <cstdint>
 #include <string>
 #include <memory>
+#include <vector>
+#include <utility>
 #include <sstream>
-#include <array>
 
 namespace bosch { namespace bsw {
 using String = std::string;
@@ -19,6 +20,7 @@ namespace bosch { namespace bsw { namespace swupdate { namespace com {
 // Percent
 using Percent = UInt8;
 
+// MsgType / MsgId
 enum class MsgType : UInt16 { kPrcReq=1, kPrcRes, kEvtReq, kEvtInd };
 
 enum class MsgId : UInt16 {
@@ -41,8 +43,7 @@ enum class MsgId : UInt16 {
     kFuncTransferVehiclePackageData,
     kFuncTransferSoftwarePackageData,
     kFuncStartActivating,
-    kStmEnterUpdateMode = 500,
-    kStmExitUpdateMode
+    kVpmTransferVehiclePackage
 };
 
 struct MessageInfo {
@@ -53,29 +54,23 @@ struct MessageInfo {
     MsgId   getMsgId()   const { return msgId; }
 };
 
+// ErrorCode
 enum class ErrorCode : UInt16 { Ok=0, Fail=1, UpgradeTimeout=200 };
-
-inline std::ostringstream& operator<<(std::ostringstream& out, ErrorCode ec) {
-    switch(ec){
-        case ErrorCode::Ok: out<<"Ok"; break;
-        case ErrorCode::Fail: out<<"Fail"; break;
-        case ErrorCode::UpgradeTimeout: out<<"UpgradeTimeout"; break;
-        default: out<<"Unknown"; break;
-    }
-    return out;
+inline std::ostringstream& operator<<(std::ostringstream& o, ErrorCode e){
+    switch(e){case ErrorCode::Ok:o<<"Ok";break;case ErrorCode::Fail:o<<"Fail";break;case ErrorCode::UpgradeTimeout:o<<"UpgradeTimeout";break;default:o<<"Unknown";}
+    return o;
 }
 
+// UpgradeResult
 enum class UpgradeResultType : UInt8 {
-    kIdle=0,
-    kInstalling=1,
-    kInstallSucceed=2,
-    kInstallFailed=3,
-    kOtherFailures=4,
-    kActivateSucceed=5
+    kIdle=0, kInstalling=1, kInstallSucceed=2, kInstallFailed=3, kOtherFailures=4, kActivateSucceed=5
 };
+using UpgradeResultVectorType = std::vector<UpgradeResultType>;
 
-enum class EventId : UInt16 {
+enum class  EventId : UInt16 {
     EventFunctionManager = 1,
+    EventFunctionManager_UCMM,
+    EventFunctionManager_UCM,
     EventUcmmProvider,
     EventUcmmRequester,
     EventStmRequester,
@@ -86,7 +81,11 @@ enum class EventId : UInt16 {
     EventDaProvider
 };
 
-// SeqId helper
 constexpr UInt32 kNewSeqId = 1;
 
 }}}} // namespaces
+
+// Helper data types used in UT
+namespace bosch { namespace bsw { namespace otaclient {
+using VectorVehicleData = std::vector<std::pair<bosch::bsw::String, bosch::bsw::String>>;
+}}}

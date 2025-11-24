@@ -27,6 +27,8 @@
 #include <memory>
 
 #include "FunctionManager_private_wrap.hpp"
+#include "Ucmm/requesterprovider.hpp"
+#include "Ucmm/ucmrequesterprovider.hpp"
 
 // #include <thread>
 // #include <chrono>
@@ -72,12 +74,7 @@
 // //#include "src/app/Ucmm/Components/UcmRequester/inc/proxymanager.hpp"
 // //#include "src/app/Ucmm/Components/UcmRequester/inc/ucmrequester.hpp"
 
-// ///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmmProvider/inc/ucmmprovider.hpp
-// //#include "src/app/Ucmm/Components/UcmmProvider/inc/ucmmprovider.hpp"
-
-// // #include "system/swupdate/test_mpc4/SWUP_UT/Ucmm/mocks/requesterprovider/requesterprovider.hpp"
-// //#include "eventbus.hpp"
-// // #include "system/swupdate/test_mpc4/SWUP_UT/Ucmm/mocks/requesterprovider/ucmrequesterprovider.hpp"
+// #include "../../src/app/Ucmm/Components/UcmmProvider/inc/ucmmprovider.hpp"
 
 namespace {
 inline const char* logComponentName() { return "FunctionManager_UT"; }
@@ -116,6 +113,8 @@ using namespace bosch::bsw::swupdate::com;
 using namespace bosch::bsw::swupdate::per;
 using namespace bosch::bsw::ucm;
 using namespace bosch::bsw::ucmm;
+template<typename T, std::size_t N>
+using Array = std::array<T, N>;
 
 
 class DaTester : public EventService
@@ -485,11 +484,11 @@ public:
         VehiDataRequesterTester->stop();
         VehiDataRequesterTester.reset();
 
-        stmRequesterTester->stop();
-        stmRequesterTester.reset();
+        // stmRequesterTester->stop();
+        // stmRequesterTester.reset();
 
-        ucmProvider->stop();
-        ucmProvider.reset();
+        // ucmProvider->stop();
+        // ucmProvider.reset();
 
         driveUpdatertester->stop();
         driveUpdatertester.reset();
@@ -572,8 +571,8 @@ public:
 
         #endif
         //stmRequesterTester = std::make_unique<StmTester>(*parameterRef, std::make_unique<Event>(EventId::EventStmRequester));       
-        stmRequesterTester = std::make_unique<StmRequester>(*parameterRef, std::make_unique<Event>(EventId::EventStmRequester));
-        stmRequesterTester->start();
+        // stmRequesterTester = std::make_unique<StmRequester>(*parameterRef, std::make_unique<Event>(EventId::EventStmRequester));
+        // stmRequesterTester->start();
 
         driveUpdatertester = std::make_unique<DriveUpdaterTester>(*parameterRef_ucm, std::make_unique<Event>(EventId::EventDriveUpdaterProvider));
         driveUpdatertester->start();
@@ -606,7 +605,7 @@ public:
     
     VehicleDataRequesterTester::Ptr VehiDataRequesterTester{nullptr};
     //StmTester::Ptr stmRequesterTester{nullptr};
-    StmRequester::Ptr stmRequesterTester{nullptr};
+    // StmRequester::Ptr stmRequesterTester{nullptr};
     UcmProviderTester::Ptr ucmProvider{nullptr};
     std::thread m_thread;
 
@@ -646,7 +645,7 @@ TEST_F(OTA_C_FunctionManager_Test, diag_trigger_update_0)
     // daProvider->safeMapEmplace(id, std::move(p));
     //Log_Debug(m_paraRef.log) << "xbxb send DiagUpgradeStartReq";
     WarnL << "xbxb send DiagUpgradeStartReq";
-    datester->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+    datester->getEvent().sendEvent(kNewSeqId, EventId::EventFunctionManager, std::move(msgPtr));
 
     std::this_thread::sleep_for(std::chrono::seconds(30));
     WarnL << "------------------------------------------ normal state trigger OTA update end ------------------------------------------";

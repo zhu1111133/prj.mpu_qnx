@@ -61,7 +61,7 @@ echo "Exported CMAKE_PREFIX_PATH=$CMAKE_PREFIX_PATH"
 # set build path
 BUILD_DIR="$SCRIPT_DIR/build"
 # set exe path
-# TEST_BINARY="$BUILD_DIR/test_mpc4/SWUP_UT/otaclient/FunctionManager_UT"
+TEST_BINARY="$BUILD_DIR/otaclient/FunctionManager_UT"
 
 # clean old output
 rm -rf "$BUILD_DIR"/*
@@ -78,11 +78,13 @@ ls "$PROJECT_DIR/autosar_adaptive/vrte_tool_qnx8/vrteb/bin/modules/"
 cd "$BUILD_DIR" || exit 1
 
 # autosar_adaptive/vrte_tool_qnx8/vrteb/bin/modules/vrteb_fs_cli.cmake
-CMAKE_MODULE_PATH="$CMAKE_MODULE_PATH;$PROJECT_DIR/autosar_adaptive/vrte_tool_qnx8/vrteb/bin/modules"
+# CMAKE_MODULE_PATH="$CMAKE_MODULE_PATH;$PROJECT_DIR/autosar_adaptive/vrte_tool_qnx8/vrteb/bin/modules"
 echo "CMAKE_MODULE_PATH=$CMAKE_MODULE_PATH"
 
 MOCKS_DIR="$OTA_APP_DIR/tests/mocks"
+echo "MOCKS_DIR=$MOCKS_DIR"
 SDK_INCLUDE="$PROJECT_DIR/autosar_adaptive/vrte_qnx/prebuilds/x86_64/sdk/include"
+echo "SDK_INCLUDE=$SDK_INCLUDE"
 
 cmake \
     -DCMAKE_MODULE_PATH="$CMAKE_MODULE_PATH" \
@@ -101,17 +103,16 @@ cmake \
 # cmake -DMODE=UT .. || { echo "CMake configuration Err"; exit 1; }
 # #fi
 
-
 # compile
 echo "Compiling..."
 make -j$(nproc) || { echo "Compile Error"; exit 1; }
 
-# # check UT exe
-# if [ ! -f "$TEST_BINARY" ]; then
-#     echo "Err, UT bin not exist: $TEST_BINARY"
-#     exit 1
-# fi
+# check UT exe
+if [ ! -f "$TEST_BINARY" ]; then
+    echo "Err, UT bin not exist: $TEST_BINARY"
+    exit 1
+fi
 
-# # run UT
-# echo "UT Running..."
-# "$TEST_BINARY"
+# run UT
+echo "UT Running..."
+"$TEST_BINARY"

@@ -1,7 +1,6 @@
 # **************************************************************
 # *                                                            *
 # *    Bosch Global Software Technologies Company Limited      *
-# *                                                            *
 # *            Nguyen Huu Nghia (MS/EDS12-XC)                  *
 # *                                                            *
 # **************************************************************
@@ -11,11 +10,6 @@ project(ota_app_tests CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-include_directories(BEFORE
-    # ${CMAKE_CURRENT_SOURCE_DIR}/mocks
-    # ${CMAKE_CURRENT_SOURCE_DIR}/../src/utils/type
-)
 
 find_package(GTest REQUIRED)
 

@@ -1,3 +1,15 @@
+/// ==============================================================================
+/// C O P Y R I G H T
+/// ------------------------------------------------------------------------------
+/// Copyright (c) 2025 by Bosch Global Software Technologies Company Limited. 
+/// All rights reserved.
+/// ==============================================================================
+
+/// @brief
+/// @copyright  Bosch Global Software Technologies Company Limited
+/// @author             Nguyen Huu Nghia (MS/EDS12-XC)
+/// @remarks
+
 #ifndef DATAMGR_HPP
 #define DATAMGR_HPP
 
@@ -16,7 +28,7 @@ using ErrorCode = swupdate::com::ErrorCode;
 using Logger = swupdate::log::Logger;
 using Persistence = swupdate::per::Persistence;
 
-class DataMgr final {
+class DataMgr {
 public:
     using Ptr  = std::shared_ptr<DataMgr>;
     enum class Step : UInt8 { kUnknown=0, kExtract=1, kTransfer=2, kUcmmProcess=3 };
@@ -24,14 +36,14 @@ public:
     explicit DataMgr(Logger::Ptr, Persistence::Ptr) {}
 
     // Minimal API used by FunctionManager / otapersistence interactions
-    swupdate::com::UpgradeResultType getUpgradeResult() const { return m_upgradeResult.load(); }
-    void setUpgradeResult(swupdate::com::UpgradeResultType r) { m_upgradeResult.store(r); }
+    swupdate::com::UpgradeResultType getUpgradeResult() const { return result_.load(); }
+    void setUpgradeResult(swupdate::com::UpgradeResultType r) { result_.store(r); }
 
-    void setUpgradeErrorCode(ErrorCode ec) { m_errorCode.store(ec); }
-    ErrorCode getUpgradeErrorCode() const { return m_errorCode.load(); }
+    void setUpgradeErrorCode(ErrorCode ec) { err_.store(ec); }
+    ErrorCode getUpgradeErrorCode() const { return err_.load(); }
 
-    void setReady(Bool v) { m_isReady.store(v); }
-    Bool getReady() const { return m_isReady.load(); }
+    void setReady(Bool v) { ready_.store(v); }
+    Bool getReady() const { return ready_.load(); }
 
     void setRescue(Bool v) { m_isRescue.store(v); }
     Bool getRescue() const { return m_isRescue.load(); }
@@ -44,18 +56,18 @@ public:
     String getUpgradeDetailInfo() const { return m_detail; }
 
     void reset() {
-        m_upgradeResult.store(swupdate::com::UpgradeResultType::kIdle);
-        m_errorCode.store(ErrorCode::Ok);
+        result_.store(swupdate::com::UpgradeResultType::kIdle);
+        err_.store(ErrorCode::Ok);
         m_detail.clear();
-        m_isReady.store(false);
+        ready_.store(false);
         m_isRescue.store(false);
     }
 
 private:
-    std::atomic<swupdate::com::UpgradeResultType> m_upgradeResult{swupdate::com::UpgradeResultType::kIdle};
-    std::atomic<Bool>        m_isReady{false};
+    std::atomic<swupdate::com::UpgradeResultType> result_{swupdate::com::UpgradeResultType::kIdle};
+    std::atomic<Bool>        ready_{false};
     std::atomic<Bool>        m_isRescue{false};
-    std::atomic<ErrorCode>   m_errorCode{ErrorCode::Ok};
+    std::atomic<ErrorCode>   err_{ErrorCode::Ok};
     String                   m_detail;
 };
 

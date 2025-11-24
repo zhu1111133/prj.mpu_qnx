@@ -1,4 +1,6 @@
 #pragma once
+#include "Components/FunctionManager/inc/functionbase.hpp"
+
 namespace bosch { namespace bsw { namespace otaclient {
 class FunctionBase {
 public:
