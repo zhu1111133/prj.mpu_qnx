@@ -149,7 +149,7 @@ static int set_test_mode(int fd, uint32_t test_mode_value)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
-    strncpy(ifd.ifd_name, "dwceqos1", IFNAMSIZ);
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE;
     ifd.ifd_len = sizeof(uint32_t);
     ifd.ifd_data = &test_mode_value;
@@ -163,7 +163,7 @@ static int read_link_status(int fd, char link_status)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
-    strncpy(ifd.ifd_name, "dwceqos1", IFNAMSIZ);
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_LINKSTATUS;
     ifd.ifd_len = sizeof(char);
     ifd.ifd_data = &link_status;
@@ -177,7 +177,7 @@ static int read_SQI_status(int fd, char SQI_status)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
-    strncpy(ifd.ifd_name, "dwceqos1", IFNAMSIZ);
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_SQI;
     ifd.ifd_len = sizeof(char);
     ifd.ifd_data = &SQI_status;
