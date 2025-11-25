@@ -4,7 +4,7 @@
 # verify_package_md5.sh
 #
 # Description:
-#   Verifies and corrects file checksums in the /ota/isp_calibration
+#   Verifies and corrects file checksums in the /asw/isp_calibration
 #   directory. It checks files listed in md5sums.txt and updates them
 #   from the package if mismatches are found.
 #
@@ -15,8 +15,8 @@
 # ==============================================================================
 
 # --- Configuration ---
-TARGET_CALIBRATION_DIR="/ota/isp_calibration"
-REPORT_FILE="/ota/verification_report.txt"
+TARGET_CALIBRATION_DIR="/asw/isp_calibration"
+REPORT_FILE="/asw/verification_report.txt"
 
 # --- Pre-run Checks & Setup ---
 PACKAGE_ROOT=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )

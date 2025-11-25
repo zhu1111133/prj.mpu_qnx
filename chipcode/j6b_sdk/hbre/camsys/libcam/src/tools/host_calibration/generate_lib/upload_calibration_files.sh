@@ -11,7 +11,7 @@ C_CYAN='\033[0;36m'
 C_BOLD='\033[1m'
 
 # --- Configuration ---
-ARTIFACTORY_BASE_URL_OUT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-develop-local/prj.mpu_qnx/isp_configs/"
+ARTIFACTORY_BASE_URL_OUT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-develop-local/prj.mpu_qnx/isp_configs"
 ARCHIVE_NAME="conan_package.tgz"
 DEFAULT_VERSION="0.0.1"
 MD5_FILE="md5sums.txt"
