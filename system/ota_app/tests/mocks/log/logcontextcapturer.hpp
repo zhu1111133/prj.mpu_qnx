@@ -2,6 +2,7 @@
 #include "mock_core_base.hpp"
 #include <memory>
 #include <sstream>
+#include <iostream>
 
 namespace bosch { namespace bsw { namespace swupdate { namespace log {
 
@@ -13,7 +14,7 @@ public:
     static Ptr get(){ static Ptr inst{new Logger()}; return inst; }
     void setLevel(LogLevel) {}
     void add(...) {}
-    void submit(LogLevel, const std::string&) {}
+    void submit(LogLevel, const std::string& msg) { std::cout << msg << std::endl; }
 };
 
 inline const char* logComponentName(){ return "FM_UT"; }
