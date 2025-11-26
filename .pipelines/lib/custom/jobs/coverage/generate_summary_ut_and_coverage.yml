@@ -44,6 +44,9 @@ parameters:
   default: false
 
 steps:
+- ${{ if ne(parameters.VARIANT.coverage.setup_env, 'none') }}:
+  - template: ${{ parameters.VARIANT.coverage.setup_env }}
+
 - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
   - template: ../../../sofa/jobs/utils/download_and_prepare_release_artifacts.yml
     parameters:
