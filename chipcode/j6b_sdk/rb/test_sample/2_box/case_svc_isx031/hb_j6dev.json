@@ -21,7 +21,7 @@
 		"width": 1920,
 		"height": 1536,
 		"extra_mode": 12,
-		"config_index": 0,
+		"config_index": 1024,
 		"deserial_index": 0,
 		"deserial_port": 0
 	},
@@ -34,7 +34,7 @@
 		"width": 1920,
 		"height": 1536,
 		"extra_mode": 12,
-		"config_index": 0,
+		"config_index": 1024,
 		"deserial_index": 0,
 		"deserial_port": 1
 	},
@@ -47,7 +47,7 @@
 		"width": 1920,
 		"height": 1536,
 		"extra_mode": 12,
-		"config_index": 0,
+		"config_index": 1024,
 		"deserial_index": 0,
 		"deserial_port": 2
 	},
@@ -60,7 +60,7 @@
 		"width": 1920,
 		"height": 1536,
 		"extra_mode": 12,
-		"config_index": 0,
+		"config_index": 1024,
 		"deserial_index": 0,
 		"deserial_port": 3
 	}
