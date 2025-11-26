@@ -111,28 +111,3 @@ stages:
                 --data-binary @body.json \
                 "https://dev.azure.com/$ORG/$PROJECT/_apis/build/builds?api-version=7.1"
             displayName: Trigger FAST pipeline with Azure API
-
-      - job: publish_smoke_reports
-        displayName: "Upload Smoke Test Reports"
-        dependsOn: trigger_fast_pipeline
-
-        pool:
-          name: pfint_testbench
-
-        steps:
-          - checkout: none
-            displayName: "Skip Repository Checkout"
-
-          - task: PublishBuildArtifacts@1
-            displayName: "Upload Smoke Reports to Azure Artifacts"
-            inputs:
-              PathtoPublish: "C:/Smoke_Test_Reports"
-              ArtifactName: "Smoke_Test_Reports"
-              publishLocation: "Container"
-
-          - task: PublishBuildArtifacts@1
-            displayName: "Upload Flash Reports to Azure Artifacts"
-            inputs:
-              PathtoPublish: "C:/Flash_Reports"
-              ArtifactName: "Flash_Reports"
-              publishLocation: "Container"
