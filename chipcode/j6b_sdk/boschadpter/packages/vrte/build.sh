@@ -57,7 +57,7 @@ function install_package()
 
 function update_software_version()
 {
-    HEADER_FILE="../../mcubin/ppj_fvg4/build_version_info.h"
+    HEADER_FILE="../../../../../mcubin/ppj_fvg4/build_version_info.h"
 
 	if [ -f "$HEADER_FILE" ]; then
     	
