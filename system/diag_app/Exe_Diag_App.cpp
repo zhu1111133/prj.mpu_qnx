@@ -15,6 +15,7 @@
 #include <sys/slogcodes.h>
 
 //ipc header files 
+#include <errno.h>
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
 
@@ -60,8 +61,12 @@
 #define DWCEQOS_CMD_TESTMODE   1000  // write command
 #define DWCEQOS_CMD_LINKSTATUS 1006  // write command
 #define DWCEQOS_CMD_SQI 1007 // write command
-
+const uint8_t DIAG_SID_READ_DID_REQUEST = 0x22;
+const uint8_t DIAG_SID_WRITE_DID_REQUEST = 0x2e;
+static const uint8_t SSID_UNUSED         = 0xFFU;
+static void send_rx_data();
 static bool g_thread_running = false;
+
 static std::atomic<std::uint8_t> g_send_requested{0};
 
 /*thread arg*/
@@ -491,7 +496,8 @@ namespace Executable
 {
     static const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
     static volatile std::atomic<bool> stopMain{false};
-
+  
+ 
     class App
     {
     public:
@@ -509,6 +515,8 @@ namespace Executable
 
         void Run()
         {
+            send_rx_data();
+         
         }
 
     private:
@@ -588,84 +596,95 @@ int main(int argc, char **argv)
 
 
 
-static void initialize_rxChannel()
+static void send_tx_data(char* data);
+void handleRequestFromMcu(uint8_t sid, uint8_t subid, uint16_t id, const std::vector<uint8_t>& dt);
+static void send_rx_data()
 {
      th_arg_t arg1;
     arg1.device = "cpu2mcu_ins4ch2";
-
-    int ret;
+    static int flag = 1;
+    int32_t ret = IPCF_HAL_E_OK, err = 0;
     ipcfhal_chan_t ipcf_ch;
     const char *json_path = g_ctx.ipcfhal_config;
-        int32_t timeout = SMP_TIMEOUT_VAL;
+    int32_t timeout = SMP_TIMEOUT_VAL;
 
     ret = hb_ipcfhal_getchan_byjson(arg1.device, &ipcf_ch, json_path);
     if (ret < 0) 
     {
         //return NULL;
     }
-
-    ret = hb_ipcfhal_init(&ipcf_ch);
+    if(flag ==1)
+     {
+        printf("flag = %d\n", flag);
+            ret = hb_ipcfhal_init(&ipcf_ch);
             if (ret < 0) 
             {
                 printf(" Channel[] failed with hb_ipcfhal_init!\n");
-               hb_ipcfhal_deinit(&ipcf_ch);
-               //return NULL;
+              
+               
             }
 
             ret = hb_ipcfhal_config(&ipcf_ch);
             if (ret < 0)
             {
-             hb_ipcfhal_deinit(&ipcf_ch);
+             printf("Channel failed with hb_ipcfhal_config!\n");
             // return NULL;
             }
-    ipcfhal_chan_t ipcf_ch1;
-     ipcf_ch1.id=2;
+        flag = 0;
+    }
+ 
 
     std::vector<uint8_t> buffer(ipcf_ch.ipcf_hal.pkg_size_max);
-        int32_t timeout = SMP_TIMEOUT_VAL;
-     int32_t ret = hb_ipcfhal_recv(buffer.data(), buffer.size(), timeout , &ipcf_ch1);
-    if (ret > 0) {
-    buffer.resize(ret);
-    uint8_t msg_id = buffer[0];
-    std::vector<uint8_t> msg_data(buffer.begin() + 1, buffer.end());
-
-    switch (msg_id) {
-        case READ_DID_RESPONSE:
-        case WRITE_DID_RESPONSE:
+     
+     ret = hb_ipcfhal_recv(buffer.data(), buffer.size(), timeout , &ipcf_ch);
+        if (ret != -IPCF_HAL_E_TIMEOUT && ret < 0) {
+             printf("Recv failed: ret=%d\n",ret);
+       
+        } 
+        else if (ret == -IPCF_HAL_E_TIMEOUT)
+        {
+            printf("Recv timeout: ret=%d\n", ret);
            
-            break;
+        }
+        else if ((uint32_t)ret > ipcf_ch.ipcf_hal.pkg_size_max)
+         {
+		  printf("Recv data too big, lenth[%d] > pkg_size_max[%u].\n",
+			ret, ipcf_ch.ipcf_hal.pkg_size_max);
+	    } 
+        else 
+        {
+		  printf("Recv data length[%d]\n", ret);
+          buffer.resize(ret);
+          uint8_t msg_id = buffer[0];
+          std::vector<uint8_t> msg_data(buffer.begin() + 1, buffer.end());
+          switch (msg_id) 
+          {
+            case DIAG_SID_READ_DID_REQUEST:
+            case DIAG_SID_WRITE_DID_REQUEST:
+            {
+              uint8_t sid = msg_id;
+              uint8_t subid = SSID_UNUSED;
+              uint16_t id = static_cast<uint16_t>((msg_data[0] << 8) | msg_data[1]);
+              std::vector<uint8_t> dt(msg_data.begin() + 2, msg_data.end());
+              handleRequestFromMcu(sid, subid, id, dt);
+              break;
+             }
       
-        default:
-            break;
-    }
-} else {
-    // Handle error
-}
+              default:
+              break;
+            }
+        }
+        
+    
+
 }
 
-
-static void initialize_txChannel()
+void handleRequestFromMcu(uint8_t sid, uint8_t subid, uint16_t id, const std::vector<uint8_t>& dt)
 {
-    th_arg_t arg;
-    arg.device = "cpu2mcu_ins4ch3";
-
-    int ret;
-    ipcfhal_chan_t ipcf_ch;
-    const char *json_path = g_ctx.ipcfhal_config;
-
-     ret = hb_ipcfhal_getchan_byjson(arg.device, &ipcf_ch, json_path);
-
-    ret = hb_ipcfhal_init(&ipcf_ch);
-    if (ret < 0) {
-        printf("Channel failed with hb_ipcfhal_init!\n");
-        hb_ipcfhal_deinit(&ipcf_ch);
-    }
-
-    ret = hb_ipcfhal_config(&ipcf_ch);
-    if (ret < 0) {
-        printf("Channel failed with hb_ipcfhal_config!\n");
-        hb_ipcfhal_deinit(&ipcf_ch);
-    }
+    printf("Received SID: 0x%02X\n", sid);
+    printf("Received SubID: 0x%02X\n", subid);
+    printf("Received DID: 0x%04X\n", id);
+    send_tx_data("LS:1");
 }
 
 static void send_tx_data(char* data)
@@ -685,9 +704,7 @@ static void send_tx_data(char* data)
 
      ret = hb_ipcfhal_getchan_byjson(arg.device, &ipcf_ch, json_path);
 
-     if(flag ==1)
-     {
-        printf("flag = %d\n", flag);
+    
          ret = hb_ipcfhal_init(&ipcf_ch);
       if (ret < 0) {
         printf("Channel failed with hb_ipcfhal_init!\n");
@@ -697,17 +714,14 @@ static void send_tx_data(char* data)
     ret = hb_ipcfhal_config(&ipcf_ch);
     if (ret < 0) {
         printf("Channel failed with hb_ipcfhal_config!\n");
-      //  hb_ipcfhal_deinit(&ipcf_ch);
-       // flag =0;
+    
     }
 
-   //   printf(" Data = %d, size = %d \n", tx_data[0], strlen((char*)tx_data));
-     }
+   
 
-   //  printf(" Channel = %d\n", ipcf_ch.id);
+  
 
-     ipcfhal_chan_t ipcf_ch1;
-     ipcf_ch1.id=3;
+   
 
     ret = ipcfhal_send(&ipcf_ch, tx_data, strlen((char*)tx_data));
     if (ret < 0) {
@@ -716,12 +730,6 @@ static void send_tx_data(char* data)
             } else {
               //  printf(" Sent: %s\n", tx_data);
             }
-}
-static void send_rx_data()
-{
-
-
-
 }
 
 #ifndef DV_TEST
