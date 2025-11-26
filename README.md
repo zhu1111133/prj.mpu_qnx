@@ -126,6 +126,11 @@ Resolved by using file from https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_or
 https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/3afe07c6f9b1bfba2aa1e6c6abde5490b641bf9c/install/aarch64le/calib/MPC4_OneBoxIntrinsicCalibration.bin
 ```
 
+## Further INT patch
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/adapt_qnx_toolchain_paths
+```
+
 MPU SW compilation
 =====================
 Refer below link for MPU repo configuration and SW compilation,
