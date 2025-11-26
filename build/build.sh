@@ -5,6 +5,7 @@ export ROOT_BUILD_PATH=${ROOT_PATH}/build
 
 # trigger conan step
 conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
+source _build/conanbuild.sh
 
 source ${ROOT_BUILD_PATH}/core/early_common_init.sh
 
