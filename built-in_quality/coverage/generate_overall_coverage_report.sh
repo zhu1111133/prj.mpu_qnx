@@ -6,7 +6,7 @@
 # authorization is prohibited. Offenders will be held liable for the
 # payment of damages. All rights reserved in the event of the grant of
 # a patent, utility model or design.
-BUILD_DIR=build/*
+BUILD_DIR=_build/*
 
 # Parse command line arguments
 MODE=${1:-"all"}
@@ -14,9 +14,9 @@ FILE_LIST_TXT=${2:-""}
 
 # Set SUMMARY_DIR based on mode
 if [ "$MODE" == "pr_change_list" ]; then
-    SUMMARY_DIR=build/coco_summary/pr_changes_report
+    SUMMARY_DIR=_build/coco_summary/pr_changes_report
 else
-    SUMMARY_DIR=build/coco_summary
+    SUMMARY_DIR=_build/coco_summary
 fi
 
 # Validate arguments
