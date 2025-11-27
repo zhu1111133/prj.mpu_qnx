@@ -118,7 +118,7 @@ stages:
               {
                 echo "# FAST pipeline report information"
                 echo
-                echo "[FAST pipeline triggered]("https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_build/results?buildId=26511&view=results)"
+                echo "[FAST pipeline triggered](https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_build/results?buildId=26511&view=results)"
                 echo
                 echo "[Smoke test artifact](https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_build/results?buildId=26511&view=artifacts&pathAsName=false&type=publishedArtifacts)"
               } > "$SUMMARY_FILE"
