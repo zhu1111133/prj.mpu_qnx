@@ -1,7 +1,7 @@
 .. _rb_a:
 
 rb<component name>
-===============
+==================
 
 Short Description
 -----------------
@@ -37,7 +37,7 @@ Interfaces
    rba_ten rba_TriggerShutdown(void);
 
 Traceability
-----------
+------------
 
 SWRS Requirements
 ''''''''''''

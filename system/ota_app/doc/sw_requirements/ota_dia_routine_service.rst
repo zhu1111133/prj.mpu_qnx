@@ -1,7 +1,7 @@
 .. _ota_dia_routine_control_Software_install:
 
 OTA DIA Routine control - software install
-=================================
+==========================================
 RoutineControl (0x31) Service
 The routine control service 0x31 is used by the tester to start, stop, and request results for calibration routines in ECU memory.
 The following chapter describes all requirements for `OTA dia routine control software install`.

@@ -25,9 +25,6 @@ The artifacts covered in this documentation are:
    * - Building Block  View
      - :ref:`sec_Building_Block_View`
      - Container for Feature view and Logical architecture view.
-   * - Feature View
-     - :ref:`sec_Feature_View`
-     - Definition of static and dynamic view, and verification criteria for the interface for the defined feature.
    * - Logical static Architecture APU
      - :ref:`sec_Logical_Static_Architecture_APU`
      - Defines the Building Blocks (Composites, Components) of the A520AE Cores, interface definition of the components.

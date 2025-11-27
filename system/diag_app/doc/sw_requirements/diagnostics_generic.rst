@@ -170,9 +170,9 @@ The following chapter describes all requirements for `system diag_app`.
 
 .. _sw_requirements_diagnostics:
 
-===============================
+=================================
 DIAGNOSTICS Detailed Requirements
-===============================
+=================================
 
 .. contents:: Table of Contents
    :depth: 3
