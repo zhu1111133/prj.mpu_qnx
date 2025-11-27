@@ -125,5 +125,5 @@ stages:
                 echo "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_build/results?buildId=26511&view=artifacts&pathAsName=false&type=publishedArtifacts"
               } > "$SUMMARY_FILE"
 
-              echo "##vso[task.addattachment type=Distributedtask.Core.Summary;name="FAST build report";]$(System.DefaultWorkingDirectory)/summary.md"
+              echo "##vso[task.uploadsummary]$(System.DefaultWorkingDirectory)/summary.md"
             displayName: Update report to summary
