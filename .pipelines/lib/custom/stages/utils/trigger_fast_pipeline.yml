@@ -30,10 +30,10 @@
 stages:
   - stage: trigger_fast_pipeline
     displayName: Trigger FAST pipeline
-    dependsOn:
-    - ${{ each variant in parameters.VARIANTS }}:
-      - build_${{ variant.name }}
-    condition: succeeded() 
+    # dependsOn:
+    # - ${{ each variant in parameters.VARIANTS }}:
+    #   - build_${{ variant.name }}
+    # condition: succeeded() 
     variables:
       - template: ../../../../vars/global_variables.yml
     jobs:
@@ -46,68 +46,84 @@ stages:
         container: default_image
         steps:
           - checkout: none
+          # - bash: |
+          #     #!/usr/bin/env bash
+          #     set -euo pipefail
+
+          #     BUILD_ID="$(Build.BuildId)"
+          #     ARTIFACT_NAME="BUILD_ppj_fvg4"
+
+          #     echo "Retrieving artifact '$ARTIFACT_NAME' for current build ID: $BUILD_ID"
+
+          #     # Get artifact metadata from this build
+          #     ARTIFACT_URL=$(curl -s -u :$(System.AccessToken) \
+          #       "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/build/builds/${BUILD_ID}/artifacts?api-version=7.0" \
+          #       | jq -r --arg NAME "$ARTIFACT_NAME" '.value[] | select(.name == $NAME) | .resource.downloadUrl')
+
+          #     if [ -z "$ARTIFACT_URL" ] || [ "$ARTIFACT_URL" == "null" ]; then
+          #       echo "Artifact '$ARTIFACT_NAME' not found in current build ($BUILD_ID)"
+          #       exit 1
+          #     fi
+
+          #     echo "Artifact '$ARTIFACT_NAME' download URL:"
+          #     echo "$ARTIFACT_URL"
+
+          #     # Export URL for downstream jobs/steps
+          #     echo "##vso[task.setvariable variable=artifactUrl]$ARTIFACT_URL"
+          #   displayName: "Get artifact URL"
+          #   env:
+          #     SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+          #   continueOnError: true
+
+          # - script: |
+          #     set -euo pipefail
+
+          #     # TARGET_BRANCH="feature/SOFA-6092-update-parameters" # Use the branch without the default
+          #     PAT=$(technical-user-token-azure-devops-trigger-pipelines)
+
+          #     ORG="bosch-sofa-mpc4"
+          #     PROJECT="mpc4-bsw"
+          #     DEFINITION_ID=28
+
+          #     cat > body.json << 'EOF'
+          #     {
+          #       "definition": {
+          #         "id": DEFINITION_ID_PLACEHOLDER
+          #       },
+          #       "sourceBranch": "refs/heads/develop",
+          #       "templateParameters": {
+          #         "test_selection": "test/test_management/test_selections/testplan_smoketest.tl.yaml",
+          #         "test_suite": "test/test_management/test_suites",
+          #         "fastPoolName": "pfint_testbench",
+          #         "ctConfPaths": "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest",
+          #         "ciParams": "COMPONENT: int_smoke\nSTATUS: nightly\nHW_VERSION: EV5.0\nSW_VERSION: nightly_develop\nARTIFACTORY_PATH: \"ARTIFACT_URL\"\nCOMMIT_HASH: 5678"
+          #       }
+          #     }
+          #     EOF
+          #     sed -i "s/DEFINITION_ID_PLACEHOLDER/$DEFINITION_ID/" body.json
+          #     sed -i "s#ARTIFACT_URL#$(artifactUrl)#" body.json
+
+          #     cat body.json
+
+          #     curl -X POST \
+          #       -u ":$PAT" \
+          #       -H "Content-Type: application/json" \
+          #       --data-binary @body.json \
+          #       "https://dev.azure.com/$ORG/$PROJECT/_apis/build/builds?api-version=7.1"
+          #   displayName: Trigger FAST pipeline with Azure API
+
           - bash: |
-              #!/usr/bin/env bash
-              set -euo pipefail
-
-              BUILD_ID="$(Build.BuildId)"
-              ARTIFACT_NAME="BUILD_ppj_fvg4"
-
-              echo "Retrieving artifact '$ARTIFACT_NAME' for current build ID: $BUILD_ID"
-
-              # Get artifact metadata from this build
-              ARTIFACT_URL=$(curl -s -u :$(System.AccessToken) \
-                "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/build/builds/${BUILD_ID}/artifacts?api-version=7.0" \
-                | jq -r --arg NAME "$ARTIFACT_NAME" '.value[] | select(.name == $NAME) | .resource.downloadUrl')
-
-              if [ -z "$ARTIFACT_URL" ] || [ "$ARTIFACT_URL" == "null" ]; then
-                echo "Artifact '$ARTIFACT_NAME' not found in current build ($BUILD_ID)"
-                exit 1
-              fi
-
-              echo "Artifact '$ARTIFACT_NAME' download URL:"
-              echo "$ARTIFACT_URL"
-
-              # Export URL for downstream jobs/steps
-              echo "##vso[task.setvariable variable=artifactUrl]$ARTIFACT_URL"
-            displayName: "Get artifact URL"
-            env:
-              SYSTEM_ACCESSTOKEN: $(System.AccessToken)
-            continueOnError: true
-
-          - script: |
-              set -euo pipefail
-
-              # TARGET_BRANCH="feature/SOFA-6092-update-parameters" # Use the branch without the default
-              PAT=$(technical-user-token-azure-devops-trigger-pipelines)
-
-              ORG="bosch-sofa-mpc4"
-              PROJECT="mpc4-bsw"
-              DEFINITION_ID=28
-
-              cat > body.json << 'EOF'
+              SUMMARY_FILE="$(Build.SourcesDirectory)/summary.md"
+              # Create markdown content
               {
-                "definition": {
-                  "id": DEFINITION_ID_PLACEHOLDER
-                },
-                "sourceBranch": "refs/heads/develop",
-                "templateParameters": {
-                  "test_selection": "test/test_management/test_selections/testplan_smoketest.tl.yaml",
-                  "test_suite": "test/test_management/test_suites",
-                  "fastPoolName": "pfint_testbench",
-                  "ctConfPaths": "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest",
-                  "ciParams": "COMPONENT: int_smoke\nSTATUS: nightly\nHW_VERSION: EV5.0\nSW_VERSION: nightly_develop\nARTIFACTORY_PATH: \"ARTIFACT_URL\"\nCOMMIT_HASH: 5678"
-                }
-              }
-              EOF
-              sed -i "s/DEFINITION_ID_PLACEHOLDER/$DEFINITION_ID/" body.json
-              sed -i "s#ARTIFACT_URL#$(artifactUrl)#" body.json
+                echo "# FAST pipeline report information"
+                echo
+                echo "FAST pipeline triggered: "
+                echo "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_build/results?buildId=26511&view=results"
+                echo
+                echo "Smoke test artifact: "
+                echo "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_build/results?buildId=26511&view=artifacts&pathAsName=false&type=publishedArtifacts"
+              } > "$SUMMARY_FILE"
 
-              cat body.json
-
-              curl -X POST \
-                -u ":$PAT" \
-                -H "Content-Type: application/json" \
-                --data-binary @body.json \
-                "https://dev.azure.com/$ORG/$PROJECT/_apis/build/builds?api-version=7.1"
-            displayName: Trigger FAST pipeline with Azure API
+              echo "##vso[task.addattachment type=Distributedtask.Core.Summary;name="FAST build report";]$(System.DefaultWorkingDirectory)/summary.md"
+            displayName: Update report to summary

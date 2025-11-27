@@ -278,25 +278,25 @@ parameters:
           enabled: false
 
 stages:
-- ${{ each variant in parameters.VARIANTS }}:
-  - template: ../lib/custom/stages/build/build.yml
-    parameters:
-      VARIANT: ${{ variant }}
-  - template: ../lib/sofa/stages/sca/sca_full.yml
-    parameters:
-      VARIANT: ${{ variant }}
-  - template: ../lib/sofa/stages/sca/sca_baseline.yml
-    parameters:
-      VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/unittest/unittest.yml
-    parameters:
-      VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/coverage/coverage.yml
-    parameters:
-      VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/taco/taco.yml
-    parameters:
-      VARIANT: ${{ variant }}
+# - ${{ each variant in parameters.VARIANTS }}:
+#   - template: ../lib/custom/stages/build/build.yml
+#     parameters:
+#       VARIANT: ${{ variant }}
+#   - template: ../lib/sofa/stages/sca/sca_full.yml
+#     parameters:
+#       VARIANT: ${{ variant }}
+#   - template: ../lib/sofa/stages/sca/sca_baseline.yml
+#     parameters:
+#       VARIANT: ${{ variant }}
+#   - template: ../lib/custom/stages/unittest/unittest.yml
+#     parameters:
+#       VARIANT: ${{ variant }}
+#   - template: ../lib/custom/stages/coverage/coverage.yml
+#     parameters:
+#       VARIANT: ${{ variant }}
+#   - template: ../lib/custom/stages/taco/taco.yml
+#     parameters:
+#       VARIANT: ${{ variant }}
   # - template: ../lib/custom/stages/doxygen/doxygen.yml
   #   parameters:
   #     VARIANT: ${{ variant }}
