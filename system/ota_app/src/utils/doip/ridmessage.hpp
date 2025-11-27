@@ -38,6 +38,7 @@ static constexpr UInt8 SID_RID_31_ACK = 0x71;
 static constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
 static constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
 static constexpr UInt16 RID_VERSION_INSTALLATION = 0xDD03;
+static constexpr UInt16 RID_VERSION_INSTALLATION_TEST = 0x02A2;
 
 // RoutineControl
 
@@ -108,6 +109,33 @@ public:
     explicit RID_DD03_VersionInstallationStartAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION}
         , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_02A2_VersionInstallationStartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_02A2_VersionInstallationStartAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION_TEST}, m_indicates{indicates}
     {
     }
     Vector<UInt8> serialzeMsg() override
