@@ -87,7 +87,7 @@ https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/261
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libcam_src_sensor_ovx8dstd_hr0.6.0.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/01_mirror_flip_settingfor2box_hr.0.6.0.patch
-git apply --directory=chipcode/j6b_sdk sdk_patches/hbre_camsys_libcam_src_sensor_ovx8dstd_viper_imager_omnivision_ox08d10_0.10.3_hr0.6.0.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libcam_src_sensor_ovx8dstd_viper_imager_omnivision_ox08d10_0.10.3_hr0.6.0.patch
 ```
 
 ## SECURITY patches
