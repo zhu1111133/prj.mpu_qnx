@@ -30,10 +30,10 @@
 stages:
   - stage: trigger_fast_pipeline
     displayName: Trigger FAST pipeline
-    # dependsOn:
-    # - ${{ each variant in parameters.VARIANTS }}:
-    #   - build_${{ variant.name }}
-    # condition: succeeded() 
+    dependsOn:
+    - ${{ each variant in parameters.VARIANTS }}:
+      - build_${{ variant.name }}
+    condition: succeeded() 
     variables:
       - template: ../../../../vars/global_variables.yml
     jobs:
@@ -46,7 +46,6 @@ stages:
         container: default_image
         steps:
           - checkout: none
-
           - bash: |
               #!/usr/bin/env bash
               set -euo pipefail
