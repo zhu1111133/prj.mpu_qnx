@@ -131,6 +131,7 @@ include_patterns = [
     "system/persistency_manager/doc/**",
     "system/security/platform/doc/**",
     "system/diag_app/doc/**",
+    "system/qnx_bsp/doc/**",
     "arch/doc/**",
 ]
 

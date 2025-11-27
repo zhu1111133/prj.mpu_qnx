@@ -39,4 +39,5 @@ System
    system/persistency_manager/doc/index.rst
    system/security/platform/doc/index.rst
    system/diag_app/doc/index.rst
+   system/qnx_bsp/doc/index.rst
 
