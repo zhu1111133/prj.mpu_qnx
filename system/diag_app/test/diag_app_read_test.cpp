@@ -25,16 +25,16 @@ TEST_F(DiagAppReadTest, ConstructorWithValidStringView) {
     });
 }
 
-// TEST_F(DiagAppReadTest, ReadOperationCanBeCalled) {
-//     // Arrange
-//     ara::core::StringView root_ctx("/test/context");
-//     MyReadWrite readWrite(root_ctx);
-//     ara::diag::MetaInfo metaInfo;
-//     ara::diag::CancellationHandler cancellationHandler;
+TEST_F(DiagAppReadTest, ReadOperationCanBeCalled) {
+    // Arrange
+    ara::core::StringView root_ctx("/test/context");
+    MyReadWrite readWrite(root_ctx);
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancellationHandler;
     
-//     // Act
-//     auto future = readWrite.Read(metaInfo, cancellationHandler);
+    // Act
+    auto future = readWrite.Read(metaInfo, cancellationHandler);
     
-//     // Assert - Verify the method can be called without crashing
-//     SUCCEED();
-// }
+    // Assert - Verify the method can be called without crashing
+    SUCCEED();
+}
