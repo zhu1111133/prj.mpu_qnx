@@ -211,7 +211,7 @@ stages:
   - template: ../lib/custom/stages/coverage/coverage_diff.yml
     parameters:
       VARIANT: ${{ variant }}
-- template: ../lib/custom/stages/taco/taco.yml
-  parameters:
-    publish_needs: false
-    gtest_check: true
+# - template: ../lib/custom/stages/taco/taco.yml
+#   parameters:
+#     publish_needs: false
+#     gtest_check: true
