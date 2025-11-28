@@ -38,7 +38,7 @@ option(ENABLE_BUILD_TEST "Enable EXAMPLE" OFF)
 option(ENABLE_GTEST "Enable GTEST" OFF)
 option(ENABLE_DEBUG "Enable Print" ON)
 option(ENABLE_BUILD_APP "Enable build App" ON)
-option(ENABLE_3RDPARTY_POCO "Enable 3rdparty POCO" ON)
+option(ENABLE_3RDPARTY_POCO "Enable 3rdparty POCO" OFF)
 option(ENABLE_3RDPARTY_LDPRELOAD "Enable 3rdparty LDPRELOAD" OFF)
 option(ENABLE_ROLLBACK_TEST "Enable rollback test" OFF)
 option(ENABLE_SMOON_TEST "Enable smoon test" OFF)
@@ -153,21 +153,22 @@ add_subdirectory(src/app/)
 add_subdirectory(src/utils/)
 
 if (ENABLE_3RDPARTY_POCO)
+    message(STATUS "xbxb compile poco")
     message(STATUS ENABLE_3RDPARTY_POCO=${ENABLE_3RDPARTY_POCO})
     add_subdirectory(3rdparty/poco-1.12.4/)
 endif (ENABLE_3RDPARTY_POCO)
 
-set(GEN_SRC "${PROJECT_SOURCE_DIR}/vrte_cfg/gen")
-set(GEN_DST "${CMAKE_BINARY_DIR}/gen")
+# set(GEN_SRC "${PROJECT_SOURCE_DIR}/vrte_cfg/gen")
+# set(GEN_DST "${CMAKE_BINARY_DIR}/gen")
 
-if(NOT EXISTS ${GEN_DST})
-    file(MAKE_DIRECTORY ${GEN_DST})
-    execute_process(
-        COMMAND ${CMAKE_COMMAND} -E copy_directory ${GEN_SRC} ${GEN_DST}
-        RESULT_VARIABLE COPY_RESULT
-        ERROR_VARIABLE COPY_ERROR
-    )
-    if(NOT COPY_RESULT EQUAL 0)
-        message(FATAL_ERROR "Failed to copy vrte_cfg/gen: ${COPY_ERROR}")
-    endif()
-endif()
+# if(NOT EXISTS ${GEN_DST})
+#     file(MAKE_DIRECTORY ${GEN_DST})
+#     execute_process(
+#         COMMAND ${CMAKE_COMMAND} -E copy_directory ${GEN_SRC} ${GEN_DST}
+#         RESULT_VARIABLE COPY_RESULT
+#         ERROR_VARIABLE COPY_ERROR
+#     )
+#     if(NOT COPY_RESULT EQUAL 0)
+#         message(FATAL_ERROR "Failed to copy vrte_cfg/gen: ${COPY_ERROR}")
+#     endif()
+# endif()
