@@ -125,6 +125,7 @@ https://inside-docupedia.bosch.com/confluence2/x/tZtNMw (v3)
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_qnx_basic_configuration_hr0.6.0_v3.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_emmc_configuration_hr0.6.0_v3.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_patch_device_tree_hr0.6.0_v3.patch
 ```
 
 MPU SW compilation
