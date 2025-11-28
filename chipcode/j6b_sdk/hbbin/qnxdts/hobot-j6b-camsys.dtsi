@@ -165,12 +165,6 @@
 			status = "okay";
 		};
 
-		lpwmstl: lpwmstl@24040000 {
-			compatible = "hobot,lpwm-stl";
-			regmap-reg = <&cam_sys_reg>;
-			status = "okay";
-		};
-
 		pym0: pym0 {
 			compatible = "hobot,j6-pym";
 			reg = <0 0x24160000 0 0x10000>;
