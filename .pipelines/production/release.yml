@@ -186,39 +186,6 @@ stages:
             displayName: 'Prepare fvg4 build result for artifact upload'
 
           - script: |
-               echo "Starting the cpj_nissan build process..."
-               ./build.sh -P cpj_nissan
-            displayName: 'Execute cpj_nissan build script'
-            env:
-              TERM: xterm-256color
-              TERMINFO: /etc/terminfo
-
-          - script: |
-              mkdir -p $(Build.ArtifactStagingDirectory)/cpj_nissan_output
-              OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/cpj_nissan_output"
-              BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
-
-              echo "Checking if BUILD_OUTPUT exists: $BUILD_OUTPUT"
-              ls -lah "$(dirname "$BUILD_OUTPUT")"  # List parent directory for debugging
-
-              if [ ! -d "$BUILD_OUTPUT" ]; then
-                  echo "Error: BUILD_OUTPUT directory does not exist."
-                  exit 1
-              fi
-
-              mkdir -p "$OUTPUT_DIR/img_packages"
-              mkdir -p "$OUTPUT_DIR/xmodem_tools"
-              cp -R "$BUILD_OUTPUT/img_packages"/* "$OUTPUT_DIR/img_packages"
-              cp -R "$BUILD_OUTPUT/xmodem_tools"/* "$OUTPUT_DIR/xmodem_tools"
-              echo "Creating tar archive..."
-              tar --warning=no-file-changed -czf "cpj_nissan_output.tar.gz" -C "$OUTPUT_DIR" .
-
-              mv cpj_nissan_output.tar.gz "$(Build.ArtifactStagingDirectory)/cpj_nissan_output.tar.gz"
-
-              rm -rf "$OUTPUT_DIR"/*
-            displayName: 'Prepare nissan build result for artifact upload'
-
-          - script: |
               echo "Installing JFrog CLI..."
               curl -fL https://install-cli.jfrog.io | sh
             displayName: "Install JFrog CLI"
@@ -235,13 +202,6 @@ stages:
 
               echo "Uploading ppj fvg4 TAR file to Artifactory at: $ARTIFACT_PATH"
               jf rt upload "$(Build.ArtifactStagingDirectory)/ppj_fvg4_output.tar.gz" "$ARTIFACT_PATH" \
-              --url="$SERVER_URL" \
-              --user="$(technical-user-name-artifactory-02)" \
-              --password="$(technical-user-token-bdc-artifactory-02)" \
-              --flat=true
-
-              echo "Uploading cpj nissan TAR file to Artifactory at: $ARTIFACT_PATH"
-              jf rt upload "$(Build.ArtifactStagingDirectory)/cpj_nissan_output.tar.gz" "$ARTIFACT_PATH" \
               --url="$SERVER_URL" \
               --user="$(technical-user-name-artifactory-02)" \
               --password="$(technical-user-token-bdc-artifactory-02)" \
