@@ -77,7 +77,7 @@ function update_software_version()
         echo "SW_Version: ${sw_version}" > "${TARGET_DEPLOY_DIR}"/opt/version
         echo "MCU_commit: ${MCU_commit}" >> "${TARGET_DEPLOY_DIR}"/opt/version
         echo "MPU_commit: ${MPU_commit}" >> "${TARGET_DEPLOY_DIR}"/opt/version
-	fi
+    fi    
 }
 
 function all()
