@@ -58,29 +58,25 @@ function install_package()
 function update_software_version()
 {
     HEADER_FILE="../../../../../mcubin/ppj_fvg4/build_version_info.h"
-
-	if [ -f "$HEADER_FILE" ]; then
-    	
-    	MCU_commit=$(grep "RBVINFO_BUILD_GIT_COMMIT_ID" "$HEADER_FILE" \
-    	    | sed -E "s/.*\{(.*)\}.*/\1/" \
-    	    | tr -d " ',")
-	fi
-
-	MPU_commit="${MPU_commit:-$(git rev-parse HEAD | cut -c1-12)}"
-	# TODO Optimize the format of the software version number, "base version + commit id"
-	ID_NAME=$(id -u -n)
-	sw_version="$ID_NAME@$(hostname) "
-	if [ -n "${SW_version}" ]; then
-		sw_version="${SW_version}"
-	fi
-	if [ "$qnx" = "y" ]; then
-	    if [ ! -d "${TARGET_DEPLOY_DIR}/opt" ]; then
-			mkdir -p "${TARGET_DEPLOY_DIR}"/opt
-		fi
-
+    if [ -f "$HEADER_FILE" ]; then
+        MCU_commit=$(grep "RBVINFO_BUILD_GIT_COMMIT_ID" "$HEADER_FILE" \
+        | sed -E "s/.*\{(.*)\}.*/\1/" \
+        | tr -d " ',")
+    fi
+    MPU_commit="${MPU_commit:-$(git rev-parse HEAD | cut -c1-12)}"
+    # TODO Optimize the format of the software version number, "base version + commit id"
+    ID_NAME=$(id -u -n)
+    sw_version="$ID_NAME@$(hostname) "
+    if [ -n "${SW_version}" ]; then
+        sw_version="${SW_version}"
+    fi
+    if [ "$qnx" = "y" ]; then
+        if [ ! -d "${TARGET_DEPLOY_DIR}/opt" ]; then
+            mkdir -p "${TARGET_DEPLOY_DIR}"/opt
+        fi
         echo "SW_Version: ${sw_version}" > "${TARGET_DEPLOY_DIR}"/opt/version
-		echo "MCU_commit: ${MCU_commit}" >> "${TARGET_DEPLOY_DIR}"/opt/version
-		echo "MPU_commit: ${MPU_commit}" >> "${TARGET_DEPLOY_DIR}"/opt/version
+        echo "MCU_commit: ${MCU_commit}" >> "${TARGET_DEPLOY_DIR}"/opt/version
+        echo "MPU_commit: ${MPU_commit}" >> "${TARGET_DEPLOY_DIR}"/opt/version
 	fi
 }
 
