@@ -31,6 +31,7 @@ parameters:
 stages:
 - stage: coverage_${{ parameters.VARIANT.name }}
   displayName: Coverage for ${{ parameters.VARIANT.name }}
+  dependsOn: []
   # dependsOn:
   #   - ${{ if eq(parameters.VARIANT.coverage.artifactory_upload, false) }}:
   #     - build_${{ parameters.VARIANT.name }}
