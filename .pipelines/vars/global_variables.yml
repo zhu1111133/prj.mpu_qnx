@@ -37,7 +37,11 @@ variables:
 
 # Variables for build machine pool
   - name: default_pool
-    value: vmss-ubuntu-mpc4fw-large
+    value: mdp-mpc4-ubuntu-large
+  - name: medium_pool
+    value: mdp-mpc4-ubuntu-medium
+  - name: small_pool
+    value: mdp-mpc4-ubuntu-small
   - name: on_prem_pool
     value: onsite_ci_agents_linux
 
