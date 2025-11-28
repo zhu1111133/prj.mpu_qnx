@@ -122,6 +122,10 @@ Patches are taken from https://inside-docupedia.bosch.com/confluence2/download/a
 Documented here: <br>
 https://inside-docupedia.bosch.com/confluence2/x/tZtNMw (v3)
 
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_qnx_basic_configuration_hr0.6.0_v3.patch
+```
+
 MPU SW compilation
 =====================
 Refer below link for MPU repo configuration and SW compilation,
