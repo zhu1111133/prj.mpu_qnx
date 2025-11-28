@@ -1,0 +1,97 @@
+
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+#=================================================================================
+# Copyright (c) 2025 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+- name: VARIANT
+  type: object
+- name: USE_ONPREM_AGENT
+  type: boolean
+  default: false
+
+stages:
+- stage: coverage_${{ parameters.VARIANT.name }}
+  displayName: Coverage for ${{ parameters.VARIANT.name }}
+  dependsOn:
+    - ${{ if eq(parameters.VARIANT.coverage.artifactory_upload, false) }}:
+      - build_${{ parameters.VARIANT.name }}
+    - unittests_${{ parameters.VARIANT.name }}
+  condition: succeeded()
+  variables:
+    - template: ../../../../vars/global_variables.yml
+
+  jobs:
+  - ${{ each coverage_variant in parameters.VARIANT.coverage.coverage_variants }}:
+    - job: coverage_${{ coverage_variant }}
+      pool:
+        name: $(default_pool)
+      workspace:
+        clean: all
+      container: default_image
+      condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
+      steps:
+      - checkout: self
+        clean: true
+        path: $(code_repo_name)
+
+      - template: ../../jobs/coverage/coverage.yml
+        parameters:
+          VARIANT: ${{ parameters.VARIANT }}
+          COVERAGE_VARIANT: ${{ coverage_variant }}
+          ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverage.artifactory_upload }}
+
+  - job: generate_summary_coverage_reports_and_check_thresholds
+    displayName: Generate summary coverage reports and check thresholds
+    dependsOn:
+      - ${{ each coverage_variant in parameters.VARIANT.coverage.coverage_variants }}:
+        - coverage_${{ coverage_variant }}
+    pool:
+      name: $(default_pool)
+    workspace:
+      clean: all
+    container: default_image
+    condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
+    steps:
+    - checkout: self
+      clean: true
+      path: $(code_repo_name)
+    
+    - template: ../../jobs/coverage/generate_summary_ut_and_coverage.yml
+      parameters:
+        VARIANT: ${{ parameters.VARIANT }}
+        ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverage.artifactory_upload }}
+        PR_REPORT: true
+  
+    - template: ../../jobs/coverage/checking_coverage_threshold.yml
+      parameters:
+        VARIANT: ${{ parameters.VARIANT }}
+
+
+
+

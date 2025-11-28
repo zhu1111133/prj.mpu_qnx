@@ -291,7 +291,7 @@ stages:
   - template: ../lib/custom/stages/unittest/unittest.yml
     parameters:
       VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/coverage/coverage.yml
+  - template: ../lib/custom/stages/coverage/coverage_full.yml
     parameters:
       VARIANT: ${{ variant }}
   - template: ../lib/custom/stages/taco/taco.yml
