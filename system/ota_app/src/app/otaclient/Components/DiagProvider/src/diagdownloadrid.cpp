@@ -133,7 +133,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Debug(m_paraRef.log) << "Start() RID_OTA_ECURESET";
         RID_02A2_VersionInstallationStartAck rid02A2ProgramDepedenceCheckAck{RID_02A2_VersionInstallationStartAck::IndicatesType::Successful};
-        Vector<UInt8> data{ridDD04ProgramDepedenceCheckAck.getPayload()};
+        Vector<UInt8> data{rid02A2ProgramDepedenceCheckAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
 
         promise.set_value(operationOutput);
