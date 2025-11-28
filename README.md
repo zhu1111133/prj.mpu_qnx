@@ -126,6 +126,13 @@ https://inside-docupedia.bosch.com/confluence2/x/tZtNMw (v3)
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_qnx_basic_configuration_hr0.6.0_v3.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_emmc_configuration_hr0.6.0_v3.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_patch_device_tree_hr0.6.0_v3.patch
+
+git apply --reject --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_temp_mcu_predelivery_hr0.6.0_v3.patch
+--> Results in 
+error: the patch applies to 'chipcode/j6b_sdk/install/aarch64le/calib/MPC4_OneBoxIntrinsicCalibration.bin' (b30f1c00099ac7355ba519199ccce61b412b7594), which does not match the current contents.
+error: chipcode/j6b_sdk/install/aarch64le/calib/MPC4_OneBoxIntrinsicCalibration.bin: patch does not apply
+Resolved by using file from https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/tree/release_0.6.0_sdk_for_BSP_V3
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/3afe07c6f9b1bfba2aa1e6c6abde5490b641bf9c/install/aarch64le/calib/MPC4_OneBoxIntrinsicCalibration.bin
 ```
 
 MPU SW compilation
