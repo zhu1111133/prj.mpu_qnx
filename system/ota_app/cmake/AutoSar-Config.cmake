@@ -363,9 +363,9 @@ function (vrteb_generate_comapi_ota)
 
         # Each byproduct file will be marked with the GENERATED source file property automatically.
         add_custom_command(
-            OUTPUT ${vrteFsStampBuild} ${vrteFsStampGen}
+            OUTPUT ${vrteFsStampBuild} ${vrteFsStampGen}    
             # skip the proxy generation
-            #COMMAND ${CMAKE_COMMAND} -DNAME_TOOL="vrte_fs_processor_cli" -DCONTINUE_ON_ERROR="${VRTEB_CONTINUE_ON_ERROR}" -P "${VRTEB_FS_CLI_HOME}/../scripts/vrteb_exec_tool.cmake" "${VRTE_FS_EXE_COMMAND}" 
+            COMMAND ${CMAKE_COMMAND} -DNAME_TOOL="vrte_fs_processor_cli" -DCONTINUE_ON_ERROR="${VRTEB_CONTINUE_ON_ERROR}" -P "${VRTEB_FS_CLI_HOME}/../scripts/vrteb_exec_tool.cmake" "${VRTE_FS_EXE_COMMAND}" 
             COMMAND ${CMAKE_COMMAND} -E touch ${vrteFsStampBuild}
             COMMAND ${CMAKE_COMMAND} -E touch ${vrteFsStampGen}
             DEPENDS ${arxml_files}
@@ -488,12 +488,14 @@ function(generate_cpp_from_arxml_proxy)
 
     include(vrteb_fs_cli)
     # Generate C++ proxy via vrteb module
-    vrteb_generate_comapi_ota(
+    #vrteb_generate_comapi_ota(
+    vrteb_generate_comapi(
             VERBOSE
             SERVICE ${service_fqns}
             OUTDIR ${CMAKE_BINARY_DIR}/gen/
             PROXY_LIB ${software_component_name}_proxy_lib
             ARXML ${arxml_files}
+            FTL_PATH ${VRTE_SDK_ROOT}/templates/com-aap-generator-templates
     )
     message("${Green}-- Proxy/Skeleton Generation -- ")
     message("Command: ${VRTE_FS_PROCESSOR_CLI_EXE} -b ${UCMMREQ_INTERFACES_CONFIG_DIR} -fp **.arxml comapi -a  -o ${CMAKE_BINARY_DIR}/gen ${ColourReset}")
@@ -534,12 +536,14 @@ function(generate_cpp_from_arxml_skeleton)
     include(vrteb_fs_cli)
 
     # Generate C++ proxy via vrteb module
-    vrteb_generate_comapi_ota(
+    #vrteb_generate_comapi_ota(
+    vrteb_generate_comapi(
             VERBOSE
             SERVICE ${service_fqns}
             OUTDIR ${CMAKE_BINARY_DIR}/gen/
             SKELETON_LIB ${software_component_name}_skeleton_lib
             ARXML ${arxml_files}
+            FTL_PATH ${VRTE_SDK_ROOT}/templates/com-aap-generator-templates
     )
     #target_compile_options(${software_component_name}_skeleton_lib PRIVATE -Wno-interference-size)
 
