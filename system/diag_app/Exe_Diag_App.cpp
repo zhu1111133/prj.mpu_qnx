@@ -43,7 +43,7 @@
 #define SMP_1KB_LEN		    (1024)/**< sample send and recv data length*/
 #define SMP_4KB_LEN         (1024*4)/**< sample send and recv data length*/
 #define PAYLOAD_LENGTH      4
-#define SMP_TIMEOUT_VAL		(1000)/**< sample recv timeout value*/
+#define SMP_TIMEOUT_VAL		(8000)/**< sample recv timeout value*/
 #define SMP_SLEEP_1S		(1u)/**< sample sleep 1s*/
 #define SMP_SLEEP_10S       (10u)/**< sample sleep 10s*/
 #define SMP_100CNT          (100u)/**< sample 100 counts*/
@@ -64,6 +64,8 @@
 const uint8_t DIAG_SID_READ_DID_REQUEST = 0x22;
 const uint8_t DIAG_SID_WRITE_DID_REQUEST = 0x2e;
 static const uint8_t SSID_UNUSED         = 0xFFU;
+static ipcfhal_chan_t ipcf_generic_ch;
+static bool flag_initialized = false;
 static void send_rx_data();
 static void send_tx_data(char* data);
 void handleRequestFromMcu(uint8_t sid, uint8_t subid, uint16_t id, const std::vector<uint8_t>& dt);
@@ -603,41 +605,35 @@ static void send_rx_data()
 {
      th_arg_t arg1;
     arg1.device = "cpu2mcu_ins4ch2";
-    static int flag = 1;
+   // static int flag = 1;
     int32_t ret = IPCF_HAL_E_OK, err = 0;
-    ipcfhal_chan_t ipcf_ch;
+   // ipcfhal_chan_t ipcf_ch;
     const char *json_path = g_ctx.ipcfhal_config;
     int32_t timeout = SMP_TIMEOUT_VAL;
-
-    ret = hb_ipcfhal_getchan_byjson(arg1.device, &ipcf_ch, json_path);
+ if (!flag_initialized)
+ {
+    ret = hb_ipcfhal_getchan_byjson(arg1.device, &ipcf_generic_ch, json_path);
     if (ret < 0) 
     {
         //return NULL;
     }
-    if(flag ==1)
-     {
-        printf("flag = %d\n", flag);
-            ret = hb_ipcfhal_init(&ipcf_ch);
-            if (ret < 0) 
-            {
-                printf(" Channel[] failed with hb_ipcfhal_init!\n");
-              
-               
-            }
+    
+    ret = hb_ipcfhal_init(&ipcf_generic_ch);
+    if (ret < 0) { printf(" Channel[] failed with hb_ipcfhal_init!\n"); }
 
-            ret = hb_ipcfhal_config(&ipcf_ch);
-            if (ret < 0)
-            {
-             printf("Channel failed with hb_ipcfhal_config!\n");
-            // return NULL;
-            }
-        flag = 0;
+     ret = hb_ipcfhal_config(&ipcf_generic_ch);
+     if (ret < 0)
+    {
+     printf("Channel failed with hb_ipcfhal_config!\n");
+             
     }
+    flag_initialized = true;
+ }
  
 
-    std::vector<uint8_t> buffer(ipcf_ch.ipcf_hal.pkg_size_max);
+    std::vector<uint8_t> buffer(ipcf_generic_ch.ipcf_hal.pkg_size_max);
      
-     ret = hb_ipcfhal_recv(buffer.data(), buffer.size(), timeout , &ipcf_ch);
+     ret = hb_ipcfhal_recv(buffer.data(), buffer.size(), timeout , &ipcf_generic_ch);
         if (ret != -IPCF_HAL_E_TIMEOUT && ret < 0) {
              printf("Recv failed: ret=%d\n",ret);
        
@@ -647,10 +643,10 @@ static void send_rx_data()
             printf("Recv timeout: ret=%d\n", ret);
            
         }
-        else if ((uint32_t)ret > ipcf_ch.ipcf_hal.pkg_size_max)
+        else if ((uint32_t)ret > ipcf_generic_ch.ipcf_hal.pkg_size_max)
          {
 		  printf("Recv data too big, lenth[%d] > pkg_size_max[%u].\n",
-			ret, ipcf_ch.ipcf_hal.pkg_size_max);
+			ret, ipcf_generic_ch.ipcf_hal.pkg_size_max);
 	    } 
         else 
         {
@@ -675,10 +671,13 @@ static void send_rx_data()
               break;
             }
         }
-        
-    
 
+        
+        
+ 
 }
+
+
 
 void handleRequestFromMcu(uint8_t sid, uint8_t subid, uint16_t id, const std::vector<uint8_t>& dt)
 {
