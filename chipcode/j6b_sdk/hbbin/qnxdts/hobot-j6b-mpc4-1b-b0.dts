@@ -7,7 +7,7 @@
 
 /dts-v1/;
 
-#include "hobot-j6b-soc-1b-b0.dtsi"
+#include "hobot-j6b-soc.dtsi"
 #include "hobot-j6b-evm-onebox-camsys.dtsi"
 / {
 	compatible = "hobot,j6b-mpc4-1b-b0";

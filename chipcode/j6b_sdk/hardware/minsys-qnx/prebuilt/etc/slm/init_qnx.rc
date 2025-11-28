@@ -292,6 +292,18 @@ service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
     affinity 0
     type camsys_t
     id 1001 1001
+    board MPC4_1B_B0
+
+service camsys /system/sbin/camsys 
+    depend service hb_mem_mgr
+    depend service reset
+    depend service pinctrl
+    depend service global_time
+    depend service fusa
+    affinity 0
+    type camsys_t
+    id 1001 1001    
+    board MPC4_2B_B0
 
 service bootloader_log /system/sbin/bootloader_log
     waitfor /proc/bootloader_log
@@ -349,13 +361,11 @@ service stl_service /system/sbin/stl_service
     depend service mailbox
     type stl_service_t
     id 1001 1001
-    board MPC4_1B_B0
 
 service fusa_period_sh /system/bin/fusa_period_open.sh
     depend service stl_service
     oneshot
-    type fusa_period_open_sh_t
-    board MPC4_1B_B0
+    type fusa_period_open_sh_t    
 
 service reboot_ipc /usr/sbin/reboot_ipc
     depend service regmap
