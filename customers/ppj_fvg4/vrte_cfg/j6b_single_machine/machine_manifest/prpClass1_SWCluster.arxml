@@ -21,9 +21,9 @@
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/dlt_daemon</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/dlt_qnx_system</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/arapipcd</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_phmd</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/crypto_daemon</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_phmd</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_dm</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_restart_os</CONTAINED-PROCESS-REF>
@@ -60,7 +60,7 @@
                 <DLT-LOG-SINK>
                   <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</SHORT-NAME>
                   <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
-                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
                   <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
                 </DLT-LOG-SINK>
                 <DLT-LOG-SINK>
@@ -69,14 +69,14 @@
                   <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
                 </DLT-LOG-SINK>
                 <DLT-LOG-SINK>
-                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_someip_domain_gateway_DLTLogChannel</SHORT-NAME>
-                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
-                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_someip_domain_gateway_DLTLogChannel_Network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
                   <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
                 </DLT-LOG-SINK>
                 <DLT-LOG-SINK>
                   <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_service_discovery_manager_DLTLogChannel</SHORT-NAME>
-                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
                   <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
                   <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
                 </DLT-LOG-SINK>
@@ -100,7 +100,24 @@
                 <DLT-LOG-SINK>
                   <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_phmd_DLTLogChannel_Console</SHORT-NAME>
                   <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+                </DLT-LOG-SINK>
+				<DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_CRYP</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>FC CRYPTO logging context</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>CRYP</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_Crypt_DLTLogChannel_Network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
                   <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+				<DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_PIPC_DLTLogChannel_Network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>DEBUG</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
                 </DLT-LOG-SINK>
               </ELEMENTS>
             </AR-PACKAGE>
