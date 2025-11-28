@@ -65,6 +65,8 @@ const uint8_t DIAG_SID_READ_DID_REQUEST = 0x22;
 const uint8_t DIAG_SID_WRITE_DID_REQUEST = 0x2e;
 static const uint8_t SSID_UNUSED         = 0xFFU;
 static void send_rx_data();
+static void send_tx_data(char* data);
+void handleRequestFromMcu(uint8_t sid, uint8_t subid, uint16_t id, const std::vector<uint8_t>& dt);
 static bool g_thread_running = false;
 
 static std::atomic<std::uint8_t> g_send_requested{0};
@@ -515,7 +517,7 @@ namespace Executable
 
         void Run()
         {
-            send_rx_data();
+            
          
         }
 
@@ -596,8 +598,7 @@ int main(int argc, char **argv)
 
 
 
-static void send_tx_data(char* data);
-void handleRequestFromMcu(uint8_t sid, uint8_t subid, uint16_t id, const std::vector<uint8_t>& dt);
+
 static void send_rx_data()
 {
      th_arg_t arg1;
@@ -684,7 +685,8 @@ void handleRequestFromMcu(uint8_t sid, uint8_t subid, uint16_t id, const std::ve
     printf("Received SID: 0x%02X\n", sid);
     printf("Received SubID: 0x%02X\n", subid);
     printf("Received DID: 0x%04X\n", id);
-    send_tx_data("LS:1");
+    uint8_t response = 0x55; 
+    send_tx_data((char*)&response); 
 }
 
 static void send_tx_data(char* data)
@@ -698,8 +700,9 @@ static void send_tx_data(char* data)
 
     th_arg_t arg;
     arg.device = "cpu2mcu_ins4ch3";
-    uint8_t tx_data[30] = {0};
-    memcpy((void*)&tx_data[0], (const void *)data, sizeof(data));
+    
+    uint8_t tx_data[30] = {0}; 
+    tx_data[0] = *data;
 
 
      ret = hb_ipcfhal_getchan_byjson(arg.device, &ipcf_ch, json_path);
@@ -717,13 +720,7 @@ static void send_tx_data(char* data)
     
     }
 
-   
-
-  
-
-   
-
-    ret = ipcfhal_send(&ipcf_ch, tx_data, strlen((char*)tx_data));
+   ret = ipcfhal_send(&ipcf_ch, tx_data,1);
     if (ret < 0) {
       //  printf(" TX send failed, ret = %d\n", ret);
               //  fail_cnt++;
@@ -744,6 +741,18 @@ int main(int argc, char **argv)
         fprintf(stderr, "[ERROR] Failed to initialize AUTOSAR middleware\n");
         ara::core::ErrorCode ec{rt.Error()};
         return EXIT_FAILURE;
+    }
+    
+
+     while (1)
+    {
+        send_rx_data();
+        
+        printf("dia: Process is running...\n");
+        //app.Run();
+        
+        sleep(5);
+        //std::this_thread::sleep_for(std::chrono::seconds(5));
     }
     
     auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
@@ -771,11 +780,7 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-    while (Executable::stopMain == false)
-    {
-        app.Run();
-        std::this_thread::sleep_for(std::chrono::seconds(5));
-    }
+   
 
     printf("[INFO] Application shutting down\n");
     auto deinit_ret = ara::core::Deinitialize();
