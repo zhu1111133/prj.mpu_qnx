@@ -27,7 +27,6 @@ export HR_TARGET_VENDOR="horizon"
 export HR_TARGET_PROJECT="j6b"
 export HR_CHIP_DIR="j6"
 export TAG_NAME="BSP_V0.6.0_1b_2b_v1"
-export SW_version="DFL_L42P_MPC4_2BOX_BL01V1.1"
 
 #
 # src directory configuration
