@@ -25,7 +25,9 @@ Therefore stored patches cannot be applied on the repo. They are just kept as re
 
 # Order of applied patches
 ## BSP patches
-Documented in https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/819147757/pre+0.6.0+SDK+Release+Note
+Documented in https://inside-docupedia.bosch.com/confluence2/x/fOUkMg (v21) <br>
+Patches are taken from here:<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/rb/rb_patches/patch.zip
 ```
 git apply --reject --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_patch_variant_handlingg_hr0.6.0.patch --whitespace=nowarn
 
@@ -100,7 +102,7 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/secure_seria
 ## BSP V2 patches
 Patches are taken from https://inside-docupedia.bosch.com/confluence2/download/attachments/819147757/patchV2.zip?version=1&modificationDate=1763454110000&api=v2 <br>
 Documented here: <br>
-https://inside-docupedia.bosch.com/confluence2/x/7TPTM
+https://inside-docupedia.bosch.com/confluence2/x/N4V0Mg (v24)
 
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_partition_hr0.6.0_v2.patch
@@ -114,6 +116,11 @@ https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/pull/139
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
 ```
+
+## BSP V3 patches
+Patches are taken from https://inside-docupedia.bosch.com/confluence2/download/attachments/860724149/V3_patch.zip?version=1&modificationDate=1764317260292&api=v2 <br>
+Documented here: <br>
+https://inside-docupedia.bosch.com/confluence2/x/tZtNMw (v3)
 
 MPU SW compilation
 =====================
