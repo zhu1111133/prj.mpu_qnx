@@ -31,7 +31,7 @@ parameters:
 stages:
 - stage: coverage_${{ parameters.VARIANT.name }}
   displayName: Coverage for ${{ parameters.VARIANT.name }}
-  dependsOn: []
+  dependsOn: [pipeline_preparation]
   # dependsOn:
   #   - ${{ if eq(parameters.VARIANT.coverage.artifactory_upload, false) }}:
   #     - build_${{ parameters.VARIANT.name }}
@@ -50,10 +50,7 @@ stages:
       container: default_image
       condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
       steps:
-      - checkout: self
-        clean: true
-        path: $(code_repo_name)
-
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
       - template: ../../jobs/coverage/coverage.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
@@ -72,10 +69,7 @@ stages:
     container: default_image
     condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
     steps:
-    - checkout: self
-      clean: true
-      path: $(code_repo_name)
-    
+    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
     - template: ../../jobs/coverage/generate_summary_ut_and_coverage.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
