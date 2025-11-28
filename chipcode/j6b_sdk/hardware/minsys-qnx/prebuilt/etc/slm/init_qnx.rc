@@ -349,11 +349,13 @@ service stl_service /system/sbin/stl_service
     depend service mailbox
     type stl_service_t
     id 1001 1001
+    board MPC4_1B_B0
 
 service fusa_period_sh /system/bin/fusa_period_open.sh
     depend service stl_service
     oneshot
     type fusa_period_open_sh_t
+    board MPC4_1B_B0
 
 service reboot_ipc /usr/sbin/reboot_ipc
     depend service regmap
