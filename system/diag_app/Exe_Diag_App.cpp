@@ -514,12 +514,12 @@ namespace Executable
         {
             printf("[INFO] Initializing application\n");
             mMyReadWrite.Offer();
-            printf("[INFO] Service offered\n");
+            printf("[INFO] Service offered\n"); 
         }
 
         void Run()
         {
-            
+             send_rx_data(); 
          
         }
 
@@ -742,8 +742,7 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
     
-
-     while (1)
+ /*while (1)
     {
         send_rx_data();
         
@@ -752,8 +751,7 @@ int main(int argc, char **argv)
         
         sleep(5);
         //std::this_thread::sleep_for(std::chrono::seconds(5));
-    }
-    
+    }    */
     auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
     if (signal_ret == SIG_ERR)
     {
@@ -779,7 +777,11 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-   
+    while (Executable::stopMain == false)
+    {
+        app.Run();
+        std::this_thread::sleep_for(std::chrono::seconds(5));
+    }
 
     printf("[INFO] Application shutting down\n");
     auto deinit_ret = ara::core::Deinitialize();
