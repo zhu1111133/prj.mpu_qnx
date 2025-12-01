@@ -38,6 +38,7 @@
 
 #define CRC_CCITT (0x1021U) /**< CRC16 CCITT */
 #define OTA_RUNTIME_CONFIG "/etc/runtime_config"
+#define IGNORE_SYS_VER_FORMAT_ERROR
 
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static uint32_t hb_efuse_hsm_anti_update(void)
@@ -327,7 +328,12 @@ int32_t get_system_version(const char *ver_path, char *verbuf)
 	strtmp = strstr(ver_tmp, "20");
 	if (strtmp == NULL) {
 		OTA_LOGERR("version:%s is format error!\n", ver_tmp);
+#ifdef IGNORE_SYS_VER_FORMAT_ERROR
+		OTA_LOGINFO("Ignore system version format error!\n");
+		return 0;
+#else
 		return -1;
+#endif
 	}
 
 	token = strsep(&strtmp, " ");
