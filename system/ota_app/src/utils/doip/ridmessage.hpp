@@ -129,12 +129,9 @@ private:
 class RID_02A2_VersionInstallationStartAck : public RID_MessageBaseStartAck
 {
 public:
-    enum class IndicatesType : UInt8
-    {
-        Successful = 0x00,
-        Failure = 0x01,
-    };
-    explicit RID_02A2_VersionInstallationStartAck(IndicatesType indicates)
+   // bool IndicatesType ;
+
+    explicit RID_02A2_VersionInstallationStartAck(bool indicates)
         : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION_TEST}, m_indicates{indicates}
     {
     }
@@ -148,9 +145,12 @@ public:
         std::ignore = setValue(m_indicates);
         return UDSMessage::getPayload();
     }
+    bool getIndication(){
+        return m_indicates;
+    }
 
 private:
-    IndicatesType m_indicates{IndicatesType::Successful};
+    bool m_indicates{true};
 };
 
 class RID_DD02_SecuritySignatureVerifyStart : public RID_MessageBaseStart

@@ -137,7 +137,9 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
-}
+    registerEventCallback(MsgId::kDaigChangeBootChain,
+                          std::bind(&DiagProvider::diagChangeBootChainRes, this, std::placeholders::_1));
+    }
 void DiagProvider::startServer()
 {
     // DO NOT do any long-term operations in this startServer() function, please refer to comment of ComponentsManager::start() in componentsmanager.cpp
@@ -657,6 +659,41 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
         safeMapErase(msg.getSeqId());
     }
     else {
+        Log_Error(m_paraRef.log) << "This error will block the Response";
+    }
+}
+Future<RID_02A2_VersionInstallationStartAck> DiagProvider::diagChangeBootChain()
+{
+
+    Promise<RID_02A2_VersionInstallationStartAck> p;
+    Future<RID_02A2_VersionInstallationStartAck> f = p.get_future();
+
+    auto msgPtr = std::make_unique<DiagChangeBootChainReq>();
+
+    const SeqId id = m_event.setMsgId(*msgPtr.get());
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventBootChainProvider, std::move(msgPtr));
+    f.wait();
+    return f;
+}
+void DiagProvider::diagChangeBootChainRes(const Message &msg)
+{
+    STUB;
+    // initialize status and progress of installing
+    RID_02A2_VersionInstallationStartAck rid02A2VersionInstallationStartAck{true};
+
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+  // auto* rmsg = dynamic_cast<DiagChangeBootChainRes *>(&msg);
+
+    auto pr = safeMapAt(msg.getSeqId());
+    auto *p = &ara::core::get<ara::core::Promise<RID_02A2_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);
+    if (nullptr != p)
+    {
+        p->set_value(rid02A2VersionInstallationStartAck);
+        safeMapErase(msg.getSeqId());
+    }
+    else
+    {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
 }

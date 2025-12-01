@@ -132,14 +132,10 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Debug(m_paraRef.log) << "Start() RID_OTA_ECURESET";
-        RID_02A2_VersionInstallationStartAck rid02A2ProgramDepedenceCheckAck{RID_02A2_VersionInstallationStartAck::IndicatesType::Successful};
+        auto rid02A2ProgramDepedenceCheckAck = m_providerPtr->diagChangeBootChain().get();
         Vector<UInt8> data{rid02A2ProgramDepedenceCheckAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
-
         promise.set_value(operationOutput);
-       // m_providerPtr->diagEcuRest();       /*PRQA S 0469 ++*/
-
-       // system("reboot");
         break;
     }
     default: {

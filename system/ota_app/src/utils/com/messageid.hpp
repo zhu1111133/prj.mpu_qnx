@@ -123,6 +123,7 @@ enum class MsgId : UInt16
     kDiagSlaveFileTransferExit = 0x006a,
 
     kDiagGetActiveBootChain = 0x006b,
+    kDaigChangeBootChain = 0x006c,
 
     // EsmRequester message id
     kEthFWStartUpdate = 0x0070,

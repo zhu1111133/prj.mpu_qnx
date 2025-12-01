@@ -63,8 +63,8 @@ public:
         Promise<DID_F0F2_InstallProgressObtainingReadAck>,
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
         Promise<RID_DD03_VersionInstallationStartAck>,
-        Promise<DiagGetActiveBootChainOutput>,
-        Promise<void>>;  /// using ara::core::Variant
+        Promise<RID_02A2_VersionInstallationStartAck>,
+        Promise<void>>; /// using ara::core::Variant
 
     /// Explicit parameterized constructor
     explicit DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr);
@@ -102,7 +102,10 @@ public:
 
     void resetTransferDataCounter();
     void diagEcuRest(void);
-    void diagInstallationProgressandResultObtainingInd(Message& msg);
+    Future<RID_02A2_VersionInstallationStartAck> diagChangeBootChain();
+    void diagChangeBootChainRes(const Message &msg);
+
+    void diagInstallationProgressandResultObtainingInd(Message &msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
 
