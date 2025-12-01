@@ -670,7 +670,7 @@ Future<RID_02A2_VersionInstallationStartAck> DiagProvider::diagChangeBootChain()
     RID_02A2_VersionInstallationStartAck test{true};
     Promise<RID_02A2_VersionInstallationStartAck> p;
     Future<RID_02A2_VersionInstallationStartAck> f = p.get_future();
-    #if 0
+ 
     std::unique_ptr<DiagChangeBootChainReq> msgPtr = std::make_unique<DiagChangeBootChainReq>();
     SeqId id = m_event.setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
@@ -695,7 +695,7 @@ Future<RID_02A2_VersionInstallationStartAck> DiagProvider::diagChangeBootChain()
         Log_Warn(m_paraRef.log) << "Timeout";
 
     }
-    #endif
+   
     p.set_value(test);
     return f;
 }
