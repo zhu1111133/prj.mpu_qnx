@@ -577,6 +577,7 @@ namespace Executable
     }
 } // namespace Executable
 
+#ifdef DV_TEST
 int main(int argc, char **argv)
 {
     std::ignore = argc;
@@ -637,3 +638,61 @@ int main(int argc, char **argv)
 
     return EXIT_SUCCESS;
 }
+#endif
+
+#ifndef DV_TEST
+int main(int argc, char **argv)
+{
+    std::ignore = argc;
+    std::ignore = argv;
+
+    ara::core::Result<void> rt{ara::core::Initialize()};
+    if (rt.HasValue() == false)
+    {
+        fprintf(stderr, "[ERROR] Failed to initialize AUTOSAR middleware\n");
+        ara::core::ErrorCode ec{rt.Error()};
+        return EXIT_FAILURE;
+    }
+
+    auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
+    if (signal_ret == SIG_ERR)
+    {
+        fprintf(stderr, "[ERROR] Failed to register SIGINT handler\n");
+        return EXIT_FAILURE;
+    }
+    signal_ret = std::signal(SIGTERM, &Executable::signalHandler);
+    if (signal_ret == SIG_ERR)
+    {
+        fprintf(stderr, "[ERROR] Failed to register SIGTERM handler\n");
+        return EXIT_FAILURE;
+    }
+
+    Executable::App app(Executable::COMPONENT_CONTEXT);
+    app.Init();
+
+    ara::exec::ExecutionClient exec_client;
+    auto ret = exec_client.ReportExecutionState(ara::exec::ExecutionState::kRunning);
+    if (!ret)
+    {
+        fprintf(stderr, "[ERROR] Failed to report running state\n");
+        ara::core::Deinitialize();
+        return EXIT_FAILURE;
+    }
+
+    while (Executable::stopMain == false)
+    {
+        app.Run();
+        std::this_thread::sleep_for(std::chrono::seconds(5));
+    }
+
+    printf("[INFO] Application shutting down\n");
+    auto deinit_ret = ara::core::Deinitialize();
+    if (deinit_ret.HasValue() == false)
+    {
+        fprintf(stderr, "[ERROR] Failed to Deinitialize\n");
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
+}
+#endif
