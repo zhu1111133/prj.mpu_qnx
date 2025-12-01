@@ -77,11 +77,90 @@ ability vfs/relearn allow { root };
 ability vfs/stats-clear allow { root };
 ability vfs/fs-control allow { root };
 
+allow slm_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    mem_phys:0-281474976710655
+    io:0
+    public_channel
+    channel_connect:slogger2_t
+    able_create
+    able_priv
+    fork
+    getid
+    rsrcdbmgr
+    spawn
+    map_fixed
+    mem_lock
+    mem_peer
+    pgrp
+    priority
+    prot_exec
+    session
+    signal
+    spawn_setgid
+    spawn_setuid
+    setgid
+    setuid
+    xprocess_mem_read
+    xprocess_query
+    trace
+    interrupt
+    confset
+    rlimit
+    nonroot
+    prot_write_and_exec
+    srandom
+    clockset
+    sigev_thread
+    iofunc/dup
+    iofunc/exec
+    iofunc/read
+    network/privport
+    network/rawsocket
+    network/reuseport
+    network/ipsec
+    network/admin
+    smmu/attach
+    smmu/target
+    vfs/mount-blk
+    vfs/fs-control   
+    vfs/pregrow
+    vfs/relearn
+    vfs/stats-clear
+    child_newapp
+    #settypeid:supertype_t, boardinfo_t, ramdisk_t
+    # gain_priv as a consequence of settypeid
+    gain_priv:mem_special,channel_connect,untrusted_exec,chroot
+    reboot    
+};
+
+allow_attach slm_t {
+    /dev/service_ctl
+    /dev/pf
+    /dev/io-sock
+};
+
+
+
 # === Rules for type boardinfo_t ============
 allow_attach boardinfo_t {
     /sys/class/boardinfo
 };
 allow boardinfo_t self:ability {
+    nonroot
+    pathspace
+    mem_phys:0-281474976710655
+    prot_exec
+    io:0
+    map_fixed
+    public_channel
+    channel_connect:slogger2_t
+};
+
+allow devb_sdmmc_hobotj6x_t self:ability {
     nonroot
     pathspace
     mem_phys:0-281474976710655

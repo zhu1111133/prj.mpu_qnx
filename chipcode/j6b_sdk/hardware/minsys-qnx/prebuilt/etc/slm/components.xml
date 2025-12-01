@@ -29,7 +29,7 @@
     <!-- <SLM:class>early</SLM:class> -->
     <!-- dependencies -->
     
-    <SLM:depend>secpolpush</SLM:depend>
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
 </SLM:component>
 
 
@@ -40,7 +40,7 @@
     <SLM:type>boardinfo_t</SLM:type>
     <SLM:user>1001:1001</SLM:user>
     <!-- <SLM:class>early</SLM:class> --> 
-    <SLM:depend>secpolpush</SLM:depend>
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
 </SLM:component>
 
 <SLM:component name="emmc">
@@ -48,7 +48,7 @@
     <SLM:args>sdmmc partitions=on sdio addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk naming=0#@</SLM:args>
  <!--   <SLM:waitfor wait="pathname">/dev/hd7</SLM:waitfor> -->
     <!-- <SLM:class>early</SLM:class> -->    
-    <SLM:depend>secpolpush</SLM:depend>
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
   <!--  <SLM:depend>fusa</SLM:depend>  -->  
 </SLM:component>
 
@@ -60,7 +60,7 @@
   <!--    <SLM:priority>10</SLM:priority> --> 
     <!-- <SLM:class>early</SLM:class> -->
    <!-- <SLM:depend>emmc</SLM:depend> -->
-    <SLM:depend>secpolpush</SLM:depend>
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
 </SLM:component>
 
 <SLM:component name="mount">
@@ -73,7 +73,7 @@
     <SLM:depend>emmc</SLM:depend>
     <SLM:depend>ramdisk</SLM:depend>
     
-    <SLM:depend>secpolpush</SLM:depend>
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
 </SLM:component>
 
 <SLM:component name="uart1">
@@ -92,7 +92,7 @@
     <SLM:type>mqueue_t</SLM:type>
     <!-- <SLM:priority>10</SLM:priority> -->
     
-    <SLM:depend>secpolpush</SLM:depend>
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
 </SLM:component>
 
 <SLM:component name="random">
@@ -102,7 +102,7 @@
     <SLM:type>random_t</SLM:type>
     <!-- <SLM:priority>10</SLM:priority> -->
     
-    <SLM:depend>secpolpush</SLM:depend>
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
 </SLM:component>
 
 <SLM:component name="wdtkick">
@@ -121,7 +121,7 @@
     <SLM:user>1001:1001</SLM:user>
     <!-- <SLM:priority>10</SLM:priority> -->
     
-    <SLM:depend>secpolpush</SLM:depend>
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
 </SLM:component>
 
 <SLM:component name="interrupt">
@@ -201,7 +201,7 @@
     <!-- <SLM:priority>10</SLM:priority> -->
     <SLM:depend>regmap</SLM:depend>
     
-    <SLM:depend>secpolpush</SLM:depend>
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
 </SLM:component>
 
 <SLM:component name="hobot_litemmu">
