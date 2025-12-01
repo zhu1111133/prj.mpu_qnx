@@ -105,34 +105,56 @@ stages:
 
               cat body.json
 
-              curl -X POST \
-                -u ":$PAT" \
-                -H "Content-Type: application/json" \
-                --data-binary @body.json \
-                "https://dev.azure.com/$ORG/$PROJECT/_apis/build/builds?api-version=7.1"
+              RESPONSE=$(curl -s -X POST \
+              -u ":$PAT" \
+              -H "Content-Type: application/json" \
+              --data-binary @body.json \
+              "https://dev.azure.com/$ORG/$PROJECT/_apis/build/builds?api-version=7.1")
+
+              echo "$RESPONSE"
+
+              # Export the response as a pipeline variable
+              echo "##vso[task.setvariable variable=fastPipelineResponse]$RESPONSE"
             displayName: Trigger FAST pipeline with Azure API
 
-      - job: publish_smoke_reports
-        displayName: "Upload Smoke Test Reports"
-        dependsOn: trigger_fast_pipeline
+          - bash: |
+              set -euo pipefail
+              RESPONSE_JSON='$(fastPipelineResponse)'
+              if [ -z "$RESPONSE_JSON" ]; then
+                echo "fastPipelineResponse variable is empty"
+                exit 1
+              fi
 
-        pool:
-          name: pfint_testbench
+              WEB_HREF=$(printf '%s' "$RESPONSE_JSON" | jq -r '._links.web.href')
+              if [ -z "$WEB_HREF" ] || [ "$WEB_HREF" = "null" ]; then
+                echo "Failed to extract web href from response"
+                exit 1
+              fi
 
-        steps:
-          - checkout: none
-            displayName: "Skip Repository Checkout"
+              echo "FAST web build URL: $WEB_HREF"
+              echo "##vso[task.setvariable variable=fastWebHref]$WEB_HREF"
 
-          - task: PublishBuildArtifacts@1
-            displayName: "Upload Smoke Reports to Azure Artifacts"
-            inputs:
-              PathtoPublish: "C:/Smoke_Test_Reports"
-              ArtifactName: "Smoke_Test_Reports"
-              publishLocation: "Container"
+              BUILD_ID=$(echo "$WEB_HREF" | sed -E 's/.*buildId=([0-9]+).*/\1/')
+              if [ -z "$BUILD_ID" ]; then
+                echo "Could not parse buildId from web href"
+                exit 1
+              fi
+              echo "Parsed FAST build ID: $BUILD_ID"
+              echo "##vso[task.setvariable variable=fastBuildId]$BUILD_ID"
 
-          - task: PublishBuildArtifacts@1
-            displayName: "Upload Flash Reports to Azure Artifacts"
-            inputs:
-              PathtoPublish: "C:/Flash_Reports"
-              ArtifactName: "Flash_Reports"
-              publishLocation: "Container"
+              ARTIFACTS_URL="https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_build/results?buildId=${BUILD_ID}&view=artifacts&pathAsName=false&type=publishedArtifacts"
+              echo "##vso[task.setvariable variable=fastArtifactsUrl]$ARTIFACTS_URL"
+            displayName: Extract FAST web href
+
+          - bash: |
+              SUMMARY_FILE="$(Build.SourcesDirectory)/summary.md"
+              {
+                echo "# FAST pipeline report information"
+                echo
+                echo "##[FAST pipeline triggered]($(fastWebHref))"
+                echo
+                echo "##[Smoke test artifact]($(fastArtifactsUrl))"
+              } > "$SUMMARY_FILE"
+              echo "##vso[task.addattachment type=Distributedtask.Core.Summary;name=FAST build report;]$(System.DefaultWorkingDirectory)/summary.md"
+            displayName: Update report to summary
+            
