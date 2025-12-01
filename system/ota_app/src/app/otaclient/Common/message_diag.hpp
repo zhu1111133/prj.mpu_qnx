@@ -563,7 +563,7 @@ class DiagGetActiveBootChainRes : public MessageDiag
 public:
     explicit DiagGetActiveBootChainRes(const String& activeBootChain)
         : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagGetActiveBootChain)}
-        , m_activeBootChain(activeBootChain)
+        
     {
     }
 
@@ -590,11 +590,11 @@ public:
 class DiagChangeBootChainRes : public MessageDiag
 {
 public:
-    explicit DiagChangeBootChainRes()
-        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDaigChangeBootChain)}
+    explicit DiagChangeBootChainRes(bool results)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDaigChangeBootChain)}, m_result(results)
     {
     }
-    #if 0
+
     void getResult() && = delete;
     const bool &getResult() const &
     {
@@ -603,7 +603,7 @@ public:
 
 private:
     Bool m_result;
-    #endif
+
 };
 
 }  // namespace otaclient

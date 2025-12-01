@@ -676,20 +676,20 @@ Future<RID_02A2_VersionInstallationStartAck> DiagProvider::diagChangeBootChain()
     f.wait();
     return f;
 }
-void DiagProvider::diagChangeBootChainRes(const Message &msg)
+void DiagProvider::diagChangeBootChainRes(Message &msg)
 {
     STUB;
     // initialize status and progress of installing
     RID_02A2_VersionInstallationStartAck rid02A2VersionInstallationStartAck{true};
 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-  // auto* rmsg = dynamic_cast<DiagChangeBootChainRes *>(&msg);
+    const DiagChangeBootChainRes *const rmsg = dynamic_cast<DiagChangeBootChainRes *>(&msg);
 
     auto pr = safeMapAt(msg.getSeqId());
     auto *p = &ara::core::get<ara::core::Promise<RID_02A2_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);
     if (nullptr != p)
     {
-        p->set_value(rid02A2VersionInstallationStartAck);
+        p->set_value(rmsg->getResult());
         safeMapErase(msg.getSeqId());
     }
     else

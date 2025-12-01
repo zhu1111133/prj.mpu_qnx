@@ -103,7 +103,7 @@ public:
     void resetTransferDataCounter();
     void diagEcuRest(void);
     Future<RID_02A2_VersionInstallationStartAck> diagChangeBootChain();
-    void diagChangeBootChainRes(const Message &msg);
+    void diagChangeBootChainRes(Message &msg);
 
     void diagInstallationProgressandResultObtainingInd(Message &msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
