@@ -3,7 +3,7 @@
 
 int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 {
-//#ifdef DV_TEST
+#ifdef DV_TEST
 	struct ifdrv *ifd = (struct ifdrv *)data;
 	struct dwceqos_softc *sc;
 	sc = if_getsoftc(ifp);
@@ -38,8 +38,8 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 	}
 
 	return ret;
-//#else
-//	printf("Enter phytool ioctl\n");
-//	return 0;
-//#endif
+#else
+	printf("Enter phytool ioctl\n");
+	return 0;
+#endif
 }

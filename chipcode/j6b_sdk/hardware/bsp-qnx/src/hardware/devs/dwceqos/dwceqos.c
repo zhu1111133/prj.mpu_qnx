@@ -1333,10 +1333,10 @@ dwceqos_ioctl(struct ifnet *ifp, u_long cmd, caddr_t data)
 		error = dwceqos_ioctl_ifcap(ifp, ifr);
 		break;
 	case SIOCSDRVSPEC:
-//#ifdef DV_TEST
+#ifdef DV_TEST
 		if(phytool_ioctl(ifp, data) == 0)
 			return 0;
-//#endif
+#endif
 	case SIOCGDRVSPEC:
 		ifd = (struct ifdrv *)data;
 		error = dwceqos_ptp_ioctl(sc, ifd);

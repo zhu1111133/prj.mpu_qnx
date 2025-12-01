@@ -145,7 +145,7 @@ int tja11xxphy_service(struct mii_softc *, struct mii_data *, int);
 
 void tja11xxphy_status(struct mii_softc *);
 
-//#ifdef DV_TEST 
+#ifdef DV_TEST 
 //test mode
 int tja11xx_enable_test_mode(struct dwceqos_softc *sc, unsigned long cmd);
 int tja11xx_disable_test_mode(struct dwceqos_softc *sc);
@@ -155,4 +155,4 @@ int tja11xx_get_link_status(struct dwceqos_softc *sc, struct ifdrv *ifd);
 
 //SQI
 int tja11xx_get_sqi(struct dwceqos_softc *sc, struct ifdrv *ifd);
-//#endif
+#endif
