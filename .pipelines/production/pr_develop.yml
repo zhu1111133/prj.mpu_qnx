@@ -197,6 +197,7 @@ parameters:
         artifactory_upload: false
 
 stages:
+- template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
 - ${{ each variant in parameters.VARIANTS }}:
   - template: ../lib/custom/stages/build/build.yml
     parameters:
@@ -207,7 +208,7 @@ stages:
   - template: ../lib/custom/stages/unittest/unittest.yml
     parameters:
       VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/coverage/coverage.yml
+  - template: ../lib/custom/stages/coverage/coverage_diff.yml
     parameters:
       VARIANT: ${{ variant }}
 # - template: ../lib/custom/stages/taco/taco.yml
