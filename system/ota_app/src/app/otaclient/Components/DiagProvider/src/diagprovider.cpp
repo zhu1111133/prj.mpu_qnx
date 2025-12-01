@@ -137,8 +137,10 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
+    #if 0
     registerEventCallback(MsgId::kDaigChangeBootChain,
                           std::bind(&DiagProvider::diagChangeBootChainRes, this, std::placeholders::_1));
+    #endif
     }
 void DiagProvider::startServer()
 {
@@ -664,18 +666,37 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
 }
 Future<RID_02A2_VersionInstallationStartAck> DiagProvider::diagChangeBootChain()
 {
-
+    STUB;
+    RID_02A2_VersionInstallationStartAck test{true};
     Promise<RID_02A2_VersionInstallationStartAck> p;
     Future<RID_02A2_VersionInstallationStartAck> f = p.get_future();
-
-    auto msgPtr = std::make_unique<DiagChangeBootChainReq>();
-
-    const SeqId id = m_event.setMsgId(*msgPtr.get());
+    std::unique_ptr<DaChangeBootChainReq> msgPtr = std::make_unique<DaChangeBootChainReq>();
+    SeqId id = m_event.setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
-    m_event.sendEvent(EventId::EventBootChainProvider, std::move(msgPtr));
-    f.wait();
+    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+    if (result_type::timeout == f.wait_for(std::chrono::seconds(50)))
+    {
+
+        auto pr = safeMapAt(id);
+        auto *p = &ara::core::get<ara::core::Promise<RID_02A2_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);
+
+        //   Promise<ChangeBootChainOutput> *outputPtr = pr.get<Promise<ChangeBootChainOutput>>();
+        if (nullptr != p)
+        {
+            /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
+            p->set_value(test);
+            safeMapErase(id);
+        }
+        else
+        {
+            Log_Error(m_paraRef.log) << "This error will block the Response";
+        }
+        Log_Warn(m_paraRef.log) << "Timeout";
+
+    }
     return f;
 }
+#if 0
 void DiagProvider::diagChangeBootChainRes(Message &msg)
 {
     STUB;
@@ -697,7 +718,7 @@ void DiagProvider::diagChangeBootChainRes(Message &msg)
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
 }
-
+#endif
 void DiagProvider::safeMapEmplace(SeqId seqId, DiagProvider::DoPromiseType&& pr)
 {
     Log_Trace(m_paraRef.log) << "safeMapEmplace:" << seqId;

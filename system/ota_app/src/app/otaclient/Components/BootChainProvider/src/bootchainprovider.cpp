@@ -129,7 +129,7 @@ void BootChainProvider::changeBootChain(Message& msg) const
 
     // send back to da provider directly
     // m_event.sendEvent(msg.getSeqId(), EventId::EventDaProvider, std::make_unique<DaChangeBootChainRes>(ret));
-    m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagChangeBootChainRes>(ret));
+  //  m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagChangeBootChainRes>(ret));
 }
 
 String BootChainProvider::getActiveBootChain() const
