@@ -150,7 +150,7 @@ public:
     }
 
 private:
-    bool m_indicates{true};
+    bool m_indicates;
 };
 
 class RID_DD02_SecuritySignatureVerifyStart : public RID_MessageBaseStart

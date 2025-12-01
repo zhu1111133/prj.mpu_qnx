@@ -107,12 +107,14 @@ void BootChainProvider::diagGetActiveBootChain(Message& msg) const
 void BootChainProvider::changeBootChain(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    #if 0
     const DiagChangeBootChainReq *const msgReq = dynamic_cast<DiagChangeBootChainReq *>(&msg);
     if (nullptr == msgReq) {
         Log_Error(m_paraRef.log) << "not FuncChangeBootChainReq message";
         //sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
+    #endif
     Bool ret = false;
     UInt8 active = 0;
     UInt8 toSetValue = 0;

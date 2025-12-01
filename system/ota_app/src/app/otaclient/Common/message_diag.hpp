@@ -587,6 +587,7 @@ public:
     }
 };
 
+#if 0
 class DiagChangeBootChainRes : public MessageDiag
 {
 public:
@@ -605,7 +606,7 @@ private:
     Bool m_result;
 
 };
-
+#endif
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch

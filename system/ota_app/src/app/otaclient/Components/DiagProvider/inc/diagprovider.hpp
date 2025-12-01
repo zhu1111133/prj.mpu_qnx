@@ -63,6 +63,7 @@ public:
         Promise<DID_F0F2_InstallProgressObtainingReadAck>,
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
         Promise<RID_DD03_VersionInstallationStartAck>,
+        Promise<DiagGetActiveBootChainOutput>,
         Promise<RID_02A2_VersionInstallationStartAck>,
         Promise<void>>; /// using ara::core::Variant
 
