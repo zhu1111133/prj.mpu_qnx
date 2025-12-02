@@ -95,6 +95,9 @@ steps:
 
       $(Build.Repository.LocalPath)/built-in_quality/coverage/generate_overall_coverage_report.sh pr_change_list $(Build.Repository.LocalPath)/_build/changed_source_files.txt
     displayName: Generate PR change files coverage reports
+    env:
+      GITHUB_USERNAME: $(technical-user-name)
+      GITHUB_TOKEN: $(technical-user-token-github)
 
   - task: CopyFiles@2
     displayName: Copy coverage artifacts
