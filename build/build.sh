@@ -21,6 +21,7 @@ print_usage () {
     echo -en "Use -M to define compile modules only\n"
     echo -en "Use -l to list all modules\n"
     echo -en "Use -d to define dv_variant build. true/false (default: false)\n"
+    echo -en "Use -v to define sw release version. FVG4_2512.4.1_J6B (default: develop)\n"
 }
 
 post_build()
@@ -38,6 +39,7 @@ function buildinfo(){
    ./tools-bosch-shared/buildinfo/gen_buildinfo.sh
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_MODE "${BUILD_MODE}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add CUSTOMER "${CUSTOMER}"
+   ./tools-bosch-shared/buildinfo/buildinfo.sh add CUSTOMER "${CUSTOMER_VARIANT}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_TYPE "${BUILD_TYPE}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_TAG "${BUILD_TAG}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add PROJECT_ID "${PROJECT_ID}"
@@ -49,7 +51,7 @@ function buildinfo(){
 
 #opt
 #echo $OPTIND
-while getopts :t:P:v:m:a:d:hclM: OPT
+while getopts :t:P:v:m:a:d:s:hclM: OPT
 do
     case $OPT in
         h)
@@ -79,6 +81,9 @@ do
             ;;
         d)
             DV_VARIANT=$OPTARG
+            ;;
+        s)
+            SW_VERSION=$OPTARG
             ;;
         M)
             BUILD_MODULES_ONLY=true

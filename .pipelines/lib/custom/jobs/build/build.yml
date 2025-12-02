@@ -35,14 +35,14 @@ steps:
     set -exo pipefail
     DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
     if [ "$DV_VARIANT" = "true" ]; then
-      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true
+      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $(Build.BuildNumber)
     else
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
       VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
       if [ -n "${VARIANT_name_suffix}" ]; then
-        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -v ${VARIANT_name_suffix}
+        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -v ${VARIANT_name_suffix} -s $(Build.BuildNumber)
       else
-        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix}
+        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s $(Build.BuildNumber)
       fi
     fi
   displayName: Build ${{ parameters.VARIANT.name }}
