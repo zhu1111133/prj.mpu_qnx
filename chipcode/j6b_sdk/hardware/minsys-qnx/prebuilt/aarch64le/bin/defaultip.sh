@@ -115,8 +115,8 @@ case "$board_id" in
         echo "This is MPC4_2B_B0 board"
 		board_mac_addrss=02:50:51:00:00:0B
 		debug_mac_addrss=02:50:51:00:00:02
-		board_ip_addrss=10.44.0.28
-		debug_ip_addrss=10.43.0.28
+		board_ip_addrss=10.44.0.29
+		debug_ip_addrss=10.43.0.29
 		board_netmask=255.255.255.0
 		debug_netmask=255.255.255.0
         ;;
