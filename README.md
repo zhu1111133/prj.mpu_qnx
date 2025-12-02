@@ -108,8 +108,8 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_qnx_basic_conf
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_temp_mcu_predelivery_hr0.6.0_v2.patch
 ```
 
-## other patches
-other patches were provided in this PR:<br>
+## ota patches
+ota patches were provided in this PR:<br>
 https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/pull/139
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/other_patches/01_patch_ota_version_check_disable.patch
