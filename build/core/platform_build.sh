@@ -54,6 +54,7 @@ platform_build()
 
     local action=$1
     local modulename=$2
+    local project_variant=$3
     pushd $PF_SDK_ROOT > /dev/null
 
     if [ "$action" = "print" ]; then
@@ -74,8 +75,8 @@ platform_build()
         fi
     elif [ "$action" = "build" ]; then
         if [ "$modulename" = "all" ]; then
-            source ${ROOT_PATH}/build/core/copy_rpu_bin.sh
-            copy_rpu_bin
+            source ${ROOT_PATH}/build/core/copy_rpu_bin.sh "$project_variant"
+            copy_rpu_bin 
             if [ "${BUILD_MODULES_ONLY}" = 'true' ]; then
                 echo "Compile all modules only!"
                 $HR_TOP_DIR/build.sh allmodules

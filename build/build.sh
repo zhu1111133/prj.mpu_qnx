@@ -15,7 +15,7 @@ print_usage () {
     echo -en "Build QNX image or application\n"
     echo -en "Use -c to delete the build folder\n"
     echo -en "Use -t to define the build type. debug/release (default: debug)\n"
-    echo -en "Use -P to define the vendor. ppj_fvg4\n"
+    echo -en "Use -P to define the Customer Name. ppj_fvg4\n"
     echo -en "Use -m to define the build module.  all means overall build (default: all)\n"
     echo -en "Use -a to define the target architecture. aarch64/x86_64 (defalt: aarch64)\n"
     echo -en "Use -M to define compile modules only\n"
@@ -49,7 +49,7 @@ function buildinfo(){
 
 #opt
 #echo $OPTIND
-while getopts :t:P:m:a:d:hclM: OPT
+while getopts :t:P:v:m:a:d:hclM: OPT
 do
     case $OPT in
         h)
@@ -67,6 +67,9 @@ do
             ;;
         P)
             CUSTOMER=$OPTARG
+            ;;
+        v)
+            CUSTOMER_VARIANT=$OPTARG
             ;;
         m)
             MODULE_TYPE=$OPTARG
@@ -101,7 +104,7 @@ if [ $? -ne 0 ]; then
     exit 1
 fi
 
-source ${ROOT_BUILD_PATH}/core/main_build.sh
+source ${ROOT_BUILD_PATH}/core/main_build.sh ${CUSTOMER} ${CUSTOMER_VARIANT}
 
 main_setup
 if [ $? -ne 0 ]; then
