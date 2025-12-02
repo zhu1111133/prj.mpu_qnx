@@ -58,7 +58,7 @@
 
     echo "Calling secpolgenerate"
 
-	secpolgenerate -u -t 50
+#	secpolgenerate -u -t 50
 
     echo "Calling serial"
     /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,125
@@ -621,7 +621,11 @@ libiconv.so.1
 /bin/secpollaunch=secpollaunch
 /bin/secpolmonitor=secpolmonitor
 /bin/secpolpush=secpolpush
-/proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
+#/proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
+[type=link] /lib/libalog.so=libalog.so.1
+[uid=0 gid=0 perms=644] /lib/libalog.so.1=../../../install/aarch64le/lib/libalog.so.1
+[uid=0 gid=0 perms=755] /bin/record_timestamp=../../../install/aarch64le/bin/record_timestamp
+[uid=0 gid=0 perms=755] /bin/timestamp=../../../install/aarch64le/bin/timestamp
 
 /sbin/mqueue=mqueue
 /sbin/pipe=pipe

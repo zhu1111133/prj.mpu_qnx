@@ -10,7 +10,7 @@
 
     <SLM:module name="default">
 
-       <SLM:member>secpolpush</SLM:member> 
+     <!--  <SLM:member>secpolpush</SLM:member>  -->
       
         <SLM:member>pipe</SLM:member>
 
