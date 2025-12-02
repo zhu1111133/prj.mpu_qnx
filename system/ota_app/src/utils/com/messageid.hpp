@@ -403,6 +403,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kDiagTransferExit, "kDiagTransferExit"},
             {MsgId::kDiagGetResultInd, "kDiagGetResultInd"},
             {MsgId::kDiagGetActiveBootChain, "kDiagGetActiveBootChain"},
+            {MsgId::kDaigChangeBootChain, "kDaigChangeBootChain"},
             {MsgId::kSecurityCheck, "kSecurityCheck"},
             {MsgId::kSecurityLifeCycle, "kSecurityLifeCycle"},
             {MsgId::kPmIndSwProcessProgress, "kPmIndSwProcessProgress"},
