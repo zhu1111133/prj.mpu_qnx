@@ -334,6 +334,13 @@
 			method = "smc";
 		};
 
+		bpu_stl0: bpu_stl@0x22190000 {
+			compatible = "hobot,hobot-bpu-stl";
+			reg = <0x0 0x2210A000 0x0 0x2000>;
+			reg-names = "hp";
+			id = <0>;
+			status = "okay";
+		};
 
 		bpu_hp0: bpu_hp@22100000 {
 			compatible = "hobot,hobot-bpu-hp";

@@ -7,8 +7,9 @@
 
 /dts-v1/;
 
-#include "hobot-j6b-soc.dtsi"
-#include "hobot-j6b-evm-plus-camsys.dtsi"
+#include "hobot-j6b-soc-mpc4-2b-b0.dtsi"
+#include "hobot-j6b-evm-onebox-camsys-mpc4-2b-b0.dtsi"
+
 / {
 	compatible = "hobot,j6b-mpc4-2b-b0";
 	model = "Horizon Robotics J6B MPC4 twobox";
