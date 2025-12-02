@@ -696,7 +696,7 @@ Future<RID_02A2_VersionInstallationStartAck> DiagProvider::diagChangeBootChain()
 
     }
    
-    p.set_value(test);
+   // p.set_value(test);
     return f;
 }
 #if 0
