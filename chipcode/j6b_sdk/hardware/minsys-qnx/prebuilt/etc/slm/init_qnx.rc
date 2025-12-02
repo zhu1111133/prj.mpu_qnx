@@ -365,7 +365,7 @@ service stl_service /system/sbin/stl_service
 service fusa_period_sh /system/bin/fusa_period_open.sh
     depend service stl_service
     oneshot
-    type fusa_period_open_sh_t    
+    type fusa_period_open_sh_t
 
 service reboot_ipc /usr/sbin/reboot_ipc
     depend service regmap
