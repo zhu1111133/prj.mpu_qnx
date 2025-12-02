@@ -488,7 +488,6 @@ function(generate_cpp_from_arxml_proxy)
 
     include(vrteb_fs_cli)
     # Generate C++ proxy via vrteb module
-    #vrteb_generate_comapi_ota(
     vrteb_generate_comapi(
             VERBOSE
             SERVICE ${service_fqns}
@@ -536,7 +535,6 @@ function(generate_cpp_from_arxml_skeleton)
     include(vrteb_fs_cli)
 
     # Generate C++ proxy via vrteb module
-    #vrteb_generate_comapi_ota(
     vrteb_generate_comapi(
             VERBOSE
             SERVICE ${service_fqns}
