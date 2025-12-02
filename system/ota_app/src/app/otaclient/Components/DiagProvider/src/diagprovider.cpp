@@ -137,10 +137,10 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
-    #if 0
+    
     registerEventCallback(MsgId::kDaigChangeBootChain,
                           std::bind(&DiagProvider::diagChangeBootChainRes, this, std::placeholders::_1));
-    #endif
+    
     }
 void DiagProvider::startServer()
 {
@@ -675,6 +675,8 @@ Future<RID_02A2_VersionInstallationStartAck> DiagProvider::diagChangeBootChain()
     SeqId id = m_event.setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventBootChainProvider, std::move(msgPtr));
+    f.wait();
+    #if 0
     if (result_type::timeout == f.wait_for(std::chrono::seconds(50)))
     {
 
@@ -696,10 +698,11 @@ Future<RID_02A2_VersionInstallationStartAck> DiagProvider::diagChangeBootChain()
 
     }
    
-   // p.set_value(test);
+    p.set_value(test);
+    #endif
     return f;
 }
-#if 0
+
 void DiagProvider::diagChangeBootChainRes(Message &msg)
 {
     STUB;
@@ -721,7 +724,7 @@ void DiagProvider::diagChangeBootChainRes(Message &msg)
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
 }
-#endif
+
 void DiagProvider::safeMapEmplace(SeqId seqId, DiagProvider::DoPromiseType&& pr)
 {
     Log_Trace(m_paraRef.log) << "safeMapEmplace:" << seqId;

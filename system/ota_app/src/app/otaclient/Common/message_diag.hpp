@@ -587,26 +587,23 @@ public:
     }
 };
 
-#if 0
 class DiagChangeBootChainRes : public MessageDiag
 {
 public:
-    explicit DiagChangeBootChainRes(bool results)
-        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDaigChangeBootChain)}, m_result(results)
+    explicit DiagChangeBootChainRes(Bool result)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDaigChangeBootChain)}, m_result{result}
     {
     }
 
-    void getResult() && = delete;
-    const bool &getResult() const &
+    Bool getResult() const
     {
         return m_result;
     }
 
 private:
     Bool m_result;
-
 };
-#endif
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
