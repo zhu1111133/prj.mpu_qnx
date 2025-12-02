@@ -120,6 +120,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         operationOutput.responseData.assign(data.begin(), data.end());
 
         promise.set_value(operationOutput);
+        auto rid02A2ProgramDepedenceCheckAck = m_providerPtr->diagChangeBootChain().get();
 
         auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get();       /*PRQA S 0469 ++*/
         auto STMdiagVersionInstallationAck = m_providerPtr->STMdiagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
