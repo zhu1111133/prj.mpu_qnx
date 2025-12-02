@@ -1,0 +1,65 @@
+# *************************************************************************
+# *                                                                       *
+# *                      ROBERT BOSCH GMBH                                *
+# *                          STUTTGART                                    *
+# *                                                                       *
+# *          Alle Rechte vorbehalten - All rights reserved                *
+# *                                                                       *
+# *************************************************************************
+
+cmake_minimum_required(VERSION 3.12)
+
+project(SecurityFirewall)
+
+# Get customer variant from environment variable
+set(CUSTOMER_VARIANT "$ENV{RB_CUSTOMER_NAME}")
+if(NOT DEFINED CUSTOMER_VARIANT OR CUSTOMER_VARIANT STREQUAL "")
+    set(CUSTOMER_VARIANT "ppj_fvg4")  # Default to ppj_fvg4
+endif()
+
+message(STATUS "Security firewall config for QNX - Customer: ${CUSTOMER_VARIANT}")
+
+# Determine which firewall configuration to use based on customer
+if(CUSTOMER_VARIANT STREQUAL "ppj_fvg4")
+    # ppj_fvg4 uses platform firewall configuration
+    message(STATUS "Using platform firewall configuration for ${CUSTOMER_VARIANT}")
+    add_subdirectory(platform)
+elseif(CUSTOMER_VARIANT STREQUAL "cpj_nissan")
+    # Check if customer-specific firewall exists
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/customer/cpj_nissan/CMakeLists.txt")
+        message(STATUS "Using customer-specific firewall configuration for ${CUSTOMER_VARIANT}")
+        add_subdirectory(customer/cpj_nissan)
+    else()
+        message(STATUS "Customer firewall not found for ${CUSTOMER_VARIANT}, using platform firewall")
+        add_subdirectory(platform)
+    endif()
+else()
+elseif(CUSTOMER_VARIANT STREQUAL "cpj_msil")
+    # Check if customer-specific firewall exists
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/customer/cpj_msil/CMakeLists.txt")
+        message(STATUS "Using customer-specific firewall configuration for ${CUSTOMER_VARIANT}")
+        add_subdirectory(customer/cpj_msil)
+    else()
+        message(STATUS "Customer firewall not found for ${CUSTOMER_VARIANT}, using platform firewall")
+        add_subdirectory(platform)
+    endif()
+else()
+elseif(CUSTOMER_VARIANT STREQUAL "cpj_isuzu")
+    # Check if customer-specific firewall exists
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/customer/cpj_isuzu/CMakeLists.txt")
+        message(STATUS "Using customer-specific firewall configuration for ${CUSTOMER_VARIANT}")
+        add_subdirectory(customer/cpj_isuzu)
+    else()
+        message(STATUS "Customer firewall not found for ${CUSTOMER_VARIANT}, using platform firewall")
+        add_subdirectory(platform)
+    endif()
+else()
+    # Generic customer handling
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/customer/${CUSTOMER_VARIANT}/CMakeLists.txt")
+        message(STATUS "Using customer-specific firewall configuration for ${CUSTOMER_VARIANT}")
+        add_subdirectory(customer/${CUSTOMER_VARIANT})
+    else()
+        message(STATUS "Customer firewall not found for ${CUSTOMER_VARIANT}, using platform firewall")
+        add_subdirectory(platform)
+    endif()
+endif()
