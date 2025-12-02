@@ -49,7 +49,7 @@
     <SLM:waitfor wait="pathname">/dev/hd7</SLM:waitfor>
     <!-- <SLM:class>early</SLM:class> -->    
     <!-- <SLM:depend>secpolpush</SLM:depend> -->
-  <!--  <SLM:depend>fusa</SLM:depend>  -->  
+    <SLM:depend>fusa</SLM:depend>  
 </SLM:component>
 
 <SLM:component name="ramdisk">
@@ -128,6 +128,7 @@
     <SLM:command>/system/sbin/interrupt</SLM:command>
     <SLM:args></SLM:args>
     <SLM:waitfor wait="pathname">/dev/irq_router</SLM:waitfor>
+    <SLM:depend>mount</SLM:depend>
     <!-- <SLM:user>1001:1001</SLM:user> -->
 </SLM:component>
 
@@ -136,6 +137,7 @@
     <SLM:args></SLM:args>
     <SLM:waitfor wait="pathname">/dev/pinctrl</SLM:waitfor>
     <SLM:type>pinctrl_t</SLM:type>
+    <SLM:depend>mount</SLM:depend>
     <!-- <SLM:user>1001:1001</SLM:user> -->
 </SLM:component>
 
@@ -147,6 +149,7 @@
     <!-- <SLM:user>1001:1001</SLM:user> -->
     <SLM:depend>pinctrl</SLM:depend>
     <SLM:depend>scmi</SLM:depend>
+    <SLM:depend>mount</SLM:depend>
 </SLM:component>
 
 
@@ -158,6 +161,7 @@
     <!-- <SLM:user>1001:1001</SLM:user> -->
     <SLM:depend>pinctrl</SLM:depend>
     <SLM:depend>scmi</SLM:depend>
+    <SLM:depend>mount</SLM:depend>
 </SLM:component>
 
 
@@ -169,6 +173,7 @@
     <!-- <SLM:user>1001:1001</SLM:user> -->
     <SLM:depend>pinctrl</SLM:depend>
     <SLM:depend>scmi</SLM:depend>
+    <SLM:depend>mount</SLM:depend>
 </SLM:component>
 
 <SLM:component name="i2c3">
@@ -179,6 +184,7 @@
     <!-- <SLM:user>1001:1001</SLM:user> -->
     <SLM:depend>pinctrl</SLM:depend>
     <SLM:depend>scmi</SLM:depend>
+    <SLM:depend>mount</SLM:depend>
 </SLM:component>
 
 
@@ -190,6 +196,7 @@
     <!-- <SLM:user>1001:1001</SLM:user> -->
     <SLM:depend>pinctrl</SLM:depend>
     <SLM:depend>scmi</SLM:depend>
+    <SLM:depend>mount</SLM:depend>
 </SLM:component>
 
 <SLM:component name="fusa">
@@ -207,6 +214,7 @@
 <SLM:component name="hobot_litemmu">
     <SLM:command>/system/sbin/hobot_litemmu</SLM:command>
     <SLM:args></SLM:args>
+    <SLM:depend>mount</SLM:depend>
 </SLM:component>
 
 <SLM:component name="hb_mem_mgr">
@@ -214,6 +222,7 @@
     <SLM:args></SLM:args>
     <SLM:waitfor wait="pathname">/dev/hbmem</SLM:waitfor>
     <SLM:type>hb_mem_mgr_t</SLM:type>
+    <SLM:depend>mount</SLM:depend>
     <!-- <SLM:user>1001:1001</SLM:user> -->
 </SLM:component>
 
@@ -224,12 +233,14 @@
     <SLM:type>mailbox_t</SLM:type>
     <!-- <SLM:user>1001:1001</SLM:user> -->
     <SLM:depend>fusa</SLM:depend>
+    <SLM:depend>mount</SLM:depend>
 </SLM:component>
 
 <SLM:component name="devc-pty">
     <SLM:command>/system/sbin/devc-pty</SLM:command>
     <SLM:args></SLM:args>
     <SLM:type>devc_pty_t</SLM:type>
+    <SLM:depend>mount</SLM:depend>
 </SLM:component>
 
 <SLM:component name="rtc">
@@ -237,12 +248,14 @@
     <SLM:args></SLM:args>
     <SLM:type>rtc_t</SLM:type>
     <!-- <SLM:user>1001:1001</SLM:user> -->
+     <SLM:depend>mount</SLM:depend>
 </SLM:component>
 
 <SLM:component name="pps">
     <SLM:command>/system/sbin/pps</SLM:command>
     <SLM:args></SLM:args>
     <SLM:type>pps_t</SLM:type>
+    <SLM:depend>mount</SLM:depend>
     <!-- <SLM:user>1001:1001</SLM:user> -->
 </SLM:component>
 
@@ -250,6 +263,7 @@
     <SLM:command>/system/sbin/global_time</SLM:command>
     <SLM:args></SLM:args>
     <SLM:type>global_time_t</SLM:type>
+    <SLM:depend>mount</SLM:depend>
     <!-- <SLM:user>1001:1001</SLM:user> -->
 </SLM:component>
 

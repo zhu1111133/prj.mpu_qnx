@@ -23,7 +23,7 @@
         <SLM:member>mount</SLM:member>
         
         
-        <SLM:member>uart1</SLM:member>
+      <!--  <SLM:member>uart1</SLM:member> -->
         <SLM:member>mqueue</SLM:member>
         <SLM:member>random</SLM:member>
 
