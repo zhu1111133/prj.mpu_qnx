@@ -119,7 +119,7 @@ parameters:
         setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["ut_gcc"]
+        unittest_variants: ["ut_gcc_ppj_fvg4"]
         splunk_upload: false
         artifactory_upload: false
       coverage:
@@ -127,8 +127,8 @@ parameters:
         setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
-        coverage_variants: ["coco_gcc"]
-        splunk_coverage_variants: ["coco_gcc"]
+        coverage_variants: ["coco_gcc_ppj_fvg4"]
+        splunk_coverage_variants: ["coco_gcc_ppj_fvg4"]
         splunk_upload: false
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
