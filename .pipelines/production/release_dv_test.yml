@@ -44,7 +44,7 @@ resources:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-        SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
+        
 
 stages:
   - stage: build_mpu_qnx_J6B
@@ -81,7 +81,7 @@ stages:
 
           - script: |
                echo "Starting the build process..."
-               ./build.sh -P ppj_fvg4 -d true
+               ./build.sh -P ppj_fvg4 -d true -v ${{parameters.sw_release_version}}
             displayName: 'Execute build script'
             env:
               TERM: xterm-256color
