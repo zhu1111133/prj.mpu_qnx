@@ -1,7 +1,7 @@
-diff --git a/chipcode/j6b_sdk/hardware/camsys/j6_cim/hobot_cim_ops.c b/chipcode/j6b_sdk/hardware/camsys/j6_cim/hobot_cim_ops.c
+diff --git a/hardware/camsys/j6_cim/hobot_cim_ops.c b/hardware/camsys/j6_cim/hobot_cim_ops.c
 index 13796cda47..10a6341cdb 100755
---- a/chipcode/j6b_sdk/hardware/camsys/j6_cim/hobot_cim_ops.c
-+++ b/chipcode/j6b_sdk/hardware/camsys/j6_cim/hobot_cim_ops.c
+--- a/hardware/camsys/j6_cim/hobot_cim_ops.c
++++ b/hardware/camsys/j6_cim/hobot_cim_ops.c
 @@ -1434,7 +1434,7 @@ s32 cim_subdev_init(struct vio_video_ctx *vctx, cim_attr_t *cim_attr)
  		camsys_set_wt_ctrl(cim->hw_id, MUTI_PASSTHRU_WT_CTRL);
  #endif
