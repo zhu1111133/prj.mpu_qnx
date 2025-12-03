@@ -1,0 +1,12 @@
+diff --git a/hardware/minsys-qnx/prebuilt/etc/init.d/hobot-appinit.sh b/hardware/minsys-qnx/prebuilt/etc/init.d/hobot-appinit.sh
+index 7451b5924..5b2aaa6f2 100755
+--- a/hardware/minsys-qnx/prebuilt/etc/init.d/hobot-appinit.sh
++++ b/hardware/minsys-qnx/prebuilt/etc/init.d/hobot-appinit.sh
+@@ -1,6 +1,6 @@
+ #!/bin/ksh
+ 
+-record_timestamp opt
++record_timestamp app
+ 
+ if [ -f /userdata/init.sh ]; then
+ 	grep -wq debug /etc/version && /userdata/init.sh &
