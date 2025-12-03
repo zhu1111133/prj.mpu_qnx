@@ -1,0 +1,33 @@
+diff --git a/uboot/drivers/mmc/hobot_mmc_pinmux.h b/uboot/drivers/mmc/hobot_mmc_pinmux.h
+index 523305450..be9225668 100644
+--- a/uboot/drivers/mmc/hobot_mmc_pinmux.h
++++ b/uboot/drivers/mmc/hobot_mmc_pinmux.h
+@@ -227,17 +227,17 @@ static inline void set_pinctrl_ctrl_reg(bool st, bool pu, bool pd, bool ie, uint
+ 
+ #if defined(CONFIG_HOBOT_J6B)
+ static const struct pinreg sdemmc_pins[] = {
+-       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_CLK_FUNC, SD_CLK_CTRL),
+-       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_CMD_FUNC, SD_CMD_CTRL),
+-       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA0_FUNC, SD_DATA0_CTRL),
+-       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA1_FUNC, SD_DATA1_CTRL),
+-       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA2_FUNC, SD_DATA2_CTRL),
+-       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA3_FUNC, SD_DATA3_CTRL),
+-       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA4_FUNC, SD_DATA4_CTRL),
+-       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA5_FUNC, SD_DATA5_CTRL),
+-       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA6_FUNC, SD_DATA6_CTRL),
+-       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA7_FUNC, SD_DATA7_CTRL),
+-       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA_STRB_FUNC, SD_DATA_STRB_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_CLK_FUNC, SD_CLK_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_CMD_FUNC, SD_CMD_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_DATA0_FUNC, SD_DATA0_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_DATA1_FUNC, SD_DATA1_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_DATA2_FUNC, SD_DATA2_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_DATA3_FUNC, SD_DATA3_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_DATA4_FUNC, SD_DATA4_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_DATA5_FUNC, SD_DATA5_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_DATA6_FUNC, SD_DATA6_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_DATA7_FUNC, SD_DATA7_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_1, SD_DATA_STRB_FUNC, SD_DATA_STRB_CTRL),
+        PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_2, SD_RST_FUNC, SD_RST_CTRL),
+ };
+ #elif defined(CONFIG_HOBOT_J6P)

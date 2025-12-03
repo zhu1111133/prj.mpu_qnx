@@ -8,6 +8,7 @@ initialize_parameters()
     TARGET_ARCHITECTURE="aarch64"
     BUILD_MODULES_ONLY=false
     DV_VARIANT=false
+    SW_VERSION="develop"
 }
 
 init_early_variables()
@@ -25,6 +26,7 @@ print_early_parameters()
     echo "TARGET        = $TARGET_ARCHITECTURE"
     echo "BUILD_MODULES_ONLY = $BUILD_MODULES_ONLY"
     echo "DV_VARIANT = $DV_VARIANT"
+    echo "SW_VERSION = $SW_VERSION"
     echo "================================================================"
 }
 

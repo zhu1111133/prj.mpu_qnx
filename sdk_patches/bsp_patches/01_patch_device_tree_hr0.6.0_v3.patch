@@ -1,0 +1,40 @@
+diff --git a/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0.dts b/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0.dts
+index d21d607de..9a0e4a2a4 100644
+--- a/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0.dts
++++ b/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0.dts
+@@ -20,13 +20,13 @@
+ 
+ 		ion_reserved: ion_reserved@400000000 {
+ 			compatible = "ion-pool";
+-			reg = <0x0 0xC0000000 0x0 0x0C000000>;
++			reg = <0x0 0xC0000000 0x0 0x0E000000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x0 0xD0000000 0x0 0x08000000>;
++			reg = <0x0 0xD0000000 0x0 0x09000000>;
+ 			status = "okay";
+ 		};
+ 
+diff --git a/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0.dts b/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0.dts
+index c087586d9..9fd4c9347 100644
+--- a/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0.dts
++++ b/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0.dts
+@@ -20,13 +20,13 @@
+ 
+ 		ion_reserved: ion_reserved@400000000 {
+ 			compatible = "ion-pool";
+-			reg = <0x0 0xC0000000 0x0 0x0C000000>;
++			reg = <0x0 0xC0000000 0x0 0x0E000000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x0 0xD0000000 0x0 0x08000000>;
++			reg = <0x0 0xD0000000 0x0 0x09000000>;
+ 			status = "okay";
+ 		};
+ 
