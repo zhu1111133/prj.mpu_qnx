@@ -9,7 +9,7 @@
 
 cmake_minimum_required(VERSION 3.12)
 
-project(SecurityFirewall)
+project(SecurityFirewall_Cfg)
 
 # Get customer variant from environment variable
 set(CUSTOMER_VARIANT "$ENV{RB_CUSTOMER_NAME}")
@@ -33,7 +33,6 @@ elseif(CUSTOMER_VARIANT STREQUAL "cpj_nissan")
         message(STATUS "Customer firewall not found for ${CUSTOMER_VARIANT}, using platform firewall")
         add_subdirectory(platform)
     endif()
-else()
 elseif(CUSTOMER_VARIANT STREQUAL "cpj_msil")
     # Check if customer-specific firewall exists
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/customer/cpj_msil/CMakeLists.txt")
@@ -43,7 +42,6 @@ elseif(CUSTOMER_VARIANT STREQUAL "cpj_msil")
         message(STATUS "Customer firewall not found for ${CUSTOMER_VARIANT}, using platform firewall")
         add_subdirectory(platform)
     endif()
-else()
 elseif(CUSTOMER_VARIANT STREQUAL "cpj_isuzu")
     # Check if customer-specific firewall exists
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/customer/cpj_isuzu/CMakeLists.txt")

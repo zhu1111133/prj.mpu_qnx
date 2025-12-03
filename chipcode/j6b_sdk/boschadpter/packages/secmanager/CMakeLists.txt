@@ -47,4 +47,4 @@ message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 
 # Add firewall subdirectory - customer variation handled in security firewall CMakeLists.txt
-add_subdirectory(${ROOT_PROJECT_PATH}/system/security/firewall SecurityFirewall)
+add_subdirectory(${ROOT_PROJECT_PATH}/system/security/firewall SecurityFirewall_Cfg)
