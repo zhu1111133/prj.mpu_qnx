@@ -108,6 +108,13 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_qnx_basic_conf
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_temp_mcu_predelivery_hr0.6.0_v2.patch
 ```
 
+## ota patches
+ota patches were provided in this PR:<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/pull/139
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
+```
+
 MPU SW compilation
 =====================
 Refer below link for MPU repo configuration and SW compilation,
