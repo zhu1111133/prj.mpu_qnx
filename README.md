@@ -7,15 +7,6 @@ Refer below link for WSL2 setup and Linux configuration,
 [Setup_Development_environment](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-%F0%9F%8C%B1Developmentenvironment)
 
 
-Conan environment preparation
-=============================
-
-So far not used for the build
-
-```
-conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
-```
-
 Preparing chipcode/j6b_sdk
 ==========================
 For each SDK integration received from supplier a fresh integration is done.
@@ -135,6 +126,11 @@ Resolved by using file from https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_or
 https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/3afe07c6f9b1bfba2aa1e6c6abde5490b641bf9c/install/aarch64le/calib/MPC4_OneBoxIntrinsicCalibration.bin
 ```
 
+## Further INT patch
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/adapt_qnx_toolchain_paths
+```
+
 MPU SW compilation
 =====================
 Refer below link for MPU repo configuration and SW compilation,
@@ -142,6 +138,15 @@ Refer below link for MPU repo configuration and SW compilation,
 [MPU_QNX_compilation](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-MPUcompilation)
 
 To build the complete SW refer the below commands
+
+#### Prerequesit:
+Conan environment preparation
+
+```
+conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug
+```
+
+
 
 #### ppj_fvg4 variant
 Compile in devcontainer and build SW from root

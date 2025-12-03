@@ -12,19 +12,28 @@
 
 from conan import ConanFile
 from conan.tools.files import copy
+from conan.tools.env import Environment
 import os
-import shutil
 
 class Mpc4MpuConanfile(ConanFile):
     name = "mpc4_mpu"
     settings = "os", "compiler", "arch", "build_type"
 
-    #def requirements(self):
-        #self.requires("prp-class1-test-package/20.0.0@vrte-ci-prj13/stable")
-        #self.requires("prp-class1-sdk-package-conan2/20.2.0@vrte-ci-prj13/stable")
+    def requirements(self):
+        self.requires("qnx_toolchain/0.6.0@horizon_sdk/release")
 
-    #def generate(self):
-        # Copy content of the package folder for j6bsdk_complete
-        #src_conan_package = self.dependencies["prp-class1-test-package"].package_folder
-        #dst_build_folder = os.path.join(self.build_folder, "vrte")
-        #copy(self, "*", src=src_conan_package, dst=dst_build_folder, excludes=["conaninfo.txt", "conanmanifest.txt"])
+    def generate(self):
+        # Get the path to the qnx_toolchain package
+        qnx_dep = self.dependencies["qnx_toolchain"]
+        qnx_package_path = qnx_dep.package_folder
+        
+        # Create environment variable
+        env = Environment()
+        env.define("QNX_TOOLCHAIN_PATH", qnx_package_path)
+        env.vars(self).save_script("qnxsdp_setup.sh")
+        
+        # Append call to qnxsdp-env.sh to the generated script
+        qnxsdp_env_path = os.path.join(qnx_package_path, "qnxsdp-env.sh")
+        with open("qnxsdp_setup.sh", "a") as f:
+            f.write(f"\n# Source QNX SDP environment\n")
+            f.write(f"source {qnxsdp_env_path}\n")

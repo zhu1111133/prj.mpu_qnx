@@ -1,6 +1,0 @@
-JOB_NAME=products_filesystems_br-release-1xx_be-800
-BUILD_NUMBER=11
-CODE LOCATION=git@gitlab.rim.net:qnx/products/filesystems.git
-
-CODE REVISION=e304e56ed17561278ecaa3c2671bfe88fbb40683
-
