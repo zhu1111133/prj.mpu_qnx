@@ -43,6 +43,9 @@ parameters:
   default: false
 
 steps:
+  - template: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+    parameters:
+      VARIANT: ${{ parameters.VARIANT }}
 
   - ${{ if ne(parameters.VARIANT.unittests.setup_env, 'none') }}:
     - template: ${{ parameters.VARIANT.unittests.setup_env }}
