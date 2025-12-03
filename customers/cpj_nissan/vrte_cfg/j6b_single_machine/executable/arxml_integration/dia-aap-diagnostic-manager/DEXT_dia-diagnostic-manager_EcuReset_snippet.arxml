@@ -5,7 +5,7 @@
       <SHORT-NAME>Diagnostic_Description</SHORT-NAME>
       <ELEMENTS>
         <DIAGNOSTIC-CONTRIBUTION-SET>
-          <SHORT-NAME>DiagnosticContributionSet</SHORT-NAME>
+          <SHORT-NAME>DiagnosticContributionSet1</SHORT-NAME>
           <ELEMENTS>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostic_Description/DCM/UDS/ServiceInstances/Soft</DIAGNOSTIC-COMMON-ELEMENT-REF>
