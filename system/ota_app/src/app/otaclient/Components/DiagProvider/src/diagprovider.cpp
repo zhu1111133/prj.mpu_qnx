@@ -707,16 +707,17 @@ void DiagProvider::diagChangeBootChainRes(Message &msg)
 {
     STUB;
     // initialize status and progress of installing
-    RID_02A2_VersionInstallationStartAck rid02A2VersionInstallationStartAck{true};
+   
 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagChangeBootChainRes *const rmsg = dynamic_cast<DiagChangeBootChainRes *>(&msg);
+     RID_02A2_VersionInstallationStartAck rid02A2VersionInstallationStartAck{rmsg->getResult()};
 
     auto pr = safeMapAt(msg.getSeqId());
     auto *p = &ara::core::get<ara::core::Promise<RID_02A2_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);
     if (nullptr != p)
     {
-        p->set_value(rmsg->getResult());
+        p->set_value(rid02A2VersionInstallationStartAck);
         safeMapErase(msg.getSeqId());
     }
     else
