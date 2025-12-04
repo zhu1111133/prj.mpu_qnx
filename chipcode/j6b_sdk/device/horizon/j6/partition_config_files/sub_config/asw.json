@@ -13,6 +13,6 @@
 		"ota_is_update": true,
 		"ota_update_mode": "image",
 		"part_type": "AB",
-		"size": "1536m"
+		"size": "936m"
 	}
 }
