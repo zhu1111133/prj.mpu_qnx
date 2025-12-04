@@ -25,7 +25,6 @@ trigger:
   branches:
     include:
     - develop
-    - release/*
   paths:
     exclude:
     - doc/*
@@ -54,7 +53,7 @@ resources:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-        SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
+        
 
 parameters:
   - name: VARIANTS
@@ -192,6 +191,7 @@ parameters:
         artifactory_upload: false
 
 stages:
+- template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
 - ${{ each variant in parameters.VARIANTS }}:
   - template: ../lib/custom/stages/build/build.yml
     parameters:

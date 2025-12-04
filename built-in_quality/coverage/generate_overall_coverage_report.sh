@@ -6,7 +6,7 @@
 # authorization is prohibited. Offenders will be held liable for the
 # payment of damages. All rights reserved in the event of the grant of
 # a patent, utility model or design.
-BUILD_DIR=build/*
+BUILD_DIR=_build/*
 
 # Parse command line arguments
 MODE=${1:-"all"}
@@ -14,9 +14,9 @@ FILE_LIST_TXT=${2:-""}
 
 # Set SUMMARY_DIR based on mode
 if [ "$MODE" == "pr_change_list" ]; then
-    SUMMARY_DIR=build/coco_summary/pr_changes_report
+    SUMMARY_DIR=_build/coco_summary/pr_changes_report
 else
-    SUMMARY_DIR=build/coco_summary
+    SUMMARY_DIR=_build/coco_summary
 fi
 
 # Validate arguments
@@ -106,9 +106,9 @@ $Coco_ROOT/bin/cmmerge -v -o $SUMMARY_DIR/summary_coverage.csmes $SUMMARY_DIR/*.
 # Generate summary MCDC, Statement (C0) and Decision (C1) .html report
 echo "Generate MCDC reports..."
 $Coco_ROOT/bin/cmreport --csmes=$SUMMARY_DIR/summary_coverage.csmes --debug --coverage-mcdc \
-                        --global-threshold-low-medium=50 --global-threshold-medium-high=50 \
-                        --source-threshold-low-medium=50 --source-threshold-medium-high=50 \
-                        --function-threshold-low-medium=50 --function-threshold-medium-high=50 \
+                        --global-threshold-low-medium=75 --global-threshold-medium-high=75 \
+                        --source-threshold-low-medium=75 --source-threshold-medium-high=75 \
+                        --function-threshold-low-medium=75 --function-threshold-medium-high=75 \
                         --cobertura=$SUMMARY_DIR/summary_reports/mcdc/coco_mcdc.xml \
                         --cobertura-azure-devops --cobertura-source=. \
                         --exclude-file-abs-wildcard=* \
@@ -122,9 +122,9 @@ $Coco_ROOT/bin/cmreport --csmes=$SUMMARY_DIR/summary_coverage.csmes --debug --co
 
 echo "Generate Statement (C0) reports..."
 $Coco_ROOT/bin/cmreport --csmes=$SUMMARY_DIR/summary_coverage.csmes --coverage-statement-block  \
-                        --global-threshold-low-medium=50 --global-threshold-medium-high=50 \
-                        --source-threshold-low-medium=50 --source-threshold-medium-high=50 \
-                        --function-threshold-low-medium=50 --function-threshold-medium-high=50 \
+                        --global-threshold-low-medium=75 --global-threshold-medium-high=75 \
+                        --source-threshold-low-medium=75 --source-threshold-medium-high=75 \
+                        --function-threshold-low-medium=75 --function-threshold-medium-high=75 \
                         --cobertura=$SUMMARY_DIR/summary_reports/c0/coco_c0.xml \
                         --cobertura-azure-devops --cobertura-source=. \
                         --exclude-file-abs-wildcard=* \
@@ -138,9 +138,9 @@ $Coco_ROOT/bin/cmreport --csmes=$SUMMARY_DIR/summary_coverage.csmes --debug --co
 
 echo "Generate Decision (C1) reports..."
 $Coco_ROOT/bin/cmreport --csmes=$SUMMARY_DIR/summary_coverage.csmes --debug --coverage-decision \
-                        --global-threshold-low-medium=50 --global-threshold-medium-high=50 \
-                        --source-threshold-low-medium=50 --source-threshold-medium-high=50 \
-                        --function-threshold-low-medium=50 --function-threshold-medium-high=50 \
+                        --global-threshold-low-medium=75 --global-threshold-medium-high=75 \
+                        --source-threshold-low-medium=75 --source-threshold-medium-high=75 \
+                        --function-threshold-low-medium=75 --function-threshold-medium-high=75 \
                         --cobertura=$SUMMARY_DIR/summary_reports/c1/coco_c1.xml \
                         --cobertura-azure-devops --cobertura-source=. \
                         --exclude-file-abs-wildcard=* \

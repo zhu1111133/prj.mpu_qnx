@@ -1,6 +1,0 @@
-AssetDescriptor.json
-target/qnx/x86_64/sbin/devb-virtio.sym
-target/qnx/x86_64/sbin/devb-virtio
-target/qnx/aarch64le/sbin/devb-virtio.sym
-target/qnx/aarch64le/sbin/devb-virtio
-META-INF/buildinfo

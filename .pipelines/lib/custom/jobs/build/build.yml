@@ -35,9 +35,9 @@ steps:
     set -exo pipefail
     DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
     if [ "$DV_VARIANT" = "true" ]; then
-      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true
+      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -v $(Build.BuildNumber)
     else
-      $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
+      $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }} -v $(Build.BuildNumber)
     fi
   displayName: Build ${{ parameters.VARIANT.name }}
   env:
@@ -55,7 +55,7 @@ steps:
     echo Coverity analysis for variant_${{ parameters.VARIANT.name }}
     # Activate qnx compiler
     export FLEXLM_TIMEOUT=3000000
-    source chipcode/j6b_sdk/build_tools/Compiler/qnx800/qnxsdp-env.sh
+    source _build/qnxsdp_setup.sh
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) coverity full ${{ parameters.VARIANT.name }} --analyze-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   displayName: Coverity full check ${{ parameters.VARIANT.name }}

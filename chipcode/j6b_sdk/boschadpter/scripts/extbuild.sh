@@ -92,9 +92,6 @@ function configure_vrte_environment
         exit 1
     fi
 
-    echo "Searching for QNX SDK ..."
-    export RB_VRTE_6I_SDK_QNX8_HOME="${HR_TOP_DIR}/build_tools/Compiler/qnx800"
-    echo "RB_VRTE_6I_SDK_QNX8_HOME=$RB_VRTE_6I_SDK_QNX8_HOME"
     export RB_VRTE_6i_SDK_QNX8_AARCH64_TARGET_HS="$VRTE_SDK_ROOT"
     export RB_VRTE_6i_SDK_QNX8_AARCH64_TARGET_FS1="$VRTE_SDK_ROOT"
 
