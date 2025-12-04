@@ -1434,7 +1434,7 @@ s32 cim_subdev_init(struct vio_video_ctx *vctx, cim_attr_t *cim_attr)
 		camsys_set_wt_ctrl(cim->hw_id, MUTI_PASSTHRU_WT_CTRL);
 #endif
 	if (fps->skip_mode == CIM_SOFT_TIME_SKIP || cim_priv_attr->sparate_frames_en != 0u)
-		cim->process_limit[cim_priv_attr->ipi_index] = 1u;
+		cim->process_limit[cim_priv_attr->ipi_index] = 2u;
 	else
 		cim->process_limit[cim_priv_attr->ipi_index] = MAX_BUF_NUM_IN_PROCESS;
 

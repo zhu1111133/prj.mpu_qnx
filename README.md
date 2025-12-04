@@ -131,6 +131,13 @@ https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/3afe07c6f9b1bfba2a
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/adapt_qnx_toolchain_paths
 ```
 
+## Further Viper patch
+details see https://rb-tracker.bosch.com/tracker08/browse/MPCGIV-6470?focusedId=10300652&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-10300652
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/cim_fix.patch
+
+```
+
 MPU SW compilation
 =====================
 Refer below link for MPU repo configuration and SW compilation,
