@@ -20,7 +20,7 @@ file(GLOB COMPONENT_SRC_LIST ./src/*.cpp ./inc/*.hpp ./inc/*.h)
 target_sources(${SOFTWARE_COMPONENT_NAME}
         PRIVATE
         ${COMPONENT_SRC_LIST}
-        ${CMAKE_BINARY_DIR}/gen
+        #${CMAKE_BINARY_DIR}/gen
         )
 
 ########   FINDING NEEDED PACKAGES BELOW  #######
