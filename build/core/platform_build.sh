@@ -11,9 +11,9 @@ platform_setup()
     fi
 
     export RB_CUSTOMER_NAME=${CUSTOMER}
+    source $ROOT_PATH/_build/qnxsdp_setup.sh
     PF_SDK_ROOT=$ROOT_PATH/chipcode/j6b_sdk
     pushd $PF_SDK_ROOT > /dev/null
-    source build_tools/Compiler/qnx800/qnxsdp-env.sh
     if [ "$BUILD_TYPE"=="$DEBUG" ]; then
         make CHIP_DIR=j6 j6b_mpc4_debug_defconfig
     elif [ "$BUILD_TYPE"=="$REL" ]; then
@@ -36,6 +36,7 @@ platform_setup()
     echo "export RB_TARGET_ARCHITECTURE=$TARGET_ARCHITECTURE" >> $tmp_environment_variables
     echo "export VRTEB_SDK_COMPILER_HOME1=${OUT_TOOLCHAIN_DIR}arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin" >> $tmp_environment_variables
     echo "export SW_version=$SW_VERSION" >> $tmp_environment_variables
+    echo "export RB_VRTE_6I_SDK_QNX8_HOME="$QNX_BASE"" >> $tmp_environment_variables
     if [ "$DV_VARIANT" = "true" ]; then
         echo "export DV_TEST=y" >> $tmp_environment_variables
     fi
