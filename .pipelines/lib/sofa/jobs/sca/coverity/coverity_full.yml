@@ -62,7 +62,7 @@ steps:
     echo Coverity analysis for variant_${{ parameters.VARIANT.name }}
     # Activate qnx compiler
     export FLEXLM_TIMEOUT=3000000
-    source chipcode/j6b_sdk/build_tools/Compiler/qnx800/qnxsdp-env.sh
+    source _build/qnxsdp_setup.sh
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) coverity full ${{ parameters.VARIANT.name }} --analyze-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   workingDirectory: $(Build.Repository.LocalPath)
@@ -76,7 +76,7 @@ steps:
     echo Coverity full analysis for variant_${{ parameters.VARIANT.name }}
     # Activate qnx compiler
     export FLEXLM_TIMEOUT=3000000 
-    source chipcode/j6b_sdk/build_tools/Compiler/qnx800/qnxsdp-env.sh
+    source _build/qnxsdp_setup.sh
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) coverity full ${{ parameters.VARIANT.name }} --export-and-upload-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   workingDirectory: $(Build.Repository.LocalPath)

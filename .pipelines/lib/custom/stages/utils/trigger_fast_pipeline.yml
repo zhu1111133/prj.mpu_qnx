@@ -76,61 +76,85 @@ stages:
             continueOnError: true
 
           - script: |
-              echo "Trigger mpu pipeline using AzureCLI"
               set -euo pipefail
 
-              # Define parameters
-              TEST_PLAN="test/test_management/test_selections/testplan_smoketest.tl.yaml"
-              FAST_POOL_NAME="pfint_testbench"
-              CT_CONF_PATHS="https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest"
+              # TARGET_BRANCH="feature/SOFA-6092-update-parameters" # Use the branch without the default
+              PAT=$(technical-user-token-azure-devops-trigger-pipelines)
 
-              CI_PARAMS=$(jq -n \
-                --arg comp "mpc4_int_smoke" \
-                --arg stat "nightly" \
-                --arg hw "EV5.0" \
-                --arg sw "nightly_develop" \
-                --arg url "$(artifactUrl)" \
-                --arg commit "1234" \
-                '{COMPONENT: $comp, STATUS: $stat, HW_VERSION: $hw, SW_VERSION: $sw, ARTIFACTORY_PATH: $url, COMMIT_HASH: $commit}')
+              ORG="bosch-sofa-mpc4"
+              PROJECT="mpc4-bsw"
+              DEFINITION_ID=28
 
-              PARAMS=$(jq -n \
-                --arg plan "$TEST_PLAN" \
-                --arg pool "$FAST_POOL_NAME" \
-                --arg ct_conf_paths "$CT_CONF_PATHS" \
-                --argjson ci "$CI_PARAMS" \
-                '{test_plan: $plan, fastPoolName: $pool, ctConfPaths: $ct_conf_paths, ciParams: $ci}')
+              cat > body.json << 'EOF'
+              {
+                "definition": {
+                  "id": DEFINITION_ID_PLACEHOLDER
+                },
+                "sourceBranch": "refs/heads/develop",
+                "templateParameters": {
+                  "test_selection": "test/test_management/test_selections/testplan_smoketest.tl.yaml",
+                  "test_suite": "test/test_management/test_suites",
+                  "fastPoolName": "pfint_testbench",
+                  "ctConfPaths": "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest",
+                  "ciParams": "COMPONENT: int_smoke\nSTATUS: nightly\nHW_VERSION: EV5.0\nSW_VERSION: nightly_develop\nARTIFACTORY_PATH: \"ARTIFACT_URL\"\nCOMMIT_HASH: 5678"
+                }
+              }
+              EOF
+              sed -i "s/DEFINITION_ID_PLACEHOLDER/$DEFINITION_ID/" body.json
+              sed -i "s#ARTIFACT_URL#$(artifactUrl)#" body.json
 
-              echo "$PARAMS"
-              echo "$PARAMS" | jq '.'
+              cat body.json
 
-              curl -s -X POST \
+              RESPONSE=$(curl -s -X POST \
+              -u ":$PAT" \
               -H "Content-Type: application/json" \
-              -H "Authorization: Bearer $(technical-user-token-azure-devops-trigger-pipelines)" \
-              -d "$PARAMS" \
-              "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/pipelines/28/runs?api-version=7.0"
-            displayName: Trigger FAST pipeline with Azure CLI
+              --data-binary @body.json \
+              "https://dev.azure.com/$ORG/$PROJECT/_apis/build/builds?api-version=7.1")
 
-      - job: publish_smoke_reports
-        displayName: "Upload Smoke Test Reports"
-        dependsOn: trigger_fast_pipeline
+              echo "$RESPONSE"
 
-        pool:
-          name: pfint_testbench
+              # Export the response as a pipeline variable
+              echo "##vso[task.setvariable variable=fastPipelineResponse]$RESPONSE"
+            displayName: Trigger FAST pipeline with Azure API
 
-        steps:
-          - checkout: none
-            displayName: "Skip Repository Checkout"
+          - bash: |
+              set -euo pipefail
+              RESPONSE_JSON='$(fastPipelineResponse)'
+              if [ -z "$RESPONSE_JSON" ]; then
+                echo "fastPipelineResponse variable is empty"
+                exit 1
+              fi
 
-          - task: PublishBuildArtifacts@1
-            displayName: "Upload Smoke Reports to Azure Artifacts"
-            inputs:
-              PathtoPublish: "C:/Smoke_Test_Reports"
-              ArtifactName: "Smoke_Test_Reports"
-              publishLocation: "Container"
+              WEB_HREF=$(printf '%s' "$RESPONSE_JSON" | jq -r '._links.web.href')
+              if [ -z "$WEB_HREF" ] || [ "$WEB_HREF" = "null" ]; then
+                echo "Failed to extract web href from response"
+                exit 1
+              fi
 
-          - task: PublishBuildArtifacts@1
-            displayName: "Upload Flash Reports to Azure Artifacts"
-            inputs:
-              PathtoPublish: "C:/Flash_Reports"
-              ArtifactName: "Flash_Reports"
-              publishLocation: "Container"
+              echo "FAST web build URL: $WEB_HREF"
+              echo "##vso[task.setvariable variable=fastWebHref]$WEB_HREF"
+
+              BUILD_ID=$(echo "$WEB_HREF" | sed -E 's/.*buildId=([0-9]+).*/\1/')
+              if [ -z "$BUILD_ID" ]; then
+                echo "Could not parse buildId from web href"
+                exit 1
+              fi
+              echo "Parsed FAST build ID: $BUILD_ID"
+              echo "##vso[task.setvariable variable=fastBuildId]$BUILD_ID"
+
+              ARTIFACTS_URL="https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_build/results?buildId=${BUILD_ID}&view=artifacts&pathAsName=false&type=publishedArtifacts"
+              echo "##vso[task.setvariable variable=fastArtifactsUrl]$ARTIFACTS_URL"
+            displayName: Extract FAST web href
+
+          - bash: |
+              SUMMARY_FILE="$(Build.SourcesDirectory)/summary.md"
+              {
+                echo "# FAST pipeline report information"
+                echo
+                echo "##[FAST pipeline triggered]($(fastWebHref))"
+                echo
+                echo "##[Smoke test artifact]($(fastArtifactsUrl))"
+              } > "$SUMMARY_FILE"
+              echo "##vso[task.addattachment type=Distributedtask.Core.Summary;name=FAST build report;]$(System.DefaultWorkingDirectory)/summary.md"
+            displayName: Update report to summary
+            

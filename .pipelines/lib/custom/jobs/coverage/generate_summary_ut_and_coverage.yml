@@ -44,6 +44,9 @@ parameters:
   default: false
 
 steps:
+- ${{ if ne(parameters.VARIANT.coverage.setup_env, 'none') }}:
+  - template: ${{ parameters.VARIANT.coverage.setup_env }}
+
 - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
   - template: ../../../sofa/jobs/utils/download_and_prepare_release_artifacts.yml
     parameters:
@@ -57,7 +60,7 @@ steps:
     inputs:
       buildType: 'current'
       artifactName: coverage_${{ coverage_variant }}
-      targetPath: '$(Build.Repository.LocalPath)/build/${{ coverage_variant }}'
+      targetPath: '$(Build.Repository.LocalPath)/_build/${{ coverage_variant }}'
     displayName: "Download coverage ${{ coverage_variant }} artifact from Azure Pipeline"
 
 # Generate summary coverage report and publish results in pull request build
@@ -78,10 +81,10 @@ steps:
         git fetch origin $TARGET_BRANCH --no-recurse-submodules
       fi
 
-      git diff origin/$TARGET_BRANCH HEAD --name-only -- "*.c" "*.h" "*.cpp" "*.hpp" "*.inl" > $(Build.Repository.LocalPath)/build/changed_source_files.txt
+      git diff origin/$TARGET_BRANCH HEAD --name-only -- "*.c" "*.h" "*.cpp" "*.hpp" "*.inl" > $(Build.Repository.LocalPath)/_build/changed_source_files.txt
 
       # Check if changed_source_files.txt is empty
-      if [[ ! -s "$(Build.Repository.LocalPath)/build/changed_source_files.txt" ]]; then
+      if [[ ! -s "$(Build.Repository.LocalPath)/_build/changed_source_files.txt" ]]; then
         echo "No source file change detected, skipping coverage threshold checking"
         echo "##vso[task.setvariable variable=HAS_SOURCE_CHANGES]false"
         exit 0
@@ -90,14 +93,17 @@ steps:
         echo "##vso[task.setvariable variable=HAS_SOURCE_CHANGES]true"
       fi
 
-      $(Build.Repository.LocalPath)/built-in_quality/coverage/generate_overall_coverage_report.sh pr_change_list $(Build.Repository.LocalPath)/build/changed_source_files.txt
+      $(Build.Repository.LocalPath)/built-in_quality/coverage/generate_overall_coverage_report.sh pr_change_list $(Build.Repository.LocalPath)/_build/changed_source_files.txt
     displayName: Generate PR change files coverage reports
+    env:
+      GITHUB_USERNAME: $(technical-user-name)
+      GITHUB_TOKEN: $(technical-user-token-github)
 
   - task: CopyFiles@2
     displayName: Copy coverage artifacts
     condition: eq(variables['HAS_SOURCE_CHANGES'], 'true')
     inputs:
-      SourceFolder: $(Build.Repository.LocalPath)/build/coco_summary
+      SourceFolder: $(Build.Repository.LocalPath)/_build/coco_summary
       Contents: |
         pr_changes_report/summary_reports/**
       TargetFolder: $(Build.ArtifactStagingDirectory)/coverage_reports/${{ parameters.VARIANT.name }}
@@ -120,7 +126,7 @@ steps:
   - task: CopyFiles@2
     displayName: Copy coverage artifacts
     inputs:
-      SourceFolder: $(Build.Repository.LocalPath)/build/coco_summary
+      SourceFolder: $(Build.Repository.LocalPath)/_build/coco_summary
       Contents: |
         summary_reports/**
       TargetFolder: $(Build.ArtifactStagingDirectory)/coverage_reports/${{ parameters.VARIANT.name }}

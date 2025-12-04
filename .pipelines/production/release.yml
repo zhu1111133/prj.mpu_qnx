@@ -44,7 +44,7 @@ resources:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-        SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
+        
 
 
 stages:
@@ -107,7 +107,7 @@ stages:
 
           - script: |
                echo "Starting the build process..."
-               ./build.sh -P ppj_fvg4
+               ./build.sh -P ppj_fvg4 -v ${{parameters.sw_release_version}}
             displayName: 'Execute ppj_fvg4 build script'
             env:
               TERM: xterm-256color
@@ -194,7 +194,7 @@ stages:
 
           - script: |
                echo "Starting the cpj_nissan build process..."
-               ./build.sh -P cpj_nissan
+               ./build.sh -P cpj_nissan -v ${{parameters.sw_release_version}}
             displayName: 'Execute cpj_nissan build script'
             env:
               TERM: xterm-256color
@@ -262,70 +262,35 @@ stages:
           - script: |
               echo "Trigger FAST pipeline"
               set -euo pipefail
+              PAT=$(technical-user-token-azure-devops-trigger-pipelines)
 
-              # Define parameters
-              TEST_PLAN="test/test_management/test_selections/testplan_smoketest.tl.yaml"
-              FAST_POOL_NAME="pfint_testbench"
-              CT_CONF_PATHS="https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest"
+              ORG="bosch-sofa-mpc4"
+              PROJECT="mpc4-bsw"
+              DEFINITION_ID=28
 
-              CI_PARAMS=$(jq -n \
-                --arg comp "mpc4_int_smoke" \
-                --arg stat "nightly" \
-                --arg hw "EV5.0" \
-                --arg sw "nightly_develop" \
-                --arg url "$(ppj_fgv4_artifact)" \
-                --arg commit "1234" \
-                '{COMPONENT: $comp, STATUS: $stat, HW_VERSION: $hw, SW_VERSION: $sw, ARTIFACTORY_PATH: $url, COMMIT_HASH: $commit}')
+              cat > body.json << 'EOF'
+              {
+                "definition": {
+                  "id": DEFINITION_ID_PLACEHOLDER
+                },
+                "sourceBranch": "refs/heads/develop",
+                "templateParameters": {
+                  "test_selection": "test/test_management/test_selections/testplan_smoketest.tl.yaml",
+                  "test_suite": "test/test_management/test_suites",
+                  "fastPoolName": "pfint_testbench",
+                  "ctConfPaths": "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest",
+                  "ciParams": "COMPONENT: int_smoke\nSTATUS: nightly\nHW_VERSION: EV5.0\nSW_VERSION: nightly_develop\nARTIFACTORY_PATH: \"ARTIFACT_URL\"\nCOMMIT_HASH: 5678"
+                }
+              }
+              EOF
+              sed -i "s/DEFINITION_ID_PLACEHOLDER/$DEFINITION_ID/" body.json
+              sed -i "s#ARTIFACT_URL#$(ppj_fgv4_artifact)#" body.json
 
-              PARAMS=$(jq -n \
-                --arg plan "$TEST_PLAN" \
-                --arg pool "$FAST_POOL_NAME" \
-                --arg ct_conf_paths "$CT_CONF_PATHS" \
-                --argjson ci "$CI_PARAMS" \
-                '{test_plan: $plan, fastPoolName: $pool, ctConfPaths: $ct_conf_paths, ciParams: $ci}')
+              cat body.json
 
-              echo "$PARAMS"
-              echo "$PARAMS" | jq '.'
-
-              curl -s -X POST \
-              -H "Content-Type: application/json" \
-              -H "Authorization: Bearer $(technical-user-token-azure-devops-trigger-pipelines)" \
-              -d "$PARAMS" \
-              "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/pipelines/28/runs?api-version=7.0"
+              curl -X POST \
+                -u ":$PAT" \
+                -H "Content-Type: application/json" \
+                --data-binary @body.json \
+                "https://dev.azure.com/$ORG/$PROJECT/_apis/build/builds?api-version=7.1"
             displayName: Trigger FAST pipeline for PPJ_FGV4
-
-          # - script: |
-          #     echo "Trigger FAST pipeline"
-          #     set -euo pipefail
-
-          #     # Define parameters
-          #     TEST_PLAN="test/test_management/test_selections/testplan_smoketest.tl.yaml"
-          #     FAST_POOL_NAME="pfint_testbench"
-          #     CT_CONF_PATHS="https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest"
-
-          #     CI_PARAMS=$(jq -n \
-          #       --arg comp "mpc4_int_smoke" \
-          #       --arg stat "nightly" \
-          #       --arg hw "EV5.0" \
-          #       --arg sw "nightly_develop" \
-          #       --arg url "$(cpj_nissan_artifact)" \
-          #       --arg commit "1234" \
-          #       '{COMPONENT: $comp, STATUS: $stat, HW_VERSION: $hw, SW_VERSION: $sw, ARTIFACTORY_PATH: $url, COMMIT_HASH: $commit}')
-
-          #     PARAMS=$(jq -n \
-          #       --arg plan "$TEST_PLAN" \
-          #       --arg pool "$FAST_POOL_NAME" \
-          #       --arg ct_conf_paths "$CT_CONF_PATHS" \
-          #       --argjson ci "$CI_PARAMS" \
-          #       '{test_plan: $plan, fastPoolName: $pool, ctConfPaths: $ct_conf_paths, ciParams: $ci}')
-
-          #     echo "$PARAMS"
-          #     echo "$PARAMS" | jq '.'
-
-          #     curl -s -X POST \
-          #     -H "Content-Type: application/json" \
-          #     -H "Authorization: Bearer $(technical-user-token-azure-devops-trigger-pipelines)" \
-          #     -d "$PARAMS" \
-          #     "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/pipelines/28/runs?api-version=7.0"
-          #   displayName: Trigger FAST pipeline for CPJ_NISSAN
-
