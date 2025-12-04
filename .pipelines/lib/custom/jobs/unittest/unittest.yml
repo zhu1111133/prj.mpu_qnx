@@ -54,7 +54,7 @@ steps:
     displayName: Unittest default setup environment
   - template: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
     parameters:
-      VARIANT: ${{ parameters.VARIANT }}
+      UNITTEST_VARIANT: ${{ parameters.UNITTEST_VARIANT }}
 
   - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
     - template: ../../../sofa/jobs/utils/download_and_prepare_release_artifacts.yml
