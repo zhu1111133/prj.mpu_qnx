@@ -287,8 +287,6 @@ if __name__ == "__main__":
         # if key == 'cmd_exit':
         #     time.sleep(10)
 
-    time.sleep(1)
-
     # 等待启动完成
     ser = serial.Serial(acore_uart_port, uart_rate, timeout=0.1)
     start_time = time.time()
@@ -303,15 +301,15 @@ if __name__ == "__main__":
             load_flag = ser.read(ser.in_waiting).decode('utf-8', 'ignore')
             accumulated_data += load_flag
 
-        if "Hobot" in accumulated_data:
-            accumulated_data = ""
-            print("console mode")
-            break
-
         if "Listening for fastboot" in accumulated_data:
             accumulated_data = ""
             print("fastboot mode")
             break
+
+        if "Hobot" in accumulated_data or "MPC4" in accumulated_data:
+            accumulated_data = ""
+            print("console mode")
+            break        
 
         if time.time() - start_time > send_timeout:
             print(f"[load info] xmodem load failed, \
