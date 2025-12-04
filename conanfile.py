@@ -53,6 +53,9 @@ class Mpc4MpuConanfile(ConanFile):
             else:
                 self.variant_name = "ut_gcc"
             self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.variant_name)
+        if self.conf.get("user.mpc4_mpu:quality_enabled", False):
+            self.variant_name = "doxygen_ppj_fvg4"
+            self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.variant_name)
 
     def requirements(self):
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
