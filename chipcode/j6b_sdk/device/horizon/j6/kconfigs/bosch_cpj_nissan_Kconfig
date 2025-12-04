@@ -20,8 +20,6 @@ endmenu
 
 # Place Non-VRTE based app below
 
-source "boschadpter/packages/secmanager/Kconfig"
-
 menu "dbg"
 
 config HB_COMP_DBG
@@ -30,4 +28,3 @@ config HB_COMP_DBG
 endmenu
 
 endmenu
-
