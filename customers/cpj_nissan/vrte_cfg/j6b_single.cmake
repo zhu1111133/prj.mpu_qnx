@@ -78,7 +78,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         )
 
     set(arxml ${APPS_ARXML} ${PRP_ARXML})
-
+    message(STATUS ">>>> PRP_ARXML:                     ${PRP_ARXML}")
     message("The total arxml:::: ${arxml}")
     file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m)
     file(COPY ${arxml} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m)
