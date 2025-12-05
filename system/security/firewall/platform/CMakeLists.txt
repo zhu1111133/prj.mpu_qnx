@@ -10,7 +10,7 @@
 cmake_minimum_required(VERSION 3.12)
 project(SecurityFirewall)
 
-set(FILES_TO_INSTALL 
+set(FILES_TO_INSTALL
     "${CMAKE_CURRENT_SOURCE_DIR}/pf.conf"
 )
 
