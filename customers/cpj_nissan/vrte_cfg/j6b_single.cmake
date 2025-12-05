@@ -83,12 +83,15 @@ message(STATUS ">>>> VRTE_SDK_ROOT:                     ${VRTE_SDK_ROOT}")
     file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m)
     file(COPY ${arxml} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m)
 
+    file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m_prp)
+    file(COPY ${PRP_ARXML} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m_prp)
+
     message( "Execution Model2Model transformation" )
 
     message( "******************VRTE_FS file path ${VRTE_FS_PROCESSOR_CLI_EXE} ")
 
     execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/dia/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/dia)
-    #execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${EXECUTION_TARGET_PREFIX}/executable/arxml_integration -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/phm/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/phm)
+    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b  ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m_prp -fp "**.arxml"  modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/phm/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/phm)
 
     file(GLOB_RECURSE M2M_ARXML
         "${CMAKE_CURRENT_BINARY_DIR}/generator/dia/*.arxml"
