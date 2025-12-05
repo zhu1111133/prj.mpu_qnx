@@ -13,11 +13,6 @@ variables:
   - group: technical-user-credentials
   - template: ../vars/global_variables.yml
   - template: ../vars/containers.yml
-  - name: artifactory_base_path
-    ${{ if eq(parameters.upload_release, true) }}:
-      value: $(artifactory_release_base_path)
-    ${{ else }}:
-      value: $(artifactory_dev_base_path)
 
 resources:
   containers:
