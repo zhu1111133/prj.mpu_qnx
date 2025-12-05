@@ -46,14 +46,5 @@ set(INSTALL_PATH ".")
 message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 
-add_subdirectory(${ROOT_PROJECT_PATH}/system/security/platform SecurityPlatform_Prj)
-
-# if(${CUSTOMER_VARIANT} STREQUAL "jetour")
-
-# add_subdirectory(${ROOT_PROJECT_PATH}/system/security/platform SecurityJetourPrj)
-
-# elseif(${CUSTOMER_VARIANT} STREQUAL "bjev")
-
-# add_subdirectory(${ROOT_PROJECT_PATH}/system/security/platform SecurityBjevPrj)
-
-# endif()
+# Add firewall subdirectory - customer variation handled in security firewall CMakeLists.txt
+add_subdirectory(${ROOT_PROJECT_PATH}/system/security/firewall SecurityFirewall_Cfg)
