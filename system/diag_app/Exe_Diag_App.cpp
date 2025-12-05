@@ -15,6 +15,7 @@
 #include <sys/slogcodes.h>
 
 //ipc header files 
+#include <errno.h>
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
 
@@ -42,7 +43,7 @@
 #define SMP_1KB_LEN		    (1024)/**< sample send and recv data length*/
 #define SMP_4KB_LEN         (1024*4)/**< sample send and recv data length*/
 #define PAYLOAD_LENGTH      4
-#define SMP_TIMEOUT_VAL		(1000)/**< sample recv timeout value*/
+#define SMP_TIMEOUT_VAL		(8000)/**< sample recv timeout value*/
 #define SMP_SLEEP_1S		(1u)/**< sample sleep 1s*/
 #define SMP_SLEEP_10S       (10u)/**< sample sleep 10s*/
 #define SMP_100CNT          (100u)/**< sample 100 counts*/
@@ -60,9 +61,29 @@
 #define DWCEQOS_CMD_TESTMODE   1000  // write command
 #define DWCEQOS_CMD_LINKSTATUS 1006  // write command
 #define DWCEQOS_CMD_SQI 1007 // write command
+const uint8_t DIAG_SID_READ_DID_REQUEST = 0x22;
+const uint8_t DIAG_SID_WRITE_DID_REQUEST = 0x2e;
+static const uint8_t SSID_UNUSED         = 0xFFU;
+static ipcfhal_chan_t ipcf_generic_ch;
+static bool flag_initialized = false;
+static ipcfhal_chan_t ipcf_generic_ch_tx;
+static bool flag_initialized_tx = false;
 
+//void handleRequestFromMcu(uint8_t sid, uint8_t subid, uint16_t id, const std::vector<uint8_t>& dt);
 static bool g_thread_running = false;
+
 static std::atomic<std::uint8_t> g_send_requested{0};
+
+struct DiagMessage {
+    uint8_t msg_id;               // Service ID (e.g., 0x19, 0x14, 0x22, 0x31, 0x2E)
+    std::vector<uint8_t> msg_data; // Service-specific data(subfunction ,DID high,DID low,.. ) excluding the Service ID
+};
+
+static void send_rx_data();
+static void send_tx_data(const DiagMessage& diagMsg);
+void handle_response_19(const std::vector<uint8_t>& buffer);
+void handle_response_22(const std::vector<uint8_t>& buffer);
+void handle_negative_response(const std::vector<uint8_t>& buffer);
 
 /*thread arg*/
 struct th_arg_t {
@@ -491,7 +512,8 @@ namespace Executable
 {
     static const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
     static volatile std::atomic<bool> stopMain{false};
-
+  
+ 
     class App
     {
     public:
@@ -504,11 +526,13 @@ namespace Executable
         {
             printf("[INFO] Initializing application\n");
             mMyReadWrite.Offer();
-            printf("[INFO] Service offered\n");
+            printf("[INFO] Service offered\n"); 
         }
 
         void Run()
         {
+             send_rx_data(); 
+         
         }
 
     private:
@@ -586,6 +610,299 @@ int main(int argc, char **argv)
 }
 #endif
 
+
+
+
+/*static void send_rx_data()
+{
+     th_arg_t arg1;
+    arg1.device = "cpu2mcu_ins4ch2";
+   // static int flag = 1;
+    int32_t ret = IPCF_HAL_E_OK, err = 0;
+   // ipcfhal_chan_t ipcf_ch;
+    const char *json_path = g_ctx.ipcfhal_config;
+    int32_t timeout = SMP_TIMEOUT_VAL;
+ if (!flag_initialized)
+ {
+    ret = hb_ipcfhal_getchan_byjson(arg1.device, &ipcf_generic_ch, json_path);
+    if (ret < 0) 
+    {
+        //return NULL;
+    }
+    
+    ret = hb_ipcfhal_init(&ipcf_generic_ch);
+    if (ret < 0) { printf(" Channel[] failed with hb_ipcfhal_init!\n"); }
+
+     ret = hb_ipcfhal_config(&ipcf_generic_ch);
+     if (ret < 0)
+    {
+     printf("Channel failed with hb_ipcfhal_config!\n");
+             
+    }
+    flag_initialized = true;
+ }
+ 
+
+    std::vector<uint8_t> buffer(ipcf_generic_ch.ipcf_hal.pkg_size_max);
+     
+     ret = hb_ipcfhal_recv(buffer.data(), buffer.size(), timeout , &ipcf_generic_ch);
+        if (ret != -IPCF_HAL_E_TIMEOUT && ret < 0) {
+             printf("Recv failed: ret=%d\n",ret);
+       
+        } 
+        else if (ret == -IPCF_HAL_E_TIMEOUT)
+        {
+            printf("Recv timeout: ret=%d\n", ret);
+           
+        }
+        else if ((uint32_t)ret > ipcf_generic_ch.ipcf_hal.pkg_size_max)
+         {
+		  printf("Recv data too big, lenth[%d] > pkg_size_max[%u].\n",
+			ret, ipcf_generic_ch.ipcf_hal.pkg_size_max);
+	    } 
+        else 
+        {
+		  printf("Recv data length[%d]\n", ret);
+          buffer.resize(ret);
+          uint8_t msg_id = buffer[0];
+          std::vector<uint8_t> msg_data(buffer.begin() + 1, buffer.end());
+          switch (msg_id) 
+          {
+            case DIAG_SID_READ_DID_REQUEST:
+            case DIAG_SID_WRITE_DID_REQUEST:
+            {
+              uint8_t sid = msg_id;
+              uint8_t subid = SSID_UNUSED;
+              uint16_t id = static_cast<uint16_t>((msg_data[0] << 8) | msg_data[1]);
+              std::vector<uint8_t> dt(msg_data.begin() + 2, msg_data.end());
+              handleRequestFromMcu(sid, subid, id, dt);
+              break;
+             }
+      
+              default:
+              break;
+            }
+        }
+
+        
+        
+ 
+}*/
+
+static void send_rx_data()
+{
+     th_arg_t arg1;
+    arg1.device = "cpu2mcu_ins4ch2";
+   // static int flag = 1;
+    int32_t ret = IPCF_HAL_E_OK, err = 0;
+   // ipcfhal_chan_t ipcf_ch;
+    const char *json_path = g_ctx.ipcfhal_config;
+    int32_t timeout = SMP_TIMEOUT_VAL;
+ if (!flag_initialized)
+ {
+    ret = hb_ipcfhal_getchan_byjson(arg1.device, &ipcf_generic_ch, json_path);
+    if (ret < 0) 
+    {
+        //return NULL;
+    }
+    
+    ret = hb_ipcfhal_init(&ipcf_generic_ch);
+    if (ret < 0) { printf(" Channel[] failed with hb_ipcfhal_init!\n"); }
+
+     ret = hb_ipcfhal_config(&ipcf_generic_ch);
+     if (ret < 0)
+    {
+     printf("Channel failed with hb_ipcfhal_config!\n");
+             
+    }
+    flag_initialized = true;
+ }
+ 
+
+    std::vector<uint8_t> buffer(ipcf_generic_ch.ipcf_hal.pkg_size_max);
+     
+     ret = hb_ipcfhal_recv(buffer.data(), buffer.size(), timeout , &ipcf_generic_ch);
+        if (ret != -IPCF_HAL_E_TIMEOUT && ret < 0) {
+             printf("Recv failed: ret=%d\n",ret);
+       
+        } 
+        else if (ret == -IPCF_HAL_E_TIMEOUT)
+        {
+            printf("Recv timeout: ret=%d\n", ret);
+           
+        }
+        else if ((uint32_t)ret > ipcf_generic_ch.ipcf_hal.pkg_size_max)
+         {
+		  printf("Recv data too big, lenth[%d] > pkg_size_max[%u].\n",
+			ret, ipcf_generic_ch.ipcf_hal.pkg_size_max);
+	    } 
+        else 
+        {
+		  printf("Recv data length[%d]\n", ret);
+          buffer.resize(ret);
+          const uint8_t response_sid = buffer[0];
+          
+          switch (response_sid)
+          {
+              case 0x59: // Positive response for 0x19
+                  handle_response_19(buffer);
+                  break;
+              case 0x62: // Positive response for 0x22
+                  handle_response_22(buffer);
+                  break;
+              case 0x7F: // Negative response for any service
+                  handle_negative_response(buffer);
+                  break;
+              default:
+                  printf("MPU Error: Received an unknown response SID: 0x%02X\n", response_sid);
+                  break;
+          }
+        }
+}
+
+
+
+// --- Implementation for 0x19 (Read DTCs) Response ---
+void handle_response_19(const std::vector<uint8_t>& buffer) {
+    printf("MPU: Handling response for service 0x19.\n");
+    if (buffer.size() < 2) {
+        printf("MPU Error: Positive response (0x59) is too short.\n");
+        return;
+    }
+    uint8_t subfunction = buffer[1];
+    printf("MPU: Received Subfunction: 0x%02X\n", subfunction);
+    
+}
+
+// --- Implementation for 0x22 (Read DID) Response ---
+void handle_response_22(const std::vector<uint8_t>& buffer) {
+    printf("MPU: Handling response for service 0x22.\n");
+    if (buffer.size() < 3) {
+        printf("MPU Error: Positive response (0x62) is too short.\n");
+        return;
+    }
+    uint16_t received_did = (buffer[1] << 8) | buffer[2];
+    printf("MPU: Received Positive Response for DID: 0x%04X\n", received_did);
+
+    printf("MPU: Received Data: ");
+    for (size_t i = 3; i < buffer.size(); ++i) {
+        printf("0x%02X ", buffer[i]);
+    }
+    printf("\n");
+}
+
+// --- Implementation for Negative Response ---
+void handle_negative_response(const std::vector<uint8_t>& buffer) {
+    
+    uint8_t original_sid = buffer[1];
+    uint8_t nrc = buffer[2];
+    printf("MPU: Received Negative Response for SID 0x%02X. NRC: 0x%02X\n", original_sid, nrc);
+}
+
+/*void handleRequestFromMcu(uint8_t sid, uint8_t subid, uint16_t id, const std::vector<uint8_t>& dt)
+{
+    printf("Received SID: 0x%02X\n", sid);
+    printf("Received SubID: 0x%02X\n", subid);
+    printf("Received DID: 0x%04X\n", id);
+    uint8_t response = 0x55; 
+    send_tx_data((char*)&response); 
+}*/
+
+/*static void send_tx_data(char* data)
+{
+    int ret;
+   // ipcfhal_chan_t ipcf_ch;
+    const char *json_path = g_ctx.ipcfhal_config;
+
+    uint32_t data_len = g_ctx.package_size;
+
+
+    th_arg_t arg;
+    arg.device = "cpu2mcu_ins4ch3";
+    
+    uint8_t tx_data[30] = {0}; 
+    tx_data[0] = *data;
+
+
+      if (!flag_initialized_tx)
+ {
+    ret = hb_ipcfhal_getchan_byjson(arg.device, &ipcf_generic_ch_tx, json_path);
+    if (ret < 0) 
+    {
+        //return NULL;
+    }
+    
+    ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
+    if (ret < 0) { printf(" Channel[] failed with hb_ipcfhal_init!\n"); }
+
+     ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
+     if (ret < 0)
+    {
+     printf("Channel failed with hb_ipcfhal_config!\n");
+             
+    }
+    flag_initialized_tx = true;
+ }
+
+
+
+   ret = ipcfhal_send(&ipcf_generic_ch_tx, tx_data,1);
+    if (ret < 0) {
+      //  printf(" TX send failed, ret = %d\n", ret);
+              //  fail_cnt++;
+            } else {
+              //  printf(" Sent: %s\n", tx_data);
+            }
+}*/
+
+static void send_tx_data(const DiagMessage& diagMsg)
+{
+    int ret;
+    const char *json_path = g_ctx.ipcfhal_config;
+    th_arg_t arg;
+    arg.device = "cpu2mcu_ins4ch3";
+
+    if (!flag_initialized_tx)
+    {
+        ret = hb_ipcfhal_getchan_byjson(arg.device, &ipcf_generic_ch_tx, json_path);
+        if (ret < 0) 
+        {
+            printf("Channel[] failed with hb_ipcfhal_getchan_byjson!\n");
+            return;
+        }
+        
+        ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
+        if (ret < 0) { 
+            printf(" Channel[] failed with hb_ipcfhal_init!\n"); 
+            return;
+        }
+
+        ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
+        if (ret < 0)
+        {
+            printf("Channel failed with hb_ipcfhal_config!\n");
+            return;
+        }
+        flag_initialized_tx = true;
+    }
+
+    std::vector<uint8_t> buffer;
+    buffer.push_back(diagMsg.msg_id); // Add Service ID
+
+    // Add all bytes from msg_data
+    buffer.insert(buffer.end(), diagMsg.msg_data.begin(), diagMsg.msg_data.end());
+
+    ret = ipcfhal_send(&ipcf_generic_ch_tx, buffer.data(), buffer.size());
+    if (ret < 0) {
+        printf(" TX send failed, ret = %d\n", ret);
+    } else {
+        printf(" Sent %d bytes.\n", ret);
+        printf("Successfully sent message with SID: 0x%02X\n", diagMsg.msg_id);
+        printf(" Total bytes sent: %u\n", buffer.size());
+    }
+}
+
+
 #ifndef DV_TEST
 int main(int argc, char **argv)
 {
@@ -600,6 +917,35 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
     
+    /*while (1)
+    {
+        send_rx_data();
+        
+        printf("dia: Process is running...\n");
+        //app.Run();
+        
+        sleep(5);
+        //std::this_thread::sleep_for(std::chrono::seconds(5));
+    }  /   */
+    
+ 
+    while (1)
+    {
+      DiagMessage mpu_request;
+     
+        printf("MPU: Sending request 22 F190 \n");
+        mpu_request.msg_id = 0x22; 
+        mpu_request.msg_data = {0xF1, 0x90}; 
+            
+      send_tx_data(mpu_request);
+      send_rx_data(); // Wait for and process the response
+        
+     
+      printf("dia: Process is running...\n");
+      sleep(5);
+    }
+
+
     auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
     if (signal_ret == SIG_ERR)
     {
@@ -625,11 +971,11 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-    while (Executable::stopMain == false)
+  /*  while (Executable::stopMain == false)
     {
         app.Run();
         std::this_thread::sleep_for(std::chrono::seconds(5));
-    }
+    }*/
 
     printf("[INFO] Application shutting down\n");
     auto deinit_ret = ara::core::Deinitialize();
