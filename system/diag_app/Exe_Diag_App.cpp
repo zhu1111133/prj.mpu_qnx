@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <iostream>
 #include "diag_app_read.h"
+#include "diag_app_ipc.h"
 
 // QNX logging includes
 #include <sys/slog.h>
@@ -83,6 +84,10 @@ static struct service_context_t g_ctx {
 
 static th_arg_t g_thread_arg[SMP_THREAD_NUM_MAX];
 static pthread_t g_thread_tid[SMP_THREAD_NUM_IPC];
+static ipcfhal_chan_t ipcf_generic_ch;
+static bool flag_initialized = false;
+static ipcfhal_chan_t ipcf_generic_ch_tx;
+static bool flag_initialized_tx = false;
 
 static void PrintBuffer(void* pBuff, unsigned int len, int num)
 {
@@ -585,6 +590,95 @@ int main(int argc, char **argv)
     return EXIT_SUCCESS;
 }
 #endif
+
+
+bool initialize_ipc()
+ {
+    const char *json_path = g_ctx.ipcfhal_config;
+    int32_t ret = 0;
+
+    // Initialize RX channel
+    if (!flag_initialized)
+   {
+      ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch2", &ipcf_generic_ch, json_path);
+      if (ret < 0) 
+      {
+          //return NULL;
+      }
+
+      ret = hb_ipcfhal_init(&ipcf_generic_ch);
+      if (ret < 0) { printf(" Channel[] failed with hb_ipcfhal_init!\n"); }
+
+       ret = hb_ipcfhal_config(&ipcf_generic_ch);
+       if (ret < 0)
+      {
+        printf("Channel failed with hb_ipcfhal_config!\n");
+
+       }
+      flag_initialized = true;
+   }
+
+     // Initialize TX channel
+    if (!flag_initialized_tx)
+    {
+        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch3", &ipcf_generic_ch_tx, json_path);
+        if (ret < 0) 
+        {
+            printf("Channel[] failed with hb_ipcfhal_getchan_byjson!\n");
+            return;
+        }
+
+        ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
+        if (ret < 0) { 
+            printf(" Channel[] failed with hb_ipcfhal_init!\n"); 
+            return;
+        }
+
+        ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
+        if (ret < 0)
+        {
+            printf("Channel failed with hb_ipcfhal_config!\n");
+            return;
+        }
+        flag_initialized_tx = true;
+    }
+    printf("[INFO] IPC channels initialized successfully.\n");
+    return true;
+}
+ 
+
+// Implementation of the general request/response function
+int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
+    
+    // 1. Send the request to MCU
+    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), request_msg.size());
+    if (send_ret < 0) {
+        printf(" send to MCU failed!\n");
+        return -1; 
+    }
+
+    // 2. Wait for the response from MCU
+    int32_t timeout_ms = 8000;
+    int recv_ret = hb_ipcfhal_recv(response_msg.data(), response_msg.size(), timeout_ms, &ipcf_generic_ch);
+  
+    if (recv_ret != -IPCF_HAL_E_TIMEOUT && ret < 0)
+     {
+             printf("Recv failed: ret=%d\n",ret);
+
+    } 
+    else if (recv_ret == -IPCF_HAL_E_TIMEOUT)
+    {
+            printf("Recv timeout: ret=%d\n", ret);
+
+    }
+    else 
+    {
+        response_msg.resize(recv_ret); 
+    }
+
+    return recv_ret; // Return the result 
+}
+
 
 #ifndef DV_TEST
 int main(int argc, char **argv)
