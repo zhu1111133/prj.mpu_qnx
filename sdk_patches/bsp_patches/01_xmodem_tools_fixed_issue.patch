@@ -1,0 +1,80 @@
+From 4e49dc9cbe8798e43cb27978138864f114baea5e Mon Sep 17 00:00:00 2001
+From: "Nguyen Trong Tam (MS/EDS41-XC)" <Tam.NguyenTrong2@vn.bosch.com>
+Date: Thu, 4 Dec 2025 19:11:28 +0700
+Subject: [PATCH] MPCFDFN-875: fixed xmodem_tools issue cannot show pass when
+ flashed successfully
+
+---
+ .../tools/misc_tools/xmodem_tools/xmodem_sbl_boot.py |  9 ++++-----
+ .../misc_tools/xmodem_tools/xmodem_secure_boot.py    | 12 +++++-------
+ 2 files changed, 9 insertions(+), 12 deletions(-)
+
+diff --git a/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/xmodem_sbl_boot.py b/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/xmodem_sbl_boot.py
+index 29f243aaf3..24024c9d85 100644
+--- a/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/xmodem_sbl_boot.py
++++ b/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/xmodem_sbl_boot.py
+@@ -381,7 +381,6 @@ if __name__ == "__main__":
+         hb_xmodem_send_acore_file('acore_uboot', s_addr, img_file,
+                                   acore_uart_port, uart_rate)
+ 
+-    time.sleep(2)
+     ser = serial.Serial(acore_uart_port, uart_rate, timeout=0.1)
+     start_time = time.time()
+     send_timeout = 10
+@@ -393,14 +392,14 @@ if __name__ == "__main__":
+         if ser.in_waiting:
+             load_flag = ser.read(ser.in_waiting).decode('utf-8', 'ignore')
+             accumulated_data += load_flag
+-        if "Hobot" in accumulated_data:
+-            accumulated_data = ""
+-            print("console mode")
+-            break
+         if "Listening for fastboot" in accumulated_data:
+             accumulated_data = ""
+             print("fastboot mode")
+             break
++        if "Hobot" in accumulated_data or "MPC4" in accumulated_data:
++            accumulated_data = ""
++            print("console mode")
++            break
+         if time.time() - start_time > send_timeout:
+             print(f"[load info] xmodem load failed, \
+                        serial data: {accumulated_data}")
+diff --git a/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/xmodem_secure_boot.py b/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/xmodem_secure_boot.py
+index e2a1b1939a..6c52b095ec 100644
+--- a/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/xmodem_secure_boot.py
++++ b/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/xmodem_secure_boot.py
+@@ -287,8 +287,6 @@ if __name__ == "__main__":
+         # if key == 'cmd_exit':
+         #     time.sleep(10)
+ 
+-    time.sleep(1)
+-
+     # 等待启动完成
+     ser = serial.Serial(acore_uart_port, uart_rate, timeout=0.1)
+     start_time = time.time()
+@@ -303,16 +301,16 @@ if __name__ == "__main__":
+             load_flag = ser.read(ser.in_waiting).decode('utf-8', 'ignore')
+             accumulated_data += load_flag
+ 
+-        if "Hobot" in accumulated_data:
+-            accumulated_data = ""
+-            print("console mode")
+-            break
+-
+         if "Listening for fastboot" in accumulated_data:
+             accumulated_data = ""
+             print("fastboot mode")
+             break
+ 
++        if "Hobot" in accumulated_data or "MPC4" in accumulated_data:
++            accumulated_data = ""
++            print("console mode")
++            break        
++
+         if time.time() - start_time > send_timeout:
+             print(f"[load info] xmodem load failed, \
+                       serial data: {accumulated_data}")
+-- 
+2.34.1
+
