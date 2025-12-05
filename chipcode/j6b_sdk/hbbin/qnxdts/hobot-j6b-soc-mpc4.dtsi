@@ -18,7 +18,7 @@
 #include "include/hobot_j6b_rst.h"
 #include "hobot-j6b-fchm.dtsi"
 #include "hobot-j6b-uio.dtsi"
-#include "hobot-j6b-stl-mpc4-2b-b0.dtsi"
+#include "hobot-j6b-stl-mpc4.dtsi"
 / {
 	interrupt-parent = <&gic>;
 	#address-cells = <2>;
