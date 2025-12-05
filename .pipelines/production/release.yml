@@ -29,11 +29,19 @@ variables:
   - group: kafka-credentials
   - template: ../vars/global_variables.yml
   - template: ../vars/containers.yml
-
+  - name: artifactory_base_path
+    ${{ if eq(parameters.upload_release, true) }}:
+      value: $(artifactory_release_base_path)
+    ${{ else }}:
+      value: $(artifactory_dev_base_path)
+      
 parameters:
   - name: sw_release_version
     type: string
     default: 'FVG4_2503'
+  - name: upload_release
+    type: boolean
+    default: false
 
 resources:
   containers:
