@@ -4,6 +4,7 @@ project_variant=$1
 
 copy_rpu_bin () {
     ROOT_RPU_BIN_PATH="${ROOT_PATH}/mcubin"
+    ARTIFACTORY_BASE_URL="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test"
     CUSTOMER=${RB_CUSTOMER_NAME}
 
     echo "rb_customer name is:$RB_CUSTOMER_NAME"
@@ -23,7 +24,7 @@ copy_rpu_bin () {
     
     if [ -z "$project_variant" ]; then # for ppj project"
         SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"
-        SOURCE_RPU_APP_BIN_2B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
+        SOURCE_RPU_APP_BIN_2B="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
     elif [ "$hw_variant" = "1b" ]; then # customer hardware 1 box
         SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_${project_variant}.bin"
         SOURCE_RPU_APP_BIN_2B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
@@ -71,10 +72,31 @@ copy_rpu_bin () {
 copy_bin() {
     local source="$1"
     local target="$2"
-    cp -rf "$source" "$target"
-    if [ $? -eq 0 ]; then
-        echo "Successfully copied $source to $target"
+
+    # Check if source is a URL (starts with http/https)
+    if [[ "$source" =~ ^https?:// ]]; then
+        echo "Downloading from Artifactory: $source"
+        
+        # Create target directory if it doesn't exist
+        mkdir -p "$(dirname "$target")"
+        
+        # Download from Artifactory using curl with authentication
+        curl -n --fail --show-error --location \
+             --output "$target" \
+             "$source"
+        
+        if [ $? -eq 0 ]; then
+            echo "Successfully downloaded $source to $target"
+        else
+            echo "Failed to download $source to $target"
+            return 1
+        fi
     else
-        echo "Failed to copy $source to $target"
+        cp -rf "$source" "$target"
+        if [ $? -eq 0 ]; then
+            echo "Successfully copied $source to $target"
+        else
+            echo "Failed to copy $source to $target"
+        fi
     fi
 }
