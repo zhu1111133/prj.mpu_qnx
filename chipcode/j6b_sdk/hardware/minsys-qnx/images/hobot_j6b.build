@@ -35,7 +35,7 @@
     PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin
     # [+raw]
     LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci
-    [+keeplinked] procnto-smp-instr -v -mr
+    [+keeplinked] procnto-smp-instr -v -mr -P 220
 }
 
 [+script] .script = {
@@ -86,6 +86,7 @@
 [type=link] /var/log=/tmp
 [type=link] /usr/tmp=/tmp
 [type=link] /data=/userdata
+[type=link] /app=/asw
 
 # linux system tools in QNX
 [type=link] /bin/killall=/bin/slay

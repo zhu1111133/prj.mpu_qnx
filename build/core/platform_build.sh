@@ -6,18 +6,19 @@ platform_setup()
     echo "Horizon platform setup..."
     set -e
 
-    if [ "$DV_VARIANT" = "true" ]; then
-        export DV_TEST=y
-    fi
-
     export RB_CUSTOMER_NAME=${CUSTOMER}
+    source $ROOT_PATH/_build/qnxsdp_setup.sh
     PF_SDK_ROOT=$ROOT_PATH/chipcode/j6b_sdk
     pushd $PF_SDK_ROOT > /dev/null
-    source build_tools/Compiler/qnx800/qnxsdp-env.sh
-    if [ "$BUILD_TYPE"=="$DEBUG" ]; then
+    if [ "$BUILD_TYPE" = "debug" ] && [ "$DV_VARIANT" = "false" ]; then
         make CHIP_DIR=j6 j6b_mpc4_debug_defconfig
-    elif [ "$BUILD_TYPE"=="$REL" ]; then
+    elif [ "$BUILD_TYPE" = "debug" ] && [ "$DV_VARIANT" = "true" ]; then
+        make CHIP_DIR=j6 j6b_mpc4_dvt_debug_defconfig
+    elif [ "$BUILD_TYPE" = "release" ] && [ "$DV_VARIANT" = "false" ]; then
         make CHIP_DIR=j6 j6b_release_defconfig
+    else
+        echo "Build type or DV test parameter is invalid"
+        echo "BUILD_TYPE: $BUILD_TYPE, DV_VARIANT: $DV_VARIANT"
     fi
 
     sed -i '/^export QTD_ENABLE=.*/c\export QTD_ENABLE="no"' .config
@@ -35,9 +36,9 @@ platform_setup()
     echo "export RB_CUSTOMER_NAME=$CUSTOMER" >> $tmp_environment_variables
     echo "export RB_TARGET_ARCHITECTURE=$TARGET_ARCHITECTURE" >> $tmp_environment_variables
     echo "export VRTEB_SDK_COMPILER_HOME1=${OUT_TOOLCHAIN_DIR}arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin" >> $tmp_environment_variables
-    if [ "$DV_VARIANT" = "true" ]; then
-        echo "export DV_TEST=y" >> $tmp_environment_variables
-    fi
+    echo "export SW_version=$SW_VERSION" >> $tmp_environment_variables
+    echo "export RB_VRTE_6I_SDK_QNX8_HOME="$QNX_BASE"" >> $tmp_environment_variables
+
     chmod 755 $tmp_environment_variables
 
     popd > /dev/null
@@ -54,6 +55,7 @@ platform_build()
 
     local action=$1
     local modulename=$2
+    local project_variant=$3
     pushd $PF_SDK_ROOT > /dev/null
 
     if [ "$action" = "print" ]; then
@@ -74,8 +76,8 @@ platform_build()
         fi
     elif [ "$action" = "build" ]; then
         if [ "$modulename" = "all" ]; then
-            source ${ROOT_PATH}/build/core/copy_rpu_bin.sh
-            copy_rpu_bin
+            source ${ROOT_PATH}/build/core/copy_rpu_bin.sh "$project_variant"
+            copy_rpu_bin 
             if [ "${BUILD_MODULES_ONLY}" = 'true' ]; then
                 echo "Compile all modules only!"
                 $HR_TOP_DIR/build.sh allmodules
