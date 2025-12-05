@@ -381,7 +381,6 @@ if __name__ == "__main__":
         hb_xmodem_send_acore_file('acore_uboot', s_addr, img_file,
                                   acore_uart_port, uart_rate)
 
-    time.sleep(2)
     ser = serial.Serial(acore_uart_port, uart_rate, timeout=0.1)
     start_time = time.time()
     send_timeout = 10
@@ -393,13 +392,13 @@ if __name__ == "__main__":
         if ser.in_waiting:
             load_flag = ser.read(ser.in_waiting).decode('utf-8', 'ignore')
             accumulated_data += load_flag
-        if "Hobot" in accumulated_data:
-            accumulated_data = ""
-            print("console mode")
-            break
         if "Listening for fastboot" in accumulated_data:
             accumulated_data = ""
             print("fastboot mode")
+            break
+        if "Hobot" in accumulated_data or "MPC4" in accumulated_data:
+            accumulated_data = ""
+            print("console mode")
             break
         if time.time() - start_time > send_timeout:
             print(f"[load info] xmodem load failed, \
