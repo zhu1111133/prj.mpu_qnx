@@ -46,6 +46,12 @@ file(GLOB_RECURSE OTA_CLIENT "${EXECUTION_TARGET_PREFIX}/executable/ota_app/ota_
 file(GLOB_RECURSE PKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/pkg_manager/*.arxml")
 
 file(GLOB_RECURSE VPKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/vpkg_manager/*.arxml")
+file(GLOB_RECURSE test "${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/test/*.arxml")
+file(GLOB_RECURSE test1 "${VRTE_SDK_ROOT}/share/arxml_integration/ExecutionManifest/*.arxml")
+file(GLOB_RECURSE test2 "${VRTE_SDK_ROOT}/share/arxml_integration/MachineManifest/*.arxml")
+
+
+#file(test "${EXECUTION_TARGET_PREFIX}/executable/ota_app/vpkg_manager/*.arxml")
 
 #remove all arxml files from stm-aap-state-manager-project
 # This is VERY project specific!
@@ -64,7 +70,9 @@ message(STATUS ">>>> VRTE_SDK_ROOT:                     ${VRTE_SDK_ROOT}")
 IF(EXISTS "${VRTE_SDK_ROOT}/share")
     file(GLOB_RECURSE PRP_ARXML
         "${VRTE_SDK_ROOT}/share/arxml_integration/com-communication-manager/*.arxml"
+        "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/*.arxml"
         "${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/dia-aap-diagnostic-manager/*.arxml"
+        #"${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/test/*.arxml"
         #"${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/idsm/*.arxml" # not used with ETAS delivery 20.1.0 
         "${VRTE_SDK_ROOT}/share/arxml_integration/nm-network-manager/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/Persistency/*.arxml"
@@ -76,19 +84,24 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         #"${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/UCMS/*.arxml"   # not used with ETAS delivery 20.1.0 
         #"${EXECUTION_TARGET_PREFIX}/gen/*.arxml"
         )
-
+     
     set(arxml ${APPS_ARXML} ${PRP_ARXML})
+    set(total_PRP_ARXML ${PRP_ARXML} ${test} ${test1} ${test2})
     message(STATUS ">>>> PRP_ARXML:                     ${PRP_ARXML}")
     message("The total arxml:::: ${arxml}")
+    
     file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m)
     file(COPY ${arxml} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m)
+
+    file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m_prp)
+    file(COPY ${total_PRP_ARXML} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m_prp)
 
     message( "Execution Model2Model transformation" )
 
     message( "******************VRTE_FS file path ${VRTE_FS_PROCESSOR_CLI_EXE} ")
 
     execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/dia/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/dia)
-    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${EXECUTION_TARGET_PREFIX}/executable/arxml_integration -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/phm/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/phm)
+    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m_prp -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/phm/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/phm)
 
     file(GLOB_RECURSE M2M_ARXML
         "${CMAKE_CURRENT_BINARY_DIR}/generator/dia/*.arxml"
