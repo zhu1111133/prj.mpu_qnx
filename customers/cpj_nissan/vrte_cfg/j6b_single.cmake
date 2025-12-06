@@ -46,6 +46,9 @@ file(GLOB_RECURSE OTA_CLIENT "${EXECUTION_TARGET_PREFIX}/executable/ota_app/ota_
 file(GLOB_RECURSE PKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/pkg_manager/*.arxml")
 
 file(GLOB_RECURSE VPKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/vpkg_manager/*.arxml")
+file(GLOB_RECURSE test1 "${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/test/*.arxml")
+file(GLOB_RECURSE test2 "${VRTE_SDK_ROOT}/share/arxml_integration/ExecutionManifest/*.arxml")
+file(GLOB_RECURSE test3 "${VRTE_SDK_ROOT}/share/arxml_integration/MachineManifest/*.arxml")
 
 #remove all arxml files from stm-aap-state-manager-project
 # This is VERY project specific!
@@ -79,12 +82,14 @@ message(STATUS ">>>> VRTE_SDK_ROOT:                     ${VRTE_SDK_ROOT}")
 
     set(arxml ${APPS_ARXML} ${PRP_ARXML})
 
+    set(arxml_PRP_TEST ${test1} ${test2} ${test3} ${PRP_ARXML})
+
     message("The total arxml:::: ${arxml}")
     file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m)
     file(COPY ${arxml} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m)
 
     file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m_prp)
-    file(COPY ${PRP_ARXML} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m_prp)
+    file(COPY ${arxml_PRP_TEST} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m_prp)
 
     message( "Execution Model2Model transformation" )
 
