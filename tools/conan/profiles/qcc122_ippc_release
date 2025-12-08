@@ -1,0 +1,11 @@
+include(inc/vrte)
+include(neutrino_armv8_qcc122)
+
+[settings]
+build_type=Release
+compiler=qcc
+compiler.libcxx=cxx
+compiler.version=12.2
+os=Neutrino
+os.version=8.0
+arch_build=x86_64

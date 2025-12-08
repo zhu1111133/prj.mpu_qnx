@@ -1,0 +1,1 @@
+. "/home/kyv5kor/mnt/ws/system/ippc/build/armv8-neutrino/Release/generators/conanbuildenv-release-armv8.sh"

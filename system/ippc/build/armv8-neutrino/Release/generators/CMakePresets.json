@@ -1,0 +1,38 @@
+{
+    "version": 3,
+    "vendor": {
+        "conan": {}
+    },
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 15,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "conan-armv8-neutrino-release",
+            "displayName": "'conan-armv8-neutrino-release' config",
+            "description": "'conan-armv8-neutrino-release' configure using 'Ninja' generator",
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CMAKE_POLICY_DEFAULT_CMP0091": "NEW",
+                "CMAKE_BUILD_TYPE": "Release"
+            },
+            "toolchainFile": "generators/conan_toolchain.cmake",
+            "binaryDir": "/home/kyv5kor/mnt/ws/system/ippc/build/armv8-neutrino/Release"
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "conan-armv8-neutrino-release",
+            "configurePreset": "conan-armv8-neutrino-release",
+            "jobs": 16
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "conan-armv8-neutrino-release",
+            "configurePreset": "conan-armv8-neutrino-release"
+        }
+    ]
+}
