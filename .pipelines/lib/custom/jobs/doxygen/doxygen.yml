@@ -30,41 +30,57 @@
 parameters:
 - name: VARIANT
   type: object
+- name: DOXYGEN_VARIANT
+  type: string
+- name: USE_ONPREM_AGENT
+  type: boolean
+  default: false
+- name: USE_BUILD_ARTIFACTS
+  type: boolean
+  default: false
+- name: ARTIFACTORY_UPLOAD
+  type: boolean
+  default: false
 
 steps:
 
   - ${{ if ne(parameters.VARIANT.doxygen.setup_env, 'none') }}:
     - template: ${{ parameters.VARIANT.doxygen.setup_env }}
 
+  - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
+    - template: ../../../sofa/jobs/utils/download_and_prepare_release_artifacts.yml
+      parameters:
+        USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+        VARIANT: ${{ parameters.VARIANT }}
+        ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
+        USE_BUILD_ARTIFACTS: ${{ parameters.USE_BUILD_ARTIFACTS }}
+
   - bash: |
       set -exo pipefail
-      echo Doxygen for ${{ parameters.VARIANT.name }}
-      conan install . -pr:h tools/conan/profiles/${{ parameters.VARIANT.name }} --build=missing
-      cmake --preset ${{ parameters.VARIANT.name }}
-      cmake --build --preset=${{ parameters.VARIANT.name }} --target doxygen -j 12
-    displayName: Build doxygen for ${{ parameters.VARIANT.name }}
-
-  - task: ArchiveFiles@2
-    displayName: Compress doxygen documentation for ${{ parameters.VARIANT.name }}
-    inputs:
-      rootFolderOrFile: $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/doc/doxygen
-      includeRootFolder: false
-      archiveType: 'zip'
-      archiveFile: $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/doc/doxygen.zip
-      replaceExistingArchive: true
-      verbose: true
+      echo doxygen for ${{parameters.DOXYGEN_VARIANT}}
+      conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.DOXYGEN_VARIANT }} --build=missing
+      cmake --preset ${{parameters.DOXYGEN_VARIANT}}
+      cmake --build --preset ${{parameters.DOXYGEN_VARIANT}} --target doxygen -j 12
+    displayName: Build and run doxygen for ${{ parameters.DOXYGEN_VARIANT }}
+    target: ${{ parameters.VARIANT.doxygen.docker_image }}
 
   - task: CopyFiles@2
-    displayName: Copy doxygen artifacts for ${{ parameters.VARIANT.name }}
+    displayName: Copy doxygen artifacts for ${{ parameters.DOXYGEN_VARIANT }}
     inputs:
-      SourceFolder: $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/doc
+      SourceFolder: $(Build.Repository.LocalPath)/_build/${{parameters.DOXYGEN_VARIANT}}
       Contents: |
-        doxygen.zip
-      TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+        doc/**
+      TargetFolder: $(Build.ArtifactStagingDirectory)/${{parameters.DOXYGEN_VARIANT}}
       preserveTimestamp: true
 
   - template: ../../../sofa/jobs/utils/publish_artifacts.yml
     parameters:
-      artifact_name: doxygen_${{ parameters.VARIANT.name }}
-      path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+      artifact_name: doxygen_${{parameters.DOXYGEN_VARIANT}}
+      path: $(Build.ArtifactStagingDirectory)/${{parameters.DOXYGEN_VARIANT}}
       publish_on_fail: true
+
+  - ${{ if eq(parameters.VARIANT.doxygen.artifactory_upload, true) }}:
+    - template: ../../../sofa/jobs/utils/publish_artifacts_to_artifactory.yml
+      parameters:
+        source_file_pattern: "${{ parameters.DOXYGEN_VARIANT }}/**"
+        target_repo_path: mpc4-generic-release-local/prj.mpu_qnx/release_quality_artifacts/$(RELEASE_VERSION)/doxygen/

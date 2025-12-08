@@ -53,7 +53,7 @@ class Mpc4MpuConanfile(ConanFile):
             else:
                 self.variant_name = "ut_gcc"
             self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.variant_name)
-        if self.conf.get("user.mpc4_mpu:quality_enabled", False):
+        if self.conf.get("user.mpc4_mpu:doxygen_build_enabled", False):
             self.variant_name = "doxygen_ppj_fvg4"
             self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.variant_name)
 
@@ -84,7 +84,7 @@ class Mpc4MpuConanfile(ConanFile):
                 f.write(f"\n# Source QNX SDP environment\n")
                 f.write(f"source {qnxsdp_env_path}\n")
         
-        # rabit UT 
+        # rabit toolchain quality builds
         if self.conf.get("user.mpc4_mpu:quality_enabled", False):
             tc = CMakeToolchain(self)
 
@@ -97,8 +97,9 @@ class Mpc4MpuConanfile(ConanFile):
                 tc.variables["RA6_ENABLE_COCO_REPORT_GENERATION"] = "ON"
 
             tc.variables["RA6_ENABLE_CCACHE"] = "ON"
-
-            tc.variables["RA6_ENABLE_DOXYGEN"] = "ON"
+            
+            if self.conf.get("user.mpc4_mpu:doxygen_build_enabled", False):
+                tc.variables["RA6_ENABLE_DOXYGEN"] = "ON"
 
             if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
                 tc.variables["MPC4_MPU_UNIT_TEST_ENABLED"] = "ON"
