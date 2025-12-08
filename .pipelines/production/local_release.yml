@@ -105,6 +105,18 @@ stages:
               ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
               SOCO06_TOKEN: $(technical-user-token-soco06)
 
+          - bash: |
+              set -eo pipefail
+              export CONAN_HOME=${HOME}/.conan2
+              mkdir -p ${CONAN_HOME}
+              mkdir -p $(CCACHE_DIR)
+              mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
+              echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
+              echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
+              echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${HOME}/.conan2/global.conf
+              CONAN_HOME=${HOME}/.conan2 .devcontainer/setup_conan.sh
+            displayName: Setup Conan environment
+
           - script: |
                echo "Starting the build process..."
                ./build.sh -P ppj_fvg4
@@ -319,4 +331,3 @@ stages:
           #     -d "$PARAMS" \
           #     "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/pipelines/28/runs?api-version=7.0"
           #   displayName: Trigger FAST pipeline for CPJ_NISSAN
-
