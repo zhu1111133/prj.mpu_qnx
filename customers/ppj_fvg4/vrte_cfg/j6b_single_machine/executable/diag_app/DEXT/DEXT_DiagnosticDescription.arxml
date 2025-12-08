@@ -5,7 +5,7 @@
       <SHORT-NAME>Diagnostic_Description</SHORT-NAME>
       <ELEMENTS>
         <DIAGNOSTIC-CONTRIBUTION-SET>
-          <SHORT-NAME>DiagnosticContributionSet</SHORT-NAME>
+          <SHORT-NAME>DiagContributionSet</SHORT-NAME>
           <CATEGORY>DIAGNOSTICS_ECU_EXTRACT</CATEGORY>
           <ADMIN-DATA>
             <SDGS>
