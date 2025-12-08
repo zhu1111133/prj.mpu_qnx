@@ -1,8 +1,7 @@
 .. _sec_Deployment_View:
 
-###############
-Deployment View
-###############
+7.Deployment View
+===================
 ..
   The deployment view describes the technical infrastructure used to execute
   your system and the mapping of software building blocks to that infrastructure elements.

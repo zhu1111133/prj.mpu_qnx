@@ -1,16 +1,15 @@
 .. _sec_Building_Block_View:
 
-###################
-Building Block View
-###################
+5.Building Block View
+=====================
 
-| The MPC4 (Multi Purpose camera Gen 4) project includes software clusters from different Bosch Work streams.
+| The MPC4 HW+ (Multi Purpose camera Gen 4) project includes software clusters from different Bosch Work streams.
 | The overall APU Static Architecture of the  project is as shown below:
 
-.. image:: drawio_designs/mpc4_apu_sw_arc.drawio.svg
+.. image:: drawio_designs/staticacrchitectureblockdiagram.drawio.png
    :scale: 100%
 
-| The MPC4 Sw Arch documentation consumes the software architecture documentation from the Work streams listed below:
+| The MPC4 HW+ Sw Arch documentation consumes the software architecture documentation from the Work streams listed below:
 |     - Parking SW
 |     - Driving SW
 |     - :ref:`HSW_BSW SW<sec_Logical_Static_Architecture_APU>`

@@ -1,10 +1,12 @@
 .. _sec_Introduction_and_Goals:
 
-######################
-Introduction and Goals
-######################
 
-This document outlines the platform software architecture of the A520AE processor for the J6B SOC control unit in the MPC4 project.
+1.Introduction and Goals
+========================
+
+This document outlines the platform software architecture of the A520AE processor for the J6B SOC control unit in the MPC4 HW+ project.
+
+.. note:: The name MPU or APU or A core is one and the same used across this document.
 
 The artifacts covered in this documentation are:
 

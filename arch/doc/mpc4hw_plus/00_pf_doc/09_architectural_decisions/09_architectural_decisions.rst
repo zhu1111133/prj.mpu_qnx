@@ -1,7 +1,6 @@
 
-######################
-Architecture Decisions
-######################
+9.Architecture Decisions
+========================
 
 ****************
 Design Decisions
@@ -9,7 +8,7 @@ Design Decisions
 
 The Design Decisions are currently documented in Docupedia.
 
-* DDDs: `<https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/395314902/02_DDD_Links>`_
+* DDDs: `<https://sites.inside-share5.bosch.com/sites/187820/Documents/Forms/All%20Documents%20without%20Revision%20Sets.aspx?RootFolder=%2Fsites%2F187820%2FDocuments%2F03%5FSW%2F02%5FARC%2F02%5FBSW%5FArch%2F03%5FDD>`_
 
 .. Important, expensive, large scale or risky architecture decisions including rationales.
 .. With “decisions” we mean selecting one alternative based on given criteria.

@@ -1,8 +1,7 @@
 .. _sec_Runtime_View:
 
-############
-Runtime View
-############
+6.Runtime View
+==============
 
 .. toctree::
    :maxdepth: 1

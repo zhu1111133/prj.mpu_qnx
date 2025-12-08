@@ -48,14 +48,13 @@ QNX-Startup
 - QNX startup manager does board level initialization and handover execution control to the next bootstrap application (filesystem verifier/kernel).
 - The QNX startup manager is responsible for setting the system page and starting the filesystem verifier and QNX kernel.
 - QNX kernel does the initialization of the kernel and starts the boot script.
-- The process instantiation mentioned in the boot script is handled by the kernel directly, very important/basic processes are started by the boot script.
+- The process instantiation mentioned in the boot script is handled by the kernel directly and where mandatory and basic process are started by boot script.
 - The boot script is responsible for starting the SLM, which is responsible for starting the processes in a specific order.
-- SLM will also start the EXM, which is responsible for starting the Adaptive AUTOSAR services and applications.
+- SLM will also start the EXM, which is responsible for starting the Adaptive AUTOSAR services with limited applications.
 - EXM will start the ESME, which is responsible for starting the AOS processes in the correct sequence.
 
 ref:
 
-`SLM Configuration <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/slm.html>`_
 
 `Execution Manifest <https://www.autosar.org/search?tx_solr%5Bfilter%5D%5B1%5D=category%3AR23-11&tx_solr%5Bfilter%5D%5B2%5D=platform%3AAP&tx_solr%5Bfilter%5D%5B3%5D=arhitectureElement%3ARuntime&tx_solr%5Bq%5D=>`_
 

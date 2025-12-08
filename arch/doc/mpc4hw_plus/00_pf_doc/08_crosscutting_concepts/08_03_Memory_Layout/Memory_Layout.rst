@@ -27,6 +27,9 @@ Address Translations / Virtual addresses
 ----------------------------------------
 .. note:: To be updated
 
+.. note:: Soc design supports only litemmu with address translation and not protection
+
+
 Overlapping Memory Regions
 --------------------------
 
@@ -34,8 +37,8 @@ Some regions in the memory layout overlap each other intentionally. Examples are
 
 * The address ranges used by A52SPL will later be reused by QNY_SYSRAM
 
-Special Use-Case: Retention RAM Area
-------------------------------------
+Special Use-Case: Retention RAM Area(Optional)
+----------------------------------------------
 
 .. note:: To be updated
 

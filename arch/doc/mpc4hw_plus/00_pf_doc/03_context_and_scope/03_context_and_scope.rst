@@ -1,8 +1,7 @@
 .. _sec_Context_and_Scope:
 
-########################
-System Scope and Context
-########################
+3.System Scope and Context
+==========================
 
 The System Architecture is defined here: To be defined
 
