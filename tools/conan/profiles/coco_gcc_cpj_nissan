@@ -1,4 +1,4 @@
-include(cpj_nissan_ut_gcc)
+include(ut_gcc_cpj_nissan)
 
 [conf]
 user.mpc4_mpu:code_coverage_enabled=True
