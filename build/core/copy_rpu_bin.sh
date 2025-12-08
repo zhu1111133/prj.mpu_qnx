@@ -3,8 +3,8 @@ set -e
 project_variant=$1
 
 copy_rpu_bin () {
-    ROOT_RPU_BIN_PATH="${ROOT_PATH}/mcubin"
-    ARTIFACTORY_BASE_URL="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test"
+    ARTIFACTORY_BASE_URL="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test/20251208_1"
+    ARTIFACTORY_BASE_URL_RECOVERY="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test/recovery"
     CUSTOMER=${RB_CUSTOMER_NAME}
 
     echo "rb_customer name is:$RB_CUSTOMER_NAME"
@@ -23,19 +23,19 @@ copy_rpu_bin () {
     local hw_variant=${project_variant%%_*}
     
     if [ -z "$project_variant" ]; then # for ppj project"
-        SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"
+        SOURCE_RPU_APP_BIN_1B="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"
         SOURCE_RPU_APP_BIN_2B="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
     elif [ "$hw_variant" = "1b" ]; then # customer hardware 1 box
-        SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_${project_variant}.bin"
-        SOURCE_RPU_APP_BIN_2B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
+        SOURCE_RPU_APP_BIN_1B="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_${project_variant}.bin"
+        SOURCE_RPU_APP_BIN_2B="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
     else # customer hardware 2bxox
-        SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"
-        SOURCE_RPU_APP_BIN_2B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_${project_variant}.bin"
+        SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_ARTIFACTORY_BASE_URLPATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"
+        SOURCE_RPU_APP_BIN_2B="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_${project_variant}.bin"
     fi
     
-    SOURCE_RPU_APP_RECOVERY_BIN="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_recovery.bin"
-    SOURCE_RPU_SBL_BIN="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_sbl.bin"
-    SOURCE_RPU_SBL_PKG="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/sbl.pkg"
+    SOURCE_RPU_APP_RECOVERY_BIN="${ARTIFACTORY_BASE_URL_RECOVERY}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_recovery.bin"
+    SOURCE_RPU_SBL_BIN="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_sbl.bin"
+    SOURCE_RPU_SBL_PKG="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/sbl.pkg"
 
     TARGET_RPU_APP_BIN_1B=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_1B_B0_V1.0.bin
     TARGET_RPU_APP_BIN_2B=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2B_B0_V1.0.bin
