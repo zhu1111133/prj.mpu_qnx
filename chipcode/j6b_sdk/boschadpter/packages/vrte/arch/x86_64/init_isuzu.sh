@@ -13,10 +13,11 @@ if [ -f /ota/target_dir/start.sh ]; then
 else
     echo "APP: start not found"
 fi
- 
-if [ -f /opt/vrte/etc/startup.sh ]; then
-	echo "VRTE: startup found, executing..."
-	/opt/vrte/etc/startup.sh
-else
-    echo "VRTE: startup not found"
-fi
+
+# VRTE not used currently. 
+#if [ -f /opt/vrte/etc/startup.sh ]; then
+#	echo "VRTE: startup found, executing..."
+#	/opt/vrte/etc/startup.sh
+#else
+#    echo "VRTE: startup not found"
+#fi
