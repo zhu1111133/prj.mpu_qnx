@@ -4,7 +4,7 @@ echo "Build secmanager package..."
 
 . core-utils.sh
 
-TARGET_COMP_DIR="../../system/security/platform"
+TARGET_COMP_DIR="../../system/security/firewall"
 
 function setup_env() {
     echo "$HR_TOP_DIR/out/tmp_environment_variables.sh"
@@ -27,7 +27,7 @@ function clean() {
 
 
 function build_all() {
-    echo "Start building security platform components..."
+    echo "Start building security platform or customer components..."
     
     set -e -o pipefail
     
