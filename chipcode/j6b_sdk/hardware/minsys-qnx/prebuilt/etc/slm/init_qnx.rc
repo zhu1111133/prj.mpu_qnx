@@ -84,6 +84,7 @@ service regmap /sbin/regmap
 
 service pinctrl /system/sbin/pinctrl
     waitfor /dev/pinctrl
+    depend service scmi          # Add SCMI dependency
     type pinctrl_t
     id 1001 1001
 
@@ -103,6 +104,7 @@ service i2c1 /system/sbin/i2c-j6 -I1 --u1 -v5
 
 service i2c2 /system/sbin/i2c-j6 -I2 --u2 -v 5
     depend service pinctrl
+    depend service scmi          # Add this missing dependency
     waitfor /dev/i2c2
     type i2c_j6_t
     id 1001 1001
@@ -208,6 +210,9 @@ service reset /system/sbin/reset
 service optee /system/sbin/optee
     waitfor /dev/teepriv0
     type optee_t
+    depend service scmi    # Add this dependency
+    depend service slog
+    class early
     id 1001 1001
 
 service tee_supp_sh /system/sbin/tee-supplicant-qnx.sh
@@ -225,13 +230,20 @@ service optee_setup /etc/init.d/optee_setup.sh
 service scmi /system/sbin/scmi --mb-off
     waitfor /dev/scmi_smc
     type scmi_t
+    class early
+    depend service slog
+    depend service secpolpush
     id 1001 1001
 
 service remoteproc /system/sbin/remoteproc
     waitfor /dev/vdsp0
     depend service scmi
+    depend service slog          # Add logging dependency
+    depend service fusa          # Add FUSA dependency
+    depend service pinctrl       # Add pin control dependency
     depend service reset
     depend service hb_mem_mgr
+    waitfor /dev/remoteproc0
     type remoteproc_t
     id 1001 1001
 
@@ -340,3 +352,13 @@ service reboot_ipc /usr/sbin/reboot_ipc
     depend service regmap
     waitfor /sys/kernel/debug/reboot_reason/reboot_reason
     type reboot_ipc_t
+
+service io_sock /system/sbin/io-sock -d devs-dwceqos.so -p tcpip prefix=/dev/io-sock
+    depend service slog
+    depend service random
+    depend service scmi
+    depend service pinctrl
+    waitfor /dev/io-sock
+    type io_sock_t    # ← This type must be defined in your security policy
+    class early
+    id 1001 1001

@@ -88,6 +88,7 @@ allow boardinfo_t self:ability {
     prot_exec
     io:0
     map_fixed
+    priority:252
     public_channel
     channel_connect:slogger2_t
 };
@@ -205,7 +206,7 @@ allow bpu_t self:ability {
     mem_phys:0-281474976710655
     mem_phys:2879389696-2880004095
     prot_exec
-    interrupt:38,50,55
+    interrupt:35,38,50,55
     io:0-1
     priority:0-253
     map_fixed
@@ -345,7 +346,8 @@ allow dumper_t self:ability {
     pathspace
     mem_lock
     prot_exec
-    priority:0-253
+    priority:0-100
+    priority:101-253
     map_fixed
     public_channel
     channel_connect:slogger2_t,devb_ufs_t
@@ -362,7 +364,7 @@ allow fusa_period_open_sh_t self:ability {
     fork
     prot_exec
     map_fixed
-    channel_connect:fusa_t,devb_ufs_t,slogger2_t,ramdisk_t,pipe_t,boardinfo_t  # Added ramdisk_t,pipe_t,boardinfo_t
+    channel_connect:ramdisk_t,fusa_t,boardinfo_t,pipe_t,slogger2_t,devb_ufs_t # Added ramdisk_t,pipe_t,boardinfo_t
     iofunc/exec
 };
 
@@ -541,10 +543,12 @@ allow_attach io_sock_t {
     /dev/vmnet
     mount:/
     /dev/io-sock
+    /dev/io-sock/**
     /dev/bpf
     /dev/netmap
     /dev/pfil
     /dev/pf
+    /system/sbin/io-sock
 };
 allow io_sock_t self:ability {
     getid
@@ -553,13 +557,20 @@ allow io_sock_t self:ability {
     mem_phys:0-281474976710655
     mem_lock
     prot_exec
-    interrupt:101,118
+    interrupt:101,118,155,174
     priority:0-253
     map_fixed
     public_channel
     able_create
-    channel_connect:random_t,slogger2_t,devb_ufs_t,fusa_t
+    channel_connect:random_t,slogger2_t,devb_ufs_t,fusa_t,ramdisk_t,pinctrl_t  # Added ramdisk_t, pinctrl_t
     signal:13
+    io:0-1
+    network/jailroot
+    network/admin
+    network/ipsec
+    network/reuseport
+    network/rawsocket
+    network/privport
 };
 
 # === Rules for type mailbox_t ============
@@ -761,6 +772,8 @@ allow_attach scmi_t {
     /dev/scmi_mb
     /sys/kernel/debug/scmi
     /dev/j6x_scmi_test
+    /sys/devices/platform/soc/*scmi*    # Add this for device tree access
+    /proc/device-tree/scmi*             # Add this for device tree access
 };
 allow scmi_t self:ability {
     nonroot
@@ -1004,16 +1017,17 @@ allow reboot_ipc_t self:ability {
     mem_lock
     vfs/mount-blk
     pathspace
-    mem_phys:0-281474976710655
     mem_phys:629604352-629608447,1080561664-1080569855,1097859072-1098907647,2879389696-2880004095
+    mem_phys:0-281474976710655
     prot_exec
-    interrupt:305
     interrupt:67
+    interrupt:305
     io:0-1
-    priority:0-255
+    priority:0-200
+    priority:201-253
     map_fixed
     public_channel
-    channel_connect:fusa_t,devb_ufs_t,pipe_t,testinitrc_t,slogger2_t,remoteproc_t,ramdisk_t  # Added ramdisk_t
+    channel_connect:ramdisk_t,fusa_t,slogger2_t,devb_ufs_t,pipe_t,testinitrc_t,remoteproc_t  # Added ramdisk_t
 };
 
 # === Rules for type regmap_t ============
