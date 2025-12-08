@@ -156,18 +156,3 @@ if (ENABLE_3RDPARTY_POCO)
     message(STATUS ENABLE_3RDPARTY_POCO=${ENABLE_3RDPARTY_POCO})
     add_subdirectory(3rdparty/poco-1.12.4/)
 endif (ENABLE_3RDPARTY_POCO)
-
-set(GEN_SRC "${PROJECT_SOURCE_DIR}/vrte_cfg/gen")
-set(GEN_DST "${CMAKE_BINARY_DIR}/gen")
-
-if(NOT EXISTS ${GEN_DST})
-    file(MAKE_DIRECTORY ${GEN_DST})
-    execute_process(
-        COMMAND ${CMAKE_COMMAND} -E copy_directory ${GEN_SRC} ${GEN_DST}
-        RESULT_VARIABLE COPY_RESULT
-        ERROR_VARIABLE COPY_ERROR
-    )
-    if(NOT COPY_RESULT EQUAL 0)
-        message(FATAL_ERROR "Failed to copy vrte_cfg/gen: ${COPY_ERROR}")
-    endif()
-endif()

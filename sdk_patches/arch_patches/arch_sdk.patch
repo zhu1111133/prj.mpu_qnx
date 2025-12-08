@@ -1,0 +1,29 @@
+diff --git a/hardware/minsys-qnx/images/hobot_j6b.build b/hardware/minsys-qnx/images/hobot_j6b.build
+index 74573cc6c5..05c16bb8db 100755
+--- a/hardware/minsys-qnx/images/hobot_j6b.build
++++ b/hardware/minsys-qnx/images/hobot_j6b.build
+@@ -35,7 +35,7 @@
+     PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin
+     # [+raw]
+     LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci
+-    [+keeplinked] procnto-smp-instr -v -mr
++    [+keeplinked] procnto-smp-instr -v -mr -P 220
+ }
+ 
+ [+script] .script = {
+diff --git a/hardware/videosys/vpu/hobot_vpu_user.h b/hardware/videosys/vpu/hobot_vpu_user.h
+index bdc1e29a86..759248e2f9 100755
+--- a/hardware/videosys/vpu/hobot_vpu_user.h
++++ b/hardware/videosys/vpu/hobot_vpu_user.h
+@@ -18,7 +18,11 @@
+ 
+ #define VPU_DEV_NAME "vpu"
+ 
++#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
+ #define MAX_NUM_VPU_INSTANCE            (32U)	// 4 -> 32
++#else
++#define MAX_NUM_VPU_INSTANCE            (6U)
++#endif
+ #define MAX_VPU_INST_HANDLE_SIZE            (48U)	/* DO NOT CHANGE THIS VALUE */
+ #define VDI_NUM_LOCK_HANDLES                (5U)
+ 
