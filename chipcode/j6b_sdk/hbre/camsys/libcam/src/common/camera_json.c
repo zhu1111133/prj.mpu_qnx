@@ -1136,7 +1136,7 @@ static int32_t camera_json_file_parse_mipi_bypass(cJSON *bdev, cJSON *dev, cJSON
 			return ret; \
 		if (value >= 0) { \
 			cam_jshow("%s: %s = %d(0x%x)\n", (r)->string, #cname, value, value); \
-			(t)->sname[value] = (uint16_t)i; \
+			(t)->sname[i] = (uint16_t)value; \
 		} \
 	} while(0)
 
@@ -1157,20 +1157,35 @@ static int32_t camera_json_file_parse_mipi_bypass(cJSON *bdev, cJSON *dev, cJSON
 	camera_json_txbase_parse(lane, 0, 4);
 	camera_json_txbase_parse(datatype, 0, 0x13f);
 	camera_json_txbase_parse(fps, 0, 120);
-	camera_json_txbase_parse(mclk, 0, CAMERA_JSON_INT_MAX);
+	camera_json_txbase_parse(mclk, 0, CAMERA_JSON_SHORT_MAX);
 	camera_json_txbase_parse(mipiclk, 0, 10000);
 	camera_json_txbase_parse(width, 0, 8192);
 	camera_json_txbase_parse(height, 0, 4096);
-	camera_json_txbase_parse(linelenth, 0, CAMERA_JSON_INT_MAX);
-	camera_json_txbase_parse(framelenth, 0, CAMERA_JSON_INT_MAX);
+	camera_json_txbase_parse(linelenth, 0, CAMERA_JSON_SHORT_MAX);
+	camera_json_txbase_parse(framelenth, 0, CAMERA_JSON_SHORT_MAX);
 	camera_json_txbase_parse(settle, 0, 127);
-	camera_json_txadd_parse(vpg, 0, CAMERA_JSON_INT_MAX);
-	camera_json_txadd_parse(ipi_lines, 0, CAMERA_JSON_INT_MAX);
+	camera_json_txadd_parse(vpg, 0, CAMERA_JSON_SHORT_MAX);
+	camera_json_txadd_parse(ipi_lines, 0, CAMERA_JSON_SHORT_MAX);
 	camera_json_txadd_parse_x(vc_num, channel_num, 0, 4);
 	camera_json_txadd_parse_vc(vc0_index, channel_sel, 0, 0, 3);
 	camera_json_txadd_parse_vc(vc1_index, channel_sel, 1, 0, 3);
 	camera_json_txadd_parse_vc(vc2_index, channel_sel, 2, 0, 3);
 	camera_json_txadd_parse_vc(vc3_index, channel_sel, 3, 0, 3);
+	camera_json_txadd_parse(idi_enable, 0, 1);
+	if ((value < 0) && (tcfg->vpg == 0U) && (tcfg->ipi_lines == 0U)) {
+		tcfg->idi_enable = 1;
+		cam_jshow("%s: %s = %d(auto)\n", dev->string, "idi_enable", tcfg->idi_enable); \
+	}
+	camera_json_txadd_parse(rx_select, 0, 5);
+	if ((value < 0) && (tcfg->idi_enable != 0)) {
+		tcfg->rx_select = CAMERA_JSON_SHORT_MAX;
+	}
+	camera_json_txadd_parse(vc_mask, 0, 0xF);
+	camera_json_txadd_parse(frameid_enable, 0, 1);
+	camera_json_txadd_parse_vc(frameid_vc0, frameid_vc, 0, 0, CAMERA_JSON_SHORT_MAX);
+	camera_json_txadd_parse_vc(frameid_vc1, frameid_vc, 1, 0, CAMERA_JSON_SHORT_MAX);
+	camera_json_txadd_parse_vc(frameid_vc2, frameid_vc, 2, 0, CAMERA_JSON_SHORT_MAX);
+	camera_json_txadd_parse_vc(frameid_vc3, frameid_vc, 3, 0, CAMERA_JSON_SHORT_MAX);
 
 	/* get dev param */
 	if (pdev != NULL) {
@@ -1312,20 +1327,22 @@ static int32_t camera_json_file_parse_mipi_cfg(camera_json_t *jmipi, mipi_config
 		mipi_cfg->rx_enable = value;
 		if (value > 0) {
 			camera_json_rxbase_parse(phy, 0, 1);
-			camera_json_rxbase_parse(lane, 0, ((rcfg->phy != 0U) ? 3 : 4));
+			if (value < 0)
+				rcfg->phy = CAMERA_JSON_SHORT_MAX;
+			camera_json_rxbase_parse(lane, 0, ((rcfg->phy == 1U) ? 3 : 4));
 			camera_json_rxbase_parse(datatype, 0, 0x13f);
 			camera_json_rxbase_parse(fps, 0, 120);
 			camera_json_rxbase_parse(mclk, 0, CAMERA_JSON_INT_MAX);
 			/* mclk fix default value for leagcy */
 			if (value < 0)
 				rcfg->mclk = 24;
-			camera_json_rxbase_parse(mipiclk, 0, ((rcfg->phy != 0U) ? 23940 : 18000));
+			camera_json_rxbase_parse(mipiclk, 0, ((rcfg->phy == 1U) ? 23940 : 18000));
 			camera_json_rxbase_parse(width, 0, 8192);
 			camera_json_rxbase_parse(height, 0, 4096);
-			camera_json_rxbase_parse(linelenth, 0, CAMERA_JSON_INT_MAX);
-			camera_json_rxbase_parse(framelenth, 0, CAMERA_JSON_INT_MAX);
+			camera_json_rxbase_parse(linelenth, 0, CAMERA_JSON_SHORT_MAX);
+			camera_json_rxbase_parse(framelenth, 0, CAMERA_JSON_SHORT_MAX);
 			camera_json_rxbase_parse(settle, 0, 127);
-			camera_json_rxbase_parse(ppi_pg, 0, CAMERA_JSON_INT_MAX);
+			camera_json_rxbase_parse(ppi_pg, 0, CAMERA_JSON_SHORT_MAX);
 			camera_json_rxadd_parse_x(hsa, hsaTime, 0, 4095);
 			camera_json_rxadd_parse_x(hbp, hbpTime, 0, 4095);
 			camera_json_rxadd_parse_x(hsd, hsdTime, 0, 4095);
@@ -1808,10 +1825,11 @@ static int32_t camera_json_file_parse_poc_cfg(camera_json_t *jpoc, poc_config_t 
 	camera_json_poc_parse(gpio_level, 0, 0xFF);
 	camera_json_poc_parse(poc_map, 0, 0x3333);
 	camera_json_poc_parse(power_delay, 0, 10000);
+	camera_json_poc_parse(bus_select, 0, 1);
+	camera_json_poc_parse(poc_mode, 0, CAMERA_JSON_INT_MAX);
 	/* done */
 	poc_cfg->end_flag = POC_CONFIG_END_FLAG;
-
-	cam_info("%s: parse %s 0x%02x done\n", jpoc->name, poc_cfg->name, poc_cfg->addr);
+	cam_info("%s: parse %s bus_select %d 0x%02x done\n", jpoc->name, poc_cfg->name, poc_cfg->bus_select, poc_cfg->addr);
 	return ret;
 }
 

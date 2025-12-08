@@ -11,6 +11,7 @@
  * (at your option) any later version.
  */
 #include <osal.h>
+
 #if defined __QNX__
 #include <hobot_diag.h>
 #include <regmap.h>
@@ -29,6 +30,7 @@
 
 /* common */
 #include "l2_fchm_driver.h"
+#include "../diag/diag.h"
 #include "../diag/diag_error_table.h"
 #include "../diag/fchm_err_define/common.h"
 
@@ -155,7 +157,7 @@ void l2_fchm_ctrl_enable(uint16_t fchm_id)
     if (L2_FCHM_CTRL_NCF_EN_FIELD != __raw_readl(fchm_ncf_en)) {
         return;
     }
-    osal_pr_debug("[%s, %d]Enable magic1_id(%d) collect\n", __func__, __LINE__, fchm_id);
+    diag_debug_info("[%s, %d]Enable magic1_id(%d) collect\n", __func__, __LINE__, fchm_id);
     return;
 }
 
@@ -245,6 +247,11 @@ void l2_fchm_clear_errcode(uint16_t fchm_id)
     __raw_writel(L2_FCHM_CLEAR_ERRCODE, l2_fchm_ctrl[fchm_id].fchm_err_code);
 }
 
+
+static inline uint64_t calc_vid_num(uint64_t err_num) {
+    return (err_num < VAL_1) ? VAL_1 : ((err_num - VAL_1) / VAL_8 + VAL_1);
+}
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t l2_fchm_hw_init(uint16_t fchm_id)
 {
@@ -266,14 +273,14 @@ int32_t l2_fchm_hw_init(uint16_t fchm_id)
     l2_fchm_ctrl[fchm_id].fchm_fusa_ctrl = osal_iomap(l2fchm_hw_config[fchm_id].ex_vid_base +
         (uint32_t)L2_FCHM_FUSA_CTRL, VAL_4);
     /* Initialize each l2fchm registers of vid */
-    l2_ex_vid_num = l2fchm_hw_config[fchm_id].ex_err_num / VAL_8 + VAL_1;
+    l2_ex_vid_num = calc_vid_num(l2fchm_hw_config[fchm_id].ex_err_num);
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     l2_fchm_ctrl[fchm_id].fchm_ex_vid_set = osal_iomap(l2fchm_hw_config[fchm_id].ex_vid_base, VAL_4);
-    l2_hw_vid_num = l2fchm_hw_config[fchm_id].hw_err_num / VAL_8 + VAL_1;
+    l2_hw_vid_num = calc_vid_num(l2fchm_hw_config[fchm_id].hw_err_num);
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     l2_fchm_ctrl[fchm_id].fchm_hw_vid_set = osal_iomap(l2fchm_hw_config[fchm_id].ex_vid_base +
         l2_ex_vid_num*VAL_4, l2_hw_vid_num*VAL_4);
-    l2_sw_vid_num = l2fchm_hw_config[fchm_id].sw_err_num / VAL_8 + VAL_1;
+    l2_sw_vid_num = calc_vid_num(l2fchm_hw_config[fchm_id].sw_err_num);
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     l2_fchm_ctrl[fchm_id].fchm_sw_vid_set = osal_iomap(l2fchm_hw_config[fchm_id].ex_vid_base +
         l2_ex_vid_num*VAL_4 + l2_hw_vid_num*VAL_4, l2_sw_vid_num*VAL_4);
@@ -365,13 +372,13 @@ int32_t fchm_code_detect_switch(uint16_t fchm_id, uint16_t fchm_err_code,
     rd_val = __raw_readl(addr);
     if (val != rd_val) {
         osal_raw_spin_unlock_irqrestore(&g_l2fchm_switch_spinlock, &flags);
-        // osal_pr_debug("[%s, %d]Readback is failed, val:%d, read_val:%d\n", __func__, __LINE__, val, rd_val);
+        // diag_debug_info("[%s, %d]Readback is failed, val:%d, read_val:%d\n", __func__, __LINE__, val, rd_val);
         return -3;
     }
     osal_raw_spin_unlock_irqrestore(&g_l2fchm_switch_spinlock, &flags);
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-    osal_pr_debug("[%s, %d][warn]magic1_id:%d, magic2_id:%d %s detect\n", __func__, __LINE__,
+    diag_debug_info("[%s, %d][warn]magic1_id:%d, magic2_id:%d %s detect\n", __func__, __LINE__,
         fchm_id, errcode, ((on_off_flag == (int8_t)FCHM_INT_ON) ? "open" : "close"));
     return 0;
 }
@@ -442,7 +449,7 @@ int32_t fchm_code_set_vm(uint16_t fchm_id, uint16_t fchm_err_code,
     val |= ((uint32_t)vm_id & (uint32_t)L2_FCHM_VID_VM_FIELD) << core_bit;
     __raw_writel(val, addr);
     osal_raw_spin_unlock_irqrestore(&g_l2fchm_switch_spinlock, &flags);
-    osal_pr_debug("[%s, %d][warn]magic1_id:%d, magic2_id:%d set vm(%d) succ\n", __func__, __LINE__, fchm_id, errcode, vm_id);
+    diag_debug_info("[%s, %d][warn]magic1_id:%d, magic2_id:%d set vm(%d) succ\n", __func__, __LINE__, fchm_id, errcode, vm_id);
     return 0;
 }
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01

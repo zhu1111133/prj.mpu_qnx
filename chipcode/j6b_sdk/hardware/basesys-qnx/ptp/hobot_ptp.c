@@ -588,6 +588,9 @@ static s32 ptp_fix_pps_config(const struct hobot_priv *priv, u32 index, struct p
 	val |= PPS_1HZ;
 
 	iowritel(val, ptp_ioaddr, MAC_PPS_CONTROL);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	iowritel(0x1U, g_emac_res[priv->plat->module_index].emac_ioaddr, PTP_PPS_INVERT);
+#endif
 	return 0;
 }
 
@@ -1035,6 +1038,12 @@ static int32_t hobot_ptp_probe(struct platform_device *pdev)
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	plat->clk_ptp_rate = 250000000; /* 250M */
 #endif
+
+	ret = of_property_read_u32(np, "hobot,pps", &priv->plat->pps_mode);
+	if (ret != 0) {
+	    osal_pr_err("Failed to get pps mode.\n");
+	    return ret;
+	}
 
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);

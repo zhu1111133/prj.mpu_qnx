@@ -107,6 +107,8 @@ long unsigned int get_64_7_adjust_synd(int address, int size);
 int32_t xtlx_correctecc_injection(char *recvbuf);
 int32_t xtlx_arithmetic_injection(char *recvbuf);
 
+int32_t hb_stl_inject_pfatal();
+
 int32_t hb_stl_start();
 
 int32_t hb_stl_stop();

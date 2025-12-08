@@ -35,6 +35,9 @@
 #include <sdhci.h>
 #include <bs.h>
 
+#include "hobot_diag.h"
+#include "hobot_diag_id.h"
+
 #define   SDHCI_HOBOT_SRS_BASE                  0x200
 
 /* HRS - Host Register Set (specific to Cadence) */
@@ -248,6 +251,8 @@ static int hobot_init(sdio_hc_t *hc)
     hobot_ext_t     *ext = NULL;
     int             status = EOK;
 
+    (void)diag_report_probe_sta((u16)ModuleId_Emmc0, MODULE_STATE_BEGIN);
+
     if ((hc->flags & HC_FLAG_DEV_MMC) == 0) {
         sdio_slogf(_SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: only eMMC is supported", __FUNCTION__);
         return ENOTSUP;
@@ -278,6 +283,8 @@ static int hobot_init(sdio_hc_t *hc)
     ext->timing = hc->entry.timing;
     hc->entry.timing = hobot_timing;
     hc->entry.tune   = hobot_tune;
+
+    (void)diag_report_probe_sta((u16)ModuleId_Emmc0, MODULE_STATE_END);
 
     return status;
 }

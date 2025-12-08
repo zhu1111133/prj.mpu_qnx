@@ -1,5 +1,6 @@
-IVT和XSPICP打包工具使用步骤
+IVT和HSCP打包工具使用步骤
 ================================
+
 1、确认flash型号，制作xml文件，例如flash为gd25，创建一个文件为{sdk_dir}/hbbin/fpt/hpack/xml/j6b/j6b_image_layout_gd25.xml。文件的内容需要根据具体的flash参数和分区表来进行修改。
 
 .. code:: shell
@@ -8,7 +9,7 @@ IVT和XSPICP打包工具使用步骤
 
 2、将{sdk_dir}device/horizon/j6/kconfigs/partition_Kconfig里FLASH_MODEL的default改为flash型号，默认是gd25。
 
-3、进入{sdk_dir}/hbbin/fpt/hpack/，执行./mk_pkg.sh gd25即可生成ivt、xspicp镜像包。输出的镜像包在：{sdk_dir}/hbbin/fpt/fips和{sdk_dir}/hbbin/fpt/oscca。
+3、进入{sdk_dir}/hbbin/fpt/hpack/，执行./mk_pkg.sh gd25即可生成ivt、hscp镜像包。输出的镜像包在：{sdk_dir}/hbbin/fpt/fips。
 
 .. code:: shell
 

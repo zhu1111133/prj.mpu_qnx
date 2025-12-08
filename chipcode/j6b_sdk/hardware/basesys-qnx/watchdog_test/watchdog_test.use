@@ -1,8 +1,0 @@
-Hobot Watchdog Sample.
-
-Syntax
-%C  &
-
-Examples:
-
-    watchdog &

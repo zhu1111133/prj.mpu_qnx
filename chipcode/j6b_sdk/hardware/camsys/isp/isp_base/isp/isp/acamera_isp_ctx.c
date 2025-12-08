@@ -445,6 +445,7 @@ int32_t acamera_raw_buf_crc_check(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr, con
 			ret = HB_FAILURE;
 		}
 
+		osal_mutex_lock(&p_isp_ctx->interlock_mutex);
 		buf0_status = mcfe_hwif_buff_status_get(acamera_isp_ctx_ptr->hw_id, bufset->buffs.buff[0][0]->type, bufset->buffs.buff[0][0]->index);
 		buf1_status = mcfe_hwif_buff_status_get(acamera_isp_ctx_ptr->hw_id, bufset->buffs.buff[1][0]->type, bufset->buffs.buff[1][0]->index);
 
@@ -466,25 +467,11 @@ int32_t acamera_raw_buf_crc_check(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr, con
 				(HB_VOID)system_memset((HB_VOID*)&acamera_isp_ctx_ptr->frameid[0], 0, sizeof(acamera_isp_ctx_ptr->frameid[0]));
 			}
 			p_isp_ctx->loss_interrupt++;
-			ret = HB_FAILURE;
-
-			if(p_isp_ctx->frameid_sets.last_qbuf_frameid.frame_id == frame_id - 1u) {
-				if (HB_FALSE == p_isp_ctx->is_remote) {
-					ret = isp_get_frame_id_on_mcfe_end(p_isp_ctx, acamera_isp_ctx_ptr, &p_isp_ctx->frameid_sets.fe_end_frameid, buff_status);
-					if (HB_SUCCESS != ret) {
-						LOG_PR_INFO("[hw%d][slot%d]isp_get_frame_id_on_mcfe_end ret = %d", acamera_isp_ctx_ptr->hw_id, acamera_isp_ctx_ptr->slot_id, ret);
-					}
-					isp_local_sensor_qbuf(acamera_isp_ctx_ptr->hw_id, acamera_isp_ctx_ptr->slot_id);
-				}
-				LOG(LOG_NOTICE, "[hw%d][slot%d][S%d]trigger qbuf", acamera_isp_ctx_ptr->hw_id, acamera_isp_ctx_ptr->slot_id, p_isp_ctx->flow_id);
-			} else if(p_isp_ctx->frameid_sets.last_qbuf_frameid.frame_id == frame_id) {
-				LOG_PR_INFO("[hw%d][slot%d][S%d]no need to trigger qbuf, last qbuf frameid=%d", acamera_isp_ctx_ptr->hw_id,
-						acamera_isp_ctx_ptr->slot_id, p_isp_ctx->flow_id,p_isp_ctx->frameid_sets.last_qbuf_frameid.frame_id);
-			} else {
-				LOG(LOG_ERR, "[hw%d][slot%d][S%d]unexpect situation, %d %d",acamera_isp_ctx_ptr->hw_id, acamera_isp_ctx_ptr->slot_id,
-						p_isp_ctx->flow_id, p_isp_ctx->frameid_sets.last_qbuf_frameid.frame_id, frame_id);
-			}
+			(void)isp_get_frame_id_on_mcfe_end(p_isp_ctx, acamera_isp_ctx_ptr,
+					&p_isp_ctx->frameid_sets.fe_end_frameid, buff_status);
+			isp_local_sensor_qbuf(acamera_isp_ctx_ptr->hw_id, acamera_isp_ctx_ptr->slot_id);
 		}
+		osal_mutex_unlock(&p_isp_ctx->interlock_mutex);
 	}
 
 	LOG(LOG_NOTICE, "[hw%d][slot%d][S%d]buf0_status(%d), buf1_status(%d), buf0_id(%d)-buf1_id(%d) ,buf0_crc(%#x), buf_crc1(%#x)",

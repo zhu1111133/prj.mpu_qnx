@@ -19,8 +19,10 @@
 #include <sys/mman.h>
 #include <errno.h>
 #include <sys/time.h>
+#include <semaphore.h>
 
 #include "hwspinlock_stl.h"
+#include "logging.h"
 
 /*function switch*/
 #define HWLOCK_LOCKSTEP_EN		/**< enable lockstep fusa*/
@@ -31,13 +33,9 @@
 #define hwlock_err_fmt(fmt)		"hwlock-stl error: %s() [%d]: "fmt
 #define hwlock_dbg_fmt(fmt)		"hwlock-stl debug: %s() [%d]: "fmt
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define hwlock_stl_err(fmt, ...)	printf(hwlock_err_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
-#ifdef HWLOCK_STL_DEBUG
+#define hwlock_stl_err(fmt, ...)	pr_err(hwlock_err_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define hwlock_stl_dbg(fmt, ...)	printf(hwlock_dbg_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
-#else
-#define hwlock_stl_dbg(fmt, ...)
-#endif
+#define hwlock_stl_dbg(fmt, ...)	pr_debug(hwlock_dbg_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
 
 /*bit operation*/
 #undef BIT
@@ -60,7 +58,7 @@
 
 /*fusa register value*/
 #define PASSWORD_INIT_VALUE		(0x95F2D303u)/**< fusa password init value*/
-#define PASSWORD_DEINIT_VALUE		(0x0u)/**< fusa password deinit value*/
+#define PASSWORD_DEINIT_VALUE		(PASSWORD_INIT_VALUE)/**< fusa password deinit value*/
 
 /*Report to FCHM*/
 #define REPORT_FCHM_ENABLE		(0)/**< enable error report to fchm*/
@@ -74,7 +72,7 @@
 #define PARITY_EVEN			(1u)/**< parity even*/
 #define PARITY_GET_KEY_OFFSET		(3)/**< parity getkey offset value*/
 #define DEV_NAME_LEN			(64)/**< name length*/
-#define SELFCHECK_DELAY			(500000)/**< selfcheck delay time, us*/
+#define SELFCHECK_TIMEOUT		(1)/**< selfcheck timeout, sec*/
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 /*module info*/
@@ -117,6 +115,24 @@
 #define ERRCODE_HWLOCK1_LOCKSTEP	(25u)/**< hwspinlock module 1 lockstep error code*/
 #define ERRCODE_HWLOCK0_PARITY		(39u)/**< hwspinlock module 0 parity error code*/
 #define ERRCODE_HWLOCK1_PARITY		(40u)/**< hwspinlock module 1 parity error code*/
+#endif /*EERCODE_HWLOCK*/
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+/*module info*/
+#define HWLOCK_MODULE_NUM		(1)/**< the number of hwspinlock module*/
+#define HWLOCK_FCHM_ID			(FchmId_Noc)/**< hwspinlock fchm id*/
+#define MODULE_HWLOCK0			(ModuleId_Hwspinlock1)/**< hwspinlock0 module id*/
+
+/*lockstep fusa register offset*/
+#define LSP_PASSWORD_OFFSET		(0x300)/**< lockstep password register address offset*/
+#define LSP_FUSA_CTRL1_OFFSET		(0x304)/**< lockstep fault injection contral address offset*/
+#define LSP_MASK1_OFFSET		(0x314)/**< lockstep MissionIntMask1 address offset*/
+#define LSP_STATUS_SET1_OFFSET		(0x334)/**< lockstep MissionIntStatusSet1 address offset*/
+#define LSP_STATUS1_OFFSET		(0x354)/**< lockstep MissionIntStatus1 address offset*/
+
+/*hwspinlock fusa error code*/
+#ifndef EERCODE_HWLOCK
+#define ERRCODE_HWLOCK0_LOCKSTEP	(4u)/**< hwspinlock module 0 lockstep error code*/
+#define ERRCODE_HWLOCK0_PARITY		(7u)/**< hwspinlock module 0 parity error code*/
 #endif /*EERCODE_HWLOCK*/
 #endif
 
@@ -177,6 +193,7 @@ struct hwlock_uio_info {
 	uint32_t set1_bit;/**< fusa set1 bit*/
 	uint32_t status1_bit;/**< fusa set1 bit*/
 	uint16_t err_code;/**< fusa error code*/
+	sem_t selfcheck_sem;/**< selfcheck semaphore*/
 };
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
@@ -228,6 +245,19 @@ static struct hwlock_uio_info hwlock1_info = {
 	.mask1_bit = (uint32_t)REG_BIT_10,
 	.set1_bit = (uint32_t)REG_BIT_10,
 	.status1_bit = (uint32_t)REG_BIT_10,
+};
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+static struct hwlock_uio_info hwlock0_info = {
+	//.node_uio_dev = "/dev/hbuio/uio_hwspinlock0/dev_uio",
+	//.node_uio_size = "/dev/hbuio/uio_hwspinlock0/class/maps/map0/size",
+	.node_uio_dev = "/dev/uio2",
+	.node_uio_size = "/sys/class/uio/uio2/maps/map0/size",
+	.module_id = (uint16_t)MODULE_HWLOCK0,
+	.ctrl1_bit = (uint32_t)REG_BIT_6,
+	.mask1_bit = (uint32_t)REG_BIT_2,
+	.set1_bit = (uint32_t)REG_BIT_2,
+	.status1_bit = (uint32_t)REG_BIT_2,
+
 };
 #endif
 
@@ -354,7 +384,6 @@ static int32_t lockstep_uio_selfcheck(struct hwlock_uio_info *uio_info)
 		hwlock_stl_err("hb_regmap_write failed, ret = %d\n", ret);
 		return HWLOCK_STL_ERR;
 	}
-	usleep(SELFCHECK_DELAY);
 
 	hwlock_stl_dbg("run [%s][%d] success\n", __func__, uio_info->module_id);
 
@@ -605,7 +634,6 @@ static int32_t parity_uio_selfcheck(struct hwlock_uio_info *uio_info)
 
 	/*trigger parity error*/
 	hwlock_uio_write_reg(uio_info, PT_STATUS_SET0_OFFSET, BIT(REG_BIT_0));
-	usleep(SELFCHECK_DELAY);
 
 	hwlock_stl_dbg("run [%s][%d] success\n", __func__, uio_info->module_id);
 
@@ -764,6 +792,7 @@ static int32_t hwlock_uio_deinit(struct hwlock_uio_info *uio_info)
 static int32_t hwlock_uio_selfcheck(struct hwlock_uio_info *uio_info)
 {
 	int32_t ret = 0;
+	struct timespec timeout;
 
 #ifdef HWLOCK_LOCKSTEP_EN
 	(void)hb_regmap_write(uio_info->module_id, LSP_PASSWORD_OFFSET, PASSWORD_INIT_VALUE);
@@ -772,6 +801,14 @@ static int32_t hwlock_uio_selfcheck(struct hwlock_uio_info *uio_info)
 	if (ret < 0) {
 		hwlock_stl_err("lockstep_uio_selfcheck failed: %d\n", ret);
 		return ret;
+	}
+
+	clock_gettime(CLOCK_REALTIME, &timeout);
+	timeout.tv_sec += (time_t)SELFCHECK_TIMEOUT;
+	ret = sem_timedwait(&uio_info->selfcheck_sem, &timeout);
+	if (ret != 0) {
+		hwlock_stl_err("lockstep_uio_selfcheck wait sem failed: %d\n", ret);
+		return HWLOCK_STL_ERR;
 	}
 #endif /*HWLOCK_LOCKSTEP_EN*/
 
@@ -782,6 +819,14 @@ static int32_t hwlock_uio_selfcheck(struct hwlock_uio_info *uio_info)
 	if (ret < 0) {
 		hwlock_stl_err("parity_uio_selfcheck failed: %d\n", ret);
 		return ret;
+	}
+
+	clock_gettime(CLOCK_REALTIME, &timeout);
+	timeout.tv_sec += (time_t)SELFCHECK_TIMEOUT;
+	ret = sem_timedwait(&uio_info->selfcheck_sem, &timeout);
+	if (ret != 0) {
+		hwlock_stl_err("parity_uio_selfcheck wait sem failed: %d\n", ret);
+		return HWLOCK_STL_ERR;
 	}
 #endif /*HWLOCK_PARITY_EN*/
 
@@ -794,8 +839,11 @@ static int32_t hwlock_uio_clear(struct hwlock_uio_info *uio_info)
 
 	hwlock_stl_dbg("run [%s][mod_id %d][err_code %d]\n",
 			__func__, uio_info->module_id, uio_info->err_code);
-	if (uio_info->err_code == ERRCODE_HWLOCK0_LOCKSTEP ||
-	    uio_info->err_code == ERRCODE_HWLOCK1_LOCKSTEP) {
+	if (uio_info->err_code == ERRCODE_HWLOCK0_LOCKSTEP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	    || uio_info->err_code == ERRCODE_HWLOCK1_LOCKSTEP
+#endif
+	) {
 #ifdef HWLOCK_LOCKSTEP_EN
 		(void)hb_regmap_write(uio_info->module_id, LSP_PASSWORD_OFFSET, PASSWORD_INIT_VALUE);
 		ret = lockstep_uio_clear(uio_info);
@@ -805,8 +853,11 @@ static int32_t hwlock_uio_clear(struct hwlock_uio_info *uio_info)
 			return ret;
 		}
 #endif /*HWLOCK_LOCKSTEP_EN*/
-	} else if (uio_info->err_code == ERRCODE_HWLOCK0_PARITY ||
-		   uio_info->err_code == ERRCODE_HWLOCK1_PARITY) {
+	} else if (uio_info->err_code == ERRCODE_HWLOCK0_PARITY
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+		   || uio_info->err_code == ERRCODE_HWLOCK1_PARITY
+#endif
+	) {
 #ifdef HWLOCK_PARITY_EN
 		hwlock_uio_write_reg(uio_info, PT_FUSA_PSWD_OFFSET, PASSWORD_INIT_VALUE);
 		ret = parity_uio_clear(uio_info);
@@ -822,6 +873,7 @@ static int32_t hwlock_uio_clear(struct hwlock_uio_info *uio_info)
 		return HWLOCK_STL_ERR;
 	}
 
+	sem_post(&uio_info->selfcheck_sem);
 	hwlock_stl_dbg("run [%s][mod_id %d][err_code %d] success\n",
 			__func__, uio_info->module_id, uio_info->err_code);
 
@@ -832,8 +884,11 @@ static int32_t hwlock_uio_inject(struct hwlock_uio_info *uio_info)
 {
 	int32_t ret = 0;
 
-	if (uio_info->err_code == ERRCODE_HWLOCK0_LOCKSTEP ||
-		uio_info->err_code == ERRCODE_HWLOCK1_LOCKSTEP) {
+	if (uio_info->err_code == ERRCODE_HWLOCK0_LOCKSTEP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	    || uio_info->err_code == ERRCODE_HWLOCK1_LOCKSTEP
+#endif
+	) {
 #ifdef HWLOCK_LOCKSTEP_EN
 		(void)hb_regmap_write(uio_info->module_id, LSP_PASSWORD_OFFSET, PASSWORD_INIT_VALUE);
 		ret = lockstep_uio_inject(uio_info);
@@ -843,8 +898,11 @@ static int32_t hwlock_uio_inject(struct hwlock_uio_info *uio_info)
 			return ret;
 		}
 #endif /*HWLOCK_LOCKSTEP_EN*/
-	} else if (uio_info->err_code == ERRCODE_HWLOCK0_PARITY ||
-		   uio_info->err_code == ERRCODE_HWLOCK1_PARITY) {
+	} else if (uio_info->err_code == ERRCODE_HWLOCK0_PARITY
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+		   || uio_info->err_code == ERRCODE_HWLOCK1_PARITY
+#endif
+	) {
 #ifdef HWLOCK_PARITY_EN
 		hwlock_uio_write_reg(uio_info, PT_FUSA_PSWD_OFFSET, PASSWORD_INIT_VALUE);
 		ret = parity_uio_inject(uio_info);
@@ -869,8 +927,11 @@ static int32_t hwlock_uio_handle(struct hwlock_uio_info *uio_info)
 
 	hwlock_stl_dbg("run [%s][mod_id %d][err_code %d]\n",
 			__func__, uio_info->module_id, uio_info->err_code);
-	if (uio_info->err_code == ERRCODE_HWLOCK0_LOCKSTEP ||
-	    uio_info->err_code == ERRCODE_HWLOCK1_LOCKSTEP) {
+	if (uio_info->err_code == ERRCODE_HWLOCK0_LOCKSTEP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	    || uio_info->err_code == ERRCODE_HWLOCK1_LOCKSTEP
+#endif
+	) {
 #ifdef HWLOCK_LOCKSTEP_EN
 		(void)hb_regmap_write(uio_info->module_id, LSP_PASSWORD_OFFSET, PASSWORD_INIT_VALUE);
 		ret = lockstep_uio_handle(uio_info);
@@ -880,8 +941,11 @@ static int32_t hwlock_uio_handle(struct hwlock_uio_info *uio_info)
 			return ret;
 		}
 #endif /*HWLOCK_LOCKSTEP_EN*/
-	} else if (uio_info->err_code == ERRCODE_HWLOCK0_PARITY ||
-		   uio_info->err_code == ERRCODE_HWLOCK1_PARITY) {
+	} else if (uio_info->err_code == ERRCODE_HWLOCK0_PARITY
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+		   || uio_info->err_code == ERRCODE_HWLOCK1_PARITY
+#endif
+	) {
 #ifdef HWLOCK_PARITY_EN
 		hwlock_uio_write_reg(uio_info, PT_FUSA_PSWD_OFFSET, PASSWORD_INIT_VALUE);
 		ret = parity_uio_handle(uio_info);
@@ -915,13 +979,17 @@ int32_t hwspinlock_stl_init(struct user_stl_func *stl_info)
 	case (uint16_t)MODULE_HWLOCK0:
 		uio_info = &hwlock0_info;
 		break;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	case (uint16_t)MODULE_HWLOCK1:
 		uio_info = &hwlock1_info;
 		break;
+#endif
 	default:
 		hwlock_stl_err("unknown module_id [%d]\n", stl_info->module_id);
 		return HWLOCK_STL_ERR;
 	}
+
+	sem_init(&uio_info->selfcheck_sem, 0, 0);
 #ifdef __QNX__
 	ret = hwlock_uio_init(uio_info, stl_info);
 #else
@@ -930,6 +998,7 @@ int32_t hwspinlock_stl_init(struct user_stl_func *stl_info)
 	if (ret == 0) {
 		hwlock_stl_dbg("run [%s][%d] success\n", __func__, stl_info->module_id);
 	} else {
+		sem_destroy(&uio_info->selfcheck_sem);
 		hwlock_stl_err("run [%s][%d] failed\n", __func__, stl_info->module_id);
 	}
 
@@ -946,15 +1015,18 @@ int32_t hwspinlock_stl_deinit(struct user_stl_func *stl_info)
 	case (uint16_t)MODULE_HWLOCK0:
 		uio_info = &hwlock0_info;
 		break;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	case (uint16_t)MODULE_HWLOCK1:
 		uio_info = &hwlock1_info;
 		break;
+#endif
 	default:
 		hwlock_stl_err("unknown module_id [%d]\n", stl_info->module_id);
 		return HWLOCK_STL_ERR;
 	}
 
 	ret = hwlock_uio_deinit(uio_info);
+	sem_destroy(&uio_info->selfcheck_sem);
 	if (ret == 0) {
 		hwlock_stl_dbg("run [%s][%d] success\n", __func__, stl_info->module_id);
 	} else {
@@ -974,9 +1046,11 @@ int32_t hwspinlock_stl_selfcheck(struct user_stl_func *stl_info)
 	case (uint16_t)MODULE_HWLOCK0:
 		uio_info = &hwlock0_info;
 		break;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	case (uint16_t)MODULE_HWLOCK1:
 		uio_info = &hwlock1_info;
 		break;
+#endif
 	default:
 		hwlock_stl_err("unknown module_id [%d]\n", stl_info->module_id);
 		return HWLOCK_STL_ERR;
@@ -1006,9 +1080,11 @@ int32_t hwspinlock_stl_clear(struct user_stl_func *stl_info)
 	case (uint16_t)MODULE_HWLOCK0:
 		uio_info = &hwlock0_info;
 		break;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	case (uint16_t)MODULE_HWLOCK1:
 		uio_info = &hwlock1_info;
 		break;
+#endif
 	default:
 		hwlock_stl_err("unknown module_id [%d]\n", stl_info->module_id);
 		return HWLOCK_STL_ERR;
@@ -1039,9 +1115,11 @@ int32_t hwspinlock_stl_inject(struct user_stl_func *stl_info)
 	case (uint16_t)MODULE_HWLOCK0:
 		uio_info = &hwlock0_info;
 		break;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	case (uint16_t)MODULE_HWLOCK1:
 		uio_info = &hwlock1_info;
 		break;
+#endif
 	default:
 		hwlock_stl_err("unknown module_id [%d]\n", stl_info->module_id);
 		return HWLOCK_STL_ERR;
@@ -1069,9 +1147,11 @@ int32_t hwspinlock_stl_handle(struct user_stl_func *stl_info)
 	case (uint16_t)MODULE_HWLOCK0:
 		uio_info = &hwlock0_info;
 		break;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	case (uint16_t)MODULE_HWLOCK1:
 		uio_info = &hwlock1_info;
 		break;
+#endif
 	default:
 		hwlock_stl_err("unknown module_id [%d]\n", stl_info->module_id);
 		return HWLOCK_STL_ERR;

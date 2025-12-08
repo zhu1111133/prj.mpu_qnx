@@ -18,10 +18,12 @@
 
 #define LPWM_NAME		"hobot-lpwm"	/**< Name of lpwm */
 #define LPWM_CNUM		4U		/**< Core number of lpwm */
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define LPWM_INUM		3U		/**< Instance number of lpwm */
-#else
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
 #define LPWM_INUM		4U		/**< Instance number of lpwm */
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define LPWM_INUM		1U		/**< Instance number of lpwm */
 #endif
 #define LPWM_ID_MAX 		(LPWM_INUM * LPWM_CNUM)
 #define INS_ID(id)		((id) / LPWM_CNUM)

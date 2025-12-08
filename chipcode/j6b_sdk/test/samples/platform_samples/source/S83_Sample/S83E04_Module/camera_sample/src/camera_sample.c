@@ -60,7 +60,18 @@
 time_t run_time = -1;
 time_t end_time = 0;
 const char *cam_cfg_file = "./hb_j6dev.json";
+int32_t cam_resetmask = 0;
+int32_t cam_reset_time = 1;
+int32_t cam_reset_max = -1;
 int32_t cam_goodmask = -1;
+typedef struct camrst_work_s {
+	pthread_t reset_thid;
+	int32_t th_create;
+	int32_t reset_mask;
+	int32_t reset_done;
+} camrst_work_t;
+camrst_work_t camrst_work = { 0 };
+int32_t cam_diag_event = 0;
 const char *vio_cfg_file = "./vpm_config.json";
 int32_t vflow_pipe = 0;
 int32_t vflow_mask = 0;
@@ -74,6 +85,7 @@ int32_t vflow_dadd = 0;
 int32_t vflow_log = 1;
 
 #define FPS_TIMER_MS (1000)
+
 enum vflow_log_e {
 	VFLOW_LOG_FPS,
 	VFLOW_LOG_GET,
@@ -200,8 +212,9 @@ static void print_version(void)
  */
 static void print_usage(void)
 {
-	pr_raw("Usage: %s [-c/-v/-p/-M/-t/-d/-s/-l/-r/-V/-h]\n", TARGET);
+	pr_raw("Usage: %s [-c/-v/-p/-M/-t/-d/-s/-l/-r/-E/-V/-h]\n", TARGET);
 	pr_raw("  -c --cam_config    camera config json file path\n");
+	pr_raw("  -e --cam_reset     camera reset enable with mask,loop_time\n");
 	pr_raw("  -v --vio_config    vio config json file path\n");
 	pr_raw("  -p --vflow_pipe    vio pipe number, default auto\n");
 	pr_raw("  -M --vflow_mask    vio pipe mask, default auto\n");
@@ -213,6 +226,7 @@ static void print_usage(void)
 #endif
 	pr_raw("  -l --log           enable log info show: b0-fps,b1-get,b2-info,b3-detail,b4-show\n");
 	pr_raw("  -r --run_time      time second to run, 0 forever\n");
+	pr_raw("  -E --diag_event    set event callback of diag\n");
 	pr_raw("  -V --version       get the version info\n");
 	pr_raw("  -h --help          show this help tips\n");
 }
@@ -228,19 +242,20 @@ static void print_usage(void)
 static void parse_opts(int32_t argc, char *argv[])
 {
 	int32_t cmd_ret;
-	int32_t s_pipe, e_pipe, s_bit, e_bit, m_bit, i;
+	int32_t s_pipe = 0, e_pipe = 0, s_bit, e_bit, m_bit, i;
         char *p_pipe, *p_bit, *p_next;
-
+	char *s;
 	const char short_options[] =
-		"c:"
+		"c:e:"
 		"v:p:M:t:d:"
 #ifdef ENABLE_HBPLAYER
 		"s:S:"
 #endif
 		"l:"
-		"r:Vh";
+		"r:EVh";
 	const struct option long_options[] = {
 		{"cam_config", 1, 0, 'c'},
+		{"cam_reset", 1, 0, 'e'},
 		{"vio_config", 1, 0, 'v'},
 		{"pipe", 1, 0, 'p'},
 		{"mask", 1, 0, 'M'},
@@ -252,6 +267,7 @@ static void parse_opts(int32_t argc, char *argv[])
 #endif
 		{"log", 1, 0, 'l'},
 		{"run_time", 1, 0, 'r'},
+		{"diag_event", 1, 0, 'E'},
 		{"version", 1, 0, 'V'},
 		{"help", 1, 0, 'h'},
 		{NULL, 0, 0, 0},
@@ -269,6 +285,16 @@ static void parse_opts(int32_t argc, char *argv[])
 			else
 				cam_cfg_file = optarg;
 			pr_info("cam_cfg_file = %s\n", cam_cfg_file);
+			break;
+		case 'e':
+			cam_resetmask = strtol(optarg, &s, 0);
+			if ((s != NULL) && (*s != '\0')) {
+				cam_reset_time = strtol(&s[1], &s, 0);
+				if ((s != NULL) && (*s != '\0')) {
+					cam_reset_max = strtol(&s[1], &s, 0);
+				}
+			}
+			pr_info("cam_reset = 0x%x (%d/%d)\n", cam_resetmask, cam_reset_time, cam_reset_max);
 			break;
 		case 'v':
 			if (strlen(optarg) == 0 || optarg[0] == '#')
@@ -373,6 +399,10 @@ static void parse_opts(int32_t argc, char *argv[])
 			run_time = atoi(optarg);
 			end_time = time(NULL) + run_time;
 			pr_info("run_time = %ld\n", run_time);
+			break;
+		case 'E':
+			cam_diag_event = 1;
+			pr_info("cam_diag_event = 1\n");
 			break;
 		case 'V':
 			print_version();
@@ -512,7 +542,7 @@ static int32_t vflow_show_img(vflow_work_t *vfw, vflow_img_t *img)
 #ifdef ENABLE_HBPLAYER
 	pic_info_t sinfo = { 0 };
 	const char *ntype = "unknown";
-	uint64_t size;
+	uint64_t size = 0;
 	uint32_t type = img->type;
 	image_info_t *info;
 	address_info_t *addr;
@@ -631,7 +661,7 @@ static void vflow_mask_autoget(void)
 	}
 	if (cam_goodmask) {
 		pr_info("  auto get %d pipe mask 0x%x good 0x%x\n", vflow_pipe, vflow_mask, cam_goodmask);
-		vflow_mask &= cam_goodmask;
+		//vflow_mask &= cam_goodmask;
 	} else {
 		pr_info("  auto get %d pipe mask 0x%x\n", vflow_pipe, vflow_mask);
 	}
@@ -646,8 +676,24 @@ static void vflow_mask_autoget(void)
  */
 static int32_t vflow_pipe_isvalid(int32_t pipe)
 {
+	if (cam_goodmask != -1)
+		return ((cam_goodmask & (0x1 << pipe))) ? 1 : 0;
+	else
+		return (vflow_mask & (0x1 << pipe)) ? 1 : 0;
+}
+
+/**
+ * @NO{S83E04}
+ * @ASIL{B}
+ * @brief vflow pipe is valid?
+ *
+ * @return 0:No, 1:Yes
+ */
+static int32_t vflow_pipe_good(int32_t pipe)
+{
 	return (vflow_mask & (0x1 << pipe)) ? 1 : 0;
 }
+
 
 /**
  * @NO{S83E04}
@@ -1016,6 +1062,44 @@ static int32_t vflow_img_dump(char *filename, vflow_img_t *img)
 }
 
 /**
+ * @NO{S10E02}
+ * @ASIL{B}
+ * @brief do camera reset to recov if enable
+ *
+ * @param[in] flow_id: the flow_id to reset
+ *
+ * @return 0:Sucess, <0:Failure
+ */
+static void camera_reset_do(int32_t flow_id)
+{
+	int32_t ret;
+	camera_staus_t status = { 0 };
+
+	if ((cam_resetmask & (0x1 << flow_id)) == 0)
+		return;
+
+	ret = hb_cam_get_status(flow_id, &status);
+	if (ret == 0) {
+		pr_info("camera flow%d status: %s %s %s %s%s %s\n",
+			flow_id, (status.inited) ? "inited" : "deinit",
+			(status.started) ? "started" : "stoped",
+			(status.diag_enable) ? "diag" : "no diag",
+			(status.recov_enable) ? "recov" : "no recov",
+			(status.recov_enable) ? ((status.link_status) ? " link up" : " link down") : "",
+			(status.recov_enable && status.recoving) ? "recoving wait" : "reset");
+		if (status.recov_enable && status.recoving)
+			return;
+		/* do reset */
+		pr_info("hbn_camera_reset(%d) ...\n", flow_id);
+		ret = hb_cam_reset(flow_id);
+		if (ret < 0) {
+			pr_info("hbn_camera_reset(%d) ret %d\n", flow_id, ret);
+		}
+	}
+}
+
+
+/**
  * @NO{S83E04}
  * @ASIL{B}
  * @brief the vio frame work thread
@@ -1039,6 +1123,7 @@ static int32_t vflow_frame_do(vflow_work_t *vfw)
 	ret = vflow_img_get(vfw, &img);
 	if (ret < 0) {
 		vfw->frame_err++;
+		camera_reset_do(vfw->flow_id);
 		return ret;
 	}
 
@@ -1100,7 +1185,7 @@ static int32_t vflow_frame_do(vflow_work_t *vfw)
  */
 static void *vflow_frame_thread(void *arg)
 {
-	int32_t ret;
+	int32_t ret, good = 1;
 	float fps;
 	struct timeval last, now;
 	vflow_work_t *vfw = (vflow_work_t *)arg;
@@ -1117,6 +1202,20 @@ static void *vflow_frame_thread(void *arg)
 	pr_info("thread %s work\n", tname);
 	gettimeofday(&last, NULL);
 	while (check_end() && (vfw->th_create <= 1)) {
+		if (!vflow_pipe_isvalid(vfw->flow_id)) {
+			if (good == 1) {
+				pr_info("camera flow%d:o%d-%s not good: break\n",
+					vfw->flow_id, vfw->flow_type, vio_types[vfw->flow_type]);
+				good = 0;
+			}
+			usleep(50 * 1000);
+			continue;
+		}
+		if (good == 0) {
+			pr_info("camera flow%d:o%d-%s as good: continue\n",
+				vfw->flow_id, vfw->flow_type, vio_types[vfw->flow_type]);
+			good = 1;
+		}
 		ret = vflow_frame_do(vfw);
 		if (ret < 0) {
 			/* exit if type is not support */
@@ -1195,7 +1294,7 @@ static int32_t vflow_run_init(void)
 		return ret;
 
 	for (i = 0u; i < HB_CAM_PIPELINE_MAX; i++) {
-		if (!vflow_pipe_isvalid(i))
+		if (!vflow_pipe_good(i))
 			continue;
 		for (j = 0; j < HB_VIO_DATA_TYPE_MAX; j++) {
 			if (!vflow_pipe_type_isenable(i, j))
@@ -1252,6 +1351,153 @@ static int32_t vflow_run_result(void)
 			}
 		}
 	}
+	return ret;
+}
+
+/**
+ * @NO{S10E02}
+ * @ASIL{B}
+ * @brief the camera reset thread
+ *
+ * @param[in] arg: the camera mask to reset call
+ */
+static void *camera_reset_thread(void *arg)
+{
+	int32_t ret, reset_do, cnt = 0;
+	uint32_t i;
+	struct timeval last;
+	camrst_work_t *rst = (camrst_work_t *)arg;
+	char tname[32];
+
+	snprintf(tname, sizeof(tname), "camrst:0x%x", rst->reset_mask);
+#if defined __linux__
+	prctl(PR_SET_NAME, tname);
+#else
+	pthread_setname_np(0, tname);
+#endif
+
+	pr_info("thread %s work\n", tname);
+	gettimeofday(&last, NULL);
+	reset_do = (rst->reset_mask & ~(rst->reset_done));
+	pr_info("thread %s work, reset_do = %#x, cam_reset_max = %d\n", tname, reset_do, cam_reset_max);
+	while (check_end() && (rst->th_create <= 1) && (reset_do != 0) && ((cam_reset_max < 0) || (cnt < cam_reset_max))) {
+		for (i = 0; i < HB_CAM_PIPELINE_MAX; i++) {
+			if ((reset_do & 0x1) != 0) {
+				/* do reset */
+				pr_info("hb_cam_reset(%d) %d ...\n", i, cnt);
+				ret = hb_cam_reset(i);
+				if (ret < 0) {
+					pr_info("hb_cam_reset(%d) %d ret %d\n", i, cnt, ret);
+				} else {
+					pr_info("hb_vio_start_pipeline(%d) ...\n", i);
+					ret = hb_vio_start_pipeline(i);
+					if (ret < 0)
+						pr_info("hb_vio_start_pipeline(%d) ret %d\n", i, ret);
+				}
+				if (ret == 0) {
+					pr_info("hb_cam_reset(%d) %d to good\n", i, cnt);
+					rst->reset_done |= (0x1 << i);
+					cam_goodmask |= (0x1 << i);
+				}
+			}
+			reset_do >>= 1;
+			if (reset_do == 0)
+				break;
+		}
+		reset_do = (rst->reset_mask & ~(rst->reset_done));
+		if (reset_do != 0)
+			usleep(cam_reset_time * 1000 * 1000);
+		cnt++;
+	}
+
+	rst->th_create = 0;
+	pr_info("thread %s %d done 0x%x exit\n", tname, cnt, rst->reset_done);
+
+	return NULL;
+}
+
+/**
+ * @NO{S10E02}
+ * @ASIL{B}
+ * @brief camera reset run if good_mask
+ *
+ * @return 0:Sucess, <0:Failure
+ */
+static int32_t camera_reset_init(void)
+{
+	int32_t ret = 0;
+	int32_t reset_mask = 0;
+
+	pr_info("1 vflow_mask = %#x...cam_goodmask = %#x, cam_resetmask = %#x,reset_mask = %d\n",
+		vflow_mask, cam_goodmask, cam_resetmask, reset_mask);
+	if (cam_resetmask == 0)
+		return 0;
+
+	if (cam_goodmask < 0)
+		return 0;
+
+	reset_mask = vflow_mask & (~cam_goodmask) & cam_resetmask;
+	if (reset_mask == 0)
+		return 0;
+	pr_info("vflow_mask = %#x...cam_goodmask = %#x, cam_resetmask = %#x,reset_mask = %d\n",
+		vflow_mask, cam_goodmask, cam_resetmask, reset_mask);
+
+	camrst_work.reset_mask = reset_mask;
+	camrst_work.reset_done = 0;
+	ret = pthread_create(&camrst_work.reset_thid, NULL,
+		camera_reset_thread, &camrst_work);
+	if (ret < 0) {
+		return ret;
+	}
+	camrst_work.th_create = 1;
+	return ret;
+}
+
+/**
+ * @NO{S10E02}
+ * @ASIL{B}
+ * @brief the camera reset exit
+ */
+static void camera_reset_exit(void)
+{
+	if (cam_resetmask == 0)
+		return;
+
+	if (camrst_work.th_create == 1) {
+		camrst_work.th_create = 2;
+		pthread_join(camrst_work.reset_thid, NULL);
+	}
+}
+
+static void camera_diag_event_callback(cam_event_t* fault_info)
+{
+	if (fault_info == NULL) {
+		pr_err("** camera event cb: fault_info NULL\n");
+		return;
+	}
+	pr_info("** p%d %s event: module_id=0x%04x event_id=0x%04x status=%d\n",
+		fault_info->port, (fault_info->event_type == HB_CAM_EVENT_DIAG) ? "diag" : "unknown",
+		fault_info->module_id, fault_info->event_id, fault_info->status);
+}
+
+static int32_t camera_diag_event_cb_init(void)
+{
+	int32_t ret = 0;
+	uint32_t i;
+
+	if (!cam_diag_event)
+		return 0;
+
+	pr_info("hb_cam_set_event_callback() ...\n");
+	for (i = 0; i < HB_CAM_PIPELINE_MAX; i++) {
+		if (!vflow_pipe_isvalid(i))
+			continue;
+		ret = hb_cam_set_event_callback(i, camera_diag_event_callback);
+		if (ret < 0) {
+			pr_err("hb_cam_set_event_callback(%d) error %d\n", i, ret);
+			return ret;
+		}
+	}
 
 	return ret;
 }
@@ -1269,6 +1515,8 @@ static void intHandler(int32_t dummy)
 
 	pr_raw("\n");
 	pr_err("signal %d\n", dummy);
+
+	camera_reset_exit();
 
 	vflow_run_exit();
 
@@ -1323,6 +1571,14 @@ int32_t main(int32_t argc, char *argv[])
 
 	vflow_mask_autoget();
 
+	ret = camera_diag_event_cb_init();
+	if (ret < 0) {
+		pr_err("- camera_diag_event_cb_init() error %d\n", ret);
+		(void)hb_cam_deinit(0);
+		(void)hb_vio_deinit();
+		return ret;
+	}
+
 	ret = vflow_start_all();
 	if (ret < 0) {
 		pr_err("- vflow_start_all() error %d\n", ret);
@@ -1350,6 +1606,15 @@ int32_t main(int32_t argc, char *argv[])
 		return ret;
 	}
 
+	ret = camera_reset_init();
+	if (ret < 0) {
+		vflow_show_exit();
+		vflow_stop_all();
+		(void)hb_cam_deinit(0);
+		(void)hb_vio_deinit();
+		return ret;
+	}
+
 	/* signal init */
 	signal(SIGINT, intHandler);
 
@@ -1357,6 +1622,8 @@ int32_t main(int32_t argc, char *argv[])
 	while (check_end()) {
 		sleep(1);
 	}
+
+	camera_reset_exit();
 
 	vflow_run_exit();
 

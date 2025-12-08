@@ -1,0 +1,151 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+# logic taken from https://github.boschdevcloud.com/ford-dat3/prj.ford_dat3_csw/blob/develop/.pipelines/templates/jobs/setup/checkout.yml
+parameters:
+  - name: repo
+    type: string
+    default: self
+
+  - name: lfs
+    type: boolean
+    default: true
+
+  - name: clean
+    type: boolean
+    default: true
+
+  - name: submodules
+    type: string
+    default: "true"
+    values:
+      - "true"
+      - "false"
+      - "recursive"
+
+  - name: use_cache
+    type: boolean
+    default: true
+
+  - name: sparse_checkout
+    type: string
+    default: ""
+
+  - name: path
+    type: string
+    default: "repo" # TODO: use "$(Build.Repository.LocalPath)" once $(code_repo_name) is gone
+
+  - name: cacheKey
+    type: string
+    default: "self_$(Build.BuildId)"
+
+  - name: commit
+    type: string
+    default: "$(Build.SourceVersion)"
+
+steps:
+  - task: Cache@2
+    displayName: Cache - Repository
+    inputs:
+      key: "${{ parameters.cacheKey }}"
+      path: "$(Build.Repository.LocalPath)" # TODO: should we change this back to "${{ parameters.path }}"
+      cacheHitVar: GIT_CHECKOUT_RESTORED
+    continueOnError: true
+    condition: and(eq(${{ parameters.use_cache }}, true), eq('${{ parameters.repo }}', 'self'))
+
+  # TEMPORARY WORKAROUND! We want to replace the azure checkout with the more efficient custom treeless checkout
+  # for this first we need to roll out a version without using $(code_repo_name) to have a clean setup as agents internally remember the path
+  # TODO: Remove workaround and uncomment checkout below -- also remove TODO in issue checker
+  - checkout: ${{ parameters.repo }}
+    clean: ${{ parameters.clean }}
+    lfs: ${{ parameters.lfs }}
+    path: ${{ parameters.path }}
+    submodules: ${{ parameters.submodules }}
+    # fetchFilter: tree:0  # WARNING: treeless checkout will break LFS
+    condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
+
+  - bash: |
+      set -exo pipefail
+      echo "Adding credential helper for Git operations"
+      git config --local credential.helper '!f() { echo "username=$GITHUB_USERNAME"; echo "password=$GITHUB_TOKEN"; }; f'
+    displayName: Adding credential helper for Git operations
+    condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
+    env:
+      GITHUB_USERNAME: $(technical-user-name)
+      GITHUB_TOKEN: $(technical-user-token-github)
+# - checkout: none # disable default checkout to use custom implementation
+
+# # Remark: when using built-in checkout it is highly recommended to use treeless checkout
+# #   - checkout:
+# #     clean: true
+# #     lfs: true
+# #     fetchFilter: tree:0
+
+# - script: |
+#     set -exo pipefail
+
+#     echo "Checking out to '${{ parameters.path }}'"
+#     git init -q "${{ parameters.path }}"
+#     cd "${{ parameters.path }}"
+
+#     if [ -n "$(git config --get remote.origin.url)" ]; then
+#       if [ "${{ parameters.clean }}" = "True" ]; then
+#         git clean -ffdx
+#         git reset --hard HEAD
+#       fi
+#     else
+#       if [ "${{ parameters.repo }}" = "self" ]; then
+#         git remote add origin "$(Build.Repository.Uri)"
+#       else
+#         git remote add origin "${{ parameters.repo }}"
+#       fi
+#     fi
+
+#     git config gc.auto 0
+#     git config core.longpaths true
+#     git config http.version HTTP/1.1
+#     git config remote.origin.promisor true
+#     git config remote.origin.partialclonefilter tree:0
+#     git config fetch.output compact
+#     git config advice.detachedHead false
+#     git config credential.helper '!f() { echo username=${GITHUB_USERNAME}; echo password=${GITHUB_TOKEN}; }; f'
+
+#     if [ "${{ parameters.lfs }}" = "True" ]; then
+#       git lfs install --local
+#     fi
+
+#     if [ -n "${SPARSE_CHECKOUT}" ]; then
+#       echo "${SPARSE_CHECKOUT}" | git sparse-checkout set --stdin --sparse-index --no-cone
+#       git fetch -j $(nproc) --force --prune --prune-tags --progress --no-recurse-submodules origin "${{ parameters.commit }}"
+#     else
+#       git sparse-checkout disable
+#       git fetch -j $(nproc) --force --tags --prune --prune-tags --progress --no-recurse-submodules origin
+#     fi
+
+#     git checkout --progress --force "${{ parameters.commit }}"
+
+#     if [ "${{ parameters.submodules }}" = "recursive" ]; then
+#       git submodule sync --recursive
+#       git submodule update -j $(nproc) --init --force --recursive
+#     elif [ "${{ parameters.submodules }}" = "true" ]; then
+#       git submodule sync
+#       git submodule update -j $(nproc) --init --force
+#     fi
+#     echo "Checkout to '$(pwd)' successful"
+#   displayName: Git Checkout
+#   condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
+#   env:
+#     GITHUB_USERNAME: $(technical-user-name)
+#     GITHUB_TOKEN: $(technical-user-token-bdc-github)
+#     SPARSE_CHECKOUT: ${{ parameters.sparse_checkout }}

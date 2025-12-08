@@ -56,7 +56,9 @@
 static int	dwceqos_ptp_init_hw(struct dwceqos_softc *sc);
 static int	dwceqos_ptp_check_timestamping_module(
 		    struct dwceqos_softc *const sc);
+#if 0
 static void	dwceqos_config_PPS(struct dwceqos_softc const *const sc);
+#endif
 static void	configure_ptp_clock_params(struct dwceqos_softc *const sc);
 static void	config_sub_second_increment(
 		    struct dwceqos_softc const *const sc);
@@ -89,7 +91,9 @@ dwceqos_ptp_start(struct dwceqos_softc *sc)
 	 * note in the "GMAC Subsystem RM" Rev.2, 03/2021. Must be
 	 * done before we set the time in ptp_attach()
 	 */
+#if 0
 	dwceqos_config_PPS(sc);
+#endif
 	status = ptp_attach(sc->dev, &sc->ptp,
 	    device_get_nameunit(sc->dev), 0xffffffff);
 
@@ -188,6 +192,7 @@ dwceqos_ptp_check_timestamping_module(struct dwceqos_softc *const sc)
 	return (EOK);
 }
 
+#if 0
 static void
 dwceqos_config_PPS(struct dwceqos_softc const *const sc)
 {
@@ -246,6 +251,7 @@ dwceqos_config_PPS(struct dwceqos_softc const *const sc)
 
 	WRITE4(sc, MAC_PPS_CONTROL, val);
 }
+#endif
 
 static void
 configure_ptp_clock_params(struct dwceqos_softc *sc)

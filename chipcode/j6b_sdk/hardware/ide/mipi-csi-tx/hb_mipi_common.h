@@ -44,8 +44,11 @@
 		osal_pr_err("[E|%s|%s+%d]: " format  , \
 		 MIPI_PRINT_INFO, __FILENAME__, __LINE__, ##__VA_ARGS__);
 
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #define MAX_MIPI_TX						(2)	/*define max num of MIPI TX supported */
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define MAX_MIPI_TX						(1)	/*define max num of MIPI TX supported */
+#endif
 #define MAX_MIPI_DPHY_LANE_BITRATE		(4500)	/*max mipi bitrate of one lane */
 #define MIN_MIPI_DPHY_LANE_BITRATE		(80)	/*min mipi bitrate of one lane */
 #define SRCAL_LANE_RATE_THR			(1500U)

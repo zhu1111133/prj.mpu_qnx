@@ -216,6 +216,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU指导手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -422,7 +429,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC用户手册</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc用户手册</a>
       
     
     </li>
@@ -528,6 +535,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -613,11 +627,11 @@
 <p>GPT子系统用于向其他驱动模块和BSW层提供timer定时计数的功能。</p>
 <p>有部分GPT硬件资源被系统模块占用，用户不可配，其中：</p>
 <ol class="arabic simple">
-<li><p>Instance0的Channel0-1用于PredefTimer；Channel2用于PMIC WDG；Channel3用于STBM；</p></li>
+<li><p>Instance0的Channel0-1用于PredefTimer；Channel2内部预留作其他用途；Channel3用于STBM；</p></li>
 <li><p>Instance1的Channel0-1用于内部WDG；</p></li>
 <li><p>如果需要使用Adc toggle，在GPT EB申请固定通道，并调用GPT的ADC toggle接口即可。</p></li>
 </ol>
-<img alt="../../../_images/image117.png" class="align-center" src="../../../_images/image117.png"/>
+<img alt="../../../_images/image127.png" class="align-center" src="../../../_images/image127.png"/>
 </section>
 </section>
 

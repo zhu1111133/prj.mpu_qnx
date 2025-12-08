@@ -861,7 +861,7 @@ EB Tresos 配置
 +------------------+----------------------------+---------+-----------+
 | **Name**         | PwmSetDutyCycle            |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Parent         | PwmCon                     |         |           |
+| **Parent         | PwmCon\                    |         |           |
 | Container**      | figurationOfOptApiServices |         |           |
 +------------------+----------------------------+---------+-----------+
 | **Description**  | Whether to enable Pwm_SetDutyCycle API.          |

@@ -1,3 +1,8 @@
+set -e
+
+customer=$1
+customer_variant=$2
+
 main_build_variables_init()
 {
     #export ROOT_OUT_PATH=$ROOT_BUILD_PATH/out
@@ -40,7 +45,20 @@ main_build()
         action="print"
     fi
 
-    platform_build $action $modulename
+    local project_variant="" 
+    if [ "$customer" = "cpj_nissan" ]; then
+        if [ "$customer_variant" = "l21c" ]; then
+            project_variant="1b_l21c"
+        elif [ "$customer_variant" = "pk2c" ]; then
+            project_variant="1b_pk2c"
+        elif [ "$customer_variant" = "l42p" ]; then
+            project_variant="2b_l42p"
+        else #keep old minset
+            project_variant=""
+        fi
+    fi # empty for ppj
+
+    platform_build $action $modulename $project_variant
     if [ $? -ne 0 ]; then
         return 1
     fi

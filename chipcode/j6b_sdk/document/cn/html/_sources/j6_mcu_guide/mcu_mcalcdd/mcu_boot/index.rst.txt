@@ -14,3 +14,4 @@ MCU Boot 用户手册
    ./mcu_mcalcdd_mcu_boot_api_guide.rst
    ./mcu_mcalcdd_mcu_boot_recovery.rst
    ./mcu_mcalcdd_mcu_boot_gpio.rst
+   ./mcu_mcalcdd_mcu_boot_hscp.rst

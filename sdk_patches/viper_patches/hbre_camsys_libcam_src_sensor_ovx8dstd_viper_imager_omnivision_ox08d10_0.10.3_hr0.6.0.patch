@@ -1,0 +1,14 @@
+diff --git a/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile.imglib b/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile.imglib
+index 2b4b19af87..c02b78482d 100644
+--- a/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile.imglib
++++ b/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile.imglib
+@@ -1,7 +1,7 @@
+ # $(info ---------------------------------------------------------------------------------------------------------------------)
+ IMAGER_LIB_NAME=viper_imager_omnivision_ox08d10
+-IMAGER_LIB_VERSION=0.10.1
+-IMAGER_LIB_ARTIFACTORY_URL=https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-development-local/rbadas/viper_imager_omnivision_ox08d10/0.10.1/dev/d2c705464948518f3a624961422e09b8/export/conan_sources.tgz
++IMAGER_LIB_VERSION=0.10.3
++IMAGER_LIB_ARTIFACTORY_URL=https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-development-local/rbadas/viper_imager_omnivision_ox08d10/0.10.3/dev/5adf395a2c2f3d1b7144e2e11e9f37de/export/conan_sources.tgz
+ mkfile_path := $(abspath $(lastword $(MAKEFILE_LIST)))
+ CURRENT_DIR := $(dir $(mkfile_path))
+ 

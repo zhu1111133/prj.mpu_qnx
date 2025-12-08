@@ -2,6 +2,7 @@
 #define _LINUX_COMPAT_CLK_H
 
 #include <stdbool.h>
+#include "of_fdt.h"
 
 #define __must_check
 
@@ -17,6 +18,7 @@ int clk_set_rate(struct clk *clk, unsigned long rate);
 long clk_round_rate(struct clk *clk, unsigned long rate);
 bool __clk_is_enabled(struct clk *clk);
 
+struct clk *of_clk_get(struct device_node *device_node,const char *id);
 struct clk *devm_clk_get(struct device *dev, const char *id);
 struct clk *devm_clk_get_optional(struct device *dev, const char *id);
 void devm_clk_release(struct device *dev, void *res);

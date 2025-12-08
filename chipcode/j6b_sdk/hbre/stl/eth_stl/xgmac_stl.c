@@ -20,7 +20,6 @@
 #include <errno.h>
 #include <log.h>
 #include <sys/time.h>
-#include <sys/shm.h>
 #include "logging.h"
 #include "xgmac_stl.h"
 #include "diag_lib.h"

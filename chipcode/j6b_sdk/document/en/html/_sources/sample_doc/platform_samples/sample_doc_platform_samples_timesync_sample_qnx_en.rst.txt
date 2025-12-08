@@ -3,7 +3,7 @@ timesync sample
 
 Function Overview
 ------------------
-This article mainly uses the J6B-base/plus EVM board as an example to introduce three time synchronization solutions suitable for different scenarios, 
+This article mainly uses the J6B Evm board as an example to introduce three time synchronization solutions suitable for different scenarios, 
 including single-time domain solutions and dual-time domain solutions. Currently, the MCU mainline supports the single-time domain solution 
 with the time source connected to the J6 MCU by default.
 
@@ -82,7 +82,7 @@ Acore build
 Build environment
 >>>>>>>>>>>>>>>>>>>>>>>>
 
-The build environment for the Acore side sample uses the build tools in the SDK, Please refer to: :doc:`Build Environment Setup <../../j6_sysdev/build/j6_sysdev_build_qnx_en>`.
+The build environment for the Acore side sample uses the build tools in the SDK, Please refer to: :ref:`Build Environment Setup <Build Environment Setup>`.
 
 Build Notes
 >>>>>>>>>>>>>>>>
@@ -130,7 +130,8 @@ This is achieved through the definition of the macro PRODUCT_IMAGE. This configu
         TIMEKEEPER_NONE, //TimeKeeperSpi Source
         TIMEKEEPER_NONE, //TimeKeeperIPC Source
         TIMEKEEPER_NONE, //TimeKeeperPHC Source
-        TIMEKEEPER_NONE  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperXgmacShadow Source
     };
 
     _Bool EnableTimeKeeper[] = {
@@ -140,7 +141,8 @@ This is achieved through the definition of the macro PRODUCT_IMAGE. This configu
         FALSE,
         FALSE,
         FALSE,
-        FALSE
+        FALSE,
+        FALSE,
     };
 
     _Bool Enable_TimeSync_RTC_Once= FALSE;
@@ -154,7 +156,8 @@ This is achieved through the definition of the macro PRODUCT_IMAGE. This configu
         TIMEKEEPER_NONE, //TimeKeeperSpi Source
         TIMEKEEPER_NONE, //TimeKeeperIPC Source
         TIMEKEEPER_NONE, //TimeKeeperPHC Source
-        TIMEKEEPER_NONE  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperXgmacShadow Source
     };
 
     _Bool EnableTimeKeeper[] = {
@@ -164,7 +167,8 @@ This is achieved through the definition of the macro PRODUCT_IMAGE. This configu
         FALSE,
         FALSE,
         FALSE,
-        FALSE
+        FALSE,
+        FALSE,
     };
 
     _Bool Enable_TimeSync_RTC_Once= TRUE;
@@ -179,7 +183,7 @@ Run
 Support platform
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-J6B-base/plus EVM
+J6B Evm
 
 Board-end deployment and configuration
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -216,7 +220,7 @@ Key parameter description:
 
 -e 1: Use frequency modulation mechanism (default);       -e 0: Using the amplitude modulation mechanism.
 
--p 1: Synchronize the time of network card 1;         -p 0: Synchronize the time of network card 0(default).
+-p 1: Synchronize the time of network card 1;  -p 0: Synchronize the time of network card 0(default);  The hardware of the network card on the board varies; it depends on the actual usage scenario.
 
 -w: Set the alarm threshold for QNX system time error (default value 1000000, unit: ns).
 
@@ -227,20 +231,20 @@ The Acore time synchronization log is as follows:
 
 .. code:: shell
 
-    [INFO][][timesync_sample.c:507] ************************************************
-    [INFO][][timesync_sample.c:514] Monotonic_raw time: second = 49, nanosecond = 923999619
-    [INFO][][timesync_sample.c:517] PPS fetch infobuf time: second = 1706308166, nanosecond = 409824622
-    [INFO][][timesync_sample.c:528] rtc snapshot: sec = 1706308166, nsec = 409826222
-    [INFO][][timesync_sample.c:535] ptp0 snapshot: sec = 1706308166, nsec = 409820502
-    [INFO][][timesync_sample.c:609] ptp0  offset: 5720 ns
-    [INFO][][timesync_sample.c:612] phc0 sync lock. phc offset:5720 ns
-    [INFO][][timesync_sample.c:640] systime offset: 1600 ns
-    [INFO][][timesync_sample.c:643] systime sync locked. systime offset:1600 ns
-    [INFO][][timesync_sample.c:680] time after adjust:
-    [INFO][][timesync_sample.c:681] ptp0: sec = 1706308166, nsec = 620212572
-    [INFO][][timesync_sample.c:683] rtc: sec = 1706308166, nsec = 620217314
-    [INFO][][timesync_sample.c:684] sys: sec = 1706308166, nsec = 620211472
-    [INFO][][timesync_sample.c:507] ************************************************
+    ************************************************
+    Monotonic time: second = 49, nanosecond = 923999619
+    PPS fetch infobuf time: second = 1706308166, nanosecond = 409824622
+    rtc snapshot: sec = 1706308166, nsec = 409826222
+    ptp0 snapshot: sec = 1706308166, nsec = 409820502
+    ptp0  offset: 5720 ns
+    phc0 sync lock. phc offset:5720 ns
+    systime offset: 1600 ns
+    systime sync locked. systime offset:1600 ns
+    time after adjust:
+    ptp0: sec = 1706308166, nsec = 620212572
+    rtc: sec = 1706308166, nsec = 620217314
+    sys: sec = 1706308166, nsec = 620211472
+    ************************************************
 
 
 Acore log description:
@@ -316,7 +320,8 @@ The following configuration changes are made in the MCU side in the code at ./Se
         TIMEKEEPER_NONE, //TimeKeeperSpi Source
         TIMEKEEPER_NONE, //TimeKeeperIPC Source
         TIMEKEEPER_NONE, //TimeKeeperPHC Source
-        TIMEKEEPER_NONE  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperXgmacShadow Source
     };
 
     _Bool EnableTimeKeeper[] = {
@@ -326,7 +331,8 @@ The following configuration changes are made in the MCU side in the code at ./Se
         FALSE,
         TRUE,
         FALSE,
-        FALSE
+        FALSE,
+        FALSE,
     };
 
     _Bool Enable_TimeSync_RTC_Once= FALSE;
@@ -354,7 +360,7 @@ and simultaneously synchronizing the network card time to the QNX system time. T
 
 Key parameter description:
 
--p 1: Synchronize the time of network card 1;         -p 0: Synchronize the time of network card 0(default).
+-p 1: Synchronize the time of network card 1;  -p 0: Synchronize the time of network card 0(default);  The hardware of the network card on the board varies; it depends on the actual usage scenario.
 
 -r: Synchronize the Acore network card time with the MCU RTC time.
 
@@ -363,13 +369,13 @@ The Acore time synchronization log is as follows:
 
 .. code:: shell
 
-    [INFO][][timesync_sample.c:507] ************************************************
-    [INFO][][timesync_sample.c:514] Monotonic_raw time: second = 57, nanosecond = 917467580
-    [INFO][][timesync_sample.c:517] PPS fetch infobuf time: second = 1706311997, nanosecond = 901254712
-    [INFO][][timesync_sample.c:528] rtc snapshot: sec = 1706312034, nsec = 901166022
-    [INFO][][timesync_sample.c:535] ptp0 snapshot: sec = 1706312034, nsec = 901192802
-    [INFO][][timesync_sample.c:579] Timesync Info: timesync ipc send data succeed
-    [INFO][][timesync_sample.c:507] ************************************************
+    ************************************************
+    Monotonic time: second = 57, nanosecond = 917467580
+    PPS fetch infobuf time: second = 1706311997, nanosecond = 901254712
+    rtc snapshot: sec = 1706312034, nsec = 901166022
+    ptp0 snapshot: sec = 1706312034, nsec = 901192802
+    Timesync Info: timesync ipc send data succeed
+    ************************************************
 
 Acore log description:
 The “snapshot” field represents the hardware timestamps corresponding to each clock when the MCU network card emits PPS pulses per second; 
@@ -433,7 +439,8 @@ The following configuration changes are made in the MCU side in the code at ./Se
         TIMEKEEPER_NONE, //TimeKeeperSpi Source
         TIMEKEEPER_STBMPHC_INDEX, //TimeKeeperIPC Source
         TIMEKEEPER_NONE, //TimeKeeperPHC Source
-        TIMEKEEPER_NONE  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperXgmacShadow Source
     };
 
     _Bool EnableTimeKeeper[] = {
@@ -443,7 +450,8 @@ The following configuration changes are made in the MCU side in the code at ./Se
         FALSE,
         TRUE,
         FALSE,
-        FALSE
+        FALSE,
+        FALSE,
     };
 
     _Bool Enable_TimeSync_RTC_Once= TRUE;
@@ -488,7 +496,7 @@ Key parameter description:
 
 -e 1: Use frequency modulation mechanism (default);       -e 0: Using the amplitude modulation mechanism.
 
--p 1: Synchronize the time of network card 1;         -p 0: Synchronize the time of network card 0(default).
+-p 1: Synchronize the time of network card 1;  -p 0: Synchronize the time of network card 0(default);  The hardware of the network card on the board varies; it depends on the actual usage scenario.
 
 -w: Set the alarm threshold for QNX system time error (default value 1000000, unit: ns).
 
@@ -498,20 +506,20 @@ The Acore time synchronization log is as follows:
 
 .. code:: shell
 
-    [INFO][][timesync_sample.c:507] ************************************************
-    [INFO][][timesync_sample.c:514] Monotonic_raw time: second = 56, nanosecond = 913351000
-    [INFO][][timesync_sample.c:517] PPS fetch infobuf time: second = 1706307429, nanosecond = 960880751
-    [INFO][][timesync_sample.c:528] rtc snapshot: sec = 1706307429, nsec = 960889748
-    [INFO][][timesync_sample.c:535] ptp0 snapshot: sec = 1706307429, nsec = 960887538
-    [INFO][][timesync_sample.c:554] Timesync Info: get ipc timesync pack succeed
-    [INFO][][timesync_sample.c:560] stbm snapshot: sec = 1706307429, nsec = 960875891
-    [INFO][][timesync_sample.c:609] ptp0  offset: 2210 ns
-    [INFO][][timesync_sample.c:640] systime offset: -4860 ns
-    [INFO][][timesync_sample.c:680] time after adjust:
-    [INFO][][timesync_sample.c:681] ptp0: sec = 1706307430, nsec = 171272003
-    [INFO][][timesync_sample.c:683] rtc: sec = 1706307430, nsec = 171236498
-    [INFO][][timesync_sample.c:684] sys: sec = 1706307430, nsec = 171254831
-    [INFO][][timesync_sample.c:507] ************************************************
+    ************************************************
+    Monotonic time: second = 56, nanosecond = 913351000
+    PPS fetch infobuf time: second = 1706307429, nanosecond = 960880751
+    rtc snapshot: sec = 1706307429, nsec = 960889748
+    ptp0 snapshot: sec = 1706307429, nsec = 960887538
+    Timesync Info: get ipc timesync pack succeed
+    stbm snapshot: sec = 1706307429, nsec = 960875891
+    ptp0  offset: 2210 ns
+    systime offset: -4860 ns
+    time after adjust:
+    ptp0: sec = 1706307430, nsec = 171272003
+    rtc: sec = 1706307430, nsec = 171236498
+    sys: sec = 1706307430, nsec = 171254831
+    ************************************************
 
 Acore log description:
 
@@ -530,7 +538,6 @@ The MCU time synchronization log is as follows:
     [0285.214948 0]*
     [0285.219564 0]Stbm(PHC) snapshot time:1706307649.747098714
     [0285.220047 0]Send IPC REF:1706307649 747098714
-    [0285.220681 0]TimeSync instance 4099 remote Core ready.
     [0285.221234 0]Send successfully RetVal 0.
     [0285.229612 0]EthTsyncSlave Diff 0: 0 0 148
     [0285.229933 0]Stbm(PHC) Time: 0 1706307649 762085354
@@ -567,3 +574,5 @@ correction time: secondsHi=0, seconds=0 nanoseconds = 125718394." The sum of the
 
 
 Please note that the actual software delivery does not include gPTP functionality. The EthTSync and Stbm-related printouts shown here are only for internal Horizon functionality demonstrations.
+
+Please note that the logs in the above sample are for reference only. Actual logs generated during user operations may differ slightly from those shown here. Always prioritize the logs from your actual runtime environment.

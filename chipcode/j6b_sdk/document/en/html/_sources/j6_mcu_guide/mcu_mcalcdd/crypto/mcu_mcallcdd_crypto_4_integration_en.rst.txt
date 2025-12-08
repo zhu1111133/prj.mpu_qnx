@@ -358,3 +358,71 @@ CryptoJobNum Configuration Descriptions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 - Assuming the highest **JobID** in the upper layer is **N**, then **CryptoJobNum** must be **greater than or equal to (N + 1)**.
+
+HSM Log Function Convention
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Hardware Resources
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+By default, HSM log uses the following resources. Users must adapt these settings based on their deployment environment:
+
+.. code:: bash
+
+    #define HSM_LOG_SRAM_BUF_BASE_FORMCU       (0x3FFF6000u)   /* mcu sram address to store mcu log*/
+    #define HSM_LOG_SRAM_MCUBUF_SIZE           (0x1000u)       /* mcu sram size*/
+    #define HSM_LOG_FLASH_START                (0xE60000u)     /* flash address of log partition*/
+    #define HSM_LOG_FLASH_PART_SIZE            (0x40000u)      /* flash size of log partition*/
+
+Erase Log Partition
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+After erasing the log partition, call the Log_HsmLogPartFormat interface to retrieve partition header data, then write it to flash using the flash interface. After writing the partition header, if a reboot is not performed, Log_HsmFlashLogSizeGet must be called to refresh the internal state before logs can be stored normally.
+
+Write the log from SRAM to flash.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+To write logs from SRAM to flash, first call Log_HsmLogRead to retrieve the logs from SRAM, then call Log_HsmLogWriteFlash to write the retrieved data to flash.
+
+Abnormal Log
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In secure boot scenarios, when the following log appears on the MCU serial port, it indicates an anomaly in the HSM logs in the MCU SRAM. At this time, the MCU will report an error, discard all logs in the current MCU SRAM, and the logs in flash may be incomplete. In non-secure boot scenarios, ignore the following log.
+
+.. code:: bash
+
+    [0540.714905 0]HSM logs out of order, discard
+
+API Usage Notes
+^^^^^^^^^^^^^^^^^
+- The HSM log API involves time-consuming flash read/write operations. It is recommended to call these APIs in low-priority tasks. HSM log function must be placed in the same task as other flash operations. For flash usage restrictions, see the :ref:`Assumptions and Limitations <section-fls-constraints-en>` and :ref:`Multicore Support <section-fls-Multicore-en>` sections in the Flash documentation.
+- The HSM log API does not support concurrent operations and is not designed for multi-core deployment.
+- When using the HSM log function Log_HsmLogWriteFlash, it must be ensured that the value of the last parameter is 0. For example, in the code snippet below, the last parameter of Log_HsmLogWriteFlash is &WrSize, and WrSize must be initialized to 0.
+    .. code:: c
+
+            Std_ReturnType Ret = E_OK;
+            uint32 RdSize = 0U;
+            uint32 WrSize = 0U;
+            uint32 SramLogSize = 0u;
+            uint32 FlashLogTotalLen = 0U;
+            Ret = Log_HsmLogRead(Sam_LocalSramLogBuf, LOCAL_SRAM_BUF_SIZE, &RdSize);
+            if(Ret != E_OK && HsmLog_MaxPrintCount != 0u)
+            {
+                LogSync("Read sram log fail Ret = 0x%x.\r\n",Ret);
+                HsmLog_MaxPrintCount -= 1u;
+                return;
+            }
+            if(RdSize > 0)
+            {
+                Ret = Log_HsmLogWriteFlash(Sam_LocalSramLogBuf, RdSize, &WrSize);
+                if(Ret != E_OK && HsmLog_MaxPrintCount != 0u)
+                {
+                    if(Ret == HSMLOG_ERR_FLASHISFULL)
+                    {
+                        LogSync("hsm log flash is full.\r\n");
+                    }
+                    else
+                    {
+                        LogSync("Write hsm log to flash fail Ret = 0x%x.\r\n",Ret);
+                    }
+                    HsmLog_MaxPrintCount -= 1u;
+                    return;
+                }
+            }
+- The HSM log function's API requires a secure boot environment to run. Under non-secure boot, the HSM log function cannot function properly.

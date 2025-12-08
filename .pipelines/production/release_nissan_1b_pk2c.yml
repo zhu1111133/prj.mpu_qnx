@@ -1,0 +1,157 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+trigger: none
+
+pr: none
+
+variables:
+  - group: technical-user-credentials
+  - group: kafka-credentials
+  - template: ../vars/global_variables.yml
+  - template: ../vars/containers.yml
+
+parameters:
+  - name: sw_release_version
+    type: string
+    default: 'CPJ_NISSAN_1B_PK2C'
+
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+        
+
+
+stages:
+  - stage: build_mpu_qnx_J6B
+    displayName: 'MPU QNX Build'
+    jobs:
+      - job: build_job
+        displayName: 'Run build script'
+        pool: mdp-mpc4-ubuntu-large
+        container: default_image
+        steps:
+          - checkout: self
+            lfs: true
+            displayName: "Checkout Repository with Git LFS"
+
+          - script: |
+              docker --version
+              echo "$(technical-user-token-bdc-artifactory-02)" | docker login artifactory-02.boschdevcloud.com -u "$(technical-user-name-artifactory-02)" --password-stdin
+              echo "$(technical-user-token-bdc-artifactory)" | docker login artifactory.boschdevcloud.com -u "$(technical-user-name-artifactory-02)" --password-stdin
+            displayName: "Docker registry login"
+
+          - script: |
+              echo "Download license file"
+              curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory)" -O https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses
+              mkdir -p ~/.qnx/license && cp licenses ~/.qnx/license/
+              touch ~/.flexlmrc
+              echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
+            displayName: 'Download QNX license'
+          
+          - bash: |
+              set -eo pipefail
+              echo "##vso[task.setvariable variable=USER]$(technical-user-name)"
+              echo "##vso[task.setvariable variable=ARTIFACTORY02_BDC_TOKEN]$(technical-user-token-bdc-artifactory-02)"
+            displayName: Set up artifactory credentials
+
+          - bash: |
+              set -eo pipefail
+              tools/cx-scripts/setup_bdc_credential.sh
+            displayName: Setup Credentials
+            env:
+              LOGIN_USER: $(technical-user-name)
+              GITHUB_TOKEN: $(technical-user-token-github)
+              ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+              SOCO06_TOKEN: $(technical-user-token-soco06)
+
+          - bash: |
+              set -eo pipefail
+              export CONAN_HOME=${HOME}/.conan2
+              mkdir -p ${CONAN_HOME}
+              mkdir -p $(CCACHE_DIR)
+              mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
+              echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
+              echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
+              echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${HOME}/.conan2/global.conf
+              CONAN_HOME=${HOME}/.conan2 .devcontainer/setup_conan.sh
+            displayName: Setup Conan environment
+
+          - script: |
+               echo "Starting nissan build process..."
+               ./build.sh -P cpj_nissan -v pk2c -s ${{parameters.sw_release_version}}
+            displayName: 'Execute nissan build script'
+            env:
+              TERM: xterm-256color
+              TERMINFO: /etc/terminfo
+
+          - script: |
+              OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/output"
+              BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
+
+              echo "Checking if BUILD_OUTPUT exists: $BUILD_OUTPUT"
+              ls -lah "$(dirname "$BUILD_OUTPUT")"  # List parent directory for debugging
+
+              if [ ! -d "$BUILD_OUTPUT" ]; then
+                  echo "Error: BUILD_OUTPUT directory does not exist."
+                  exit 1
+              fi
+
+              mkdir -p "$OUTPUT_DIR/img_packages"
+              mkdir -p "$OUTPUT_DIR/xmodem_tools"
+              cp -R "$BUILD_OUTPUT/img_packages"/* "$OUTPUT_DIR/img_packages"
+              cp -R "$BUILD_OUTPUT/xmodem_tools"/* "$OUTPUT_DIR/xmodem_tools"
+              echo "Creating tar archive..."
+              tar --warning=no-file-changed -czf "output.tar.gz" -C "$OUTPUT_DIR" .
+
+              mv output.tar.gz "$(Build.ArtifactStagingDirectory)/output.tar.gz"
+
+              rm -rf "$OUTPUT_DIR"/*
+            displayName: 'Prepare build result for artifact upload'
+
+          - script: |
+              echo "Installing JFrog CLI..."
+              curl -fL https://install-cli.jfrog.io | sh
+            displayName: "Install JFrog CLI"
+
+          - script: |
+              # Prevent interactive prompts
+              export CI=true
+              # Generate timestamp in format yyyymmdd_HHMMSS
+              TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+
+              SERVER_ID="artifactory-02"
+              SERVER_URL="https://artifactory-02.boschdevcloud.com/artifactory/"
+              ARTIFACT_PATH="mpc4-generic-release-local/prj.mpu_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/"
+
+              echo "Uploading TAR file to Artifactory at: $ARTIFACT_PATH"
+              jf rt upload "$(Build.ArtifactStagingDirectory)/output.tar.gz" "$ARTIFACT_PATH" \
+              --url="$SERVER_URL" \
+              --user="$(technical-user-name-artifactory-02)" \
+              --password="$(technical-user-token-bdc-artifactory-02)" \
+              --flat=true
+            displayName: "Publish artifact to Artifactory"

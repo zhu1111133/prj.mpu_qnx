@@ -8,7 +8,7 @@
     },
     "key_image_header": {
         "Magic": "0x51525354",
-        "KeyCount": "0xe",
+        "KeyCount": "0xd",
         "KeyMaterialHeaderOffset": "0xE0",
         "KeyMaterialHeaderLen": "0x20",
         "Reserve": "0x0"

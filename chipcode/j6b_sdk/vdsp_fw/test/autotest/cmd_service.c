@@ -122,7 +122,8 @@ static struct auto_test_st auto_test_items[] = {
 	{"IpcfhalMultiThreadtest", .fptr.test_cb_wp = hb_libipcfhal_multi_thread_test_func},
 	{"VdspHwlocktest", .fptr.test_cb_wp = hb_hwlock_test_func},
 
-	{"fpMatrixMultiply128x128_F32_Q8_test", .fptr.test_cb_wp = fpMatrixMultiply128x128_F32_Q8_test},
+	{"fpMatrixMultiply128x128_F32_Q8_test", .fptr.test_cb_wp = fpMatrixMultiply128x128_F32_test},
+	{"fpMatrixMultiply128x128_F32_test", .fptr.test_cb_wp = fpMatrixMultiply128x128_F32_test},
 	{"Vdsptracetest", .fptr.test_cb_wp = hb_trace_test_func},
 };
 

@@ -15,10 +15,10 @@
 #include <signal.h>
 #include <errno.h>
 
+#include "stl_service_qnx.h"
 #include "stl_service.h"
 #include "diag_lib_osal.h"
 #include "diag_lib_internal.h"
-#include "stl_service_qnx.h"
 #include "hobot-uio.h"
 #include "diag_lib.h"
 #include "qnx_cdev.h"
@@ -34,6 +34,7 @@ static struct hobot_stl_service_os os_stl_service;
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern int32_t user_stl_inject(struct user_stl_func *stl_info);
+extern void handle_fchm_err(struct user_stl_func* stl_info);
 
 static int32_t stl_service_open(struct inode *inode_t, struct file *file_t)
 {

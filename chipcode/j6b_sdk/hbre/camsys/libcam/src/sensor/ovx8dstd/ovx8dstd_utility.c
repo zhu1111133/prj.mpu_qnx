@@ -88,8 +88,8 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
-	[OFILM_M24F30D12_S1R0T8E5] = {
-		.serial_addr = 0x40,		// serial i2c addr
+	[OFILM_M24F120D12] = {
+		.serial_addr = 0,			// no serial i2c addr
 		.sensor_addr = 0x10,		// sensor i2c addr
 		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
@@ -202,7 +202,7 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(LCE_M24F121D12_S1R0T8E6, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[LCE_M24F121D12_S1R0T8E6]),
 	SENSOR_EMADD(BRANDY_M24F120D12_S1R0T8E5, "0.0.1", "lib_CB_OX8DGB_A120_065_L.so", "0.25.01.17", &emode_data[BRANDY_M24F120D12_S1R0T8E5]),
 	SENSOR_EMADD(BRANDY_M24F30D12_S1R0T8E5, "0.0.1", "lib_CB_OX8DGB_A030_017_L.so", "0.25.01.10", &emode_data[BRANDY_M24F30D12_S1R0T8E5]),
-	SENSOR_EMADD(OFILM_M24F30D12_S1R0T8E5, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[OFILM_M24F30D12_S1R0T8E5]),
+	SENSOR_EMADD(OFILM_M24F120D12, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[OFILM_M24F120D12]),
 	SENSOR_EMADD(BSR1B_M25F120D12B3_S1R0T1E7, "0.0.1", "lib_CB_OX8DGB_A120_065_L.so", "0.25.01.17", &emode_data[BSR1B_M25F120D12B3_S1R0T1E7]),
 	SENSOR_EMADD(BS_M25F120D12B3_S1R0T1E7, "0.0.1", "lib_CB_OX8DGB_A120_065_L.so", "0.25.01.17", &emode_data[BS_M25F120D12B3_S1R0T1E7]),
 	SENSOR_EMADD(FCHR1D_M24F30D12_S1R0T8E5, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[FCHR1D_M24F30D12_S1R0T8E5]),
@@ -356,7 +356,7 @@ static int32_t sensor_config_index_filp_setting(sensor_info_t *sensor_info)
 	if (val < 0) {
 		vin_err("sensor %s read flip pattern setting error\n",
 			sensor_info->sensor_name);
-		return flip;
+		return val;
 	}
 	val |= BIT(1);
 	ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_addr,
@@ -908,7 +908,16 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 				vin_err("ovx8d_hdr_4exp_30fps_init_setting_r1d error\n");
 				return ret;
 			}
-		} else if ((sensor_info->extra_mode == OFILM_M24F30D12_S1R0T8E5)) {
+
+			//disable rowid/colid output
+			if (sensor_info->extra_mode == LCE_M24F121D12_S1R0T8E6)
+			ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr,
+				OVX8D_FORMAT_REG_11, DISABLE_RCID_OUTPUT_VALUE);
+			if (ret < 0) {
+				vin_err("disable rowid/colid output failed\n");
+				return ret;
+			}
+		} else if ((sensor_info->extra_mode == OFILM_M24F120D12)) {
 			setting_size = sizeof(ovx8d_hdr_4exp_30fps_init_setting_r1d_direct)/sizeof(uint32_t)/2;
 			ret = vin_write_array(bus, sensor_addr, REG16_VAL8, setting_size,
 							ovx8d_hdr_4exp_30fps_init_setting_r1d_direct);
@@ -2316,7 +2325,7 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 	uint32_t line_val = 0;
 	uint16_t flag_use_odd_even_frame = config_index[info->port] & BIT(B_DUAL_ROI);
 
-	vin_info(" gain mode %d, --line %d, again %d, dgain %d \n",
+	vin_dbg(" gain mode %d, --line %d, again %d, dgain %d \n",
 			mode, line[0], again[0], dgain[0]);
 
 	if((again[0] == again_tmp_buf[info->port]) &&
@@ -2645,14 +2654,18 @@ static int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
 	diag_node->diag_info.t.gpio.gpio_type = CAM_GPIO_TYPE(sensor_info->sensor_errb);
 	diag_node->diag_info.t.gpio.gpio_index = sensor_info->sensor_errb;
 
-	diag_node->diag_info.t.gpio.gpio_active = CAM_DIAG_GPIO_HIGH;
+	if (sensor_info->extra_mode != OFILM_M24F120D12)
+		diag_node->diag_info.t.gpio.gpio_active = CAM_DIAG_GPIO_LOW;
+	else
+		diag_node->diag_info.t.gpio.gpio_active = CAM_DIAG_GPIO_HIGH;
+
 	diag_node->diag_info.t.gpio.gpio_count = 2;
 	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
 	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
 	diag_node->test_fault_inject  = ov_sensor_diag_fault_inject;
 	cam_diag_node_register(diag_node);
 
-	if (sensor_info->deserial_info != NULL) {
+	if (sensor_info->extra_mode != OFILM_M24F120D12) {
 		sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ROW_COLUMN_ID, CAMERA_OV_COLUMN_ID_ERROR);
 		sub_node->diag_type = CAM_DIAG_REG;
 		sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;

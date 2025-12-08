@@ -24,7 +24,11 @@
 #include "hobot_diag.h"
 #endif
 #include "hb_idu_hardware.h"
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#include "hb_idu_reg_j6b.h"
+#else
 #include "hb_idu_reg_j6x.h"
+#endif
 #include "hb_ide_wrapper_drv.h"
 #include "hb_idu_stl.h"
 #include "hb_idu_hw.h"
@@ -91,6 +95,27 @@ static const struct idu_error_source_s mission_int_source[] = {
 			0x1, EventId_IntMisinfoErr, 1),
 };
 
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+static const struct idu_error_source_s yuv_conversion_dcls_source[] = {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	IDU_ERR_SOURCE(0, "yuv_conversion_dcls_err",
+			IDU_R_MISSIONINTMASK3,
+			IDU_R_MISSIONINTSTATUSSET3,
+			IDU_R_MISSIONINTSTATUS3,
+			0x4, EventId_IntMisinfoErr, 1),
+};
+
+static const struct idu_error_source_s yuv_dither_dcls_source[] = {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	IDU_ERR_SOURCE(0, "yuv_dither_dcls_err",
+			IDU_R_MISSIONINTMASK3,
+			IDU_R_MISSIONINTSTATUSSET3,
+			IDU_R_MISSIONINTSTATUS3,
+			0x8, EventId_IntMisinfoErr, 1),
+};
+#endif
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 static const struct idu_error_source_s conflict_source[] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_SOURCE(0, "conflict_error",
@@ -204,7 +229,7 @@ static const struct idu_error_source_s clut_latent_source[] = {
 			IDU_R_MISSIONINTSTATUS6,
 			0x2, EventId_IntMisinfoErr, 1),
 };
-
+#endif
 static const struct idu_error_source_s lbuf_compare_source[] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_SOURCE(0, "rd1_lbuf_compare_crc",
@@ -212,6 +237,7 @@ static const struct idu_error_source_s lbuf_compare_source[] = {
 			IDU_R_MISSIONINTSTATUSSET5,
 			IDU_R_MISSIONINTSTATUS5,
 			0x20, EventId_IntMisinfoErr, 1),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_SOURCE(1, "rd2_lbuf_compare_crc",
 			IDU_R_MISSIONINTMASK5,
@@ -242,9 +268,11 @@ static const struct idu_error_source_s lbuf_compare_source[] = {
 			IDU_R_MISSIONINTSTATUSSET5,
 			IDU_R_MISSIONINTSTATUS5,
 			0x1, EventId_IntMisinfoErr, 1),
+#endif
 };
 
 static const struct idu_error_source_s fifo_ctrl_dcls_source[] = {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_SOURCE(0, "wr_fifo_ctrl_dcls_rd",
 			IDU_R_MISSIONINTMASK4,
@@ -257,6 +285,7 @@ static const struct idu_error_source_s fifo_ctrl_dcls_source[] = {
 			IDU_R_MISSIONINTSTATUSSET4,
 			IDU_R_MISSIONINTSTATUS4,
 			0x8, EventId_IntMisinfoErr, 1),
+#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_SOURCE(2, "rd_fifo_ctrl_dcls_wr",
 			IDU_R_MISSIONINTMASK3,
@@ -278,6 +307,7 @@ static const struct idu_error_source_s datapack_dcls_source[] = {
 			IDU_R_MISSIONINTSTATUSSET2,
 			IDU_R_MISSIONINTSTATUS2,
 			0x40, EventId_IntMisinfoErr, 1),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_SOURCE(1, "rd2_err_fusadcls_dma_dcls",
 			IDU_R_MISSIONINTMASK2,
@@ -314,9 +344,11 @@ static const struct idu_error_source_s datapack_dcls_source[] = {
 			IDU_R_MISSIONINTSTATUSSET2,
 			IDU_R_MISSIONINTSTATUS2,
 			0x1, EventId_IntMisinfoErr, 1),
+#endif
 };
 
 static const struct idu_error_source_s time_source[] = {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_SOURCE(0, "upscale_size_err",
 			IDU_R_MISSIONINTMASK9,
@@ -329,6 +361,7 @@ static const struct idu_error_source_s time_source[] = {
 			IDU_R_MISSIONINTSTATUSSET9,
 			IDU_R_MISSIONINTSTATUS9,
 			0x4, EventId_IntMisinfoErr, 1),
+#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_SOURCE(2, "frame_time_err",
 			IDU_R_MISSIONINTMASK9,
@@ -350,6 +383,7 @@ static const struct idu_error_source_s time_source[] = {
 };
 
 static const struct idu_error_source_s dma_compare_source[] = {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_SOURCE(0, "rd_sram_compare_err",
 			IDU_R_MISSIONINTMASK1,
@@ -377,6 +411,7 @@ static const struct idu_error_source_s dma_compare_source[] = {
 			IDU_R_MISSIONINTSTATUSSET1,
 			IDU_R_MISSIONINTSTATUS1,
 			0x4, EventId_IntMisinfoErr, 1),
+#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_SOURCE(3, "rd_dma1_compare_err",
 			IDU_R_MISSIONINTMASK1,
@@ -390,7 +425,7 @@ static const struct idu_error_source_s dma_compare_source[] = {
 			IDU_R_MISSIONINTSTATUS1,
 			0x10, EventId_IntMisinfoErr, 1),
 };
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 static const struct idu_error_source_s mux_ctrl_dcls_source[] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_SOURCE(0, "rd4_mux_ctrl_dcls",
@@ -456,7 +491,7 @@ static const struct idu_error_source_s tx0_dpi2ipi_dpi_dcls_source[] = {
 			IDE_R_MISSIONINTSTATUS1,
 			0x2, EventId_IntMisinfoErr, 1),
 };
-
+#endif
 static const struct idu_error_source_s ide_reg_parity_source[] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_SOURCE(0, "ide_reg_parity",
@@ -465,7 +500,7 @@ static const struct idu_error_source_s ide_reg_parity_source[] = {
 			IDE_R_MISSIONINTSTATUS0,
 			0x1, EventId_IntMisinfoErr, 1),
 };
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 static const struct idu_error_source_s tx1_dpi2ipi_ipi_parity_source[] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_SOURCE(0, "dpi2ipi_ipi_parity",
@@ -510,6 +545,7 @@ static const struct idu_error_source_s tx1_dpi2ipi_dpi_dcls_source[] = {
 			IDE_R_MISSIONINTSTATUS2,
 			0x2, EventId_IntMisinfoErr, 1),
 };
+#endif
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct idu_error_desp_s idu0_error_table[] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -519,6 +555,15 @@ static struct idu_error_desp_s idu0_error_table[] = {
 		ARRAY_SIZE(repeat_frame_source), repeat_frame_source,
 		idu_fault_parse_cb, idu_fault_inject_cb,
 		NULL, idu_fault_clear_cb, NULL),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+        IDU_ERR_DESP(YUV_CONVERSION_ERR, "idu0_yuv_conversion_error",
+		FCHM_NUM_IDU0_FUSADCLS_YUV_CONVERSION_ERR,
+		NCF_LEVEL,
+		ARRAY_SIZE(yuv_conversion_dcls_source), yuv_conversion_dcls_source,
+		idu_fault_parse_cb, idu_fault_inject_cb,
+		NULL, idu_fault_clear_cb, NULL),
+#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_DESP(MISSION_INT, "idu0_mission_int_error",
 		FCHM_NUM_IDU0_MISSION_INT,
@@ -526,6 +571,7 @@ static struct idu_error_desp_s idu0_error_table[] = {
 		ARRAY_SIZE(mission_int_source), mission_int_source,
 		idu_fault_parse_cb, idu_fault_inject_cb,
 		NULL, idu_fault_clear_cb, NULL),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_DESP(CONFILICT_ERR, "idu0_conflict_error",
 		FCHM_NUM_IDU0_CONFILICT_ERR,
@@ -568,6 +614,15 @@ static struct idu_error_desp_s idu0_error_table[] = {
 		ARRAY_SIZE(clut_latent_source), clut_latent_source,
 		idu_fault_parse_cb, idu_fault_inject_cb,
 		NULL, idu_fault_clear_cb, NULL),
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+        IDU_ERR_DESP(YUV_DITHER_ERR, "idu0_yuv_dither_error",
+		FCHM_NUM_IDU0_FUSADCLS_DITHER_YUV_ERR,
+		NCF_LEVEL,
+		ARRAY_SIZE(yuv_dither_dcls_source), yuv_dither_dcls_source,
+		idu_fault_parse_cb, idu_fault_inject_cb,
+		NULL, idu_fault_clear_cb, NULL),
+#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_DESP(LBUF_COMPARE_RESULT, "idu0_lbuf_compare_error",
 		FCHM_NUM_IDU0_LBUF_COMPARE_RESULT,
@@ -603,6 +658,7 @@ static struct idu_error_desp_s idu0_error_table[] = {
 		ARRAY_SIZE(dma_compare_source), dma_compare_source,
 		idu_fault_parse_cb, idu_fault_inject_cb,
 		NULL, idu_fault_clear_cb, NULL),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_DESP(DCLS_MUX_CTRL_ERR, "idu0_dcls_muxctrl_error",
 		FCHM_NUM_IDU0_DCLS_MUX_CTRL_ERR,
@@ -645,6 +701,7 @@ static struct idu_error_desp_s idu0_error_table[] = {
 		ARRAY_SIZE(tx0_dpi2ipi_dpi_dcls_source), tx0_dpi2ipi_dpi_dcls_source,
 		ide_wrapper_ide_fault_parse_cb, ide_wrapper_ide_inject_cb,
 		NULL, ide_wrapper_ide_fault_clear_cb, NULL),
+#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	IDU_ERR_DESP(IDE_REG_PARITY_ERR, "ide_reg_parity_error",
 		FCHM_NUM_REG_MISSIN_INT,
@@ -653,6 +710,7 @@ static struct idu_error_desp_s idu0_error_table[] = {
 		ide_wrapper_ide_fault_parse_cb, ide_wrapper_ide_inject_cb,
 		NULL, ide_wrapper_ide_fault_clear_cb, NULL),
 };
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct idu_error_desp_s idu1_error_table[] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -790,7 +848,7 @@ static struct idu_error_desp_s idu1_error_table[] = {
 		NULL, ide_wrapper_ide_fault_clear_cb, NULL),
 
 };
-
+#endif
 static uint32_t idu_stl_read_ide_reg(enum ide_reg_name r)
 {
 	uint32_t val = 0;
@@ -938,7 +996,7 @@ static void idu_stl_write_ide_fusa_mask(struct idu_stl_priv_s *stl, enum ide_reg
 
 	IDU_DBG("[IDU STL]wirte ide fusa mask [0x%x] mask[%x] val[%x]\n", info->offset, mask, val);
 }
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 __attribute__((unused)) static int32_t idu_stl_config_fusa(struct idu_stl_priv_s *stl)
@@ -959,7 +1017,7 @@ __attribute__((unused)) static int32_t idu_stl_config_fusa(struct idu_stl_priv_s
 
 	return 0;
 }
-
+#endif
 static struct idu_error_desp_s *idu_get_error_desp(struct idu_stl_priv_s *stl, uint16_t code)
 {
 	struct idu_error_desp_s *desp = NULL;
@@ -1341,7 +1399,10 @@ static int32_t hobot_idu_stl_selfcheck(void *dev, struct diag_cb_info* cb_info)
 			IDU_ERR("selfchek inject fault fail\n");
 			return -EFAULT;
 		}
-		(void)osal_sema_down_timeout(&stl->fusa_sem, IDU_INT_WAIT_MS);
+		ret = osal_sema_down_timeout(&stl->fusa_sem, IDU_INT_WAIT_MS);
+		if (ret < 0) {
+			IDU_ERR("[P%d] %s selfcheck timeout\n", stl->port, err->name);
+		}
 	}
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	(void)idu_hw_disable_fusa(stl->port);
@@ -1395,8 +1456,13 @@ static int32_t hobot_idu_stl_mask_check(struct idu_stl_priv_s *stl)
 
 	osal_spin_lock(&stl->fusa_lock);
 	if (osal_atomic_read(&stl->fusa_enable) != 0) {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		for (i = 0U; i < IDE_REG_PARITY_ERR; i++) {
+#else
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		for (i = 0U; i < DPI2IPI_IPI_PARITY_ERR; i++) {
+#endif
 			err = &stl->err_info[i];
 			for (j = 0; j < err->src_cnt; j++) {
 				src = &err->src_ptr[j];
@@ -1413,8 +1479,11 @@ static int32_t hobot_idu_stl_mask_check(struct idu_stl_priv_s *stl)
 			}
 
 		}
-		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+		for (i = (uint32_t)IDE_REG_PARITY_ERR; i < stl->err_cnt; i++) {
+#else
 		for (i = (uint32_t)DPI2IPI_IPI_PARITY_ERR; i < stl->err_cnt; i++) {
+#endif
 			err = &stl->err_info[i];
 			for (j = 0; j < err->src_cnt; j++) {
 				src = &err->src_ptr[j];
@@ -1500,8 +1569,13 @@ static int32_t idu_hw_enable_fusa(int32_t port)
 	idu_stl_write_idu_reg(stl, IDU_R_PASSWORD, IDU_FUSA_PASSWD);
 	idu_stl_write_ide_reg(stl, IDE_R_PASSWORD, IDE_PASSWORD);
 	idu_stl_write_idu_reg(stl, IDU_R_FUSA_CTRL, 0x1);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	for (i = 0U; i < IDE_REG_PARITY_ERR; i++) {
+#else
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	for (i = 0U; i < DPI2IPI_IPI_PARITY_ERR; i++) {
+#endif
 		err = &stl->err_info[i];
 		for (j = 0; j < err->src_cnt; j++) {
 			src = &err->src_ptr[j];
@@ -1515,8 +1589,11 @@ static int32_t idu_hw_enable_fusa(int32_t port)
 		}
 
 	}
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	for (i = (uint32_t)IDE_REG_PARITY_ERR; i < stl->err_cnt; i++) {
+#else
 	for (i = (uint32_t)DPI2IPI_IPI_PARITY_ERR; i < stl->err_cnt; i++) {
+#endif
 		err = &stl->err_info[i];
 		for (j = 0; j < err->src_cnt; j++) {
 			src = &err->src_ptr[j];
@@ -1566,14 +1643,22 @@ static int32_t idu_hw_disable_fusa(int32_t port)
 	idu_stl_write_idu_reg(stl, IDU_R_MISSIONINTMASK1, 0xffffffff);
 	idu_stl_write_idu_reg(stl, IDU_R_MISSIONINTMASK2, 0xffffffff);
 	idu_stl_write_idu_reg(stl, IDU_R_MISSIONINTMASK3, 0xffffffff);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	idu_stl_write_idu_reg(stl, IDU_R_MISSIONINTMASK4, 0xffffffff);
+#endif
 	idu_stl_write_idu_reg(stl, IDU_R_MISSIONINTMASK5, 0xffffffff);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	idu_stl_write_idu_reg(stl, IDU_R_MISSIONINTMASK6, 0xffffffff);
 	idu_stl_write_idu_reg(stl, IDU_R_MISSIONINTMASK7, 0xffffffff);
 	idu_stl_write_idu_reg(stl, IDU_R_MISSIONINTMASK8, 0xffffffff);
+#endif
 	idu_stl_write_idu_reg(stl, IDU_R_MISSIONINTMASK9, 0xffffffff);
 
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	for (i = (uint32_t)IDE_REG_PARITY_ERR; i < stl->err_cnt; i++) {
+#else
 	for (i = (uint32_t)DPI2IPI_IPI_PARITY_ERR; i < stl->err_cnt; i++) {
+#endif
 		err = &stl->err_info[i];
 		for (j = 0; j < err->src_cnt; j++) {
 			src = &err->src_ptr[j];
@@ -1605,8 +1690,13 @@ static int32_t idu_hw_clear_fusa(int32_t port)
 
 	idu_stl_write_idu_reg(stl, IDU_R_PASSWORD, IDU_FUSA_PASSWD);
 	idu_stl_write_ide_reg(stl, IDE_R_PASSWORD, IDE_PASSWORD);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	for (i = 0U; i < IDE_REG_PARITY_ERR; i++) {
+#else
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	for (i = 0U; i < DPI2IPI_IPI_PARITY_ERR; i++) {
+#endif
 		err = &stl->err_info[i];
 		for (j = 0U; j < err->src_cnt; j++) {
 			src = &err->src_ptr[j];
@@ -1614,8 +1704,11 @@ static int32_t idu_hw_clear_fusa(int32_t port)
 			idu_stl_write_idu_reg(stl, src->reg_status, src->mask);
 		}
 	}
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	for (i = (uint32_t)IDE_REG_PARITY_ERR; i < stl->err_cnt; i++) {
+#else
 	for (i = (uint32_t)DPI2IPI_IPI_PARITY_ERR; i < stl->err_cnt; i++) {
+#endif
 		err = &stl->err_info[i];
 		for (j = 0U; j < err->src_cnt; j++) {
 			src = &err->src_ptr[j];
@@ -1960,6 +2053,7 @@ static int32_t hobot_idu_stl_init(struct idu_stl_priv_s* stl, uint32_t port, voi
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		stl->module_id = ModuleId_Idu0;
 		stl->flow_module_id = ModuleId_Display0;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	} else if (port == 1U) {
 		stl->err_info = idu1_error_table;
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -1967,6 +2061,7 @@ static int32_t hobot_idu_stl_init(struct idu_stl_priv_s* stl, uint32_t port, voi
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		stl->module_id = ModuleId_Idu1;
 		stl->flow_module_id = ModuleId_Display1;
+#endif
 	} else {
 		IDU_ERR("idu stl port error\n");
 		return -EINVAL;

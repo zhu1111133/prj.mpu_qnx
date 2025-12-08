@@ -28,64 +28,65 @@
 #=================================================================================
 
 parameters:
-- name: VARIANTS
+- name: VARIANT
   type: object
+- name: USE_ONPREM_AGENT
+  type: boolean
+  default: false
+- name: USE_BUILD_ARTIFACTS
+  type: boolean
+  default: false
+- name: ARTIFACTORY_UPLOAD
+  type: boolean
+  default: false
 
 steps:
-
-  - bash: |
-      set -exo pipefail
-      echo "Install utac_tool for Splunk reports formatting..."
-      pip install -i https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory)@artifactory.boschdevcloud.com/artifactory/api/pypi/tcc-pypi-local/simple/ swq-utac-tools
-    displayName: Install utac_tool for Splunk unittest and coverage reports formatting
-
-  # - ${{ each variant in parameters.VARIANTS }}:
-  #   - ${{ each artifact in variant.coverage.coverage_variants }}:
-  #     - task: DownloadPipelineArtifact@2
-  #       inputs:
-  #         buildType: 'current'
-  #         artifactName: coverage_${{ artifact }}
-  #         targetPath: '$(Build.Repository.LocalPath)/build/${{ artifact }}'
-  #       displayName: "Download coverage ${{ artifact }} artifact from Azure Pipeline"
-
-  - task: DownloadPipelineArtifact@2
-    inputs:
-      buildType: 'current'
-      artifactName: unittest_ut_gcc_ppj_fvg4_Release_app
-      targetPath: '$(Build.Repository.LocalPath)/build/unittest_ut_gcc_ppj_fvg4_Release_app'
-    displayName: "Download unittest unittest_ut_gcc_ppj_fvg4_Release_app artifact from Azure Pipeline"
-
-  - task: DownloadPipelineArtifact@2
-    inputs:
-      buildType: 'current'
-      artifactName: unittest_ut_ghsarm_ppj_fvg4_Release_app
-      targetPath: '$(Build.Repository.LocalPath)/build/unittest_ut_ghsarm_ppj_fvg4_Release_app'
-    displayName: "Download unittest unittest_ut_ghsarm_ppj_fvg4_Release_app artifact from Azure Pipeline"
-
-  - task: DownloadPipelineArtifact@2
-    inputs:
-      buildType: 'current'
-      artifactName: coverage_summary_reports
-      targetPath: '$(Build.Repository.LocalPath)/build/coco_summary'
-    displayName: "Download coverage summary artifact from Azure Pipeline"
-
-  - bash: |
-      echo "Generating Splunk compliance report..."
-      $(Build.Repository.LocalPath)/built-in_quality/utac-tool/utac_script.sh
-    displayName: Generate Splunk compliance reports
-
-  - task: CopyFiles@2
-    displayName: Copy splunk artifacts
-    inputs:
-      SourceFolder: $(Build.Repository.LocalPath)/build/splunk_reports
-      Contents: |
-        unittest/**
-        coverage/**
-      TargetFolder: $(Build.ArtifactStagingDirectory)/splunk_reports
-      preserveTimestamp: true
-
-  - template: ../../../sofa/jobs/utils/publish_artifacts.yml
+- ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
+  - template: ../../../sofa/jobs/utils/download_and_prepare_release_artifacts.yml
     parameters:
-      artifact_name: splunk_reports
-      path: $(Build.ArtifactStagingDirectory)/splunk_reports
-      publish_on_fail: true
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+      ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
+      USE_BUILD_ARTIFACTS: ${{ parameters.USE_BUILD_ARTIFACTS }}
+
+- ${{ each unittest_variant in parameters.VARIANT.unittests.unittest_variants }}:
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      buildType: 'current'
+      artifactName: unittest_${{ unittest_variant }}
+      targetPath: '$(Build.Repository.LocalPath)/build/unittest_${{ unittest_variant }}'
+    displayName: "Download unittest unittest_${{ unittest_variant }} artifact from Azure Pipeline"
+
+- task: DownloadPipelineArtifact@2
+  inputs:
+    buildType: 'current'
+    artifactName: coverage_summary_reports_${{ parameters.VARIANT.name }}
+    targetPath: '$(Build.Repository.LocalPath)/build/coco_summary'
+  displayName: "Download coverage summary artifact from Azure Pipeline"
+
+- bash: |
+    echo "Generating Splunk compliance report..."
+    $(Build.Repository.LocalPath)/built-in_quality/utac-tool/utac_script.sh
+  displayName: Generate Splunk compliance reports
+
+- task: CopyFiles@2
+  displayName: Copy splunk artifacts
+  inputs:
+    SourceFolder: $(Build.Repository.LocalPath)/build/splunk_reports
+    Contents: |
+      unittest/**
+      coverage/**
+    TargetFolder: $(Build.ArtifactStagingDirectory)/splunk_reports/${{ parameters.VARIANT.name }}
+    preserveTimestamp: true
+
+- template: ../../../sofa/jobs/utils/publish_artifacts.yml
+  parameters:
+    artifact_name: splunk_reports_ut_and_coverage_${{ parameters.VARIANT.name }}
+    path: $(Build.ArtifactStagingDirectory)/splunk_reports/${{ parameters.VARIANT.name }}
+    publish_on_fail: true
+
+- ${{ if eq(parameters.VARIANT.coverage.artifactory_upload, true) }}:
+  - template: ../../../sofa/jobs/utils/publish_artifacts_to_artifactory.yml
+    parameters:
+      source_file_pattern: "splunk_reports/${{ parameters.VARIANT.name }}/**"
+      target_repo_path: mpc4-generic-release-local/prj.mcu_bsw/release_quality_artifacts/$(RELEASE_VERSION)/coverage/

@@ -493,6 +493,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -529,6 +536,13 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
       
     
     </li>
@@ -615,9 +629,9 @@
             
   <section id="j6x-ota">
 <h1 id="j6-sysdev-ota-j6-sysdev-ota-mk-package-zh-cn--page-root"><span class="section-number">6.3. </span>J6X OTA 打包工具<a class="headerlink" href="#j6-sysdev-ota-j6-sysdev-ota-mk-package-zh-cn--page-root" title="Link to this heading">¶</a></h1>
-<p>当前ota包支持zip格式和img经zstd压缩后的tar格式，后缀分别为.zip和.zst.tar
+<p>当前OTA包支持zip格式和img经zstd压缩后的tar格式，后缀分别为.zip和.zst.tar。
 .zst.tar能充分利用多线程，将img压缩成img.zst，缩短打包制作时间，同时利用tar格式支持索引。 此文档以zip格式为例。
-J6B只支持ZIP格式。</p>
+J6B只支持zip格式。</p>
 <section id="ota">
 <h2 id="ota"><span class="section-number">6.3.1. </span>OTA 打包工具介绍<a class="headerlink" href="#ota" title="Link to this heading">¶</a></h2>
 <p>OTA打包工具位于”img_packages/ota_tools”路径下，使用前参考build章节获取shell环境变量。</p>
@@ -645,7 +659,7 @@ J6B只支持ZIP格式。</p>
 <span class="w">   </span>└──<span class="w"> </span>zstd.py<span class="w">              </span>//<span class="w"> </span>Zstandard<span class="w"> </span>压缩工具，用于文件的压缩和解压缩
 </pre></div>
 </div>
-<p>一般使用ota_pack_tool.sh制作所需的ota升级包，支持ota升级包解包，解包后重打包，制作升级包以及制作差分包等。使用方法如下：</p>
+<p>一般使用ota_pack_tool.sh制作所需的OTA升级包，支持OTA升级包解包，解包后重打包，制作升级包以及制作差分包等。使用方法如下：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Usage:<span class="w"> </span>./ota_pack_tool.sh<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>...
 Options:
 -c,<span class="w"> </span>-create<span class="w"> </span>&lt;pack_type&gt;<span class="w"> </span>-d<span class="w"> </span>&lt;source_dir&gt;
@@ -675,7 +689,7 @@ unzip<span class="w"> </span>xxx.zip<span class="w"> </span>-d<span class="w"> <
 <span class="c1"># 对于tar包，则依次使用tar -xf xx.zst.tar 和unzstd *.zst解压，将解压后的文件移动到out/ota_unpack目录</span>
 </pre></div>
 </div>
-<p>升级包解包后，可以更新./out/ota_unpack下的镜像，重新制作ota包，使用的OTA配置文件与ota_process
+<p>升级包解包后，可以更新./out/ota_unpack下的镜像，重新制作OTA包，使用的OTA配置文件与ota_process
 均位于./out/ota_unpack。该方法无法修改OTA配置文件gpt.conf。</p>
 <p>升级包重打包：</p>
 <ul class="simple">
@@ -690,11 +704,9 @@ unzip<span class="w"> </span>xxx.zip<span class="w"> </span>-d<span class="w"> <
 <span class="w">    </span>Generate<span class="w"> </span>OTA<span class="w"> </span>package<span class="w"> </span>by<span class="w"> </span><span class="nb">source</span><span class="w"> </span>dir<span class="w"> </span>or<span class="w"> </span>img_packages.
 <span class="w">    </span>&lt;pack_type&gt;:<span class="w"> </span>middleware,<span class="w"> </span>app,<span class="w"> </span>sys,<span class="w"> </span>full<span class="w"> </span>...<span class="w"> </span>etc.
 <span class="w">    </span>&lt;source_dir&gt;:<span class="w"> </span>app<span class="w"> </span>and<span class="w"> </span>middleware<span class="w"> </span>require<span class="w"> </span>the<span class="w"> </span>fs<span class="w"> </span>dir<span class="w"> </span>or<span class="w"> </span>xxx.img,<span class="w"> </span>sys<span class="w"> </span>and<span class="w"> </span>full<span class="w"> </span>require<span class="w"> </span>img<span class="w"> </span>dir.
-<span class="w">    </span><span class="o">(</span>e.g.<span class="o">)</span>run<span class="w"> </span><span class="s2">"./ota_pack_tool.sh -c app -d /root/app/"</span><span class="w"> </span>or<span class="w"> </span><span class="s2">"./ota_pack_tool.sh -c app -d /root/app/app.img"</span>.
+<span class="w">    </span><span class="o">(</span>e.g.<span class="o">)</span>run<span class="w"> </span><span class="s2">"./ota_pack_tool.sh -c app -d /root/app/app.img"</span>
 <span class="w">    </span><span class="o">(</span>e.g.<span class="o">)</span>run<span class="w"> </span><span class="s2">"./ota_pack_tool.sh -c sys -d /root/img_packages/"</span>
 
-<span class="c1"># 将app目录下的文件制作成app.img，并生成app.zip</span>
-./ota_pack_tool.sh<span class="w"> </span>-c<span class="w"> </span>app<span class="w"> </span>-d<span class="w"> </span>/root/app/
 
 <span class="c1"># 将app.img生成app.zip</span>
 ./ota_pack_tool.sh<span class="w"> </span>-c<span class="w"> </span>app<span class="w"> </span>-d<span class="w"> </span>/root/app/app.img
@@ -715,14 +727,14 @@ unzip<span class="w"> </span>xxx.zip<span class="w"> </span>-d<span class="w"> <
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">6.3.4. </span>OTA 制作差分升级包<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<p>可以制作app_inc.zip，middleware_inc.zip，系统差分包与全量差分包（只支持secure镜像）等。使用的OTA配置文件与ota_process均为new包解压所得。</p>
+<p>可以制作app_inc.zip，middleware_inc.zip，系统差分包与全量差分包（只支持secure镜像）等。使用的OTA配置文件与ota_process均为–new指定的包解压所得。</p>
 <section id="id4">
 <h3 id="id4"><span class="section-number">6.3.4.1. </span>差分升级作用<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <p>节省车机流量，并不节省升级时间。</p>
 </section>
 <section id="id5">
 <h3 id="id5"><span class="section-number">6.3.4.2. </span>差分升级原理<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<p>利用差分算法，得出新老镜像差分镜像，升级时差分还原到对向分区（flash介质的镜像不差分，其体积仅数M，且flash读取慢）。差分库：hpatchz。支持的镜像：ota镜像包中的所有非flash介质的镜像。</p>
+<p>利用差分算法，得出新老镜像差分镜像，升级时差分还原到对向分区（flash介质的镜像不差分，其体积仅数M，且flash读取慢）。差分库：hpatchz。支持的镜像：OTA镜像包中的所有非flash介质的镜像。</p>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">6.3.4.3. </span>限制<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
@@ -755,8 +767,8 @@ unzip<span class="w"> </span>xxx.zip<span class="w"> </span>-d<span class="w"> <
 <h3 id="id8"><span class="section-number">6.3.5.2. </span>原理：<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <ol class="arabic simple">
 <li><p>增加打包指令：生成只含MCU镜像的OTA升级包。</p></li>
-<li><p>升级时：ota刷写MCU镜像到对向slot，ota将未升级的A核镜像拷贝至对向slot。</p></li>
-<li><p>升级失败：ota自动切回到原始slot。</p></li>
+<li><p>升级时：OTA刷写MCU镜像到对向slot，OTA将未升级的A核镜像拷贝至对向slot。</p></li>
+<li><p>升级失败：OTA自动切回到原始slot。</p></li>
 </ol>
 </section>
 <section id="id9">
@@ -780,7 +792,7 @@ unzip<span class="w"> </span>xxx.zip<span class="w"> </span>-d<span class="w"> <
 </section>
 <section id="id11">
 <h4 id="id11"><span class="section-number">6.3.5.3.3. </span>升级失败时：<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h4>
-<p>ota自动切回到原始slot。</p>
+<p>OTA自动切回到原始slot。</p>
 </section>
 </section>
 </section>

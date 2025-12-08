@@ -13,12 +13,13 @@
 #include <sys/mman.h>
 #include "hb_vpm_data_info.h"
 #include "hb_vio_interface.h"
+#include "hb_mem_mgr.h"
 
 char *g_cam_config = NULL;
 char *g_vpm_config = NULL;
 char *g_raw_file = NULL;
 int32_t g_dump_count = 0;
-int32_t g_port_mask = 0;
+uint64_t g_port_mask = 0;
 int32_t g_loop_count = 0;
 int32_t g_load_raw_flag[10] = { 0 };
 
@@ -214,6 +215,7 @@ int32_t isp_feedback_worker_func(uint32_t pipe_id, int work_count)
 		if (ret < 0) {
 			goto err;
 		}
+		hb_mem_flush_buf_with_vaddr((uint64_t)fb_buf.img_addr.addr[0], fb_buf.img_info.size[0]);
 		g_load_raw_flag[fb_buf.img_info.buf_index] = 1;
 	}
 
@@ -233,6 +235,8 @@ int32_t isp_feedback_worker_func(uint32_t pipe_id, int work_count)
 	if (g_dump_count > work_count) {
 		snprintf(yuv_file, sizeof(yuv_file), "%dx%d_isp_index%04d.yuv", buf.img_addr.width, buf.img_addr.height,
 			 work_count);
+		hb_mem_invalidate_buf_with_vaddr((uint64_t)buf.img_addr.addr[0], buf.img_info.size[0]);
+		hb_mem_invalidate_buf_with_vaddr((uint64_t)buf.img_addr.addr[1], buf.img_info.size[1]);
 		dumpToFile2plane(yuv_file, buf.img_addr.addr[0], buf.img_addr.addr[1], buf.img_info.size[0],
 				 buf.img_info.size[1]);
 	}

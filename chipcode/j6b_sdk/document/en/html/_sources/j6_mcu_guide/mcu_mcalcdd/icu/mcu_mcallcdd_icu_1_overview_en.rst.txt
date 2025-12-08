@@ -3,7 +3,7 @@ Overview
 
 Assumptions and Limitations
 ---------------------------------------------------------------------
-- The J6 MCU ICU module depends on several other modules: MCU, PORT, and EcuM.
+- The J6 MCU ICU module depends on several other modules: MCU, PORT, and EcuC.
 - The ICU driver depends on the system clock, pre-divider, and PLL. Therefore, the length of the ICU timer scale depends on the clock settings in the MCU module.
 - The ICU driver is not responsible for setting the global clock, global pre-divider, and PLL registers during initialization. This must be done by the MCU module. The ICU driver only configures local (ICU peripheral-specific) clocks, pre-dividers, etc.
 - The ICU driver uses interrupts, so it depends on the OS for configuring the interrupt source. The OS will only provide callback function.

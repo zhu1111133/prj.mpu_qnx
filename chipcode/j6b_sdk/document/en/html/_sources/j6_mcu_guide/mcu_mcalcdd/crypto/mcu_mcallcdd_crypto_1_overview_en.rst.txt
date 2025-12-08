@@ -12,7 +12,8 @@ Assumptions and Limitations
 - It is not allowed for multiple tasks to perform Crypto operations simultaneously using the same Job with the same JobId.
 - The generation of RSA keys may take up to several seconds, please arrange task scheduling appropriately.
 - Other constraints are detailed in the :doc:`Integration Guide <./mcu_mcallcdd_crypto_4_integration_en>` under the section:  :ref:`Algorithm Input and Output Restrictions <section-constraints>`.
-- The driver does not support the following functions: Crypto_CertificateVerify, Crypto_CertificateParse, and Crypto_RandomSeed.
+- The driver-implemented interfaces for Crypto_CertificateVerify, Crypto_CertificateParse, and Crypto_RandomSeed only return E_NOT_OK and do not support actual functionality.
+- In the CRYPTO_MACVERIFY service, the unit of the input parameter secondaryInputLength (used to pass the MAC length) is bits, not bytes. For example: if the MAC length to be passed is 16 bytes, the secondaryInputLength parameter should be 128 bits.
 
 Dependencies
 ---------------------------------------------------------------------
@@ -34,6 +35,13 @@ File List
  * McalCdd/Crypto/src/Crypto.c
 
 
+* HSM log Files 
+
+ * Service/HsmLog/inc/HsmLog.h
+ * Service/HsmLog/src/HsmLog.c
+
+
+
 * Crypto Generated Files (Taking j6b_onebox_evm as an example, determine the directory based on the specific module type.)
 
  * Config/McalCdd/project_onebox_evm_6b/j6b_onebox_evm/output/include/Crypto_Cfg.h
@@ -42,8 +50,16 @@ File List
 
 File Diagram
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+* Crypto file struct
+
 .. image:: media_en/file_struct.png
     :align: center
+
+* HSM log file struct
+
+.. image:: media_en/hsmlog_file_struct.png
+    :align: center
+
 
 Descriptions
 ---------------------------------------------------------------------

@@ -545,6 +545,10 @@ static int module_mcfe_usecase_process_event(module_mcfe_usecase_config_t *confi
 	if (event == MODULE_MCFE_EVENT_OUT_BUFFER_READY) {
 		if (config->output_config.output_mode != OUT_FORMAT_AXI_OUTPUT_MODE_DISABLE) {
 			config->swap_failed = true;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			//todo check j6e/p
+			module_mcfe_usecase_check_out_buffer(config);
+#endif
 		}
 	}
 	return rc;
