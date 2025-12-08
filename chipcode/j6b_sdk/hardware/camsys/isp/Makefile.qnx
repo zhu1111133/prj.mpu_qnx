@@ -62,7 +62,7 @@ EXTRA_SRCVPATH += $(PROJECT_ROOT)/isp/isp_base/util/logger
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/isp/isp_base/util/math
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/isp/isp_base/util/pool
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/isp/isp_base/util/queue
-# ifeq ($(J6E),y)
+ifeq ($(J6E),y)
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/isp/isp_stl
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/isp/isp_stl/isp_ds/src
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/isp/isp_stl/isp_ds/src/helper
@@ -71,7 +71,7 @@ EXTRA_SRCVPATH += $(PROJECT_ROOT)/isp/isp_stl/isp_ds/src/mechanism
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/isp/isp_stl/isp_ds/src/mechanism/fit
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/isp/isp_stl/isp_ds/src/util
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/isp/isp_stl/isp_ds/src/wrapper
-# endif
+endif
 
 EXTRA_INCVPATH += $(PROJECT_ROOT)/vpf/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/sensor/inc
