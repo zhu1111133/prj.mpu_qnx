@@ -12,22 +12,22 @@ else
 fi
 
 # --- Step 1: Set MAC on physical interface first ---
-if ifconfig -a | grep -q "dwceqos1"; then
-    echo "Setting MAC address for dwceqos1..."
-    ifconfig dwceqos1 ether 02:51:52:00:00:0B
+if ifconfig -a | grep -q "dwceqos0"; then
+    echo "Setting MAC address for dwceqos0..."
+    ifconfig dwceqos0 ether 02:51:52:00:00:0B
 else
-    echo "Warning: Interface dwceqos1 not found, skipping MAC address configuration."
+    echo "Warning: Interface dwceqos0 not found, skipping MAC address configuration."
 fi
 
 # --- Step 2: Create VLAN interface if needed ---
-if ! ifconfig -a | grep -q "dwceqos1.62"; then
-    echo "Creating network interface dwceqos1.62..."
-    ifconfig dwceqos1.62 create
+if ! ifconfig -a | grep -q "dwceqos0.62"; then
+    echo "Creating network interface dwceqos0.62..."
+    ifconfig dwceqos0.62 create
 fi
 
 # --- Step 3: Configure VLAN IP ---
-echo "Configuring IP for dwceqos1.62..."
-ifconfig dwceqos1.62 inet 192.168.62.11 netmask 255.255.255.0 up
+echo "Configuring IP for dwceqos0.62..."
+ifconfig dwceqos0.62 inet 192.168.62.11 netmask 255.255.255.0 up
 
 # --- Step 4: Run VRTE startup if available ---
 if [ -f /opt/vrte/etc/startup.sh ]; then

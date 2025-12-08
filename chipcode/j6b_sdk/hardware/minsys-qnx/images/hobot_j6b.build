@@ -61,9 +61,9 @@
 
 	waitfor /dev/service_ctl 10
 
-	waitfor /dev/pf
-	pfctl -f /etc/pf.conf
-	pfctl -e
+	# waitfor /dev/pf
+	# pfctl -f /etc/pf.conf
+	# pfctl -e
 
 	[+session] ksh &
 
