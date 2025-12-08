@@ -64,12 +64,23 @@ steps:
     displayName: Build and run doxygen for ${{ parameters.DOXYGEN_VARIANT }}
     target: ${{ parameters.VARIANT.doxygen.docker_image }}
 
+  - task: ArchiveFiles@2
+    displayName: Compress doxygen documentation for ${{ parameters.DOXYGEN_VARIANT }}
+    inputs:
+      rootFolderOrFile: $(Build.Repository.LocalPath)/_build/${{ parameters.DOXYGEN_VARIANT}}/doc/doxygen
+      includeRootFolder: false     
+      archiveType: 'tar'
+      tarCompression: 'gz'
+      archiveFile: $(Build.Repository.LocalPath)/_build/${{ parameters.DOXYGEN_VARIANT }}/doc/doxygen.tar.gz
+      replaceExistingArchive: true
+      verbose: true
+
   - task: CopyFiles@2
     displayName: Copy doxygen artifacts for ${{ parameters.DOXYGEN_VARIANT }}
     inputs:
-      SourceFolder: $(Build.Repository.LocalPath)/_build/${{parameters.DOXYGEN_VARIANT}}
+      SourceFolder: $(Build.Repository.LocalPath)/_build/${{parameters.DOXYGEN_VARIANT}}/doc
       Contents: |
-        doc/**
+        doxygen.tar.gz
       TargetFolder: $(Build.ArtifactStagingDirectory)/${{parameters.DOXYGEN_VARIANT}}
       preserveTimestamp: true
 
