@@ -625,20 +625,20 @@ bool initialize_ipc()
         if (ret < 0) 
         {
             printf("Channel[] failed with hb_ipcfhal_getchan_byjson!\n");
-            return;
+            
         }
 
         ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
         if (ret < 0) { 
             printf(" Channel[] failed with hb_ipcfhal_init!\n"); 
-            return;
+            
         }
 
         ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
         if (ret < 0)
         {
             printf("Channel failed with hb_ipcfhal_config!\n");
-            return;
+           
         }
         flag_initialized_tx = true;
     }
@@ -661,14 +661,14 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<ui
     int32_t timeout_ms = 8000;
     int recv_ret = hb_ipcfhal_recv(response_msg.data(), response_msg.size(), timeout_ms, &ipcf_generic_ch);
   
-    if (recv_ret != -IPCF_HAL_E_TIMEOUT && ret < 0)
+    if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
      {
-             printf("Recv failed: ret=%d\n",ret);
+             printf("Recv failed: ret=%d\n",recv_ret);
 
     } 
     else if (recv_ret == -IPCF_HAL_E_TIMEOUT)
     {
-            printf("Recv timeout: ret=%d\n", ret);
+            printf("Recv timeout: ret=%d\n", recv_ret);
 
     }
     else 
