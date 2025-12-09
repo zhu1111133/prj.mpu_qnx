@@ -1,8 +1,7 @@
 # init.rc
 
-#service secpolpush /bin/secpolpush
-    #oneshot
-    #class early
+# Add this to the beginning of your init_qnx.rc file
+include /etc/slm/policies.te
 
 service slog /bin/slogger2
     waitfor /dev/shmem/slogger2
