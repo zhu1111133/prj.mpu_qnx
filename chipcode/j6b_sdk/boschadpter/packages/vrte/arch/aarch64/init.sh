@@ -25,9 +25,11 @@ if ! ifconfig -a | grep -q "dwceqos0.62"; then
     ifconfig dwceqos0.62 create
 fi
 
-# --- Step 3: Configure VLAN IP ---
+# --- Step 3: Configure VLAN IP and ARP table---
 echo "Configuring IP for dwceqos0.62..."
 ifconfig dwceqos0.62 inet 192.168.62.11 netmask 255.255.255.0 up
+arp -d -a
+arp -s 192.168.62.31 02:51:52:00:00:1F
 
 # --- Step 4: Run VRTE startup if available ---
 if [ -f /opt/vrte/etc/startup.sh ]; then
