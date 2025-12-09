@@ -250,7 +250,7 @@ stages:
 
               SERVER_ID="artifactory-02"
               SERVER_URL="https://artifactory-02.boschdevcloud.com/artifactory/"
-              ARTIFACT_PATH="mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/"
+              ARTIFACT_PATH="mpc4-generic-temp-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/"
 
               echo "Uploading ppj fvg4 TAR file to Artifactory at: $ARTIFACT_PATH"
               jf rt upload "$(Build.ArtifactStagingDirectory)/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz" "$ARTIFACT_PATH" \
@@ -258,7 +258,7 @@ stages:
               --user="$(technical-user-name-artifactory-02)" \
               --password="$(technical-user-token-bdc-artifactory-02)" \
               --flat=true
-              PPJ_FGV4_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz"
+              PPJ_FGV4_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-temp-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz"
               echo "##vso[task.setvariable variable=ppj_fgv4_artifact;isOutput=true]PPJ_FGV4_ARTIFACT"
 
               echo "Uploading cpj nissan TAR file to Artifactory at: $ARTIFACT_PATH"
@@ -267,7 +267,7 @@ stages:
               --user="$(technical-user-name-artifactory-02)" \
               --password="$(technical-user-token-bdc-artifactory-02)" \
               --flat=true
-              # CPJ_NISSAN_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz"
+              # CPJ_NISSAN_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-temp-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz"
               # echo "##vso[task.setvariable variable=cpj_nissan_artifact;isOutput=true]CPJ_NISSAN_ARTIFACT"
             displayName: "Publish artifact to Artifactory"
 

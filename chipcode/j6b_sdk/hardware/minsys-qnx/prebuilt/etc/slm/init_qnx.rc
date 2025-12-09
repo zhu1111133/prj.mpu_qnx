@@ -25,7 +25,7 @@ service boardinfo /sbin/boardinfo
     depend service slog
     depend service secpolpush
 
-service emmc /sbin/devb-sdmmc-hobotj6x sdmmc partitions=on sdio addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk cache=5M,naming=0#@
+service emmc /sbin/devb-sdmmc-hobotj6x sdmmc partitions=on sdio addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk naming=0#@
     waitfor /dev/hd7
     class early
     depend service slog
