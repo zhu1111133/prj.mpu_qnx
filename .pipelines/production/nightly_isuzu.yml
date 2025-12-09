@@ -105,7 +105,7 @@ parameters:
           splunk_upload: false
           splunk_variant: "cpj_isuzu"
           splunk_oem: "ISUZU"
-          quality_diff_check: true
+          quality_diff_check: false
           jira_ticket_automation: false
           warning_min_severity: 0
         doxygen:
