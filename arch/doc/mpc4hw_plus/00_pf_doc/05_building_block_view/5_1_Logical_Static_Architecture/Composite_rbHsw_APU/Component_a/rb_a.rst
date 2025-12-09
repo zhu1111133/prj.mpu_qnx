@@ -40,7 +40,7 @@ Traceability
 ------------
 
 SWRS Requirements
-''''''''''''
+'''''''''''''''''
 
 .. table:: SWRS requirements (n.a.)
     :widths: auto
