@@ -1,5 +1,8 @@
 # init.rc
 
+# Add this to the beginning of your init_qnx.rc file
+include /etc/slm/policies.te
+
 service slog /bin/slogger2
     waitfor /dev/shmem/slogger2
     type slogger2_t
