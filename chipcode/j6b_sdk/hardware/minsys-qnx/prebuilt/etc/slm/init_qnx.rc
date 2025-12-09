@@ -264,7 +264,7 @@ service defaultip /system/bin/defaultip.sh
     depend service eth_ready
     oneshot
 
-service ddr_monitor /system/sbin/ddr_monitor
+#service ddr_monitor /system/sbin/ddr_monitor
 
 service add_pdma /system/sbin/resource_seed dma=dwc-pdma,0,13
     oneshot
