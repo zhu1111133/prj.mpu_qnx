@@ -33,11 +33,13 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
    // output.value = 0x04;
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
-    if (!initialize_ipc()) {
+    if (!g_ipc_is_ready) {
         printf(" initialize IPC failed.\n");
         promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
         return promise.get_future();
     }
+
+    
      const uint16_t did_to_request = 0x0457;
     std::vector<uint8_t> request_msg;
     request_msg.push_back(0x22); // SID
