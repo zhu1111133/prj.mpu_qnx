@@ -29,6 +29,8 @@ variables:
   - group: technical-user-credentials
   - template: ../vars/global_variables.yml
   - template: ../vars/containers.yml
+  - name: artifactory_path_base
+    value: "mcubin/test/$(Build.BuildId)"
 
 parameters:
   - name: branch_name
@@ -113,7 +115,10 @@ stages:
               git fetch
               git checkout ${{parameters.branch_name}}
 
-              # Copy the bins to mcubin/ppj_fvg4_a0 folder
+              # Copy the bins to mcubin/ppj_fvg4_a0 folder and push to Artifactory
+              # create directory to store files for Artifactory upload
+              mkdir -p $(Build.ArtifactStagingDirectory)/$(artifactory_path_base)
+
               artifacts=(${{join(' ',parameters.target_artifacts)}})
               for artifact in "${artifacts[@]}"
               do
@@ -121,27 +126,46 @@ stages:
                 if [[ $artifact == "BUILD_ghsarm_ppj_mpc4_base_b1_rel_app" ]]; then
                 
                   cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_mpc4_base_b1_rel_app/rpu_mpc4_ghsarm_app.bin $(Build.Repository.LocalPath)/mcubin/ppj_fvg4/rpu_ppj_fvg4_app_1b.bin
+                  # Stage for Artifactory upload
+                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_mpc4_base_b1_rel_app/rpu_mpc4_ghsarm_app.bin $(Build.ArtifactStagingDirectory)/$(artifactory_path_base)/ppj_fvg4/rpu_ppj_fvg4_app_1b.bin
+                  echo "source path: $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_mpc4_base_b1_rel_app/rpu_mpc4_ghsarm_app.bin target path: $(Build.ArtifactStagingDirectory)/$(artifactory_path_base)/ppj_fvg4/rpu_ppj_fvg4_app_1b.bin"
 
                   cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_mpc4_base_b1_rel_app/src/vinfo/vinfo.h $(Build.Repository.LocalPath)/mcubin/ppj_fvg4/build_version_info.h
+                  # Stage for Artifactory upload
+                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_mpc4_base_b1_rel_app/src/vinfo/vinfo.h $(Build.ArtifactStagingDirectory)/$(artifactory_path_base)/ppj_fvg4/build_version_info.h
 
                 elif [[ $artifact == "BUILD_ghsarm_ppj_mpc4S_plus_b1_rel_app" ]]; then
 
                   cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_mpc4S_plus_b1_rel_app/rpu_mpc4_ghsarm_app.bin $(Build.Repository.LocalPath)/mcubin/ppj_fvg4/rpu_ppj_fvg4_app_2b.bin
+                  # Stage for Artifactory upload
+                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_mpc4S_plus_b1_rel_app/rpu_mpc4_ghsarm_app.bin $(Build.ArtifactStagingDirectory)/$(artifactory_path_base)/ppj_fvg4/rpu_ppj_fvg4_app_2b.bin
 
                 elif [[ $artifact == "BUILD_ghsarm_Release_sbl" ]]; then
 
                   cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_Release_sbl/rpu_mpc4_ghsarm_sbl.bin $(Build.Repository.LocalPath)/mcubin/ppj_fvg4/rpu_ppj_fvg4_sbl.bin
+                  # Stage for Artifactory upload
+                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_Release_sbl/rpu_mpc4_ghsarm_sbl.bin $(Build.ArtifactStagingDirectory)/$(artifactory_path_base)/ppj_fvg4/rpu_ppj_fvg4_sbl.bin
 
                   cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_Release_sbl/sbl.pkg $(Build.Repository.LocalPath)/mcubin/ppj_fvg4/sbl.pkg
+                  # Stage for Artifactory upload
+                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_Release_sbl/sbl.pkg $(Build.ArtifactStagingDirectory)/$(artifactory_path_base)/ppj_fvg4/sbl.pkg
 
                 fi
               done
 
               # Cleanup mcu downloaded artifacts
               rm -rf $(Build.Repository.LocalPath)/artifacts
-              
+            displayName: 'Copy MCU binaries and stage for Artifactory upload'
+
+          # Upload to Artifactory using the template
+          - template: ../lib/sofa/jobs/utils/publish_artifacts_to_artifactory.yml
+            parameters:
+              source_file_pattern: "$(artifactory_path_base)/*"
+              target_repo_path: "mpc4-conan-temp-local/$(artifactory_path_base)/$(Build.BuildId)/ppj_fvg4/"
+
+          - script: |
               # Add, commit and push the changes 
-              git add mcubin/
-              git commit -m 'MPCGIV-3738 Sync new binaries for nightly build'
-              git push origin ${{parameters.branch_name}}
+              #git add mcubin/
+              #git commit -m 'MPCGIV-3738 Sync new binaries for nightly build'
+              #git push origin ${{parameters.branch_name}}
             displayName: 'Checkout develop branch and Commit mcu changes'
