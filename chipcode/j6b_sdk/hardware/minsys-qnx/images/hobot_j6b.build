@@ -354,7 +354,6 @@ fi
 [uid=0 gid=0 perms=0555] /lib/dll/secpol-preload.so=secpol-preload.so  # only for debug (additional lib due to secpolgenerate)
 [uid=0 gid=0 perms=0555] /lib/libsecpol-gen.so.1=libsecpol-gen.so.1  # only for debug (additional lib due to secpolgenerate)
 [uid=0 gid=0 perms=0555] /lib/libtracelog.so.1=libtracelog.so.1
-# Add this line after line 348 where init_qnx.rc is defined
 [uid=0 gid=0 perms=644] /etc/slm/policies.te=../../../hbre/hbutils/security_policies/policy
 
 ################################################################################################

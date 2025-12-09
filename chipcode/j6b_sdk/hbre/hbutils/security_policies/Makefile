@@ -7,7 +7,7 @@ build:
 all:
 install:
 	$(Q)mkdir -p ${OUT_DIR}
-	secpolcompile -o ${OUT_DIR}/secpol.bin policy default
+	secpolcompile -o ${OUT_DIR}/secpol.bin ../../../../../system/security/security_policies/policy default
 	$(Q)mkdir -p ${SRC_INSTALL_DIR}/proc/boot/
 
 	$(Q)install -d ${SRC_INSTALL_DIR}/proc/boot/
