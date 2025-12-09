@@ -283,7 +283,7 @@ service add_mdma /system/sbin/resource_seed dma=dwc-mdma,0,1
 #    type videosys_t
 #    id 1001 1001
 
-service camsys /system/sbin/camsys 
+service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
     depend service hb_mem_mgr
     depend service reset
     depend service pinctrl
