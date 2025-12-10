@@ -144,7 +144,7 @@ stages:
                   cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_mpc4_base_b1_rel_app/rpu_mpc4_ghsarm_app.bin $(Build.ArtifactStagingDirectory)/$(artifactory_path_base)/ppj_fvg4/rpu_ppj_fvg4_app_1b.bin
 
                   # Stage for Artifactory upload
-                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_mpc4_base_b1_rel_app/src/vinfo/vinfo.h $(Build.ArtifactStagingDirectory)/$(artifactory_path_base)/ppj_fvg4/build_version_info.h
+                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_mpc4_base_b1_rel_app/src/vinfo/vInfo.h $(Build.ArtifactStagingDirectory)/$(artifactory_path_base)/ppj_fvg4/build_version_info.h
 
                 elif [[ $artifact == "BUILD_ghsarm_ppj_mpc4S_plus_b1_rel_app" ]]; then
 
