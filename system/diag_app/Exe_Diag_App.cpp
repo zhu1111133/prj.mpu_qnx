@@ -58,7 +58,11 @@
 #define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
 
 // Define the custom ioctl commands
-#define DWCEQOS_CMD_TESTMODE   1000  // write command
+#define DWCEQOS_CMD_TESTMODE1       1000  // write command
+#define DWCEQOS_CMD_TESTMODE2       1001
+#define DWCEQOS_CMD_TESTMODE4       1003
+#define DWCEQOS_CMD_TESTMODE5       1004
+#define DWCEQOS_CMD_EXITTESTMODE    1005
 #define DWCEQOS_CMD_LINKSTATUS 1006  // write command
 #define DWCEQOS_CMD_SQI 1007 // write command
 
@@ -157,12 +161,32 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 }
 
 // Function to set test mode
-static int set_test_mode(int fd, uint32_t test_mode_value)
+static int set_test_mode(int fd, uint32_t test_mode_value,uint8_t current_request)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
-    strncpy(ifd.ifd_name, "dwceqos1", IFNAMSIZ);
-    ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE;
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    switch(current_request)
+    {
+        case 2:
+        case 4:  
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE1;
+            break;
+        case 5:
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE2;
+            break;
+        case 6:  
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE4;
+            break;
+        case 7:
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE5;
+            break;
+        case 8:
+            ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
+        Default:
+            ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
+            break;
+    }
     ifd.ifd_len = sizeof(uint32_t);
     ifd.ifd_data = &test_mode_value;
 
@@ -175,7 +199,7 @@ static int read_link_status(int fd, char link_status)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
-    strncpy(ifd.ifd_name, "dwceqos1", IFNAMSIZ);
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_LINKSTATUS;
     ifd.ifd_len = sizeof(char);
     ifd.ifd_data = &link_status;
@@ -189,7 +213,7 @@ static int read_SQI_status(int fd, char SQI_status)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
-    strncpy(ifd.ifd_name, "dwceqos1", IFNAMSIZ);
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_SQI;
     ifd.ifd_len = sizeof(char);
     ifd.ifd_data = &SQI_status;
@@ -279,6 +303,26 @@ static void *ipc_rx_pthread(void *argv)
             }
             else if (mcu_flag == 0x03){
                 g_send_requested = 0x03;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x04){
+                g_send_requested = 0x04;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x05){
+                g_send_requested = 0x05;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x06){
+                g_send_requested = 0x06;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x07){
+                g_send_requested = 0x07;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x08){
+                g_send_requested = 0x08;
                 printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
             }
             else
@@ -415,7 +459,7 @@ static void *ipc_tx_pthread(void *argv)
             
         } else if (current_request == 0x02) {
             //test mode
-            int set_ret = set_test_mode(fd, test_mode_value);
+            int set_ret = set_test_mode(fd, test_mode_value, current_request);
             if (set_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
                 printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
@@ -432,6 +476,16 @@ static void *ipc_tx_pthread(void *argv)
             } else {
                 snprintf((char*)tx_data, sizeof(tx_data), "SP:%u", SQI_status);
                 printf("Thread[%d] SQI_status mode set successfully to: %u\n", arg->num, SQI_status);
+            }
+        } else if (current_request >= 0x04) {
+            //test mode
+            int set_ret = set_test_mode(fd, test_mode_value, current_request);
+            if (set_ret < 0) {
+                snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
+                printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
+            } else {
+                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", test_mode_value);
+                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, test_mode_value);
             }
         }
         else{
@@ -802,6 +856,7 @@ int main(int argc, char **argv)
         ara::core::ErrorCode ec{rt.Error()};
         return EXIT_FAILURE;
     }
+
     
      if (initialize_ipc())
     {
@@ -817,6 +872,7 @@ int main(int argc, char **argv)
     }
     
 
+
     auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
     if (signal_ret == SIG_ERR)
     {
@@ -829,7 +885,7 @@ int main(int argc, char **argv)
         fprintf(stderr, "[ERROR] Failed to register SIGTERM handler\n");
         return EXIT_FAILURE;
     }
-    
+
     Executable::App app(Executable::COMPONENT_CONTEXT);
     app.Init();
 
