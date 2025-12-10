@@ -3,7 +3,14 @@ set -e
 project_variant=$1
 
 copy_rpu_bin () {
-    ARTIFACTORY_BASE_URL_PPJ_NIGHTLY_SYNC="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test/20251210.1"
+    if [ -f "${ROOT_PATH}/build/core/ppj_nightly_sync_id.txt" ]; then
+        PPJ_NIGHTLY_SYNC_ID=$(cat "${ROOT_PATH}/build/core/ppj_nightly_sync_id.txt")
+        echo "Using PPJ_NIGHTLY_SYNC_ID from file: $PPJ_NIGHTLY_SYNC_ID"
+    else
+        echo "PPJ_NIGHTLY_SYNC_ID file not found."
+        return 1
+    fi
+    ARTIFACTORY_BASE_URL_PPJ_NIGHTLY_SYNC="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test/${PPJ_NIGHTLY_SYNC_ID}"
     ARTIFACTORY_BASE_URL_PPJ_DV="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test/ppj_dv_variant/20251210"
     ARTIFACTORY_BASE_URL_CPJ_NISSAN="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test/cpj_nissan/20251210"
     ARTIFACTORY_BASE_URL_RECOVERY="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test/recovery/20251210"
