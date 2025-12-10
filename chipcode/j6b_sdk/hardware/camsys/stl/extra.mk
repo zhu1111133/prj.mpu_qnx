@@ -3,11 +3,11 @@ EXTRA_SRCVPATH += $(PROJECT_ROOT)/stitch_stl/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/ynr_stl/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/gdc_stl/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/pym_stl/
-#ifdef J6B
-#EXTRA_SRCVPATH += $(PROJECT_ROOT)/cim_stl_v2/
-#else
+ifdef J6B
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/cim_stl_v2/
+else
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/cim_stl/
-#endif
+endif
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/vio_stl/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../lpwm_j6/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../mipi/
