@@ -1,7 +1,7 @@
 .. _ota_dia_session_control:
 
 OTA DIA Session control service - Program session
-=================================
+=================================================
 The Diagnostic Session control service will switch the ECU to the requested diagnostic session.
 There shall always be one diagnostic session active in ECU.
 The following chapter describes all requirements for `OTA dia session control reprogram session`.
