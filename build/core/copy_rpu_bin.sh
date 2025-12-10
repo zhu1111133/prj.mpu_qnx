@@ -3,8 +3,10 @@ set -e
 project_variant=$1
 
 copy_rpu_bin () {
-    ARTIFACTORY_BASE_URL="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test/20251208_1"
-    ARTIFACTORY_BASE_URL_RECOVERY="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test/recovery"
+    ARTIFACTORY_BASE_URL_PPJ_NIGHTLY_SYNC="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test/20251210.1"
+    ARTIFACTORY_BASE_URL_PPJ_DV="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test/ppj_dv_variant/20251210"
+    ARTIFACTORY_BASE_URL_CPJ_NISSAN="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test/cpj_nissan/20251210"
+    ARTIFACTORY_BASE_URL_RECOVERY="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-temp-local/mcubin/test/recovery/20251210"
     CUSTOMER=${RB_CUSTOMER_NAME}
 
     echo "rb_customer name is:$RB_CUSTOMER_NAME"
@@ -14,22 +16,31 @@ copy_rpu_bin () {
     #choose the customer bin folder
     if [ "$DV_VARIANT" = "true" ]; then
         VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}_dv" | tr '[:upper:]' '[:lower:]')
+        ARTIFACTORY_BASE_URL="${ARTIFACTORY_BASE_URL_PPJ_DV}"
     else
         VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}" | tr '[:upper:]' '[:lower:]')
+        if [ "$CUSTOMER" = "ppj_fvg4" ]; then # for ppj_fvg4 project
+            ARTIFACTORY_BASE_URL="${ARTIFACTORY_BASE_URL_PPJ_NIGHTLY_SYNC}"
+        elif [ "$CUSTOMER" = "cpj_nissan" ]; then # for cpj_nissan project
+            ARTIFACTORY_BASE_URL="${ARTIFACTORY_BASE_URL_CPJ_NISSAN}"
+        else
+            echo "Error: Unknown customer '$CUSTOMER'. Stopping build."
+            exit 1
+        fi
     fi
 
     RPU_BIN_IMAGE_NAME=$(echo "rpu_${CUSTOMER}" | tr '[:upper:]' '[:lower:]')
 
     local hw_variant=${project_variant%%_*}
     
-    if [ -z "$project_variant" ]; then # for ppj project"
+    if [ -z "$project_variant" ]; then # no project variant used
         SOURCE_RPU_APP_BIN_1B="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"
         SOURCE_RPU_APP_BIN_2B="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
     elif [ "$hw_variant" = "1b" ]; then # customer hardware 1 box
         SOURCE_RPU_APP_BIN_1B="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_${project_variant}.bin"
         SOURCE_RPU_APP_BIN_2B="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
-    else # customer hardware 2bxox
-        SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_ARTIFACTORY_BASE_URLPATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"
+    else # customer hardware 2box
+        SOURCE_RPU_APP_BIN_1B="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"
         SOURCE_RPU_APP_BIN_2B="${ARTIFACTORY_BASE_URL}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_${project_variant}.bin"
     fi
     
@@ -52,18 +63,18 @@ copy_rpu_bin () {
 
     #copy 1 box app bin
     copy_bin ${SOURCE_RPU_APP_BIN_1B} ${TARGET_RPU_APP_BIN_1B}
-    copy_bin ${SOURCE_RPU_APP_BIN_1B} ${TARGET_CUST_APP_BIN_1B}
+    copy_bin ${TARGET_RPU_APP_BIN_1B} ${TARGET_CUST_APP_BIN_1B}
 
     #copy 2 box app bin
     copy_bin ${SOURCE_RPU_APP_BIN_2B} ${TARGET_RPU_APP_BIN_2B}
-    copy_bin ${SOURCE_RPU_APP_BIN_2B} ${TARGET_CUST_APP_BIN_2B}
+    copy_bin ${TARGET_RPU_APP_BIN_2B} ${TARGET_CUST_APP_BIN_2B}
     
     copy_bin ${SOURCE_RPU_APP_RECOVERY_BIN} ${TARGET_RPU_APP_RECOVERY_BIN}
-    copy_bin ${SOURCE_RPU_APP_RECOVERY_BIN} ${TARGET_CUST_APP_RECOVERY_BIN}
+    copy_bin ${TARGET_RPU_APP_RECOVERY_BIN} ${TARGET_CUST_APP_RECOVERY_BIN}
     
     #copy sbl bin which supports both 1box amd 2 box
     copy_bin ${SOURCE_RPU_SBL_BIN} ${TARGET_RPU_SBL_BIN}
-    copy_bin ${SOURCE_RPU_SBL_BIN} ${TARGET_CUST_SBL_BIN}
+    copy_bin ${TARGET_RPU_SBL_BIN} ${TARGET_CUST_SBL_BIN}
 
     #copy sbl pkg which supports both 1box amd 2 box
     copy_bin ${SOURCE_RPU_SBL_PKG} ${TARGET_RPU_SBL_PKG}
