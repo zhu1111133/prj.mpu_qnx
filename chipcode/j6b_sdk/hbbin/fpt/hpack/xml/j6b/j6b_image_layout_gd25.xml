@@ -39,9 +39,9 @@
 			<rsvd1>0x00</rsvd1>
 			<version>0x0001</version>
 			<jump_flag>0x32ce6559</jump_flag>
-			<slot_a_validity>0x32ce6559</slot_a_validity>
-			<slot_b_validity>0x32ce6559</slot_b_validity>
-			<slot_r_validity>0x32ce6559</slot_r_validity>
+			<slot_a_validity>0xcd319aa6</slot_a_validity>
+			<slot_b_validity>0xcd319aa6</slot_b_validity>
+			<slot_r_validity>0xcd319aa6</slot_r_validity>
 			<retry_limit>0x04</retry_limit>
 		</IVF_A>
 	</Format_IVF>
