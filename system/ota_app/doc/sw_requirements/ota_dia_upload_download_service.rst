@@ -1,7 +1,7 @@
 .. _ota_dia_upload_download_service :
 
 OTA DIA Upload download - 34/36/37
-=================================
+==================================
 
 The following chapter describes all requirements for `OTA dia upload download service`.
 

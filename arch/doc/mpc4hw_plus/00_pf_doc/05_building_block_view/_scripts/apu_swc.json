@@ -1,0 +1,95 @@
+{
+    "current_version": "0.1",
+    "project": "APU_SWClusters",
+    "versions": {
+        "0.1": {
+            "needs": {
+                "ARCH_SW_COMP_Driving_ID": {
+                    "id": "ARCH_SW_COMP_Driving_ID",
+                    "is_need": true,
+                    "status": "Draft",
+                    "safety_integrity_level": "TBD",
+                    "security_releavance": "TBD",
+                    "cpu_budget": "TBD",
+                    "ram_budget": "TBD",
+                    "rom_budget": "xxx MB",
+                    "tags": [
+                        "APU_SwCluster",
+                        "Driving"
+                    ],
+                    "title": "SwC_DRV",
+                    "type": "arch-sw-comp",
+                    "description": "Driving software cluster is responsible for Pre processing radar locations, video objects & video lanes Creation of Environmental model of ego vehicle Situation analysis of ego vehicle Post processing of data to match customer interfaces Target Selection, Threat Assessment and Tracker:\n"
+                },
+                "ARCH_SW_COMP_AOS_ID": {
+                    "id": "ARCH_SW_COMP_AOS_ID",
+                    "is_need": true,
+                    "status": "Draft",
+                    "safety_integrity_level": "TBD",
+                    "security_releavance": "TBD",
+                    "cpu_budget": "TBD",
+                    "ram_budget": "TBD",
+                    "rom_budget": "TBD",
+                    "tags": [
+                        "APU_SwCluster",
+                        "AOS"
+                    ],
+                    "title": "SwC_AOS",
+                    "type": "arch-sw-comp",
+                    "description": "AOS (Automotive Operating System) is a AOS SDK for developing and running ADAS/AD applications comprising a runtime for Adaptive Platform/POSIX based platforms and development tools. It enables software engineers to develop AD applications with the highest standards in safety, security, performance, efficiency, maintainability, and usability.:\n"
+                },
+                "ARCH_SW_COMP_VRTE_ID": {
+                    "id": "ARCH_SW_COMP_VRTE_ID",
+                    "is_need": true,
+                    "status": "Draft",
+                    "safety_integrity_level": "TBD",
+                    "security_releavance": "TBD",
+                    "cpu_budget": "TBD",
+                    "ram_budget": "TBD",
+                    "rom_budget": "xxx MB",
+                    "tags": [
+                        "APU_SwCluster",
+                        "VRTE"
+                    ],
+                    "title": "SwC_VRTE",
+                    "type": "arch-sw-comp",
+                    "description": "VRTE stands for Vehicle Runtime Environment. It is a software framework used for developing and executing Adaptive AUTOSAR applications . VRTE provides a runtime environment for running Adaptive AUTOSAR software components on target ECUs (Electronic Control Units). It supports features such as communication, scheduling, and resource management. VRTE is designed to enable the integration and execution of Adaptive AUTOSAR applications in a distributed and heterogeneous system.:\n"
+                },
+                "ARCH_SW_COMP_QNX_Kernel_BSP_ID": {
+                    "id": "ARCH_SW_COMP_QNX_Kernel_BSP_ID",
+                    "is_need": true,
+                    "status": "Draft",
+                    "safety_integrity_level": "TBD",
+                    "security_releavance": "TBD",
+                    "cpu_budget": "TBD",
+                    "ram_budget": "TBD",
+                    "rom_budget": "xxx MB",
+                    "tags": [
+                        "APU_SwCluster",
+                        "QNX_Kernel_BSP"
+                    ],
+                    "title": "SwC_QNX_BSP",
+                    "type": "arch-sw-comp",
+                    "description": "QNX Neutrino RTOS is to deliver the open systems POSIX API in a robust, scalable form suitable for a wide range of systems from tiny, resource-constrained embedded systems to high-end distributed computing environments. the OS supports several processor families, including X86 and ARM. A microkernel OS is structured as a tiny kernel that provides the minimal services A Board Support Package, customized for TDAV4H QNX partition:\n"
+                },
+                "ARCH_SW_COMP_VRTE_AOS_Gateways_ID": {
+                    "id": "ARCH_SW_COMP_VRTE_AOS_Gateways_ID",
+                    "is_need": true,
+                    "status": "Draft",
+                    "safety_integrity_level": "TBD",
+                    "security_releavance": "TBD",
+                    "cpu_budget": "TBD",
+                    "ram_budget": "TBD",
+                    "rom_budget": "xxx MB",
+                    "tags": [
+                        "APU_SwCluster",
+                        "VRTE_AOS_Gateways"
+                    ],
+                    "title": "SwC_VRTE_AOS_GW",
+                    "type": "arch-sw-comp",
+                    "description": "VRTE AOS Gateways are components that facilitate communication between the VRTE (Vehicle Runtime Environment) and the AOS (Automotive Operating System). These gateways serve as interfaces between the two systems, enabling the exchange of data and messages. The VRTE AOS Gateways play a crucial role in integrating Adaptive AUTOSAR applications running on VRTE with the AOS framework.:\n"
+                }
+            }
+        }
+    }
+}
