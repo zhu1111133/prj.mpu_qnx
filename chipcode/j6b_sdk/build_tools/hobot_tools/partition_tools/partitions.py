@@ -168,160 +168,160 @@ class pack_img(paral):
 
         mod.info("make img -> {} success".format(mod["name"]))
 
-def make_disk_img(self, mod):
-    mod.info("start make disk img -> {}".format(mod["name"]))
+    def make_disk_img(self, mod):
+        mod.info("start make disk img -> {}".format(mod["name"]))
 
-    os.makedirs(os.path.dirname(mod["out"]), exist_ok=True)
-    disk_img = mod["out"]
+        os.makedirs(os.path.dirname(mod["out"]), exist_ok=True)
+        disk_img = mod["out"]
 
-    if os.path.isfile(disk_img):
-        os.remove(disk_img)
+        if os.path.isfile(disk_img):
+            os.remove(disk_img)
 
-    # -------------------------------------------------------------
-    # MCU BASE IMAGE MODE
-    # -------------------------------------------------------------
-    if "base" in mod.keys():
-        if not os.path.isfile(mod["base"]):
-            mod.error(f"{mod['base']} not exist")
-            sys.exit(-1)
+        # -------------------------------------------------------------
+        # MCU BASE IMAGE MODE
+        # -------------------------------------------------------------
+        if "base" in mod.keys():
+            if not os.path.isfile(mod["base"]):
+                mod.error(f"{mod['base']} not exist")
+                sys.exit(-1)
 
-        mod.info(f"[MCU MODE] Base image: {mod['base']}")
-        shutil.copyfile(mod["base"], disk_img)
+            mod.info(f"[MCU MODE] Base image: {mod['base']}")
+            shutil.copyfile(mod["base"], disk_img)
 
-        disk_f = open(disk_img, 'rb+')
+            disk_f = open(disk_img, 'rb+')
 
-        for mod_name in mod["base_diff"]:
-            dmod = self.conf[mod_name]
-            d_part = self.load_part_conf(dmod)
+            for mod_name in mod["base_diff"]:
+                dmod = self.conf[mod_name]
+                d_part = self.load_part_conf(dmod)
 
-            file_size = os.path.getsize(dmod["out"])
-            padding_size = d_part['size'] - file_size
+                file_size = os.path.getsize(dmod["out"])
+                padding_size = d_part['size'] - file_size
 
+                mod.info(
+                    f"[MCU MODE] Diff image '{mod_name}' -> "
+                    f"img={dmod['out']} "
+                    f"offset=0x{d_part['start']:X} "
+                    f"part_size={d_part['size']} "
+                    f"file_size={file_size} "
+                    f"padding={padding_size}"
+                )
+
+                disk_f.seek(d_part["start"])
+
+                padding_data = b'\x00' * padding_size
+                with open(dmod["out"], 'rb') as f:
+                    data_to_write = f.read() + padding_data
+
+                    # For backup partitions like mcu_a and mcu_b
+                    if not d_part["bak_diff"] and d_part["part_type"] in ["BAK", "AB"]:
+                        data_to_write += data_to_write
+
+                disk_f.write(data_to_write)
+
+                mod.info(
+                    f"[MCU MODE] WROTE diff image '{mod_name}' at 0x{d_part['start']:X}"
+                )
+
+            disk_f.close()
+            mod.info("make disk img -> {} success".format(mod["name"]))
+            return
+
+        # -------------------------------------------------------------
+        # NORMAL DISK IMAGE MODE
+        # -------------------------------------------------------------
+        boot_img = mod["boot"]
+        disk_conf = self.load_part_conf(mod)
+
+        disk_f = open(disk_img, 'wb')
+
+        with open(boot_img, 'rb') as f:
+            boot_size = os.path.getsize(boot_img)
             mod.info(
-                f"[MCU MODE] Diff image '{mod_name}' -> "
-                f"img={dmod['out']} "
-                f"offset=0x{d_part['start']:X} "
-                f"part_size={d_part['size']} "
-                f"file_size={file_size} "
-                f"padding={padding_size}"
+                f"[DISK BUILD] BOOT image = {boot_img}, size = {boot_size}"
             )
+            disk_f.write(f.read())
 
-            disk_f.seek(d_part["start"])
+        part_no = 1
 
-            padding_data = b'\x00' * padding_size
-            with open(dmod["out"], 'rb') as f:
-                data_to_write = f.read() + padding_data
+        for part_name, part_conf in disk_conf.items():
+            if part_no != part_conf["part_num"]:
+                mod.error("{}: part number {} != {}".format(
+                    part_name, part_no, part_conf["part_num"]))
+                sys.exit(1)
 
-                # For backup partitions like mcu_a and mcu_b
-                if not d_part["bak_diff"] and d_part["part_type"] in ["BAK", "AB"]:
-                    data_to_write += data_to_write
-
-            disk_f.write(data_to_write)
-
-            mod.info(
-                f"[MCU MODE] WROTE diff image '{mod_name}' at 0x{d_part['start']:X}"
-            )
-
-        disk_f.close()
-        mod.info("make disk img -> {} success".format(mod["name"]))
-        return
-
-    # -------------------------------------------------------------
-    # NORMAL DISK IMAGE MODE
-    # -------------------------------------------------------------
-    boot_img = mod["boot"]
-    disk_conf = self.load_part_conf(mod)
-
-    disk_f = open(disk_img, 'wb')
-
-    with open(boot_img, 'rb') as f:
-        boot_size = os.path.getsize(boot_img)
-        mod.info(
-            f"[DISK BUILD] BOOT image = {boot_img}, size = {boot_size}"
-        )
-        disk_f.write(f.read())
-
-    part_no = 1
-
-    for part_name, part_conf in disk_conf.items():
-        if part_no != part_conf["part_num"]:
-            mod.error("{}: part number {} != {}".format(
-                part_name, part_no, part_conf["part_num"]))
-            sys.exit(1)
-
-        # Determine module name
-        if part_name in self.conf.keys():
-            sub_mod_name = part_name
-        elif part_name.endswith("_b"):
-            sub_mod_name = part_name[:-len("_b")] + "_a"
-        elif part_name.endswith("_bak"):
-            sub_mod_name = part_name[:-len("_bak")]
-
-        if sub_mod_name not in self.conf.keys():
-            mod.error(f"mod {sub_mod_name} not build")
-            sys.exit(1)
-
-        sub_mod = self.conf[sub_mod_name]
-
-        # Handle life image
-        if part_conf["life_img"]:
-            life_suffix = g_env["life_suffix"][g_env["life_level"]]
-            sub_mod_name = sub_mod_name + life_suffix
+            # Determine module name
+            if part_name in self.conf.keys():
+                sub_mod_name = part_name
+            elif part_name.endswith("_b"):
+                sub_mod_name = part_name[:-len("_b")] + "_a"
+            elif part_name.endswith("_bak"):
+                sub_mod_name = part_name[:-len("_bak")]
 
             if sub_mod_name not in self.conf.keys():
-                mod.error(f"life mod {sub_mod_name} not build")
+                mod.error(f"mod {sub_mod_name} not build")
                 sys.exit(1)
 
             sub_mod = self.conf[sub_mod_name]
 
-        sub_img = sub_mod["out"]
+            # Handle life image
+            if part_conf["life_img"]:
+                life_suffix = g_env["life_suffix"][g_env["life_level"]]
+                sub_mod_name = sub_mod_name + life_suffix
 
-        # file size
-        file_size = os.path.getsize(sub_img) if \
-            sub_img != "empty" and os.path.isfile(sub_img) else 0
+                if sub_mod_name not in self.conf.keys():
+                    mod.error(f"life mod {sub_mod_name} not build")
+                    sys.exit(1)
 
-        mod.info(
-            f"[DISK BUILD] Partition='{part_name}' "
-            f"module='{sub_mod_name}' img='{sub_img}'"
-        )
-        mod.info(
-            f"[DISK BUILD]   Offset=0x{part_conf['start']:X} "
-            f"Part Size={part_conf['size']} "
-            f"Image Size={file_size}"
-        )
+                sub_mod = self.conf[sub_mod_name]
 
-        disk_f.seek(part_conf["start"])
+            sub_img = sub_mod["out"]
 
-        # Empty partition
-        if sub_mod["out"] == "empty":
+            # file size
+            file_size = os.path.getsize(sub_img) if \
+                sub_img != "empty" and os.path.isfile(sub_img) else 0
+
             mod.info(
-                f"[EMPTY] Filling partition '{part_name}' at "
-                f"0x{part_conf['start']:X} with {part_conf['size']} bytes"
+                f"[DISK BUILD] Partition='{part_name}' "
+                f"module='{sub_mod_name}' img='{sub_img}'"
             )
-            fill_img(disk_f, part_conf['size'])
+            mod.info(
+                f"[DISK BUILD]   Offset=0x{part_conf['start']:X} "
+                f"Part Size={part_conf['size']} "
+                f"Image Size={file_size}"
+            )
+
+            disk_f.seek(part_conf["start"])
+
+            # Empty partition
+            if sub_mod["out"] == "empty":
+                mod.info(
+                    f"[EMPTY] Filling partition '{part_name}' at "
+                    f"0x{part_conf['start']:X} with {part_conf['size']} bytes"
+                )
+                fill_img(disk_f, part_conf['size'])
+                part_no += 1
+                continue
+
+            # Check image file exists
+            if not os.path.isfile(sub_img):
+                mod.error(f"img {sub_img} not exist!")
+                sys.exit(1)
+
+            mod.info(
+                f"[WRITE] Writing '{sub_img}' -> "
+                f"offset=0x{part_conf['start']:X}"
+            )
+
+            with open(sub_img, 'rb') as f:
+                while True:
+                    buf = f.read(MAX_BUFFER_100M)
+                    if not buf:
+                        break
+                    disk_f.write(buf)
+
             part_no += 1
-            continue
 
-        # Check image file exists
-        if not os.path.isfile(sub_img):
-            mod.error(f"img {sub_img} not exist!")
-            sys.exit(1)
-
-        mod.info(
-            f"[WRITE] Writing '{sub_img}' -> "
-            f"offset=0x{part_conf['start']:X}"
-        )
-
-        with open(sub_img, 'rb') as f:
-            while True:
-                buf = f.read(MAX_BUFFER_100M)
-                if not buf:
-                    break
-                disk_f.write(buf)
-
-        part_no += 1
-
-    mod.info("make disk img -> {} success".format(mod["name"]))
+        mod.info("make disk img -> {} success".format(mod["name"]))
 
     def gen_img_raw(self, mod, part_conf):
         """
