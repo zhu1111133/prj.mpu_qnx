@@ -350,7 +350,7 @@ allow dumper_t self:ability {
     priority:101-253
     map_fixed
     public_channel
-    channel_connect:slogger2_t,devb_ufs_t
+    channel_connect:devb_ufs_t,slogger2_t
     settypeid:dumper_t
     xprocess_mem_read:0
     xprocess_mem_read:1001
@@ -441,7 +441,7 @@ allow hobot_init_hb_hsm_log_server_sh_t self:ability {
     prot_exec
     map_fixed
     priority:0-253
-    channel_connect:optee_t,devb_ufs_t,boardinfo_t,pipe_t
+    channel_connect:optee_t,devb_ufs_t,boardinfo_t,pipe_t,ramdisk_t
 };
 
 # === Rules for type hobot_log_start_t ============
@@ -866,6 +866,7 @@ allow watchdog_t self:ability {
     pathspace
     mem_phys:0-281474976710655
     prot_exec
+    interrupt:184-191
     interrupt:256-263,273-276
     io:0
     priority:0-253
@@ -991,6 +992,7 @@ allow_attach ramdisk_t {
     /dev/hd3
     /dev/hd4
     /dev/hd5
+    /dev/hd8
     /userdata/tmp
 };
 allow ramdisk_t self:ability {
@@ -1318,3 +1320,13 @@ allow pfctl_t self:ability {
     settypeid:pfctl_t
 };
 derive_type pfctl_t run pfctl_t;
+
+# === Rules for type default ============
+allow default self:ability {
+    nonroot
+    mem_phys:2879389696-2880008191
+    channel_connect:slogger2_t
+};
+allow default {
+    slogger2_t
+}:channel connect;
