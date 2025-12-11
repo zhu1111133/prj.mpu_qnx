@@ -39,9 +39,10 @@ stages:
 - stage: coverage_${{ parameters.VARIANT.name }}
   displayName: Coverage for ${{ parameters.VARIANT.name }}
   dependsOn:
-    - ${{ if eq(parameters.VARIANT.coverage.artifactory_upload, false) }}:
-      - build_${{ parameters.VARIANT.name }}
+    # - ${{ if eq(parameters.VARIANT.coverage.artifactory_upload, false) }}:
+    #   - build_${{ parameters.VARIANT.name }}
     - unittests_${{ parameters.VARIANT.name }}
+    - build_${{ parameters.VARIANT.name }}
   condition: succeeded()
   variables:
     - template: ../../../../vars/global_variables.yml

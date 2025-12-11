@@ -34,11 +34,13 @@ parameters:
 stages:
 - stage: unittests_${{ parameters.VARIANT.name }}
   displayName: Unittests for ${{ parameters.VARIANT.name }}
-  ${{ if eq(parameters.VARIANT.unittests.artifactory_upload, false) }}:
-    dependsOn: build_${{ parameters.VARIANT.name }}
-    condition: succeeded()
-  ${{ else }}:
-    condition: always()
+  dependsOn: build_${{ parameters.VARIANT.name }}
+  condition: succeeded()
+  # ${{ if eq(parameters.VARIANT.unittests.artifactory_upload, false) }}:
+  #   dependsOn: build_${{ parameters.VARIANT.name }}
+  #   condition: succeeded()
+  # ${{ else }}:
+  #   condition: always()
   variables:
     - template: ../../../../vars/global_variables.yml
 

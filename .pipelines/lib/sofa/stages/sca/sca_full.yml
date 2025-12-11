@@ -27,11 +27,13 @@ parameters:
 stages:
 - stage: sca_full_${{ parameters.VARIANT.name }}
   displayName: Full static code analysis for ${{ parameters.VARIANT.name }}
-  ${{ if eq(parameters.VARIANT.compiler_warnings.artifactory_upload, false) }}:
-    dependsOn: build_${{ parameters.VARIANT.name }}
-    condition: succeeded()
-  ${{ else }}:
-    condition: always()
+  dependsOn: build_${{ parameters.VARIANT.name }}
+  condition: succeeded()
+  # ${{ if eq(parameters.VARIANT.compiler_warnings.artifactory_upload, false) }}:
+  #   dependsOn: build_${{ parameters.VARIANT.name }}
+  #   condition: succeeded()
+  # ${{ else }}:
+  #   condition: always()
   variables:
     - template: ../../../../vars/global_variables.yml
 
