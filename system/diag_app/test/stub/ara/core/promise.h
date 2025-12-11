@@ -1,32 +1,29 @@
 #ifndef ARA_CORE_PROMISE_H_
 #define ARA_CORE_PROMISE_H_
 
-#include "error_code.h" // Include our ErrorCode stub
+#include "error_code.h" 
+#include "future.h"     
 
 namespace ara {
 namespace core {
 
-// Forward declare Future since Promise uses it
-template <typename T>
-class Future;
 
-template <typename T>
+template <typename T, typename E = ara::core::ErrorCode>
 class Promise {
 public:
     Promise() = default;
 
-    // The method that was causing the error
-    void SetError(const ErrorCode& err) {
-        // Stub implementation can be empty
+    void SetError(const E& err) {
+       
     }
 
     void set_value(T value) {
-        // Stub implementation
+        
     }
 
-    Future<T> get_future() {
-        // Stub implementation
-        return Future<T>();
+    
+    Future<T, E> get_future() {
+        return Future<T, E>();
     }
 };
 

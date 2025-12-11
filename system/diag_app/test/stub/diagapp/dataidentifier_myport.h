@@ -1,8 +1,13 @@
 #include <string>
 #include <initializer_list>
 #include <tuple>
+#include "ara/core/future.h"
+#include "ara/core/promise.h"
+#include "ara/core/instance_specifier.h"
+#include "ara/diag/meta_info.h"
+#include "ara/diag/cancellation_handler.h"
 
-namespace ara {
+/*namespace ara {
 namespace core {
     class StringView {
     public:
@@ -54,7 +59,7 @@ namespace diag {
         CancellationHandler() = default;
     };
 }
-}
+}*/
 
 class DataIdentifier_MyPort
 {

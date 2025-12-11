@@ -6,7 +6,7 @@ namespace core {
 
 template <typename T>
 class Result {
-    // Minimal stub
+   
 };
 
 } // namespace core

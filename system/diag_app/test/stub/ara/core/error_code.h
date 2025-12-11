@@ -1,7 +1,7 @@
 #ifndef ARA_CORE_ERROR_CODE_H_
 #define ARA_CORE_ERROR_CODE_H_
 
-#include "error_domain.h" // This dependency is correct
+#include "error_domain.h" 
 #include <cstdint>
 
 namespace ara {

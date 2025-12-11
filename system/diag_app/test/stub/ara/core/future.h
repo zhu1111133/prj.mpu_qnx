@@ -6,7 +6,7 @@ namespace core {
 
 template <typename T>
 class Future {
-    // Minimal stub
+    
 };
 
 } // namespace core
