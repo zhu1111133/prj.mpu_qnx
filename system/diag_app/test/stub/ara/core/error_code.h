@@ -1,16 +1,13 @@
 #ifndef ARA_CORE_ERROR_CODE_H_
 #define ARA_CORE_ERROR_CODE_H_
 
-#include "error_domain.h" // Include the stub we just defined
+#include "error_domain.h" // This dependency is correct
 #include <cstdint>
 
 namespace ara {
 namespace core {
 
-// Forward declaration of the function to create an ErrorCode
-template <typename EnumT>
-constexpr ErrorCode MakeErrorCode(EnumT e, ErrorDomain::SupportDataType data) noexcept;
-
+// Define the class FIRST
 class ErrorCode {
 public:
     template <typename EnumT>
@@ -18,12 +15,13 @@ public:
         : mValue(static_cast<ErrorDomain::CodeType>(e))
     {}
 
-    // Add other constructors if needed by your code
-
 private:
     ErrorDomain::CodeType mValue;
-    // Other member variables would go here in a full implementation
 };
+
+// NOW, declare the function that uses the class
+template <typename EnumT>
+constexpr ErrorCode MakeErrorCode(EnumT e, ErrorDomain::SupportDataType data) noexcept;
 
 } // namespace core
 } // namespace ara
