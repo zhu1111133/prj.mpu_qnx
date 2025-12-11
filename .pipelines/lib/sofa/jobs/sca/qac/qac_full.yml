@@ -60,7 +60,7 @@ steps:
     set -eo pipefail
     # Activate qnx compiler
     export FLEXLM_TIMEOUT=3000000
-    source _build/qnxsdp_setup.sh
+    source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
     echo Helix QAC full report for ${{parameters.QAC_VARIANT}}
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) qac full ${{parameters.QAC_VARIANT}} --cli-config-path $(cli_config_path) --no-use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
