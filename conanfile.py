@@ -85,7 +85,7 @@ class Mpc4MpuConanfile(ConanFile):
                 f.write(f"source {qnxsdp_env_path}\n")
         
         # rabit toolchain quality builds
-        if self.conf.get("user.mpc4_mpu:quality_enabled", False):
+        else:
             tc = CMakeToolchain(self)
 
             self.rabbit_cmake_toolchain_base_setup(tc)

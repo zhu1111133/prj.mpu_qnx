@@ -39,9 +39,9 @@ set(DOXYGEN_EXCLUDE_PATTERNS
     */com/*
     */customers/*
     */cx-scripts/*
-    */docs/*
+    */doc/*
     */log/*
-    */mcu_bin/*
+    */mcubin/*
     */prebuild/*
     */sdk_patches/*
     */test/*
