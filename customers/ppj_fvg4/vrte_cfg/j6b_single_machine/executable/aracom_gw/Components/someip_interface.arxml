@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <FILE-INFO-COMMENT>
+    <SDGS>
+      <SDG GID="xAAP">
+        <SD GID="GENERATED">TRUE</SD>
+        <SD GID="GENERATOR">Hadl2Arxml</SD>
+        <SD GID="SOURCE">someip_interface.hadl</SD>
+      </SDG>
+    </SDGS>
+  </FILE-INFO-COMMENT>
   <AR-PACKAGES>
     <AR-PACKAGE>
       <SHORT-NAME>RB</SHORT-NAME>
@@ -8939,6 +8948,29 @@
                     <VARIABLE-DATA-PROTOTYPE>
                       <SHORT-NAME>EventNtfParkingSlot</SHORT-NAME>
                       <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/ADCC/ADAS_arr_ParkingSlot</TYPE-TREF>
+                    </VARIABLE-DATA-PROTOTYPE>
+                  </EVENTS>
+                </SERVICE-INTERFACE>
+                <SERVICE-INTERFACE>
+                  <SHORT-NAME>eHMI_ADASSetting</SHORT-NAME>
+                  <NAMESPACES>
+                    <SYMBOL-PROPS>
+                      <SHORT-NAME>rb_1</SHORT-NAME>
+                      <SYMBOL>rb</SYMBOL>
+                    </SYMBOL-PROPS>
+                    <SYMBOL-PROPS>
+                      <SHORT-NAME>camera_2</SHORT-NAME>
+                      <SYMBOL>camera</SYMBOL>
+                    </SYMBOL-PROPS>
+                    <SYMBOL-PROPS>
+                      <SHORT-NAME>service_3</SHORT-NAME>
+                      <SYMBOL>service</SYMBOL>
+                    </SYMBOL-PROPS>
+                  </NAMESPACES>
+                  <EVENTS>
+                    <VARIABLE-DATA-PROTOTYPE>
+                      <SHORT-NAME>EventNtfADASSettingInfo</SHORT-NAME>
+                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/ADCC/ICC_Strt_ADASSettingInfo</TYPE-TREF>
                     </VARIABLE-DATA-PROTOTYPE>
                   </EVENTS>
                 </SERVICE-INTERFACE>

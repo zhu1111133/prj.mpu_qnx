@@ -1543,7 +1543,6 @@ package RB.VRTE.ADCC {
 	typedef ADAS_RearViewReq of uint8_t
 	typedef CPDClosedWarning of uint8_t
 	typedef CPDEnableStatus of uint8_t
-
 	interface eHMI_ParkingUI namespace rb.camera.service {
 		event EventNtfParkingFuncModReq of ICC_enum_ParkingFuncModReq
 		event EventNtfApaRpaFcnOperating of ICC_strt_ApaRpaFcnOperating
@@ -1558,7 +1557,7 @@ package RB.VRTE.ADCC {
 	} 
 	interface ADCC_ParkingFuncInfo namespace rb.camera.service {
 		event EventNtfParkingGenaralInfo of ADAS_strt_ParkingGenaralInfo
-		event EventNtfAPARPAInfo of ADAS_strt_APARPAInfo
+		event EventNtfAPARPAInfo of ADAS_strt_APARPAInfo 
 		event EventNtfAdvanceParkingInfo of ADAS_strt_AdvanceParkingInfo
 		event EventNtfHPAPathDetail of ADAS_arr_HPAPathDetail
 		event EventNtfHPATrainigPathInfo of ADAS_strt_HPATrainingPathInfo
@@ -1573,5 +1572,7 @@ package RB.VRTE.ADCC {
 		event EventNtfStaticObjectList of ADAS_arr_ParkingStaticObjects
 		event EventNtfParkingSlot of ADAS_arr_ParkingSlot
 	}
-
+	interface eHMI_ADASSetting namespace rb.camera.service {
+		event EventNtfADASSettingInfo of ICC_Strt_ADASSettingInfo
+	}
 }
