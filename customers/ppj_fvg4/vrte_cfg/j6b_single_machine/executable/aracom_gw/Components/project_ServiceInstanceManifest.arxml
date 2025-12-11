@@ -274,7 +274,7 @@
                       <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/eHMI_ParkingUI_Deployment/eHMI_ParkingUI_Eventgroup</EVENT-GROUP-REF>
                     </SOMEIP-REQUIRED-EVENT-GROUP>
                   </REQUIRED-EVENT-GROUPS>
-                  <REQUIRED-MINOR-VERSION>1</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-MINOR-VERSION>0</REQUIRED-MINOR-VERSION>
                   <REQUIRED-SERVICE-INSTANCE-ID>1</REQUIRED-SERVICE-INSTANCE-ID>
                   <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/RB/VRTE/SomeipSdTimingConfigs/FlexibleSafety_MD_SSDCSIC_eHMI_ParkingUI</SD-CLIENT-CONFIG-REF>
                   <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
@@ -320,6 +320,18 @@
                 </PROVIDED-SOMEIP-SERVICE-INSTANCE>
                 <REQUIRED-SOMEIP-SERVICE-INSTANCE>
                   <SHORT-NAME>FlexibleSafety_MD_RSSI_eHMI_ADASSetting</SHORT-NAME>
+                  <E-2-E-EVENT-PROTECTION-PROPSS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>EventNtfADASSettingInfo_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>2845147137</DATA-ID>
+                      </DATA-IDS>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/FlexibleSafety_MD_RSSI_eHMI_ADASSetting_EventNtfADASSettingInfo_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/eHMI_ADASSetting_Deployment/EventNtfADASSettingInfo</EVENT-REF>
+                      <MAX-DATA-LENGTH>32768</MAX-DATA-LENGTH>
+                      <MIN-DATA-LENGTH>96</MIN-DATA-LENGTH>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                  </E-2-E-EVENT-PROTECTION-PROPSS>
                   <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/eHMI_ADASSetting_Deployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
                   <REQUIRED-EVENT-GROUPS>
                     <SOMEIP-REQUIRED-EVENT-GROUP>
@@ -505,6 +517,30 @@
                   <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_AraCOM_Gateway</PROCESS-REF>
                   <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_eHMI_ADASSetting</SERVICE-INSTANCE-REF>
                 </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>E2EProfileConfigurationSets</SHORT-NAME>
+              <ELEMENTS>
+                <E-2-E-PROFILE-CONFIGURATION-SET>
+                  <SHORT-NAME>project_ServiceInstanceManifest_E2EProfileConfigurationSet</SHORT-NAME>
+                  <E-2-E-PROFILE-CONFIGURATIONS>
+                    <E-2-E-PROFILE-CONFIGURATION>
+                      <SHORT-NAME>FlexibleSafety_MD_RSSI_eHMI_ADASSetting_EventNtfADASSettingInfo_E2EProfile</SHORT-NAME>
+                      <MAX-DELTA-COUNTER>2</MAX-DELTA-COUNTER>
+                      <MAX-ERROR-STATE-INIT>1</MAX-ERROR-STATE-INIT>
+                      <MAX-ERROR-STATE-INVALID>1</MAX-ERROR-STATE-INVALID>
+                      <MAX-ERROR-STATE-VALID>1</MAX-ERROR-STATE-VALID>
+                      <MIN-OK-STATE-INIT>1</MIN-OK-STATE-INIT>
+                      <MIN-OK-STATE-INVALID>2</MIN-OK-STATE-INVALID>
+                      <MIN-OK-STATE-VALID>1</MIN-OK-STATE-VALID>
+                      <PROFILE-NAME>PROFILE_04</PROFILE-NAME>
+                      <WINDOW-SIZE-INIT>3</WINDOW-SIZE-INIT>
+                      <WINDOW-SIZE-INVALID>3</WINDOW-SIZE-INVALID>
+                      <WINDOW-SIZE-VALID>3</WINDOW-SIZE-VALID>
+                    </E-2-E-PROFILE-CONFIGURATION>
+                  </E-2-E-PROFILE-CONFIGURATIONS>
+                </E-2-E-PROFILE-CONFIGURATION-SET>
               </ELEMENTS>
             </AR-PACKAGE>
           </AR-PACKAGES>
