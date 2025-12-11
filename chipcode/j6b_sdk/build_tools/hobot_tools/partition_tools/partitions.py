@@ -185,7 +185,7 @@ class pack_img(paral):
                 mod.error(f"{mod['base']} not exist")
                 sys.exit(-1)
 
-            mod.info(f"[MCU MODE] Base image: {mod['base']}")
+            print(f"[MCU MODE] Base image: {mod['base']}")
             shutil.copyfile(mod["base"], disk_img)
 
             disk_f = open(disk_img, 'rb+')
@@ -197,7 +197,7 @@ class pack_img(paral):
                 file_size = os.path.getsize(dmod["out"])
                 padding_size = d_part['size'] - file_size
 
-                mod.info(
+                print(
                     f"[MCU MODE] Diff image '{mod_name}' -> "
                     f"img={dmod['out']} "
                     f"offset=0x{d_part['start']:X} "
@@ -218,12 +218,12 @@ class pack_img(paral):
 
                 disk_f.write(data_to_write)
 
-                mod.info(
+                print(
                     f"[MCU MODE] WROTE diff image '{mod_name}' at 0x{d_part['start']:X}"
                 )
 
             disk_f.close()
-            mod.info("make disk img -> {} success".format(mod["name"]))
+            print("make disk img -> {} success".format(mod["name"]))
             return
 
         # -------------------------------------------------------------
@@ -236,7 +236,7 @@ class pack_img(paral):
 
         with open(boot_img, 'rb') as f:
             boot_size = os.path.getsize(boot_img)
-            mod.info(
+            print(
                 f"[DISK BUILD] BOOT image = {boot_img}, size = {boot_size}"
             )
             disk_f.write(f.read())
@@ -280,11 +280,11 @@ class pack_img(paral):
             file_size = os.path.getsize(sub_img) if \
                 sub_img != "empty" and os.path.isfile(sub_img) else 0
 
-            mod.info(
+            print(
                 f"[DISK BUILD] Partition='{part_name}' "
                 f"module='{sub_mod_name}' img='{sub_img}'"
             )
-            mod.info(
+            print(
                 f"[DISK BUILD]   Offset=0x{part_conf['start']:X} "
                 f"Part Size={part_conf['size']} "
                 f"Image Size={file_size}"
@@ -294,7 +294,7 @@ class pack_img(paral):
 
             # Empty partition
             if sub_mod["out"] == "empty":
-                mod.info(
+                print(
                     f"[EMPTY] Filling partition '{part_name}' at "
                     f"0x{part_conf['start']:X} with {part_conf['size']} bytes"
                 )
@@ -307,7 +307,7 @@ class pack_img(paral):
                 mod.error(f"img {sub_img} not exist!")
                 sys.exit(1)
 
-            mod.info(
+            print(
                 f"[WRITE] Writing '{sub_img}' -> "
                 f"offset=0x{part_conf['start']:X}"
             )
@@ -321,7 +321,7 @@ class pack_img(paral):
 
             part_no += 1
 
-        mod.info("make disk img -> {} success".format(mod["name"]))
+        print("make disk img -> {} success".format(mod["name"]))
 
     def gen_img_raw(self, mod, part_conf):
         """
