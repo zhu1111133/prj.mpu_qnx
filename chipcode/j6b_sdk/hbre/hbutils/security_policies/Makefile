@@ -11,7 +11,7 @@ install:
 	$(Q)mkdir -p ${OUT_DIR}
 	# @test -f ${SEC_POLICY_FILE} && echo "Found policy file: ${SEC_POLICY_FILE}" || (echo "ERROR: Policy file not found: ${SEC_POLICY_FILE}" && exit 1)
 	# secpolcompile -o ${OUT_DIR}/secpol.bin ${SEC_POLICY_FILE} default
-	secpolcompile -o ${OUT_DIR}/secpol.bin policy_bosch default
+	secpolcompile -o ${OUT_DIR}/secpol.bin policy default
 	$(Q)mkdir -p ${SRC_INSTALL_DIR}/proc/boot/
 
 	$(Q)install -d ${SRC_INSTALL_DIR}/proc/boot/
