@@ -40,27 +40,27 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     }
 
     
-     const uint16_t did_to_request = 0x0457;
+     const uint16_t did_to_request = MPU_DID;
     std::vector<uint8_t> request_msg;
-    request_msg.push_back(0x22); // SID
-    request_msg.push_back(static_cast<uint8_t>(did_to_request >> 8));   
-    request_msg.push_back(static_cast<uint8_t>(did_to_request & 0xFF)); 
+    request_msg.push_back(SID_READ_DID); // SID
+    request_msg.push_back(static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE));   
+    request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
 
-    std::vector<uint8_t> response_msg(4096); 
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
     int result = ipc_request_response(request_msg, response_msg);
 
 
    
 
     
-     if (result > 0 && response_msg[0] == 0x62) {
+     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
         
-        output.value = response_msg[3]; 
+        output.value = response_msg[ARRAY_INDEX_3]; 
         promise.set_value(output);
     } else {
         // Handle timeout or error
         printf("Failed to get response from MCU. Result: %d\n", result);
-        
+         promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
     }
     
 

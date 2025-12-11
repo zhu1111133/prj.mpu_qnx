@@ -56,6 +56,7 @@
 #define CONTROL_MSG_START   "start"
 #define CONTROL_MSG_STOP    "stop"
 #define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
+#define RES_TIMEOUT_VAL      (1800)/**< recv timeout value*/
 
 // Define the custom ioctl commands
 #define DWCEQOS_CMD_TESTMODE1       1000  // write command
@@ -653,69 +654,6 @@ int main(int argc, char **argv)
 #endif
 
 
-/*bool initialize_ipc()
- {
-    const char *json_path = g_ctx.ipcfhal_config;
-    int32_t ret = 0;
-
-    // Initialize RX channel
-    if (!flag_initialized)
-   {
-      ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch2", &ipcf_generic_ch, json_path);
-      if (ret < 0) 
-      {
-        printf("Channel[] failed with hb_ipcfhal_getchan_byjson!\n");
-        return false;
-      }
-
-      ret = hb_ipcfhal_init(&ipcf_generic_ch);
-      if (ret < 0) 
-      { printf(" Channel[] failed with hb_ipcfhal_init!\n");
-     
-        return false;
-      }
-
-
-     ret = hb_ipcfhal_config(&ipcf_generic_ch);
-     if (ret < 0)
-      {
-        printf("Channel failed with hb_ipcfhal_config!\n");
-         return false;
-
-       }
-      flag_initialized = true;
-  }
-
-     // Initialize TX channel
-    if (!flag_initialized_tx)
-    {
-        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch3", &ipcf_generic_ch_tx, json_path);
-        if (ret < 0) 
-        {
-            printf("Channel[] failed with hb_ipcfhal_getchan_byjson!\n");
-             return false;
-            
-        }
-
-        ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
-        if (ret < 0) { 
-            printf(" Channel[] failed with hb_ipcfhal_init!\n"); 
-             return false;
-            
-        }
-
-        ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
-        if (ret < 0)
-        {
-            printf("Channel failed with hb_ipcfhal_config!\n");
-             return false;
-           
-        }
-        flag_initialized_tx = true;
-    }
-    printf("[INFO] IPC channels initialized successfully.\n");
-    return true;
-}*/
 
 
 bool initialize_ipc()
@@ -786,6 +724,10 @@ bool initialize_ipc()
            
            }  
         }
+
+        if(is_ok) {
+            flag_initialized_tx = true;
+        }
     }
 
     if (is_ok) {
@@ -808,7 +750,7 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<ui
     }
 
     // 2. Wait for the response from MCU
-    int32_t timeout_ms = 8000;
+    int32_t timeout_ms = RES_TIMEOUT_VAL;
     int recv_ret = hb_ipcfhal_recv(response_msg.data(), response_msg.size(), timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)

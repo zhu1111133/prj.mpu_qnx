@@ -4,9 +4,35 @@
 #include <cstdint>
 #include <atomic>
 
-// Global flag to indicate the status of the IPC initialization. Set to true on success.
-// Other modules should check this before attempting IPC calls.
-extern std::atomic<bool> g_ipc_is_ready;
+ // Global flag to indicate the status of the IPC initialization. Set to true on success.
+ // Other modules should check this before attempting IPC calls.
+ extern std::atomic<bool> g_ipc_is_ready;
+
+ //Bit length per byte
+ constexpr uint8_t BITS_PER_BYTE         = 8;
+
+ //Bitmask
+ constexpr uint16_t  G_CONST_MASK_VALUE = 0xFF;
+
+ //Diagnostic Identifier (DID) for the specific data being requested.
+ constexpr uint16_t MPU_DID = 0x0457;
+
+ //Service identifier for Read DID service
+ constexpr uint8_t SID_READ_DID = 0x22;
+
+ //POSITIVE RESPONSE for Read DID
+ constexpr uint8_t POS_RESP_READ_DID = 0x62;
+
+ //Maximum Response buffer size
+ constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
+
+ //Array index 0
+ constexpr size_t ARRAY_INDEX_0 = 0U;
+
+ //Array index 3
+ constexpr size_t ARRAY_INDEX_3 = 3U;
+
+
 
 // Initialize IPC channel
 bool initialize_ipc();
