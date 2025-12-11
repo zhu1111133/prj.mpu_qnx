@@ -1,5 +1,6 @@
 #include "diag_app_read.h"
 #include "diag_app_ipc.h"
+#include <ara/core/error_code.h>
 #include "ara/diag/diag_uds_nrc_error_domain.h"
 
 
@@ -35,7 +36,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
 
     if (!g_ipc_is_ready) {
         printf(" initialize IPC failed.\n");
-        promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
     }
 
@@ -60,7 +61,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     } else {
         // Handle timeout or error
         printf("Failed to get response from MCU. Result: %d\n", result);
-         promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
     }
     
 
