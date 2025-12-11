@@ -3140,19 +3140,28 @@ static void cim_isp_cops_switch_crossbar(struct j6_cim_dev *cim, struct vin_cim_
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		ret = ((struct isp_interface_ops *)(cim->isp_cops->cops))->\
 			isp_switch_crossbar(vnode, (cim_priv_attr->sensor_frame_count + 1u) % 2u);
+
+		uint32_t sensor_fc_full   = cim_priv_attr->sensor_frame_count;
+		uint32_t sensor_fc_mask11 = sensor_fc_full & 0x7FF; // 11-bit mask
+		uint32_t sensor_fc_mask12 = sensor_fc_full & 0xFFF; // 12-bit mask
+
 		if (ret == 0 || osal_test_bit((u8)CIM_PRE_STOP, &subdev->state)) {
 			cim_config_output_addr(vnode, 0);
 			cim_set_ipi_enable(cim->base_reg, ipi_channel, 1);
 			cim_set_shd_rdy(cim->base_reg, ipi_channel, 1);
-			cim_priv_attr->is_odd_frame = (cim_priv_attr->sensor_frame_count + 1u) % 2u;
-			vio_dbg("[S%d]%s ipi %d enable ipi, cur_frame_count = %d, frame_id = %d\n", vnode->flow_id,
-					__func__, ipi_channel, cim_priv_attr->sensor_frame_count, vnode->frameid.frame_id);
-		} else{
+			cim_priv_attr->is_odd_frame = (sensor_fc_full + 1u) % 2u;
+
+			vio_info("[S%d]%s ipi %d enable ipi, cur_frame_count(full) = %u, mask11 = %u, mask12 = %u, frame_id = %u\n",
+					vnode->flow_id, __func__, ipi_channel,
+					sensor_fc_full, sensor_fc_mask11, sensor_fc_mask12, vnode->frameid.frame_id);
+		} else {
 			cim_set_ipi_enable(cim->base_reg, ipi_channel, 0);
 			cim_set_shd_rdy(cim->base_reg, ipi_channel, 1);
-			cim_priv_attr->is_odd_frame = cim_priv_attr->sensor_frame_count % 2u;
-			vio_info("[S%d]%s ipi %d disable ipi, cur_frame_count = %d, frame_id = %d\n", vnode->flow_id,
-					__func__, ipi_channel, cim_priv_attr->sensor_frame_count, vnode->frameid.frame_id);
+			cim_priv_attr->is_odd_frame = sensor_fc_full % 2u;
+
+			vio_info("[S%d]%s ipi %d disable ipi, cur_frame_count(full) = %u, mask11 = %u, mask12 = %u, frame_id = %u\n",
+						vnode->flow_id, __func__, ipi_channel,
+						sensor_fc_full, sensor_fc_mask11, sensor_fc_mask12, vnode->frameid.frame_id);
 		}
 	}
 #endif
