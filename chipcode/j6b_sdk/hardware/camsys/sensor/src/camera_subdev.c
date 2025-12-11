@@ -563,10 +563,12 @@ static uint32_t sensor_get_emb_info(int32_t flow_id, char *emb_data)
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-		frame_count |= ((emb_data[src_offset] & mask) << dst_offset);
+		frame_count |= ((uint32_t)((uint8_t)emb_data[src_offset] & mask) << dst_offset);
 	}
 
-	sen_debug(&sen->osdev, "port[%d], frame_count = %d", flow_id, frame_count);
+	sen_info(&sen->osdev,
+			"port[%d], frame_count(full) = %u, frame_count(masked 11-bits) = %u, frame_count(masked 12-bits) = %u",
+			flow_id, frame_count, frame_count & 0x7FF, frame_count & 0xFFF);
 	return frame_count;
 
 }
