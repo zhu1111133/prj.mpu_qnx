@@ -1,29 +1,27 @@
 #ifndef ARA_CORE_PROMISE_H_
 #define ARA_CORE_PROMISE_H_
 
-#include "error_code.h" 
-#include "future.h"     
+#include "ara/core/future.h"
+#include "ara/core/error_code.h"
 
 namespace ara {
 namespace core {
 
-
-template <typename T, typename E = ara::core::ErrorCode>
+template<typename T, typename E = ErrorCode>
 class Promise {
 public:
     Promise() = default;
 
-    void SetError(const E& err) {
+    Future<T, E> get_future() {
+        return Future<T, E>();
+    }
+
+    void set_value(const T& value) {
        
     }
 
-    void set_value(T value) {
+    void SetError(const E& error) {
         
-    }
-
-    
-    Future<T, E> get_future() {
-        return Future<T, E>();
     }
 };
 
