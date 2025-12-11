@@ -41,7 +41,7 @@ steps:
     parameters:
       VARIANT: ${{ parameters.VARIANT }}
 
-- ${{ if not(parameters.ARTIFACTORY_UPLOAD) }}:
+- ${{ if and(not(parameters.ARTIFACTORY_UPLOAD), eq(parameters.USE_BUILD_ARTIFACTS, true)) }}:
   - template: ../../utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
