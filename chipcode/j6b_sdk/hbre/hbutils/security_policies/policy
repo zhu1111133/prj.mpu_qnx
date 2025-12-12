@@ -1,3 +1,5 @@
+type default;
+type subsshd_t;
 type random_t;
 type ramdisk_t;
 type mqueue_t;
@@ -59,7 +61,6 @@ type slogger2_t;
 type sversion_t;
 type proc_num_t;
 type hobot_qnx_kdump_t;
-type default_t;
 
 ability iofunc/dup allow { root };
 ability smmu/attach allow { root };
@@ -1322,9 +1323,24 @@ allow pfctl_t self:ability {
 };
 derive_type pfctl_t run pfctl_t;
 
+allow_attach default {
+    /...
+    pipe:/
+    mqueue:/
+    mount:/
+    dumper+:/proc/dumper
+    socket+:/dev/socket/*
+};
+
 # === Rules for type default ============
-allow default_t self:ability {
+allow default self:ability {
     nonroot
     mem_phys:2879389696-2880008191
     channel_connect:slogger2_t
 };
+
+allow subsshd_t self:ability {
+    setuid:15
+    setgid:6
+};
+derive_type default privsep subsshd_t;
