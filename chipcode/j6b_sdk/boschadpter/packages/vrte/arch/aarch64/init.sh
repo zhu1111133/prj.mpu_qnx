@@ -28,7 +28,7 @@ fi
 # --- Step 3: Configure VLAN IP and ARP table---
 echo "Configuring IP for dwceqos0.62..."
 ifconfig dwceqos0.62 inet 192.168.62.11 netmask 255.255.255.0 up
-arp -d -a
+sleep 1
 arp -s 192.168.62.31 02:51:52:00:00:1F
 
 # --- Step 4: Run VRTE startup if available ---
