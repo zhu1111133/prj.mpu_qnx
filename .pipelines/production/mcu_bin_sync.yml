@@ -30,7 +30,7 @@ variables:
   - template: ../vars/global_variables.yml
   - template: ../vars/containers.yml
   - name: artifactory_path_base
-    value: "mcubin/test/$(Build.BuildNumber)"
+    value: "mcubin/ppj_fvg4_nightly_sync/$(Build.BuildNumber)"
 
 parameters:
   - name: upstream_branch_name
@@ -170,7 +170,7 @@ stages:
           - template: ../lib/sofa/jobs/utils/publish_artifacts_to_artifactory.yml
             parameters:
               source_file_pattern: "$(artifactory_path_base)/*"
-              target_repo_path: "mpc4-conan-temp-local/"
+              target_repo_path: "mpc4-conan-development-local/"
 
           - script: |
               echo "Checkout ${{parameters.downstream_release_branch_name}} branch, update mcu nightly sync ID and push changes"
