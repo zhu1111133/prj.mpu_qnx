@@ -134,15 +134,15 @@ parameters:
           setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
           preset: ut_gcc
           target: mpc4_mcu_app_all_unit_tests
-      	fast:
-      	  enabled: true
-      	  ctConfPaths: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest
+        fast:
+          enabled: true
+          ctConfPaths: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest
           ciParams:
-      	    COMPONENT: mpc4_int_smoke
-      	    STATUS: nightly
-      	    HW_VERSION: EV5.0
-      	    SW_VERSION: nightly_develop
-      	    ARTIFACTORY_PATH: "https://artprodweu2.artifacts.visualstudio.com/Af32c0650-048b-4d66-9fc1-4668fc7f1d45/306529c6-a998-4ba8-9a1c-a412ef18b052/_apis/artifact/cGlwZWxpbmVhcnRpZmFjdDovL2Jvc2NoLXNvZmEtbXBjNC9wcm9qZWN0SWQvMzA2NTI5YzYtYTk5OC00YmE4LTlhMWMtYTQxMmVmMThiMDUyL2J1aWxkSWQvMTg4MDcvYXJ0aWZhY3ROYW1lL0JVSUxEX3Bwal9mdmc00/content?format=zip" # gitleaks:allow
+            COMPONENT: mpc4_int_smoke
+            STATUS: nightly
+            HW_VERSION: EV5.0
+            SW_VERSION: nightly_develop
+            ARTIFACTORY_PATH: "https://artprodweu2.artifacts.visualstudio.com/Af32c0650-048b-4d66-9fc1-4668fc7f1d45/306529c6-a998-4ba8-9a1c-a412ef18b052/_apis/artifact/cGlwZWxpbmVhcnRpZmFjdDovL2Jvc2NoLXNvZmEtbXBjNC9wcm9qZWN0SWQvMzA2NTI5YzYtYTk5OC00YmE4LTlhMWMtYTQxMmVmMThiMDUyL2J1aWxkSWQvMTg4MDcvYXJ0aWZhY3ROYW1lL0JVSUxEX3Bwal9mdmc00/content?format=zip" # gitleaks:allow
             COMMIT_HASH: 1234
           fastPoolName: "pfint_testbench"
 
