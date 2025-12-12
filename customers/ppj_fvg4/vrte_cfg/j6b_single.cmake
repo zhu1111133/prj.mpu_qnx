@@ -66,7 +66,7 @@ message(STATUS ">>>> VRTE_SDK_ROOT:                     ${VRTE_SDK_ROOT}")
 IF(EXISTS "${VRTE_SDK_ROOT}/share")
     file(GLOB_RECURSE PRP_ARXML
         "${VRTE_SDK_ROOT}/share/arxml_integration/com-communication-manager/*.arxml"
-        #"${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/*.arxml"
+        "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/*.arxml"
         #"${VRTE_SDK_ROOT}/share/arxml_integration/idsm/*.arxml" # not used with ETAS delivery 20.1.0 
         "${VRTE_SDK_ROOT}/share/arxml_integration/nm-network-manager/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/Persistency/*.arxml"
