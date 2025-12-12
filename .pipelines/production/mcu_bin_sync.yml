@@ -30,7 +30,7 @@ variables:
   - template: ../vars/global_variables.yml
   - template: ../vars/containers.yml
   - name: artifactory_path_base
-    value: "mcubin/ppj_fvg4_nightly_sync/$(Build.BuildNumber)"
+    value: "mcubin/ppj_fvg4/$(Build.BuildNumber)"
 
 parameters:
   - name: upstream_branch_name

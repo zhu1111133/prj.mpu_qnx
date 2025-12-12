@@ -9,3 +9,7 @@ build/core/copy_rpu_bin.sh<br>
 ARTIFACTORY_BASE_URL_PPJ_DV<br>
 ARTIFACTORY_BASE_URL_CPJ_NISSAN<br>
 ARTIFACTORY_BASE_URL_RECOVERY<br>
+
+4. To provide binaries for a certain release or test build for ppj_fvg4 use specific tag for upload:
+folder e.g.: mcubin/ppj_fvg4/FVG4_2602.1.0/ppj_fvg4
+adapt ID in build/core/ppj_nightly_sync_id.txt: FVG4_2602.1.0
