@@ -10,6 +10,13 @@ allow_attach default {
     socket+:/dev/socket/*
 };
 
+# === Rules for type default ============
+allow default self:ability {
+    nonroot
+    mem_phys:2879389696-2880008191
+    channel_connect:slogger2_t
+};
+
 allow subsshd_t self:ability {
     setuid:15
     setgid:6

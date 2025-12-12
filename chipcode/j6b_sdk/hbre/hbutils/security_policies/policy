@@ -1,5 +1,3 @@
-type default;
-type subsshd_t;
 type random_t;
 type ramdisk_t;
 type mqueue_t;
@@ -1322,25 +1320,3 @@ allow pfctl_t self:ability {
     settypeid:pfctl_t
 };
 derive_type pfctl_t run pfctl_t;
-
-allow_attach default {
-    /...
-    pipe:/
-    mqueue:/
-    mount:/
-    dumper+:/proc/dumper
-    socket+:/dev/socket/*
-};
-
-# === Rules for type default ============
-allow default self:ability {
-    nonroot
-    mem_phys:2879389696-2880008191
-    channel_connect:slogger2_t
-};
-
-allow subsshd_t self:ability {
-    setuid:15
-    setgid:6
-};
-derive_type default privsep subsshd_t;
