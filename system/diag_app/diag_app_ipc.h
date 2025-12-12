@@ -3,6 +3,7 @@
 #include <vector>
 #include <cstdint>
 #include <atomic>
+#include <cstddef>
 
  // Global flag to indicate the status of the IPC initialization. Set to true on success.
  // Other modules should check this before attempting IPC calls.
