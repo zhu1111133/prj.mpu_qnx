@@ -2,28 +2,56 @@
 #define ARA_CORE_RESULT_H_
 
 #include "ara/core/error_code.h"
-#include <variant>
+#include <new>          
+#include <utility>     
 
 namespace ara {
 namespace core {
 
 template<typename T, typename E = ErrorCode>
 class Result {
-    std::variant<T, E> mValue;
+private:
+    union {
+        T mValue;
+        E mError;
+    };
+    bool mHasValue;
+
 public:
-    Result(T const& value) : mValue(value) {}
-    Result(E const& error) : mValue(error) {}
+ 
+    Result(T const& value) : mHasValue(true) {
+        new (&mValue) T(value);
+    }
+
+    
+    Result(E const& error) : mHasValue(false) {
+        new (&mError) E(error);
+    }
+
+    
+    ~Result() {
+        if (mHasValue) {
+            mValue.~T();
+        } else {
+            mError.~E();
+        }
+    }
+
+   
+    Result(const Result&) = delete;
+    Result& operator=(const Result&) = delete;
 
     bool HasValue() const {
-        return mValue.index() == 0;
+        return mHasValue;
     }
 
     T& Value() {
-        return std::get<0>(mValue);
+        
+        return mValue;
     }
 
     E& Error() {
-        return std::get<1>(mValue);
+        return mError;
     }
 };
 
