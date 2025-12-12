@@ -10,7 +10,7 @@ copy_rpu_bin () {
         echo "PPJ_NIGHTLY_SYNC_ID file not found."
         return 1
     fi
-    ARTIFACTORY_BASE_URL_PPJ_NIGHTLY_SYNC="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-development-local/mcubin/ppj_fvg4_nightly_sync/${PPJ_NIGHTLY_SYNC_ID}"
+    ARTIFACTORY_BASE_URL_PPJ_NIGHTLY_SYNC="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-development-local/mcubin/ppj_fvg4/${PPJ_NIGHTLY_SYNC_ID}"
     ARTIFACTORY_BASE_URL_PPJ_DV="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-development-local/mcubin/ppj_dv_variant/20251212"
     ARTIFACTORY_BASE_URL_CPJ_NISSAN="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-development-local/mcubin/cpj_nissan/20251212"
     ARTIFACTORY_BASE_URL_RECOVERY="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-development-local/mcubin/recovery/20251212"
