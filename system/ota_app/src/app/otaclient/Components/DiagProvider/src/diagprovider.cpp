@@ -165,6 +165,13 @@ void DiagProvider::startServer()
 
     auto hashvaluePtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Hash_Value"), this->shared_from_this());
     m_diagDownloadDidVector.push_back(std::move(hashvaluePtr));
+
+    auto DID_F194 = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_DID_F194"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(DID_F194));
+
+    auto DID_F195 = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_DID_F195"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(DID_F195));
+
     for (auto& diagDownloadDid : m_diagDownloadDidVector) {
         std::ignore = diagDownloadDid->Offer();
     }
