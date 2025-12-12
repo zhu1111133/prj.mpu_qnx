@@ -21,10 +21,12 @@ ra6_activate_ccache(
     LANGUAGES C CXX
 )
 
-#enable doxygen
-include(tools/doxygen/doxygen_cfg)  # include doxygen user config before ra6/doc
-include(ra6/doc) # activate doxygen
+if(RA6_ENABLE_DOXYGEN)
+    #enable doxygen
+    include(tools/doxygen/doxygen_cfg)  # include doxygen user config before ra6/doc
+    include(ra6/doc) # activate doxygen
 
-ra6_doxygen_setup(
-    TARGET_NAME doxygen
-)
+    ra6_doxygen_setup(
+        TARGET_NAME doxygen
+    )
+endif()
