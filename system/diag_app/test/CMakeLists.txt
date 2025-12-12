@@ -13,6 +13,7 @@ add_gtest_rabbit(
     NAME "DiagAppTest"
     TEST_SOURCES
         ${CMAKE_CURRENT_LIST_DIR}/diag_app_read_test.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/diag_app_test_mocks.cpp
     SOURCES_UNDER_TEST
         ${CMAKE_CURRENT_LIST_DIR}/../diag_app_read.h
         ${CMAKE_CURRENT_LIST_DIR}/../diag_app_read.cpp
