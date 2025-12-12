@@ -112,15 +112,17 @@ enum class MsgId : UInt16
     kDiagUpgradeStart = 0x0061,
     kDiagVerifyCheck = 0x0062,
     kDiagRequestFile = 0x0063,
-    kDiagTransferData = 0x0064,
-    kDiagTransferExit = 0x0065,
+    // XBE3SZH add for UDS service 34
+    kDiagRequestDownload = 0x0064,
+    kDiagTransferData = 0x0065,
+    kDiagTransferExit = 0x0066,
 
-    kDiagSlaveFileTransferUpload = 0x0066,
-    kDiagSlaveFileTransferDelete = 0x0067,
-    kDiagSlaveFileTransferData = 0x0068,
-    kDiagSlaveFileTransferExit = 0x0069,
+    kDiagSlaveFileTransferUpload = 0x0067,
+    kDiagSlaveFileTransferDelete = 0x0068,
+    kDiagSlaveFileTransferData = 0x0069,
+    kDiagSlaveFileTransferExit = 0x006a,
 
-    kDiagGetActiveBootChain = 0x006a,
+    kDiagGetActiveBootChain = 0x006b,
 
     // EsmRequester message id
     kEthFWStartUpdate = 0x0070,
