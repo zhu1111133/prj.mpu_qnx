@@ -11,6 +11,7 @@ allow_attach default {
     /proc/boot
     /dev/mem
     /dev/mmap
+    /proc/device-tree/*
 };
 
 # === Rules for type default ============
