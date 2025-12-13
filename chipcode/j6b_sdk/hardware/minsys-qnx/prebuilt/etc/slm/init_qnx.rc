@@ -84,7 +84,6 @@ service regmap /sbin/regmap
 
 service interrupt /system/sbin/interrupt
     waitfor /dev/irq_router
-    type interrupt_t
     class early
     depend service slog
     depend service scmi

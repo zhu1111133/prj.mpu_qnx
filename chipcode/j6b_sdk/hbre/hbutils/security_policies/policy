@@ -518,22 +518,6 @@ allow i2c_j6_t self:ability {
 };
 derive_type i2c_j6_t run i2c_j6_t;
 
-# === Rules for type interrupt_t ============
-allow_attach interrupt_t {
-    /dev/irq_router
-};
-allow interrupt_t self:ability {
-    nonroot
-    pathspace
-    mem_phys:0-281474976710655
-    prot_exec
-    io:0
-    map_fixed
-    public_channel
-    priority:0-253
-    channel_connect:devb_ufs_t,slogger2_t
-};
-
 # === Rules for type io_sock_t ============
 allow_attach io_sock_t {
     socket+:/dev/socket/*
@@ -778,7 +762,6 @@ allow_attach scmi_t {
     /sys/kernel/debug/scmi
     /dev/j6x_scmi_test
     /sys/devices/platform/soc/*scmi*    # Add this for device tree access
-    /proc/device-tree/scmi*             # Add this for device tree access
 };
 allow scmi_t self:ability {
     nonroot
@@ -1327,7 +1310,6 @@ allow pfctl_t self:ability {
 derive_type pfctl_t run pfctl_t;
 
 # === Rules for type interrupt_t ============
-# === Rules for type interrupt_t ============
 allow interrupt_t self:ability {
     nonroot
     pathspace
@@ -1338,14 +1320,13 @@ allow interrupt_t self:ability {
     priority:0-253
     map_fixed
     public_channel
-    channel_connect:slogger2_t,scmi_t,regmap_t,fusa_t
+    channel_connect:slogger2_t,scmi_t,regmap_t,fusa_t,devb_ufs_t
     interrupt:0-1023
 };
 
 allow_attach interrupt_t {
     /dev/irq_router
     /sys/kernel/debug/irq_router
-    /proc/device-tree
     mount:/
     /system/sbin/interrupt
 };
