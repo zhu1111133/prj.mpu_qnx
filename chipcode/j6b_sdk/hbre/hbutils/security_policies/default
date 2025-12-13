@@ -8,7 +8,6 @@ allow_attach default {
     mount:/
     dumper+:/proc/dumper
     socket+:/dev/socket/*
-    proc/device-tree
     /proc/boot
     /dev/mem
     /dev/mmap
