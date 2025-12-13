@@ -84,6 +84,10 @@ service regmap /sbin/regmap
 
 service interrupt /system/sbin/interrupt
     waitfor /dev/irq_router
+    type interrupt_t
+    class early
+    depend service slog
+    depend service scmi
     id 1001 1001
 
 service pinctrl /system/sbin/pinctrl
@@ -371,13 +375,3 @@ service reboot_ipc /usr/sbin/reboot_ipc
     depend service regmap
     waitfor /sys/kernel/debug/reboot_reason/reboot_reason
     type reboot_ipc_t
-
-service io_sock /system/sbin/io-sock -d devs-dwceqos.so -p tcpip prefix=/dev/io-sock
-    depend service slog
-    depend service random
-    depend service scmi
-    depend service pinctrl
-    waitfor /dev/io-sock
-    type io_sock_t    # ← This type must be defined in your security policy
-    class early
-    id 1001 1001
