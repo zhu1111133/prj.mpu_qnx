@@ -583,7 +583,7 @@ libiconv.so.1
 
 # OPTEE Trusted Applications
 [uid=0 gid=0 perms=755] /lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta=../../../install/aarch64le/lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/25497083-a58a-4fc5-8a72-1ad7b69b8562.ta=../../../install/aarch64le/lib/optee_armtz/25497083-a58a-4fc5-8a72-1ad7b69b8562.ta
+#[uid=0 gid=0 perms=755] /lib/optee_armtz/25497083-a58a-4fc5-8a72-1ad7b69b8562.ta=../../../install/aarch64le/lib/optee_armtz/25497083-a58a-4fc5-8a72-1ad7b69b8562.ta
 [uid=0 gid=0 perms=644] /lib/optee_armtz/528938ce-fc59-11e8-8eb2-f2801f1b9fd1.ta=../../../install/aarch64le/lib/optee_armtz/528938ce-fc59-11e8-8eb2-f2801f1b9fd1.ta
 [uid=0 gid=0 perms=755] /lib/optee_armtz/5b9e0e40-2636-11e1-ad9e-0002a5d5c51b.ta=../../../install/aarch64le/lib/optee_armtz/5b9e0e40-2636-11e1-ad9e-0002a5d5c51b.ta
 [uid=0 gid=0 perms=755] /lib/optee_armtz/5ce0c432-0ab0-40e5-a056-782ca0e6aba2.ta=../../../install/aarch64le/lib/optee_armtz/5ce0c432-0ab0-40e5-a056-782ca0e6aba2.ta
