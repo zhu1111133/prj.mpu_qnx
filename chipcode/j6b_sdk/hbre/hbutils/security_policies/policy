@@ -616,18 +616,26 @@ allow optee_setup_sh_t self:ability {
 allow_attach optee_t {
     /dev/tee0
     /dev/teepriv0
+    /dev/tee-supplicant        # Add TEE supplicant device
+    /dev/optee-rpmb           # Add RPMB device if available
+    /proc/device-tree/firmware/optee  # Add device tree access
+    /userdata/optee           # Add persistent storage access
+    /userdata/optee/storage_socket
 };
 allow optee_t self:ability {
     nonroot
     pathspace
     rlimit:5
     mem_phys:0-281474976710655
+    mem_phys:2879389696-2880004095    # Add TEE memory range
     prot_exec
     io:1
     map_fixed
     public_channel
     priority:0-253
-    channel_connect:devb_ufs_t,slogger2_t
+    mem_special                       # Add special memory access
+    mem_lock                          # Add memory locking
+    channel_connect:devb_ufs_t,slogger2_t,scmi_t,fusa_t,regmap_t
 };
 
 # === Rules for type pps_t ============

@@ -227,11 +227,14 @@ service optee /system/sbin/optee
     type optee_t
     depend service scmi    # Add this dependency
     depend service slog
+    depend service regmap      # Add this dependency
+    depend service fusa        # Add this dependency
     class early
     id 1001 1001
 
 service tee_supp_sh /system/sbin/tee-supplicant-qnx.sh
     depend service optee
+    waitfor /dev/tee0 5        # Add waitfor with timeout
     oneshot
     type tee_supp_sh_t
 
