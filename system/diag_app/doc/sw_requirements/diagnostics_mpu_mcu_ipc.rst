@@ -84,7 +84,7 @@ The following chapter describes all requirements for `General IPC Interface betw
    The software shall first check the g_ipc_is_ready status flag when read service request is received. If the flag is true, the Read service shall send a request message for DID 0x0457 to the MCU.
 
 
-   .. req-sw:: MCU Communication_1
+.. req-sw:: MCU Communication_1
    :id: REQ_SW_DIAG_MPU-IPC_06
    :da_safety_integrity: QM
    :derives:
@@ -99,7 +99,7 @@ The following chapter describes all requirements for `General IPC Interface betw
 
    The software shall use a single function (ipc_request_response) to send a request to the MCU and wait for a response.
 
-   .. req-sw:: MCU Communication_2
+.. req-sw:: MCU Communication_2
    :id: REQ_SW_DIAG_MPU-IPC_07
    :da_safety_integrity: QM
    :derives:
@@ -114,7 +114,7 @@ The following chapter describes all requirements for `General IPC Interface betw
 
    The software shall report an error(NRC 22) if response is not received within a timeout period.
 
-     .. req-sw:: MCU Communication_3
+.. req-sw:: MCU Communication_3
    :id: REQ_SW_DIAG_MPU-IPC_08
    :da_safety_integrity: QM
    :derives:
@@ -129,7 +129,7 @@ The following chapter describes all requirements for `General IPC Interface betw
 
    The software shall send positive response for DID 0x0457 data if response is received within timeout period.
 
-     .. req-sw:: IPC Cleanup
+.. req-sw:: IPC Cleanup
    :id: REQ_SW_DIAG_MPU-IPC_9
    :da_safety_integrity: QM
    :derives:
