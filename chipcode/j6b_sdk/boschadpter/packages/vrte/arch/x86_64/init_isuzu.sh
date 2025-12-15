@@ -7,9 +7,9 @@ mount -o remount,rw /opt/ /opt/
  
 if [ -f /ota/target_dir/start.sh ]; then
 	echo "APP: start found, executing..."
-	# -1 hidden feature of ESME to start all run groups without external input.
+	# -3 hidden feature of ESME to start all run groups without external input.
 	# Necessary to run on read-only partitions.
-	nohup /ota/target_dir/start.sh -1 > /ota/target_dir/start.log 2>&1 &
+	nohup /ota/target_dir/start.sh -3 > /ota/target_dir/start.log 2>&1 &
 else
     echo "APP: start not found"
 fi
