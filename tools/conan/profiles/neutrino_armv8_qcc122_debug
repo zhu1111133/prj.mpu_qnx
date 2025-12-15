@@ -3,3 +3,6 @@ include(neutrino_armv8_qcc122)
 
 [settings]
 build_type=Debug
+
+[conf]
+user.mpc4_mpu:target_build_enabled=True
