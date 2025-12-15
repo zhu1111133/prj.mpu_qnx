@@ -23,6 +23,7 @@ CCFLAGS += -DCONFIG_HOBOT_DRM_MIPI_DSI
 EXCLUDE_OBJS += mipi_rx_dphy.o
 CCFLAGS += -DISP_STL
 else ifeq ($(J6B),y)
+CCFLAGS += -DISP_STL
 endif
 
 #include $(PROJECT_ROOT)/pinfo.mk

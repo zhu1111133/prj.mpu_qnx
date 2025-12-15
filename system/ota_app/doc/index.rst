@@ -1,5 +1,5 @@
 SYSTEM::OTA documentation
-========================
+=========================
 
 Complete documentation of the SYSTEM::OTA component.
 

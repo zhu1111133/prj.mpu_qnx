@@ -36,6 +36,9 @@ using swupdate::utl::Serialzers;
 
 static constexpr UInt32 MAX_NUMBER_OF_BLOCK_LENGTH = 1024 * 1024 * 2;  // 2MB
 
+static constexpr UInt8 SID_REQ_DOWNLOAD_34 = 0x34;
+static constexpr UInt8 SID_REQ_DOWNLOAD_34_ACK = 0x74;
+
 static constexpr UInt8 SID_REQ_TRANSFER_FILE_38 = 0x38;
 static constexpr UInt8 SID_REQ_TRANSFER_FILE_38_ACK = 0x78;
 
@@ -48,6 +51,13 @@ static constexpr UInt8 SID_REQ_EXIT_DOWNLOAD_37_ACK = 0x77;
 // minimum length check: 5bytes (SI + MOOP + FPL_B1 + FPL_B2 + FP_B1)
 static constexpr UInt8 SID_38_MINIUM_DATA_LENGTH = 5;
 
+// minimum length check: 5bytes
+//--------------------------------------------------------
+//| 34 | 00 | 44 | xx xx xx xx | xx xx xx  xx | 
+//--------------------------------------------------------
+//| 34 |TBD |TBD |  start addr |     len      |
+static constexpr UInt8 SID_34_MINIUM_DATA_LENGTH = 11;
+
 // minimum length check: 3bytes RequestDownload(SI + BSC + minimum TRPR_)
 static constexpr UInt8 SID_36_MINIUM_DATA_LENGTH_DOWNLOAD = 3;
 
@@ -57,9 +67,11 @@ static constexpr UInt8 SID_36_MINIUM_DATA_LENGTH_UPLOAD = 2;
 class UDS_37_RequestingtoExitDownloadingModeAck;
 class UDS_38_RequestingtoTransferFileAck;
 class UDS_36_TransmittingDataAck;
+class UDS_34_RequestingtoDownloadAck;
 
 using UDSAck = Variant<UDS_37_RequestingtoExitDownloadingModeAck,
                        UDS_38_RequestingtoTransferFileAck,
+                       UDS_34_RequestingtoDownloadAck,
                        UDS_36_TransmittingDataAck>;
 
 class UDSMessage : public Deserialzers, public Serialzers
@@ -114,6 +126,71 @@ enum class WorkMode : UInt16
     ReplaceFile = 0x03,
     ReadFile = 0x04,
     ReadDir = 0x05,
+};
+
+class UDS_34_RequestingtoDownload : public UDSMessage
+{
+public:
+    UDS_34_RequestingtoDownload()
+        : UDSMessage{SID_REQ_DOWNLOAD_34}
+
+    {
+    }
+
+protected:
+    bool parseMsg(const Vector<UInt8>& buffer) override
+    {
+        STUB;
+        Bool bRet = Deserialzers::parseMsg(buffer);
+        bRet = bRet && getValue(dataForamtId);
+        bRet = bRet && getValue(addressAndLengthForamtId);
+        bRet = bRet && getValue(memoryAddress,4);
+        bRet = bRet && getValue(memorySize,4);
+        bRet = bRet && convertFileSize(fileSize, memorySize);
+        return bRet;
+    }
+
+public:
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(dataForamtId);
+        std::ignore = setValue(addressAndLengthForamtId);
+        std::ignore = setValue(memoryAddress);
+        std::ignore = setValue(memorySize);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(dataForamtId);
+        std::ignore = setValue(addressAndLengthForamtId);
+        std::ignore = setValue(memoryAddress);
+        std::ignore = setValue(memorySize);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    UInt8 dataForamtId{};
+    UInt8 addressAndLengthForamtId{};
+    Vector<UInt8> memoryAddress{};
+    Vector<UInt8> memorySize{};
+
+public:
+    UInt64 fileSize{0};
+
+private:
+    bool convertFileSize(UInt64& output, Vector<UInt8> data) /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
+    {
+        /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
+        UInt8* const dest = reinterpret_cast<UInt8*>(&output);
+        /* PRQA S 4297 EOF #RB_DEVIATION_PJ-W3_qacpp_4297 */
+        for (UInt8 i = 0; i < data.size(); i++) {
+            dest[data.size() - 1 - i] = data[i];  // MSB
+        }
+        return true;
+    }
 };
 
 class UDS_38_RequestingtoTransferFile : public UDSMessage
@@ -289,6 +366,77 @@ public:
 
 protected:
 };
+
+class UDS_34_RequestingtoDownloadAck : public UDSMessage
+{
+public:
+    UDS_34_RequestingtoDownloadAck()
+        : UDSMessage{SID_REQ_DOWNLOAD_34_ACK}
+    {
+    }
+
+public:
+    Vector<UInt8> serialzeMsg() override
+    {
+        STUB;
+        setPayload();
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        STUB;
+        setPayload();
+        return UDSMessage::getPayload();
+    }
+
+    UInt64 getMaxNumberOfBlockLength(void)
+    {
+        const UInt64 byte0 = maxNumberOfBlockLength[0];
+        const UInt64 byte1 = maxNumberOfBlockLength[1];
+        const UInt64 byte2 = maxNumberOfBlockLength[2];
+        const UInt64 byte3 = maxNumberOfBlockLength[3];
+        return static_cast<UInt64>(byte0 << 24) + static_cast<UInt64>(byte1 << 16) + static_cast<UInt64>(byte2 << 8) + byte3 - 2;
+    }
+
+    void setUdsNrcError(ara::diag::DiagUdsNrcErrc errCode)
+    {
+        if (hasError()) {
+            m_udsNrcErrc = errCode;
+        }
+    }
+
+    /* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+    /* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
+    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc& errCode) const
+    {
+        if (hasError()) {
+            errCode = m_udsNrcErrc;
+        }
+        return hasError();
+    }
+
+private:
+    /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
+    void setMaxNumberOfBlockLength(Vector<UInt8> data)
+    {
+        maxNumberOfBlockLength = std::move(data);
+    }
+
+    void setPayload()
+    {
+        std::ignore = setValue(lengthFormatIdentifier);
+        std::ignore = setValue(maxNumberOfBlockLength);
+    }
+
+public:
+
+    UInt8 lengthFormatIdentifier{0x40};                            // max number of block is 4Byte
+    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x01, 0x00, 0x02};  // max num current set to 64KB
+    ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
+};
+
+
 
 class UDS_38_RequestingtoTransferFileAck : public UDSMessage
 {
