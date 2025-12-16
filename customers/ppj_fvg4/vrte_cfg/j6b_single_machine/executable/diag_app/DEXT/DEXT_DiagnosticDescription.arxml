@@ -92,6 +92,12 @@
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SESSION-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSession_Extended</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/OTA</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SESSION-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSession_OTA</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-MEMORY-DESTINATION-PRIMARY">/Diagnostic_Description/DEM/DTCs/MemoryDestinations/DiagnosticMemoryDestinationPrimary</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
@@ -171,6 +177,7 @@
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SESSION-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSession_Default</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SESSION-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSession_Programming</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SESSION-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSession_Extended</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SESSION-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSession_OTA</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_1111</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-REQUEST-DOWNLOAD">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_34</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-DATA-TRANSFER">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_36</SERVICE-INSTANCE-REF>
@@ -244,6 +251,12 @@
                       <SHORT-NAME>DiagnosticSession_Extended</SHORT-NAME>
                       <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
                       <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Extended</DIAGNOSTIC-SESSION-REF>
+                      <SESSION-CONTROL-CLASS-REF DEST="DIAGNOSTIC-SESSION-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SessionControlClass</SESSION-CONTROL-CLASS-REF>
+                    </DIAGNOSTIC-SESSION-CONTROL>
+                    <DIAGNOSTIC-SESSION-CONTROL>
+                      <SHORT-NAME>DiagnosticSession_OTA</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/OTA</DIAGNOSTIC-SESSION-REF>
                       <SESSION-CONTROL-CLASS-REF DEST="DIAGNOSTIC-SESSION-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SessionControlClass</SESSION-CONTROL-CLASS-REF>
                     </DIAGNOSTIC-SESSION-CONTROL>
                     <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
@@ -322,6 +335,8 @@
                   <DIAGNOSTIC-SESSION-REFS>
                     <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Extended</DIAGNOSTIC-SESSION-REF>
                     <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Programming</DIAGNOSTIC-SESSION-REF>
+                   <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/OTA</DIAGNOSTIC-SESSION-REF>
+
                   </DIAGNOSTIC-SESSION-REFS>
                 </DIAGNOSTIC-ACCESS-PERMISSION>
               </ELEMENTS>
@@ -354,6 +369,12 @@
                     <DIAGNOSTIC-SESSION>
                       <SHORT-NAME>Extended</SHORT-NAME>
                       <ID>3</ID>
+                      <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
+                      <P-2-STAR-SERVER-MAX>2.0</P-2-STAR-SERVER-MAX>
+                    </DIAGNOSTIC-SESSION>
+                    <DIAGNOSTIC-SESSION>
+                      <SHORT-NAME>OTA</SHORT-NAME>
+                      <ID>66</ID>
                       <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
                       <P-2-STAR-SERVER-MAX>2.0</P-2-STAR-SERVER-MAX>
                     </DIAGNOSTIC-SESSION>
