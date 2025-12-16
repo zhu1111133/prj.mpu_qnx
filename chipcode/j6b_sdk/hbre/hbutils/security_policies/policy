@@ -714,6 +714,7 @@ allow_attach remoteproc_t {
 };
 allow remoteproc_t self:ability {
     nonroot
+    sigev_thread
     pathspace
     # WARNING: Process remoteproc mapped sysram addresses 0x0-0xffffffffffff using MAP_PHYS making it hard to secure
     mem_phys:0-281474976710655
