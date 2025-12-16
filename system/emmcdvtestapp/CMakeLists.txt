@@ -11,18 +11,19 @@ set(EXE_APP_NAME "emmcdvtestapp")
 set(PROJECT_NAME ${EXE_APP_NAME})
 project(${PROJECT_NAME} LANGUAGES CXX)
 
-find_package(per-lib REQUIRED)
-find_package(exm-executionclient-lib REQUIRED)
+#find_package(per-lib REQUIRED)
+#find_package(exm-executionclient-lib REQUIRED)
 
 add_executable(${PROJECT_NAME} 
     ${CMAKE_CURRENT_SOURCE_DIR}/dvtest_app.cpp
+    # dvtest_app.cpp
 )
 
-add_library(acl INTERFACE)
-target_link_libraries(acl
-    INTERFACE
-    $ENV{DEPLOY_ROOTFS_DEV_DIR}/usr/lib/aarch64-linux-gnu/libacl.so.1
-)
+# add_library(acl INTERFACE)
+# target_link_libraries(acl
+#     INTERFACE
+#     $ENV{DEPLOY_ROOTFS_DEV_DIR}/usr/lib/aarch64-linux-gnu/libacl.so.1
+# )
 
 # target_link_libraries(${PROJECT_NAME} PRIVATE
 #     ara::per
@@ -34,7 +35,9 @@ target_link_libraries(acl
 
 
 install(TARGETS ${PROJECT_NAME} 
-    DESTINATION /${INSTALL_PATH}/opt/app/dvtest_app/bin
+    DESTINATION /${INSTALL_PATH}/opt/app/dvtestapp/bin
     COMPONENT ${PROJECT_NAME}  
     PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
 )
+
+vrteb_strip_debug(TARGET_NAME ${PROJECT_NAME} INSTALL_STRIPPED_DIR /${INSTALL_PATH}/opt/app/dvtestapp/bin)

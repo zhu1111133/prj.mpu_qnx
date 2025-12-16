@@ -1,4 +1,10 @@
 #include <iostream>
-#include <stdlib.h>
 
-std::cout << "Hello DV test App" << std::endl;
+int main(int argc, char *argv[])
+{
+
+	std::ignore = argc;
+	std::ignore = argv;
+    std::cout << "Hello, World!" << std::endl;
+    return 0;
+}

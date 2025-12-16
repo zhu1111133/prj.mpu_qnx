@@ -77,7 +77,6 @@ function post_build() {
 
         # Copy binaries
         cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/emmcdvtestapp/bin/"* "${MODULE_DEV_DIR}/opt/app/emmcdvtestapp/bin"
-        
         mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type dev \
                 --control "${OUT_DIR}/DEBIAN/control" \
