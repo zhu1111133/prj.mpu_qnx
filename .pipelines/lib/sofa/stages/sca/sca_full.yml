@@ -116,6 +116,9 @@ stages:
           git fetch --all
           git switch develop
         displayName: "Attach HEAD to Develop branch"
+        env:
+          GITHUB_USERNAME: $(technical-user-name)
+          GITHUB_TOKEN: $(technical-user-token-github)
 
       - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
         parameters:
@@ -149,6 +152,9 @@ stages:
         git fetch --all
         git switch develop
       displayName: "Attach HEAD to Develop branch"
+      env:
+        GITHUB_USERNAME: $(technical-user-name)
+        GITHUB_TOKEN: $(technical-user-token-github)
 
     - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
       parameters:
@@ -182,6 +188,9 @@ stages:
         git fetch --all
         git switch develop
       displayName: "Attach HEAD to Develop branch"
+      env:
+        GITHUB_USERNAME: $(technical-user-name)
+        GITHUB_TOKEN: $(technical-user-token-github)
 
     - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
       parameters:
