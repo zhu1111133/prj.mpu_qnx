@@ -123,6 +123,7 @@ enum class MsgId : UInt16
     kDiagSlaveFileTransferExit = 0x006a,
 
     kDiagGetActiveBootChain = 0x006b,
+    kDaigChangeBootChain =0x006c,
 
     // EsmRequester message id
     kEthFWStartUpdate = 0x0070,
@@ -402,7 +403,6 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kDiagTransferExit, "kDiagTransferExit"},
             {MsgId::kDiagGetResultInd, "kDiagGetResultInd"},
             {MsgId::kDiagGetActiveBootChain, "kDiagGetActiveBootChain"},
-            {MsgId::kDaigChangeBootChain, "kDaigChangeBootChain"},
             {MsgId::kSecurityCheck, "kSecurityCheck"},
             {MsgId::kSecurityLifeCycle, "kSecurityLifeCycle"},
             {MsgId::kPmIndSwProcessProgress, "kPmIndSwProcessProgress"},

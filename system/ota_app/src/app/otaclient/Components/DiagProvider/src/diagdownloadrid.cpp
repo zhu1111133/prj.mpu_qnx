@@ -117,12 +117,11 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
         Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
-
         promise.set_value(operationOutput);
-        auto rid02A2ProgramDepedenceCheckAck = m_providerPtr->diagChangeBootChain().get();
+      
 
-        auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get();       /*PRQA S 0469 ++*/
-        auto STMdiagVersionInstallationAck = m_providerPtr->STMdiagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
+        //auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get();       /*PRQA S 0469 ++*/
+      //  auto STMdiagVersionInstallationAck = m_providerPtr->STMdiagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
         Log_Debug(m_paraRef.log) << "Start() RID_VERSION_INSTALLATION check end";
         Log_Debug(m_paraRef.log) << toString(data);
         break;
