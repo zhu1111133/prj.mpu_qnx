@@ -81,7 +81,6 @@ https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/261
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libcam_src_sensor_ovx8dstd_hr0.6.0.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/01_mirror_flip_settingfor2box_hr.0.6.0.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libvpf_src_vpf_isp_tool_hb_isp_internal_data_hr.0.6.0.patch
-git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libcam_src_sensor_ovx8dstd_viper_imager_omnivision_ox08d10_0.10.3_hr0.6.0.patch
 
 
 ## SECURITY patches
@@ -230,7 +229,7 @@ MPU unit test framework
 =======================
   Unit test build and execution for gcc on PC
    ```bash
-   conan install ./conanfile_ut_framework.py -pr:h tools/conan/profiles/ut_gcc --build=missing
+   conan install . -pr:h tools/conan/profiles/ut_gcc --build=missing
    cmake --preset ut_gcc
    cmake --build --preset ut_gcc --target mpc4_mcu_app_all_unit_tests
    cmake --build --preset ut_gcc --target test
@@ -238,8 +237,14 @@ MPU unit test framework
 
   Coco and unit test build and execution for gcc on PC
    ```bash
-   conan install ./conanfile_ut_framework.py -pr:h tools/conan/profiles/coco_gcc --build=missing
+   conan install . -pr:h tools/conan/profiles/coco_gcc --build=missing
    cmake --preset coco_gcc
    cmake --build --preset coco_gcc --target mpc4_mcu_app_all_unit_tests
    cmake --build --preset coco_gcc --target test
+   ```
+  Doxygen build and execution on PC
+   ```bash
+   conan install . -pr:h tools/conan/profiles/doxygen_ppj_fvg4 --build=missing
+   cmake --preset doxygen_ppj_fvg4
+   cmake --build --preset doxygen_ppj_fvg4 --target doxygen -j 12
    ```

@@ -41,7 +41,7 @@ steps:
     parameters:
       VARIANT: ${{ parameters.VARIANT }}
 
-- ${{ if not(parameters.ARTIFACTORY_UPLOAD) }}:
+- ${{ if and(not(parameters.ARTIFACTORY_UPLOAD), eq(parameters.USE_BUILD_ARTIFACTS, true)) }}:
   - template: ../../utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
@@ -58,7 +58,9 @@ steps:
 
 - bash: |
     set -eo pipefail
-    source $(Build.Repository.LocalPath)/chipcode/j6b_sdk/build_tools/Compiler/qnx800/qnxsdp-env.sh
+    # Activate qnx compiler
+    export FLEXLM_TIMEOUT=3000000
+    source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
     echo Helix QAC full report for ${{parameters.QAC_VARIANT}}
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) qac full ${{parameters.QAC_VARIANT}} --cli-config-path $(cli_config_path) --no-use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
@@ -102,4 +104,4 @@ steps:
   - template: ../../utils/publish_artifacts_to_artifactory.yml
     parameters:
       source_file_pattern: "${{ parameters.QAC_VARIANT }}/**"
-      target_repo_path: mpc4-generic-release-local/prj.mpu_qnx/release_quality_artifacts/$(RELEASE_VERSION)/qac/
+      target_repo_path: $(artifactory_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/qac/

@@ -63,7 +63,7 @@ steps:
       cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target mpc4_mcu_app_all_unit_tests
       cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target test | tee $(Build.Repository.LocalPath)/_build/${{parameters.UNITTEST_VARIANT}}/unit_test.log
     displayName: Build and run unittest for ${{ parameters.UNITTEST_VARIANT }}
-    target: ${{ parameters.VARIANT.coverity.docker_image }}
+    target: ${{ parameters.VARIANT.unittests.docker_image }}
 
   - task: CopyFiles@2
     displayName: Copy unittest artifacts for ${{ parameters.UNITTEST_VARIANT }}
@@ -85,4 +85,4 @@ steps:
     - template: ../../../sofa/jobs/utils/publish_artifacts_to_artifactory.yml
       parameters:
         source_file_pattern: "${{ parameters.UNITTEST_VARIANT }}/**"
-        target_repo_path: mpc4-generic-release-local/prj.mpu_qnx/release_quality_artifacts/$(RELEASE_VERSION)/unittests/
+        target_repo_path: $(artifactory_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/unittests/
