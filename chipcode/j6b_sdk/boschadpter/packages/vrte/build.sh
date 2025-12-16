@@ -57,7 +57,7 @@ function install_package()
 
 function update_software_version()
 {
-    HEADER_FILE="../../../../../mcubin/ppj_fvg4/build_version_info.h"
+    HEADER_FILE="../../../../../_build/mcu_build_version_info.h"
     if [ -f "$HEADER_FILE" ]; then
         MCU_commit=$(grep "RBVINFO_BUILD_GIT_COMMIT_ID" "$HEADER_FILE" \
         | sed -E "s/.*\{(.*)\}.*/\1/" \
@@ -77,6 +77,12 @@ function update_software_version()
         echo "SW_Version: ${sw_version}" > "${TARGET_DEPLOY_DIR}"/opt/version
         echo "MCU_commit: ${MCU_commit}" >> "${TARGET_DEPLOY_DIR}"/opt/version
         echo "MPU_commit: ${MPU_commit}" >> "${TARGET_DEPLOY_DIR}"/opt/version
+
+        #Output version strings in log
+        echo "SW_Version: ${sw_version}"
+        echo "MCU_commit: ${MCU_commit}"
+        echo "MPU_commit: ${MPU_commit}"
+
     fi    
 }
 
