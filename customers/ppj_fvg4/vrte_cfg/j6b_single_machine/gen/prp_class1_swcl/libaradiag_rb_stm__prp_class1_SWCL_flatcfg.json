@@ -1,0 +1,41 @@
+{
+  "functionCluster" : "LIBARADIAG",
+  "versionMajor" : 6,
+  "versionMinor" : 0,
+  "monitors" : [ {
+    "monitorInstanceSpecifier" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_CM",
+    "eventName" : "STM_ComponentStateTransitionFault_Event",
+    "operationCycleName" : "DEM_POWER"
+  }, {
+    "monitorInstanceSpecifier" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_DefaultFG",
+    "eventName" : "STM_DefaultFGStateTransitionFault_Event",
+    "operationCycleName" : "DEM_POWER"
+  }, {
+    "monitorInstanceSpecifier" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_MachineFG",
+    "eventName" : "STM_MachineFGStateTransitionFault_Event",
+    "operationCycleName" : "DEM_POWER"
+  }, {
+    "monitorInstanceSpecifier" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_PlatformFG",
+    "eventName" : "STM_PlatformFGStateTransitionFault_Event",
+    "operationCycleName" : "DEM_POWER"
+  } ],
+  "serviceHandler" : [ {
+    "instanceSpecifier" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_ecureset/pServiceHandler"
+  } ],
+  "conversation" : [ {
+    "instanceSpecifier" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_ecureset/rDiagnosticConversation"
+  } ],
+  "sessions" : [ {
+    "sessionName" : "Default",
+    "sessionId" : 1
+  }, {
+    "sessionName" : "Programming",
+    "sessionId" : 2
+  }, {
+    "sessionName" : "Extended",
+    "sessionId" : 3
+  }, {
+    "sessionName" : "OTA",
+    "sessionId" : 66
+  } ]
+}

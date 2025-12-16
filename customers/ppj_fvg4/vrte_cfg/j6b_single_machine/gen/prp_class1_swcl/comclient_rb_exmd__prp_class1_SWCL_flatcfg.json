@@ -1,0 +1,6 @@
+{
+  "functionCluster" : "COMCLIENT",
+  "versionMajor" : 1,
+  "versionMinor" : 4,
+  "threadPoolSize" : 0
+}

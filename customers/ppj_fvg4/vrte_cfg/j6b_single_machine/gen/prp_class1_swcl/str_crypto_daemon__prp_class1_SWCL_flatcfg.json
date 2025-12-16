@@ -1,0 +1,15 @@
+{
+  "functionCluster" : "STR",
+  "versionMajor" : 11,
+  "versionMinor" : 2,
+  "ProcessToMachineMapping" : [ {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/rbcryptod_ExecutionManifest_ProcessToMachineMappingSet/rb_cryptod_FlexibleSafety_Mapping",
+    "shortName" : "rb_cryptod_FlexibleSafety_Mapping",
+    "persistencyCentralStorageURI" : "/opt/vrte/usr/str-metadata",
+    "process" : "$.Process[0]"
+  } ],
+  "Process" : [ {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/crypto_daemon",
+    "shortName" : "crypto_daemon"
+  } ]
+}

@@ -1,0 +1,18 @@
+{
+  "functionCluster" : "LIBARADIAG",
+  "versionMajor" : 6,
+  "versionMinor" : 0,
+  "sessions" : [ {
+    "sessionName" : "Default",
+    "sessionId" : 1
+  }, {
+    "sessionName" : "Programming",
+    "sessionId" : 2
+  }, {
+    "sessionName" : "Extended",
+    "sessionId" : 3
+  }, {
+    "sessionName" : "OTA",
+    "sessionId" : 66
+  } ]
+}

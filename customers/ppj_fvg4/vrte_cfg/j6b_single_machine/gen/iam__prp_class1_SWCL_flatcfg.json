@@ -1,0 +1,74 @@
+{
+  "functionCluster" : "IAM",
+  "versionMajor" : 1,
+  "versionMinor" : 0,
+  "process" : [ {
+    "ruleContextKey" : "/RB/VRTE/Processes/dlt_daemon",
+    "shortName" : "dlt_daemon",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/dlt_qnx_system",
+    "shortName" : "dlt_qnx_system",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/arapipcd",
+    "shortName" : "arapipcd",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/rb_phmd",
+    "shortName" : "rb_phmd",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway",
+    "shortName" : "someip_domain_gateway",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/crypto_daemon",
+    "shortName" : "crypto_daemon",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/rb_stm",
+    "shortName" : "rb_stm",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/rb_dm",
+    "shortName" : "rb_dm",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/rb_stm_restart_os",
+    "shortName" : "rb_stm_restart_os",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/rb_stm_shutdown_os",
+    "shortName" : "rb_stm_shutdown_os",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/rb_exmd",
+    "shortName" : "rb_exmd",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/Proc_Exe_Diag_App",
+    "shortName" : "Proc_Exe_Diag_App",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/Proc_Exe_AraCOM_Gateway",
+    "shortName" : "Proc_Exe_AraCOM_Gateway",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/Proc_Exe_OTAClient",
+    "shortName" : "Proc_Exe_OTAClient",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/Proc_Exe_VpkgManager",
+    "shortName" : "Proc_Exe_VpkgManager",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/Proc_Exe_PkgManager",
+    "shortName" : "Proc_Exe_PkgManager",
+    "uid" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/Proc_Exe_persistency_manager",
+    "shortName" : "Proc_Exe_persistency_manager",
+    "uid" : 0
+  } ]
+}

@@ -1,0 +1,69 @@
+{
+  "functionCluster" : "LOG",
+  "versionMajor" : 4,
+  "versionMinor" : 2,
+  "dltSinksUser" : [ {
+    "category" : 8,
+    "defaultLogLevel" : 4,
+    "context" : "$.dltContext[0]"
+  }, {
+    "category" : 1,
+    "defaultLogLevel" : 4,
+    "context" : "$.dltContext[0]"
+  }, {
+    "category" : 8,
+    "defaultLogLevel" : 4,
+    "context" : "$.dltContext[1]"
+  }, {
+    "category" : 1,
+    "defaultLogLevel" : 4,
+    "context" : "$.dltContext[1]"
+  }, {
+    "category" : 8,
+    "defaultLogLevel" : 4,
+    "context" : "$.dltContext[2]"
+  }, {
+    "category" : 1,
+    "defaultLogLevel" : 4,
+    "context" : "$.dltContext[2]"
+  }, {
+    "category" : 8,
+    "defaultLogLevel" : 4,
+    "context" : "$.dltContext[3]"
+  }, {
+    "category" : 1,
+    "defaultLogLevel" : 4,
+    "context" : "$.dltContext[3]"
+  } ],
+  "dltContext" : [ {
+    "id" : "",
+    "description" : "dummy"
+  }, {
+    "id" : "",
+    "description" : "dummy"
+  }, {
+    "id" : "",
+    "description" : "dummy"
+  }, {
+    "id" : "",
+    "description" : "dummy"
+  } ],
+  "userConfig" : [ {
+    "sessionIdSupport" : false,
+    "defaultChannelContextId" : "XXXC",
+    "defaultChannelContextDescription" : "ERROR: Unconfigured log channel",
+    "defaultLibQueueSize" : 50000,
+    "defaultApplicationId" : "XXXA",
+    "defaultApplicationDescription" : "ERROR: Unconfigured application",
+    "receiverThreadName" : "RbLogControl",
+    "ipcPath" : "/opt/vrte/dev-aap-dlt/data/dlt-sockets",
+    "ipcUserDirPath" : "/dltpipes",
+    "fifoWaitMillisec" : 100,
+    "fifoAgainWait" : 100,
+    "application" : "$.dltApplication[0]"
+  } ],
+  "dltApplication" : [ {
+    "id" : "PHM",
+    "description" : "ara:phm daemon info and error logging"
+  } ]
+}

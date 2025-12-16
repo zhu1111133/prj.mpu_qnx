@@ -1,0 +1,1276 @@
+{
+  "functionCluster" : "EXM",
+  "versionMajor" : 4,
+  "versionMinor" : 1,
+  "ModeGroup" : [ {
+    "ruleContextKey" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+    "modeArPath" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+    "initialMode_name" : "Off",
+    "shortName" : "MachineFG",
+    "modeDeclaration" : [ {
+      "ruleContextKey" : "Off",
+      "autosarArPath" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Off"
+    }, {
+      "ruleContextKey" : "Restart",
+      "autosarArPath" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart"
+    }, {
+      "ruleContextKey" : "Shutdown",
+      "autosarArPath" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Shutdown"
+    }, {
+      "ruleContextKey" : "Startup",
+      "autosarArPath" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Startup"
+    }, {
+      "ruleContextKey" : "ShutdownOS",
+      "autosarArPath" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/ShutdownOS"
+    }, {
+      "ruleContextKey" : "RestartOS",
+      "autosarArPath" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/RestartOS"
+    }, {
+      "ruleContextKey" : "Verify",
+      "autosarArPath" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Verify"
+    }, {
+      "ruleContextKey" : "Dummy",
+      "autosarArPath" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG",
+    "modeArPath" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG",
+    "initialMode_name" : "Off",
+    "shortName" : "PlatformFG",
+    "modeDeclaration" : [ {
+      "ruleContextKey" : "Off",
+      "autosarArPath" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG/Off"
+    }, {
+      "ruleContextKey" : "On",
+      "autosarArPath" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG/On"
+    }, {
+      "ruleContextKey" : "Verify",
+      "autosarArPath" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG/Verify"
+    } ]
+  } ],
+  "Process" : [ {
+    "ruleContextKey" : "/RB/VRTE/Processes/dlt_daemon",
+    "autosarArPath" : "/RB/VRTE/Processes/dlt_daemon",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/vrte/dev-aap-dlt/bin/rb-dltd",
+    "executable_name" : "dlt_deamon",
+    "shortName" : "dlt_daemon",
+    "executable_reportingBehavior" : "ReportsExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "schedulingPriority" : "2",
+      "shortName" : "dlt_daemon_StartupConfigSet_dlt_daemon_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 30000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 10000,
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[7]"
+      }, {
+        "ruleContextKey" : "1",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[1]"
+      }, {
+        "ruleContextKey" : "2",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/RestartOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[5]"
+      }, {
+        "ruleContextKey" : "3",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Shutdown",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[2]"
+      }, {
+        "ruleContextKey" : "4",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/ShutdownOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[4]"
+      }, {
+        "ruleContextKey" : "5",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Startup",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[3]"
+      }, {
+        "ruleContextKey" : "6",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Verify",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[6]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "PROCESSIDENTIFIER",
+        "value" : "rb-dltd"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/lib"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/vrte/dev-aap-dlt/etc/ecu-cfg"
+      } ],
+      "processArgument" : [ {
+        "ruleContextKey" : "0",
+        "argument" : "-t"
+      }, {
+        "ruleContextKey" : "1",
+        "argument" : "/data"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/dlt_qnx_system",
+    "autosarArPath" : "/RB/VRTE/Processes/dlt_qnx_system",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/vrte/dev-aap-dlt/bin/dlt-qnx-system",
+    "executable_name" : "dlt_qnx_system",
+    "shortName" : "dlt_qnx_system",
+    "executable_reportingBehavior" : "DoesNotReportExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "schedulingPriority" : "1",
+      "shortName" : "dlt_qnx_system_StartupConfigSet_1_dlt_qnx_system_StartupConfig_1",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 20000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 10000,
+      "terminationBehavior" : "ProcessIsSelfTerminating",
+      "executionDependency" : [ {
+        "ruleContextKey" : "0",
+        "stateName" : "Running",
+        "targetProcess" : "$.Process[0]"
+      } ],
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[1]"
+      }, {
+        "ruleContextKey" : "1",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/RestartOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[5]"
+      }, {
+        "ruleContextKey" : "2",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Shutdown",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[2]"
+      }, {
+        "ruleContextKey" : "3",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/ShutdownOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[4]"
+      }, {
+        "ruleContextKey" : "4",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Startup",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[3]"
+      }, {
+        "ruleContextKey" : "5",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[7]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "PROCESSIDENTIFIER",
+        "value" : "dlt_qnx_system"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/lib"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/vrte/etc/"
+      }, {
+        "ruleContextKey" : "3",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/vrte_dlt"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/arapipcd",
+    "autosarArPath" : "/RB/VRTE/FlexibleSafety/Processes/arapipcd",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/vrte/rb-com/bin/arapipcd",
+    "executable_name" : "arapipcd",
+    "shortName" : "arapipcd",
+    "executable_reportingBehavior" : "ReportsExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "schedulingPriority" : "15",
+      "shortName" : "arapipcd_StartupConfigSet_arapipcd_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 20000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 10000,
+      "executionDependency" : [ {
+        "ruleContextKey" : "0",
+        "stateName" : "Running",
+        "targetProcess" : "$.Process[0]"
+      } ],
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[7]"
+      }, {
+        "ruleContextKey" : "1",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[1]"
+      }, {
+        "ruleContextKey" : "2",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/RestartOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[5]"
+      }, {
+        "ruleContextKey" : "3",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Shutdown",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[2]"
+      }, {
+        "ruleContextKey" : "4",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/ShutdownOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[4]"
+      }, {
+        "ruleContextKey" : "5",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Startup",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[3]"
+      }, {
+        "ruleContextKey" : "6",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Verify",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[6]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "PROCESSIDENTIFIER",
+        "value" : "arapipcd"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/lib"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/vrte/rb-com/etc/ecu-cfg"
+      }, {
+        "ruleContextKey" : "3",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/vrte_dlt"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/rb_phmd",
+    "autosarArPath" : "/RB/VRTE/FlexibleSafety/Processes/rb_phmd",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "functionClusterAffiliation" : "PLATFORM_HEALTH_MANAGEMENT",
+    "shortName" : "rb_phmd",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "schedulingPriority" : "21",
+      "shortName" : "rb_phmd_StartupConfigSet_rb_phmd_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 40000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 10000,
+      "executionDependency" : [ {
+        "ruleContextKey" : "0",
+        "stateName" : "Running",
+        "targetProcess" : "$.Process[2]"
+      }, {
+        "ruleContextKey" : "0",
+        "stateName" : "Running",
+        "targetProcess" : "$.Process[0]"
+      } ],
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[7]"
+      }, {
+        "ruleContextKey" : "1",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[1]"
+      }, {
+        "ruleContextKey" : "2",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/RestartOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[5]"
+      }, {
+        "ruleContextKey" : "3",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Shutdown",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[2]"
+      }, {
+        "ruleContextKey" : "4",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/ShutdownOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[4]"
+      }, {
+        "ruleContextKey" : "5",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Startup",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[3]"
+      }, {
+        "ruleContextKey" : "6",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Verify",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[6]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "PROCESSIDENTIFIER",
+        "value" : "rb_phmd"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/lib"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/vrte/saf-aap-platform-health-management/etc/ecu-cfg"
+      }, {
+        "ruleContextKey" : "3",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/vrte_dlt"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway",
+    "autosarArPath" : "/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/vrte/rb-com/bin/someip_domain_gateway",
+    "executable_name" : "com_sipgateway",
+    "shortName" : "someip_domain_gateway",
+    "executable_reportingBehavior" : "ReportsExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "schedulingPriority" : "10",
+      "shortName" : "someip_domain_gateway_StartupConfigSet_someip_domain_gateway_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 45000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 10000,
+      "executionDependency" : [ {
+        "ruleContextKey" : "0",
+        "stateName" : "Running",
+        "targetProcess" : "$.Process[2]"
+      } ],
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[7]"
+      }, {
+        "ruleContextKey" : "1",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[1]"
+      }, {
+        "ruleContextKey" : "2",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/RestartOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[5]"
+      }, {
+        "ruleContextKey" : "3",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Shutdown",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[2]"
+      }, {
+        "ruleContextKey" : "4",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/ShutdownOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[4]"
+      }, {
+        "ruleContextKey" : "5",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Startup",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[3]"
+      }, {
+        "ruleContextKey" : "6",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Verify",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[6]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "PROCESSIDENTIFIER",
+        "value" : "someip_domain_gateway"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/lib"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/vrte/rb-com/etc/ecu-cfg"
+      }, {
+        "ruleContextKey" : "3",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/vrte_dlt"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/crypto_daemon",
+    "autosarArPath" : "/RB/VRTE/FlexibleSafety/Processes/crypto_daemon",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/vrte/crypto_daemon/bin/crypto_daemon",
+    "executable_name" : "crypto_daemon",
+    "shortName" : "crypto_daemon",
+    "executable_reportingBehavior" : "ReportsExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "schedulingPriority" : "3",
+      "shortName" : "rb_cryptod_StartupConfigSet_rb_cryptod_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 40000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 30000,
+      "executionDependency" : [ {
+        "ruleContextKey" : "0",
+        "stateName" : "Running",
+        "targetProcess" : "$.Process[0]"
+      } ],
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[1]"
+      }, {
+        "ruleContextKey" : "1",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/RestartOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[5]"
+      }, {
+        "ruleContextKey" : "2",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Shutdown",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[2]"
+      }, {
+        "ruleContextKey" : "3",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/ShutdownOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[4]"
+      }, {
+        "ruleContextKey" : "4",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Startup",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[3]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "PROCESSIDENTIFIER",
+        "value" : "crypto_daemon"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/lib"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/vrte/crypto_daemon/etc/ecu-cfg"
+      }, {
+        "ruleContextKey" : "3",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/vrte_dlt"
+      } ],
+      "processArgument" : [ {
+        "ruleContextKey" : "0",
+        "argument" : "-k"
+      }, {
+        "ruleContextKey" : "1",
+        "argument" : "ecucfg"
+      }, {
+        "ruleContextKey" : "2",
+        "argument" : "-c"
+      }, {
+        "ruleContextKey" : "3",
+        "argument" : "/opt/vrte/crypto_daemon/data"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/rb_stm",
+    "autosarArPath" : "/RB/VRTE/FlexibleSafety/Processes/rb_stm",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/vrte/stm-project/bin/rb-stm",
+    "executable_name" : "rb_stm",
+    "executable_version" : "1.0.0",
+    "functionClusterAffiliation" : "STATE_MANAGEMENT",
+    "shortName" : "rb_stm",
+    "executable_reportingBehavior" : "ReportsExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "schedulingPriority" : "15",
+      "shortName" : "rb_stm_StartupConfigSet_rb_stm_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 50000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 10000,
+      "executionDependency" : [ {
+        "ruleContextKey" : "0",
+        "stateName" : "Running",
+        "targetProcess" : "$.Process[2]"
+      }, {
+        "ruleContextKey" : "0",
+        "stateName" : "Running",
+        "targetProcess" : "$.Process[0]"
+      }, {
+        "ruleContextKey" : "0",
+        "stateName" : "Running",
+        "targetProcess" : "$.Process[3]"
+      } ],
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[7]"
+      }, {
+        "ruleContextKey" : "1",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[1]"
+      }, {
+        "ruleContextKey" : "2",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/RestartOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[5]"
+      }, {
+        "ruleContextKey" : "3",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Shutdown",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[2]"
+      }, {
+        "ruleContextKey" : "4",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/ShutdownOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[4]"
+      }, {
+        "ruleContextKey" : "5",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Startup",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[3]"
+      }, {
+        "ruleContextKey" : "6",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Verify",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[6]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "PROCESSIDENTIFIER",
+        "value" : "rb_stm"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "STM_COMPONENTCLIENT_SOCKET_PATH",
+        "value" : "/tmp/ara_sm_componentmanager"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "LOAD_STM_PLUGINS_PATH",
+        "value" : "/opt/vrte/stm-project/lib"
+      }, {
+        "ruleContextKey" : "3",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/lib:/opt/vrte/stm-project/lib:/opt/vrte/stm-generic/lib"
+      }, {
+        "ruleContextKey" : "4",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/vrte/stm-project/etc/ecu-cfg"
+      }, {
+        "ruleContextKey" : "5",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/vrte_dlt"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/FlexibleSafety/Processes/rb_dm",
+    "autosarArPath" : "/RB/VRTE/FlexibleSafety/Processes/rb_dm",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "shortName" : "rb_dm",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "schedulingPriority" : "1",
+      "shortName" : "rb_dm_StartupConfigSet_rb_dm_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 50000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 10000,
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG/On",
+        "stateMachine" : "$.ModeGroup[1]",
+        "stateDeclaration" : "$.ModeGroup[1].modeDeclaration[1]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "PROCESSIDENTIFIER",
+        "value" : "rb_dm"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/opt/vrte/dia-diagnostic-manager/lib:/lib"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/vrte/dia-diagnostic-manager/etc/ecu-cfg"
+      }, {
+        "ruleContextKey" : "3",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/vrte_dlt"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/rb_stm_restart_os",
+    "autosarArPath" : "/RB/VRTE/Processes/rb_stm_restart_os",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/vrte/stm-project/bin/rb-stm-shutdown-os",
+    "executable_name" : "rb_stm_shutdown_os",
+    "executable_version" : "1.0.0",
+    "shortName" : "rb_stm_restart_os",
+    "executable_reportingBehavior" : "DoesNotReportExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "shortName" : "rb_stm_restart_os_StartupConfigSet_rb_stm_restart_os_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 10000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 10000,
+      "terminationBehavior" : "ProcessIsSelfTerminating",
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/RestartOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[5]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "$LD_LIBRARY_PATH:/opt/vrte/usr/lib:/opt/vrte/lib"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "PROCESSIDENTIFIER",
+        "value" : "rb_stm_restart_os"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/vrte/usr/etc/ecy-cfg/processes/rb_stm_restart_os"
+      }, {
+        "ruleContextKey" : "3",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/vrte_dlt"
+      } ],
+      "processArgument" : [ {
+        "ruleContextKey" : "0",
+        "argument" : "-r"
+      }, {
+        "ruleContextKey" : "1",
+        "argument" : "-qnx"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/rb_stm_shutdown_os",
+    "autosarArPath" : "/RB/VRTE/Processes/rb_stm_shutdown_os",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/vrte/stm-project/bin/rb-stm-shutdown-os",
+    "executable_name" : "rb_stm_shutdown_os",
+    "executable_version" : "1.0.0",
+    "shortName" : "rb_stm_shutdown_os",
+    "executable_reportingBehavior" : "DoesNotReportExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "shortName" : "rb_stm_shutdown_os_StartupConfigSet_rb_stm_shutdown_os_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 10000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 10000,
+      "terminationBehavior" : "ProcessIsSelfTerminating",
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/ShutdownOS",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[4]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "PROCESSIDENTIFIER",
+        "value" : "rb_stm_shutdown_os"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/lib:/usr/lib"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/vrte/usr/etc/ecy-cfg/processes/rb_stm_shutdown_os"
+      }, {
+        "ruleContextKey" : "3",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/vrte_dlt"
+      } ],
+      "processArgument" : [ {
+        "ruleContextKey" : "0",
+        "argument" : "-s"
+      }, {
+        "ruleContextKey" : "1",
+        "argument" : "-qnx"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/rb_exmd",
+    "autosarArPath" : "/RB/VRTE/Processes/rb_exmd",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/vrte/exm-aap-execution-manager/bin/rb-exmd",
+    "executable_name" : "exm",
+    "maxPollingTime" : 500,
+    "functionClusterAffiliation" : "EXECUTION_MANAGEMENT",
+    "shortName" : "rb_exmd",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "shortName" : "rb_exmd_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 10000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 10000,
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/lib"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "PROCESSIDENTIFIER",
+        "value" : "rb_exmd"
+      }, {
+        "ruleContextKey" : "3",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/vrte_dlt"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/Proc_Exe_Diag_App",
+    "autosarArPath" : "/RB/VRTE/Processes/Proc_Exe_Diag_App",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/app/diag_app/bin/Exe_Diag_App",
+    "executable_name" : "Exe_Diag_App",
+    "executable_version" : "1.0.0-0",
+    "shortName" : "Proc_Exe_Diag_App",
+    "executable_reportingBehavior" : "ReportsExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "schedulingPriority" : "10",
+      "shortName" : "Proc_Exe_Diag_App_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 10000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 3000,
+      "executionDependency" : [ {
+        "ruleContextKey" : "0",
+        "stateName" : "Running",
+        "targetProcess" : "$.Process[7]"
+      } ],
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG/On",
+        "stateMachine" : "$.ModeGroup[1]",
+        "stateDeclaration" : "$.ModeGroup[1].modeDeclaration[1]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/usr/lib:/lib:/proc/boot:/opt/vrte/usr/lib:/opt/app/lib"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/app/diag_app/etc/ecu-cfg"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/Proc_Exe_AraCOM_Gateway",
+    "autosarArPath" : "/RB/VRTE/Processes/Proc_Exe_AraCOM_Gateway",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/app/aracom_gateway/bin/Exe_AraCOM_Gateway",
+    "executable_name" : "Exe_AraCOM_Gateway",
+    "executable_version" : "1.0.0-0",
+    "shortName" : "Proc_Exe_AraCOM_Gateway",
+    "executable_reportingBehavior" : "DoesNotReportExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "schedulingPriority" : "21",
+      "shortName" : "Proc_Exe_AraCOM_Gateway_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 10000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 3000,
+      "executionDependency" : [ {
+        "ruleContextKey" : "0",
+        "stateName" : "Running",
+        "targetProcess" : "$.Process[4]"
+      } ],
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[7]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/usr/lib:/lib:/proc/boot:/opt/vrte/usr/lib:/opt/app/lib"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/app/aracom_gateway/etc/ecu-cfg"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/Proc_Exe_OTAClient",
+    "autosarArPath" : "/RB/VRTE/Processes/Proc_Exe_OTAClient",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/app/ota_app/ota_client/bin/Exe_OTAClient",
+    "executable_name" : "Exe_OTAClient",
+    "shortName" : "Proc_Exe_OTAClient",
+    "executable_reportingBehavior" : "ReportsExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "shortName" : "Proc_Exe_OTAClient_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 10000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 3000,
+      "executionDependency" : [ {
+        "ruleContextKey" : "0",
+        "stateName" : "Running",
+        "targetProcess" : "$.Process[7]"
+      } ],
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG/On",
+        "stateMachine" : "$.ModeGroup[1]",
+        "stateDeclaration" : "$.ModeGroup[1].modeDeclaration[1]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/lib:/usr/lib:/opt/vrte/lib"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/app/ota_app/ota_client/etc/ecu-cfg"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/Proc_Exe_VpkgManager",
+    "autosarArPath" : "/RB/VRTE/Processes/Proc_Exe_VpkgManager",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/app/ota_app/vpkg_manager/bin/Exe_VpkgManager",
+    "executable_name" : "Exe_VpkgManager",
+    "shortName" : "Proc_Exe_VpkgManager",
+    "executable_reportingBehavior" : "ReportsExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "schedulingPriority" : "11",
+      "shortName" : "Proc_Exe_VpkgManager_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 10000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 10000,
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG/On",
+        "stateMachine" : "$.ModeGroup[1]",
+        "stateDeclaration" : "$.ModeGroup[1].modeDeclaration[1]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/usr/lib:/lib:/proc/boot:/opt/vrte/usr/lib"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/app/vpkgmanager/etc/ecu-cfg"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "MALLOC_LOCK_RETRY",
+        "value" : "0"
+      }, {
+        "ruleContextKey" : "3",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/"
+      } ],
+      "processArgument" : [ {
+        "ruleContextKey" : "0",
+        "argument" : "-d"
+      }, {
+        "ruleContextKey" : "1",
+        "argument" : "1"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/Proc_Exe_PkgManager",
+    "autosarArPath" : "/RB/VRTE/Processes/Proc_Exe_PkgManager",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/app/ota_app/pkg_manager/bin/Exe_PkgManager",
+    "executable_name" : "Exe_PkgManager",
+    "shortName" : "Proc_Exe_PkgManager",
+    "executable_reportingBehavior" : "ReportsExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "shortName" : "Proc_Exe_PkgManager_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 10000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 3000,
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG/On",
+        "stateMachine" : "$.ModeGroup[1]",
+        "stateDeclaration" : "$.ModeGroup[1].modeDeclaration[1]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/lib:/usr/lib:/opt/vrte/lib"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/app/ota_app/pkg_manager/etc/ecu-cfg"
+      } ],
+      "processArgument" : [ {
+        "ruleContextKey" : "0",
+        "argument" : "-i"
+      }, {
+        "ruleContextKey" : "1",
+        "argument" : "1"
+      }, {
+        "ruleContextKey" : "2",
+        "argument" : "-n"
+      }, {
+        "ruleContextKey" : "3",
+        "argument" : "UCM1"
+      } ]
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Processes/Proc_Exe_persistency_manager",
+    "autosarArPath" : "/RB/VRTE/Processes/Proc_Exe_persistency_manager",
+    "vrte_isSetUid" : true,
+    "vrte_uid" : 0,
+    "vrte_isSetGid" : true,
+    "vrte_gid" : 0,
+    "vrte_path" : "/opt/app/persistency_manager/bin/persistency_manager",
+    "executable_name" : "persistency_manager",
+    "executable_version" : "1.0.0-0",
+    "shortName" : "Proc_Exe_persistency_manager",
+    "executable_reportingBehavior" : "ReportsExecutionState",
+    "startupConfig" : [ {
+      "ruleContextKey" : "0",
+      "schedulingPolicy" : "SCHED_RR",
+      "schedulingPriority" : "10",
+      "shortName" : "Proc_Exe_PersistencyManager_StartupConfig",
+      "vrte_isSetEnterTimeout" : true,
+      "enterTimeoutValue" : 10000,
+      "vrte_isSetExitTimeout" : true,
+      "exitTimeoutValue" : 3000,
+      "executionDependency" : [ {
+        "ruleContextKey" : "0",
+        "stateName" : "Running",
+        "targetProcess" : "$.Process[0]"
+      } ],
+      "functionGroupStateDependency" : [ {
+        "ruleContextKey" : "0",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[1]"
+      }, {
+        "ruleContextKey" : "1",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Shutdown",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[2]"
+      }, {
+        "ruleContextKey" : "2",
+        "functionGroupSetName" : "FlexibleSafetyFunctionGroupSet",
+        "stateMachine_prototypeName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateMachine_name" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+        "stateName" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG/Startup",
+        "stateMachine" : "$.ModeGroup[0]",
+        "stateDeclaration" : "$.ModeGroup[0].modeDeclaration[3]"
+      } ],
+      "environmentVariable" : [ {
+        "ruleContextKey" : "0",
+        "key" : "LD_LIBRARY_PATH",
+        "value" : "/opt/vrte/lib:/usr/lib:/lib:/proc/boot:/opt/vrte/usr/lib:/usr/local/lib3rd/usr/lib/:/usr/libnvidia/"
+      }, {
+        "ruleContextKey" : "1",
+        "key" : "ECUCFG_ENV_VAR_ROOTFOLDER",
+        "value" : "/opt/app/persistency_manager/etc/ecu-cfg"
+      }, {
+        "ruleContextKey" : "2",
+        "key" : "MALLOC_LOCK_RETRY",
+        "value" : "0"
+      }, {
+        "ruleContextKey" : "3",
+        "key" : "DLT_PIPE_DIR",
+        "value" : "/data/"
+      } ]
+    } ]
+  } ],
+  "Machine" : [ {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety",
+    "shortName" : "FlexibleSafety",
+    "osModuleInstantiation" : [ {
+      "ruleContextKey" : "OsModuleInstantiation_0",
+      "resourceGroup" : [ {
+        "ruleContextKey" : "ResourceGroup_0",
+        "cpuUsage" : 100,
+        "memUsage" : 1000
+      } ]
+    } ]
+  } ]
+}

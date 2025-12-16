@@ -1,0 +1,543 @@
+{
+  "functionCluster" : "STM",
+  "versionMajor" : 4,
+  "versionMinor" : 4,
+  "Machine" : [ {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety",
+    "shortName" : "FlexibleSafety",
+    "stmConfigManagement" : [ {
+      "ruleContextKey" : "StmModuleInstantiation_PrpClass1",
+      "shortName" : "StmModuleInstantiation_PrpClass1",
+      "shutdownPreventionTimeout" : "21600",
+      "afterRunTimer" : "600",
+      "fgmResponseTimeoutDuration" : "60",
+      "ecuresetResponseTimeoutDuration" : "10",
+      "prepareshutdownToShutdownTimeoutDuration" : "60",
+      "eventLoopTimeout" : "10",
+      "rejectUpdateFGList" : "MachineFG;PlatformFG",
+      "startupTimeout" : "30",
+      "actionListTimeout" : "30",
+      "safeMemoryInMB" : "5",
+      "loadDiagMonitorIf" : false,
+      "loadEcuResetIf" : true,
+      "loadNetworkStateIf" : false,
+      "loadUpdateAllowedIfAndUpdateRequestIf" : false,
+      "loadPhmRecoveryIf" : true,
+      "stmStateMachines" : [ {
+        "ruleContextKey" : "@sdgs.0",
+        "stateMachineName" : "SM_CORE",
+        "stmStateMachineStateNames" : "S_Startup/S_Shutdown/S_Restart/S_RecoveryMode/S_Off/S_Verify",
+        "stmStateMachineFunctionalityType" : "Controller",
+        "stmStateMachineInitialMode" : "S_Startup",
+        "stmStateMachineFinalMode" : "S_Shutdown",
+        "stmStateMachinePrepareUpdate" : "S_Off",
+        "stmStateMachinePrepareRollback" : "S_Off",
+        "stmStateMachineVerifyUpdate" : "S_Verify",
+        "stmStateMachineAfterUpdate" : "S_Startup",
+        "stmStateMachineStateContinueUpdate" : "S_Startup",
+        "stmStateMachineRestartState" : "S_Restart",
+        "lookUpTable" : [ {
+          "ruleContextKey" : "@sdgs.0",
+          "stmTriggerEventName" : "1000",
+          "assumedCurrentState" : "S_Startup",
+          "nextState" : "S_Shutdown",
+          "itemType" : "transition"
+        }, {
+          "ruleContextKey" : "@sdgs.1",
+          "stmTriggerEventName" : "1001",
+          "assumedCurrentState" : "S_Startup",
+          "nextState" : "S_Restart",
+          "itemType" : "transition"
+        }, {
+          "ruleContextKey" : "@sdgs.2",
+          "stmTriggerEventName" : "ANY",
+          "nextState" : "S_RecoveryMode",
+          "itemType" : "errorHandler"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.1",
+        "stateMachineName" : "Agent1",
+        "stmStateMachineStateNames" : "S_Off/S_On/S_Verify",
+        "stmStateMachineFunctionalityType" : "Agent",
+        "stmStateMachineInitialMode" : "S_On",
+        "stmStateMachineFinalMode" : "S_Off",
+        "stmStateMachinePrepareUpdate" : "S_Off",
+        "stmStateMachinePrepareRollback" : "S_Off",
+        "stmStateMachineVerifyUpdate" : "S_Verify",
+        "lookUpTable" : [ {
+          "ruleContextKey" : "@sdgs.0",
+          "stmTriggerEventName" : "2000",
+          "assumedCurrentState" : "S_On",
+          "nextState" : "S_Off",
+          "itemType" : "transition"
+        }, {
+          "ruleContextKey" : "@sdgs.1",
+          "stmTriggerEventName" : "2000",
+          "assumedCurrentState" : "S_Off",
+          "nextState" : "S_On",
+          "itemType" : "transition"
+        }, {
+          "ruleContextKey" : "@sdgs.2",
+          "stmTriggerEventName" : "ANY",
+          "nextState" : "S_Off",
+          "itemType" : "errorHandler"
+        } ]
+      } ],
+      "actionItemLists" : [ {
+        "ruleContextKey" : "@sdgs.0",
+        "actionListName" : "ActionItemList_0",
+        "affectedState" : "SM_CORE/S_Startup",
+        "currentActionListTimeout" : "0",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Startup"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SYNC"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "Agent1/start"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.1",
+        "actionListName" : "ActionItemList_1",
+        "affectedState" : "SM_CORE/S_Shutdown",
+        "currentActionListTimeout" : "0",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "Agent1/stop"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SYNC"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Shutdown"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SYNC"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SLEEP/5"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/ShutdownOS"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.2",
+        "actionListName" : "ActionItemList_2",
+        "affectedState" : "SM_CORE/S_Restart",
+        "currentActionListTimeout" : "0",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "Agent1/stop"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SYNC"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Restart"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SYNC"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SLEEP/5"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/RestartOS"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.3",
+        "actionListName" : "ActionItemList_3",
+        "affectedState" : "SM_CORE/S_RecoveryMode",
+        "currentActionListTimeout" : "0",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "Agent1/stop"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Startup"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.4",
+        "actionListName" : "ActionItemList_4",
+        "affectedState" : "SM_CORE/S_Off",
+        "currentActionListTimeout" : "0",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "Agent1/stop"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.5",
+        "actionListName" : "ActionItemList_5",
+        "affectedState" : "SM_CORE/S_Verify",
+        "currentActionListTimeout" : "0",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Verify"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SYNC"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "Agent1/start/S_Verify"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.6",
+        "actionListName" : "ActionItemList_6",
+        "affectedState" : "Agent1/S_Off",
+        "currentActionListTimeout" : "0",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "PlatformFG/Off"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.7",
+        "actionListName" : "ActionItemList_7",
+        "affectedState" : "Agent1/S_On",
+        "currentActionListTimeout" : "0",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "PlatformFG/On"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.8",
+        "actionListName" : "ActionItemList_8",
+        "affectedState" : "Agent1/S_Verify",
+        "currentActionListTimeout" : "0",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "PlatformFG/Verify"
+        } ]
+      } ],
+      "stateManagementStateNotifications" : [ {
+        "ruleContextKey" : "@sdgs.0",
+        "stateMachineName" : "SM_CORE"
+      }, {
+        "ruleContextKey" : "@sdgs.1",
+        "stateMachineName" : "Agent1"
+      } ]
+    } ]
+  } ],
+  "instanceSpecifiers" : [ {
+    "ruleContextKey" : "/RB/VRTE/PHM/Deployment/Map_RSI_pSP_Port_COM_2543217299_rb_phmd",
+    "name" : "",
+    "instanceId" : 2543217299
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_CM__pCRbDiagEvent__CRbDiagEvent__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_CM__pCRbDiagEvent",
+    "instanceId" : 4017477795
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_CM__pCRbDiagMonitor__CRbDiagMonitor__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_CM__pCRbDiagMonitor",
+    "instanceId" : 4017477795
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_CM__rCRbDiagOperationCycle__CRbDiagOperationCycle__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_CM__rCRbDiagOperationCycle",
+    "instanceId" : 3386847799
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_DefaultFG__pCRbDiagEvent__CRbDiagEvent__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_DefaultFG__pCRbDiagEvent",
+    "instanceId" : 419229039
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_DefaultFG__pCRbDiagMonitor__CRbDiagMonitor__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_DefaultFG__pCRbDiagMonitor",
+    "instanceId" : 419229039
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_DefaultFG__rCRbDiagOperationCycle__CRbDiagOperationCycle__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_DefaultFG__rCRbDiagOperationCycle",
+    "instanceId" : 3386847799
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_MachineFG__pCRbDiagEvent__CRbDiagEvent__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_MachineFG__pCRbDiagEvent",
+    "instanceId" : 2640952163
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_MachineFG__pCRbDiagMonitor__CRbDiagMonitor__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_MachineFG__pCRbDiagMonitor",
+    "instanceId" : 2640952163
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_MachineFG__rCRbDiagOperationCycle__CRbDiagOperationCycle__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_MachineFG__rCRbDiagOperationCycle",
+    "instanceId" : 3386847799
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_PlatformFG__pCRbDiagEvent__CRbDiagEvent__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_PlatformFG__pCRbDiagEvent",
+    "instanceId" : 3635716951
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_PlatformFG__pCRbDiagMonitor__CRbDiagMonitor__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_PlatformFG__pCRbDiagMonitor",
+    "instanceId" : 3635716951
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_PlatformFG__rCRbDiagOperationCycle__CRbDiagOperationCycle__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_PlatformFG__rCRbDiagOperationCycle",
+    "instanceId" : 3386847799
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/rb_stm_PD__PP_EcuResetRequest__pEcuResetHandler__EcuResetHandler__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_ecureset/PP_EcuResetRequest__pEcuResetHandler",
+    "instanceId" : 2903184391
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/rb_stm_PD__pServiceHandler__ServiceHandler__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_ecureset/pServiceHandler",
+    "instanceId" : 2903184391
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/rb_stm__rDiagnosticConversation__DiagnosticConversation__1__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_ecureset/rDiagnosticConversation",
+    "instanceId" : 1
+  }, {
+    "ruleContextKey" : "/RB/VRTE/PHM/Deployment/Map_PSI_pSP_Port_COM_rb_stm",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_phm/pSP_Port_COM",
+    "instanceId" : 2543217299
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/DEM_POWER_Dummy__pCRbDiagOperationCycle__CRbDiagOperationCycle__PortMapping",
+    "name" : "",
+    "instanceId" : 602547524
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/DEM_POWER__pCRbDiagOperationCycle__CRbDiagOperationCycle__PortMapping",
+    "name" : "",
+    "instanceId" : 3386847799
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/Proc_Exe_MDiag_PD__rServiceHandler__Proc_Exe_MDiag__ServiceHandler__PortMapping",
+    "name" : "",
+    "instanceId" : 3965002201
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/Proc_Exe_OTAClient_PD__rServiceHandler__Proc_Exe_OTAClient__ServiceHandler__PortMapping",
+    "name" : "",
+    "instanceId" : 1037511122
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/STM_ComponentStateTransitionFault_Event__rCRbDiagMonitor__CRbDiagMonitor__PortMapping",
+    "name" : "",
+    "instanceId" : 4017477795
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/STM_DefaultFGStateTransitionFault_Event__rCRbDiagMonitor__CRbDiagMonitor__PortMapping",
+    "name" : "",
+    "instanceId" : 419229039
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/STM_MachineFGStateTransitionFault_Event__rCRbDiagMonitor__CRbDiagMonitor__PortMapping",
+    "name" : "",
+    "instanceId" : 2640952163
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/STM_PlatformFGStateTransitionFault_Event__rCRbDiagMonitor__CRbDiagMonitor__PortMapping",
+    "name" : "",
+    "instanceId" : 3635716951
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/pDiagnosticConversation__1__DiagnosticConversation__1__PortMapping",
+    "name" : "",
+    "instanceId" : 1
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/rb_stm_PD__rEcuResetHandler__Hard__EcuResetHandler__PortMapping",
+    "name" : "",
+    "instanceId" : 2903184391
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/rb_stm_PD__rEcuResetHandler__KeyOffOn__EcuResetHandler__PortMapping",
+    "name" : "",
+    "instanceId" : 2903184391
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/rb_stm_PD__rEcuResetHandler__Soft__EcuResetHandler__PortMapping",
+    "name" : "",
+    "instanceId" : 2903184391
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/rb_stm_PD__rServiceHandler__rb_stm__ServiceHandler__PortMapping",
+    "name" : "",
+    "instanceId" : 2903184391
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_Enh_Horn_rp_Enh_Horn",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_Enh_TrunLight_rp_Enh_TrunLight",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_Enh_PosLamp_rp_Enh_PosLamp",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_Enh_LowBeam_rp_Enh_LowBeam",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_Enh_HighBeam_rp_Enh_HighBeam",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_Enh_BrkLight_rp_Enh_BrkLight",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_Enh_Fog_rp_Enh_Fog",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_Enh_FrontWiper_rp_Enh_FrontWiper",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_Enh_TurnLightSW_rp_Enh_TurnLightSW",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_BCM_TPMS_rp_BCM_TPMS",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_BCM_Power_rp_BCM_Power",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_BCM_RLS_Info_rp_BCM_RLS_Info",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_eHMI_GPSTime_rp_eHMI_GPSTime",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_eHMI_ParkingUI_rp_eHMI_ParkingUI",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_eHMI_ADASSetting_rp_eHMI_ADASSetting",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_VCU_PRNDGearAct_rp_VCU_PRNDGearAct",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_TMS_Temp_Amb_rp_TMS_Temp_Amb",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_DriveMode_rp_DriveMode",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_VCU_ACU_Sts_rp_VCU_ACU_Sts",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_TBOX_SystemInfo_rp_TBOX_SystemInfo",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_ICC_OutService_rp_ICC_OutService",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_DMS_DriverMonitor_rp_DMS_DriverMonitor",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_VehEgyMng_rp_VehEgyMng",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_ICC_Aom_rp_ICC_Aom",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_ICC_SDmapInfo_rp_ICC_SDmapInfo",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_VFAC_rp_VFAC",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_EMS_LVBatt_1_rp_EMS_LVBatt_1",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_EMS_LVBatt_2_rp_EMS_LVBatt_2",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_ADAS_PowerReq_pp_ADAS_PowerReq",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_FCM_UUID_rp_FCM_UUID",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_LCM_ADCC_RawData_rp_LCM_ADCC_RawData",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_RSSI_VHM_Alm_rp_VHM_Alm",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_PSSI_ADCC_DrivingHmiEnv_pp_ADCC_DrivingHmiEnv",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_PSSI_ADCC_SensorInfo_pp_ADCC_SensorInfo",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_PSSI_ADCC_DrivingFuncInfo_pp_ADCC_DrivingFuncInfo",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_PSSI_ADCC_ParkingFuncInfo_pp_ADCC_ParkingFuncInfo",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_PSSI_ADCC_ParkingHmiEnv_pp_ADCC_ParkingHmiEnv",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_PSSI_ADCC_AomMMSt_pp_ADCC_AomMMSt",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_PSSI_ADCC_AomDB_pp_ADCC_AomDB",
+    "name" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/FlexibleSafety_MD_PSSI_ADCC_RtMM_pp_ADCC_RtMM",
+    "name" : ""
+  } ],
+  "DltLogSink" : [ {
+    "ruleContextKey" : "/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "shortName" : "FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "defaultLogLevel" : 4
+  }, {
+    "ruleContextKey" : "/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "shortName" : "FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "defaultLogLevel" : 4
+  }, {
+    "ruleContextKey" : "/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "shortName" : "FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "defaultLogLevel" : 4
+  }, {
+    "ruleContextKey" : "/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "shortName" : "FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "defaultLogLevel" : 4
+  }, {
+    "ruleContextKey" : "/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "shortName" : "FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "defaultLogLevel" : 4
+  }, {
+    "ruleContextKey" : "/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "shortName" : "FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "defaultLogLevel" : 4
+  }, {
+    "ruleContextKey" : "/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "shortName" : "FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "defaultLogLevel" : 4
+  }, {
+    "ruleContextKey" : "/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "shortName" : "FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel",
+    "defaultLogLevel" : 4
+  } ],
+  "FunctionGroup" : [ {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG",
+    "shortName" : "MachineFG",
+    "swcl_ARPath" : "/RB/VRTE/SoftwareClusters/prp_class1_SWCL",
+    "swcl_category" : "PLATFORM_CORE",
+    "swcl_shortName" : "prp_class1_SWCL",
+    "swcl_version" : "1.0.0-alpha+001",
+    "stateMachine_ARPath" : "/RB/VRTE/Mode_Declaration_Groups/MachineFG",
+    "stateMachine_shortName" : "MachineFG",
+    "vrte_FGStateInterfaceAvailable" : 1,
+    "state" : [ {
+      "ruleContextKey" : "Off"
+    }, {
+      "ruleContextKey" : "Restart"
+    }, {
+      "ruleContextKey" : "Shutdown"
+    }, {
+      "ruleContextKey" : "Startup"
+    }, {
+      "ruleContextKey" : "ShutdownOS"
+    }, {
+      "ruleContextKey" : "RestartOS"
+    }, {
+      "ruleContextKey" : "Verify"
+    }, {
+      "ruleContextKey" : "Dummy"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/PlatformFG",
+    "shortName" : "PlatformFG",
+    "swcl_ARPath" : "/RB/VRTE/SoftwareClusters/prp_class1_SWCL",
+    "swcl_category" : "PLATFORM_CORE",
+    "swcl_shortName" : "prp_class1_SWCL",
+    "swcl_version" : "1.0.0-alpha+001",
+    "stateMachine_ARPath" : "/RB/VRTE/Mode_Declaration_Groups/PlatformFG",
+    "stateMachine_shortName" : "PlatformFG",
+    "state" : [ {
+      "ruleContextKey" : "Off"
+    }, {
+      "ruleContextKey" : "On"
+    }, {
+      "ruleContextKey" : "Verify"
+    } ]
+  } ]
+}

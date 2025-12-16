@@ -1,0 +1,297 @@
+{
+  "functionCluster" : "STR",
+  "versionMajor" : 11,
+  "versionMinor" : 2,
+  "PersistencyPortPrototypeToFileStorageMapping" : [ {
+    "ruleContextKey" : "/RB/VRTE/PersistencyPortPrototypeToFileStorageMappings/ASWC1_File_R_Port_MAPPING",
+    "shortName" : "ASWC1_File_R_Port_MAPPING",
+    "process" : "$.Process[0]",
+    "fileStorage" : "$.PersistencyFileStorage[0]",
+    "iref" : "$.IREF4FileStoragePortPrototype[0]"
+  } ],
+  "Process" : [ {
+    "ruleContextKey" : "/RB/VRTE/Processes/Proc_Exe_persistency_manager",
+    "shortName" : "Proc_Exe_persistency_manager"
+  } ],
+  "PersistencyFileStorage" : [ {
+    "ruleContextKey" : "/RB/VRTE/PersistencyFileStorages/ASWC1_File_R_Port_PFS",
+    "shortName" : "ASWC1_File_R_Port_PFS",
+    "minimumSustainedSize" : 1024,
+    "updateStrategy" : "KeepExisting",
+    "uri" : "/opt/vrte/usr/share/FileStorage",
+    "version" : "1.0.0",
+    "concurrentOpenFileLimit" : 0,
+    "file" : [ {
+      "ruleContextKey" : "File1Proxy",
+      "shortName" : "File1Proxy",
+      "fileName" : "FileStorageTestFile",
+      "contentUri" : "/opt/vrte/usr/startup/FileStorageTestFile_InitialContent",
+      "updateStrategy" : "KeepExisting"
+    } ],
+    "redundancyHandling" : [ {
+      "ruleContextKey" : "0",
+      "kind" : "PersistencyRedundancyCrc",
+      "crc_algorithmFamily" : "CRC_ETHERNET"
+    }, {
+      "ruleContextKey" : "1",
+      "kind" : "PersistencyRedundancyMOutOfN",
+      "mn_m" : 2,
+      "mn_n" : 3
+    } ]
+  } ],
+  "IREF4FileStoragePortPrototype" : [ {
+    "ruleContextKey" : "$Proc_Exe_persistency_manager$persistency_manager$persistency_manager$File_R_Port$",
+    "processShortName" : "Proc_Exe_persistency_manager",
+    "fileStorage_uri" : "/opt/vrte/usr/share/FileStorage",
+    "fileStorage_shortName" : "ASWC1_File_R_Port_PFS",
+    "interface_kind" : "PersistencyFileStorageInterface",
+    "port_shortName" : "File_R_Port",
+    "base" : "/RB/VRTE/Executables/persistency_manager",
+    "contextRootSwComponentPrototype" : "persistency_manager",
+    "process" : "$.Process[0]",
+    "providedRequiredInterface" : "$.PersistencyFileStorageInterface[0]",
+    "OWNERS" : [ {
+      "ruleContextKey" : "/RB/VRTE/PersistencyPortPrototypeToFileStorageMappings/ASWC1_File_R_Port_MAPPING",
+      "irefOwner" : "$.PersistencyPortPrototypeToFileStorageMapping[0]"
+    } ]
+  } ],
+  "PersistencyFileStorageInterface" : [ {
+    "ruleContextKey" : "/RB/FileProxyIF1",
+    "shortName" : "FileProxyIF1",
+    "updateStrategy" : "KeepExisting",
+    "maxNumberOfFiles" : 5,
+    "redundancy" : "Redundant",
+    "fileElement" : [ {
+      "ruleContextKey" : "File1Proxy",
+      "shortName" : "File1Proxy",
+      "contentUri" : "/opt/vrte/usr/startup/FileStorageTestFile_InitialContent",
+      "fileName" : "FileStorageTestFile",
+      "updateStrategy" : "KeepExisting"
+    } ]
+  } ],
+  "PersistencyPortPrototype" : [ {
+    "ruleContextKey" : "/RB/Persistency_Manager/File_R_Port",
+    "shortName" : "File_R_Port",
+    "kind" : "PRPortPrototype",
+    "interface_name" : "FileProxyIF1"
+  }, {
+    "ruleContextKey" : "/RB/Persistency_Manager/DB2_R_PORT",
+    "shortName" : "DB2_R_PORT",
+    "kind" : "PRPortPrototype",
+    "interface_name" : "vehicleInfo_if",
+    "interface_keyValue" : "$.PersistencyKeyValueStorageInterface[0]"
+  }, {
+    "ruleContextKey" : "/RB/Persistency_Manager/DB1_R_PORT",
+    "shortName" : "DB1_R_PORT",
+    "kind" : "PRPortPrototype",
+    "interface_name" : "KVSIF1",
+    "interface_keyValue" : "$.PersistencyKeyValueStorageInterface[1]"
+  } ],
+  "PersistencyPortPrototypeToKeyValueStorageMapping" : [ {
+    "ruleContextKey" : "/RB/VRTE/PersistencyKeyValueStorages/DB2_R_PORT_to_ASWC1_DB2_R_PORT_PKVS_PersistencyPortPrototypeToKeyValueStorageMapping",
+    "shortName" : "DB2_R_PORT_to_ASWC1_DB2_R_PORT_PKVS_PersistencyPortPrototypeToKeyValueStorageMapping",
+    "process" : "$.Process[0]",
+    "keyValueStorage" : "$.PersistencyKeyValueStorage[0]",
+    "iref" : "$.IREF4KeyValueStoragePortPrototype[0]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/PersistencyPortPrototypeToKeyValueStorageMappings/ASWC1_DB1_R_PORT_MAPPING",
+    "shortName" : "ASWC1_DB1_R_PORT_MAPPING",
+    "process" : "$.Process[0]",
+    "keyValueStorage" : "$.PersistencyKeyValueStorage[1]",
+    "iref" : "$.IREF4KeyValueStoragePortPrototype[1]"
+  } ],
+  "PersistencyKeyValueStorage" : [ {
+    "ruleContextKey" : "/RB/VRTE/PersistencyKeyValueStorages/ASWC1_DB2_R_PORT_PKVS",
+    "shortName" : "ASWC1_DB2_R_PORT_PKVS",
+    "minimumSustainedSize" : 1024,
+    "updateStrategy" : "KeepExisting",
+    "uri" : "/opt/vrte/usr/share/KeyValueStorage2.csv",
+    "memoryPoolSize" : 0,
+    "version" : "1.0.0",
+    "redundancyHandling" : [ {
+      "ruleContextKey" : "0",
+      "kind" : "PersistencyRedundancyMOutOfN",
+      "mn_m" : 2,
+      "mn_n" : 3
+    }, {
+      "ruleContextKey" : "1",
+      "kind" : "PersistencyRedundancyCrc",
+      "crc_algorithmFamily" : "CRC_ETHERNET"
+    } ],
+    "keyValuePair" : [ {
+      "ruleContextKey" : "sparePartNumber",
+      "shortName" : "sparePartNumber",
+      "updateStrategy" : "KeepExisting",
+      "initValue_kind" : "TextValueSpecification",
+      "initValue_text" : "AA55AA55AA1",
+      "initValue_typeKind" : "STRING",
+      "initValue_typeName" : "string"
+    }, {
+      "ruleContextKey" : "ecuSerialNumber",
+      "shortName" : "ecuSerialNumber",
+      "updateStrategy" : "KeepExisting",
+      "initValue_kind" : "TextValueSpecification",
+      "initValue_text" : "10_702000381AA_12_1ME_12_",
+      "initValue_typeKind" : "STRING",
+      "initValue_typeName" : "string"
+    }, {
+      "ruleContextKey" : "vinDataIdentifier",
+      "shortName" : "vinDataIdentifier",
+      "updateStrategy" : "KeepExisting",
+      "initValue_kind" : "TextValueSpecification",
+      "initValue_text" : "0",
+      "initValue_typeKind" : "STRING",
+      "initValue_typeName" : "string"
+    }, {
+      "ruleContextKey" : "productPartNumber",
+      "shortName" : "productPartNumber",
+      "updateStrategy" : "KeepExisting",
+      "initValue_kind" : "TextValueSpecification",
+      "initValue_text" : "0000000000",
+      "initValue_typeKind" : "STRING",
+      "initValue_typeName" : "string"
+    }, {
+      "ruleContextKey" : "productSerialNumber",
+      "shortName" : "productSerialNumber",
+      "updateStrategy" : "KeepExisting",
+      "initValue_kind" : "TextValueSpecification",
+      "initValue_text" : "0000000",
+      "initValue_typeKind" : "STRING",
+      "initValue_typeName" : "string"
+    }, {
+      "ruleContextKey" : "hardwareNumber",
+      "shortName" : "hardwareNumber",
+      "updateStrategy" : "KeepExisting",
+      "initValue_kind" : "TextValueSpecification",
+      "initValue_text" : "0.0.2",
+      "initValue_typeKind" : "STRING",
+      "initValue_typeName" : "string"
+    }, {
+      "ruleContextKey" : "softwarePartNumber",
+      "shortName" : "softwarePartNumber",
+      "updateStrategy" : "KeepExisting",
+      "initValue_kind" : "TextValueSpecification",
+      "initValue_text" : "S0000003019",
+      "initValue_typeKind" : "STRING",
+      "initValue_typeName" : "string"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/PersistencyKeyValueStorages/ASWC1_DB1_R_PORT_PKVS",
+    "shortName" : "ASWC1_DB1_R_PORT_PKVS",
+    "minimumSustainedSize" : 1024,
+    "updateStrategy" : "KeepExisting",
+    "uri" : "/opt/vrte/usr/share/KeyValueStorage1.csv",
+    "memoryPoolSize" : 0,
+    "version" : "1.0.0",
+    "redundancyHandling" : [ {
+      "ruleContextKey" : "0",
+      "kind" : "PersistencyRedundancyCrc",
+      "crc_algorithmFamily" : "CRC_ETHERNET"
+    }, {
+      "ruleContextKey" : "1",
+      "kind" : "PersistencyRedundancyMOutOfN",
+      "mn_m" : 2,
+      "mn_n" : 3
+    } ]
+  } ],
+  "IREF4KeyValueStoragePortPrototype" : [ {
+    "ruleContextKey" : "$Proc_Exe_persistency_manager$persistency_manager$persistency_manager$DB2_R_PORT$",
+    "processShortName" : "Proc_Exe_persistency_manager",
+    "keyValueStorage_shortName" : "ASWC1_DB2_R_PORT_PKVS",
+    "keyValueStorage_uri" : "/opt/vrte/usr/share/KeyValueStorage2.csv",
+    "interface_kind" : "PersistencyKeyValueStorageInterface",
+    "interface_name" : "vehicleInfo_if",
+    "port_shortName" : "DB2_R_PORT",
+    "base" : "/RB/VRTE/Executables/persistency_manager",
+    "contextRootSwComponentPrototype" : "persistency_manager",
+    "port_kind" : "PRPortPrototype",
+    "process" : "$.Process[0]",
+    "providedRequiredInterface" : "$.PersistencyKeyValueStorageInterface[0]",
+    "interface" : "$.PersistencyKeyValueStorageInterface[0]",
+    "port" : "$.PersistencyPortPrototype[1]",
+    "OWNERS" : [ {
+      "ruleContextKey" : "/RB/VRTE/PersistencyKeyValueStorages/DB2_R_PORT_to_ASWC1_DB2_R_PORT_PKVS_PersistencyPortPrototypeToKeyValueStorageMapping",
+      "irefOwner" : "$.PersistencyPortPrototypeToKeyValueStorageMapping[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "$Proc_Exe_persistency_manager$persistency_manager$persistency_manager$DB1_R_PORT$",
+    "processShortName" : "Proc_Exe_persistency_manager",
+    "keyValueStorage_shortName" : "ASWC1_DB1_R_PORT_PKVS",
+    "keyValueStorage_uri" : "/opt/vrte/usr/share/KeyValueStorage1.csv",
+    "interface_kind" : "PersistencyKeyValueStorageInterface",
+    "interface_name" : "KVSIF1",
+    "port_shortName" : "DB1_R_PORT",
+    "base" : "/RB/VRTE/Executables/persistency_manager",
+    "contextRootSwComponentPrototype" : "persistency_manager",
+    "port_kind" : "PRPortPrototype",
+    "process" : "$.Process[0]",
+    "providedRequiredInterface" : "$.PersistencyKeyValueStorageInterface[1]",
+    "interface" : "$.PersistencyKeyValueStorageInterface[1]",
+    "port" : "$.PersistencyPortPrototype[2]",
+    "OWNERS" : [ {
+      "ruleContextKey" : "/RB/VRTE/PersistencyPortPrototypeToKeyValueStorageMappings/ASWC1_DB1_R_PORT_MAPPING",
+      "irefOwner" : "$.PersistencyPortPrototypeToKeyValueStorageMapping[1]"
+    } ]
+  } ],
+  "PersistencyKeyValueStorageInterface" : [ {
+    "ruleContextKey" : "/RB/vehicleInfo_if",
+    "shortName" : "vehicleInfo_if",
+    "updateStrategy" : "KeepExisting",
+    "redundancy" : "Redundant",
+    "minimumSustainedSize" : 1024,
+    "dataElement" : [ {
+      "ruleContextKey" : "sparePartNumber",
+      "shortName" : "sparePartNumber",
+      "updateStrategy" : "KeepExisting",
+      "typeKind" : "STRING",
+      "typeName" : "string"
+    }, {
+      "ruleContextKey" : "ecuSerialNumber",
+      "shortName" : "ecuSerialNumber",
+      "updateStrategy" : "KeepExisting",
+      "typeKind" : "STRING",
+      "typeName" : "string"
+    }, {
+      "ruleContextKey" : "vinDataIdentifier",
+      "shortName" : "vinDataIdentifier",
+      "updateStrategy" : "KeepExisting",
+      "typeKind" : "STRING",
+      "typeName" : "string"
+    }, {
+      "ruleContextKey" : "productPartNumber",
+      "shortName" : "productPartNumber",
+      "updateStrategy" : "KeepExisting",
+      "typeKind" : "STRING",
+      "typeName" : "string"
+    }, {
+      "ruleContextKey" : "productSerialNumber",
+      "shortName" : "productSerialNumber",
+      "updateStrategy" : "KeepExisting",
+      "typeKind" : "STRING",
+      "typeName" : "string"
+    }, {
+      "ruleContextKey" : "hardwareNumber",
+      "shortName" : "hardwareNumber",
+      "updateStrategy" : "KeepExisting",
+      "typeKind" : "STRING",
+      "typeName" : "string"
+    }, {
+      "ruleContextKey" : "softwarePartNumber",
+      "shortName" : "softwarePartNumber",
+      "updateStrategy" : "KeepExisting",
+      "typeKind" : "STRING",
+      "typeName" : "string"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/KVSIF1",
+    "shortName" : "KVSIF1",
+    "updateStrategy" : "KeepExisting",
+    "redundancy" : "Redundant"
+  } ],
+  "ProcessToMachineMapping" : [ {
+    "ruleContextKey" : "/RB/VRTE/ProcessToMachineMappings/Exe_PersistencyManager_ExecutionManifest_ProcessToMachineMappingSet/Proc_Exe_persistency_manager_FlexibleSafety_Mapping",
+    "shortName" : "Proc_Exe_persistency_manager_FlexibleSafety_Mapping",
+    "persistencyCentralStorageURI" : "/opt/vrte/usr/str-metadata",
+    "process" : "$.Process[0]"
+  } ]
+}

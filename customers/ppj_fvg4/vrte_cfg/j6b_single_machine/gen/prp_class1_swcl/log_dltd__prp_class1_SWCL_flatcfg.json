@@ -1,0 +1,300 @@
+{
+  "functionCluster" : "LOG",
+  "versionMajor" : 4,
+  "versionMinor" : 2,
+  "dltSinksDaemon" : [ {
+    "category" : 8,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[0]",
+    "application" : "$.dltApplication[0]"
+  }, {
+    "category" : 1,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[0]",
+    "application" : "$.dltApplication[0]"
+  }, {
+    "category" : 8,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[1]",
+    "application" : "$.dltApplication[0]"
+  }, {
+    "category" : 1,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[1]",
+    "application" : "$.dltApplication[0]"
+  }, {
+    "category" : 8,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[2]",
+    "application" : "$.dltApplication[0]"
+  }, {
+    "category" : 1,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[2]",
+    "application" : "$.dltApplication[0]"
+  }, {
+    "category" : 8,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[3]",
+    "application" : "$.dltApplication[0]"
+  }, {
+    "category" : 1,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[3]",
+    "application" : "$.dltApplication[0]"
+  }, {
+    "category" : 1,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[4]",
+    "application" : "$.dltApplication[1]"
+  }, {
+    "category" : 8,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[5]",
+    "application" : "$.dltApplication[2]"
+  }, {
+    "category" : 8,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[6]",
+    "application" : "$.dltApplication[2]"
+  }, {
+    "category" : 8,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[7]",
+    "application" : "$.dltApplication[2]"
+  }, {
+    "category" : 8,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[8]",
+    "application" : "$.dltApplication[2]"
+  }, {
+    "category" : 8,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[9]",
+    "application" : "$.dltApplication[2]"
+  }, {
+    "category" : 8,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[10]",
+    "application" : "$.dltApplication[2]"
+  }, {
+    "category" : 8,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[11]",
+    "application" : "$.dltApplication[2]"
+  }, {
+    "category" : 8,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[12]",
+    "application" : "$.dltApplication[2]"
+  }, {
+    "category" : 8,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[13]",
+    "application" : "$.dltApplication[3]"
+  }, {
+    "category" : 8,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[14]",
+    "application" : "$.dltApplication[4]"
+  }, {
+    "category" : 1,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "logStorageMaxFileSizeB" : 0,
+    "logStorageMaxNoFiles" : 0,
+    "logStorageSpecificSizeB" : 0,
+    "logStoragePath" : "",
+    "context" : "$.dltContext[14]",
+    "application" : "$.dltApplication[4]"
+  } ],
+  "dltContext" : [ {
+    "id" : "",
+    "description" : "dummy"
+  }, {
+    "id" : "",
+    "description" : "dummy"
+  }, {
+    "id" : "",
+    "description" : "dummy"
+  }, {
+    "id" : "",
+    "description" : "dummy"
+  }, {
+    "id" : "pSOM",
+    "description" : "DltContext for SOMEIP"
+  }, {
+    "id" : "FGM",
+    "description" : "DltContext for FunctionGroupManager"
+  }, {
+    "id" : "SMM",
+    "description" : "DltContext for StateMachineManager"
+  }, {
+    "id" : "SH",
+    "description" : "DltContext for SupervisionHandler"
+  }, {
+    "id" : "PLG",
+    "description" : "DltContext for PluginManager"
+  }, {
+    "id" : "EH",
+    "description" : "DltContext for EventHandler"
+  }, {
+    "id" : "CM",
+    "description" : "DltContext for ComponentManager"
+  }, {
+    "id" : "ALL",
+    "description" : "DltContext for StateManager"
+  }, {
+    "id" : "PER",
+    "description" : "DltContext for Persistency"
+  }, {
+    "id" : "",
+    "description" : "dummy"
+  }, {
+    "id" : "EXM",
+    "description" : "EXM Main logger"
+  } ],
+  "dltApplication" : [ {
+    "id" : "PHM",
+    "description" : "ara:phm daemon info and error logging"
+  }, {
+    "id" : "SIGW",
+    "description" : "DLT Logger for SomeIP Gateway"
+  }, {
+    "id" : "STM",
+    "description" : "State Management"
+  }, {
+    "id" : "DIAG",
+    "description" : "dia-aap-diagnostic-manager"
+  }, {
+    "id" : "EXM",
+    "description" : "Execution Manager"
+  } ]
+}
