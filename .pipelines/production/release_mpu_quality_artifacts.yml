@@ -32,6 +32,10 @@ resources:
       - develop
 
 parameters:
+- name: RELEASE_VERSION
+  displayName: "Release Version (Optional)"
+  type: string
+  default: ""
 - name: VARIANTS
   displayName: Stage Configuration of Variants
   type: object
@@ -109,9 +113,12 @@ stages:
   - template: ../lib/sofa/stages/sca/sca_full.yml
     parameters:
       VARIANT: ${{ variant }}
+      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
   - template: ../lib/custom/stages/unittest/unittest.yml
     parameters:
       VARIANT: ${{ variant }}
+      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
   - template: /.pipelines/lib/custom/stages/coverage/coverage_full.yml
     parameters:
       VARIANT: ${{ variant }}
+      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}

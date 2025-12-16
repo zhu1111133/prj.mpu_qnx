@@ -30,6 +30,9 @@
 parameters:
 - name: VARIANT
   type: object
+- name: RELEASE_VERSION
+  type: string
+  default: ''
 
 stages:
 - stage: unittests_${{ parameters.VARIANT.name }}

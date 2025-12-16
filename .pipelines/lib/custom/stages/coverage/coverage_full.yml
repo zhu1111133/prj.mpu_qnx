@@ -34,6 +34,9 @@ parameters:
 - name: USE_ONPREM_AGENT
   type: boolean
   default: false
+- name: RELEASE_VERSION
+  type: string
+  default: ''
 
 stages:
 - stage: coverage_${{ parameters.VARIANT.name }}
