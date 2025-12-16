@@ -3411,8 +3411,7 @@ static void cim_handle_frame_count(struct vio_node *vnode, struct vin_cim_privat
 		if (frame != NULL) {
 #ifdef CIM_SENSOR_COPS
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-			frame_count = ((struct sensor_cim_ops_s *)(cim->sensor_cops->cops))->\
-				sensor_get_emb_info(vnode->flow_id, frame->vbuf.vgroup_info.info[0].addr[0]);
+			frame_count = frame->vbuf.vgroup_info.info[0].addr[0x71] + 1;
 #endif
 			cim_priv_attr->sensor_frame_count = frame_count;
 			if (frame_count % 2u != cim_priv_attr->is_odd_frame) {
