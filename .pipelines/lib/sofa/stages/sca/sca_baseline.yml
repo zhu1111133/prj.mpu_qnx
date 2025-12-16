@@ -43,11 +43,7 @@ stages:
       condition: eq(${{ parameters.VARIANT.compiler_warnings.enabled }}, 'true')
 
       steps:
-
-      - checkout: self
-        clean: true
-        path: $(code_repo_name)
-
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
       - template: ../../jobs/sca/compiler_warnings/compiler_warnings_baseline.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
@@ -65,13 +61,7 @@ stages:
         condition: eq(${{ parameters.VARIANT.qac.enabled }}, 'true')
 
         steps:
-
-        - checkout: self
-          clean: true
-          lfs: true
-          submodules: recursive
-          path: $(code_repo_name)
-
+        - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
         - template: ../../jobs/sca/qac/qac_baseline.yml
           parameters:
             VARIANT: ${{ parameters.VARIANT }}

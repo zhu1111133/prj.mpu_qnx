@@ -46,13 +46,7 @@ stages:
     condition: eq(${{ parameters.VARIANT.compiler_warnings.enabled }}, true)
 
     steps:
-    - checkout: self
-      persistCredentials: true
-      clean: true
-      lfs: true
-      path: $(code_repo_name)
-      displayName: "Checkout Repository with Git LFS"
-
+    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
     - template: ../../jobs/sca/compiler_warnings/compiler_warnings_full.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
@@ -70,14 +64,7 @@ stages:
     condition: eq(${{ parameters.VARIANT.coverity.enabled }}, true)
 
     steps:
-
-    - checkout: self
-      persistCredentials: true
-      clean: true
-      lfs: true
-      path: $(code_repo_name)
-      displayName: "Checkout Repository with Git LFS"
-
+    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
     - template: ../../jobs/sca/coverity/coverity_full.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
@@ -97,14 +84,7 @@ stages:
       condition: eq(${{ parameters.VARIANT.qac.enabled }}, true)
 
       steps:
-
-      - checkout: self
-        persistCredentials: true
-        clean: true
-        lfs: true
-        path: $(code_repo_name)
-        displayName: "Checkout Repository with Git LFS"
-
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
       - template: ../../jobs/sca/qac/qac_full.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
@@ -130,11 +110,7 @@ stages:
         )
 
       steps:
-      - checkout: self
-        clean: true
-        path: $(code_repo_name)
-        fetchDepth: 0
-        persistCredentials: true
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
 
       - script: |
           git fetch --all
@@ -167,11 +143,7 @@ stages:
       )
 
     steps:
-    - checkout: self
-      clean: true
-      path: $(code_repo_name)
-      fetchDepth: 0
-      persistCredentials: true
+    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
 
     - script: |
         git fetch --all
@@ -204,11 +176,7 @@ stages:
       )
 
     steps:
-    - checkout: self
-      clean: true
-      path: $(code_repo_name)
-      fetchDepth: 0
-      persistCredentials: true
+    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
 
     - script: |
         git fetch --all
