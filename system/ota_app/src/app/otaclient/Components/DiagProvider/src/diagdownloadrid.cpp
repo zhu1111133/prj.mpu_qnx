@@ -128,11 +128,23 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Debug(m_paraRef.log) << toString(data);
         break;
     }
-    case RID_VERSION_INSTALLATION_TEST:
+    case RID_Change_BootChain:
     {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        Log_Debug(m_paraRef.log) << "Start() RID_OTA_ECURESET";
+        Log_Debug(m_paraRef.log) << "Start() RID_Change_BootChain";
+        auto rid02A2ProgramDepedenceCheckAck = m_providerPtr->diagChangeBootChain().get();
+        Vector<UInt8> data{rid02A2ProgramDepedenceCheckAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        break;
+    }
+
+    case RID_Run_DTCTest:
+    {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Debug(m_paraRef.log) << "Start() RID_Run_DTCTest";
         auto rid02A2ProgramDepedenceCheckAck = m_providerPtr->diagChangeBootChain().get();
         Vector<UInt8> data{rid02A2ProgramDepedenceCheckAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());

@@ -189,10 +189,13 @@ void DiagProvider::startServer()
 
     auto versionInstallationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Insatllation"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(versionInstallationPtr));
-#if 0
-    auto PP_Version_Insatllation_testPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Insatllation_test"), this->shared_from_this());
-    m_diagDownloadRidVector.push_back(std::move(PP_Version_Insatllation_testPtr));
-#endif
+
+    auto PP_ChangeBootChain_Ptr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_ChangeBootChain"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(PP_ChangeBootChain_Ptr));
+
+    auto PP_RunTest_tPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_RunDTCtest"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(PP_RunTest_tPtr));
+
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
         std::ignore = diagDownloadRid->Offer();
     }
@@ -664,12 +667,12 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
 }
-Future<RID_02A2_VersionInstallationStartAck> DiagProvider::diagChangeBootChain()
+Future<RID_02A2_ChangeBootChain> DiagProvider::diagChangeBootChain()
 {
     STUB;
-    RID_02A2_VersionInstallationStartAck test{true};
-    Promise<RID_02A2_VersionInstallationStartAck> p;
-    Future<RID_02A2_VersionInstallationStartAck> f = p.get_future();
+    RID_02A2_ChangeBootChain test{true};
+    Promise<RID_02A2_ChangeBootChain> p;
+    Future<RID_02A2_ChangeBootChain> f = p.get_future();
  
     std::unique_ptr<DiagChangeBootChainReq> msgPtr = std::make_unique<DiagChangeBootChainReq>();
     SeqId id = m_event.setMsgId(*msgPtr.get());
@@ -681,7 +684,7 @@ Future<RID_02A2_VersionInstallationStartAck> DiagProvider::diagChangeBootChain()
     {
 
         auto pr = safeMapAt(id);
-        auto *p = &ara::core::get<ara::core::Promise<RID_02A2_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);
+        auto *p = &ara::core::get<ara::core::Promise<RID_02A2_ChangeBootChain, ara::core::ErrorCode>>(pr);
 
         //   Promise<ChangeBootChainOutput> *outputPtr = pr.get<Promise<ChangeBootChainOutput>>();
         if (nullptr != p)
@@ -711,10 +714,10 @@ void DiagProvider::diagChangeBootChainRes(Message &msg)
 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagChangeBootChainRes *const rmsg = dynamic_cast<DiagChangeBootChainRes *>(&msg);
-     RID_02A2_VersionInstallationStartAck rid02A2VersionInstallationStartAck{rmsg->getResult()};
+     RID_02A2_ChangeBootChain rid02A2VersionInstallationStartAck{rmsg->getResult()};
 
     auto pr = safeMapAt(msg.getSeqId());
-    auto *p = &ara::core::get<ara::core::Promise<RID_02A2_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);
+    auto *p = &ara::core::get<ara::core::Promise<RID_02A2_ChangeBootChain, ara::core::ErrorCode>>(pr);
     if (nullptr != p)
     {
         p->set_value(rid02A2VersionInstallationStartAck);

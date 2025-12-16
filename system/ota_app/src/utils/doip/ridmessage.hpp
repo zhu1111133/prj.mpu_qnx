@@ -38,7 +38,8 @@ static constexpr UInt8 SID_RID_31_ACK = 0x71;
 static constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
 static constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
 static constexpr UInt16 RID_VERSION_INSTALLATION = 0xDD03;
-static constexpr UInt16 RID_VERSION_INSTALLATION_TEST = 0x02A2;
+static constexpr UInt16 RID_Change_BootChain = 0x02A2;
+static constexpr UInt16 RID_Run_DTCTest = 0xFF06;
 
 // RoutineControl
 
@@ -126,13 +127,13 @@ private:
     IndicatesType m_indicates{IndicatesType::Successful};
 };
 
-class RID_02A2_VersionInstallationStartAck : public RID_MessageBaseStartAck
+class RID_02A2_ChangeBootChain : public RID_MessageBaseStartAck
 {
 public:
    // bool IndicatesType ;
 
-    explicit RID_02A2_VersionInstallationStartAck(bool indicates)
-        : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION_TEST}, m_indicates{indicates}
+    explicit RID_02A2_ChangeBootChain(bool indicates)
+        : RID_MessageBaseStartAck{RID_Change_BootChain}, m_indicates{indicates}
     {
     }
     Vector<UInt8> serialzeMsg() override
@@ -152,7 +153,34 @@ public:
 private:
     bool m_indicates;
 };
+#if 0
+class RID_FF06_VersionInstallationStartAck : public RID_MessageBaseStartAck
+{
+public:
+   // bool IndicatesType ;
 
+    explicit RID_FF06_VersionInstallationStartAck(bool indicates)
+        : RID_MessageBaseStartAck{RID_Run_DTCTest}, m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+    bool getIndication(){
+        return m_indicates;
+    }
+
+private:
+    bool m_indicates;
+};
+#endif
 class RID_DD02_SecuritySignatureVerifyStart : public RID_MessageBaseStart
 {
 public:
