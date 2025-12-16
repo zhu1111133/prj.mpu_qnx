@@ -29,11 +29,19 @@ variables:
   - group: kafka-credentials
   - template: ../vars/global_variables.yml
   - template: ../vars/containers.yml
+  - name: artifactory_base_path
+    ${{ if eq(parameters.upload_release, true) }}:
+      value: $(artifactory_release_base_path)
+    ${{ else }}:
+      value: $(artifactory_dev_base_path)
 
 parameters:
   - name: sw_release_version
     type: string
     default: 'CPJ_NISSAN_2B_L42P'
+  - name: upload_release
+    type: boolean
+    default: false
 
 resources:
   containers:
@@ -89,9 +97,21 @@ stages:
               ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
               SOCO06_TOKEN: $(technical-user-token-soco06)
 
+          - bash: |
+              set -eo pipefail
+              export CONAN_HOME=${HOME}/.conan2
+              mkdir -p ${CONAN_HOME}
+              mkdir -p $(CCACHE_DIR)
+              mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
+              echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
+              echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
+              echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${HOME}/.conan2/global.conf
+              CONAN_HOME=${HOME}/.conan2 .devcontainer/setup_conan.sh
+            displayName: Setup Conan environment
+
           - script: |
                echo "Starting nissan build process..."
-               ./build.sh -P cpj_nissan -v l42p -s ${{parameters.sw_release_version}}
+               ./build.sh -P cpj_nissan -s ${{parameters.sw_release_version}}
             displayName: 'Execute nissan build script'
             env:
               TERM: xterm-256color
@@ -134,7 +154,7 @@ stages:
 
               SERVER_ID="artifactory-02"
               SERVER_URL="https://artifactory-02.boschdevcloud.com/artifactory/"
-              ARTIFACT_PATH="mpc4-generic-release-local/prj.mpu_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/"
+              ARTIFACT_PATH="$(artifactory_base_path)/${{parameters.sw_release_version}}/output_$TIMESTAMP/"
 
               echo "Uploading TAR file to Artifactory at: $ARTIFACT_PATH"
               jf rt upload "$(Build.ArtifactStagingDirectory)/output.tar.gz" "$ARTIFACT_PATH" \

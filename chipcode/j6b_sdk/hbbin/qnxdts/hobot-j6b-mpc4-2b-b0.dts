@@ -7,8 +7,8 @@
 
 /dts-v1/;
 
-#include "hobot-j6b-soc-mpc4-2b-b0.dtsi"
-#include "hobot-j6b-evm-plus-camsys-mpc4-2b-b0.dtsi"
+#include "hobot-j6b-soc.dtsi"
+#include "hobot-j6b-evm-plus-camsys.dtsi"
 
 / {
 	compatible = "hobot,j6b-mpc4-2b-b0";
@@ -21,7 +21,7 @@
 
 		ion_reserved: ion_reserved@400000000 {
 			compatible = "ion-pool";
-			reg = <0x0 0xC0000000 0x0 0x0C000000>;
+			reg = <0x0 0xC0000000 0x0 0x0E000000>;
 			status = "okay";
 		};
 

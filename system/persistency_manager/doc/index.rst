@@ -1,5 +1,5 @@
 SYSTEM::PERSISTENCY documentation
-========================
+=================================
 
 Complete documentation of the SYSTEM::PERSISTENCY component.
 

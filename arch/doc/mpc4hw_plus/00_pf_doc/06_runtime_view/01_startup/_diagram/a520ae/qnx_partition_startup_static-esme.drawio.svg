@@ -1,0 +1,142 @@
+<svg host="65bd71144e" xmlns="http://www.w3.org/2000/svg" style="background: #BFC0C2; background-color: light-dark(#BFC0C2, #47484a);" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1504px" height="74px" viewBox="-0.5 -0.5 1504 74" content="&lt;mxfile&gt;&lt;diagram id=&quot;GXNWgu7HSwQPBbrpWJNO&quot; name=&quot;Page-1&quot;&gt;zVZbb5swFP41SNsDE2Ag8Ji4SXdJ9zA2TdvL5IALrICpbUrSX1872AHKKqValCZ5sP2dq893DmAAWG6vKaqzG5LgwnCsZGuAK8Nx7MC1xCKRXYeAIOyAlOaJUuqBKH/EClR2aZMnmI0UOSEFz+sxGJOqwjEfYYhS0o7VbkkxjlqjVEW0eiCKUYEnaj/zhGcdGngD7Y84TzMd2baUZIPiu5SSplLxDAcsVtCCTicukfal9FmGEtIOILA0AKSE8G5XbiEuZG112Tq71QvSQ94UV/wYg98Mhnj3uU1gu35k9JPH0L2p3TygosH6Hn4hHC5YjSqZNt+pUvn3jcx1EZOCUAPMhZCmm3ciKhRbvbwXGr2u2KVy/bGR91SeRY6d806mynOI4+yLimXalhC3Wc5xVKNYSlvRhALLeFmIky22t3lRwC4jYQtWcL6yZwqPlE/UcCJvxCm5w1q5IhWWeqTiWs/W565L7eCQ3bDMumSYcrwdQKrs15iUmNOdUFFS07Z8NRR6SJSPtu84R3dcNug2P1CNrpo8PfjuiRYbxfVreHcmvDOOKG9q8+8scJlr4ofy/4l5RsAzrsIwmMHwJWI6UM+kKO8iQSzbR7fPxFtgBx+8CyMOTIirKYkrTkxW1mZeibKddKAsy/ND+y2nx/MvjwV3wkK0vjlp3UPxs6RZSlGSi/L9czwub2bABc6MN2ELUSTfYGCOtyd4zA1o8wMYQvhK2s7By5sO0S7i337x71frTfLVddkX7w8rTTB9ByHCTMxKfFJKZsFi6Rw9ScIALOX/CF5GwzWePf80tNmBfT7axLH/HN3LBt/8YPkE&lt;/diagram&gt;&lt;/mxfile&gt;">
+    <defs/>
+    <rect fill="#BFC0C2" width="100%" height="100%" x="0" y="0" style="fill: light-dark(rgb(191, 192, 194), rgb(71, 72, 74));"/>
+    <g>
+        <g>
+            <rect x="0" y="3" width="250" height="68" fill="#fcaf17" stroke="none" pointer-events="all" style="fill: light-dark(rgb(252, 175, 23), rgb(144, 77, 0));"/>
+        </g>
+        <g>
+            <g transform="translate(-0.5 -0.5)">
+                <switch>
+                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 248px; height: 1px; padding-top: 37px; margin-left: 1px;">
+                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                <div style="display: inline-block; font-size: 18px; font-family: &quot;Helvetica&quot;; color: light-dark(#000000, #ffffff); line-height: 1.2; pointer-events: all; font-weight: bold; white-space: normal; word-wrap: normal; ">
+                                    <span style="color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237));">
+                                        Uboot
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </foreignObject>
+                    <text x="125" y="42" fill="light-dark(#000000, #ffffff)" font-family="&quot;Helvetica&quot;" font-size="18px" text-anchor="middle" font-weight="bold">
+                        Uboot
+                    </text>
+                </switch>
+            </g>
+        </g>
+        <g>
+            <rect x="250.5" y="3" width="250" height="68" fill="#9987c9" stroke="none" pointer-events="all" style="fill: light-dark(rgb(153, 135, 201), rgb(121, 106, 163));"/>
+        </g>
+        <g>
+            <g transform="translate(-0.5 -0.5)">
+                <switch>
+                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 248px; height: 1px; padding-top: 37px; margin-left: 252px;">
+                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                <div style="display: inline-block; font-size: 18px; font-family: &quot;Helvetica&quot;; color: light-dark(#000000, #ffffff); line-height: 1.2; pointer-events: all; font-weight: bold; white-space: normal; word-wrap: normal; ">
+                                    startup-j784s4-evm
+                                </div>
+                            </div>
+                        </div>
+                    </foreignObject>
+                    <text x="376" y="42" fill="light-dark(#000000, #ffffff)" font-family="&quot;Helvetica&quot;" font-size="18px" text-anchor="middle" font-weight="bold">
+                        startup-j784s4-evm
+                    </text>
+                </switch>
+            </g>
+        </g>
+        <g>
+            <rect x="500.5" y="3" width="250" height="68" fill="#005691" stroke="none" pointer-events="all" style="fill: light-dark(rgb(0, 86, 145), rgb(113, 187, 238));"/>
+        </g>
+        <g>
+            <g transform="translate(-0.5 -0.5)">
+                <switch>
+                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 248px; height: 1px; padding-top: 37px; margin-left: 502px;">
+                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                <div style="display: inline-block; font-size: 18px; font-family: &quot;Helvetica&quot;; color: light-dark(#000000, #ffffff); line-height: 1.2; pointer-events: all; font-weight: bold; white-space: normal; word-wrap: normal; ">
+                                    procnto-smp-instr
+                                </div>
+                            </div>
+                        </div>
+                    </foreignObject>
+                    <text x="626" y="42" fill="light-dark(#000000, #ffffff)" font-family="&quot;Helvetica&quot;" font-size="18px" text-anchor="middle" font-weight="bold">
+                        procnto-smp-instr
+                    </text>
+                </switch>
+            </g>
+        </g>
+        <g>
+            <rect x="750.5" y="3" width="250" height="68" fill="#999900" stroke="none" pointer-events="all" style="fill: light-dark(rgb(153, 153, 0), rgb(125, 125, 0));"/>
+        </g>
+        <g>
+            <g transform="translate(-0.5 -0.5)">
+                <switch>
+                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 248px; height: 1px; padding-top: 37px; margin-left: 752px;">
+                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                <div style="display: inline-block; font-size: 18px; font-family: &quot;Helvetica&quot;; color: light-dark(#000000, #ffffff); line-height: 1.2; pointer-events: all; font-weight: bold; white-space: normal; word-wrap: normal; ">
+                                    SLM
+                                </div>
+                            </div>
+                        </div>
+                    </foreignObject>
+                    <text x="876" y="42" fill="light-dark(#000000, #ffffff)" font-family="&quot;Helvetica&quot;" font-size="18px" text-anchor="middle" font-weight="bold">
+                        SLM
+                    </text>
+                </switch>
+            </g>
+        </g>
+        <g>
+            <rect x="1000.5" y="3" width="250" height="68" fill="#68c9cc" stroke="none" pointer-events="all" style="fill: light-dark(rgb(104, 201, 204), rgb(15, 99, 101));"/>
+        </g>
+        <g>
+            <g transform="translate(-0.5 -0.5)">
+                <switch>
+                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 248px; height: 1px; padding-top: 37px; margin-left: 1002px;">
+                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                <div style="display: inline-block; font-size: 18px; font-family: &quot;Helvetica&quot;; color: light-dark(#000000, #ffffff); line-height: 1.2; pointer-events: all; font-weight: bold; white-space: normal; word-wrap: normal; ">
+                                    ara::exm
+                                </div>
+                            </div>
+                        </div>
+                    </foreignObject>
+                    <text x="1126" y="42" fill="light-dark(#000000, #ffffff)" font-family="&quot;Helvetica&quot;" font-size="18px" text-anchor="middle" font-weight="bold">
+                        ara::exm
+                    </text>
+                </switch>
+            </g>
+        </g>
+        <g>
+            <rect x="1250.5" y="3" width="250" height="68" fill="#78be20" stroke="#3e3e3e" stroke-width="6" stroke-dasharray="18 18" pointer-events="all" style="fill: light-dark(rgb(120, 190, 32), rgb(59, 119, 0)); stroke: light-dark(rgb(62, 62, 62), rgb(184, 184, 184));"/>
+        </g>
+        <g>
+            <g transform="translate(-0.5 -0.5)">
+                <switch>
+                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 248px; height: 1px; padding-top: 37px; margin-left: 1252px;">
+                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                <div style="display: inline-block; font-size: 18px; font-family: &quot;Helvetica&quot;; color: light-dark(#000000, #ffffff); line-height: 1.2; pointer-events: all; font-weight: bold; white-space: normal; word-wrap: normal; ">
+                                    aos-esme
+                                </div>
+                            </div>
+                        </div>
+                    </foreignObject>
+                    <text x="1376" y="42" fill="light-dark(#000000, #ffffff)" font-family="&quot;Helvetica&quot;" font-size="18px" text-anchor="middle" font-weight="bold">
+                        aos-esme
+                    </text>
+                </switch>
+            </g>
+        </g>
+    </g>
+    <switch>
+        <g requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"/>
+        <a transform="translate(0,-5)" xlink:href="https://www.drawio.com/doc/faq/svg-export-text-problems" target="_blank">
+            <text text-anchor="middle" font-size="10px" x="50%" y="100%">
+                Text is not SVG - cannot display
+            </text>
+        </a>
+    </switch>
+</svg>

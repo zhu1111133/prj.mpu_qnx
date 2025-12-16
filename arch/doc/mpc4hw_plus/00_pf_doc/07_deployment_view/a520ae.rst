@@ -1,0 +1,13 @@
+******
+A520AE
+******
+.. image:: drawio_designs/a520ae_deployment.drawio.png
+   :scale: 100%
+
+For details of each composite or package:
+
+
+* :ref:`HSW_BSW SW<sec_Logical_Static_Architecture_APU>`
+* AOS
+* Driving SW
+* Parking SW

@@ -1,5 +1,5 @@
 SYSTEM::SECURITY documentation
-========================
+==============================
 
 Complete documentation of the SYSTEM::SECURITY component.
 

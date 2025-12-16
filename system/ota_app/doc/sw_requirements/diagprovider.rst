@@ -1,7 +1,7 @@
 .. _ota_otaclient_diagprovider:
 
 DiagProvider Software Requirements
-=================================
+==================================
 
 The following chapter describes all requirements for `diagprovider`.
 
