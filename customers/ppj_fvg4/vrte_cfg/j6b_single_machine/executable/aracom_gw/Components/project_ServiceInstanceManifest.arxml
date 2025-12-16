@@ -168,6 +168,12 @@
                       <EVENT-ID>10</EVENT-ID>
                       <TRANSPORT-PROTOCOL>TCP</TRANSPORT-PROTOCOL>
                     </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfParkingHMIInfo</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfParkingHMIInfo</EVENT-REF>
+                      <EVENT-ID>19</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>TCP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
                   </EVENT-DEPLOYMENTS>
                   <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/ADCC/ADCC_ParkingFuncInfo</SERVICE-INTERFACE-REF>
                   <EVENT-GROUPS>
@@ -185,6 +191,7 @@
                         <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingFuncInfo_Deployment/EventNtfMEBInfo</EVENT-REF>
                         <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingFuncInfo_Deployment/EventNtfMAAInfo</EVENT-REF>
                         <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingFuncInfo_Deployment/EventNtfHPARepalyPathInfo</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingFuncInfo_Deployment/EventNtfParkingHMIInfo</EVENT-REF>
                       </EVENT-REFS>
                     </SOMEIP-EVENT-GROUP>
                   </EVENT-GROUPS>
@@ -320,18 +327,6 @@
                 </PROVIDED-SOMEIP-SERVICE-INSTANCE>
                 <REQUIRED-SOMEIP-SERVICE-INSTANCE>
                   <SHORT-NAME>FlexibleSafety_MD_RSSI_eHMI_ADASSetting</SHORT-NAME>
-                  <E-2-E-EVENT-PROTECTION-PROPSS>
-                    <END-2-END-EVENT-PROTECTION-PROPS>
-                      <SHORT-NAME>EventNtfADASSettingInfo_E2EProps</SHORT-NAME>
-                      <DATA-IDS>
-                        <DATA-ID>2845147137</DATA-ID>
-                      </DATA-IDS>
-                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/FlexibleSafety_MD_RSSI_eHMI_ADASSetting_EventNtfADASSettingInfo_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
-                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/eHMI_ADASSetting_Deployment/EventNtfADASSettingInfo</EVENT-REF>
-                      <MAX-DATA-LENGTH>32768</MAX-DATA-LENGTH>
-                      <MIN-DATA-LENGTH>96</MIN-DATA-LENGTH>
-                    </END-2-END-EVENT-PROTECTION-PROPS>
-                  </E-2-E-EVENT-PROTECTION-PROPSS>
                   <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/eHMI_ADASSetting_Deployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
                   <REQUIRED-EVENT-GROUPS>
                     <SOMEIP-REQUIRED-EVENT-GROUP>

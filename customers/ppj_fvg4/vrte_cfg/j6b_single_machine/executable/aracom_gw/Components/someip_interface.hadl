@@ -1302,6 +1302,26 @@ package RB.VRTE.ADCC {
 		m_SpeedBumpWidth of Gen_val_Width
 		m_SpeedBumpHeight of Gen_val_Height
 	}
+	typedef ADAS_enum_Percent of uint8_t
+	struct ADAS_strt_PlannedPath{
+		m_Planned_path_0 of ADAS_arr_TrajectoryPoint
+		m_Planned_path_1 of ADAS_arr_TrajectoryPoint
+		m_Planned_path_2 of ADAS_arr_TrajectoryPoint
+		m_Planned_path_3 of ADAS_arr_TrajectoryPoint
+		m_Planned_path_4 of ADAS_arr_TrajectoryPoint
+	}
+	typedef ADAS_arr_OccPoint of vector<ADAS_strt_OccPoint>
+	struct ADAS_strt_OccPoint{
+		m_Coordinate_X of Gen_val_Coordinate_X
+		m_Coordinate_Y of Gen_val_Coordinate_Y
+	}
+	struct ADAS_strt_ParkingHMIInfo{
+		m_ApaCorridor_left of ADAS_arr_TrajectoryPoint
+		m_ApaCorridor_right of ADAS_arr_TrajectoryPoint
+		m_RemainingPercentage of ADAS_enum_Percent
+		m_PlannedPath of ADAS_strt_PlannedPath
+		m_Occ_point of ADAS_arr_OccPoint
+	}
 	struct ADAS_strt_HpaEndPos{
 		m_EndPosCenterPoint of ADAS_strt_SlotPoint
 		m_EndSlotPoint0Top1 of ADAS_strt_SlotPoint
@@ -1566,6 +1586,7 @@ package RB.VRTE.ADCC {
 		event EventNtfMEBInfo of ADAS_enum_MEBSts
 		event EventNtfMAAInfo of ADAS_enum_MAASts
 		event EventNtfHPARepalyPathInfo of ADAS_strt_HPARepalyPathInfo
+		event EventNtfParkingHMIInfo of ADAS_strt_ParkingHMIInfo
 	}
 	interface ADCC_ParkingHmiEnv namespace rb.camera.service {
 		event EventNtfDynamicObjectList of ADAS_arr_ParkingDynamicObjects
