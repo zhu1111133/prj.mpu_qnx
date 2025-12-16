@@ -59,16 +59,11 @@ type slogger2_t;
 type sversion_t;
 type proc_num_t;
 type hobot_qnx_kdump_t;
+type default_rules;
 
 ability iofunc/dup allow { root };
 ability smmu/attach allow { root };
 ability smmu/target allow { root };
-ability network/privport allow { root };
-ability network/rawsocket allow { root };
-ability network/reuseport allow { root };
-ability network/ipsec allow { root };
-ability network/admin allow { root };
-ability network/jailroot allow { root nonroot };
 ability vfs/mount-blk allow { root };
 ability iofunc/read allow { root };
 ability iofunc/exec allow { };
@@ -76,6 +71,22 @@ ability vfs/pregrow allow { root };
 ability vfs/relearn allow { root };
 ability vfs/stats-clear allow { root };
 ability vfs/fs-control allow { root };
+ability network/privport;
+ability network/rawsocket;
+ability network/reuseport;
+ability network/ipsec;
+ability network/admin;
+ability network/jailroot;
+
+# === Rules for type default ============
+allow default_rules self:ability{
+    network/privport
+    network/rawsocket
+    network/reuseport
+    network/ipsec
+    network/admin
+    network/jailroot
+};
 
 # === Rules for type boardinfo_t ============
 allow_attach boardinfo_t {
