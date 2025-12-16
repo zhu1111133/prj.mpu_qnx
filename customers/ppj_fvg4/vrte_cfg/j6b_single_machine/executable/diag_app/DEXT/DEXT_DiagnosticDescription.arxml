@@ -252,6 +252,12 @@
                       <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_457</DATA-IDENTIFIER-REF>
                       <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
                     </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-SESSION-CONTROL>
+                      <SHORT-NAME>DiagnosticSession_OTA</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/OTA</DIAGNOSTIC-SESSION-REF>
+                      <SESSION-CONTROL-CLASS-REF DEST="DIAGNOSTIC-SESSION-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SessionControlClass</SESSION-CONTROL-CLASS-REF>
+                    </DIAGNOSTIC-SESSION-CONTROL>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -354,6 +360,12 @@
                     <DIAGNOSTIC-SESSION>
                       <SHORT-NAME>Extended</SHORT-NAME>
                       <ID>3</ID>
+                      <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
+                      <P-2-STAR-SERVER-MAX>2.0</P-2-STAR-SERVER-MAX>
+                    </DIAGNOSTIC-SESSION>
+                    <DIAGNOSTIC-SESSION>
+                      <SHORT-NAME>OTA</SHORT-NAME>
+                      <ID>66</ID>
                       <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
                       <P-2-STAR-SERVER-MAX>2.0</P-2-STAR-SERVER-MAX>
                     </DIAGNOSTIC-SESSION>
