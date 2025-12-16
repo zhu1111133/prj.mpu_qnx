@@ -64,31 +64,32 @@ static int is_part_exists(struct AvbOps *avb_ops, const char *partition)
 
 static int32_t hb_check_secure(void)
 {
-#ifdef __QNX__
-	if (env_get_yesno("qtd_enable") != 1) {
-		printf("QTD Disable\n");
-		return 0;
-	}
-#endif
-
-#ifdef RELEASE_CODE_AFTER_BL31_REGMAP
-	// uint32_t secboot_label, strap_pin;
-#endif
-	if (env_get_yesno("force_secboot") == 1)
-		return 1;
-#ifdef RELEASE_CODE_AFTER_BL31_REGMAP
-	else {
+// #ifdef __QNX__
+	// if (env_get_yesno("qtd_enable") != 1) {
+		// printf("QTD Disable\n");
+		// return 0;
+	// }
+// #endif
+// 
+// #ifdef RELEASE_CODE_AFTER_BL31_REGMAP
+	uint32_t secboot_label, strap_pin;
+// #endif
+	// if (env_get_yesno("force_secboot") == 1)
+		// return 1;
+// #ifdef RELEASE_CODE_AFTER_BL31_REGMAP
+	// else {
 		// regmap_read(hobot_sci_regmap(SCI_BOOT_FLAGS),
 		// 	HOBOT_SCI_SECBOOT_LABEL, &secboot_label);
 		// regmap_read(hobot_sci_regmap(SCI_BOOT_FLAGS),
 		// 	HOBOT_SCI_STRIP_PIN, &strap_pin);
 		// return (((strap_pin & 0x18) != 0x10) || secboot_label);
-		return hb_check_secure_flags();
-	}
-#else
-	else
-		return 0;
-#endif
+		// return hb_check_secure_flags();
+	// }
+// #else
+	// else
+		// return 0;
+// #endif
+	return 1;
 }
 
 #ifdef CONFIG_HOBOT_INVALID_RUNTIME_SLOT_ON
