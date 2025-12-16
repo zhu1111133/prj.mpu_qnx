@@ -567,6 +567,32 @@ private:
     String m_activeBootChain;
 };
 
+class DiagChangeBootChainReq : public MessageDiag
+{
+public:
+    explicit DiagChangeBootChainReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDaigChangeBootChain)}
+    {
+    }
+};
+
+class DiagChangeBootChainRes : public MessageDiag
+{
+public:
+    explicit DiagChangeBootChainRes(Bool result)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDaigChangeBootChain)}, m_result{result}
+    {
+    }
+
+    Bool getResult() const
+    {
+        return m_result;
+    }
+
+private:
+    Bool m_result;
+};
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch

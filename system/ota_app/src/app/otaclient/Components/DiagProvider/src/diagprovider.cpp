@@ -135,7 +135,11 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
-}
+    
+    registerEventCallback(MsgId::kDaigChangeBootChain,
+                          std::bind(&DiagProvider::diagChangeBootChainRes, this, std::placeholders::_1));
+    
+    }
 void DiagProvider::startServer()
 {
     // DO NOT do any long-term operations in this startServer() function, please refer to comment of ComponentsManager::start() in componentsmanager.cpp
@@ -177,6 +181,13 @@ void DiagProvider::startServer()
 
     auto versionInstallationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Insatllation"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(versionInstallationPtr));
+
+    auto PP_ChangeBootChain_Ptr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_ChangeBootChain"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(PP_ChangeBootChain_Ptr));
+
+    auto PP_RunTest_tPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_RunDTCtest"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(PP_RunTest_tPtr));
+
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
         std::ignore = diagDownloadRid->Offer();
     }
@@ -608,6 +619,67 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
         safeMapErase(msg.getSeqId());
     }
     else {
+        Log_Error(m_paraRef.log) << "This error will block the Response";
+    }
+}
+Future<RID_02A2_ChangeBootChain> DiagProvider::diagChangeBootChain()
+{
+    STUB;
+    RID_02A2_ChangeBootChain test{true};
+    Promise<RID_02A2_ChangeBootChain> p;
+    Future<RID_02A2_ChangeBootChain> f = p.get_future();
+ 
+    std::unique_ptr<DiagChangeBootChainReq> msgPtr = std::make_unique<DiagChangeBootChainReq>();
+    SeqId id = m_event.setMsgId(*msgPtr.get());
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventBootChainProvider, std::move(msgPtr));
+    f.wait();
+    #if 0
+    if (result_type::timeout == f.wait_for(std::chrono::seconds(50)))
+    {
+
+        auto pr = safeMapAt(id);
+        auto *p = &ara::core::get<ara::core::Promise<RID_02A2_ChangeBootChain, ara::core::ErrorCode>>(pr);
+
+        //   Promise<ChangeBootChainOutput> *outputPtr = pr.get<Promise<ChangeBootChainOutput>>();
+        if (nullptr != p)
+        {
+            /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
+            p->set_value(test);
+            safeMapErase(id);
+        }
+        else
+        {
+            Log_Error(m_paraRef.log) << "This error will block the Response";
+        }
+        Log_Warn(m_paraRef.log) << "Timeout";
+
+    }
+   
+    p.set_value(test);
+    #endif
+    return f;
+}
+
+void DiagProvider::diagChangeBootChainRes(Message &msg)
+{
+    STUB;
+    // initialize status and progress of installing
+   
+
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const DiagChangeBootChainRes *const rmsg = dynamic_cast<DiagChangeBootChainRes *>(&msg);
+     RID_02A2_ChangeBootChain rid02A2VersionInstallationStartAck{rmsg->getResult()};
+
+    auto pr = safeMapAt(msg.getSeqId());
+    auto *p = &ara::core::get<ara::core::Promise<RID_02A2_ChangeBootChain, ara::core::ErrorCode>>(pr);
+    if (nullptr != p)
+    {
+        p->set_value(rid02A2VersionInstallationStartAck);
+        safeMapErase(msg.getSeqId());
+    }
+    else
+    {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
 }
