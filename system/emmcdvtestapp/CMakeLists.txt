@@ -35,9 +35,9 @@ add_executable(${PROJECT_NAME}
 
 
 install(TARGETS ${PROJECT_NAME} 
-    DESTINATION /${INSTALL_PATH}/opt/app/dvtestapp/bin
+    DESTINATION /${INSTALL_PATH}/opt/app/emmcdvtestapp/bin
     COMPONENT ${PROJECT_NAME}  
     PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
 )
 
-vrteb_strip_debug(TARGET_NAME ${PROJECT_NAME} INSTALL_STRIPPED_DIR /${INSTALL_PATH}/opt/app/dvtestapp/bin)
+vrteb_strip_debug(TARGET_NAME ${PROJECT_NAME} INSTALL_STRIPPED_DIR /${INSTALL_PATH}/opt/app/emmcdvtestapp/bin)
