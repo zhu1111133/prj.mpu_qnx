@@ -32,32 +32,33 @@ parameters:
   type: object
 
 stages:
-
 - stage: doxygen_${{ parameters.VARIANT.name }}
-  displayName: Doxygen ${{ parameters.VARIANT.name }}
-  dependsOn: []
-  condition: succeeded()
+  displayName: doxygen for ${{ parameters.VARIANT.name }}
+  ${{ if eq(parameters.VARIANT.doxygen.artifactory_upload, false) }}:
+    dependsOn: build_${{ parameters.VARIANT.name }}
+    condition: succeeded()
+  ${{ else }}:
+    condition: always()
   variables:
     - template: ../../../../vars/global_variables.yml
 
   jobs:
+  - ${{ each doxygen_variant in parameters.VARIANT.doxygen.doxygen_variants }}:
+    - job: doxygen_${{ doxygen_variant }}
+      pool:
+        name: $(default_pool)
+      workspace:
+        clean: all
+      container: default_image
+      condition: eq(${{ parameters.VARIANT.doxygen.enabled }}, true)
 
-  - job: doxygen_${{ parameters.VARIANT.name }}
-    displayName: Doxygen build for ${{ parameters.VARIANT.name }}
-    timeoutInMinutes: 120
-    pool:
-      name: $(default_pool)
-    workspace:
-      clean: all
-    container: default_image
-    condition: eq(${{ parameters.VARIANT.doxygen.enabled }}, 'true')
+      steps:
+      - checkout: self
+        clean: true
+        path: $(code_repo_name)
 
-    steps:
-
-    - checkout: self
-      clean: true
-      path: $(code_repo_name)
-
-    - template: ../../jobs/doxygen/doxygen.yml
-      parameters:
-        VARIANT: ${{ parameters.VARIANT }}
+      - template: ../../jobs/doxygen/doxygen.yml
+        parameters:
+          VARIANT: ${{ parameters.VARIANT }}
+          DOXYGEN_VARIANT: ${{ doxygen_variant }}
+          ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.doxygen.artifactory_upload }}
