@@ -72,7 +72,7 @@ static int32_t hb_check_secure(void)
 // #endif
 // 
 // #ifdef RELEASE_CODE_AFTER_BL31_REGMAP
-	uint32_t secboot_label, strap_pin;
+	// uint32_t secboot_label, strap_pin;
 // #endif
 	// if (env_get_yesno("force_secboot") == 1)
 		// return 1;
