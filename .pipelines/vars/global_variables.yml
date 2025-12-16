@@ -89,3 +89,10 @@ variables:
     value: $(containerCacheDirectory)/conan
   - name: CONAN_DOWNLOAD_CACHE_DIR
     value: $(CONAN_USER_HOME)/conan_download_cache
+
+  - name: artifactory_release_base_path
+    value: mpc4-generic-release-local/prj.mpu_qnx/
+  - name: artifactory_dev_base_path
+    value: mpc4-generic-develop-local/prj.mpu_qnx/
+  - name: artifactory_base_path
+    value: $(artifactory_release_base_path)
