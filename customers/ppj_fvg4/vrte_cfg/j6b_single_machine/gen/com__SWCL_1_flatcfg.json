@@ -1,0 +1,4911 @@
+{
+  "functionCluster" : "COM",
+  "versionMajor" : 4,
+  "versionMinor" : 9,
+  "SomeipServiceInstances" : [ {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_DrivingHmiEnv",
+    "isProvider" : true,
+    "serviceInstanceId" : 1,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[0]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_SensorInfo",
+    "isProvider" : true,
+    "serviceInstanceId" : 1,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[1]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_DrivingFuncInfo",
+    "isProvider" : true,
+    "serviceInstanceId" : 1,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[2]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_ParkingFuncInfo",
+    "isProvider" : true,
+    "serviceInstanceId" : 1,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[3]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_ParkingHmiEnv",
+    "isProvider" : true,
+    "serviceInstanceId" : 1,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[4]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_AomMMSt",
+    "isProvider" : true,
+    "serviceInstanceId" : 1,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[5]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_AomDB",
+    "isProvider" : true,
+    "serviceInstanceId" : 1,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[6]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_RtMM",
+    "isProvider" : true,
+    "serviceInstanceId" : 1,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[7]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstances/FlexibleSafety_MD_PSSI",
+    "isProvider" : true,
+    "serviceInstanceId" : 34343,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[8]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstances/Svi_Calibration_Service",
+    "isProvider" : true,
+    "serviceInstanceId" : 18,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[9]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/WAVE3/ServiceInstances/Svi_CameraTestInterSoc",
+    "isProvider" : true,
+    "serviceInstanceId" : 1,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[10]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstances/Svi_PackageManager_S_3",
+    "isProvider" : true,
+    "serviceInstanceId" : 3,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[51]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstances/Svi_PackageManager_S_1",
+    "isProvider" : true,
+    "serviceInstanceId" : 1,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[51]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/WAVE3/ServiceInstances/Svi_PdCameraInterSoc",
+    "isProvider" : true,
+    "serviceInstanceId" : 1,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[13]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstances/Svi_SomeipEts_Service",
+    "isProvider" : true,
+    "serviceInstanceId" : 42035,
+    "clientId" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[14]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_Enh_Horn",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[15]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_Enh_TrunLight",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[16]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_Enh_PosLamp",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[17]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_Enh_LowBeam",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[18]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_Enh_HighBeam",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[19]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_Enh_BrkLight",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[20]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_Enh_Fog",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[21]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_Enh_FrontWiper",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[22]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_Enh_TurnLightSW",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[23]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_BCM_TPMS",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[24]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_BCM_Power",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[25]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_BCM_RLS_Info",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[26]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_eHMI_GPSTime",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[27]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_eHMI_ParkingUI",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[28]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_eHMI_ADASSetting",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[29]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_TMS_Temp_Amb",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[30]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_VCU_PRNDGearAct",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[31]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_DriveMode",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[32]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_VCU_ACU_Sts",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[33]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_TBOX_SystemInfo",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[34]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_DMS_DriverMonitor",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[35]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_VehEgyMng",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[36]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_ICC_OutService",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[37]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_ICC_Aom",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[38]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_ICC_SDmapInfo",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[39]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_VFAC",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[40]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_EMS_LVBatt_1",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[41]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_EMS_LVBatt_2",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[42]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_ADAS_PowerReq",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[43]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_FCM_UUID",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[44]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_LCM_ADCC_RawData",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[45]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_VHM_Alm",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[46]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstances/Svi_SWTestInject",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 1,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[47]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstances/Svi_DiagFileTransfer_Client",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[48]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstances/Svi_PackageManager_C_2",
+    "isProvider" : false,
+    "serviceInstanceId" : 2,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[51]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstances/Svi_PackageManager_C_3",
+    "isProvider" : false,
+    "serviceInstanceId" : 3,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[51]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstances/Svi_PackageManager_C_1",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[51]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstances/Svi_SocInc_Client",
+    "isProvider" : false,
+    "serviceInstanceId" : 1,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[52]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstances/Svi_SomeipEts_ClientService_Client",
+    "isProvider" : false,
+    "serviceInstanceId" : 244,
+    "requiredMinorVersion" : 0,
+    "clientId" : 28,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[53]"
+  } ],
+  "SomeipServiceInterfaceDeployments" : [ {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingHmiEnv_Deployment",
+    "shortName" : "ADCC_DrivingHmiEnv_Deployment",
+    "serviceInterfaceId" : 43776,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[0]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtfDynamicObjectList",
+      "shortName" : "EventNtfDynamicObjectList",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[0].events[0]"
+    }, {
+      "ruleContextKey" : "EventNtfStaticObjectList",
+      "shortName" : "EventNtfStaticObjectList",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[0].events[1]"
+    }, {
+      "ruleContextKey" : "EventNtfLaneLineList",
+      "shortName" : "EventNtfLaneLineList",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[0].events[2]"
+    }, {
+      "ruleContextKey" : "EventNtfEgoFusionPose",
+      "shortName" : "EventNtfEgoFusionPose",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[0].events[3]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/ADCC_SensorInfo_Deployment",
+    "shortName" : "ADCC_SensorInfo_Deployment",
+    "serviceInterfaceId" : 43777,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[1]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtfSensorSt",
+      "shortName" : "EventNtfSensorSt",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[1].events[0]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "getAvmCamIntrinsics",
+      "shortName" : "getAvmCamIntrinsics",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingFuncInfo_Deployment",
+    "shortName" : "ADCC_DrivingFuncInfo_Deployment",
+    "serviceInterfaceId" : 43778,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[2]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtfTrafficSign",
+      "shortName" : "EventNtfTrafficSign",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[2].events[0]"
+    }, {
+      "ruleContextKey" : "EventNtfISLIInfo",
+      "shortName" : "EventNtfISLIInfo",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[2].events[1]"
+    }, {
+      "ruleContextKey" : "EventNtfACCInfo",
+      "shortName" : "EventNtfACCInfo",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[2].events[2]"
+    }, {
+      "ruleContextKey" : "EventNtfALCInfo",
+      "shortName" : "EventNtfALCInfo",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[2].events[3]"
+    }, {
+      "ruleContextKey" : "EventNtfICAInfo",
+      "shortName" : "EventNtfICAInfo",
+      "eventId" : 5,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[2].events[4]"
+    }, {
+      "ruleContextKey" : "EventNtfIntelligentEvasionInfo",
+      "shortName" : "EventNtfIntelligentEvasionInfo",
+      "eventId" : 6,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[2].events[5]"
+    }, {
+      "ruleContextKey" : "EventNtfHNOPfunctionInfo",
+      "shortName" : "EventNtfHNOPfunctionInfo",
+      "eventId" : 7,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[2].events[6]"
+    }, {
+      "ruleContextKey" : "EventNtfUNOPfunctionInfo",
+      "shortName" : "EventNtfUNOPfunctionInfo",
+      "eventId" : 8,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[2].events[7]"
+    }, {
+      "ruleContextKey" : "EventNtfHodDmsInfo",
+      "shortName" : "EventNtfHodDmsInfo",
+      "eventId" : 9,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[2].events[8]"
+    }, {
+      "ruleContextKey" : "EventNtfLSSInfo",
+      "shortName" : "EventNtfLSSInfo",
+      "eventId" : 10,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[2].events[9]"
+    }, {
+      "ruleContextKey" : "EventNtfESSInfo",
+      "shortName" : "EventNtfESSInfo",
+      "eventId" : 11,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[2].events[10]"
+    }, {
+      "ruleContextKey" : "EventNtfDAIInfo",
+      "shortName" : "EventNtfDAIInfo",
+      "eventId" : 12,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[2].events[11]"
+    }, {
+      "ruleContextKey" : "EventNtfNRAInfo",
+      "shortName" : "EventNtfNRAInfo",
+      "eventId" : 13,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[2].events[12]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingFuncInfo_Deployment",
+    "shortName" : "ADCC_ParkingFuncInfo_Deployment",
+    "serviceInterfaceId" : 43779,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[3]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtfParkingGenaralInfo",
+      "shortName" : "EventNtfParkingGenaralInfo",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[3].events[0]"
+    }, {
+      "ruleContextKey" : "EventNtfAPARPAInfo",
+      "shortName" : "EventNtfAPARPAInfo",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[3].events[1]"
+    }, {
+      "ruleContextKey" : "EventNtfAdvanceParkingInfo",
+      "shortName" : "EventNtfAdvanceParkingInfo",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[3].events[2]"
+    }, {
+      "ruleContextKey" : "EventNtfHPAPathDetail",
+      "shortName" : "EventNtfHPAPathDetail",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[3].events[3]"
+    }, {
+      "ruleContextKey" : "EventNtfHPATrainigPathInfo",
+      "shortName" : "EventNtfHPATrainigPathInfo",
+      "eventId" : 5,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[3].events[4]"
+    }, {
+      "ruleContextKey" : "EventNtfVPASelfBuildMapDate",
+      "shortName" : "EventNtfVPASelfBuildMapDate",
+      "eventId" : 6,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[3].events[5]"
+    }, {
+      "ruleContextKey" : "EventNtfMRAInfo",
+      "shortName" : "EventNtfMRAInfo",
+      "eventId" : 7,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[3].events[6]"
+    }, {
+      "ruleContextKey" : "EventNtfMEBInfo",
+      "shortName" : "EventNtfMEBInfo",
+      "eventId" : 8,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[3].events[7]"
+    }, {
+      "ruleContextKey" : "EventNtfMAAInfo",
+      "shortName" : "EventNtfMAAInfo",
+      "eventId" : 9,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[3].events[8]"
+    }, {
+      "ruleContextKey" : "EventNtfHPARepalyPathInfo",
+      "shortName" : "EventNtfHPARepalyPathInfo",
+      "eventId" : 10,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[3].events[9]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingHmiEnv_Deployment",
+    "shortName" : "ADCC_ParkingHmiEnv_Deployment",
+    "serviceInterfaceId" : 43780,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[4]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtfDynamicObjectList",
+      "shortName" : "EventNtfDynamicObjectList",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[4].events[0]"
+    }, {
+      "ruleContextKey" : "EventNtfStaticObjectList",
+      "shortName" : "EventNtfStaticObjectList",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[4].events[1]"
+    }, {
+      "ruleContextKey" : "EventNtfParkingSlot",
+      "shortName" : "EventNtfParkingSlot",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[4].events[2]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/ADCC_AomMMSt_Deployment",
+    "shortName" : "ADCC_AomMMSt_Deployment",
+    "serviceInterfaceId" : 43781,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[5]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyExtMMResWLnk",
+      "shortName" : "EventNotifyExtMMResWLnk",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[5].events[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/ADCC_AomDB_Deployment",
+    "shortName" : "ADCC_AomDB_Deployment",
+    "serviceInterfaceId" : 43782,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[6]",
+    "methodDeployments" : [ {
+      "ruleContextKey" : "GetPackageData",
+      "shortName" : "GetPackageData",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Tcp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/ADCC_RtMM_Deployment",
+    "shortName" : "ADCC_RtMM_Deployment",
+    "serviceInterfaceId" : 43783,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[7]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyRtMatchRes",
+      "shortName" : "EventNotifyRtMatchRes",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[7].events[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInterfaceDeployments/IT_Method",
+    "shortName" : "IT_Method",
+    "serviceInterfaceId" : 11,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[8]",
+    "methodDeployments" : [ {
+      "ruleContextKey" : "MethodIO",
+      "shortName" : "MethodIO",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInterfaceDeployments/Svi_Calibration_Deployment",
+    "shortName" : "Svi_Calibration_Deployment",
+    "serviceInterfaceId" : 20,
+    "majorVersion" : 1,
+    "minorVersion" : 1,
+    "serviceInterface" : "$.ServiceInterfaces[9]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "xxtrinsic",
+      "shortName" : "xxtrinsic",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "signalBased" : false,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "onlinexxtrinsic",
+      "shortName" : "onlinexxtrinsic",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "signalBased" : false,
+      "transportProtocol" : "Udp"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "EolCalibResultSet",
+      "shortName" : "EolCalibResultSet",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "EolCalibResultGet",
+      "shortName" : "EolCalibResultGet",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "SensorXxtrinsicSet",
+      "shortName" : "SensorXxtrinsicSet",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "SensorXxtrinsicGet",
+      "shortName" : "SensorXxtrinsicGet",
+      "methodId" : 4,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "calibrationFileSet",
+      "shortName" : "calibrationFileSet",
+      "methodId" : 5,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "calibrationFileGet",
+      "shortName" : "calibrationFileGet",
+      "methodId" : 6,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "provisionDataGet",
+      "shortName" : "provisionDataGet",
+      "methodId" : 7,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "OnlineSensorXxtrinsicGet",
+      "shortName" : "OnlineSensorXxtrinsicGet",
+      "methodId" : 8,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "OnlineSensorXxtrinsicSet",
+      "shortName" : "OnlineSensorXxtrinsicSet",
+      "methodId" : 9,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/WAVE3/ServiceInterfaceDeployments/Svi_CameraTestInterSoc_Deployment",
+    "shortName" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInterfaceDeployments/Svi_PackageManagement_Deployments",
+    "shortName" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInterfaceDeployments/Svi_PackageManagement_Deployments",
+    "shortName" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/WAVE3/ServiceInterfaceDeployments/Svi_PdCameraInterSoc_Deployment",
+    "shortName" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInterfaceDeployments/Svi_SomeipEts_Deployment",
+    "shortName" : "Svi_SomeipEts_Deployment",
+    "serviceInterfaceId" : 16,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[10]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "TestEventUINT8",
+      "shortName" : "TestEventUINT8",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "signalBased" : false,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "TestEventUINT8Array",
+      "shortName" : "TestEventUINT8Array",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "signalBased" : false,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "TestEventUINT8E2E",
+      "shortName" : "TestEventUINT8E2E",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "signalBased" : false,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "TestEventUINT8Reliable",
+      "shortName" : "TestEventUINT8Reliable",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp"
+    }, {
+      "ruleContextKey" : "TestEventUINT8Multicast",
+      "shortName" : "TestEventUINT8Multicast",
+      "eventId" : 11,
+      "maximumSegmentLength" : 1404,
+      "signalBased" : false,
+      "transportProtocol" : "Udp"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "checkByteOrder",
+      "shortName" : "checkByteOrder",
+      "methodId" : 31,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "clientServiceActivate",
+      "shortName" : "clientServiceActivate",
+      "methodId" : 47,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "clientServiceDeactivate",
+      "shortName" : "clientServiceDeactivate",
+      "methodId" : 48,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "clientServiceSubscribeEventGroup",
+      "shortName" : "clientServiceSubscribeEventGroup",
+      "methodId" : 50,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoCommonDataTypes",
+      "shortName" : "echoCommonDataTypes",
+      "methodId" : 35,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoENUM",
+      "shortName" : "echoENUM",
+      "methodId" : 23,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoFLOAT64",
+      "shortName" : "echoFLOAT64",
+      "methodId" : 18,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoINT64",
+      "shortName" : "echoINT64",
+      "methodId" : 52,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoINT8",
+      "shortName" : "echoINT8",
+      "methodId" : 14,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoStaticUINT8Array",
+      "shortName" : "echoStaticUINT8Array",
+      "methodId" : 54,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoUINT8",
+      "shortName" : "echoUINT8",
+      "methodId" : 8,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoUINT8Array",
+      "shortName" : "echoUINT8Array",
+      "methodId" : 9,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoUINT8Array8BitLength",
+      "shortName" : "echoUINT8Array8BitLength",
+      "methodId" : 62,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoUINT8Array16BitLength",
+      "shortName" : "echoUINT8Array16BitLength",
+      "methodId" : 63,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoUINT8Array2Dim",
+      "shortName" : "echoUINT8Array2Dim",
+      "methodId" : 53,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoUINT8ArrayMinSize",
+      "shortName" : "echoUINT8ArrayMinSize",
+      "methodId" : 55,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoUINT8E2E",
+      "shortName" : "echoUINT8E2E",
+      "methodId" : 11,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoUINT8RELIABLE",
+      "shortName" : "echoUINT8RELIABLE",
+      "methodId" : 10,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Tcp"
+    }, {
+      "ruleContextKey" : "echoUNION",
+      "shortName" : "echoUNION",
+      "methodId" : 25,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoUTF16DYNAMIC",
+      "shortName" : "echoUTF16DYNAMIC",
+      "methodId" : 22,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoUTF16FIXED",
+      "shortName" : "echoUTF16FIXED",
+      "methodId" : 20,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoUTF8DYNAMIC",
+      "shortName" : "echoUTF8DYNAMIC",
+      "methodId" : 21,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoUTF8FIXED",
+      "shortName" : "echoUTF8FIXED",
+      "methodId" : 19,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "resetInterface",
+      "shortName" : "resetInterface",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "suspendInterface",
+      "shortName" : "suspendInterface",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "triggerEventUINT8",
+      "shortName" : "triggerEventUINT8",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "triggerEventUINT8Array",
+      "shortName" : "triggerEventUINT8Array",
+      "methodId" : 4,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "triggerEventUINT8E2E",
+      "shortName" : "triggerEventUINT8E2E",
+      "methodId" : 6,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "triggerEventUINT8Reliable",
+      "shortName" : "triggerEventUINT8Reliable",
+      "methodId" : 5,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Tcp"
+    }, {
+      "ruleContextKey" : "triggerEventUINT8Multicast",
+      "shortName" : "triggerEventUINT8Multicast",
+      "methodId" : 58,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "clientServiceGetLastValueOfEventTCP",
+      "shortName" : "clientServiceGetLastValueOfEventTCP",
+      "methodId" : 59,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Tcp"
+    }, {
+      "ruleContextKey" : "clientServiceGetLastValueOfEventUDPUnicast",
+      "shortName" : "clientServiceGetLastValueOfEventUDPUnicast",
+      "methodId" : 60,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "clientServiceGetLastValueOfEventUDPMulticast",
+      "shortName" : "clientServiceGetLastValueOfEventUDPMulticast",
+      "methodId" : 61,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "echoBitfields",
+      "shortName" : "echoBitfields",
+      "methodId" : 65,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ],
+    "fieldDeployments" : [ {
+      "ruleContextKey" : "InterfaceVersion",
+      "shortName" : "InterfaceVersion",
+      "get_methodId" : 37,
+      "notifier_eventId" : 5,
+      "notifierProtocol" : "Udp",
+      "notifierMaximumSegmentLength" : 1404,
+      "getterProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "TestFieldUINT8",
+      "shortName" : "TestFieldUINT8",
+      "get_methodId" : 38,
+      "set_methodId" : 39,
+      "notifier_eventId" : 6,
+      "notifierProtocol" : "Udp",
+      "notifierMaximumSegmentLength" : 1404,
+      "getterProtocol" : "Udp",
+      "setterProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "TestFieldUINT8Array",
+      "shortName" : "TestFieldUINT8Array",
+      "get_methodId" : 40,
+      "set_methodId" : 41,
+      "notifier_eventId" : 7,
+      "notifierProtocol" : "Udp",
+      "notifierMaximumSegmentLength" : 1404,
+      "getterProtocol" : "Udp",
+      "setterProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "TestFieldUINT8Reliable",
+      "shortName" : "TestFieldUINT8Reliable",
+      "get_methodId" : 42,
+      "set_methodId" : 43,
+      "notifier_eventId" : 8,
+      "notifierProtocol" : "Tcp",
+      "notifierMaximumSegmentLength" : 1404,
+      "getterProtocol" : "Tcp",
+      "setterProtocol" : "Tcp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/Enh_Horn_Deployment",
+    "shortName" : "Enh_Horn_Deployment",
+    "serviceInterfaceId" : 25600,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[11]",
+    "methodDeployments" : [ {
+      "ruleContextKey" : "RR_Req",
+      "shortName" : "RR_Req",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/Enh_TrunLight_Deployment",
+    "shortName" : "Enh_TrunLight_Deployment",
+    "serviceInterfaceId" : 45061,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[12]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtf_LHTrunLightSts",
+      "shortName" : "EventNtf_LHTrunLightSts",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[12].events[0]"
+    }, {
+      "ruleContextKey" : "EventNtf_RHTrunLightSts",
+      "shortName" : "EventNtf_RHTrunLightSts",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[12].events[1]"
+    }, {
+      "ruleContextKey" : "EventNtf_DirectionIndLeft",
+      "shortName" : "EventNtf_DirectionIndLeft",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[12].events[2]"
+    }, {
+      "ruleContextKey" : "EventNtf_DirectionIndRight",
+      "shortName" : "EventNtf_DirectionIndRight",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[12].events[3]"
+    }, {
+      "ruleContextKey" : "EventNotifytFlowLampEnableStatus",
+      "shortName" : "EventNotifytFlowLampEnableStatus",
+      "eventId" : 5,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[12].events[4]"
+    }, {
+      "ruleContextKey" : "EventNtf_TrunLightSrc",
+      "shortName" : "EventNtf_TrunLightSrc",
+      "eventId" : 6,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[12].events[5]"
+    }, {
+      "ruleContextKey" : "EventNotifyTrunLightFaults",
+      "shortName" : "EventNotifyTrunLightFaults",
+      "eventId" : 7,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[12].events[6]"
+    }, {
+      "ruleContextKey" : "EventNotifyLHTurnLiDrvSts",
+      "shortName" : "EventNotifyLHTurnLiDrvSts",
+      "eventId" : 8,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[12].events[7]"
+    }, {
+      "ruleContextKey" : "EventNotifyRHTurnLiDrvSts",
+      "shortName" : "EventNotifyRHTurnLiDrvSts",
+      "eventId" : 9,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[12].events[8]"
+    }, {
+      "ruleContextKey" : "EventNotifyCPDClosedWarning",
+      "shortName" : "EventNotifyCPDClosedWarning",
+      "eventId" : 10,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[12].events[9]"
+    }, {
+      "ruleContextKey" : "EventNotifyCPDEnableStatus",
+      "shortName" : "EventNotifyCPDEnableStatus",
+      "eventId" : 11,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[12].events[10]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "RR_Req",
+      "shortName" : "RR_Req",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "get_LHTrunLightSts",
+      "shortName" : "get_LHTrunLightSts",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "get_RHTrunLightSts",
+      "shortName" : "get_RHTrunLightSts",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "get_DirectionIndLeft",
+      "shortName" : "get_DirectionIndLeft",
+      "methodId" : 4,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "get_DirectionIndRight",
+      "shortName" : "get_DirectionIndRight",
+      "methodId" : 5,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "setFlowLampEnable",
+      "shortName" : "setFlowLampEnable",
+      "methodId" : 6,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getFlowLampEnableStatus",
+      "shortName" : "getFlowLampEnableStatus",
+      "methodId" : 7,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "get_TrunLightSrc",
+      "shortName" : "get_TrunLightSrc",
+      "methodId" : 8,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getTrunLightFaults",
+      "shortName" : "getTrunLightFaults",
+      "methodId" : 9,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getLHTurnLiDrvSts",
+      "shortName" : "getLHTurnLiDrvSts",
+      "methodId" : 10,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getRHTurnLiDrvSts",
+      "shortName" : "getRHTurnLiDrvSts",
+      "methodId" : 11,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getCPDEnableStatus",
+      "shortName" : "getCPDEnableStatus",
+      "methodId" : 12,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/Enh_PosLamp_Deployment",
+    "shortName" : "Enh_PosLamp_Deployment",
+    "serviceInterfaceId" : 25612,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[13]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtf_PosLampSt",
+      "shortName" : "EventNtf_PosLampSt",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[13].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyPosLampEnableStatus",
+      "shortName" : "EventNotifyPosLampEnableStatus",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[13].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifyPosLampFaults",
+      "shortName" : "EventNotifyPosLampFaults",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[13].events[2]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "RR_Req",
+      "shortName" : "RR_Req",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "get_PosLampSts",
+      "shortName" : "get_PosLampSts",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "setPosLampEnable",
+      "shortName" : "setPosLampEnable",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getPosLampEnableStatus",
+      "shortName" : "getPosLampEnableStatus",
+      "methodId" : 4,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getPosLampFaults",
+      "shortName" : "getPosLampFaults",
+      "methodId" : 5,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/Enh_LowBeam_Deployment",
+    "shortName" : "Enh_LowBeam_Deployment",
+    "serviceInterfaceId" : 25613,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[14]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtf_LowBeamSt",
+      "shortName" : "EventNtf_LowBeamSt",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[14].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyLowBeamFaults",
+      "shortName" : "EventNotifyLowBeamFaults",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[14].events[1]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "RR_Req",
+      "shortName" : "RR_Req",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "get_LowBeamSts",
+      "shortName" : "get_LowBeamSts",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getLowBeamFaults",
+      "shortName" : "getLowBeamFaults",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/Enh_HighBeam_Deployment",
+    "shortName" : "Enh_HighBeam_Deployment",
+    "serviceInterfaceId" : 25614,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[15]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtf_HighBeamSt",
+      "shortName" : "EventNtf_HighBeamSt",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[15].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyHighBeamFaults",
+      "shortName" : "EventNotifyHighBeamFaults",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[15].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifyHMASwSts",
+      "shortName" : "EventNotifyHMASwSts",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[15].events[2]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "RR_Req",
+      "shortName" : "RR_Req",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "get_HighBeamSts",
+      "shortName" : "get_HighBeamSts",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getHighBeamFaults",
+      "shortName" : "getHighBeamFaults",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getHMASwSts",
+      "shortName" : "getHMASwSts",
+      "methodId" : 4,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "SetHMASwSts",
+      "shortName" : "SetHMASwSts",
+      "methodId" : 5,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/Enh_BrkLight_Deployment",
+    "shortName" : "Enh_BrkLight_Deployment",
+    "serviceInterfaceId" : 25615,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[16]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtf_BrkLightSts",
+      "shortName" : "EventNtf_BrkLightSts",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[16].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyBrkLightFaults",
+      "shortName" : "EventNotifyBrkLightFaults",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[16].events[1]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "RR_Req",
+      "shortName" : "RR_Req",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "get_BrkLightSts",
+      "shortName" : "get_BrkLightSts",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getBrkLightFaults",
+      "shortName" : "getBrkLightFaults",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/Enh_Fog_Deployment",
+    "shortName" : "Enh_Fog_Deployment",
+    "serviceInterfaceId" : 25616,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[17]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtf_FogSts",
+      "shortName" : "EventNtf_FogSts",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[17].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyRearFogFaults",
+      "shortName" : "EventNotifyRearFogFaults",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[17].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifyTCMRearFogSts",
+      "shortName" : "EventNotifyTCMRearFogSts",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[17].events[2]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "RR_Req",
+      "shortName" : "RR_Req",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "get_FogSts",
+      "shortName" : "get_FogSts",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getRearFogFaults",
+      "shortName" : "getRearFogFaults",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getTCMRearFogSts",
+      "shortName" : "getTCMRearFogSts",
+      "methodId" : 4,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/Enh_FrontWiper_Deployment",
+    "shortName" : "Enh_FrontWiper_Deployment",
+    "serviceInterfaceId" : 25617,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[18]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtf_isWiping",
+      "shortName" : "EventNtf_isWiping",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[18].events[0]"
+    }, {
+      "ruleContextKey" : "EventNtf_ParkStatus",
+      "shortName" : "EventNtf_ParkStatus",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[18].events[1]"
+    }, {
+      "ruleContextKey" : "EventNtf_WiperDisableSts",
+      "shortName" : "EventNtf_WiperDisableSts",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[18].events[2]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "RR_Req",
+      "shortName" : "RR_Req",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "get_isWiping",
+      "shortName" : "get_isWiping",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "get_ParkStatus",
+      "shortName" : "get_ParkStatus",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "WiperDisable_Req",
+      "shortName" : "WiperDisable_Req",
+      "methodId" : 4,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/Enh_TurnLightSW_Deployment",
+    "shortName" : "Enh_TurnLightSW_Deployment",
+    "serviceInterfaceId" : 45096,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[19]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyLTurnSWStatus",
+      "shortName" : "EventNotifyLTurnSWStatus",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[19].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyRTurnSWStatus",
+      "shortName" : "EventNotifyRTurnSWStatus",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[19].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifyHazardSWStatus",
+      "shortName" : "EventNotifyHazardSWStatus",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[19].events[2]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "getLTurnSWStatus",
+      "shortName" : "getLTurnSWStatus",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getRTurnSWStatus",
+      "shortName" : "getRTurnSWStatus",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getHazardSWStatus",
+      "shortName" : "getHazardSWStatus",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/BCM_TPMS_Deployment",
+    "shortName" : "BCM_TPMS_Deployment",
+    "serviceInterfaceId" : 42056,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[20]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifySysErr",
+      "shortName" : "EventNotifySysErr",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[20].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyWarnLampSts",
+      "shortName" : "EventNotifyWarnLampSts",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[20].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifyFLWarnStuc",
+      "shortName" : "EventNotifyFLWarnStuc",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[20].events[2]"
+    }, {
+      "ruleContextKey" : "EventNotifyFRWarnStuc",
+      "shortName" : "EventNotifyFRWarnStuc",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[20].events[3]"
+    }, {
+      "ruleContextKey" : "EventNotifyRLWarnStuc",
+      "shortName" : "EventNotifyRLWarnStuc",
+      "eventId" : 5,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[20].events[4]"
+    }, {
+      "ruleContextKey" : "EventNotifyRRWarnStuc",
+      "shortName" : "EventNotifyRRWarnStuc",
+      "eventId" : 6,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[20].events[5]"
+    }, {
+      "ruleContextKey" : "EventNotifyFLWarnCANEnum",
+      "shortName" : "EventNotifyFLWarnCANEnum",
+      "eventId" : 7,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[20].events[6]"
+    }, {
+      "ruleContextKey" : "EventNotifyFRWarnCANEnum",
+      "shortName" : "EventNotifyFRWarnCANEnum",
+      "eventId" : 8,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[20].events[7]"
+    }, {
+      "ruleContextKey" : "EventNotifyRLWarnCANEnum",
+      "shortName" : "EventNotifyRLWarnCANEnum",
+      "eventId" : 9,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[20].events[8]"
+    }, {
+      "ruleContextKey" : "EventNotifyRRWarnCANEnum",
+      "shortName" : "EventNotifyRRWarnCANEnum",
+      "eventId" : 10,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[20].events[9]"
+    }, {
+      "ruleContextKey" : "EventNotifyFLTempCANCelcius",
+      "shortName" : "EventNotifyFLTempCANCelcius",
+      "eventId" : 11,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[20].events[10]"
+    }, {
+      "ruleContextKey" : "EventNotifyFRTempCANCelcius",
+      "shortName" : "EventNotifyFRTempCANCelcius",
+      "eventId" : 12,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[20].events[11]"
+    }, {
+      "ruleContextKey" : "EventNotifyRLTempCANCelcius",
+      "shortName" : "EventNotifyRLTempCANCelcius",
+      "eventId" : 13,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[20].events[12]"
+    }, {
+      "ruleContextKey" : "EventNotifyRRTempCANCelcius",
+      "shortName" : "EventNotifyRRTempCANCelcius",
+      "eventId" : 14,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[20].events[13]"
+    }, {
+      "ruleContextKey" : "EventNotifyFLPresCANKPa",
+      "shortName" : "EventNotifyFLPresCANKPa",
+      "eventId" : 15,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[20].events[14]"
+    }, {
+      "ruleContextKey" : "EventNotifyFRPresCANKPa",
+      "shortName" : "EventNotifyFRPresCANKPa",
+      "eventId" : 16,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[20].events[15]"
+    }, {
+      "ruleContextKey" : "EventNotifyRLPresCANKPa",
+      "shortName" : "EventNotifyRLPresCANKPa",
+      "eventId" : 17,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[20].events[16]"
+    }, {
+      "ruleContextKey" : "EventNotifyRRPresCANKPa",
+      "shortName" : "EventNotifyRRPresCANKPa",
+      "eventId" : 18,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[20].events[17]"
+    }, {
+      "ruleContextKey" : "EventNotifyTestModeSts",
+      "shortName" : "EventNotifyTestModeSts",
+      "eventId" : 19,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[20].events[18]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "getSysErr",
+      "shortName" : "getSysErr",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getWarnLampSts",
+      "shortName" : "getWarnLampSts",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getFLWarnStuc",
+      "shortName" : "getFLWarnStuc",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getFRWarnStuc",
+      "shortName" : "getFRWarnStuc",
+      "methodId" : 4,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getRLWarnStuc",
+      "shortName" : "getRLWarnStuc",
+      "methodId" : 5,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getRRWarnStuc",
+      "shortName" : "getRRWarnStuc",
+      "methodId" : 6,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getFLWarnCANEnum",
+      "shortName" : "getFLWarnCANEnum",
+      "methodId" : 7,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getFRWarnCANEnum",
+      "shortName" : "getFRWarnCANEnum",
+      "methodId" : 8,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getRLWarnCANEnum",
+      "shortName" : "getRLWarnCANEnum",
+      "methodId" : 9,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getRRWarnCANEnum",
+      "shortName" : "getRRWarnCANEnum",
+      "methodId" : 10,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getFLTempCANCelcius",
+      "shortName" : "getFLTempCANCelcius",
+      "methodId" : 11,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getFRTempCANCelcius",
+      "shortName" : "getFRTempCANCelcius",
+      "methodId" : 12,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getRLTempCANCelcius",
+      "shortName" : "getRLTempCANCelcius",
+      "methodId" : 13,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getRRTempCANCelcius",
+      "shortName" : "getRRTempCANCelcius",
+      "methodId" : 14,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getFLPresCANKPa",
+      "shortName" : "getFLPresCANKPa",
+      "methodId" : 15,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getFRPresCANKPa",
+      "shortName" : "getFRPresCANKPa",
+      "methodId" : 16,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getRLPresCANKPa",
+      "shortName" : "getRLPresCANKPa",
+      "methodId" : 17,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getRRPresCANKPa",
+      "shortName" : "getRRPresCANKPa",
+      "methodId" : 18,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/BCM_Power_Deployment",
+    "shortName" : "BCM_Power_Deployment",
+    "serviceInterfaceId" : 42057,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[21]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyPwrSts",
+      "shortName" : "EventNotifyPwrSts",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[21].events[0]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "setEna",
+      "shortName" : "setEna",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getFltSt",
+      "shortName" : "getFltSt",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getPwrSts",
+      "shortName" : "getPwrSts",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "setPowerMode",
+      "shortName" : "setPowerMode",
+      "methodId" : 4,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getPowerMode",
+      "shortName" : "getPowerMode",
+      "methodId" : 5,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/BCM_RLS_Info_Deployment",
+    "shortName" : "BCM_RLS_Info_Deployment",
+    "serviceInterfaceId" : 42060,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[22]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyRLSInfo",
+      "shortName" : "EventNotifyRLSInfo",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[22].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyRLSSt",
+      "shortName" : "EventNotifyRLSSt",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[22].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifyRLSFltSt",
+      "shortName" : "EventNotifyRLSFltSt",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[22].events[2]"
+    }, {
+      "ruleContextKey" : "EventNotifyRLSCtrlReqInfo",
+      "shortName" : "EventNotifyRLSCtrlReqInfo",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[22].events[3]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/eHMI_GPSTime_Deployment",
+    "shortName" : "eHMI_GPSTime_Deployment",
+    "serviceInterfaceId" : 43407,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[23]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyCurrentTime",
+      "shortName" : "EventNotifyCurrentTime",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[23].events[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/eHMI_ParkingUI_Deployment",
+    "shortName" : "eHMI_ParkingUI_Deployment",
+    "serviceInterfaceId" : 43412,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[24]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtfParkingFuncModReq",
+      "shortName" : "EventNtfParkingFuncModReq",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[24].events[0]"
+    }, {
+      "ruleContextKey" : "EventNtfApaRpaFcnOperating",
+      "shortName" : "EventNtfApaRpaFcnOperating",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[24].events[1]"
+    }, {
+      "ruleContextKey" : "EventNtfHpaFcnOperating",
+      "shortName" : "EventNtfHpaFcnOperating",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[24].events[2]"
+    }, {
+      "ruleContextKey" : "EventNtfVpaFcnOperating",
+      "shortName" : "EventNtfVpaFcnOperating",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[24].events[3]"
+    }, {
+      "ruleContextKey" : "EventNtfMraFcnOperating",
+      "shortName" : "EventNtfMraFcnOperating",
+      "eventId" : 5,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[24].events[4]"
+    }, {
+      "ruleContextKey" : "EventNtfSVSStatus",
+      "shortName" : "EventNtfSVSStatus",
+      "eventId" : 6,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[24].events[5]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/eHMI_ADASSetting_Deployment",
+    "shortName" : "eHMI_ADASSetting_Deployment",
+    "serviceInterfaceId" : 43413,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[25]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtfADASSettingInfo",
+      "shortName" : "EventNtfADASSettingInfo",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[25].events[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/TMS_Temp_Amb_Deployment",
+    "shortName" : "TMS_Temp_Amb_Deployment",
+    "serviceInterfaceId" : 42767,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[26]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyTemp",
+      "shortName" : "EventNotifyTemp",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[26].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyTempError",
+      "shortName" : "EventNotifyTempError",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[26].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifyRawTemp",
+      "shortName" : "EventNotifyRawTemp",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[26].events[2]"
+    }, {
+      "ruleContextKey" : "EventNotifyTempF",
+      "shortName" : "EventNotifyTempF",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[26].events[3]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/VCU_PRNDGearAct_Deployment",
+    "shortName" : "VCU_PRNDGearAct_Deployment",
+    "serviceInterfaceId" : 40966,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[27]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyPRNDGearAct",
+      "shortName" : "EventNotifyPRNDGearAct",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[27].events[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/DriveMode_Deployment",
+    "shortName" : "DriveMode_Deployment",
+    "serviceInterfaceId" : 41000,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[28]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyDriveModeStatus",
+      "shortName" : "EventNotifyDriveModeStatus",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[28].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyFailureRemind",
+      "shortName" : "EventNotifyFailureRemind",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[28].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifyPropulsionModeStatus",
+      "shortName" : "EventNotifyPropulsionModeStatus",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[28].events[2]"
+    }, {
+      "ruleContextKey" : "EventNotifySteeringModeStatus",
+      "shortName" : "EventNotifySteeringModeStatus",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[28].events[3]"
+    }, {
+      "ruleContextKey" : "EventNotifySuspensionDamping",
+      "shortName" : "EventNotifySuspensionDamping",
+      "eventId" : 5,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[28].events[4]"
+    }, {
+      "ruleContextKey" : "EventNotifySuspensionHeight",
+      "shortName" : "EventNotifySuspensionHeight",
+      "eventId" : 6,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[28].events[5]"
+    }, {
+      "ruleContextKey" : "EventNotifyESPMode",
+      "shortName" : "EventNotifyESPMode",
+      "eventId" : 7,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[28].events[6]"
+    }, {
+      "ruleContextKey" : "EventNotifyAirconditionMode",
+      "shortName" : "EventNotifyAirconditionMode",
+      "eventId" : 8,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[28].events[7]"
+    }, {
+      "ruleContextKey" : "EventNotifyBrakePedalFeelMode",
+      "shortName" : "EventNotifyBrakePedalFeelMode",
+      "eventId" : 9,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[28].events[8]"
+    }, {
+      "ruleContextKey" : "EventNotifySetBrakePedalFeelMode",
+      "shortName" : "EventNotifySetBrakePedalFeelMode",
+      "eventId" : 10,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[28].events[9]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "getDriveModetStatus",
+      "shortName" : "getDriveModetStatus",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getFailureRemind",
+      "shortName" : "getFailureRemind",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getPropulsionMode",
+      "shortName" : "getPropulsionMode",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getSteeringModeMode",
+      "shortName" : "getSteeringModeMode",
+      "methodId" : 4,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getSuspensionDamping",
+      "shortName" : "getSuspensionDamping",
+      "methodId" : 5,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getSuspensionHeight",
+      "shortName" : "getSuspensionHeight",
+      "methodId" : 6,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getESPMode",
+      "shortName" : "getESPMode",
+      "methodId" : 7,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getAirconditionMode",
+      "shortName" : "getAirconditionMode",
+      "methodId" : 8,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getBrakePedalFeelMode",
+      "shortName" : "getBrakePedalFeelMode",
+      "methodId" : 9,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/VCU_ACU_Sts_Deployment",
+    "shortName" : "VCU_ACU_Sts_Deployment",
+    "serviceInterfaceId" : 41009,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[29]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyLateralAcceleration",
+      "shortName" : "EventNotifyLateralAcceleration",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[29].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyLongitudinalAcceleration",
+      "shortName" : "EventNotifyLongitudinalAcceleration",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[29].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifyYawRate",
+      "shortName" : "EventNotifyYawRate",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[29].events[2]"
+    }, {
+      "ruleContextKey" : "EventNotifyCrashOutputSts",
+      "shortName" : "EventNotifyCrashOutputSts",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[29].events[3]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/TBOX_SystemInfo_Deployment",
+    "shortName" : "TBOX_SystemInfo_Deployment",
+    "serviceInterfaceId" : 43530,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[30]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventEvent_NetworkStatus",
+      "shortName" : "EventEvent_NetworkStatus",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[30].events[0]"
+    }, {
+      "ruleContextKey" : "EventEvent_VehicleDiagStatus",
+      "shortName" : "EventEvent_VehicleDiagStatus",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[30].events[1]"
+    }, {
+      "ruleContextKey" : "EventEvent_SimCardRegistraionSts",
+      "shortName" : "EventEvent_SimCardRegistraionSts",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[30].events[2]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "RR_TBoxVersionInfo",
+      "shortName" : "RR_TBoxVersionInfo",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_BleModuleInfo",
+      "shortName" : "RR_BleModuleInfo",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_VIN",
+      "shortName" : "RR_VIN",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_SIMCardinfo",
+      "shortName" : "RR_SIMCardinfo",
+      "methodId" : 4,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_IMEIInfo",
+      "shortName" : "RR_IMEIInfo",
+      "methodId" : 5,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_CallNumberList",
+      "shortName" : "RR_CallNumberList",
+      "methodId" : 6,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_WorkModel",
+      "shortName" : "RR_WorkModel",
+      "methodId" : 7,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_CertificateIssuedMark",
+      "shortName" : "RR_CertificateIssuedMark",
+      "methodId" : 8,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_SetCallNumber",
+      "shortName" : "RR_SetCallNumber",
+      "methodId" : 9,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_Cellinfo",
+      "shortName" : "RR_Cellinfo",
+      "methodId" : 10,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_VehicleDiag",
+      "shortName" : "RR_VehicleDiag",
+      "methodId" : 11,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_CurrenMonthTalkTime",
+      "shortName" : "RR_CurrenMonthTalkTime",
+      "methodId" : 12,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_TSPConnectionState",
+      "shortName" : "RR_TSPConnectionState",
+      "methodId" : 13,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_MicState",
+      "shortName" : "RR_MicState",
+      "methodId" : 14,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_ECUVersion",
+      "shortName" : "RR_ECUVersion",
+      "methodId" : 15,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_CanConfig",
+      "shortName" : "RR_CanConfig",
+      "methodId" : 16,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_KL15State",
+      "shortName" : "RR_KL15State",
+      "methodId" : 17,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_SPKState",
+      "shortName" : "RR_SPKState",
+      "methodId" : 18,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_AntState",
+      "shortName" : "RR_AntState",
+      "methodId" : 19,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "RR_SimCardRegistraionSts",
+      "shortName" : "RR_SimCardRegistraionSts",
+      "methodId" : 20,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/DMS_DriverMonitor_Deployment",
+    "shortName" : "DMS_DriverMonitor_Deployment",
+    "serviceInterfaceId" : 44032,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[31]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyDMSMonitorSts",
+      "shortName" : "EventNotifyDMSMonitorSts",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[31].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyDMSEleRearViewMirror",
+      "shortName" : "EventNotifyDMSEleRearViewMirror",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[31].events[1]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "getDMSEleRearViewMirror",
+      "shortName" : "getDMSEleRearViewMirror",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/VehEgyMng_Deployment",
+    "shortName" : "VehEgyMng_Deployment",
+    "serviceInterfaceId" : 44034,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[32]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyMilgCalcn",
+      "shortName" : "EventNotifyMilgCalcn",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[32].events[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/ICC_OutService_Deployment",
+    "shortName" : "ICC_OutService_Deployment",
+    "serviceInterfaceId" : 44035,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[33]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyspeedCalcn",
+      "shortName" : "EventNotifyspeedCalcn",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[33].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyTotalodometerbackupEnable",
+      "shortName" : "EventNotifyTotalodometerbackupEnable",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[33].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifyVINcode",
+      "shortName" : "EventNotifyVINcode",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[33].events[2]"
+    }, {
+      "ruleContextKey" : "EventNotifyDriveInfo_ON",
+      "shortName" : "EventNotifyDriveInfo_ON",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[33].events[3]"
+    }, {
+      "ruleContextKey" : "EventNotifySelfClearing",
+      "shortName" : "EventNotifySelfClearing",
+      "eventId" : 5,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[33].events[4]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/ICC_Aom_Deployment",
+    "shortName" : "ICC_Aom_Deployment",
+    "serviceInterfaceId" : 44036,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[34]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyADCC_Command",
+      "shortName" : "EventNotifyADCC_Command",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[34].events[0]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "GetRenderDBInfo",
+      "shortName" : "GetRenderDBInfo",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Tcp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/ICC_SDmapInfo_Deployment",
+    "shortName" : "ICC_SDmapInfo_Deployment",
+    "serviceInterfaceId" : 44038,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[35]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtfSDmapInfo",
+      "shortName" : "EventNtfSDmapInfo",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[35].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifyNOA_SDMapPosInfo",
+      "shortName" : "EventNotifyNOA_SDMapPosInfo",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[35].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifyNOA_SDMapStubInfo",
+      "shortName" : "EventNotifyNOA_SDMapStubInfo",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[35].events[2]"
+    }, {
+      "ruleContextKey" : "EventNotifyNOA_SDMapSegmentInfo",
+      "shortName" : "EventNotifyNOA_SDMapSegmentInfo",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[35].events[3]"
+    }, {
+      "ruleContextKey" : "EventNotifyNOA_SDMapShortInfo",
+      "shortName" : "EventNotifyNOA_SDMapShortInfo",
+      "eventId" : 5,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[35].events[4]"
+    }, {
+      "ruleContextKey" : "EventNotifyNOA_SDMapLongInfo",
+      "shortName" : "EventNotifyNOA_SDMapLongInfo",
+      "eventId" : 6,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[35].events[5]"
+    }, {
+      "ruleContextKey" : "EventNotifyNOA_SDMapMetaInfo",
+      "shortName" : "EventNotifyNOA_SDMapMetaInfo",
+      "eventId" : 7,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[35].events[6]"
+    }, {
+      "ruleContextKey" : "EventNtfSDmapInfo_international",
+      "shortName" : "EventNtfSDmapInfo_international",
+      "eventId" : 8,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[35].events[7]"
+    }, {
+      "ruleContextKey" : "EventNtfSDmapLaneInfo",
+      "shortName" : "EventNtfSDmapLaneInfo",
+      "eventId" : 9,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[35].events[8]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/VFAC_Deployment",
+    "shortName" : "VFAC_Deployment",
+    "serviceInterfaceId" : 44805,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[36]",
+    "methodDeployments" : [ {
+      "ruleContextKey" : "RR_GetSimpleFuncStatus",
+      "shortName" : "RR_GetSimpleFuncStatus",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Tcp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/EMS_LVBatt_1_Deployment",
+    "shortName" : "EMS_LVBatt_1_Deployment",
+    "serviceInterfaceId" : 2052,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[37]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifySOC",
+      "shortName" : "EventNotifySOC",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[37].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifySOE",
+      "shortName" : "EventNotifySOE",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[37].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifySOH",
+      "shortName" : "EventNotifySOH",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[37].events[2]"
+    }, {
+      "ruleContextKey" : "EventNotifyAlarm",
+      "shortName" : "EventNotifyAlarm",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[37].events[3]"
+    }, {
+      "ruleContextKey" : "EventNotifyVolt",
+      "shortName" : "EventNotifyVolt",
+      "eventId" : 5,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[37].events[4]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "getSOC",
+      "shortName" : "getSOC",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getSOE",
+      "shortName" : "getSOE",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getSOH",
+      "shortName" : "getSOH",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "setLowSocThrd",
+      "shortName" : "setLowSocThrd",
+      "methodId" : 5,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getAccuStat",
+      "shortName" : "getAccuStat",
+      "methodId" : 9,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getVolt",
+      "shortName" : "getVolt",
+      "methodId" : 8,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/EMS_LVBatt_2_Deployment",
+    "shortName" : "EMS_LVBatt_2_Deployment",
+    "serviceInterfaceId" : 2053,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[38]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifySOC",
+      "shortName" : "EventNotifySOC",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[38].events[0]"
+    }, {
+      "ruleContextKey" : "EventNotifySOE",
+      "shortName" : "EventNotifySOE",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[38].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifySOH",
+      "shortName" : "EventNotifySOH",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[38].events[2]"
+    }, {
+      "ruleContextKey" : "EventNotifyAlarm",
+      "shortName" : "EventNotifyAlarm",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[38].events[3]"
+    }, {
+      "ruleContextKey" : "EventNotifyVolt",
+      "shortName" : "EventNotifyVolt",
+      "eventId" : 5,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[38].events[4]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "getSOC",
+      "shortName" : "getSOC",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getSOE",
+      "shortName" : "getSOE",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getSOH",
+      "shortName" : "getSOH",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "setLowSocThrd",
+      "shortName" : "setLowSocThrd",
+      "methodId" : 5,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getAccuStat",
+      "shortName" : "getAccuStat",
+      "methodId" : 9,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "getVolt",
+      "shortName" : "getVolt",
+      "methodId" : 8,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/ADAS_PowerReq_Deployment",
+    "shortName" : "ADAS_PowerReq_Deployment",
+    "serviceInterfaceId" : 43785,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[39]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNotifyADASRpaPowerOFFReq",
+      "shortName" : "EventNotifyADASRpaPowerOFFReq",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[39].events[0]"
+    }, {
+      "ruleContextKey" : "EventNtfParkingGenaralInfo",
+      "shortName" : "EventNtfParkingGenaralInfo",
+      "eventId" : 2,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[39].events[1]"
+    }, {
+      "ruleContextKey" : "EventNotifyADAS_TurnLightReq",
+      "shortName" : "EventNotifyADAS_TurnLightReq",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[39].events[2]"
+    }, {
+      "ruleContextKey" : "EventNotifyADAS_HighBeamReq",
+      "shortName" : "EventNotifyADAS_HighBeamReq",
+      "eventId" : 4,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[39].events[3]"
+    }, {
+      "ruleContextKey" : "EventNotifyADAS_RearViewReq",
+      "shortName" : "EventNotifyADAS_RearViewReq",
+      "eventId" : 5,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[39].events[4]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/FCM_UUID_Deployment",
+    "shortName" : "FCM_UUID_Deployment",
+    "serviceInterfaceId" : 43797,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[40]",
+    "methodDeployments" : [ {
+      "ruleContextKey" : "GetUUIDCodeResponse",
+      "shortName" : "GetUUIDCodeResponse",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 10240,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/LCM_ADCC_RawData_Deployment",
+    "shortName" : "LCM_ADCC_RawData_Deployment",
+    "serviceInterfaceId" : 43810,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[41]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "EventNtfGRawInfo",
+      "shortName" : "EventNtfGRawInfo",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "publisherSlots" : 20,
+      "subscriberSlots" : 10,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[41].events[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/VHM_Alm_Deployment",
+    "shortName" : "VHM_Alm_Deployment",
+    "serviceInterfaceId" : 17665,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[42]",
+    "methodDeployments" : [ {
+      "ruleContextKey" : "updateAlmDtc",
+      "shortName" : "updateAlmDtc",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 32,
+      "maxSlots" : 20,
+      "transportProtocol" : "Tcp"
+    }, {
+      "ruleContextKey" : "rptCustmEvent",
+      "shortName" : "rptCustmEvent",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 10240,
+      "responseSerializationSize" : 32,
+      "maxSlots" : 20,
+      "transportProtocol" : "Tcp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInterfaceDeployments/SWTestInject_Deployment",
+    "shortName" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInterfaceDeployments/Svi_DiagFileTransfer_Deployment",
+    "shortName" : "Svi_DiagFileTransfer_Deployment",
+    "serviceInterfaceId" : 18,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[43]",
+    "methodDeployments" : [ {
+      "ruleContextKey" : "FileTransferUpload",
+      "shortName" : "FileTransferUpload",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "FileTransferDelete",
+      "shortName" : "FileTransferDelete",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "FileTransferData",
+      "shortName" : "FileTransferData",
+      "methodId" : 3,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "FileTransferExit",
+      "shortName" : "FileTransferExit",
+      "methodId" : 4,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInterfaceDeployments/Svi_PackageManagement_Deployments",
+    "shortName" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInterfaceDeployments/Svi_PackageManagement_Deployments",
+    "shortName" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInterfaceDeployments/Svi_PackageManagement_Deployments",
+    "shortName" : ""
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInterfaceDeployments/Svi_SocInc_Deployment",
+    "shortName" : "Svi_SocInc_Deployment",
+    "serviceInterfaceId" : 13,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[44]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "Ev_IncData",
+      "shortName" : "Ev_IncData",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "signalBased" : false,
+      "transportProtocol" : "Udp"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "SendSocIncMsg",
+      "shortName" : "SendSocIncMsg",
+      "methodId" : 1,
+      "isFireAndForget" : false,
+      "requestSerializationSize" : 0,
+      "responseSerializationSize" : 0,
+      "maxSlots" : 20,
+      "transportProtocol" : "Udp"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInterfaceDeployments/Svi_SomeipEts_ClientService_Deployment",
+    "shortName" : "Svi_SomeipEts_ClientService_Deployment",
+    "serviceInterfaceId" : 16,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[45]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "TestEventUINT8",
+      "shortName" : "TestEventUINT8",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1404,
+      "signalBased" : false,
+      "transportProtocol" : "Udp"
+    }, {
+      "ruleContextKey" : "TestEventUINT8Reliable",
+      "shortName" : "TestEventUINT8Reliable",
+      "eventId" : 3,
+      "maximumSegmentLength" : 1404,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp"
+    }, {
+      "ruleContextKey" : "TestEventUINT8Multicast",
+      "shortName" : "TestEventUINT8Multicast",
+      "eventId" : 11,
+      "maximumSegmentLength" : 1404,
+      "signalBased" : false,
+      "transportProtocol" : "Udp"
+    } ]
+  } ],
+  "ServiceInterfaces" : [ {
+    "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingHmiEnv",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingHmiEnv/EventNtfDynamicObjectList",
+      "shortName" : "EventNtfDynamicObjectList"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingHmiEnv/EventNtfStaticObjectList",
+      "shortName" : "EventNtfStaticObjectList"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingHmiEnv/EventNtfLaneLineList",
+      "shortName" : "EventNtfLaneLineList"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingHmiEnv/EventNtfEgoFusionPose",
+      "shortName" : "EventNtfEgoFusionPose"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_SensorInfo",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_SensorInfo/EventNtfSensorSt",
+      "shortName" : "EventNtfSensorSt"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfTrafficSign",
+      "shortName" : "EventNtfTrafficSign"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfISLIInfo",
+      "shortName" : "EventNtfISLIInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfACCInfo",
+      "shortName" : "EventNtfACCInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfALCInfo",
+      "shortName" : "EventNtfALCInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfICAInfo",
+      "shortName" : "EventNtfICAInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfIntelligentEvasionInfo",
+      "shortName" : "EventNtfIntelligentEvasionInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfHNOPfunctionInfo",
+      "shortName" : "EventNtfHNOPfunctionInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfUNOPfunctionInfo",
+      "shortName" : "EventNtfUNOPfunctionInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfHodDmsInfo",
+      "shortName" : "EventNtfHodDmsInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfLSSInfo",
+      "shortName" : "EventNtfLSSInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfESSInfo",
+      "shortName" : "EventNtfESSInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfDAIInfo",
+      "shortName" : "EventNtfDAIInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfNRAInfo",
+      "shortName" : "EventNtfNRAInfo"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingFuncInfo",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfParkingGenaralInfo",
+      "shortName" : "EventNtfParkingGenaralInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfAPARPAInfo",
+      "shortName" : "EventNtfAPARPAInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfAdvanceParkingInfo",
+      "shortName" : "EventNtfAdvanceParkingInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfHPAPathDetail",
+      "shortName" : "EventNtfHPAPathDetail"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfHPATrainigPathInfo",
+      "shortName" : "EventNtfHPATrainigPathInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfVPASelfBuildMapDate",
+      "shortName" : "EventNtfVPASelfBuildMapDate"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfMRAInfo",
+      "shortName" : "EventNtfMRAInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfMEBInfo",
+      "shortName" : "EventNtfMEBInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfMAAInfo",
+      "shortName" : "EventNtfMAAInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfHPARepalyPathInfo",
+      "shortName" : "EventNtfHPARepalyPathInfo"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingHmiEnv",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingHmiEnv/EventNtfDynamicObjectList",
+      "shortName" : "EventNtfDynamicObjectList"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingHmiEnv/EventNtfStaticObjectList",
+      "shortName" : "EventNtfStaticObjectList"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_ParkingHmiEnv/EventNtfParkingSlot",
+      "shortName" : "EventNtfParkingSlot"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_AomMMSt",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_AomMMSt/EventNotifyExtMMResWLnk",
+      "shortName" : "EventNotifyExtMMResWLnk"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_AomDB"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_RtMM",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADCC_RtMM/EventNotifyRtMatchRes",
+      "shortName" : "EventNotifyRtMatchRes"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/AdaptiveDemoManifest/Method"
+  }, {
+    "ruleContextKey" : "/com/bosch/wave3/calibration/CalibrationInterface"
+  }, {
+    "ruleContextKey" : "/RB/SomeipEtsInterfacePackage/Svi_SomeipEts"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/Enh_Horn"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TrunLight",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TrunLight/EventNtf_LHTrunLightSts",
+      "shortName" : "EventNtf_LHTrunLightSts"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TrunLight/EventNtf_RHTrunLightSts",
+      "shortName" : "EventNtf_RHTrunLightSts"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TrunLight/EventNtf_DirectionIndLeft",
+      "shortName" : "EventNtf_DirectionIndLeft"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TrunLight/EventNtf_DirectionIndRight",
+      "shortName" : "EventNtf_DirectionIndRight"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TrunLight/EventNotifytFlowLampEnableStatus",
+      "shortName" : "EventNotifytFlowLampEnableStatus"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TrunLight/EventNtf_TrunLightSrc",
+      "shortName" : "EventNtf_TrunLightSrc"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TrunLight/EventNotifyTrunLightFaults",
+      "shortName" : "EventNotifyTrunLightFaults"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TrunLight/EventNotifyLHTurnLiDrvSts",
+      "shortName" : "EventNotifyLHTurnLiDrvSts"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TrunLight/EventNotifyRHTurnLiDrvSts",
+      "shortName" : "EventNotifyRHTurnLiDrvSts"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TrunLight/EventNotifyCPDClosedWarning",
+      "shortName" : "EventNotifyCPDClosedWarning"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TrunLight/EventNotifyCPDEnableStatus",
+      "shortName" : "EventNotifyCPDEnableStatus"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/Enh_PosLamp",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_PosLamp/EventNtf_PosLampSt",
+      "shortName" : "EventNtf_PosLampSt"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_PosLamp/EventNotifyPosLampEnableStatus",
+      "shortName" : "EventNotifyPosLampEnableStatus"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_PosLamp/EventNotifyPosLampFaults",
+      "shortName" : "EventNotifyPosLampFaults"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/Enh_LowBeam",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_LowBeam/EventNtf_LowBeamSt",
+      "shortName" : "EventNtf_LowBeamSt"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_LowBeam/EventNotifyLowBeamFaults",
+      "shortName" : "EventNotifyLowBeamFaults"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/Enh_HighBeam",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_HighBeam/EventNtf_HighBeamSt",
+      "shortName" : "EventNtf_HighBeamSt"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_HighBeam/EventNotifyHighBeamFaults",
+      "shortName" : "EventNotifyHighBeamFaults"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_HighBeam/EventNotifyHMASwSts",
+      "shortName" : "EventNotifyHMASwSts"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/Enh_BrkLight",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_BrkLight/EventNtf_BrkLightSts",
+      "shortName" : "EventNtf_BrkLightSts"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_BrkLight/EventNotifyBrkLightFaults",
+      "shortName" : "EventNotifyBrkLightFaults"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/Enh_Fog",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_Fog/EventNtf_FogSts",
+      "shortName" : "EventNtf_FogSts"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_Fog/EventNotifyRearFogFaults",
+      "shortName" : "EventNotifyRearFogFaults"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_Fog/EventNotifyTCMRearFogSts",
+      "shortName" : "EventNotifyTCMRearFogSts"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/Enh_FrontWiper",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_FrontWiper/EventNtf_isWiping",
+      "shortName" : "EventNtf_isWiping"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_FrontWiper/EventNtf_ParkStatus",
+      "shortName" : "EventNtf_ParkStatus"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_FrontWiper/EventNtf_WiperDisableSts",
+      "shortName" : "EventNtf_WiperDisableSts"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TurnLightSW",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TurnLightSW/EventNotifyLTurnSWStatus",
+      "shortName" : "EventNotifyLTurnSWStatus"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TurnLightSW/EventNotifyRTurnSWStatus",
+      "shortName" : "EventNotifyRTurnSWStatus"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/Enh_TurnLightSW/EventNotifyHazardSWStatus",
+      "shortName" : "EventNotifyHazardSWStatus"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifySysErr",
+      "shortName" : "EventNotifySysErr"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyWarnLampSts",
+      "shortName" : "EventNotifyWarnLampSts"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyFLWarnStuc",
+      "shortName" : "EventNotifyFLWarnStuc"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyFRWarnStuc",
+      "shortName" : "EventNotifyFRWarnStuc"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyRLWarnStuc",
+      "shortName" : "EventNotifyRLWarnStuc"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyRRWarnStuc",
+      "shortName" : "EventNotifyRRWarnStuc"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyFLWarnCANEnum",
+      "shortName" : "EventNotifyFLWarnCANEnum"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyFRWarnCANEnum",
+      "shortName" : "EventNotifyFRWarnCANEnum"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyRLWarnCANEnum",
+      "shortName" : "EventNotifyRLWarnCANEnum"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyRRWarnCANEnum",
+      "shortName" : "EventNotifyRRWarnCANEnum"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyFLTempCANCelcius",
+      "shortName" : "EventNotifyFLTempCANCelcius"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyFRTempCANCelcius",
+      "shortName" : "EventNotifyFRTempCANCelcius"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyRLTempCANCelcius",
+      "shortName" : "EventNotifyRLTempCANCelcius"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyRRTempCANCelcius",
+      "shortName" : "EventNotifyRRTempCANCelcius"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyFLPresCANKPa",
+      "shortName" : "EventNotifyFLPresCANKPa"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyFRPresCANKPa",
+      "shortName" : "EventNotifyFRPresCANKPa"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyRLPresCANKPa",
+      "shortName" : "EventNotifyRLPresCANKPa"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyRRPresCANKPa",
+      "shortName" : "EventNotifyRRPresCANKPa"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_TPMS/EventNotifyTestModeSts",
+      "shortName" : "EventNotifyTestModeSts"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/BCM_Power",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_Power/EventNotifyPwrSts",
+      "shortName" : "EventNotifyPwrSts"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/BCM_RLS_Info",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_RLS_Info/EventNotifyRLSInfo",
+      "shortName" : "EventNotifyRLSInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_RLS_Info/EventNotifyRLSSt",
+      "shortName" : "EventNotifyRLSSt"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_RLS_Info/EventNotifyRLSFltSt",
+      "shortName" : "EventNotifyRLSFltSt"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/BCM_RLS_Info/EventNotifyRLSCtrlReqInfo",
+      "shortName" : "EventNotifyRLSCtrlReqInfo"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/eHMI_GPSTime",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/eHMI_GPSTime/EventNotifyCurrentTime",
+      "shortName" : "EventNotifyCurrentTime"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/eHMI_ParkingUI",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/eHMI_ParkingUI/EventNtfParkingFuncModReq",
+      "shortName" : "EventNtfParkingFuncModReq"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/eHMI_ParkingUI/EventNtfApaRpaFcnOperating",
+      "shortName" : "EventNtfApaRpaFcnOperating"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/eHMI_ParkingUI/EventNtfHpaFcnOperating",
+      "shortName" : "EventNtfHpaFcnOperating"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/eHMI_ParkingUI/EventNtfVpaFcnOperating",
+      "shortName" : "EventNtfVpaFcnOperating"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/eHMI_ParkingUI/EventNtfMraFcnOperating",
+      "shortName" : "EventNtfMraFcnOperating"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/eHMI_ParkingUI/EventNtfSVSStatus",
+      "shortName" : "EventNtfSVSStatus"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/eHMI_ADASSetting",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/eHMI_ADASSetting/EventNtfADASSettingInfo",
+      "shortName" : "EventNtfADASSettingInfo"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/TMS_Temp_Amb",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/TMS_Temp_Amb/EventNotifyTemp",
+      "shortName" : "EventNotifyTemp"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/TMS_Temp_Amb/EventNotifyTempError",
+      "shortName" : "EventNotifyTempError"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/TMS_Temp_Amb/EventNotifyRawTemp",
+      "shortName" : "EventNotifyRawTemp"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/TMS_Temp_Amb/EventNotifyTempF",
+      "shortName" : "EventNotifyTempF"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/VCU_PRNDGearAct",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/VCU_PRNDGearAct/EventNotifyPRNDGearAct",
+      "shortName" : "EventNotifyPRNDGearAct"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/DriveMode",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/DriveMode/EventNotifyDriveModeStatus",
+      "shortName" : "EventNotifyDriveModeStatus"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/DriveMode/EventNotifyFailureRemind",
+      "shortName" : "EventNotifyFailureRemind"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/DriveMode/EventNotifyPropulsionModeStatus",
+      "shortName" : "EventNotifyPropulsionModeStatus"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/DriveMode/EventNotifySteeringModeStatus",
+      "shortName" : "EventNotifySteeringModeStatus"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/DriveMode/EventNotifySuspensionDamping",
+      "shortName" : "EventNotifySuspensionDamping"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/DriveMode/EventNotifySuspensionHeight",
+      "shortName" : "EventNotifySuspensionHeight"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/DriveMode/EventNotifyESPMode",
+      "shortName" : "EventNotifyESPMode"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/DriveMode/EventNotifyAirconditionMode",
+      "shortName" : "EventNotifyAirconditionMode"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/DriveMode/EventNotifyBrakePedalFeelMode",
+      "shortName" : "EventNotifyBrakePedalFeelMode"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/DriveMode/EventNotifySetBrakePedalFeelMode",
+      "shortName" : "EventNotifySetBrakePedalFeelMode"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/VCU_ACU_Sts",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/VCU_ACU_Sts/EventNotifyLateralAcceleration",
+      "shortName" : "EventNotifyLateralAcceleration"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/VCU_ACU_Sts/EventNotifyLongitudinalAcceleration",
+      "shortName" : "EventNotifyLongitudinalAcceleration"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/VCU_ACU_Sts/EventNotifyYawRate",
+      "shortName" : "EventNotifyYawRate"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/VCU_ACU_Sts/EventNotifyCrashOutputSts",
+      "shortName" : "EventNotifyCrashOutputSts"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/TBOX_SystemInfo",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/TBOX_SystemInfo/EventEvent_NetworkStatus",
+      "shortName" : "EventEvent_NetworkStatus"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/TBOX_SystemInfo/EventEvent_VehicleDiagStatus",
+      "shortName" : "EventEvent_VehicleDiagStatus"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/TBOX_SystemInfo/EventEvent_SimCardRegistraionSts",
+      "shortName" : "EventEvent_SimCardRegistraionSts"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/DMS_DriverMonitor",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/DMS_DriverMonitor/EventNotifyDMSMonitorSts",
+      "shortName" : "EventNotifyDMSMonitorSts"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/DMS_DriverMonitor/EventNotifyDMSEleRearViewMirror",
+      "shortName" : "EventNotifyDMSEleRearViewMirror"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/VehEgyMng",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/VehEgyMng/EventNotifyMilgCalcn",
+      "shortName" : "EventNotifyMilgCalcn"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/ICC_OutService",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_OutService/EventNotifyspeedCalcn",
+      "shortName" : "EventNotifyspeedCalcn"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_OutService/EventNotifyTotalodometerbackupEnable",
+      "shortName" : "EventNotifyTotalodometerbackupEnable"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_OutService/EventNotifyVINcode",
+      "shortName" : "EventNotifyVINcode"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_OutService/EventNotifyDriveInfo_ON",
+      "shortName" : "EventNotifyDriveInfo_ON"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_OutService/EventNotifySelfClearing",
+      "shortName" : "EventNotifySelfClearing"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/ICC_Aom",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_Aom/EventNotifyADCC_Command",
+      "shortName" : "EventNotifyADCC_Command"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/ICC_SDmapInfo",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_SDmapInfo/EventNtfSDmapInfo",
+      "shortName" : "EventNtfSDmapInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_SDmapInfo/EventNotifyNOA_SDMapPosInfo",
+      "shortName" : "EventNotifyNOA_SDMapPosInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_SDmapInfo/EventNotifyNOA_SDMapStubInfo",
+      "shortName" : "EventNotifyNOA_SDMapStubInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_SDmapInfo/EventNotifyNOA_SDMapSegmentInfo",
+      "shortName" : "EventNotifyNOA_SDMapSegmentInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_SDmapInfo/EventNotifyNOA_SDMapShortInfo",
+      "shortName" : "EventNotifyNOA_SDMapShortInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_SDmapInfo/EventNotifyNOA_SDMapLongInfo",
+      "shortName" : "EventNotifyNOA_SDMapLongInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_SDmapInfo/EventNotifyNOA_SDMapMetaInfo",
+      "shortName" : "EventNotifyNOA_SDMapMetaInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_SDmapInfo/EventNtfSDmapInfo_international",
+      "shortName" : "EventNtfSDmapInfo_international"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ICC_SDmapInfo/EventNtfSDmapLaneInfo",
+      "shortName" : "EventNtfSDmapLaneInfo"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/VFAC"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/EMS_LVBatt_1",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/EMS_LVBatt_1/EventNotifySOC",
+      "shortName" : "EventNotifySOC"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/EMS_LVBatt_1/EventNotifySOE",
+      "shortName" : "EventNotifySOE"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/EMS_LVBatt_1/EventNotifySOH",
+      "shortName" : "EventNotifySOH"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/EMS_LVBatt_1/EventNotifyAlarm",
+      "shortName" : "EventNotifyAlarm"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/EMS_LVBatt_1/EventNotifyVolt",
+      "shortName" : "EventNotifyVolt"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/EMS_LVBatt_2",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/EMS_LVBatt_2/EventNotifySOC",
+      "shortName" : "EventNotifySOC"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/EMS_LVBatt_2/EventNotifySOE",
+      "shortName" : "EventNotifySOE"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/EMS_LVBatt_2/EventNotifySOH",
+      "shortName" : "EventNotifySOH"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/EMS_LVBatt_2/EventNotifyAlarm",
+      "shortName" : "EventNotifyAlarm"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/EMS_LVBatt_2/EventNotifyVolt",
+      "shortName" : "EventNotifyVolt"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/ADAS_PowerReq",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADAS_PowerReq/EventNotifyADASRpaPowerOFFReq",
+      "shortName" : "EventNotifyADASRpaPowerOFFReq"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADAS_PowerReq/EventNtfParkingGenaralInfo",
+      "shortName" : "EventNtfParkingGenaralInfo"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADAS_PowerReq/EventNotifyADAS_TurnLightReq",
+      "shortName" : "EventNotifyADAS_TurnLightReq"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADAS_PowerReq/EventNotifyADAS_HighBeamReq",
+      "shortName" : "EventNotifyADAS_HighBeamReq"
+    }, {
+      "ruleContextKey" : "/RB/VRTE/ADCC/ADAS_PowerReq/EventNotifyADAS_RearViewReq",
+      "shortName" : "EventNotifyADAS_RearViewReq"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/FCM_UUID"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/LCM_ADCC_RawData",
+    "events" : [ {
+      "ruleContextKey" : "/RB/VRTE/ADCC/LCM_ADCC_RawData/EventNtfGRawInfo",
+      "shortName" : "EventNtfGRawInfo"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ADCC/VHM_Alm"
+  }, {
+    "ruleContextKey" : "/Diag/Transfer/Interfaces/Svi_DiagFileTransfer"
+  }, {
+    "ruleContextKey" : "/RB/Pt/Diag/Interfaces/Svi_SocInc"
+  }, {
+    "ruleContextKey" : "/RB/SomeipEtsInterfacePackage/Svi_SomeipEts_ClientService"
+  } ],
+  "SomeipServiceInstanceToMachineMappings" : [ {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_Enh_Horn",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_Enh_Horn",
+      "serviceInstance" : "$.SomeipServiceInstances[15]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_Enh_TrunLight",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_Enh_TrunLight",
+      "serviceInstance" : "$.SomeipServiceInstances[16]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_Enh_PosLamp",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_Enh_PosLamp",
+      "serviceInstance" : "$.SomeipServiceInstances[17]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_Enh_LowBeam",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_Enh_LowBeam",
+      "serviceInstance" : "$.SomeipServiceInstances[18]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_Enh_HighBeam",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_Enh_HighBeam",
+      "serviceInstance" : "$.SomeipServiceInstances[19]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_Enh_BrkLight",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_Enh_BrkLight",
+      "serviceInstance" : "$.SomeipServiceInstances[20]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_Enh_Fog",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_Enh_Fog",
+      "serviceInstance" : "$.SomeipServiceInstances[21]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_Enh_FrontWiper",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_Enh_FrontWiper",
+      "serviceInstance" : "$.SomeipServiceInstances[22]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_Enh_TurnLightSW",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_Enh_TurnLightSW",
+      "serviceInstance" : "$.SomeipServiceInstances[23]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_BCM_TPMS",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_BCM_TPMS",
+      "serviceInstance" : "$.SomeipServiceInstances[24]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_BCM_Power",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_BCM_Power",
+      "serviceInstance" : "$.SomeipServiceInstances[25]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_BCM_RLS_Info",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_BCM_RLS_Info",
+      "serviceInstance" : "$.SomeipServiceInstances[26]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_eHMI_GPSTime",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_eHMI_GPSTime",
+      "serviceInstance" : "$.SomeipServiceInstances[27]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_eHMI_ParkingUI",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_eHMI_ParkingUI",
+      "serviceInstance" : "$.SomeipServiceInstances[28]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_eHMI_ADASSetting",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_eHMI_ADASSetting",
+      "serviceInstance" : "$.SomeipServiceInstances[29]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_TMS_Temp_Amb",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_TMS_Temp_Amb",
+      "serviceInstance" : "$.SomeipServiceInstances[30]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_VCU_PRNDGearAct",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_VCU_PRNDGearAct",
+      "serviceInstance" : "$.SomeipServiceInstances[31]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_DriveMode",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_DriveMode",
+      "serviceInstance" : "$.SomeipServiceInstances[32]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_VCU_ACU_Sts",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_VCU_ACU_Sts",
+      "serviceInstance" : "$.SomeipServiceInstances[33]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_TBOX_SystemInfo",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_TBOX_SystemInfo",
+      "serviceInstance" : "$.SomeipServiceInstances[34]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_DMS_DriverMonitor",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_DMS_DriverMonitor",
+      "serviceInstance" : "$.SomeipServiceInstances[35]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_VehEgyMng",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_VehEgyMng",
+      "serviceInstance" : "$.SomeipServiceInstances[36]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_ICC_OutService",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_ICC_OutService",
+      "serviceInstance" : "$.SomeipServiceInstances[37]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_ICC_Aom",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_ICC_Aom",
+      "serviceInstance" : "$.SomeipServiceInstances[38]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_ICC_SDmapInfo",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_ICC_SDmapInfo",
+      "serviceInstance" : "$.SomeipServiceInstances[39]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_VFAC",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_VFAC",
+      "serviceInstance" : "$.SomeipServiceInstances[40]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_EMS_LVBatt_1",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_EMS_LVBatt_1",
+      "serviceInstance" : "$.SomeipServiceInstances[41]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_EMS_LVBatt_2",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_EMS_LVBatt_2",
+      "serviceInstance" : "$.SomeipServiceInstances[42]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_ADCC_DrivingHmiEnv",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_PSSI_ADCC_DrivingHmiEnv",
+      "serviceInstance" : "$.SomeipServiceInstances[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_ADCC_SensorInfo",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_PSSI_ADCC_SensorInfo",
+      "serviceInstance" : "$.SomeipServiceInstances[1]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_ADCC_DrivingFuncInfo",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_PSSI_ADCC_DrivingFuncInfo",
+      "serviceInstance" : "$.SomeipServiceInstances[2]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_ADCC_ParkingFuncInfo",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_PSSI_ADCC_ParkingFuncInfo",
+      "serviceInstance" : "$.SomeipServiceInstances[3]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_ADCC_ParkingHmiEnv",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_PSSI_ADCC_ParkingHmiEnv",
+      "serviceInstance" : "$.SomeipServiceInstances[4]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_ADCC_AomMMSt",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_PSSI_ADCC_AomMMSt",
+      "serviceInstance" : "$.SomeipServiceInstances[5]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_ADCC_AomDB",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_PSSI_ADCC_AomDB",
+      "serviceInstance" : "$.SomeipServiceInstances[6]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_ADCC_RtMM",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_PSSI_ADCC_RtMM",
+      "serviceInstance" : "$.SomeipServiceInstances[7]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_ADAS_PowerReq",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_ADAS_PowerReq",
+      "serviceInstance" : "$.SomeipServiceInstances[43]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_FCM_UUID",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_FCM_UUID",
+      "serviceInstance" : "$.SomeipServiceInstances[44]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_LCM_ADCC_RawData",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_LCM_ADCC_RawData",
+      "serviceInstance" : "$.SomeipServiceInstances[45]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_VHM_Alm",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_RSSI_VHM_Alm",
+      "serviceInstance" : "$.SomeipServiceInstances[46]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "FlexibleSafety_MD_PSSI",
+      "serviceInstance" : "$.SomeipServiceInstances[8]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_1",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "Svi_SWTestInject",
+      "serviceInstance" : "$.SomeipServiceInstances[47]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_12",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "Svi_Calibration_Service",
+      "serviceInstance" : "$.SomeipServiceInstances[9]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/WAVE3/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "Svi_CameraTestInterSoc",
+      "serviceInstance" : "$.SomeipServiceInstances[10]"
+    }, {
+      "ruleContextKey" : "Svi_PdCameraInterSoc",
+      "serviceInstance" : "$.SomeipServiceInstances[13]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_11",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "Svi_DiagFileTransfer_Client",
+      "serviceInstance" : "$.SomeipServiceInstances[48]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_16",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "Svi_PackageManager_C_2",
+      "serviceInstance" : "$.SomeipServiceInstances[49]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_17",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "Svi_PackageManager_C_3",
+      "serviceInstance" : "$.SomeipServiceInstances[50]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_15",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "Svi_PackageManager_C_1",
+      "serviceInstance" : "$.SomeipServiceInstances[51]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_13",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "Svi_PackageManager_S_3",
+      "serviceInstance" : "$.SomeipServiceInstances[11]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_3",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "Svi_PackageManager_S_1",
+      "serviceInstance" : "$.SomeipServiceInstances[12]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_4",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "Svi_SocInc_Client",
+      "serviceInstance" : "$.SomeipServiceInstances[52]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_7",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "Svi_SomeipEts_ClientService_Client",
+      "serviceInstance" : "$.SomeipServiceInstances[53]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/W3/ServiceInstanceToMachineMappings/FlexibleSafety_MD_SSITMM_6",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "Svi_SomeipEts_Service",
+      "serviceInstance" : "$.SomeipServiceInstances[14]"
+    } ]
+  } ]
+}

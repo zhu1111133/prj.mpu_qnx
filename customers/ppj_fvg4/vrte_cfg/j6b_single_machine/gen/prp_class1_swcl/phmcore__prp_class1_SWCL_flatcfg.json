@@ -1,0 +1,10 @@
+{
+  "functionCluster" : "PHMCORE",
+  "versionMajor" : 2,
+  "versionMinor" : 0,
+  "config" : [ {
+    "enableTerminationRequest" : true,
+    "hasValueEnableTerminationRequest" : true,
+    "periodicity" : 100
+  } ]
+}

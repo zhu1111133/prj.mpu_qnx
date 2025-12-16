@@ -1,0 +1,1029 @@
+{
+  "functionCluster" : "ARADIAGD",
+  "versionMajor" : 6,
+  "versionMinor" : 0,
+  "dia_vrte_rbdm_flatcfg" : [ {
+    "dcm" : [ {
+      "sessionParams" : [ {
+        "sessionName" : "Default",
+        "sessionId" : 1,
+        "p2ServerMax" : 50,
+        "p2StarServerMax" : 2000,
+        "p2ServerMaxThreshold" : 10,
+        "p2StarServerMaxThreshold" : 500
+      }, {
+        "sessionName" : "Programming",
+        "sessionId" : 2,
+        "p2ServerMax" : 50,
+        "p2StarServerMax" : 2000,
+        "p2ServerMaxThreshold" : 10,
+        "p2StarServerMaxThreshold" : 500
+      }, {
+        "sessionName" : "Extended",
+        "sessionId" : 3,
+        "p2ServerMax" : 50,
+        "p2StarServerMax" : 2000,
+        "p2ServerMaxThreshold" : 10,
+        "p2StarServerMaxThreshold" : 500
+      }, {
+        "sessionName" : "OTA",
+        "sessionId" : 66,
+        "p2ServerMax" : 50,
+        "p2StarServerMax" : 2000,
+        "p2ServerMaxThreshold" : 10,
+        "p2StarServerMaxThreshold" : 500
+      } ],
+      "allDIDs" : [ {
+        "name" : "DID_457",
+        "id" : 1111,
+        "dataMinimumLength" : 1,
+        "dataMaximumLength" : 1
+      }, {
+        "name" : "DID_F184",
+        "id" : 61828,
+        "dataMinimumLength" : 1,
+        "dataMaximumLength" : 1
+      }, {
+        "name" : "DID_F0F0",
+        "id" : 61680,
+        "dataMinimumLength" : 1,
+        "dataMaximumLength" : 1
+      }, {
+        "name" : "DID_F0F1",
+        "id" : 61681,
+        "dataMinimumLength" : 4,
+        "dataMaximumLength" : 4
+      }, {
+        "name" : "DID_F0F2",
+        "id" : 61682,
+        "dataMinimumLength" : 2,
+        "dataMaximumLength" : 2
+      }, {
+        "name" : "DID_F0F3",
+        "id" : 61683,
+        "dataMinimumLength" : 4,
+        "dataMaximumLength" : 4
+      } ],
+      "diagnosticCommonProps" : [ {
+        "maxNumberOfResponsePending" : 30,
+        "responseOnSecondDeclinedRequest" : false,
+        "clearDtcLimitation" : 1
+      } ],
+      "coreEngine" : [ {
+        "manufacturerSupplierValidation" : [ {
+          "manufacturerValidation" : false,
+          "supplierValidation" : false
+        } ]
+      } ],
+      "serviceTables" : [ {
+        "instances" : [ {
+          "serviceId" : 25,
+          "subFunctionIds" : [ {
+            "subFuncId" : 2,
+            "runLevel" : 1,
+            "lengthOfDid" : 1,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          } ]
+        }, {
+          "serviceId" : 25,
+          "subFunctionIds" : [ {
+            "subFuncId" : 2,
+            "runLevel" : 1,
+            "lengthOfDid" : 1,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          } ]
+        }, {
+          "serviceId" : 20,
+          "subFunctionIds" : [ {
+            "subFuncId" : 0,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          } ]
+        }, {
+          "serviceId" : 20,
+          "subFunctionIds" : [ {
+            "subFuncId" : 0,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          } ]
+        }, {
+          "serviceId" : 16,
+          "subFunctionIds" : [ {
+            "subFuncId" : 1,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          }, {
+            "subFuncId" : 2,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          }, {
+            "subFuncId" : 3,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          } ]
+        }, {
+          "serviceId" : 16,
+          "subFunctionIds" : [ {
+            "subFuncId" : 1,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          }, {
+            "subFuncId" : 2,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          }, {
+            "subFuncId" : 3,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          } ]
+        }, {
+          "serviceId" : 34,
+          "maxDidToRead" : 10,
+          "subFunctionIds" : [ {
+            "subFuncId" : 1111,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 0,
+              "minMessagePayloadLength" : 3,
+              "maxMessagePayloadLength" : 3
+            } ]
+          }, {
+            "subFuncId" : 61680,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 0,
+              "minMessagePayloadLength" : 3,
+              "maxMessagePayloadLength" : 3
+            } ]
+          }, {
+            "subFuncId" : 61681,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 0,
+              "minMessagePayloadLength" : 3,
+              "maxMessagePayloadLength" : 3
+            } ]
+          }, {
+            "subFuncId" : 61682,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 0,
+              "minMessagePayloadLength" : 3,
+              "maxMessagePayloadLength" : 3
+            } ]
+          }, {
+            "subFuncId" : 61683,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 0,
+              "minMessagePayloadLength" : 3,
+              "maxMessagePayloadLength" : 3
+            } ]
+          }, {
+            "subFuncId" : 61828,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 0,
+              "minMessagePayloadLength" : 3,
+              "maxMessagePayloadLength" : 3
+            } ]
+          } ]
+        }, {
+          "serviceId" : 34,
+          "maxDidToRead" : 10,
+          "subFunctionIds" : [ {
+            "subFuncId" : 1111,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 0,
+              "minMessagePayloadLength" : 3,
+              "maxMessagePayloadLength" : 3
+            } ]
+          }, {
+            "subFuncId" : 61680,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 0,
+              "minMessagePayloadLength" : 3,
+              "maxMessagePayloadLength" : 3
+            } ]
+          }, {
+            "subFuncId" : 61681,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 0,
+              "minMessagePayloadLength" : 3,
+              "maxMessagePayloadLength" : 3
+            } ]
+          }, {
+            "subFuncId" : 61682,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 0,
+              "minMessagePayloadLength" : 3,
+              "maxMessagePayloadLength" : 3
+            } ]
+          }, {
+            "subFuncId" : 61683,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 0,
+              "minMessagePayloadLength" : 3,
+              "maxMessagePayloadLength" : 3
+            } ]
+          }, {
+            "subFuncId" : 61828,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 0,
+              "minMessagePayloadLength" : 3,
+              "maxMessagePayloadLength" : 3
+            } ]
+          } ]
+        }, {
+          "serviceId" : 49,
+          "subFunctionIds" : [ {
+            "subFuncId" : 56578,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 1,
+              "minMessagePayloadLength" : 4,
+              "maxMessagePayloadLength" : 65539
+            } ]
+          }, {
+            "subFuncId" : 56579,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 1,
+              "minMessagePayloadLength" : 4,
+              "maxMessagePayloadLength" : 4
+            } ]
+          }, {
+            "subFuncId" : 65281,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 1,
+              "minMessagePayloadLength" : 4,
+              "maxMessagePayloadLength" : 4
+            } ]
+          } ]
+        }, {
+          "serviceId" : 49,
+          "subFunctionIds" : [ {
+            "subFuncId" : 56578,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 1,
+              "minMessagePayloadLength" : 4,
+              "maxMessagePayloadLength" : 65539
+            } ]
+          }, {
+            "subFuncId" : 56579,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 1,
+              "minMessagePayloadLength" : 4,
+              "maxMessagePayloadLength" : 4
+            } ]
+          }, {
+            "subFuncId" : 65281,
+            "runLevel" : 1,
+            "lengthOfDid" : 2,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ],
+            "bytesLengthMap" : [ {
+              "subFunctionId" : 1,
+              "minMessagePayloadLength" : 4,
+              "maxMessagePayloadLength" : 4
+            } ]
+          } ]
+        }, {
+          "serviceId" : 52,
+          "subFunctionIds" : [ {
+            "subFuncId" : 0,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          } ]
+        }, {
+          "serviceId" : 52,
+          "subFunctionIds" : [ {
+            "subFuncId" : 0,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          } ]
+        }, {
+          "serviceId" : 54,
+          "subFunctionIds" : [ {
+            "subFuncId" : 0,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          } ]
+        }, {
+          "serviceId" : 54,
+          "subFunctionIds" : [ {
+            "subFuncId" : 0,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          } ]
+        }, {
+          "serviceId" : 55,
+          "subFunctionIds" : [ {
+            "subFuncId" : 0,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          } ]
+        }, {
+          "serviceId" : 55,
+          "subFunctionIds" : [ {
+            "subFuncId" : 0,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          } ]
+        }, {
+          "serviceId" : 62,
+          "subFunctionIds" : [ {
+            "subFuncId" : 0,
+            "runLevel" : 1,
+            "lengthOfDid" : 0,
+            "allowedSessions" : [ {
+              "accessPermLevelSession" : 1
+            }, {
+              "accessPermLevelSession" : 2
+            }, {
+              "accessPermLevelSession" : 3
+            }, {
+              "accessPermLevelSession" : 66
+            } ],
+            "reqSecLvls" : [ {
+              "securityAccessPermissionLevel" : "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+            } ]
+          } ]
+        } ]
+      } ]
+    } ],
+    "dem" : [ {
+      "eventMemoryConfigurationData" : [ {
+        "generalDemInformationFilename" : "DemGeneralInfo",
+        "memories" : [ {
+          "memoryId" : "DiagnosticMemoryDestinationPrimary",
+          "memoryKind" : "DiagnosticMemoryDestinationPrimary",
+          "protocolId" : 0,
+          "statusAvailabilityMask" : 127,
+          "fileName" : "/0001-demPrimary",
+          "eventRecords" : [ {
+            "itc" : 35278793,
+            "tripCounterAlgorithm" : "DEM_TRIP_COUNTER_ON_EACH_FAILED_ONCE_A_OPERATION_CYCLE",
+            "tripCounterThreshold" : 0,
+            "operationCycle" : "/Diagnostic_Description/DEM/OperationCycles/DEM_POWER",
+            "dtc" : 57005,
+            "dtcName" : "DTC_UDS_Dummy",
+            "severity" : 0,
+            "significance" : 0,
+            "immediateNvDataStorageOnFirstOccurrence" : false,
+            "snapshotDataTypeOfRecordNumeration" : 1,
+            "agingRequiresTestedCycle" : false,
+            "statusBitHandlingTestFailedSinceLastClear" : "StatusBitNormal",
+            "snapshotDataMaxNumberOfRecords" : 5
+          } ]
+        } ]
+      } ]
+    } ],
+    "doip" : [ {
+      "VINfromDID" : false,
+      "eid" : "02515200000B",
+      "gid" : "000000000000",
+      "serverAddress" : 1024,
+      "doIpProtocolVersion" : 3,
+      "oemSpecificRoutingActivationResponseBytesUsed" : true,
+      "vin" : "0",
+      "ethernetName" : "dwceqos0",
+      "portTcp" : 13400,
+      "portUdp" : 13400,
+      "gidVinStatusByteUsed" : false,
+      "doIpServer" : [ {
+        "tcpMaxMessageSize" : 2097180,
+        "vehicleAnnouncementInterval" : 500,
+        "vehicleAnnouncementRepetition" : 3,
+        "aliveCheckResponseTimeout" : 500,
+        "generalInactivityTime" : 300000,
+        "initialInactivityTime" : 2000,
+        "initialVehicleAnnouncementTime" : 100,
+        "tcpBufferSize" : 2097172,
+        "routeNumberToRouteTarget" : [ {
+          "targetSa" : 57344,
+          "targetSaEnd" : 57344,
+          "requestType" : "Functional"
+        }, {
+          "targetSa" : 1024,
+          "targetSaEnd" : 1024,
+          "requestType" : "Physical"
+        }, {
+          "targetSa" : 58368,
+          "targetSaEnd" : 58368,
+          "requestType" : "Functional"
+        }, {
+          "targetSa" : 61197,
+          "targetSaEnd" : 61197,
+          "requestType" : "Functional"
+        } ],
+        "testerSaToTesterCfg" : [ {
+          "numEchoBytesDiagAckNack" : 0,
+          "testerSa" : 3712
+        }, {
+          "numEchoBytesDiagAckNack" : 0,
+          "priority" : 0,
+          "testerSa" : 3840
+        }, {
+          "numEchoBytesDiagAckNack" : 0,
+          "priority" : 1,
+          "testerSa" : 3713
+        }, {
+          "numEchoBytesDiagAckNack" : 0,
+          "priority" : 2,
+          "testerSa" : 3585
+        } ],
+        "doIpServerThread" : [ {
+          "priority" : 27,
+          "scheduler" : 2
+        } ]
+      } ]
+    } ],
+    "uds" : [ {
+      "udsEngine" : [ {
+        "maxTimeValidationAndConfirmation" : 1000,
+        "maxTimeWaitConfAndQuit" : 600,
+        "engineThread" : [ {
+          "priority" : 20,
+          "scheduler" : 2
+        } ]
+      } ],
+      "udsConversationManager" : [ {
+        "udsThread" : [ {
+          "priority" : 28,
+          "scheduler" : 1
+        } ]
+      } ],
+      "udsServiceHandler" : [ {
+        "maxProcessingTime" : 4000000000
+      } ]
+    } ],
+    "ucore" : [ {
+      "uCoreThread" : [ {
+        "priority" : 30,
+        "scheduler" : 1
+      } ]
+    } ]
+  } ],
+  "dia_vrteplugin_rbdiag_eventmanagement" : [ {
+    "operationCycles" : [ {
+      "operationCycleName" : "DEM_POWER"
+    } ],
+    "diagnosticEvents" : [ {
+      "eventName" : "STM_ComponentStateTransitionFault_Event",
+      "itc" : 1902885696,
+      "rbdiagInstanceSpecifier" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_CM",
+      "rbdiagProcessIdentifier" : "rb_stm"
+    }, {
+      "eventName" : "STM_DefaultFGStateTransitionFault_Event",
+      "itc" : 1424253857,
+      "rbdiagInstanceSpecifier" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_DefaultFG",
+      "rbdiagProcessIdentifier" : "rb_stm"
+    }, {
+      "eventName" : "STM_MachineFGStateTransitionFault_Event",
+      "itc" : 2257054581,
+      "rbdiagInstanceSpecifier" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_MachineFG",
+      "rbdiagProcessIdentifier" : "rb_stm"
+    }, {
+      "eventName" : "STM_PlatformFGStateTransitionFault_Event",
+      "itc" : 3777908587,
+      "rbdiagInstanceSpecifier" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_PlatformFG",
+      "rbdiagProcessIdentifier" : "rb_stm"
+    } ]
+  } ],
+  "dia_vrteplugin_rbdiag_udsservices" : [ {
+    "authenticationRoles" : [ {
+      "name" : "AfterMarket",
+      "bitPosition" : 31,
+      "isDefault" : false
+    } ],
+    "readDataByIdentifiers" : [ {
+      "dataIdentifier" : 1111,
+      "minResponseLength" : 1,
+      "maxResponseLength" : 1,
+      "rbdiagProcessIdentifier" : "Proc_Exe_Diag_App",
+      "rbdiagInstanceSpecifier" : "Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/pMyPort"
+    }, {
+      "dataIdentifier" : 61828,
+      "minResponseLength" : 1,
+      "maxResponseLength" : 1,
+      "rbdiagProcessIdentifier" : "Proc_Exe_OTAClient",
+      "rbdiagInstanceSpecifier" : "Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Fingerprint_Data"
+    }, {
+      "dataIdentifier" : 61680,
+      "minResponseLength" : 1,
+      "maxResponseLength" : 1,
+      "rbdiagProcessIdentifier" : "Proc_Exe_OTAClient",
+      "rbdiagInstanceSpecifier" : "Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Current_Partition_Info"
+    }, {
+      "dataIdentifier" : 61681,
+      "minResponseLength" : 4,
+      "maxResponseLength" : 4,
+      "rbdiagProcessIdentifier" : "Proc_Exe_OTAClient",
+      "rbdiagInstanceSpecifier" : "Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Program_Attempts_Num"
+    }, {
+      "dataIdentifier" : 61682,
+      "minResponseLength" : 2,
+      "maxResponseLength" : 2,
+      "rbdiagProcessIdentifier" : "Proc_Exe_OTAClient",
+      "rbdiagInstanceSpecifier" : "Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Install_Results"
+    }, {
+      "dataIdentifier" : 61683,
+      "minResponseLength" : 4,
+      "maxResponseLength" : 4,
+      "rbdiagProcessIdentifier" : "Proc_Exe_OTAClient",
+      "rbdiagInstanceSpecifier" : "Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Program_Success_Num"
+    } ],
+    "routines" : [ {
+      "routineName" : "RoutineControl_Routine_DD02",
+      "rbdiagInstanceSpecifier" : "Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Security_Signature_Verify",
+      "rbdiagProcessIdentifier" : "Proc_Exe_OTAClient",
+      "rid" : 56578,
+      "subfunction" : [ {
+        "type" : 1,
+        "minResponseLength" : 1,
+        "maxResponseLength" : 1
+      } ]
+    }, {
+      "routineName" : "RoutineControl_Routine_DD03",
+      "rbdiagInstanceSpecifier" : "Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Insatllation",
+      "rbdiagProcessIdentifier" : "Proc_Exe_OTAClient",
+      "rid" : 56579,
+      "subfunction" : [ {
+        "type" : 1,
+        "minResponseLength" : 1,
+        "maxResponseLength" : 1
+      } ]
+    }, {
+      "routineName" : "RoutineControl_Routine_FF01",
+      "rbdiagInstanceSpecifier" : "Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Program_Dependency_Check",
+      "rbdiagProcessIdentifier" : "Proc_Exe_OTAClient",
+      "rid" : 65281,
+      "subfunction" : [ {
+        "type" : 1,
+        "minResponseLength" : 1,
+        "maxResponseLength" : 1
+      } ]
+    } ],
+    "genericServices" : [ {
+      "serviceId" : 52,
+      "hasSubFuncId" : false,
+      "subFuncId" : 0,
+      "rbdiagInstanceSpecifier" : "Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Data_Transfer",
+      "rbdiagProcessIdentifier" : "Proc_Exe_OTAClient"
+    }, {
+      "serviceId" : 54,
+      "hasSubFuncId" : false,
+      "subFuncId" : 0,
+      "rbdiagInstanceSpecifier" : "Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Data_Transfer",
+      "rbdiagProcessIdentifier" : "Proc_Exe_OTAClient"
+    }, {
+      "serviceId" : 55,
+      "hasSubFuncId" : false,
+      "subFuncId" : 0,
+      "rbdiagInstanceSpecifier" : "Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Data_Transfer",
+      "rbdiagProcessIdentifier" : "Proc_Exe_OTAClient"
+    } ],
+    "ecuResets" : [ {
+      "ecuResetName" : "Hard",
+      "type" : 1,
+      "rbdiagInstanceSpecifier" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_ecureset/PP_EcuResetRequest",
+      "rbdiagProcessIdentifier" : "rb_stm"
+    } ],
+    "conversation" : [ {
+      "maxConversations" : 1
+    } ]
+  } ],
+  "dia_vrteplugin_dcm" : [ { } ],
+  "dia_vrteplugin_dem" : [ { } ]
+}

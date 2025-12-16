@@ -1,0 +1,679 @@
+{
+  "functionCluster" : "CRYPTO",
+  "versionMajor" : 2,
+  "versionMinor" : 2,
+  "CryptoModuleInstantiation" : [ {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1",
+    "vrte_ipcShmBufferSize" : 1024,
+    "vrte_apiGlobalMemPoolSize" : 1024,
+    "cryptoCertificateRefs" : [ {
+      "ruleContextKey" : "RootCertificate",
+      "cryptoCertificate" : "$.CryptoCertificate[0]"
+    } ],
+    "cryptoProviderRefs" : [ {
+      "ruleContextKey" : "WOLFCRYPT_PROVIDER",
+      "cryptoProvider" : "$.CryptoProvider[0]",
+      "keySlotRefs" : [ {
+        "ruleContextKey" : "keyDataToWrap_symkey",
+        "cryptoKeySlot" : "$.CryptoKeySlot[0]"
+      }, {
+        "ruleContextKey" : "NoKeyVal",
+        "cryptoKeySlot" : "$.CryptoKeySlot[1]"
+      }, {
+        "ruleContextKey" : "ed25519_privateKey2",
+        "cryptoKeySlot" : "$.CryptoKeySlot[2]"
+      }, {
+        "ruleContextKey" : "ed25519_publicKey_mismatch",
+        "cryptoKeySlot" : "$.CryptoKeySlot[3]"
+      }, {
+        "ruleContextKey" : "ed25519_publicKey2",
+        "cryptoKeySlot" : "$.CryptoKeySlot[4]"
+      }, {
+        "ruleContextKey" : "missingKeyFile",
+        "cryptoKeySlot" : "$.CryptoKeySlot[5]"
+      }, {
+        "ruleContextKey" : "eccP256_publicKey",
+        "cryptoKeySlot" : "$.CryptoKeySlot[6]"
+      }, {
+        "ruleContextKey" : "importTestKeySlot",
+        "cryptoKeySlot" : "$.CryptoKeySlot[7]"
+      }, {
+        "ruleContextKey" : "Commoncmactestkey",
+        "cryptoKeySlot" : "$.CryptoKeySlot[8]"
+      }, {
+        "ruleContextKey" : "keywrapKek_symkey",
+        "cryptoKeySlot" : "$.CryptoKeySlot[9]"
+      }, {
+        "ruleContextKey" : "wrap_symmetric_key",
+        "cryptoKeySlot" : "$.CryptoKeySlot[10]"
+      }, {
+        "ruleContextKey" : "private_key",
+        "cryptoKeySlot" : "$.CryptoKeySlot[11]"
+      }, {
+        "ruleContextKey" : "EmptyFile",
+        "cryptoKeySlot" : "$.CryptoKeySlot[12]"
+      }, {
+        "ruleContextKey" : "keyslot_to_be_cleared",
+        "cryptoKeySlot" : "$.CryptoKeySlot[13]"
+      }, {
+        "ruleContextKey" : "aes128_symKey",
+        "cryptoKeySlot" : "$.CryptoKeySlot[14]"
+      }, {
+        "ruleContextKey" : "aes128_1_copy",
+        "cryptoKeySlot" : "$.CryptoKeySlot[15]"
+      }, {
+        "ruleContextKey" : "test_symmetricKeySlotWithInsufficientSize",
+        "cryptoKeySlot" : "$.CryptoKeySlot[16]"
+      }, {
+        "ruleContextKey" : "ecb_symmetric_key",
+        "cryptoKeySlot" : "$.CryptoKeySlot[17]"
+      }, {
+        "ruleContextKey" : "pbkdf2_password",
+        "cryptoKeySlot" : "$.CryptoKeySlot[18]"
+      }, {
+        "ruleContextKey" : "SHE_Master",
+        "cryptoKeySlot" : "$.CryptoKeySlot[19]"
+      }, {
+        "ruleContextKey" : "SHE_Key1",
+        "cryptoKeySlot" : "$.CryptoKeySlot[20]"
+      }, {
+        "ruleContextKey" : "ed25519_publicKey",
+        "cryptoKeySlot" : "$.CryptoKeySlot[21]"
+      }, {
+        "ruleContextKey" : "ed25519_privateKey",
+        "cryptoKeySlot" : "$.CryptoKeySlot[22]"
+      }, {
+        "ruleContextKey" : "public_key",
+        "cryptoKeySlot" : "$.CryptoKeySlot[23]"
+      }, {
+        "ruleContextKey" : "master_symmetric_key",
+        "cryptoKeySlot" : "$.CryptoKeySlot[24]"
+      }, {
+        "ruleContextKey" : "key_from_trusted",
+        "cryptoKeySlot" : "$.CryptoKeySlot[25]"
+      }, {
+        "ruleContextKey" : "aes128_secoc",
+        "cryptoKeySlot" : "$.CryptoKeySlot[26]"
+      } ]
+    } ]
+  } ],
+  "CryptoCertificate" : [ {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/RootCertificate",
+    "shortName" : "RootCertificate",
+    "vrte_deploymentDetails" : "certstore/SecureAuth_root_cert.bin",
+    "vrte_deploymentType" : "SWCertFile",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER"
+  } ],
+  "CryptoKeySlot" : [ {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/keyDataToWrap_symkey",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/keyDataToWrap.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "keyDataToWrap_symkey",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/NoKeyVal",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/noKeyVal.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "PrivateKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : false,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "NoKeyVal",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-SIGNATURE"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/ed25519_privateKey2",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/ed25519_3_priv.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "PrivateKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : false,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "ed25519_privateKey2",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/ed25519_publicKey_mismatch",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/ed25519_1_pub_CouidMismatch.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "PublicKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "ed25519_publicKey_mismatch",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/ed25519_publicKey2",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/ed25519_3_pub.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "PublicKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "ed25519_publicKey2",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/missingKeyFile",
+    "vrte_deploymentDetails" : "nonExistingFile",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "PrivateKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : false,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "missingKeyFile",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-SIGNATURE"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/eccP256_publicKey",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/eccP256_pub.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "PublicKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "eccP256_publicKey",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/importTestKeySlot",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/importTest.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "PublicKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "importTestKeySlot",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/Commoncmactestkey",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/aes128_1.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "18",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : false,
+    "allowedModification_maxNumberOfAllowedUpdates" : 10,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "Commoncmactestkey",
+    "slotCapacity" : 256,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-SIGNATURE"
+    }, {
+      "ruleContextKey" : "1",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/keywrapKek_symkey",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/keywrapKek.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "keywrapKek_symkey",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/wrap_symmetric_key",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/wrapSymmetricKey.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "wrap_symmetric_key",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-KEY-EXPORTING"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/private_key",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/PrivateKey.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "PrivateKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "private_key",
+    "slotCapacity" : 2048,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-SIGNATURE"
+    }, {
+      "ruleContextKey" : "1",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-KDF-MATERIAL"
+    }, {
+      "ruleContextKey" : "2",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-KEY-EXPORTING"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/EmptyFile",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/emptyFile.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "PrivateKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : false,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "EmptyFile",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-SIGNATURE"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/keyslot_to_be_cleared",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/KeySlotToBeCleared.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "PublicKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "keyslot_to_be_cleared",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/aes128_symKey",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/aes128_1.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "aes128_symKey",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/aes128_1_copy",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/aes128_1_copy.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "18",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "aes128_1_copy",
+    "slotCapacity" : 256,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-SIGNATURE"
+    }, {
+      "ruleContextKey" : "1",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/test_symmetricKeySlotWithInsufficientSize",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/insufficientSize.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "test_symmetricKeySlotWithInsufficientSize",
+    "slotCapacity" : 10,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/ecb_symmetric_key",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/ecb_symmetric.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "ecb_symmetric_key",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/pbkdf2_password",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/pbkdf2password.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "pbkdf2_password",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-KEY-IMPORTING"
+    }, {
+      "ruleContextKey" : "1",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-KDF-MATERIAL"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/SHE_Master",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/SheMaster.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "SHE_Master",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-KEY-IMPORTING"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/SHE_Key1",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/SheKey1.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "SHE_Key1",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-KEY-IMPORTING"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/ed25519_publicKey",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/ed25519_1_pub.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "PublicKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "ed25519_publicKey",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/ed25519_privateKey",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/ed25519_1_priv.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "PrivateKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : false,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "ed25519_privateKey",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-SIGNATURE"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/public_key",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/PublicKey.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "PublicKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "public_key",
+    "slotCapacity" : 300,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    }, {
+      "ruleContextKey" : "1",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-KDF-MATERIAL"
+    }, {
+      "ruleContextKey" : "2",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-KEY-EXPORTING"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/master_symmetric_key",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/keywrapKek.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "master_symmetric_key",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/key_from_trusted",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/KeyFromTrusted.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "0",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "key_from_trusted",
+    "slotCapacity" : 100,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-KEY-IMPORTING"
+    }, {
+      "ruleContextKey" : "1",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-KEY-EXPORTING"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/aes128_secoc",
+    "vrte_deploymentDetails" : "/opt/vrte/crypto_daemon/per/type2/aes128_1_secoc.bin",
+    "vrte_deploymentType" : "SWKeyFile",
+    "allocateShadowCopy" : false,
+    "cryptoAlgId" : "18",
+    "cryptoObjectType" : "SymmetricKey",
+    "allowedModification_allowContentTypeChange" : false,
+    "allowedModification_exportability" : true,
+    "allowedModification_maxNumberOfAllowedUpdates" : 100,
+    "allowedModification_restrictUpdate" : true,
+    "shortName" : "aes128_secoc",
+    "slotCapacity" : 256,
+    "slotType" : "Application",
+    "associatedProvider" : "WOLFCRYPT_PROVIDER",
+    "rw_uid" : 0,
+    "keySlotContentAllowedUsage" : [ {
+      "ruleContextKey" : "0",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-SIGNATURE"
+    }, {
+      "ruleContextKey" : "1",
+      "cryptoAllowedKeyslotUsage" : "ALLOW-VERIFICATION"
+    } ]
+  } ],
+  "CryptoProvider" : [ {
+    "ruleContextKey" : "/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER",
+    "shortName" : "WOLFCRYPT_PROVIDER"
+  } ]
+}

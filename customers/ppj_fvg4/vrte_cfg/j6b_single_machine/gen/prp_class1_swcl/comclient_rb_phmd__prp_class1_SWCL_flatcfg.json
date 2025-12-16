@@ -1,0 +1,26 @@
+{
+  "functionCluster" : "COMCLIENT",
+  "versionMajor" : 1,
+  "versionMinor" : 4,
+  "threadPoolSize" : 0,
+  "requiredIpcInstances" : [ {
+    "ruleContextKey" : "/RB/VRTE/PHM/Deployment/RSI_pSP_Port_COM_2543217299_rb_phmd",
+    "name" : "RSI_pSP_Port_COM_2543217299_rb_phmd",
+    "instanceId" : 2543217299,
+    "requiredMinVersion" : 4294967295,
+    "minimumMinorVersionFlag" : false,
+    "deployment" : "$.ipcDeployments[0]"
+  } ],
+  "ipcDeployments" : [ {
+    "ruleContextKey" : "/RB/VRTE/PHM/RecoveryAction_InterfaceDeployment",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  } ],
+  "instanceSpecifiers" : [ {
+    "ruleContextKey" : "/RB/VRTE/PHM/Deployment/Map_RSI_pSP_Port_COM_2543217299_rb_phmd",
+    "name" : "",
+    "instanceId" : 2543217299,
+    "deploymentType" : "IPC"
+  } ]
+}

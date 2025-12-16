@@ -1,0 +1,260 @@
+{
+  "functionCluster" : "COMCLIENT",
+  "versionMajor" : 1,
+  "versionMinor" : 4,
+  "threadPoolSize" : 0,
+  "providedIpcInstances" : [ {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_CM__pCRbDiagEvent__CRbDiagEvent",
+    "name" : "RP_DiagnosticMonitor_CM__pCRbDiagEvent__CRbDiagEvent",
+    "instanceId" : 4017477795,
+    "deployment" : "$.ipcDeployments[9]"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_CM__pCRbDiagMonitor__CRbDiagMonitor",
+    "name" : "RP_DiagnosticMonitor_CM__pCRbDiagMonitor__CRbDiagMonitor",
+    "instanceId" : 4017477795,
+    "deployment" : "$.ipcDeployments[10]"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_DefaultFG__pCRbDiagEvent__CRbDiagEvent",
+    "name" : "RP_DiagnosticMonitor_DefaultFG__pCRbDiagEvent__CRbDiagEvent",
+    "instanceId" : 419229039,
+    "deployment" : "$.ipcDeployments[9]"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_DefaultFG__pCRbDiagMonitor__CRbDiagMonitor",
+    "name" : "RP_DiagnosticMonitor_DefaultFG__pCRbDiagMonitor__CRbDiagMonitor",
+    "instanceId" : 419229039,
+    "deployment" : "$.ipcDeployments[10]"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_MachineFG__pCRbDiagEvent__CRbDiagEvent",
+    "name" : "RP_DiagnosticMonitor_MachineFG__pCRbDiagEvent__CRbDiagEvent",
+    "instanceId" : 2640952163,
+    "deployment" : "$.ipcDeployments[9]"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_MachineFG__pCRbDiagMonitor__CRbDiagMonitor",
+    "name" : "RP_DiagnosticMonitor_MachineFG__pCRbDiagMonitor__CRbDiagMonitor",
+    "instanceId" : 2640952163,
+    "deployment" : "$.ipcDeployments[10]"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_PlatformFG__pCRbDiagEvent__CRbDiagEvent",
+    "name" : "RP_DiagnosticMonitor_PlatformFG__pCRbDiagEvent__CRbDiagEvent",
+    "instanceId" : 3635716951,
+    "deployment" : "$.ipcDeployments[9]"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_PlatformFG__pCRbDiagMonitor__CRbDiagMonitor",
+    "name" : "RP_DiagnosticMonitor_PlatformFG__pCRbDiagMonitor__CRbDiagMonitor",
+    "instanceId" : 3635716951,
+    "deployment" : "$.ipcDeployments[10]"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/rb_stm_PD__PP_EcuResetRequest__pEcuResetHandler__EcuResetHandler",
+    "name" : "rb_stm_PD__PP_EcuResetRequest__pEcuResetHandler__EcuResetHandler",
+    "instanceId" : 2903184391,
+    "deployment" : "$.ipcDeployments[12]"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/rb_stm_PD__pServiceHandler__ServiceHandler",
+    "name" : "rb_stm_PD__pServiceHandler__ServiceHandler",
+    "instanceId" : 2903184391,
+    "deployment" : "$.ipcDeployments[13]"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/PHM/Deployment/PSI_pSP_Port_COM_rb_stm",
+    "name" : "PSI_pSP_Port_COM_rb_stm",
+    "instanceId" : 2543217299,
+    "deployment" : "$.ipcDeployments[15]"
+  } ],
+  "ipcDeployments" : [ {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/Event",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/Monitor",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/OperationCycle",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/Event",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/Monitor",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/OperationCycle",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/Event",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/Monitor",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/OperationCycle",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/Event",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/Monitor",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/OperationCycle",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/EcuResetHandler",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/ServiceHandler",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/xAAP/diag/UserDefinedServiceInterfaceDeployments/Conversation",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  }, {
+    "ruleContextKey" : "/RB/VRTE/PHM/RecoveryAction_InterfaceDeployment",
+    "serviceInterfaceName" : "null.null",
+    "majorVersion" : 1,
+    "minorVersion" : 0
+  } ],
+  "requiredIpcInstances" : [ {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_CM__rCRbDiagOperationCycle__CRbDiagOperationCycle",
+    "name" : "RP_DiagnosticMonitor_CM__rCRbDiagOperationCycle__CRbDiagOperationCycle",
+    "instanceId" : 3386847799,
+    "requiredMinVersion" : 4294967295,
+    "minimumMinorVersionFlag" : false,
+    "deployment" : "$.ipcDeployments[11]"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_DefaultFG__rCRbDiagOperationCycle__CRbDiagOperationCycle",
+    "name" : "RP_DiagnosticMonitor_DefaultFG__rCRbDiagOperationCycle__CRbDiagOperationCycle",
+    "instanceId" : 3386847799,
+    "requiredMinVersion" : 4294967295,
+    "minimumMinorVersionFlag" : false,
+    "deployment" : "$.ipcDeployments[11]"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_MachineFG__rCRbDiagOperationCycle__CRbDiagOperationCycle",
+    "name" : "RP_DiagnosticMonitor_MachineFG__rCRbDiagOperationCycle__CRbDiagOperationCycle",
+    "instanceId" : 3386847799,
+    "requiredMinVersion" : 4294967295,
+    "minimumMinorVersionFlag" : false,
+    "deployment" : "$.ipcDeployments[11]"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_PlatformFG__rCRbDiagOperationCycle__CRbDiagOperationCycle",
+    "name" : "RP_DiagnosticMonitor_PlatformFG__rCRbDiagOperationCycle__CRbDiagOperationCycle",
+    "instanceId" : 3386847799,
+    "requiredMinVersion" : 4294967295,
+    "minimumMinorVersionFlag" : false,
+    "deployment" : "$.ipcDeployments[11]"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/rb_stm__rDiagnosticConversation__DiagnosticConversation__1",
+    "name" : "rb_stm__rDiagnosticConversation__DiagnosticConversation__1",
+    "instanceId" : 1,
+    "requiredMinVersion" : 4294967295,
+    "minimumMinorVersionFlag" : false,
+    "deployment" : "$.ipcDeployments[14]"
+  } ],
+  "instanceSpecifiers" : [ {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_CM__pCRbDiagEvent__CRbDiagEvent__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_CM__pCRbDiagEvent",
+    "instanceId" : 4017477795,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_CM__pCRbDiagMonitor__CRbDiagMonitor__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_CM__pCRbDiagMonitor",
+    "instanceId" : 4017477795,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_CM__rCRbDiagOperationCycle__CRbDiagOperationCycle__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_CM__rCRbDiagOperationCycle",
+    "instanceId" : 3386847799,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_DefaultFG__pCRbDiagEvent__CRbDiagEvent__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_DefaultFG__pCRbDiagEvent",
+    "instanceId" : 419229039,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_DefaultFG__pCRbDiagMonitor__CRbDiagMonitor__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_DefaultFG__pCRbDiagMonitor",
+    "instanceId" : 419229039,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_DefaultFG__rCRbDiagOperationCycle__CRbDiagOperationCycle__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_DefaultFG__rCRbDiagOperationCycle",
+    "instanceId" : 3386847799,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_MachineFG__pCRbDiagEvent__CRbDiagEvent__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_MachineFG__pCRbDiagEvent",
+    "instanceId" : 2640952163,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_MachineFG__pCRbDiagMonitor__CRbDiagMonitor__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_MachineFG__pCRbDiagMonitor",
+    "instanceId" : 2640952163,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_MachineFG__rCRbDiagOperationCycle__CRbDiagOperationCycle__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_MachineFG__rCRbDiagOperationCycle",
+    "instanceId" : 3386847799,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_PlatformFG__pCRbDiagEvent__CRbDiagEvent__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_PlatformFG__pCRbDiagEvent",
+    "instanceId" : 3635716951,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_PlatformFG__pCRbDiagMonitor__CRbDiagMonitor__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_PlatformFG__pCRbDiagMonitor",
+    "instanceId" : 3635716951,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/RP_DiagnosticMonitor_PlatformFG__rCRbDiagOperationCycle__CRbDiagOperationCycle__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_diag/RP_DiagnosticMonitor_PlatformFG__rCRbDiagOperationCycle",
+    "instanceId" : 3386847799,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/rb_stm_PD__PP_EcuResetRequest__pEcuResetHandler__EcuResetHandler__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_ecureset/PP_EcuResetRequest__pEcuResetHandler",
+    "instanceId" : 2903184391,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/rb_stm_PD__pServiceHandler__ServiceHandler__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_ecureset/pServiceHandler",
+    "instanceId" : 2903184391,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/xAAP/diag/CommunicationDeployment/rb_stm__rDiagnosticConversation__DiagnosticConversation__1__PortMapping",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_ecureset/rDiagnosticConversation",
+    "instanceId" : 1,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/PHM/Deployment/Map_PSI_pSP_Port_COM_rb_stm",
+    "name" : "rb_stm/RootSwComponentPrototype_stm/SwComponentPrototype_stm_phm/pSP_Port_COM",
+    "instanceId" : 2543217299,
+    "deploymentType" : "IPC"
+  } ]
+}

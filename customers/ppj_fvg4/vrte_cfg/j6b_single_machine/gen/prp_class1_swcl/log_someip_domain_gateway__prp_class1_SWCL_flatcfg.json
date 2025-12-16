@@ -1,0 +1,33 @@
+{
+  "functionCluster" : "LOG",
+  "versionMajor" : 4,
+  "versionMinor" : 2,
+  "dltSinksUser" : [ {
+    "category" : 1,
+    "defaultLogLevel" : 4,
+    "nonVerboseMode" : false,
+    "context" : "$.dltContext[0]"
+  } ],
+  "dltContext" : [ {
+    "id" : "pSOM",
+    "description" : "DltContext for SOMEIP"
+  } ],
+  "userConfig" : [ {
+    "sessionIdSupport" : false,
+    "defaultChannelContextId" : "XXXC",
+    "defaultChannelContextDescription" : "ERROR: Unconfigured log channel",
+    "defaultLibQueueSize" : 50000,
+    "defaultApplicationId" : "XXXA",
+    "defaultApplicationDescription" : "ERROR: Unconfigured application",
+    "receiverThreadName" : "RbLogControl",
+    "ipcPath" : "/opt/vrte/dev-aap-dlt/data/dlt-sockets",
+    "ipcUserDirPath" : "/dltpipes",
+    "fifoWaitMillisec" : 100,
+    "fifoAgainWait" : 100,
+    "application" : "$.dltApplication[0]"
+  } ],
+  "dltApplication" : [ {
+    "id" : "SIGW",
+    "description" : "DLT Logger for SomeIP Gateway"
+  } ]
+}

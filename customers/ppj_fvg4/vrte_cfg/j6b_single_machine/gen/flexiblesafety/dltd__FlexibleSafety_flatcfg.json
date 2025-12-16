@@ -1,0 +1,11 @@
+{
+  "functionCluster" : "DLTD",
+  "versionMajor" : 1,
+  "versionMinor" : 2,
+  "daemonConfig" : [ {
+    "ecuId" : "ECU1",
+    "logStorageDelimiter" : "_",
+    "logStorageTimestamp" : false,
+    "logStorageCacheSizeKB" : 30000
+  } ]
+}
