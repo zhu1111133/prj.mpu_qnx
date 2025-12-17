@@ -48,7 +48,7 @@ parameters:
     displayName: Stage Configuration of Variants
     type: object
     default:
-    - name: cpj_nissan_1b_pk2c
+    - name: cpj_nissan_pk2c
       build:
         enabled: true
         setup_env: ../../../custom/jobs/build/setup_env_build.yml
