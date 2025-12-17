@@ -519,6 +519,16 @@ package RB.VRTE.ADCC {
 		m_ApaEgoVehPos of ADAS_strt_EgoPose
 		m_ApaTargetSlotInfo of ADAS_strt_ApaTargetSlotInfo
 	}
+	typedef ADAS_enum_IsSlotHasWheelStopper of uint8_t
+	struct ADAS_strt_WheelStopInfo{
+		m_WheelStopperStartPoint of ADAS_strt_SlotPoint
+		m_WheelStopperEndPoint of ADAS_strt_SlotPoint
+		m_WheelStopperWidth of Gen_val_Width
+	}
+	struct ADAS_strt_SlotWheelStopperInfo{
+		m_IsSlotHasWheelStopper of ADAS_enum_IsSlotHasWheelStopper
+		m_WheelStopInfo of ADAS_strt_WheelStopInfo
+	}
 	struct ADAS_strt_ApaTargetSlotInfo{
 		m_TargetSlotPoint0Top1 of ADAS_strt_SlotPoint
 		m_TargetSlotPoint1Top2 of ADAS_strt_SlotPoint
@@ -526,6 +536,7 @@ package RB.VRTE.ADCC {
 		m_TargetSlotPoint3Bottom2 of ADAS_strt_SlotPoint
 		m_TargetSlotType of ADAS_enum_SlotType
 		m_TargetSlotAvailableParkInType of ADAS_enum_TargetSlotAvailableParkInType
+		m_SlotWheelStopperInfo of ADAS_strt_SlotWheelStopperInfo
 	}
 	typedef ADAS_enum_TargetSlotAvailableParkInType of uint8_t
 	typedef ADAS_enum_ParkingOperationResp of uint8_t
@@ -542,6 +553,7 @@ package RB.VRTE.ADCC {
 		m_SlotPointBottom1 of ADAS_strt_SlotPoint
 		m_SlotPointBottom2 of ADAS_strt_SlotPoint
 		m_SlotNum of Gen_val_ID
+		m_SlotWheelStopperInfo of ADAS_strt_SlotWheelStopperInfo
 	}
 	typedef ADAS_enum_SlotStatus of uint8_t
 	struct ADAS_strt_SlotPoint{
