@@ -14,7 +14,7 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<ui
 {
     response_msg.clear();
     if (g_test_ipc_mode == 1) {
-        // Simulate positive result, but wrong response
+        
         response_msg.push_back(0x00); // Not POS_RESP_READ_DID
         response_msg.push_back(0x00);
         response_msg.push_back(0x00);

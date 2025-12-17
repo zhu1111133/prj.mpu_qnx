@@ -85,19 +85,6 @@ target_link_libraries(acl
 )
 
 
-
-
-
-
-#target_link_libraries(${PROJECT_NAME}
- #  PRIVATE
- #       dia-diagnostic-manager::rb-diag
- #       /home/frn1kor/mnt/ws/chipcode/j6b_sdk/tools/sdk_package_generate/package_sdk_debug/target/deploy/rootfs/lib/libjsoncpp.so
- #       /home/frn1kor/mnt/ws/chipcode/j6b_sdk/tools/sdk_package_generate/package_sdk_debug/target/deploy/rootfs/lib/libhbipcfhal.so
- #       /home/frn1kor/mnt/ws/chipcode/j6b_sdk/tools/sdk_package_generate/package_sdk_debug/target/deploy/rootfs/lib/libalog.so
- #       socket
-#)
-
 # Socket and network libraries required for ioctl functionality
 find_library(SOCKET_LIB socket)
 

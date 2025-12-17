@@ -31,11 +31,11 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     
 
    DataIdentifier_MyPort::Output output;
-   // output.value = 0x04;
+  
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
     if (!g_ipc_is_ready) {
-        printf(" initialize IPC failed.\n");
+       
          promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
     }
@@ -59,13 +59,10 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
         output.value = response_msg[ARRAY_INDEX_3]; 
         promise.set_value(output);
     } else {
-        // Handle timeout or error
-        printf("Failed to get response from MCU. Result: %d\n", result);
+       
          promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
     }
     
-
-    std::cout << "[INFO] Returning value: " << static_cast<int>(output.value) << std::endl;
     
     return promise.get_future();
 }
