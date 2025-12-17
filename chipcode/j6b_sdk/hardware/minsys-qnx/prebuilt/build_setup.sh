@@ -68,6 +68,9 @@ if [ -d "$COMPILER_BIN_PATH" ]; then
     cp $COMPILER_BIN_PATH/sbin/devb-ram $SBIN_PATH
     cp $COMPILER_BIN_PATH/lib/dll/mods-fdt.so $LIB_PATH
     cp $COMPILER_BIN_PATH/lib/dll/mods-phy_fdt.so $LIB_PATH
+    cp $COMPILER_BIN_PATH/lib/libjpeg.so.9 $LIB_PATH
+    cp $COMPILER_BIN_PATH/usr/lib/libpng16.so.16 $LIB_PATH
+    cp $COMPILER_BIN_PATH/usr/lib/libtiff.so.5 $LIB_PATH
     if [ "${HR_TARGET_MODE}" = "debug" ]; then
         cp $COMPILER_BIN_PATH/usr/sbin/tcpdump $USR_PATH/sbin
     fi
