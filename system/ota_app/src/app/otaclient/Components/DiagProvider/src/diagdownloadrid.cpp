@@ -123,6 +123,48 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
+    case RID_C000: {
+        Log_Info(m_paraRef.log) << "Start() for RID_C000";
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+
+        auto m_diag_RID_C000_Start = m_providerPtr->diag_RID_C000_Start(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{m_diag_RID_C000_Start.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Info(m_paraRef.log) << "Start() for RID_C000 Done";
+        break;
+    }
+    case RID_C001: {
+        Log_Info(m_paraRef.log) << "Start() for RID_C001";
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        
+        auto m_diag_RID_C001_Start = m_providerPtr->diag_RID_C001_Start(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{m_diag_RID_C001_Start.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Info(m_paraRef.log) << "Start() for RID_C001 Done";
+        break;
+    }
+    case RID_C002: {
+        Log_Info(m_paraRef.log) << "Start() for RID_C002";
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+
+        auto m_diag_RID_C002_Start = m_providerPtr->diag_RID_C002_Start(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{m_diag_RID_C002_Start.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Info(m_paraRef.log) << "Start() for RID_C002 Done";
+        break;
+    }
     default: {
         break;
     }
