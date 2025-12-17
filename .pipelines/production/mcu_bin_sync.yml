@@ -33,24 +33,32 @@ variables:
     value: "mcubin/test/$(Build.BuildNumber)"
 
 parameters:
-  - name: branch_name
+  - name: upstream_branch_name
     type: string
     default: 'develop'
 
-  - name: project_target
+  - name: upstream_project_target
     type: string
     default: 'mpc4-bsw'
 
-  - name: pipeline_id # can find from azure pipeline 'definitionId', example: https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_build?definitionId=34&_a=summary
+  - name: upstream_buildId 
+    type: string
+    default: 'none'
+
+  - name: upstream_pipeline_id # can find from azure pipeline 'definitionId', example: https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_build?definitionId=34&_a=summary
     type: string
     default: '34'
-
-  - name: target_artifacts
+    
+  - name: upstream_target_artifacts
     type: object
     default:
       - BUILD_ghsarm_ppj_mpc4_base_b1_rel_app
       - BUILD_ghsarm_ppj_mpc4S_plus_b1_rel_app
       - BUILD_ghsarm_Release_sbl
+
+  - name: downstream_release_branch_name
+    type: string
+    default: 'develop'
 
 resources:
   containers:
@@ -96,17 +104,28 @@ stages:
               git config --global user.email "$(technical-user-name)@bosch.com"
               git config --global user.name "$(technical-user-name)"
             displayName: 'GitHub cli Authentication'
+          
+          - script: |
+              echo "project: ${{ parameters.upstream_project_target }}"
+              echo "buildId: ${{ parameters.upstream_buildId }}"
+              echo "branchName: ${{ parameters.upstream_branch_name }}"
+              if [ "${{ parameters.upstream_buildId }}" = "none" ]; then
+                echo "##vso[task.logissue type=error]You must provide a valid upstream_buildId!"
+                exit 1
+              fi
+            displayName: 'Debug artifact download parameters'
 
-          - ${{ each artifact in parameters.target_artifacts }}:
+          - ${{ each artifact in parameters.upstream_target_artifacts }}:
             - task: DownloadPipelineArtifact@2
               inputs:
                 buildType: 'specific'
-                project: ${{ parameters.project_target }}
-                definition: ${{ parameters.pipeline_id }}
-                buildVersionToDownload: 'latestFromBranch'
-                branchName: refs/heads/develop
-                allowPartiallySucceededBuilds: true
-                allowFailedBuilds: true
+                project: ${{ parameters.upstream_project_target }}
+                pipelineId: ${{ parameters.upstream_buildId }}
+                definition: ${{ parameters.upstream_pipeline_id }}
+                buildVersionToDownload: 'specific'
+                branchName: ${{ parameters.upstream_branch_name }}
+                allowPartiallySucceededBuilds: false
+                allowFailedBuilds: false
                 artifactName: ${{ artifact }}
                 targetPath: '$(Build.Repository.LocalPath)/artifacts/${{ artifact }}'
               displayName: "Download mcu ${{ artifact }} bin artifact from Azure Pipeline"
@@ -114,13 +133,13 @@ stages:
           - script: |
               echo "Checkout develop branch and copy new bins..."
               git fetch
-              git checkout ${{parameters.branch_name}}
+              git checkout ${{parameters.downstream_release_branch_name}}
 
               # Copy the bins to mcubin/ppj_fvg4_a0 folder and push to Artifactory
               # create directory to store files for Artifactory upload
               mkdir -p $(Build.ArtifactStagingDirectory)/$(artifactory_path_base)/ppj_fvg4
 
-              artifacts=(${{join(' ',parameters.target_artifacts)}})
+              artifacts=(${{join(' ',parameters.upstream_target_artifacts)}})
               for artifact in "${artifacts[@]}"
               do
                 echo "Copying target: $artifact"
@@ -166,6 +185,8 @@ stages:
           - script: |
               # Add, commit and push the changes 
               git add mcubin/
-              git commit -m 'MPCGIV-3738 Sync new binaries for nightly build'
-              git push origin ${{parameters.branch_name}}
+              git status
+              git diff --cached
+              git commit -m "MPCGIV-3738 Sync new binaries for nightly build mcu ${{ parameters.upstream_pipeline_id }} / ${{ parameters.upstream_buildId }}"
+              git push origin ${{parameters.downstream_release_branch_name}}
             displayName: 'Checkout develop branch and Commit mcu changes'

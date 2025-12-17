@@ -56,7 +56,7 @@ steps:
           echo "##vso[task.logissue type=error]❌ ERROR: RELEASE_VERSION is not set. Cannot proceed with download."
           exit 1
       fi
-      ARTIFACTORY_WILDCARD_PATH="mpc4-generic-release-local/prj.mpc4_qnx/$(RELEASE_VERSION)/output_*/ppj_fvg4_$(RELEASE_VERSION)_output.tar.gz"
+      ARTIFACTORY_WILDCARD_PATH="$(artifactory_base_path)/$(RELEASE_VERSION)/output_*/ppj_fvg4_$(RELEASE_VERSION)_output.tar.gz"
 
       echo ${ARTIFACTORY_WILDCARD_PATH}
       echo "Using RELEASE_VERSION: $(RELEASE_VERSION)"
