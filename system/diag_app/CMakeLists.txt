@@ -87,14 +87,24 @@ target_link_libraries(acl
 # Socket and network libraries required for ioctl functionality
 find_library(SOCKET_LIB socket)
 
+# Define a variable that points to the correct library directory,
+# using the HR_TOP_DIR environment variable for the root path.
+set(CUSTOM_LIB_DIR "$ENV{HR_TOP_DIR}/tools/sdk_package_generate/package_sdk_debug/target/deploy/rootfs/lib")
+
+# Check that this directory actually exists
+if(NOT EXISTS "${CUSTOM_LIB_DIR}")
+    message(FATAL_ERROR "Custom library directory does not exist: ${CUSTOM_LIB_DIR}")
+endif()
+
+# Link the libraries using the variable.
+# The -L flag tells the linker to search in the specified directory.
 target_link_libraries(${PROJECT_NAME}
-     PUBLIC
+    PRIVATE
+        dia-diagnostic-manager::rb-diag
+        -L${CUSTOM_LIB_DIR}
         jsoncpp
         hbipcfhal
         alog
-        socket
-    PRIVATE
-        dia-diagnostic-manager::rb-diag
         ${SOCKET_LIB}
 )
 
