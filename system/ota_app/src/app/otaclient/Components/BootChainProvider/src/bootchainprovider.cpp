@@ -49,6 +49,8 @@ BootChainProvider::BootChainProvider(ComponentParameterRef& paraRef, Event::Ptr 
     registerEventCallback(MsgId::kDaGetActiveBootChain, std::bind(&BootChainProvider::daGetActiveBootChain, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain, std::bind(&BootChainProvider::diagGetActiveBootChain, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncChangeBootChain, std::bind(&BootChainProvider::changeBootChain, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDaigChangeBootChain, std::bind(&BootChainProvider::changeBootChain, this, std::placeholders::_1));
+    
 }
 
 void BootChainProvider::start()
