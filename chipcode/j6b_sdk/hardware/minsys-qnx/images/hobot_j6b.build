@@ -582,15 +582,22 @@ libiconv.so.1
 [uid=0 gid=0 type=dir dperms=0755] /lib/optee_armtz
 
 # OPTEE Trusted Applications
-#[uid=0 gid=0 perms=755] /lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta=../../../install/aarch64le/lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta
+[uid=0 gid=0 perms=755] /lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta=../../../install/aarch64le/lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta     #avb
+[uid=0 gid=0 perms=644] /lib/optee_armtz/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta=../../../install/aarch64le/lib/optee_armtz/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta     #aead
+[uid=0 gid=0 perms=644] /lib/optee_armtz/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta=../../../install/aarch64le/lib/optee_armtz/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta     #hb_secure_storage
+[uid=0 gid=0 perms=644] /lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta=../../../install/aarch64le/lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta     #hb_secure_save
+[uid=0 gid=0 perms=644] /lib/optee_armtz/dd9f392e-b49d-450e-bffa-1791764777a5.ta=../../../install/aarch64le/lib/optee_armtz/dd9f392e-b49d-450e-bffa-1791764777a5.ta     #kpp
+[uid=0 gid=0 perms=644] /lib/optee_armtz/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta=../../../install/aarch64le/lib/optee_armtz/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta     #skcipher
+[uid=0 gid=0 perms=755] /lib/optee_armtz/f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta=../../../install/aarch64le/lib/optee_armtz/f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta     #trusted_keys
+[uid=0 gid=0 perms=644] /lib/optee_armtz/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta=../../../install/aarch64le/lib/optee_armtz/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta     #md
+[uid=0 gid=0 perms=644] /lib/optee_armtz/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta=../../../install/aarch64le/lib/optee_armtz/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta     #pkcs11
+[uid=0 gid=0 perms=644] /lib/optee_armtz/ff96edcf-bf0b-4422-90bd-a7221864fcc2.ta=../../../install/aarch64le/lib/optee_armtz/ff96edcf-bf0b-4422-90bd-a7221864fcc2.ta     #akciper
 #[uid=0 gid=0 perms=755] /lib/optee_armtz/25497083-a58a-4fc5-8a72-1ad7b69b8562.ta=../../../install/aarch64le/lib/optee_armtz/25497083-a58a-4fc5-8a72-1ad7b69b8562.ta
 #[uid=0 gid=0 perms=644] /lib/optee_armtz/528938ce-fc59-11e8-8eb2-f2801f1b9fd1.ta=../../../install/aarch64le/lib/optee_armtz/528938ce-fc59-11e8-8eb2-f2801f1b9fd1.ta
 #[uid=0 gid=0 perms=755] /lib/optee_armtz/5b9e0e40-2636-11e1-ad9e-0002a5d5c51b.ta=../../../install/aarch64le/lib/optee_armtz/5b9e0e40-2636-11e1-ad9e-0002a5d5c51b.ta
 #[uid=0 gid=0 perms=755] /lib/optee_armtz/5ce0c432-0ab0-40e5-a056-782ca0e6aba2.ta=../../../install/aarch64le/lib/optee_armtz/5ce0c432-0ab0-40e5-a056-782ca0e6aba2.ta
 #[uid=0 gid=0 perms=755] /lib/optee_armtz/614789f2-39c0-4ebf-b235-92b32ac107ed.ta=../../../install/aarch64le/lib/optee_armtz/614789f2-39c0-4ebf-b235-92b32ac107ed.ta
 #[uid=0 gid=0 perms=755] /lib/optee_armtz/731e279e-aafb-4575-a771-38caa6f0cca6.ta=../../../install/aarch64le/lib/optee_armtz/731e279e-aafb-4575-a771-38caa6f0cca6.ta
-#[uid=0 gid=0 perms=644] /lib/optee_armtz/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta=../../../install/aarch64le/lib/optee_armtz/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta
-#[uid=0 gid=0 perms=644] /lib/optee_armtz/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta=../../../install/aarch64le/lib/optee_armtz/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta
 #[uid=0 gid=0 perms=755] /lib/optee_armtz/80d67ba5-49ed-465f-9db9-6e1379da278a.ta=../../../install/aarch64le/lib/optee_armtz/80d67ba5-49ed-465f-9db9-6e1379da278a.ta
 #[uid=0 gid=0 perms=755] /lib/optee_armtz/873bcd08-c2c3-11e6-a937-d0bf9c45c61c.ta=../../../install/aarch64le/lib/optee_armtz/873bcd08-c2c3-11e6-a937-d0bf9c45c61c.ta
 #[uid=0 gid=0 perms=644] /lib/optee_armtz/a4c04d50-f180-11e8-8eb2-f2801f1b9fd1.ta=../../../install/aarch64le/lib/optee_armtz/a4c04d50-f180-11e8-8eb2-f2801f1b9fd1.ta
@@ -599,17 +606,10 @@ libiconv.so.1
 #[uid=0 gid=0 perms=644] /lib/optee_armtz/c3f6e2c0-3548-11e1-b86c-0800200c9a66.ta=../../../install/aarch64le/lib/optee_armtz/c3f6e2c0-3548-11e1-b86c-0800200c9a66.ta
 #[uid=0 gid=0 perms=755] /lib/optee_armtz/cb3e5ba0-adf1-11e0-998b-0002a5d5c51b.ta=../../../install/aarch64le/lib/optee_armtz/cb3e5ba0-adf1-11e0-998b-0002a5d5c51b.ta
 #[uid=0 gid=0 perms=755] /lib/optee_armtz/d17f73a0-36ef-11e1-984a-0002a5d5c51b.ta=../../../install/aarch64le/lib/optee_armtz/d17f73a0-36ef-11e1-984a-0002a5d5c51b.ta
-#[uid=0 gid=0 perms=644] /lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta=../../../install/aarch64le/lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta
-#[uid=0 gid=0 perms=644] /lib/optee_armtz/dd9f392e-b49d-450e-bffa-1791764777a5.ta=../../../install/aarch64le/lib/optee_armtz/dd9f392e-b49d-450e-bffa-1791764777a5.ta
 #[uid=0 gid=0 perms=755] /lib/optee_armtz/e13010e0-2ae1-11e5-896a-0002a5d5c51b.ta=../../../install/aarch64le/lib/optee_armtz/e13010e0-2ae1-11e5-896a-0002a5d5c51b.ta
-#[uid=0 gid=0 perms=644] /lib/optee_armtz/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta=../../../install/aarch64le/lib/optee_armtz/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta
 #[uid=0 gid=0 perms=755] /lib/optee_armtz/e626662e-c0e2-485c-b8c8-09fbce6edf3d.ta=../../../install/aarch64le/lib/optee_armtz/e626662e-c0e2-485c-b8c8-09fbce6edf3d.ta
 #[uid=0 gid=0 perms=644] /lib/optee_armtz/e6a33ed4-562b-463a-bb7e-ff5e15a493c8.ta=../../../install/aarch64le/lib/optee_armtz/e6a33ed4-562b-463a-bb7e-ff5e15a493c8.ta
-#[uid=0 gid=0 perms=755] /lib/optee_armtz/f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta=../../../install/aarch64le/lib/optee_armtz/f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta
 #[uid=0 gid=0 perms=755] /lib/optee_armtz/f157cda0-550c-11e5-a6fa-0002a5d5c51b.ta=../../../install/aarch64le/lib/optee_armtz/f157cda0-550c-11e5-a6fa-0002a5d5c51b.ta
-#[uid=0 gid=0 perms=644] /lib/optee_armtz/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta=../../../install/aarch64le/lib/optee_armtz/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta
-#[uid=0 gid=0 perms=644] /lib/optee_armtz/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta=../../../install/aarch64le/lib/optee_armtz/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta
-#[uid=0 gid=0 perms=644] /lib/optee_armtz/ff96edcf-bf0b-4422-90bd-a7221864fcc2.ta=../../../install/aarch64le/lib/optee_armtz/ff96edcf-bf0b-4422-90bd-a7221864fcc2.ta
 #[uid=0 gid=0 perms=755] /lib/optee_armtz/ffd2bded-ab7d-4988-95ee-e4962fff7154.ta=../../../install/aarch64le/lib/optee_armtz/ffd2bded-ab7d-4988-95ee-e4962fff7154.ta
 
 
