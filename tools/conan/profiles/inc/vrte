@@ -1,3 +1,3 @@
 [options]
-prp-class1-sdk-package-conan2/*:domain=VRTEonQNX
-prp-class1-sdk-package-conan2/*:variant=ETAS_PRJ13_ARMV8_QNX8
+prp-class1-*-package-conan2/*:domain=VRTEonQNX
+prp-class1-*-package-conan2/*:variant=ETAS_PRJ13_ARMV8_QNX8

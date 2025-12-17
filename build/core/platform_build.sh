@@ -7,7 +7,6 @@ platform_setup()
     set -e
 
     export RB_CUSTOMER_NAME=${CUSTOMER}
-    source $ROOT_PATH/_build/qnxsdp_setup.sh
     PF_SDK_ROOT=$ROOT_PATH/chipcode/j6b_sdk
     pushd $PF_SDK_ROOT > /dev/null
     if [ "$BUILD_TYPE" = "debug" ] && [ "$DV_VARIANT" = "false" ]; then
@@ -30,7 +29,6 @@ platform_setup()
         rm -rf $tmp_environment_variables
     fi
     echo "export ROOT_PROJECT_PATH=$ROOT_PATH" >> $tmp_environment_variables
-    echo "export ROOT_VRTE_PATH=$ROOT_PATH/autosar_adaptive/vrte_qnx" >> $tmp_environment_variables
     echo "export ROOT_CUSTOMER_PATH=$ROOT_CUSTOMER_PATH" >> $tmp_environment_variables
     echo "export RB_BUILD_TYPE=$BUILD_TYPE" >> $tmp_environment_variables
     echo "export RB_CUSTOMER_NAME=$CUSTOMER" >> $tmp_environment_variables
