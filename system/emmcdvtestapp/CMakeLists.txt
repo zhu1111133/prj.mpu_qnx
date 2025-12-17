@@ -15,8 +15,12 @@ project(${PROJECT_NAME} LANGUAGES CXX)
 #find_package(exm-executionclient-lib REQUIRED)
 
 add_executable(${PROJECT_NAME} 
-    ${CMAKE_CURRENT_SOURCE_DIR}/dvtest_app.cpp
-    # dvtest_app.cpp
+    #${CMAKE_CURRENT_SOURCE_DIR}/dvtest_app.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/emmctestapp.cpp     # DVTEST App
+)
+
+list(APPEND HEADER_FILES
+    ${CMAKE_CURRENT_SOURCE_DIR}/pdm/inc
 )
 
 # add_library(acl INTERFACE)
