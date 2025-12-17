@@ -1,0 +1,3 @@
+${QNX_TARGET}/usr/include/c++/v1
+${QNX_TARGET}/usr/include
+${QNX_HOST}/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include

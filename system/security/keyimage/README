@@ -1,0 +1,62 @@
+README – KeyImage Generation Script
+
+Overview
+--------
+`keyimage.sh` is a command-line utility used to generate key-image binary files from a JSON configuration. It supports endian selection, recovery mode, and optional KMS-based key derivation.
+
+Basic Usage
+-----------
+./key_image.sh <options> <json_file>
+
+Help
+----
+./key_image.sh help
+
+Command Options
+---------------
+debug       : Enable debug logs
+bigend      : Use big-endian format
+littleend   : Use little-endian format (default)
+recovery    : Generate recovery keyimage (*_r suffix)
+<json_file> : JSON key-image description (required)
+--kms y|n   : Enable/disable KMS key derivation
+
+Examples
+--------
+1. Default (little-endian, no recovery, KMS disabled)
+   ./key_image.sh keyimage.json --kms n
+
+2. With KMS-based key derivation
+   ./key_image.sh debug littleend keyimage.json --kms y
+
+3. Big-endian recovery keyimage
+   ./key_image.sh bigend recovery keyimage.json --kms n
+
+Input Configuration
+-------------------
+The script reads the JSON from:
+platform/<json_file>
+
+Key file paths are taken from:
+platform/keys/
+
+Output
+------
+Generated files are written to:
+
+KMS Enabled:
+platform/out/keyimagebin_kmson/
+
+KMS Disabled:
+platform/out/keyimagebin_kmsoff/
+
+The final generated binary:
+keyimage.bin
+or
+keyimage_r.bin (recovery mode)
+
+Dependencies
+------------
+jq
+xxd
+hexdump
