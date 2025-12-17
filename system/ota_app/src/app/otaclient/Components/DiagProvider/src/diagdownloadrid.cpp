@@ -172,6 +172,56 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     return promise.get_future();
 }
 
+ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
+{
+    Log_Debug(m_paraRef.log) << "RequestResults() rid is " << routineId;
+
+    std::ignore = requestData;
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
+
+    ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
+
+    switch (routineId) {
+    case RID_C000: {
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_C000";
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        // Dummy response: Successful = 0x20
+        operationOutput.responseData.push_back(0x20);
+        promise.set_value(operationOutput);
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_C001 Done";
+        break;
+    }
+    case RID_C001: {
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_C001";
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        // Dummy response: Successful = 0x20
+        operationOutput.responseData.push_back(0x20);
+        // Dummy response: Progress
+        // operationOutput.responseData.push_back(0x64);
+        promise.set_value(operationOutput);
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_C001 Done";
+        break;
+    }
+    case RID_C002: {
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_C002";
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        // Dummy response: Successful = 0x20
+        operationOutput.responseData.push_back(0x20);
+        promise.set_value(operationOutput);
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_C002 Done";
+        break;
+    }
+    default: {
+        Log_Warn(m_paraRef.log) << "RequestResults() unsupported routineId: " << routineId;
+        promise.SetError(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported);
+        break;
+    }
+    }
+    return promise.get_future();
+}
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch

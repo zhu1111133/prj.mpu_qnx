@@ -654,7 +654,6 @@ Future<RID_C000_StartAck> DiagProvider::diag_RID_C000_Start(const Vector<UInt8>&
 
 void DiagProvider::diag_RID_C000_Res(const Message& msg)
 {
-    STUB;
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
@@ -665,9 +664,9 @@ void DiagProvider::diag_RID_C000_Res(const Message& msg)
     if (nullptr != p) {
         p->set_value(m_RID_C000_StartAck);
         safeMapErase(msg.getSeqId());
-        //in the res handling function trigger the ECU enter update mode
-        m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
-        Log_Info(m_paraRef.log) << "$C000 send StmEnterUpdateModeReq to FM";
+        // send event to FM
+        // m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<....>());
+        // Log_Info(m_paraRef.log) << "$C000 send event to FM";
     }
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
@@ -693,7 +692,6 @@ Future<RID_C001_StartAck> DiagProvider::diag_RID_C001_Start(const Vector<UInt8>&
 
 void DiagProvider::diag_RID_C001_Res(const Message& msg)
 {
-    STUB;
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
@@ -733,20 +731,19 @@ Future<RID_C002_StartAck> DiagProvider::diag_RID_C002_Start(const Vector<UInt8>&
 
 void DiagProvider::diag_RID_C002_Res(const Message& msg)
 {
-    STUB;
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
-    const RID_C001_StartAck m_RID_C001_StartAck{RID_C001_StartAck::IndicatesType::Successful};
+    const RID_C002_StartAck m_RID_C002_StartAck{RID_C002_StartAck::IndicatesType::Successful};
     auto pr = safeMapAt(msg.getSeqId());
-    auto* p = &ara::core::get<ara::core::Promise<RID_C001_StartAck, ara::core::ErrorCode>>(pr);  
+    auto* p = &ara::core::get<ara::core::Promise<RID_C002_StartAck, ara::core::ErrorCode>>(pr);  
 
     if (nullptr != p) {
-        p->set_value(m_RID_C001_StartAck);
+        p->set_value(m_RID_C002_StartAck);
         safeMapErase(msg.getSeqId());
-        //in the res handling function trigger the ECU enter update mode
-        m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
-        Log_Info(m_paraRef.log) << "$C001 send StmEnterUpdateModeReq to FM";
+        // send event to FM
+        // m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<....>());
+        // Log_Info(m_paraRef.log) << "$C000 send event to FM";
     }
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
