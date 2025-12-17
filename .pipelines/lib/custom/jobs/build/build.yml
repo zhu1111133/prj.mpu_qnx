@@ -50,23 +50,23 @@ steps:
     TERM: xterm-256color
     TERMINFO: /etc/terminfo
 
-- script: |
-    set -exo pipefail
-    $(COMPILE_COMMANDS_COMBINE_SCRIPT) $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json
-  displayName: Combine all compile_commands.json files inside boschadpter into one for coverity
-  continueOnError: true
+# - script: |
+#     set -exo pipefail
+#     $(COMPILE_COMMANDS_COMBINE_SCRIPT) $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json
+#   displayName: Combine all compile_commands.json files inside boschadpter into one for coverity
+#   continueOnError: true
 
-- bash: |
-    set -eo pipefail
-    echo Coverity analysis for variant_${{ parameters.VARIANT.name }}
-    # Activate qnx compiler
-    export FLEXLM_TIMEOUT=3000000
-    source _build/qnxsdp_setup.sh
-    source /opt/python/sofa-cli/bin/activate
-    $(cli_command) coverity full ${{ parameters.VARIANT.name }} --analyze-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
-  displayName: Coverity full check ${{ parameters.VARIANT.name }}
-  continueOnError: true
-  condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
+# - bash: |
+#     set -eo pipefail
+#     echo Coverity analysis for variant_${{ parameters.VARIANT.name }}
+#     # Activate qnx compiler
+#     export FLEXLM_TIMEOUT=3000000
+#     source _build/qnxsdp_setup.sh
+#     source /opt/python/sofa-cli/bin/activate
+#     $(cli_command) coverity full ${{ parameters.VARIANT.name }} --analyze-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+#   displayName: Coverity full check ${{ parameters.VARIANT.name }}
+#   continueOnError: true
+#   condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
 
 - bash: |
     set -exo pipefail
@@ -140,22 +140,49 @@ steps:
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/xmodem_tools.tar.gz'
     replaceExistingArchive: true
 
-- task: ArchiveFiles@2
-  displayName: Archive boschadpter build folder
-  inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter'
-    archiveType: 'zip'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/boschadpter.zip'
-    replaceExistingArchive: true
+# - task: ArchiveFiles@2
+#   displayName: Archive boschadpter build folder
+#   inputs:
+#     rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter'
+#     archiveType: 'zip'
+#     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/boschadpter.zip'
+#     replaceExistingArchive: true
+
+# - task: ArchiveFiles@2
+#   displayName: Archive coverity project
+#   condition: and(succeeded(), ne('${{ parameters.VARIANT.build.dv }}', 'True'),eq(${{ parameters.VARIANT.coverity.enabled }}, 'true'))
+#   inputs:
+#     rootFolderOrFile: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/coverity'
+#     archiveType: 'zip'
+#     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/coverity.zip'
+#     replaceExistingArchive: true
+
+- bash: |
+    set -exo pipefail
+    rsync -av \
+      --include='*/' \
+      --include='*.h' \
+      --include='*.hpp' \
+      --include='*.c' \
+      --include='*.cpp' \
+      --include='*.inl' \
+      --exclude='*' \
+      "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/" \
+      "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out/"
+  displayName: Copy out folder structure with source files only
 
 - task: ArchiveFiles@2
-  displayName: Archive coverity project
-  condition: and(succeeded(), ne('${{ parameters.VARIANT.build.dv }}', 'True'),eq(${{ parameters.VARIANT.coverity.enabled }}, 'true'))
+  displayName: Archive out folder with source files
   inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/coverity'
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out'
     archiveType: 'zip'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/coverity.zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out.zip'
     replaceExistingArchive: true
+
+- bash: |
+    set -exo pipefail
+    rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out"
+  displayName: Remove temporary out folder
 
 - task: CopyFiles@2
   displayName: Copy build artifacts

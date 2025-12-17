@@ -42,12 +42,18 @@ steps:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
 
-- ${{ if not(parameters.ARTIFACTORY_UPLOAD) }}:
+- ${{ if and(not(parameters.ARTIFACTORY_UPLOAD), eq(parameters.USE_BUILD_ARTIFACTS, true)) }}:
   - template: ../../utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
       ITEM_PATTERN: "**/compile_commands_combined.json"
+
+  - template: ../../utils/download_and_prepare_build_artifacts.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+      ITEM_PATTERN: "**/out.zip"
 
 - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
   - bash: |
@@ -83,7 +89,7 @@ steps:
     set -eo pipefail
     echo Coverity full analysis for variant_${{ parameters.VARIANT.name }}
     source /opt/python/sofa-cli/bin/activate
-    $(cli_command) coverity full ${{ parameters.VARIANT.name }} --export-and-upload-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+    $(cli_command) coverity full ${{ parameters.VARIANT.name }} --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   workingDirectory: $(Build.Repository.LocalPath)
   displayName: Coverity full export and upload for ${{ parameters.VARIANT.name }}
   target: ${{ parameters.VARIANT.coverity.docker_image }}

@@ -69,7 +69,7 @@ stages:
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
         USE_ONPREM_AGENT: true  # Run Coverity analysis on an on-prem agent, when you need to upload the results to a coverity on-prem server abt-coverity1.de.bosch.com:9090
-        USE_BUILD_ARTIFACTS: false
+        USE_BUILD_ARTIFACTS: true
         ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverity.artifactory_upload }}
 
   - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:

@@ -24,6 +24,11 @@ steps:
       itemPattern: ${{ parameters.ITEM_PATTERN }}
     displayName: Download build artifacts of ${{ parameters.VARIANT.name }}
 
+  - task: ExtractFiles@1
+    inputs:
+      archiveFilePatterns: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/out.zip'
+      destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/'
+    condition: eq('${{ parameters.ITEM_PATTERN }}', 'out.zip')
 
   - bash: |
       # First check if any compile_commands*.json files exist
@@ -41,3 +46,4 @@ steps:
         fi
       done
     displayName: Align all compile_commands*.json paths with current agent working directory
+    condition: eq('${{ parameters.ITEM_PATTERN }}', '**/compile_commands*.json')
