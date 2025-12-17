@@ -363,9 +363,10 @@ static int abortboot_key_sequence(int bootdelay)
 static int abortboot_single_key(int bootdelay)
 {
 	int abort = 0;
-	unsigned long ts;
+	/* unsigned long ts; */
+	int32_t ret = 0;
 
-	#if 0
+	#if 0  /* Only for DV */
 
 	printf("Hit any key to stop autoboot: %2d ", bootdelay);
 
