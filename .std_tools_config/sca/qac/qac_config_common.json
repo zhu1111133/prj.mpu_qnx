@@ -16,11 +16,9 @@
         "5065@rb-lic-prqa-cloud.bosch.tech"
     ],
     "QAC_SYNC_PATH_BLACKLIST": [
-        "system/ota_app/3rdparty",
-        "system/ota_app/src/utils"
+        "system/ota_app/3rdparty"
     ],
     "QAC_ANALYSIS_PATH_BLACKLIST": [
-        "system/ota_app/3rdparty",
-        "system/ota_app/src/utils"
+        "system/ota_app/3rdparty"
     ]
 }
