@@ -28,8 +28,8 @@
 #=================================================================================
 
 stages:
-  - stage: trigger_fast_pipeline
-    displayName: Trigger FAST pipeline
+  - stage: trigger_fast_pipeline_system_test
+    displayName: Trigger FAST pipeline system_test
     dependsOn:
     - ${{ each variant in parameters.VARIANTS }}:
       - build_${{ variant.name }}
@@ -37,7 +37,7 @@ stages:
     variables:
       - template: ../../../../vars/global_variables.yml
     jobs:
-      - job: trigger_fast_pipeline
+      - job: trigger_fast_pipeline_system_test
         displayName: Trigger FAST pipeline
         pool:
           name: vmss-ubuntu-mpc4fw-small
