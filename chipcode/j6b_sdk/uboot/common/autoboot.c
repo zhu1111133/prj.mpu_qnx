@@ -363,10 +363,7 @@ static int abortboot_key_sequence(int bootdelay)
 static int abortboot_single_key(int bootdelay)
 {
 	int abort = 0;
-	/* unsigned long ts; */
-	int32_t ret = 0;
-
-	#if 0  /* Only for DV */
+	unsigned long ts;
 
 	printf("Hit any key to stop autoboot: %2d ", bootdelay);
 
@@ -399,14 +396,8 @@ static int abortboot_single_key(int bootdelay)
 
 		printf("\b\b\b%2d ", bootdelay);
 	}
-	#endif	
-	printf("Entering to fastboot mode\n");
-	abort  = 1;	/* stop auto boot	*/
 
 	putc('\n');
-	ret = run_command("fastboot udp", 0);
-		if(ret)
-	printf("fastboot udp failed\n");
 
 	return abort;
 }
