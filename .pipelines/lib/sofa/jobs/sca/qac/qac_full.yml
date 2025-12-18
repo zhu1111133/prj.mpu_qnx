@@ -36,7 +36,7 @@ parameters:
   default: false
 - name: RELEASE_VERSION
   type: string
-  default: ''
+  default: 'none'
 
 steps:
 - ${{ if ne(parameters.VARIANT.qac.setup_env, 'none') }}:

@@ -32,7 +32,7 @@ parameters:
   type: object
 - name: RELEASE_VERSION
   type: string
-  default: ''
+  default: 'none'
 
 stages:
 - stage: unittests_${{ parameters.VARIANT.name }}

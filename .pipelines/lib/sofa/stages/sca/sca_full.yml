@@ -25,7 +25,7 @@ parameters:
   type: object
 - name: RELEASE_VERSION
   type: string
-  default: ''
+  default: 'none'
 
 stages:
 - stage: sca_full_${{ parameters.VARIANT.name }}

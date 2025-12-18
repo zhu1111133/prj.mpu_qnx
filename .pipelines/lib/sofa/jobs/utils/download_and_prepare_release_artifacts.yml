@@ -12,7 +12,7 @@ parameters:
   default: false
 - name: RELEASE_VERSION
   type: string
-  default: ''
+  default: 'none'
 
 steps:
   # ----------------------------------------------------------------------
@@ -22,22 +22,14 @@ steps:
   - download: release_pipeline
     artifact: VersionInfo
     displayName: 'Fetch release version from upstream pipeline artifact'
-    condition: |
-      and(
-        or(eq(${{ parameters.ARTIFACTORY_UPLOAD }}, true), eq(${{ parameters.USE_BUILD_ARTIFACTS }}, true)),
-        eq('${{ parameters.RELEASE_VERSION }}', '')
-      )
+    condition: eq(${{ parameters.RELEASE_VERSION }}, 'none')
 
   - script: |
       echo "⬇️ Downloaded files:"
       ls -R $(Pipeline.Workspace)
       cat $(Pipeline.Workspace)/release_pipeline/VersionInfo/version.txt
     displayName: 'Verify downloaded version.txt'
-    condition: |
-      and(
-        or(eq(${{ parameters.ARTIFACTORY_UPLOAD }}, true), eq(${{ parameters.USE_BUILD_ARTIFACTS }}, true)),
-        eq('${{ parameters.RELEASE_VERSION }}', '')
-      )
+    condition: eq(${{ parameters.RELEASE_VERSION }}, 'none')
 
   # ----------------------------------------------------------------------
   # Set Release Version Variable
@@ -67,8 +59,7 @@ steps:
       echo "✅ Setting Pipeline Variable RELEASE_VERSION = $FINAL_VERSION"
       echo "##vso[task.setvariable variable=RELEASE_VERSION]$FINAL_VERSION"
     displayName: 'Set RELEASE_VERSION for Artifactory operations'
-    # Critical Fix: Run this if either Upload OR Download is requested
-    condition: or(eq(${{ parameters.ARTIFACTORY_UPLOAD }}, true), eq(${{ parameters.USE_BUILD_ARTIFACTS }}, true))
+    # condition: ne(${{ parameters.RELEASE_VERSION }}, 'none')
 
   # ----------------------------------------------------------------------
   # Wildcard Download and Extract

@@ -36,7 +36,7 @@ parameters:
   default: false
 - name: RELEASE_VERSION
   type: string
-  default: ''
+  default: 'none'
 
 stages:
 - stage: coverage_${{ parameters.VARIANT.name }}

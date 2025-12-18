@@ -34,7 +34,7 @@ parameters:
   default: false
 - name: RELEASE_VERSION
   type: string
-  default: ''
+  default: 'none'
 
 steps:
 - ${{ if ne(parameters.VARIANT.compiler_warnings.setup_env, 'none') }}:

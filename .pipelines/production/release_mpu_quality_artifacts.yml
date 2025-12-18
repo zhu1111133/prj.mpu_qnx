@@ -35,7 +35,7 @@ parameters:
 - name: RELEASE_VERSION
   displayName: "Release Version (Optional)"
   type: string
-  default: ""
+  default: "none"
 - name: VARIANTS
   displayName: Stage Configuration of Variants
   type: object
