@@ -18,6 +18,7 @@ on:
       - cpj_isuzu/ov_cubas/**
       - cpj_msil/ov_cubas/**
       - cpj_nissan/ov_cubas/**
+      - cpj_ghac/ov_cubas/**
   issue_comment:
     types: [created]
 
