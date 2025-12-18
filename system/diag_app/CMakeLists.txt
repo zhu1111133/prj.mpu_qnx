@@ -96,6 +96,7 @@ target_link_libraries(${PROJECT_NAME}
     PRIVATE
         dia-diagnostic-manager::rb-diag
         ${SOCKET_LIB}
+	    ${EXM_EXECUTIONCLIENT_LIB_LIBRARIES}
 )
 
 # install the binary
