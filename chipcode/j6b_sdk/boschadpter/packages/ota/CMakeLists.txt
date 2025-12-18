@@ -47,14 +47,6 @@ set(INSTALL_PATH ".")
 message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 
-add_subdirectory(${ROOT_PROJECT_PATH}/system/ota_app ota_app_prj)
+# add_subdirectory(${ROOT_PROJECT_PATH}/system/ota_app ota_app_prj)
 
-# if(${CUSTOMER_VARIANT} STREQUAL "jetour")
-
-# add_subdirectory(${ROOT_PROJECT_PATH}/system/swupdate swupdate)
-
-# elseif(${CUSTOMER_VARIANT} STREQUAL "bjev")
-
-# add_subdirectory(${ROOT_PROJECT_PATH}/system/swupdate swupdate)
-
-# endif()
+add_subdirectory(${ROOT_PROJECT_PATH}/system/${CUSTOMER_VARIANT}/ota_app ota_app_prj)

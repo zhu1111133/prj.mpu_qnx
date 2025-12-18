@@ -1,0 +1,80 @@
+@startuml
+
+title
+<B>Normal to Update mode change by Diag Message
+end title
+left to right direction
+state Exe_OTAClient_STM{
+  Get_EcuMode : read from Flag
+  STM_Requester : System_Mode_Change
+  STM_Requester : Reset
+}
+
+state Exe_OTAClient_Diag{
+  Get_DiagMessage : handle diag message
+}
+
+state Exe_OTAClient_FuncM {
+  state FuncIdle{
+    FuncIdle_stmEnterUpdateMode : Get Update/Active Flags
+    FuncIdle_diagUpgradeStart : kDiagUpgradeStart
+    FuncIdle_stmExitUpdateMode : stay kIdle
+  }
+  state phase_Check{
+    state phase_Check_idle{
+      diagUpgradeStart : check
+      postStatusCheckReq : kStmEnterUpdateMode
+      vehicleStatusCheckReq : kFuncStopQueryVehicleStatus
+      vehicleStatusCheckReq : kFuncGetVehicleStatus
+
+    }
+    
+    state phase_Check_checking{
+      vehicleStatusCheckRes : kFuncGetVehicleStatus
+    }
+
+    phase_Check_changemode : systemModeChangeRes
+  }
+}
+state Exe_OTAClient_DataMgr {
+  setUpgradeResult :set setUpgradeRes
+}
+state OtaPersistence {
+  set_flags : different flags
+}
+state Exe_OTAClient_VdaRequester {
+  funcGetVehicleStatusReq : kFuncGetVehicleStatus
+}
+ECU_Power_On #LightGreen --> Get_EcuMode : system start
+/'ECU start, normal mode, stay in idle'/
+Get_EcuMode --> FuncIdle_stmExitUpdateMode  : kStmExitUpdateMode
+
+Tester #LightGreen --> Get_DiagMessage : diag
+/' DIAG update received'/
+Get_DiagMessage --> FuncIdle_diagUpgradeStart : kDiagUpgradeStart
+/' OTA client Campaign change, phase change to checking'/
+FuncIdle_diagUpgradeStart --> Exe_OTAClient_DataMgr: setUpgradeResult
+FuncIdle_diagUpgradeStart --> OtaPersistence: set flags
+FuncIdle_diagUpgradeStart --> diagUpgradeStart : kCampaign
+diagUpgradeStart --> vehicleStatusCheckReq : kDiagUpgradeStart
+/'diagUpgradeStart --> verifyCheckReq : kDiagUpgradeStart'/
+vehicleStatusCheckReq --> funcGetVehicleStatusReq : kFuncGetVehicleStatus
+funcGetVehicleStatusReq --> vehicleStatusCheckRes : kFuncGetVehicleStatus
+phase_Check_checking : kChecking
+/'change to update mode'/
+phase_Check_checking --> phase_Check_changemode : kModeChange
+/'ECU reset triggered by STM'/
+phase_Check_changemode --> STM_Requester #LightGrey : SysModeRequest
+
+/'ECU start, update mode, enter update mode'/
+Get_EcuMode --> FuncIdle_stmEnterUpdateMode #LightCoral : kStmEnterUpdateMode
+
+
+
+
+
+
+@enduml
+
+
+
