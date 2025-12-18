@@ -135,12 +135,6 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagUpgradeStart,
-                          std::bind(&DiagProvider::diag_RID_C000_Res, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagUpgradeStart,
-                          std::bind(&DiagProvider::diag_RID_C001_Res, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagUpgradeStart,
-                          std::bind(&DiagProvider::diag_RID_C002_Res, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -652,27 +646,6 @@ Future<RID_C000_StartAck> DiagProvider::diag_RID_C000_Start(const Vector<UInt8>&
     return f;
 }
 
-void DiagProvider::diag_RID_C000_Res(const Message& msg)
-{
-    // initialize status and progress of installing
-    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
-    m_installProgress = 0;
-    const RID_C000_StartAck m_RID_C000_StartAck{RID_C000_StartAck::IndicatesType::Successful};
-    auto pr = safeMapAt(msg.getSeqId());
-    auto* p = &ara::core::get<ara::core::Promise<RID_C000_StartAck, ara::core::ErrorCode>>(pr);  
-
-    if (nullptr != p) {
-        p->set_value(m_RID_C000_StartAck);
-        safeMapErase(msg.getSeqId());
-        // send event to FM
-        // m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<....>());
-        // Log_Info(m_paraRef.log) << "$C000 send event to FM";
-    }
-    else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
-    }
-}
-
 Future<RID_C001_StartAck> DiagProvider::diag_RID_C001_Start(const Vector<UInt8>& payload)
 {
     RID_C001_Start m_RID_C001_Start{};
@@ -688,27 +661,6 @@ Future<RID_C001_StartAck> DiagProvider::diag_RID_C001_Start(const Vector<UInt8>&
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
     f.wait();
     return f;
-}
-
-void DiagProvider::diag_RID_C001_Res(const Message& msg)
-{
-    // initialize status and progress of installing
-    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
-    m_installProgress = 0;
-    const RID_C001_StartAck m_RID_C001_StartAck{RID_C001_StartAck::IndicatesType::Successful};
-    auto pr = safeMapAt(msg.getSeqId());
-    auto* p = &ara::core::get<ara::core::Promise<RID_C001_StartAck, ara::core::ErrorCode>>(pr);  
-
-    if (nullptr != p) {
-        p->set_value(m_RID_C001_StartAck);
-        safeMapErase(msg.getSeqId());
-        //in the res handling function trigger the ECU enter update mode
-        m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
-        Log_Info(m_paraRef.log) << "$C001 send StmEnterUpdateModeReq to FM";
-    }
-    else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
-    }
 }
 
 Future<RID_C002_StartAck> DiagProvider::diag_RID_C002_Start(const Vector<UInt8>& payload)
@@ -727,27 +679,6 @@ Future<RID_C002_StartAck> DiagProvider::diag_RID_C002_Start(const Vector<UInt8>&
     p.set_value(RID_C002_StartAck{RID_C002_StartAck::IndicatesType::Successful});
 
     return f;
-}
-
-void DiagProvider::diag_RID_C002_Res(const Message& msg)
-{
-    // initialize status and progress of installing
-    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
-    m_installProgress = 0;
-    const RID_C002_StartAck m_RID_C002_StartAck{RID_C002_StartAck::IndicatesType::Successful};
-    auto pr = safeMapAt(msg.getSeqId());
-    auto* p = &ara::core::get<ara::core::Promise<RID_C002_StartAck, ara::core::ErrorCode>>(pr);  
-
-    if (nullptr != p) {
-        p->set_value(m_RID_C002_StartAck);
-        safeMapErase(msg.getSeqId());
-        // send event to FM
-        // m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<....>());
-        // Log_Info(m_paraRef.log) << "$C000 send event to FM";
-    }
-    else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
-    }
 }
 
 void DiagProvider::safeMapEmplace(SeqId seqId, DiagProvider::DoPromiseType&& pr)

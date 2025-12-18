@@ -106,13 +106,10 @@ public:
     void diagGetActiveBootChainRes(Message& msg);
 
     Future<RID_C000_StartAck> diag_RID_C000_Start(const Vector<UInt8>& payload);
-    void diag_RID_C000_Res(const Message& msg);
 
     Future<RID_C001_StartAck> diag_RID_C001_Start(const Vector<UInt8>& payload);
-    void diag_RID_C001_Res(const Message& msg);
 
     Future<RID_C002_StartAck> diag_RID_C002_Start(const Vector<UInt8>& payload);
-    void diag_RID_C002_Res(const Message& msg);
 
     UInt8 getInstallProgres() const;
 
