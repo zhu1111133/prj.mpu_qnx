@@ -69,6 +69,7 @@ stages:
           VARIANT: ${{ parameters.VARIANT }}
           COVERAGE_VARIANT: ${{ coverage_variant }}
           ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverage.artifactory_upload }}
+          RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
 
   - job: generate_ut_and_coverage_summary_reports
     displayName: Generate summary coverage reports

@@ -34,6 +34,9 @@ parameters:
 - name: ARTIFACTORY_UPLOAD
   type: boolean
   default: false
+- name: RELEASE_VERSION
+  type: string
+  default: ''
 
 steps:
 - ${{ if ne(parameters.VARIANT.qac.setup_env, 'none') }}:
@@ -55,6 +58,7 @@ steps:
       VARIANT: ${{ parameters.VARIANT }}
       ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
       USE_BUILD_ARTIFACTS: true # <-- to download build artifacts from artifactory
+      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
 
 - bash: |
     set -eo pipefail

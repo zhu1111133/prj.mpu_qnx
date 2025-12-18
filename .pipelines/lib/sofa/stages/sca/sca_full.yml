@@ -61,6 +61,7 @@ stages:
         VARIANT: ${{ parameters.VARIANT }}
         USE_BUILD_ARTIFACTS: true
         ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.compiler_warnings.artifactory_upload }}
+        RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
 
   - job: coverity_full_${{ parameters.VARIANT.name }}
     displayName: Coverity analysis full export report for ${{ parameters.VARIANT.name }}
@@ -87,6 +88,7 @@ stages:
         USE_ONPREM_AGENT: true  # Run Coverity analysis on an on-prem agent, when you need to upload the results to a coverity on-prem server abt-coverity1.de.bosch.com:9090
         USE_BUILD_ARTIFACTS: false
         ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverity.artifactory_upload }}
+        RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
 
   - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:
     - job: qac_full_${{ qac_variant }}
@@ -114,6 +116,7 @@ stages:
           QAC_VARIANT: ${{ qac_variant }}
           USE_BUILD_ARTIFACTS: false
           ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.qac.artifactory_upload }}
+          RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
 
     - job: qac_diff_check_and_jira_automation_${{ qac_variant }}
       displayName: QAC quality diff check and JIRA ticket automation for ${{ qac_variant }}
