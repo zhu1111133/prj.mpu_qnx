@@ -770,6 +770,11 @@ void DiagProvider::safeMapErase(SeqId seqId)
     std::ignore = m_promiseMap.erase(seqId);
 }
 
+UInt8 DiagProvider::getInstallProgres() const
+{
+    return m_installProgress;
+}
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
