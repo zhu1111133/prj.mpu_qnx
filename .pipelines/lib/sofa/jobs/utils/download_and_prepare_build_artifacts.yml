@@ -16,20 +16,21 @@ parameters:
   default: "**"
 
 steps:
-  - task: DownloadPipelineArtifact@2
-    inputs:
-      source: current
-      artifact: BUILD_${{ parameters.VARIANT.name }}
-      path: $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}
-      itemPattern: ${{ parameters.ITEM_PATTERN }}
-    displayName: Download build artifacts of ${{ parameters.VARIANT.name }}
+- task: DownloadPipelineArtifact@2
+  inputs:
+    source: current
+    artifact: BUILD_${{ parameters.VARIANT.name }}
+    path: $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}
+    itemPattern: ${{ parameters.ITEM_PATTERN }}
+  displayName: Download build artifacts of ${{ parameters.VARIANT.name }}
 
+${{ if containsValue(parameters.ITEM_PATTERN, 'out.zip') }}:
   - task: ExtractFiles@1
     inputs:
       archiveFilePatterns: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/out.zip'
       destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/'
-    condition: eq('${{ parameters.ITEM_PATTERN }}', 'out.zip')
 
+${{ if containsValue(parameters.ITEM_PATTERN, 'compile_commands_combined.json') }} :
   - bash: |
       # First check if any compile_commands*.json files exist
       if ! find $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }} -name "compile_commands*.json" -type f -quit; then
@@ -46,4 +47,3 @@ steps:
         fi
       done
     displayName: Align all compile_commands*.json paths with current agent working directory
-    condition: eq('${{ parameters.ITEM_PATTERN }}', '**/compile_commands*.json')

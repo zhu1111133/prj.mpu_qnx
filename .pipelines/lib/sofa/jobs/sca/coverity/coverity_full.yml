@@ -47,13 +47,13 @@ steps:
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
-      ITEM_PATTERN: "**/compile_commands_combined.json"
+      ITEM_PATTERN: "compile_commands_combined.json"
 
   - template: ../../utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
-      ITEM_PATTERN: "**/out.zip"
+      ITEM_PATTERN: "out.zip"
 
 - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
   - bash: |
