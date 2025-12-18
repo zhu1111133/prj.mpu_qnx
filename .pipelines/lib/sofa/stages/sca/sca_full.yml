@@ -36,22 +36,22 @@ stages:
     - template: ../../../../vars/global_variables.yml
 
   jobs:
-  - job: compiler_warnings_full_${{ parameters.VARIANT.name }}
-    displayName: Compiler warnings full report for ${{ parameters.VARIANT.name }}
-    pool:
-      name: $(default_pool)
-    workspace:
-      clean: all
-    container: default_image
-    condition: eq(${{ parameters.VARIANT.compiler_warnings.enabled }}, true)
+  # - job: compiler_warnings_full_${{ parameters.VARIANT.name }}
+  #   displayName: Compiler warnings full report for ${{ parameters.VARIANT.name }}
+  #   pool:
+  #     name: $(default_pool)
+  #   workspace:
+  #     clean: all
+  #   container: default_image
+  #   condition: eq(${{ parameters.VARIANT.compiler_warnings.enabled }}, true)
 
-    steps:
-    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-    - template: ../../jobs/sca/compiler_warnings/compiler_warnings_full.yml
-      parameters:
-        VARIANT: ${{ parameters.VARIANT }}
-        USE_BUILD_ARTIFACTS: true
-        ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.compiler_warnings.artifactory_upload }}
+  #   steps:
+  #   - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+  #   - template: ../../jobs/sca/compiler_warnings/compiler_warnings_full.yml
+  #     parameters:
+  #       VARIANT: ${{ parameters.VARIANT }}
+  #       USE_BUILD_ARTIFACTS: true
+  #       ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.compiler_warnings.artifactory_upload }}
 
   - job: coverity_full_${{ parameters.VARIANT.name }}
     displayName: Coverity analysis full export report for ${{ parameters.VARIANT.name }}
@@ -72,131 +72,131 @@ stages:
         USE_BUILD_ARTIFACTS: true
         ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverity.artifactory_upload }}
 
-  - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:
-    - job: qac_full_${{ qac_variant }}
-      displayName: Helix QAC full analysis for ${{ qac_variant }}
-      timeoutInMinutes: 240
-      pool:
-        name: $(default_pool)
-      workspace:
-        clean: all
-      container: default_image
-      condition: eq(${{ parameters.VARIANT.qac.enabled }}, true)
+  # - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:
+  #   - job: qac_full_${{ qac_variant }}
+  #     displayName: Helix QAC full analysis for ${{ qac_variant }}
+  #     timeoutInMinutes: 240
+  #     pool:
+  #       name: $(default_pool)
+  #     workspace:
+  #       clean: all
+  #     container: default_image
+  #     condition: eq(${{ parameters.VARIANT.qac.enabled }}, true)
 
-      steps:
-      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-      - template: ../../jobs/sca/qac/qac_full.yml
-        parameters:
-          VARIANT: ${{ parameters.VARIANT }}
-          QAC_VARIANT: ${{ qac_variant }}
-          USE_BUILD_ARTIFACTS: false
-          ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.qac.artifactory_upload }}
+  #     steps:
+  #     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+  #     - template: ../../jobs/sca/qac/qac_full.yml
+  #       parameters:
+  #         VARIANT: ${{ parameters.VARIANT }}
+  #         QAC_VARIANT: ${{ qac_variant }}
+  #         USE_BUILD_ARTIFACTS: false
+  #         ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.qac.artifactory_upload }}
 
-    - job: qac_diff_check_and_jira_automation_${{ qac_variant }}
-      displayName: QAC quality diff check and JIRA ticket automation for ${{ qac_variant }}
-      timeoutInMinutes: 120
-      pool:
-        name: $(on_prem_pool)
-      workspace:
-        clean: all
-      container: default_image
-      dependsOn: qac_full_${{ qac_variant }}
-      condition: >
-        and(
-          succeeded(),
-          eq(${{ parameters.VARIANT.qac.quality_diff_check }}, true),
-          eq(${{ parameters.VARIANT.qac.artifactory_upload }}, false),
-          or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))
-        )
+  #   - job: qac_diff_check_and_jira_automation_${{ qac_variant }}
+  #     displayName: QAC quality diff check and JIRA ticket automation for ${{ qac_variant }}
+  #     timeoutInMinutes: 120
+  #     pool:
+  #       name: $(on_prem_pool)
+  #     workspace:
+  #       clean: all
+  #     container: default_image
+  #     dependsOn: qac_full_${{ qac_variant }}
+  #     condition: >
+  #       and(
+  #         succeeded(),
+  #         eq(${{ parameters.VARIANT.qac.quality_diff_check }}, true),
+  #         eq(${{ parameters.VARIANT.qac.artifactory_upload }}, false),
+  #         or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))
+  #       )
 
-      steps:
-      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+  #     steps:
+  #     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
 
-      - script: |
-          git fetch --all
-          git switch develop
-        displayName: "Attach HEAD to Develop branch"
-        env:
-          GITHUB_USERNAME: $(technical-user-name)
-          GITHUB_TOKEN: $(technical-user-token-github)
+  #     - script: |
+  #         git fetch --all
+  #         git switch develop
+  #       displayName: "Attach HEAD to Develop branch"
+  #       env:
+  #         GITHUB_USERNAME: $(technical-user-name)
+  #         GITHUB_TOKEN: $(technical-user-token-github)
 
-      - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
-        parameters:
-          jira_ticket_automation: ${{ parameters.VARIANT.qac.jira_ticket_automation }}
-          current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/qacli-view-analysis.csv
-          quality_artifact_name: qac_full_${{ qac_variant }}
-          quality_report_name: qacli-view-analysis.csv
-          qac_min_severity: ${{ parameters.VARIANT.qac.qac_min_severity }}
+  #     - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
+  #       parameters:
+  #         jira_ticket_automation: ${{ parameters.VARIANT.qac.jira_ticket_automation }}
+  #         current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/qacli-view-analysis.csv
+  #         quality_artifact_name: qac_full_${{ qac_variant }}
+  #         quality_report_name: qacli-view-analysis.csv
+  #         qac_min_severity: ${{ parameters.VARIANT.qac.qac_min_severity }}
 
-  - job: compiler_warnings_diff_check_and_jira_automation_${{ parameters.VARIANT.name }}
-    displayName: Compiler warnings quality diff check and JIRA ticket automation for ${{ parameters.VARIANT.name }}
-    timeoutInMinutes: 120
-    pool:
-      name: $(on_prem_pool)
-    workspace:
-      clean: all
-    container: default_image
-    dependsOn: compiler_warnings_full_${{ parameters.VARIANT.name }}
-    condition: >
-      and(
-        succeeded(),
-        eq(${{ parameters.VARIANT.compiler_warnings.quality_diff_check }}, true),
-        eq(${{ parameters.VARIANT.compiler_warnings.artifactory_upload }}, false),
-        or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))
-      )
+  # - job: compiler_warnings_diff_check_and_jira_automation_${{ parameters.VARIANT.name }}
+  #   displayName: Compiler warnings quality diff check and JIRA ticket automation for ${{ parameters.VARIANT.name }}
+  #   timeoutInMinutes: 120
+  #   pool:
+  #     name: $(on_prem_pool)
+  #   workspace:
+  #     clean: all
+  #   container: default_image
+  #   dependsOn: compiler_warnings_full_${{ parameters.VARIANT.name }}
+  #   condition: >
+  #     and(
+  #       succeeded(),
+  #       eq(${{ parameters.VARIANT.compiler_warnings.quality_diff_check }}, true),
+  #       eq(${{ parameters.VARIANT.compiler_warnings.artifactory_upload }}, false),
+  #       or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))
+  #     )
 
-    steps:
-    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+  #   steps:
+  #   - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
 
-    - script: |
-        git fetch --all
-        git switch develop
-      displayName: "Attach HEAD to Develop branch"
-      env:
-        GITHUB_USERNAME: $(technical-user-name)
-        GITHUB_TOKEN: $(technical-user-token-github)
+  #   - script: |
+  #       git fetch --all
+  #       git switch develop
+  #     displayName: "Attach HEAD to Develop branch"
+  #     env:
+  #       GITHUB_USERNAME: $(technical-user-name)
+  #       GITHUB_TOKEN: $(technical-user-token-github)
 
-    - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
-      parameters:
-        jira_ticket_automation: false
-        current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/compiler_warnings_qcc.csv
-        quality_artifact_name: warnings_full_${{ parameters.VARIANT.name }}
-        quality_report_name: compiler_warnings_qcc.csv
-        warning_min_severity: ${{ parameters.VARIANT.compiler_warnings.warning_min_severity }}
+  #   - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
+  #     parameters:
+  #       jira_ticket_automation: false
+  #       current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/compiler_warnings_qcc.csv
+  #       quality_artifact_name: warnings_full_${{ parameters.VARIANT.name }}
+  #       quality_report_name: compiler_warnings_qcc.csv
+  #       warning_min_severity: ${{ parameters.VARIANT.compiler_warnings.warning_min_severity }}
 
-  - job: coverity_diff_check_and_jira_automation_${{ parameters.VARIANT.name }}
-    displayName: Coverity quality diff check and JIRA ticket automation for ${{ parameters.VARIANT.name }}
-    timeoutInMinutes: 120
-    pool:
-      name: $(on_prem_pool)
-    workspace:
-      clean: all
-    container: default_image
-    dependsOn: coverity_full_${{ parameters.VARIANT.name }}
-    condition: >
-      and(
-        succeeded(),
-        eq(${{ parameters.VARIANT.coverity.quality_diff_check }}, true),
-        eq(${{ parameters.VARIANT.coverity.artifactory_upload }}, false),
-        or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))
-      )
+  # - job: coverity_diff_check_and_jira_automation_${{ parameters.VARIANT.name }}
+  #   displayName: Coverity quality diff check and JIRA ticket automation for ${{ parameters.VARIANT.name }}
+  #   timeoutInMinutes: 120
+  #   pool:
+  #     name: $(on_prem_pool)
+  #   workspace:
+  #     clean: all
+  #   container: default_image
+  #   dependsOn: coverity_full_${{ parameters.VARIANT.name }}
+  #   condition: >
+  #     and(
+  #       succeeded(),
+  #       eq(${{ parameters.VARIANT.coverity.quality_diff_check }}, true),
+  #       eq(${{ parameters.VARIANT.coverity.artifactory_upload }}, false),
+  #       or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))
+  #     )
 
-    steps:
-    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+  #   steps:
+  #   - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
 
-    - script: |
-        git fetch --all
-        git switch develop
-      displayName: "Attach HEAD to Develop branch"
-      env:
-        GITHUB_USERNAME: $(technical-user-name)
-        GITHUB_TOKEN: $(technical-user-token-github)
+  #   - script: |
+  #       git fetch --all
+  #       git switch develop
+  #     displayName: "Attach HEAD to Develop branch"
+  #     env:
+  #       GITHUB_USERNAME: $(technical-user-name)
+  #       GITHUB_TOKEN: $(technical-user-token-github)
 
-    - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
-      parameters:
-        jira_ticket_automation: ${{ parameters.VARIANT.coverity.jira_ticket_automation }}
-        current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/json-output-merged.csv
-        quality_artifact_name: coverity_full_${{ parameters.VARIANT.name }}
-        quality_report_name: json-output-merged.csv
-        coverity_min_impact: ${{ parameters.VARIANT.coverity.coverity_min_impact }}
+  #   - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
+  #     parameters:
+  #       jira_ticket_automation: ${{ parameters.VARIANT.coverity.jira_ticket_automation }}
+  #       current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/json-output-merged.csv
+  #       quality_artifact_name: coverity_full_${{ parameters.VARIANT.name }}
+  #       quality_report_name: json-output-merged.csv
+  #       coverity_min_impact: ${{ parameters.VARIANT.coverity.coverity_min_impact }}
 

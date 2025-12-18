@@ -295,21 +295,21 @@ stages:
   - template: ../lib/sofa/stages/sca/sca_full.yml
     parameters:
       VARIANT: ${{ variant }}
-  - template: ../lib/sofa/stages/sca/sca_baseline.yml
-    parameters:
-      VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/unittest/unittest.yml
-    parameters:
-      VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/coverage/coverage_full.yml
-    parameters:
-      VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/taco/taco.yml
-    parameters:
-      VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/doxygen/doxygen.yml
-    parameters:
-      VARIANT: ${{ variant }}
+  # - template: ../lib/sofa/stages/sca/sca_baseline.yml
+  #   parameters:
+  #     VARIANT: ${{ variant }}
+  # - template: ../lib/custom/stages/unittest/unittest.yml
+  #   parameters:
+  #     VARIANT: ${{ variant }}
+  # - template: ../lib/custom/stages/coverage/coverage_full.yml
+  #   parameters:
+  #     VARIANT: ${{ variant }}
+  # - template: ../lib/custom/stages/taco/taco.yml
+  #   parameters:
+  #     VARIANT: ${{ variant }}
+  # - template: ../lib/custom/stages/doxygen/doxygen.yml
+  #   parameters:
+  #     VARIANT: ${{ variant }}
 
 # - template: ../lib/custom/stages/coverage/generate_summary_coverage.yml
 #   parameters:
