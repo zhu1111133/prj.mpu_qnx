@@ -20,14 +20,30 @@ The following chapter describes all requirements for `system diag_app`.
 
    The software shall provide an API framework for MPU application software components to trigger read operations , as defined by the diag_app deployment.
 
+.. req-sw:: Supports FOTA diagnostic session for software update.
+   :id: REQ_SW_DIAG_FOTA_SESSION_1
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: Reviewed with NJR5KOR
+   :da_safety_relevance: No
+   :da_security_relevance: Yes
+   :da_status: Submitted
+   :da_verification_criteria: Configuration Review,Software Test,System Test,Integration Test.
+   :da_cfr_index: Medium
+   :da_test_platform: BSW_SoL
+   :da_req_category: REQ
+
+   The software shall support a dedicated FOTA diagnostic session to enable software update operations. The FOTA session shall be entered via DiagnosticSessionControl and shall allow execution of software update related diagnostic services as defined by the diag_app deployment.
+
 .. req-sw:: DoIP Configuration Parameters - The system shall support the following DoIP parameters as part of its configuration as per ISO 13400.
    :id: REQ_SW_DIAG_DOIP_01
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: DoIP parameter list added
+   :da_general_comment: Reviewed with NJR5KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :da_test_platform: BSW_HoL
    :da_verification_criteria: Configuration Review,Software Test,System Test,Integration Test
 
    The ECU shall support the following DoIP parameters as part of ISO 13400 compliant configuration and their required values shall be supported:
