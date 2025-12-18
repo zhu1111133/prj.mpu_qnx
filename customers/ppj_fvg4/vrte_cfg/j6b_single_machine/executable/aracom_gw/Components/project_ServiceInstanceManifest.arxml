@@ -35,7 +35,7 @@
                       <SHORT-NAME>EventNtfVpaFcnOperating</SHORT-NAME>
                       <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/eHMI_ParkingUI/EventNtfVpaFcnOperating</EVENT-REF>
                       <EVENT-ID>4</EVENT-ID>
-                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      <TRANSPORT-PROTOCOL>TCP</TRANSPORT-PROTOCOL>
                     </SOMEIP-EVENT-DEPLOYMENT>
                     <SOMEIP-EVENT-DEPLOYMENT>
                       <SHORT-NAME>EventNtfMraFcnOperating</SHORT-NAME>
