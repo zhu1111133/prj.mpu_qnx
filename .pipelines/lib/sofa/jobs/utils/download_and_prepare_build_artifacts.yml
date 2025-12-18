@@ -24,13 +24,13 @@ steps:
     itemPattern: ${{ parameters.ITEM_PATTERN }}
   displayName: Download build artifacts of ${{ parameters.VARIANT.name }}
 
-${{ if containsValue(parameters.ITEM_PATTERN, 'out.zip') }}:
+${{ if eq(containsValue(parameters.ITEM_PATTERN, 'out.zip'), true) }}:
   - task: ExtractFiles@1
     inputs:
       archiveFilePatterns: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/out.zip'
       destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/'
 
-${{ if containsValue(parameters.ITEM_PATTERN, 'compile_commands_combined.json') }} :
+${{ if eq(containsValue(parameters.ITEM_PATTERN, 'compile_commands_combined.json'), true) }} :
   - bash: |
       # First check if any compile_commands*.json files exist
       if ! find $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }} -name "compile_commands*.json" -type f -quit; then
