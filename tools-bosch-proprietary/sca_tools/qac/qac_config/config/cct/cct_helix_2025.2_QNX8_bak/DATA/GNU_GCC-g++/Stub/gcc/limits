@@ -1,0 +1,22 @@
+// limits
+//
+
+#ifndef INCLUDED_PRLGCC_LIMITS
+#define INCLUDED_PRLGCC_LIMITS
+
+//
+// The expansion of __INT_N for __int128 types includes `unsigned TYPE` and this
+// will not be mapped to `__qacpp_uint128`, resulting in a syntax error
+//
+// So for now, the specializations of limits for __int128 etc need to be
+// disabled
+#pragma push_macro("__SIZEOF_INT128__")
+#if defined (__SIZEOF_INT128__)
+#  undef __SIZEOF_INT128__
+#endif
+
+#include_next <limits>
+
+#pragma pop_macro("__SIZEOF_INT128__")
+
+#endif

@@ -1,0 +1,5 @@
+include(gcc-12.3-linux-x86_64)
+include(inc/ra6_btc)
+
+[conf]
+user.mpc4_mpu:doxygen_build_enabled=True

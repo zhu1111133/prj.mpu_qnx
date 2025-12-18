@@ -1,0 +1,162 @@
+A520AE
+######
+
+Traceability
+************
+
+SysRs and SWRS Requirements
+***************************
+
+.. table:: SysRS requirements ()
+    :widths: auto
+
+    ================================= ===============================================================================================================================================
+    Name                              Links
+    ================================= ===============================================================================================================================================
+    initialization                     To be updated
+    ================================= ===============================================================================================================================================
+
+.. table:: SWRS requirements (n.a.)
+    :widths: auto
+
+    ================================= ===============================================================================================================================================
+    Name                              Links
+    ================================= ===============================================================================================================================================
+    Docs as code                      To be updated
+    ================================= ===============================================================================================================================================
+
+High Level SW Architecture
+***************************
+
+.. table:: High Level SW Architecture
+    :widths: auto
+
+    ================================= =========================================================================================================
+    Name                              Links
+    ================================= =========================================================================================================
+    SW Architecture Deployment View   https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/444107823/1.+MPC4+SW+Static+Architecture
+    ================================= =========================================================================================================
+
+Software Designs and Implementation
+***********************************
+
+QNX-Startup
+===========
+
+- Startup on A520AE QNX partition is split into multiple stages as described below & in each stage a group of processes/services are instantiated in a specific order.
+- The order of process instantiation is controlled by a configuration file.
+- QNX startup manager does board level initialization and handover execution control to the next bootstrap application (filesystem verifier/kernel).
+- The QNX startup manager is responsible for setting the system page and starting the filesystem verifier and QNX kernel.
+- QNX kernel does the initialization of the kernel and starts the boot script.
+- The process instantiation mentioned in the boot script is handled by the kernel directly and where mandatory and basic process are started by boot script.
+- The boot script is responsible for starting the SLM, which is responsible for starting the processes in a specific order.
+- SLM will also start the EXM, which is responsible for starting the Adaptive AUTOSAR services with limited applications.
+- EXM will start the ESME, which is responsible for starting the AOS processes in the correct sequence.
+
+ref:
+
+
+`Execution Manifest <https://www.autosar.org/search?tx_solr%5Bfilter%5D%5B1%5D=category%3AR23-11&tx_solr%5Bfilter%5D%5B2%5D=platform%3AAP&tx_solr%5Bfilter%5D%5B3%5D=arhitectureElement%3ARuntime&tx_solr%5Bq%5D=>`_
+
+
+
+.. _Startup-Overview:
+
+.. note:: Qnx Startup Sequence Diagram to be updated.
+
+
+Ref:
+
+.. note:: Process instantiation to be updated.
+
+Static View
+-----------
+
+In static view, we will see the dependencies between different services and processes that are started in each stage of startup.
+Dependent service/processes are having the arrow pointing towards the process that is dependent on it.
+A service/process can be started only after its dependent service/process is started.
+In static view, available groups in each startup stage are also shown.
+
+SLM
+^^^^
+.. image:: _diagram/a520ae/qnx_partition_startup_static-slm.drawio.svg
+   :scale: 100%
+   :alt: QNX Partition Startup Static-SLM Diagram
+
+System Launch and Monitor (SLM) is a utility or service in QNX that is responsible for instantiating processes in a specific order. The order of process instantiation is controlled by a configuration file.
+In the context of MPC4, SLM is primarily used to instantiate services/processes such as QNX Drivers.
+Additionally, in the MPC4 context, SLM is also responsible for instantiating vrte services, which is the next stage in the MPC4 APU startup process.
+
+.. note:: Process instantiation to be updated.
+
+ARA::EXM
+^^^^^^^^
+
+.. image:: _diagram/a520ae/qnx_partition_startup_static-exm.drawio.svg
+   :scale: 100%
+   :alt: QNX Partition Startup Static-EXM Diagram
+
+Execution Management is a functional cluster within the Adaptive AUTOSAR platform foundation. It is responsible for managing various aspects such as the startup and shutdown of applications. Execution Management works in conjunction with the operating system to configure and perform runtime scheduling of Adaptive AUTOSAR services & applications.
+Additionally, applications can be grouped into function groups, allowing for group-wise management of startup, state changes, and shutdown processes.
+In the context of MPC4, the Execution Management (EXM) is primarily responsible for instantiating Adaptive AUTOSAR services, Adaptive AUTOSAR applications, and Adaptive to AOS gateway services. It also plays a role in starting ESME, which is the next stage in the MPC4 APU startup process.
+
+.. note:: Process instantiation to be updated.
+
+
+AOS-ESME
+^^^^^^^^
+.. image:: _diagram/a520ae/qnx_partition_startup_static-esme.drawio.svg
+   :scale: 100%
+   :alt: QNX Partition Startup Static-esme Diagram
+
+AOS ESME, which stands for AOS Execution Management Service, is responsible for starting and stopping AOS processes in the correct sequence. In the context of MPC4, AOS ESME takes on the responsibility of starting most of the application software.
+Furthermore, applications can be organized into run groups, which allow for group-wise management of startup, state changes, and shutdown processes. This enables efficient handling of multiple applications within the system.
+
+.. note:: Process instantiation to be updated.
+
+
+Dynamic View
+-------------
+Dynamic view shows different stages on A520AE QNX Partition.
+It shows the intended sequence of processes/services that are started in each stage of startup.
+
+.. note::
+
+   - Regardless of the startup stage, whether it is SLM, ara::exec, or ESME, all processes are started at approximately the same time, based on the sequence mentioned in the configuration(as per vrte: function group or aos: run group).
+     If a process depends on one or more other processes, it will only be started after all its dependencies(processes) have been started in that function group or run group.
+   - In the dynamic view, process dependencies are shown in a comment box.
+
+
+StartupEXM
+^^^^^^^^^^^
+
+| EXM sets the MachineFG to ON and starts the STM accordingly. Afterwards the SM (StartupManager) set the
+| configured FG to ON and EXM starts the related Processes.
+
+.. note:: Startup sequence Diagram to be updated.
+
+StartupESME
+^^^^^^^^^^^^
+
+.. note:: Startup sequence Diagram to be update
+
+.. _slm-process-instantiation:
+
+SLM Process Instantiation
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. note:: Startup sequence Diagram to be update
+
+.. _exm-process-instantiation:
+
+EXM Process Instantiation
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. note:: Startup sequence Diagram to be update
+
+ESME Process Instantiation
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. note:: Startup sequence Diagram to be update

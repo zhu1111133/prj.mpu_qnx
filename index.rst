@@ -7,13 +7,37 @@ Welcome to prj.mpu_qnx's documentation!
 
 This is the documentation for the prj.mpu_qnx project. It contains the following:
 
+SW_Arch
+--------
+
 .. toctree::
-    :maxdepth: 2
-    :caption: Content
+   :maxdepth: 2
+   :caption: Software Architecture
 
-    tools/taco_mpu/examples/rst/index.rst
+   arch/doc/index.rst
 
-    system/ota_app/doc/index.rst
-    system/persistency_manager/doc/index.rst
-    system/security/platform/doc/index.rst
-    system/diag_app/doc/index.rst
+
+Taco Example
+------------
+
+.. toctree::
+   :numbered:
+   :maxdepth: 2
+   :caption: Taco Example
+
+   tools/taco_mpu/examples/rst/index.rst
+
+System
+------
+
+.. toctree::
+   :numbered:
+   :maxdepth: 2
+   :caption: System
+
+   system/ota_app/doc/index.rst
+   system/persistency_manager/doc/index.rst
+   system/security/platform/doc/index.rst
+   system/diag_app/doc/index.rst
+   system/qnx_bsp/doc/index.rst
+

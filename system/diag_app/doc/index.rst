@@ -1,5 +1,5 @@
 SYSTEM::DIAGNOSTICS documentation
-========================
+=================================
 
 Complete documentation of the SYSTEM::DIAGNOSTICS component.
 

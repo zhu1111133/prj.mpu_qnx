@@ -25,14 +25,12 @@ add_compile_options(-D_FORTIFY_SOURCE=2 -O2)
 
 #set(ARCHITECTURE "aarch64")
 set(ROOT_PROJECT_PATH "$ENV{ROOT_PROJECT_PATH}")
-#set(VRTE_ARCH_ROOT "$ENV{VRTE_ARCH_ROOT}")
 #set(VRTE_SDK_ROOT "$ENV{VRTE_SDK_ROOT}")
 set(RB_CFG_PATH "$ENV{RB_CFG_PATH}")
 set(RB_INSTALL_PATH "$ENV{RB_INSTALL_PATH}")
 set(CUSTOMER_VARIANT "$ENV{RB_CUSTOMER_NAME}")
 #set(VRTE_TYPE "VRTE_QNX")
 
-# include(${VRTE_ARCH_ROOT}/prebuild.cmake)
 # include(${VRTE_SDK_ROOT}/lib/cmake/com-communication-manager/VrteComApi.cmake)
 # include(vrteb_strip_debug)
 # include(vrteb_strip_debug RESULT_VARIABLE STRIP_DEBUG)
@@ -46,14 +44,5 @@ set(INSTALL_PATH ".")
 message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 
-add_subdirectory(${ROOT_PROJECT_PATH}/system/security/platform SecurityPlatform_Prj)
-
-# if(${CUSTOMER_VARIANT} STREQUAL "jetour")
-
-# add_subdirectory(${ROOT_PROJECT_PATH}/system/security/platform SecurityJetourPrj)
-
-# elseif(${CUSTOMER_VARIANT} STREQUAL "bjev")
-
-# add_subdirectory(${ROOT_PROJECT_PATH}/system/security/platform SecurityBjevPrj)
-
-# endif()
+# Add firewall subdirectory - customer variation handled in security firewall CMakeLists.txt
+add_subdirectory(${ROOT_PROJECT_PATH}/system/security/firewall SecurityFirewall_Cfg)

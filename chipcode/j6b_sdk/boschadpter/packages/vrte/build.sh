@@ -29,17 +29,15 @@ function install_package()
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/nm-network-manager ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/prp-os-addons ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-aptpd2 ${RB_INSTALL_PATH}/opt/vrte/.
+    rm $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-com/etc/ecu-cfg/someip_publisher_process__prp_class1_SWCL_flatcfg.bin
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-com ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/saf-aap-platform-health-management ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/share ${RB_INSTALL_PATH}/opt/vrte/.
     mkdir -p ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/lib ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/etc ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/bin/rb-stm-shutdown-os ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/bin/rb-stm ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/usr ${RB_INSTALL_PATH}/opt/vrte/.
-    mkdir -p ${RB_INSTALL_PATH}/opt/vrte/stm-generic/lib
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-generic/lib/libstm-generic.so ${RB_INSTALL_PATH}/opt/vrte/stm-generic/lib/.
 
     # copy ecu-cfg files of diag_app
     mkdir -p ${RB_INSTALL_PATH}/opt/app/diag_app/
@@ -47,6 +45,9 @@ function install_package()
     # copy ecu-cfg files of ota_app
     mkdir -p ${RB_INSTALL_PATH}/opt/app/ota_app/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/ota_app/* ${RB_INSTALL_PATH}/opt/app/ota_app/
+    # copy ecu-cfg files of aracom_gateway
+    mkdir -p ${RB_INSTALL_PATH}/opt/app/aracom_gateway/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/aracom_gateway/* ${RB_INSTALL_PATH}/opt/app/aracom_gateway/
     # copy ecu-cfg files of persistency_manager
     mkdir -p ${RB_INSTALL_PATH}/opt/app/persistency_manager/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/* ${RB_INSTALL_PATH}/opt/app/persistency_manager/
@@ -58,6 +59,31 @@ function install_package()
     cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
 }
 
+function update_software_version()
+{
+    HEADER_FILE="../../../../../mcubin/ppj_fvg4/build_version_info.h"
+    if [ -f "$HEADER_FILE" ]; then
+        MCU_commit=$(grep "RBVINFO_BUILD_GIT_COMMIT_ID" "$HEADER_FILE" \
+        | sed -E "s/.*\{(.*)\}.*/\1/" \
+        | tr -d " ',")
+    fi
+    MPU_commit="${MPU_commit:-$(git rev-parse HEAD | cut -c1-12)}"
+    # TODO Optimize the format of the software version number, "base version + commit id"
+    ID_NAME=$(id -u -n)
+    sw_version="$ID_NAME@$(hostname) "
+    if [ -n "${SW_version}" ]; then
+        sw_version="${SW_version}"
+    fi
+    if [ "$qnx" = "y" ]; then
+        if [ ! -d "${TARGET_DEPLOY_DIR}/opt" ]; then
+            mkdir -p "${TARGET_DEPLOY_DIR}"/opt
+        fi
+        echo "SW_Version: ${sw_version}" > "${TARGET_DEPLOY_DIR}"/opt/version
+        echo "MCU_commit: ${MCU_commit}" >> "${TARGET_DEPLOY_DIR}"/opt/version
+        echo "MPU_commit: ${MPU_commit}" >> "${TARGET_DEPLOY_DIR}"/opt/version
+    fi    
+}
+
 function all()
 {
     echo "Start building all ..."
@@ -66,6 +92,7 @@ function all()
     ./do_build.sh
 
     if [ $? -eq 0 ]; then
+        update_software_version
         install_package
     fi
 }

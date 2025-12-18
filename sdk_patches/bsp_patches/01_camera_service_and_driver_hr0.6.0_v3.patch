@@ -1,0 +1,81 @@
+diff --git a/hbre/camsys/libcam/src/txser/tmax96717/tmax96717.c b/hbre/camsys/libcam/src/txser/tmax96717/tmax96717.c
+index 47c710d7e..0ccd0c607 100644
+--- a/hbre/camsys/libcam/src/txser/tmax96717/tmax96717.c
++++ b/hbre/camsys/libcam/src/txser/tmax96717/tmax96717.c
+@@ -615,6 +615,7 @@ static int32_t serial_diag_nodes_init(txser_info_t *max96717_info)
+ static int32_t txser_init(txser_info_t *txser_info)
+ {
+ 	int32_t ret = RET_OK;
++	int32_t valget;
+ 	uint32_t index = txser_info->index;
+ 	uint32_t bus_num = txser_info->bus_num;
+ 	uint32_t txser_addr = txser_info->txser_addr;
+@@ -734,6 +735,36 @@ static int32_t txser_init(txser_info_t *txser_info)
+ 		}
+ 	}
+ 
++	/* spread spectrum setting */
++	valget = camera_i2c_read_reg16_data8(bus_num, txser_addr, MAX96717_SSC_ENREG);
++	ret = camera_i2c_write_reg16_data8(bus_num, txser_addr, MAX96717_SSC_ENREG, (uint8_t)(valget | 0x01));
++	if (ret < 0) {
++			cam_err("write max ser %d@0x%02x: 0x%02x=0x%02x error %d\n",
++					bus_num, txser_addr, MAX96717_SSC_ENREG, valget, ret);
++	}
++
++	valget = camera_i2c_read_reg16_data8(bus_num, txser_addr, MAX96717_SSC_MODE);
++	ret = camera_i2c_write_reg16_data8(bus_num, txser_addr, MAX96717_SSC_MODE, (uint8_t)(valget | 0x03));
++	if (ret < 0) {
++			cam_err("write max ser %d@0x%02x: 0x%02x=0x%02x error %d\n",
++					bus_num, txser_addr, MAX96717_SSC_MODE, valget, ret);
++	}
++
++	ret = max_setting_write_regs(txser_info, 1, max96717_spread_spectrum_setting, sizeof(max96717_spread_spectrum_setting));
++	if (ret < 0) {
++		cam_err("txser%d i2c%d@0x%02x spec perf failed\n",
++			index, bus_num, txser_addr);
++		return ret;
++	}
++
++	valget = camera_i2c_read_reg16_data8(bus_num, txser_addr, MAX96717_SSC_ENREG);
++	ret = camera_i2c_write_reg16_data8(bus_num, txser_addr, MAX96717_SSC_ENREG, (uint8_t)(valget | 0x01));
++	if (ret < 0) {
++			cam_err("write max ser %d@0x%02x: 0x%02x=0x%02x error %d\n",
++					bus_num, txser_addr, MAX96717_SSC_ENREG, valget, ret);
++	}
++	
++
+ 	if (MAX96717_ATTR_LANE_SWAP_ENABLE(txser_info)) {
+ 		/* mipi lane swap setting */
+ 		ret = max_setting_write_regs(txser_info, 1,
+diff --git a/hbre/camsys/libcam/src/txser/tmax96717/tmax96717.h b/hbre/camsys/libcam/src/txser/tmax96717/tmax96717.h
+index cf6f38249..0e9a1b749 100644
+--- a/hbre/camsys/libcam/src/txser/tmax96717/tmax96717.h
++++ b/hbre/camsys/libcam/src/txser/tmax96717/tmax96717.h
+@@ -68,6 +68,9 @@ typedef struct emode_data_s {
+ #define PHY_LP_ERR_MAX96717REG_N	(6)
+ #define POST_MLBIST_MAX96717REG		(0x1d20)
+ 
++#define MAX96717_SSC_ENREG 		(0x1471)
++#define MAX96717_SSC_MODE 		(0x1464)
++
+ #define MAX96717_DUMP_REGS { \
+ 	0x0013, \
+ 	0x001B, \
+@@ -182,6 +185,17 @@ uint8_t max96717_mipi_lane_mode_setting[] = {
+ 	0x04, 0x80, 0x03, 0x31, 0x33,		// MIPI Lane Mode .
+ };
+ 
++uint8_t max96717_spread_spectrum_setting[] = {
++	0x04, 0x80, 0x14, 0x70, 0x03,
++	0x04, 0x80, 0x14, 0x71, 0x02,
++	0x04, 0x80, 0x14, 0x72, 0xAB,
++	0x04, 0x80, 0x14, 0x73, 0x00,
++	0x04, 0x80, 0x14, 0x74, 0x63,
++	0x04, 0x80, 0x14, 0x75, 0x07,
++	0x04, 0x80, 0x14, 0x76, 0x03,
++	0x04, 0x80, 0x14, 0x77, 0x00,		// spread spectrum.
++};
++
+ uint8_t max96717_LANE_SWAP_init_setting[] = {
+ 	0x04, 0x80, 0x03, 0x33, 0x01,
+ 	0x04, 0x80, 0x03, 0x35, 0x03,

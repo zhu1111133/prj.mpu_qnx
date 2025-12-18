@@ -23,6 +23,19 @@ fi
 rm -rf ~/.local/build-python3-env
 ln -sf /root/.local/build-python3-env ~/.local/
 
+# Activate Coco QLS license (this step must be with user permission, not root user)
+$Coco_ROOT/license-service/qtlicd --register
+$Coco_ROOT/bin/cocolic --set-license-provider=QLS
+$Coco_ROOT/license-service/qtlicensetool --accept-terms-and-conditions
+$Coco_ROOT/license-service/qtlicensetool --set-server-address $Coco_LICENSE_SERVER_ONPREM
+LICENSE_OUTPUT=$($Coco_ROOT/bin/cocolic --check)
+echo "$LICENSE_OUTPUT"
+if echo "$LICENSE_OUTPUT" | grep -q "License: Full Commercial"; then
+    echo "[INFO] Coco license successfully activated: Full Commercial"
+else
+    echo "[WARNING] Coco license check did not return 'Full Commercial'"
+fi
+
 # Setup pre-commit hooks
 pre-commit install
 pre-commit install --hook-type commit-msg

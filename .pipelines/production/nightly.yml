@@ -49,7 +49,7 @@ resources:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-        SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
+        
 
 parameters:
   - name: VARIANTS
@@ -100,10 +100,13 @@ parameters:
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:
-        enabled: false
-        setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
+        enabled: true
+        setup_env: ../../../custom/jobs/doxygen/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
+        doxygen_variants: ["doxygen_ppj_fvg4"]
+        splunk_upload: false
+        artifactory_upload: false
       coverage:
         enabled: true
         setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
@@ -177,9 +180,12 @@ parameters:
         artifactory_upload: false
       doxygen:
         enabled: false
-        setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
+        setup_env: ../../../custom/jobs/doxygen/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
+        doxygen_variants: ["doxygen_ppj_fvg4"]
+        splunk_upload: false
+        artifactory_upload: false
       coverage:
         enabled: false
         setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
@@ -247,9 +253,12 @@ parameters:
         artifactory_upload: false
       doxygen:
         enabled: false
-        setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
+        setup_env: ../../../custom/jobs/doxygen/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
+        doxygen_variants: ["doxygen_ppj_fvg4"]
+        splunk_upload: false
+        artifactory_upload: false
       coverage:
         enabled: false
         setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
@@ -278,6 +287,7 @@ parameters:
           enabled: false
 
 stages:
+- template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
 - ${{ each variant in parameters.VARIANTS }}:
   - template: ../lib/custom/stages/build/build.yml
     parameters:
@@ -291,15 +301,15 @@ stages:
   - template: ../lib/custom/stages/unittest/unittest.yml
     parameters:
       VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/coverage/coverage.yml
+  - template: ../lib/custom/stages/coverage/coverage_full.yml
     parameters:
       VARIANT: ${{ variant }}
   - template: ../lib/custom/stages/taco/taco.yml
     parameters:
       VARIANT: ${{ variant }}
-  # - template: ../lib/custom/stages/doxygen/doxygen.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
+  - template: ../lib/custom/stages/doxygen/doxygen.yml
+    parameters:
+      VARIANT: ${{ variant }}
 
 # - template: ../lib/custom/stages/coverage/generate_summary_coverage.yml
 #   parameters:

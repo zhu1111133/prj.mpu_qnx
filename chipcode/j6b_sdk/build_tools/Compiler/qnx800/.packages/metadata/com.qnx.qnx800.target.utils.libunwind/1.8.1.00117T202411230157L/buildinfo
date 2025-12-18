@@ -1,6 +1,0 @@
-JOB_NAME=OSR-libunwind-git_br-qnx-sdp-v1.8.0_be-800
-BUILD_NUMBER=117
-CODE LOCATION=git@gitlab.rim.net:qnx/osr/libunwind.git
-
-CODE REVISION=04f295d5d011bd75a6cd475f1c458f6fd5bcf60e
-

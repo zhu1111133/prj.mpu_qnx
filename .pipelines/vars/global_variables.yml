@@ -27,9 +27,21 @@ variables:
   - name: LOG_COMBINE_SCRIPT
     value: $(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_build_logs.sh
 
+# Variables for coverage threshold
+  - name: C0_THRESHOLD_PERCENTAGE
+    value: 75
+  - name: C1_THRESHOLD_PERCENTAGE
+    value: 75
+  - name: MCDC_THRESHOLD_PERCENTAGE
+    value: 75
+
 # Variables for build machine pool
   - name: default_pool
-    value: vmss-ubuntu-mpc4fw-large
+    value: mdp-mpc4-ubuntu-large
+  - name: medium_pool
+    value: mdp-mpc4-ubuntu-medium
+  - name: small_pool
+    value: mdp-mpc4-ubuntu-small
   - name: on_prem_pool
     value: onsite_ci_agents_linux
 
@@ -77,3 +89,13 @@ variables:
     value: $(containerCacheDirectory)/conan
   - name: CONAN_DOWNLOAD_CACHE_DIR
     value: $(CONAN_USER_HOME)/conan_download_cache
+
+# Variables for release artifactory release information
+  - name: artifactory_release_base_path
+    value: mpc4-generic-release-local/prj.mpu_qnx/
+  - name: artifactory_dev_base_path
+    value: mpc4-generic-develop-local/prj.mpu_qnx/
+  - name: artifactory_base_path
+    value: $(artifactory_release_base_path)
+  - name: artifactory_server_url
+    value: "https://artifactory-02.boschdevcloud.com/artifactory/"
