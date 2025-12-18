@@ -82,7 +82,11 @@ steps:
           exit 1
       fi
 
-      CLEAN_BASE_PATH=$(artifactory_base_path%/)
+      BASE_PATH_INPUT="$(artifactory_base_path)"
+      CLEAN_BASE_PATH="${BASE_PATH_INPUT%/}"
+
+      echo "Cleaned Base Path: $CLEAN_BASE_PATH"
+
       ARTIFACTORY_WILDCARD_PATH="${CLEAN_BASE_PATH}/$(RELEASE_VERSION)/output_*/ppj_fvg4_$(RELEASE_VERSION)_output.tar.gz"
 
       echo "Target: ${ARTIFACTORY_WILDCARD_PATH}"
