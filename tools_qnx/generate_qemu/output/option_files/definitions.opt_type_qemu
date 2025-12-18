@@ -1,0 +1,2 @@
+#define __RANDOM_OTHER_ENTROPY__ -l devr-virtio.so:mem=0xa003a00
+#define __STARTUP_OPTS__ -m 1G

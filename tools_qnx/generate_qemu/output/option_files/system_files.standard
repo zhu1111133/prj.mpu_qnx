@@ -1,0 +1,2 @@
+etc/systemupdate.sh=output/build/systemupdate.sh
+bin/diskimage=usr/bin/diskimage

@@ -23,13 +23,12 @@ ENV \
 
 # change shell
 SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
-# RUN \
-#     apt-get update && \
-#     apt-get install -y \
-#     # install project specific tools
-#     powershell-core\
-#     && \
-#     rm -rf /var/lib/apt/lists/*
+RUN \
+    apt-get update && \
+    apt-get install -y \
+    bridge-utils \
+    iproute2 \
+    qemu qemu-system qemu-user qemu-utils
 
 # Create non-root user
 # https://code.visualstudio.com/docs/remote/containers-advanced#_creating-a-nonroot-user
