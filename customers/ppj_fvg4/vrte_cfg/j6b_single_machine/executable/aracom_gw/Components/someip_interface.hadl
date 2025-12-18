@@ -664,7 +664,7 @@ package RB.VRTE.ADCC {
 	typedef ADAS_enum_ParkingDriOperateInd of uint8_t
 	typedef ADAS_enum_ParkingPauseInd of uint8_t
 	typedef ADAS_enum_MRACheckSts of uint8_t
-	typedef ADAS_arr_TrajectoryPoint of array<ADAS_strt_TrajectoryPoint>
+	typedef ADAS_arr_TrajectoryPoint of array<ADAS_strt_TrajectoryPoint, 64>
 	struct ADAS_strt_TrajectoryPoint{
 		m_Coordinate_X of Gen_val_Coordinate_X
 		m_Coordinate_Y of Gen_val_Coordinate_Y
