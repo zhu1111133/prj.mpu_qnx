@@ -81,8 +81,7 @@ include(${PROJ_ROOT}/cmake/Utility.cmake)
 include(${PROJ_ROOT}/cmake/Horizon-Config.cmake)
 
 
-set(VRTE_SDK_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_qnx/prebuilds/${TARGET_ARCHITECTURE}/sdk/ CACHE STRING "vrte sdk root path")
-set(VRTE_TOOL_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_tool_qnx8/ CACHE STRING "vrte tool path")
+set(VRTE_SDK_ROOT "$ENV{VRTE_SDK_ROOT}")
 set(ARXML_INTERFACE_ROOT_PATH ${PROJ_ROOT}/src/app/arxml/interfaces/)
 set(ARXML_EXECUTABLE_ROOT_PATH ${PROJ_ROOT}/src/app/arxml/executable/)
 set(ARXML_DEPLOY_ROOT_PATH ${PROJ_ROOT}/src/app/arxml/deployments/)
