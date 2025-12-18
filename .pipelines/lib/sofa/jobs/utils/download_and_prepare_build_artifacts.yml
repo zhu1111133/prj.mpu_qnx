@@ -24,26 +24,27 @@ steps:
     itemPattern: ${{ parameters.ITEM_PATTERN }}
   displayName: Download build artifacts of ${{ parameters.VARIANT.name }}
 
-${{ if eq(containsValue(parameters.ITEM_PATTERN, 'out.zip'), true) }}:
-  - task: ExtractFiles@1
-    inputs:
-      archiveFilePatterns: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/out.zip'
-      destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/'
+- task: ExtractFiles@1
+  inputs:
+    archiveFilePatterns: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/out.zip'
+    destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/'
+  condition: containsValue(parameters.ITEM_PATTERN, 'out.zip')
+  displayName: Extract out.zip to chipcode/j6b_sdk/
 
-${{ if eq(containsValue(parameters.ITEM_PATTERN, 'compile_commands_combined.json'), true) }} :
-  - bash: |
-      # First check if any compile_commands*.json files exist
-      if ! find $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }} -name "compile_commands*.json" -type f -quit; then
-        echo "##[warning] No compile_commands*.json files found in $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}. Skipping path replacement."
-        exit 0
+- bash: |
+    # First check if any compile_commands*.json files exist
+    if ! find $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }} -name "compile_commands*.json" -type f -quit; then
+      echo "##[warning] No compile_commands*.json files found in $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}. Skipping path replacement."
+      exit 0
+    fi
+
+    # Find all compile_commands*.json files and process each one
+    find $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }} -name "compile_commands*.json" -type f | while read -r file; do
+      echo "Processing file: $file"
+      sed -i "s|AGENT_LOCALPATH|$(Build.Repository.LocalPath)|g" "$file"
+      if [[ ${{ parameters.USE_ONPREM_AGENT }} ]]; then
+        sed -i "s|AzDevOps_azpcontainer|azure_azpcontainer|g" "$file"
       fi
-
-      # Find all compile_commands*.json files and process each one
-      find $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }} -name "compile_commands*.json" -type f | while read -r file; do
-        echo "Processing file: $file"
-        sed -i "s|AGENT_LOCALPATH|$(Build.Repository.LocalPath)|g" "$file"
-        if [[ ${{ parameters.USE_ONPREM_AGENT }} ]]; then
-          sed -i "s|AzDevOps_azpcontainer|azure_azpcontainer|g" "$file"
-        fi
-      done
-    displayName: Align all compile_commands*.json paths with current agent working directory
+    done
+  displayName: Align all compile_commands*.json paths with current agent working directory
+  condition: containsValue(parameters.ITEM_PATTERN, 'compile_commands_combined.json')
