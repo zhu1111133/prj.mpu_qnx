@@ -20,6 +20,43 @@ The following chapter describes all requirements for `system diag_app`.
 
    The software shall provide an API framework for MPU application software components to trigger read operations , as defined by the diag_app deployment.
 
+.. req-sw:: DoIP Configuration Parameters - The system shall support the following DoIP parameters as part of its configuration as per ISO 13400.
+   :id: REQ_SW_DIAG_DOIP_01
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: DoIP parameter list added
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Configuration Review,Software Test,System Test,Integration Test
+
+   The ECU shall support the following DoIP parameters as part of ISO 13400 compliant configuration and their required values shall be supported:
+
+   - **DoIpProtocolVersion = 3**
+   - **LogicalAddress = 1863**
+   - **Port = 13400**
+   - **EthernetName = dwceqos0**
+   - **VIN = 12345700000000000**
+   - **EID = 18451517470**
+   - **GID = 6614300000000**
+   - **TCP-InitialInactivityTime = 2.0s**
+   - **TCP-GeneralInactivityTime = 300s**
+   - **TCP-AliveCheckResponseTimeout = 0.5s**
+   - **MaxInitialVehicleAnnouncementTime = 0.1s**
+   - **VehicleAnnouncementInterval = 0.5s**
+   - **VehicleAnnouncementCount = 3**
+   - **GenericTpConnection_0 = SA: 1895, Echo: 6**
+   - **GenericTpConnection_1 = SA: 1927, Priority: 1**
+   - **GenericTpConnection_2 = SA: 1959, Priority: 0**
+   - **PHYSICAL TargetAddress = 1863**
+   - **FUNCTIONAL TargetAddresses = 57344 / 58368 / 61197**
+   - **MaxRequestBytes = 1048588 bytes**
+   - **TcpBufferSize = 131072 bytes**
+   - **OemSpecificRoutingActivationResponseBytesUsed = FALSE**
+   - **VehicleIdentificationSyncStatus = FALSE**
+   - **DoIpServerThreadPriority = 27**
+   - **DoIpServerThreadScheduler = 2**
+
 .. req-sw:: Receives diagnostic requests from MCU via IPC channel.
    :id: REQ_SW_DIAG_RX_IPC_DIAGNOSTIC_CHANNEL_01
    :da_safety_integrity: QM
@@ -170,9 +207,9 @@ The following chapter describes all requirements for `system diag_app`.
 
 .. _sw_requirements_diagnostics:
 
-=================================
+===============================
 DIAGNOSTICS Detailed Requirements
-=================================
+===============================
 
 .. contents:: Table of Contents
    :depth: 3
