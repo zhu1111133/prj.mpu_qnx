@@ -3699,7 +3699,8 @@
                 </STD-CPP-IMPLEMENTATION-DATA-TYPE>
                 <STD-CPP-IMPLEMENTATION-DATA-TYPE>
                   <SHORT-NAME>ADAS_arr_TrajectoryPoint</SHORT-NAME>
-                  <CATEGORY>VECTOR</CATEGORY>
+                  <CATEGORY>ARRAY</CATEGORY>
+                  <ARRAY-SIZE>64</ARRAY-SIZE>
                   <TEMPLATE-ARGUMENTS>
                     <CPP-TEMPLATE-ARGUMENT>
                       <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/ADCC/ADAS_strt_TrajectoryPoint</TEMPLATE-TYPE-REF>
