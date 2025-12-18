@@ -127,9 +127,9 @@ steps:
       mkdir -p "$DESTINATION_PATH"
       mv "$EXTRACT_DIR"/* "$DESTINATION_PATH"/
 
-      echo "📋 Copying boschadpter to chipcode build..."
-      mkdir -p "$FINAL_COPY_PATH"
-      cp -R "$DESTINATION_PATH/boschadpter" "$FINAL_COPY_PATH"
+      # echo "📋 Copying boschadpter to chipcode build..."
+      # mkdir -p "$FINAL_COPY_PATH"
+      # cp -R "$DESTINATION_PATH/boschadpter" "$FINAL_COPY_PATH"
 
       echo "✅ Artifacts prepared successfully!"
 
