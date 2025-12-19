@@ -75,7 +75,7 @@ stages:
                 OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/${{ variant.name }}_output"
                 
                 mkdir -p "$OUTPUT_DIR/logs"
-                cp -R "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/logs"/** "$OUTPUT_DIR/logs"
+                cp -R "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/log"/** "$OUTPUT_DIR/logs"
                 cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
                 cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/compile_commands_combined.json" "$OUTPUT_DIR/"
                 cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/xmodem_tools.tar.gz" "$OUTPUT_DIR/"
