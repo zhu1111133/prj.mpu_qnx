@@ -6,7 +6,6 @@
     "--aggressiveness-level high"
      ],
   "CODEOWNERS_FILE": "CODEOWNERS",
-  "MAXIMUM_PARALLEL_WORKERS": "8",
   "COVERITY_CLEANUP_ON_CREATE": "true",
   "ONLY_LAST_TEAM" : true,
   "COVERITY_EXPORT_FORMATS": "all",
