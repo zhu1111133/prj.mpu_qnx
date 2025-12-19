@@ -329,6 +329,6 @@ stages:
 #     gtest_check: true
 #     fast_check: true
 
-- template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
-  parameters:
-    VARIANTS: ${{ parameters.VARIANTS }}
+# - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
+#   parameters:
+#     VARIANTS: ${{ parameters.VARIANTS }}
