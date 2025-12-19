@@ -15,6 +15,13 @@
 #include <qh/log.h>
 
 /*
+ * temporal workaround for QNX hang caused by spinlock deadlock
+ * in camsys module pinning to core 0.
+ * formal fix will be released by HorizonRobotics in 1.0.0 SDK
+ */
+#define OSAL_DISABLE_DEBUG_LOG 1
+
+/*
  * @brief print crit log
  *
  * @param[in] fmt log format
