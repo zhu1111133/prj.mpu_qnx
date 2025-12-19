@@ -51,15 +51,15 @@ stages:
               echo "##vso[task.setvariable variable=TIMESTAMP]$(date +"%Y%m%d_%H%M%S")"
             displayName: 'Generate timestamp'
           # Download all build artifacts for each artifact type and variant
-          - task: DownloadPipelineArtifact@2
-            displayName: 'Download build_version_info'
-            inputs: 
-              source: 'current'
-              artifactName: VersionInfo
-              targetPath: $(Build.ArtifactStagingDirectory)/${{ variant.name }}/
-              continueOnError: true
-              name: download_${{ replace(replace(variant.name, '-', '_'), '.', '_') }}_versioninfo
           - ${{ each variant in parameters.VARIANTS }}:
+            - task: DownloadPipelineArtifact@2
+              displayName: 'Download build_version_info'
+              inputs: 
+                source: 'current'
+                artifactName: VersionInfo
+                targetPath: $(Build.ArtifactStagingDirectory)/${{ variant.name }}/
+                continueOnError: true
+                name: download_${{ replace(replace(variant.name, '-', '_'), '.', '_') }}_versioninfo
             - task: DownloadPipelineArtifact@2
               displayName: 'Download build_${{ variant.name }} artifact'
               inputs: 
