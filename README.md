@@ -147,15 +147,6 @@ Refer below link for MPU repo configuration and SW compilation,
 
 To build the complete SW refer the below commands
 
-#### Prerequesit:
-Conan environment preparation
-
-```
-conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug
-```
-
-
-
 #### ppj_fvg4 variant
 Compile in devcontainer and build SW from root
 
