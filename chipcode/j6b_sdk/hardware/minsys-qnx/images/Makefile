@@ -4,12 +4,7 @@ QCONFIG=qconfig.mk
 endif
 include $(QCONFIG)
 
-# Check QNX environment
-ifndef QNX_HOST
-$(error QNX_HOST is not set. Please source envsetup.sh first)
-endif
-
-HOST_MKIFS := $(QNX_HOST)/usr/bin/mkifs
+HOST_MKIFS := mkifs
 
 SUFFIXES := .build .ifs .bin
 

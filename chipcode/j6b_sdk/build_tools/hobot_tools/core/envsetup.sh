@@ -54,14 +54,6 @@ if [  "$qnx" = "y" ]; then
     source ${HR_TOP_DIR}/.config
 fi
 
-# Fix QTD_KEY_PATH to use relative path for mkifs
-export QTD_KEY_PATH="../../../device/horizon/j6/secure_keys_files/qtd_keys"
-
-# Add QNX tools to PATH
-if [ -n "$QNX_HOST" ]; then
-    export PATH="$QNX_HOST/usr/bin:$PATH"
-fi
-
 function printconfig()
 {
     if [ -n "$1" ];then
