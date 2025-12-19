@@ -21,6 +21,9 @@ cmake_minimum_required(VERSION 3.16)
 
 project(HelloWorld C CXX)
 
+set(protobuf_BUILD_PROTOC_BINARIES OFF CACHE BOOL "")
+set(protobuf_INSTALL OFF CACHE BOOL "")
+
 include(../cmake/common.cmake)
 
 # Proto file
@@ -46,13 +49,20 @@ endif()
 
 # Include generated *.pb.h files
 include_directories("${CMAKE_CURRENT_BINARY_DIR}")
+include_directories("${CMAKE_CURRENT_SOURCE_DIR}/gen")
 
 # hw_grpc_proto
+# Collect all source files from gen folder
+file(GLOB_RECURSE gen_sources "${CMAKE_CURRENT_SOURCE_DIR}/gen/*.cc" "${CMAKE_CURRENT_SOURCE_DIR}/gen/*.cpp")
+file(GLOB_RECURSE gen_headers "${CMAKE_CURRENT_SOURCE_DIR}/gen/*.h" "${CMAKE_CURRENT_SOURCE_DIR}/gen/*.hpp")
+
 add_library(hw_grpc_proto
-  ${hw_grpc_srcs}
-  ${hw_grpc_hdrs}
-  ${hw_proto_srcs}
-  ${hw_proto_hdrs})
+  # ${hw_grpc_srcs}
+  # ${hw_grpc_hdrs}
+  # ${hw_proto_srcs}
+  # ${hw_proto_hdrs}
+  ${gen_sources}
+  ${gen_headers})
 target_link_libraries(hw_grpc_proto
   absl::check
   # ${_REFLECTION}
@@ -61,7 +71,8 @@ target_link_libraries(hw_grpc_proto
 
 # Targets greeter_[async_](client|server)
 foreach(_target
-  greeter_client greeter_server
+  chery_server chery_client
+  # greeter_client greeter_server
   # greeter_callback_client greeter_callback_server
   # greeter_async_client greeter_async_client2 greeter_async_server
   )
