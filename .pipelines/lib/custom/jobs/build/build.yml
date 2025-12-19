@@ -67,6 +67,12 @@ steps:
 #   displayName: Coverity full check ${{ parameters.VARIANT.name }}
 #   continueOnError: true
 #   condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
+- bash: |
+    set -exo pipefail
+    # Combine all compile_commands.json files into one using the script
+    $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined_original.json'
+  displayName: Combine all compile_commands.json files inside boschadpter into one for archiving
+  continueOnError: true
 
 - bash: |
     set -exo pipefail
