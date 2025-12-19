@@ -51,6 +51,14 @@ stages:
               echo "##vso[task.setvariable variable=TIMESTAMP]$(date +"%Y%m%d_%H%M%S")"
             displayName: 'Generate timestamp'
           # Download all build artifacts for each artifact type and variant
+          - task: DownloadPipelineArtifact@2
+            displayName: 'Download build_version_info'
+            inputs: 
+              source: 'current'
+              artifactName: VersionInfo
+              targetPath: $(Build.ArtifactStagingDirectory)/${{ variant.name }}/
+              continueOnError: true
+              name: download_${{ replace(replace(variant.name, '-', '_'), '.', '_') }}_versioninfo
           - ${{ each variant in parameters.VARIANTS }}:
             - task: DownloadPipelineArtifact@2
               displayName: 'Download build_${{ variant.name }} artifact'
@@ -62,25 +70,17 @@ stages:
                 name: download_${{ replace(replace(variant.name, '-', '_'), '.', '_') }}
 
             - script: |
+                set -x
                 mkdir -p $(Build.ArtifactStagingDirectory)/${{ variant.name }}_output
                 OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/${{ variant.name }}_output"
-                BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
-
-                echo "Checking if BUILD_OUTPUT exists: $BUILD_OUTPUT"
-                ls -lah "$(dirname "$BUILD_OUTPUT")"  # List parent directory for debugging
-
-                if [ ! -d "$BUILD_OUTPUT" ]; then
-                    echo "Error: BUILD_OUTPUT directory does not exist."
-                    exit 1
-                fi
-
-                mkdir -p "$OUTPUT_DIR/img_packages"
-                mkdir -p "$OUTPUT_DIR/xmodem_tools"
-                cp -R "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/logs"/** "$OUTPUT_DIR/logs"
-                cp "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
-                cp "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compile_commands_combined.json" "$OUTPUT_DIR/"
-                cp -R "$BUILD_OUTPUT/img_packages"/* "$OUTPUT_DIR/img_packages"
-                cp -R "$BUILD_OUTPUT/xmodem_tools"/* "$OUTPUT_DIR/xmodem_tools"
+                
+                mkdir -p "$OUTPUT_DIR/logs"
+                cp -R "$(Build.ArtifactStagingDirectory)/logs"/** "$OUTPUT_DIR/logs"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/compile_commands_combined.json" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/xmodem_tools.tar.gz" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/img_packages.tar.gz" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/version.txt" "$OUTPUT_DIR/"
                 echo "Creating tar archive..."
                 tar --warning=no-file-changed -czf "${{ variant.name }}_${{parameters.sw_release_version}}_output.tar.gz" -C "$OUTPUT_DIR" .
 
