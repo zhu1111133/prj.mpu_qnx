@@ -57,7 +57,7 @@ stages:
     displayName: Coverity analysis full export report for ${{ parameters.VARIANT.name }}
     timeoutInMinutes: 120
     pool:
-      name: $(on_prem_pool)
+      name: $(default_pool)
     workspace:
       clean: all
     container: default_image
