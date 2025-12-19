@@ -79,16 +79,19 @@ public:
 private:
     FuncId changeSts(const StsId stsId);
     FuncId diagCreateFile(Message& msg);
+    FuncId diagFileResume(Message& msg);
     FuncId diagRequestDownloadFile(Message& msg);
     FuncId diagTransferData(Message& msg);
     FuncId diagTransferExit(Message& msg);
     void incExpectedTransferDataSeq();
     BlockSeqCheckedResult judgeDiagTransmittingDataSequence(UInt8 seq) const;
+    UInt64 getFileSize(const String& filePath);
 
 private:
     Map<MsgId, std::function<FuncId(Message&)>> m_idleMap{
         {MsgId::kError, std::bind(&FuncDownload::Error, this, std::placeholders::_1)},  /// function map kError: FuncIdle::Error
         {MsgId::kDiagRequestFile, std::bind(&FuncDownload::diagCreateFile, this, std::placeholders::_1)},
+        {MsgId::kDiagRequestFileResume, std::bind(&FuncDownload::diagFileResume, this, std::placeholders::_1)},
         {MsgId::kDiagRequestDownload, std::bind(&FuncDownload::diagRequestDownloadFile, this, std::placeholders::_1)},
     };
 
@@ -97,6 +100,7 @@ private:
         {MsgId::kDiagTransferData, std::bind(&FuncDownload::diagTransferData, this, std::placeholders::_1)},
         {MsgId::kDiagTransferExit, std::bind(&FuncDownload::diagTransferExit, this, std::placeholders::_1)},
         {MsgId::kDiagRequestFile, std::bind(&FuncDownload::diagCreateFile, this, std::placeholders::_1)},
+        {MsgId::kDiagRequestFileResume, std::bind(&FuncDownload::diagFileResume, this, std::placeholders::_1)},
         {MsgId::kDiagRequestDownload, std::bind(&FuncDownload::diagRequestDownloadFile, this, std::placeholders::_1)},
     };
 
