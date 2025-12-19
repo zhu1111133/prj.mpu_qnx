@@ -94,6 +94,7 @@ stages:
                 },
                 "sourceBranch": "refs/heads/develop",
                 "templateParameters": {
+                  "ctConfPaths": "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configfolders:6938184262e63b863fe76398:remote:latest",
                   "ciParams": "COMPONENT: TOL\nSTATUS: nightly\nHW_VERSION: EV5.0\nSW_VERSION: nightly_develop_$(Build.BuildId)\nARTIFACTORY_PATH: ARTIFACT_URL\nCOMMIT_HASH: $(Build.SourceVersion)"
                 }
               }
