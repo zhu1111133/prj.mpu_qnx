@@ -64,7 +64,12 @@ stages:
     condition: eq(${{ parameters.VARIANT.coverity.enabled }}, true)
 
     steps:
-    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+    - checkout: self
+      persistCredentials: true
+      clean: true
+      lfs: true
+      displayName: "Checkout Repository with Git LFS"
+    #- template: /.pipelines/lib/sofa/steps/utils/checkout.yml
     - template: ../../jobs/sca/coverity/coverity_full.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
