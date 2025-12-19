@@ -72,25 +72,25 @@ stages:
         USE_BUILD_ARTIFACTS: true
         ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverity.artifactory_upload }}
 
-  # - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:
-  #   - job: qac_full_${{ qac_variant }}
-  #     displayName: Helix QAC full analysis for ${{ qac_variant }}
-  #     timeoutInMinutes: 240
-  #     pool:
-  #       name: $(default_pool)
-  #     workspace:
-  #       clean: all
-  #     container: default_image
-  #     condition: eq(${{ parameters.VARIANT.qac.enabled }}, true)
+  - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:
+    - job: qac_full_${{ qac_variant }}
+      displayName: Helix QAC full analysis for ${{ qac_variant }}
+      timeoutInMinutes: 240
+      pool:
+        name: $(default_pool)
+      workspace:
+        clean: all
+      container: default_image
+      condition: eq(${{ parameters.VARIANT.qac.enabled }}, true)
 
-  #     steps:
-  #     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-  #     - template: ../../jobs/sca/qac/qac_full.yml
-  #       parameters:
-  #         VARIANT: ${{ parameters.VARIANT }}
-  #         QAC_VARIANT: ${{ qac_variant }}
-  #         USE_BUILD_ARTIFACTS: false
-  #         ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.qac.artifactory_upload }}
+      steps:
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+      - template: ../../jobs/sca/qac/qac_full.yml
+        parameters:
+          VARIANT: ${{ parameters.VARIANT }}
+          QAC_VARIANT: ${{ qac_variant }}
+          USE_BUILD_ARTIFACTS: true
+          ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.qac.artifactory_upload }}
 
   #   - job: qac_diff_check_and_jira_automation_${{ qac_variant }}
   #     displayName: QAC quality diff check and JIRA ticket automation for ${{ qac_variant }}
