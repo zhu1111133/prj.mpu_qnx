@@ -34,10 +34,27 @@ else()
     endif()
 endif()
 
-set(QNX_INSTALL_PATH "$ENV{HR_TOP_DIR}/install/etc")
+# Set HR_TOP_DIR if not provided by environment
+if(NOT DEFINED ENV{HR_TOP_DIR} OR "$ENV{HR_TOP_DIR}" STREQUAL "")
+    set(HR_TOP_DIR "${ROOT_PROJECT_PATH}/chipcode/j6b_sdk")
+    message(STATUS "HR_TOP_DIR not set, using default: ${HR_TOP_DIR}")
+else()
+    set(HR_TOP_DIR "$ENV{HR_TOP_DIR}")
+    message(STATUS "Using HR_TOP_DIR from environment: ${HR_TOP_DIR}")
+endif()
+
+set(QNX_INSTALL_PATH "${HR_TOP_DIR}/install/etc")
+
+# Ensure target directory exists
+add_custom_command(
+    OUTPUT ${QNX_INSTALL_PATH}
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${QNX_INSTALL_PATH}
+    COMMENT "Creating install directory: ${QNX_INSTALL_PATH}"
+)
 
 add_custom_target(
     copy_firewall_conf ALL
+    DEPENDS ${QNX_INSTALL_PATH}
     COMMAND ${CMAKE_COMMAND} -E copy ${FILES_TO_INSTALL} ${QNX_INSTALL_PATH}/pf.conf
     COMMENT "Copying CPJ Ghac firewall configuration: ${FILES_TO_INSTALL} to ${QNX_INSTALL_PATH}/pf.conf"
     COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_SOURCE_FILE} ${QNX_INSTALL_PATH}/pf_bosch.conf
