@@ -28,6 +28,8 @@ steps:
     inputs:
       archiveFilePatterns: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/out.zip'
       destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/'
+      cleanDestinationFolder: false
+      overwriteExistingFiles: true
     condition: eq('${{ parameters.ITEM_PATTERN }}', 'out.zip')
     displayName: Extract build artifacts out.zip of ${{ parameters.VARIANT.name }}
 
