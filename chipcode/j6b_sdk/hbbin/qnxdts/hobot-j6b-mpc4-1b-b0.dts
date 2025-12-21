@@ -145,7 +145,7 @@
 		pinconf_a {
 			pins = "peri_xtalo1_25m", "peri_qspi_sck", "peri_qspi_csn",
 			       "peri_qspi_si_io0", "peri_qspi_so_io1", "peri_qspi_wp_io2";
-			drive-strength = <8>;
+			drive-strength = <2>;
 			bias-disable;
 		};
 		pinmux_b {
@@ -154,7 +154,7 @@
 		};
 		pinconf_b {
 			pins = "peri_qspi_hold_io3";
-			drive-strength = <8>;
+			drive-strength = <2>;
 			bias-pull-down;
 		};
 		pinmux_c {
