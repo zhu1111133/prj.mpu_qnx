@@ -1,0 +1,23 @@
+import RB.VRTE.UCM.SafetyConditionsVectorType
+import RB.VRTE.UCM.SafetyStatesVectorType
+import RB.VRTE.UCM.ApplicationErrorType
+import AUTOSAR.StdTypes.bool
+
+package ara_ucm.pkgmgr {
+
+
+	interface VehicleStateManager namespace ara.ucm.pkgmgr {
+
+		field SafetyConditions of SafetyConditionsVectorType(get notify)
+
+		method SafetyState(in SafetyState of SafetyStatesVectorType, out error_code of ApplicationErrorType)
+
+		method VehicleCheck(in VehicleCheckResolution of bool, out error_code of ApplicationErrorType)
+	}
+}
+
+package vehicle_state_manager {
+		component VehicleStateManager {
+			provide VehicleStateManager id single for VehicleStateManager
+		}
+}
