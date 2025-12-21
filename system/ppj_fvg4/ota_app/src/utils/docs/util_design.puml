@@ -1,0 +1,13 @@
+@startuml
+/' Objects '/
+
+
+
+class logger {
+}
+
+class logwrapper {
+}
+
+
+@enduml
