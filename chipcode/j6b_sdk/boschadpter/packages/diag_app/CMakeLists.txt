@@ -47,8 +47,8 @@ set(INSTALL_PATH ".")
 message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 
-add_subdirectory(${ROOT_PROJECT_PATH}/system/diag_app diag_app_prj)
-
+# add_subdirectory(${ROOT_PROJECT_PATH}/system/diag_app diag_app_prj)
+add_subdirectory(${ROOT_PROJECT_PATH}/system/${CUSTOMER_VARIANT}/diag_app diag_app_prj)
 
 
 
