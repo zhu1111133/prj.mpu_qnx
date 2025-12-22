@@ -1,7 +1,0 @@
-import com.bosch.wave3.param.ParamInterfacePackage
-
-package param_app{
-    component Param_app{
-        provide pp_ParamInterfacePackage for ParamInterfacePackage
-    }
-}
