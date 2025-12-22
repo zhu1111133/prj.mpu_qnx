@@ -224,7 +224,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
 
-   The software shall support the $38 service 03 mode to handle the Resume file request.
+   The software shall support the $38 service 06 mode to handle the Resume file request.
 
    The request and response message format is as below:
    
