@@ -2271,12 +2271,12 @@ dwceqos_attach(device_t dev)
 	}
 	sc->vco = DWCEQOS_GET_CLK_FREQ(dev, DWCEQOS_MAC_CLK);
 
-	if (dwceqos_reset(dev) != 0) {
-		device_printf(dev, "Can't reset the dwceqos MAC\n");
-		dump_mac_regs(dev);
-		error = ENXIO;
-		goto fail;
-	}
+	// if (dwceqos_reset(dev) != 0) {
+	// 	device_printf(dev, "Can't reset the dwceqos MAC\n");
+	// 	dump_mac_regs(dev);
+	// 	error = ENXIO;
+	// 	goto fail;
+	// }
 
 	/* CRC */
 	WRITE4(sc, MAC_CFG, ACS | CST);
@@ -2383,6 +2383,13 @@ dwceqos_attach(device_t dev)
 			goto fail;
 		}
 		sc->mii_softc = NULL;
+	}
+
+	if (dwceqos_reset(dev) != 0) {
+		device_printf(dev, "Can't reset the dwceqos MAC\n");
+		dump_mac_regs(dev);
+		error = ENXIO;
+		goto fail;
 	}
 
 	dwceqos_safety_feat_config(sc, 1U, ETH_BUS_CLK);
