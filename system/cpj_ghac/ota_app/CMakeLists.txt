@@ -86,7 +86,7 @@ set(ARXML_INTERFACE_ROOT_PATH ${PROJ_ROOT}/src/app/arxml/interfaces/)
 set(ARXML_EXECUTABLE_ROOT_PATH ${PROJ_ROOT}/src/app/arxml/executable/)
 set(ARXML_DEPLOY_ROOT_PATH ${PROJ_ROOT}/src/app/arxml/deployments/)
 
-set(J6B_SDK_PATH ${PROJ_ROOT}/../../chipcode/j6b_sdk)
+set(J6B_SDK_PATH ${PROJ_ROOT}/../../../chipcode/j6b_sdk)
 set(DRIVE_UPDATE_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
 set(DRIVE_UPDATE_DEV_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
 
@@ -103,7 +103,7 @@ if(ENABLE_QNX)
     add_definitions(-DVRTE_VER2408)
 endif(ENABLE_QNX)
 
-set(J6B_SDK_PATH ${PROJ_ROOT}/../../chipcode/${J6B_SDK_NAME})
+set(J6B_SDK_PATH ${PROJ_ROOT}/../../../chipcode/${J6B_SDK_NAME})
 set(DRIVE_UPDATE_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/${CUR_PREBUILD_LIB_DIR}/libHBre/)
 set(DRIVE_UPDATE_DEV_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/${CUR_PREBUILD_LIB_DIR}/libHBre/)
 #include Horizon-Config.cmake after we set J6B_SDK_PATH
@@ -111,7 +111,7 @@ include(${PROJ_ROOT}/cmake/Horizon-Config.cmake)
 ################################################################################
 ## Extract Git SHA
 ################################################################################
-IF (EXISTS ${PROJ_ROOT}/../../.git)
+IF (EXISTS ${PROJ_ROOT}/../../../.git)
     FIND_PACKAGE(Git)
     IF (GIT_FOUND)
         EXECUTE_PROCESS(
@@ -125,7 +125,7 @@ IF (EXISTS ${PROJ_ROOT}/../../.git)
         SET(GIT_COMMIT_HASH 0)
         MESSAGE(STATUS "Git version not found, GIT_COMMIT_HASH set to 0")
     ENDIF (GIT_FOUND)
-ENDIF (EXISTS ${PROJ_ROOT}/../../.git)
+ENDIF (EXISTS ${PROJ_ROOT}/../../../.git)
 
 ################################################################################
 ## platform os specific
@@ -139,7 +139,7 @@ endif(ENABLE_AUTOSAR)
 
 
 
-get_filename_component(TOP_PROJECT_DIR ${PROJ_ROOT}/../.. ABSOLUTE)
+get_filename_component(TOP_PROJECT_DIR ${PROJ_ROOT}/../../.. ABSOLUTE)
 
 ################################################################################
 ## Build directories
