@@ -87,6 +87,8 @@ public:
         : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagRequestFile)}
         , m_fileSize{0}
         , m_filepath{""}
+        , m_workMode{0}
+        , m_dataFormat{0}
 
     {
     }
@@ -108,9 +110,74 @@ public:
         m_fileSize = filesize;
     }
 
+    UInt16 workMode() const
+    {
+        return m_workMode;
+    }
+
+    void setWorkMode(UInt16 workmode)
+    {
+        m_workMode = workmode;
+    }
+
+    UInt8 dataFormat() const
+    {
+        return m_dataFormat;
+    }
+
+    void setdataFormat(UInt8 dataformat)
+    {
+        m_dataFormat = dataformat;
+    }
 private:
     UInt64 m_fileSize;
     String m_filepath;
+    UInt16 m_workMode;
+    UInt8  m_dataFormat;
+};
+
+class DiagRequestFileResumeReq : public MessageDiag /*PRQA S 0204 EOF*/
+{
+public:
+    DiagRequestFileResumeReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagRequestFileResume)}
+        , m_fileSize{0}
+        , m_filepath{""}
+        , m_dataForamt{0}
+
+    {
+    }
+    String filepath() const
+    {
+        return m_filepath;
+    }
+    void setFilepath(const String& filepath)
+    {
+        m_filepath = filepath;
+    }
+
+    UInt64 fileSize() const
+    {
+        return m_fileSize;
+    }
+    void setFileSize(UInt64 filesize)
+    {
+        m_fileSize = filesize;
+    }
+
+    UInt8 dataFormat() const
+    {
+        return m_dataForamt;
+    }
+    void setDataFormat(UInt8 dataformat)
+    {
+        m_dataForamt = dataformat;
+    }
+
+private:
+    UInt64 m_fileSize;
+    String m_filepath;
+    UInt8 m_dataForamt;
 };
 
 class DiagTransferDataReq : public MessageDiag
@@ -160,9 +227,45 @@ public:
 class DiagRequestFileRes : public MessageDiag
 {
 public:
-    DiagRequestFileRes()
+    DiagRequestFileRes(UInt16 workmode, UInt8 dataformat)
         : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile)}
         , m_filepath{""}
+        , m_workmode{workmode}
+        , m_dataformat{dataformat}
+
+    {
+    }
+    String filepath() const
+    {
+        return m_filepath;
+    }
+    void setFilepath(const String& filepath)
+    {
+        m_filepath = filepath;
+    }
+    UInt16 workmode() const
+    {
+        return m_workmode;
+    }
+
+    UInt8 dataformat() const
+    {
+        return m_dataformat;
+    }
+private:
+    String m_filepath;
+    UInt16 m_workmode;
+    UInt8  m_dataformat;
+};
+
+class DiagRequestFileResumeRes : public MessageDiag
+{
+public:
+    DiagRequestFileResumeRes(UInt64 fileposition, UInt8 dataformat)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFileResume)}
+        , m_filepath{""}
+        , m_fileposition{fileposition}
+        , m_dataformat{dataformat}
 
     {
     }
@@ -175,8 +278,20 @@ public:
         m_filepath = filepath;
     }
 
+    UInt64 fileposition() const
+    {
+        return m_fileposition;
+    }
+
+    UInt8 dataformat() const
+    {
+        return m_dataformat;
+    }
+
 private:
     String m_filepath;
+    UInt64 m_fileposition;
+    UInt8 m_dataformat;
 };
 
 class DiagRequestDownloadRes : public MessageDiag
