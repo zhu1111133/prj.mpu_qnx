@@ -396,6 +396,35 @@ public:
         const String FLAG{"NeedNotifyResult"};
         return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
     }
+    
+    // - add for resume feature for 38 service - file download flag
+    // - File download start, set to true
+    // - File download finished, set to false
+    static void setFileDownloadFlag(const Persistence::Ptr& per, Bool value)
+    {
+        const String FLAG{"FileDownloadFlag"};
+        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
+    }
+    static Bool getFileDownloadFlag(const Persistence::Ptr& per, Bool defaultValue)
+    {
+        const String FLAG{"FileDownloadFlag"};
+        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+    }
+
+    // - add for resume feature during 36 service - file download flag
+    // - Accumulate the size of 36 blocks already received
+    static void setFileDownloadedSize(const Persistence::Ptr& per, UInt64 value)
+    {
+        const String FLAG{"FileDownloadedSize"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+
+    static UInt64 getFileDownloadedSize(const Persistence::Ptr& per, UInt64 defaultValue)
+    {
+        const String FLAG{"FileDownloadedSize"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+
 };
 
 }  // namespace otaclient

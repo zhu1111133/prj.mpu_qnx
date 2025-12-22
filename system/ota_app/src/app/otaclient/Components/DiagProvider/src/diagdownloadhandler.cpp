@@ -60,11 +60,19 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDownloadHandler::transferFile(UDS
     Future<UDS_38_RequestingtoTransferFileAck> f = p.get_future();
 
     auto msgPtr = std::make_unique<DiagRequestFileReq>();
-    Log_Info(m_paraRef.log) << "ignore the path that send by 38, use the default path:" << ota_paths::SW_PACKAGE_PATH;
-    msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+    //Log_Info(m_paraRef.log) << "ignore the path that send by 38, use the default path:" << ota_paths::SW_PACKAGE_PATH;
+    //msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+    // For PF, will use the path and name form 38 payload
+    String filePathStr(transferFile.filePath.begin(), transferFile.filePath.end());
+    Log_Info(m_paraRef.log) << "use the path that send by 38 download mode:" << filePathStr;
+    msgPtr->setFilepath(filePathStr);
     // ToDo get the file size
     msgPtr->setFileSize(transferFile.fileSize);
-
+    // Set work mode
+    msgPtr->setWorkMode(static_cast<UInt16>(transferFile.workmode));
+    // Set data format
+    msgPtr->setdataFormat(transferFile.dataForamt);
+    
     const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
     m_providerPtr->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
@@ -193,19 +201,23 @@ void DiagDownloadHandler::diagRequestingtoDownloadRes(const Message& msg)
     }
 }
 
-void DiagDownloadHandler::diagRequestingtoTransferFileRes(const Message& msg)
+void DiagDownloadHandler::diagRequestingtoTransferFileRes(Message& msg)
 {
     STUB;
+    UInt16 servicemode = 0;
     UDS_38_RequestingtoTransferFileAck udsRequestingtoTransferFileAck{};
-    udsRequestingtoTransferFileAck.workmode = WorkMode::ReplaceFile;
 
-    // if (!msg.isError()) {
-    //     DiagRequestFileRes& diagRequestFileRes = static_cast<DiagRequestFileRes&>(msg);
-    //     std::ignore = diagRequestFileRes;
-    // }
-    // else {
-    //     // ToDo Error handler
-    // }
+    if (!msg.isError()) {
+        
+        const DiagRequestFileRes* const diagRequestFileRes = dynamic_cast<DiagRequestFileRes*>(&msg);
+        //std::ignore = diagRequestFileRes;
+        udsRequestingtoTransferFileAck.workmode = static_cast<WorkMode>(diagRequestFileRes->workmode());
+        udsRequestingtoTransferFileAck.dataFormat = diagRequestFileRes->dataformat();
+        
+    }
+    else {
+        // ToDo Error handler
+    }
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
 
