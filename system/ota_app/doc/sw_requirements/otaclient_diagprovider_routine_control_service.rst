@@ -1,12 +1,12 @@
-.. _ota_dia_routine_control_Software_install:
+.. _otaclient_diagprovider_routine_control_service:
 
-OTA DIA Routine control - software install
+OTA DIA Routine control Service
 ==========================================
 RoutineControl (0x31) Service
 The routine control service 0x31 is used by the tester to start, stop, and request results for calibration routines in ECU memory.
-The following chapter describes all requirements for `OTA dia routine control software install`.
+The following chapter describes all requirements for `OTA dia routine control service`.
 
-.. req-sw:: RoutineControl service for software install
+.. req-sw:: RoutineControl service for programming dependency check
    :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_01
    :da_safety_integrity: QM
    :derives:
@@ -17,7 +17,51 @@ The following chapter describes all requirements for `OTA dia routine control so
    :da_status: Submitted
    :da_verification_criteria: a)ECU power up(MCU and MPU)
                               b)Enter 10 02
-                              c)download the software package by 34/36/37
+                              c)Send 31 01 FF 01
+                              d)positive response is expected
+   :da_cfr_index: Low
+
+   The SW shall send a positive response for the subfunction 01 (StartRoutine) when a valid routine identifier is provided and the routine is successfully stopped.
+
+   .. code-block:: text
+
+      Send: 31 01 FF 01
+      Recv: 71 01 FF 01 00
+
+.. req-sw:: RoutineControl service for signature verify
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_02
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a)ECU power up(MCU and MPU)
+                              b)Enter 10 02
+                              c)Send 31 01 DD 02 XX XX XX ... (384 byte of RSA3K data)
+                              d)positive response is expected
+   :da_cfr_index: Low
+
+   The SW shall send a positive response for the subfunction 01 (StartRoutine) when a valid routine identifier is provided and the routine is successfully stopped.
+
+   .. code-block:: text
+
+      Send: 31 01 DD 02 XX XX XX ... (384 byte of RSA3K data)
+      Recv: 71 01 DD 02 00
+
+.. req-sw:: RoutineControl service for software install
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_03
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a)ECU power up(MCU and MPU)
+                              b)Enter 10 02
+                              c)download the software package by 34/36/37 or 38/36/37
                               d)Send 31 01 DD 03
                               e)positive response is expected
    :da_cfr_index: Low
@@ -29,9 +73,8 @@ The following chapter describes all requirements for `OTA dia routine control so
       Send: 31 01 DD 03
       Recv: 71 01 DD 03 00
 
-
 .. req-sw:: RoutineControl service for diagnostics-Invalid subfunction
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_02
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_04
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -53,7 +96,7 @@ The following chapter describes all requirements for `OTA dia routine control so
 
 
 .. req-sw:: RoutineControl service for diagnostics-Invalid message length
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_03
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_05
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -75,7 +118,7 @@ The following chapter describes all requirements for `OTA dia routine control so
 
 
 .. req-sw:: RoutineControl service for diagnostics : Invalid message length
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_04
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_06
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
