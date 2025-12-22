@@ -44,5 +44,6 @@ set(INSTALL_PATH ".")
 message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 
-add_subdirectory(${ROOT_PROJECT_PATH}/system/persistency_manager persistency_manager_prj)
+# add_subdirectory(${ROOT_PROJECT_PATH}/system/persistency_manager persistency_manager_prj)
+add_subdirectory(${ROOT_PROJECT_PATH}/system/platform/persistency_manager persistency_manager_prj)
 
