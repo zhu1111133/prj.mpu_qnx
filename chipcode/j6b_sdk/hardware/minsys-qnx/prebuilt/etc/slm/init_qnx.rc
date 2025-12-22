@@ -175,11 +175,6 @@ service global_time /system/sbin/global_time
 service dumper /usr/sbin/dumper -d /log/coredump -N 5
     type dumper_t
 
-service pinctrl_adaption /bin/pinctrl.sh
-    depend service pinctrl
-    waitfor /sys/class/boardinfo/adc_boardid
-    oneshot
-
 service eth /system/sbin/io-sock -m fdt -m phy_fdt -d dwceqos
     depend service pinctrl
     waitfor /dev/io-sock/devs-dwceqos.so/dwceqos0
@@ -259,6 +254,12 @@ service remoteproctsync /system/bin/hrut_remoteproc_timesync
     depend service remoteproc
     type hrut_remoteproc_timesync_t
     id 1001 1001
+
+service pinctrl_adaption /bin/pinctrl.sh
+    depend service pinctrl
+    depend service eth_ready
+    waitfor /sys/class/boardinfo/adc_boardid
+    oneshot
 
 service ptp /system/sbin/ptp
     depend service eth_ready
