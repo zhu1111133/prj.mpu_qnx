@@ -29,6 +29,7 @@ bool write_pattern_file(const char* path)
 
     while (written < FILE_SIZE)
     {
+        std::cout << "[eMMC Test] Writing pattern file started..\n";
         ssize_t ret = write(fd, &pattern, sizeof(pattern));
         if (ret != sizeof(pattern))
         {
@@ -62,7 +63,7 @@ bool write_random_file(const char* path)
     {
         for (auto& b : buffer)
             b = dist(gen);
-
+        std::cout << "[eMMC Test] Writing random file started..\n";
         size_t to_write = std::min(buffer.size(), FILE_SIZE - written);
         ssize_t ret = write(fd, buffer.data(), to_write);
 
@@ -96,7 +97,7 @@ bool verify_pattern_file(const char* path)
 
     uint16_t expected = 0x55AA;
     uint16_t value;
-
+    std::cout << "[eMMC Test] Pattern file verification started..\n";
     while (read(fd, &value, sizeof(value)) == sizeof(value))
     {
         if (value != expected)
