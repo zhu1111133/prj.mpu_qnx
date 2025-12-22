@@ -226,7 +226,7 @@
 				pinconf_a {
 					groups = "peri_xtalo1_25m", "peri_qspi_sck", "peri_qspi_csn",
 					       "peri_qspi_si_io0", "peri_qspi_so_io1", "peri_qspi_wp_io2";
-					drive-strength = <8>;
+					drive-strength = <2>;
 					bias-disable;
 					low-power-enable;//3.3v ->1.8
 				};
@@ -236,7 +236,7 @@
 				};
 				pinconf_b {
 					groups = "peri_qspi_hold_io3";
-					drive-strength = <8>;
+					drive-strength = <2>;
 					bias-pull-down;
 				};
 				pinmux_c {
