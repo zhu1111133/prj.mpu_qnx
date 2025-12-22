@@ -21,8 +21,13 @@ class Mpc4MpuConanfile(ConanFile):
     name = "mpc4_mpu"
     settings = "os", "compiler", "arch", "build_type"
 
-    # contains the name of the variant used for build folder and preset
-    variant_name = ""
+    # Customer Project Name, ex: ppj_fvg4, cpj_*** (In business view, ppj_fvg4 is also a customer project)
+    # Project variant: maybe has more than one variant in project customer
+    customer_project = ""
+    project_variant  = "" # Reserved Slot
+
+    # target of building: contains the name of the variant used for build folder and preset
+    build_target = ""
     # coco_build active
     coco_build = False
 
@@ -47,15 +52,18 @@ class Mpc4MpuConanfile(ConanFile):
             self.default_build_options = { "ra6_btc/*:coco": self.coco_build}
 
     def layout(self):
+        # get customer project name
+        self.customer_project = str(self.conf.get("user.mpc4_mcu:customer_project", ''))
+
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
             if self.coco_build:
-                self.variant_name = "coco_gcc"
+                self.build_target = "coco_gcc"
             else:
-                self.variant_name = "ut_gcc"
-            self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.variant_name)
+                self.build_target = "ut_gcc"
+            self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.build_target)
         if self.conf.get("user.mpc4_mpu:doxygen_build_enabled", False):
-            self.variant_name = "doxygen_ppj_fvg4"
-            self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.variant_name)
+            self.build_target = "doxygen_ppj_fvg4"
+            self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.build_target)
 
     def requirements(self):
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
@@ -117,12 +125,14 @@ class Mpc4MpuConanfile(ConanFile):
             if self.conf.get("user.mpc4_mpu:doxygen_build_enabled", False):
                 tc.variables["RA6_ENABLE_DOXYGEN"] = "ON"
 
+            tc.variables["MPC4_MPU_CUSTOMER_PROJECT"] = str(self.customer_project)
+
             if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
                 tc.variables["MPC4_MPU_UNIT_TEST_ENABLED"] = "ON"
 
             tc.generate()
 
-            self.rabbit_generate_cmake_presets(alias=self.variant_name)
+            self.rabbit_generate_cmake_presets(alias=self.build_target)
             self.rabbit_generate_dependencies_info()
 
             CMakeDeps(self).generate()

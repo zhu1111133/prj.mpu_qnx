@@ -1,4 +1,5 @@
 include(ut_gcc)
 
 [conf]
+user.mpc4_mcu:customer_project=ppj_fvg4
 user.mpc4_mpu:code_coverage_enabled=True

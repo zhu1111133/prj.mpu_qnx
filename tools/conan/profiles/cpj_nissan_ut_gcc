@@ -2,4 +2,5 @@ include(gcc-12.3-linux-x86_64)
 include(inc/ra6_btc)
 
 [conf]
+user.mpc4_mcu:customer_project=cpj_nissan
 user.mpc4_mpu:unit_test_enabled=True
