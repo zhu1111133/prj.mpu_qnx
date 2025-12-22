@@ -191,7 +191,6 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
-    }
     case DID_SW_VERSION: {
         String strData{""};
         handleSwVersionRead(strData);
