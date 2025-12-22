@@ -1,0 +1,14 @@
+# *************************************************************************
+# *                                                                       *
+# *                      ROBERT BOSCH GMBH                                *
+# *                          STUTTGART                                    *
+# *                                                                       *
+# *          Alle Rechte vorbehalten - All rights reserved                *
+# *                                                                       *
+# *************************************************************************
+
+# cpj_ghac customer specific configuration
+source "boschadpter/packages/diag_app/Kconfig"
+source "boschadpter/packages/secmanager/Kconfig"
+source "boschadpter/packages/ota/Kconfig"
+source "boschadpter/packages/persistency_manager/Kconfig"
