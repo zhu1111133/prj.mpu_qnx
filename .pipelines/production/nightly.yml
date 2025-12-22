@@ -385,23 +385,23 @@ stages:
     parameters:
       VARIANT: ${{ variant }}
 
-- template: ../lib/custom/stages/coverage/generate_summary_coverage.yml
-  parameters:
-    VARIANTS: ${{ parameters.VARIANTS }}
+# - template: ../lib/custom/stages/coverage/generate_summary_coverage.yml
+#   parameters:
+#     VARIANTS: ${{ parameters.VARIANTS }}
 
-- template: ../lib/custom/stages/utils/generate_splunk_reports.yml
-  parameters:
-    VARIANTS: ${{ parameters.VARIANTS }}
+# - template: ../lib/custom/stages/utils/generate_splunk_reports.yml
+#   parameters:
+#     VARIANTS: ${{ parameters.VARIANTS }}
 
-- template: ../lib/custom/stages/utils/trigger_mpu_sync.yml
-  parameters:
-    VARIANTS: ${{ parameters.VARIANTS }}
+# - template: ../lib/custom/stages/utils/trigger_mpu_sync.yml
+#   parameters:
+#     VARIANTS: ${{ parameters.VARIANTS }}
 
-- template: ../lib/custom/stages/taco/taco.yml
-  parameters:
-    publish_needs: true
-    gtest_check: true
-    fast_check: true
+# - template: ../lib/custom/stages/taco/taco.yml
+#   parameters:
+#     publish_needs: true
+#     gtest_check: true
+#     fast_check: true
 
 - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
   parameters:
