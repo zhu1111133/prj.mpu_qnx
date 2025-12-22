@@ -347,6 +347,12 @@ FuncId FuncIdle::diagRequestFile(const Message& msg) const
     return FuncId::kDownload;
 }
 
+FuncId FuncIdle::diagRequestFileResume(const Message& msg) const
+{
+    std::ignore = msg;
+    return FuncId::kDownload;
+}
+
 FuncId FuncIdle::diagRequestDownload(const Message& msg) const
 {
     std::ignore = msg;

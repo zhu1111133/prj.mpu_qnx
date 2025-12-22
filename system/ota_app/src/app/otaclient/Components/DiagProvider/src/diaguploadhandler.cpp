@@ -69,7 +69,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
     // reset read file counter
     m_blockCounter = 0u;
     const String filePath{transferFile.filePath.begin(), transferFile.filePath.end()};
-    Log_Info(m_paraRef.log) << "the path that send by 38, use the path:" << filePath;
+    Log_Info(m_paraRef.log) << "the path that send by 38 upload mode, use the path:" << filePath;
     UDS_38_RequestingtoTransferFileAck ack{};
 
     if (isInWhilteList(m_pathMasterWhileList, filePath)) {
