@@ -27,3 +27,23 @@ FileNotFoundError: KMS key config not found: /home/tfa2kor/ws/system/security/km
 [INFO] 2025-12-22 13:08:21,713 - root - Loading ecupkiclient library
 [ERROR] 2025-12-22 13:08:21,743 - root - KMS ECUPKI Error -1804: [No ESCRYPT smart card found.]
 [INFO] 2025-12-22 13:08:21,744 - root - Deinitializing KMS ECUPKI
+[INFO] 2025-12-22 14:07:18,473 - root - Resolved KMS key_id=6506198 use_case=SigKey_use_case_id.PATITION_OTA_SIGN_KEY
+[INFO] 2025-12-22 14:07:18,473 - root - Initializing KMS ECUPKI Proxy
+[INFO] 2025-12-22 14:07:18,473 - root - Loading ecupkiclient library
+[INFO] 2025-12-22 14:07:23,102 - root - Certificate retrieval started
+[INFO] 2025-12-22 14:07:29,557 - root - Certificate retrieved successfully (len=287 bytes, key_id=6506198)
+[INFO] 2025-12-22 14:07:29,558 - root - Resolved KMS key_id=6506198 use_case=SigKey_use_case_id.PATITION_OTA_SIGN_KEY
+[INFO] 2025-12-22 14:07:29,558 - root - Initializing KMS ECUPKI Proxy
+[INFO] 2025-12-22 14:07:34,359 - root - Signature generation started
+[INFO] 2025-12-22 14:07:40,631 - root - Signature generated successfully (len=64 bytes, key_id=6506198)
+[INFO] 2025-12-22 14:07:40,851 - root - Deinitializing KMS ECUPKI
+[INFO] 2025-12-22 14:09:23,170 - root - Resolved KMS key_id=6506198 use_case=SigKey_use_case_id.PATITION_OTA_SIGN_KEY
+[INFO] 2025-12-22 14:09:23,170 - root - Initializing KMS ECUPKI Proxy
+[INFO] 2025-12-22 14:09:23,170 - root - Loading ecupkiclient library
+[INFO] 2025-12-22 14:09:27,728 - root - Certificate retrieval started
+[INFO] 2025-12-22 14:09:34,169 - root - Certificate retrieved successfully (len=287 bytes, key_id=6506198)
+[INFO] 2025-12-22 14:09:34,171 - root - Resolved KMS key_id=6506198 use_case=SigKey_use_case_id.PATITION_OTA_SIGN_KEY
+[INFO] 2025-12-22 14:09:34,171 - root - Initializing KMS ECUPKI Proxy
+[INFO] 2025-12-22 14:09:38,935 - root - Signature generation started
+[INFO] 2025-12-22 14:09:45,395 - root - Signature generated successfully (len=64 bytes, key_id=6506198)
+[INFO] 2025-12-22 14:09:45,602 - root - Deinitializing KMS ECUPKI

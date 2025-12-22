@@ -38,7 +38,7 @@ class EcupkiKmsWrapper:
             mechanism=mechanism,
         )
 
-        print_info(f"Signature and certificate generated successfully "f"(total_length={len(output_buffer)} bytes)")
+        print_info(f"Signature and certificate generated successfully "f"(total_length={len(cert_bytes + signature_bytes)} bytes)")
 
         # Prepare the binary buffer to write to file
         binary_buffer = cert_bytes + signature_bytes
@@ -59,7 +59,7 @@ class EcupkiKmsWrapper:
             print_info("ERROR: Failed to write update.ecdsa")
             raise RuntimeError(f"File write failed: {e}")
 
-        print_info("OTA signing completed successfully")
+        print_info("OTA signing completed successfully with no errors")
 
 def get_ota_signing(
     data: bytes,
