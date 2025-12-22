@@ -35,9 +35,13 @@ System
    :maxdepth: 2
    :caption: System
 
-   system/ota_app/doc/index.rst
-   system/persistency_manager/doc/index.rst
+   system/ppj_fvg4/ota_app/doc/index.rst
+   system/cpj_nissan/ota_app/doc/index.rst
+   system/cpj_ghac/ota_app/doc/index.rst
+   system/platform/persistency_manager/doc/index.rst
    system/security/platform/doc/index.rst
-   system/diag_app/doc/index.rst
-   system/qnx_bsp/doc/index.rst
+   system/ppj_fvg4/diag_app/doc/index.rst
+   system/cpj_nissan/diag_app/doc/index.rst
+   system/cpj_ghac/diag_app/doc/index.rst
+   system/platform/qnx_bsp/doc/index.rst
 

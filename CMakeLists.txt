@@ -12,7 +12,8 @@ if(MPC4_MPU_UNIT_TEST_ENABLED)
     enable_testing()
     add_subdirectory(cmake/unit_test)
 
-    add_subdirectory(system/diag_app/test)
+    # add_subdirectory(system/diag_app/test)
+    add_subdirectory(system/${CUSTOMER_VARIANT}/diag_app/test)
 endif()
 
 #activate CCache
