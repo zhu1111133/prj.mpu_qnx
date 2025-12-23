@@ -142,6 +142,7 @@ parameters:
           target: mpc4_mcu_app_all_unit_tests
         fast:
           enabled: false
+          fast_variants: ["nightly_1box", "nightly_2box"]
 
     - name: cpj_nissan
       build:
@@ -219,6 +220,7 @@ parameters:
           target: dummy
         fast:
           enabled: false
+          fast_variants: ["nightly_1box", "nightly_2box"]
 
     - name: cpj_ghac
       build:
@@ -296,6 +298,7 @@ parameters:
           target: dummy
         fast:
           enabled: false
+          fast_variants: ["nightly_1box", "nightly_2box"]
 
     - name: ppj_fvg4_dv
       build:
@@ -371,6 +374,7 @@ parameters:
           target: dummy
         fast:
           enabled: false
+          fast_variants: ["nightly_1box", "nightly_2box"]
 
 stages:
 - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
@@ -391,6 +395,9 @@ stages:
     parameters:
       VARIANT: ${{ variant }}
   - template: ../lib/custom/stages/taco/taco.yml
+    parameters:
+      VARIANT: ${{ variant }}
+  - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
     parameters:
       VARIANT: ${{ variant }}
   - template: ../lib/custom/stages/doxygen/doxygen.yml
@@ -415,9 +422,14 @@ stages:
 #     gtest_check: true
 #     fast_check: true
 
-- template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
-  parameters:
-    VARIANTS: ${{ parameters.VARIANTS }}
+# run this stage only for ppj_fvg4 variant
+# loop handles addition of more variants
+# - ${{ each variant in parameters.VARIANTS }}:
+#   - ${{ if eq(variant.name, 'ppj_fvg4') }}:
+#     - ${{ each fast_variant in variant.taco.fast.fast_variants }}:
+#       - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
+#         parameters:
+#           FAST_VARIANT: ${{ fast_variant }}
 
 # - ${{ each downstream_prj in parameters.NIGHTLY_DOWNSTREAM_PIPELINE_PARAMS }}:
 - template: ../lib/custom/stages/utils/trigger_fast_system_test_pipeline.yml
