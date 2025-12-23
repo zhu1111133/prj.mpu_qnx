@@ -45,9 +45,6 @@ steps:
         echo "Processing file: $file"
         sed -i "s|AGENT_LOCALPATH|$(Build.Repository.LocalPath)|g" "$file"
         sed -i "s|AGENT_CONTAINER_HOME|$HOME|g" "$file"
-        # if [[ ${{ parameters.USE_ONPREM_AGENT }} ]]; then
-        #   sed -i "s|AzDevOps_azpcontainer|${container_user}|g" "$file"
-        # fi
       done
     displayName: Align all compile_commands*.json paths with current agent working directory
     condition: eq('${{ parameters.ITEM_PATTERN }}', 'compile_commands_combined.json')
