@@ -222,8 +222,13 @@ UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransfer
 
     if (udstransfile.deserialzeMsg(payload)) {
         Log_Debug(m_paraRef.log) << toString(udstransfile);
-
+        
         switch (static_cast<WorkMode>(udstransfile.workmode)) {
+        case WorkMode::AddFile: {
+            m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
+            bWorkModeInvalid = true;
+            break;
+        }
         case WorkMode::ReplaceFile: {
             m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
             bWorkModeInvalid = true;
@@ -236,6 +241,11 @@ UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransfer
         }
         case WorkMode::ReadFile: {
             m_diagHandler = std::make_shared<DiagUploadHandler>(m_paraRef, this->shared_from_this());
+            bWorkModeInvalid = true;
+            break;
+        }
+        case WorkMode::ResumeFile: {
+            m_diagHandler = std::make_shared<DiagResumeHandler>(m_paraRef, this->shared_from_this());
             bWorkModeInvalid = true;
             break;
         }

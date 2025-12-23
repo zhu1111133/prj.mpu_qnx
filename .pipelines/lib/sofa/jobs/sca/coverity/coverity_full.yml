@@ -42,12 +42,18 @@ steps:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
 
-- ${{ if not(parameters.ARTIFACTORY_UPLOAD) }}:
+- ${{ if and(not(parameters.ARTIFACTORY_UPLOAD), eq(parameters.USE_BUILD_ARTIFACTS, true)) }}:
   - template: ../../utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
-      ITEM_PATTERN: "**/compile_commands_combined.json"
+      ITEM_PATTERN: "compile_commands_combined.json"
+
+  - template: ../../utils/download_and_prepare_build_artifacts.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+      ITEM_PATTERN: "out.zip"
 
 - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
   - bash: |
@@ -70,7 +76,7 @@ steps:
     echo Coverity analysis for variant_${{ parameters.VARIANT.name }}
     # Activate qnx compiler
     export FLEXLM_TIMEOUT=3000000
-    source _build/qnxsdp_setup.sh
+    source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) coverity full ${{ parameters.VARIANT.name }} --analyze-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   workingDirectory: $(Build.Repository.LocalPath)
@@ -82,18 +88,19 @@ steps:
 - bash: |
     set -eo pipefail
     echo Coverity full analysis for variant_${{ parameters.VARIANT.name }}
-    # Activate qnx compiler
-    export FLEXLM_TIMEOUT=3000000 
-    source _build/qnxsdp_setup.sh
+    conan install $(Build.Repository.LocalPath) -pr:h $(Build.Repository.LocalPath)/tools/conan/profiles/neutrino_armv8_qcc122_debug -of $(Build.Repository.LocalPath)/_build
+    ls -R $(Build.Repository.LocalPath)/_build
+    export FLEXLM_TIMEOUT=3000000
+    source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
     source /opt/python/sofa-cli/bin/activate
-    $(cli_command) coverity full ${{ parameters.VARIANT.name }} --export-and-upload-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+    $(cli_command) coverity full ${{ parameters.VARIANT.name }} --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   workingDirectory: $(Build.Repository.LocalPath)
   displayName: Coverity full export and upload for ${{ parameters.VARIANT.name }}
   target: ${{ parameters.VARIANT.coverity.docker_image }}
   continueOnError: true
 
 - task: CopyFiles@2
-  displayName: 'Copy sca_tools to artifact staging'
+  displayName: 'Copy sca_tools to artifact staging (excluding large HTML report)'
   inputs:
     SourceFolder: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/coverity'
     Contents: |
@@ -101,16 +108,9 @@ steps:
     TargetFolder: '$(Build.ArtifactStagingDirectory)/sca_tools'
     OverWrite: true
     flattenFolders: false
-
-- task: CopyFiles@2
-  displayName: 'Copy coverity folder to artifact staging'
-  inputs:
-    SourceFolder: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}'
-    Contents: |
-      coverity/**
-    TargetFolder: '$(Build.ArtifactStagingDirectory)/coverity'
-    OverWrite: true
-    flattenFolders: false
+    # Exclude the large HTML report directory
+    exclude: |
+      sca_tools/export/cov-format-errors/html/**
 
 - task: ArchiveFiles@2
   displayName: 'Archive sca_tools'
@@ -119,15 +119,6 @@ steps:
     includeRootFolder: false
     archiveType: 'zip'
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/sca_tools.zip'
-    replaceExistingArchive: true
-
-- task: ArchiveFiles@2
-  displayName: 'Archive coverity'
-  inputs:
-    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/coverity'
-    includeRootFolder: false
-    archiveType: 'zip'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/coverity.zip'
     replaceExistingArchive: true
 
 - ${{ if and(parameters.VARIANT.coverity.splunk_upload, not(parameters.ARTIFACTORY_UPLOAD)) }}:

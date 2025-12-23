@@ -20,13 +20,8 @@ stages:
         container: default_image
 
         steps:
-          - checkout: self
-            clean: true
-            submodules: recursive
-            lfs: true
-
+          - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
           - template: ../../../lib/sofa/steps/utils/login_github_cli.yml
-
           - template: ../../../lib/sofa/steps/process_checker/check_files_changes_and_comment.yml
             parameters:
               file_extensions: ".flux"

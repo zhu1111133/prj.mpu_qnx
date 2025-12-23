@@ -126,6 +126,7 @@ enum class WorkMode : UInt16
     ReplaceFile = 0x03,
     ReadFile = 0x04,
     ReadDir = 0x05,
+    ResumeFile = 0x06,
 };
 
 class UDS_34_RequestingtoDownload : public UDSMessage
@@ -144,8 +145,11 @@ protected:
         Bool bRet = Deserialzers::parseMsg(buffer);
         bRet = bRet && getValue(dataForamtId);
         bRet = bRet && getValue(addressAndLengthForamtId);
-        bRet = bRet && getValue(memoryAddress,4);
-        bRet = bRet && getValue(memorySize,4);
+        //Based on the addressAndLengthForamtId to parse the address and length
+        UInt8 addrBytes = (addressAndLengthForamtId >> 4) & 0x0F;
+        UInt8 lenBytes = addressAndLengthForamtId & 0x0F;
+        bRet = bRet && getValue(memoryAddress,addrBytes);
+        bRet = bRet && getValue(memorySize,lenBytes);
         bRet = bRet && convertFileSize(fileSize, memorySize);
         return bRet;
     }
@@ -221,6 +225,7 @@ protected:
             bRet = bRet && getValue(uncompressedFileSize, fileSizeParameterLen);
             bRet = bRet && getValue(compressedFileSize, fileSizeParameterLen);
             bRet = bRet && convertFileSize(fileSize, compressedFileSize);
+            bRet = bRet && convertFileSize(uncompfileSize, uncompressedFileSize);
             break;
         }
         case WorkMode::DeleteFile:  // delete file
@@ -235,6 +240,7 @@ protected:
             bRet = bRet && getValue(uncompressedFileSize, fileSizeParameterLen);
             bRet = bRet && getValue(compressedFileSize, fileSizeParameterLen);
             bRet = bRet && convertFileSize(fileSize, compressedFileSize);
+            bRet = bRet && convertFileSize(uncompfileSize, uncompressedFileSize);
             bRet = bRet && (m_currentIndex == buffer.size());
             break;
         }
@@ -248,8 +254,18 @@ protected:
             // nothing
             break;
         }
+        case WorkMode::ResumeFile:  // file resume
+        {
+            bRet = bRet && getValue(dataForamt);
+            bRet = bRet && getValue(fileSizeParameterLen);
+            bRet = bRet && getValue(uncompressedFileSize, fileSizeParameterLen);
+            bRet = bRet && getValue(compressedFileSize, fileSizeParameterLen);
+            bRet = bRet && convertFileSize(fileSize, compressedFileSize);
+            bRet = bRet && convertFileSize(uncompfileSize, uncompressedFileSize);
+            break;
+        }
         default: {
-            ErrorL << "mode error";
+            ErrorL << "267 mode error";
             break;
         }
         }
@@ -296,6 +312,7 @@ public:
 
 public:
     UInt64 fileSize{0};
+    UInt64 uncompfileSize{0};
 
 private:
     bool convertFileSize(UInt64& output, Vector<UInt8> data) /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
@@ -487,6 +504,18 @@ public:
         return hasError();
     }
 
+    // to set the file position
+    void setFilePosition(const Vector<UInt8>& position)
+    {
+        FilePosition = position;
+    }
+
+    // to set the data format
+    void setDataFormat(UInt8 dataformat)
+    {
+        dataFormat = dataformat;
+    }
+
 private:
     /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
     void setMaxNumberOfBlockLength(Vector<UInt8> data)
@@ -537,8 +566,16 @@ private:
             std::ignore = setValue(uncompressedFileSize);
             break;
         }
+        case WorkMode::ResumeFile:
+        {
+            std::ignore = setValue(lengthFormatIdentifier);
+            std::ignore = setValue(maxNumberOfBlockLength);
+            std::ignore = setValue(dataFormat);
+            std::ignore = setValue(FilePosition);
+            break;
+        }
         default: {
-            ErrorL << "mode error";
+            ErrorL << "571 mode error";
             break;
         }
         }
@@ -547,11 +584,12 @@ private:
 public:
     WorkMode workmode{};
     UInt8 lengthFormatIdentifier{0x04};                            // max number of block is 4Byte
-    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x01, 0x00, 0x00};  // max num current set to 64KB
-    UInt8 dataFormat{0x00};
+    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x01, 0x00, 0x02};  // max num current set to 64KB
+    UInt8 dataFormat{0x10};
     UInt8 fileSizeParameterLen{};
     Vector<UInt8> uncompressedFileSize{};
     Vector<UInt8> compressedFileSize{};
+    Vector<UInt8> FilePosition{};                              // resume default value form beginning
     ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 
