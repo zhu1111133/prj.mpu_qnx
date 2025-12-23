@@ -1,4 +1,4 @@
-.. _ota_dia_read_data_by_identifier:
+.. _otaclient_diagprovider_read_data_by_identifier:
 
 OTA DIA Read data by identifier
 =================================
@@ -94,7 +94,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
          02 & 03 - DID 2 byte (F0 11)
          04 - 13 - Public srv data (ASCII), 10 bytes long
 
-.. req-sw:: read data by identifier service of DID F0F5
+.. req-sw:: read data by identifier service of DID 198D
    :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_04
    :da_safety_integrity: QM
    :derives:
@@ -105,19 +105,19 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_status: Submitted
    :da_verification_criteria: a)ECU power up
                               b)Enter into Default/Extended session/programming session
-                              c)Enter 22 F0 F5
-                              d)Expected response is 62 F0 F5 xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx
+                              c)Enter 22 19 8D
+                              d)Expected response is 62 19 8D xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx
    :da_cfr_index: Low
 
    The SW shall send positive response. The response message format is as below:
 
    .. code-block:: text
 
-      Response code : 62 F0 F5
+      Response code : 62 19 8D
       Byte Description:
          01      - Response SID (62h)
-         02 & 03 - DID 2 byte (F0 F5)
-         04 - 23 - SW version info, 20 bytes long
+         02 & 03 - DID 2 byte (19 8D)
+         04 - 18 - SW version info, 15 bytes long
 
 
 .. req-sw:: Diagnostic Read data by identifier service

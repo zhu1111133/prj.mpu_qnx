@@ -1,4 +1,4 @@
-.. _ota_dia_session_control:
+.. _otaclient_diagprovider_session_control_service:
 
 OTA DIA Session control service - Program session
 =================================================

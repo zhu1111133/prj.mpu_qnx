@@ -34,6 +34,7 @@
 #include "diagdownloadhandler.hpp"
 #include "diagdeletehandler.hpp"
 #include "diaguploadhandler.hpp"
+#include "diagresumehandler.hpp"
 
 namespace bosch
 {

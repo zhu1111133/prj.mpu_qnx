@@ -175,6 +175,7 @@
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-DATA-TRANSFER">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_36</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-TRANSFER-EXIT">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_37</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SESSION-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSession_FOTA</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-REQUEST-FILE-TRANSFER">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_38</SERVICE-INSTANCE-REF>
               </SERVICE-INSTANCE-REFS>
             </DIAGNOSTIC-SERVICE-TABLE>
           </ELEMENTS>
@@ -204,6 +205,9 @@
                     <DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS>
                       <SHORT-NAME>WriteDataByIdentifierClass</SHORT-NAME>
                     </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS>
+                    <DIAGNOSTIC-REQUEST-FILE-TRANSFER-CLASS>
+                      <SHORT-NAME>RequestFileTransferClass_0</SHORT-NAME>
+                    </DIAGNOSTIC-REQUEST-FILE-TRANSFER-CLASS>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>

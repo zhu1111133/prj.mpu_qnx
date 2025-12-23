@@ -47,10 +47,10 @@ Diagprovider Requirement Details
 .. toctree::
    :maxdepth: 2
 
-   ota_dia_session_control_service.rst
-   ota_dia_read_data_by_identifier.rst
-   ota_dia_upload_download_service.rst
-   ota_dia_routine_service.rst
+   otaclient_diagprovider_session_control_service.rst
+   otaclient_diagprovider_read_data_by_identifier.rst
+   otaclient_diagprovider_upload_download_service.rst
+   otaclient_diagprovider_routine_control_service.rst
 
 .. note::
    For first release, all diagnostic service only consider the positive case.
