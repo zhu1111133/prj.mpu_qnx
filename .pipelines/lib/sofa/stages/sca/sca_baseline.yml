@@ -66,4 +66,4 @@ stages:
           parameters:
             VARIANT: ${{ parameters.VARIANT }}
             QAC_VARIANT: ${{ qac_variant }}
-            USE_BUILD_ARTIFACTS: false
+            USE_BUILD_ARTIFACTS: true
