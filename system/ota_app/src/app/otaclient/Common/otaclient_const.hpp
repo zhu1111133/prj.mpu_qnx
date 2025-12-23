@@ -45,6 +45,12 @@ static constexpr UInt16 DID_CURRENT_RUNNING_PATITION_INFO = 0xF0F0;
 static constexpr UInt16 DID_NUMBER_OF_PROGRAM_ATTEMPTS = 0xF0F1;
 static constexpr UInt16 DID_INSTALLATION_PROGRESS = 0xF0F2;
 static constexpr UInt16 DID_NUMBER_OF_PROGRAM_SUCCESS = 0xF0F3;
+static constexpr UInt16 DID_F194 = 0xF194;
+static constexpr UInt16 DID_F195 = 0xF195;
+
+// DID size
+static constexpr UInt8 DID_F194_SIZE = 32;
+static constexpr UInt8 DID_F195_SIZE = 32;
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch

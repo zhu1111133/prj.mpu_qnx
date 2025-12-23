@@ -260,6 +260,58 @@ public:
     UInt32 counter_{};
 };
 
+// F194
+class DID_F194_ReadAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F194_ReadAck() = delete;
+    explicit DID_F194_ReadAck(UInt32 counter)
+        : DID_MessageBaseReadAck{DID_F194}
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    UInt8 data[DID_F194_SIZE] = {0};
+};
+
+// F195
+class DID_F195_ReadAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F195_ReadAck() = delete;
+    explicit DID_F195_ReadAck(UInt32 counter)
+        : DID_MessageBaseReadAck{DID_F195}
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    UInt8 data[DID_F195_SIZE] = {0};
+};
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
