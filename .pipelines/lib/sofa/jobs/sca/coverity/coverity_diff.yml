@@ -69,7 +69,9 @@ steps:
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) coverity diff ${{ parameters.VARIANT.name }} --cli-config-path $(cli_config_path) --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   displayName: Coverity diff check ${{ parameters.VARIANT.name }}
-  target: ${{ parameters.VARIANT.coverity.docker_image }}
+  env:
+    GITHUB_USERNAME: $(technical-user-name)
+    GITHUB_TOKEN: $(technical-user-token-github)
 
 - task: CopyFiles@2
   displayName: 'Copy sca_tools to artifact staging (excluding large HTML report)'

@@ -67,6 +67,9 @@ steps:
     $(cli_command) qac diff ${{ parameters.QAC_VARIANT }} --cli-config-path $(cli_config_path) --target-branch origin/$QAC_TARGETBRANCH --use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
   displayName: QAC diff check ${{ parameters.QAC_VARIANT }}
   continueOnError: true
+  env:
+    GITHUB_USERNAME: $(technical-user-name)
+    GITHUB_TOKEN: $(technical-user-token-github)
 
 - task: CopyFiles@2
   displayName: 'Copy sca_tools to artifact staging'
