@@ -104,7 +104,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
        //Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
        //auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
        // Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
-    /  //operationOutput.responseData.assign(data.begin(), data.end());
+       //operationOutput.responseData.assign(data.begin(), data.end());
        // promise.set_value(operationOutput); 
       
         RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
