@@ -52,11 +52,7 @@ stages:
       container: default_image
 
       steps:
-
-      - checkout: self
-        clean: true
-        path: $(code_repo_name)
-
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
       - template: ../../jobs/utils/generate_splunk_reports.yml
         parameters:
           VARIANTS: ${{ parameters.VARIANTS }}
