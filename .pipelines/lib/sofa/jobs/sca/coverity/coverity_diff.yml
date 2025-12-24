@@ -36,101 +36,93 @@ steps:
     echo Coverity diff analysis for variant_${{ parameters.VARIANT.name }}
 
     if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
-      TARGETBRANCH=develop
+      TARGET_BRANCH=develop
     else
-      TARGETBRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
+      TARGET_BRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
     fi
 
     if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
-      git fetch origin $TARGETBRANCH --unshallow --no-recurse-submodules
+      git fetch origin $TARGET_BRANCH --unshallow --no-recurse-submodules
     else
-      git fetch origin $TARGETBRANCH --no-recurse-submodules
+      git fetch origin $TARGET_BRANCH --no-recurse-submodules
     fi
 
-    git diff origin/develop HEAD --name-only -- "*.c" "*.h" "*.cpp" "*.hpp" "*.inl" > $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compiler_for_files.txt
+    git diff origin/$TARGET_BRANCH HEAD --name-only -- "*.c" "*.h" "*.cpp" "*.hpp" "*.inl" > $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compiler_for_files.txt
     echo Compiler warnings diff report for variant_${{ parameters.VARIANT.name }}
 
     # Skip further steps if file is empty
     if [ ! -s "$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compiler_for_files.txt" ]; then
       echo "No changed source files detected. Skipping further analysis."
-      echo "##vso[task.setvariable variable=HAS_FILES;isOutput=true]false"
+      echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]false"
       exit 0
     else
       echo "If you are devops, and want to check your script, please use touch file.cpp + commit it for trigger PR"
       echo "If you are devops, and want to check your script, please use rm file.cpp + commit for merging PR"
-      echo "##vso[task.setvariable variable=HAS_FILES;isOutput=true]true"
+      echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]true"
+      echo "##vso[task.setvariable variable=TARGET_BRANCH;isOutput=true]$TARGET_BRANCH"
     fi
   name: check_files
-  displayName: Coverity diff check ${{ parameters.VARIANT.name }}
-  target: ${{ parameters.VARIANT.coverity.docker_image }}
-
-- ${{ if and(ne(parameters.VARIANT.coverity.setup_env, 'none'), eq(dependencies.check_files.outputs['check_files.HAS_FILES'], 'true')) }}:
-  - template: ${{ parameters.VARIANT.coverity.setup_env }}
-    parameters:
-      VARIANT: ${{ parameters.VARIANT }}
-
-- ${{ if and(eq(parameters.USE_BUILD_ARTIFACTS, 'true'), eq(dependencies.check_files.outputs['check_files.HAS_FILES'], 'true')) }}:
-  - template: ../../utils/download_and_prepare_build_artifacts.yml
-    parameters:
-      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
-      VARIANT: ${{ parameters.VARIANT }}
-
-- bash: |
-    cat $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands.json
-    sed -i "s|AGENT_LOCALPATH|$(Build.Repository.LocalPath)|g" $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands.json
-  displayName: Align compile_commands.json paths with current agent working directory
-  target: ${{ parameters.VARIANT.coverity.docker_image }}
-  condition: eq(dependencies.check_files.outputs['check_files.HAS_FILES'], 'true')
-
-- bash: |
-    set -eo pipefail
-    echo Coverity diff analysis for variant_${{ parameters.VARIANT.name }}
-
-    if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
-      TARGETBRANCH=develop
-    else
-      TARGETBRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
-    fi
-
-    if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
-    # changes in submodules are excluded from diff comparison. Hence excluding any recursive submodules form being fetched
-      git fetch origin $TARGETBRANCH --unshallow --no-recurse-submodules
-    else
-      git fetch origin $TARGETBRANCH --no-recurse-submodules
-    fi
-    source /opt/python/sofa-cli/bin/activate
-    $(cli_command) coverity diff ${{ parameters.VARIANT.name }} --cli-config-path $(cli_config_path) --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
-  displayName: Coverity diff check ${{ parameters.VARIANT.name }}
-  condition: eq(dependencies.check_files.outputs['check_files.HAS_FILES'], 'true')
+  displayName: Checking for changed source files
   env:
     GITHUB_USERNAME: $(technical-user-name)
     GITHUB_TOKEN: $(technical-user-token-github)
 
-- task: CopyFiles@2
-  displayName: 'Copy sca_tools to artifact staging (excluding large HTML report)'
-  inputs:
-    SourceFolder: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/coverity'
-    Contents: |
-      sca_tools/**
-    TargetFolder: '$(Build.ArtifactStagingDirectory)/sca_tools'
-    OverWrite: true
-    flattenFolders: false
-    # Exclude the large HTML report directory
-    exclude: |
-      sca_tools/export/cov-format-errors/html/**
-    condition: eq(dependencies.check_files.outputs['check_files.HAS_FILES'], 'true')
+- ${{ if eq(dependencies.check_files.outputs['check_files.HAS_SOURCE_FILE_CHANGED'], 'true') }}:
+  - ${{ if ne(parameters.VARIANT.coverity.setup_env, 'none') }}:
+    - template: ${{ parameters.VARIANT.coverity.setup_env }}
+      parameters:
+        VARIANT: ${{ parameters.VARIANT }}
 
-- task: ArchiveFiles@2
-  displayName: 'Archive sca_tools'
-  inputs:
-    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/sca_tools'
-    includeRootFolder: false
-    archiveType: 'zip'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/sca_tools.zip'
-    replaceExistingArchive: true
-  condition: eq(dependencies.check_files.outputs['check_files.HAS_FILES'], 'true')
+  - ${{ if eq(parameters.USE_BUILD_ARTIFACTS, true) }}:
+    - template: ../../utils/download_and_prepare_build_artifacts.yml
+      parameters:
+        USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+        VARIANT: ${{ parameters.VARIANT }}
+        ITEM_PATTERN: "compile_commands_combined.json"
 
-- ${{ if eq(dependencies.check_files.outputs['check_files.HAS_FILES'], 'true') }}:
+    - template: ../../utils/download_and_prepare_build_artifacts.yml
+      parameters:
+        USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+        VARIANT: ${{ parameters.VARIANT }}
+        ITEM_PATTERN: "out.zip"
+
+  - bash: |
+      set -eo pipefail
+      echo Coverity diff analysis for variant_${{ parameters.VARIANT.name }}
+      # Activate qnx compiler
+      conan install $(Build.Repository.LocalPath) -pr:h $(Build.Repository.LocalPath)/tools/conan/profiles/neutrino_armv8_qcc122_debug -of $(Build.Repository.LocalPath)/_build
+      ls -R $(Build.Repository.LocalPath)/_build
+      export FLEXLM_TIMEOUT=3000000
+      source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
+      source /opt/python/sofa-cli/bin/activate
+      $(cli_command) coverity diff ${{ parameters.VARIANT.name }} --cli-config-path $(cli_config_path) --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+    displayName: Coverity diff check ${{ parameters.VARIANT.name }}
+    env:
+      GITHUB_USERNAME: $(technical-user-name)
+      GITHUB_TOKEN: $(technical-user-token-github)
+
+  - task: CopyFiles@2
+    displayName: 'Copy sca_tools to artifact staging (excluding large HTML report)'
+    inputs:
+      SourceFolder: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/coverity'
+      Contents: |
+        sca_tools/**
+      TargetFolder: '$(Build.ArtifactStagingDirectory)/sca_tools'
+      OverWrite: true
+      flattenFolders: false
+      # Exclude the large HTML report directory
+      exclude: |
+        sca_tools/export/cov-format-errors/html/**
+
+  - task: ArchiveFiles@2
+    displayName: 'Archive sca_tools'
+    inputs:
+      rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/sca_tools'
+      includeRootFolder: false
+      archiveType: 'zip'
+      archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/sca_tools.zip'
+      replaceExistingArchive: true
+
   - template: ../../utils/publish_artifacts.yml
     parameters:
       artifact_name: coverity_diff_${{ parameters.VARIANT.name }}
