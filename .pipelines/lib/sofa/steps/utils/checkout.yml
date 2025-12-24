@@ -90,6 +90,39 @@ steps:
     env:
       GITHUB_USERNAME: $(technical-user-name)
       GITHUB_TOKEN: $(technical-user-token-github)
+
+
+  - bash: |
+      if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
+        TARGET_BRANCH=develop
+      else
+        TARGET_BRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
+      fi
+
+      if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
+        git fetch origin $TARGET_BRANCH --unshallow --no-recurse-submodules
+      else
+        git fetch origin $TARGET_BRANCH --no-recurse-submodules
+      fi
+
+      git diff origin/$TARGET_BRANCH HEAD --name-only -- "*.c" "*.h" "*.cpp" "*.hpp" "*.inl" > $(Build.Repository.LocalPath)/build/compiler_for_files.txt
+
+      # Skip further steps if file is empty
+      if [ ! -s "$(Build.Repository.LocalPath)/build/compiler_for_files.txt" ]; then
+        echo "No changed source files detected. Skipping further analysis."
+        echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]false"
+        exit 0
+      else
+        echo "If you are devops, and want to check your script, please use touch file.cpp + commit it for trigger PR"
+        echo "If you are devops, and want to check your script, please use rm file.cpp + commit for merging PR"
+        echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]true"
+        echo "##vso[task.setvariable variable=TARGET_BRANCH;isOutput=true]$TARGET_BRANCH"
+      fi
+    name: check_files
+    displayName: Checking for changed source files
+    env:
+      GITHUB_USERNAME: $(technical-user-name)
+      GITHUB_TOKEN: $(technical-user-token-github)
 # - checkout: none # disable default checkout to use custom implementation
 
 # # Remark: when using built-in checkout it is highly recommended to use treeless checkout
