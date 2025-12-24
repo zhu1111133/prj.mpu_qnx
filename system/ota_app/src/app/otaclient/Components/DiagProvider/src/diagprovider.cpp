@@ -165,6 +165,9 @@ void DiagProvider::startServer()
 
     auto hashvaluePtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Hash_Value"), this->shared_from_this());
     m_diagDownloadDidVector.push_back(std::move(hashvaluePtr));
+
+    auto swVersionPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SW_Version"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(swVersionPtr));
     for (auto& diagDownloadDid : m_diagDownloadDidVector) {
         std::ignore = diagDownloadDid->Offer();
     }
@@ -219,8 +222,13 @@ UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransfer
 
     if (udstransfile.deserialzeMsg(payload)) {
         Log_Debug(m_paraRef.log) << toString(udstransfile);
-
+        
         switch (static_cast<WorkMode>(udstransfile.workmode)) {
+        case WorkMode::AddFile: {
+            m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
+            bWorkModeInvalid = true;
+            break;
+        }
         case WorkMode::ReplaceFile: {
             m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
             bWorkModeInvalid = true;
@@ -233,6 +241,11 @@ UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransfer
         }
         case WorkMode::ReadFile: {
             m_diagHandler = std::make_shared<DiagUploadHandler>(m_paraRef, this->shared_from_this());
+            bWorkModeInvalid = true;
+            break;
+        }
+        case WorkMode::ResumeFile: {
+            m_diagHandler = std::make_shared<DiagResumeHandler>(m_paraRef, this->shared_from_this());
             bWorkModeInvalid = true;
             break;
         }

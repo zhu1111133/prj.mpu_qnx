@@ -79,6 +79,7 @@ private:
     FuncId stmExitUpdateMode(Message& msg) const;
     FuncId ucmmReset(const Message& msg) const;
     FuncId diagRequestFile(const Message& msg) const;
+    FuncId diagRequestFileResume(const Message& msg) const;
     FuncId diagRequestDownload(const Message& msg) const;
     FuncId clearDtcRes(const Message& msg) const;
     FuncId daNotifyResult(Message& msg) const;
@@ -102,6 +103,7 @@ private:
         {MsgId::kDaGetInfo, std::bind(&FuncIdle::daGetInfo, this, std::placeholders::_1)},
         {MsgId::kUcmmReset, std::bind(&FuncIdle::ucmmReset, this, std::placeholders::_1)},
         {MsgId::kDiagRequestFile, std::bind(&FuncIdle::diagRequestFile, this, std::placeholders::_1)},
+        {MsgId::kDiagRequestFileResume, std::bind(&FuncIdle::diagRequestFileResume, this, std::placeholders::_1)},
         {MsgId::kDiagRequestDownload, std::bind(&FuncIdle::diagRequestDownload, this, std::placeholders::_1)},
         {MsgId::kDaNotifyResult, std::bind(&FuncIdle::daNotifyResult, this, std::placeholders::_1)},
     };

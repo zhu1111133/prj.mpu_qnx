@@ -14,18 +14,18 @@ function install_vrte_symbols
     mkdir -p ${vrte_dst_lib_path} ${vrte_dst_bin_path}
 
     #install vrte sdk symbols
-    local vrte_symbol_src_path=${ROOT_VRTE_PATH}/prebuilds/${RB_TARGET_ARCHITECTURE}/symbolfiles
-    echo "vrte_symbol_src_path=${vrte_symbol_src_path}"
-    local result=$(find "${vrte_symbol_src_path}/" -type f -name "*.sym")
-    IFS=$'\n' read -r -d '' -a symbol_list < <(echo "$result" | xargs -0 printf '%s\n')
-    for item in "${symbol_list[@]}"; do
-        filename=$(basename ${item})
-        if [[ ${filename} == *".so"* ]]; then
-            cp -af ${item} ${vrte_dst_lib_path}/"${filename%.*}"
-        else
-            cp -af ${item} ${vrte_dst_bin_path}/"${filename%.*}"
-        fi
-    done
+    # local vrte_symbol_src_path=${ROOT_VRTE_PATH}/prebuilds/${RB_TARGET_ARCHITECTURE}/symbolfiles
+    # echo "vrte_symbol_src_path=${vrte_symbol_src_path}"
+    # local result=$(find "${vrte_symbol_src_path}/" -type f -name "*.sym")
+    # IFS=$'\n' read -r -d '' -a symbol_list < <(echo "$result" | xargs -0 printf '%s\n')
+    # for item in "${symbol_list[@]}"; do
+    #     filename=$(basename ${item})
+    #     if [[ ${filename} == *".so"* ]]; then
+    #         cp -af ${item} ${vrte_dst_lib_path}/"${filename%.*}"
+    #     else
+    #         cp -af ${item} ${vrte_dst_bin_path}/"${filename%.*}"
+    #     fi
+    # done
     
     #install vrte apps symbols
     vrte_symbol_src_path=${OUTPUT_BUILD_DIR}/boschadpter/packages

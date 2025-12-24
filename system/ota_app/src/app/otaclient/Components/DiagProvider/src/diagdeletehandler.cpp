@@ -55,7 +55,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_3
 
     if (isInWhilteList(m_pathSlaveWhileList, filePath)) {
         auto msgPtr = std::make_unique<DiagFileTransferDeleteReq>();
-        Log_Info(m_paraRef.log) << "the path that send by 38, use the path:" << filePath;
+        Log_Info(m_paraRef.log) << "the path that send by 38 delete mode, use the path:" << filePath;
         msgPtr->setFilepath(filePath);
         // send the event
         const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());

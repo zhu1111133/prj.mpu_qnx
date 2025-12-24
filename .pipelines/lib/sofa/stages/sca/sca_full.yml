@@ -46,13 +46,7 @@ stages:
     condition: eq(${{ parameters.VARIANT.compiler_warnings.enabled }}, true)
 
     steps:
-    - checkout: self
-      persistCredentials: true
-      clean: true
-      lfs: true
-      path: $(code_repo_name)
-      displayName: "Checkout Repository with Git LFS"
-
+    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
     - template: ../../jobs/sca/compiler_warnings/compiler_warnings_full.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
@@ -70,19 +64,12 @@ stages:
     condition: eq(${{ parameters.VARIANT.coverity.enabled }}, true)
 
     steps:
-
-    - checkout: self
-      persistCredentials: true
-      clean: true
-      lfs: true
-      path: $(code_repo_name)
-      displayName: "Checkout Repository with Git LFS"
-
+    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
     - template: ../../jobs/sca/coverity/coverity_full.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
         USE_ONPREM_AGENT: true  # Run Coverity analysis on an on-prem agent, when you need to upload the results to a coverity on-prem server abt-coverity1.de.bosch.com:9090
-        USE_BUILD_ARTIFACTS: false
+        USE_BUILD_ARTIFACTS: true
         ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverity.artifactory_upload }}
 
   - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:
@@ -97,19 +84,12 @@ stages:
       condition: eq(${{ parameters.VARIANT.qac.enabled }}, true)
 
       steps:
-
-      - checkout: self
-        persistCredentials: true
-        clean: true
-        lfs: true
-        path: $(code_repo_name)
-        displayName: "Checkout Repository with Git LFS"
-
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
       - template: ../../jobs/sca/qac/qac_full.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           QAC_VARIANT: ${{ qac_variant }}
-          USE_BUILD_ARTIFACTS: false
+          USE_BUILD_ARTIFACTS: true
           ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.qac.artifactory_upload }}
 
     - job: qac_diff_check_and_jira_automation_${{ qac_variant }}
@@ -130,16 +110,15 @@ stages:
         )
 
       steps:
-      - checkout: self
-        clean: true
-        path: $(code_repo_name)
-        fetchDepth: 0
-        persistCredentials: true
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
 
       - script: |
           git fetch --all
           git switch develop
         displayName: "Attach HEAD to Develop branch"
+        env:
+          GITHUB_USERNAME: $(technical-user-name)
+          GITHUB_TOKEN: $(technical-user-token-github)
 
       - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
         parameters:
@@ -167,16 +146,15 @@ stages:
       )
 
     steps:
-    - checkout: self
-      clean: true
-      path: $(code_repo_name)
-      fetchDepth: 0
-      persistCredentials: true
+    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
 
     - script: |
         git fetch --all
         git switch develop
       displayName: "Attach HEAD to Develop branch"
+      env:
+        GITHUB_USERNAME: $(technical-user-name)
+        GITHUB_TOKEN: $(technical-user-token-github)
 
     - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
       parameters:
@@ -204,16 +182,15 @@ stages:
       )
 
     steps:
-    - checkout: self
-      clean: true
-      path: $(code_repo_name)
-      fetchDepth: 0
-      persistCredentials: true
+    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
 
     - script: |
         git fetch --all
         git switch develop
       displayName: "Attach HEAD to Develop branch"
+      env:
+        GITHUB_USERNAME: $(technical-user-name)
+        GITHUB_TOKEN: $(technical-user-token-github)
 
     - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
       parameters:

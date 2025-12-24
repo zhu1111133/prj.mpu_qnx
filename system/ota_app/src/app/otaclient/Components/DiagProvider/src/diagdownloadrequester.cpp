@@ -82,7 +82,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
             else {
                 auto diagRequestingtoTransferFileAck = m_providerPtr->handlerDiagRequestingtoTransferFile(reqData);
                 Vector<UInt8> data{diagRequestingtoTransferFileAck.getPayload()};
-                Log_Trace(m_paraRef.log) << toString(data);
+                Log_Debug(m_paraRef.log) << toString(data);
                 if (not diagRequestingtoTransferFileAck.hasError()) {
                     const UInt64 maxBlockLen = diagRequestingtoTransferFileAck.getMaxNumberOfBlockLength();
                     setMaxNumberOfBlockLength(maxBlockLen);
