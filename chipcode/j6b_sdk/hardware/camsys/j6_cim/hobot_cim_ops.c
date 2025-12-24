@@ -3076,6 +3076,24 @@ static void cim_handle_fs_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	vio_dbg("[S%d]%s done ipi_channel %d\n", vnode->flow_id, __func__, ipi_channel);
 }
 
+static void cim_config_sparate_frame(struct j6_cim_dev *cim, struct vin_cim_private_s *cim_priv_attr)
+{
+	u8 ipi_channel;
+	struct vio_node *vnode;
+
+	if (cim_priv_attr->sparate_frames_en == 0u)
+		return;
+
+	ipi_channel = cim_priv_attr->ipi_index;
+	vnode = cim->vnode[ipi_channel];
+	if (cim->dma_en_checker[ipi_channel] == 0u && cim->ipi_ready_flag[ipi_channel] == 1u) {
+		cim_config_output_addr(vnode, 0);
+		cim_set_ipi_enable(cim->base_reg, ipi_channel, 1);
+		cim_set_shd_rdy(cim->base_reg, ipi_channel, 1);
+		cim->ipi_ready_flag[ipi_channel] = 0;
+	}
+}
+
 static void cim_isp_cops_switch_crossbar(struct j6_cim_dev *cim, struct vin_cim_private_s *cim_priv_attr, u8 ipi_channel, struct vio_node *vnode)
 {
 #ifdef CIM_ISP_COPS
@@ -3094,9 +3112,8 @@ static void cim_isp_cops_switch_crossbar(struct j6_cim_dev *cim, struct vin_cim_
 		ret = ((struct isp_interface_ops *)(cim->isp_cops->cops))->\
 			isp_switch_crossbar(vnode, (cim_priv_attr->sensor_frame_count + 1u) % 2u);
 		if (ret == 0 || osal_test_bit((u8)CIM_PRE_STOP, &subdev->state)) {
-			cim_config_output_addr(vnode, 0);
-			cim_set_ipi_enable(cim->base_reg, ipi_channel, 1);
-			cim_set_shd_rdy(cim->base_reg, ipi_channel, 1);
+			cim->ipi_ready_flag[ipi_channel] = 1;
+			cim_config_sparate_frame(cim, cim_priv_attr);
 			cim_priv_attr->is_odd_frame = (cim_priv_attr->sensor_frame_count + 1u) % 2u;
 			vio_dbg("[S%d]%s ipi %d enable ipi, cur_frame_count = %d, frame_id = %d\n", vnode->flow_id,
 					__func__, ipi_channel, cim_priv_attr->sensor_frame_count, vnode->frameid.frame_id);
@@ -3474,6 +3491,9 @@ static void cim_handle_wch_done_status(struct j6_cim_dev *cim, u8 ipi_channel,
 			vio_frame_done(vdev);
 		stats->dma_done_cnt[EMB_WR_CH]++;
 	}
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	cim_config_sparate_frame(cim, cim_priv_attr);
+#endif
 }
 
 /**
@@ -3559,6 +3579,10 @@ static void cim_handle_wch_drop_status(struct j6_cim_dev *cim, u8 ipi_channel,
 		vio_warn("[S%d] cim%d ipi%d EMB_WR_CH dma drop done\n",
 				vnode->flow_id, cim->hw_id, ipi_channel);
 	}
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	cim_config_sparate_frame(cim, cim_priv_attr);
+#endif
 }
 
 /**
