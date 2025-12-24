@@ -14,7 +14,7 @@
 			u-boot,dm-spl;
 			boardid = <0x0000007>;            /* adc0 adc1 adc2 adc4 adc5 adc6 adc7 */
 			soc_name = "J6B";                 /* soc name: as <J6P>, limit no more than 7 character */
-			hw_name = "MPC4_1B_B0";               /* hw_name: board hardware name. limit no more than 15 character */
+			hw_name = "MPC4_1B_B2";               /* hw_name: board hardware name. limit no more than 15 character */
 			version = "V1.0";                 /* version: board version. limit no more than 15 character */
 			pcie_mode = "rc";                 /* pcie_mode: pcie mode <rc> <ep>. limit no more than 7 character */
 			fdt_feat = "hobot-j6b-mpc4-1b-b0";    /* fdt_feat: the selected uboot dtb. limit no more than 31 character */
