@@ -158,7 +158,7 @@ stages:
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
-      ARTIFACT_PATH: "mpc4-generic-release-local/prj.mpc4_qnx"
+      ARTIFACT_PATH: $(artifactory_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
   - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
     parameters:

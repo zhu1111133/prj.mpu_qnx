@@ -128,8 +128,26 @@ resources:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-        
+ 
 stages:
+  - stage: build_mpu_qnx_version_info
+    displayName: 'MPU QNX Build Version Info' 
+    jobs:
+      - job: archive_tag
+        displayName: 'Archive Release Version Info'
+        pool: mdp-mpc4-ubuntu-small
+        container: default_image
+        steps:
+          - checkout: none
+          - script: |
+              echo "${{ parameters.sw_release_version }}" > $(Build.ArtifactStagingDirectory)/version.txt
+            displayName: 'Store release version'
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish version artifact'
+            inputs:
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)/version.txt'
+              ArtifactName: 'VersionInfo'
+              publishLocation: 'Container'
   - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
   - ${{ each variant in parameters.VARIANTS }}:
     - template: ../lib/custom/stages/build/build.yml
