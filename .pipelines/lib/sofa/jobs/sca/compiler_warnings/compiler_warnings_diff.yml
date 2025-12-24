@@ -66,7 +66,7 @@ steps:
     GITHUB_USERNAME: $(technical-user-name)
     GITHUB_TOKEN: $(technical-user-token-github)
 
-- ${{ if eq(dependencies.check_files.outputs['check_files.HAS_SOURCE_FILE_CHANGED'], 'true') }}:
+- ${{ if eq($[variables.HAS_SOURCE_FILE_CHANGED], 'true') }}:
   - ${{ if ne(parameters.VARIANT.compiler_warnings.setup_env, 'none') }}:
     - template: ${{ parameters.VARIANT.compiler_warnings.setup_env }}
 

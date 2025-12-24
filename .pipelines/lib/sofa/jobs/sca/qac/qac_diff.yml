@@ -69,7 +69,7 @@ steps:
     GITHUB_USERNAME: $(technical-user-name)
     GITHUB_TOKEN: $(technical-user-token-github)
 
-- ${{ if eq(dependencies.check_files.outputs['check_files.HAS_SOURCE_FILE_CHANGED'], 'true') }}:
+- ${{ if eq($[variables.HAS_SOURCE_FILE_CHANGED], 'true') }}:
   - ${{ if ne(parameters.VARIANT.qac.setup_env, 'none') }}:
     - template: ${{ parameters.VARIANT.qac.setup_env }}
       parameters:
@@ -98,7 +98,7 @@ steps:
       export FLEXLM_TIMEOUT=3000000
       source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
       source /opt/python/sofa-cli/bin/activate
-      $(cli_command) qac diff ${{ parameters.QAC_VARIANT }} --cli-config-path $(cli_config_path) --target-branch origin/${{ dependencies.check_files.outputs['check_files.TARGET_BRANCH'] }} --use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
+      $(cli_command) qac diff ${{ parameters.QAC_VARIANT }} --cli-config-path $(cli_config_path) --target-branch origin/$(TARGET_BRANCH) --use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
     displayName: QAC diff check ${{ parameters.QAC_VARIANT }}
     continueOnError: true
     env:
