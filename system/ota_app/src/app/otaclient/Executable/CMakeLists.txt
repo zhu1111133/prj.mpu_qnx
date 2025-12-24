@@ -8,7 +8,7 @@
 # *************************************************************************
 set(SOFTWARE_COMPONENT_NAME "Exe_OTAClient")
 message(STATUS ">>>>>>>>>>>>>>>>>>>>>>> Component Start ${SOFTWARE_COMPONENT_NAME} <<<<<<<<<<<<<<<<<<<<<<<<<<")
-
+set(HB_IPCFHAL_JSON_CONFIG ${CMAKE_CURRENT_SOURCE_DIR}/src/ota_ipcfhal_config.json)
 ################################################################################
 ## Extract Git SHA
 ################################################################################
@@ -90,4 +90,4 @@ install(TARGETS ${TARGET_NAME} ARCHIVE DESTINATION ${INSTALL_PATH_LIB})
 if (NOT ENABLE_BUILD_IN_PROJ)
     vrteb_strip_debug(TARGET_NAME ${TARGET_NAME} INSTALL_STRIPPED_DIR /${INSTALL_PATH}/opt/app/ota_app/ota_client/bin/)
 endif (NOT ENABLE_BUILD_IN_PROJ)
-
+install(FILES ${HB_IPCFHAL_JSON_CONFIG} DESTINATION /${INSTALL_PATH}/opt/app/ota_app/ota_client/etc)
