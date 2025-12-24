@@ -2278,47 +2278,47 @@ dwceqos_attach(device_t dev)
 	// 	goto fail;
 	// }
 
-	/* CRC */
-	WRITE4(sc, MAC_CFG, ACS | CST);
+	// /* CRC */
+	// WRITE4(sc, MAC_CFG, ACS | CST);
 
-	/* Clear interrupts, make sure there is no interrupt */
-	WRITE4(sc, DMA_CHi_INTR_EN(0), 0);
-	WRITE4(sc, MAC_INTR_ENABLE, 0);
+	// /* Clear interrupts, make sure there is no interrupt */
+	// WRITE4(sc, DMA_CHi_INTR_EN(0), 0);
+	// WRITE4(sc, MAC_INTR_ENABLE, 0);
 
-	sc->br = buf_ring_alloc(4096, M_DEVBUF, M_NOWAIT, &sc->tx_mtx);
-	if (sc->br == NULL) {
-		device_printf(dev, "buf_ring_alloc failed");
-		error = ENOMEM;
-		goto fail;
-	}
+	// sc->br = buf_ring_alloc(4096, M_DEVBUF, M_NOWAIT, &sc->tx_mtx);
+	// if (sc->br == NULL) {
+	// 	device_printf(dev, "buf_ring_alloc failed");
+	// 	error = ENOMEM;
+	// 	goto fail;
+	// }
 
-	TASK_INIT(&sc->tx, 0, dwceqos_tq_tx, sc);
-	sc->tq = taskqueue_create(td_name, M_NOWAIT, taskqueue_thread_enqueue,
-		&sc->tq);
-	if (sc->tq == NULL) {
-		device_printf(dev, "taskqueue_create failed");
-		error = ENOMEM;
-		goto fail;
-	}
-	taskqueue_start_threads(&sc->tq, 1, PI_NET, td_name);
+	// TASK_INIT(&sc->tx, 0, dwceqos_tq_tx, sc);
+	// sc->tq = taskqueue_create(td_name, M_NOWAIT, taskqueue_thread_enqueue,
+	// 	&sc->tq);
+	// if (sc->tq == NULL) {
+	// 	device_printf(dev, "taskqueue_create failed");
+	// 	error = ENOMEM;
+	// 	goto fail;
+	// }
+	// taskqueue_start_threads(&sc->tq, 1, PI_NET, td_name);
 
-	if (setup_dma(sc)) {
-		error = ENXIO;
-		goto fail;
-	}
+	// if (setup_dma(sc)) {
+	// 	error = ENXIO;
+	// 	goto fail;
+	// }
 
-	/* counters setup */
-	WRITE4(sc, MMC_CONTROL, CNTRST | RSTONRD);
-	WRITE4(sc, MMC_RX_INTR_MASK, RXGOCTIM | RXBCGPIM | RXMCGPIM);
+	// /* counters setup */
+	// WRITE4(sc, MMC_CONTROL, CNTRST | RSTONRD);
+	// WRITE4(sc, MMC_RX_INTR_MASK, RXGOCTIM | RXBCGPIM | RXMCGPIM);
 
-	callout_init_mtx(&sc->dwceqos_callout, &sc->mtx, 0);
+	// callout_init_mtx(&sc->dwceqos_callout, &sc->mtx, 0);
 
-	/* Setup interrupt handler. */
-	error = DWCEQOS_SETUP_INTR(sc->dev);
-	if (error != 0) {
-		device_printf(dev, "could not setup interrupt handler.\n");
-		goto fail;
-	}
+	// /* Setup interrupt handler. */
+	// error = DWCEQOS_SETUP_INTR(sc->dev);
+	// if (error != 0) {
+	// 	device_printf(dev, "could not setup interrupt handler.\n");
+	// 	goto fail;
+	// }
 
 	/* Set up the ethernet interface. */
 	ifp = if_alloc(IFT_ETHER);
@@ -2389,6 +2389,48 @@ dwceqos_attach(device_t dev)
 		device_printf(dev, "Can't reset the dwceqos MAC\n");
 		dump_mac_regs(dev);
 		error = ENXIO;
+		goto fail;
+	}
+
+	/* CRC */
+	WRITE4(sc, MAC_CFG, ACS | CST);
+
+	/* Clear interrupts, make sure there is no interrupt */
+	WRITE4(sc, DMA_CHi_INTR_EN(0), 0);
+	WRITE4(sc, MAC_INTR_ENABLE, 0);
+
+	sc->br = buf_ring_alloc(4096, M_DEVBUF, M_NOWAIT, &sc->tx_mtx);
+	if (sc->br == NULL) {
+		device_printf(dev, "buf_ring_alloc failed");
+		error = ENOMEM;
+		goto fail;
+	}
+
+	TASK_INIT(&sc->tx, 0, dwceqos_tq_tx, sc);
+	sc->tq = taskqueue_create(td_name, M_NOWAIT, taskqueue_thread_enqueue,
+		&sc->tq);
+	if (sc->tq == NULL) {
+		device_printf(dev, "taskqueue_create failed");
+		error = ENOMEM;
+		goto fail;
+	}
+	taskqueue_start_threads(&sc->tq, 1, PI_NET, td_name);
+
+	if (setup_dma(sc)) {
+		error = ENXIO;
+		goto fail;
+	}
+
+	/* counters setup */
+	WRITE4(sc, MMC_CONTROL, CNTRST | RSTONRD);
+	WRITE4(sc, MMC_RX_INTR_MASK, RXGOCTIM | RXBCGPIM | RXMCGPIM);
+
+	callout_init_mtx(&sc->dwceqos_callout, &sc->mtx, 0);
+
+	/* Setup interrupt handler. */
+	error = DWCEQOS_SETUP_INTR(sc->dev);
+	if (error != 0) {
+		device_printf(dev, "could not setup interrupt handler.\n");
 		goto fail;
 	}
 
