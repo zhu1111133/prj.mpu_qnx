@@ -1915,13 +1915,13 @@ int32_t vio_pipeline_get_data(const hb_vio_pipeline_t *vioPipeline, VIO_DATA_TYP
 				hb_vbuf = (hb_vio_buffer_t *) data;
 				frame_count = (hb_vbuf->img_addr.addr[0][0x5c] << 24) | (hb_vbuf->img_addr.addr[0][0x5f] << 16)|
 							(hb_vbuf->img_addr.addr[0][0x62] << 8) | (hb_vbuf->img_addr.addr[0][0x65]);
-				vio_log("emb head data: frameid %d frame count %d\n",  hb_vbuf->img_info.frame_id, frame_count);
+				vio_err("emb head data: frameid %d frame count %d\n",  hb_vbuf->img_info.frame_id, frame_count);
 			}
 			if (data_type == HB_VIO_CIM_ROI_DATA) {
 				hb_vbuf = (hb_vio_buffer_t *) data;
 				frame_count = (hb_vbuf->img_addr.addr[0][0x327e] << 24) | (hb_vbuf->img_addr.addr[0][0x3281] << 16)|
 							(hb_vbuf->img_addr.addr[0][0x3284] << 8) | (hb_vbuf->img_addr.addr[0][0x3287]);
-				vio_log("emb footer data: frameid %d frame count %d\n",  hb_vbuf->img_info.frame_id, frame_count);
+				vio_err("emb footer data: frameid %d frame count %d\n",  hb_vbuf->img_info.frame_id, frame_count);
 			}
 		}
 		break;
