@@ -127,6 +127,7 @@ stages:
           quality_artifact_name: qac_full_${{ qac_variant }}
           quality_report_name: qacli-view-analysis.csv
           qac_min_severity: ${{ parameters.VARIANT.qac.qac_min_severity }}
+          quality_diff_check_dry_run: ${{ parameters.VARIANT.qac.quality_diff_check_dry_run }}
 
   - job: compiler_warnings_diff_check_and_jira_automation_${{ parameters.VARIANT.name }}
     displayName: Compiler warnings quality diff check and JIRA ticket automation for ${{ parameters.VARIANT.name }}
@@ -163,6 +164,7 @@ stages:
         quality_artifact_name: warnings_full_${{ parameters.VARIANT.name }}
         quality_report_name: compiler_warnings_qcc.csv
         warning_min_severity: ${{ parameters.VARIANT.compiler_warnings.warning_min_severity }}
+        quality_diff_check_dry_run: ${{ parameters.VARIANT.qac.quality_diff_check_dry_run }}
 
   - job: coverity_diff_check_and_jira_automation_${{ parameters.VARIANT.name }}
     displayName: Coverity quality diff check and JIRA ticket automation for ${{ parameters.VARIANT.name }}
@@ -199,4 +201,5 @@ stages:
         quality_artifact_name: coverity_full_${{ parameters.VARIANT.name }}
         quality_report_name: json-output-merged.csv
         coverity_min_impact: ${{ parameters.VARIANT.coverity.coverity_min_impact }}
+        quality_diff_check_dry_run: ${{ parameters.VARIANT.qac.quality_diff_check_dry_run }}
 
