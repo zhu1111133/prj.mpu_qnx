@@ -3028,7 +3028,7 @@ static void cim_handle_fs_status(struct j6_cim_dev *cim, u8 ipi_channel,
 		}
 	}
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	if (cim->dma_en_record[ipi_channel] != 0u) {
 		cim->dma_en_checker[ipi_channel] = cim->dma_en_record[ipi_channel];
 		cim->dma_en_record[ipi_channel] = 0;
@@ -3436,7 +3436,7 @@ static void cim_handle_wch_done_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	cim_priv_attr = cim_get_priv_by_subdev(subdev);
 	stats = &cim->stat[cim_priv_attr->ipi_index];
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	if (cim->dma_en_checker[ipi_channel] == 0u) {
 		vio_warn("[S%d] %s: ignore frame done\n", vnode->flow_id, __func__);
 		return;
@@ -3524,7 +3524,7 @@ static void cim_handle_wch_drop_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	struct vio_framemgr *framemgr = NULL;
 	u32 q_cnt = 0;
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	if (cim->dma_en_checker[ipi_channel] == 0u) {
 		vio_warn("cim%d ipi%d frame done occur, ignore frame drop\n", cim->hw_id, ipi_channel);
 		return;
@@ -3705,7 +3705,7 @@ void cim_handle_interrupt(struct j6_cim_dev *cim, struct cim_irq_src_s *irq_src)
 	struct cim_irq_ipi_s irq_ipi = {0};
 	u8 fe_fs_overlap, lost_fs;
 	u64 ns;
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	u32 frame_done;
 #endif
 
@@ -3747,7 +3747,7 @@ void cim_handle_interrupt(struct j6_cim_dev *cim, struct cim_irq_src_s *irq_src)
 		subdev = container_of(vdev, struct vin_node_subdev, vdev);/*PRQA S 2810,0497*/
 		cim_priv_attr = cim_get_priv_by_subdev(subdev);
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP //TODO merge J6E/B
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB) //TODO merge J6E
 		frame_done = irq_ipi.wch_frame_done[MAIN_WR_CH] << MAIN_WR_CH |
 						irq_ipi.wch_frame_done[ROI_WR_CH] << ROI_WR_CH |
 						irq_ipi.wch_frame_done[EMB_WR_CH] << EMB_WR_CH;
