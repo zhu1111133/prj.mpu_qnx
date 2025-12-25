@@ -42,14 +42,24 @@ function(link_and_include_utility_without_autosar target)
 endfunction()
 
 function(build_utility)
-    add_library(Utility_swupdate STATIC)
-    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "doip" "zip" "cmdline" "hexparser" "json" "autosar")
+    # Add utils doip path for different customer
+    #set(DOIP_PATH "${PROJ_ROOT}/src/ppj_fvg4_app/utils/doip")
+    set(DOIP_PATH "${PROJ_ROOT}/src/${CUSTOMER_VARIANT}_app/utils/doip")
 
+    if(NOT EXISTS "${DOIP_PATH}")
+        message(FATAL_ERROR "DoIP folder not found! Expected at: ${DOIP_PATH}")
+    endif()
+
+    add_library(Utility_swupdate STATIC)
+    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "zip" "cmdline" "hexparser" "json" "autosar")
+    
     foreach (SUB_DIR ${SUB_DIR_LIST})
         aux_source_directory(${PROJ_ROOT}/src/utils/${SUB_DIR} LIB_SRC_LIST)
         target_include_directories(Utility_swupdate PRIVATE ${SUB_DIR})
     endforeach ()
-    target_include_directories(Utility_swupdate PRIVATE ${PROJ_ROOT}/src/utils/autosar/typedefine)
+    target_include_directories(Utility_swupdate 
+        PRIVATE ${PROJ_ROOT}/src/utils/autosar/typedefine
+        PRIVATE ${DOIP_PATH}/)
 
     target_sources(Utility_swupdate PRIVATE ${LIB_SRC_LIST})
     set_target_properties(Utility_swupdate PROPERTIES POSITION_INDEPENDENT_CODE ON)

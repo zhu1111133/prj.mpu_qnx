@@ -15,7 +15,7 @@
 # *                                                                       *
 # *************************************************************************
 
-set(UCM_VPKGMANAGER_INTERFACES_CONFIG_DIR ${PROJ_ROOT}/src/app/arxml/ar-21-11)
+set(UCM_VPKGMANAGER_INTERFACES_CONFIG_DIR ${PROJ_ROOT}/src/fv_app/arxml/ar-21-11)
 message(STATUS "------------use the arxml in the project folder : UCM_VPKGMANAGER_INTERFACES_CONFIG_DIR=${UCM_VPKGMANAGER_INTERFACES_CONFIG_DIR} ---------------")
 
 set(UCM_VPKGMANAGER_INTERFACES_ARXML "${UCM_VPKGMANAGER_INTERFACES_CONFIG_DIR}/ucm-vpkgmanager.arxml")

@@ -66,8 +66,11 @@ link_and_include_poco(${TARGET_NAME})
 link_and_include_utility(${TARGET_NAME})
 
 
-target_include_directories(${TARGET_NAME} PRIVATE "${CMAKE_BINARY_DIR}/gen/")
-
+target_include_directories(${TARGET_NAME} 
+    PRIVATE 
+    "${CMAKE_BINARY_DIR}/gen/"
+    "${PROJ_ROOT}/src/${CUSTOMER_VARIANT}_app/utils/doip/"
+    )
 
 ########   FINDING NEEDED PACKAGES ABOVE  #######
 

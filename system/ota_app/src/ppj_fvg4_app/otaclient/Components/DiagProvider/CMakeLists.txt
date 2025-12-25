@@ -15,6 +15,11 @@ set(ARACOM_IFGEN "${CMAKE_BINARY_DIR}/gen/${SOFTWARE_COMPONENT_NAME}")
 add_library(${SOFTWARE_COMPONENT_NAME} STATIC)
 set_target_properties(${SOFTWARE_COMPONENT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE on)
 
+target_include_directories(${SOFTWARE_COMPONENT_NAME} 
+        PRIVATE
+        "${PROJ_ROOT}/src/${CUSTOMER_VARIANT}_app/utils/doip"
+        )        
+
 file(GLOB COMPONENT_SRC_LIST ./src/*.cpp ./inc/*.hpp ./inc/*.h)
 
 target_sources(${SOFTWARE_COMPONENT_NAME}
@@ -22,6 +27,7 @@ target_sources(${SOFTWARE_COMPONENT_NAME}
         ${COMPONENT_SRC_LIST}
         #${CMAKE_BINARY_DIR}/gen
         )
+
 
 ########   FINDING NEEDED PACKAGES BELOW  #######
 

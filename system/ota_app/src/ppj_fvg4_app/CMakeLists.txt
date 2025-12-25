@@ -17,17 +17,16 @@ if (ENABLE_RECOVERY)
 endif(ENABLE_RECOVERY)
 
 if (ENABLE_BUILD_APP)
-    message(STATUS "=====>> Build Application <<========" )
+    message(STATUS "=====>> Build otaclient <<========" )
 
     if (ENABLE_AUTOSAR)
+    
         if (ENABLE_HR_LIB)
+
             add_subdirectory(otaclient)
-            add_subdirectory(Ucm)
+            #include_directories(${CMAKE_CURRENT_SOURCE_DIR}/utils/)
         endif (ENABLE_HR_LIB)
-        #add_subdirectory(FlashAdapter)
-        add_subdirectory(Ucmm)
+
     endif(ENABLE_AUTOSAR)
 
-    #add_subdirectory(lionDemo)
-    #add_subdirectory(lite_app)
 endif(ENABLE_BUILD_APP)
