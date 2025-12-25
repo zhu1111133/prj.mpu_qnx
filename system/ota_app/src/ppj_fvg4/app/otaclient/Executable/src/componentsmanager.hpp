@@ -29,7 +29,7 @@
 //#include "stmrequester.hpp"
 #include "ucmmrequester.hpp"
 //#include "variantrequester.hpp"
-//#include "vehicledatarequester.hpp"
+#include "vehicledatarequester.hpp"
 #include "vdarequester.hpp"
 #include "vsmrequester.hpp"
 //#include "diagrequester.hpp"
@@ -74,7 +74,7 @@ public:
         //StmRequester::Ptr stmRequester,
         UCMMRequester::Ptr ucmmRequester,
         //VariantRequester::Ptr variantRequester,
-        //VehicleDataRequester::Ptr vehicleDataRequester,
+        VehicleDataRequester::Ptr vehicleDataRequester,
         VdaRequester::Ptr vdaRequester,
         VsmRequester::Ptr vsmRequester,
         //DiagRequester::Ptr diagRequester,
@@ -97,7 +97,7 @@ private:
     //StmRequester::Ptr m_stmRequester{nullptr};
     UCMMRequester::Ptr m_ucmmRequester{nullptr};
     //VariantRequester::Ptr m_variantRequester{nullptr};
-    //VehicleDataRequester::Ptr m_vehicleDataRequester{nullptr};
+    VehicleDataRequester::Ptr m_vehicleDataRequester{nullptr};
     VdaRequester::Ptr m_vdaRequester{nullptr};
     VsmRequester::Ptr m_vsmRequester{nullptr};
     //DiagRequester::Ptr m_diagRequester{nullptr};

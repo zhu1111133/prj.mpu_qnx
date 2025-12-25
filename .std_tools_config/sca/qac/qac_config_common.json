@@ -5,7 +5,7 @@
     "QAC_WITH_SUMMARY": true,
     "QAC_WITH_ANALYSIS": true,
     "CODEOWNERS_FILE": "CODEOWNERS",
-    "QAC_SYNC_SETTINGS_INCLUDE_PATH": ["-isystem"],
+    "QAC_SYNC_SETTINGS_INCLUDE_PATH": ["-Wp,-isystem,"],
     "ONLY_LAST_TEAM": true,
     "QAC_WITH_NATIVE_HTML_REPORT": true,
     "QAC_WITH_SUBDIAGNOSTICS": true,
@@ -16,9 +16,11 @@
         "5065@rb-lic-prqa-cloud.bosch.tech"
     ],
     "QAC_SYNC_PATH_BLACKLIST": [
-        "system/ota_app/3rdparty"
+        "system/ota_app/3rdparty",
+        ".conan2"
     ],
     "QAC_ANALYSIS_PATH_BLACKLIST": [
-        "system/ota_app/3rdparty"
+        "system/ota_app/3rdparty",
+        ".conan2"
     ]
 }

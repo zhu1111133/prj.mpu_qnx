@@ -211,11 +211,11 @@ resources:
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         
 stages:
-  - stage: build_mpu_qnx_J6B
-    displayName: 'MPU QNX Build'
+  - stage: build_mpu_qnx_version_info
+    displayName: 'MPU QNX Build Version Info' 
     jobs:
       - job: archive_tag
-        displayName: 'Archive Release Version'
+        displayName: 'Archive Release Version Info'
         pool: mdp-mpc4-ubuntu-small
         container: default_image
         steps:
@@ -238,7 +238,7 @@ stages:
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
-      ARTIFACT_PATH: "mpc4-generic-release-local/prj.mpc4_qnx"
+      ARTIFACT_PATH: $(artifactory_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
   - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
     parameters:

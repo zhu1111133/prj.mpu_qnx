@@ -138,13 +138,13 @@ resources:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-        
+
 stages:
-  - stage: build_mpu_qnx_J6B
-    displayName: 'MPU QNX Build'
+  - stage: build_mpu_qnx_version_info
+    displayName: 'MPU QNX Build Version Info' 
     jobs:
       - job: archive_tag
-        displayName: 'Archive Release Version'
+        displayName: 'Archive Release Version Info'
         pool: mdp-mpc4-ubuntu-small
         container: default_image
         steps:
@@ -172,7 +172,7 @@ stages:
   - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}
-  # In hte script it seem to build for nissan and then trigger platform
+  # In the script it seem to build for nissan and then trigger platform
   # but check previous pipeline it target is platform
 
 # mpc4-generic-temp-local/prj.mpc4_qnx/
