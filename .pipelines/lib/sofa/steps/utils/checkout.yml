@@ -107,7 +107,7 @@ steps:
 
       git diff origin/$TARGET_BRANCH HEAD --name-only -- "*.c" "*.h" "*.cpp" "*.hpp" "*.inl" > $(Build.Repository.LocalPath)/build/compiler_for_files.txt
 
-      # Skip further steps if file is empty
+      # Skip further steps if file is empty, set SKIP flag for later usage, which to skip sca, qac as needed
       if [ ! -s "$(Build.Repository.LocalPath)/build/compiler_for_files.txt" ]; then
         echo "No changed source files detected. Skipping further analysis."
         echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]false"
