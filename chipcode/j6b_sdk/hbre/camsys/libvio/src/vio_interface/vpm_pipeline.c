@@ -1849,6 +1849,8 @@ int32_t vio_pipeline_get_data(const hb_vio_pipeline_t *vioPipeline, VIO_DATA_TYP
 	gdc_entity_t *gdc_handle;
 	isp_entity_t *isp_handle;
 	vin_entity_t *vin_handle;
+	hb_vio_buffer_t *hb_vbuf;
+	uint32_t frame_count;
 
 	if (NULL == vioPipeline) {
 		/*! <explain> pipeline null pointer*/
@@ -1907,6 +1909,20 @@ int32_t vio_pipeline_get_data(const hb_vio_pipeline_t *vioPipeline, VIO_DATA_TYP
 		if (ret < 0) {
 			/*! <explain> vin get buf failed*/
 			vio_err("vin get buf failed type:%d \n", (int32_t)data_type);
+		} 
+		else {
+			if (data_type == HB_VIO_EMBED_DATA) {
+				hb_vbuf = (hb_vio_buffer_t *) data;
+				frame_count = (hb_vbuf->img_addr.addr[0][0x5c] << 24) | (hb_vbuf->img_addr.addr[0][0x5f] << 16)|
+							(hb_vbuf->img_addr.addr[0][0x62] << 8) | (hb_vbuf->img_addr.addr[0][0x65]);
+				vio_log("emb head data: frameid %d frame count %d\n",  hb_vbuf->img_info.frame_id, frame_count);
+			}
+			if (data_type == HB_VIO_CIM_ROI_DATA) {
+				hb_vbuf = (hb_vio_buffer_t *) data;
+				frame_count = (hb_vbuf->img_addr.addr[0][0x327e] << 24) | (hb_vbuf->img_addr.addr[0][0x3281] << 16)|
+							(hb_vbuf->img_addr.addr[0][0x3284] << 8) | (hb_vbuf->img_addr.addr[0][0x3287]);
+				vio_log("emb footer data: frameid %d frame count %d\n",  hb_vbuf->img_info.frame_id, frame_count);
+			}
 		}
 		break;
 	default:
