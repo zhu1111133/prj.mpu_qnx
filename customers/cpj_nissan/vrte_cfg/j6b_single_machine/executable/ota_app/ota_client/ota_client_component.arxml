@@ -122,6 +122,27 @@
               </DESC>
               <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
             </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_RID_C000</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for RID C000</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_RID_C001</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for RID C001</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_RID_C002</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for RID C002</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
           </PORTS>
         </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
         <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
