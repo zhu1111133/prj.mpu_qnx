@@ -1502,6 +1502,36 @@ int32_t vio_pipeline_get_info(VIO_INFO_TYPE_E type, hb_vio_pipeline_t *pipe_hand
 			}
 		}
 		break;
+	case HB_VIO_EMBED_BUF_INFO:
+		if (pipe_handle->vin_entity != NULL) {
+			fb_src_mgr = pipe_handle->vin_entity->fb_src_mgr;
+			if (fb_src_mgr != NULL) {
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				ret = vio_src_buf_info_get(fb_src_mgr, &((vio_buf_info_t*)info)->ibuf);
+			}
+			vnode = magic_fd_trans_vnode(pipe_handle->vin_entity->vin_vnode_fd);
+			if (vnode != NULL) {
+				obuf_mgr = vnode->out_buf_mgr[3];
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				hbn_get_buf_info(obuf_mgr, &((vio_buf_info_t*)info)->obuf);
+			}
+		}
+		break;
+	case HB_VIO_CIM_ROI_BUF_INFO:
+		if (pipe_handle->vin_entity != NULL) {
+			fb_src_mgr = pipe_handle->vin_entity->fb_src_mgr;
+			if (fb_src_mgr != NULL) {
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				ret = vio_src_buf_info_get(fb_src_mgr, &((vio_buf_info_t*)info)->ibuf);
+			}
+			vnode = magic_fd_trans_vnode(pipe_handle->vin_entity->vin_vnode_fd);
+			if (vnode != NULL) {
+				obuf_mgr = vnode->out_buf_mgr[4];
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				hbn_get_buf_info(obuf_mgr, &((vio_buf_info_t*)info)->obuf);
+			}
+		}
+		break;
 #endif
 	default:
 		/*! <explain> invaild data type*/
