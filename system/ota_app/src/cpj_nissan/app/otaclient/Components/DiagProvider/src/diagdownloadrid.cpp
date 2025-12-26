@@ -203,10 +203,13 @@ DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
     case RID_C001: {
         Log_Info(m_paraRef.log) << "RequestResults() for RID_C001";
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
+
         // Dummy response: Successful = 0x20
         operationOutput.responseData.push_back(0x20);
-        // Dummy response: Progress
-        // operationOutput.responseData.push_back(0x64);
+
+        // Progress
+        operationOutput.responseData.push_back(m_providerPtr->getInstallProgress());
+
         promise.set_value(operationOutput);
         Log_Info(m_paraRef.log) << "RequestResults() for RID_C001 Done";
         break;
