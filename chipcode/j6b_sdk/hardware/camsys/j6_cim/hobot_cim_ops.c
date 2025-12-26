@@ -3385,7 +3385,7 @@ static void cim_handle_frame_count(struct vio_node *vnode, struct vin_cim_privat
 				sensor_get_emb_info(vnode->flow_id, frame->vbuf.vgroup_info.info[0].addr[0]);
 #endif
 			cim_priv_attr->sensor_frame_count = frame_count;
-			if (frame_count % 2u != cim_priv_attr->is_odd_frame) {
+			if (frame_count % 2u != cim_priv_attr->is_odd_frame || frame_count < cim_priv_attr->fps_ctrl.dynamic_fps.skip_nums) {
 				cim_set_drop_info(vnode->flow_id, vnode->frameid.frame_id);
 			}
 		} else {
