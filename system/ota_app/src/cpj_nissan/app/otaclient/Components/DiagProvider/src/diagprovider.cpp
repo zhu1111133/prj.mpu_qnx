@@ -129,18 +129,18 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 
     registerEventCallback(MsgId::kDiagGetResultInd,
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagUpgradeStart,
-                          std::bind(&DiagProvider::diagVersionInstallationRes, this, std::placeholders::_1));
+    // registerEventCallback(MsgId::kDiagUpgradeStart,
+    //                       std::bind(&DiagProvider::diagVersionInstallationRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVerifyCheck,
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagUpgradeStart,
-                          std::bind(&DiagProvider::diag_RID_C000_Res, this, std::placeholders::_1));
+    // registerEventCallback(MsgId::kDiagUpgradeStart,
+    //                       std::bind(&DiagProvider::diag_RID_C000_Res, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,
                           std::bind(&DiagProvider::diag_RID_C001_Res, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagUpgradeStart,
-                          std::bind(&DiagProvider::diag_RID_C002_Res, this, std::placeholders::_1));
+    // registerEventCallback(MsgId::kDiagUpgradeStart,
+    //                       std::bind(&DiagProvider::diag_RID_C002_Res, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -706,6 +706,7 @@ Future<RID_C001_StartAck> DiagProvider::diag_RID_C001_Start(const Vector<UInt8>&
 
 void DiagProvider::diag_RID_C001_Res(const Message& msg)
 {
+    Log_Debug(m_paraRef.log) << "diag_RID_C001_Res()";
     STUB;
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
@@ -784,6 +785,11 @@ void DiagProvider::safeMapErase(SeqId seqId)
     Log_Trace(m_paraRef.log) << "safeMapErase:" << seqId;
     const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
     std::ignore = m_promiseMap.erase(seqId);
+}
+
+UInt8 DiagProvider::getInstallProgress() const
+{
+    return m_installProgress;
 }
 
 }  // namespace otaclient

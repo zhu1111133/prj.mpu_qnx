@@ -114,6 +114,8 @@ public:
     Future<RID_C002_StartAck> diag_RID_C002_Start(const Vector<UInt8>& payload);
     void diag_RID_C002_Res(const Message& msg);
 
+    UInt8 getInstallProgress() const;
+
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "DiagProvider"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
