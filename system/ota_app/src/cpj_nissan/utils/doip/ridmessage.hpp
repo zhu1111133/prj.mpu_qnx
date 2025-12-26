@@ -251,9 +251,9 @@ class RID_C000_StartAck : public RID_MessageBaseStartAck
 public:
     enum class IndicatesType : UInt8
     {
-        Successful = 0x00,
-        Failure = 0x01,
-        Inprogress = 0x02,
+        Successful = 0x20,
+        Failure = 0x21,
+        Inprogress = 0x22,
     };
     explicit RID_C000_StartAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_C000}
@@ -295,9 +295,9 @@ class RID_C001_StartAck : public RID_MessageBaseStartAck
 public:
     enum class IndicatesType : UInt8
     {
-        Successful = 0x00,
-        Failure = 0x01,
-        Inprogress = 0x02,
+        Successful = 0x20,
+        Failure = 0x21,
+        Inprogress = 0x22,
     };
     explicit RID_C001_StartAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_C001}
@@ -340,9 +340,9 @@ class RID_C002_StartAck : public RID_MessageBaseStartAck
 public:
     enum class IndicatesType : UInt8
     {
-        Successful = 0x00,
-        Failure = 0x01,
-        Inprogress = 0x02,
+        Successful = 0x20,
+        Failure = 0x21,
+        Inprogress = 0x22,
     };
     explicit RID_C002_StartAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_C002}
