@@ -670,28 +670,6 @@
                     <DIAGNOSTIC-ROUTINE>
                       <SHORT-NAME>Routine_C000</SHORT-NAME>
                       <ID>49152</ID>
-                      <START>
-                        <SHORT-NAME>Routine_C000_Start</SHORT-NAME>
-                        <RESPONSES>
-                          <DIAGNOSTIC-PARAMETER>
-                            <BIT-OFFSET>0</BIT-OFFSET>
-                            <DATA-ELEMENTS>
-                              <DIAGNOSTIC-DATA-ELEMENT>
-                                <SHORT-NAME>Routine_C000_Start_Res_DDE_0</SHORT-NAME>
-                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
-                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
-                                <SW-DATA-DEF-PROPS>
-                                  <SW-DATA-DEF-PROPS-VARIANTS>
-                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
-                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
-                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
-                                  </SW-DATA-DEF-PROPS-VARIANTS>
-                                </SW-DATA-DEF-PROPS>
-                              </DIAGNOSTIC-DATA-ELEMENT>
-                            </DATA-ELEMENTS>
-                          </DIAGNOSTIC-PARAMETER>
-                        </RESPONSES>
-                      </START>
                       <REQUEST-RESULT>
                         <SHORT-NAME>Routine_C000_Results</SHORT-NAME>
                         <RESPONSES>
@@ -714,10 +692,54 @@
                           </DIAGNOSTIC-PARAMETER>
                         </RESPONSES>
                       </REQUEST-RESULT>
+                      <START>
+                        <SHORT-NAME>Routine_C000_Start</SHORT-NAME>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_C000_Start_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </START>
                     </DIAGNOSTIC-ROUTINE>
                     <DIAGNOSTIC-ROUTINE>
                       <SHORT-NAME>Routine_C001</SHORT-NAME>
                       <ID>49153</ID>
+                      <REQUEST-RESULT>
+                        <SHORT-NAME>Routine_C001_Results</SHORT-NAME>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_C001_Results_Data</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>2</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </REQUEST-RESULT>
                       <START>
                         <SHORT-NAME>Routine_C001_Start</SHORT-NAME>
                         <RESPONSES>
@@ -740,54 +762,10 @@
                           </DIAGNOSTIC-PARAMETER>
                         </RESPONSES>
                       </START>
-                      <REQUEST-RESULT>
-                        <SHORT-NAME>Routine_C001_Results</SHORT-NAME>
-                        <RESPONSES>
-                          <DIAGNOSTIC-PARAMETER>
-                            <BIT-OFFSET>0</BIT-OFFSET>
-                            <DATA-ELEMENTS>
-                              <DIAGNOSTIC-DATA-ELEMENT>
-                                <SHORT-NAME>Routine_C001_Results_Element_0</SHORT-NAME>
-                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
-                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
-                                <SW-DATA-DEF-PROPS>
-                                  <SW-DATA-DEF-PROPS-VARIANTS>
-                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
-                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
-                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
-                                  </SW-DATA-DEF-PROPS-VARIANTS>
-                                </SW-DATA-DEF-PROPS>
-                              </DIAGNOSTIC-DATA-ELEMENT>
-                            </DATA-ELEMENTS>
-                          </DIAGNOSTIC-PARAMETER>
-                        </RESPONSES>
-                      </REQUEST-RESULT>
                     </DIAGNOSTIC-ROUTINE>
                     <DIAGNOSTIC-ROUTINE>
                       <SHORT-NAME>Routine_C002</SHORT-NAME>
                       <ID>49154</ID>
-                      <START>
-                        <SHORT-NAME>Routine_C002_Start</SHORT-NAME>
-                        <RESPONSES>
-                          <DIAGNOSTIC-PARAMETER>
-                            <BIT-OFFSET>0</BIT-OFFSET>
-                            <DATA-ELEMENTS>
-                              <DIAGNOSTIC-DATA-ELEMENT>
-                                <SHORT-NAME>Routine_C002_Start_Res_DDE_0</SHORT-NAME>
-                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
-                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
-                                <SW-DATA-DEF-PROPS>
-                                  <SW-DATA-DEF-PROPS-VARIANTS>
-                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
-                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
-                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
-                                  </SW-DATA-DEF-PROPS-VARIANTS>
-                                </SW-DATA-DEF-PROPS>
-                              </DIAGNOSTIC-DATA-ELEMENT>
-                            </DATA-ELEMENTS>
-                          </DIAGNOSTIC-PARAMETER>
-                        </RESPONSES>
-                      </START>
                       <REQUEST-RESULT>
                         <SHORT-NAME>Routine_C002_Results</SHORT-NAME>
                         <RESPONSES>
@@ -810,6 +788,28 @@
                           </DIAGNOSTIC-PARAMETER>
                         </RESPONSES>
                       </REQUEST-RESULT>
+                      <START>
+                        <SHORT-NAME>Routine_C002_Start</SHORT-NAME>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_C002_Start_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </START>
                     </DIAGNOSTIC-ROUTINE>
                   </ELEMENTS>
                 </AR-PACKAGE>
