@@ -64,9 +64,6 @@ parameters:
         splunk_upload: false
         splunk_variant: "cpj_ghac"
         splunk_oem: "Customer"
-        quality_diff_check: true
-        jira_ticket_automation: true
-        qac_min_severity: 2
         artifactory_upload: false
       coverity:
         enabled: false
@@ -74,18 +71,12 @@ parameters:
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
-        quality_diff_check: true
-        jira_ticket_automation: true
-        coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
         enabled: false
         setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
-        quality_diff_check: true
-        jira_ticket_automation: true
-        warning_min_severity: 0
         artifactory_upload: false
       doxygen:
         enabled: false
