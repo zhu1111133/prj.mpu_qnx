@@ -39,6 +39,10 @@ parameters:
   type: string
   default: '42'
 
+- name: quality_diff_check_dry_run
+  type: boolean
+  default: false
+
 steps:
 
   - bash: |
@@ -96,12 +100,19 @@ steps:
 
       else
 
+        if [[ ${{ parameters.quality_diff_check_dry_run }} = True ]]; then
+          DRY_RUN_FLAG="--dry_run"
+        else
+          DRY_RUN_FLAG=""
+        fi
+
         check-quality-diff compare_and_create_tickets \
           --current_report_path ${{ parameters.current_quality_report_path }} \
           --previous_report_path $(Build.Repository.LocalPath)/artifacts/previous_report/${{ parameters.quality_report_name }} \
           --qac_min_severity ${{ parameters.qac_min_severity }} \
           --warning_min_severity ${{ parameters.warning_min_severity }} \
-          --coverity_min_impact ${{ parameters.coverity_min_impact }}
+          --coverity_min_impact ${{ parameters.coverity_min_impact }} \
+          $DRY_RUN_FLAG
 
       fi
     continueOnError: true

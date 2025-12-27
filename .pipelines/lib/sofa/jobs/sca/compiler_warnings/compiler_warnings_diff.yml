@@ -70,6 +70,9 @@ steps:
     fi
   displayName: Warnings diff check ${{ parameters.VARIANT.name }}
   continueOnError: true
+  env:
+    GITHUB_USERNAME: $(technical-user-name)
+    GITHUB_TOKEN: $(technical-user-token-github)
 
 - task: CopyFiles@2
   displayName: 'Copy compiler warnings to artifact staging'

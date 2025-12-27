@@ -46,7 +46,13 @@ steps:
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
-      ITEM_PATTERN: "**/compile_commands_combined.json"
+      ITEM_PATTERN: "compile_commands_combined.json"
+
+  - template: ../../utils/download_and_prepare_build_artifacts.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+      ITEM_PATTERN: "out.zip"
 
 - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
   - template: ../../utils/download_and_prepare_release_artifacts.yml
@@ -59,6 +65,8 @@ steps:
 - bash: |
     set -eo pipefail
     # Activate qnx compiler
+    conan install $(Build.Repository.LocalPath) -pr:h $(Build.Repository.LocalPath)/tools/conan/profiles/neutrino_armv8_qcc122_debug -of $(Build.Repository.LocalPath)/_build
+    ls -R $(Build.Repository.LocalPath)/_build
     export FLEXLM_TIMEOUT=3000000
     source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
     echo Helix QAC full report for ${{parameters.QAC_VARIANT}}
