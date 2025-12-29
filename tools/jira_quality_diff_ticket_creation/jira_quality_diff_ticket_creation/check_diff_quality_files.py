@@ -34,7 +34,6 @@ import pathlib
 import re
 import sys
 from abc import ABC, abstractmethod
-from enum import Enum
 from typing import Any
 from .jira_ticket_creation import create_quality_diff_problem_tickets
 import fire  # type: ignore[import-untyped]
@@ -286,16 +285,16 @@ class QacReport(DiffReport):
         relevant_qac_report_lines: list[dict[str, Any]] = []
 
         if report:
-            for file_entry in report:
+            for qac_file_entry in report:
                 # Filter warnings based on minimum severity threshold
                 severity_threshold_check: bool = (
-                    int(file_entry["Severity"]) >= self.qac_min_severity
+                    int(qac_file_entry["Severity"]) >= self.qac_min_severity
                 )
                 # Remove all entries with suppressed warnings
-                unsuppressed_warning: bool = int(file_entry["Suppression type bitmask"]) == 0
+                unsuppressed_warning: bool = int(qac_file_entry["Suppression type bitmask"]) == 0
                 if severity_threshold_check and unsuppressed_warning:
                     # cast to string avoids None values for empty cells
-                    relevant_qac_report_lines.append({key: str(file_entry[key]) for key in file_entry})
+                    relevant_qac_report_lines.append({key: str(qac_file_entry[key]) for key in qac_file_entry})
 
             print(
                 f"🔍 QAC Filter: {len(relevant_qac_report_lines)}/{len(report)} entries with unsuppressed level {self.qac_min_severity}+ warnings"
@@ -431,10 +430,11 @@ class CoverityReport(DiffReport):
                 # Filter by impact level
                 meets_impact_threshold: bool = issue_impact_level >= min_impact_level
 
-                relevant_coverity_lines.append({key: str(issue_entry[key]) for key in issue_entry})
+                if meets_impact_threshold:
+                    relevant_coverity_lines.append({key: str(issue_entry[key]) for key in issue_entry})
 
             print(
-                f"🔍 Coverity Filter: {len(relevant_coverity_lines)}/{len(report)} issues with {self.coverity_min_impact}+ impact (active & valid)"
+                f"🔍 Coverity Filter: {len(relevant_coverity_lines)}/{len(report)} issues with {self.coverity_min_impact}+ impact level."
             )
         return relevant_coverity_lines
 
@@ -469,7 +469,8 @@ def compare_quality_reports(
     auto_create_tickets: bool = False,
     jira_url: str = "https://rb-tracker.bosch.com:443/tracker08",
     branch_name: str = "develop",
-    jira_token: str = ""
+    jira_token: str = "",
+    dry_run: bool = False
 ) -> None:
     """Compare two quality reports to find new issues.
 
@@ -487,6 +488,7 @@ def compare_quality_reports(
         jira_url: JIRA URL for ticket creation (default: test environment)
         branch_name: Branch name for git operations (default: develop)
         jira_token: JIRA token for authentication (default: empty)
+        dry_run: Performs validation without creating tickets
     """
     # loop for preventing the Error OverflowError: Python int too large to convert to C long
     max_int = sys.maxsize
@@ -543,11 +545,14 @@ def compare_quality_reports(
                     str(gaps_file_path),
                     jira_url,
                     branch_name,
-                    jira_token
+                    jira_token,
+                    dry_run
                 )
 
                 if result:
                     print(f"✅ JIRA tickets created successfully!")
+                elif dry_run:
+                    print("💡 Dry run completed.")
                 else:
                     print("⚠️ No tickets were created...")
 
@@ -569,7 +574,8 @@ def compare_and_create_tickets(
     coverity_min_impact: str = None,
     jira_url: str = "https://rb-tracker.bosch.com:443/tracker08",
     branch_name: str = "develop",
-    jira_token: str = ""
+    jira_token: str = "",
+    dry_run: bool = False
 ) -> None:
     """Convenience function that compares reports and automatically creates JIRA tickets.
 
@@ -584,6 +590,7 @@ def compare_and_create_tickets(
         jira_url: JIRA URL for ticket creation (default: test environment)
         branch_name: Branch name for git operations (default: develop)
         jira_token: JIRA token for authentication (default: empty)
+        dry_run: Performs validation without creating tickets
     """
     compare_quality_reports(
         current_report_path=current_report_path,
@@ -594,7 +601,8 @@ def compare_and_create_tickets(
         auto_create_tickets=True,
         jira_url=jira_url,
         branch_name=branch_name,
-        jira_token=jira_token
+        jira_token=jira_token,
+        dry_run=dry_run
     )
 
 def cli() -> None:

@@ -63,9 +63,6 @@ parameters:
         splunk_upload: true
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
-        quality_diff_check: true
-        jira_ticket_automation: true
-        qac_min_severity: 2
         artifactory_upload: false
       coverity:
         enabled: false
@@ -75,9 +72,6 @@ parameters:
         splunk_upload: true
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
-        quality_diff_check: true
-        jira_ticket_automation: true
-        coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
         enabled: false
@@ -87,9 +81,6 @@ parameters:
         splunk_upload: true
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
-        quality_diff_check: true
-        jira_ticket_automation: true
-        warning_min_severity: 0
         artifactory_upload: false
       doxygen:
         enabled: false
