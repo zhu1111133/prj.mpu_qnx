@@ -78,10 +78,10 @@ stages:
                 cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
                 cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/compile_commands_combined.json" "$OUTPUT_DIR/"
                 cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/xmodem_tools.tar.gz" "$OUTPUT_DIR/"
-                # 解压img_packages.tar.gz到输出目录
+                # 解压xmodem_tools.tar.gz到输出目录
                 tar -xzf "$OUTPUT_DIR/xmodem_tools.tar.gz" -C "$OUTPUT_DIR/"
                 rm -f "$OUTPUT_DIR/xmodem_tools.tar.gz"
-                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/xmodem_tools.tar.gz" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/img_packages.tar.gz" "$OUTPUT_DIR/"
                 # 解压img_packages.tar.gz到输出目录
                 tar -xzf "$OUTPUT_DIR/img_packages.tar.gz" -C "$OUTPUT_DIR/"
                 rm -f "$OUTPUT_DIR/img_packages.tar.gz"
