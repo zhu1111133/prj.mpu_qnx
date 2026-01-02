@@ -29,17 +29,15 @@ function install_package()
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/nm-network-manager ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/prp-os-addons ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-aptpd2 ${RB_INSTALL_PATH}/opt/vrte/.
+    rm $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-com/etc/ecu-cfg/someip_publisher_process__prp_class1_SWCL_flatcfg.bin
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-com ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/saf-aap-platform-health-management ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/share ${RB_INSTALL_PATH}/opt/vrte/.
     mkdir -p ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/lib ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/etc ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/bin/rb-stm-shutdown-os ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/bin/rb-stm ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/usr ${RB_INSTALL_PATH}/opt/vrte/.
-    mkdir -p ${RB_INSTALL_PATH}/opt/vrte/stm-generic/lib
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-generic/lib/libstm-generic.so ${RB_INSTALL_PATH}/opt/vrte/stm-generic/lib/.
 
     # copy ecu-cfg files of diag_app
     mkdir -p ${RB_INSTALL_PATH}/opt/app/diag_app/
@@ -47,6 +45,9 @@ function install_package()
     # copy ecu-cfg files of ota_app
     mkdir -p ${RB_INSTALL_PATH}/opt/app/ota_app/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/ota_app/* ${RB_INSTALL_PATH}/opt/app/ota_app/
+    # copy ecu-cfg files of aracom_gateway
+    mkdir -p ${RB_INSTALL_PATH}/opt/app/aracom_gateway/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/aracom_gateway/* ${RB_INSTALL_PATH}/opt/app/aracom_gateway/
     # copy ecu-cfg files of persistency_manager
     mkdir -p ${RB_INSTALL_PATH}/opt/app/persistency_manager/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/* ${RB_INSTALL_PATH}/opt/app/persistency_manager/

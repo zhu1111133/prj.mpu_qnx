@@ -147,15 +147,6 @@ Refer below link for MPU repo configuration and SW compilation,
 
 To build the complete SW refer the below commands
 
-#### Prerequesit:
-Conan environment preparation
-
-```
-conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug
-```
-
-
-
 #### ppj_fvg4 variant
 Compile in devcontainer and build SW from root
 
@@ -183,6 +174,13 @@ By Default Conan2 is available as part of MPU Dev-container, if Conan1 is needed
 
 ```
 source /opt/python/conan1/bin/activate
+```
+
+#### cpj_ghac variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P cpj_ghac
 ```
 
 # To build SDK compilation (executing from root of repository)

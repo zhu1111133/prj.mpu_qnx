@@ -53,10 +53,7 @@ stages:
       condition: eq(${{ parameters.VARIANT.unittests.enabled }}, true)
 
       steps:
-      - checkout: self
-        clean: true
-        path: $(code_repo_name)
-
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
       - template: ../../jobs/unittest/unittest.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}

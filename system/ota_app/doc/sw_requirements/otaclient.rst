@@ -57,7 +57,46 @@ The following chapter describes all requirements for `otaclient`.
 
    The software shall provide UcmmRequester component which responsible to request the vehicle package transfer to UCM Master.
 
+.. req-sw:: Functionality of ota - component of VdaRequester
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_05
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: 
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   The software shall provide VdaRequester component which responsible to get the vehicle driver approval.
+
+.. req-sw:: Functionality of ota - component of VsmRequester
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_06
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: 
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   The software shall provide VsmRequester component which responsible to get the vehicle state.
+
+.. req-sw:: Functionality of ota - component of VehicleDataRequester
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_07
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: 
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   The software shall provide VehicleDataRequester component which responsible to request the vehicle data from MCU via IPC Instance.
+
    .. toctree::
     :maxdepth: 2
 
-    diagprovider.rst
+    otaclient_diagprovider.rst

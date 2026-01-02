@@ -43,22 +43,32 @@ create-problem-tickets "path_to_files_with_gaps" (enter the output file of quali
 
 to create afterwards problem tickets for the findings.
 
+#### Dry-Run Mode
+
+To test the ticket creation process without actually creating tickets in JIRA, use the `--dry-run` flag:
+
+```console
+create-problem-tickets "path_to_files_with_gaps" --dry-run
+```
+
+In dry-run mode, the tool will:
+- Parse the quality reports
+- Validate all ticket data
+- Show what tickets would be created (summary, assignee, components)
+- **NOT** create any actual JIRA tickets
+
+This is useful for:
+- Testing the tool configuration
+- Verifying ticket assignments before creation
+- Previewing the output
+
 Or call this command to check diff and automatically create JIRA ticket:
 
 ```console
 check-quality-diff compare_and_create_tickets --current_report_path "current_report_path" --previous_report_path "previous_report_path"
 ```
 
-### User-friendly PR comments
-
-One typical use case for the tool in a PR is to act as a quality gate for identifying new quality issues.
-To simplify the navigation for the reader, the tool can post PR comments with the most relevant information:
-
-- A list of the affected files with new quality issues.
-<!-- - A direct link to the detailed report. -->
-
-In order to enable this, PR and build ID and details for the communication with the host need to be provided, see input arguments to compare_quality_reports().
-If not all relevant arguments are provided, the tool runs as usual with the only difference that it does not attempt to create a comment.
+This will perform the quality check and show what tickets would be created, but won't actually create them in JIRA.
 
 ## Features
 
@@ -78,15 +88,28 @@ If not all relevant arguments are provided, the tool runs as usual with the only
 ### Quality Difference Check Output
 
 ```console
-🔍 Analyzing QAC reports...
-📊 Found 3 new issues in current report
-✅ Analysis complete - 2 files affected
-
-New QAC issues found:
-📁 src/module1.c: 1 new issue(s)
-📁 src/module2.c: 2 new issue(s)
-
-📄 Detailed results saved to: build/quality_diff_results/<quality-type>_diff_results.csv
+🔍 Detected report type: Compiler Warning
+📊 Loaded current report: compiler_warnings_greenhills_new.csv (288 entries)
+📊 Loaded previous report: compiler_warnings_greenhills_prev.csv (335 entries)
+🔧 Using Compiler Warning severity filter: Level 0+ warnings
+🔍 Comparing reports:
+Current report:  compiler_warnings_greenhills_sus.csv (288 entries)
+Previous report: compiler_warnings_greenhills_new.csv (335 entries)
+🔍 Compiler Warning Filter: 272/288 compiler domain warnings (severity >= 0)
+🔍 Compiler Warning Filter: 321/335 compiler domain warnings (severity >= 0)
+🔍 After filtering:
+Current report:  272 relevant entries
+Previous report: 321 relevant entries
+⚠️ Found 175 new issues in 27 files
+📄 Creating gaps file: build/quality_diff_results/CompilerWarningReport_gap_files.csv
+📁 Files with new issues:
+ 1. /xxxxxxxxxx
+ 2. /xxxx/xxxxxxxxx
+ 3. /xxxxxxxxxxxxxxxxxx
+ 4. /xxx/xxxxx
+ 5. /xx/xxxx
+... and 22 more files (showing top 5 only)
+❌ Quality check failed: New issues detected!
 ```
 
 ### JIRA Ticket Creation Output
@@ -97,4 +120,19 @@ New QAC issues found:
    🔗 https://rb-tracker.bosch.com:443/tracker08/browse/MPCGIV-XXXX
 ✅ Created ticket MPCGIV-XXXX: QAC Level 8 issue in src/module2.c  
    🔗 https://rb-tracker.bosch.com:443/tracker08/browse/MPCGIV-XXXX
+```
+
+### Dry-Run Output
+
+```console
+🔍 DRY-RUN MODE - No tickets will be created
+📋 Would create 2 ticket(s):
+
+  1. Summary: New QAC warning(s) found in src/module1.c
+     Assignee: user123 - user123_fullname
+     Problem file associate last commit: https://github.boschdevcloud.com/org/project/commit/commit-sha
+
+  2. Summary: New Compiler warning(s) found in src/module2.c
+     Assignee: user456 - user456_fullname
+     Problem file associate last commit: https://github.boschdevcloud.com/org/project/commit/commit-sha
 ```

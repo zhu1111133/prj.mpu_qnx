@@ -1,0 +1,104 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+parameters:
+  - name: VARIANTS
+    type: object
+  - name: ARTIFACTORY_SERVER_URL
+    type: string
+    default: "https://artifactory-02.boschdevcloud.com/artifactory/"
+  - name: ARTIFACT_PATH
+    type: string
+  - name: SW_RELEASE_VERSION
+    type: string
+
+stages:
+  - stage: upload_to_artifactory
+    displayName: "Upload Artifacts to Artifactory"
+    dependsOn:
+      - pipeline_preparation
+      - ${{ each variant in parameters.VARIANTS }}:
+        - build_${{ variant.name }}
+    condition: succeededOrFailed()
+    jobs:
+      - job: upload_artifacts
+        displayName: "Upload all build artifacts to Artifactory"
+        pool: $(small_pool)
+        container: default_image
+        steps:
+          - checkout: none
+          - script: |
+              # Generate timestamp in format yyyymmdd_HHMMSS
+              echo "##vso[task.setvariable variable=TIMESTAMP]$(date +"%Y%m%d_%H%M%S")"
+            displayName: 'Generate timestamp'
+          # Download all build artifacts for each artifact type and variant
+          - ${{ each variant in parameters.VARIANTS }}:
+            - task: DownloadPipelineArtifact@2
+              displayName: 'Download build_version_info'
+              inputs: 
+                source: 'current'
+                artifactName: VersionInfo
+                targetPath: $(Build.ArtifactStagingDirectory)/${{ variant.name }}/
+                continueOnError: true
+                name: download_${{ replace(replace(variant.name, '-', '_'), '.', '_') }}_versioninfo
+            - task: DownloadPipelineArtifact@2
+              displayName: 'Download build_${{ variant.name }} artifact'
+              inputs: 
+                source: 'current'
+                artifactName: build_${{ variant.name }}
+                targetPath: $(Build.ArtifactStagingDirectory)/${{ variant.name }}/
+                continueOnError: true
+                name: download_${{ replace(replace(variant.name, '-', '_'), '.', '_') }}
+
+            - script: |
+                set -x
+                mkdir -p $(Build.ArtifactStagingDirectory)/${{ variant.name }}_output
+                OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/${{ variant.name }}_output"
+                
+                mkdir -p "$OUTPUT_DIR/logs"
+                cp -R "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/log"/** "$OUTPUT_DIR/logs"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/compile_commands_combined.json" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/xmodem_tools.tar.gz" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/img_packages.tar.gz" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/version.txt" "$OUTPUT_DIR/"
+                echo "Creating tar archive..."
+                tar --warning=no-file-changed -czf "${{ variant.name }}_${{parameters.sw_release_version}}_output.tar.gz" -C "$OUTPUT_DIR" .
+
+                mv ${{ variant.name }}_${{parameters.sw_release_version}}_output.tar.gz "$(Build.ArtifactStagingDirectory)/${{ variant.name }}_${{parameters.sw_release_version}}_output.tar.gz"
+
+                rm -rf "$OUTPUT_DIR"/*
+              displayName: 'Prepare build result for artifact upload'
+
+            - script: |
+                # Prevent interactive prompts
+                set -x 
+                export CI=true
+                ARTIFACTORY_SERVER_URL="${{ parameters.ARTIFACTORY_SERVER_URL }}"
+                ARTIFACT_PATH="${{ parameters.ARTIFACT_PATH }}/${{ parameters.SW_RELEASE_VERSION }}/output_$(TIMESTAMP)/${{ variant.name }}_${{ parameters.SW_RELEASE_VERSION }}_output.tar.gz"
+
+                echo "Uploading artifact files to Artifactory at: $ARTIFACT_PATH"
+                jf rt upload "$(Build.ArtifactStagingDirectory)/${{ variant.name }}_${{parameters.sw_release_version}}_output.tar.gz" "$ARTIFACT_PATH" \
+                --url="$ARTIFACTORY_SERVER_URL" \
+                --user="$(technical-user-name-artifactory-02)" \
+                --password="$(technical-user-token-bdc-artifactory-02)" \
+                --flat=true
+              displayName: "Publish artifacts to Artifactory"
