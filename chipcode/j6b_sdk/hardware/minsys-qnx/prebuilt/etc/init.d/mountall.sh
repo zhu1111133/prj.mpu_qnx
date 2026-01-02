@@ -191,11 +191,11 @@ slot_suffix=""
 #repair_mbr
 
 if [ "$1" == "mount" ]; then
-    echo "Executing mountall..."
+  #  echo "Executing mountall..."
 	get_info
 	mount_all
 elif [ "$1" == "byname" ]; then
-	echo "Executing byname&vspi..."
+# 	echo "Executing byname&vspi..."
 	get_info
 	make_byname_links
 	cp -f /etc/version /userdata/version
