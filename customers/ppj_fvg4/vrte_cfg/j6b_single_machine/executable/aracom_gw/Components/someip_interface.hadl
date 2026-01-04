@@ -664,7 +664,72 @@ package RB.VRTE.ADCC {
 	typedef ADAS_enum_ParkingDriOperateInd of uint8_t
 	typedef ADAS_enum_ParkingPauseInd of uint8_t
 	typedef ADAS_enum_MRACheckSts of uint8_t
-	typedef ADAS_arr_TrajectoryPoint of array<ADAS_strt_TrajectoryPoint, 64>
+	struct ADAS_arr_TrajectoryPoint{
+		m_TrajectoryPoint01 of ADAS_strt_TrajectoryPoint
+		m_TrajectoryPoint02 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint03 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint04 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint05 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint06 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint07 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint08 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint09 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint10 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint11 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint12 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint13 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint14 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint15 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint16 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint17 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint18 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint19 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint20 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint21 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint22 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint23 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint24 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint25 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint26 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint27 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint28 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint29 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint30 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint31 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint32 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint33 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint34 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint35 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint36 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint37 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint38 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint39 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint40 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint41 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint42 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint43 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint44 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint45 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint46 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint47 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint48 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint49 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint50 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint51 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint52 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint53 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint54 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint55 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint56 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint57 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint58 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint59 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint60 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint61 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint62 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint63 of ADAS_strt_TrajectoryPoint
+    	m_TrajectoryPoint64 of ADAS_strt_TrajectoryPoint
+	}
 	struct ADAS_strt_TrajectoryPoint{
 		m_Coordinate_X of Gen_val_Coordinate_X
 		m_Coordinate_Y of Gen_val_Coordinate_Y
