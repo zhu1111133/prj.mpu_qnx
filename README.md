@@ -84,7 +84,7 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_lib
 
 ## Arch patches
 Arch patches are provided in these PRs:<br>
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/xxx<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/484<br>
 ```
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
 ```
