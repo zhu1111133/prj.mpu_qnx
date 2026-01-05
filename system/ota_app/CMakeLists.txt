@@ -82,9 +82,8 @@ include(${PROJ_ROOT}/cmake/Horizon-Config.cmake)
 
 
 set(VRTE_SDK_ROOT "$ENV{VRTE_SDK_ROOT}")
-set(ARXML_INTERFACE_ROOT_PATH ${PROJ_ROOT}/src/app/arxml/interfaces/)
-set(ARXML_EXECUTABLE_ROOT_PATH ${PROJ_ROOT}/src/app/arxml/executable/)
-set(ARXML_DEPLOY_ROOT_PATH ${PROJ_ROOT}/src/app/arxml/deployments/)
+message(STATUS "Get ARXML from          :  ${PROJ_ROOT}/src/___CUSTOMER_VARIANT___/app/arxml/")
+message(STATUS "Set ARXML Environment in:  ${PROJ_ROOT}/src")
 
 set(J6B_SDK_PATH ${PROJ_ROOT}/../../chipcode/j6b_sdk)
 set(DRIVE_UPDATE_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
@@ -148,8 +147,7 @@ set(LIBRARY_OUTPUT_PATH ${PROJECT_BINARY_DIR}/lib)
 set(EXECUTABLE_OUTPUT_PATH ${PROJECT_BINARY_DIR}/bin/)
 message(STATUS ENABLE_BUILD_APP=${ENABLE_BUILD_APP})
 
-add_subdirectory(src/app/)
-add_subdirectory(src/utils/)
+add_subdirectory(src)
 
 if (ENABLE_3RDPARTY_POCO)
     message(STATUS ENABLE_3RDPARTY_POCO=${ENABLE_3RDPARTY_POCO})

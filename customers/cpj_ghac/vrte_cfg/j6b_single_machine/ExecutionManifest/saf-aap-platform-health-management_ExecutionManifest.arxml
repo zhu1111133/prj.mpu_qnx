@@ -143,7 +143,7 @@
                           <VALUE>/data/vrte_dlt</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
                       </ENVIRONMENT-VARIABLES>
-                      <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
+                      <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>21</SCHEDULING-PRIORITY>
                       <TIMEOUT>
                         <ENTER-TIMEOUT-VALUE>40.0</ENTER-TIMEOUT-VALUE>

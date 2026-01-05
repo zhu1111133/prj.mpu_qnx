@@ -1,0 +1,136 @@
+
+
+/// ==============================================================================
+/// C O P Y R I G H T
+/// ------------------------------------------------------------------------------
+/// Copyright (c) 2023 by Robert Bosch GmbH. All rights reserved.
+///
+/// The reproduction, distribution and utilization of this file as
+/// well as the communication of its contents to others without express
+/// authorization is prohibited. Offenders will be held liable for the
+/// payment of damages. All rights reserved in the event of the grant
+/// of a patent, utility model or design.
+/// ==============================================================================
+
+/// @file         src/lib/utl/lifecyclecounter.cpp
+/// @brief
+/// @copyright    Robert Bosch GmbH 2023
+/// @author       XQU7SGH
+/// @version
+/// @remarks
+
+#include <fstream>
+#include "lifecyclecounter.hpp"
+#include "fileUtility.hpp"
+
+namespace bosch
+{
+namespace bsw
+{
+namespace swupdate
+{
+namespace utl
+{
+static String json_path{"/ota/bsw/persist/lifeCycle"};
+static String counter_key{"lifeCycleCounter"};
+
+LifeCycleCounter::LifeCycleCounter()
+    : m_config{nullptr}
+{
+    init();
+}
+
+UInt32 LifeCycleCounter::readLifeCycleCounter()
+{
+    if (checkInit()) {
+        try {
+            return m_config->getUInt(counter_key.c_str(), 0);
+        }
+        catch (...) {
+            return 0;
+        }
+    }
+    else {
+        return 0;
+    }
+}
+
+Bool LifeCycleCounter::increaseLifeCycleCounter()
+{
+    if (checkInit()) {
+        try {
+            const UInt32 current = m_config->getUInt(counter_key.c_str(), 0);
+
+            m_config->setUInt(counter_key.c_str(), (current + 1) % UINT8_MAX);
+            std::ofstream config{json_path.c_str(), std::ofstream::out};
+            m_config->save(config);
+            config.close();
+            return true;
+        }
+        catch (...) {
+            return false;
+        }
+    }
+    else {
+        return false;
+    }
+}
+
+Bool LifeCycleCounter::checkInit()
+{
+    if (m_config == nullptr) {
+        init();
+    }
+    return m_config != nullptr;
+}
+
+void LifeCycleCounter::init()
+{
+    if (m_config == nullptr) {
+        loadFile();
+    }
+    // check again, in case that the json file broken, we remove it and reload again
+    if (m_config == nullptr) {
+        loadFile();
+    }
+}
+
+void LifeCycleCounter::loadFile()
+{
+    if (m_config == nullptr) {
+        if (!fileExists(json_path.c_str())) {
+            if (!utl::createPath(json_path.c_str())) {
+                std::cout << "[Error] : can't create persist" << std::endl;
+            }
+
+            try {
+                std::ofstream ofs;
+                ofs.open(json_path.c_str(), std::ofstream::out);
+                if (ofs.good()) {
+                    ofs << "{}";
+                }
+                ofs.close();
+            }
+            catch (...) {
+                std::cout << "[Error] open json file failed!" << std::endl;
+                utl::deleteFile(json_path);
+                return;
+            }
+        }
+        try {
+            m_config = std::make_shared<JSONConfiguration>(json_path.c_str());
+        }
+        catch (...) {
+            std::cout << "LifeCycleCounter make_shared<JSONConfiguration> failed" << std::endl;
+            // the json file might be broken
+            m_config.reset();
+            utl::deleteFile(json_path);
+        }
+    }
+}
+
+}  // namespace utl
+
+}  // namespace swupdate
+}  // namespace bsw
+}  // namespace bosch

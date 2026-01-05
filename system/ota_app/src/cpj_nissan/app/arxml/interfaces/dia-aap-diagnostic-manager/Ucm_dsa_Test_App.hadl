@@ -1,0 +1,7 @@
+package RB.VRTE.Diagnostics.Ucm_DSA_TestApp {
+	interface<DiagnosticDataIdentifierGenericInterface> DiagnosticDataIdentifierGenericInterface
+
+	component Ucm_DSA_TestApp {
+		provide PPortPrototype_Did_F184 for DiagnosticDataIdentifierGenericInterface
+	}
+}

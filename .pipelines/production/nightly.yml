@@ -73,6 +73,7 @@ parameters:
         splunk_oem: "Platform"
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
       coverity:
@@ -85,6 +86,7 @@ parameters:
         splunk_oem: "Platform"
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
@@ -97,6 +99,7 @@ parameters:
         splunk_oem: "Platform"
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:
@@ -157,6 +160,7 @@ parameters:
         splunk_oem: "Customer"
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
       coverity:
@@ -167,6 +171,7 @@ parameters:
         splunk_upload: false
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
@@ -176,6 +181,7 @@ parameters:
         pool: default_pool
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:
@@ -231,6 +237,7 @@ parameters:
         splunk_oem: "Customer"
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
       coverity:
@@ -241,6 +248,7 @@ parameters:
         splunk_upload: false
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
@@ -250,6 +258,7 @@ parameters:
         pool: default_pool
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:
@@ -304,6 +313,7 @@ parameters:
         splunk_upload: false
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
       coverity:
@@ -314,6 +324,7 @@ parameters:
         splunk_upload: false
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
@@ -323,6 +334,7 @@ parameters:
         pool: default_pool
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:

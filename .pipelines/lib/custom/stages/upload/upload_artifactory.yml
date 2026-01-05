@@ -47,7 +47,6 @@ stages:
           - checkout: none
           - script: |
               # Generate timestamp in format yyyymmdd_HHMMSS
-              echo "##vso[task.setvariable variable=System.DEBUG]true"
               echo "##vso[task.setvariable variable=TIMESTAMP]$(date +"%Y%m%d_%H%M%S")"
             displayName: 'Generate timestamp'
           # Download all build artifacts for each artifact type and variant
