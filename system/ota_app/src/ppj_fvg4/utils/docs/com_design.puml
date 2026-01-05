@@ -1,0 +1,29 @@
+@startuml
+
+class Event
+{
+    {abstract} + setMsgId(Message, SeqId)
+    {abstract} + sendEvent(DstEventId, Message)
+    {abstract} + sendEvent(SeqId, DstEventId, Message)
+    {abstract} + sendEvent(Message)
+
+    - eventInfo: EventInfo
+}
+
+class EventManager
+{
+     {static} registerEvent
+     {static} unRegisterEvent
+     {static} sendEvent
+     {static} setMsgSeqId
+}
+
+class EventQueue <<Message>>
+{
+    + send(Message)
+    + recv(): Message
+}
+
+EventQueue <|-- Event
+
+@enduml

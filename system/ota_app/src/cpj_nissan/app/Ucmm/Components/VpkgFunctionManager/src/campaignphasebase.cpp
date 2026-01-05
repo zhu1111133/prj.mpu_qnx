@@ -1,0 +1,150 @@
+
+
+/// ==============================================================================
+/// C O P Y R I G H T
+/// ------------------------------------------------------------------------------
+/// Copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+///
+/// The reproduction, distribution and utilization of this file as
+/// well as the communication of its contents to others without express
+/// authorization is prohibited. Offenders will be held liable for the
+/// payment of damages. All rights reserved in the event of the grant
+/// of a patent, utility model or design.
+/// ==============================================================================
+
+/// @file         src/app/Ucmm/Components/VpkgFunctionManager/campaignphasebase.cpp
+/// @brief
+/// @copyright    Robert Bosch GmbH 2022
+/// @author       XQU7SGH
+/// @version
+/// @remarks
+
+#include "campaignphasebase.hpp"
+#include "logcontextcapturer.hpp"
+
+#include "message_vda.hpp"
+#include "message_vsm.hpp"
+#include "message_vpm.hpp"
+#include "aratypes.hpp"
+
+namespace bosch
+{
+namespace bsw
+{
+namespace ucmm
+{
+using bosch::bsw::swupdate::com::ErrorCode;
+using bosch::bsw::swupdate::com::EventId;
+using bosch::bsw::swupdate::com::kNewSeqId;
+using bosch::bsw::swupdate::com::MessageInfo;
+using bosch::bsw::swupdate::com::MsgType;
+using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
+
+CampaignPhaseBase::CampaignPhaseBase(ComponentParameterRef& paraRef, PhaseId phaseId, Event& event, StepMgr& stepMgr, SubMgr& subMgr)
+    : m_paraRef{paraRef}
+    , m_stepMgr{stepMgr}
+    , m_subMgr{subMgr}
+    , m_event{event}
+    , m_phaseId{phaseId}
+{
+}
+
+PhaseId CampaignPhaseBase::Error(const Message& msg) const
+{
+    const auto msgType = msg.getMsgType();
+    const auto seqId = msg.getSeqId();
+    const auto srcId = msg.getSrcId();
+    const auto msgId = msg.getMsgId();
+
+    if (msgType == MsgType::kPrcReq) {
+        m_event.sendEvent(seqId,
+                          srcId,
+                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, msgId),
+                                                    ErrorCode::OperationNotPermitted));
+    }
+    return PhaseId::kError;
+}
+PhaseId CampaignPhaseBase::getPhaseId() const
+{
+    return m_phaseId;
+}
+
+void CampaignPhaseBase::approvalRequiredReq(bool approvalRequired) const
+{
+    m_event.sendEvent(kNewSeqId, EventId::EventVdaProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VdaApprovalRequiredReq>(approvalRequired)));
+}
+
+void CampaignPhaseBase::safetyConditionsReq(SafetyConditionsVectorType&& safetyConditions) const
+{
+    SafetyConditionsVectorType safetyCondVsm = safetyConditions;
+    SafetyConditionsVectorType safetyCondVpm = safetyConditions;
+    m_event.sendEvent(kNewSeqId, EventId::EventVsmProvider, std::make_unique<VsmSafetyConditionsReq>(std::move(safetyCondVsm)));
+    m_event.sendEvent(kNewSeqId, EventId::EventVdaProvider, std::make_unique<VdaSafetyConditionsReq>(std::move(safetyConditions)));
+    m_event.sendEvent(kNewSeqId, EventId::EventUcmmProvider, std::make_unique<VpmSafetyConditionsReq>(std::move(safetyCondVpm)));
+}
+
+PhaseId CampaignPhaseBase::vpmGetUpgradeResult(Message& msg)
+{
+    m_event.sendEvent(msg.getSeqId(),
+                      EventId::EventUcmRequesterMgr,
+                      std::make_unique<UcmGetUpgradeResultReq>(m_subMgr.getSubList()));
+    return m_phaseId;
+}
+
+PhaseId CampaignPhaseBase::pmGetUpgradeResult(Message& msg)
+{
+    if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const UcmGetUpgradeResultRes* const rmsg = dynamic_cast<UcmGetUpgradeResultRes*>(&msg);
+        if (rmsg == nullptr) {
+            Log_Warn(m_paraRef.log) << "not UcmGetUpgradeResultRes msg";
+            return m_phaseId;
+        }
+        m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmProvider, std::make_unique<VpmGetUpgradeResultRes>(std::move(rmsg->getResults())));
+    }
+    else {
+        // XXX
+    }
+    return m_phaseId;
+}
+
+/* RULECHECKER_comment(1,1, check_member_function_missing_const, "inherited functions are not const", true_no_defect); */
+PhaseId CampaignPhaseBase::vdaGetSwProcessProgress(Message& msg)
+{
+    m_event.sendEvent(msg.getSeqId(), EventId::EventVdaProvider, std::make_unique<VdaGetSwProcessProgressRes>(0xFF));
+    return m_phaseId;
+}
+
+PhaseId CampaignPhaseBase::vpmGetCampaignHistory(Message& msg)
+{
+    STUB;
+    const VpmGetCampaignHistoryReq* const msgReq = dynamic_cast<VpmGetCampaignHistoryReq*>(&msg);
+    if (msgReq != nullptr) {
+        m_event.sendEvent(msg.getSeqId(),
+                          EventId::EventUcmRequesterMgr,
+                          std::make_unique<UcmGetHistoryReq>(m_subMgr.getSubList(), msgReq->getTimestampGE(), msgReq->getTimestampLT()));
+    }
+    return m_phaseId;
+}
+
+PhaseId CampaignPhaseBase::pmGetCampaignHistory(Message& msg)
+{
+    STUB;
+    if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const UcmGetHistoryRes* const rmsg = dynamic_cast<UcmGetHistoryRes*>(&msg);
+        if (rmsg == nullptr) {
+            Log_Warn(m_paraRef.log) << "not UcmGetHistoryRes msg";
+            return m_phaseId;
+        }
+        m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmProvider, std::make_unique<VpmGetCampaignHistoryRes>(std::move(rmsg->getHistory())));
+    }
+    else {
+        // XXX
+    }
+    return m_phaseId;
+}
+
+}  // namespace ucmm
+}  // namespace bsw
+}  // namespace bosch

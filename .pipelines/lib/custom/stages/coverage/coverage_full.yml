@@ -57,10 +57,7 @@ stages:
       container: default_image
       condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
       steps:
-      - checkout: self
-        clean: true
-        path: $(code_repo_name)
-
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
       - template: ../../jobs/coverage/coverage.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}

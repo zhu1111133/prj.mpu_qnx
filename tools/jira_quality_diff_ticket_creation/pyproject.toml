@@ -24,13 +24,6 @@ dependencies = [
     "dx-core>=23.05",
     "fire",
     "gitpython",
-    "jinja2>=3.0",
-    "pandas",
-    "python-dotenv>=0.20",
-    "pyyaml",
-    "stringlib",
-    "tenacity>=8.0",
-    "typer>=0.9.0",
 ]
 
 [project.optional-dependencies]
@@ -54,6 +47,9 @@ module-root = ""
 warn_unused_configs = true
 disallow_untyped_defs = true
 disallow_incomplete_defs = true
+
+[tool.ruff.lint]
+extend-ignore = ["E402", "F541", "E722"]
 
 [project.scripts]
 check-quality-diff = "jira_quality_diff_ticket_creation.check_diff_quality_files:cli"
