@@ -73,6 +73,7 @@ parameters:
         splunk_oem: "Platform"
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
       coverity:
@@ -85,6 +86,7 @@ parameters:
         splunk_oem: "Platform"
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
@@ -97,6 +99,7 @@ parameters:
         splunk_oem: "Platform"
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:
@@ -157,6 +160,7 @@ parameters:
         splunk_oem: "Customer"
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
       coverity:
@@ -167,6 +171,7 @@ parameters:
         splunk_upload: false
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
@@ -176,6 +181,84 @@ parameters:
         pool: default_pool
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        warning_min_severity: 0
+        artifactory_upload: false
+      doxygen:
+        enabled: false
+        setup_env: ../../../custom/jobs/doxygen/setup_env_doxygen.yml
+        docker_image: default_image
+        pool: default_pool
+        doxygen_variants: ["doxygen_ppj_fvg4"]
+        splunk_upload: false
+        artifactory_upload: false
+      coverage:
+        enabled: false
+        setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
+        docker_image: default_image
+        pool: default_pool
+        coverage_variants: ["dummy"]
+        splunk_coverage_variants: ["dummy"]
+        splunk_upload: false
+        artifactory_upload: false
+      unittests:
+        enabled: false
+        setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
+        docker_image: default_image
+        pool: default_pool
+        unittest_variants: ["dummy"]
+        artifactory_upload: false
+      taco:
+        enabled: false
+        docker_image: default_image
+        pool: default_pool
+        gtest:
+          enabled: false
+          setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
+          preset: dummy
+          target: dummy
+        fast:
+          enabled: false
+
+    - name: cpj_ghac
+      build:
+        enabled: true
+        setup_env: ../../../custom/jobs/build/setup_env_build.yml
+        docker_image: default_image
+        pool: default_pool
+      qac:
+        enabled: false
+        setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
+        docker_image: default_image
+        pool: default_pool
+        qac_variants: ["cpj_ghac_CPP"]
+        splunk_upload: false
+        splunk_variant: "cpj_ghac"
+        splunk_oem: "Customer"
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        qac_min_severity: 2
+        artifactory_upload: false
+      coverity:
+        enabled: false
+        setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
+        docker_image: default_image
+        pool: onprem_pool
+        splunk_upload: false
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        coverity_min_impact: "Medium" # for quality diff check tool
+        artifactory_upload: false
+      compiler_warnings:
+        enabled: false
+        setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+        docker_image: default_image
+        pool: default_pool
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:
@@ -230,6 +313,7 @@ parameters:
         splunk_upload: false
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
       coverity:
@@ -240,6 +324,7 @@ parameters:
         splunk_upload: false
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
@@ -249,6 +334,7 @@ parameters:
         pool: default_pool
         quality_diff_check: true
         jira_ticket_automation: true
+        quality_diff_check_dry_run: false
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:
@@ -330,5 +416,10 @@ stages:
 #     fast_check: true
 
 - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
+  parameters:
+    VARIANTS: ${{ parameters.VARIANTS }}
+
+# - ${{ each downstream_prj in parameters.NIGHTLY_DOWNSTREAM_PIPELINE_PARAMS }}:
+- template: ../lib/custom/stages/utils/trigger_fast_system_test_pipeline.yml
   parameters:
     VARIANTS: ${{ parameters.VARIANTS }}

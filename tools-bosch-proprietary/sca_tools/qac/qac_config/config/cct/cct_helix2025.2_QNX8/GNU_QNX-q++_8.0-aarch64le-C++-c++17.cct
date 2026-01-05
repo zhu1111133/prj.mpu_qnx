@@ -68,10 +68,6 @@
 -si "{QNX_TARGET}/qnx/usr/include"
 -q "{QNX_HOST}/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include"
 -si "{QNX_HOST}/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include"
--q "${HELIX_QAC_SOURCE_ROOT}/autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include"
--si "${HELIX_QAC_SOURCE_ROOT}/autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include"
--q "${HELIX_QAC_SOURCE_ROOT}/autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/com"
--si "${HELIX_QAC_SOURCE_ROOT}/autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/com"
 
 
 * Workaround solution for CDF-4135
