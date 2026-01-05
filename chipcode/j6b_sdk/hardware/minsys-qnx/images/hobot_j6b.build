@@ -471,10 +471,6 @@ libiconv.so.1
 [uid=0 gid=0 perms=755] /sbin/hbinitrc=../../../install/aarch64le/sbin/hbinitrc
 [uid=0 gid=0 perms=755] /bin/bash=../../../install/aarch64le/bin/bash
 
-
-## UFS
-## UFS
-
 ###########################################################################
 ## DMA Drivers
 ###########################################################################
@@ -514,15 +510,12 @@ libiconv.so.1
 ###########################################################################
 [uid=0 gid=0 perms=755] /usr/bin/stty=stty
 
-
-
 /bin/secpol=secpol
 /bin/secpolgenerate=secpolgenerate
 /bin/secpollaunch=secpollaunch
 /bin/secpolmonitor=secpolmonitor
 /bin/secpolpush=secpolpush
 /proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
-
 
 # Create a profile so telnet sessions will get environment variables
 /etc/profile={
