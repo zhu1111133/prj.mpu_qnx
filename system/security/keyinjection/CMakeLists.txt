@@ -1,14 +1,16 @@
 cmake_minimum_required(VERSION 3.22)
 
 set(EXE_APP_NAME "keyinjection")
-set(PROJECT_NAME ${EXE_APP_NAME})
 project(${PROJECT_NAME})
 
-include_directories(inc)
+add_executable(${EXE_APP_NAME}
+               ${CMAKE_CURRENT_SOURCE_DIR}/src/security_app_rpmb_keyinjection.cpp)
 
-add_executable(${EXE_APP_NAME}/src/security_app_rpmb_keyinjection.cpp)
+target_include_directories(${EXE_APP_NAME} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/inc
+)
 
-target_link_libraries(${PROJECT_NAME} 
+target_link_libraries(${EXE_APP_NAME} 
     PUBLIC 
     libsecure_storage
 )
