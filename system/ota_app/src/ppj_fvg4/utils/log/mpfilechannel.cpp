@@ -1,0 +1,150 @@
+
+
+/// ==============================================================================
+/// C O P Y R I G H T
+/// ------------------------------------------------------------------------------
+/// Copyright (c) 2023 by Robert Bosch GmbH. All rights reserved.
+///
+/// The reproduction, distribution and utilization of this file as
+/// well as the communication of its contents to others without express
+/// authorization is prohibited. Offenders will be held liable for the
+/// payment of damages. All rights reserved in the event of the grant
+/// of a patent, utility model or design.
+/// ==============================================================================
+
+/// @file         src/lib/log/mpfilechannel.cpp
+/// @brief
+/// @copyright    Robert Bosch GmbH 2023
+/// @author       IGE1SZH
+/// @version
+/// @remarks
+#include <unistd.h>
+#include <iomanip>
+#include <fcntl.h>
+#include "mpfilechannel.hpp"
+#include "logger.hpp"
+#include "fileUtility.hpp"
+
+namespace bosch
+{
+namespace bsw
+{
+namespace swupdate
+{
+namespace log
+{
+MPFileChannel::MPFileChannel(const String& lockFilePath, const String& processName, const String& name, const String& path, const LogLevel level, Bool enableRotate, UInt16 maxRotateFiles, UInt64 maxSingleFileSize)
+    : FileChannel{name, path, level, enableRotate, maxRotateFiles, maxSingleFileSize}
+    , m_processName{processName}
+{
+    const UInt64 len = m_processName.length();
+    constexpr UInt64 maxLength = 13;
+
+    if (len > maxLength) {
+        m_processName = m_processName.substr(0, maxLength);
+        m_processName = "[" + m_processName + "]";
+    }
+    else if (len == maxLength) {
+        m_processName = "[" + m_processName + "]";
+    }
+    else if (len < maxLength && len > 0) {
+        const UInt64 spacenum = maxLength - len;
+        m_processName = "[" + m_processName + "]";
+        std::ignore = m_processName.insert(m_processName.cbegin(), spacenum, ' ');
+    }
+    else {
+    }
+
+    if (!utl::createPath(lockFilePath.c_str())) {
+        std::cout << "create path error";
+        return;
+    }
+    /* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
+    m_lockFd = ::open(lockFilePath.c_str(), O_RDWR | O_CREAT, 0644);
+}
+
+MPFileChannel::~MPFileChannel()
+{
+    try {
+        MPFileChannel::close();
+    }
+    catch (const std::exception& e) {
+        //std::cerr << e.what() << '\n';
+    }
+    catch (...) {
+        //std::cerr << "Unknown exception caught in destructor.'\n'";
+    }
+}
+
+void MPFileChannel::format(const Logger& logger, std::ostream& ost, const std::shared_ptr<LogContext>& ctx, Bool enableColor, Bool enableDetail)
+{
+    std::ignore = logger;
+    if (!enableDetail && ctx->str().empty()) {
+        return;
+    }
+
+    const std::ios::fmtflags ostFlag(ost.flags());
+    if (enableColor) {
+        ost << std::get<1>(LogContext::getColorTable(ctx->getLogLevel()));
+    }
+    ost << ctx->getTimeStamp() << " ";
+
+    ost << std::get<2>(LogContext::getColorTable(ctx->getLogLevel()));
+    ost << " (" << ctx->getThreadName() << ")";
+    ost << " " << std::setw(15) << std::left << m_processName; /*PRQA S 0621 EOF*/
+    ost << " " << std::setw(15) << std::left << ctx->getModule();
+    ost << " | ";
+
+    if (enableDetail) {
+        ost << ctx->getModule() << "[" << getpid() << "-" << ctx->getThreadName();
+        ost << "] " << ctx->getFile() << ":" << ctx->getLine() << " " << ctx->getFunction() << " | ";
+    }
+
+    ost << ctx->str();
+
+    if (enableColor) {
+        // clear color
+        ost << CLEAR_COLOR;
+    }
+    ost << std::endl;
+    std::ignore = ost.flags(ostFlag);
+}
+
+void MPFileChannel::write(const std::shared_ptr<LogContext>& ctx)
+{
+    // only print error log for MPFileChannel
+    // note that we use file lock for multiple processes, it is slow
+    //if (m_logLevel > ctx->getLogLevel()) {
+    if (ctx->getLogLevel() < LogLevel::LError) {
+        return;
+    }
+    // thread protected
+    const std::lock_guard<std::mutex> lock(m_logMutex);
+    // process protected
+    if (utl::tryLockFile(m_lockFd, 500)) {
+        if (FileChannel::open()) {
+            format(*Logger::get(), m_fstream, ctx, false);
+            m_fstream << std::flush;
+            const std::size_t fileSize = m_fstream.tellp();
+            if (m_enableRotate && fileSize >= m_maxSingleFileSize) {
+                rotate();
+            }
+            FileChannel::close();
+        }
+        utl::unLockFile(m_lockFd);
+    }
+}
+
+void MPFileChannel::close()
+{
+    if (m_lockFd > 0) {
+        utl::unLockFile(m_lockFd);
+        std::ignore = ::close(m_lockFd);
+        m_lockFd = -1;
+    }
+}
+
+}  // namespace log
+}  // namespace swupdate
+}  // namespace bsw
+}  // namespace bosch
