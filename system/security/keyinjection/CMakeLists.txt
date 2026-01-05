@@ -6,11 +6,11 @@ project(${PROJECT_NAME})
 
 include_directories(inc)
 
-add_executable(${COMPONENT_NAME} src/security_app_rpmb_keyinjection.cpp)
+add_executable(${EXE_APP_NAME}/src/security_app_rpmb_keyinjection.cpp)
 
 target_link_libraries(${PROJECT_NAME} 
     PUBLIC 
-    secure_storage
+    libsecure_storage
 )
 
-set_target_properties(${COMPONENT_NAME} PROPERTIES LINK_FLAGS "-Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/${COMPONENT_NAME}.map")
+set_target_properties(${EXE_APP_NAME} PROPERTIES LINK_FLAGS "-Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/${EXE_APP_NAME}.map")
