@@ -19,3 +19,4 @@ Software Requirements Summary
     :maxdepth: 2
 
     diagnostics_generic.rst
+    diagnostics_mpu_mcu_ipc.rst
