@@ -105,15 +105,15 @@
 [uid=0 gid=0 perms=644] /lib/libbacktrace.so=${QNX_TARGET}/aarch64le/lib/libbacktrace.so
 
 
-/usr/bin/getconf=${QNX_TARGET}/aarch64le/bin/getconf
-/usr/bin/hd=${QNX_TARGET}/aarch64le/bin/hd
-/usr/bin/ldd=${QNX_TARGET}/aarch64le/bin/ldd
-/usr/bin/setconf=${QNX_TARGET}/aarch64le/bin/setconf
-/usr/bin/top=${QNX_TARGET}/aarch64le/bin/top
-/usr/bin/use=${QNX_TARGET}/aarch64le/bin/use
+/usr/bin/getconf=${QNX_TARGET}/aarch64le/usr/bin/getconf
+/usr/bin/hd=${QNX_TARGET}/aarch64le/usr/bin/hd
+/usr/bin/ldd=${QNX_TARGET}/aarch64le/usr/bin/ldd
+/usr/bin/setconf=${QNX_TARGET}/aarch64le/usr/bin/setconf
+/usr/bin/top=${QNX_TARGET}/aarch64le/usr/bin/top
+/usr/bin/use=${QNX_TARGET}/aarch64le/usr/bin/use
 /usr/bin/vi=${QNX_TARGET}/aarch64le/bin/elvis
-/usr/bin/tr=${QNX_TARGET}/aarch64le/bin/tr
-/usr/bin/curl=${QNX_TARGET}/aarch64le/bin/curl
+/usr/bin/tr=${QNX_TARGET}/aarch64le/usr/bin/tr
+/usr/bin/curl=${QNX_TARGET}/aarch64le/usr/bin/curl
 
 /usr/sbin/dumper=${QNX_TARGET}/aarch64le/usr/sbin/dumper
 /usr/sbin/slm=${QNX_TARGET}/aarch64le/usr/sbin/slm
