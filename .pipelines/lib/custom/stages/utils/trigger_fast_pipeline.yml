@@ -100,7 +100,7 @@ stages:
                   "test_selection": "test/test_management/test_selections/testplan_smoketest.tl.yaml",
                   "test_suite": "test/test_management/test_suites",
                   "fastPoolName": "pfint_testbench",
-                  "ctConfPaths": "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest",
+                  "ctConfPaths": "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configfolders:68a59c8194408844b2d00d2b:remote:latest",
                   "ciParams": "COMPONENT: int_smoke\nSTATUS: $STATUS\nHW_VERSION: EV5.0\nSW_VERSION: nightly_develop\nARTIFACTORY_PATH: \"ARTIFACT_URL\"\nCOMMIT_HASH: 5678"
                 }
               }
