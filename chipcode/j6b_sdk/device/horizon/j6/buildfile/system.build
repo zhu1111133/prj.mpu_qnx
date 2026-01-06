@@ -95,45 +95,43 @@
 [uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_b2a_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/other_b2a_cmd
 [uid=0 gid=0 perms=755] /usr/hobot/share/ota/public_key.pem=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/public_key.pem
 
-[uid=0 gid=0 perms=644]/lib/libcam.so=libcam.so
-[uid=0 gid=0 perms=644]/lib/dll/cam-disk.so=cam-disk.so
-[uid=0 gid=0 perms=644]/lib/dll/cam-cdrom.so=cam-cdrom.so
-[uid=0 gid=0 perms=644] /lib/libtracelog.so=libtracelog.so
-[uid=0 gid=0 perms=644] /lib/libunwind.so=libunwind.so
-[uid=0 gid=0 perms=644] /lib/libunwind-aarch64.so=libunwind-aarch64.so
-[uid=0 gid=0 perms=644] /lib/libunwind-nto.so=libunwind-nto.so
-[uid=0 gid=0 perms=644] /lib/libbacktrace.so=libbacktrace.so
+[uid=0 gid=0 perms=644]/lib/libcam.so=${QNX_TARGET}/x86_64/lib/libcam.so
+[uid=0 gid=0 perms=644]/lib/dll/cam-disk.so=${QNX_TARGET}/aarch64le/lib/dll/cam-disk.so
+[uid=0 gid=0 perms=644]/lib/dll/cam-cdrom.so=${QNX_TARGET}/aarch64le/lib/dll/cam-cdrom.so
+[uid=0 gid=0 perms=644] /lib/libtracelog.so=${QNX_TARGET}/aarch64le/lib/libtracelog.so
+[uid=0 gid=0 perms=644] /lib/libunwind.so=${QNX_TARGET}/x86_64/usr/lib/libunwind.so
+[uid=0 gid=0 perms=644] /lib/libunwind-aarch64.so=${QNX_TARGET}/aarch64le/usr/lib/libunwind-aarch64.so
+[uid=0 gid=0 perms=644] /lib/libunwind-nto.so=${QNX_TARGET}/x86_64/usr/lib/libunwind-nto.so
+[uid=0 gid=0 perms=644] /lib/libbacktrace.so=${QNX_TARGET}/aarch64le/lib/libbacktrace.so
 
 
-/usr/bin/getconf=getconf
-/usr/bin/hd=hd
-/usr/bin/ldd=ldd
-/usr/bin/setconf=setconf
-/usr/bin/top=top
-/usr/bin/use=use
-/usr/bin/vi=elvis
-/usr/bin/tr=tr
-/usr/bin/curl=curl
+/usr/bin/getconf=${QNX_TARGET}/aarch64le/bin/getconf
+/usr/bin/hd=${QNX_TARGET}/aarch64le/bin/hd
+/usr/bin/ldd=${QNX_TARGET}/aarch64le/bin/ldd
+/usr/bin/setconf=${QNX_TARGET}/aarch64le/bin/setconf
+/usr/bin/top=${QNX_TARGET}/aarch64le/bin/top
+/usr/bin/use=${QNX_TARGET}/aarch64le/bin/use
+/usr/bin/vi=${QNX_TARGET}/aarch64le/bin/elvis
+/usr/bin/tr=${QNX_TARGET}/aarch64le/bin/tr
+/usr/bin/curl=${QNX_TARGET}/aarch64le/bin/curl
 
-/usr/sbin/dumper=dumper
-/usr/sbin/slm=slm
-/usr/sbin/coreinfo=coreinfo
-/usr/sbin/random=random
-/usr/sbin/tracelogger=tracelogger
-/usr/sbin/traceprinter=traceprinter
-/usr/bin/pted=pted
-/usr/bin/awk=awk
-/sbin/mkqnx6fs=mkqnx6fs
-/sbin/chkqnx6fs=chkqnx6fs
-/sbin/devb-ram=devb-ram
-/usr/bin/tftp_client=tftp_client
-/usr/bin/iperf3=iperf3
+/usr/sbin/dumper=${QNX_TARGET}/aarch64le/usr/sbin/dumper
+/usr/sbin/slm=${QNX_TARGET}/aarch64le/usr/sbin/slm
+/usr/sbin/coreinfo=${QNX_TARGET}/aarch64le/usr/bin/coreinfo
+/usr/sbin/random=${QNX_TARGET}/aarch64le/usr/sbin/random
+/usr/sbin/tracelogger=${QNX_TARGET}/aarch64le/usr/bin/tracelogger
+/usr/sbin/traceprinter=${QNX_TARGET}/aarch64le/usr/bin/traceprinter
+/usr/bin/pted=${QNX_TARGET}/aarch64le/usr/bin/pted
+/usr/bin/awk=${QNX_TARGET}/aarch64le/usr/bin/awk
+/sbin/mkqnx6fs=${QNX_TARGET}/aarch64le/sbin/mkqnx6fs
+/sbin/chkqnx6fs=${QNX_TARGET}/aarch64le/sbin/chkqnx6fs
+/sbin/devb-ram=${QNX_TARGET}/aarch64le/sbin/devb-ram
+/usr/bin/tftp_client=${DEPLOY_ROOTFS_DIR}/bin/tftp_client
+/usr/bin/iperf3=${QNX_TARGET}/aarch64le/usr/bin/iperf3
 
-/sbin/mqueue=mqueue
-/sbin/pipe=pipe
-/bin/devmem=devmem
-/bin/loglevel_util=loglevel_util
-/bin/uptime=uptime
+/sbin/mqueue=${QNX_TARGET}/aarch64le/usr/sbin/mqueue
+/sbin/pipe=${QNX_TARGET}/aarch64le/usr/sbin/pipe
+/bin/uptime=${QNX_TARGET}/aarch64le/usr/bin/uptime
 
 
 
