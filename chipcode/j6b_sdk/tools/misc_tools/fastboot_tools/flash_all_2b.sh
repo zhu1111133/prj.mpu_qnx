@@ -310,7 +310,7 @@ flash_recovery_img=""
 bootintf=""
 secflag=""
 soc_name=""
-hw_name="MPC4_2B_B0"
+hw_name="MPC4_2B"
 version=""
 
 security_mode_force=""
