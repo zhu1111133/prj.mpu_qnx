@@ -129,8 +129,8 @@
 /usr/bin/tftp_client=${DEPLOY_ROOTFS_DIR}/bin/tftp_client
 /usr/bin/iperf3=${QNX_TARGET}/aarch64le/usr/bin/iperf3
 
-/sbin/mqueue=${QNX_TARGET}/aarch64le/usr/sbin/mqueue
-/sbin/pipe=${QNX_TARGET}/aarch64le/usr/sbin/pipe
+/sbin/mqueue=${QNX_TARGET}/aarch64le/sbin/mqueue
+/sbin/pipe=${QNX_TARGET}/aarch64le/sbin/pipe
 /bin/uptime=${QNX_TARGET}/aarch64le/usr/bin/uptime
 
 
