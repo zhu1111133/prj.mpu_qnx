@@ -119,7 +119,7 @@
 /usr/sbin/slm=${QNX_TARGET}/aarch64le/usr/sbin/slm
 /usr/sbin/coreinfo=${QNX_TARGET}/aarch64le/usr/bin/coreinfo
 /usr/sbin/random=${QNX_TARGET}/aarch64le/usr/sbin/random
-/usr/sbin/tracelogger=${QNX_TARGET}/aarch64le/usr/bin/tracelogger
+/usr/sbin/tracelogger=${QNX_TARGET}/aarch64le/usr/sbin/tracelogger
 /usr/sbin/traceprinter=${QNX_TARGET}/aarch64le/usr/bin/traceprinter
 /usr/bin/pted=${QNX_TARGET}/aarch64le/usr/bin/pted
 /usr/bin/awk=${QNX_TARGET}/aarch64le/usr/bin/awk
