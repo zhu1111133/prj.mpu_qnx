@@ -1,0 +1,144 @@
+
+
+/// ==============================================================================
+/// C O P Y R I G H T
+/// ------------------------------------------------------------------------------
+/// Copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+///
+/// The reproduction, distribution and utilization of this file as
+/// well as the communication of its contents to others without express
+/// authorization is prohibited. Offenders will be held liable for the
+/// payment of damages. All rights reserved in the event of the grant
+/// of a patent, utility model or design.
+/// ==============================================================================
+
+/// @file         src/lib/log/filechannel.cpp
+/// @brief
+/// @copyright    Robert Bosch GmbH 2022
+/// @author       XQU7SGH
+/// @version
+/// @remarks
+
+#include "filechannel.hpp"
+#include "logger.hpp"
+#include "fileUtility.hpp"
+namespace bosch
+{
+namespace bsw
+{
+namespace swupdate
+{
+namespace log
+{
+FileChannel::FileChannel(const String& name, const String& path, const LogLevel level, Bool enableRotate, UInt16 maxRotateFiles, UInt64 maxSingleFileSize)
+    : LogChannel{name, level}
+    , m_path{path}
+    , m_enableRotate{enableRotate}
+    , m_maxRotateFiles{maxRotateFiles}
+    , m_maxSingleFileSize{maxSingleFileSize}
+{
+}
+
+FileChannel::~FileChannel()
+{
+    try {
+        FileChannel::close();
+    }
+    catch (const std::exception& e) {
+        //std::cerr << e.what() << '\n';
+    }
+    catch (...) {
+        //std::cerr << "Unknown exception caught in destructor.'\n'";
+    }
+}
+
+void FileChannel::write(const std::shared_ptr<LogContext>& ctx)
+{
+    if (m_logLevel > ctx->getLogLevel()) {
+        return;
+    }
+
+    const std::lock_guard<std::mutex> lock(m_logMutex);
+    if (!m_fstream.is_open()) {
+        if (!this->open()) {
+            std::cerr << "failed to open file" << std::endl;
+            return;
+        }
+    }
+    format(*Logger::get(), m_fstream, ctx, false);
+    m_fstream << std::flush;
+    const std::size_t fileSize = m_fstream.tellp();
+    if (m_enableRotate && fileSize >= m_maxSingleFileSize) {
+        rotate();
+    }
+}
+const String& FileChannel::getPath() const&
+{
+    return m_path;
+}
+void FileChannel::setPath(const String& path)
+{
+    FileChannel::m_path = path;
+    std::ignore = this->open();
+}
+
+Bool FileChannel::open()
+{
+    if (FileChannel::m_path.empty()) {
+        std::cerr << "Log file path must be set" << std::endl;
+        return false;
+    }
+    m_fstream.close();
+
+    // create the path if needed
+    if (!utl::createPath(m_path.c_str())) {
+        std::cerr << "can't create log path" << std::endl;
+        return false;
+    }
+    m_fstream.open(m_path.c_str(), std::ios::out | std::ios::app);
+    if (m_fstream.is_open()) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+void FileChannel::close()
+{
+    m_fstream.close();
+}
+UInt64 FileChannel::size()
+{
+    return (m_fstream << std::flush).tellp();
+}
+
+void FileChannel::rotate()
+{
+    m_fstream.close();
+
+    Vector<String> rotateFiles;
+    for (Int32 i = m_maxRotateFiles; i > 1; i--) {
+        const String rotateFileName = m_path + "." + std::to_string(i);
+        if (utl::fileExists(rotateFileName)) {
+            rotateFiles.push_back(rotateFileName);
+        }
+    }
+
+    for (Int32 i = m_maxRotateFiles - 1; i > 0; i--) {
+        const String currentFileName = m_path + "." + std::to_string(i);
+        const String nextFileName = m_path + "." + std::to_string(i + 1);
+        if (utl::fileExists(currentFileName)) {
+            utl::renameFile(currentFileName, nextFileName);
+        }
+    }
+
+    const String firstRotateFileName = m_path + ".1";
+    utl::renameFile(m_path, firstRotateFileName);
+
+    m_fstream.open(m_path.c_str(), std::ios::trunc);
+}
+
+}  // namespace log
+}  // namespace swupdate
+}  // namespace bsw
+}  // namespace bosch
