@@ -1,0 +1,53 @@
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.int32_t
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.string
+
+package com.bosch.wave3.param {
+
+	enum InstallResult of uint8_t
+	{
+	    kSuccess              = 0,     // fine
+	    kFailed               = 1
+	}
+	
+	// the enum value should be same with the ApplicationErrorType in the ucmm_types.hadl
+	enum ParameterErrorsType of uint16_t {
+        Ok                                   = 0,
+        // common for Wave3 Error
+        ProxyCallTimeout = 3000
+    }
+
+	typedef ParamPackagePathType of string
+	typedef ParamManifestPathType of string
+	typedef ParamVersionInfoType of string
+	typedef ParamInstallResultType of InstallResult
+        
+	interface ParamInterfacePackage namespace com.bosch.wave3.param {
+	
+	        @size("1024")
+	        method GetInfo(
+	            out version_info of ParamVersionInfoType
+	        )
+	
+	        // block interface
+	       @size("1024")
+	        method Install(
+	            in package_path of ParamPackagePathType,
+				in manifest_path of ParamManifestPathType,
+	            out install_result of ParamInstallResultType
+	        )
+	
+	        @size("1024")
+	        method Finish(
+	            out error_code of ParameterErrorsType
+	        )
+	
+	        @size("1024")
+	        method Rollback(
+	            out error_code of ParameterErrorsType
+	        )
+		}
+
+}
