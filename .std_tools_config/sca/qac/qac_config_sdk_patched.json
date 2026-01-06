@@ -1,7 +1,7 @@
 {
     "sdk_patched_C_full": {
         "QAC_PROJECT_PATH": "build/sdk_patched_C/qac",
-        "SYNC_TYPE": "AUTO_CCT",
+        "SYNC_TYPE": "MONITOR",
         "SYNC_BUILD_COMMAND": "./build.sh -P ppj_fvg4",
         "ANALYZE_LIST": ".std_tools_config/sca/qac/analyze_list_sdk_patched.txt"
     },
@@ -10,7 +10,7 @@
         "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_7": 0,
         "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_8": 0,
         "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_9": 0,
-        "SYNC_TYPE": "AUTO_CCT",
+        "SYNC_TYPE": "MONITOR",
         "SYNC_BUILD_COMMAND": "./build.sh -P ppj_fvg4",
         "ANALYZE_LIST": ".std_tools_config/sca/qac/analyze_list_sdk_patched.txt"
     },

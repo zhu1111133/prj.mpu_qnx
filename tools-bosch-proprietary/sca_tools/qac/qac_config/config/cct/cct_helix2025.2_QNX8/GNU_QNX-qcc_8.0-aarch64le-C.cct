@@ -1,13 +1,13 @@
 *{
 * "PLATFORM" : "PLATFORM_LIN64",
 * "COMPILER_HIERARCHY" : "GNU",
-* "COMPILER_NAME": "GCC",
+* "COMPILER_NAME": "QNX",
 * "COMPILER_VERSION": "12.2",
 * "HOST": "x64",
-* "TARGET": "aarch64-none-linux-gnu",
+* "TARGET": "aarch64le",
 * "SOURCE_LANGUAGE": "C",
-* "COMPILER_CMD": "/home/yhn3hc/mnt/ws/chipcode/j6b_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-gcc",
-* "COMPILER_ADDITIONAL_ARGS" : ["-std=gnu99","-fdiagnostics-show-option","-Wall","-Wcast-align","-Werror-implicit-function-declaration","-Wextra","-Wfloat-equal","-Wformat-nonliteral","-Wformat-security","-Wformat=2","-Winit-self","-Wmissing-declarations","-Wmissing-format-attribute","-Wmissing-include-dirs","-Wmissing-noreturn","-Wmissing-prototypes","-Wnested-externs","-Wpointer-arith","-Wshadow","-Wstrict-prototypes","-Wswitch-default","-Wwrite-strings","-Wno-missing-field-initializers","-Wno-format-zero-length","-Wno-c2x-extensions","-Wdeclaration-after-statement","-Wredundant-decls","-Wold-style-definition","-Wstrict-aliasing=2","-Wundef","-O0","-g3","-fpic","-mstrict-align","-mno-outline-atomics","-Wno-redundant-decls","-Wno-switch-default","-Wno-declaration-after-statement","-nostdinc","-isystem","/home/yhn3hc/mnt/ws/chipcode/j6b_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin/../lib/gcc/aarch64-none-linux-gnu/12.2.1/include"],
+* "COMPILER_CMD": "{QNX_HOST}/linux/x86_64/usr/bin/qcc",
+* "COMPILER_ADDITIONAL_ARGS" : ["-Vgcc_ntoaarch64","-O2","-Wall","-EL"],
 * "ADDITIONAL_INCLUDES": "DATA/GNU_GCC-gcc/Stub",
 * "INCLUDE_LIST" : [
 *    {"INCLUDE_STRUCTURE": {
@@ -44,11 +44,14 @@
 -cre "s/(typedef\s+)(un)?(signed)?\s*int\s+(\w+)\s+__attribute__\(\(_*mode_*\(_*([QHSDIF]+)_*\)\)\)/\1 __QAC_MODE_\5_INT_TYPE(\2) \4/"
 
 * CIP replacement
--q "/home/yhn3hc/mnt/ws/chipcode/j6b_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/lib/gcc/aarch64-none-linux-gnu/12.2.1/include"
--si "/home/yhn3hc/mnt/ws/chipcode/j6b_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/lib/gcc/aarch64-none-linux-gnu/12.2.1/include"
+-q "{QNX_TARGET}/qnx/usr/include"
+-si "{QNX_TARGET}/qnx/usr/include"
+-q "{QNX_HOST}/linux/x86_64/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include"
+-si "{QNX_HOST}/linux/x86_64/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include"
 
 * preprocessor symbol definitions
 -sd __aarch64__="1"
+-sd __AARCH64_CMODEL_SMALL__="1"
 -sd __AARCH64EL__="1"
 -sd __ARM_64BIT_STATE="1"
 -sd __ARM_ALIGN_MAX_PWR="28"
@@ -248,11 +251,11 @@
 -sd __GCC_HAVE_SYNC_COMPARE_AND_SWAP_8="1"
 -sd __GCC_IEC_559="2"
 -sd __GCC_IEC_559_COMPLEX="2"
--sd __gnu_linux__="1"
+-sd __GNU_INDIRECT_FUNCTION__="1"
 -sd __GNUC__="12"
 -sd __GNUC_EXECUTION_CHARSET_NAME="\"UTF-8\""
 -sd __GNUC_MINOR__="2"
--sd __GNUC_PATCHLEVEL__="1"
+-sd __GNUC_PATCHLEVEL__="0"
 -sd __GNUC_STDC_INLINE__="1"
 -sd __GNUC_WIDE_EXECUTION_CHARSET_NAME="\"UTF-32LE\""
 -sd __GXX_ABI_VERSION="1017"
@@ -269,12 +272,12 @@
 -sd __INT8_C(c)="c"
 -sd __INT8_MAX__="0x7f"
 -sd __INT8_TYPE__="signed char"
--sd __INT_FAST16_MAX__="0x7fffffffffffffffL"
--sd __INT_FAST16_TYPE__="long int"
--sd __INT_FAST16_WIDTH__="64"
--sd __INT_FAST32_MAX__="0x7fffffffffffffffL"
--sd __INT_FAST32_TYPE__="long int"
--sd __INT_FAST32_WIDTH__="64"
+-sd __INT_FAST16_MAX__="0x7fff"
+-sd __INT_FAST16_TYPE__="short int"
+-sd __INT_FAST16_WIDTH__="16"
+-sd __INT_FAST32_MAX__="0x7fffffff"
+-sd __INT_FAST32_TYPE__="int"
+-sd __INT_FAST32_WIDTH__="32"
 -sd __INT_FAST64_MAX__="0x7fffffffffffffffL"
 -sd __INT_FAST64_TYPE__="long int"
 -sd __INT_FAST64_WIDTH__="64"
@@ -302,6 +305,8 @@
 -sd __INTPTR_MAX__="0x7fffffffffffffffL"
 -sd __INTPTR_TYPE__="long int"
 -sd __INTPTR_WIDTH__="64"
+-sd _LANGUAGE_C="1"
+-sd __LANGUAGE_C="1"
 -sd __LDBL_DECIMAL_DIG__="36"
 -sd __LDBL_DENORM_MIN__="6.47517511943802511092443895822764655e-4966L"
 -sd __LDBL_DIG__="33"
@@ -318,26 +323,30 @@
 -sd __LDBL_MIN_10_EXP__="(-4931)"
 -sd __LDBL_MIN_EXP__="(-16381)"
 -sd __LDBL_NORM_MAX__="1.18973149535723176508575932662800702e+4932L"
--sd linux="1"
--sd __linux="1"
--sd __linux__="1"
+-sd __LITTLEENDIAN__="1"
 -sd __LONG_LONG_MAX__="0x7fffffffffffffffLL"
 -sd __LONG_LONG_WIDTH__="64"
 -sd __LONG_MAX__="0x7fffffffffffffffL"
 -sd __LONG_WIDTH__="64"
 -sd _LP64="1"
 -sd __LP64__="1"
--sd __NO_INLINE__="1"
+-sd __OPTIMIZE__="1"
 -sd __ORDER_BIG_ENDIAN__="4321"
 -sd __ORDER_LITTLE_ENDIAN__="1234"
 -sd __ORDER_PDP_ENDIAN__="3412"
--sd __PIC__="1"
--sd __pic__="1"
+-sd __PIC__="2"
+-sd __pic__="2"
+-sd __PIE__="2"
+-sd __pie__="2"
+-sd __PRAGMA_PACK_PUSH_POP__="1"
 -sd __PRAGMA_REDEFINE_EXTNAME="1"
 -sd _PRL_STRINGIFY(x)="#x"
+-sd PRQA_ATTRIBUTE__deprecated__="1"
 -sd __PTRDIFF_MAX__="0x7fffffffffffffffL"
 -sd __PTRDIFF_TYPE__="long int"
 -sd __PTRDIFF_WIDTH__="64"
+-sd __QNX__="800"
+-sd __QNXNTO__="1"
 -sd __REGISTER_PREFIX__=
 -sd __SCHAR_MAX__="0x7f"
 -sd __SCHAR_WIDTH__="8"
@@ -363,11 +372,12 @@
 -sd __SIZEOF_SIZE_T__="8"
 -sd __SIZEOF_WCHAR_T__="4"
 -sd __SIZEOF_WINT_T__="4"
+-sd __SSP_STRONG__="3"
 -sd __STDC__="1"
 -sd __STDC_HOSTED__="1"
 -sd __STDC_UTF_16__="1"
 -sd __STDC_UTF_32__="1"
--sd __STDC_VERSION__="199901L"
+-sd __STDC_VERSION__="201710L"
 -sd __SVBool_t="int"
 -sd __SVFloat32_t="float"
 -sd __SVFloat64_t="double"
@@ -384,10 +394,10 @@
 -sd __UINT8_C(c)="c"
 -sd __UINT8_MAX__="0xff"
 -sd __UINT8_TYPE__="unsigned char"
--sd __UINT_FAST16_MAX__="0xffffffffffffffffUL"
--sd __UINT_FAST16_TYPE__="long unsigned int"
--sd __UINT_FAST32_MAX__="0xffffffffffffffffUL"
--sd __UINT_FAST32_TYPE__="long unsigned int"
+-sd __UINT_FAST16_MAX__="0xffff"
+-sd __UINT_FAST16_TYPE__="short unsigned int"
+-sd __UINT_FAST32_MAX__="0xffffffffU"
+-sd __UINT_FAST32_TYPE__="unsigned int"
 -sd __UINT_FAST64_MAX__="0xffffffffffffffffUL"
 -sd __UINT_FAST64_TYPE__="long unsigned int"
 -sd __UINT_FAST8_MAX__="0xff"
@@ -405,18 +415,17 @@
 -sd __UINTMAX_TYPE__="long unsigned int"
 -sd __UINTPTR_MAX__="0xffffffffffffffffUL"
 -sd __UINTPTR_TYPE__="long unsigned int"
--sd unix="1"
 -sd __unix="1"
 -sd __unix__="1"
 -sd __USER_LABEL_PREFIX__=
--sd __VERSION__="\"12.2.1 20221205\""
+-sd __VERSION__="\"12.2.0\""
 -sd __WCHAR_MAX__="0xffffffffU"
 -sd __WCHAR_MIN__="0U"
 -sd __WCHAR_TYPE__="unsigned int"
 -sd __WCHAR_WIDTH__="32"
--sd __WINT_MAX__="0xffffffffU"
--sd __WINT_MIN__="0U"
--sd __WINT_TYPE__="unsigned int"
+-sd __WINT_MAX__="0x7fffffff"
+-sd __WINT_MIN__="(-__WINT_MAX__ - 1)"
+-sd __WINT_TYPE__="int"
 -sd __WINT_WIDTH__="32"
 
 * intrinsic types

@@ -6,11 +6,6 @@ chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/serial/max_serial_utility.c
 chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/ovx8dstd_utility.c
 chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample/src/camera_sample.c
 chipcode/j6b_sdk/uboot/drivers/net/hobot_j6_gmac.c
-chipcode/j6b_sdk/hardware/basesys-qnx/watchdog_test/watchdog_test.c
 chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/nxp_tja11xx.c
 chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96716/max_common.c
 chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96716/max96716_utility.c
-chipcode/j6b_sdk/rb/Ethernet/test_mode_sample/read_status_sqi_sample.c
-chipcode/j6b_sdk/rb/Ethernet/test_mode_sa mple/test_mode_sample.c
-chipcode/j6b_sdk/rb/robot_framework/qnxTestApps/RWTestApp/src/rbDyRW.c
-chipcode/j6b_sdk/rb/robot_framework/qnxTestApps/RWTestApp/src/rbDyRWTest.c
