@@ -8,7 +8,9 @@ function CREATE-TAP-IF {
     TAP_NAME="$1"
     INET_ADDR="$2"
     sudo ip tuntap add dev $TAP_NAME mode tap
-    # sudo ip addr add $INET_ADDR dev $TAP_NAME
+    ########### Comment in case docker use bridge mode  ###########
+    sudo ip addr add $INET_ADDR dev $TAP_NAME
+    ########### End of comment  ###########
     sudo ip link set dev $TAP_NAME up
 }
 
@@ -66,7 +68,7 @@ HOST_QCONN_PORT=8010
 HOST_DLT_PORT=3500
 HOST_DOIP_PORT=13410
 VM_IP=$NETWORK.15
-TAP0_INET="172.168.2.1"
+TAP0_INET="172.168.2.1/32"
 VM_ADDRESS="172.168.2.5"
 }
 # ------------------------------------------
@@ -105,16 +107,14 @@ function MAIN-FUNCTION {
     TAP0="tap0"
     CREATE-TAP-IF $TAP0 $TAP0_INET
 
-    # add tap0 interface to docker0 bridge
-    DOCKER0="docker0"
-    ADD-IF-TO-BRIDGE $TAP0 $DOCKER0
-
-    # Ensure docker0 has /16 (already 172.168.0.1/16 per your host; add 172.168.2.1 as alias optional)
-    if ! ip addr show $DOCKER0 | grep -q $TAP0_INET; then
-        sudo ip addr add $TAP0_INET/16 dev $DOCKER0 || true
-    fi
+    ########### In case docker use bridge mode  ###########
+    # DOCKER0="docker0"
+    # ADD-IF-TO-BRIDGE $TAP0 $DOCKER0
+    # if ! ip addr show $DOCKER0 | grep -q $TAP0_INET; then
+    #     sudo ip addr add $TAP0_INET/16 dev $DOCKER0 || true
+    # fi
     #For 
-    # sudo ip route add $VM_ADDRESS/32 dev tap0
+    sudo ip route add $VM_ADDRESS/32 dev tap0
 
     # create shm file only to set access right
     # actual shm is created by qemu, which is shared by uC and uP
