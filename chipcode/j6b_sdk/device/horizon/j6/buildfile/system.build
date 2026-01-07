@@ -245,16 +245,16 @@
 ################################################################################################
 ## Block driver support libraries
 ################################################################################################
-/lib/dll/io-blk.so=io-blk.so
-/lib/dll/fs-qnx6.so=fs-qnx6.so
-/lib/dll/fs-dos.so=fs-dos.so
+/lib/dll/io-blk.so=${QNX_TARGET}/aarch64le/lib/dll/io-blk.so
+/lib/dll/fs-qnx6.so=${QNX_TARGET}/aarch64le/lib/dll/fs-qnx6.so
+/lib/dll/fs-dos.so=${QNX_TARGET}/aarch64le/lib/dll/fs-dos.so
 
 ###########################################################################
 ## reboot
 ###########################################################################
-[uid=0 gid=0 perms=755] /usr/sbin/hb_reboot=hb_reboot
-[uid=0 gid=0 perms=755] /usr/sbin/reboot_ipc=reboot_ipc
-[uid=0 gid=0 perms=644] /lib/libhb_shutdown.so=libhb_shutdown.so
+[uid=0 gid=0 perms=755] /usr/sbin/hb_reboot=${QNX_TARGET}/aarch64le/sbin/hb_reboot
+[uid=0 gid=0 perms=755] /usr/sbin/reboot_ipc=${QNX_TARGET}/aarch64le/sbin/reboot_ipc
+[uid=0 gid=0 perms=644] /lib/libhb_shutdown.so=${DEPLOY_ROOTFS_DIR}/lib/libhb_shutdown.so
 
 [type=link] /usr/sbin/reboot=/usr/sbin/hb_reboot
 [type=link] /usr/sbin/poweroff=/usr/sbin/hb_reboot
@@ -264,20 +264,20 @@
 ################################################################################################
 ### General commands
 #################################################################################################
-/bin/confstr=confstr
-/bin/df=df
-/bin/hostname=hostname
-/bin/ksh=ksh
-/bin/mount=mount
-/bin/on=on
-/bin/pidin=pidin
-/bin/slay=slay
-/bin/slog2info=slog2info
-/bin/ps=ps
-/bin/slogger2=slogger2
-/bin/sync=sync
-/bin/umount=umount
-/bin/waitfor=waitfor
+/bin/confstr=${QNX_TARGET}/aarch64le/bin/confstr
+/bin/df=${QNX_TARGET}/aarch64le/bin/df
+/bin/hostname=${QNX_TARGET}/aarch64le/bin/hostname
+/bin/ksh=${QNX_TARGET}/aarch64le/bin/ksh
+/bin/mount=${QNX_TARGET}/aarch64le/bin/mount
+/bin/on=${QNX_TARGET}/aarch64le/bin/on
+/bin/pidin=${QNX_TARGET}/aarch64le/bin/pidin
+/bin/slay=${QNX_TARGET}/aarch64le/bin/slay
+/bin/slog2info=${QNX_TARGET}/aarch64le/bin/slog2info
+/bin/ps=${QNX_TARGET}/aarch64le/bin/ps
+/bin/slogger2=${QNX_TARGET}/aarch64le/bin/slogger2
+/bin/sync=${QNX_TARGET}/aarch64le/bin/sync
+/bin/umount=${QNX_TARGET}/aarch64le/bin/umount
+/bin/waitfor=${QNX_TARGET}/aarch64le/bin/waitfor
 
 #[uid=0 gid=0 perms=644] /lib/smmu-cfg-j6e.so=${DEPLOY_ROOTFS_DIR}/lib/smmu-cfg-j6e.so
 [uid=0 gid=0 perms=644] /lib/libotfcrc.so.1=${DEPLOY_ROOTFS_DIR}/lib/libotfcrc.so.1
