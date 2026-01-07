@@ -254,7 +254,7 @@
 ###########################################################################
 [uid=0 gid=0 perms=755] /usr/sbin/hb_reboot=${DEPLOY_ROOTFS_DIR}/sbin/hb_reboot
 [uid=0 gid=0 perms=755] /usr/sbin/reboot_ipc=${DEPLOY_ROOTFS_DIR}/sbin/reboot_ipc
-[uid=0 gid=0 perms=644] /lib/libhb_shutdown.so=${DEPLOY_ROOTFS_DIR}/lib/libhb_shutdown.so
+#[uid=0 gid=0 perms=644] /lib/libhb_shutdown.so=${DEPLOY_ROOTFS_DIR}/lib/libhb_shutdown.so
 
 [type=link] /usr/sbin/reboot=/usr/sbin/hb_reboot
 [type=link] /usr/sbin/poweroff=/usr/sbin/hb_reboot
