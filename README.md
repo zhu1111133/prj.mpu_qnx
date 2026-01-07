@@ -191,6 +191,13 @@ Compile in devcontainer and build SW from root
 ./build.sh -P cpj_ghac
 ```
 
+#### cpj_chery variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P cpj_chery
+```
+
 # To build SDK compilation (executing from root of repository)
 
 ```
