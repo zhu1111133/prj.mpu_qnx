@@ -91,9 +91,9 @@
 [uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_pre_reboot=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/mcu_pre_reboot
 [uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_start_ota=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/mcu_start_ota
 [uid=0 gid=0 perms=755] /usr/hobot/share/ota/misc_write_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/misc_write_cmd
-[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_a2b_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/other_a2b_cmd
-[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_b2a_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/other_b2a_cmd
-[uid=0 gid=0 perms=755] /usr/hobot/share/ota/public_key.pem=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/public_key.pem
+#[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_a2b_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/other_a2b_cmd
+#[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_b2a_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/other_b2a_cmd
+#[uid=0 gid=0 perms=755] /usr/hobot/share/ota/public_key.pem=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/public_key.pem
 
 [uid=0 gid=0 perms=644]/lib/libcam.so=${QNX_TARGET}/x86_64/lib/libcam.so
 [uid=0 gid=0 perms=644]/lib/dll/cam-disk.so=${QNX_TARGET}/aarch64le/lib/dll/cam-disk.so
