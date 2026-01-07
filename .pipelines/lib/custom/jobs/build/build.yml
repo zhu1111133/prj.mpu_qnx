@@ -23,6 +23,8 @@
 parameters:
 - name: VARIANT
   type: object
+- name: SW_RELEASE_VERSION
+  type: string
 - name: PUBLISH
   type: boolean
   default: True
@@ -36,7 +38,7 @@ steps:
     DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
     SBL_VARIANT=$(echo "${{ parameters.VARIANT.build.sbl }}" )
     if [ -n "${SBL_VARIANT}" ]; then
-      SW_VERSION=$(echo "${{ parameters.VARIANT.build.sw_version }}" )
+      SW_VERSION=${{parameters.sw_release_version}}
     else
       SW_VERSION=$(Build.BuildNumber)
     fi

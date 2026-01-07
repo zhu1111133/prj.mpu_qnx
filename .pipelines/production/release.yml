@@ -55,7 +55,6 @@ parameters:
         docker_image: default_image
         pool: default_pool
         sbl: 4GB
-        sw_version: ${{ parameters.sw_release_version }}
       qac:
         enabled: false
         setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
@@ -128,7 +127,6 @@ parameters:
         docker_image: default_image
         pool: default_pool
         sbl: 4GB
-        sw_version: ${{ parameters.sw_release_version }}
       qac:
         enabled: false
         setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
@@ -229,6 +227,7 @@ stages:
     - template: ../lib/custom/stages/build/build.yml
       parameters:
         VARIANT: ${{ variant }}
+        SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
   - template: /.pipelines/lib/custom/stages/upload/upload_artifactory.yml
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}
