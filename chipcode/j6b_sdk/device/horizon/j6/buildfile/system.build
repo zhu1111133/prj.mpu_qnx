@@ -82,8 +82,8 @@
 ## OTA
 ###########################################################################
 
-[uid=0 gid=0 perms=644] /lib/libupdate.so=${DEPLOY_ROOTFS_DIR}/lib/libupdate.so.1
-[uid=0 gid=0 perms=644] /lib/libota_common.so=${DEPLOY_ROOTFS_DIR}/lib/libota_common.so.1
+#[uid=0 gid=0 perms=644] /lib/libupdate.so=${DEPLOY_ROOTFS_DIR}/lib/libupdate.so.1
+#[uid=0 gid=0 perms=644] /lib/libota_common.so=${DEPLOY_ROOTFS_DIR}/lib/libota_common.so.1
 [uid=0 gid=0 perms=755] /sbin/ota_tool=${DEPLOY_ROOTFS_DIR}/bin/ota_tool
 [uid=0 gid=0 perms=755] /usr/hobot/share/ota/aonreg_write_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/aonreg_write_cmd
 [uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_abort_ota=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/mcu_abort_ota
