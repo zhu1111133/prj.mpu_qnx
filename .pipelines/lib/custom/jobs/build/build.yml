@@ -23,8 +23,6 @@
 parameters:
 - name: VARIANT
   type: object
-- name: SW_RELEASE_VERSION
-  type: string
 - name: PUBLISH
   type: boolean
   default: True
@@ -37,22 +35,17 @@ steps:
     set -exo pipefail
     DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
     SBL_VARIANT=$(echo "${{ parameters.VARIANT.build.sbl }}" )
-    if [ -n "${SBL_VARIANT}" ]; then
-      SW_VERSION=${{parameters.sw_release_version}}
-    else
-      SW_VERSION=$(Build.BuildNumber)
-    fi
 
     if [ "$DV_VARIANT" = "true" ]; then
-      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $(SW_VERSION)
+      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s FVG4_2602.2.1
     else
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
       VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
       if [ -n "${VARIANT_name_suffix}" ]; then
-        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -v ${VARIANT_name_suffix} -s $(SW_VERSION)
+        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -v ${VARIANT_name_suffix} -s FVG4_2602.2.1
       else
         if [ "$SBL_VARIANT" = "4GB" ]; then
-          $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -s $(SW_VERSION) -b 4GB
+          $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -s FVG4_2602.2.1 -b 4GB
 
           # Rename 4GB DDR 
           IMG_PACKAGES_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages"
@@ -65,7 +58,7 @@ steps:
           echo "Renamed: $SRC1 -> $DST1 and $SRC2 -> $DST2"
           ls -l "$DST2"
         else
-          $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s $(SW_VERSION)
+          $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s FVG4_2602.2.1
         fi
       fi
     fi
