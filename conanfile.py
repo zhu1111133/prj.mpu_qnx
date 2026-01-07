@@ -11,11 +11,11 @@
 # ==============================================================================
 
 from conan import ConanFile
+from conan.tools.env import VirtualBuildEnv
 from conan.tools.files import copy
 from conan.tools.env import Environment
 from conan.tools.cmake import CMake, CMakeToolchain, CMakeDeps
 import os
-import shutil
 
 class Mpc4MpuConanfile(ConanFile):
     name = "mpc4_mpu"
@@ -59,7 +59,13 @@ class Mpc4MpuConanfile(ConanFile):
 
     def requirements(self):
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
+            #integrate QNX toolchain
             self.requires("qnx_toolchain/0.6.0@horizon_sdk/release")
+
+            # integrate VRTE packages: SDK, target and VRTEB
+            self.requires("prp-class1-sdk-package-conan2/21.0.0@vrte-ci-prj13/stable")
+            self.requires("prp-class1-target-package-conan2/21.0.0@vrte-ci-prj13/stable")
+            self.requires("vrteb-conan2/r25-07@vrte-ci-prj13/tools")
     
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
@@ -69,6 +75,7 @@ class Mpc4MpuConanfile(ConanFile):
 
     def generate(self):
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
+            ### QNX toolchain integration ###
             # Get the path to the qnx_toolchain package
             qnx_dep = self.dependencies["qnx_toolchain"]
             qnx_package_path = qnx_dep.package_folder
@@ -83,7 +90,16 @@ class Mpc4MpuConanfile(ConanFile):
             with open("qnxsdp_setup.sh", "a") as f:
                 f.write(f"\n# Source QNX SDP environment\n")
                 f.write(f"source {qnxsdp_env_path}\n")
-        
+
+            ### VRTE integration ###
+            # Set environment variable with package path
+            buildenv = VirtualBuildEnv(self)
+            vrte_tool_path = self.dependencies["vrteb-conan2"].package_folder
+            buildenv.environment().define("VRTE_TOOL_ROOT", vrte_tool_path + "/Tools")
+            vrte_target_path = self.dependencies["prp-class1-target-package-conan2"].package_folder
+            buildenv.environment().define("VRTE_TARGET_ROOT", vrte_target_path)
+            buildenv.generate()
+
         # rabit toolchain quality builds
         else:
             tc = CMakeToolchain(self)

@@ -1,0 +1,16 @@
+import AUTOSAR.StdTypes.uint8_t
+
+package RB.VRTE.StateManagement namespace ara.sm
+{
+	enum PARAMETER_UPDATE_RESULT of uint8_t
+	{
+		PARAMETER_UPDATE_RESULT_FAIL 	= 0,
+		PARAMETER_UPDATE_RESULT_SUCCESS	= 1
+	}
+
+	//PARAMETER_UPDATE_RESULT method , default state is fail
+    interface TriggerIn_Parameter_Update_Result namespace ara.sm
+    {
+        method notifyParameterUpdateResult(in result of PARAMETER_UPDATE_RESULT)
+    }
+}

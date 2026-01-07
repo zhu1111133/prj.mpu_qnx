@@ -1,0 +1,159 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+#=================================================================================
+# Copyright (c) 2009, 2018 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+stages:
+  - stage: trigger_fast_pipeline_system_test
+    displayName: Trigger FAST pipeline system_test
+    dependsOn:
+    - ${{ each variant in parameters.VARIANTS }}:
+      - build_${{ variant.name }}
+    condition: succeeded() 
+    variables:
+      - template: ../../../../vars/global_variables.yml
+    jobs:
+      - job: trigger_fast_pipeline_system_test
+        displayName: Trigger FAST pipeline
+        pool:
+          name: vmss-ubuntu-mpc4fw-small
+        workspace:
+          clean: all
+        container: default_image
+        steps:
+          - checkout: none
+          - bash: |
+              #!/usr/bin/env bash
+              set -euo pipefail
+              set -x
+
+              BUILD_ID="$(Build.BuildId)"
+              ARTIFACT_NAME="BUILD_ppj_fvg4"
+
+              echo "Retrieving artifact '$ARTIFACT_NAME' for current build ID: $BUILD_ID"
+
+              # Get artifact metadata from this build
+              ARTIFACT_URL=$(curl -s -u :$(System.AccessToken) \
+                "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/build/builds/${BUILD_ID}/artifacts?api-version=7.0" \
+                | jq -r --arg NAME "$ARTIFACT_NAME" '.value[] | select(.name == $NAME) | .resource.downloadUrl')
+
+              if [ -z "$ARTIFACT_URL" ] || [ "$ARTIFACT_URL" == "null" ]; then
+                echo "Artifact '$ARTIFACT_NAME' not found in current build ($BUILD_ID)"
+                exit 1
+              fi
+
+              echo "Artifact '$ARTIFACT_NAME' download URL:"
+              echo "$ARTIFACT_URL"
+
+              # Export URL for downstream jobs/steps
+              echo "##vso[task.setvariable variable=artifactUrl]$ARTIFACT_URL"
+            displayName: "Get artifact URL"
+            env:
+              SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+            continueOnError: true
+
+          - script: |
+              set -euo pipefail
+              set -x
+
+              # TARGET_BRANCH="feature/SOFA-6092-update-parameters" # Use the branch without the default
+              PAT=$(technical-user-token-azure-devops-trigger-pipelines)
+
+              ORG="bosch-sofa-mpc4"
+              PROJECT="mpc4-bsw"
+              DEFINITION_ID=37
+
+              cat > body.json << 'EOF'
+              {
+                "definition": {
+                  "id": DEFINITION_ID_PLACEHOLDER
+                },
+                "sourceBranch": "refs/heads/develop",
+                "templateParameters": {
+                  "ctConfPaths": "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configfolders:6938184262e63b863fe76398:remote:latest",
+                  "ciParams": "COMPONENT: nightly\nSTATUS: nightly\nHW_VERSION: EV5.0\nSW_VERSION: nightly_develop\nARTIFACTORY_PATH: ARTIFACT_URL\nCOMMIT_HASH: 1234"
+                }
+              }
+              EOF
+              sed -i "s/DEFINITION_ID_PLACEHOLDER/$DEFINITION_ID/" body.json
+              sed -i "s#ARTIFACT_URL#$(artifactUrl)#" body.json
+
+              cat body.json
+
+              RESPONSE=$(curl -s -X POST \
+              -u ":$PAT" \
+              -H "Content-Type: application/json" \
+              --data-binary @body.json \
+              "https://dev.azure.com/$ORG/$PROJECT/_apis/build/builds?api-version=7.1")
+
+              echo "$RESPONSE"
+
+              # Export the response as a pipeline variable
+              echo "##vso[task.setvariable variable=fastPipelineResponse]$RESPONSE"
+            displayName: Trigger FAST pipeline with Azure API
+
+          - bash: |
+              set -euo pipefail
+              RESPONSE_JSON='$(fastPipelineResponse)'
+              if [ -z "$RESPONSE_JSON" ]; then
+                echo "fastPipelineResponse variable is empty"
+                exit 1
+              fi
+
+              WEB_HREF=$(printf '%s' "$RESPONSE_JSON" | jq -r '._links.web.href')
+              if [ -z "$WEB_HREF" ] || [ "$WEB_HREF" = "null" ]; then
+                echo "Failed to extract web href from response"
+                exit 1
+              fi
+
+              echo "FAST web build URL: $WEB_HREF"
+              echo "##vso[task.setvariable variable=fastWebHref]$WEB_HREF"
+
+              BUILD_ID=$(echo "$WEB_HREF" | sed -E 's/.*buildId=([0-9]+).*/\1/')
+              if [ -z "$BUILD_ID" ]; then
+                echo "Could not parse buildId from web href"
+                exit 1
+              fi
+              echo "Parsed FAST build ID: $BUILD_ID"
+              echo "##vso[task.setvariable variable=fastBuildId]$BUILD_ID"
+
+              ARTIFACTS_URL="https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_build/results?buildId=${BUILD_ID}&view=artifacts&pathAsName=false&type=publishedArtifacts"
+              echo "##vso[task.setvariable variable=fastArtifactsUrl]$ARTIFACTS_URL"
+            displayName: Extract FAST web href
+
+          - bash: |
+              SUMMARY_FILE="$(Build.SourcesDirectory)/summary.md"
+              {
+                echo "# FAST pipeline report information"
+                echo
+                echo "##[FAST pipeline triggered]($(fastWebHref))"
+                echo
+                echo "##[Smoke test artifact]($(fastArtifactsUrl))"
+              } > "$SUMMARY_FILE"
+              echo "##vso[task.addattachment type=Distributedtask.Core.Summary;name=FAST build report;]$(System.DefaultWorkingDirectory)/summary.md"
+            displayName: Update report to summary
+            
