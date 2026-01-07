@@ -1,0 +1,6 @@
+import RB.EsmInterfacePackage.EsmInterface
+package ota_app {
+		component Esm_SWC {
+			require RP_EsmInterfaceDeploy for EsmInterface
+			}
+}

@@ -14,7 +14,7 @@ source "boschadpter/packages/diag_app/Kconfig"
 
 source "boschadpter/packages/persistency_manager/Kconfig"
 
-#source "boschadpter/packages/ota/Kconfig"  TODO comment for first build
+source "boschadpter/packages/ota/Kconfig"
 
 endmenu
 
