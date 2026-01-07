@@ -81,6 +81,12 @@ service regmap /sbin/regmap
     depend service slog
     depend service secpolpush
 
+service emmcdvtestapp /sbin/emmcdvtestapp
+    waitfor emmc
+    depend service slog
+    depend service mount
+    depend service secpolpush
+
 service interrupt /system/sbin/interrupt
     waitfor /dev/irq_router
     id 1001 1001
