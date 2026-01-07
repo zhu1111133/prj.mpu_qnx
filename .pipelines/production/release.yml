@@ -236,6 +236,6 @@ stages:
       ${{ else }}:
         ARTIFACT_PATH: $(artifactory_temp_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
-  - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
-    parameters:
-      VARIANTS: ${{ parameters.VARIANTS }}
+  #- template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
+  #  parameters:
+  #    VARIANTS: ${{ parameters.VARIANTS }}
