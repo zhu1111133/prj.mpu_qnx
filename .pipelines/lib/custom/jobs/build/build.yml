@@ -43,7 +43,7 @@ steps:
       if [ -n "${VARIANT_name_suffix}" ]; then
         $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -v ${VARIANT_name_suffix} -s $(Build.BuildNumber)
       else
-        if ["$SBL_VARIANT" = "4GB" ]; then
+        if [ "$SBL_VARIANT" = "4GB" ]; then
           $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -s $(Build.BuildNumber) -b 4GB
         else
           $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s $(Build.BuildNumber)
