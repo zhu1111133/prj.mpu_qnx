@@ -26,6 +26,22 @@ print_usage () {
     echo -en "Use -l to list all modules\n"
     echo -en "Use -d to define dv_variant build. true/false (default: false)\n"
     echo -en "Use -v to define sw release version. FVG4_2512.4.1_J6B (default: develop)\n"
+    echo -en "Use -O to define whether build HR OTA package\n"
+}
+
+build_hr_ota_package()
+{
+    
+    echo "Build horizon ota pkg based on images under : ${PRODUCT_IMAGE_DIR}"
+    
+    OTA_SCRIPT="${PRODUCT_IMAGE_DIR}/ota_tools/ota_pack_tool.sh"
+    
+    if [ -f "$OTA_SCRIPT" ]; then
+        echo "Executing ota packaging tool..."
+        bash "$OTA_SCRIPT" -c full -d "${PRODUCT_IMAGE_DIR}"
+    else
+        echo "ERROR: OTA script not found: $OTA_SCRIPT"
+    fi
 }
 
 post_build()
@@ -35,6 +51,9 @@ post_build()
 
     cp "${PRODUCT_IMAGE_DIR}/${FILE_NAME}" "${PRODUCT_IMAGE_DIR}/ota_tools/gpt.json"
 
+    if [ "$BUILD_HR_OTAPKG" = true ]; then
+        build_hr_ota_package
+    fi
 }
 
 function buildinfo(){
@@ -55,7 +74,7 @@ function buildinfo(){
 
 #opt
 #echo $OPTIND
-while getopts :t:P:v:m:a:d:s:hclM: OPT
+while getopts :t:P:v:m:a:d:s:hclM:O OPT
 do
     case $OPT in
         h)
@@ -91,6 +110,9 @@ do
             ;;
         M)
             BUILD_MODULES_ONLY=true
+            ;;
+        O)
+            BUILD_HR_OTAPKG=true
             ;;
         ?)
             echo "ERROR: unknown parameter \"$OPT\""

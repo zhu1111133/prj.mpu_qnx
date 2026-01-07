@@ -9,6 +9,8 @@ initialize_parameters()
     BUILD_MODULES_ONLY=false
     DV_VARIANT=false
     SW_VERSION="develop"
+    BUILD_HR_OTAPKG=false
+    OTA_COMPRESS_TYPE="zip"
 }
 
 init_early_variables()
@@ -27,6 +29,8 @@ print_early_parameters()
     echo "BUILD_MODULES_ONLY = $BUILD_MODULES_ONLY"
     echo "DV_VARIANT = $DV_VARIANT"
     echo "SW_VERSION = $SW_VERSION"
+    echo "BUILD_HR_OTAPKG   = $BUILD_HR_OTAPKG"
+    echo "OTA_COMPRESS_TYPE = $OTA_COMPRESS_TYPE"
     echo "================================================================"
 }
 
