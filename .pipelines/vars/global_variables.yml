@@ -95,6 +95,8 @@ variables:
     value: mpc4-generic-release-local/prj.mpu_qnx/
   - name: artifactory_dev_base_path
     value: mpc4-generic-develop-local/prj.mpu_qnx/
+  - name: artifactory_temp_base_path
+    value: mpc4-generic-temp-local/prj.mpu_qnx/
   - name: artifactory_base_path
     value: $(artifactory_release_base_path)
   - name: artifactory_server_url

@@ -32,6 +32,11 @@ resources:
       - develop
 
 parameters:
+- name: RELEASE_VERSION
+  displayName: "Release Version (Optional)"
+  type: string
+  default: "none"
+
 - name: VARIANTS
   displayName: Stage Configuration of Variants
   type: object
@@ -48,7 +53,11 @@ parameters:
         docker_image: default_image
         pool: default_pool
         qac_variants: ["ppj_fvg4_CPP"]
-        splunk_upload: true
+        quality_diff_check: false
+        jira_ticket_automation: false
+        quality_diff_check_dry_run: false
+        qac_min_severity: 2
+        splunk_upload: false
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
         artifactory_upload: true
@@ -57,7 +66,11 @@ parameters:
         setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
-        splunk_upload: true
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        coverity_min_impact: "Medium" # for quality diff check tool
+        splunk_upload: false
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
         artifactory_upload: true
@@ -66,7 +79,11 @@ parameters:
         setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
-        splunk_upload: true
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        warning_min_severity: 0
+        splunk_upload: false
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
         artifactory_upload: true
@@ -82,6 +99,8 @@ parameters:
         pool: default_pool
         unittest_variants: ["ut_gcc"]
         splunk_upload: false
+        splunk_variant: "ppj_fvg4"
+        splunk_oem: "Platform"
         artifactory_upload: true
       coverage:
         enabled: true
@@ -90,19 +109,23 @@ parameters:
         pool: default_pool
         coverage_variants: ["coco_gcc"]
         splunk_coverage_variants: ["coco_gcc"]
-        splunk_upload: true
+        splunk_upload: false
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
         artifactory_upload: true
 
 stages:
+- template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
 - ${{ each variant in parameters.VARIANTS }}:
   - template: ../lib/sofa/stages/sca/sca_full.yml
     parameters:
       VARIANT: ${{ variant }}
+      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
   - template: ../lib/custom/stages/unittest/unittest.yml
     parameters:
       VARIANT: ${{ variant }}
+      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
   - template: /.pipelines/lib/custom/stages/coverage/coverage_full.yml
     parameters:
       VARIANT: ${{ variant }}
+      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
