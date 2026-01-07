@@ -357,7 +357,7 @@ parameters:
         qac_variants: ["cpj_isuzu_CPP"]
         splunk_upload: false
         splunk_variant: "cpj_isuzu"
-        splunk_oem: "CHERY"
+        splunk_oem: "ISUZU"
         artifactory_upload: false
       coverity:
         enabled: false
@@ -366,7 +366,7 @@ parameters:
         pool: onprem_pool
         splunk_upload: false
         splunk_variant: "cpj_isuzu"
-        splunk_oem: "CHERY"
+        splunk_oem: "ISUZU"
         artifactory_upload: false
       compiler_warnings:
         enabled: false
@@ -375,7 +375,7 @@ parameters:
         pool: default_pool
         splunk_upload: false
         splunk_variant: "cpj_isuzu"
-        splunk_oem: "CHERY"
+        splunk_oem: "ISUZU"
         artifactory_upload: false
       doxygen:
         enabled: false
