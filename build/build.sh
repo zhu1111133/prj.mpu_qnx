@@ -26,6 +26,7 @@ print_usage () {
     echo -en "Use -l to list all modules\n"
     echo -en "Use -d to define dv_variant build. true/false (default: false)\n"
     echo -en "Use -v to define sw release version. FVG4_2512.4.1_J6B (default: develop)\n"
+    echo -en "Use -b to define sbl release version. 2GB/4GB (default: 2GB)\n"
 }
 
 post_build()
@@ -55,7 +56,7 @@ function buildinfo(){
 
 #opt
 #echo $OPTIND
-while getopts :t:P:v:m:a:d:s:hclM: OPT
+while getopts :t:P:v:m:a:d:s:b:hclM: OPT
 do
     case $OPT in
         h)
@@ -88,6 +89,9 @@ do
             ;;
         s)
             SW_VERSION=$OPTARG
+            ;;
+        b)
+            SBL_VARIANT=$OPTARG
             ;;
         M)
             BUILD_MODULES_ONLY=true
