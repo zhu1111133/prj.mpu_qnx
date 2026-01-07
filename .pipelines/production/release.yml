@@ -29,20 +29,20 @@ variables:
   - group: kafka-credentials
   - template: ../vars/global_variables.yml
   - template: ../vars/containers.yml
-  - name: artifactory_base_path
-    ${{ if eq(parameters.upload_release, true) }}:
-      value: $(artifactory_release_base_path)
-    ${{ else }}:
-      value: $(artifactory_dev_base_path)
+  # - name: artifactory_base_path
+  #   ${{ if eq(parameters.upload_release, true) }}:
+  #     value: $(artifactory_release_base_path)
+  #   ${{ else }}:
+  #     value: $(artifactory_dev_base_path)
 
 parameters:
   - name: sw_release_version
     type: string
     default: 'FVG4_2503'
   
-  - name: upload_release
-    type: boolean
-    default: false
+  # - name: upload_release
+  #   type: boolean
+  #   default: false
   
   - name: VARIANTS
     displayName: Stage Configuration of Variants
@@ -253,20 +253,20 @@ resources:
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         
 stages:
-  - stage: build_mpu_qnx_version_info
-    displayName: 'MPU QNX Build Version Info' 
+  - stage: upload_release_version
+    displayName: 'Store and Publish Release Version'
     jobs:
       - job: archive_tag
-        displayName: 'Archive Release Version Info'
-        pool: mdp-mpc4-ubuntu-small
+        displayName: 'Archive Release Version'
+        pool: $(small_pool)
         container: default_image
         steps:
           - checkout: none
           - script: |
               echo "${{ parameters.sw_release_version }}" > $(Build.ArtifactStagingDirectory)/version.txt
-            displayName: 'Store release version'
+            displayName: 'Store Release Version'
           - task: PublishBuildArtifacts@1
-            displayName: 'Publish version artifact'
+            displayName: 'Publish Version Artifact'
             inputs:
               PathtoPublish: '$(Build.ArtifactStagingDirectory)/version.txt'
               ArtifactName: 'VersionInfo'
@@ -280,7 +280,10 @@ stages:
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
-      ARTIFACT_PATH: $(artifactory_base_path)
+      ${{ if or(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')) }}:
+        ARTIFACT_PATH: $(artifactory_release_base_path)
+      ${{ else }}:
+        ARTIFACT_PATH: $(artifactory_temp_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
   - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
     parameters:
