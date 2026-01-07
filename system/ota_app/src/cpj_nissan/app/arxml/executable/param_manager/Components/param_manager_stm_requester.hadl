@@ -1,7 +1,0 @@
-import RB.VRTE.StateManagement.TriggerIn_Parameter_Update_Result
-
-package param_app_stm_requester{
-    component param_app_stm_r{
-        require RR_TriggerIn_Parameter_Update_Result for TriggerIn_Parameter_Update_Result
-    }
-}
