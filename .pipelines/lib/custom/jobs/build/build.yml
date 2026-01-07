@@ -34,7 +34,7 @@ steps:
 - bash: |
     set -exo pipefail
     DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
-    SBL_VARIANT=$(echo "${{ parameters.VARIANT.build.sbl }}")
+    SBL_VARIANT=$(echo "${{ parameters.VARIANT.build.sbl }}" )
     if [ "$DV_VARIANT" = "true" ]; then
       $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $(Build.BuildNumber)
     else
@@ -47,6 +47,7 @@ steps:
           $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -s $(Build.BuildNumber) -b 4GB
         else
           $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s $(Build.BuildNumber)
+        fi
       fi
     fi
   displayName: Build ${{ parameters.VARIANT.name }}
