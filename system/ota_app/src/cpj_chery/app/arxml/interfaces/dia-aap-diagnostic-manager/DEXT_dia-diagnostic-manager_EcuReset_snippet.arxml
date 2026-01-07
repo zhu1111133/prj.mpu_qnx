@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="e0793c4c-8fef-47ea-8ed2-de1f9f10dd5a">
+      <SHORT-NAME>Diagnostics</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>Dcm</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceClasses</SHORT-NAME>
+              <ELEMENTS>
+                <DIAGNOSTIC-ECU-RESET-CLASS>
+                  <SHORT-NAME>EcuResetClass</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">;HardReset;SoftReset</L-2>
+                  </DESC>
+                </DIAGNOSTIC-ECU-RESET-CLASS>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstances</SHORT-NAME>
+              <ELEMENTS>
+                <DIAGNOSTIC-ECU-RESET>
+                  <SHORT-NAME>Hard</SHORT-NAME>
+                  <CATEGORY>HARD_RESET</CATEGORY>
+                  <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostics/Dcm/AP_Comb_0002</ACCESS-PERMISSION-REF>
+                  <ECU-RESET-CLASS-REF DEST="DIAGNOSTIC-ECU-RESET-CLASS">/Diagnostics/Dcm/ServiceClasses/EcuResetClass</ECU-RESET-CLASS-REF>
+                  <RESPOND-TO-RESET>RESPOND-BEFORE-RESET</RESPOND-TO-RESET>
+                </DIAGNOSTIC-ECU-RESET>
+                <DIAGNOSTIC-ECU-RESET>
+                  <SHORT-NAME>KeyOffOn</SHORT-NAME>
+                  <CATEGORY>KEY_OFF_ON_RESET</CATEGORY>
+                  <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostics/Dcm/AP_Comb_0003</ACCESS-PERMISSION-REF>
+                  <ECU-RESET-CLASS-REF DEST="DIAGNOSTIC-ECU-RESET-CLASS">/Diagnostics/Dcm/ServiceClasses/EcuResetClass</ECU-RESET-CLASS-REF>
+                  <RESPOND-TO-RESET>RESPOND-BEFORE-RESET</RESPOND-TO-RESET>
+                </DIAGNOSTIC-ECU-RESET>
+                <DIAGNOSTIC-ECU-RESET>
+                  <SHORT-NAME>Soft</SHORT-NAME>
+                  <CATEGORY>SOFT_RESET</CATEGORY>
+                  <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostics/Dcm/AP_Comb_0002</ACCESS-PERMISSION-REF>
+                  <ECU-RESET-CLASS-REF DEST="DIAGNOSTIC-ECU-RESET-CLASS">/Diagnostics/Dcm/ServiceClasses/EcuResetClass</ECU-RESET-CLASS-REF>
+                  <RESPOND-TO-RESET>RESPOND-BEFORE-RESET</RESPOND-TO-RESET>
+                </DIAGNOSTIC-ECU-RESET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Common</SHORT-NAME>
+          <ELEMENTS>
+            <DIAGNOSTIC-CONTRIBUTION-SET>
+              <SHORT-NAME>DiaContributionSet</SHORT-NAME>
+              <ELEMENTS>
+                <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                  <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostics/Dcm/ServiceInstances/Soft</DIAGNOSTIC-COMMON-ELEMENT-REF>
+                </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                  <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ECU-RESET-CLASS">/Diagnostics/Dcm/ServiceClasses/EcuResetClass</DIAGNOSTIC-COMMON-ELEMENT-REF>
+                </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                  <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostics/Dcm/ServiceInstances/KeyOffOn</DIAGNOSTIC-COMMON-ELEMENT-REF>
+                </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                  <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostics/Dcm/ServiceInstances/Hard</DIAGNOSTIC-COMMON-ELEMENT-REF>
+                </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              </ELEMENTS>
+            </DIAGNOSTIC-CONTRIBUTION-SET>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
