@@ -79,6 +79,7 @@ stages:
                 cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/compile_commands_combined.json" "$OUTPUT_DIR/"
                 cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/xmodem_tools.tar.gz" "$OUTPUT_DIR/"
                 cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/img_packages.tar.gz" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/out.zip" "$OUTPUT_DIR/"
                 cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/version.txt" "$OUTPUT_DIR/"
                 echo "Creating tar archive..."
                 tar --warning=no-file-changed -czf "${{ variant.name }}_${{parameters.sw_release_version}}_output.tar.gz" -C "$OUTPUT_DIR" .
