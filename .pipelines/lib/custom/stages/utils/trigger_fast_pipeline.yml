@@ -27,20 +27,26 @@
 # Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
 #=================================================================================
 
+parameters:
+- name: VARIANT
+  type: object
+
 stages:
-  - stage: trigger_fast_pipeline
-    displayName: Trigger FAST pipeline
-    dependsOn:
-    - ${{ each variant in parameters.VARIANTS }}:
-      - build_${{ variant.name }}
-    condition: succeeded() 
+- ${{ if eq(parameters.VARIANT.name, 'ppj_fvg4') }}:
+  - stage: trigger_fast_pipeline_${{ parameters.VARIANT.name }}
+    displayName: Trigger FAST pipeline for ${{ parameters.VARIANT.name }}
+    dependsOn: build_${{ parameters.VARIANT.name }}
+    condition: succeeded()
+
     variables:
-      - template: ../../../../vars/global_variables.yml
+    - template: ../../../../vars/global_variables.yml
+
     jobs:
-      - job: trigger_fast_pipeline
-        displayName: Trigger FAST pipeline
+    - ${{ each fast_variant in parameters.VARIANT.taco.fast.fast_variants }}:
+      - job: trigger_fast_pipeline_${{ fast_variant }}
+        displayName: Trigger FAST pipeline for ${{ fast_variant }}
         pool:
-          name: vmss-ubuntu-mpc4fw-small
+          name: $(small_pool)
         workspace:
           clean: all
         container: default_image
@@ -51,7 +57,7 @@ stages:
               set -euo pipefail
 
               BUILD_ID="$(Build.BuildId)"
-              ARTIFACT_NAME="BUILD_ppj_fvg4"
+              ARTIFACT_NAME="BUILD_${{ parameters.VARIANT.name }}"
 
               echo "Retrieving artifact '$ARTIFACT_NAME' for current build ID: $BUILD_ID"
 
@@ -78,14 +84,13 @@ stages:
           - script: |
               set -euo pipefail
 
-              # TARGET_BRANCH="feature/SOFA-6092-update-parameters" # Use the branch without the default
               PAT=$(technical-user-token-azure-devops-trigger-pipelines)
-
               ORG="bosch-sofa-mpc4"
               PROJECT="mpc4-bsw"
               DEFINITION_ID=28
+              STATUS=${{ fast_variant }}
 
-              cat > body.json << 'EOF'
+              cat > body.json << EOF
               {
                 "definition": {
                   "id": DEFINITION_ID_PLACEHOLDER
@@ -95,8 +100,8 @@ stages:
                   "test_selection": "test/test_management/test_selections/testplan_smoketest.tl.yaml",
                   "test_suite": "test/test_management/test_suites",
                   "fastPoolName": "pfint_testbench",
-                  "ctConfPaths": "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest",
-                  "ciParams": "COMPONENT: int_smoke\nSTATUS: nightly\nHW_VERSION: EV5.0\nSW_VERSION: nightly_develop\nARTIFACTORY_PATH: \"ARTIFACT_URL\"\nCOMMIT_HASH: 5678"
+                  "ctConfPaths": "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configfolders:68a59c8194408844b2d00d2b:remote:latest",
+                  "ciParams": "COMPONENT: int_smoke\nSTATUS: $STATUS\nHW_VERSION: EV5.0\nSW_VERSION: nightly_develop\nARTIFACTORY_PATH: \"ARTIFACT_URL\"\nCOMMIT_HASH: 5678"
                 }
               }
               EOF
@@ -114,14 +119,15 @@ stages:
               echo "$RESPONSE"
 
               # Export the response as a pipeline variable
-              echo "##vso[task.setvariable variable=fastPipelineResponse]$RESPONSE"
+              ENCODED_RESPONSE=$(echo "$RESPONSE" | jq -c '.')
+              echo "##vso[task.setvariable variable=fastPipelineResponse]$ENCODED_RESPONSE"
             displayName: Trigger FAST pipeline with Azure API
 
           - bash: |
-              set -euo pipefail
-              RESPONSE_JSON='$(fastPipelineResponse)'
+              set -eo pipefail
+              RESPONSE_JSON="${fastPipelineResponse:-}"
               if [ -z "$RESPONSE_JSON" ]; then
-                echo "fastPipelineResponse variable is empty"
+                echo "fastPipelineResponse variable is empty or not set"
                 exit 1
               fi
 
@@ -139,12 +145,12 @@ stages:
                 echo "Could not parse buildId from web href"
                 exit 1
               fi
+
               echo "Parsed FAST build ID: $BUILD_ID"
               echo "##vso[task.setvariable variable=fastBuildId]$BUILD_ID"
-
-              ARTIFACTS_URL="https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_build/results?buildId=${BUILD_ID}&view=artifacts&pathAsName=false&type=publishedArtifacts"
-              echo "##vso[task.setvariable variable=fastArtifactsUrl]$ARTIFACTS_URL"
             displayName: Extract FAST web href
+            env:
+              fastPipelineResponse: $(fastPipelineResponse)
 
           - bash: |
               SUMMARY_FILE="$(Build.SourcesDirectory)/summary.md"
@@ -157,4 +163,3 @@ stages:
               } > "$SUMMARY_FILE"
               echo "##vso[task.addattachment type=Distributedtask.Core.Summary;name=FAST build report;]$(System.DefaultWorkingDirectory)/summary.md"
             displayName: Update report to summary
-            
