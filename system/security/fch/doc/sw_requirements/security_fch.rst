@@ -74,17 +74,13 @@ Security Assurance:
 .. req-sw:: Sensor Certificate Verification on Power-Up or Reset.
    :id: REQ_SW_SECMANAGER_SECURITY_FCH_01
    :da_safety_integrity: ASIL B
+   :da_test_platform: BSW_SoL
+   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
    :derives:
-   :da_general_comment: No
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_verification_criteria: 1. Verify valid X.509v3 DER certificate is accepted within 500ms after power-up
-                              2. Verify certificate with invalid OmniVision signature is rejected
-                              3. Verify certificate from unauthorized sensor (tampered public key) is rejected
-                              4. Verify UID and sensor public key are correctly extracted from valid certificate
-                              5. Test with corrupted certificate data (CRC error, truncated data)
-                              6. Measure and verify SCCB read timing meets specification
+   :da_verification_criteria: 
    :da_cfr_index: Low
 
    SA_FCH_SensorCertVerify shall verify the sensor certificate.
@@ -113,17 +109,12 @@ Secure Key Storage:
    :id: REQ_SW_SECMANAGER_SECURITY_FCH_02
    :da_safety_integrity: ASIL B
    :derives:
-   :da_general_comment: No
+   :da_test_platform: BSW_SoL
+   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_verification_criteria: 1. Verify OmniVision global public key is stored in RPMB during RB EOL session
-                              2. Verify sensor certificate (max 344 bytes) is stored in RPMB after successful verification
-                              3. Verify UID (48-bit) is stored in RPMB and retrievable
-                              4. Verify stored keys persist across power cycles (read after reset)
-                              5. Verify unauthorized access to RPMB is prevented (access control test)
-                              6. Verify data integrity using RPMB authentication mechanism
-                              7. Test OP-TEE to HSM communication for certificate verification
+   :da_verification_criteria: 
    :da_cfr_index: Low
 
    SA_FCH_StoreSecurityKeys shall securely store OmniVision global public key, sensor certificate, and UID in RPMB memory.
@@ -143,17 +134,12 @@ Generate ECDH Key Pair:
    :id: REQ_SW_SECMANAGER_SECURITY_FCH_03
    :da_safety_integrity: ASIL B
    :derives:
-   :da_general_comment: No
+   :da_test_platform: BSW_SoL
+   :da_general_comment: Reviewed with DBE6KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_verification_criteria: 1. Verify ECDH key pair is 256-bit SECP256R1 compliant
-                              2. Verify new unique key pair is generated at every power cycle
-                              3. Verify private key is stored securely in HSM SRAM (not accessible externally)
-                              4. Verify public key is correctly signed with host private key
-                              5. Verify signature is transmitted with public key over SCCB
-                              6. Measure key generation time (should complete within timeout)
-                              7. Verify key pair is cleared from memory on power-down
+   :da_verification_criteria: 
    :da_cfr_index: Low
 
    SA_FCH_GenerateECDHKeys shall generate ECDH key pair for secure communication.
@@ -170,17 +156,12 @@ Verify Sensor ECDH Public Key:
    :id: REQ_SW_SECMANAGER_SECURITY_FCH_04
    :da_safety_integrity: ASIL B
    :derives:
-   :da_general_comment: No
+   :da_test_platform: BSW_SoL
+   :da_general_comment: Reviewed with DBE6KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_verification_criteria: 1. Verify sensor ECDH public key is received over SCCB
-                              2. Verify signature over sensor ECDH public key using sensor certificate public key
-                              3. Verify tampered sensor ECDH key (modified key data) is rejected
-                              4. Verify invalid signature on sensor ECDH key is rejected
-                              5. Verify valid sensor ECDH key is stored in RAM after successful verification
-                              6. Verify stored key is used for SSK calculation
-                              7. Test timing: verification completes before streaming timeout
+   :da_verification_criteria: 
    :da_cfr_index: Low
 
    SA_FCH_VerifySensorECDHKeys shall verify ECDH key pair for secure communication.
@@ -205,18 +186,12 @@ Generate Random Parameters:
    :id: REQ_SW_SECMANAGER_SECURITY_FCH_05
    :da_safety_integrity: ASIL B
    :derives:
-   :da_general_comment: No
+   :da_test_platform: BSW_SoL
+   :da_general_comment: Reviewed with DBE6KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_verification_criteria: 1. Verify NONCE is exactly 128-bit (16 bytes) using TRNG
-                              2. Verify IV is exactly 96-bit (6 bytes) using TRNG
-                              3. Verify randomness quality using NIST SP 800-22 statistical tests
-                              4. Verify NONCE uniqueness across multiple power cycles (no repeats in 1000 cycles)
-                              5. Verify IV uniqueness across multiple power cycles
-                              6. Verify both values are written to sensor via SCCB successfully
-                              7. Verify values are stored in RAM and accessible during session
-                              8. Test hb_get_hwrng() function returns without error
+   :da_verification_criteria: 
    :da_cfr_index: Low
 
    SA_FCH_GenerateNonceAndIV shall generate 128-bit NONCE and 96-bit IV using TRNG.
@@ -241,17 +216,12 @@ Geometry Configuration:
    :id: REQ_SW_SECMANAGER_SECURITY_FCH_06
    :da_safety_integrity: ASIL B
    :derives:
-   :da_general_comment: No
+   :da_test_platform: BSW_SoL
+   :da_general_comment: Reviewed with DBE6KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
-   :da_status: Submitted
-   :da_verification_criteria: 1. Verify ROWLEN parameter is written correctly to sensor (read-back verification)
-                              2. Verify B2G (blocks to GMAC) parameter is written correctly
-                              3. Verify ROWS (number of active image rows) parameter is written correctly
-                              4. Verify parameters match frame geometry configuration
-                              5. Verify no geometry updates occur during video transmission
-                              6. Test GMAC failure if geometry is changed during transmission (negative test)
-                              7. Verify SCCB write operations complete successfully
+   :da_status: draft
+   :da_verification_criteria: 
    :da_cfr_index: Low
 
    SA_FCH_WriteGeometry shall write ROWLEN, B2G, and ROWS parameters to sensor.
@@ -286,19 +256,12 @@ Compute Shared Secret:
    :id: REQ_SW_SECMANAGER_SECURITY_FCH_07
    :da_safety_integrity: ASIL B
    :derives:
-   :da_general_comment: No
+   :da_test_platform: BSW_SoL
+   :da_general_comment: Reviewed with DBE6KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
-   :da_status: Submitted
-   :da_verification_criteria: 1. Verify SSK calculation: SSK_host = Sensor_ECDH_PUBK × HOST_ECDH_PRVK
-                              2. Verify host and sensor compute identical SSK (cross-verify with sensor logs)
-                              3. Verify AKEY derivation: SHA256(SSK || UID || NONCE || 0x01)
-                              4. Verify RSKEY derivation: SHA256(SSK || UID || NONCE || 0x02)
-                              5. Verify SSK is generated at every power cycle
-                              6. Verify new SSK generation before ssk_fc (frame counter) limit is reached
-                              7. Verify SSK update flag (new_key_flag) triggers regeneration
-                              8. Verify SSK is stored securely in RAM (not accessible externally)
-                              9. Test with known test vectors for ECDH and SHA256
+   :da_status: draft
+   :da_verification_criteria: 
    :da_cfr_index: Low
 
    SA_FCH_CalculateSharedSSK shall compute Shared Secret Key (SSK) for secure communication.
@@ -317,8 +280,8 @@ Frame Authentication:
     
     **Authentication Process:**
     
-    1. Host calculates 128-bit GMAC code based on frame data using AKEY and geometry (GEOM)
-    2. GMAC uses GPRM parameters: ``FRAMEx``, ``GEOM0/1`` (see Table 8.8, Fig 8.10)
+    4. Host calculates 128-bit GMAC code based on frame data using AKEY and geometry (GEOM)
+    5. GMAC uses GPRM parameters: ``FRAMEx``, ``GEOM0/1`` (see Table 8.8, Fig 8.10)
     3. Host retrieves the GMAC tag from the column ID row of the received frame
     4. Host compares the calculated GMAC with the received tag
     5. If codes match, frame is authenticated; otherwise, man-in-the-middle attack is detected
@@ -356,25 +319,12 @@ Frame Authentication:
    :id: REQ_SW_SECMANAGER_SECURITY_FCH_08
    :da_safety_integrity: ASIL B
    :derives:
-   :da_general_comment: No
+   :da_test_platform: BSW_SoL
+   :da_general_comment: Reviewed with DBE6KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
-   :da_status: Submitted
-   :da_verification_criteria: 1. Verify GMAC_STATE register (0x1059[0]) is HIGH before streaming starts
-                              2. Verify 128-bit GMAC tag is calculated correctly using AKEY and frame data
-                              3. Verify GMAC tag extracted from Column ID row matches calculated tag
-                              4. Verify SR2G calculation: MSB_32_BITS(SHA256(RSKEY || FN)) % (ROWS - ROWS2GMAC)
-                              5. Verify GPRM parameters (FRAMEx, GEOM0/1) are used correctly
-                              6. Verify authentication succeeds for valid frames (100 consecutive frames)
-                              7. Verify authentication fails for tampered frames (man-in-the-middle simulation)
-                              8. Verify SSK update trigger occurs at least once per power cycle
-                              9. Verify SSK regeneration before ssk_fc limit (frame counter max)
-                              10. Verify crypto frame counter (ssk_fc) resets when new AKEY/RSKEY computed
-                              11. Verify no authentication after ssk_fc limit is reached without update
-                              12. Verify ROI mode GMAC computation (CRYPTO_CONFIG0 = 0x06)
-                              13. Verify overflow prevention: SR2G + B2G does not exceed available rows
-                              14. Test hb_crypto_gmac_generate() function integration
-                              15. Measure frame authentication latency (should not impact frame rate)
+   :da_status: draft
+   :da_verification_criteria: 
    :da_cfr_index: Low
 
    SA_FCH_AuthenticateFrame shall authenticate each video frame by calculating and verifying 128-bit GMAC tag.
