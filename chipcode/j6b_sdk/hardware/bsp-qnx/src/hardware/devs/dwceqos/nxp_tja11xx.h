@@ -41,6 +41,8 @@
 
 #define PMA_TEST_CONTROL_REG  0x0836
 
+#define PMA_CONTROL_REG   0x834
+
 #define VEND1_ABILITIES			0xAFC4
 #define RGMII_ID_ABILITY		BIT(15)
 #define RGMII_ABILITY			BIT(14)
@@ -111,6 +113,8 @@
 
 #define DWCEQOS_CMD_SQI    1007
 
+#define DWCEQOS_CMD_MASTER_SLAVE    1008
+
 //mdio operation
 int phy_read_mmd_poll_timeout(struct mii_softc *phy, int devad, int regnum, int cond,
                               uint32_t timeout_us, uint32_t delay_us);
@@ -155,4 +159,7 @@ int tja11xx_get_link_status(struct dwceqos_softc *sc, struct ifdrv *ifd);
 
 //SQI
 int tja11xx_get_sqi(struct dwceqos_softc *sc, struct ifdrv *ifd);
+
+//Phy master slave
+int tja11xx_set_master_slave(struct dwceqos_softc *sc, struct ifdrv *ifd);
 #endif
