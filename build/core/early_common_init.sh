@@ -9,6 +9,7 @@ initialize_parameters()
     BUILD_MODULES_ONLY=false
     DV_VARIANT=false
     SW_VERSION="develop"
+    SBL_VARIANT="2GB"
     BUILD_HR_OTAPKG=false
     OTA_COMPRESS_TYPE="zip"
 }
