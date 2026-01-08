@@ -46,6 +46,8 @@
 * CIP replacement
 -q "{QNX_TARGET}/qnx/usr/include"
 -si "{QNX_TARGET}/qnx/usr/include"
+-q "{QNX_TARGET}/qnx/usr/include/c++"
+-si "{QNX_TARGET}/qnx/usr/include/c++"
 -q "{QNX_HOST}/linux/x86_64/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include"
 -si "{QNX_HOST}/linux/x86_64/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include"
 
