@@ -35,36 +35,36 @@ parameters:
 
 steps:
 
-
 - ${{ if ne(parameters.VARIANT.qac.setup_env, 'none') }}:
   - template: ${{ parameters.VARIANT.qac.setup_env }}
     parameters:
       VARIANT: ${{ parameters.VARIANT }}
 
-- ${{ if eq(parameters.USE_BUILD_ARTIFACTS, 'true') }}:
+- ${{ if eq(parameters.USE_BUILD_ARTIFACTS, true) }}:
   - template: ../../utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
+      ITEM_PATTERN: "compile_commands_combined.json"
+
+  - template: ../../utils/download_and_prepare_build_artifacts.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+      ITEM_PATTERN: "out.zip"
 
 
 - bash: |
     set -exo pipefail
     echo Helix QAC diff check for ${{ parameters.QAC_VARIANT }}
-    if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
-      QAC_TARGETBRANCH=develop
-    else
-      QAC_TARGETBRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
-    fi
-
-    if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
-    # changes in submodules are excluded from diff comparison. Hence excluding any recursive submodules form being fetched
-      git fetch origin $QAC_TARGETBRANCH --unshallow --no-recurse-submodules
-    else
-      git fetch origin $QAC_TARGETBRANCH --no-recurse-submodules
-    fi
+    # Activate qnx compiler
+    conan install $(Build.Repository.LocalPath) -pr:h $(Build.Repository.LocalPath)/tools/conan/profiles/neutrino_armv8_qcc122_debug -of $(Build.Repository.LocalPath)/_build
+    ls -R $(Build.Repository.LocalPath)/_build
+    export FLEXLM_TIMEOUT=3000000
+    source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
     source /opt/python/sofa-cli/bin/activate
-    $(cli_command) qac diff ${{ parameters.QAC_VARIANT }} --cli-config-path $(cli_config_path) --target-branch origin/$QAC_TARGETBRANCH --use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
+    echo "Target branch is: $(stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.TARGET_BRANCH'])"
+    $(cli_command) qac diff ${{ parameters.QAC_VARIANT }} --cli-config-path $(cli_config_path) --target-branch origin/$(stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.TARGET_BRANCH']) --use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
   displayName: QAC diff check ${{ parameters.QAC_VARIANT }}
   continueOnError: true
   env:
