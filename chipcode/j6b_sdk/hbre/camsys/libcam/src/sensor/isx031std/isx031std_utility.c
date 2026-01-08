@@ -457,7 +457,8 @@ static int32_t sensor_config_index_trig_external_mode(sensor_info_t *sensor_info
 		vin_err("%s set stream on failed\n", sensor_info->sensor_name);
 		return ret;
 	}
-	usleep(100 * 1000);
+	//hotfix: remove the 100ms delay for sensor start
+	//usleep(100 * 1000);
 
 	return ret;
 }

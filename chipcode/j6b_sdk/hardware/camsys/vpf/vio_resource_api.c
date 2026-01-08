@@ -618,7 +618,7 @@ void vio_recovery_done(struct vio_node *vnode)
 		if (rec_mgr->cur_recovery == rec_mgr->recovery_flag) {
 			rec_mgr->cur_recovery = 0;
 			tmp_vnode = vio_get_vnode(vchain->id, VIN_MODULE);
-			if (tmp_vnode->enable_input != NULL)
+			if (tmp_vnode != NULL && tmp_vnode->enable_input != NULL)
 				tmp_vnode->enable_input(tmp_vnode);
 		}
 		vio_x_barrier_irqr(rec_mgr, flags);

@@ -22,3 +22,8 @@ model                ION_HEAP_TYPE_CMA_RESERVED(cma_reserved)  ION_HEAP_TYPE_CAR
                      0x0000000CFFFFFFF(256M)                   0x0000000DFFFFFFF(256M)          0x0000000EFFFFFFF(256M)
 ==================== ========================================= ================================ =============================
 
+
+
+Attention
+----------------
+1. The last 256KB of each heap is reserved and will not be used for memory allocation.

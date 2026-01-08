@@ -34,7 +34,7 @@ static isp_stat_node_t *ae_get_free_node(isp_ctx_t *p_isp_ctx)
 		return NULL;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	isp_stat_node = (isp_stat_node_t *)osal_list_entry(p_isp_ctx->isp_ae_stat.stFreeList.next, isp_stat_node_t, list); /*PRQA S 2810,0497*/
@@ -94,7 +94,7 @@ static isp_stat_node_t *ae_get_busy_node(isp_ctx_t *p_isp_ctx)
 		return NULL;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	isp_stat_node = (isp_stat_node_t *)osal_list_entry(p_isp_ctx->isp_ae_stat.stBusyList.next, isp_stat_node_t, list); /*PRQA S 2810,0497*/
@@ -150,7 +150,7 @@ static int32_t ae_put_busy_node(isp_ctx_t *p_isp_ctx, isp_stat_node_t *isp_stat_
 static isp_stat_node_t *ae_get_user_node(isp_ctx_t *p_isp_ctx, isp_stat_info_t *stat_info)
 {
 	isp_stat_node_t *isp_stat_node = NULL;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry(isp_stat_node, &p_isp_ctx->isp_ae_stat.stUserList, list) {
@@ -271,7 +271,7 @@ int32_t ae_put_stat(uint32_t hw_id, uint32_t slot_id, void const *ae_buffer)
 	}
 
 	acamera_isp_ctx_ptr = (acamera_isp_ctx_ptr_t)get_ctx_ptr(hw_id, slot_id);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	priv = (sensor_private_t *)acamera_isp_ctx_ptr->fsmgr.sensor_fsm.drv_priv;
 	cfg = &priv->param;
 

@@ -326,6 +326,25 @@ static inline void ins_cnt_dec_and_test(struct ipc_shm_priv *priv_data, int32_t 
 	}
 	unlock_ins_shm(priv_data);
 }
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static void dump_queue(struct ipc_queue *queue)
+{
+	struct ipc_shm_bd *p_elem;
+	if (queue == NULL) return;
+	ipc_info("current push write[%u] read[%u] pop write[%u] read[%u]\n",
+		queue->push_ring->write_idx, queue->push_ring->read_idx,
+		queue->pop_ring->write_idx, queue->pop_ring->read_idx);
+	for (uint16_t i = 0u; i < queue->elem_num; i++){
+		p_elem = (struct ipc_shm_bd *)&queue->push_ring->data[i * queue->elem_size];
+		ipc_info("push_ring elem[%u]: pool_id[%d]  buf_id[%u] data_size[%u]\n",
+			i, p_elem->pool_id, p_elem->buf_id, p_elem->data_size
+		);
+		p_elem = (struct ipc_shm_bd *)&queue->pop_ring->data[i * queue->elem_size];
+		ipc_info("pop_ring  elem[%u]: pool_id[%d]  buf_id[%u] data_size[%u]\n",
+			i, p_elem->pool_id, p_elem->buf_id, p_elem->data_size
+		);
+	}
+}
 
 /**
  * @ASIL{B}
@@ -456,9 +475,12 @@ static int32_t ipc_buf_pool_match(struct ipc_shm_pool *pool, int32_t pool_id)
 		bd.data_size = 0;
 		err = ipc_queue_push(bd_queue, &bd);
 		if (err != 0) {
+			if (err == -ENOMEM) {
+				dump_queue(bd_queue);
+			}
 			ipc_err("Unable to init queue with free buffer descriptors "
-				"for pool %d of channel, err = %d\n",
-				pool_id, err);
+				"for buf %u pool %d of channel, err = %d\n",
+				i, pool_id, err);
 			return err;
 		}
 	}
@@ -1217,6 +1239,7 @@ void *ipc_shm_acquire_buf(int32_t instance, int32_t chan_id, size_t size)
 	}
 
 	if (pool_id == chan->num_pools) {
+		dump_queue(&pool->bd_queue);
 		ipc_err("No free buffer found in channel %d\n", chan_id);
 		unlock_chn_acquire(chan);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
@@ -1349,6 +1372,9 @@ int32_t ipc_shm_release_buf(int32_t instance, int32_t chan_id, const void *buf)
 	bd.buf_id = buf_id;
 	ret = ipc_queue_push(&pool->bd_queue, &bd);
 	if (ret != 0) {
+		if (ret == -ENOMEM) {
+			dump_queue(&pool->bd_queue);
+		}
 		ipc_err("Unable to release buffer %d from pool %d from channel %d with address %pK :%d\n",
 				buf_id, pool_id, chan_id, buf, ret);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
@@ -1384,6 +1410,7 @@ err:
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 int32_t ipc_shm_tx(int32_t instance, int32_t chan_id, void *buf, size_t size)
 {
 	struct ipc_shm_channel *chan;
@@ -1450,6 +1477,9 @@ int32_t ipc_shm_tx(int32_t instance, int32_t chan_id, void *buf, size_t size)
 	/* push buffer descriptor in queue */
 	ret = ipc_queue_push(&chan->bd_queue, &bd);
 	if (ret != 0) {
+		if (ret == -ENOMEM) {
+			dump_queue(&chan->bd_queue);
+		}
 		ipc_err("Unable to push buffer descriptor in channel queue: %d\n", ret);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err2;

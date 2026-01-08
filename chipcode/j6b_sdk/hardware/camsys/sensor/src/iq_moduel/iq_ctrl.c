@@ -1708,10 +1708,12 @@ static int32_t sensor_iq_update_dynamic_image_param(sensor_iq_ctx_ptr_t p_ictx)
 	}
 
 	p_ictx->update_dynamic_flag = 0;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	ret = sensor_iq_update_ynr_image_param(p_ictx);
 	if (ret != 0) {
 		flag |= 1u << 0u;
 	}
+#endif
 
 	ret = sensor_iq_update_blc_image_param(p_ictx);
 	if (ret != 0) {
@@ -1742,7 +1744,7 @@ static int32_t sensor_iq_update_all_image_param(sensor_iq_ctx_ptr_t p_ictx)
 
 	p_ictx->update_all_flag = 0u;
 	p_ictx->update_dynamic_flag = 0u;
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	ret = sensor_iq_update_ynr_frame_deviation_param(p_ictx);
 	if (ret != 0) {
 		flag |= 1u << 0u;
@@ -1751,6 +1753,7 @@ static int32_t sensor_iq_update_all_image_param(sensor_iq_ctx_ptr_t p_ictx)
 	if (ret != 0) {
 		flag |= 1u << 1u;
 	}
+#endif
 	ret = sensor_iq_update_dec_image_param(p_ictx);
 	if (ret != 0) {
 		flag |= 1u << 2u;

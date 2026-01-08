@@ -442,6 +442,10 @@ KBUILD_CFLAGS += -DQTD_ENABLE
 endif
 endif
 
+ifeq ($(HB_PKG_LANTINHV),y)
+KBUILD_CFLAGS += -DHB_PKG_LANTINHV
+endif
+
 ifeq ($(cc-name),clang)
 ifneq ($(CROSS_COMPILE),)
 CLANG_TARGET	:= --target=$(notdir $(CROSS_COMPILE:%-=%))

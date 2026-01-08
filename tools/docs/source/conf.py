@@ -30,12 +30,13 @@ from docs.config.utils import (
 import subprocess
 from elefanto.sphinx.config.needs_config_parser import NeedsConfigParser
 from das_metamodel.needs import REQ as requirement
+from das_metamodel import DAS
 # NOT intended to be overwritten, but extendable.
 
 # path config
-mcu_repo = str(Path(subprocess.check_output("git rev-parse --show-toplevel".split()).decode().strip()))
-build_path = Path(f"{mcu_repo}/tools/docs/build/")
-sys.path.append(mcu_repo)
+mpu_repo = str(Path(subprocess.check_output("git rev-parse --show-toplevel".split()).decode().strip()))
+build_path = Path(f"{mpu_repo}/tools/docs/build/")
+sys.path.append(mpu_repo)
 metamodel_path = build_path / "metamodel"
 ontology_path = metamodel_path / "ontologies"
 build_rdf_path = build_path / "rdf"
@@ -107,11 +108,12 @@ extensions = [
     "sphinx.ext.inheritance_diagram",
     "sphinx_design",
     "sphinxcontrib.jquery",
-
+    "taco.taco_management_extension",
+    "taco.test_case_extension",
 ]
 
 # Plantuml
-plantuml = "java -Djava.awt.headless=true -jar "+mcu_repo+ "docs/plantuml/plantuml-mit-1.2025.0.jar"
+plantuml = "java -Djava.awt.headless=true -jar "+mpu_repo+ "/tools/docs/plantuml/plantuml-mit-1.2025.0.jar"
 plantuml_output_format = "svg"
 
 # Myst
@@ -127,7 +129,10 @@ include_patterns = [
     "test/test_management/**",
     "system/ota_app/doc/**",
     "system/persistency_manager/doc/**",
-    "system/security/platform/doc/**"
+    "system/security/platform/doc/**",
+    "system/diag_app/doc/**",
+    "system/qnx_bsp/doc/**",
+    "arch/doc/**",
 ]
 
 needs_plus_file_path = str(build_path /"output"/"needs_plus.json")
@@ -149,6 +154,36 @@ instance_uri = "urn:demonstrator:instance:"
 config_parser = NeedsConfigParser(instance_prefix=elefanto_instance_prefix, instance_uri=instance_uri)
 # config_parser.parse_configs(original_config_path=str(metamodel_path / "needs.py"), ontology_paths=ontologies)
 needs_types, needs_extra_options, needs_extra_links, needs_warnings = config_parser.get_configs()
+
+# Taco extension
+taco_test_management = ["test/test_management"]
+taco_test_cases = ["tools/taco_mpu/examples/variant_example/"]
+taco_output_testcases = "../../taco_mpu/examples/rst/generated/"
+taco_output_dir = "../../taco_mpu/examples/rst/generated/test_management/"
+needs_types.extend(
+    [
+        {"directive": "test-plan", "title": "Test Plan", "prefix": "TP_", "color": "#00BFFF", "style": "octagon"},
+        {"directive": "test-suite", "title": "Test Suite", "prefix": "TS_", "color": "#FFD700", "style": "ellipse"},
+    ]
+)
+needs_extra_links.extend(
+    [
+        {
+            "option": "test_suites",
+            "incoming": "test_selection",  # reverse relation
+            "outgoing": "Test_suites",
+            "copy": False,
+            "style": "#A9D6E5",
+        },
+        {
+            "option": "test_cases",
+            "incoming": "Tested_by",  # reverse relation
+            "outgoing": "Test_Cases",
+            "copy": False,
+            "style": "#F4A261",
+        },
+    ]
+)
 
 # sphinx-needs layout options
 # add permalink icon
@@ -174,7 +209,10 @@ group_property = requirement.package
 metamodel_extra_ontology = Graph()
 elefanto_schema_path = str(build_rdf_path / "schema.ttl")
 metamodel_extra_ontology.serialize(destination=elefanto_schema_path)
-elefanto_allow_violations = True
+elefanto_allow_violations = False
+elefanto_allow_warnings = False
+
+elefanto_shapes_blacklist = [DAS["BoschRequirement-satisfiesRequirement"], DAS["SoftwareRequirementL5-satisfiesRequirement"], DAS["Requirement-isVerfiedByTestCase"]]
 
 # This error message is used for all detected errors of the same kind
 error_msg = 'The sphinx-needs {0} is defined by the platform and is not intended to be overwritten.'

@@ -30,18 +30,22 @@
 parameters:
 - name: VARIANT
   type: object
+- name: RELEASE_VERSION
+  type: string
+  default: 'none'
 
 stages:
-
 - stage: unittests_${{ parameters.VARIANT.name }}
   displayName: Unittests for ${{ parameters.VARIANT.name }}
-  dependsOn: build_${{ parameters.VARIANT.name }}
-  condition: succeeded()
+  ${{ if eq(parameters.VARIANT.unittests.artifactory_upload, false) }}:
+    dependsOn: build_${{ parameters.VARIANT.name }}
+    condition: succeeded()
+  ${{ else }}:
+    condition: always()
   variables:
     - template: ../../../../vars/global_variables.yml
 
   jobs:
-
   - ${{ each unittest_variant in parameters.VARIANT.unittests.unittest_variants }}:
     - job: unittest_${{ unittest_variant }}
       pool:
@@ -49,15 +53,13 @@ stages:
       workspace:
         clean: all
       container: default_image
-      condition: eq(${{ parameters.VARIANT.unittests.enabled }}, 'true')
+      condition: eq(${{ parameters.VARIANT.unittests.enabled }}, true)
 
       steps:
-
-      - checkout: self
-        clean: true
-        path: $(code_repo_name)
-
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
       - template: ../../jobs/unittest/unittest.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           UNITTEST_VARIANT: ${{ unittest_variant }}
+          ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.unittests.artifactory_upload }}
+          RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}

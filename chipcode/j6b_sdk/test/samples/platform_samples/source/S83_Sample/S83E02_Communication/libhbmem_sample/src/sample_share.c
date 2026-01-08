@@ -34,7 +34,7 @@ int sample_share_com_buffer()
 	hb_mem_common_buf_t out_buf = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_share_com_buffer\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
@@ -81,7 +81,7 @@ int sample_share_com_buffer()
 		printf("hb_mem_module_close failed\n");
 		return ret;
 	}
-	printf("sample_share_com_buffer done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -100,7 +100,7 @@ int sample_share_com_buffer_use_consume_cnt()
 	int64_t timeout = 10;
 
 	printf("=================================================\n");
-	printf("Ready to sample_share_com_buffer_use_consume_cnt\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
@@ -183,7 +183,7 @@ int sample_share_com_buffer_use_consume_cnt()
 		printf("hb_mem_module_close failed\n");
 		return ret;
 	}
-	printf("sample_share_com_buffer_use_consume_cnt done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -201,7 +201,7 @@ int sample_share_com_buffer_fork_process_scenario()
 	int32_t share_consume_cnt;
 
 	printf("=================================================\n");
-	printf("Ready to sample_share_com_buffer_fork_process_scenario\n");
+	printf("Ready to %s\n", __func__);
 
 	for (i = 0; i < MAX_HEAP_NUM; i++) {
 		tmp_flags = flags | avail_heap_flag[i];
@@ -369,7 +369,7 @@ int sample_share_com_buffer_fork_process_scenario()
 			close(sd[1]);
 		}
 	}
-	printf("sample_share_com_buffer_fork_process_scenario done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -384,7 +384,7 @@ int sample_share_graph_buffer()
 	hb_mem_graphic_buf_t out_buf = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_share_graph_buffer\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
@@ -433,7 +433,7 @@ int sample_share_graph_buffer()
 		printf("hb_mem_module_close failed\n");
 		return ret;
 	}
-	printf("sample_share_graph_buffer done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -452,7 +452,7 @@ int sample_share_graph_buffer_use_consume_cnt()
 	hb_mem_graphic_buf_t out_buf = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_share_graph_buffer_use_consume_cnt\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
@@ -535,7 +535,7 @@ int sample_share_graph_buffer_use_consume_cnt()
 		printf("hb_mem_module_close failed\n");
 		return ret;
 	}
-	printf("sample_share_graph_buffer_use_consume_cnt done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -553,7 +553,7 @@ int sample_share_graph_buffer_fork_process_scenario()
 	int32_t share_consume_cnt;
 
 	printf("=================================================\n");
-	printf("Ready to sample_share_graph_buffer_fork_process_scenario\n");
+	printf("Ready to %s\n", __func__);
 
 	for (i = 0; i < MAX_HEAP_NUM; i++) {
 		tmp_flags = flags | avail_heap_flag[i];
@@ -721,7 +721,7 @@ int sample_share_graph_buffer_fork_process_scenario()
 			close(sd[1]);
 		}
 	}
-	printf("sample_share_graph_buffer_fork_process_scenario done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -741,7 +741,7 @@ int sample_share_graph_buffer_group()
 	hb_mem_graphic_buf_group_t out_buf = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_share_graph_buffer_group\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
@@ -796,7 +796,7 @@ int sample_share_graph_buffer_group()
 		printf("hb_mem_module_close failed\n");
 		return ret;
 	}
-	printf("sample_share_graph_buffer_group done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -820,7 +820,7 @@ int sample_share_graph_buffer_group_use_consume_cnt()
 	hb_mem_graphic_buf_group_t out_buf = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_share_graph_buffer_group_use_consume_cnt\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
@@ -914,7 +914,7 @@ int sample_share_graph_buffer_group_use_consume_cnt()
 		printf("hb_mem_module_close failed\n");
 		return ret;
 	}
-	printf("sample_share_graph_buffer_group_use_consume_cnt done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -936,7 +936,7 @@ int sample_share_graph_buffer_group_fork_process_scenario()
 	int32_t share_consume_cnt;
 
 	printf("=================================================\n");
-	printf("Ready to sample_share_graph_buffer_group_fork_process_scenario\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = socketpair(AF_UNIX, SOCK_STREAM, 0, sd);
 	printf("socketpair: %d\n", ret);
@@ -1111,7 +1111,7 @@ int sample_share_graph_buffer_group_fork_process_scenario()
 		waitpid(child, &status, 0);
 		close(sd[1]);
 	}
-	printf("sample_share_graph_buffer_group_fork_process_scenario done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;

@@ -54,6 +54,9 @@ static void hrut_ddr_prepare_write(struct ddr_user_config *config)
 	config->crc = crc_new;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int hrut_ddr_check(struct ddr_user_config *config)
 {
 	uint32_t crc_calc;
@@ -74,6 +77,9 @@ int hrut_ddr_check(struct ddr_user_config *config)
 }
 
 #if defined(__QNX__) && defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t read_ddr_user_config(int ddr_para_fd_local, struct ddr_user_config *config)
 {
 	int32_t ret;
@@ -86,45 +92,64 @@ int32_t read_ddr_user_config(int ddr_para_fd_local, struct ddr_user_config *conf
 		printf("Error: lseek sector 0 fail\n");
 		return -1;
 	}
+
 	ret = (int32_t)read(ddr_para_fd_local, config, sizeof(struct ddr_user_config));
 	if (ret < 0) {
 		printf("Error: read sector 0 fail:%s\n", strerror(errno));
 		return -1;
 	}
+
 	if (hrut_ddr_check(config)) {
 		memset(config, 0, sizeof(struct ddr_user_config));
 	}
+
 	return 0;
 }
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t write_ddr_user_config(int ddr_para_fd_local, struct ddr_user_config *config)
 {
 	int32_t ret;
 	static uint8_t buffer[WRITE_SIZE];
+
 	if (config == NULL) {
 		printf("config is NULL\n");
 		return -1;
 	}
+
 	hrut_ddr_prepare_write(config);
+
 	if (lseek(ddr_para_fd_local, QUICKBOOT_OFFSET, SEEK_SET) < 0) {
 		printf("Error: lseek sector 0 fail\n");
 	}
+
 	ret = (int32_t)read(ddr_para_fd_local, buffer, WRITE_SIZE);
 	if (ret < 0) {
 		printf("Error: read sector 0 fail:%s\n", strerror(errno));
 		return -1;
 	}
+
 	memcpy((void*)buffer, (const void*)config, sizeof(struct ddr_user_config));
+
 	if (lseek(ddr_para_fd_local, QUICKBOOT_OFFSET, SEEK_SET) < 0) {
 		printf("Error: lseek sector 0 fail\n");
 	}
+
 	if ((ssize_t)write(ddr_para_fd_local, buffer, WRITE_SIZE)
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		!= (ssize_t)WRITE_SIZE) {
 		printf("write %s error\n", PARTNAME);
 		return -1;
 	}
+
 	return 0;
 }
 #else
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int32_t read_ddr_user_config(int ddr_para_fd_local, struct ddr_user_config *config)
 {
 	int32_t ret;
@@ -150,7 +175,9 @@ int32_t read_ddr_user_config(int ddr_para_fd_local, struct ddr_user_config *conf
 
 	return 0;
 }
-
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int32_t write_ddr_user_config(int ddr_para_fd_local, struct ddr_user_config *config)
 {
 	if (config == NULL) {
@@ -164,6 +191,7 @@ int32_t write_ddr_user_config(int ddr_para_fd_local, struct ddr_user_config *con
 		printf("Error: lseek sector 0 fail\n");
 	}
 	if ((ssize_t)write(ddr_para_fd_local, config, sizeof(struct ddr_user_config))
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		!= (ssize_t)sizeof(struct ddr_user_config)) {
 		printf("write %s error\n", PARTNAME);
 		return -1;

@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -555,6 +562,13 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
       
     
     </li>
@@ -3812,7 +3826,7 @@ reg_addr, char *buffer, uint32_t size);</p>
 <ul class="simple">
 <li><p>[IN] uint32_t port：表示要访问的sensor，port和对应配置文件port_*对应，取值范围0到23。</p></li>
 <li><p>[IN] uint32_t subdev：指访问设备类型，目前支持sensor、外置isp、sensor内部eeprom或IMU，取值范围0到1。</p></li>
-<li><p>[IN] uint32_t reg_addr：表示需要操作的寄存器地址，取值范围0到4294967295</p></li>
+<li><p>[IN] uint32_t reg_addr：表示需要操作的寄存器地址，取值范围0到4294967295。</p></li>
 <li><p>[IN] char *buffer：写入的值。</p></li>
 <li><p>[IN] uint32_t size：写入的数据长度，取值范围1到4294967295。</p></li>
 </ul>
@@ -3868,7 +3882,7 @@ reg_addr, char *buffer, uint32_t size);</p>
 <ul class="simple">
 <li><p>[IN] uint32_t port：表要访问的sensor，port和对应配置文件port_*对应，取值范围0到23。</p></li>
 <li><p>[IN] uint32_t subdev：指访问设备类型，目前支持sensor、外置isp、sensor内部eeprom或IMU，取值范围0到1。</p></li>
-<li><p>[IN] uint32_t reg_addr：表示需要读取的寄存器地址，取值范围0到4294967295</p></li>
+<li><p>[IN] uint32_t reg_addr：表示需要读取的寄存器地址，取值范围0到4294967295。</p></li>
 <li><p>[OUT] char *buffer：读取的值。</p></li>
 <li><p>[IN] uint32_t size：读取的数据长度，取值范围1到4294967295。</p></li>
 </ul>
@@ -6454,7 +6468,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <h2 id="vio-api"><span class="section-number">2.1.5. </span>VIO API流程<a class="headerlink" href="#vio-api" title="Link to this heading">¶</a></h2>
 <p>VPM提供管理相关硬件IP的通路控制，信息以及数据获取，最终的数据以及信息会通过上层的image
 module传递给使用者BPU以及MEDIA进行相应处理。</p>
-<p>VPM下的硬件IP的输入输出可以有不同工作模式，部分IP可以支持OTF(online)/DMA(offline)两种方式，部分IP只能工作在online模式，部分IP可以工作在online或offline模式，整体的数据通路参考 <span class="xref std std-ref">视频通路硬件示意</span> 。通过选择不同的模块连接方式，可以组成不同的使用场景，以支持不同输入数据处理。</p>
+<p>VPM下的硬件IP的输入输出可以有不同工作模式，部分IP可以支持OTF(online)/DMA(offline)两种方式，部分IP只能工作在online模式，部分IP可以工作在online或offline模式，整体的数据通路参考 <a class="reference internal" href="../../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_overview.html#vio-scenario-hardware"><span class="std std-ref">视频通路硬件示意</span></a> 。通过选择不同的模块连接方式，可以组成不同的使用场景，以支持不同输入数据处理。</p>
 <p>下面4个章节是典型的api调用流程展示，推荐用户参照API调用顺序使用，避免引入其他问题。</p>
 <section id="pymgdcoffline">
 <h3 id="pymgdcoffline"><span class="section-number">2.1.5.1. </span>pym或者gdc单路offline模式<a class="headerlink" href="#pymgdcoffline" title="Link to this heading">¶</a></h3>
@@ -6462,7 +6476,7 @@ module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>1、yuv data-&gt;pym-&gt;yuv data。</p>
 <p>2、yuv data-&gt;gdc-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image8" src="../../_images/image812.png"/></p>
+<p><img alt="image8" src="../../_images/image813.png"/></p>
 </section>
 <section id="id20">
 <h3 id="id20"><span class="section-number">2.1.5.2. </span>单路视频流模式<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
@@ -6470,7 +6484,7 @@ module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>1、sensor-&gt;cim-&gt;isp-&gt;pym-&gt;yuv data。</p>
 <p>2、sensor-&gt;cim-&gt;isp-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image9" src="../../_images/image913.png"/></p>
+<p><img alt="image9" src="../../_images/image916.png"/></p>
 </section>
 <section id="id21">
 <h3 id="id21"><span class="section-number">2.1.5.3. </span>多路视频流模式<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
@@ -6478,7 +6492,7 @@ module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>1、sensor-&gt;cim-&gt;isp-&gt;pym-&gt;yuv data。</p>
 <p>2、sensor-&gt;cim-&gt;isp-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image10" src="../../_images/image1010.png"/></p>
+<p><img alt="image10" src="../../_images/image1012.png"/></p>
 <p>更多软件通路的流程也和单路流程一样，用pipe_id区分相关的API调用。</p>
 </section>
 <section id="id22">
@@ -6488,7 +6502,7 @@ module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>2、sensor-&gt;cim-&gt;isp-&gt;pym-&gt;yuv data-&gt;gdc-&gt;yuv data。</p>
 <p>3、sensor-&gt;cim-&gt;isp-&gt;yuv data-&gt;gdc-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image11" src="../../_images/image1114.png"/></p>
+<p><img alt="image11" src="../../_images/image1117.png"/></p>
 </section>
 </section>
 </section>

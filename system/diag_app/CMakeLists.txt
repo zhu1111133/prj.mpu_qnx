@@ -13,6 +13,8 @@ set(EXE_APP_NAME "Exe_Diag_App")
 set(PROJECT_NAME ${EXE_APP_NAME})
 project(${PROJECT_NAME} LANGUAGES CXX)
 
+set(HB_IPCFHAL_JSON_CONFIG ${CMAKE_CURRENT_SOURCE_DIR}/EvM_ipcfhal_config.json)
+
 ###### Find needed packages ######
 # ARA::EXEC
 find_package(exm-executionclient-lib CONFIG REQUIRED)
@@ -40,9 +42,7 @@ file(COPY ${ARXML_FILES} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml)
 message("${Green}-- pMyPort ReadDataByIdentifier  Generation -- ")
 message("Command: ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen  -o ${CMAKE_BINARY_DIR}/gen ${ColourReset}")
 
-
 execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen)
-
 
 add_custom_target(generate_sources ALL
 	COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen
@@ -50,23 +50,33 @@ add_custom_target(generate_sources ALL
     COMMENT "Generating source files from ARXML"
 )
 
-
+# Main application
 add_executable(${PROJECT_NAME} 
     ${EXE_APP_NAME}.cpp
     diag_app_read.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
 )
 
-
 add_dependencies(${PROJECT_NAME} generate_sources)
 
-
 target_include_directories(${PROJECT_NAME}
+    PUBLIC
+    $ENV{HR_TOP_DIR}/hbre/libipc/libipcfhal/include/
+    $ENV{HR_TOP_DIR}/external/liblog/include/
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
         ${CMAKE_BINARY_DIR}/gen
         ${dia_diagnostic_manager_INCLUDE_DIRS}
 )
+
+TARGET_LINK_DIRECTORIES(
+        ${PROJECT_NAME}
+        PUBLIC
+        $ENV{OUTPUT_HBROOTFS_DIR}/usr/lib
+        $ENV{SRC_INSTALL_DIR}/lib
+        $ENV{QNX_TARGET}/aarch64le/lib
+        $ENV{QNX_TARGET}/aarch64le/usr/lib
+    )
 
 add_library(acl INTERFACE)
 target_link_libraries(acl
@@ -74,9 +84,30 @@ target_link_libraries(acl
     $ENV{DEPLOY_ROOTFS_DEV_DIR}/usr/lib/aarch64-linux-gnu/libacl.so.1
 )
 
+
+# Socket and network libraries required for ioctl functionality
+find_library(SOCKET_LIB socket)
+
+# Define a variable that points to the correct library directory,
+# using the HR_TOP_DIR environment variable for the root path.
+set(CUSTOM_LIB_DIR "$ENV{HR_TOP_DIR}/tools/sdk_package_generate/package_sdk_debug/target/deploy/rootfs/lib")
+
+# Check that this directory actually exists
+if(NOT EXISTS "${CUSTOM_LIB_DIR}")
+    message(FATAL_ERROR "Custom library directory does not exist: ${CUSTOM_LIB_DIR}")
+endif()
+
+# Link the libraries using the variable.
+# The -L flag tells the linker to search in the specified directory.
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
         dia-diagnostic-manager::rb-diag
+        -L${CUSTOM_LIB_DIR}
+        jsoncpp
+        hbipcfhal
+        alog
+        ${SOCKET_LIB}
+	    ${EXM_EXECUTIONCLIENT_LIB_LIBRARIES}
 )
 
 # install the binary
@@ -113,3 +144,5 @@ endfunction()
 # Avoid build warning as we will change macro __FILE__
 add_definitions(-Wno-builtin-macro-redefined)
 redefine_file_macro(${PROJECT_NAME})
+include(GNUInstallDirs)
+install(FILES ${HB_IPCFHAL_JSON_CONFIG} DESTINATION /${INSTALL_PATH}/opt/app/diag_app/etc)

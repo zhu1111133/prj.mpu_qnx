@@ -870,7 +870,7 @@ TCM使用说明
 
 在ARM R52+上，一个核看到自己能访问的TCM是由这三个寄存器决定的：IMP_ATCMREGIONR, IMP_BTCMREGIONR, IMP_CTCMREGIONR。
 
-如果这三个寄存器没配，那么J6X上的TCM要访问就只能通过物理地址访问。如果配置了这三个寄存器，那么Core访问自身的TCM就以寄存器配置的地址为准，可以和上面提到的TCM空间物理地址不同的，相当于Core能通过这种私有的地址访问自己的TCM。
+如果这三个寄存器没配，那么J6X上的TCM要访问就只能通过物理地址访问。如果配置了这三个寄存器，那么Core访问自身的TCM就以寄存器配置的地址为准，可以和上面提到的TCM空间物理地址不同，相当于Core能通过这种私有的地址访问自己的TCM。
 
 比如对于Cluster0 Core0，假设配置了IMP_CTCMREGIONR寄存器设置CTCM是0x09018000，那么Core0访问0x09018000地址就是访问自己的ATCM。此时Cluster1 Core1还是可以通过访问0x09200000这个Core0的CTCM物理地址，访问的是Cluster0 Core0的CTCM区域。
 

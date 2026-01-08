@@ -44,7 +44,7 @@ os_sysbench_mutex() {
 os_bench_func() {
     echo "-----------------------os bench begin-----------------------" >> $out_put_file
     #schedule delay
-    ./cyclictest -p 90 -m -c 0 -i 200 -h 100 -q -l 100000 > os.log 2>&1
+    ./cyclictest -x -q -m -S -p 253 -i 20000 -D 10 -h 1 > os.log 2>&1
     avg=`cat os.log | grep "Avg" | awk {'print $4'}`
     avg=$(echo "$avg" | sed 's/^0*//')
     avg_result="Thread sched avg latency: $avg us"

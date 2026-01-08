@@ -2,6 +2,7 @@ menu "devb"
 
 config HB_PKG_DEVB
     depends on  HB_COMP_HARDWARE
+    select  HB_PKG_LIBFUSA
     bool "Build devb driver"
     default y
 

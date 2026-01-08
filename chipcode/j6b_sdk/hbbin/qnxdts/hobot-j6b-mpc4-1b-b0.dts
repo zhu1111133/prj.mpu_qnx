@@ -20,13 +20,13 @@
 
 		ion_reserved: ion_reserved@400000000 {
 			compatible = "ion-pool";
-			reg = <0x0 0xC0000000 0x0 0x10000000>;
+			reg = <0x0 0xC0000000 0x0 0x0E000000>;
 			status = "okay";
 		};
 
 		ion_carveout: ion_carveout@800000000 {
 			compatible = "ion-carveout";
-			reg = <0x0 0xD0000000 0x0 0x10000000>;
+			reg = <0x0 0xD0000000 0x0 0x09000000>;
 			status = "okay";
 		};
 
@@ -378,13 +378,13 @@
 	pinctrl-1 = <&peri_i2c2_gpio>;
 };
 
-&ethernet0 {
+&ethernet1 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&peri_emac0_mpc4 &emac0_reset_mpc4>;
 	phy-reset = <490>;
 };
 
-&ethernet1 {
+&ethernet0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&peri_emac1_mpc4 &emac1_reset_mpc4>;
 	phy-mode = "rgmii-id";

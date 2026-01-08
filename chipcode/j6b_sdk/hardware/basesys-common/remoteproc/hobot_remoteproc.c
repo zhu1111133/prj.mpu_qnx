@@ -40,6 +40,7 @@
 #include <linux/kthread.h>
 #include <linux/hobot_diag.h>
 #include <syscon/syscon-tee.h>
+#include <linux/ktime.h>
 #endif
 
 #if defined __QNX__
@@ -57,6 +58,7 @@
 #include <hobot_diag.h>
 #include <hobot_diag_id.h>
 #endif
+#include <osal.h>
 #include "hobot_remoteproc.h"
 #endif
 
@@ -65,9 +67,19 @@
 #define CONFIG_HOBOT_VDSP_CUSTOM_LOAD 1
 #endif
 
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define IRQ_ROUTER_SUBSYS ROUTER_NOCSYS_ENUM
+#else
+#define IRQ_ROUTER_SUBSYS ROUTER_CPUSYS_ENUM
+#endif
+
 #if defined __QNX__
 #define CONFIG_HOBOT_VDSP_FEATURE_INTR_VERIFY
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define VDSP_SW_TRIG_ROUTE_ID_DEFAULT (0)
+#else
 #define VDSP_SW_TRIG_ROUTE_ID_DEFAULT (3)
+#endif
 #endif
 
 #define HB_REMOTEPROC_DRV_VERSION "1.0.0"
@@ -135,6 +147,9 @@
 #define VDSP_BOOTDATA_MAGIC (0xCCDDEEFFU)
 #define VDSP_BOOTDATA_VERSION (0x02U)
 #define VDSP_BOOT_TIMESYNC_CNT (10)
+#define TIMESYNC_RETRY_LIMIT (10) // retry count limit
+#define TIMESYNC_LATENCY_OFFSET (5000ll) //  offset, unit: ns
+#define TIMESYNC_LATENCY_DEFALUT (8000ll) //  default, unit: ns
 
 enum ipi_reason_type {
 	IPI_REASON_RPMSG = 0x1u,
@@ -160,6 +175,18 @@ enum reserve_mem_type {
 enum vdsp_drv_timesync_type {
 	VDSP_DRV_TIMESYNC_TYPE_MONOTIME = 0,
 	VDSP_DRV_TIMESYNC_TYPE_BOOTTIME = 1,
+};
+
+/**
+ * @enum timesync_ctrl_type
+ * Define the descriptor of timesync ctrl type.
+ * @NO{S05E05C01}
+ */
+enum timesync_ctrl_type {
+	TIMESYNC_FORCE_UPDATE	= 0,	/**< force update time*/
+	TIMESYNC_WAIT_UPDATE	= 1,	/**< wait timesync update notify*/
+	TIMESYNC_DONE_UPDATE	= 2,	/**< timesync update done*/
+	TIMESYNC_NONE		= 3,	/**< no timesync*/
 };
 
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
@@ -367,6 +394,7 @@ typedef union timesync_event {
 				uint32_t systime_enable_flag :1;
 				uint32_t boottime_enable_flag :1;
 				uint32_t monotime_enable_flag :1;
+				uint32_t timesync_ctrl_flag :2;
 			};
 		};
 		uint32_t systime_sec;
@@ -398,6 +426,8 @@ static struct hobot_rproc_vdsp_pdata *g_vdsp0_pdata = NULL;
 static struct hobot_rproc_vdsp_pdata *g_vdsp1_pdata = NULL;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static bool autoboot __read_mostly;
+
+static ktime_t g_timesync_avg_latency = TIMESYNC_LATENCY_DEFALUT;
 
 //power domain debug
 static bool rpm_enable = (bool)true;
@@ -1291,7 +1321,6 @@ static void hobot_remoteproc_vdsp_ctrl_coredump(struct hobot_rproc_vdsp_pdata *p
 
 	mutex_lock(&pdata->mutex_boot);
 
-	pdata->is_wwdt_enable = (int32_t)WWDT_DISABLE;
 	pdata->vdsp_coredump_flag = 1;
 
 	(void)hobot_remoteproc_get_vdsp_status(dsp_id, &status);
@@ -1578,7 +1607,7 @@ static uint32_t s64_2_u32(s64 v)
 	return (uint32_t)v;
 }
 
-static void vdsp_build_timesync_event(timesync_event *ts_evt)
+static void vdsp_build_timesync_event(timesync_event *ts_evt, ktime_t offset, enum timesync_ctrl_type ctrl_flag)
 {
 	enum vdsp_drv_timesync_type type = g_drv_timesync_type;
 
@@ -1591,13 +1620,185 @@ static void vdsp_build_timesync_event(timesync_event *ts_evt)
 	}
 
 	if (VDSP_DRV_TIMESYNC_TYPE_MONOTIME == type) {
-		ktime_t monotime;
-		monotime = ktime_get_raw();
 		ts_evt->boottime_enable_flag = 1;
 		ts_evt->monotime_enable_flag = 1;
-		ts_evt->monotime.sec = s64_2_u32(ktime_to_ms(monotime) / 1000ll);
-		ts_evt->monotime.usec = s64_2_u32(ktime_to_us(monotime) % 1000000ll);
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+		ts_evt->timesync_ctrl_flag = (uint32_t)ctrl_flag;
+		switch (ctrl_flag) {
+		case TIMESYNC_FORCE_UPDATE :
+		case TIMESYNC_WAIT_UPDATE :
+		case TIMESYNC_NONE :
+			ktime_t monotime;
+			monotime = ktime_add(ktime_get_raw(), offset);
+			monotime = ktime_add(monotime, 500ll); // rounding off
+			ts_evt->monotime.sec = s64_2_u32(ktime_to_ms(monotime) / 1000ll);
+			ts_evt->monotime.usec = s64_2_u32(ktime_to_us(monotime) % 1000000ll);
+			break;
+		case TIMESYNC_DONE_UPDATE :
+			ts_evt->monotime.usec = s64_2_u32(ktime_to_us(offset));
+                    	break;
+		default :
+                    	pr_warn("ctrl_flag[%d] is unexpected value\n", ctrl_flag);
+			//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
+			break;
+		}
 	}
+}
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+static int32_t timesync_send_message(struct hobot_rproc_vdsp_pdata *pdata, uint32_t * msg)
+{
+#ifdef __QNX__
+	int32_t ret = 0;
+	struct device *dev = &pdata->hbrproc->dev;
+
+	ret = mbox_send_message(pdata->mchan_boot, msg);
+	if (ret < 0) {
+		dev_warn(dev, "[vdsp%d] timesync msg send ret:%d\n", pdata->device_index, ret);
+	}
+
+	return ret;
+#else
+	int32_t ret = 0;
+	bool tx_block = pdata->mclient_boot.tx_block;
+	struct device *dev = &pdata->hbrproc->dev;
+
+	pdata->mclient_boot.tx_block = false;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	ret = hb_mbox_cfg_trans_flags(pdata->mchan_boot, (int32_t)(MBOX_SYNC_TRANS | MBOX_SPIN_WAIT));
+	if (ret < 0) {
+		dev_warn(dev, "[vdsp%d] timesync msg cfg ret:%d\n", pdata->device_index, ret);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto ret_cfg;
+	}
+
+	ret = mbox_send_message(pdata->mchan_boot, msg);
+	if (ret < 0) {
+		dev_warn(dev, "[vdsp%d] timesync msg send ret:%d\n", pdata->device_index, ret);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto ret_tx;
+	}
+
+	ret = mbox_flush(pdata->mchan_boot, 1u);
+	if (ret < 0) {
+		dev_warn(dev, "[vdsp%d] timesync msg flush ret:%d\n", pdata->device_index, ret);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto ret_tx;
+	}
+
+ret_tx:
+	(void)hb_mbox_cfg_trans_flags(pdata->mchan_boot, (int32_t)MBOX_TRANS_FLAGS);
+ret_cfg:
+	pdata->mclient_boot.tx_block = tx_block;
+
+	return ret;
+#endif
+}
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+static void timesync_avg_latency_update(struct hobot_rproc_vdsp_pdata *pdata)
+{
+	int32_t ret = 0;
+	ktime_t sta_ts, end_ts;
+	ktime_t total_ts = 0ll, avg_ts = 0ll;
+	ktime_t latency_arry[VDSP_BOOT_TIMESYNC_CNT] = {0ll,};
+	timesync_event ts_evt = { 0 };
+	ktime_t vaild_cnt = 0ll;
+	struct device *dev = &pdata->hbrproc->dev;
+
+	vdsp_build_timesync_event(&ts_evt, 0ll, TIMESYNC_NONE);
+	for (int32_t i = 0; i < VDSP_BOOT_TIMESYNC_CNT; i++) {
+		sta_ts = ktime_get_raw();
+		ret = timesync_send_message(pdata, (uint32_t *)&ts_evt);
+		if (ret < 0) {
+			dev_warn(dev, "[vdsp%d] timesync send ret:%d\n", pdata->device_index, ret);
+			return;
+		}
+		end_ts = ktime_get_raw();
+		latency_arry[i] = ktime_sub(end_ts, sta_ts);
+	}
+
+	for (int32_t i = 0; i < VDSP_BOOT_TIMESYNC_CNT; i++) {
+		total_ts = ktime_add(latency_arry[i], total_ts);
+	}
+
+	avg_ts = total_ts / (ktime_t)VDSP_BOOT_TIMESYNC_CNT;
+	total_ts = 0ll;
+	for (int32_t i = 0; i < VDSP_BOOT_TIMESYNC_CNT; i++) {
+		if (latency_arry[i] <= avg_ts) {
+			total_ts = ktime_add(latency_arry[i], total_ts);
+			vaild_cnt = ktime_add(vaild_cnt, 1ll);
+		}
+	}
+
+	if (vaild_cnt == 0ll) {
+		dev_warn(dev, "[vdsp%d] timesync no update latency, lantency: %lld ns\n",
+			pdata->device_index, g_timesync_avg_latency);
+		return;
+	}
+
+	g_timesync_avg_latency = total_ts / vaild_cnt;
+
+	// for debug
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	dev_dbg(dev, "[vdsp%d] timesync update latency success, lantency: %lld ns\n",
+		pdata->device_index, g_timesync_avg_latency);
+	for (int32_t i = 0; i < VDSP_BOOT_TIMESYNC_CNT; i++) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		dev_dbg(dev, "[vdsp%d] timesync update latency arry[%d]: %lld ns\n",
+			pdata->device_index, i, latency_arry[i]);
+	}
+}
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+static void timesync_vdsp_timestamp_update(struct hobot_rproc_vdsp_pdata *pdata, timesync_event *evt)
+{
+	int32_t ret = 0;
+	ktime_t sta_ts = 0ll, end_ts = 0ll;
+	timesync_event ts_evt = { 0 };
+	timesync_event *p_ts_evt = (evt != NULL ? evt : &ts_evt);
+	int32_t retry_cnt = TIMESYNC_RETRY_LIMIT;
+	struct device *dev = &pdata->hbrproc->dev;
+
+	while (retry_cnt--) {
+		sta_ts = ktime_get_raw();
+		vdsp_build_timesync_event(p_ts_evt, 0ll, TIMESYNC_WAIT_UPDATE);
+		ret = timesync_send_message(pdata, (uint32_t *)p_ts_evt);
+		if (ret < 0) {
+			dev_warn(dev, "[vdsp%d] timesync send ret:%d\n", pdata->device_index, ret);
+			break;
+		}
+		end_ts = ktime_get_raw();
+		if (ktime_sub(end_ts, sta_ts) <= ktime_add(g_timesync_avg_latency, TIMESYNC_LATENCY_OFFSET)) {
+			vdsp_build_timesync_event(p_ts_evt, ktime_sub(end_ts, sta_ts), TIMESYNC_DONE_UPDATE);
+			ret = timesync_send_message(pdata, (uint32_t *)p_ts_evt);
+			if (ret < 0) {
+				dev_warn(dev, "[vdsp%d] timesync send ret:%d\n", pdata->device_index, ret);
+			}
+			break;
+		}
+
+		osal_usleep(100); //sleep
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		dev_dbg(dev, "[vdsp%d] timesync retry cnt:%d, delay:%lld avg:%lld invalid ts: [%7u.%06u]\n",
+			pdata->device_index, TIMESYNC_RETRY_LIMIT - retry_cnt,
+			ktime_sub(end_ts, sta_ts), g_timesync_avg_latency,
+			p_ts_evt->monotime.sec, p_ts_evt->monotime.usec);
+	}
+
+	if (retry_cnt < 0) {
+		vdsp_build_timesync_event(p_ts_evt,  g_timesync_avg_latency, TIMESYNC_FORCE_UPDATE);
+		(void)timesync_send_message(pdata, (uint32_t *)p_ts_evt);
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		dev_dbg(dev, "[vdsp%d] timesync retry cnt out of limit:%d, delay:%lld>avg:%lld\n",
+			pdata->device_index, TIMESYNC_RETRY_LIMIT,
+			ktime_sub(end_ts, sta_ts), g_timesync_avg_latency);
+	}
+
+	//for debug
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	dev_dbg(dev, "[vdsp%d] timesync retry cnt:%d, delay:%lld avg:%lld valid ts: [%7u.%06u]\n",
+		pdata->device_index, TIMESYNC_RETRY_LIMIT - retry_cnt,
+		ktime_sub(end_ts, sta_ts), g_timesync_avg_latency,
+		p_ts_evt->monotime.sec, p_ts_evt->monotime.usec);
 }
 
 /**
@@ -1623,14 +1824,13 @@ static void vdsp_build_timesync_event(timesync_event *ts_evt)
  */
 static void hobot_timesync(struct device *dev, u32 second, u32 nanosec, u32 diff)
 {
-	int32_t ret = 0;
-	timesync_event ts_evt = { 0 };
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	struct rproc *localrproc = container_of(dev, struct rproc, dev);
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct hobot_rproc_vdsp_pdata *pdata = localrproc->priv;
+	timesync_event ts_evt = { 0 };
 
 	mutex_lock(&(pdata->mutex_boot));
 
@@ -1639,12 +1839,7 @@ static void hobot_timesync(struct device *dev, u32 second, u32 nanosec, u32 diff
 		ts_evt.systime_sec = second;
 		ts_evt.systime_nsec = nanosec;
 		ts_evt.systime_diff = diff;
-		vdsp_build_timesync_event(&ts_evt);
-		ret = mbox_send_message(pdata->mchan_boot, (uint32_t *)&ts_evt);
-		if (ret < 0) {
-			(void)dev_warn(dev, "[vdsp%d] timesync mbox send retval: %d\n",
-						pdata->device_index, ret);
-		}
+		timesync_vdsp_timestamp_update(pdata, &ts_evt);
 	} else {
 		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
@@ -2025,7 +2220,7 @@ static void vdsp_build_boot_data(struct hobot_rproc_vdsp_pdata *pdata)
 		dev_warn(dev, "boot_args be truncated\n");
 	}
 
-	vdsp_build_timesync_event(ts);
+	vdsp_build_timesync_event(ts, 0ll, TIMESYNC_FORCE_UPDATE);
 
 	// reuse log shm
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -2467,8 +2662,8 @@ static void vdsp_unprepare_remoteproc(void *priv)
 	msleep(10);
 
 	if (WWDT_DISABLE == (uint32_t)pdata->is_wwdt_enable) {
-		enable_irq((uint32_t)pdata->irq_wwdt_early_reset);
 		pdata->is_wwdt_enable = (int32_t)WWDT_ENABLE;
+		enable_irq((uint32_t)pdata->irq_wwdt_early_reset);
 		dev_info(&pdata->hbrproc->dev, "vdsp%d wwdt-irq-%d enable\n",
 			pdata->device_index, pdata->irq_wwdt_early_reset);
 	}
@@ -2690,7 +2885,7 @@ static void vdsp_rproc_pre_stop(void *priv)
 			ret = (int32_t)wait_for_completion_timeout(&pdata->completion_vdspsleep, msecs_to_jiffies(timeout));
 			if (ret <= 0) {
 				pdata->vdsp_is_stop_flag = 1;
-				ret = hobot_irq_router_check_sw_interrupt_status(ROUTER_CPUSYS_ENUM, 0, pdata->irq_sw_trig_route_id);
+				ret = hobot_irq_router_check_sw_interrupt_status(IRQ_ROUTER_SUBSYS, 0, pdata->irq_sw_trig_route_id);
 				dev_err(&pdata->hbrproc->dev, "%s, vdsp%d wait_for_completion_timeout failed, sw_intr status:%d\n",
 					__func__, pdata->device_index, ret);
 				return;
@@ -2773,7 +2968,7 @@ static irqreturn_t hb_rproc_swtrig_isr(int32_t irq, void *param)
 
 #if defined __QNX__
 #if defined CONFIG_HOBOT_VDSP_FEATURE_INTR_VERIFY
-	ret = hobot_irq_router_check_sw_interrupt_status(ROUTER_CPUSYS_ENUM, 0, pdata->irq_sw_trig_route_id);
+	ret = hobot_irq_router_check_sw_interrupt_status(IRQ_ROUTER_SUBSYS, 0, pdata->irq_sw_trig_route_id);
 	if (ret < 0) {
 		dev_err(&pdata->hbrproc->dev, "irq router check ret:%d\n", ret);
 	} else if (ret != 1) { // irq not triggered
@@ -2784,7 +2979,7 @@ static irqreturn_t hb_rproc_swtrig_isr(int32_t irq, void *param)
 #endif
 #endif
 	//cpusys(0) register interrupt, use interrupt num <irq_sw_trig_route_id>
-	ret = hobot_irq_router_clear_sw_interrupt(ROUTER_CPUSYS_ENUM, 0, pdata->irq_sw_trig_route_id);
+	ret = hobot_irq_router_clear_sw_interrupt(IRQ_ROUTER_SUBSYS, 0, pdata->irq_sw_trig_route_id);
 	if (ret) {
 		dev_err(&pdata->hbrproc->dev, "%s: vdsp%d clear_sw_int failed.\n", __func__, pdata->device_index);
 		return IRQ_HANDLED;
@@ -2829,6 +3024,7 @@ static irqreturn_t hb_rproc_wwdt_early_reset_isr(int32_t irq, void *param)
 		__func__, pdata->device_index, irq);
 
 	disable_irq_nosync((uint32_t)irq);
+	pdata->is_wwdt_enable = (int32_t)WWDT_DISABLE;
 
 	struct vdsp_ctrl_evt_t ctrl_evt = {E_VDSP_CTRL_CMD_COREDUMP};
 	hobot_remoteproc_vdsp_ctrl_evt_in(pdata, &ctrl_evt);
@@ -3067,7 +3263,7 @@ static int32_t diag_vdsp_thread(void *arg)
 			}
 		}
 
-		msleep(1000);
+		msleep_interruptible(1000);
 	}
 
 	dev_info(localdev, "%s vdsp%d end\n", __func__, pdata->device_index);
@@ -3102,7 +3298,6 @@ static int32_t vdsp_wait_ipc_connect(struct rproc *rproc_vdsp)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct hobot_rproc_vdsp_pdata *pdata = rproc_vdsp->priv;
 	int32_t dsp_id = pdata->device_index;
-	timesync_event ts_evt = { 0 };
 
 	if (!(0 < pdata->wait_timeout && pdata->wait_timeout <= VDSP_RPMSG_CONNECT_TIMEOUT_MS)) {
 		pdata->wait_timeout = VDSP_RPMSG_CONNECT_TIMEOUT_MS;
@@ -3156,15 +3351,9 @@ static int32_t vdsp_wait_ipc_connect(struct rproc *rproc_vdsp)
 		return ret;
 	}
 #endif
-	for (int32_t i = 0; i < VDSP_BOOT_TIMESYNC_CNT; i++) {
-		vdsp_build_timesync_event(&ts_evt);
-		ret = mbox_send_message(pdata->mchan_boot, (uint32_t *)&ts_evt);
-		if (ret < 0) {
-			(void)dev_warn(&rproc_vdsp->dev, "[vdsp%d] timesync mbox send retval: %d\n",
-					pdata->device_index, ret);
-			break;
-		}
-	}
+
+	timesync_avg_latency_update(pdata);
+	timesync_vdsp_timestamp_update(pdata, NULL);
 	pdata->boot_state = (uint32_t)RPROC_RUNNING;
 	hobot_remoteproc_vdsp_notify(pdata, HB_VDSP_NOTIFICATION_RUNNING);
 
@@ -3455,7 +3644,7 @@ int32_t hobot_remoteproc_boot_vdsp(int32_t dsp_id, int32_t timeout, const char *
 
 	pdata->wait_timeout = timeout;
 
-	if (NULL != total_path) {
+	if (NULL != total_path && total_path[0] != '\0') {
 		ret = parse_vdsp_name(total_path, firmware_name, firmware_path);
 		if (0 == ret) {
 			ret = hb_rproc_set_vdsp_fwpath(dsp_id, firmware_path);
@@ -4913,9 +5102,12 @@ static int32_t hobot_rproc_vdsp_suspend(struct device *dev)
 
 	dev_info(dev, "%s vdsp%d.\n", __func__, pdata->device_index);
 
+	mutex_lock(&(pdata->mutex_boot));
 	if (pdata->vdsp_boot_flag == 0U) {
+		mutex_unlock(&(pdata->mutex_boot));
 		return 0;
 	}
+	mutex_unlock(&(pdata->mutex_boot));
 
 	ret = hobot_remoteproc_shutdown_vdsp(pdata->device_index);
 	if (ret < 0) {

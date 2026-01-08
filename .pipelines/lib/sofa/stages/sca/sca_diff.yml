@@ -29,7 +29,7 @@ stages:
 - stage: sca_diff_${{ parameters.VARIANT.name }}
   displayName: Static code analysis diff check for ${{ parameters.VARIANT.name }}
   dependsOn: build_${{ parameters.VARIANT.name }}
-  condition: succeeded()
+  condition: and(succeeded(), eq(stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.HAS_SOURCE_FILE_CHANGED'], 'true'))
   variables:
     - template: ../../../../vars/global_variables.yml
 
@@ -45,12 +45,7 @@ stages:
     condition: eq(${{ parameters.VARIANT.compiler_warnings.enabled }}, 'true')
 
     steps:
-
-    - checkout: self
-      persistCredentials: true
-      clean: true
-      path: $(code_repo_name)
-
+    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
     - template: ../../jobs/sca/compiler_warnings/compiler_warnings_diff.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
@@ -66,11 +61,7 @@ stages:
   #   condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
 
   #   steps:
-  #   - checkout: self
-  #     clean: true
-  #     submodules: recursive
-  #     persistCredentials: true
-  #     path: $(code_repo_name)
+  #   - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
 
   #   - template: ../../jobs/sca/coverity/coverity_diff.yml
   #     parameters:
@@ -80,6 +71,7 @@ stages:
   - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:
     - job: qac_diff_${{ qac_variant }}
       displayName: Helix QAC diff check for ${{ qac_variant }}
+      timeoutInMinutes: 120
       pool:
         name: $(default_pool)
       workspace:
@@ -88,15 +80,9 @@ stages:
       condition: eq(${{ parameters.VARIANT.qac.enabled }}, 'true')
 
       steps:
-
-      - checkout: self
-        persistCredentials: true
-        clean: true
-        lfs: true
-        path: $(code_repo_name)
-        displayName: "Checkout Repository with Git LFS"
-
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
       - template: ../../jobs/sca/qac/qac_diff.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           QAC_VARIANT: ${{ qac_variant }}
+          USE_BUILD_ARTIFACTS: true

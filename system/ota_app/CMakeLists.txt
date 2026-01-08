@@ -38,7 +38,7 @@ option(ENABLE_BUILD_TEST "Enable EXAMPLE" OFF)
 option(ENABLE_GTEST "Enable GTEST" OFF)
 option(ENABLE_DEBUG "Enable Print" ON)
 option(ENABLE_BUILD_APP "Enable build App" ON)
-option(ENABLE_3RDPARTY_POCO "Enable 3rdparty POCO" ON)
+option(ENABLE_3RDPARTY_POCO "Enable 3rdparty POCO" OFF)
 option(ENABLE_3RDPARTY_LDPRELOAD "Enable 3rdparty LDPRELOAD" OFF)
 option(ENABLE_ROLLBACK_TEST "Enable rollback test" OFF)
 option(ENABLE_SMOON_TEST "Enable smoon test" OFF)
@@ -54,9 +54,23 @@ if ("${CMAKE_SOURCE_DIR}" STREQUAL "${CMAKE_BINARY_DIR}")
     message(STATUS "CMAKE_BINARY_DIR=${CMAKE_BINARY_DIR}")
     message(SEND_ERROR "In-source builds are not allowed.")
 endif ()
+option(ENABLE_OTA_CLONE "ENABLE ENABLE_OTA_CLONE " ON)
 
+if (ENABLE_OTA_CLONE)
+    add_compile_definitions(OTA_CLONE)
+    # target_compile_definitions(your_target PRIVATE OTA_CLONE)
+endif()
 set(TARGET_PLATFORMS_OS "qnx_aarch64")
 
+set(TARGET_ARCHITECTURE "aarch64")
+
+################################################################################
+## Setup project
+################################################################################
+project(ota_app)
+set(PROJ_ROOT ${CMAKE_CURRENT_LIST_DIR})
+
+find_package(exm-executionclient-lib REQUIRED)
 
 ################################################################################
 ## Include specific CMake modules
@@ -64,6 +78,17 @@ set(TARGET_PLATFORMS_OS "qnx_aarch64")
 list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 include(${PROJ_ROOT}/cmake/Poco-Config.cmake)
 include(${PROJ_ROOT}/cmake/Utility.cmake)
+include(${PROJ_ROOT}/cmake/Horizon-Config.cmake)
+
+
+set(VRTE_SDK_ROOT "$ENV{VRTE_SDK_ROOT}")
+message(STATUS "Get ARXML from          :  ${PROJ_ROOT}/src/fv_app/arxml/")
+message(STATUS "Set ARXML Environment in:  ${PROJ_ROOT}/src")
+
+set(J6B_SDK_PATH ${PROJ_ROOT}/../../chipcode/j6b_sdk)
+set(DRIVE_UPDATE_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
+set(DRIVE_UPDATE_DEV_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
+
 
 if(ENABLE_QNX)
     set(COM_VRTE_DIR_NAME "vrte_r2408")
@@ -111,6 +136,10 @@ else(ENABLE_AUTOSAR)
     set(CMAKE_CXX_STANDARD 17)
 endif(ENABLE_AUTOSAR)
 
+
+
+get_filename_component(TOP_PROJECT_DIR ${PROJ_ROOT}/../.. ABSOLUTE)
+
 ################################################################################
 ## Build directories
 ################################################################################
@@ -118,11 +147,9 @@ set(LIBRARY_OUTPUT_PATH ${PROJECT_BINARY_DIR}/lib)
 set(EXECUTABLE_OUTPUT_PATH ${PROJECT_BINARY_DIR}/bin/)
 message(STATUS ENABLE_BUILD_APP=${ENABLE_BUILD_APP})
 
-add_subdirectory(src/app/)
-add_subdirectory(src/utils/)
+add_subdirectory(src)
 
 if (ENABLE_3RDPARTY_POCO)
     message(STATUS ENABLE_3RDPARTY_POCO=${ENABLE_3RDPARTY_POCO})
     add_subdirectory(3rdparty/poco-1.12.4/)
 endif (ENABLE_3RDPARTY_POCO)
-

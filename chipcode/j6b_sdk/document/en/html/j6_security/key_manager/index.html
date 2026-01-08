@@ -46,7 +46,7 @@
   
   
   
-    <title>8. key manager</title>
+    <title>10. key manager</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -64,8 +64,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="8.1. Overall Introduction" href="j6_key_manager_qnx_en.html" />
-    <link rel="prev" title="7.1. J6X Lifecycle Overview" href="../lifecycle/j6_lifecycle_op_en.html" />
+    <link rel="next" title="10.1. Overall Introduction" href="j6_key_manager_qnx_en.html" />
+    <link rel="prev" title="9.1. J6X Lifecycle Overview" href="../lifecycle/j6_lifecycle_op_en.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 8. key manager </span>
+          <span class="md-header-nav__topic"> 10. key manager </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -213,6 +213,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
       
     
@@ -253,28 +260,42 @@
     <li class="md-nav__item">
     
     
-      <a href="../crypto_algo/index.html" class="md-nav__link">4. Cryptography Algorithm</a>
+      <a href="../fbe/index.html" class="md-nav__link">4. FBE File Encryption</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_boot/index.html" class="md-nav__link">5. Secure Boot</a>
+      <a href="../crypto_algo/index.html" class="md-nav__link">5. Cryptography Algorithm</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../efuse/index.html" class="md-nav__link">6. efuse</a>
+      <a href="../Security_Policies/index.html" class="md-nav__link">6. Security Policy</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">7. Lifecycle</a>
+      <a href="../secure_boot/index.html" class="md-nav__link">7. Secure Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../efuse/index.html" class="md-nav__link">8. efuse</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lifecycle/index.html" class="md-nav__link">9. Lifecycle</a>
       
     
     </li>
@@ -282,9 +303,9 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 8. key manager </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 10. key manager </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">8. key manager</a>
+      <a href="#" class="md-nav__link md-nav__link--active">10. key manager</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -295,35 +316,49 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_key_manager_qnx_en.html" class="md-nav__link">8.1. Overall Introduction</a>
+      <a href="j6_key_manager_qnx_en.html" class="md-nav__link">10.1. Overall Introduction</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_key_manager_qnx_en.html#all-key-list" class="md-nav__link">8.2. All Key List</a>
+      <a href="j6_key_manager_qnx_en.html#all-key-list" class="md-nav__link">10.2. All Key List</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_key_manager_qnx_en.html#key-attributes" class="md-nav__link">8.3. Key Attributes</a>
+      <a href="j6_key_manager_qnx_en.html#key-attributes" class="md-nav__link">10.3. Key Attributes</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_key_manager_qnx_en.html#key-slot-usage-overview" class="md-nav__link">8.4. Key Slot Usage Overview</a>
+      <a href="j6_key_manager_qnx_en.html#key-slot-usage-overview" class="md-nav__link">10.4. Key Slot Usage Overview</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_key_manager_qnx_en.html#flashkey-replacement-procedure" class="md-nav__link">8.5. FlashKey Replacement Procedure</a>
+      <a href="j6_key_manager_qnx_en.html#flashkey-replacement-procedure" class="md-nav__link">10.5. FlashKey Replacement Procedure</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_key_manager_qnx_en.html#description-of-the-key-replacement-steps-for-secure-boot-stage-images" class="md-nav__link">10.6. Description of the key replacement steps for Secure Boot stage images</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_key_manager_qnx_en.html#description-of-ota-key-replacement-steps" class="md-nav__link">10.7. Description of OTA key replacement steps</a>
       
     
     </li></ul>
@@ -332,7 +367,28 @@
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">9. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      <a href="../hsm_log/index.html" class="md-nav__link">11. hsm log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">12. optee log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">13. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">14. Secure Debug</a>
       
     
     </li></ul>
@@ -359,6 +415,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -382,31 +452,48 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="key-manager">
-<h1 id="j6-security-key-manager-index--page-root"><span class="section-number">8. </span>key manager<a class="headerlink" href="#j6-security-key-manager-index--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-security-key-manager-index--page-root"><span class="section-number">10. </span>key manager<a class="headerlink" href="#j6-security-key-manager-index--page-root" title="Link to this heading">¶</a></h1>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx_en.html">8.1. Overall Introduction</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#overview">8.1.1. Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx_en.html">10.1. Overall Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#overview">10.1.1. Overview</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx_en.html#all-key-list">8.2. All Key List</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#general-key-list">8.2.1. General Key List</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#derived-key-list">8.2.2. Derived Key List</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx_en.html#all-key-list">10.2. All Key List</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#general-key-list">10.2.1. General Key List</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#derived-key-list">10.2.2. Derived Key List</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx_en.html#key-attributes">8.3. Key Attributes</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#key-types">8.3.1. Key Types</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#key-permission-management">8.3.2. Key Permission Management</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_key_manager_qnx_en.html#usage-scenarios">8.3.2.1. Usage Scenarios</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_key_manager_qnx_en.html#key-permission-flags">8.3.2.2. Key Permission Flags</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx_en.html#key-attributes">10.3. Key Attributes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#key-types">10.3.1. Key Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#key-permission-management">10.3.2. Key Permission Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_key_manager_qnx_en.html#usage-scenarios">10.3.2.1. Usage Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_key_manager_qnx_en.html#key-permission-flags">10.3.2.2. Key Permission Flags</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#key-ownership">8.3.3. Key Ownership</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#key-ownership">10.3.3. Key Ownership</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx_en.html#key-slot-usage-overview">8.4. Key Slot Usage Overview</a></li>
-<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx_en.html#flashkey-replacement-procedure">8.5. FlashKey Replacement Procedure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx_en.html#key-slot-usage-overview">10.4. Key Slot Usage Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx_en.html#flashkey-replacement-procedure">10.5. FlashKey Replacement Procedure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx_en.html#description-of-the-key-replacement-steps-for-secure-boot-stage-images">10.6. Description of the key replacement steps for Secure Boot stage images</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#ivt">10.6.1. IVT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#hscp">10.6.2. HSCP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#fpt">10.6.3. FPT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#hsm-fw">10.6.4. HSM_FW</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#keyimage">10.6.5. keyimage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#sbl">10.6.6. SBL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#signature-of-nor-image-ia">10.6.7. Signature of NOR image IA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#signature-verification-key-for-block-images">10.6.8. Signature verification key for block images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#signature-verification-key-for-avb-images">10.6.9. Signature verification key for AVB images</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx_en.html#description-of-ota-key-replacement-steps">10.7. Description of OTA key replacement steps</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#description-of-nor-image-ota-signature-verification-key-replacement">10.7.1. Description of NOR image OTA signature verification key replacement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx_en.html#description-of-ota-full-package-signature-verification-key-replacement">10.7.2. Description of OTA full package signature verification key replacement</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </section>
@@ -421,7 +508,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../lifecycle/j6_lifecycle_op_en.html" title="7.1. J6X Lifecycle Overview"
+            <a href="../lifecycle/j6_lifecycle_op_en.html" title="9.1. J6X Lifecycle Overview"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -430,17 +517,17 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">7.1. </span>J6X Lifecycle Overview </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">9.1. </span>J6X Lifecycle Overview </span>
               </div>
             </a>
           
           
-            <a href="j6_key_manager_qnx_en.html" title="8.1. Overall Introduction"
+            <a href="j6_key_manager_qnx_en.html" title="10.1. Overall Introduction"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">8.1. </span>Overall Introduction </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">10.1. </span>Overall Introduction </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -458,7 +545,7 @@
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

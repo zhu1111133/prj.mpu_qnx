@@ -216,6 +216,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU指导手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -394,9 +401,9 @@
         </li>
         <li class="md-nav__item"><a href="#config-details" class="md-nav__link">3.13.5.6.2. 注意事项</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#ebwdgenableflushbyself" class="md-nav__link">3.13.5.6.2.1. EB配置WdgEnableFlushByself关闭</a>
+        <li class="md-nav__item"><a href="#ebwdgenableflushbyself" class="md-nav__link">3.13.5.6.2.1. EB配置WdgEnableFlushByself开启</a>
         </li>
-        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.13.5.6.2.2. EB配置WdgEnableFlushByself开启</a>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.13.5.6.2.2. EB配置WdgEnableFlushByself关闭</a>
         </li>
         <li class="md-nav__item"><a href="#wdg" class="md-nav__link">3.13.5.6.2.3. WDG喂狗超时的处理</a>
         </li></ul>
@@ -444,7 +451,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC用户手册</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc用户手册</a>
       
     
     </li>
@@ -550,6 +557,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -592,9 +606,9 @@
         </li>
         <li class="md-nav__item"><a href="#config-details" class="md-nav__link">3.13.5.6.2. 注意事项</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#ebwdgenableflushbyself" class="md-nav__link">3.13.5.6.2.1. EB配置WdgEnableFlushByself关闭</a>
+        <li class="md-nav__item"><a href="#ebwdgenableflushbyself" class="md-nav__link">3.13.5.6.2.1. EB配置WdgEnableFlushByself开启</a>
         </li>
-        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.13.5.6.2.2. EB配置WdgEnableFlushByself开启</a>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.13.5.6.2.2. EB配置WdgEnableFlushByself关闭</a>
         </li>
         <li class="md-nav__item"><a href="#wdg" class="md-nav__link">3.13.5.6.2.3. WDG喂狗超时的处理</a>
         </li></ul>
@@ -633,7 +647,7 @@
 <img alt="../../../_images/Wdg_PublishInfo.png" class="align-center" src="../../../_images/Wdg_PublishInfo.png"/>
 <ul class="simple">
 <li><p>多核场景下，用户将需要用到的WDG instance模块添加到工程中，对每个instance的配置开启绑核选项。</p></li>
-<li><p>绑核开启之后，不同instance配置CoreId需要参考： <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration.html"><span class="doc">外设多核配置</span></a>。</p></li>
+<li><p>绑核开启之后，不同instance配置CoreId需要参考： <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration.html"><span class="doc">Resource/EcuC/Os用户手册</span></a>。</p></li>
 </ul>
 <img alt="../../../_images/Wdg_Multicore.png" class="align-center" src="../../../_images/Wdg_Multicore.png"/>
 </section>
@@ -643,18 +657,18 @@
 <p>WDG使用初始化函数进行初始化，不涉及调度。
 Wdgx_Init函数即为Wdg_Init标准接口在不同instance上的表现形式。</p>
 <p>如下序列图来自AUTOSAR_SWS_WatchdogDriver.pdf。</p>
-<img alt="../../../_images/image410.png" class="align-center" src="../../../_images/image410.png"/>
+<img alt="../../../_images/image49.png" class="align-center" src="../../../_images/image49.png"/>
 </section>
 <section id="id5">
 <h2 id="id5"><span class="section-number">3.13.5.3. </span>时序图<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>如下序列图来自AUTOSAR_SWS_WatchdogDriver.pdf。</p>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.13.5.3.1. </span>看门狗刷新触发条件和切换模式<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image510.png" class="align-center" src="../../../_images/image510.png"/>
+<img alt="../../../_images/image59.png" class="align-center" src="../../../_images/image59.png"/>
 </section>
 <section id="id7">
 <h3 id="id7"><span class="section-number">3.13.5.3.2. </span>看门狗驱动和硬件的交互<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image67.png" class="align-center" src="../../../_images/image67.png"/>
+<img alt="../../../_images/image65.png" class="align-center" src="../../../_images/image65.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -728,13 +742,13 @@ every reset.</p></td>
 </section>
 <section id="id8">
 <h2 id="id8"><span class="section-number">3.13.5.5. </span>多核支持<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
-<p>Wdg支持多核部署，每个Wdg Instance绑定核心后，对应的Wdgx_Init/Wdgx_SetMode/Wdgx_SetTriggerCondition等API调用，需要在对应核心的Task。</p>
+<p>WDG支持多核部署，每个WDG Instance绑定核心后，对应的Wdgx_Init/Wdgx_SetMode/Wdgx_SetTriggerCondition等API调用，需要在对应核心的Task。</p>
 </section>
 <section id="id9">
 <h2 id="id9"><span class="section-number">3.13.5.6. </span>其它<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
 <section id="id10">
 <h3 id="id10"><span class="section-number">3.13.5.6.1. </span>硬件特性<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
-<p>Wdg硬件支持普通看门狗模式和窗口看门狗模式。</p>
+<p>WDG硬件支持普通看门狗模式和窗口看门狗模式。</p>
 <p>普通看门狗模式是指设置一个timeout时间，当timeout时间到后仍未喂狗就会狗叫，上报reset信号。</p>
 <p>窗口看门狗(window watchdog)是功能安全产品常用的特殊看门狗。</p>
 <ul class="simple">
@@ -747,20 +761,40 @@ every reset.</p></td>
 </section>
 <section id="config-details">
 <span id="id11"></span><h3 id="config-details"><span class="section-number">3.13.5.6.2. </span>注意事项<a class="headerlink" href="#config-details" title="Link to this heading">¶</a></h3>
+<p>WDG Api接口使用与时序图章节中AUTOSAR文档提供的时序图一致，Wdgx_SetTriggerCondition刷新的是软件意义上的超时时间。</p>
 <section id="ebwdgenableflushbyself">
-<h4 id="ebwdgenableflushbyself"><span class="section-number">3.13.5.6.2.1. </span>EB配置WdgEnableFlushByself关闭<a class="headerlink" href="#ebwdgenableflushbyself" title="Link to this heading">¶</a></h4>
-<p>WDG Api接口使用与时序图章节中AUTOSAR文档提供的时序图一致，Wdgx_SetTriggerCondition刷新的是软件意义上的超时时间，假设设置的SetTriggerCondition的时间为100ms，则代表的含义为若100ms内未进行下次SetTriggerCondition的调用，则将会导致WDG超时。</p>
-<p>在EB配置WdgEnableFlushByself关闭的情况下，底层根据设置的SetMode中的WDG的硬件模式与超时时间由Gpt定时触发中断喂狗，如硬件模式为非窗口狗模式，超时时间为20ms，则Gpt会在0.5倍超时时间到达即10ms时喂狗，并且将SetTriggerCondition设置的100ms剩余时间更新为90ms；
-如硬件模式为窗口狗模式，超时时间为20ms，则Gpt会在1.5倍超时时间到达即30ms时喂狗，并且将SetTriggerCondition设置的100ms剩余时间更新为70ms；当Gpt定时中断触发发现此时SetTriggerCondition的剩余时间小于WDG硬件的超时时间时，说明下次Gpt即使触发定时中断也无法再刷新WDG的硬件超时时间，这时代表WDG即将超时，Gpt定时触发将停止。</p>
+<h4 id="ebwdgenableflushbyself"><span class="section-number">3.13.5.6.2.1. </span>EB配置WdgEnableFlushByself开启<a class="headerlink" href="#ebwdgenableflushbyself" title="Link to this heading">¶</a></h4>
+<p>WDG Api仅运行WDG本身的硬件功能。</p>
+<ol class="arabic simple">
+<li><p>WDG的硬件timeout实际的设置值不是连续的，可选值如下3、6、13、26、52、104、209、419、838、1677、3355、6710、13421、26843、53687和107375。</p></li>
+<li><p>Wdgx_SetTriggerCondition可设置0~65535中的任意值，实际生效的时间为第一个大于等于设置值的可选值。如：</p></li>
+</ol>
+<blockquote>
+<div><ul class="simple">
+<li><p>Wdgx_SetTriggerCondition(50)，则实际设置的超时时间为52ms。</p></li>
+<li><p>Wdgx_SetTriggerCondition(0)的语义为不触发硬件喂狗, Wdgx_SetTriggerCondition(50)的语义为设置WDG的硬件timeout为52ms，并且触发一次硬件喂狗。</p></li>
+</ul>
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li><p>Wdgx_SetMode之后，mode对应的timeout值并不会立即生效，只有在经过一次Wdgx_SetTriggerCondition之后才会生效。</p></li>
+</ol>
 </section>
 <section id="id12">
-<h4 id="id12"><span class="section-number">3.13.5.6.2.2. </span>EB配置WdgEnableFlushByself开启<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h4>
-<p>Wdg Api接口使用为以下自定义的使用方式。</p>
-<p>Wdg的硬件timeout实际的设置值不是连续的，可选值如下3、6、13、26、52、104、209、419、838、1677、3355、6710、13421、26843、53687和107375。在Wdgx_SetTriggerCondition中可设置0~65535中的任意值，实际生效的时间为第一个大于等于设置值的可选值。如
-Wdgx_SetTriggerCondition(50)，则实际设置的超时时间为52ms。</p>
-<p>Wdgx_SetTriggerCondition(0)的语义为不触发硬件喂狗, Wdgx_SetTriggerCondition(50)的语义为设置Wdg的硬件timeout为52ms，并且触发一次硬件喂狗。</p>
-<p>Wdgx_SetTriggerCondition刷新的是Wdg的自身的超时时间，本质相当于实际喂硬件狗，因此需要保证Wdg_SetTriggerCondition在对应模式允许喂狗的周期内调用。</p>
-<p>Wdg硬件特性为timeout设置要在一次喂狗之后生效，因此在Wdgx_SetMode之后，对应模式的timeout值并不会立即生效，只有在一次Wdgx_SetTriggerCondition之后才会生效。</p>
+<h4 id="id12"><span class="section-number">3.13.5.6.2.2. </span>EB配置WdgEnableFlushByself关闭<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h4>
+<p>WDG Api除了运行WDG本身的硬件功能外，还会额外启用一路Timer协助进行更细颗粒度的timeout配置。</p>
+<ol class="arabic simple">
+<li><p>假设Wdgx_SetTriggerCondition设置的时间为100ms，其代表的含义为，100ms内未进行Wdgx_SetTriggerCondition的调用会导致WDG超时。</p></li>
+<li><p>EB配置的WDG硬件模式和超时时间会确定GPT定时周期，WDG会自动触发GPT运行，并在GPT回调函数内实现喂狗。</p></li>
+</ol>
+<blockquote>
+<div><ul class="simple">
+<li><p>如硬件模式为非窗口狗模式，超时时间为20ms，则Gpt会在0.5倍超时时间到达即10ms时喂狗，并且将SetTriggerCondition设置的100ms剩余时间更新为90ms。</p></li>
+<li><p>如硬件模式为窗口狗模式，超时时间为20ms，则Gpt会在1.5倍超时时间到达即30ms时喂狗，并且将SetTriggerCondition设置的100ms剩余时间更新为70ms。</p></li>
+</ul>
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li><p>当GPT回调函数发现剩余时间小于WDG硬件的超时时间时，说明下次GPT中断来不及喂狗，GPT将停止运行。</p></li>
+</ol>
 </section>
 <section id="wdg">
 <h4 id="wdg"><span class="section-number">3.13.5.6.2.3. </span>WDG喂狗超时的处理<a class="headerlink" href="#wdg" title="Link to this heading">¶</a></h4>

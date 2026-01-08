@@ -47,7 +47,7 @@ GPT子系统用于向其他驱动模块和BSW层提供timer定时计数的功能
 
 
 
-1. Instance0的Channel0-1用于PredefTimer；Channel2用于PMIC WDG；Channel3用于STBM；
+1. Instance0的Channel0-1用于PredefTimer；Channel2内部预留作其他用途；Channel3用于STBM；
 
 2. Instance1的Channel0-1用于内部WDG；
 

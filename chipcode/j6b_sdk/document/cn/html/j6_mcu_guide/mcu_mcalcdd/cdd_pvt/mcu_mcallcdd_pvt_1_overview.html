@@ -216,6 +216,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU指导手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -434,7 +441,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC用户手册</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc用户手册</a>
       
     
     </li>
@@ -540,6 +547,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -637,7 +651,7 @@
 <li><p>Temperature Sensor和Voltage Sensor的数据获取。</p></li>
 <li><p>部分sensor阈值配置，包括软件alarm和硬件alarm。</p></li>
 </ol>
-<img alt="../../../_images/image01.png" class="align-center" src="../../../_images/image01.png"/>
+<img alt="../../../_images/J6B_PVT.png" class="align-center" src="../../../_images/J6B_PVT.png"/>
 <section id="id7">
 <h3 id="id7"><span class="section-number">3.17.2.4.1. </span>传感器说明<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <p>温度数值单位：m℃</p>
@@ -653,19 +667,94 @@
 <tbody>
 <tr class="row-even"><td><p>0x31000001</p></td>
 <td><p>PVT_CMN_PVTC1_T1_SENSOR</p></td>
-<td><p>CMN SYS</p></td>
+<td><p>NOC SYS</p></td>
 </tr>
 <tr class="row-odd"><td><p>0x41000001</p></td>
 <td><p>PVT_MCU_PVTC1_T1_SENSOR</p></td>
-<td><p>MCU SYS</p></td>
+<td><p>MCU与BPU交界处</p></td>
 </tr>
 <tr class="row-even"><td><p>0x41000002</p></td>
 <td><p>PVT_MCU_PVTC1_T2_SENSOR</p></td>
-<td><p>MCU SYS</p></td>
+<td><p>MCU与DDR交界处</p></td>
 </tr>
 </tbody>
 </table>
 <p>电压数值单位：mV</p>
+<p>电压通道数量：11路</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>监测区域</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0x31000100</p></td>
+<td><p>PVT_CMN_PVTC1_V1_SENSOR</p></td>
+<td><p>VDDIO_MCU</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000200</p></td>
+<td><p>PVT_CMN_PVTC1_V2_SENSOR</p></td>
+<td><p>VDD_CAM</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000300</p></td>
+<td><p>PVT_CMN_PVTC1_V3_SENSOR</p></td>
+<td><p>VDDHV_TOP_PLL</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000400</p></td>
+<td><p>PVT_CMN_PVTC1_V4_SENSOR</p></td>
+<td><p>VDDA_MCU_ADC</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000500</p></td>
+<td><p>PVT_CMN_PVTC1_V5_SENSOR</p></td>
+<td><p>VDD_BPU</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000600</p></td>
+<td><p>PVT_CMN_PVTC1_V6_SENSOR</p></td>
+<td><p>VDD_TOP</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000700</p></td>
+<td><p>PVT_CMN_PVTC1_V7_SENSOR</p></td>
+<td><p>NONE</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000800</p></td>
+<td><p>PVT_CMN_PVTC1_V8_SENSOR</p></td>
+<td><p>VDDIO_TOP1</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000900</p></td>
+<td><p>PVT_CMN_PVTC1_V9_SENSOR</p></td>
+<td><p>NONE</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000a00</p></td>
+<td><p>PVT_CMN_PVTC1_V10_SENSOR</p></td>
+<td><p>VDDIO_TOP0</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000b00</p></td>
+<td><p>PVT_CMN_PVTC1_V11_SENSOR</p></td>
+<td><p>VDD_CPU</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000c00</p></td>
+<td><p>PVT_CMN_PVTC1_V12_SENSOR</p></td>
+<td><p>NONE</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000d00</p></td>
+<td><p>PVT_CMN_PVTC1_V13_SENSOR</p></td>
+<td><p>VDD_MCU</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000e00</p></td>
+<td><p>PVT_CMN_PVTC1_V14_SENSOR</p></td>
+<td><p>NONE</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000f00</p></td>
+<td><p>PVT_CMN_PVTC1_V15_SENSOR</p></td>
+<td><p>VDD_DDR</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31001000</p></td>
+<td><p>PVT_CMN_PVTC1_V16_SENSOR</p></td>
+<td><p>NONE</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="id8">
 <h3 id="id8"><span class="section-number">3.17.2.4.2. </span>传感器读取<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
@@ -673,6 +762,11 @@
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pvtread<span class="w"> </span>0x31000001<span class="w"> </span>//<span class="w"> </span>读温度
 
 pvtread<span class="w"> </span>0x41000100<span class="w"> </span>//<span class="w"> </span>读电压
+</pre></div>
+</div>
+<p>Acore侧示例</p>
+<p>注意：Acore侧通过SCMI从MCU获取最新数据，如果不主动通过命令触发，将每隔10分钟从MCU侧更新。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>hrut_somstatus<span class="w"> </span>//<span class="w"> </span>获取所有传感器信息
 </pre></div>
 </div>
 </section>
@@ -686,13 +780,13 @@ pvtread<span class="w"> </span>0x41000100<span class="w"> </span>//<span class="
 <div><p>针对HighHyst和LowHyst，地平线在EB工程中提供了默认值。</p>
 <p>实际监测机制（例如Rising Alarm），只有温度值从小于HighHyst，到最终大于HighAlarm，才能触发硬件alarm。</p>
 </div></blockquote>
-<img alt="../../../_images/image116.png" class="align-center" src="../../../_images/image116.png"/>
+<img alt="../../../_images/image149.png" class="align-center" src="../../../_images/image149.png"/>
 </section>
 <section id="id9">
 <h3 id="id9"><span class="section-number">3.17.2.4.4. </span>软件Alarm<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <p>软件alarm是在硬件alarm基础上，为了提早发现温度电压异常，而设置的方案。</p>
 <p>MCU侧会在一个周期Task检查温度与电压，详见集成指导章节。</p>
-<img alt="../../../_images/image25.png" class="align-center" src="../../../_images/image25.png"/>
+<img alt="../../../_images/image228.png" class="align-center" src="../../../_images/image228.png"/>
 </section>
 <section id="id10">
 <h3 id="id10"><span class="section-number">3.17.2.4.5. </span>电压阈值配置<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>

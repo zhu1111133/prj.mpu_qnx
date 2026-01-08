@@ -12,7 +12,7 @@
 
 / {
 	compatible = "hobot,j6b-mpc4-2b-b0";
-	model = "Horizon Robotics J6B MPC4 plus";
+	model = "Horizon Robotics J6B MPC4 twobox";
 
 	reserved_memory: reserved-memory {
 		#address-cells = <2>;
@@ -21,13 +21,13 @@
 
 		ion_reserved: ion_reserved@400000000 {
 			compatible = "ion-pool";
-			reg = <0x0 0xC0000000 0x0 0x10000000>;
+			reg = <0x0 0xC0000000 0x0 0x0E000000>;
 			status = "okay";
 		};
 
 		ion_carveout: ion_carveout@800000000 {
 			compatible = "ion-carveout";
-			reg = <0x0 0xD0000000 0x0 0x10000000>;
+			reg = <0x0 0xD0000000 0x0 0x09000000>;
 			status = "okay";
 		};
 
@@ -38,42 +38,6 @@
 		};
 	};
 };
-
-// &ethernet0 {
-// 	phy-reset = <479>;
-// };
-
-// &ethernet1 {
-// 	status = "disabled";
-// };
-
-// &i2c2 {
-// 	status = "disabled";
-// };
-
-// &globaltime {
-// 	phc-index = <0>;
-// };
-// &litemmu_cpe0 {
-// 	reg_cfg = <0xF0>, <0xF1>, <0xF2>, <0xF3>,    //cfg0-3
-// 				<0xF4>, <0xF5>, <0xF6>, <0xF7>,    //cfg4-7
-// 				<0x28>, <0x29>, <0x2A>, <0xFB>,    //cfg8-11
-// 				<0x2C>, <0xFD>, <0xFE>, <0xFF>;    //cfg12-15
-// };
-
-// &litemmu_vdsp_idma {
-// 	reg_cfg = <0xF0>, <0xF1>, <0x2>, <0xF3>,    //cfg0-3
-// 				<0xF4>, <0xF5>, <0xF6>, <0xF7>,    //cfg4-7
-// 				<0x28>, <0x29>, <0x2A>, <0xB>,    //cfg8-11
-// 				<0x2C>, <0xFD>, <0xFE>, <0xF>;    //cfg12-15
-// };
-
-// &litemmu_vdsp_core {
-// 	reg_cfg = <0xF0>, <0xF1>, <0x2>, <0xF3>,    //cfg0-3
-// 				<0xF4>, <0xF5>, <0xF6>, <0xF7>,    //cfg4-7
-// 				<0x28>, <0x29>, <0x2A>, <0xB>,    //cfg8-11
-// 				<0x2C>, <0xFD>, <0xFE>, <0xF>;    //cfg12-15
-// };
 
 /* ---------------MPC4 2-box Pinctrl configuration--------------- */
 &pinctrl_peri {
@@ -405,13 +369,13 @@
 	pinctrl-1 = <&peri_i2c2_gpio>;
 };
 
-&ethernet0 {
+&ethernet1 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&peri_emac0_mpc4 &emac0_reset_mpc4>;
 	phy-reset = <490>;
 };
 
-&ethernet1 {
+&ethernet0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&peri_emac1_mpc4 &emac1_reset_mpc4>;
 	phy-mode = "rgmii-id";

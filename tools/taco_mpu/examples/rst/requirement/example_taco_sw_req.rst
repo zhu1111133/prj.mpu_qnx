@@ -22,10 +22,13 @@ Software Requirements Details
 .. req-sw:: Service availability/request
    :id: REQ_SW_SwCps_LongEmergency_Request
    :da_status: Draft
+   :da_cfr_index: Low
    :da_verification_criteria: Moving average over last N values shall work for signed integers and floats for 0 < N < 200
    :da_safety_integrity: ASIL_A
-   :da_variation_point: example
-   :derives: FEATURE_ExampleTACOSoftwareFeatureB
+   :da_security_relevance: No
+   :da_safety_relevance: FUSA
+   :derives:
+   :da_feature_name: FEATURE_ExampleTACOSoftwareFeatureB
 
    The service availability/request shall indicate:
 

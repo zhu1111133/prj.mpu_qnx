@@ -42,6 +42,11 @@ extern "C" {
  * the max value of int for check no max limit
  */
 #define CAMERA_JSON_INT_MAX		(0x7FFFFFFF)
+/**
+ * @def CAMERA_JSON_SHORT_MAX
+ * the max value of int for check short max limit
+ */
+#define CAMERA_JSON_SHORT_MAX		(0xFFFF)
 
 /**
  * @def CAMERA_JSON_INT_MAX

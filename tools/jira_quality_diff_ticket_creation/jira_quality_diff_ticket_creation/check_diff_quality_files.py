@@ -31,9 +31,9 @@ compare_quality_reports function for automatic type detection.
 import csv
 import logging
 import pathlib
+import re
 import sys
 from abc import ABC, abstractmethod
-from enum import Enum
 from typing import Any
 from .jira_ticket_creation import create_quality_diff_problem_tickets
 import fire  # type: ignore[import-untyped]
@@ -43,8 +43,9 @@ logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
 # Modify these severity thresholds as needed
-QAC_MIN_WARNING_SEVERITY_TO_CHECK = 8
-COMPILER_WARNING_MIN_SEVERITY_TO_CHECK = 0
+QAC_MIN_WARNING_SEVERITY_TO_CHECK = 8 # Max is 9
+COMPILER_WARNING_MIN_SEVERITY_TO_CHECK = 0 # Only 0 and 1
+COVERITY_MIN_IMPACT_TO_CHECK = "Medium"  # Impact levels: Low, Medium, High
 
 # Error codes for diff checker
 DIFF_CHECKER_ERROR_CODES = {"NEW_ISSUES_FOUND": 1}
@@ -60,6 +61,38 @@ class DiffReport(ABC):
         current_report_path (path to current CSV file): string
         previous_report_path (path to previous CSV file): string
     """
+
+    @staticmethod
+    def _normalize_file_path(file_path: str) -> str:
+        """Normalize file paths by removing workspace-specific prefixes and leading slashes.
+
+        This handles paths like:
+        - /__w/1/s/file.c -> file.c
+        - __w/1/prj_name/file.c -> file.c
+        - /file.c -> file.c
+
+        Args:
+            file_path: The original file path from the report
+
+        Returns:
+            Normalized file path relative to the repository root
+        """
+        if not file_path:
+            return file_path
+
+        # Strip leading slashes
+        normalized_path = file_path.lstrip("/")
+
+        # Pattern 1: __w/<number>/s/ (common pattern on Azure pipeline)
+        normalized_path = re.sub(r"^__w/\d+/s/", "", normalized_path)
+
+        # Pattern 2: __w/<number>/<any_project_name>/
+        normalized_path = re.sub(r"^__w/\d+/[^/]+/", "", normalized_path)
+
+        # Remove any remaining leading slashes
+        normalized_path = normalized_path.lstrip("/")
+
+        return normalized_path
 
     def __init__(self, current_report_path: str, previous_report_path: str):
         repo = git.Repo(".", search_parent_directories=True)
@@ -151,8 +184,11 @@ class DiffReport(ABC):
 
             if issue_id not in previous_issues:
                 self.new_issues.append(issue)
-                # Track affected files
-                filename = issue.get("Filename", "") or issue.get("FilePath", "") or issue.get("File path", "")
+                # Track affected files - check multiple possible column names
+                filename = (issue.get("Filename", "") or
+                           issue.get("FilePath", "") or
+                           issue.get("File path", "") or
+                           issue.get("strippedMainEventFilePathname", "")) # specific to coverity reports
                 if filename:
                     self.affected_files.add(filename)
 
@@ -173,14 +209,37 @@ class DiffReport(ABC):
         # Use the class name for dynamic file naming
         class_name = type(self).__name__
         gaps_file_path = self.path_to_buildfolder / f"{class_name}_gap_files.csv"
-        print(f"📄 Creating gaps file: {gaps_file_path.relative_to(pathlib.Path.cwd())}")
+
+        # Handle path display safely
+        try:
+            relative_path = gaps_file_path.relative_to(pathlib.Path.cwd())
+            print(f"📄 Creating gaps file: {relative_path}")
+        except ValueError:
+            print(f"📄 Creating gaps file: {gaps_file_path}")
 
         if self.new_issues:
+            # Normalize paths in issues before writing
+            normalized_issues = []
+            for issue in self.new_issues:
+                normalized_issue = issue.copy()
+
+                # Normalize common path field names
+                if "Filename" in normalized_issue:
+                    normalized_issue["Filename"] = self._normalize_file_path(normalized_issue["Filename"])
+                if "FilePath" in normalized_issue:
+                    normalized_issue["FilePath"] = self._normalize_file_path(normalized_issue["FilePath"])
+                if "File path" in normalized_issue:
+                    normalized_issue["File path"] = self._normalize_file_path(normalized_issue["File path"])
+                if "strippedMainEventFilePathname" in normalized_issue:
+                    normalized_issue["strippedMainEventFilePathname"] = self._normalize_file_path(normalized_issue["strippedMainEventFilePathname"])
+
+                normalized_issues.append(normalized_issue)
+
             with gaps_file_path.open("w+", newline="") as file_to_publish:
-                heading_line = self.new_issues[0].keys()
+                heading_line = normalized_issues[0].keys()
                 csv_writer = csv.DictWriter(file_to_publish, fieldnames=heading_line)
                 csv_writer.writeheader()
-                for issue in self.new_issues:
+                for issue in normalized_issues:
                     csv_writer.writerow(issue)
 
     def _log_affected_files(self) -> None:
@@ -215,27 +274,27 @@ class QacReport(DiffReport):
         print(f"🔧 Using QAC severity filter: Level {self.qac_min_severity}+ warnings")
 
     def get_filtered_report(self, report: list[dict]) -> list[dict[str, Any]]:
-        """Filter the QAC report to find files with unsuppressed warnings level 2 and higher.
+        """Filter the QAC report to find files with unsuppressed warnings level.
 
         Args:
             report: The report to filter
 
         Returns:
-            List of relevant report entries with unsuppressed warnings level 2 and higher
+            List of relevant report entries with unsuppressed warnings level
         """
         relevant_qac_report_lines: list[dict[str, Any]] = []
 
         if report:
-            for file_entry in report:
-                # remove all entries with level 0 and level 1 warnings
-                warning_higher_than_level_1: bool = (
-                    int(file_entry["Severity"]) >= self.qac_min_severity
+            for qac_file_entry in report:
+                # Filter warnings based on minimum severity threshold
+                severity_threshold_check: bool = (
+                    int(qac_file_entry["Severity"]) >= self.qac_min_severity
                 )
-                # remove all entries with suppressed warnings
-                unsuppressed_warning: bool = int(file_entry["Suppression type bitmask"]) == 0
-                if warning_higher_than_level_1 and unsuppressed_warning:
+                # Remove all entries with suppressed warnings
+                unsuppressed_warning: bool = int(qac_file_entry["Suppression type bitmask"]) == 0
+                if severity_threshold_check and unsuppressed_warning:
                     # cast to string avoids None values for empty cells
-                    relevant_qac_report_lines.append({key: str(file_entry[key]) for key in file_entry})
+                    relevant_qac_report_lines.append({key: str(qac_file_entry[key]) for key in qac_file_entry})
 
             print(
                 f"🔍 QAC Filter: {len(relevant_qac_report_lines)}/{len(report)} entries with unsuppressed level {self.qac_min_severity}+ warnings"
@@ -252,8 +311,10 @@ class QacReport(DiffReport):
             Tuple representing the unique identifier for the QAC issue
         """
         # For QAC reports, use Filename, Line number, Column number, and Producer component
+        file_path = self._normalize_file_path(issue.get("Filename", ""))
+
         return (
-            issue.get("Filename", ""),
+            file_path,
             issue.get("Line number", ""),
             issue.get("Column number", ""),
             issue.get("Producer component:Message number", "")
@@ -316,12 +377,87 @@ class CompilerWarningReport(DiffReport):
             Tuple representing the unique identifier for the compiler warning issue
         """
         # For compiler warnings, use File path, Row, Column, Type, and Message
+        file_path = self._normalize_file_path(issue.get("File path", ""))
+
         return (
-            issue.get("File path", ""),
+            file_path,
             issue.get("Row", ""),
             issue.get("Column", ""),
             issue.get("Type", ""),
             issue.get("Message", "")
+        )
+
+class CoverityReport(DiffReport):
+    """Reads in two Coverity reports and compares them to find new issues.
+
+    Args:
+        current_report_path (path to current csv file that contains the report): string
+        previous_report_path (path to previous csv file that contains the report): string
+        coverity_min_impact: Custom minimum impact threshold (default: "Medium")
+    """
+
+    # Impact level hierarchy for Coverity filtering
+    IMPACT_LEVELS = {
+        "Low": 1,
+        "Medium": 2,
+        "High": 3
+    }
+
+    def __init__(self, current_report_path: str, previous_report_path: str, coverity_min_impact: str = None):
+        super().__init__(current_report_path, previous_report_path)
+        self.coverity_min_impact = coverity_min_impact if coverity_min_impact is not None else COVERITY_MIN_IMPACT_TO_CHECK
+        print(f"🔧 Using Coverity impact filter: {self.coverity_min_impact}+ issues")
+
+    def get_filtered_report(self, report: list[dict]) -> list[dict[str, Any]]:
+        """Filter the Coverity report based on impact level and other criteria.
+
+        Args:
+            report: The report to filter
+
+        Returns:
+            List of relevant report entries with appropriate impact level
+        """
+        relevant_coverity_lines: list[dict[str, Any]] = []
+
+        if report:
+            min_impact_level = self.IMPACT_LEVELS.get(self.coverity_min_impact, 2)  # Default to Medium
+
+            for issue_entry in report:
+                # Get impact level for this issue
+                issue_impact = str(issue_entry.get("impact", "")).strip()
+                issue_impact_level = self.IMPACT_LEVELS.get(issue_impact, 0)
+
+                # Filter by impact level
+                meets_impact_threshold: bool = issue_impact_level >= min_impact_level
+
+                if meets_impact_threshold:
+                    relevant_coverity_lines.append({key: str(issue_entry[key]) for key in issue_entry})
+
+            print(
+                f"🔍 Coverity Filter: {len(relevant_coverity_lines)}/{len(report)} issues with {self.coverity_min_impact}+ impact level."
+            )
+        return relevant_coverity_lines
+
+    def _create_issue_identifier(self, issue: dict) -> tuple:
+        """Create a unique identifier for Coverity issues.
+
+        Args:
+            issue: The issue dictionary
+
+        Returns:
+            Tuple representing the unique identifier for the Coverity issue
+        """
+        # For Coverity reports, use strippedMainEventFilePathname, mainEventLineNumber,
+        # checkerName, and cid (Coverity Issue ID) for uniqueness
+        file_path = self._normalize_file_path(issue.get("strippedMainEventFilePathname", ""))
+
+        return (
+            file_path,
+            issue.get("mainEventLineNumber", ""),
+            issue.get("checkerName", ""),
+            issue.get("category", ""),
+            issue.get("cid", ""),
+            issue.get("mainEventDescription", "")
         )
 
 def compare_quality_reports(
@@ -329,10 +465,12 @@ def compare_quality_reports(
     previous_report_path: str,
     qac_min_severity: int = None,
     warning_min_severity: int = None,
+    coverity_min_impact: str = None,
     auto_create_tickets: bool = False,
     jira_url: str = "https://rb-tracker.bosch.com:443/tracker08",
     branch_name: str = "develop",
-    jira_token: str = ""
+    jira_token: str = "",
+    dry_run: bool = False
 ) -> None:
     """Compare two quality reports to find new issues.
 
@@ -345,10 +483,12 @@ def compare_quality_reports(
         previous_report_path: Path to the previous report CSV file
         qac_min_severity: Custom minimum severity threshold for QAC reports (default: 8)
         warning_min_severity: Custom minimum severity threshold for compiler warnings (default: 0)
+        coverity_min_impact: Custom minimum impact threshold for Coverity reports (default: "Medium")
         auto_create_tickets: Whether to automatically create JIRA tickets for new issues
         jira_url: JIRA URL for ticket creation (default: test environment)
         branch_name: Branch name for git operations (default: develop)
         jira_token: JIRA token for authentication (default: empty)
+        dry_run: Performs validation without creating tickets
     """
     # loop for preventing the Error OverflowError: Python int too large to convert to C long
     max_int = sys.maxsize
@@ -365,16 +505,20 @@ def compare_quality_reports(
 
     # Determine report type based on filename patterns
     if "qacli-view" in current_filename or "qacli-view" in previous_filename:
-        print("🔍 Detected report type QAC")
+        print("🔍 Detected report type: QAC")
         diff_report = QacReport(current_report_path, previous_report_path, qac_min_severity)
     elif "compiler_warnings" in current_filename or "compiler_warnings" in previous_filename:
-        print("🔍 Detected report type Compiler Warning")
+        print("🔍 Detected report type: Compiler Warning")
         diff_report = CompilerWarningReport(current_report_path, previous_report_path, warning_min_severity)
+    elif "json-output-merged" in current_filename or "json-output-merged" in previous_filename or "coverity" in current_filename or "coverity" in previous_filename:
+        print("🔍 Detected report type: Coverity")
+        diff_report = CoverityReport(current_report_path, previous_report_path, coverity_min_impact)
     else:
-        print("❌ Could not detect report type from filenames. Supported types: qac, compiler_warnings")
+        print("❌ Could not detect report type from filenames. Supported types: qac, compiler_warnings, coverity")
         print("Error: Report type not supported. Please use files with supported naming patterns:")
         print("- QAC reports: must contain 'qacli-view' in filename")
         print("- Compiler warning reports: must contain 'compiler_warnings' in filename")
+        print("- Coverity reports: must contain 'json-output-merged' or 'coverity' in filename")
         sys.exit(1)
 
     exit_code = diff_report.compare_reports()
@@ -382,9 +526,15 @@ def compare_quality_reports(
     if exit_code != 0:
         class_name = type(diff_report).__name__
         gaps_file_path = diff_report.path_to_buildfolder / f"{class_name}_gap_files.csv"
-        manual_command = f"{gaps_file_path.relative_to(pathlib.Path.cwd())} --jira_url {jira_url} --branch_name {branch_name}"
 
-        print(f"New quality issues found. Gaps file created at: {gaps_file_path.relative_to(pathlib.Path.cwd())}")
+        # Handle path display safely
+        try:
+            relative_path = gaps_file_path.relative_to(pathlib.Path.cwd())
+            manual_command = f"{relative_path} --jira_url {jira_url} --branch_name {branch_name}"
+            print(f"New quality issues found. Gaps file created at: {relative_path}")
+        except ValueError:
+            manual_command = f"{gaps_file_path} --jira_url {jira_url} --branch_name {branch_name}"
+            print(f"New quality issues found. Gaps file created at: {gaps_file_path}")
 
         if auto_create_tickets:
             # Automatically create JIRA tickets if requested
@@ -395,11 +545,14 @@ def compare_quality_reports(
                     str(gaps_file_path),
                     jira_url,
                     branch_name,
-                    jira_token
+                    jira_token,
+                    dry_run
                 )
 
                 if result:
                     print(f"✅ JIRA tickets created successfully!")
+                elif dry_run:
+                    print("💡 Dry run completed.")
                 else:
                     print("⚠️ No tickets were created...")
 
@@ -418,9 +571,11 @@ def compare_and_create_tickets(
     previous_report_path: str,
     qac_min_severity: int = None,
     warning_min_severity: int = None,
+    coverity_min_impact: str = None,
     jira_url: str = "https://rb-tracker.bosch.com:443/tracker08",
     branch_name: str = "develop",
-    jira_token: str = ""
+    jira_token: str = "",
+    dry_run: bool = False
 ) -> None:
     """Convenience function that compares reports and automatically creates JIRA tickets.
 
@@ -431,19 +586,23 @@ def compare_and_create_tickets(
         previous_report_path: Path to the previous report CSV file
         qac_min_severity: Custom minimum severity threshold for QAC reports (default: 8)
         warning_min_severity: Custom minimum severity threshold for compiler warnings (default: 0)
+        coverity_min_impact: Custom minimum impact threshold for Coverity reports (default: "Medium")
         jira_url: JIRA URL for ticket creation (default: test environment)
         branch_name: Branch name for git operations (default: develop)
         jira_token: JIRA token for authentication (default: empty)
+        dry_run: Performs validation without creating tickets
     """
     compare_quality_reports(
         current_report_path=current_report_path,
         previous_report_path=previous_report_path,
         qac_min_severity=qac_min_severity,
         warning_min_severity=warning_min_severity,
+        coverity_min_impact=coverity_min_impact,
         auto_create_tickets=True,
         jira_url=jira_url,
         branch_name=branch_name,
-        jira_token=jira_token
+        jira_token=jira_token,
+        dry_run=dry_run
     )
 
 def cli() -> None:

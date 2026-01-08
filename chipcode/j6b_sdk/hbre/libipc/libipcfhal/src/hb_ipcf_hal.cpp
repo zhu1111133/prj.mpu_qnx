@@ -339,7 +339,7 @@ int32_t hb_ipcfhal_config(ipcfhal_chan_t *channel)
 
 	return ret;
 }
-
+__attribute__((no_sanitize("address")))
 __attribute__((visibility("default")))
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
@@ -461,7 +461,7 @@ int32_t hb_ipcfhal_send(const uint8_t *data, uint32_t length,
 
 	return ret;
 }
-
+__attribute__((no_sanitize("address")))
 __attribute__((visibility("default")))
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01

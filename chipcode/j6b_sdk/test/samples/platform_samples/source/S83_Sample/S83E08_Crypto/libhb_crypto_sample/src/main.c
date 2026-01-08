@@ -111,6 +111,8 @@ int ecies_sample(void)
 	return ret;
 }
 
+
+#ifndef CONFIG_HB_SM9_NOT_SUPPORT
 int sm9_sample(void)
 {
 	key_serial_t masterkeyid;
@@ -167,6 +169,7 @@ int sm9_sample(void)
 
 	return 0;
 }
+#endif /* CONFIG_HB_SM9_NOT_SUPPORT */
 
 int main(int argc, char *argv[])
 {
@@ -188,6 +191,7 @@ int main(int argc, char *argv[])
 		printf("ecies sample success\n");
 	}
 
+#ifndef CONFIG_HB_SM9_NOT_SUPPORT
 	ret = sm9_sample();
 	if (ret) {
 		printf("sm9 sample fail\n");
@@ -195,6 +199,7 @@ int main(int argc, char *argv[])
 	} else {
 		printf("sm9 sample success\n");
 	}
+#endif /* CONFIG_HB_SM9_NOT_SUPPORT */
 
 	printf("libhb_crypto sample all success\n");
 

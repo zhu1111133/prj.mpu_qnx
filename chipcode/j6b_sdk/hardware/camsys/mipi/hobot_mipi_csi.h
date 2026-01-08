@@ -62,6 +62,7 @@
  * flag for tx device attached number 1
  */
 #define MIPI_CSI_TX_ATTACHED_1	(0x100)
+#define MIPI_CSI_TX_ATTACHED_DEV(tdev)	(BIT((uint32_t)tdev) << 8U)
 
 /**
  * @def MIPI_CSI_IPI_RESET_ENABLE

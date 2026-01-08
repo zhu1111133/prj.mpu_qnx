@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -323,7 +330,7 @@
         </li>
         <li class="md-nav__item"><a href="#timesyncgetclocksnapshottime" class="md-nav__link">1.9.2.10. timesyncGetClockSnapshotTime</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncclockgeneratepps" class="md-nav__link">1.9.2.11. timesyncClockGeneratePPS</a>
+        <li class="md-nav__item"><a href="#timesyncclockgeneratepps" class="md-nav__link">1.9.2.11. timesyncClockGeneratePPS(暂不启用)</a>
         </li>
         <li class="md-nav__item"><a href="#timesyncopenpps" class="md-nav__link">1.9.2.12. timesyncOpenPPS</a>
         </li>
@@ -393,7 +400,7 @@
     <li class="md-nav__item">
     
     
-      <a href="api_basic_diagnosis_qnx.html" class="md-nav__link">1.11. 诊断API</a>
+      <a href="api_basic_diagnosis.html" class="md-nav__link">1.11. 诊断API</a>
       
     
     </li></ul>
@@ -433,6 +440,13 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
       
     
     </li>
@@ -476,7 +490,7 @@
         </li>
         <li class="md-nav__item"><a href="#timesyncgetclocksnapshottime" class="md-nav__link">1.9.2.10. timesyncGetClockSnapshotTime</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncclockgeneratepps" class="md-nav__link">1.9.2.11. timesyncClockGeneratePPS</a>
+        <li class="md-nav__item"><a href="#timesyncclockgeneratepps" class="md-nav__link">1.9.2.11. timesyncClockGeneratePPS(暂不启用)</a>
         </li>
         <li class="md-nav__item"><a href="#timesyncopenpps" class="md-nav__link">1.9.2.12. timesyncOpenPPS</a>
         </li>
@@ -707,7 +721,7 @@
 <p>获取指定clock类型的snapshot时间</p>
 </section>
 <section id="timesyncclockgeneratepps">
-<h3 id="timesyncclockgeneratepps"><span class="section-number">1.9.2.11. </span>timesyncClockGeneratePPS<a class="headerlink" href="#timesyncclockgeneratepps" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncclockgeneratepps"><span class="section-number">1.9.2.11. </span>timesyncClockGeneratePPS(暂不启用)<a class="headerlink" href="#timesyncclockgeneratepps" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t timesyncClockGeneratePPS(const timesyncClock *hb_clock, int32_t enable);</p>
 <p>【参数描述】</p>
@@ -721,7 +735,7 @@
 <li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#timesync-error-code"><span class="std std-ref">TimesyncHal Userspace API Error code</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
-<p>主动触发pps脉冲信号。</p>
+<p>主动触发pps脉冲信号。注意：网卡已提供ethtool工具进行精细化的pps配置，此接口暂不启用，防止冲突。</p>
 </section>
 <section id="timesyncopenpps">
 <h3 id="timesyncopenpps"><span class="section-number">1.9.2.12. </span>timesyncOpenPPS<a class="headerlink" href="#timesyncopenpps" title="Link to this heading">¶</a></h3>

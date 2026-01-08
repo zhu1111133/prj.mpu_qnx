@@ -31,7 +31,7 @@ class NeedsPublisher:
         topic = "service.elefanto.prod-write-triples"
         repo_root = Path(__file__).parents[4]
 
-        schema_path = repo_root / "docs/build/rdf/schema.ttl"
+        schema_path = repo_root / "tools/docs/build/rdf/schema.ttl"
         needs_path = repo_root / ".build/html/needs.json"
 
         ttl_data = make_needs.get_needs_graph(
@@ -58,6 +58,8 @@ class NeedsPublisher:
         for _, subject in enumerate(ttl_data.subjects(unique=True)):
             data = Graph()
             [data.add(triple) for triple in ttl_data.triples((subject, None, None))]
+            for prefix, ttl_namespace in ttl_data.namespace_manager.namespaces():
+                data.bind(prefix=prefix, namespace=ttl_namespace)
             value = data.serialize(format="elefanto")
             print(f"Sending message: {value}")
             kafka_publisher.send_kafka_msg(

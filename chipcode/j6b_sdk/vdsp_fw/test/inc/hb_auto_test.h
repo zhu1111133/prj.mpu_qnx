@@ -191,7 +191,7 @@ int32_t hb_bpu_test();
 int32_t idma_test();
 int32_t vdsp_idma_test();
 
-int32_t fpMatrixMultiply128x128_F32_Q8_test();
+int32_t fpMatrixMultiply128x128_F32_test();
 
 static inline void writel(uint32_t value, uint32_t addr)
 {

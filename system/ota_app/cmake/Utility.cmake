@@ -9,20 +9,25 @@
 
 
 function(link_and_include_utility target)
-        
+
     message(STATUS "link_and_include_utility ${TARGET_PLATFORMS_OS}")
     target_link_libraries(${target} PUBLIC Utility_swupdate)
     add_dependencies(${target}  Utility_swupdate)
 
-    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "zip" "doip" "cmdline" "hexparser" "net" "json" "autosar")
+    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "zip" "cmdline" "hexparser" "net" "json" "autosar")
 
     set(TOP_DIR ${PROJ_ROOT}/src/utils/)
-    
+
     foreach (SUB_DIR ${SUB_DIR_LIST})
         target_include_directories(${target} PUBLIC ${TOP_DIR}/${SUB_DIR})
     endforeach ()
 
-
+    # for doip 
+    set(DOIP_PATH "${PROJ_ROOT}/src/${CUSTOMER_VARIANT}_app/utils/doip")
+    if(NOT EXISTS "${DOIP_PATH}")
+        message(FATAL_ERROR "DoIP include path not found for customer '${CUSTOMER_VARIANT}'! Expected: ${DOIP_PATH}")
+    endif()
+    target_include_directories(${target} PUBLIC ${DOIP_PATH})
 endfunction()
 
 function(link_and_include_utility_without_autosar target)
@@ -31,7 +36,7 @@ function(link_and_include_utility_without_autosar target)
     target_link_libraries(${target} PUBLIC Utility_without_autosar_swupdate)
     add_dependencies(${target}  Utility_without_autosar_swupdate)
 
-    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "zip" "doip" "cmdline" "hexparser" "net" "json" "type" )
+    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "zip" "cmdline" "hexparser" "net" "json" "type" )
 
     set(TOP_DIR ${PROJ_ROOT}/src/utils/)
     
@@ -42,14 +47,25 @@ function(link_and_include_utility_without_autosar target)
 endfunction()
 
 function(build_utility)
-    add_library(Utility_swupdate STATIC)
-    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "doip" "zip" "cmdline" "hexparser" "json" "autosar")
+    # Add utils doip path for different customer
+    #set(DOIP_PATH "${PROJ_ROOT}/src/ppj_fvg4_app/utils/doip")
+    set(DOIP_PATH "${PROJ_ROOT}/src/${CUSTOMER_VARIANT}_app/utils/doip")
 
+    if(NOT EXISTS "${DOIP_PATH}")
+        message(FATAL_ERROR "DoIP folder not found! Expected at: ${DOIP_PATH}")
+    endif()
+    message(STATUS "DoIP folder at: ${DOIP_PATH}")
+
+    add_library(Utility_swupdate STATIC)
+    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "zip" "cmdline" "hexparser" "json" "autosar")
+    
     foreach (SUB_DIR ${SUB_DIR_LIST})
         aux_source_directory(${PROJ_ROOT}/src/utils/${SUB_DIR} LIB_SRC_LIST)
         target_include_directories(Utility_swupdate PRIVATE ${SUB_DIR})
     endforeach ()
-    target_include_directories(Utility_swupdate PRIVATE ${PROJ_ROOT}/src/utils/autosar/typedefine)
+    target_include_directories(Utility_swupdate 
+        PRIVATE ${PROJ_ROOT}/src/utils/autosar/typedefine
+        PRIVATE ${DOIP_PATH}/)
 
     target_sources(Utility_swupdate PRIVATE ${LIB_SRC_LIST})
     set_target_properties(Utility_swupdate PROPERTIES POSITION_INDEPENDENT_CODE ON)
@@ -62,7 +78,7 @@ endfunction()
 
 function(build_utility_without_autosar)
     add_library(Utility_without_autosar_swupdate STATIC)
-    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "doip" "zip" "cmdline" "hexparser" "json" "type")
+    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "zip" "cmdline" "hexparser" "json" "type")
     foreach (SUB_DIR ${SUB_DIR_LIST})
         aux_source_directory(${PROJ_ROOT}/src/utils/${SUB_DIR} LIB_SRC_LIST)
         target_include_directories(Utility_without_autosar_swupdate PRIVATE ${SUB_DIR})

@@ -3,6 +3,10 @@ set -e
 export ROOT_PATH=$(pwd)
 export ROOT_BUILD_PATH=${ROOT_PATH}/build
 
+# trigger conan step
+conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
+source _build/conanbuild.sh
+
 source ${ROOT_BUILD_PATH}/core/early_common_init.sh
 
 init_early_variables
@@ -15,12 +19,30 @@ print_usage () {
     echo -en "Build QNX image or application\n"
     echo -en "Use -c to delete the build folder\n"
     echo -en "Use -t to define the build type. debug/release (default: debug)\n"
-    echo -en "Use -P to define the vendor. ppj_fvg4\n"
+    echo -en "Use -P to define the Customer Name. ppj_fvg4\n"
     echo -en "Use -m to define the build module.  all means overall build (default: all)\n"
     echo -en "Use -a to define the target architecture. aarch64/x86_64 (defalt: aarch64)\n"
     echo -en "Use -M to define compile modules only\n"
     echo -en "Use -l to list all modules\n"
     echo -en "Use -d to define dv_variant build. true/false (default: false)\n"
+    echo -en "Use -v to define sw release version. FVG4_2512.4.1_J6B (default: develop)\n"
+    echo -en "Use -O to define whether build HR OTA package\n"
+    echo -en "Use -b to define sbl release version. 2GB/4GB (default: 2GB)\n"
+}
+
+build_hr_ota_package()
+{
+    
+    echo "Build horizon ota pkg based on images under : ${PRODUCT_IMAGE_DIR}"
+    
+    OTA_SCRIPT="${PRODUCT_IMAGE_DIR}/ota_tools/ota_pack_tool.sh"
+    
+    if [ -f "$OTA_SCRIPT" ]; then
+        echo "Executing ota packaging tool..."
+        bash "$OTA_SCRIPT" -c full -d "${PRODUCT_IMAGE_DIR}"
+    else
+        echo "ERROR: OTA script not found: $OTA_SCRIPT"
+    fi
 }
 
 post_build()
@@ -30,6 +52,9 @@ post_build()
 
     cp "${PRODUCT_IMAGE_DIR}/${FILE_NAME}" "${PRODUCT_IMAGE_DIR}/ota_tools/gpt.json"
 
+    if [ "$BUILD_HR_OTAPKG" = true ]; then
+        build_hr_ota_package
+    fi
 }
 
 function buildinfo(){
@@ -38,6 +63,7 @@ function buildinfo(){
    ./tools-bosch-shared/buildinfo/gen_buildinfo.sh
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_MODE "${BUILD_MODE}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add CUSTOMER "${CUSTOMER}"
+   ./tools-bosch-shared/buildinfo/buildinfo.sh add CUSTOMER "${CUSTOMER_VARIANT}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_TYPE "${BUILD_TYPE}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_TAG "${BUILD_TAG}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add PROJECT_ID "${PROJECT_ID}"
@@ -49,7 +75,7 @@ function buildinfo(){
 
 #opt
 #echo $OPTIND
-while getopts :t:P:m:a:d:hclM: OPT
+while getopts :t:P:v:m:a:d:s:b:hclM:O OPT
 do
     case $OPT in
         h)
@@ -68,6 +94,9 @@ do
         P)
             CUSTOMER=$OPTARG
             ;;
+        v)
+            CUSTOMER_VARIANT=$OPTARG
+            ;;
         m)
             MODULE_TYPE=$OPTARG
             ;;
@@ -77,8 +106,17 @@ do
         d)
             DV_VARIANT=$OPTARG
             ;;
+        s)
+            SW_VERSION=$OPTARG
+            ;;
+        b)
+            SBL_VARIANT=$OPTARG
+            ;;
         M)
             BUILD_MODULES_ONLY=true
+            ;;
+        O)
+            BUILD_HR_OTAPKG=true
             ;;
         ?)
             echo "ERROR: unknown parameter \"$OPT\""
@@ -101,7 +139,7 @@ if [ $? -ne 0 ]; then
     exit 1
 fi
 
-source ${ROOT_BUILD_PATH}/core/main_build.sh
+source ${ROOT_BUILD_PATH}/core/main_build.sh ${CUSTOMER} ${CUSTOMER_VARIANT}
 
 main_setup
 if [ $? -ne 0 ]; then

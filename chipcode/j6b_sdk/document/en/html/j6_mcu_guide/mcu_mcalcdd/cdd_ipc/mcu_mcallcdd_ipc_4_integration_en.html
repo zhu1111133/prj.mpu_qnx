@@ -162,7 +162,7 @@
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.18. </span>IPC User Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.18. </span>Ipc User Manual</a></li>
       </ul>
     </div>
   </nav>
@@ -209,6 +209,13 @@
     
     
       <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
       
     
     </li>
@@ -358,7 +365,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -568,6 +575,20 @@
     
     
       <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
     </li>
@@ -795,62 +816,62 @@ Sending Data with Poll Receive
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>IPC_START_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<tr class="row-even"><td><p>Ipc_START_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
 <td><p>Configuration Data</p></td>
 <td><p>Start of Memory Section for Config Data</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>IPC_STOP_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<tr class="row-odd"><td><p>Ipc_STOP_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
 <td><p>Configuration Data</p></td>
 <td><p>End of Memory Section for Config Data</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>IPC_START_SEC_CODE</p></td>
+<tr class="row-even"><td><p>Ipc_START_SEC_CODE</p></td>
 <td><p>Code</p></td>
 <td><p>Start of memory Section for Code</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>IPC_STOP_SEC_CODE</p></td>
+<tr class="row-odd"><td><p>Ipc_STOP_SEC_CODE</p></td>
 <td><p>Code</p></td>
 <td><p>End of memory Section for Code</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>IPC_START_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<tr class="row-even"><td><p>Ipc_START_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
 <td><p>Variable</p></td>
-<td><p>Used for variables,structures, arrays. Thesevariables are initializedwith zero after everyreset.</p></td>
+<td><p>Used for variables, structures, arrays. These variables are initialized with zero after every reset.</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>IPC_STOP_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<tr class="row-odd"><td><p>Ipc_STOP_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
 <td><p>Variable</p></td>
 <td><p>End of above section.</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>IPC_START_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<tr class="row-even"><td><p>Ipc_START_SEC_VAR_CONST_UNSPECIFIED</p></td>
 <td><p>Constant</p></td>
 <td><p>Start of Memory Sectionfor Constant Data</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>IPC_STOP_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<tr class="row-odd"><td><p>Ipc_STOP_SEC_VAR_CONST_UNSPECIFIED</p></td>
 <td><p>Constant</p></td>
-<td><p>End of Memory Section forConstant Data</p></td>
+<td><p>End of Memory Section for Constant Data</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>IPC_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<tr class="row-even"><td><p>Ipc_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
 <td><p>Variable</p></td>
-<td><p>Used for variables,structures, arrays. Thesevariables are initializedwith certain values afterevery reset.</p></td>
+<td><p>Used for variables, structures, arrays. These variables are initialized with certain values after every reset.</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>IPC_STOP_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<tr class="row-odd"><td><p>Ipc_STOP_SEC_VAR_INIT_UNSPECIFIED</p></td>
 <td><p>Variable</p></td>
 <td><p>End of above section.</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>IPC_START_SEC_MDMA_UNSPECIFIED</p></td>
+<tr class="row-even"><td><p>Ipc_START_SEC_MDMA_UNSPECIFIED</p></td>
 <td><p>Variable</p></td>
-<td><p>Used for mdma default buf</p></td>
+<td><p>Used for MDMA default buf</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>IPC_STOP_SEC_MDMA_UNSPECIFIED</p></td>
+<tr class="row-odd"><td><p>Ipc_STOP_SEC_MDMA_UNSPECIFIED</p></td>
 <td><p>Variable</p></td>
 <td><p>End of above section.</p></td>
 <td></td>
@@ -1167,7 +1188,7 @@ Example: Locate Instance3 configuration</p>
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

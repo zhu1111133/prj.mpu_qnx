@@ -21,7 +21,7 @@
 #define RX_DESC_SIZE	(sizeof(struct dwceqos_hwdesc) * RX_DESC_COUNT)
 #define TX_DESC_COUNT   1024
 #define TX_MAP_BUFFER_LEN 1024 /* should be <= TX_DESC_COUNT */
-#define TX_DMA_MFUF_CHUNK 40
+#define TX_MAX_DMA_SEGS 40
 #define TX_DESC_SIZE	(sizeof(struct dwceqos_hwdesc) * TX_DESC_COUNT)
 #define TX_DWC_MAX_SIZE		65535
 #define TX_DWC_SEG_SIZE		16384
@@ -105,6 +105,7 @@ struct dwceqos_softc {
 	bus_addr_t			txdesc_ring_paddr;
 	bus_dma_tag_t			txbuf_tag;
 	struct dwceqos_bufmap		txbuf_map[TX_MAP_BUFFER_LEN];
+	struct bus_dma_segment 		seg[TX_MAX_DMA_SEGS];
 	uint32_t			tx_idx_head;
 	uint32_t			tx_idx_tail;
 	uint32_t			txbuf_idx_head;
@@ -121,7 +122,7 @@ struct dwceqos_softc {
 	struct resource			*sc_irq;  // see irq_res[2] above
 	dwceqos_pci_intr_mode		pci_irq_mode;
 	void				*sc_ih;
-	
+
 	/* HW Features */
 	uint32_t			tqs;
 	uint32_t			rqs;

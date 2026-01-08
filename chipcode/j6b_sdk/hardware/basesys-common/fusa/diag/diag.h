@@ -27,6 +27,10 @@
 
 #define DIAG_VERSION "linux_kernel=5.10, V22.3.24 "
 
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+extern bool print_switch;
+extern bool debug_switch;
+
 #if defined(__linux__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define diag_printk_ratelimited(_rs, fmt, ...)                    \
@@ -76,7 +80,11 @@
             printk(KERN_DEBUG pr_fmt(fmt), ##__VA_ARGS__); \
         } \
     } while(0)
-#endif
+
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define diag_debug_info(fmt, ...) pr_debug(fmt, ##__VA_ARGS__);
+
+#endif /* end of linux */
 
 #define DIAG_DRIVER_INIT_OK     1
 #define DIAG_DRIVER_INIT_NOT_OK 0
@@ -345,5 +353,7 @@ void diag_log_open_switch(void);
 void diag_log_close_switch(void);
 void diag_send_open_switch(void);
 void diag_send_close_switch(void);
+void diag_send_open_debug_switch(void);
+void diag_send_close_debug_switch(void);
 #endif  /* end of __DIAGNOSE_DRIVER_HOBOT_H__ */
 

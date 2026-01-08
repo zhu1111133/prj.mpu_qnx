@@ -43,7 +43,6 @@ pr:
       - "CODEOWNERS"
       - "**/*.md"
       - "*.md"
-      - "**/*.rst"
 
 name: PR-$(System.PullRequest.PullRequestNumber)-$(Date:yyyyMMdd)$(Rev:.r)
 appendCommitMessageToRunName: true
@@ -62,7 +61,7 @@ resources:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-        SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
+        
 
 stages:
   - stage: process_check
@@ -82,3 +81,61 @@ stages:
               --token $(technical-user-token-github) \
               --repo $(Build.Repository.Name)
             displayName: 'Requirement check'
+
+          - script: |
+              set -e
+
+              echo "🔍 Checking PR approvals for PR #$(System.PullRequest.PullRequestNumber)"
+
+              PR_ID=$(System.PullRequest.PullRequestNumber)
+              REPO=$(Build.Repository.Name)
+              TOKEN=$(technical-user-token-github)
+              TEAM="process_review"
+
+              echo "📡Fetching reviewers from GitHub PR ..."
+
+              REVIEW_REQUESTS=$(curl -s -H "Authorization: token $TOKEN" \
+                -H "Accept: application/vnd.github+json" \
+                "https://github.boschdevcloud.com/api/v3/repos/$REPO/pulls/$PR_ID/requested_reviewers")
+
+              TEAM_REVIEWERS=$(echo "$REVIEW_REQUESTS" | jq -r '.teams[].slug')
+
+              echo "👥 Teams requested for review: $TEAM_REVIEWERS"
+
+              # Get process review team member list
+              TEAM_MEMBERS=$(curl -s -H "Authorization: token $TOKEN" \
+                -H "Accept: application/vnd.github+json" \
+                "https://github.boschdevcloud.com/api/v3/orgs/mpc4/teams/$TEAM/members" | jq -r '.[].login')
+              
+              echo "👤 Members of team '$TEAM': $TEAM_MEMBERS"
+
+              # Get list members approved the reviews
+              REVIEWS=$(curl -s -H "Authorization: token $TOKEN" \
+                  -H "Accept: application/vnd.github+json" \
+                  "https://github.boschdevcloud.com/api/v3/repos/$REPO/pulls/$PR_ID/reviews")
+
+              PR_APPROVED_LIST=$(echo "$REVIEWS" | jq -r '.[] | select(.state=="APPROVED") | .user.login' | sort -u)
+              echo "✅ Current approvers: $PR_APPROVED_LIST"
+
+              PR_DISMISSED_LIST=$(echo "$REVIEWS" | jq -r '.[] | select(.state=="DISMISSED") | .user.login' | sort -u)
+              echo "✅ Dismissed list: $PR_DISMISSED_LIST"
+
+              APPROVED_FROM_TEAM=$(comm -12 <(echo "$PR_APPROVED_LIST" | sort) <(echo "$TEAM_MEMBERS" | sort) || true)
+              
+              DISMISSED_FROM_TEAM=$(comm -12 <(echo "$PR_DISMISSED_LIST" | sort) <(echo "$TEAM_MEMBERS" | sort) || true)
+
+              if echo "$TEAM_REVIEWERS" | grep -qw "$TEAM"; then
+                echo "✅ $TEAM team is added as a reviewer. Checking for approval..."
+                if [ -z "$APPROVED_FROM_TEAM" ]; then
+                  echo "❌ No members from the $TEAM team have approved this PR."
+                  exit 1
+                fi
+              elif [ -n "$APPROVED_FROM_TEAM" ]; then
+                echo "✅ PR approved by the $TEAM team member is $APPROVED_FROM_TEAM."
+              elif [ -n "$DISMISSED_FROM_TEAM" ]; then
+                echo "❌ Get review from $DISMISSED_FROM_TEAM to pass this stage"
+                exit 1
+              else
+                echo "ℹ️ $TEAM team is not added as a part of PR review. Verification is skipped"
+              fi
+            displayName: 'Validate Process_review Team Approval'

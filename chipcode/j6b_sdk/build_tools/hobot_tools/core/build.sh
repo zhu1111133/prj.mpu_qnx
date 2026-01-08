@@ -173,10 +173,6 @@ function update_system_version()
 	# TODO Optimize the format of the system version number, "base version + date"
 	ID_NAME=$(id -u -n)
 	version="$ID_NAME@$(hostname) ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
-	sw_version="$ID_NAME@$(hostname) "
-	if [ -n "${SW_version}" ]; then
-		sw_version="${SW_version}"
-	fi
 	if [ -n "${TAG_NAME}" ]; then
 		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
 	fi
@@ -184,9 +180,7 @@ function update_system_version()
 		if [ ! -f "${HR_TOP_DIR}/install/etc/version" ]; then
 			touch "${HR_TOP_DIR}/install/etc/version"
 		fi
-
-        echo "${sw_version}" > "${HR_TOP_DIR}"/install/etc/version
-		echo "${version}" >> "${HR_TOP_DIR}"/install/etc/version
+		echo "${version}" > "${HR_TOP_DIR}"/install/etc/version
 		mkdir -p "${DEPLOY_ROOTFS_DIR}"/etc
 		cp "${HR_TOP_DIR}"/install/etc/version "${DEPLOY_ROOTFS_DIR}"/etc/version
 	else
@@ -457,6 +451,7 @@ function build_img
 		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/version ]; then
 			update_system_version
 		fi
+
 		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/runtime_config ] || [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/hb-fstab ]; then
 			update_runtime_config
 		fi

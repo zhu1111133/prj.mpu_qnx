@@ -34,6 +34,8 @@
 #endif
 
 #define ION_CARVEOUT_ALLOCATE_FAIL	-1
+//reserved last 256KB size of each ion heap for codec image height 32 align
+#define ION_HEAP_RESERVED_SIZE		(256UL * 1024UL)
 
 struct ion_carveout_heap {
 	struct ion_heap heap;
@@ -351,8 +353,8 @@ struct ion_heap *ion_carveout_heap_create(struct ion_platform_heap *heap_data)
 	}
 	carveout_heap->base = heap_data->base;
 #ifdef QNX_SMMU_OPT
-	(void)gen_pool_add(carveout_heap->pool, carveout_heap->base + (size_t)SZ_4K, heap_data->size - (size_t)SZ_4K,
-		     -1);
+	(void)gen_pool_add(carveout_heap->pool, carveout_heap->base + (size_t)SZ_4K,
+			heap_data->size - (size_t)SZ_4K - (size_t)ION_HEAP_RESERVED_SIZE, -1);
 #else
 	(void)gen_pool_add(carveout_heap->pool, carveout_heap->base, heap_data->size,
 		     -1);
@@ -368,9 +370,7 @@ struct ion_heap *ion_carveout_heap_create(struct ion_platform_heap *heap_data)
 	carveout_heap->heap.name = heap_data->name;
 	carveout_heap->heap.raw_name = heap_data->raw_name;
 
-#ifdef GEN_ALLOCTOR
-	memset(carveout_heap->virt_base, 0, heap_data->size);
-#else
+#ifndef GEN_ALLOCTOR
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	heap_page = pfn_to_page(PFN_DOWN(heap_data->base));
 	ret = ion_heap_pages_zero(&carveout_heap->heap, heap_page, heap_data->size);
@@ -448,8 +448,8 @@ struct ion_heap *ion_custom_heap_create(struct ion_platform_heap *heap_data)
 	carveout_heap->base = heap_data->base;
 #ifdef QNX_SMMU_OPT
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	(void)gen_pool_add(carveout_heap->pool, carveout_heap->base + SZ_4K, heap_data->size - SZ_4K,
-		     -1);
+	(void)gen_pool_add(carveout_heap->pool, carveout_heap->base + SZ_4K,
+			heap_data->size - SZ_4K - ION_HEAP_RESERVED_SIZE, -1);
 #else
 	(void)gen_pool_add(carveout_heap->pool, carveout_heap->base, heap_data->size,
 					-1);
@@ -463,9 +463,7 @@ struct ion_heap *ion_custom_heap_create(struct ion_platform_heap *heap_data)
 	//snprintf(carveout_heap->heap.name, sizeof(carveout_heap->heap.name), "%s", heap_data->name);
 	carveout_heap->heap.name = heap_data->name;
 	carveout_heap->heap.raw_name = heap_data->raw_name;
-#ifdef GEN_ALLOCTOR
-	memset(carveout_heap->virt_base, 0, heap_data->size);
-#else
+#ifndef GEN_ALLOCTOR
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	heap_page = pfn_to_page(PFN_DOWN(heap_data->base));
 	ret = ion_heap_pages_zero(&carveout_heap->heap, heap_page, heap_data->size);

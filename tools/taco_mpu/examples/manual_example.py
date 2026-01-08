@@ -13,10 +13,10 @@ import taco_mpu
 
 logging.basicConfig(level=logging.DEBUG)
 
-test_plan = None
+test_selection = None
 filter_values = {"query": "id.str.contains('4')"}
 filter_str = ""
 
 taco_mpu.ManualTestRunner.run(
-    variant="example", test_plan=test_plan, filter_str=filter_str, filter_values=filter_values
+    variant="example", test_selection=test_selection, filter_str=filter_str, filter_values=filter_values
 )

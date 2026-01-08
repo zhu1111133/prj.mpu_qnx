@@ -96,7 +96,7 @@ The 8K LOG region is planned as follows: the first 6K is used to store logs, 1K 
 Log Code Modification
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Modify the `MCU_LOG_ADDR` macro definition address in `mcu/Service/Log/src/Prinf_Stdarg.c` to the new address:
+Modify the `MCU_LOG_ADDR` macro definition address in `mcu/Service/Log/Common/inc/Log_Acore.h` to the new address:
 
 .. code:: bash
 
@@ -105,7 +105,7 @@ Modify the `MCU_LOG_ADDR` macro definition address in `mcu/Service/Log/src/Prinf
 Shell Code Modification
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Modify the following two macro definition addresses in `mcu/Service/Shell/src/Shell_Por.c`:
+Modify the following two macro definition addresses in `mcu/Service/Shell/src/Shell_Port.c`:
 
 .. code:: bash
 

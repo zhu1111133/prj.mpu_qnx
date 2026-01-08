@@ -1415,6 +1415,7 @@ static int32_t hb_ipc_suspend(struct device *dev)
 			ipc_err("instance %d ctrl local ioremap failed\n", ipc_dev->instance);
 			return -ENOMEM;
 		}
+		disable_irq(ipc_os_get_ins_irq(ipc_dev->instance));
 		ipc_os_memcpy_fromio((void *)ipc_dev->ctrldump, virt_addr, sizeof(uint64_t));
 		osal_iounmap(virt_addr);
 	}
@@ -1453,6 +1454,7 @@ static int32_t hb_ipc_resume(struct device *dev)
 			return -ENOMEM;
 		}
 		ipc_os_memcpy_toio(virt_addr, (void *)ipc_dev->ctrldump, sizeof(uint64_t));
+		enable_irq(ipc_os_get_ins_irq(ipc_dev->instance));
 		osal_iounmap(virt_addr);
 	}
 

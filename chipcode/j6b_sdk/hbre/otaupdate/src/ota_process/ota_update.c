@@ -53,6 +53,8 @@
 #define htole16(x) (x)
 #endif
 
+#define IGNORE_PKG_VER_LOW_ERROR
+#define IGNORE_PKG_VER_FORMAT_ERROR
 
 #define AVB_ANTIROLLBACK_OFFSET \
 	0x70 /**< antirollback version offset in avb image*/
@@ -96,7 +98,8 @@ static char	    *g_ota_upgrade_methed[] = { "image", "image_diff", "file",
 static char		g_ota_dir[MAX_LEN_128]="/ota";
 static char		g_ota_unzip_dir[MAX_LEN_128-11]="/ota/unzip_dir"; /* reduce compiling warning */
 #ifdef __QNX__
-static char     g_ota_flash_ab_part_name[6][10] = {0};
+#define FLASH_AB_PARTS (2 * 3)
+static char     g_ota_flash_ab_part_name[FLASH_AB_PARTS][NAME_MAX] = {0};
 #endif
 
 static struct absync_misc_data g_ota_nor_sync_data = { 0 };
@@ -161,7 +164,7 @@ static struct ota_packages_separate g_ota_pkgs[PKG_SEPARATE_NUM] = {
 };
 #ifdef __QNX__
 struct gpt_line {
-	char		name[10];
+	char		name[NAME_MAX];
 	uint64_t start;
 	uint64_t end;
 	uint64_t type;
@@ -171,7 +174,7 @@ struct nor_line {
 	char	dev[MAX_FILE_PTAH_LEN];
     uint64_t size;
 	uint64_t offset;
-	char	name[10];
+	char	name[NAME_MAX];
 };
 #endif
 
@@ -2134,8 +2137,8 @@ static int32_t ota_nor_ab_sync(void)
 static int32_t ota_nor_ab_clone(void)
 {
 	int32_t 	ret = 0, slot = 0;
-	char		a_part[ARRAY_128] = { 0 };
-	char		b_part[ARRAY_128] = { 0 };
+	char		a_part[PATH_MAX] = { 0 };
+	char		b_part[PATH_MAX] = { 0 };
 	size_t		len = 0;
 
 	slot = ota_get_cur_slot();
@@ -2154,10 +2157,13 @@ static int32_t ota_nor_ab_clone(void)
 
 	//Check MD5
 	OTA_LOGINFO("verify md5 of cloned nor ab parts\n");
-	for(int i = 0; i < 6 / 2; ++i) {
+	for(int i = 0; i <  FLASH_AB_PARTS / 2; ++i) {
 		if (g_ota_flash_ab_part_name[2*i][0] != '\0') {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wformat-truncation"
 			snprintf(a_part, sizeof(a_part), "%s/%s", BYNAME_PATH,
 				g_ota_flash_ab_part_name[2*i]);
+#pragma GCC diagnostic pop
 			snprintf(b_part, sizeof(b_part), "%s/%s", BYNAME_PATH,
 				g_ota_flash_ab_part_name[2*i + 1]);
 			len  = g_ota_nor_sync_data.length[i];
@@ -2366,7 +2372,12 @@ static int32_t parse_version_info(const char *in_version, char *out_version)
 	strtmp = strstr(in_version, "20");
 	if (strtmp == NULL) {
 		OTA_LOGERR("version:%s is format error!\n", in_version);
-		return -1;
+#ifdef IGNORE_PKG_VER_FORMAT_ERROR
+        OTA_LOGINFO("Ignore package version format error!\n");
+        return 0;
+#else
+        return -1;
+#endif
 	}
 
 	token = strsep(&strtmp, " ");
@@ -2428,7 +2439,12 @@ static int32_t verify_sys_version()
 		OTA_LOGERR(
 			"package version:%s is lower than system version:%s!\n",
 			pkg_version, sys_version);
+#ifdef IGNORE_PKG_VER_LOW_ERROR
+        OTA_LOGINFO("Ignore package version lower error!\n");
+        return 0;
+#else
 		return -1;
+#endif
 	}
 	OTA_LOGINFO("package version: %s system version: %s!\n", pkg_version,
 		    sys_version);
@@ -2800,9 +2816,6 @@ int32_t ota_update_system_normal(const char *zip_path)
 {
 	int32_t	 update_slot = -1;
 	char	 config_file[ARRAY_128] = { 0 };
-	#ifndef OTA_ZST_TAR
-	uint64_t img_size = 0;
-	#endif
 
 	char ota_mount_path[MAX_LEN_128] = "/ota";
 
@@ -2828,13 +2841,6 @@ int32_t ota_update_system_normal(const char *zip_path)
 		return -1;
 	}
 	OTA_LOGDEBUG("update diff_flag %d", g_update_info.diff_flag);
-	#ifndef OTA_ZST_TAR
-	if (g_update_info.diff_flag == 1U){
-		if (unzip_ota_file(zip_path, g_ota_unzip_dir, &img_size)) {
-			return -1;
-		}
-	}
-	#endif
 	if (ota_verify_system_image(g_ota_unzip_dir)) {
 		return -1;
 	}

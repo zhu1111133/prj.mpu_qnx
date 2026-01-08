@@ -16,7 +16,7 @@ import os
 
 class J6BSDKConanfile(ConanFile):
     name = "j6bsdk"
-    version = "0.5.0.3"
+    version = "0.6.0.1"
     user = "horizon"
     channel = "release"
     settings = "os", "compiler", "arch", "build_type"
@@ -81,7 +81,8 @@ class J6BSDKConanfile(ConanFile):
             "rpmsg",
             "vdsp",
             "gpio_client",
-            "gpio_stl"
+            "gpio_stl",
+            "idu"
         ]
 
         if (self.options.excludeCamSys == False):

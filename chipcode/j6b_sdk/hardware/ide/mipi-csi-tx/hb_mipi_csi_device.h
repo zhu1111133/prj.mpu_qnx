@@ -91,6 +91,11 @@ struct mipi_csi_dev_cfg_t {
 	uint8_t lpclk_mode; //
 	uint8_t vpg_mode; //
 	uint8_t	vpg_hsyncpkt_en; //
+	uint8_t rx_select;
+	uint8_t vc_mask;
+	uint8_t idi_enable;
+	uint8_t frmid_enable;
+	uint16_t frmid_val[4];
 };
 
 struct mipi_csi_vpg_cfg_s {

@@ -284,7 +284,7 @@ static const struct mipi_csi_stl_error_desp mipi_host_cpel_stl_errors[] = {
 	MIPI_CSI_STL_ERR_END(),
 };
 
-#else //for j6p
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)   //for j6p
 /* errors table */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const struct mipi_csi_stl_error_desp mipi_host_cpe_stl_errors[] = {
@@ -361,6 +361,50 @@ static const struct mipi_csi_stl_error_desp mipi_host_cpel_1_stl_errors[] = {
 	MIPI_CSI_STL_ERNCE_D(17U, "mipi_host_diag_faults[12]",   121U, NCF_LEVEL, 0x000004U, mipi_host_fusa_vmask_bit12, (uint32_t)EventId_HardwareStatusErr),
 // mipi phy fusa,131 phy2
 	MIPI_CSI_STL_ERNCE_D(18U, "mipi_phy_rx_parity_ERR",      184U, NCF_LEVEL, 0x0, NULL, (uint32_t)EventId_ParityErr),
+	MIPI_CSI_STL_ERR_END(),
+};
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)   //for j6b
+/* errors table */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+static const struct mipi_csi_stl_error_desp mipi_host_cpe_stl_errors[] = {
+	MIPI_CSI_STL_ERNCE_D( 0U, "mipi_host_diag_int",          3U,  NCF_LEVEL, 0x3ffffffU, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 1U, "mipi_host_ipi0_crc_line_err", 4U,  NCF_LEVEL, 0x000001U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 2U, "mipi_host_ipi1_crc_line_err", 5U,  NCF_LEVEL, 0x000002U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 3U, "mipi_host_diag_faults[0]",    6U,  NCF_LEVEL, 0x3e00000U, mipi_host_fusa_vmask_bit0, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 4U, "mipi_host_diag_faults[1]",    7U,  NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit1, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 5U, "mipi_host_diag_faults[2]",    8U, NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit2, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 6U, "mipi_host_diag_faults[3]",    9U, NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit3, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 7U, "mipi_host_diag_faults[4]",    10U, NCF_LEVEL, 0x000084U, mipi_host_fusa_vmask_bit4, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERRCE_D( 8U, "mipi_host_diag_faults[5]",    11U, CF_LEVEL,  0x0200000U, mipi_host_fusa_vmask_bit5, (uint32_t)EventId_ParityErr),
+	MIPI_CSI_STL_ERNCE_D( 9U, "mipi_host_diag_faults[6]",    12U, NCF_LEVEL, 0x0200000U, mipi_host_fusa_vmask_bit6, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(10U, "mipi_host_diag_faults[7]",    13U, NCF_LEVEL, 0x000402U, mipi_host_fusa_vmask_bit7, (uint32_t)EventId_CheckErr),
+	MIPI_CSI_STL_ERNCE_D(11U, "mipi_host_diag_faults[8]",    14U, NCF_LEVEL, 0x000070U, mipi_host_fusa_vmask_bit8, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(12U, "mipi_host_diag_faults[9]",    15U, NCF_LEVEL, 0x001300U, mipi_host_fusa_vmask_bit9, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(13U, "mipi_host_diag_faults[10]",   16U, NCF_LEVEL, 0x0200000U, mipi_host_fusa_vmask_bit10, (uint32_t)EventId_RegAcessErr),
+	MIPI_CSI_STL_ERNCE_D(14U, "mipi_host_diag_faults[11]",   17U, NCF_LEVEL, 0x01e000U, mipi_host_fusa_vmask_bit11, (uint32_t)EventId_ProtocolErr),
+	MIPI_CSI_STL_ERNCE_D(15U, "mipi_host_diag_faults[12]",   18U, NCF_LEVEL, 0x000004U, mipi_host_fusa_vmask_bit12, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERR_END(),
+};
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+static const struct mipi_csi_stl_error_desp mipi_host_cpel_stl_errors[] = {
+	MIPI_CSI_STL_ERNCE_D( 0U, "mipi_host_diag_int",          85U, NCF_LEVEL, 0x3ffffffU, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 1U, "mipi_host_ipi0_crc_line_err", 86U, NCF_LEVEL, 0x000001U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 2U, "mipi_host_ipi1_crc_line_err", 87U, NCF_LEVEL, 0x000002U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 3U, "mipi_host_ipi2_crc_line_err", 88U, NCF_LEVEL, 0x000004U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 4U, "mipi_host_ipi3_crc_line_err", 89U, NCF_LEVEL, 0x000008U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 5U, "mipi_host_diag_faults[0]",    90U, NCF_LEVEL, 0x3e00000U, mipi_host_fusa_vmask_bit0, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 6U, "mipi_host_diag_faults[1]",    91U, NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit1, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 7U, "mipi_host_diag_faults[2]",    92U, NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit2, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 8U, "mipi_host_diag_faults[3]",    93U, NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit3, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 9U, "mipi_host_diag_faults[4]",    94U, NCF_LEVEL, 0x000084U, mipi_host_fusa_vmask_bit4, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERRCE_D(10U, "mipi_host_diag_faults[5]",    95U, CF_LEVEL,  0x0200000U, mipi_host_fusa_vmask_bit5, (uint32_t)EventId_ParityErr),
+	MIPI_CSI_STL_ERNCE_D(11U, "mipi_host_diag_faults[6]",    96U, NCF_LEVEL, 0x0200000U, mipi_host_fusa_vmask_bit6, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(12U, "mipi_host_diag_faults[7]",    97U, NCF_LEVEL, 0x000402U, mipi_host_fusa_vmask_bit7, (uint32_t)EventId_CheckErr),
+	MIPI_CSI_STL_ERNCE_D(13U, "mipi_host_diag_faults[8]",    98U, NCF_LEVEL, 0x000070U, mipi_host_fusa_vmask_bit8, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(14U, "mipi_host_diag_faults[9]",    99U, NCF_LEVEL, 0x001300U, mipi_host_fusa_vmask_bit9, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(15U, "mipi_host_diag_faults[10]",   100U, NCF_LEVEL, 0x0200000U, mipi_host_fusa_vmask_bit10, (uint32_t)EventId_RegAcessErr),
+	MIPI_CSI_STL_ERNCE_D(16U, "mipi_host_diag_faults[11]",   101U, NCF_LEVEL, 0x01e000U, mipi_host_fusa_vmask_bit11, (uint32_t)EventId_ProtocolErr),
+	MIPI_CSI_STL_ERNCE_D(17U, "mipi_host_diag_faults[12]",   102U, NCF_LEVEL, 0x000004U, mipi_host_fusa_vmask_bit12, (uint32_t)EventId_HardwareStatusErr),
 	MIPI_CSI_STL_ERR_END(),
 };
 #endif
@@ -2259,7 +2303,7 @@ static int32_t mipi_host_stl_port_init(struct mipi_csi_stl_priv *stl, int32_t po
 			break;
 		case MIPI_HOST_PORT5:
 			stl->module_id = (uint16_t)ModuleId_Mipirx5;
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 			stl->error_desp = mipi_host_cpel_stl_errors;
 #else
 			stl->error_desp = mipi_host_cpel_1_stl_errors;

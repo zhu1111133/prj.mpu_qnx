@@ -1,0 +1,60 @@
+diff --git a/device/horizon/j6/buildfile/calib.build b/device/horizon/j6/buildfile/calib.build
+new file mode 100644
+index 000000000..1dd7a3ca2
+--- /dev/null
++++ b/device/horizon/j6/buildfile/calib.build
+@@ -0,0 +1,3 @@
++# A sample buildfile for mkqnx6fsimg
++[num_sectors=256]
++[sector_size=4096]
+diff --git a/device/horizon/j6/partition_config_files/j6b-gpt.json b/device/horizon/j6/partition_config_files/j6b-gpt.json
+index 6256876fc..dee682ba4 100644
+--- a/device/horizon/j6/partition_config_files/j6b-gpt.json
++++ b/device/horizon/j6/partition_config_files/j6b-gpt.json
+@@ -34,5 +34,7 @@
+ 	"bsw": "bsw_common",
+ 	"ota": "ota_common",
+ 	"log": "log_common",
+-	"userdata": "userdata_common"
++	"userdata": "userdata_common",
++	"calib": "calib_common",
++	"reserved": "reserved_common"
+ }
+diff --git a/device/horizon/j6/partition_config_files/sub_config/calib.json b/device/horizon/j6/partition_config_files/sub_config/calib.json
+new file mode 100644
+index 000000000..a0d1d6234
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config/calib.json
+@@ -0,0 +1,15 @@
++{
++	"calib_common": {
++		"pre_cmd": [
++			"[ -d ${DEPLOY_CALIB_DIR}/ ] || mkdir -p ${DEPLOY_CALIB_DIR}/",
++			"[ ! -d ${SRC_INSTALL_DIR}/calib ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/calib/. ${DEPLOY_CALIB_DIR}",
++			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/calib.build ${DEPLOY_CALIB_DIR} ${PRODUCT_IMAGE_DIR}/calib.img"
++		],
++		"components":[],
++		"is_rootfs": true,
++		"medium": "emmc",
++		"ota_is_update": false,
++		"part_type": "PERMANENT",
++		"size": "1m"
++	}
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config/reserved.json b/device/horizon/j6/partition_config_files/sub_config/reserved.json
+new file mode 100644
+index 000000000..441273b63
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config/reserved.json
+@@ -0,0 +1,11 @@
++{
++	"reserved_common": {
++		"components":[],
++		"fs_type": "ext4",
++		"medium": "emmc",
++		"ota_is_update": false,
++		"part_type": "PERMANENT",
++		"no_img": true,
++		"size": "442m"
++	}
++}

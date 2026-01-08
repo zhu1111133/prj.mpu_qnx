@@ -37,6 +37,8 @@
 #define PHY2_SPEED_REG 0x41B
 #define PHY3_SPEED_REG 0x41E
 #define PHY1_RESET_REG 0x1C00
+#define PHY_COPY0_REG 0x08A9
+#define PHY_COPY1_REG 0x08AA
 #define MAXIM_PHYSPEED_MASK		0x1F
 #define MAXIM_PHYLANE_MASK		0xC0
 #define MAXIM_PHYLANE_OFFSET		6U
@@ -165,14 +167,19 @@ uint8_t max96722_pipe_map[16][4] = {
 	{0, 1, 2, 3},       // 1111 Link-A+B+C+D
 };
 
+uint32_t max96722_bpp8dbl_setting[] = {
+	0x973u, 0x02u, 0x02u,
+	0x9b3u, 0x02u, 0x02u,
+};
+
 uint32_t max96722_bpp10dbl_setting[] = {
-	0x973u, 0x04u,
-	0x9b3u, 0x04u,
+	0x973u, 0x04u, 0x04u,
+	0x9b3u, 0x04u, 0x04u,
 };
 
 uint32_t max96722_bpp12dbl_setting[] = {
-	0x973u, 0x01u,
-	0x9b3u, 0x01u,
+	0x973u, 0x01u, 0x01u,
+	0x9b3u, 0x01u, 0x01u,
 };
 
 uint32_t max96722_base_setting[] = {
@@ -183,7 +190,7 @@ uint32_t max96722_base_setting[] = {
 	// solve unlock issue by excessive jitter on the GMSL link over a narrow temperature range
 	0x06C2, 0x10,
 
-	0x0973, 0x10,   // Un-double 8-bit data on controller 1
+	/* 0x0973, 0x10,   // Un-double 8-bit data on controller 1 */
 	// 0x0100, 0x23, 	// Disable sequence miss and packet detect on pipe 0
 	// 0x0112, 0x23, 	// Disable sequence miss and packet detect on pipe 1
 	// 0x0124, 0x23, 	// Disable sequence miss and packet detect on pipe 2
@@ -305,6 +312,57 @@ uint16_t max96722_phy_speed_reg[] = {
 	0x0418,
 	0x041B,
 	0x041E,
+};
+
+const uint32_t max96722_raw8_pipe_to_mipi_config[4][PIPE_SETTING_SIZE] = {
+	{
+		0x090B, 0x0F,    // Map source 0~2 for Link A
+		0x092D, 0x55,    // Map source to controller 1
+		0x090D, 0x2A,    // src vc && datatype, vc = 0, RAW8
+		0x090E, 0x2A,    // dst vc && datatype, vc = 0, RAW8
+		0x090F, 0x00,    // src frame start
+		0x0910, 0x00,    // dst frame start
+		0x0911, 0x01,    // src frame end
+		0x0912, 0x01,    // dst frame end
+		0x0913, 0x12,    // src embeded
+		0x0914, 0x12,    // dst embeded
+	},
+	{
+		0x094B, 0x0F,    // Map source 0~2 for Link B
+		0x096D, 0x55,
+		0x094D, 0x2A,
+		0x094E, 0x6A,    // vc = 1
+		0x094F, 0x00,
+		0x0950, 0x40,
+		0x0951, 0x01,
+		0x0952, 0x41,
+		0x0953, 0x12,
+		0x0954, 0x52,
+	},
+	{
+		0x098B, 0x0F,    // Map source 0~2 for Link C
+		0x09AD, 0x55,
+		0x098D, 0x2A,
+		0x098E, 0xAA,    // vc = 2
+		0x098F, 0x00,
+		0x0990, 0x80,
+		0x0991, 0x01,
+		0x0992, 0x81,
+		0x0993, 0x12,
+		0x0994, 0x92,
+	},
+	{
+		0x09CB, 0x0F,    // Map source 0~2 for Link D
+		0x09ED, 0x55,
+		0x09CD, 0x2A,
+		0x09CE, 0xEA,    // vc = 3
+		0x09CF, 0x00,
+		0x09D0, 0xC0,
+		0x09D1, 0x01,
+		0x09D2, 0xC1,
+		0x09D3, 0x12,
+		0x09D4, 0xD2,
+	},
 };
 
 const uint32_t max96722_raw10_pipe_to_mipi_config[4][PIPE_SETTING_SIZE] = {

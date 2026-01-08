@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -342,6 +349,20 @@
         <li class="md-nav__item"><a href="#cryptojobnum-configuration-descriptions" class="md-nav__link">3.3.5.6.2.2. CryptoJobNum Configuration Descriptions</a>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#hsm-log-function-convention" class="md-nav__link">3.3.5.6.3. HSM Log Function Convention</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hardware-resources" class="md-nav__link">3.3.5.6.3.1. Hardware Resources</a>
+        </li>
+        <li class="md-nav__item"><a href="#erase-log-partition" class="md-nav__link">3.3.5.6.3.2. Erase Log Partition</a>
+        </li>
+        <li class="md-nav__item"><a href="#write-the-log-from-sram-to-flash" class="md-nav__link">3.3.5.6.3.3. Write the log from SRAM to flash.</a>
+        </li>
+        <li class="md-nav__item"><a href="#abnormal-log" class="md-nav__link">3.3.5.6.3.4. Abnormal Log</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-usage-notes" class="md-nav__link">3.3.5.6.3.5. API Usage Notes</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li></ul>
@@ -455,7 +476,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -561,6 +582,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -620,6 +655,20 @@
         <li class="md-nav__item"><a href="#cryptokeyelemmaxsize-configuration-descriptions" class="md-nav__link">3.3.5.6.2.1. CryptoKeyElemMaxSize Configuration Descriptions</a>
         </li>
         <li class="md-nav__item"><a href="#cryptojobnum-configuration-descriptions" class="md-nav__link">3.3.5.6.2.2. CryptoJobNum Configuration Descriptions</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#hsm-log-function-convention" class="md-nav__link">3.3.5.6.3. HSM Log Function Convention</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hardware-resources" class="md-nav__link">3.3.5.6.3.1. Hardware Resources</a>
+        </li>
+        <li class="md-nav__item"><a href="#erase-log-partition" class="md-nav__link">3.3.5.6.3.2. Erase Log Partition</a>
+        </li>
+        <li class="md-nav__item"><a href="#write-the-log-from-sram-to-flash" class="md-nav__link">3.3.5.6.3.3. Write the log from SRAM to flash.</a>
+        </li>
+        <li class="md-nav__item"><a href="#abnormal-log" class="md-nav__link">3.3.5.6.3.4. Abnormal Log</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-usage-notes" class="md-nav__link">3.3.5.6.3.5. API Usage Notes</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -1401,6 +1450,77 @@ id length: 1 ~ 8191</p></td>
 </ul>
 </section>
 </section>
+<section id="hsm-log-function-convention">
+<h3 id="hsm-log-function-convention"><span class="section-number">3.3.5.6.3. </span>HSM Log Function Convention<a class="headerlink" href="#hsm-log-function-convention" title="Link to this heading">¶</a></h3>
+<section id="hardware-resources">
+<h4 id="hardware-resources"><span class="section-number">3.3.5.6.3.1. </span>Hardware Resources<a class="headerlink" href="#hardware-resources" title="Link to this heading">¶</a></h4>
+<p>By default, HSM log uses the following resources. Users must adapt these settings based on their deployment environment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HSM_LOG_SRAM_BUF_BASE_FORMCU       (0x3FFF6000u)   /* mcu sram address to store mcu log*/</span>
+<span class="c1">#define HSM_LOG_SRAM_MCUBUF_SIZE           (0x1000u)       /* mcu sram size*/</span>
+<span class="c1">#define HSM_LOG_FLASH_START                (0xE60000u)     /* flash address of log partition*/</span>
+<span class="c1">#define HSM_LOG_FLASH_PART_SIZE            (0x40000u)      /* flash size of log partition*/</span>
+</pre></div>
+</div>
+</section>
+<section id="erase-log-partition">
+<h4 id="erase-log-partition"><span class="section-number">3.3.5.6.3.2. </span>Erase Log Partition<a class="headerlink" href="#erase-log-partition" title="Link to this heading">¶</a></h4>
+<p>After erasing the log partition, call the Log_HsmLogPartFormat interface to retrieve partition header data, then write it to flash using the flash interface. After writing the partition header, if a reboot is not performed, Log_HsmFlashLogSizeGet must be called to refresh the internal state before logs can be stored normally.</p>
+</section>
+<section id="write-the-log-from-sram-to-flash">
+<h4 id="write-the-log-from-sram-to-flash"><span class="section-number">3.3.5.6.3.3. </span>Write the log from SRAM to flash.<a class="headerlink" href="#write-the-log-from-sram-to-flash" title="Link to this heading">¶</a></h4>
+<p>To write logs from SRAM to flash, first call Log_HsmLogRead to retrieve the logs from SRAM, then call Log_HsmLogWriteFlash to write the retrieved data to flash.</p>
+</section>
+<section id="abnormal-log">
+<h4 id="abnormal-log"><span class="section-number">3.3.5.6.3.4. </span>Abnormal Log<a class="headerlink" href="#abnormal-log" title="Link to this heading">¶</a></h4>
+<p>In secure boot scenarios, when the following log appears on the MCU serial port, it indicates an anomaly in the HSM logs in the MCU SRAM. At this time, the MCU will report an error, discard all logs in the current MCU SRAM, and the logs in flash may be incomplete. In non-secure boot scenarios, ignore the following log.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span><span class="m">0540</span>.714905<span class="w"> </span><span class="m">0</span><span class="o">]</span>HSM<span class="w"> </span>logs<span class="w"> </span>out<span class="w"> </span>of<span class="w"> </span>order,<span class="w"> </span>discard
+</pre></div>
+</div>
+</section>
+<section id="api-usage-notes">
+<h4 id="api-usage-notes"><span class="section-number">3.3.5.6.3.5. </span>API Usage Notes<a class="headerlink" href="#api-usage-notes" title="Link to this heading">¶</a></h4>
+<ul>
+<li><p>The HSM log API involves time-consuming flash read/write operations. It is recommended to call these APIs in low-priority tasks. HSM log function must be placed in the same task as other flash operations. For flash usage restrictions, see the <a class="reference internal" href="../fls/mcu_mcallcdd_fls_1_overview_en.html#section-fls-constraints-en"><span class="std std-ref">Assumptions and Limitations</span></a> and <a class="reference internal" href="../fls/mcu_mcallcdd_fls_4_integration_en.html#section-fls-multicore-en"><span class="std std-ref">Multicore Support</span></a> sections in the Flash documentation.</p></li>
+<li><p>The HSM log API does not support concurrent operations and is not designed for multi-core deployment.</p></li>
+<li><dl>
+<dt>When using the HSM log function Log_HsmLogWriteFlash, it must be ensured that the value of the last parameter is 0. For example, in the code snippet below, the last parameter of Log_HsmLogWriteFlash is &amp;WrSize, and WrSize must be initialized to 0.</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="n">Ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_OK</span><span class="p">;</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">RdSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">WrSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">SramLogSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0u</span><span class="p">;</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">FlashLogTotalLen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+<span class="n">Ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Log_HsmLogRead</span><span class="p">(</span><span class="n">Sam_LocalSramLogBuf</span><span class="p">,</span><span class="w"> </span><span class="n">LOCAL_SRAM_BUF_SIZE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">RdSize</span><span class="p">);</span>
+<span class="k">if</span><span class="p">(</span><span class="n">Ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">E_OK</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">HsmLog_MaxPrintCount</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0u</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"Read sram log fail Ret = 0x%x.</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="n">Ret</span><span class="p">);</span>
+<span class="w">    </span><span class="n">HsmLog_MaxPrintCount</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1u</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">if</span><span class="p">(</span><span class="n">RdSize</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Log_HsmLogWriteFlash</span><span class="p">(</span><span class="n">Sam_LocalSramLogBuf</span><span class="p">,</span><span class="w"> </span><span class="n">RdSize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">WrSize</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">Ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">E_OK</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">HsmLog_MaxPrintCount</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0u</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">Ret</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HSMLOG_ERR_FLASHISFULL</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"hsm log flash is full.</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"Write hsm log to flash fail Ret = 0x%x.</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="n">Ret</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">HsmLog_MaxPrintCount</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1u</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</li>
+<li><p>The HSM log function’s API requires a secure boot environment to run. Under non-secure boot, the HSM log function cannot function properly.</p></li>
+</ul>
+</section>
+</section>
 </section>
 </section>
 
@@ -1451,7 +1571,7 @@ id length: 1 ~ 8191</p></td>
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

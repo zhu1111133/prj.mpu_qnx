@@ -23,7 +23,7 @@
 #define DIAG_IPC_FILE 	"/dev/diag_ipc"
 #define FUSA_EVENT_READ_TIMES 100
 #define FUSA_LIB_DRIVER_MAX_OPS		10000
-
+#define FUSA_THREAD_STACK_SIZE		(32 * 1024)
 
 /******************************************************************************/
 /*--------------------------------Enumerations--------------------------------*/
@@ -790,6 +790,7 @@ int32_t diag_fusa_func_register(const struct diag_fusa_register *register_info) 
 	struct func_register_qnx register_qnx;
 	uint16_t module_id = register_info->module_id;
 	struct sched_param parm = {0};
+	pthread_attr_t pattr;
 
 	register_qnx.module_id = register_info->module_id;
 	register_qnx.func_null_sign = 0U;
@@ -854,40 +855,48 @@ int32_t diag_fusa_func_register(const struct diag_fusa_register *register_info) 
 		s_fusa_lib.period_t.all_period_permit = (uint32_t)TURN_OFF_DRIVER_PERIOD_CHECK;
 		s_fusa_lib.period_t.period_time = DIAG_DRIVER_DEFAULT_PERIOD_CHECK_TIME;            // Default value 100ms
 
-		if (pthread_create(&s_driver_thread.pth_wait_event, NULL, fusa_lib_wait_event, NULL) != 0) {
+		ret_r = pthread_attr_init(&pattr);
+		if (ret_r != 0) {
+			osal_pr_err("Failed to init pthread attr, ret %d\n", ret_r);
+			return ret_r;
+		}
+
+		pthread_attr_setstacksize(&pattr, FUSA_THREAD_STACK_SIZE);
+
+		if (pthread_create(&s_driver_thread.pth_wait_event, &pattr, fusa_lib_wait_event, NULL) != 0) {
 			osal_pr_err("Create fusa_lib_wait_event error\n");
 			return DIAG_EINVAL;
 		}
 		(void)pthread_setname_np(s_driver_thread.pth_wait_event, "fusa_lib_wait_event");
 
 
-		if (pthread_create(&s_driver_thread.pth_assign_ops, NULL, fusa_lib_assign_ops, NULL) != 0) {
+		if (pthread_create(&s_driver_thread.pth_assign_ops, &pattr, fusa_lib_assign_ops, NULL) != 0) {
 			osal_pr_err("Create fusa_lib_assign_ops error\n");
 			return DIAG_EINVAL;
 		}
 		(void)pthread_setname_np(s_driver_thread.pth_assign_ops, "fusa_lib_assign_ops");
 
 
-		if (pthread_create(&s_driver_thread.pth_selfcheck, NULL, fusa_lib_selfcheck_thread, NULL) != 0) {
+		if (pthread_create(&s_driver_thread.pth_selfcheck, &pattr, fusa_lib_selfcheck_thread, NULL) != 0) {
 			osal_pr_err("Create fusa_lib_selfcheck_thread error\n");
 			return DIAG_EINVAL;
 		}
 		(void)pthread_setname_np(s_driver_thread.pth_selfcheck, "fusa_lib_selfcheck");
 
-		if (pthread_create(&s_driver_thread.pth_handle, NULL, fusa_lib_handle_thread, NULL) != 0) {
+		if (pthread_create(&s_driver_thread.pth_handle, &pattr, fusa_lib_handle_thread, NULL) != 0) {
 			osal_pr_err("Create fusa_lib_handle_thread error\n");
 			return DIAG_EINVAL;
 		}
 		(void)pthread_setname_np(s_driver_thread.pth_handle, "fusa_lib_handle");
 
-		if (pthread_create(&s_driver_thread.pth_inject, NULL, fusa_lib_inject_thread, NULL) != 0) {
+		if (pthread_create(&s_driver_thread.pth_inject, &pattr, fusa_lib_inject_thread, NULL) != 0) {
 			osal_pr_err("Create fusa_lib_handle_thread error\n");
 			return DIAG_EINVAL;
 		}
 		(void)pthread_setname_np(s_driver_thread.pth_inject, "fusa_lib_inject");
 
 
-		if (pthread_create(&s_driver_thread.pth_periodic, NULL, fusa_lib_periodic_thread, NULL) != 0) {
+		if (pthread_create(&s_driver_thread.pth_periodic, &pattr, fusa_lib_periodic_thread, NULL) != 0) {
 			osal_pr_err("Create fusa_lib_handle_thread error\n");
 			return DIAG_EINVAL;
 		}

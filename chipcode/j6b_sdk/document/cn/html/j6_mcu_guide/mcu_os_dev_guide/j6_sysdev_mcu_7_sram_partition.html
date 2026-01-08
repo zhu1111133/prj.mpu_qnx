@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../index.html" class="md-nav__link">J6X MCU指导手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -404,6 +411,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -521,14 +535,14 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
 <p>LOG区域的8K，按照规划，前6K用来存放Log，1K用来存Index，1K给Shell输入命令使用。所以涉及到Log和Shell相关的代码文件修改。</p>
 <section id="id5">
 <h4 id="id5"><span class="section-number">1.9.2.3.1. </span>Log代码修改<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
-<p>修改mcu/Service/Log/src/Prinf_Stdarg.c中的MCU_LOG_ADDR宏定义地址为新地址：</p>
+<p>修改mcu/Service/Log/Common/inc/Log_Acore.h中的MCU_LOG_ADDR宏定义地址为新地址：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCU_LOG_ADDR (0x0CDD7400)</span>
 </pre></div>
 </div>
 </section>
 <section id="shell">
 <h4 id="shell"><span class="section-number">1.9.2.3.2. </span>Shell代码修改<a class="headerlink" href="#shell" title="Link to this heading">¶</a></h4>
-<p>修改mcu/Service/Shell/src/Shell_Por.c中的如下两个宏定义地址：</p>
+<p>修改mcu/Service/Shell/src/Shell_Port.c中的如下两个宏定义地址：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>//<span class="w"> </span>ACORE_COMMAND_WRITE_INDEX_REG是因为LOG空间是0x1800
 //<span class="w"> </span>选取了MCU_LOG_ADDR+0x04作为该宏的数据
 <span class="c1">#define ACORE_COMMAND_WRITE_INDEX_REG (0x0CDD8C04)</span>

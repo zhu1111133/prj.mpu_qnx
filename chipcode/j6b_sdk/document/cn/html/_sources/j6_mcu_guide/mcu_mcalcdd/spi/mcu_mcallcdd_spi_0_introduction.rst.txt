@@ -58,7 +58,7 @@ SPI驱动依据AUTOSAR标准实现，适用于地平线J6X芯片。
 |                | is interruptible (by another Sequence transmission) |
 |                | or not depending on a static configuration.         |
 +----------------+-----------------------------------------------------+
-| LSB            | Application Programming Interface                   |
+| LSB            | Least Significant Bit                               |
 +----------------+-----------------------------------------------------+
 | MSB            | Most Significant Bit                                |
 +----------------+-----------------------------------------------------+

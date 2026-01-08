@@ -473,8 +473,13 @@ static int32_t isp_stl_diag_periodic_check_cb(void *dev, struct diag_cb_info* cb
 	uint32_t isp_version;
 #ifdef __QNX__
 	uint32_t mask[ISP_ECC_CPE_TOP_STATUS_NUM];
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	uint32_t mask_default[ISP_ECC_CPE_TOP_STATUS_NUM] = {0x1eu, 0x1fffu, 0xffffffffu, 0xffffffffu,
 		0xffffffffu, 0x1fffu, 0xffffffffu, 0xffffffffu, 0xffffffffu};
+#else
+	uint32_t mask_default[ISP_ECC_CPE_TOP_STATUS_NUM] = {0x0u, 0x1fffu, 0xffffffffu, 0xffffffffu,
+		0xffffffffu, 0x1fffu, 0xffffffffu, 0xffffffffu, 0xffffffffu};
+#endif
 #endif
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_02

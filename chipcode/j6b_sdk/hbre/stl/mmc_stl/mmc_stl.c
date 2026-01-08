@@ -114,6 +114,8 @@ static struct mmc_uio_info mmc0_info = {
 /* mmc fusa event */
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 #define MMC_FCHM_ID 18
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define MMC_FCHM_ID 9
 #else
 #define MMC_FCHM_ID 6
 #endif
@@ -132,6 +134,9 @@ static struct mmc_uio_info mmc0_info = {
 	#define ERR_CODE_ASF_CSR_ERR               26
 	#define ERR_CODE_ASF_NON_FATAL_ERR         27
 	#define ERR_CODE_ASF_FATAL_ERR             28
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+	#define ERR_CODE_ASF_NON_FATAL_ERR         25
+	#define ERR_CODE_ASF_FATAL_ERR             26
 #else
 	#define ERR_CODE_ASF_TRANS_TO_ERR          3
 	#define ERR_CODE_ASF_SRAM_UNCORR_ERR       4
@@ -559,6 +564,7 @@ static int mmc_uio_stl_init(struct mmc_uio_info *uio_info)
 {
 	/* first clear all asf err */
 	(void)mmc_uio_stl_clear_all_err(uio_info);
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	/* in mmc that the fatal/non-fatal case is connected to other err source which can be configured.
 	 * however, due to j6x that all err source could report err interrupt,so we mask other raw err.
 	 * otherwise, it may cause two or more err report in one case */
@@ -569,6 +575,7 @@ static int mmc_uio_stl_init(struct mmc_uio_info *uio_info)
 	(void)hb_set_fchm_error_switch(MMC_FCHM_ID, ERR_CODE_ASF_INTEGRITY_ERR, TURN_OFF_DETECTION);
 	(void)hb_set_fchm_error_switch(MMC_FCHM_ID, ERR_CODE_ASF_DAP_ERR, TURN_OFF_DETECTION);
 	(void)hb_set_fchm_error_switch(MMC_FCHM_ID, ERR_CODE_ASF_CSR_ERR, TURN_OFF_DETECTION);
+#endif
 
 	(void)hb_set_fchm_error_switch(MMC_FCHM_ID, ERR_CODE_ASF_NON_FATAL_ERR, TURN_ON_DETECTION);
 	(void)hb_set_fchm_error_switch(MMC_FCHM_ID, ERR_CODE_ASF_FATAL_ERR, TURN_ON_DETECTION);

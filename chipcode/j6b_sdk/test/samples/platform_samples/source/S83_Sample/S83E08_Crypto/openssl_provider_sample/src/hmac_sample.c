@@ -96,7 +96,7 @@ int hmac_message(key_serial_t keyid, const unsigned char *message, size_t messag
         goto err;
 	}
 
-	if (1 != EVP_DigestSignInit_ex(mdctx, NULL, algorithm_name, g_libctx, p, pkey, NULL)) {
+	if (1 != EVP_DigestSignInit_ex(mdctx, NULL, EVP_MD_name(EVP_sha256()), g_libctx, p, pkey, NULL)) {
 		ret = -3;
 		goto err;
 	}

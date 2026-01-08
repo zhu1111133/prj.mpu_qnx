@@ -1,12 +1,3 @@
-"""
-   Copyright (C) 2025 Robert Bosch GmbH.
-   The reproduction, distribution and utilization of this file as well
-   as the communication of its contents to others without express
-   authorization is prohibited. Offenders will be held liable for the
-   payment of damages. All rights reserved in the event of the grant of
-   a patent, utility model or design.
-"""
-
 # //=============================================================================
 # //  C O P Y R I G H T
 # //-----------------------------------------------------------------------------
@@ -54,8 +45,8 @@ def post_comment(pr_id, gh_token, repo_name, result, status):
     Jira requirement status will be posted as comment to Pull request
 
     Args:
-        pr_id (str): Jira username for authentication.
-        gh_token (str): Jira password
+        pr_id (str): Pull request number
+        gh_token (str): GitHub token
         repo_name (str): repository name
         result: The result of the requirement link to decide success or warning
         status (str): This message will get posted in the PR comments
@@ -139,7 +130,7 @@ def api_request(jira_user, jira_password, url, json_name):
     with open(json_name, 'w', encoding='utf-8') as json_file:
         json.dump(json_data, json_file, indent=4)
 
-def requirement_link_check(jira_user, jira_password, branch):
+def requirement_link_check(jira_user, jira_password, branch, pr_id, gh_token, repo):
     """
     Fetches data from a JSON file and check for requirement linking in the JIRA ticket
 
@@ -188,19 +179,6 @@ def requirement_link_check(jira_user, jira_password, branch):
                 result = "No release note field"
                 status = f"Release notes is empty for {issue_id}, please add the field to pass the stage"
                 return result,status
-            #Section to check labels set to systemtest_required or systemtest_NOT_Required
-            try:
-                issue_label = json_data['fields']['labels']
-                logging.info('Labels field is %s', issue_label)
-                if "systemtest_NOT_Required" not in issue_label and "systemtest_required" not in issue_label:
-                    result = "No system test label"
-                    status = f"Labels field is missing in {issue_id}, please add either systemtest_required or systemtest_NOT_Required to pass the stage"
-                    return result,status
-            except (KeyError, IndexError, TypeError) as e:
-                logging.info("An error occurred: %s",e)
-                result = "No system test label"
-                status = f"Labels field is empty for {issue_id}, please add either systemtest_required or systemtest_NOT_Required to pass the stage"
-                return result,status
 
         else:
             logging.error('T&R json details is empty/not valid for %s', issue_id)
@@ -208,7 +186,7 @@ def requirement_link_check(jira_user, jira_password, branch):
             status = f"T&R json details is empty/not valid for {issue_id}"
             return result,status
 
-        if release_note_field not in ['Non-functional Change','Performance update','Integration']:
+        if release_note_field not in ['Non-functional Change','Performance update','Integration', 'Requirement Management (Docs AS Code)']:
             logging.info('Downloading the Requirement linking information from T&R ID %s', issue_id)
             url_r = JIRA_URL + issue_id + "/remotelink"
             api_request(jira_user, jira_password, url_r, "requirement_info.json")
@@ -223,13 +201,15 @@ def requirement_link_check(jira_user, jira_password, branch):
             else:
                 status = f'The requirement linked to {issue_id} is '
                 for item in json_req_data:
-                    if "https://codey.playbook.bosch.tech/mpc4-mpu-qnx" in item['object']['url']:
-                        logging.info('The requirement linked to %s is', issue_id)
-                        logging.info(item['object']['url'])
-                        logging.info(item['object']['title'])
-                        result = "T&R is linked to a valid requirement"
-                        status += f"\n {item['object']['title']} :: {item['object']['url']}"
-                        req_check = 'True'
+                    if item.get("relationship") == "implements requirement":
+                        logging.info('The relationship type is %s', item.get("relationship"))
+                        if "https://codey.playbook.bosch.tech/mpc4-mpu-qnx" in item['object']['url']:
+                            logging.info('The requirement linked to %s is', issue_id)
+                            logging.info(item['object']['url'])
+                            logging.info(item['object']['title'])
+                            result = "T&R is linked to a valid requirement"
+                            status += f"\n {item['object']['title']} :: {item['object']['url']}"
+                            req_check = 'True'
                 if req_check != 'True':
                     logging.error('Requirement is not linked to T&R %s', issue_id)
                     result = "Requirement is not linked"
@@ -237,9 +217,69 @@ def requirement_link_check(jira_user, jira_password, branch):
         else:
             logging.info('Stage is skipped,Release note field of ' + issue_id + ' is ' + release_note_field)
             result = "This stage is skipped"
-            status = f"This stage is skipped::Release note field of {issue_id} is {release_note_field}"
+            if release_note_field != 'Integration':
+                logging.info('Additional reviewers will be added to verify the release note field is valid or not')
+                add_reviewer(pr_id, gh_token, repo)
+                status = f"This stage is skipped::Release note field of {issue_id} is {release_note_field}. Additional approval required from Process_review team"
+            else:
+                status = f"This stage is skipped::Release note field of {issue_id} is {release_note_field}"
+
+        #Section to check labels set to systemtest_required or systemtest_NOT_Required
+        if len(json_data) != 0:
+            try:
+                issue_label = json_data['fields']['labels']
+                logging.info('Labels field is %s', issue_label)
+                if "systemtest_NOT_Required" not in issue_label and "systemtest_required" not in issue_label:
+                    result = "No system test label"
+                    status = f"Labels field is missing in {issue_id}, please add either systemtest_required or systemtest_NOT_Required to pass the stage"
+                    return result,status
+            except (KeyError, IndexError, TypeError) as e:
+                logging.info("An error occurred: %s",e)
+                result = "No system test label"
+                status = f"Labels field is empty for {issue_id}, please add either systemtest_required or systemtest_NOT_Required to pass the stage"
+                return result,status
 
         return result, status
+    except requests.HTTPError as e:
+        logging.error(f"HTTP Request error while fetching builds: {e}")
+        raise
+    except json.JSONDecodeError as e:
+        logging.error(f"JSON decode error while parsing builds response: {e}")
+        raise
+    except Exception as e:
+        logging.error(f"Unexpected error while fetching builds: {e}")
+        raise
+
+def add_reviewer(pr_id, gh_token, repo_name):
+    """
+    Reviewers will be added to PR to verify whether the ticket is not a functional change
+
+    Args:
+        pr_id (str): Pull request number
+        gh_token (str): Jira password
+        repo_name (str): repository name
+
+    Returns:
+        None: Reviewers will be added to PR
+    """
+    try:
+        url = f'{GITHUB_URL}/{repo_name}/pulls/{pr_id}/requested_reviewers'
+        headers = {
+                'Authorization': f'token {gh_token}',
+                'Accept': 'application/vnd.github.v3+json'
+        }
+
+        payload = {
+            "team_reviewers": ["process_review"]
+        }
+
+        response = requests.post(url, headers=headers, json=payload, timeout=(3.05, 30))
+
+        if response.status_code == 201:
+            logging.info("Reviewers added successfully!")
+        else:
+            logging.info("Failed to post comment. Status code: %s", response.status_code)
+            logging.info(response.json())
     except requests.HTTPError as e:
         logging.error(f"HTTP Request error while fetching builds: {e}")
         raise
@@ -269,7 +309,7 @@ def main():
     args = parser.parse_args()
 
     #get T&R requirement link status
-    result, status = requirement_link_check(args.user, args.password, args.branch)
+    result, status = requirement_link_check(args.user, args.password, args.branch, args.pr_id, args.token, args.repo)
 
     #post comment to PR
     post_comment(args.pr_id, args.token, args.repo, result, status)

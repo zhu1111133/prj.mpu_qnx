@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -419,7 +426,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -525,6 +532,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -578,7 +599,7 @@
 <p>PwmConfigurationOfOptApiServices</p>
 <p>PwmChannelConfigSet</p>
 </div></blockquote>
-<p><img alt="image1" src="../../../_images/image127.png"/></p>
+<p><img alt="image1" src="../../../_images/image136.png"/></p>
 <p><strong>Container CommonPublishedInformation</strong></p>
 <p>Mainly display some common information of PWM modules</p>
 <ul class="simple">
@@ -592,11 +613,11 @@
 <li><p>VendorId</p></li>
 </ul>
 <p><img alt="image2" src="../../../_images/image220.png"/></p>
-<p><img alt="image3" src="../../../_images/image315.png"/></p>
+<p><img alt="image3" src="../../../_images/image320.png"/></p>
 <p><strong>Container PwmGeneral</strong></p>
 <p>Support for some features of PWM</p>
-<p><img alt="image4" src="../../../_images/image414.png"/></p>
-<p><img alt="image5" src="../../../_images/image513.png"/></p>
+<p><img alt="image4" src="../../../_images/image417.png"/></p>
+<p><img alt="image5" src="../../../_images/image515.png"/></p>
 <p><strong>Container PwmConfigurationOfOptApiServices</strong></p>
 <p>Some switches of the PWM module API</p>
 <blockquote>
@@ -608,8 +629,8 @@
 <p>PwmVersionInfoApi</p>
 <p>PwmDeInitApi</p>
 </div></blockquote>
-<p><img alt="image6" src="../../../_images/image610.png"/></p>
-<p><img alt="image7" src="../../../_images/image711.png"/></p>
+<p><img alt="image6" src="../../../_images/image611.png"/></p>
+<p><img alt="image7" src="../../../_images/image710.png"/></p>
 <p><strong>Container PwmChannelConfigSet</strong></p>
 <p>Includes all PWM driver channel configurations</p>
 <p>Contains 2 sub containers</p>
@@ -621,7 +642,7 @@
 <blockquote>
 <div><p>Configuration related to the PWM hardware layer.</p>
 </div></blockquote>
-<p><img alt="image8" src="../../../_images/image810.png"/></p>
+<p><img alt="image8" src="../../../_images/image89.png"/></p>
 <p><strong>Container PwmChannel</strong></p>
 <p>Independently configure a list of each PWM channel</p>
 <p>Contains multiple parameters:</p>
@@ -633,7 +654,7 @@
 <blockquote>
 <div><p>The underlying hardware channel configuration corresponding to the PWM logic channel, which is a reference node</p>
 </div></blockquote>
-<p><img alt="image9" src="../../../_images/image911.png"/></p>
+<p><img alt="image9" src="../../../_images/image910.png"/></p>
 <p><img alt="image10" src="../../../_images/image108.png"/></p>
 <p><strong>Container PwmModule</strong></p>
 <p>List of configuring PWM hardware IP</p>
@@ -655,7 +676,7 @@
 <blockquote>
 <div><p>Hardware PWM channel list</p>
 </div></blockquote>
-<p><img alt="image11" src="../../../_images/image1113.png"/></p>
+<p><img alt="image11" src="../../../_images/image1114.png"/></p>
 <p><strong>Container PwmHwChannels</strong></p>
 <p>Mainly includes the following parameter configurations</p>
 <p>Pwm Hardware Channel Id</p>
@@ -711,30 +732,35 @@
 <blockquote>
 <div><p>DMA transmission completion notification function name</p>
 </div></blockquote>
-<p><img alt="image13" src="../../../_images/image135.png"/></p>
-<p><img alt="image14" src="../../../_images/image143.png"/></p>
+<p><img alt="image13" src="../../../_images/image137.png"/></p>
+<p><img alt="image14" src="../../../_images/image144.png"/></p>
 </section>
 <section id="initialization-and-scheduling">
 <h2 id="initialization-and-scheduling"><span class="section-number">3.6.5.2. </span>Initialization and Scheduling<a class="headerlink" href="#initialization-and-scheduling" title="Link to this heading">¶</a></h2>
 <p>The initialization of general I/O pins is outside the scope of the PWM driver. The port driver should first complete the IO initialization and then use the PWM driver. The PWM driver initialization function is Pwm_Init(…).
 When the initialization is completed, call Pwm_SetDutyCycle and other interfaces to modify the period or duty cycle,and enable PWM pulse output.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It’s best to run Pwm_Init before Safety_FchmRelatedInit because Safety_FchmRelatedInit enables PWM-related clock monitoring. Pwm_Init triggers a software reset of the PWM IP, resetting the clk_gating register to 0.
+If the clock is being monitored at this time, the clock monitoring CMM module may generate a false CF Fusa error.</p>
+</div>
 </section>
 <section id="sequence">
 <h2 id="sequence"><span class="section-number">3.6.5.3. </span>Sequence<a class="headerlink" href="#sequence" title="Link to this heading">¶</a></h2>
 <p><strong>Initialization</strong></p>
 <p><img alt="image17" src="../../../_images/image172.png"/></p>
 <p><strong>De-initialization</strong></p>
-<p><img alt="image18" src="../../../_images/image183.png"/></p>
+<p><img alt="image18" src="../../../_images/image184.png"/></p>
 <p><strong>Setting the duty cycle</strong></p>
-<p><img alt="image19" src="../../../_images/image192.png"/></p>
+<p><img alt="image19" src="../../../_images/image193.png"/></p>
 <p><strong>Setting the period and the duty</strong></p>
-<p><img alt="image20" src="../../../_images/image203.png"/></p>
+<p><img alt="image20" src="../../../_images/image205.png"/></p>
 <p><strong>Setting the PWM output to idle</strong></p>
 <p><img alt="image21" src="../../../_images/image2110.png"/></p>
 <p><strong>Getting the PWM Output state</strong></p>
-<p><img alt="image22" src="../../../_images/image223.png"/></p>
+<p><img alt="image22" src="../../../_images/image222.png"/></p>
 <p><strong>Using the PWM notifications</strong></p>
-<p><img alt="image23" src="../../../_images/image233.png"/></p>
+<p><img alt="image23" src="../../../_images/image232.png"/></p>
 </section>
 <section id="memmap">
 <h2 id="memmap"><span class="section-number">3.6.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
@@ -862,7 +888,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

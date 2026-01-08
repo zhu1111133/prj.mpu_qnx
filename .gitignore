@@ -9,5 +9,14 @@
 _build/
 .env
 buildinfo.txt
+conanbuild.sh
+conanbuildenv-debug-armv8.sh
+conanrun.sh
+conanrunenv-debug-armv8.sh
+deactivate_conanbuild.sh
+deactivate_conanrun.sh
+deactivate_qnxsdp_setup.sh
+qnxsdp_setup.sh
 tools/docs/build/
 CMakeUserPresets.json
+local.keytab
