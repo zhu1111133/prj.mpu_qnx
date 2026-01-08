@@ -18,6 +18,10 @@
 	"spl": "spl_common",
 	"MCU": "MCU_common",
 	"noota": "noota_common",
+	"bosch_nvm": "bosch_nvm_common",
+	"param": "param_common",
+	"plant_mode": "plant_mode_common",
+	"static_config": "static_config_common",
 	"recovery": "recovery_common",
 
 	"veeprom": "veeprom_common",

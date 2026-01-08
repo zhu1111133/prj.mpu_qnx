@@ -87,7 +87,23 @@
 								"noota": {
 									"part_offset": "{part_offset}",
 									"part_name": "noota"
-								}
+								},
+								"bosch_nvm": {
+									"part_offset": "{part_offset}",
+									"part_name": "bosch_nvm"
+								},
+								"param": {
+									"part_offset": "{part_offset}",
+									"part_name": "param"
+								},
+								"plant_mode": {
+									"part_offset": "{part_offset}",
+									"part_name": "plant_mode"
+								},
+								"static_config": {
+									"part_offset": "{part_offset}",
+									"part_name": "static_config"
+								}								
 							}
 						},
 						"sbl_load_map": {
