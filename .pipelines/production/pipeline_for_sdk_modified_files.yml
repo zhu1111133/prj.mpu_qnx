@@ -49,7 +49,7 @@ parameters:
     - name: sdk_patched
       qac:
         enabled: true
-        setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         qac_variants: ["sdk_patched_C"]
 
 stages:
@@ -60,7 +60,7 @@ stages:
     dependsOn: pipeline_preparation
     condition: succeeded()
     variables:
-      - template: ../../../../vars/global_variables.yml
+      - template: /.pipelines/vars/global_variables.yml
     jobs:
       - ${{ each qac_variant in variant.qac.qac_variants }}:
         - job: qac_for_sdk_modified_files_${{ qac_variant }}
@@ -75,7 +75,7 @@ stages:
 
           steps:
           - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-          - template: ../../jobs/sca/qac/qac_full.yml
+          - template: /.pipelines/lib/sofa/jobs/sca/qac/qac_full.yml
             parameters:
               VARIANT: ${{ variant }}
               QAC_VARIANT: ${{ qac_variant }}
