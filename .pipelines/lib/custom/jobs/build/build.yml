@@ -168,8 +168,3 @@ steps:
     artifact_name: BUILD_${{ parameters.VARIANT.name }}
     path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     publish_on_fail: true
-
-- template: /.pipelines/lib/custom/jobs/utils/upload_conan_package.yml
-  parameters:
-    CONANFILE_PATH: ./tools/sdk_package_generate/conanfile_sdk.py
-    CONAN_REMOTE: mpc4-develop

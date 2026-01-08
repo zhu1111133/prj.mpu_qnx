@@ -185,8 +185,3 @@ stages:
               --password="$(technical-user-token-bdc-artifactory-02)" \
               --flat=true
             displayName: "Publish artifact to Artifactory"
-
-          - template: /.pipelines/lib/custom/jobs/utils/upload_conan_package.yml
-            parameters:
-              CONANFILE_PATH: ./tools/sdk_package_generate/conanfile_sdk.py
-              CONAN_REMOTE: mpc4-release
