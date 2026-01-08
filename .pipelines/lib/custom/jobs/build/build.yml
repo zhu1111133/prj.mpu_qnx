@@ -186,6 +186,7 @@ steps:
       log/**/*
       build/boschadpter/packages/**/*.json
       build/boschadpter/packages/**/*.log
+      target/deploy/opt/version
     TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     preserveTimestamp: true
   condition: eq(variables.BUILD_LOG_EXISTS, 'true')
