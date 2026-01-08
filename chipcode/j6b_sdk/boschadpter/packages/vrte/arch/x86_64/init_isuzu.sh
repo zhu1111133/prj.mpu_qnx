@@ -1,10 +1,10 @@
-#!/bin/sh
+#!/bin/ksh
 echo "BSW: App initialization"
  
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
  
- 
+
 if [ -f /ota/target_dir/start.sh ]; then
 	echo "APP: start found, executing..."
 	# -3 hidden feature of ESME to start all run groups without external input.
