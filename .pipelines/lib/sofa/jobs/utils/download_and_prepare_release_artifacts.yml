@@ -48,7 +48,7 @@ steps:
 
       MANUAL_VERSION="${{ parameters.RELEASE_VERSION }}"
 
-      if [ -n "$MANUAL_VERSION" ]; then
+      if [ "$MANUAL_VERSION" != "none" ]; then
           echo "🔹 Manual RELEASE_VERSION provided: $MANUAL_VERSION"
           FINAL_VERSION="$MANUAL_VERSION"
       else
