@@ -17,56 +17,90 @@ parameters:
 - name: USE_BUILD_ARTIFACTS
   type: boolean
   default: false
+- name: RELEASE_VERSION
+  type: string
+  default: 'none'
 
 steps:
   # ----------------------------------------------------------------------
-  # Download Version Artifact (Runs when artifactory_upload is TRUE)
+  # Download Version Artifact
+  # Optimized Condition: Runs if (Upload OR Download is needed) AND (No manual version)
   # ----------------------------------------------------------------------
   - download: release_pipeline
     artifact: VersionInfo
     displayName: 'Fetch release version from upstream pipeline artifact'
-    condition: eq(${{ parameters.ARTIFACTORY_UPLOAD }}, true)
+    condition: eq('${{ parameters.RELEASE_VERSION }}', 'none')
 
   - script: |
       echo "⬇️ Downloaded files:"
       ls -R $(Pipeline.Workspace)
       cat $(Pipeline.Workspace)/release_pipeline/VersionInfo/version.txt
     displayName: 'Verify downloaded version.txt'
-    condition: eq(${{ parameters.ARTIFACTORY_UPLOAD }}, true)
-
-  - bash: |
-      echo "📝 Setting RELEASE_VERSION variable..."
-      RELEASE_VERSION=$(cat "$(Pipeline.Workspace)/release_pipeline/VersionInfo/version.txt")
-      echo "✅ RELEASE_VERSION = $RELEASE_VERSION"
-      echo "##vso[task.setvariable variable=RELEASE_VERSION]$RELEASE_VERSION"
-    displayName: 'Set RELEASE_VERSION for Artifactory upload'
-    condition: eq(${{ parameters.ARTIFACTORY_UPLOAD }}, true)
-
-  - script: |
-      echo "Installing JFrog CLI..."
-      curl -fL https://install-cli.jfrog.io | sh
-    displayName: "Install JFrog CLI"
+    condition: eq('${{ parameters.RELEASE_VERSION }}', 'none')
 
   # ----------------------------------------------------------------------
-  # Wildcard Download and Extract (Runs when artifactory_upload is TRUE)
+  # Set Release Version Variable
+  # Optimized Condition: Runs if Upload OR Download is needed
   # ----------------------------------------------------------------------
   - bash: |
-      echo "🔍 Attempting wildcard download for artifact..."
+      set -e
+      echo "📝 Determining RELEASE_VERSION..."
+
+      MANUAL_VERSION="${{ parameters.RELEASE_VERSION }}"
+
+      if [ -n "$MANUAL_VERSION" ]; then
+          echo "🔹 Manual RELEASE_VERSION provided: $MANUAL_VERSION"
+          FINAL_VERSION="$MANUAL_VERSION"
+      else
+          echo "🔹 No manual version provided. Reading from downloaded artifact..."
+          FILE_PATH="$(Pipeline.Workspace)/release_pipeline/VersionInfo/version.txt"
+
+          if [ -f "$FILE_PATH" ]; then
+              FINAL_VERSION=$(cat "$FILE_PATH")
+          else
+              echo "##vso[task.logissue type=error]❌ ERROR: version.txt not found and no manual version provided."
+              exit 1
+          fi
+      fi
+
+      echo "✅ Setting Pipeline Variable RELEASE_VERSION = $FINAL_VERSION"
+      echo "##vso[task.setvariable variable=RELEASE_VERSION]$FINAL_VERSION"
+    displayName: 'Set RELEASE_VERSION for Artifactory operations'
+
+  # ----------------------------------------------------------------------
+  # Wildcard Download and Extract
+  # ----------------------------------------------------------------------
+  - bash: |
+      set -e
+
+      BRANCH_NAME="$(Build.SourceBranch)"
+      echo "Current Branch: $BRANCH_NAME"
+
+      # Check if branch is develop OR starts with refs/heads/release/
+      if [[ "$BRANCH_NAME" == "refs/heads/develop" || "$BRANCH_NAME" =~ ^refs/heads/release/ ]]; then
+          echo "✅ Match found (develop/release). Using Release Path."
+          BASE_PATH_INPUT="$(artifactory_release_base_path)"
+      else
+          echo "ℹ️ No match. Using Temp/Dev Path."
+          BASE_PATH_INPUT="$(artifactory_temp_base_path)"
+      fi
+
       if [ -z "$(RELEASE_VERSION)" ]; then
-          echo "##vso[task.logissue type=error]❌ ERROR: RELEASE_VERSION is not set. Cannot proceed with download."
+          echo "##vso[task.logissue type=error]❌ ERROR: RELEASE_VERSION is not set."
           exit 1
       fi
-      ARTIFACTORY_WILDCARD_PATH="$(artifactory_base_path)/$(RELEASE_VERSION)/output_*/ppj_fvg4_$(RELEASE_VERSION)_output.tar.gz"
 
-      echo ${ARTIFACTORY_WILDCARD_PATH}
-      echo "Using RELEASE_VERSION: $(RELEASE_VERSION)"
+      CLEAN_BASE_PATH="${BASE_PATH_INPUT%/}"
+      echo "Cleaned Base Path: $CLEAN_BASE_PATH"
+
+      ARTIFACTORY_WILDCARD_PATH="${CLEAN_BASE_PATH}/$(RELEASE_VERSION)/output_*/ppj_fvg4_$(RELEASE_VERSION)_output.tar.gz"
+      echo "Target: ${ARTIFACTORY_WILDCARD_PATH}"
 
       DOWNLOAD_DIR="$(System.DefaultWorkingDirectory)/downloaded-artifacts"
       EXTRACT_DIR="$(System.DefaultWorkingDirectory)/extracted-files"
       DESTINATION_PATH="$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}"
 
-      mkdir -p "$DOWNLOAD_DIR"
-      mkdir -p "$EXTRACT_DIR"
+      mkdir -p "$DOWNLOAD_DIR" "$EXTRACT_DIR"
 
       export CI=true
 
@@ -79,26 +113,32 @@ steps:
 
       TARGET_ZIP_PATH="$DOWNLOAD_DIR/ppj_fvg4_$(RELEASE_VERSION)_output.tar.gz"
 
-      if [ -f "$TARGET_ZIP_PATH" ]; then
-          echo "⬇️ File downloaded successfully. Extracting..."
-          cd "$DOWNLOAD_DIR"
-          tar -zxvf "$TARGET_ZIP_PATH" -C "$EXTRACT_DIR"
-
-          if [ -d "$EXTRACT_DIR" ]; then
-              echo "🚚 Renaming and copying folder to final build path: $DESTINATION_PATH"
-              mkdir -p "$DESTINATION_PATH"
-              mv "$EXTRACT_DIR"/* "$DESTINATION_PATH"/
-              mkdir -p "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build"
-              cp -R "$DESTINATION_PATH/boschadpter" "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build"
-              echo "✅ Build artifacts for ${{ parameters.VARIANT.name }} prepared successfully!"
-          else
-              echo "##vso[task.logissue type=error]❌ ERROR: Expected extracted folder '${{ parameters.VARIANT.build.out_folder }}' not found inside $EXTRACT_DIR."
-              exit 1
-          fi
-      else
-          echo "##vso[task.logissue type=error]🛑 ERROR: Download failed. The output.zip file was not found in $DOWNLOAD_DIR."
+      if [ ! -f "$TARGET_ZIP_PATH" ]; then
+          echo "##vso[task.logissue type=error]🛑 ERROR: Download failed. File not found: $TARGET_ZIP_PATH"
           exit 1
       fi
+
+      echo "⬇️ File found. Extracting..."
+
+      tar -zxf "$TARGET_ZIP_PATH" -C "$EXTRACT_DIR"
+
+      if [ ! -d "$EXTRACT_DIR" ]; then
+          echo "##vso[task.logissue type=error]❌ ERROR: Extraction failed or folder empty."
+          exit 1
+      fi
+
+      echo "🚚 Moving artifacts to: $DESTINATION_PATH"
+      mkdir -p "$DESTINATION_PATH"
+
+      echo "Dir structure to be extracted:"
+      ls -R "$EXTRACT_DIR"
+
+      mv "$EXTRACT_DIR"/* "$DESTINATION_PATH"/
+
+      echo "Dir structure after extraction:"
+      ls -R "$DESTINATION_PATH"
+
+      echo "✅ Artifacts prepared successfully!"
     displayName: 'Download and prepare artifacts for Artifactory'
     condition: eq(${{ parameters.USE_BUILD_ARTIFACTS }}, true)
     env:
@@ -106,12 +146,27 @@ steps:
       ARTIFACTORY02_USER: $(technical-user-name-artifactory-02)
       ARTIFACTORY02_TOKEN: $(technical-user-token-bdc-artifactory-02)
 
+  - task: ExtractFiles@1
+    inputs:
+      archiveFilePatterns: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/out.zip'
+      destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/'
+      cleanDestinationFolder: false
+      overwriteExistingFiles: true
+    displayName: Extract build artifacts out.zip of ${{ parameters.VARIANT.name }}
+    condition: eq(${{ parameters.USE_BUILD_ARTIFACTS }}, true)
+
   - bash: |
-      sed -i "s|AGENT_LOCALPATH|$(Build.Repository.LocalPath)|g" $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json
-      sed -i "s|AGENT_LOCALPATH|$(Build.Repository.LocalPath)|g" $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log
-      if [[ ${{ parameters.USE_ONPREM_AGENT }} ]]; then
-        sed -i "s|AzDevOps_azpcontainer|azure_azpcontainer|g" $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json
-        sed -i "s|AzDevOps_azpcontainer|azure_azpcontainer|g" $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log
+      # First check if any compile_commands*.json files exist
+      if ! find $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }} -name "compile_commands*.json" -type f -quit; then
+        echo "##[warning] No compile_commands*.json files found in $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}. Skipping path replacement."
+        exit 0
       fi
-    displayName: Align compiled file paths with current agent working directory
+
+      # Find all compile_commands*.json files and process each one
+      find $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }} -name "compile_commands*.json" -type f | while read -r file; do
+        echo "Processing file: $file"
+        sed -i "s|AGENT_LOCALPATH|$(Build.Repository.LocalPath)|g" "$file"
+        sed -i "s|AGENT_CONTAINER_HOME|$HOME|g" "$file"
+      done
+    displayName: Align all compile_commands*.json paths with current agent working directory
     condition: eq(${{ parameters.USE_BUILD_ARTIFACTS }}, true)

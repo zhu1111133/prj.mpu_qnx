@@ -82,7 +82,7 @@ include(${PROJ_ROOT}/cmake/Horizon-Config.cmake)
 
 
 set(VRTE_SDK_ROOT "$ENV{VRTE_SDK_ROOT}")
-message(STATUS "Get ARXML from          :  ${PROJ_ROOT}/src/___CUSTOMER_VARIANT___/app/arxml/")
+message(STATUS "Get ARXML from          :  ${PROJ_ROOT}/src/fv_app/arxml/")
 message(STATUS "Set ARXML Environment in:  ${PROJ_ROOT}/src")
 
 set(J6B_SDK_PATH ${PROJ_ROOT}/../../chipcode/j6b_sdk)

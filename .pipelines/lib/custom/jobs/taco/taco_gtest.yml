@@ -30,10 +30,14 @@ parameters:
   #        COMMIT_HASH: 1234
   - name: config
     type: object
+  - name: VARIANT
+    type: object
 
 steps:
   - ${{ if ne(parameters.config.gtest.setup_env, 'none') }}:
       - template: ${{ parameters.config.gtest.setup_env }}
+        parameters:
+          VARIANT: ${{ parameters.VARIANT }}
 
   - bash: |
       set -exo pipefail
