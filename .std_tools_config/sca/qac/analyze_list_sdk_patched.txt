@@ -1,10 +1,1 @@
-chipcode/j6b_sdk/hardware/basesys-qnx/watchdog/hb_wdt.c
-chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/dwceqos.c
-chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96724/max96724_utility.c
-chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/isx031std/isx031std_utility.c
 chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/serial/max_serial_utility.c
-chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/ovx8dstd_utility.c
-chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample/src/camera_sample.c
-chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/nxp_tja11xx.c
-chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96716/max_common.c
-chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96716/max96716_utility.c
