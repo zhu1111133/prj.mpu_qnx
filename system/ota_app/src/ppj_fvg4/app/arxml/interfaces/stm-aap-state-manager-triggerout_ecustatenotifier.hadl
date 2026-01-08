@@ -1,9 +1,0 @@
-import RB.VRTE.StateManagement.EcuModeType
-
-package RB.VRTE.StateManagement namespace ara.sm
-{
-    interface TriggerOut_EcuStateNotifier namespace ara.sm
-    {
-        field EcuModeTriggerOut of EcuModeType (get notify)
-    }
-}

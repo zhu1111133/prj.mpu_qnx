@@ -205,16 +205,16 @@ stages:
             displayName: 'Prepare fvg4 build result for artifact upload'
 
           - script: |
-               echo "Starting the cpj_nissan build process..."
-               ./build.sh -P cpj_nissan -s ${{parameters.sw_release_version}}
-            displayName: 'Execute cpj_nissan build script'
+               echo "Starting the ppj_fvg4_4GB build process..."
+               ./build.sh -P ppj_fvg4 -s ${{parameters.sw_release_version}} -b 4GB
+            displayName: 'Execute ppj_fvg4_4GB build script'
             env:
               TERM: xterm-256color
               TERMINFO: /etc/terminfo
 
           - script: |
-              mkdir -p $(Build.ArtifactStagingDirectory)/cpj_nissan_output
-              OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/cpj_nissan_output"
+              mkdir -p $(Build.ArtifactStagingDirectory)/ppj_fvg4_4GB_output
+              OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/ppj_fvg4_4GB_output"
               BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
 
               echo "Checking if BUILD_OUTPUT exists: $BUILD_OUTPUT"
@@ -230,12 +230,12 @@ stages:
               cp -R "$BUILD_OUTPUT/img_packages"/* "$OUTPUT_DIR/img_packages"
               cp -R "$BUILD_OUTPUT/xmodem_tools"/* "$OUTPUT_DIR/xmodem_tools"
               echo "Creating tar archive..."
-              tar --warning=no-file-changed -czf "cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz" -C "$OUTPUT_DIR" .
+              tar --warning=no-file-changed -czf "ppj_fvg4_${{parameters.sw_release_version}}_B1_output.tar.gz" -C "$OUTPUT_DIR" .
 
-              mv cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz "$(Build.ArtifactStagingDirectory)/cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz"
+              mv ppj_fvg4_${{parameters.sw_release_version}}_B1_output.tar.gz "$(Build.ArtifactStagingDirectory)/ppj_fvg4_${{parameters.sw_release_version}}_B1_output.tar.gz"
 
               rm -rf "$OUTPUT_DIR"/*
-            displayName: 'Prepare nissan build result for artifact upload'
+            displayName: 'Prepare ppj_fvg4_B1 build result for artifact upload'
 
           - script: |
               echo "Installing JFrog CLI..."
@@ -261,14 +261,14 @@ stages:
               PPJ_FGV4_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz"
               echo "##vso[task.setvariable variable=ppj_fgv4_artifact;isOutput=true]PPJ_FGV4_ARTIFACT"
 
-              echo "Uploading cpj nissan TAR file to Artifactory at: $ARTIFACT_PATH"
-              jf rt upload "$(Build.ArtifactStagingDirectory)/cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz" "$ARTIFACT_PATH" \
+              echo "Uploading ppj_fvg4 B1 TAR file to Artifactory at: $ARTIFACT_PATH"
+              jf rt upload "$(Build.ArtifactStagingDirectory)/ppj_fvg4_${{parameters.sw_release_version}}_B1_output.tar.gz" "$ARTIFACT_PATH" \
               --url="$SERVER_URL" \
               --user="$(technical-user-name-artifactory-02)" \
               --password="$(technical-user-token-bdc-artifactory-02)" \
               --flat=true
-              # CPJ_NISSAN_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz"
-              # echo "##vso[task.setvariable variable=cpj_nissan_artifact;isOutput=true]CPJ_NISSAN_ARTIFACT"
+              # PPJ_FVG4_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz"
+              # echo "##vso[task.setvariable variable=ppj_fvg4_artifact;isOutput=true]PPJ_FVG4_ARTIFACT"
             displayName: "Publish artifact to Artifactory"
 
           - script: |
