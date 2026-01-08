@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.22)
 
 set(EXE_APP_NAME "keyinjection")
-project(${PROJECT_NAME})
+project(${EXE_APP_NAME} LANGUAGES CXX)
+set(PROJ_ROOT "${CMAKE_SOURCE_DIR}")
 
-set(J6B_SDK_PATH ${PROJ_ROOT}/../../chipcode/j6b_sdk)
+set(J6B_SDK_PATH ${PROJ_ROOT}/chipcode/j6b_sdk)
 
 add_executable(${EXE_APP_NAME}
                ${CMAKE_CURRENT_SOURCE_DIR}/src/security_app_rpmb_keyinjection.cpp)
@@ -12,6 +13,6 @@ target_include_directories(${EXE_APP_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/inc
 )
 
-target_link_libraries(${EXE_APP_NAME} PUBLIC ${J6B_SDK_PATH}chipcode/j6b_sdk/hbre/libsecure_storage.so)
+target_link_libraries(${EXE_APP_NAME} PUBLIC ${J6B_SDK_PATH}/hbre/libsecure_storage.so)
 
 set_target_properties(${EXE_APP_NAME} PROPERTIES LINK_FLAGS "-Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/${EXE_APP_NAME}.map")
