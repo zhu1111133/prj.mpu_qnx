@@ -1,8 +1,0 @@
-import RB.EincInterfacePackage.EincInterface
-
-package ota_app {
-    component McuInfo_SWC {
-        require RP_EincInterfaceDeploy for EincInterface
-    }
-    
-}
