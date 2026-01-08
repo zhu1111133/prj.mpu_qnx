@@ -48,7 +48,7 @@ steps:
     fi
 
     if [ "$DV_VARIANT" = "true" ]; then
-      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $(SW_RELEASE_VERSION)
+      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $SW_RELEASE_VERSION
     else
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
       VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
@@ -56,7 +56,7 @@ steps:
         $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -v ${VARIANT_name_suffix} -s $(SW_RELEASE_VERSION)
       else
         if [ "$SBL_VARIANT" = "4GB" ]; then
-          $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -s $(SW_RELEASE_VERSION) -b 4GB
+          $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -s $SW_RELEASE_VERSION -b 4GB
 
           # Rename 4GB DDR 
           IMG_PACKAGES_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages"
@@ -69,7 +69,7 @@ steps:
           echo "Renamed: $SRC1 -> $DST1 and $SRC2 -> $DST2"
           ls -l "$DST2"
         else
-          $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s $(SW_RELEASE_VERSION)
+          $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s $SW_RELEASE_VERSION
         fi
       fi
     fi
