@@ -1,5 +1,5 @@
 {
-	"static_config__common": {
+	"static_config_common": {
 		"components":[],
 		"fs_type": null,
 		"medium": "nor",
