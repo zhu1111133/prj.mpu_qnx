@@ -31,6 +31,7 @@ print_early_parameters()
     echo "SW_VERSION = $SW_VERSION"
     echo "BUILD_HR_OTAPKG   = $BUILD_HR_OTAPKG"
     echo "OTA_COMPRESS_TYPE = $OTA_COMPRESS_TYPE"
+    echo "SBL_VARIANT = $SBL_VARIANT"
     echo "================================================================"
 }
 

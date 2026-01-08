@@ -27,6 +27,7 @@ print_usage () {
     echo -en "Use -d to define dv_variant build. true/false (default: false)\n"
     echo -en "Use -v to define sw release version. FVG4_2512.4.1_J6B (default: develop)\n"
     echo -en "Use -O to define whether build HR OTA package\n"
+    echo -en "Use -b to define sbl release version. 2GB/4GB (default: 2GB)\n"
 }
 
 build_hr_ota_package()
@@ -74,7 +75,7 @@ function buildinfo(){
 
 #opt
 #echo $OPTIND
-while getopts :t:P:v:m:a:d:s:hclM:O OPT
+while getopts :t:P:v:m:a:d:s:b:hclM:O OPT
 do
     case $OPT in
         h)
@@ -107,6 +108,9 @@ do
             ;;
         s)
             SW_VERSION=$OPTARG
+            ;;
+        b)
+            SBL_VARIANT=$OPTARG
             ;;
         M)
             BUILD_MODULES_ONLY=true
