@@ -596,4 +596,4 @@ stages:
 # - ${{ each downstream_prj in parameters.NIGHTLY_DOWNSTREAM_PIPELINE_PARAMS }}:
 - template: ../lib/custom/stages/utils/trigger_fast_system_test_pipeline.yml
   parameters:
-    VARIANTS: ${{ parameters.VARIANTS }}
+    VARIANT: ${{ parameters.VARIANTS }}

@@ -163,7 +163,7 @@ stages:
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
   - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
     parameters:
-      VARIANTS: ${{ parameters.VARIANTS }}
+      VARIANT: ${{ parameters.VARIANTS }}
   # In the script it seem to build for nissan and then trigger platform
   # but check previous pipeline it target is platform
 
