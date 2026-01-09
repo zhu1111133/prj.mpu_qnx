@@ -108,14 +108,14 @@
 									"part_offset": "{part_offset}",
 									"part_name": "param"
 								},
-								"plant_mode": {
-									"part_offset": "{part_offset}",
-									"part_name": "plant_mode"
-								},
 								"static_config": {
 									"part_offset": "{part_offset}",
 									"part_name": "static_config"
-								}								
+								},									
+								"plant_mode": {
+									"part_offset": "{part_offset}",
+									"part_name": "plant_mode"
+								}						
 							}
 						},
 						"sbl_load_map": {

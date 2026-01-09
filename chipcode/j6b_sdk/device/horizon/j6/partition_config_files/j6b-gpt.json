@@ -23,8 +23,8 @@
 	"ffdc": "ffdc_common",	
 	"reserved_2": "reserved_2_common",
 	"param": "param_common",
-	"plant_mode": "plant_mode_common",
 	"static_config": "static_config_common",
+	"plant_mode": "plant_mode_common",
 	"recovery": "recovery_common",
 
 	"veeprom": "veeprom_common",
