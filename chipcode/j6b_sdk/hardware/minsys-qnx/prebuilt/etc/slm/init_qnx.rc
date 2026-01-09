@@ -82,7 +82,7 @@ service regmap /sbin/regmap
     depend service secpolpush
 
 service emmcdvtestapp /sbin/emmcdvtestapp
-    waitfor emmc
+    depend emmc
     depend service slog
     depend service mount
     depend service secpolpush
