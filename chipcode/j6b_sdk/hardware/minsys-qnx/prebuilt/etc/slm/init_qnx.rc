@@ -144,7 +144,7 @@ service fusa /sbin/fusa
     id 1001 1001
 
 service hobot_litemmu /system/sbin/hobot_litemmu
-    board MPC4_2B_B1_B2
+    board EVM_PLUS
 
 service hb_mem_mgr /system/sbin/hb_mem_mgr
     waitfor /dev/hbmem

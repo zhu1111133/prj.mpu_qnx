@@ -24,25 +24,13 @@
 		
 		j6b_mpc4_2b_b0 {
 			u-boot,dm-spl;
-			boardid = <0x0000005>;
+			boardid = <0x0000004>;
 			soc_name = "J6B";
 			hw_name = "MPC4_2B_B0";
 			version = "V1.0";
 			pcie_mode = "rc";
 			fdt_feat = "hobot-j6b-mpc4-2b-b0";
 			pxe_label = "j6b-mpc4-2b-b0-kernel";
-			bootsrc = "emmc";
-		};
-
-		j6b_mpc4_2b_b1_b2 {
-			u-boot,dm-spl;
-			boardid = <0x0000004>;
-			soc_name = "J6B";
-			hw_name = "MPC4_2B_B1_B2";
-			version = "V1.0";
-			pcie_mode = "rc";
-			fdt_feat = "hobot-j6b-mpc4-2b-b0";
-			pxe_label = "j6b-mpc4-2b-b1-b2-kernel";
 			bootsrc = "emmc";
 		};
 	};
