@@ -15,8 +15,9 @@
 # *                                                                       *
 # *************************************************************************
 
-set(UCM_VPKGMANAGER_INTERFACES_CONFIG_DIR ${PROJ_ROOT}/src/app/arxml/ar-21-11)
-message(STATUS "------------use the arxml in the project folder : UCM_VPKGMANAGER_INTERFACES_CONFIG_DIR=${UCM_VPKGMANAGER_INTERFACES_CONFIG_DIR} ---------------")
+set(UCM_VPKGMANAGER_INTERFACES_CONFIG_DIR ${PROJ_ROOT}/src/fv_app/arxml/ar-21-11)
+message(STATUS "Get UCM ARXML from          :  ${PROJ_ROOT}/src/fv_app/arxml/ar-21-11")
+message(STATUS "Set UCM ARXML Environment in:  ${PROJ_ROOT}/src")
 
 set(UCM_VPKGMANAGER_INTERFACES_ARXML "${UCM_VPKGMANAGER_INTERFACES_CONFIG_DIR}/ucm-vpkgmanager.arxml")
 set(UCM_VDA_INTERFACES_ARXML "${UCM_VPKGMANAGER_INTERFACES_CONFIG_DIR}/sample_ucm_vehicledriver-instance.arxml")

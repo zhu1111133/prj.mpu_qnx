@@ -24,6 +24,7 @@
 #include <ara/diag/generic_data_identifier.h>   /*PRQA S 1012 ++*/
 #include <memory>
 #include <cctype>
+#include <fstream>
 
 #include "didmessage.hpp"
 
@@ -85,6 +86,76 @@ void DiagDownloadDid::handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8
     }
 }
 
+
+void DiagDownloadDid::handleSwVersionRead(String& data)
+{
+    constexpr UInt8 SW_VERSION_DID_SIZE = 15;  // Must match ARXML DID-SIZE
+    
+    if (data.empty()) {
+        std::ifstream file(SW_VERSION_FILE_PATH);
+        if (file.is_open()) {
+            Log_Info(m_paraRef.log) << "[DiagDownloadDid] Reading SW version from: " << SW_VERSION_FILE_PATH;
+            std::string line;
+            bool foundVersion = false;
+            
+            // Search for line containing "SW_Version:"
+            while (std::getline(file, line)) {
+                size_t swVersionPos = line.find("SW_Version:");
+                if (swVersionPos != std::string::npos) {
+                    foundVersion = true;
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Found SW_Version: " << line;
+                    
+                    // Extract value after "SW_Version:"
+                    size_t valueStartPos = swVersionPos + 11;  // Length of "SW_Version:"
+                    if (valueStartPos < line.length()) {
+                        std::string versionValue = line.substr(valueStartPos);
+                        
+                        // Trim leading whitespace
+                        size_t firstNonSpace = versionValue.find_first_not_of(" \t");
+                        if (firstNonSpace != std::string::npos) {
+                            versionValue = versionValue.substr(firstNonSpace);
+                        }
+                        
+                        // Trim trailing whitespace
+                        size_t lastNonSpace = versionValue.find_last_not_of(" \n\r\t");
+                        if (lastNonSpace != std::string::npos) {
+                            versionValue = versionValue.substr(0, lastNonSpace + 1);
+                        }
+                        
+                        data = versionValue;
+                        Log_Info(m_paraRef.log) << "[DiagDownloadDid] SW version extracted: " << data;
+                    }
+                    break;
+                }
+            }
+            file.close();
+            
+            if (!foundVersion) {
+                Log_Error(m_paraRef.log) << "[DiagDownloadDid] SW_Version: not found in file: " << SW_VERSION_FILE_PATH;
+            }
+        }
+        else {
+            Log_Error(m_paraRef.log) << "[DiagDownloadDid] Failed to open file: " << SW_VERSION_FILE_PATH;
+        }
+        
+        if (data.empty()) {
+            Log_Warn(m_paraRef.log) << "[DiagDownloadDid] SW version is empty, using default UNKNOWN";
+            data = "UNKNOWN";
+        }
+    }
+    
+    // Ensure data is exactly 15 bytes to match ARXML DID-SIZE
+    if (data.size() < SW_VERSION_DID_SIZE) {
+        // Pad with spaces if too short
+        data.resize(SW_VERSION_DID_SIZE, ' ');
+    } else if (data.size() > SW_VERSION_DID_SIZE) {
+        // Truncate if too long
+        data.resize(SW_VERSION_DID_SIZE);
+    }
+    
+    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Final SW version (size=" << data.size() << "): " << data;
+}
+
 ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput>
 DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
@@ -114,6 +185,20 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readYear, readMonth, readDay, std::move(vData));
         Vector<UInt8> data{fingerPrintDataReading.getPayload()};
         Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+
+        break;
+    }
+    case DID_SW_VERSION: {
+        String strData{""};
+        handleSwVersionRead(strData);
+        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: " << strData;
+        Vector<UInt8> vData(strData.begin(), strData.end());
+        DID_198D_SwVersionReadingAck swVersionReading(std::move(vData));
+        Vector<UInt8> data{swVersionReading.getPayload()};
+        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: return data size: " << data.size();
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
         Log_Trace(m_paraRef.log) << toString(data);
@@ -262,6 +347,8 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         break;
     }
     default: {
+        Log_Error(m_paraRef.log) << "[DiagDownloadDid] Unsupported DID: " << std::hex << dataIdentifier;
+        promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
         break;
     }
     }

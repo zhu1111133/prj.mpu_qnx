@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <iostream>
 #include "diag_app_read.h"
+#include "diag_app_ipc.h"
 
 // QNX logging includes
 #include <sys/slog.h>
@@ -55,6 +56,7 @@
 #define CONTROL_MSG_START   "start"
 #define CONTROL_MSG_STOP    "stop"
 #define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
+#define RES_TIMEOUT_VAL      (1800)/**< recv timeout value*/
 
 // Define the custom ioctl commands
 #define DWCEQOS_CMD_TESTMODE1       1000  // write command
@@ -67,6 +69,13 @@
 
 static bool g_thread_running = false;
 static std::atomic<std::uint8_t> g_send_requested{0};
+
+// definition for the global IPC status flag.
+// It is declared with 'extern' in diag_app_ipc.h to be made visible to other source files.
+std::atomic<bool> g_ipc_is_ready{false};
+
+// De-initializes the global IPC channels(Rx and Tx) before the application exits.
+static void cleanup_ipc();
 
 /*thread arg*/
 struct th_arg_t {
@@ -87,6 +96,10 @@ static struct service_context_t g_ctx {
 
 static th_arg_t g_thread_arg[SMP_THREAD_NUM_MAX];
 static pthread_t g_thread_tid[SMP_THREAD_NUM_IPC];
+static ipcfhal_chan_t ipcf_generic_ch;
+static bool flag_initialized = false;
+static ipcfhal_chan_t ipcf_generic_ch_tx;
+static bool flag_initialized_tx = false;
 
 static void PrintBuffer(void* pBuff, unsigned int len, int num)
 {
@@ -640,6 +653,138 @@ int main(int argc, char **argv)
 }
 #endif
 
+
+
+
+bool initialize_ipc()
+{
+    bool is_ok = true; 
+    const char *json_path = g_ctx.ipcfhal_config;
+    int32_t ret = 0;
+
+    // --- Initialize RX channel ---
+    if (!flag_initialized)
+    {
+        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch2", &ipcf_generic_ch, json_path);
+        if (ret < 0)
+        {
+            printf("[ERROR] RX channel getchan failed!\n");
+            is_ok = false; // On failure, set the flag to false.
+        }
+
+        if (is_ok) // Only proceed if the previous step was successful.
+        {
+            ret = hb_ipcfhal_init(&ipcf_generic_ch);
+            if (ret < 0) {
+                printf("[ERROR] RX channel init failed!\n");
+                is_ok = false;
+            }
+        }
+
+        if (is_ok)
+        {
+           ret = hb_ipcfhal_config(&ipcf_generic_ch);
+           if (ret < 0) {
+                printf("[ERROR] RX channel config failed!\n");
+                is_ok = false;
+           }
+        }
+
+        if(is_ok) {
+            flag_initialized = true;
+        }
+    }
+
+    // --- Initialize TX channel ---
+    if (!flag_initialized_tx && is_ok) // Only proceed if everything is still ok.
+    {
+        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch3", &ipcf_generic_ch_tx, json_path);
+        if (ret < 0)
+        {
+            printf("[ERROR] TX channel getchan failed!\n");
+            is_ok = false;
+        }
+
+        if (is_ok) 
+        {
+             ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
+            if (ret < 0) { 
+            printf(" Channel[] failed with hb_ipcfhal_init!\n"); 
+             is_ok = false;
+            }
+        }
+
+        if(is_ok)
+        {
+          ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
+          if (ret < 0)
+          {
+            printf("Channel failed with hb_ipcfhal_config!\n");
+             is_ok = false;
+           
+           }  
+        }
+
+        if(is_ok) {
+            flag_initialized_tx = true;
+        }
+    }
+
+    if (is_ok) {
+        printf("[INFO] IPC channels initialized successfully.\n");
+    }
+
+    return is_ok; 
+}
+
+ 
+
+// Implementation of the general request/response function
+int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
+    
+    // 1. Send the request to MCU
+    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), request_msg.size());
+    if (send_ret < 0) {
+        printf(" send to MCU failed!\n");
+        return -1; 
+    }
+
+    // 2. Wait for the response from MCU
+    int32_t timeout_ms = RES_TIMEOUT_VAL;
+    int recv_ret = hb_ipcfhal_recv(response_msg.data(), response_msg.size(), timeout_ms, &ipcf_generic_ch);
+  
+    if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
+     {
+             printf("Recv failed: ret=%d\n",recv_ret);
+
+    } 
+    else if (recv_ret == -IPCF_HAL_E_TIMEOUT)
+    {
+            printf("Recv timeout: ret=%d\n", recv_ret);
+
+    }
+    else 
+    {
+        response_msg.resize(recv_ret); 
+    }
+
+    return recv_ret; // Return the result 
+}
+
+void cleanup_ipc()
+{
+    printf("Cleaning up IPC channels.\n");
+    if (flag_initialized)
+    {
+        hb_ipcfhal_deinit(&ipcf_generic_ch);
+    }
+    if (flag_initialized_tx)
+    {
+        hb_ipcfhal_deinit(&ipcf_generic_ch_tx);
+    }
+}
+
+
 #ifndef DV_TEST
 int main(int argc, char **argv)
 {
@@ -653,6 +798,22 @@ int main(int argc, char **argv)
         ara::core::ErrorCode ec{rt.Error()};
         return EXIT_FAILURE;
     }
+
+    
+     if (initialize_ipc())
+    {
+        // Set the global flag to true only on complete success.
+        g_ipc_is_ready = true;
+        printf(" IPC channels initialized successfully at startup.\n");
+    }
+    else
+    {
+        // If initialization fails, the application exits.
+        fprintf(stderr, "[ERROR] IPC initialization failed. Application exits.\n");
+         return EXIT_FAILURE; // Exit immediately.
+    }
+    
+
 
     auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
     if (signal_ret == SIG_ERR)
@@ -686,6 +847,9 @@ int main(int argc, char **argv)
     }
 
     printf("[INFO] Application shutting down\n");
+
+    // Call cleanup function 
+    cleanup_ipc();
     auto deinit_ret = ara::core::Deinitialize();
     if (deinit_ret.HasValue() == false)
     {
