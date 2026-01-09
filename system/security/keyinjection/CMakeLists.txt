@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.12)
 
 set(EXE_APP_NAME "keyinjection")
 project(${EXE_APP_NAME} LANGUAGES CXX)
@@ -13,6 +13,7 @@ target_include_directories(${EXE_APP_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/inc
 )
 
-target_link_libraries(${EXE_APP_NAME} PUBLIC ${J6B_SDK_PATH}/hbre/libsecure_storage.so)
+find_library(SECURE_STORAGE_LIB secure_storage PATHS ${J6B_SDK_PATH}/hbre)
+target_link_libraries(${EXE_APP_NAME} PUBLIC ${SECURE_STORAGE_LIB})
 
 set_target_properties(${EXE_APP_NAME} PROPERTIES LINK_FLAGS "-Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/${EXE_APP_NAME}.map")
