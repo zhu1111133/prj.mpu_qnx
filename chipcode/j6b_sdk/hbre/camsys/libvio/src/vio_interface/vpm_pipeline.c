@@ -1907,7 +1907,7 @@ int32_t vio_pipeline_get_data(const hb_vio_pipeline_t *vioPipeline, VIO_DATA_TYP
 		if (ret < 0) {
 			/*! <explain> vin get buf failed*/
 			vio_err("vin get buf failed type:%d \n", (int32_t)data_type);
-		} 
+		}
 		break;
 	default:
 		/*! <explain> invalid data type*/
