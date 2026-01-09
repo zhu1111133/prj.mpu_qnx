@@ -1,5 +1,5 @@
 {
-	"param_common": {
+	"param_mirror_common": {
 		"components":[],
 		"fs_type": null,
 		"medium": "nor",
