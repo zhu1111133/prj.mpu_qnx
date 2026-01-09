@@ -24,6 +24,8 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/types.h>
+#include "ota_verify.hpp"
+#include "otaclientpath.hpp"
 namespace bosch
 {
 namespace bsw
@@ -530,6 +532,18 @@ FuncId FuncDownload::diagTransferExit(Message& msg)
     OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
     Log_Info(m_paraRef.log) << "File transfer exit, update resume flag to false";
 
+    int hash_algo = 0x00;
+    std::string packagePath("/ota/bsw/update.zip");
+    std::string signaturePath("/ota/bsw/update.rsa");
+    uint8_t res = signature_verify(hash_algo,packagePath,signaturePath);
+
+    if (res == 0 ){
+        //successs case
+        Log_Info(m_paraRef.log) << "File transfer exit, internal signature verify success";
+    }
+    else{
+        Log_Info(m_paraRef.log) << "File transfer exit, internal signature verify fail";
+    }
     m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagTransferExitRes>());
     return changeSts(StsId::kIdle);
 }

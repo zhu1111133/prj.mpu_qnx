@@ -1,0 +1,309 @@
+#include <string>
+#include <iostream>
+#include <sstream>
+#include <memory>
+#include <vector>
+#include <openssl/evp.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <fstream>
+#include <chrono>
+#include <iomanip>
+
+#include <hb_st_key_manager.h>
+
+#include <hsm_crypto_interface.h>
+
+
+#define FILE_BUFFER_SIZE 10485760 /* 1024*1024*10 */
+
+uint8_t g_rootPubKey[65] = {0x04, 0x64, 0x7C, 0x81, 0xE3, 0x80,
+        0x27, 0x73, 0x49, 0x9B, 0xB1, 0x23, 0x2F, 0x18, 0xCA, 0xD2, 0x6A, 0x61, 0x55, 0x19, 0x2A, 0xFC,
+        0x2B, 0x19, 0x11, 0xD9, 0x4E, 0x14, 0x60, 0x14, 0x90, 0x9E, 0xE6, 0x67, 0x51, 0x1E, 0xB2, 0x69,
+        0x61, 0x3A, 0xF1, 0x99, 0x91, 0xEB, 0xF8, 0x2A, 0x58, 0xB9, 0x78, 0x79, 0x1D, 0xB9, 0x9E, 0xED,
+        0xE3, 0x13, 0xFF, 0xF1, 0x73, 0x58, 0x7E, 0x1B, 0xB7, 0x3E, 0xA0};
+
+std::vector<uint8_t> get_ecdsa_hex(std::string ecdsa_filePath) {
+    std::vector<uint8_t> ecdsa_hex{};
+    std::ifstream file(ecdsa_filePath);
+
+    if (file.is_open()) {
+        std::string line;
+        while (std::getline(file, line, ',')) {
+            std::stringstream ss(line);
+            uint16_t value;
+            ss >> std::hex >> value;
+            ecdsa_hex.push_back(static_cast<uint8_t>(value));
+        }
+
+        file.close();
+        std::cout << std::endl;
+    } else {
+        std::cout << "cannot open the signature file: " << ecdsa_filePath
+                  << std::endl;
+    }
+    return ecdsa_hex;
+}
+
+
+int hsm_engine_pkey_ecdsa_verify(const unsigned char *sig, size_t siglen,
+                                   const unsigned char *tbs, size_t tbslen,
+                                   const uint8_t *key, size_t keylen) {
+    hb_akcipher_config akcipher_config;
+    struct hb_akcipher_params akcipher_param;
+    struct hb_crypto_st context;
+    int ret;
+
+    memset(&akcipher_config, 0, sizeof(hb_akcipher_config));
+    memset(&akcipher_param, 0, sizeof(hb_akcipher_params));
+    
+    // Use the provided key parameter
+    akcipher_config.key = (uint8_t *)key;
+    akcipher_config.keylen = (uint32_t)keylen;
+    akcipher_config.mode = EN_MODE_VERIFY;
+    akcipher_config.algo = TA_ALGO_ECDSA_P256;
+    akcipher_param.algo = TA_ALGO_ECDSA_P256;
+    hb_akcipher_init(&context, &akcipher_config);
+    std::cout << "hb_akcipher_verify\n";
+    ret = (int)hb_akcipher_verify(&context, &akcipher_param, tbs, tbslen, sig,
+                                  siglen);
+    if (ret) {
+        std::cout << "ECDSA P256 verify fail with error code 0x" << std::hex << ret << "\n";
+        return -1;
+    }
+    std::cout << "ECDSA P256 verify success with error code 0x" << std::hex << ret << "\n";
+    return 0;
+}
+
+// Unified function that can handle both file path and array data
+// For file: pass file_path, leave arrayData=nullptr (default)
+// For array: pass empty string for file_path, set arrayData and arraySize
+uint8_t calculateHash(const std::string &file_path, const EVP_MD *hashFunction,
+                      std::vector<uint8_t> &hash_str, 
+                      const uint8_t* arrayData = nullptr, 
+                      size_t arraySize = 0) {
+    uint8_t rv = 1;
+    unsigned int hashLength = EVP_MD_size(hashFunction);
+    hash_str.resize(hashLength);
+    
+    bool isFileMode = (arrayData == nullptr);
+    const auto startTime = std::chrono::high_resolution_clock::now();
+    
+    EVP_MD_CTX *ctx = EVP_MD_CTX_new();
+    if (ctx == nullptr) {
+        std::cout << "Create ctx failed\n";
+        return rv;
+    }
+    
+    if (EVP_DigestInit_ex(ctx, hashFunction, NULL) != 1) {
+        std::cout << "Failed to do EVP_DigestInit_ex.\n";
+        EVP_MD_CTX_free(ctx);
+        return rv;
+    }
+    
+    if (isFileMode) {
+        // File processing mode - retain all original logic
+        const char *temp_file_path = file_path.c_str();
+        if (access(temp_file_path, F_OK) == -1) {
+            std::cout << "File " << temp_file_path << "does not exist\n";
+            EVP_MD_CTX_free(ctx);
+            return rv;
+        }
+        
+        std::ifstream file{temp_file_path, std::ios::binary};
+        if (!(file.is_open())) {
+            std::cout << "Open file" << file_path.c_str() << "failed\n";
+            EVP_MD_CTX_free(ctx);
+            return rv;
+        } else {
+            std::cout << "Open file" << file_path.c_str() << "success\n";
+        }
+        
+        const size_t bufferSize{FILE_BUFFER_SIZE};
+        std::vector<char> buffer(bufferSize);
+        while (file.read(buffer.data(), bufferSize)) {
+            if (EVP_DigestUpdate(ctx, buffer.data(), bufferSize) != 1) {
+                std::cout << "EVP_DigestUpdate failed.\n";
+                file.close();
+                EVP_MD_CTX_free(ctx);
+                return rv;
+            }
+        }
+        
+        if (!file.eof()) {
+            std::cout << "Failed to read file.\n";
+            file.close();
+            EVP_MD_CTX_free(ctx);
+            return rv;
+        }
+        
+        std::streamsize remainingBytes = file.gcount();
+        if (remainingBytes > 0) {
+            if (EVP_DigestUpdate(ctx, buffer.data(), remainingBytes) != 1) {
+                std::cout << "EVP_DigestUpdate failed.\n";
+                file.close();
+                EVP_MD_CTX_free(ctx);
+                return rv;
+            }
+        }
+        file.close();
+    } else {
+        // Array processing mode
+        if (arraySize == 0) {
+            std::cout << "Invalid array size\n";
+            EVP_MD_CTX_free(ctx);
+            return rv;
+        }
+        
+        std::cout << "Processing array data of size " << arraySize << " bytes\n";
+        if (EVP_DigestUpdate(ctx, arrayData, arraySize) != 1) {
+            std::cout << "EVP_DigestUpdate failed.\n";
+            EVP_MD_CTX_free(ctx);
+            return rv;
+        }
+    }
+    
+    // Finalize hash calculation
+    if (EVP_DigestFinal_ex(ctx, hash_str.data(), &hashLength) != 1) {
+        std::cout << "Failed to finalize EVP_DigestFinal_ex.\n";
+        EVP_MD_CTX_free(ctx);
+        return rv;
+    }
+    
+    // Display results
+    if (isFileMode) {
+        std::cout << "Finish to calculate the hash value of file " << file_path << std::endl;
+        std::cout << "SHA(" << file_path << ")= 0x";
+    } else {
+        std::cout << "Finish to calculate the hash value of array data\n";
+        std::cout << "SHA(array_data)= 0x";
+    }
+    
+    // To use only 
+    // for (const auto &element : hash_str) {
+    //     std::cout << std::setfill('0') << std::setw(2) << std::hex
+    //               << static_cast<int>(element);
+    // }
+    // std::cout << std::endl;
+    
+    const auto endTime = std::chrono::high_resolution_clock::now();
+    const auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(
+        endTime - startTime);
+    std::cout << "Time taken:" << std::dec << duration.count()
+              << " milliseconds\n";
+    
+    EVP_MD_CTX_free(ctx);
+    rv = 0;
+    return rv;
+}
+
+uint8_t signature_verify(int hash_alg,
+                         std::string package_file_path,
+                         std::string ecdsa_file_path) {
+    // Define constants for better code maintainability
+    const size_t CERT_SIGNATURE_OFFSET = 223;
+    const size_t CERT_SIGNATURE_SIZE = 64;    // Typical ECDSA P256 signature size
+    const size_t PUBLIC_KEY_OFFSET = 67;
+    const size_t PUBLIC_KEY_SIZE = 65;        // Typical ECDSA P256 public key size (uncompressed)
+    const size_t CONTAINER_SIGNATURE_OFFSET = 287;
+    const size_t CONTENT_END_OFFSET = 222;
+    
+    const std::vector<uint8_t> ecdsa_hex = get_ecdsa_hex(ecdsa_file_path);
+    
+    // Validate minimum required size
+    if (ecdsa_hex.size() < CONTAINER_SIGNATURE_OFFSET + 1) {
+        std::cout << "ECDSA data too small (" << ecdsa_hex.size() << " bytes). Minimum required: " << CONTAINER_SIGNATURE_OFFSET + 1 << " bytes\n";
+        return 1;
+    }
+    
+    // Step 1: Extract certificate signature (bytes 223-286) 64 bytes
+    std::vector<uint8_t> cert_signature_buffer;
+    if (ecdsa_hex.size() >= CERT_SIGNATURE_OFFSET + CERT_SIGNATURE_SIZE) {
+        cert_signature_buffer.assign(ecdsa_hex.begin() + CERT_SIGNATURE_OFFSET, 
+                                   ecdsa_hex.begin() + CERT_SIGNATURE_OFFSET + CERT_SIGNATURE_SIZE);
+    } else {
+        std::cout << "ECDSA data too small for certificate signature extraction\n";
+        return 1;
+    }
+    
+    // Step 2: Extract user certificate without signature (bytes 0-220)
+    std::vector<uint8_t> user_cert_buffer;
+    if (ecdsa_hex.size() >= CONTENT_END_OFFSET + 1) {
+        user_cert_buffer.assign(ecdsa_hex.begin(), ecdsa_hex.end() - CERT_SIGNATURE_SIZE - 3);
+    } else {
+        std::cout << "ECDSA data too small for content extraction\n";
+        return 1;
+    }
+
+    // Step 3: Calculate hash of user certificate without signature
+    std::vector<uint8_t> user_cert_hash;
+    uint8_t hash_result = calculateHash("", EVP_sha256(), user_cert_hash, 
+                                       user_cert_buffer.data(), user_cert_buffer.size());
+    if (hash_result != 0) {
+        std::cout << "Failed to calculate user certificate hash\n";
+        return 1;
+    }
+
+    // Step 4: Verify certificate signature using root public key
+    int verify_result = hsm_engine_pkey_ecdsa_verify(
+        reinterpret_cast<const unsigned char *>(cert_signature_buffer.data()),
+        cert_signature_buffer.size(),
+        reinterpret_cast<const unsigned char *>(user_cert_hash.data()),
+        user_cert_hash.size(),
+        &g_rootPubKey[1],
+        (PUBLIC_KEY_SIZE-1));
+
+    // Step 5: If certificate signature is verified, extract public key and verify container
+    if (verify_result == 0) {
+        std::cout << "Certificate signature verification successful, extracting public key\n";
+        
+        // Extract public key with bounds checking
+        std::vector<uint8_t> public_key_buffer;
+        if (ecdsa_hex.size() >= PUBLIC_KEY_OFFSET + PUBLIC_KEY_SIZE) {
+            public_key_buffer.assign(ecdsa_hex.begin() + PUBLIC_KEY_OFFSET + 1, 
+                                    ecdsa_hex.begin() + PUBLIC_KEY_OFFSET + PUBLIC_KEY_SIZE); //+1 is added to skip the first byte from certificate
+        } else {
+            std::cout << "ECDSA data too small for public key extraction\n";
+            return 1;
+        }
+                
+        std::cout << "Public key extracted successfully, size: " << public_key_buffer.size() << " bytes\n";
+        
+        // Step 6: Calculate hash of the container/package file
+        std::vector<uint8_t> hash_str_container;
+        uint8_t container_hash = calculateHash(package_file_path, EVP_sha256(), hash_str_container);
+        if (container_hash != 0) {
+            std::cout << "Failed to calculate container file hash\n";
+            return 1;
+        }
+        
+        // Step 7: Extract container signature with bounds checking
+        std::vector<uint8_t> container_signature_buffer;
+        if (ecdsa_hex.size() > CONTAINER_SIGNATURE_OFFSET) {
+            container_signature_buffer.assign(ecdsa_hex.begin() + CONTAINER_SIGNATURE_OFFSET, ecdsa_hex.end());
+        } else {
+            std::cout << "ECDSA data too small for container signature extraction\n";
+            return 1;
+        }
+        
+        // Step 8: Verify container signature using extracted public key
+        int verify_result_container = hsm_engine_pkey_ecdsa_verify(
+            reinterpret_cast<const unsigned char *>(container_signature_buffer.data()),
+            container_signature_buffer.size(),
+            reinterpret_cast<const unsigned char *>(hash_str_container.data()),
+            hash_str_container.size(),
+            public_key_buffer.data(),
+            public_key_buffer.size());
+
+        if (verify_result_container == 0) {
+            std::cout << "Container signature verification successful\n";
+            return 0; // Success        
+        } else {
+            std::cout << "Container signature verification failed\n";
+            return 1; // Failure
+        }
+    } else {
+        std::cout << "Certificate signature verification failed\n";
+        return 1; // Failure
+    }
+}

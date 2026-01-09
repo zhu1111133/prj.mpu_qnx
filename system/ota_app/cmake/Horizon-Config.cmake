@@ -17,6 +17,20 @@ function(link_and_include_horizon target)
     target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/hbre/otaupdate/include/)
     target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/hbre/otaupdate/src/inc/)
     target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/hbre/libipc/libipcfhal/include/)
+
+    #/home/xbe3szh/mnt/ws/chipcode/j6b_sdk/hbbin/hsm/j6b/hsm_j6b_keymgt_v2/inc/include/openssl/evp.h
+    target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/hbbin/hsm/j6b/hsm_j6b_keymgt_v2/inc/include/)
+    #/home/xbe3szh/mnt/ws/chipcode/j6b_sdk/hbre/secure_storage/include/hb_st_key_manager.h
+    target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/hbre/secure_storage/include/)
+    #/home/xbe3szh/mnt/ws/chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider/include
+    #/home/xbe3szh/mnt/ws/chipcode/j6b_sdk/hbre/openssl-engine/include/openssl
+    #/home/xbe3szh/mnt/ws/chipcode/j6b_sdk/hbre/openssl-engine/hsm_crypto/include
+    #/home/xbe3szh/mnt/ws/chipcode/j6b_sdk/hbre/openssl-engine/hsm_engine
+    target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/hbre/openssl-engine/include/)
+    target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/hbre/openssl-engine/hsm_crypto/include/)
+    target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/hbre/openssl-engine/hsm_engine/include/)
+    target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/hbre/openssl-engine/hsm_provider/include/)
+
     target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/out/debug-qnx-64/hbrootfs/include/)
     target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/)
     target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/aarch64-linux-gnu/)

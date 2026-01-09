@@ -64,7 +64,7 @@ target_compile_options(${TARGET_NAME} PRIVATE ${COMPILE_OPTIONS_DEFAULT})
 link_and_include_autosar(${TARGET_NAME})
 link_and_include_poco(${TARGET_NAME})
 link_and_include_utility(${TARGET_NAME})
-
+link_and_include_horizon(${SOFTWARE_COMPONENT_NAME})
 
 target_include_directories(${TARGET_NAME} PRIVATE "${CMAKE_BINARY_DIR}/gen/")
 
@@ -75,6 +75,11 @@ if (ENABLE_QNX)
     target_link_libraries(${TARGET_NAME}
             PRIVATE
             c socket
+            ssl
+            crypto
+            #hsm-prov
+            #hsm_crypto
+            #hsm_engine
     )
 else(ENABLE_QNX)
     target_link_libraries(${TARGET_NAME}
