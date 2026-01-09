@@ -204,6 +204,13 @@ Compile in devcontainer and build SW from root
 ./build.sh -P cpj_chery
 ```
 
+#### cpj_isuzu variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P cpj_isuzu
+```
+
 # To build SDK compilation (executing from root of repository)
 
 ```
