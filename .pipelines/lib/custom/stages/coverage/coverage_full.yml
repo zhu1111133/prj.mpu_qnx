@@ -34,6 +34,9 @@ parameters:
 - name: USE_ONPREM_AGENT
   type: boolean
   default: false
+- name: RELEASE_VERSION
+  type: string
+  default: 'none'
 
 stages:
 - stage: coverage_${{ parameters.VARIANT.name }}
@@ -57,15 +60,13 @@ stages:
       container: default_image
       condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
       steps:
-      - checkout: self
-        clean: true
-        path: $(code_repo_name)
-
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
       - template: ../../jobs/coverage/coverage.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           COVERAGE_VARIANT: ${{ coverage_variant }}
           ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverage.artifactory_upload }}
+          RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
 
   - job: generate_ut_and_coverage_summary_reports
     displayName: Generate summary coverage reports

@@ -143,6 +143,7 @@ protected:
     virtual bool parseMsg(const Vector<UInt8>& buffer)
     {
         m_buffer = buffer;
+        m_currentIndex = 0;
         return true;
     };
 

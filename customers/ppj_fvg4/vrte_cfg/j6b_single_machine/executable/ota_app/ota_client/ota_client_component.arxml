@@ -81,6 +81,13 @@
               <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
             </P-PORT-PROTOTYPE>
             <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_SW_Version</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for SW version did 198D</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
               <SHORT-NAME>PP_Program_Dependency_Check</SHORT-NAME>
               <DESC>
                 <L-2 L="FOR-ALL">Port for Programming dependency check rid ff01</L-2>
