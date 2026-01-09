@@ -87,6 +87,7 @@ enum class MsgId : UInt16
     kFuncGetActiveBootChain = 0x002c,
     kFuncChangeBootChain = 0x002d,
     kFuncStopQueryVehicleStatus = 0x002e,
+    kFuncStartQueryVehicleStatus = 0x002f,
     kFuncStartReverting = 0x0030,
     kFuncStartRollbacking = 0x0031,
 
@@ -125,6 +126,7 @@ enum class MsgId : UInt16
     kDiagSlaveFileTransferExit = 0x006b,
 
     kDiagGetActiveBootChain = 0x006c,
+    kDiagVehicleStatusCheck = 0x006d,
 
     // EsmRequester message id
     kEthFWStartUpdate = 0x0070,
@@ -312,6 +314,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kFuncGetActiveBootChain, "kFuncGetActiveBootChain"},
             {MsgId::kFuncChangeBootChain, "kFuncChangeBootChain"},
             {MsgId::kFuncStopQueryVehicleStatus, "kFuncStopQueryVehicleStatus"},
+            {MsgId::kFuncStartQueryVehicleStatus, "kFuncStartQueryVehicleStatus"},
             {MsgId::kFuncStartReverting, "kFuncStartReverting"},
             {MsgId::kFuncStartRollbacking, "kFuncStartRollbacking"},
             {MsgId::kUcmmVehiclePackageTransfer, "kUcmmVehiclePackageTransfer"},
@@ -406,6 +409,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kDiagTransferExit, "kDiagTransferExit"},
             {MsgId::kDiagGetResultInd, "kDiagGetResultInd"},
             {MsgId::kDiagGetActiveBootChain, "kDiagGetActiveBootChain"},
+            {MsgId::kDiagVehicleStatusCheck, "kDiagVehicleStatusCheck"},
             {MsgId::kSecurityCheck, "kSecurityCheck"},
             {MsgId::kSecurityLifeCycle, "kSecurityLifeCycle"},
             {MsgId::kPmIndSwProcessProgress, "kPmIndSwProcessProgress"},
