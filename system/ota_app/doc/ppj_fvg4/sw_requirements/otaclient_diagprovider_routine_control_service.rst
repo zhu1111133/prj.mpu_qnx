@@ -27,6 +27,14 @@ The following chapter describes all requirements for `OTA dia routine control se
 
       Send: 31 01 FF 01
       Recv: 71 01 FF 01 00
+      Byte Description:
+         01      - Response SID (71)
+         02      - subfunction (01)
+         02 & 03 - RID 2 byte (FF 01)
+         04      - programming dependency check result
+            Successful = 0x00,
+            VehicleStatusFail = 0x01,
+            ProgramCounterFail = 0x02, 
 
 .. req-sw:: RoutineControl service for signature verify
    :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_02
