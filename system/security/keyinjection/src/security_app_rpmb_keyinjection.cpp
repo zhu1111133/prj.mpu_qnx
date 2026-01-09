@@ -10,8 +10,6 @@ extern "C" {
 }
 #endif
 
-#include "hb_st_key_manager.h"
-
 constexpr uint16_t KEY_PAYLOAD_SIZE = {520u};
 // Look Up Table for key id, key type and key size
 std::map<uint8_t, std::tuple<uint32_t, uint16_t>> KeyList = 
