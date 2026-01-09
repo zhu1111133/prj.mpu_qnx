@@ -2,6 +2,14 @@
 #include <iostream>
 #include <cstdint>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+#include "hb_st_key_manager.h"
+#ifdef __cplusplus
+}
+#endif
+
 #include "hb_st_key_manager.h"
 
 constexpr uint16_t KEY_PAYLOAD_SIZE = {520u};
@@ -13,11 +21,11 @@ std::map<uint8_t, std::tuple<uint32_t, uint16_t>> KeyList =
 };
 uint16_t key_len = 0;
 uint8_t keyid = 0;
+uint8_t l_InjectedPayload[KEY_PAYLOAD_MAX_LENGTH]  {0u};
 
 namespace security_app {
 
     uint8_t KeyInjectHandle::InitKeyInjection(uint8* f_key_payload) {
-        uint8_t l_InjectedPayload[KEY_PAYLOAD_MAX_LENGTH]  {0u};
         memcpy(f_key_payload, &l_InjectedPayload[0], KEY_PAYLOAD_SIZE);
         // extract key id, key type and key size from key_payload
         key_id = l_InjectedPayload[0];
@@ -37,6 +45,7 @@ namespace security_app {
         if (hb_res != HBST_OK) {
             // return E_GENERAL_ERROR
         }
+        // change state variable to E_KEY_INJECT_INTO_RPMB
         return hb_res;
     }
     
