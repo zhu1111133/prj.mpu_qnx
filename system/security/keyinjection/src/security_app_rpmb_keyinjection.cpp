@@ -2,13 +2,13 @@
 #include <iostream>
 #include <cstdint>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-#include "hb_st_key_manager.h"
-#ifdef __cplusplus
-}
-#endif
+// #ifdef __cplusplus
+// extern "C" {
+// #endif
+// #include "hb_st_key_manager.h"
+// #ifdef __cplusplus
+// }
+// #endif
 
 constexpr uint16_t KEY_PAYLOAD_SIZE = {520u};
 // Look Up Table for key id, key type and key size

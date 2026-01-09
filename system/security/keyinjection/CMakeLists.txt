@@ -13,7 +13,6 @@ target_include_directories(${EXE_APP_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/inc
 )
 
-target_include_directories(${EXE_APP_NAME} PRIVATE ${J6B_SDK_PATH}/hbre/secure_storage/inc)
 target_link_libraries(${EXE_APP_NAME} 
         PUBLIC 
         secure_storage)
