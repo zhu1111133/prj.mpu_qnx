@@ -39,6 +39,7 @@
 #include <optional>
 #include <variant>
 #include <array>
+#include <functional>
 // #include <span>  // c++20
 #ifdef UNIT_TEST
 #include "ara/core/string_view.h"
@@ -100,6 +101,8 @@ template <typename T>
 using Set = std::set<T>;
 
 using ClockType = std::chrono::system_clock;
+
+using InstallTriggerCallback = std::function<void()>;
 
 /* PRQA S 1034 EOF #RB_DEVIATION_PJ-W3_qacpp_1034 */
 #define STUB [[maybe_unused]] const swupdate::debug::Monkey m(__builtin_FILE(), __builtin_FUNCTION(), static_cast<Int32>(__builtin_LINE()), logComponentName())

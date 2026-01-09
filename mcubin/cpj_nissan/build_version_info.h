@@ -29,7 +29,7 @@
 #define RBVINFO_STATUS_TOOLS         0x00
 #define RBVINFO_BUILD_TYPE           0x55
 #define RBVINFO_RESERVED             0xFF
-#define RBVINFO_TAG_CU8              { 'n', 'o', 'n', 'e' }
+#define RBVINFO_TAG_CU8              { 'D', 'F', 'L', '_', 'L', '4', '2', 'P', '_', 'M', 'P', 'C', '4', '_', '2', 'B', 'O', 'X', '_', 'B', 'L', '0', '1', 'V', '3' }
 #define RBVINFO_VARIANT_CU8          { 'u', 'n', 'k', 'n', 'o', 'w', 'n' }
 #define RBVINFO_HOST_CU8             { 'e', 'c', 'b', '1', '4', '2', '2', '7', '6', '4' }
 #define RBVINFO_SEPARATOR_CU8        0x2E

@@ -1,0 +1,12 @@
+diff --git a/hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc b/hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc
+index bfb2aacb5c..f4604b7805 100644
+--- a/hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc
++++ b/hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc
+@@ -154,6 +154,7 @@ service hb_mem_mgr /system/sbin/hb_mem_mgr
+ service mailbox /system/sbin/mailbox
+     depend service fusa
+     waitfor /dev/ipcdrv
++    affinity 3
+     type mailbox_t
+     id 1001 1001
+ 

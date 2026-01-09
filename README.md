@@ -82,7 +82,15 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_lib
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/01_mirror_flip_settingfor2box_hr.0.6.0.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libvpf_src_vpf_isp_tool_hb_isp_internal_data_hr.0.6.0.patch
 
-
+```
+## Arch patches
+Arch patches are provided in these PRs:<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/484<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/485<br>
+```
+git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_qnx_hang_fix.patch --whitespace=nowarn
+```
 ## SECURITY patches
 Security patches were provided in this PR:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/260
@@ -175,12 +183,32 @@ By Default Conan2 is available as part of MPU Dev-container, if Conan1 is needed
 ```
 source /opt/python/conan1/bin/activate
 ```
+#### cpj_byd variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P cpj_byd
+```
 
 #### cpj_ghac variant
 Compile in devcontainer and build SW from root
 
 ```
 ./build.sh -P cpj_ghac
+```
+
+#### cpj_chery variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P cpj_chery
+```
+
+#### cpj_isuzu variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P cpj_isuzu
 ```
 
 # To build SDK compilation (executing from root of repository)

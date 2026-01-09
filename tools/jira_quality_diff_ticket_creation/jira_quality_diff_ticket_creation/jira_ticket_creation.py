@@ -9,8 +9,6 @@
 
 """utility functions to parse quality diff check reports and to manage related jira tickets."""
 
-# from __future__ import annotations
-
 import csv
 import logging
 import os
@@ -24,7 +22,6 @@ from typing import Any
 import fire  # type: ignore[import-untyped]
 import git
 from atlassian import Jira
-from dx_core.utils import jira_utils
 from requests.exceptions import HTTPError
 
 logger = logging.getLogger(__name__)
@@ -41,9 +38,17 @@ JIRA_COVERITY_EPIC_CODE = "MPCGIV-6303"  # JIRA epic for Coverity findings
 
 
 def create_quality_diff_problem_tickets(
-    path_to_file_with_gaps: str, jira_url: str = None, branch_name: str = None, jira_token: str = None
+    path_to_file_with_gaps: str, jira_url: str = None, branch_name: str = None, jira_token: str = None, dry_run: bool = False
 ) -> list:
-    """Checks if tickets exist and creates missing problem tickets."""
+    """Checks if tickets exist and creates missing problem tickets.
+
+    Args:
+        path_to_file_with_gaps: Path to the CSV file with quality issues
+        jira_url: JIRA instance URL (optional)
+        branch_name: Branch name being checked (optional)
+        jira_token: JIRA API token (optional)
+        dry_run: Performs validation without creating tickets
+    """
     problem_string = ""
     if "QacReport" in path_to_file_with_gaps:
         problem_string = "New QAC warning(s) found"
@@ -60,12 +65,12 @@ def create_quality_diff_problem_tickets(
         return []
 
     return create_jira_problem_tickets(
-        path_to_file_with_gaps, jira_url, branch_name, problem_string, jira_token
+        path_to_file_with_gaps, jira_url, branch_name, problem_string, jira_token, dry_run
     )
 
 
 def create_jira_problem_tickets(
-    path_to_file_with_gaps: str, jira_url: str, branch_name: str, problem_string: str, jira_token: str
+    path_to_file_with_gaps: str, jira_url: str, branch_name: str, problem_string: str, jira_token: str, dry_run: bool = False
 ) -> list:
     """Checks if tickets exist and creates missing problem tickets.
 
@@ -84,6 +89,8 @@ def create_jira_problem_tickets(
         jira_url (str): jira url (if empty, uses JIRA_URL default)
         branch_name (str): current branch that is checked (if empty, uses AFFECTED_BRANCH default)
         problem_string (str): string describing the issue briefly
+        jira_token (str): JIRA API token
+        dry_run (bool): If True, performs validation without creating tickets
 
     Returns:
         list[dict]: list of created tickets
@@ -115,7 +122,9 @@ def create_jira_problem_tickets(
                 table_header = line
             else:
                 table_body.append(line)
+
     ticket_dicts: list = []
+    files_with_existing_tickets: list[str] = []  # Track files that already have tickets
     file_path_index: int = _get_index_for_file_path(table_header, problem_string)
     summary_prefix: str = problem_string + " detected in file: "
     existing_tickets_in_system: dict[Any, Any] | None = _get_list_of_existing_tickets_in_system(jira, problem_string)
@@ -153,18 +162,16 @@ def create_jira_problem_tickets(
                             file_path,
                             table_header,
                             [row for row in table_body if file_path in row],
-                            properties["key"],
+                            properties["commit_sha"],
+                            properties["commit_url"],
+                            properties["fullname"],
                             branch_name,
                             problem_string,
                         ),
                         "labels": _create_labels_for_ticket(problem_string),
                         "summary": (summary_prefix + file_path)[:MAX_SUMMARY_LENGTH],
                         "issuetype": {"name": "Problem"},
-                        "versions": (
-                            properties["versions"]
-                            if (len(properties["versions"]) > 0)
-                            else [{"name": current_version}]
-                        ),
+                        "versions": [{"name": current_version}],  # Always use current version
                         "assignee": {"name": properties["user_id"]},
                         "components": [{"name": final_components}],
                         JIRA_TEAM_FIELD: final_team_id,  # Use team ID as string for Team field
@@ -183,11 +190,19 @@ def create_jira_problem_tickets(
                     }
                 }
             )
-        # else:
-        #     print(f"⚠️ Ticket exists for file: {file_path}")
+        else:
+            # Track files with existing tickets (avoid duplicates)
+            if file_path not in files_with_existing_tickets:
+                files_with_existing_tickets.append(file_path)
 
-    return _create_tickets(ticket_dicts, jira)
-    # return [] # Use for debugging assignee issues on pipeline (not create ticket), remove later
+    # Print summary of files with existing tickets (only once)
+    if files_with_existing_tickets:
+        print(f"\n⚠️  Skipped {len(files_with_existing_tickets)} file(s) with existing JIRA tickets:")
+        for file_path in files_with_existing_tickets:
+            print(f"   • {file_path}")
+        print("💡 Please resolve findings in existing tickets first, or verify if already resolved before creating new tickets.\n")
+
+    return _create_tickets(ticket_dicts, jira, dry_run)
 
 
 def _normalize_file_path(file_path: str) -> str:
@@ -391,7 +406,9 @@ def _create_description_for_ticket(
     file_path: str,
     table_header: list[str],
     table_body: list[list[str]],
-    linked_ticket_key: str,
+    commit_sha: str,
+    commit_url: str,
+    full_name: str,
     current_branch: str,
     category: str,
 ) -> str:
@@ -447,7 +464,8 @@ def _create_description_for_ticket(
         # for empty cells jira needs at least a space
         list_of_entries = [" " if row_entry == "" else row_entry for row_entry in row]
         table_string += "|" + "|".join(list_of_entries) + "|\n"
-        
+
+
     return (
         "*Observed result or behavior*:\n"
         f"Quality diff check detected {issue_to_fix.lower()} in the following file:\n"
@@ -460,19 +478,60 @@ def _create_description_for_ticket(
         "*Conditions where it occurred / Performed steps:*\n"
         "Quality diff check was performed on:\n"
         f"* Branch/Commit: {current_branch}\n"
+        f"* File last edited by: {full_name}\n"
+        + (f"* Last commit: {commit_url}\n" if commit_url else "") +
         "-----"
         "\n"
         "~+Additional hints:+~\n"
-        f"~This ticket was created automatically by the 'Quality diff checker and JIRA automation ticket creation' utils.~"
+        f"~This ticket was created automatically by the 'Quality diff checker and JIRA automation ticket creation' util.~"
         "\n"
-        f"~Assignee, affected Version, Team and components were set based on last commit of the file, which in this case was: {linked_ticket_key}.~"
-        "\n"
+        "~Assignee was set based on the last commit that modified this file.~\n"
         "~If you think you were wrongly assigned, then please assign your team problem manager.~"
     )
 
 
-def _create_tickets(ticket_dicts: list[dict], jira: Jira) -> list:
+def _create_tickets(ticket_dicts: list[dict], jira: Jira, dry_run: bool = False) -> list:
     created_tickets = []
+
+    if dry_run:
+        if len(ticket_dicts):
+            print("\n🔍 DRY-RUN MODE - No tickets will be created")
+            print(f"📋 Would create {len(ticket_dicts)} ticket(s):")
+            print()
+            for idx, ticket_dict in enumerate(ticket_dicts, 1):
+                fields = ticket_dict.get('fields', {})
+                summary = fields.get('summary', 'No summary')
+                assignee = fields.get('assignee', {}).get('name', 'Unassigned')
+                description = fields.get('description', '')
+
+                # Extract commit URL & fullname from description
+                commit_url = "N/A"
+                assignee_fullname = ""
+
+                if '* Last commit: ' in description:
+                    # Extract URL from description
+                    import re
+                    match = re.search(r'\* Last commit: (https?://[^\n]+)', description)
+                    if match:
+                        commit_url = match.group(1)
+
+                if '* File last edited by: ' in description:
+                    # Extract fullname from description
+                    match = re.search(r'\* File last edited by: ([^\n]+)', description)
+                    if match:
+                        assignee_fullname = match.group(1)
+
+                if not assignee:
+                    assignee = "N/A"
+
+                print(f"  {idx}. Ticket summary: {summary}")
+                print(f"     Assignee: {assignee} - {assignee_fullname}")
+                print(f"     Last commit associate with problem file:\n     • {commit_url}")
+                print()
+        else:
+            print("🔍 DRY-RUN MODE - No tickets would be created (empty findings list)")
+        return []
+
     if len(ticket_dicts):
         print("Creating new tickets in Jira: ")
         try:
@@ -498,6 +557,7 @@ def _create_tickets(ticket_dicts: list[dict], jira: Jira) -> list:
     return created_tickets
 
 
+
 def _get_list_of_existing_tickets_in_system(jira: Jira, search_term: str ) -> dict[Any, Any] | None:
     query = (
         'project = "'
@@ -517,96 +577,112 @@ def _quality_diff_ticket_exists(existing_tickets_in_system: dict, file_path: str
     return any(file_path in ticket["fields"]["summary"] for ticket in existing_tickets_in_system["issues"])
 
 
-def _get_last_commit_infos(file_path: str, repo: git.Repo) -> dict:
+def _get_last_commit_infos(file_path: str, repo: git.Repo, jira: Jira) -> dict:
+    """Get information from the last commit that modified the file.
+
+    Args:
+        file_path: Path to the file
+        repo: Git repository object
+        jira: JIRA API object for user validation
+
+    Returns:
+        dict: Contains commit_sha, commit_url, and user_id (email-based assignee)
+    """
     commits_list = list(repo.iter_commits(paths=file_path, max_count=1))
 
     # for commit in commits_list:
     #     print(f"\nIterate commits for file {file_path} is {commit.hexsha} with message: {commit.message}")
 
     if commits_list:
-        if isinstance(commits_list[0].message, str):
-            commit_message = commits_list[0].message
-        else:
-            commit_message = (
-                commits_list[0].message.tobytes()
-                if isinstance(commits_list[0].message, memoryview)
-                else commits_list[0].message
-            ).decode()
-        # get the ticket id from the commit message
-        regex_for_ticket_id = re.escape(JIRA_PROJECT) + r"-\d+"
-        regex_search_result = re.search(regex_for_ticket_id, commit_message)
-        ticket_id = ""
-        if regex_search_result:
-            ticket_id = regex_search_result.group()
+        commit = commits_list[0]
+        commit_sha = commit.hexsha
 
-        # getting jira user could provoke http error because of too many requests
-        # that's why we set the assignee user_name as empty and overwrite it later
-        # by using assignee of the ticket
-        # email_address = repo.git.show("-s", "--format=%ae", commits_list[0].hexsha)
-        # jira_search_result = jira.user_find_by_user_string(email_address)
+        # Build commit URL
+        # Get remote URL and construct GitHub commit URL
+        try:
+            remote_url = repo.remotes.origin.url
+            # Handle both SSH and HTTPS URLs
+            if remote_url.startswith('git@'):
+                # Convert git@github.boschdevcloud.com:org/project.git
+                # to https://github.boschdevcloud.com/org/project
+                remote_url = remote_url.replace(':', '/').replace('git@', 'https://')
+            # Remove .git suffix if present
+            if remote_url.endswith('.git'):
+                remote_url = remote_url[:-4]
+            commit_url = f"{remote_url}/commit/{commit_sha}"
+        except:
+            commit_url = f"Commit: {commit_sha}"
 
-        user_name = ""
+        # Get committer email or fullname and search JIRA user based on the info
+        user_id = ""
+        try:
+            # Get the email address and fullname of the last commit author
+            email_address = repo.git.show("-s", "--format=%ae", commit_sha)
+            full_name = repo.git.show("-s", "--format=%an", commit_sha)
 
-        return {"ticket_id": ticket_id, "user_id": user_name}
-    return {}
+            # Try to find JIRA user by email
+            try:
+                jira_users = jira.user_find_by_user_string(email_address)
+                if jira_users and len(jira_users) > 0:
+                    # Check if user is active
+                    username = jira_users[0].get('name', '')
+                    if username and jira.is_active_user(username):
+                        user_id = username # Assign by username and the account still active
+
+                else:
+                    # Fallback to fullname lookup if email not found
+                    # since some user emails will be in this format <nt-id>@bosch.com which is not searchable in JIRA
+
+                    jira_users = jira.user_find_by_user_string(full_name)
+                    if jira_users and len(jira_users) > 0:
+                        username = jira_users[0].get('name', '')
+                        if username and jira.is_active_user(username):
+                            user_id = username
+                    else:
+                        print(f"⚠️  Could not lookup JIRA user for: {full_name}, account may have been deactived. Leaving assignee empty.")
+            except HTTPError as e:
+                logger.error(f"⚠️  Could not lookup JIRA user: {e}")
+        except Exception as e:
+            logger.error(f"⚠️  Could not get commit author email: {e}")
+
+        return {
+            "commit_sha": commit_sha,
+            "commit_url": commit_url,
+            "user_id": user_id,
+            "fullname": full_name
+        }
+
+    print(f"⚠️  No commit history found for file: {file_path}")
+    return {
+        "commit_sha": "",
+        "commit_url": "",
+        "user_id": "",
+        "fullname": ""
+    }
 
 
 def _get_properties_from_last_editor_of_file(file_path: str, jira: Jira, repo: git.Repo) -> dict:
-    """Extracts the necessary information from commit message and attached jira issue.
+    """Get assignee and commit information from the last commit that modified the file.
 
-    If the jira issue cannot be found (e.g. because test tracker is used or some other issue
-    occurred) only key and user_id will be filled and a warning will be displayed in log file.
+    This function extracts the committer's email from git and attempts to find
+    the corresponding JIRA user.
 
     Args:
         file_path (str): path to affected file in repo.
-        jira (Jira): jira api object to get the versions from.
+        jira (Jira): jira api object for user lookup.
         repo (git.Repo): repo to search the file in.
 
     Returns:
-        dict: containing information for the problem ticket like key, team, components,
-              affected version and user id.
+        dict: containing commit_sha, commit_url, and user_id for assignee
     """
-    key = ""
-    team = ""
-    user_id = ""
-    components = []
-    version = []
-    commit_infos = _get_last_commit_infos(file_path, repo)
-    if commit_infos:
-        user_id = commit_infos["user_id"]
-        key = commit_infos["ticket_id"]
+    commit_infos = _get_last_commit_infos(file_path, repo, jira)
 
-        if key:
-            print(f"Found commit associated with ticket {key} for file {file_path}")
-
-            try:
-                jira_issue = jira.get_issue(
-                    key, fields=[JIRA_TEAM_FIELD, "components", "fixVersions", "assignee"]
-                )
-            except HTTPError as err:
-                jira_issue = None
-                logger.warning(
-                    f"Was not able to find {key} in jira. File which is affected is {file_path}. Please check if this is a bug in the tool or due to wrong jira url ({jira.url}): {err}"
-                )
-        else:
-            print(f"⚠️ No commit associated with ticket found for file {file_path}, assignee will not be set.")
-            jira_issue = None
-
-        # extract the team id, component, fixVersion and assignee from jira issue mentioned in commit message
-        if jira_issue:
-            if JIRA_TEAM_FIELD in jira_issue["fields"] and jira_issue["fields"][JIRA_TEAM_FIELD]:
-                team = str(jira_issue["fields"][JIRA_TEAM_FIELD]["id"])
-            if "components" in jira_issue["fields"]:
-                components = jira_issue["fields"]["components"]
-            if "fixVersions" in jira_issue["fields"]:
-                version = jira_issue["fields"]["fixVersions"]
-            if (
-                "assignee" in jira_issue["fields"]
-                and jira_issue["fields"]["assignee"]
-                and jira.is_active_user(jira_issue["fields"]["assignee"]["name"])
-            ):
-                user_id = jira_issue["fields"]["assignee"]["name"]
-    return {"key": key, "team": team, "components": components, "versions": version, "user_id": user_id}
+    return {
+        "commit_sha": commit_infos.get("commit_sha", ""),
+        "commit_url": commit_infos.get("commit_url", ""),
+        "user_id": commit_infos.get("user_id", ""),
+        "fullname": commit_infos.get("fullname", "")
+    }
 
 
 def _get_current_version(jira: Jira) -> str:
