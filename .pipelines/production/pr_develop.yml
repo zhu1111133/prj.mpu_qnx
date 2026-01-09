@@ -398,7 +398,7 @@ parameters:
 
     - name: cpj_msil
       build:
-        enabled: false
+        enabled: true
         setup_env: ../../../custom/jobs/build/setup_env_build.yml
         docker_image: default_image
         pool: default_pool
