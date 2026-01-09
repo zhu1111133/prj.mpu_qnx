@@ -77,6 +77,9 @@ steps:
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) qac full ${{parameters.QAC_VARIANT}} --cli-config-path $(cli_config_path) --no-use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
   displayName: QAC full check ${{parameters.QAC_VARIANT}}
+  env:
+    TERM: xterm-256color
+    TERMINFO: /etc/terminfo
 
 - script: |
     set -exo pipefail
