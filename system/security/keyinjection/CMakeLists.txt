@@ -14,6 +14,6 @@ target_include_directories(${EXE_APP_NAME} PRIVATE
 )
 
 target_include_directories(${EXE_APP_NAME} PRIVATE ${J6B_SDK_PATH}/hbre/secure_storage/inc)
-target_link_libraries(${EXE_APP_NAME} PUBLIC ${J6B_SDK_PATH}/hbre/libsecure_storage.so)
-
-set_target_properties(${EXE_APP_NAME} PROPERTIES LINK_FLAGS "-Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/${EXE_APP_NAME}.map")
+target_link_libraries(${EXE_APP_NAME} 
+        PUBLIC 
+        secure_storage)
