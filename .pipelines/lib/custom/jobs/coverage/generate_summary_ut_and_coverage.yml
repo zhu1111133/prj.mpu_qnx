@@ -44,8 +44,20 @@ parameters:
   default: false
 
 steps:
-- ${{ if ne(parameters.VARIANT.coverage.setup_env, 'none') }}:
+# By default, if setup_env is not defined, use the default setup_env_coverage.yml
+- ${{ if parameters.VARIANT.coverage.setup_env }}:
   - template: ${{ parameters.VARIANT.coverage.setup_env }}
+    parameters:
+      VARIANT: ${{ parameters.VARIANT }}
+
+- ${{ else }}:
+  - bash: |
+      echo "##[section]Coverage setup environment"
+      echo "Setup environment step for coverage jobs is not defined; default setup environment will be used"
+    displayName: Coverage default setup environment
+  - template: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
+    parameters:
+      VARIANT: ${{ parameters.VARIANT }}
 
 - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
   - template: ../../../sofa/jobs/utils/download_and_prepare_release_artifacts.yml
@@ -148,4 +160,4 @@ steps:
   - template: ../../../sofa/jobs/utils/publish_artifacts_to_artifactory.yml
     parameters:
       source_file_pattern: "coverage_reports/${{ parameters.VARIANT.name }}/**"
-      target_repo_path: mpc4-generic-release-local/prj.mcu_bsw/release_quality_artifacts/$(RELEASE_VERSION)/coverage/
+      target_repo_path: $(artifactory_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/coverage/

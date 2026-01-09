@@ -46,9 +46,20 @@ parameters:
   default: 'none'
 
 steps:
+# By default, if setup_env is not defined, use the default setup_env_unittest.yml
+- ${{ if parameters.VARIANT.unittests.setup_env }}:
+  - template: ${{ parameters.VARIANT.unittests.setup_env }}
+    parameters:
+      VARIANT: ${{ parameters.VARIANT }}
 
-  - ${{ if ne(parameters.VARIANT.unittests.setup_env, 'none') }}:
-    - template: ${{ parameters.VARIANT.unittests.setup_env }}
+- ${{ else }}:
+  - bash: |
+      echo "##[section]Unittest setup environment"
+      echo "Setup environment step for unittest jobs is not defined; default setup environment will be used"
+    displayName: Unittest default setup environment
+  - template: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+    parameters:
+      VARIANT: ${{ parameters.VARIANT }}
 
   - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
     - template: ../../../sofa/jobs/utils/download_and_prepare_release_artifacts.yml

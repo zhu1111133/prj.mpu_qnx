@@ -1,0 +1,41 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+- name: CONANFILE_PATH
+  type: string
+  default: '.'
+
+- name: CONAN_REMOTE
+  type: string
+  default: mpc4-release
+
+steps:
+  - script: |
+      # Setup for Conan 1
+      set -eo pipefail
+      echo "Activate Conan 1 environment"
+      source /opt/python/conan1/bin/activate
+      export CONAN_HOME=${HOME}/.conan
+      mkdir -p ${CONAN_HOME}
+      mkdir -p $(CCACHE_DIR)
+      mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
+      echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
+      echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
+      echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${HOME}/.conan/global.conf
+      CONAN_HOME=${HOME}/.conan .devcontainer/setup_conan.sh
+      conan remote list
+      
+      # Upload Conan package
+      NAME=$(conan inspect ${{ parameters.CONANFILE_PATH }} --raw name)
+      VERSION=$(conan inspect ${{ parameters.CONANFILE_PATH }} --raw version)
+      USER=$(conan inspect ${{ parameters.CONANFILE_PATH }} --raw user)
+      CHANNEL=$(conan inspect ${{ parameters.CONANFILE_PATH }} --raw channel)
+      PACKAGE_INFO="$NAME/$VERSION@$USER/$CHANNEL"
+      echo "$PACKAGE_INFO"
+      conan upload "$PACKAGE_INFO" -r=${{ parameters.CONAN_REMOTE }} --all --confirm
+    displayName: 'Upload conan package from conanfile'
