@@ -21,7 +21,7 @@ The following chapter describes all requirements for `OTA dia write data by iden
    :da_status: Submitted
    :da_verification_criteria: a) ECU power up
                               b) Enter into Default/Extended session/programming session
-                              c) Enter 2E F1 84 <fingerprint data>
+                              c) Enter 2E F1 84 <10 byte fingerprint data>
                               d) Expected response is 6E F1 84
    :da_cfr_index: Low
 
