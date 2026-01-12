@@ -30,4 +30,14 @@ target_include_directories(${EXE_APP_NAME}
         ${CMAKE_CURRENT_SOURCE_DIR}/inc
 )
 
-target_link_libraries(${EXE_APP_NAME} PUBLIC ${DRIVE_UPDATE_LIB_DIRS}libsecure_storage.so)
+target_link_libraries(${EXE_APP_NAME} 
+        PUBLIC 
+        teec
+        hsm_engine
+        hsm_crypto
+        hb_crypto
+        crypto
+        secure_storage
+        )
+
+#target_link_libraries(${EXE_APP_NAME} PUBLIC ${DRIVE_UPDATE_LIB_DIRS}libsecure_storage.so)
