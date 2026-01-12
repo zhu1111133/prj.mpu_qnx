@@ -1,4 +1,0 @@
-include(ut_gcc)
-
-[conf]
-user.mpc4_mpu:code_coverage_enabled=True
