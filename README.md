@@ -93,6 +93,7 @@ git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_bind_mailb
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_qnx_hang_fix.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk/hardware/camsys/ sdk_patches/arch_patches/0001-feat-isp-RAT-10032-Optimize-Power-Bist-
 memory.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk/hardware/basesys-qnx/ sdk_patches/arch_patches/arch_ram_opt_threadstack.patch
 ```
 ## SECURITY patches
 Security patches were provided in this PR:<br>
