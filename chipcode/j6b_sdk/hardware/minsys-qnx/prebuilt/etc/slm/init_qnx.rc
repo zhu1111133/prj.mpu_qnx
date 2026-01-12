@@ -82,11 +82,11 @@ service regmap /sbin/regmap
     depend service secpolpush
 
 # Disable the comment to enable the Supplier Memory test for EMMC 
-#service emmcdvtestapp /sbin/emmcdvtestapp
-#    depend emmc
-#    depend service slog
-#    depend service mount
-#    depend service secpolpush
+service emmcdvtestapp /sbin/emmcdvtestapp
+    depend emmc
+    depend service slog
+    depend service mount
+    depend service secpolpush
 
 service interrupt /system/sbin/interrupt
     waitfor /dev/irq_router
