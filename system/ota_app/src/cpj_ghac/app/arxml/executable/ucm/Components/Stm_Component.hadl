@@ -1,8 +1,0 @@
-import RB.VRTE.StateManagement.UpdateRequest
-
-package ucm_app {
-		component Stm_SWC {
-            require RP_UpdateRequest for UpdateRequest
-			}
-			
-}

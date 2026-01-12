@@ -1,7 +1,0 @@
-import Diag.ClearDtc.Interfaces.Svi_DiagClearDtc
-
-package ota_app {	
-		component Diag_Cdt_SWC {
-				  require RP_Svi_DiagClearDtc for Svi_DiagClearDtc
-			}
-}
