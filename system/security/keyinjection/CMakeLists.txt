@@ -3,34 +3,29 @@ cmake_minimum_required(VERSION 3.12)
 set(EXE_APP_NAME "keyinjection")
 project(${EXE_APP_NAME} LANGUAGES CXX)
 set(ROOT_PROJECT_PATH "$ENV{ROOT_PROJECT_PATH}")
+set(DRIVE_UPDATE_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
+set(DRIVE_UPDATE_DEV_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
 
 set(J6B_SDK_PATH ${ROOT_PROJECT_PATH}/chipcode/j6b_sdk)
 
 add_executable(${EXE_APP_NAME}
                ${CMAKE_CURRENT_SOURCE_DIR}/src/security_app_rpmb_keyinjection.cpp)
 
-TARGET_LINK_DIRECTORIES(
-        ${EXE_APP_NAME}
-        PUBLIC
-        $ENV{OUTPUT_HBROOTFS_DIR}/usr/lib
-        $ENV{SRC_INSTALL_DIR}/lib
-        $ENV{QNX_TARGET}/aarch64le/lib
-        $ENV{QNX_TARGET}/aarch64le/usr/lib
-    )
+target_link_directories(${EXE_APP_NAME} PUBLIC ${DRIVE_UPDATE_LIB_DIRS})
+target_include_directories(${EXE_APP_NAME} PUBLIC ${J6B_SDK_PATH}/hbre/secure_storage/include/)
+target_include_directories(${EXE_APP_NAME} PUBLIC ${J6B_SDK_PATH}/out/debug-qnx-64/hbrootfs/include/)
+target_include_directories(${EXE_APP_NAME} PUBLIC ${J6B_SDK_PATH}/out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/)
+target_include_directories(${EXE_APP_NAME} PUBLIC ${J6B_SDK_PATH}/out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/aarch64-linux-gnu/)
+if(QNX)
+    target_include_directories(${EXE_APP_NAME} PUBLIC ${J6B_SDK_PATH}/install/usr/include)
+endif(QNX)
 
 target_include_directories(${EXE_APP_NAME} 
         PUBLIC
         $ENV{OUTPUT_HBROOTFS_DIR}/include/
+        ${J6B_SDK_PATH}/hbre/secure_storage/include/
     PRIVATE 
         ${CMAKE_CURRENT_SOURCE_DIR}/inc
 )
 
-target_link_libraries(${EXE_APP_NAME} 
-        PUBLIC 
-        teec
-        hsm_engine
-        hsm_crypto
-        hb_crypto
-        crypto
-        secure_storage
-        )
+target_link_libraries(${EXE_APP_NAME} PUBLIC ${DRIVE_UPDATE_LIB_DIRS}/libsecure_storage.so)
