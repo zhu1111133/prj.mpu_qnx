@@ -3,13 +3,15 @@ cmake_minimum_required(VERSION 3.12)
 set(EXE_APP_NAME "keyinjection")
 project(${EXE_APP_NAME} LANGUAGES CXX)
 set(ROOT_PROJECT_PATH "$ENV{ROOT_PROJECT_PATH}")
-set(DRIVE_UPDATE_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
-set(DRIVE_UPDATE_DEV_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
+set(TARGET_PLATFORMS_OS "qnx_aarch64")
+set(DRIVE_UPDATE_LIB_DIRS ${ROOT_PROJECT_PATH}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
+set(DRIVE_UPDATE_DEV_LIB_DIRS ${ROOT_PROJECT_PATH}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
 
 set(J6B_SDK_PATH ${ROOT_PROJECT_PATH}/chipcode/j6b_sdk)
 
 add_executable(${EXE_APP_NAME}
-               ${CMAKE_CURRENT_SOURCE_DIR}/src/security_app_rpmb_keyinjection.cpp)
+               ${CMAKE_CURRENT_SOURCE_DIR}/src/security_app_rpmb_keyinjection.cpp
+               )
 
 target_link_directories(${EXE_APP_NAME} PUBLIC ${DRIVE_UPDATE_LIB_DIRS})
 target_include_directories(${EXE_APP_NAME} PUBLIC ${J6B_SDK_PATH}/hbre/secure_storage/include/)
