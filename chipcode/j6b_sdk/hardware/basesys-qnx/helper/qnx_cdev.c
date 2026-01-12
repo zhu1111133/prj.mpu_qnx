@@ -356,7 +356,7 @@ static void init_default_attr(pthread_attr_t *attr)
 		pthread_attr_setschedpolicy(attr, SCHED_FIFO);
 		param.sched_priority = DEFAULT_DISPATCH_PRIORITY;
 		pthread_attr_setschedparam(attr, &param);
-		pthread_attr_setstacksize(attr, 64 * 1024);
+		pthread_attr_setstacksize(attr, 64 * 1024 * 2);
 		pthread_attr_setinheritsched(attr, PTHREAD_EXPLICIT_SCHED);
 		init_flag = 1;
 	}
@@ -624,7 +624,6 @@ int32_t qnx_drv_start_irqthread(uint32_t irq, const char *name, irq_handler_t dr
 {
 	int32_t ret = 0;
 	struct sched_param parm;
-	pthread_attr_t pattr;
 
 	struct comm_irq_param_s *p = calloc(1, sizeof(struct comm_irq_param_s));
 	if (p == NULL )
@@ -639,13 +638,7 @@ int32_t qnx_drv_start_irqthread(uint32_t irq, const char *name, irq_handler_t dr
 	osal_mutex_init(&p->irq_mutex);
 	atomic_set(&p->int_mask, 1);
 
-	ret = pthread_attr_init(&pattr);
-	if (ret != 0) {
-		osal_pr_err("failed to init pthread attr, ret %d\n", ret);
-		return ret;
-	}
-	
-	ret = pthread_create(&p->tid, &pattr, common_irq_thread, p);
+	ret = pthread_create(&p->tid, NULL, common_irq_thread, p);
 	if (ret < 0) {
 		osal_pr_err("Failed to create irq thread, ret:%d \n", ret);
 		free(p);
