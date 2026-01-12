@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <FILE-INFO-COMMENT>
+    <SDGS>
+      <SDG GID="xAAP">
+        <SD GID="GENERATED">TRUE</SD>
+        <SD GID="GENERATOR">Hadl2Arxml</SD>
+        <SD GID="SOURCE">ota_client_component.hadl</SD>
+      </SDG>
+    </SDGS>
+  </FILE-INFO-COMMENT>
   <AR-PACKAGES>
     <AR-PACKAGE>
       <SHORT-NAME>ota_app</SHORT-NAME>
@@ -68,6 +77,13 @@
               <SHORT-NAME>PP_Program_Success_Num</SHORT-NAME>
               <DESC>
                 <L-2 L="FOR-ALL">Port for Number of programming successes did f0f3</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_SW_Version</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for SW version did 198D</L-2>
               </DESC>
               <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
             </P-PORT-PROTOTYPE>
