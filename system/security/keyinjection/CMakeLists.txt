@@ -9,8 +9,6 @@ set(J6B_SDK_PATH ${ROOT_PROJECT_PATH}/chipcode/j6b_sdk)
 add_executable(${EXE_APP_NAME}
                ${CMAKE_CURRENT_SOURCE_DIR}/src/security_app_rpmb_keyinjection.cpp)
 
-link_directories(${J6B_SDK_PATH}/hbre/secure_storage/lib)
-
 target_include_directories(${EXE_APP_NAME} PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/inc
     ${J6B_SDK_PATH}/hbre/secure_storage/include
