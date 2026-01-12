@@ -15,8 +15,10 @@ target_include_directories(${EXE_APP_NAME} PUBLIC
 
 target_link_libraries(${EXE_APP_NAME} 
         PUBLIC 
+        teec
         hsm_engine
         hsm_crypto
         hb_crypto
+        crypto
         secure_storage
         )

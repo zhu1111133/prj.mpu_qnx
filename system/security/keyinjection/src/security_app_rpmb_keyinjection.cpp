@@ -1,9 +1,7 @@
 #include "security_app_rpmb_keyinjection.hpp"
 #include <iostream>
 #include <cstdint>
-extern "C" {
-#include "hb_st_key_manager.h"
-}
+#include "hb_key_manager.h"
 
 constexpr uint16_t KEY_PAYLOAD_SIZE = {520u};
 // Look Up Table for key id, key type and key size
