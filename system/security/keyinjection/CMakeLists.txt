@@ -11,13 +11,14 @@ add_executable(${EXE_APP_NAME}
 
 target_include_directories(${EXE_APP_NAME} PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/inc
-    ${J6B_SDK_PATH}/hbre/secure_storage/include
 )
 
 target_link_libraries(${EXE_APP_NAME} 
         PUBLIC 
+        teec
         hsm_engine
         hsm_crypto
         hb_crypto
+        crypto
         secure_storage
         )
