@@ -88,10 +88,13 @@ Arch patches are provided in these PRs:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/484<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/485<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/524<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/530<br>
 ```
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_qnx_hang_fix.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_ram_opt_threadstack.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk/hardware/camsys/ sdk_patches/arch_patches/0001-feat-isp-RAT-10032-Optimize-Power-Bist-
+memory.patch --whitespace=nowarn
 ```
 ## SECURITY patches
 Security patches were provided in this PR:<br>
