@@ -80,9 +80,9 @@ static const cmd_info_t cmd_info[44u] = {
 };
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
-static const uint32_t hardware_size = 251u;
+static const uint32_t hardware_size = 265u;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-static const hardware_info_t hardware_info[251u] = {
+static const hardware_info_t hardware_info[265u] = {
    {"Pipeline/Bypass input formatter", 0xe040, 1, 2, 2, 32},
    {"Pipeline/Bypass channel switch", 0xe040, 1, 3, 3, 32},
    {"Pipeline/Bypass video test gen", 0xe040, 1, 4, 4, 32},
@@ -231,6 +231,7 @@ static const hardware_info_t hardware_info[251u] = {
    {"Iridix/roi_ver_end", 0xe46c, 1, 0, 15, 32},
    {"Iridix/filter_mux", 0xe470, 1, 0, 0, 32},
    {"Iridix/svariance", 0xe470, 1, 8, 11, 32},
+   {"Iridix/ivariance", 0xe470, 1, 12, 15, 32},
    {"Iridix/bright_pr", 0xe470, 1, 16, 23, 32},
    {"Iridix/contrast", 0xe470, 1, 24, 31, 32},
    {"Iridix/dark_enh", 0xe474, 1, 0, 15, 32},
@@ -241,6 +242,8 @@ static const hardware_info_t hardware_info[251u] = {
    {"Iridix/Gain B", 0xe48c, 1, 0, 11, 32},
    {"Iridix/Fwd Alpha", 0xe490, 1, 0, 17, 32},
    {"Iridix/Rev Alpha", 0xe494, 1, 0, 17, 32},
+   {"Iridix/luma_th", 0xe498, 1, 0, 23, 32},
+   {"Iridix/luma_slope", 0xe49c, 1, 0, 15, 32},
    {"Iridix/Iridix LUT Asymmetry LUT", 0xf900, 65, 0, 31, 32},
    {"Demosaic/VH Slope", 0xe4c0, 1, 0, 7, 32},
    {"Demosaic/AA Slope", 0xe4c4, 1, 0, 7, 32},
@@ -323,17 +326,28 @@ static const hardware_info_t hardware_info[251u] = {
    {"White Balance/Gain 01", 0xe3c4, 1, 0, 11, 32},
    {"White Balance/Gain 10", 0xe3c8, 1, 0, 11, 32},
    {"White Balance/Gain 11", 0xe3cc, 1, 0, 11, 32},
-   {"RGGB Start", 0xe018, 1, 0, 1, 32},
+   {"Top/RGGB Start", 0xe018, 1, 0, 1, 32},
    {"Digital Gain/Gain", 0xe348, 1, 0, 14, 32},
    {"Digital Gain/Offset", 0xe34c, 1, 0, 23, 32},
    {"Digital Gain Iridix/Gain", 0xe3a8, 1, 0, 14, 32},
    {"Digital Gain Iridix/Offset", 0xe3ac, 1, 0, 23, 32},
    {"Hardware Register Dump 0", 0x0, 0x4000, 0, 31, 32},
    {"Hardware Register Dump 1", 0x10000, 0x4000, 0, 31, 32},
-   {"Histogram Mem", 0x8000, 2640, 0, 31, 32},
-   {"Histogram1 switch", 0x10, 0, 1, 32},
-   {"Histogram1 ISP switch", 0xe050, 0, 1, 32},
-   {"Histogram1 plane mode", 0xefc0, 8, 10, 32},
+   {"Histogram Mem/Data", 0x8000, 2640, 0, 31, 32},
+   {"Pipeline Frontend/Histogram1 switch", 0x10, 1, 0, 1, 32},
+   {"Pipeline/AWB switch", 0xe04c, 1, 0, 1, 32},
+   {"Pipeline/Histogram1 ISP switch", 0xe050, 1, 0, 1, 32},
+   {"Metering Hist 1/skip x", 0xefc0, 1, 0, 2, 32},
+   {"Metering Hist 1/offset x", 0xefc0, 1, 3, 3, 32},
+   {"Metering Hist 1/skip y", 0xefc0, 1, 4, 6, 32},
+   {"Metering Hist 1/offset y", 0xefc0, 1, 7, 7, 32},
+   {"Metering Hist 1/Plane mode", 0xefc0, 1, 8, 10, 32},
+   {"Metering Hist 1/scale bottom", 0xefc4, 1, 0, 3, 32},
+   {"Metering Hist 1/scale top", 0xefc4, 1, 4, 7, 32},
+   {"Statistics/AWB stats mode", 0xecc0, 1, 16, 16, 32},
+   {"Statistics/AWB RG", 0xecf0, 1, 0, 11, 32},
+   {"Statistics/AWB BG", 0xecf4, 1, 0, 11, 32},
+   {"Statistics/AWB SUM", 0xecf8, 1, 0, 31, 32},
 };
 
 
