@@ -78,6 +78,11 @@ function install_package()
         mkdir -p ${RB_INSTALL_PATH}/opt/camera_dv_test/
         cp -rfP "${ROOT_PROJECT_PATH}/test/camera_dv_test/." "${RB_INSTALL_PATH}/opt/camera_dv_test/"
     fi
+    if [ "$RB_CUSTOMER_NAME" = "cpj_isuzu" ]; then
+        cp -f arch/$TARGET_ARCHITECTURE/init_isuzu.sh ${RB_INSTALL_PATH}/opt/init.sh
+    else
+        cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
+    fi  
 }
 
 function update_software_version()
