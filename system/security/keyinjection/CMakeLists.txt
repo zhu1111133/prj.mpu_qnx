@@ -3,9 +3,15 @@ cmake_minimum_required(VERSION 3.12)
 set(EXE_APP_NAME "keyinjection")
 project(${EXE_APP_NAME} LANGUAGES CXX)
 set(ROOT_PROJECT_PATH "$ENV{ROOT_PROJECT_PATH}")
-# set(TARGET_PLATFORMS_OS "qnx_aarch64")
-# set(DRIVE_UPDATE_LIB_DIRS ${ROOT_PROJECT_PATH}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
-# set(DRIVE_UPDATE_DEV_LIB_DIRS ${ROOT_PROJECT_PATH}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
+message(STATUS "Root directory:  ${ROOT_PROJECT_PATH}")
+
+
+set(TARGET_PLATFORMS_OS "qnx_aarch64")
+message(STATUS "Target Platform OS:  ${TARGET_PLATFORMS_OS}")
+set(DRIVE_UPDATE_LIB_DIRS ${ROOT_PROJECT_PATH}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
+message(STATUS "Drive Update:  ${DRIVE_UPDATE_LIB_DIRS}")
+set(DRIVE_UPDATE_DEV_LIB_DIRS ${ROOT_PROJECT_PATH}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
+message(STATUS "Drive dev Update:  ${DRIVE_UPDATE_DEV_LIB_DIRS}")
 
 set(J6B_SDK_PATH ${ROOT_PROJECT_PATH}/chipcode/j6b_sdk)
 
@@ -29,15 +35,6 @@ target_include_directories(${EXE_APP_NAME}
     PRIVATE 
         ${CMAKE_CURRENT_SOURCE_DIR}/inc
 )
+message(STATUS "Ouput folder:  ${OUTPUT_HBROOTFS_DIR}")
 
-target_link_libraries(${EXE_APP_NAME} 
-        PUBLIC 
-        -lteec
-        -lhsm_engine
-        -lhsm_crypto
-        -lhb_crypto
-        -lcrypto
-        -lsecure_storage
-        )
-
-# target_link_libraries(${EXE_APP_NAME} PUBLIC ${DRIVE_UPDATE_LIB_DIRS}libsecure_storage.so)
+target_link_libraries(${EXE_APP_NAME} PUBLIC ${DRIVE_UPDATE_LIB_DIRS}libsecure_storage.so)
