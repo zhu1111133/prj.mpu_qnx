@@ -174,7 +174,7 @@ parameters:
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
         quality_diff_check: false
-        jira_ticket_automation: flase
+        jira_ticket_automation: false
         quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
