@@ -1,30 +1,3 @@
-From 3c3fb181eafde22027f7e3010d927cb8ad59bcf4 Mon Sep 17 00:00:00 2001
-From: "Lakshmi Shetty (MS/PJ-ECC1-CA-XC)" <Lakshmi@in.bosch.com>
-Date: Mon, 12 Jan 2026 11:24:44 +0530
-Subject: [PATCH 1/2] MPCGIV-13262 Nor Layout changes
-
----
- .../j6/partition_config_files/j6b-gpt.json    |  7 +++++
- .../sub_config/bosch_nvm.json                 | 11 ++++++++
- .../sub_config/ffdc.json                      | 11 ++++++++
- .../sub_config/noota.json                     |  2 +-
- .../sub_config/param_mirror.json              | 11 ++++++++
- .../sub_config/plant_mode.json                | 11 ++++++++
- .../sub_config/reserved_1.json                | 11 ++++++++
- .../sub_config/reserved_2.json                | 11 ++++++++
- .../sub_config/static_config.json             | 11 ++++++++
- hbbin/fpt/fips/fpt.json                       | 28 +++++++++++++++++++
- hbbin/fpt/fips/fpt_L0.json                    | 28 +++++++++++++++++++
- hbbin/fpt/fips/fpt_nose.json                  | 28 +++++++++++++++++++
- 12 files changed, 169 insertions(+), 1 deletion(-)
- create mode 100644 device/horizon/j6/partition_config_files/sub_config/bosch_nvm.json
- create mode 100644 device/horizon/j6/partition_config_files/sub_config/ffdc.json
- create mode 100644 device/horizon/j6/partition_config_files/sub_config/param_mirror.json
- create mode 100644 device/horizon/j6/partition_config_files/sub_config/plant_mode.json
- create mode 100644 device/horizon/j6/partition_config_files/sub_config/reserved_1.json
- create mode 100644 device/horizon/j6/partition_config_files/sub_config/reserved_2.json
- create mode 100644 device/horizon/j6/partition_config_files/sub_config/static_config.json
-
 diff --git a/device/horizon/j6/partition_config_files/j6b-gpt.json b/device/horizon/j6/partition_config_files/j6b-gpt.json
 index dee682ba4..c926d04ae 100644
 --- a/device/horizon/j6/partition_config_files/j6b-gpt.json
@@ -45,7 +18,7 @@ index dee682ba4..c926d04ae 100644
  	"veeprom": "veeprom_common",
 diff --git a/device/horizon/j6/partition_config_files/sub_config/bosch_nvm.json b/device/horizon/j6/partition_config_files/sub_config/bosch_nvm.json
 new file mode 100644
-index 000000000..cd2e96a88
+index 000000000..360e7f163
 --- /dev/null
 +++ b/device/horizon/j6/partition_config_files/sub_config/bosch_nvm.json
 @@ -0,0 +1,11 @@
@@ -60,10 +33,9 @@ index 000000000..cd2e96a88
 +		"size": "1024k"
 +	}
 +}
-\ No newline at end of file
 diff --git a/device/horizon/j6/partition_config_files/sub_config/ffdc.json b/device/horizon/j6/partition_config_files/sub_config/ffdc.json
 new file mode 100644
-index 000000000..1d760303a
+index 000000000..04fa34408
 --- /dev/null
 +++ b/device/horizon/j6/partition_config_files/sub_config/ffdc.json
 @@ -0,0 +1,11 @@
@@ -78,7 +50,6 @@ index 000000000..1d760303a
 +		"size": "32k"
 +	}
 +}
-\ No newline at end of file
 diff --git a/device/horizon/j6/partition_config_files/sub_config/noota.json b/device/horizon/j6/partition_config_files/sub_config/noota.json
 index 6924f246d..dc161050f 100644
 --- a/device/horizon/j6/partition_config_files/sub_config/noota.json
@@ -93,7 +64,7 @@ index 6924f246d..dc161050f 100644
  }
 diff --git a/device/horizon/j6/partition_config_files/sub_config/param_mirror.json b/device/horizon/j6/partition_config_files/sub_config/param_mirror.json
 new file mode 100644
-index 000000000..1ba8ec281
+index 000000000..70288d5a7
 --- /dev/null
 +++ b/device/horizon/j6/partition_config_files/sub_config/param_mirror.json
 @@ -0,0 +1,11 @@
@@ -108,10 +79,9 @@ index 000000000..1ba8ec281
 +		"size": "32k"
 +	}
 +}
-\ No newline at end of file
 diff --git a/device/horizon/j6/partition_config_files/sub_config/plant_mode.json b/device/horizon/j6/partition_config_files/sub_config/plant_mode.json
 new file mode 100644
-index 000000000..727540b9f
+index 000000000..b5b54b417
 --- /dev/null
 +++ b/device/horizon/j6/partition_config_files/sub_config/plant_mode.json
 @@ -0,0 +1,11 @@
@@ -126,10 +96,9 @@ index 000000000..727540b9f
 +		"size": "32k"
 +	}
 +}
-\ No newline at end of file
 diff --git a/device/horizon/j6/partition_config_files/sub_config/reserved_1.json b/device/horizon/j6/partition_config_files/sub_config/reserved_1.json
 new file mode 100644
-index 000000000..14e6778fb
+index 000000000..a10469542
 --- /dev/null
 +++ b/device/horizon/j6/partition_config_files/sub_config/reserved_1.json
 @@ -0,0 +1,11 @@
@@ -144,10 +113,9 @@ index 000000000..14e6778fb
 +		"size": "224k"
 +	}
 +}
-\ No newline at end of file
 diff --git a/device/horizon/j6/partition_config_files/sub_config/reserved_2.json b/device/horizon/j6/partition_config_files/sub_config/reserved_2.json
 new file mode 100644
-index 000000000..2f6bc8150
+index 000000000..dde8a8513
 --- /dev/null
 +++ b/device/horizon/j6/partition_config_files/sub_config/reserved_2.json
 @@ -0,0 +1,11 @@
@@ -162,10 +130,9 @@ index 000000000..2f6bc8150
 +		"size": "224k"
 +	}
 +}
-\ No newline at end of file
 diff --git a/device/horizon/j6/partition_config_files/sub_config/static_config.json b/device/horizon/j6/partition_config_files/sub_config/static_config.json
 new file mode 100644
-index 000000000..f1ace1e62
+index 000000000..4a5f68d69
 --- /dev/null
 +++ b/device/horizon/j6/partition_config_files/sub_config/static_config.json
 @@ -0,0 +1,11 @@
@@ -180,7 +147,6 @@ index 000000000..f1ace1e62
 +		"size": "32k"
 +	}
 +}
-\ No newline at end of file
 diff --git a/hbbin/fpt/fips/fpt.json b/hbbin/fpt/fips/fpt.json
 index 45aa0d7f8..09aafe620 100644
 --- a/hbbin/fpt/fips/fpt.json
@@ -298,102 +264,3 @@ index 0f8d9dd2a..541fe46d9 100644
  								}
  							}
  						},
--- 
-2.34.1
-
-
-From 2879d0332f120b5925cd406e11fff2cda6788602 Mon Sep 17 00:00:00 2001
-From: "Lakshmi Shetty (MS/PJ-ECC1-CA-XC)" <Lakshmi@in.bosch.com>
-Date: Mon, 12 Jan 2026 13:13:06 +0530
-Subject: [PATCH 2/2] MPCGIV-13262 Nor Layout changes space correction
-
----
- .../horizon/j6/partition_config_files/sub_config/bosch_nvm.json | 2 +-
- device/horizon/j6/partition_config_files/sub_config/ffdc.json   | 2 +-
- .../j6/partition_config_files/sub_config/param_mirror.json      | 2 +-
- .../j6/partition_config_files/sub_config/plant_mode.json        | 2 +-
- .../j6/partition_config_files/sub_config/reserved_1.json        | 2 +-
- .../j6/partition_config_files/sub_config/reserved_2.json        | 2 +-
- .../j6/partition_config_files/sub_config/static_config.json     | 2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/device/horizon/j6/partition_config_files/sub_config/bosch_nvm.json b/device/horizon/j6/partition_config_files/sub_config/bosch_nvm.json
-index cd2e96a88..360e7f163 100644
---- a/device/horizon/j6/partition_config_files/sub_config/bosch_nvm.json
-+++ b/device/horizon/j6/partition_config_files/sub_config/bosch_nvm.json
-@@ -8,4 +8,4 @@
- 		"no_img": true,
- 		"size": "1024k"
- 	}
--}
-\ No newline at end of file
-+}
-diff --git a/device/horizon/j6/partition_config_files/sub_config/ffdc.json b/device/horizon/j6/partition_config_files/sub_config/ffdc.json
-index 1d760303a..04fa34408 100644
---- a/device/horizon/j6/partition_config_files/sub_config/ffdc.json
-+++ b/device/horizon/j6/partition_config_files/sub_config/ffdc.json
-@@ -8,4 +8,4 @@
- 		"no_img": true,
- 		"size": "32k"
- 	}
--}
-\ No newline at end of file
-+}
-diff --git a/device/horizon/j6/partition_config_files/sub_config/param_mirror.json b/device/horizon/j6/partition_config_files/sub_config/param_mirror.json
-index 1ba8ec281..70288d5a7 100644
---- a/device/horizon/j6/partition_config_files/sub_config/param_mirror.json
-+++ b/device/horizon/j6/partition_config_files/sub_config/param_mirror.json
-@@ -8,4 +8,4 @@
- 		"no_img": true,
- 		"size": "32k"
- 	}
--}
-\ No newline at end of file
-+}
-diff --git a/device/horizon/j6/partition_config_files/sub_config/plant_mode.json b/device/horizon/j6/partition_config_files/sub_config/plant_mode.json
-index 727540b9f..b5b54b417 100644
---- a/device/horizon/j6/partition_config_files/sub_config/plant_mode.json
-+++ b/device/horizon/j6/partition_config_files/sub_config/plant_mode.json
-@@ -8,4 +8,4 @@
- 		"no_img": true,
- 		"size": "32k"
- 	}
--}
-\ No newline at end of file
-+}
-diff --git a/device/horizon/j6/partition_config_files/sub_config/reserved_1.json b/device/horizon/j6/partition_config_files/sub_config/reserved_1.json
-index 14e6778fb..a10469542 100644
---- a/device/horizon/j6/partition_config_files/sub_config/reserved_1.json
-+++ b/device/horizon/j6/partition_config_files/sub_config/reserved_1.json
-@@ -8,4 +8,4 @@
- 		"no_img": true,
- 		"size": "224k"
- 	}
--}
-\ No newline at end of file
-+}
-diff --git a/device/horizon/j6/partition_config_files/sub_config/reserved_2.json b/device/horizon/j6/partition_config_files/sub_config/reserved_2.json
-index 2f6bc8150..dde8a8513 100644
---- a/device/horizon/j6/partition_config_files/sub_config/reserved_2.json
-+++ b/device/horizon/j6/partition_config_files/sub_config/reserved_2.json
-@@ -8,4 +8,4 @@
- 		"no_img": true,
- 		"size": "224k"
- 	}
--}
-\ No newline at end of file
-+}
-diff --git a/device/horizon/j6/partition_config_files/sub_config/static_config.json b/device/horizon/j6/partition_config_files/sub_config/static_config.json
-index f1ace1e62..4a5f68d69 100644
---- a/device/horizon/j6/partition_config_files/sub_config/static_config.json
-+++ b/device/horizon/j6/partition_config_files/sub_config/static_config.json
-@@ -8,4 +8,4 @@
- 		"no_img": true,
- 		"size": "32k"
- 	}
--}
-\ No newline at end of file
-+}
--- 
-2.34.1
-
