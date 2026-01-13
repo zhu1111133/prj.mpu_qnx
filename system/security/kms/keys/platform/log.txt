@@ -1,0 +1,49 @@
+[INFO] 2025-12-22 12:27:23,113 - root - kms_sign_tool prj_root_dir: /home/tfa2kor/mnt
+[INFO] 2025-12-22 12:35:34,550 - root - kms_sign_tool prj_root_dir: /home/tfa2kor/mnt
+[ERROR] 2025-12-22 12:35:34,552 - root - Failed to resolve KMS key or PIN
+Traceback (most recent call last):
+  File "/home/tfa2kor/mnt/ws/system/security/kms/script/kms_sign_mcu.py", line 52, in init_smartcard_and_kmskeys
+    sig_keyinfo = get_key_values("ota_sign_keyinfo")
+  File "/home/tfa2kor/mnt/ws/system/security/kms/script/kms_sign_mcu.py", line 86, in get_key_values
+    raise FileNotFoundError(f"KMS key config not found: {file_path}")
+FileNotFoundError: KMS key config not found: /home/tfa2kor/ws/system/security/kms/keys/platform/kms_key.cfg
+[INFO] 2025-12-22 13:01:05,166 - root - Resolved KMS key_id=6506198 use_case=SigKey_use_case_id.PATITION_OTA_SIGN_KEY
+[INFO] 2025-12-22 13:01:05,166 - root - Initializing KMS ECUPKI Proxy
+[INFO] 2025-12-22 13:01:05,167 - root - Loading ecupkiclient library
+[ERROR] 2025-12-22 13:01:05,274 - root - KMS ECUPKI Error -1804: [No ESCRYPT smart card found.]
+[INFO] 2025-12-22 13:01:05,275 - root - Deinitializing KMS ECUPKI
+[INFO] 2025-12-22 13:03:52,909 - root - Resolved KMS key_id=6506198 use_case=SigKey_use_case_id.PATITION_OTA_SIGN_KEY
+[INFO] 2025-12-22 13:03:52,910 - root - Initializing KMS ECUPKI Proxy
+[INFO] 2025-12-22 13:03:52,910 - root - Loading ecupkiclient library
+[ERROR] 2025-12-22 13:03:53,013 - root - KMS ECUPKI Error -1804: [No ESCRYPT smart card found.]
+[INFO] 2025-12-22 13:03:53,016 - root - Deinitializing KMS ECUPKI
+[INFO] 2025-12-22 13:04:53,274 - root - Resolved KMS key_id=6506198 use_case=SigKey_use_case_id.PATITION_OTA_SIGN_KEY
+[INFO] 2025-12-22 13:04:53,275 - root - Initializing KMS ECUPKI Proxy
+[INFO] 2025-12-22 13:04:53,275 - root - Loading ecupkiclient library
+[ERROR] 2025-12-22 13:04:54,028 - root - KMS ECUPKI Error -1804: [No ESCRYPT smart card found.]
+[INFO] 2025-12-22 13:04:54,030 - root - Deinitializing KMS ECUPKI
+[INFO] 2025-12-22 13:08:21,712 - root - Resolved KMS key_id=6506198 use_case=SigKey_use_case_id.PATITION_OTA_SIGN_KEY
+[INFO] 2025-12-22 13:08:21,713 - root - Initializing KMS ECUPKI Proxy
+[INFO] 2025-12-22 13:08:21,713 - root - Loading ecupkiclient library
+[ERROR] 2025-12-22 13:08:21,743 - root - KMS ECUPKI Error -1804: [No ESCRYPT smart card found.]
+[INFO] 2025-12-22 13:08:21,744 - root - Deinitializing KMS ECUPKI
+[INFO] 2025-12-22 14:07:18,473 - root - Resolved KMS key_id=6506198 use_case=SigKey_use_case_id.PATITION_OTA_SIGN_KEY
+[INFO] 2025-12-22 14:07:18,473 - root - Initializing KMS ECUPKI Proxy
+[INFO] 2025-12-22 14:07:18,473 - root - Loading ecupkiclient library
+[INFO] 2025-12-22 14:07:23,102 - root - Certificate retrieval started
+[INFO] 2025-12-22 14:07:29,557 - root - Certificate retrieved successfully (len=287 bytes, key_id=6506198)
+[INFO] 2025-12-22 14:07:29,558 - root - Resolved KMS key_id=6506198 use_case=SigKey_use_case_id.PATITION_OTA_SIGN_KEY
+[INFO] 2025-12-22 14:07:29,558 - root - Initializing KMS ECUPKI Proxy
+[INFO] 2025-12-22 14:07:34,359 - root - Signature generation started
+[INFO] 2025-12-22 14:07:40,631 - root - Signature generated successfully (len=64 bytes, key_id=6506198)
+[INFO] 2025-12-22 14:07:40,851 - root - Deinitializing KMS ECUPKI
+[INFO] 2025-12-22 14:09:23,170 - root - Resolved KMS key_id=6506198 use_case=SigKey_use_case_id.PATITION_OTA_SIGN_KEY
+[INFO] 2025-12-22 14:09:23,170 - root - Initializing KMS ECUPKI Proxy
+[INFO] 2025-12-22 14:09:23,170 - root - Loading ecupkiclient library
+[INFO] 2025-12-22 14:09:27,728 - root - Certificate retrieval started
+[INFO] 2025-12-22 14:09:34,169 - root - Certificate retrieved successfully (len=287 bytes, key_id=6506198)
+[INFO] 2025-12-22 14:09:34,171 - root - Resolved KMS key_id=6506198 use_case=SigKey_use_case_id.PATITION_OTA_SIGN_KEY
+[INFO] 2025-12-22 14:09:34,171 - root - Initializing KMS ECUPKI Proxy
+[INFO] 2025-12-22 14:09:38,935 - root - Signature generation started
+[INFO] 2025-12-22 14:09:45,395 - root - Signature generated successfully (len=64 bytes, key_id=6506198)
+[INFO] 2025-12-22 14:09:45,602 - root - Deinitializing KMS ECUPKI

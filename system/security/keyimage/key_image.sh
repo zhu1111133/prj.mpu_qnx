@@ -69,17 +69,56 @@ if [ -z "${json_file}" ]; then
 fi
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec > >(tee "${script_dir}/log.txt") 2>&1
+
+source "${script_dir}/customer.conf"
+# Default customer
+RB_CUSTOMER_NAME="${RB_CUSTOMER_NAME:-ppj_fvg4}"
+export RB_CUSTOMER_NAME
+
+echo "INFO: Selected customer = ${RB_CUSTOMER_NAME}"
+
+# Validate customer and select base path
+case "${RB_CUSTOMER_NAME}" in
+    ppj_fvg4)
+        CUSTOMER_BASE_DIR="${script_dir}/platform"
+        ;;
+    cpj_nissan)
+        CUSTOMER_BASE_DIR="${script_dir}/customer/cpj_nissan"
+        ;;
+    cpj_msil)
+        CUSTOMER_BASE_DIR="${script_dir}/customer/cpj_msil"
+        ;;
+    cpj_isuzu)
+        CUSTOMER_BASE_DIR="${script_dir}/customer/cpj_isuzu"
+        ;;
+    *)
+        if [ -d "${script_dir}/customer/${RB_CUSTOMER_NAME}" ]; then
+            CUSTOMER_BASE_DIR="${script_dir}/customer/${RB_CUSTOMER_NAME}"
+        else
+            echo "ERR: Unknown customer '${RB_CUSTOMER_NAME}'"
+            echo "Allowed values: ppj_fvg4 | cpj_nissan | cpj_msil | cpj_isuzu"
+            exit 1
+        fi
+        ;;
+esac
+
+exec > >(tee "${script_dir}/customer/${RB_CUSTOMER_NAME}/log.txt") 2>&1
+
+export RB_CUSTOMER_NAME
+export CUSTOMER_BASE_DIR
+
+echo "INFO: Customer base dir = ${CUSTOMER_BASE_DIR}"
+
 if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
-    echo "INFO: Build with KMS keys enabled"
-    out_dir="${script_dir}/platform/out/keyimagebin_kmson"
+    echo "INFO: Build with KMS ON"
+    out_dir="${CUSTOMER_BASE_DIR}/out/kmson"
 else
-    echo "INFO: Build with KMS keys disabled"
-    out_dir="${script_dir}/platform/out/keyimagebin_kmsoff"
+    echo "INFO: Build with KMS keys OFF"
+    out_dir="${CUSTOMER_BASE_DIR}/out/kmsoff"
 fi
 
 target_name="keyimage${rec_suffix}.bin"
-json_path="${script_dir}/platform/${json_file}"
+json_path="${CUSTOMER_BASE_DIR}/keys/${json_file}"
 echo "INFO: little-end mode: ${little_end}"
 echo "target name: ${target_name}"
 echo "key_image_json: ${json_file}"
@@ -134,7 +173,7 @@ function get_key_file() {
     local header="$1"
     local key_name="$(get_json_data "${header}.KeyFileName")"
 
-    local file="${script_dir}/platform/keys/${key_name}"
+    local file="${CUSTOMER_BASE_DIR}/keys/${key_name}"
 
     [ -f "${file}" ] || out_err "${file} nonexistent"
 
