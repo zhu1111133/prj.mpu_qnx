@@ -38,6 +38,9 @@ static constexpr UInt8 SID_RID_31_ACK = 0x71;
 static constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
 static constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
 static constexpr UInt16 RID_VERSION_INSTALLATION = 0xDD03;
+static constexpr UInt16 RID_C000 = 0xC000;
+static constexpr UInt16 RID_C001 = 0xC001;
+static constexpr UInt16 RID_C002 = 0xC002;
 
 // RoutineControl
 
@@ -217,6 +220,140 @@ public:
         return Serialzers::serialzeMsg();
     }
 
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_C000_Start : public RID_MessageBaseStart
+{
+public:
+    RID_C000_Start()
+        : RID_MessageBaseStart{RID_C000}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        return Serialzers::serialzeMsg();
+    }
+};
+
+class RID_C000_StartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x20,
+        Failure = 0x21,
+        Inprogress = 0x22,
+    };
+    explicit RID_C000_StartAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_C000}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_C001_Start : public RID_MessageBaseStart
+{
+public:
+    RID_C001_Start()
+        : RID_MessageBaseStart{RID_C001}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        return Serialzers::serialzeMsg();
+    }
+};
+class RID_C001_StartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x20,
+        Failure = 0x21,
+        Inprogress = 0x22,
+    };
+    explicit RID_C001_StartAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_C001}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_C002_Start : public RID_MessageBaseStart
+{
+public:
+    RID_C002_Start()
+        : RID_MessageBaseStart{RID_C002}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        return Serialzers::serialzeMsg();
+    }
+};
+
+class RID_C002_StartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x20,
+        Failure = 0x21,
+        Inprogress = 0x22,
+    };
+    explicit RID_C002_StartAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_C002}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(m_indicates);
