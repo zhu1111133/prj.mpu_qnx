@@ -160,6 +160,10 @@ parameters:
         splunk_upload: true
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
+        quality_diff_check: false
+        jira_ticket_automation: false
+        quality_diff_check_dry_run: false
+        qac_min_severity: 2
         artifactory_upload: false
       coverity:
         enabled: false
@@ -169,6 +173,10 @@ parameters:
         splunk_upload: true
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
+        quality_diff_check: false
+        jira_ticket_automation: flase
+        quality_diff_check_dry_run: false
+        coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
         enabled: false
@@ -178,12 +186,19 @@ parameters:
         splunk_upload: true
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
+        quality_diff_check: false
+        jira_ticket_automation: false
+        quality_diff_check_dry_run: false
+        warning_min_severity: 0
         artifactory_upload: false
       doxygen:
         enabled: false
         setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
+        doxygen_variants: ["dummy"]
+        splunk_upload: false
+        artifactory_upload: false
       coverage:
         enabled: false
         setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
@@ -216,6 +231,7 @@ parameters:
           target: mpc4_mcu_app_all_unit_tests
         fast:
           enabled: false
+          fast_variants: ["nightly_1box", "nightly_2box"]
    
 
     - name: cpj_nissan
