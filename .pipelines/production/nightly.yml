@@ -193,7 +193,7 @@ parameters:
         artifactory_upload: false
       doxygen:
         enabled: false
-        setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
+        setup_env: ../../../custom/jobs/doxygen/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
         doxygen_variants: ["dummy"]
