@@ -1427,7 +1427,7 @@ s32 cim_subdev_init(struct vio_video_ctx *vctx, cim_attr_t *cim_attr)
 		camsys_set_wt_ctrl(cim->hw_id, MUTI_PASSTHRU_WT_CTRL);
 #endif
 	if (fps->skip_mode == CIM_SOFT_TIME_SKIP || cim_priv_attr->sparate_frames_en != 0u)
-		cim->process_limit[cim_priv_attr->ipi_index] = 2u;
+		cim->process_limit[cim_priv_attr->ipi_index] = 1u;
 	else
 		cim->process_limit[cim_priv_attr->ipi_index] = MAX_BUF_NUM_IN_PROCESS;
 
@@ -3028,7 +3028,7 @@ static void cim_handle_fs_status(struct j6_cim_dev *cim, u8 ipi_channel,
 		}
 	}
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	if (cim->dma_en_record[ipi_channel] != 0u) {
 		cim->dma_en_checker[ipi_channel] = cim->dma_en_record[ipi_channel];
 		cim->dma_en_record[ipi_channel] = 0;
@@ -3076,6 +3076,24 @@ static void cim_handle_fs_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	vio_dbg("[S%d]%s done ipi_channel %d\n", vnode->flow_id, __func__, ipi_channel);
 }
 
+static void cim_config_sparate_frame(struct j6_cim_dev *cim, struct vin_cim_private_s *cim_priv_attr)
+{
+	u8 ipi_channel;
+	struct vio_node *vnode;
+
+	if (cim_priv_attr->sparate_frames_en == 0u)
+		return;
+
+	ipi_channel = cim_priv_attr->ipi_index;
+	vnode = cim->vnode[ipi_channel];
+	if (cim->dma_en_checker[ipi_channel] == 0u && cim->ipi_ready_flag[ipi_channel] == 1u) {
+		cim_config_output_addr(vnode, 0);
+		cim_set_ipi_enable(cim->base_reg, ipi_channel, 1);
+		cim_set_shd_rdy(cim->base_reg, ipi_channel, 1);
+		cim->ipi_ready_flag[ipi_channel] = 0;
+	}
+}
+
 static void cim_isp_cops_switch_crossbar(struct j6_cim_dev *cim, struct vin_cim_private_s *cim_priv_attr, u8 ipi_channel, struct vio_node *vnode)
 {
 #ifdef CIM_ISP_COPS
@@ -3094,9 +3112,8 @@ static void cim_isp_cops_switch_crossbar(struct j6_cim_dev *cim, struct vin_cim_
 		ret = ((struct isp_interface_ops *)(cim->isp_cops->cops))->\
 			isp_switch_crossbar(vnode, (cim_priv_attr->sensor_frame_count + 1u) % 2u);
 		if (ret == 0 || osal_test_bit((u8)CIM_PRE_STOP, &subdev->state)) {
-			cim_config_output_addr(vnode, 0);
-			cim_set_ipi_enable(cim->base_reg, ipi_channel, 1);
-			cim_set_shd_rdy(cim->base_reg, ipi_channel, 1);
+			cim->ipi_ready_flag[ipi_channel] = 1;
+			cim_config_sparate_frame(cim, cim_priv_attr);
 			cim_priv_attr->is_odd_frame = (cim_priv_attr->sensor_frame_count + 1u) % 2u;
 			vio_dbg("[S%d]%s ipi %d enable ipi, cur_frame_count = %d, frame_id = %d\n", vnode->flow_id,
 					__func__, ipi_channel, cim_priv_attr->sensor_frame_count, vnode->frameid.frame_id);
@@ -3368,7 +3385,7 @@ static void cim_handle_frame_count(struct vio_node *vnode, struct vin_cim_privat
 				sensor_get_emb_info(vnode->flow_id, frame->vbuf.vgroup_info.info[0].addr[0]);
 #endif
 			cim_priv_attr->sensor_frame_count = frame_count;
-			if (frame_count % 2u != cim_priv_attr->is_odd_frame) {
+			if (frame_count % 2u != cim_priv_attr->is_odd_frame || frame_count < cim_priv_attr->fps_ctrl.dynamic_fps.skip_nums) {
 				cim_set_drop_info(vnode->flow_id, vnode->frameid.frame_id);
 			}
 		} else {
@@ -3419,7 +3436,7 @@ static void cim_handle_wch_done_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	cim_priv_attr = cim_get_priv_by_subdev(subdev);
 	stats = &cim->stat[cim_priv_attr->ipi_index];
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	if (cim->dma_en_checker[ipi_channel] == 0u) {
 		vio_warn("[S%d] %s: ignore frame done\n", vnode->flow_id, __func__);
 		return;
@@ -3474,6 +3491,9 @@ static void cim_handle_wch_done_status(struct j6_cim_dev *cim, u8 ipi_channel,
 			vio_frame_done(vdev);
 		stats->dma_done_cnt[EMB_WR_CH]++;
 	}
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	cim_config_sparate_frame(cim, cim_priv_attr);
+#endif
 }
 
 /**
@@ -3504,7 +3524,7 @@ static void cim_handle_wch_drop_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	struct vio_framemgr *framemgr = NULL;
 	u32 q_cnt = 0;
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	if (cim->dma_en_checker[ipi_channel] == 0u) {
 		vio_warn("cim%d ipi%d frame done occur, ignore frame drop\n", cim->hw_id, ipi_channel);
 		return;
@@ -3559,6 +3579,10 @@ static void cim_handle_wch_drop_status(struct j6_cim_dev *cim, u8 ipi_channel,
 		vio_warn("[S%d] cim%d ipi%d EMB_WR_CH dma drop done\n",
 				vnode->flow_id, cim->hw_id, ipi_channel);
 	}
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	cim_config_sparate_frame(cim, cim_priv_attr);
+#endif
 }
 
 /**
@@ -3681,7 +3705,7 @@ void cim_handle_interrupt(struct j6_cim_dev *cim, struct cim_irq_src_s *irq_src)
 	struct cim_irq_ipi_s irq_ipi = {0};
 	u8 fe_fs_overlap, lost_fs;
 	u64 ns;
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	u32 frame_done;
 #endif
 
@@ -3723,7 +3747,7 @@ void cim_handle_interrupt(struct j6_cim_dev *cim, struct cim_irq_src_s *irq_src)
 		subdev = container_of(vdev, struct vin_node_subdev, vdev);/*PRQA S 2810,0497*/
 		cim_priv_attr = cim_get_priv_by_subdev(subdev);
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP //TODO merge J6E/B
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB) //TODO merge J6E
 		frame_done = irq_ipi.wch_frame_done[MAIN_WR_CH] << MAIN_WR_CH |
 						irq_ipi.wch_frame_done[ROI_WR_CH] << ROI_WR_CH |
 						irq_ipi.wch_frame_done[EMB_WR_CH] << EMB_WR_CH;
