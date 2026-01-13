@@ -69,10 +69,7 @@ stages:
         condition: eq(${{ parameters.VARIANT.taco.enabled }}, 'true')
 
         steps:
-          - checkout: self
-            clean: true
-            path: $(code_repo_name)
-
+          - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
           - template: ../../jobs/taco/taco.yml
             parameters:
               VARIANT: ${{ parameters.VARIANT }}

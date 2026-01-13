@@ -50,6 +50,7 @@ steps:
       - template: ./taco_gtest.yml
         parameters:
           config: ${{ parameters.VARIANT.taco }}
+          VARIANT: ${{ parameters.VARIANT }}
 
   # Run FAST
   - ${{ if eq(parameters.VARIANT.taco.fast.enabled, true) }}:

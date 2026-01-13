@@ -26,6 +26,9 @@ parameters:
 - name: PUBLISH
   type: boolean
   default: True
+- name: SW_RELEASE_VERSION
+  type: string
+  default: ""
 
 steps:
 - ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
@@ -34,15 +37,40 @@ steps:
 - bash: |
     set -exo pipefail
     DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
+    SBL_VARIANT=$(echo "${{ parameters.VARIANT.build.sbl }}" )
+
+    # Use parameter if provided, otherwise use Build.BuildNumber
+    SW_RELEASE_VERSION="${{ parameters.SW_RELEASE_VERSION }}"
+    
+    if [ -z "$SW_RELEASE_VERSION" ]; then
+      SW_RELEASE_VERSION="$(Build.BuildNumber)"
+      echo "SW_RELEASE_VERSION not provided, using Build.BuildNumber: $SW_RELEASE_VERSION"
+    fi
+
     if [ "$DV_VARIANT" = "true" ]; then
-      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $(Build.BuildNumber)
+      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $SW_RELEASE_VERSION
     else
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
       VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
       if [ -n "${VARIANT_name_suffix}" ]; then
-        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -v ${VARIANT_name_suffix} -s $(Build.BuildNumber)
+        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -v ${VARIANT_name_suffix} -s $SW_RELEASE_VERSION
       else
-        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s $(Build.BuildNumber)
+        if [ "$SBL_VARIANT" = "4GB" ]; then
+          $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -s $SW_RELEASE_VERSION -b 4GB
+
+          # Rename 4GB DDR 
+          IMG_PACKAGES_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages"
+          SRC1="${IMG_PACKAGES_DIR}/flash_all_1b_b0.sh"
+          SRC2="${IMG_PACKAGES_DIR}/flash_all_2b_b0.sh"
+          DST1="${IMG_PACKAGES_DIR}/flash_all_1b_b1.sh"
+          DST2="${IMG_PACKAGES_DIR}/flash_all_2b_b1.sh"
+          mv -f "$SRC1" "$DST1"
+          mv -f "$SRC2" "$DST2"
+          echo "Renamed: $SRC1 -> $DST1 and $SRC2 -> $DST2"
+          ls -l "$DST2"
+        else
+          $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s $SW_RELEASE_VERSION
+        fi
       fi
     fi
   displayName: Build ${{ parameters.VARIANT.name }}
@@ -50,31 +78,14 @@ steps:
     TERM: xterm-256color
     TERMINFO: /etc/terminfo
 
-- script: |
-    set -exo pipefail
-    $(COMPILE_COMMANDS_COMBINE_SCRIPT) $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json
-  displayName: Combine all compile_commands.json files inside boschadpter into one for coverity
-  continueOnError: true
-
-- bash: |
-    set -eo pipefail
-    echo Coverity analysis for variant_${{ parameters.VARIANT.name }}
-    # Activate qnx compiler
-    export FLEXLM_TIMEOUT=3000000
-    source _build/qnxsdp_setup.sh
-    source /opt/python/sofa-cli/bin/activate
-    $(cli_command) coverity full ${{ parameters.VARIANT.name }} --analyze-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
-  displayName: Coverity full check ${{ parameters.VARIANT.name }}
-  continueOnError: true
-  condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
-
 - bash: |
     set -exo pipefail
     # Search and replace in all compile_commands.json files in the chipcode directory
+    container_user=$(whoami)
     find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
       echo "Processing: $file"
-      # sed -i '/\.dir\/$(Build.Repository.LocalPath)/!s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
       sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
+      sed -i "s|/home/${container_user}|AGENT_CONTAINER_HOME|g" "$file"
     done
   displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
   continueOnError: true
@@ -140,22 +151,32 @@ steps:
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/xmodem_tools.tar.gz'
     replaceExistingArchive: true
 
-- task: ArchiveFiles@2
-  displayName: Archive boschadpter build folder
-  inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter'
-    archiveType: 'zip'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/boschadpter.zip'
-    replaceExistingArchive: true
+- bash: |
+    set -exo pipefail
+    rsync -av \
+      --include='*/' \
+      --include='*.h' \
+      --include='*.hpp' \
+      --include='*.c' \
+      --include='*.cpp' \
+      --include='*.inl' \
+      --exclude='*' \
+      "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/" \
+      "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out/"
+  displayName: Copy out folder structure with source files only
 
 - task: ArchiveFiles@2
-  displayName: Archive coverity project
-  condition: and(succeeded(), ne('${{ parameters.VARIANT.build.dv }}', 'True'),eq(${{ parameters.VARIANT.coverity.enabled }}, 'true'))
+  displayName: Archive out folder with source files
   inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/coverity'
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out'
     archiveType: 'zip'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/coverity.zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out.zip'
     replaceExistingArchive: true
+
+- bash: |
+    set -exo pipefail
+    rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out"
+  displayName: Remove temporary out folder
 
 - task: CopyFiles@2
   displayName: Copy build artifacts
@@ -165,6 +186,7 @@ steps:
       log/**/*
       build/boschadpter/packages/**/*.json
       build/boschadpter/packages/**/*.log
+      target/deploy/opt/version
     TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     preserveTimestamp: true
   condition: eq(variables.BUILD_LOG_EXISTS, 'true')

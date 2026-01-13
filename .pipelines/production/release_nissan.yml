@@ -63,9 +63,6 @@ parameters:
         splunk_upload: false
         splunk_variant: "cpj_nissan"
         splunk_oem: "Customer"
-        quality_diff_check: true
-        jira_ticket_automation: true
-        qac_min_severity: 2
         artifactory_upload: false
       coverity:
         enabled: true
@@ -73,18 +70,12 @@ parameters:
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
-        quality_diff_check: true
-        jira_ticket_automation: true
-        coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
         enabled: true
         setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
-        quality_diff_check: true
-        jira_ticket_automation: true
-        warning_min_severity: 0
         artifactory_upload: false
       doxygen:
         enabled: false
@@ -128,13 +119,32 @@ resources:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-        
+ 
 stages:
+  - stage: build_mpu_qnx_version_info
+    displayName: 'MPU QNX Build Version Info' 
+    jobs:
+      - job: archive_tag
+        displayName: 'Archive Release Version Info'
+        pool: mdp-mpc4-ubuntu-small
+        container: default_image
+        steps:
+          - checkout: none
+          - script: |
+              echo "${{ parameters.sw_release_version }}" > $(Build.ArtifactStagingDirectory)/version.txt
+            displayName: 'Store release version'
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish version artifact'
+            inputs:
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)/version.txt'
+              ArtifactName: 'VersionInfo'
+              publishLocation: 'Container'
   - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
   - ${{ each variant in parameters.VARIANTS }}:
     - template: ../lib/custom/stages/build/build.yml
       parameters:
         VARIANT: ${{ variant }}
+        SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
   - template: /.pipelines/lib/custom/stages/upload/upload_artifactory.yml
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}

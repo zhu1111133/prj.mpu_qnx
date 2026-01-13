@@ -1,0 +1,5 @@
+include(ut_gcc_ppj_fvg4)
+
+[conf]
+user.mpc4_mpu:code_coverage_enabled=True
+user.mpc4_mpu:project_variant=ppj_fvg4

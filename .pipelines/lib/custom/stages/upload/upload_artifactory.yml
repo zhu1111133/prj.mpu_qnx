@@ -47,11 +47,18 @@ stages:
           - checkout: none
           - script: |
               # Generate timestamp in format yyyymmdd_HHMMSS
-              echo "##vso[task.setvariable variable=System.DEBUG]true"
               echo "##vso[task.setvariable variable=TIMESTAMP]$(date +"%Y%m%d_%H%M%S")"
             displayName: 'Generate timestamp'
           # Download all build artifacts for each artifact type and variant
           - ${{ each variant in parameters.VARIANTS }}:
+            - task: DownloadPipelineArtifact@2
+              displayName: 'Download build_version_info'
+              inputs: 
+                source: 'current'
+                artifactName: VersionInfo
+                targetPath: $(Build.ArtifactStagingDirectory)/${{ variant.name }}/
+                continueOnError: true
+                name: download_${{ replace(replace(variant.name, '-', '_'), '.', '_') }}_versioninfo
             - task: DownloadPipelineArtifact@2
               displayName: 'Download build_${{ variant.name }} artifact'
               inputs: 
@@ -62,6 +69,27 @@ stages:
                 name: download_${{ replace(replace(variant.name, '-', '_'), '.', '_') }}
 
             - script: |
+                set -x
+                mkdir -p $(Build.ArtifactStagingDirectory)/${{ variant.name }}_output
+                OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/${{ variant.name }}_output"
+                
+                mkdir -p "$OUTPUT_DIR/logs"
+                cp -R "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/log"/** "$OUTPUT_DIR/logs"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/compile_commands_combined.json" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/xmodem_tools.tar.gz" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/img_packages.tar.gz" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/out.zip" "$OUTPUT_DIR/"
+                cp "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/target/deploy/opt/version" "$OUTPUT_DIR/version.txt"
+                echo "Creating tar archive..."
+                tar --warning=no-file-changed -czf "${{ variant.name }}_${{parameters.sw_release_version}}_output.tar.gz" -C "$OUTPUT_DIR" .
+
+                mv ${{ variant.name }}_${{parameters.sw_release_version}}_output.tar.gz "$(Build.ArtifactStagingDirectory)/${{ variant.name }}_${{parameters.sw_release_version}}_output.tar.gz"
+
+                rm -rf "$OUTPUT_DIR"/*
+              displayName: 'Prepare build result for artifact upload'
+
+            - script: |
                 # Prevent interactive prompts
                 set -x 
                 export CI=true
@@ -69,7 +97,7 @@ stages:
                 ARTIFACT_PATH="${{ parameters.ARTIFACT_PATH }}/${{ parameters.SW_RELEASE_VERSION }}/output_$(TIMESTAMP)/${{ variant.name }}_${{ parameters.SW_RELEASE_VERSION }}_output.tar.gz"
 
                 echo "Uploading artifact files to Artifactory at: $ARTIFACT_PATH"
-                jf rt upload "$(Build.ArtifactStagingDirectory)/${{ variant.name }}/img_packages.tar.gz" "$ARTIFACT_PATH" \
+                jf rt upload "$(Build.ArtifactStagingDirectory)/${{ variant.name }}_${{parameters.sw_release_version}}_output.tar.gz" "$ARTIFACT_PATH" \
                 --url="$ARTIFACTORY_SERVER_URL" \
                 --user="$(technical-user-name-artifactory-02)" \
                 --password="$(technical-user-token-bdc-artifactory-02)" \

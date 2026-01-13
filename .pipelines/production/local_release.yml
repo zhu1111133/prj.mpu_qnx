@@ -63,9 +63,6 @@ parameters:
         splunk_upload: true
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
-        quality_diff_check: true
-        jira_ticket_automation: true
-        qac_min_severity: 2
         artifactory_upload: false
       coverity:
         enabled: false
@@ -75,9 +72,6 @@ parameters:
         splunk_upload: true
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
-        quality_diff_check: true
-        jira_ticket_automation: true
-        coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
         enabled: false
@@ -87,9 +81,6 @@ parameters:
         splunk_upload: true
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
-        quality_diff_check: true
-        jira_ticket_automation: true
-        warning_min_severity: 0
         artifactory_upload: false
       doxygen:
         enabled: false
@@ -138,13 +129,13 @@ resources:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-        
+
 stages:
-  - stage: build_mpu_qnx_J6B
-    displayName: 'MPU QNX Build'
+  - stage: build_mpu_qnx_version_info
+    displayName: 'MPU QNX Build Version Info' 
     jobs:
       - job: archive_tag
-        displayName: 'Archive Release Version'
+        displayName: 'Archive Release Version Info'
         pool: mdp-mpc4-ubuntu-small
         container: default_image
         steps:
@@ -163,6 +154,7 @@ stages:
     - template: ../lib/custom/stages/build/build.yml
       parameters:
         VARIANT: ${{ variant }}
+        SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
   - template: /.pipelines/lib/custom/stages/upload/upload_artifactory.yml
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}
@@ -171,8 +163,8 @@ stages:
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
   - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
     parameters:
-      VARIANTS: ${{ parameters.VARIANTS }}
-  # In hte script it seem to build for nissan and then trigger platform
+      VARIANT: ${{ parameters.VARIANTS }}
+  # In the script it seem to build for nissan and then trigger platform
   # but check previous pipeline it target is platform
 
 # mpc4-generic-temp-local/prj.mpc4_qnx/
