@@ -120,6 +120,32 @@ The following chapter describes all requirements for `OTA dia read data by ident
          04 - 18 - SW version info, 15 bytes long
 
 
+   .. req-sw:: read data by identifier service of DID F184
+      :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_08
+      :da_safety_integrity: QM
+      :derives:
+      :da_general_comment: No
+      :da_test_platform: BSW_HoL
+      :da_safety_relevance: No
+      :da_security_relevance: No
+      :da_status: Submitted
+      :da_verification_criteria: a) ECU power up
+                                 b) Enter into Default/Extended session/programming session
+                                 c) Enter 22 F1 84
+                                 d) Expected response is 62 F1 84 xx xx xx xx xx xx xx xx xx xx
+      :da_cfr_index: Low
+
+      The SW shall send positive response. The response message format is as below:
+
+      .. code-block:: text
+
+         Response code : 62 F1 84
+         Byte Description:
+            01      - Response SID (62h)
+            02 & 03 - DID 2 byte (F1 84)
+            04 - 13 - Fingerprint data (ASCII), 10 bytes long
+
+
 .. req-sw:: Diagnostic Read data by identifier service
    :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_05
    :da_safety_integrity: QM
