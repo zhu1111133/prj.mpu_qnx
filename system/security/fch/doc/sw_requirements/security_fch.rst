@@ -35,8 +35,8 @@ Authentication Workflow
 The authentication process is divided into phases:
 
 **PART 1: One-Time Provisioning (RB EOL Session)**
-   * Store OmniVision global public key in ECU A-core RPMB via RB Secure Access
-   * This is performed once in ECU lifetime during manufacturing
+   * OmniVision global public key is hardcoded in the ECU software
+   * No runtime provisioning required for global public key
 
 **PART 2: Sensor Authentication (Every Power Cycle)**
    1. Read and verify sensor certificate from sensor OTP
@@ -92,9 +92,12 @@ Secure Key Storage:
     
     **Keys to be stored in RPMB:**
     
-    * **OmniVision Global Public Key**: Obtained from local OmniVision FAE (one-time, can be part of RB EOL session)
     * **Sensor Certificate** (X.509v3 DER encoded, max 344 bytes): Contains SECP256R1 public key unique per device
     * **Sensor UID** (48-bit): Used for AKEY and RSKEY generation
+    
+    **Keys hardcoded in software:**
+    
+    * **OmniVision Global Public Key**: Hardcoded in ECU software (obtained from OmniVision FAE during development)
     
     **Storage via:**
     
@@ -102,8 +105,8 @@ Secure Key Storage:
     * A-core to HSM communication via OP-TEE for certificate verification
     
     .. note::
-       OmniVision global public key is static and can be stored in HSM key image if obtained directly from supplier.
-       Sensor-specific keys are stored in RPMB after runtime verification.
+       OmniVision global public key is hardcoded in the software as it is a static value obtained from supplier.
+       Sensor-specific keys (certificate and UID) are stored in RPMB after runtime verification.
 
 .. req-sw:: Store verified security keys in RPMB.
    :id: REQ_SW_SECMANAGER_SECURITY_FCH_02
@@ -117,7 +120,7 @@ Secure Key Storage:
    :da_verification_criteria: 
    :da_cfr_index: Low
 
-   SA_FCH_StoreSecurityKeys shall securely store OmniVision global public key, sensor certificate, and UID in RPMB memory.
+   SA_FCH_StoreSecurityKeys shall securely store sensor certificate and UID in RPMB memory.
 
 FUNCTION: SA_FCH_GenerateECDHKeys (Generate ECDH Key Pair)
 ----------------------------------------------------------------------------------------
