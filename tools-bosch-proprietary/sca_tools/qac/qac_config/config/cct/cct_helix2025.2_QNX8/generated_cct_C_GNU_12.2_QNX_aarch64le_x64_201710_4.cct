@@ -5,10 +5,10 @@
 * "COMPILER_VERSION": "12.2",
 * "HOST": "x64",
 * "TARGET": "aarch64le",
-* "SOURCE_LANGUAGE": "C++",
-* "COMPILER_CMD": "${HELIX_QAC_SOURCE_ROOT}/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/q++",
-* "COMPILER_ADDITIONAL_ARGS" : ["-Vgcc_ntoaarch64le_cxx","-isystem","${HELIX_QAC_SOURCE_ROOT}/autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include","-isystem","${HELIX_QAC_SOURCE_ROOT}/autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/com","-fno-common","-O1","-fno-aggressive-loop-optimizations","-g","-std=c++17","-Wall","-Wextra","-Wconversion","-Wuninitialized","-Wstrict-aliasing","-Wcast-align","-Wundef","-pedantic","-Wno-error=maybe-uninitialized","-Wno-error=deprecated-declarations","-Wl,-z,defs","-O2"],
-* "ADDITIONAL_INCLUDES": "DATA/GNU_GCC-g++/Stub",
+* "SOURCE_LANGUAGE": "C",
+* "COMPILER_CMD": "{QNX_HOST}/linux/x86_64/usr/bin/qcc",
+* "COMPILER_ADDITIONAL_ARGS" : ["-Vgcc_ntoaarch64le_cxx","-fno-common","-O1","-fno-aggressive-loop-optimizations","-g","-Wall","-Wextra","-Wconversion","-Wuninitialized","-Wstrict-aliasing","-Wcast-align","-Wundef","-pedantic","-fpic","-Wl,-z,defs","-O2"],
+* "ADDITIONAL_INCLUDES": "DATA/GNU_GCC-gcc/Stub",
 * "INCLUDE_LIST" : [
 *    {"INCLUDE_STRUCTURE": {
 *       "INCLUDE_TYPE": "MasterScript",
@@ -30,56 +30,29 @@
 
 
 * compiler behavior
--sd "_LIBCPP_DEPRECATED_IN_CXX17="
--sd "_LIBCPP_DEPRECATED_IN_CXX17=_ignore_modification"
--d "__func__=[](){return __func__;}()"
+-ar-
+-sl+
+-xn 31
+-xc-
+-fpc+
 
 * parsing extensions
 -REMemberFirstDefineDirective-
 -po ignore_modification::forceinclude+
--dpft+
--duc99dilt+
+-ex longlong
+-ex asm
 -cre "s/(typedef\s+)(un)?(signed)?\s*int\s+(\w+)\s+__attribute__\(\(_*mode_*\(_*([QHSDIF]+)_*\)\)\)/\1 __QAC_MODE_\5_INT_TYPE(\2) \4/"
-* special handling for __complex__.
--cre "s/__complex__\s+(float|(long\s+)*double(\s+long)*)/__complex__(\1)/"
--sd "__complex__(T)=__qacpp_complex__<T>"
-
--po ignore_modification::systemdefine+
-* PR - 25924:  Very limited support for the 128 bit types.(see also 750_qacpp_types.h)
--cre "s/unsigned\s+__int128/__qacpp_uint128/"
--cre "s/__int128\s+unsigned/__qacpp_uint128/"
--cre "s/signed\s+__int128/__int128/"
--cre "s/__int128\s+signed/__int128/"
--cre "s/\?\:/?__qacpp_to_any{}:/"
-* ARM Neon
--cre "s/__attribute__\(\(neon_vector_type\((\d+)\)\)\)\s*([\w\d_]+)/qacpp_neon_vector_type<\2, \1>/"
--cre "s/__ret\s*=\s*(\([\w\d_\s]+\))?\s*__builtin_neon\w+/__builtin_neon__/"
--cre "s/__builtin_neon\w+\s*\(\s*\&\s*__ret/__builtin_neon__(/"
--cre "s/__builtin_neon\w+\s*\(\s*__p0/__builtin_neon__(/"
--cre "s/([\w\s\[\]]+)=\s*__builtin_shufflevector\w+\s*\(/__builtin_neon__(/"
-** Provided for Case 783567
--cre "s/__ret\s*=\s*\w+\s*\*\s*__builtin_shufflevector/__builtin_neon__/"
--cre "s/\w+\s*=\s*__builtin_shufflevector/__builtin_neon__/"
--cre "s/([\w\s\[\]])=\s*__builtin_shufflevector\w+\s*\(/__builtin_neon__(/"
--cre "s/__ret\s*=\s*\w+\s*\(\s*\w+\s*\,\s*__builtin_shufflevector\s*\(\s*[\w\d_\,\s]+\)\s*\)\s*;//"
-
 
 * CIP replacement
--q "${HELIX_QAC_SOURCE_ROOT}/autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include"
--si "${HELIX_QAC_SOURCE_ROOT}/autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include"
--q "${HELIX_QAC_SOURCE_ROOT}/autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/com"
--si "${HELIX_QAC_SOURCE_ROOT}/autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/com"
--q "${HELIX_QAC_SOURCE_ROOT}/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include/c++/v1"
--si "${HELIX_QAC_SOURCE_ROOT}/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include/c++/v1"
--q "${HELIX_QAC_SOURCE_ROOT}/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include"
--si "${HELIX_QAC_SOURCE_ROOT}/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include"
--q "${HELIX_QAC_SOURCE_ROOT}/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include"
--si "${HELIX_QAC_SOURCE_ROOT}/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include"
--si "${HELIX_QAC_SOURCE_ROOT}/autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/com"
+-q "{QNX_TARGET}/qnx/usr/include"
+-si "{QNX_TARGET}/qnx/usr/include"
+-q "{QNX_TARGET}/qnx/usr/include/c++"
+-si "{QNX_TARGET}/qnx/usr/include/c++"
+-q "{QNX_HOST}/linux/x86_64/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include"
+-si "{QNX_HOST}/linux/x86_64/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include"
 
 * preprocessor symbol definitions
 -sd __aarch64__="1"
--sd __AARCH64_CMODEL_SMALL__="1"
 -sd __AARCH64EL__="1"
 -sd __ARM_64BIT_STATE="1"
 -sd __ARM_ALIGN_MAX_PWR="28"
@@ -108,86 +81,30 @@
 -sd __ATOMIC_SEQ_CST="5"
 -sd __BASE_FILE__="__FILE__"
 -sd __BIGGEST_ALIGNMENT__="16"
--sd __builtin_neon__="_ignore_paren"
 -sd __BYTE_ORDER__="__ORDER_LITTLE_ENDIAN__"
 -sd __CHAR16_TYPE__="short unsigned int"
 -sd __CHAR32_TYPE__="unsigned int"
 -sd __CHAR_BIT__="8"
 -sd __CHAR_UNSIGNED__="1"
--sd __constinit="constinit"
--sd __cplusplus="201703L"
--sd __cpp_aggregate_bases="201603L"
--sd __cpp_aggregate_nsdmi="201304L"
--sd __cpp_alias_templates="200704L"
--sd __cpp_aligned_new="201606L"
--sd __cpp_attributes="200809L"
--sd __cpp_binary_literals="201304L"
--sd __cpp_capture_star_this="201603L"
--sd __cpp_constexpr="201603L"
--sd __cpp_decltype="200707L"
--sd __cpp_decltype_auto="201304L"
--sd __cpp_deduction_guides="201703L"
--sd __cpp_delegating_constructors="200604L"
--sd __cpp_digit_separators="201309L"
--sd __cpp_enumerator_attributes="201411L"
--sd __cpp_exceptions="199711L"
--sd __cpp_fold_expressions="201603L"
--sd __cpp_generic_lambdas="201304L"
--sd __cpp_guaranteed_copy_elision="201606L"
--sd __cpp_hex_float="201603L"
--sd __cpp_if_constexpr="201606L"
--sd __cpp_inheriting_constructors="201511L"
--sd __cpp_init_captures="201304L"
--sd __cpp_initializer_lists="200806L"
--sd __cpp_inline_variables="201606L"
--sd __cpp_lambdas="200907L"
--sd __cpp_namespace_attributes="201411L"
--sd __cpp_nested_namespace_definitions="201411L"
--sd __cpp_noexcept_function_type="201510L"
--sd __cpp_nontype_template_args="201411L"
--sd __cpp_nontype_template_parameter_auto="201606L"
--sd __cpp_nsdmi="200809L"
--sd __cpp_range_based_for="201603L"
--sd __cpp_raw_strings="200710L"
--sd __cpp_ref_qualifiers="200710L"
--sd __cpp_return_type_deduction="201304L"
--sd __cpp_rtti="199711L"
--sd __cpp_runtime_arrays="198712L"
--sd __cpp_rvalue_reference="200610L"
--sd __cpp_rvalue_references="200610L"
--sd __cpp_sized_deallocation="201309L"
--sd __cpp_static_assert="201411L"
--sd __cpp_structured_bindings="201606L"
--sd __cpp_template_auto="201606L"
--sd __cpp_template_template_args="201611L"
--sd __cpp_threadsafe_static_init="200806L"
--sd __cpp_unicode_characters="201411L"
--sd __cpp_unicode_literals="200710L"
--sd __cpp_user_defined_literals="200809L"
--sd __cpp_variable_templates="201304L"
--sd __cpp_variadic_templates="200704L"
--sd __cpp_variadic_using="201611L"
 -sd __DBL_DECIMAL_DIG__="17"
--sd __DBL_DENORM_MIN__="double(4.94065645841246544176568792868221372e-324L)"
+-sd __DBL_DENORM_MIN__="((double)4.94065645841246544176568792868221372e-324L)"
 -sd __DBL_DIG__="15"
--sd __DBL_EPSILON__="double(2.22044604925031308084726333618164062e-16L)"
+-sd __DBL_EPSILON__="((double)2.22044604925031308084726333618164062e-16L)"
 -sd __DBL_HAS_DENORM__="1"
 -sd __DBL_HAS_INFINITY__="1"
 -sd __DBL_HAS_QUIET_NAN__="1"
 -sd __DBL_IS_IEC_60559__="2"
 -sd __DBL_MANT_DIG__="53"
+-sd __DBL_MAX__="((double)1.79769313486231570814527423731704357e+308L)"
 -sd __DBL_MAX_10_EXP__="308"
 -sd __DBL_MAX_EXP__="1024"
--sd __DBL_MAX__="double(1.79769313486231570814527423731704357e+308L)"
+-sd __DBL_MIN__="((double)2.22507385850720138309023271733240406e-308L)"
 -sd __DBL_MIN_10_EXP__="(-307)"
 -sd __DBL_MIN_EXP__="(-1021)"
--sd __DBL_MIN__="double(2.22507385850720138309023271733240406e-308L)"
--sd __DBL_NORM_MAX__="double(1.79769313486231570814527423731704357e+308L)"
+-sd __DBL_NORM_MAX__="((double)1.79769313486231570814527423731704357e+308L)"
 -sd __DEC_EVAL_METHOD__="2"
 -sd __DECIMAL_DIG__="36"
--sd __DEPRECATED="1"
 -sd __ELF__="1"
--sd __EXCEPTIONS="1"
 -sd __FILE_NAME__="__FILE__"
 -sd __FILENAME__="__FILE__"
 -sd __FINITE_MATH_ONLY__="0"
@@ -342,11 +259,7 @@
 -sd __GNUC_PATCHLEVEL__="0"
 -sd __GNUC_STDC_INLINE__="1"
 -sd __GNUC_WIDE_EXECUTION_CHARSET_NAME="\"UTF-32LE\""
--sd __GNUG__="12"
 -sd __GXX_ABI_VERSION="1017"
--sd __GXX_EXPERIMENTAL_CXX0X__="1"
--sd __GXX_RTTI="1"
--sd __GXX_WEAK__="1"
 -sd __HAVE_SPECULATION_SAFE_VALUE="1"
 -sd __INT16_C(c)="c"
 -sd __INT16_MAX__="0x7fff"
@@ -393,6 +306,8 @@
 -sd __INTPTR_MAX__="0x7fffffffffffffffL"
 -sd __INTPTR_TYPE__="long int"
 -sd __INTPTR_WIDTH__="64"
+-sd _LANGUAGE_C="1"
+-sd __LANGUAGE_C="1"
 -sd __LDBL_DECIMAL_DIG__="36"
 -sd __LDBL_DENORM_MIN__="6.47517511943802511092443895822764655e-4966L"
 -sd __LDBL_DIG__="33"
@@ -416,21 +331,14 @@
 -sd __LONG_WIDTH__="64"
 -sd _LP64="1"
 -sd __LP64__="1"
--sd __NO_INLINE__="1"
 -sd __OPTIMIZE__="1"
 -sd __ORDER_BIG_ENDIAN__="4321"
 -sd __ORDER_LITTLE_ENDIAN__="1234"
 -sd __ORDER_PDP_ENDIAN__="3412"
--sd __PIC__="2"
--sd __pic__="2"
--sd __PIE__="2"
--sd __pie__="2"
+-sd __PIC__="1"
+-sd __pic__="1"
 -sd __PRAGMA_PACK_PUSH_POP__="1"
 -sd __PRAGMA_REDEFINE_EXTNAME="1"
--sd __PRL_GNUC__="12"
--sd __PRL_GNUC_MINOR__="2"
--sd __PRL_GNUC_PATCHLEVEL__="0"
--sd __PRL_NO_BITS_CONFIG__="1"
 -sd _PRL_STRINGIFY(x)="#x"
 -sd PRQA_ATTRIBUTE__deprecated__="1"
 -sd __PTRDIFF_MAX__="0x7fffffffffffffffL"
@@ -468,9 +376,8 @@
 -sd __STDC_HOSTED__="1"
 -sd __STDC_UTF_16__="1"
 -sd __STDC_UTF_32__="1"
--sd __STDCPP_DEFAULT_NEW_ALIGNMENT__="16"
--sd __STRICT_ANSI__="1"
--sd __SVBool_t="bool"
+-sd __STDC_VERSION__="201710L"
+-sd __SVBool_t="int"
 -sd __SVFloat32_t="float"
 -sd __SVFloat64_t="double"
 -sd __TIMESTAMP__="__DATE__ __TIME__"
@@ -514,7 +421,6 @@
 -sd __WCHAR_MAX__="0xffffffffU"
 -sd __WCHAR_MIN__="0U"
 -sd __WCHAR_TYPE__="unsigned int"
--sd __WCHAR_UNSIGNED__="1"
 -sd __WCHAR_WIDTH__="32"
 -sd __WINT_MAX__="0x7fffffff"
 -sd __WINT_MIN__="(-__WINT_MAX__ - 1)"
@@ -524,6 +430,7 @@
 * intrinsic types
 -it ptrdiff_t="long"
 -it size_t="unsigned long"
+-it wchar_t="unsigned int"
 
 * basic type size and alignment
 -s char=8
@@ -562,7 +469,6 @@
 
 * qac parser options
 -bits-
--c++17nochar8type+
--c++17noconcepts+
--c++17nothreewaycomparison+
--ifn-
+-ex c++
+-ex dollar
+-u+
