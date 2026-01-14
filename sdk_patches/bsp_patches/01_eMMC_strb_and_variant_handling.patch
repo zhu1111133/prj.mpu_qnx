@@ -1,0 +1,73 @@
+diff --git a/chipcode/j6b_sdk/uboot/drivers/mmc/hobot-sdhci.c b/chipcode/j6b_sdk/uboot/drivers/mmc/hobot-sdhci.c
+index d4a28b48b6..2fb2e33c30 100755
+--- a/chipcode/j6b_sdk/uboot/drivers/mmc/hobot-sdhci.c
++++ b/chipcode/j6b_sdk/uboot/drivers/mmc/hobot-sdhci.c
+@@ -18,6 +18,7 @@
+ #include <mmc.h>
+ #include <sdhci.h>
+ #include <reset.h>
++#include <mach/hb_regmap.h>
+ #include "hobot_mmc_pinmux.h"
+ #ifdef CONFIG_MMC_SDHCI_HOBOT_PHY_SUPPORTS
+ #include "hobot-sdhci-phy.h"
+@@ -541,7 +542,23 @@ static int sdhci_hobot_probe(struct udevice *dev)
+ 		return ret;
+ #endif
+ 
+-    sdhci_hobot_pinmux_init(dev, sdemmc_pins, ARRAY_SIZE(sdemmc_pins), true, true);
++	struct sci_boot_flags *boot_flags_p = (struct sci_boot_flags *)SCI_BOOT_FLAGS_BASE;
++	if (boot_flags_p->boardid_adc_ch0 == 0x07) // for 1B-B0 [B1]
++	{
++		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_4, ARRAY_SIZE(sdemmc_pins_DS_4), true, true);
++	}
++	else if (boot_flags_p->boardid_adc_ch0 == 0x05) // for 2B-B [B0]
++	{
++		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_4, ARRAY_SIZE(sdemmc_pins_DS_4), true, true);
++	}
++	else if (boot_flags_p->boardid_adc_ch0 == 0x04) // for 2B-B [B1]
++	{
++		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_5, ARRAY_SIZE(sdemmc_pins_DS_5), true, true);
++	}
++	else // for others
++	{
++		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_5, ARRAY_SIZE(sdemmc_pins_DS_5), true, true);
++	}
+ 
+ 	// enable sd internal clock
+ 	ret = sdhci_hobot_enable_internal_clk(host);
+diff --git a/chipcode/j6b_sdk/uboot/drivers/mmc/hobot_mmc_pinmux.h b/chipcode/j6b_sdk/uboot/drivers/mmc/hobot_mmc_pinmux.h
+index be92256684..62c2ec3e31 100644
+--- a/chipcode/j6b_sdk/uboot/drivers/mmc/hobot_mmc_pinmux.h
++++ b/chipcode/j6b_sdk/uboot/drivers/mmc/hobot_mmc_pinmux.h
+@@ -226,7 +226,21 @@ static inline void set_pinctrl_ctrl_reg(bool st, bool pu, bool pd, bool ie, uint
+ #endif
+ 
+ #if defined(CONFIG_HOBOT_J6B)
+-static const struct pinreg sdemmc_pins[] = {
++static const struct pinreg sdemmc_pins_DS_4[] = {
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_CLK_FUNC, SD_CLK_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_CMD_FUNC, SD_CMD_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA0_FUNC, SD_DATA0_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA1_FUNC, SD_DATA1_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA2_FUNC, SD_DATA2_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA3_FUNC, SD_DATA3_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA4_FUNC, SD_DATA4_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA5_FUNC, SD_DATA5_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA6_FUNC, SD_DATA6_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA7_FUNC, SD_DATA7_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA_STRB_FUNC, SD_DATA_STRB_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_2, SD_RST_FUNC, SD_RST_CTRL),
++};
++static const struct pinreg sdemmc_pins_DS_5[] = {
+        PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_CLK_FUNC, SD_CLK_CTRL),
+        PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_CMD_FUNC, SD_CMD_CTRL),
+        PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_DATA0_FUNC, SD_DATA0_CTRL),
+@@ -237,7 +251,7 @@ static const struct pinreg sdemmc_pins[] = {
+        PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_DATA5_FUNC, SD_DATA5_CTRL),
+        PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_DATA6_FUNC, SD_DATA6_CTRL),
+        PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_DATA7_FUNC, SD_DATA7_CTRL),
+-       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_1, SD_DATA_STRB_FUNC, SD_DATA_STRB_CTRL),
++       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_5, SD_DATA_STRB_FUNC, SD_DATA_STRB_CTRL),
+        PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_2, SD_RST_FUNC, SD_RST_CTRL),
+ };
+ #elif defined(CONFIG_HOBOT_J6P)
