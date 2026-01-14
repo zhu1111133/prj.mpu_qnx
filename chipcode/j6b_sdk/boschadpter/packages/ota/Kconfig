@@ -3,7 +3,7 @@ menu "ota"
 config HB_PKG_OTA
     depends on HB_COMP_VRTES
     bool "Build package ota"
-    default y
+    default n
 
 config HB_PKG_OTA_USE_REMOTE
     depends on HB_PKG_OTA

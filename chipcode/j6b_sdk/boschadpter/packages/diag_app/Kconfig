@@ -3,7 +3,7 @@ menu "diag-app"
 config HB_PKG_DIAG_APP
     depends on HB_COMP_VRTES
     bool "Build package diag app"
-    default y
+    default n
 
 config HB_PKG_DIAG_APP_USE_REMOTE
     depends on HB_PKG_DIAG_APP

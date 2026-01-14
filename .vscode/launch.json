@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "configurations": [
+    {
+      "type": "qnx-gdb",
+      "request": "launch",
+      "name": "chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/aarch64/le/libipcf_hal_sample",
+      "gdb": "gdb",
+      "program": "chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/aarch64/le/libipcf_hal_sample",
+      "remotePath": "libipcf_hal_sample",
+      "qnxtarget": "default",
+      "upload": true,
+      "stopAtEntry": true,
+      "preLaunchTask": "${defaultBuildTask}",
+      "args": ["-h"],
+    }
+  ]
+}
