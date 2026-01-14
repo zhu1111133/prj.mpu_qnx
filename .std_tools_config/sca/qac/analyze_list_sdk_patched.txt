@@ -1,0 +1,1 @@
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/serial/max_serial_utility.c
