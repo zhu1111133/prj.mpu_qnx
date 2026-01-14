@@ -64,6 +64,9 @@ public:
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
         Promise<RID_DD03_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
+        Promise<RID_C000_StartAck>,
+        Promise<RID_C001_StartAck>,
+        Promise<RID_C002_StartAck>,
         Promise<void>>;  /// using ara::core::Variant
 
     /// Explicit parameterized constructor
@@ -92,7 +95,6 @@ public:
 
     Future<RID_DD03_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
-
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
 
     void diagVersionInstallationRes(const Message& msg);
@@ -102,6 +104,17 @@ public:
     void diagInstallationProgressandResultObtainingInd(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
+
+    Future<RID_C000_StartAck> diag_RID_C000_Start(const Vector<UInt8>& payload);
+    void diag_RID_C000_Res(const Message& msg);
+
+    Future<RID_C001_StartAck> diag_RID_C001_Start(const Vector<UInt8>& payload);
+    void diag_RID_C001_Res(const Message& msg);
+
+    Future<RID_C002_StartAck> diag_RID_C002_Start(const Vector<UInt8>& payload);
+    void diag_RID_C002_Res(const Message& msg);
+
+    UInt8 getInstallProgress() const;
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */

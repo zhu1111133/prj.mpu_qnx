@@ -87,9 +87,12 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_lib
 Arch patches are provided in these PRs:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/484<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/485<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/524<br>
 ```
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_qnx_hang_fix.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_ram_opt_threadstack.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_ram_opt_isp_stl_bist_mem.patch --whitespace=nowarn
 ```
 ## SECURITY patches
 Security patches were provided in this PR:<br>
@@ -195,6 +198,13 @@ Compile in devcontainer and build SW from root
 
 ```
 ./build.sh -P cpj_ghac
+```
+
+#### cpj_gwm variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P cpj_gwm
 ```
 
 #### cpj_chery variant

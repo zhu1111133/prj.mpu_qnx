@@ -51,6 +51,7 @@ Diagprovider Requirement Details
    otaclient_diagprovider_read_data_by_identifier.rst
    otaclient_diagprovider_upload_download_service.rst
    otaclient_diagprovider_routine_control_service.rst
+   otaclient_diagprovider_write_data_by_identifier.rst
 
 .. note::
    For first release, all diagnostic service only consider the positive case.
