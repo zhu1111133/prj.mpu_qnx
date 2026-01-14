@@ -1,0 +1,12 @@
+diff --git a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh
+index eb8db8312b..3572a6edb3 100755
+--- a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh
++++ b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh
+@@ -128,7 +128,6 @@ case "$board_id" in
+ 		debug_ip_addrss=10.43.0.28
+ 		board_netmask=255.255.255.0
+ 		debug_netmask=255.255.255.0
+-		exit 1
+         ;;
+ esac
+ 
