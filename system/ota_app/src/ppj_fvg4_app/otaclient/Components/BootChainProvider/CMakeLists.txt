@@ -32,4 +32,4 @@ link_and_include_horizon(${SOFTWARE_COMPONENT_NAME})
 
 ########   FINDING NEEDED PACKAGES ABOVE  #######
 
-message(STATUS ">>>>>>>>>>>>>>>>>>>>>>> Component End ${SOFTWARE_COMPONENT_NAME} <<<<<<<<<<<<<<<<<<<<<<<<<<")
+message(STATUS ">>>>>>>>>>>>>>>>>>>>>>> Component End ${SOFTWARE_COMPONENT_NAME}  <<<<<<<<<<<<<<<<<<<<<<<<<<")
