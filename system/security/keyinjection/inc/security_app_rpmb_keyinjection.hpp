@@ -10,9 +10,6 @@
 #include <tuple>
 #include <cstring>
 
-#ifdef SUPPORT_CHIP_J6E
-
-#endif
 namespace security_app {
 
 
@@ -27,10 +24,8 @@ class KeyInjectHandle {
     KeyInjectHandle();
     ~KeyInjectHandle() = default;
 
-    /// @brief Internal interface of inject key into rpmb.
-    /// @return 0x00 on success and error value on failure.
-
-    int InjectKeyIntoRPMB();
-    };
-} // namespace security_app 
+    uint8_t InitKeyInjection(uint8_t* f_key_payload);
+    uint8_t InjectKeyIntoRPMB(uint8_t* f_key_payload, uint8_t f_key_size);
+};
+} // namespace security_app
 #endif // __SECURITY_APP_RPMB_KEYINJECTION_HPP__
