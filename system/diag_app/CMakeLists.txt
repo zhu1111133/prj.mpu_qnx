@@ -54,7 +54,10 @@ add_custom_target(generate_sources ALL
 add_executable(${PROJECT_NAME} 
     ${EXE_APP_NAME}.cpp
     diag_app_read.cpp
+    diag_app_reset.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
+    
+    
 )
 
 add_dependencies(${PROJECT_NAME} generate_sources)
