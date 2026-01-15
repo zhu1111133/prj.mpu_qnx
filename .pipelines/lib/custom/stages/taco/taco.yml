@@ -48,10 +48,18 @@ parameters:
   - name: VARIANT
     type: object
 
+  - name: smoke_test_release
+    type: boolean
+    default: false
+
+  - name: release_status
+    type: string
+    default: ''
+
 stages:
-  - stage: taco_${{ parameters.VARIANT.name }}
+  - stage: taco_${{ parameters.VARIANT.name }}_${{ parameters.release_status }}
     displayName: Run Software Tests via Taco for ${{ parameters.VARIANT.name }}
-    ${{ if eq(parameters.VARIANT.name, 'fast_poc') }}:
+    ${{ if or(eq(parameters.VARIANT.name, 'fast_poc'), eq(parameters.smoke_test_release, true)) }}:
       condition: always()
     ${{ else }}:
       dependsOn: build_${{ parameters.VARIANT.name }}
