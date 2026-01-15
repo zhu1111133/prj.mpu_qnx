@@ -615,4 +615,38 @@ int tja11xx_get_sqi(struct dwceqos_softc *sc, struct ifdrv *ifd){
 
 	return 0;
 }
+
+int tja11xx_set_master_slave(struct dwceqos_softc *sc, struct ifdrv *ifd){
+
+	int set_value = atoi(ifd->ifd_data);
+
+	printf("enter phy set master slave %d\n", set_value);
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(char)){
+		return ENOBUFS;
+	}
+
+	int value = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_CONTROL_REG);
+
+	printf("master slave value is 0x%X\n", value);
+
+	value &= ~(0x1 << 14);
+
+	value |= (set_value << 14);
+
+	PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, PMA_CONTROL_REG, value);
+
+	value = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_CONTROL_REG);
+
+	printf("master slave value is 0x%X\n", value);
+
+	return 0;
+}
 #endif
