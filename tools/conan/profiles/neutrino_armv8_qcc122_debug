@@ -6,3 +6,5 @@ build_type=Debug
 
 [conf]
 user.mpc4_mpu:target_build_enabled=True
+
+user.mpc4_mcu:mpu_consumption=True

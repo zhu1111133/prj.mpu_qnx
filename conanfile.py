@@ -72,6 +72,9 @@ class Mpc4MpuConanfile(ConanFile):
             self.requires("prp-class1-sdk-package-conan2/21.0.0@vrte-ci-prj13/stable")
             self.requires("prp-class1-target-package-conan2/21.0.0@vrte-ci-prj13/stable")
             self.requires("vrteb-conan2/r25-07@vrte-ci-prj13/tools")
+
+            # integrate MCU binaries
+            self.requires("ppj_fvg4_app_1b/260115.1.esh2abt@mcubin/local")
     
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
@@ -97,13 +100,18 @@ class Mpc4MpuConanfile(ConanFile):
                 f.write(f"\n# Source QNX SDP environment\n")
                 f.write(f"source {qnxsdp_env_path}\n")
 
+            buildenv = VirtualBuildEnv(self)
             ### VRTE integration ###
             # Set environment variable with package path
-            buildenv = VirtualBuildEnv(self)
             vrte_tool_path = self.dependencies["vrteb-conan2"].package_folder
             buildenv.environment().define("VRTE_TOOL_ROOT", vrte_tool_path + "/Tools")
             vrte_target_path = self.dependencies["prp-class1-target-package-conan2"].package_folder
             buildenv.environment().define("VRTE_TARGET_ROOT", vrte_target_path)
+
+            ### MCU bin integration ###
+            ppj_fvg4_app_1b_mcu_bin_path = self.dependencies["ppj_fvg4_app_1b"].package_folder
+            buildenv.environment().define("PPJ_FVG4_APP_1B_MCU_BIN_PATH", ppj_fvg4_app_1b_mcu_bin_path)
+            
             buildenv.generate()
 
         # rabit toolchain quality builds
