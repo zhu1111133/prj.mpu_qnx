@@ -33,6 +33,14 @@ parameters:
   - name: VARIANT
     type: object
 
+  - name: smoke_test_release
+    type: boolean
+    default: false
+
+  - name: sw_release_version
+    type: string
+    default: 'none'
+
 steps:
   # Setup environment for Kafka
   - template: ./setup_env_kafka.yml
@@ -57,3 +65,5 @@ steps:
       - template: ./taco_fast.yml
         parameters:
           config: ${{ parameters.VARIANT.taco }}
+          smoke_test_release: ${{ parameters.smoke_test_release }}
+          sw_release_version: ${{ parameters.sw_release_version }}

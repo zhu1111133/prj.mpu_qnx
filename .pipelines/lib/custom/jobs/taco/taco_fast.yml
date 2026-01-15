@@ -31,7 +31,96 @@ parameters:
   - name: config
     type: object
 
+  - name: smoke_test_release
+    type: boolean
+    default: false
+
+  - name: sw_release_version
+    type: string
+    default: 'none'
+
 steps:
+  - ${{ if and(eq(parameters.smoke_test_release, true), eq(parameters.config.fast.ciParams.ARTIFACTORY_PATH, 'ARTIFACTORY_PATH_PLACEHOLDER')) }}:
+    - script: |
+        set -euo pipefail
+        export JFROG_CLI_LOG_LEVEL=error
+        export JFROG_CLI_OFFLINE=true
+        export CI=true
+
+        if [ "${{ parameters.sw_release_version }}" = "none" ]; then
+          echo "##vso[task.logissue type=error]Release version is set to 'none'. Aborting."
+          exit 1
+        fi
+
+        RAW_BASE_PATH=${ARTIFACTORY02_RELEASE_BASE_PATH}
+        CLEAN_BASE_PATH="${RAW_BASE_PATH%/}"
+        SEARCH_PATTERN="${CLEAN_BASE_PATH}/${{ parameters.sw_release_version }}/output_*/"
+        echo "Search pattern: ${SEARCH_PATTERN}"
+
+        jf rt search \
+          --url="${ARTIFACTORY02_SERVER_URL}" \
+          --user="${ARTIFACTORY02_USER}" \
+          --password="${ARTIFACTORY02_TOKEN}" \
+          --sort-by created \
+          --sort-order desc \
+          --limit 1 \
+          "${SEARCH_PATTERN}" > search_results.json
+
+        ARTIFACT_PATH=$(jq -r '.[0].path // empty' search_results.json)
+
+        if [ -z "$ARTIFACT_PATH" ]; then
+          echo "##vso[task.logissue type=error]No artifact found"
+          exit 1
+        fi
+
+        ARTIFACTORY_PATH="${ARTIFACTORY02_SERVER_URL}/${ARTIFACT_PATH}"
+        echo "Resolved ARTIFACTORY_PATH=${ARTIFACTORY_PATH}"
+
+        echo "##vso[task.setvariable variable=ARTIFACTORY_PATH]$ARTIFACTORY_PATH"
+      displayName: 'Fetch Release Artifact Path from Artifactory'
+      env:
+        ARTIFACTORY02_RELEASE_BASE_PATH: $(artifactory_release_base_path)
+        ARTIFACTORY02_SERVER_URL: $(artifactory_server_url)
+        ARTIFACTORY02_USER: $(technical-user-name-artifactory-02)
+        ARTIFACTORY02_TOKEN: $(technical-user-token-bdc-artifactory-02)
+
+    - bash: |
+        set -euo pipefail
+
+        echo "Sparse-checkout MCU test folder"
+
+        mkdir mcu_repo
+        cd mcu_repo
+
+        # Init empty repo
+        git init
+
+        # Add remote (GitHub repo containing MCU tests)
+        git remote add origin https://github.boschdevcloud.com/mpc4/prj.mcu_bsw.git
+
+        # Enable sparse checkout
+        git sparse-checkout init --cone
+        git sparse-checkout set test/test_management
+        git fetch --depth=1 origin develop
+        git checkout FETCH_HEAD
+
+        echo "Contents checked out:"
+        ls -R test/test_management
+
+        echo "Copying test_management into MPU test folder"
+        SRC_DIR="test/test_management"
+        DEST_DIR="$(Build.SourcesDirectory)/test"
+
+        if [ ! -d "$SRC_DIR" ]; then
+          echo "##vso[task.logissue type=error]Source folder not found: $SRC_DIR"
+          exit 1
+        fi
+
+        rsync -av --delete "$SRC_DIR/" "$DEST_DIR/test_management/"
+        echo "Final MPU test layout:"
+        find "$DEST_DIR" -maxdepth 2 -type d
+      displayName: Sparse checkout MCU test folder
+
   - bash: |
       set -exo pipefail
       PYTHONUNBUFFERED=1
@@ -45,11 +134,35 @@ steps:
       # sudo chmod 777 -R /opt/python/py312/lib/python3.12/site-packages
       # uv pip install taco==2.XX.X --extra-index-url https://${LOGIN_USER}@bosch.com:${ARTIFACTORY02_BDC_TOKEN}@artifactory-02.boschdevcloud.com/artifactory/api/pypi/docs-as-code-pypi-remote/simple
 
-      # Run taco
+      echo "Base ciParams:"
+      echo '${{ convertToJson(parameters.config.fast.ciParams) }}' | jq .
+
+      CI_PARAMS_JSON='${{ convertToJson(parameters.config.fast.ciParams) }}'
+
+      if [ "${{ parameters.sw_release_version }}" != "none" ] \
+        && [ "${{ parameters.config.fast.ciParams.ARTIFACTORY_PATH }}" = "ARTIFACTORY_PATH_PLACEHOLDER" ]; then
+
+        if [ -z "$(ARTIFACTORY_PATH)" ]; then
+          echo "##vso[task.logissue type=error]ARTIFACTORY_PATH not resolved"
+          exit 1
+        fi
+
+        CI_PARAMS_JSON=$(
+          echo "$CI_PARAMS_JSON" |
+          jq --arg path "$(ARTIFACTORY_PATH)" \
+            '.ARTIFACTORY_PATH = $path'
+        )
+      fi
+
+      echo "Final ciParams passed to Taco:"
+      echo "$CI_PARAMS_JSON" | jq .
+
       tools/taco_mpu/src/taco_mpu/scripts/taco.sh fast \
+        --fast-pool-name "${{ parameters.config.fast.fastPoolName }}" \
         --test-selection ${{ coalesce(replace(parameters.config.test_selection, '\', '/'), '""') }} \
+        --test-suite ${{ coalesce(replace(parameters.config.test_suite, '\', '/'), '""') }} \
         --ct-conf-paths "${{ parameters.config.fast.ctConfPaths }}" \
-        --ci-params "$(echo '${{ convertToJson(parameters.config.fast.ciParams) }}' | jq '.' -c)"
+        --ci-params "$(echo "$CI_PARAMS_JSON" | jq -c)"
     displayName: Run Taco FAST for ${{ parameters.config.variant }}
     target: ${{ parameters.config.docker_image }}
     env:

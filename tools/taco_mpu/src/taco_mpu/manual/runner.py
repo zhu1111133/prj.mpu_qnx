@@ -28,7 +28,7 @@ class ManualRunnerABC(taco.das.DASRunnerABC):
         self.test_suite = Path(repo_root) / "test/test_management/test_suites"
 
         # Kafka parameters
-        self.namespace = "urn:mpc4-mpu-qnx:"
+        self.namespace = "urn:mpc4-mcu-bsw:"
         self.kafka_topic = "service.elefanto.prod-write-triples"
         self.splunk = ""
 
@@ -50,7 +50,7 @@ class ManualRunnerABC(taco.das.DASRunnerABC):
         """
         _ = job_handles
         context_info = {
-            "project": "mpc4-mpu-qnx",
+            "project": "mpc4-mcu-bsw",
             "executedOnVariant": self.variant,
         }
         prov_info: dict[str, Any] = {}

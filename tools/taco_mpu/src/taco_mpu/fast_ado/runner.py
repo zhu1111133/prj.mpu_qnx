@@ -28,12 +28,14 @@ class FAST_ADO_Runner(RunnerABC):
         self.job_handler = FAST_ADO_Handler
         self.ci_params: dict[str, str] = {}
         self.ct_conf_paths: str = ""
+        self.fast_pool_name: str = ""
         self.branch: str = ""
 
     def _set_parameters_runner(self, parameters: dict[str, Any]) -> None:
         """Set the parameters for the runner."""
         self.ci_params = parameters.get("ci_params", {})
         self.ct_conf_paths = parameters.get("ct_conf_paths", "")
+        self.fast_pool_name = parameters.get("fast_pool_name", "")
         self.branch = parameters.get("branch", "develop")
 
     def _filter_runner(self, dataframe: pd.DataFrame) -> pd.DataFrame:
@@ -57,7 +59,7 @@ class FAST_ADO_Runner(RunnerABC):
         self._logger.info("")
         try:
             self.job_handler = FAST_ADO_Handler()
-            self.job_handler.set_parameters(ci_params=self.ci_params, ct_conf_paths=self.ct_conf_paths, branch=self.branch)
+            self.job_handler.set_parameters(ci_params=self.ci_params, ct_conf_paths=self.ct_conf_paths, fast_pool_name=self.fast_pool_name, branch=self.branch)
             job_handles = asyncio.run(self.job_handler.trigger_jobs_and_await(job_handles))
         except Exception as e:
             raise RuntimeError from e
