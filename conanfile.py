@@ -70,6 +70,9 @@ class Mpc4MpuConanfile(ConanFile):
             self.requires("prp-class1-sdk-package-conan2/23.1.0@vrte-ci-prj13/stable")
             self.requires("prp-class1-target-package-conan2/23.1.0@vrte-ci-prj13/stable")
             self.requires("vrteb-conan2/r26-01@vrte-ci-prj13/tools")
+
+            # integrate MCU binaries
+            self.requires("ppj_fvg4_app_1b/260115.1.esh2abt@mcubin/local")
     
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
@@ -105,6 +108,13 @@ class Mpc4MpuConanfile(ConanFile):
                 f.write(f"export VRTE_TOOL_ROOT=\"{vrte_tool_path}\"\n")
                 f.write(f"export VRTE_TARGET_ROOT=\"{vrte_target_path}\"\n")
 
+
+            ### MCU bin integration ###
+            ppj_fvg4_app_1b_mcu_bin_path = self.dependencies["ppj_fvg4_app_1b"].package_folder
+            with open("mcu_bin_setup.sh", "w") as f:
+                f.write(f"#!/bin/bash\n")
+                f.write(f"# MCU binary integration setup\n")
+                f.write(f"export PPJ_FVG4_APP_1B_MCU_BIN_PATH=\"{ppj_fvg4_app_1b_mcu_bin_path}\"\n")
 
         # rabit toolchain quality builds
         else:
