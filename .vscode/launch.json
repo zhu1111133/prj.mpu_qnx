@@ -4,15 +4,15 @@
     {
       "type": "qnx-gdb",
       "request": "launch",
-      "name": "chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/aarch64/le/libipcf_hal_sample",
+      "name": "chipcode/j6b_sdk/rb/stil/ipcfhal_sample/aarch64/le/stil_ipcfhal_sample",
       "gdb": "gdb",
-      "program": "chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/aarch64/le/libipcf_hal_sample",
-      "remotePath": "libipcf_hal_sample",
+      "program": "chipcode/j6b_sdk/rb/stil/ipcfhal_sample/aarch64/le/stil_ipcfhal_sample",
+      "remotePath": "stil_ipcfhal_sample",
       "qnxtarget": "default",
       "upload": true,
       "stopAtEntry": true,
       "preLaunchTask": "${defaultBuildTask}",
-      "args": ["-h"],
+      "args": ["-h"], // Example argument to pass to the program
     }
   ]
 }

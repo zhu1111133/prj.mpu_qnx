@@ -5,11 +5,10 @@ menu "samples"
 config HB_COMP_SAMPLE
     bool "Build all packages in component sample"
     default y
-
+    
 source "test/samples/platform_samples/source/S83_Sample/S83E01_SensorAccess/imu_sample/Kconfig"
 source "test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/Kconfig"
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/display_sample/Kconfig"
-
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample/Kconfig"
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_sample/Kconfig"
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/pym_sample/Kconfig"
@@ -28,6 +27,10 @@ source "test/samples/platform_samples/source/S83_Sample/S83E03_BaseService/diagn
 source "test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/Kconfig.qnx"
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample/Kconfig.qnx"
 source "test/samples/platform_samples/source/S83_Sample/S83E03_BaseService/chip_log_sample/Kconfig.qnx"
+
+# stil modules
+source "rb/stil/ipcfhal_sample/Kconfig"
+
 endmenu
 
 
