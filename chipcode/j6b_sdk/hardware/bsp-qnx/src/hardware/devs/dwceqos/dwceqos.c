@@ -2326,28 +2326,6 @@ dwceqos_attach(device_t dev)
 	if_setsoftc(ifp,sc);
 	if_initname(ifp, device_get_name(dev), device_get_unit(dev));
 	if_setflags(ifp, IFF_BROADCAST | IFF_SIMPLEX | IFF_MULTICAST);
-	if_setcapabilitiesbit(ifp, IFCAP_VLAN_MTU, 0);
-	if (sc->tso_supported == 1) {
-		if_setcapabilitiesbit(ifp, IFCAP_TSO, 0);
-	}
-	if (sc->tx_csum_supported == 1) {
-		if_setcapabilitiesbit(ifp, IFCAP_TXCSUM | IFCAP_TXCSUM_IPV6, 0);
-	}
-	if (sc->rx_csum_supported == 1) {
-		if_setcapabilitiesbit(ifp, IFCAP_RXCSUM | IFCAP_RXCSUM_IPV6, 0);
-	}
-	if_setcapenable(ifp, IFCAP_VLAN_MTU);
-	if_settransmitfn(ifp, dwceqos_transmit);
-	if_setqflushfn(ifp, dwceqos_qflush);
-	if_setioctlfn(ifp, dwceqos_ioctl);
-	if_setinitfn(ifp, dwceqos_init);
-	if_setsendqlen(ifp, TX_DESC_COUNT - 1);
-	if_setsendqready(ifp);
-	if_setifheaderlen (ifp, sizeof(struct ether_vlan_header));
-
-	if_sethwtsomax(ifp, TX_DWC_SEG_SIZE - (ETHER_HDR_LEN + ETHER_VLAN_ENCAP_LEN));
-	if_sethwtsomaxsegsize(ifp, PAGE_SIZE);
-	if_sethwtsomaxsegcount(ifp, TX_MAX_DMA_SEGS);
 
 	if (sc->fixed_link == 0) {
 		mii_flags = MIIF_NOISOLATE | MIIF_FORCEANEG;
@@ -2435,6 +2413,29 @@ dwceqos_attach(device_t dev)
 	}
 
 	dwceqos_safety_feat_config(sc, 1U, ETH_BUS_CLK);
+
+	if_setcapabilitiesbit(ifp, IFCAP_VLAN_MTU, 0);
+	if (sc->tso_supported == 1) {
+		if_setcapabilitiesbit(ifp, IFCAP_TSO, 0);
+	}
+	if (sc->tx_csum_supported == 1) {
+		if_setcapabilitiesbit(ifp, IFCAP_TXCSUM | IFCAP_TXCSUM_IPV6, 0);
+	}
+	if (sc->rx_csum_supported == 1) {
+		if_setcapabilitiesbit(ifp, IFCAP_RXCSUM | IFCAP_RXCSUM_IPV6, 0);
+	}
+	if_setcapenable(ifp, IFCAP_VLAN_MTU);
+	if_settransmitfn(ifp, dwceqos_transmit);
+	if_setqflushfn(ifp, dwceqos_qflush);
+	if_setioctlfn(ifp, dwceqos_ioctl);
+	if_setinitfn(ifp, dwceqos_init);
+	if_setsendqlen(ifp, TX_DESC_COUNT - 1);
+	if_setsendqready(ifp);
+	if_setifheaderlen (ifp, sizeof(struct ether_vlan_header));
+
+	if_sethwtsomax(ifp, TX_DWC_SEG_SIZE - (ETHER_HDR_LEN + ETHER_VLAN_ENCAP_LEN));
+	if_sethwtsomaxsegsize(ifp, PAGE_SIZE);
+	if_sethwtsomaxsegcount(ifp, TX_MAX_DMA_SEGS);
 
 	/* All ready to run, attach the ethernet interface. */
 	ether_ifattach(ifp, macaddr);

@@ -32,6 +32,9 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 		case DWCEQOS_CMD_SQI:
 			ret = tja11xx_get_sqi(sc, ifd);
 			break;
+		case DWCEQOS_CMD_MASTER_SLAVE:
+			ret = tja11xx_set_master_slave(sc, ifd);
+			break;
 		default:
 			ret = EOPNOTSUPP;
 			break;
