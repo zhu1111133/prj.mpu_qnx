@@ -19,5 +19,5 @@ mount -o remount,rw /opt/ /opt/
 #	echo "VRTE: startup found, executing..."
 #	/opt/vrte/etc/startup.sh
 #else
-#    echo "VRTE: startup not found"
+#   echo "VRTE: startup not found"
 #fi
