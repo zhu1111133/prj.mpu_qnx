@@ -1,0 +1,14 @@
+menu "stil-main-service"
+
+config HB_PKG_STIL_MAIN_SERVICE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_LIBIPCFHAL
+    bool "Build stil main service"
+    default y
+
+config HB_PKG_STIL_MAIN_SERVICE_PATH
+    depends on HB_PKG_STIL_MAIN_SERVICE
+    string "Path to stil main service"
+    default "rb/stil/main_service/"
+
+endmenu

@@ -28,8 +28,9 @@ source "test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/Kconfig.qn
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample/Kconfig.qnx"
 source "test/samples/platform_samples/source/S83_Sample/S83E03_BaseService/chip_log_sample/Kconfig.qnx"
 
-# stil modules
+# stil modules - ToDo: create stil Kconfigs !!!
 source "rb/stil/ipcfhal_sample/Kconfig"
+source "rb/stil/main_service/Kconfig"
 
 endmenu
 

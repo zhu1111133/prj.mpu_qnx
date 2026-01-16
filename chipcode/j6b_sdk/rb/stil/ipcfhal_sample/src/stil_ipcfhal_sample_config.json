@@ -6,7 +6,7 @@
 		"name": "cpu2mcu",
 		"instance": 0,
 		"channel": 0,
-		"pkg_size_max": 8192,
+		"pkg_size_max": 4096,
 		"fifo_size": 524288,
 		"fifo_type": 0,
 		"ipcf_dev_path":"/dev/ipcdrv",

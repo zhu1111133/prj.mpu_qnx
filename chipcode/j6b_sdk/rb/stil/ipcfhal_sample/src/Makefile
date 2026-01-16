@@ -38,7 +38,7 @@ clean:
 	rm -rf ${OUT_DIR}/*.o $(OBJECT)
 
 install:
-	$(Q)install -d ${TEST_INSTALL_DIR}/stil/ipcfhal_sample/ipc_sample/bin/
+	$(Q)install -d ${TEST_INSTALL_DIR}/stil/ipcfhal_sample/bin/
 	$(Q)install -m 0755 $(OBJECT) ${TEST_INSTALL_DIR}/stil/ipcfhal_sample/bin/
 	$(Q)install -d ${TEST_INSTALL_DIR}/stil/ipcfhal_sample/testsuite/
 	$(Q)install -m 0755 ${JSON_FILE} ${TEST_INSTALL_DIR}/stil/ipcfhal_sample/testsuite/

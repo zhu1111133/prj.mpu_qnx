@@ -27,7 +27,7 @@
 /*-----------------------------------Macros-----------------------------------*/
 /******************************************************************************/
 
-#define pr_fmt(fmt)		"[stil_ipc_sample] " fmt
+#define pr_fmt(fmt)		"[stil_ipcfhal_sample] " fmt
 
 #define SMP_LEN				(1024)/**< sample send and recv data max length*/
 #define SMP_TIMEOUT_VAL		(1000)/**< sample recv timeout value*/
@@ -35,7 +35,7 @@
 #define SMP_USLEEP_10MS		(10000u)/**< sample sleep 10ms*/
 #define SMP_USLEEP_100MS	(100000u)/**< sample sleep 10ms*/
 #define SMP_SLEEP_1S		(1u)/**< sample sleep 1s*/
-#define SMP_CFG_FILE		"stil_ipc_sample_config.json"
+#define SMP_CFG_FILE		"stil_ipcfhal_sample_config.json"
 
 // print macros
 #define pr_raw(fmt, ...)	fprintf(stdout, fmt, ##__VA_ARGS__)
@@ -157,12 +157,12 @@ static void *tx_pthread(void *argv)
 		ret = hb_ipcfhal_send(data, dataLen, &pth_arg->ch);
 		if (ret != dataLen) 	// return data len
 		{
-			printf("[stil-ipc-sample] Ins[%u]Ch[%u] Send failed: %d\n", pth_arg->ch.instance, pth_arg->ch.id, ret);
+			printf("[stil-ipcfhal-sample] Ins[%u]Ch[%u] Send failed: %d\n", pth_arg->ch.instance, pth_arg->ch.id, ret);
 			pth_arg->result = false;
 		}
 		else
 		{
-			printf("[stil-ipc-sample] Ins[%u]Ch[%u] Data sent (cnt: %d): %s, length: %d\n", pth_arg->ch.instance, pth_arg->ch.id, loop_cnt, binaryToHex(data, ret, str, sizeof(str)), ret);		
+			printf("[stil-ipcfhal-sample] Ins[%u]Ch[%u] Data sent (cnt: %d): %s, length: %d\n", pth_arg->ch.instance, pth_arg->ch.id, loop_cnt, binaryToHex(data, ret, str, sizeof(str)), ret);		
 		}
 		
 		if(loop_cnt >= loop_send)
@@ -198,7 +198,7 @@ static void *rx_pthread(void *argv)
 		ret = hb_ipcfhal_recv(data, pth_arg->data_len, timeout, &pth_arg->ch);	
 		if (ret != -IPCF_HAL_E_TIMEOUT && ret < 0)	// error
 		{
-			printf("[stil-ipc-sample] Ins[%u]Ch[%u] Receive failed: %d\n", pth_arg->ch.instance, pth_arg->ch.id, ret);
+			printf("[stil-ipcfhal-sample] Ins[%u]Ch[%u] Receive failed: %d\n", pth_arg->ch.instance, pth_arg->ch.id, ret);
 			pth_arg->Is_Enable = false;
 			pth_arg->result = false;
 			break;
@@ -206,12 +206,12 @@ static void *rx_pthread(void *argv)
 		else if (ret > 0)	// receive
 		{
 			rx_cnt++;
-			printf("[stil-ipc-sample] Ins[%u]Ch[%u] Data received (cnt: %d): %s, length: %d\n", pth_arg->ch.instance, pth_arg->ch.id, rx_cnt, binaryToHex(data, ret, str, sizeof(str)), ret);
+			printf("[stil-ipcfhal-sample] Ins[%u]Ch[%u] Data received (cnt: %d): %s, length: %d\n", pth_arg->ch.instance, pth_arg->ch.id, rx_cnt, binaryToHex(data, ret, str, sizeof(str)), ret);
 		} 
 		else if (ret == -IPCF_HAL_E_TIMEOUT || ret == 0) 	// timeout
 		{
 			// do nothing
-			printf("[stil-ipc-sample] Ins[%u]Ch[%u] Receive timeout occurred!\n", pth_arg->ch.instance, pth_arg->ch.id);
+			printf("[stil-ipcfhal-sample] Ins[%u]Ch[%u] Receive timeout occurred!\n", pth_arg->ch.instance, pth_arg->ch.id);
 		}
 
 		usleep(SMP_USLEEP_1MS);
@@ -223,7 +223,7 @@ static void *rx_pthread(void *argv)
 // usage
 static void print_usage(void)
 {
-	pr_raw("Usage: %s [-S/-R/-d/-T/-h]\n", "stil-ipc-sample");
+	pr_raw("Usage: %s [-S/-R/-d/-T/-h]\n", "stil-ipcfhal-sample");
 	pr_raw("  -S 	send hex data (default: \"5354494c\")\n");
 	pr_raw("  -d 	hex data to send (-d 001122ff)\n");
 	pr_raw("  -l 	number of data transmissions (default: 1)\n");
@@ -322,14 +322,14 @@ int main(int argc, char *argv[])
 		// get channel info
 		ret = hb_ipcfhal_getchan_byjson(chan_name, &chn, json_path);
 		if (ret < 0) {// return channel id
-			printf("[stil-ipc-sample] %s not found, ret %d\n", chan_name, ret);
+			printf("[stil-ipcfhal-sample] %s not found, ret %d\n", chan_name, ret);
 			return ret;
 		}
 
 		// init channel
 		ret = hb_ipcfhal_init(&chn);
 		if (ret < 0) {
-			printf("[stil-ipc-sample] %s init failed, ret %d\n", chn.name, ret);
+			printf("[stil-ipcfhal-sample] %s init failed, ret %d\n", chn.name, ret);
 			hb_ipcfhal_deinit(&chn);
 			return ret;
 		}
@@ -337,7 +337,7 @@ int main(int argc, char *argv[])
 		// config channel
 		ret = hb_ipcfhal_config(&chn);
 		if (ret < 0) {
-			printf("[stil-ipc-sample] %s config failed, ret %d\n", chn.name, ret);
+			printf("[stil-ipcfhal-sample] %s config failed, ret %d\n", chn.name, ret);
 			hb_ipcfhal_deinit(&chn);
 			return ret;
 		}
@@ -347,7 +347,7 @@ int main(int argc, char *argv[])
 	// send
 	if(mode_send)
 	{	
-		pr_info("[stil-ipc-sample] Sending...\n");
+		pr_info("[stil-ipcfhal-sample] Sending...\n");
 		thread_arg_send.ch = chn;
 		thread_arg_send.sleep_time = SMP_USLEEP_100MS;
 		thread_arg_send.data_len = strlen(data2send);
@@ -360,7 +360,7 @@ int main(int argc, char *argv[])
 	// receive
 	if(mode_rec)
 	{	
-		pr_info("[stil-ipc-sample] Receiving...\n");
+		pr_info("[stil-ipcfhal-sample] Receiving...\n");
 		thread_arg_rec.ch = chn;
 		thread_arg_rec.sleep_time = SMP_USLEEP_10MS;
 		thread_arg_rec.data_len = SMP_LEN;
@@ -403,10 +403,10 @@ int main(int argc, char *argv[])
 	// return
 	result = (result && thread_arg_send.result && thread_arg_rec.result);
 	if (result == false) {
-		printf("[stil-ipc-sample] Running failed\n");
+		printf("[stil-ipcfhal-sample] Running failed\n");
 		return -1;
 	} else {
-		printf("[stil-ipc-sample] Running success\n");
+		printf("[stil-ipcfhal-sample] Running success\n");
 		return 0;
 	}
 }

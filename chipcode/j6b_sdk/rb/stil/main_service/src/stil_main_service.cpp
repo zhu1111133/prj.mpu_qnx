@@ -1,0 +1,603 @@
+/// ==============================================================================
+/// C O P Y R I G H T
+/// ------------------------------------------------------------------------------
+/// Copyright (c) 2026 by Robert Bosch GmbH. All rights reserved.
+///
+/// The reproduction, distribution and utilization of this file as
+/// well as the communication of its contents to others without express
+/// authorization is prohibited. Offenders will be held liable for the
+/// payment of damages. All rights reserved in the event of the grant
+/// of a patent, utility model or design.
+/// ==============================================================================
+
+/// @file		stil_main_service.cpp
+/// @copyright  Robert Bosch GmbH 2026
+/// @author     meg8bp
+
+/// ==============================================================================
+/// Includes and global declarations
+#include "stil_main_service.hpp"
+#include <future>
+#include <iostream>
+#include <fstream>
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <vector>
+#include <sstream>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <array>
+#include <thread>
+#include <chrono>
+#include <mutex>
+#include <condition_variable>
+#include <iomanip>
+
+
+/// Macros
+#define pr_fmt(fmt)		"[stil_main_service] " fmt
+
+#define SMP_LEN				(8192)/**< sample send and recv data max length, should match pkg_size_max in JSON */
+#define SMP_TIMEOUT_VAL		(1000)/**< sample recv timeout value in ms*/
+#define RECV_TIMEOUT_S      (1)  /**< Total timeout for receiving a full message in seconds */
+#define SMP_USLEEP_1MS		(1000u)/**< sample sleep 1ms*/
+#define SMP_USLEEP_10MS		(10000u)/**< sample sleep 10ms*/
+#define SMP_USLEEP_100MS	(100000u)/**< sample sleep 10ms*/
+#define SMP_SLEEP_1S		(1u)/**< sample sleep 1s*/
+#define SMP_CFG_FILE		"ipcfhal_config.json"
+
+#define pr_raw(fmt, ...)	fprintf(stdout, fmt, ##__VA_ARGS__)
+#define pr_info(fmt, ...)	fprintf(stdout, pr_fmt(fmt), ##__VA_ARGS__)
+#define pr_err(fmt, ...)	fprintf(stderr, pr_fmt(fmt), ##__VA_ARGS__)
+
+
+/// =============================================================================
+/// Function prototypes
+std::unique_ptr<std::vector<uint8_t>> receive_message(ipcfhal_chan_t ch);
+
+
+/// =============================================================================
+/// Locals
+
+// New structures for message handling
+#pragma pack(push, 1)
+struct message_header_t {
+    uint32_t length;
+    uint32_t crc32;
+};
+#pragma pack(pop)
+
+struct poll_thread_data_t {
+    ipcfhal_chan_t ch;
+    std::vector<uint8_t> received_data;
+    std::mutex mtx;
+    std::condition_variable cv;
+    bool stop_thread = false;
+    bool error_occured = false;
+};
+
+/// =============================================================================
+// Auxiliary functions
+
+// CRC32 calculation function
+uint32_t crc32_calc(const uint8_t *data, size_t length) {
+    
+    uint32_t crc = 0xFFFFFFFF;
+    for (size_t i = 0; i < length; i++) {
+        uint8_t byte = data[i];
+        crc = crc ^ byte;
+        for (int j = 0; j < 8; j++) {
+            uint32_t mask = -(crc & 1);
+            crc = (crc >> 1) ^ (0xEDB88320 & mask);
+        }
+    }
+    return ~crc;
+}
+
+void send_ack(ipcfhal_chan_t& ch, const std::string& status) {
+    
+    int32_t ret = hb_ipcfhal_send((const uint8_t*)status.c_str(), status.length(), &ch);
+    if (ret != (int32_t)status.length()) {
+        pr_err("Failed to send ACK '%s'. ret: %d\n", status.c_str(), ret);
+    } else {
+        pr_info("Sent ACK: '%s'\n", status.c_str());
+    }
+}
+
+void polling_thread_func(poll_thread_data_t* thread_data) {
+    
+    uint8_t buffer[SMP_LEN];
+    
+    while (true) {
+        {
+            std::lock_guard<std::mutex> lock(thread_data->mtx);
+            if (thread_data->stop_thread) {
+                break;
+            }
+        }
+
+        int32_t bytes_received = hb_ipcfhal_recv(buffer, sizeof(buffer), SMP_TIMEOUT_VAL, &thread_data->ch);
+
+        if (bytes_received > 0) {
+            std::lock_guard<std::mutex> lock(thread_data->mtx);
+            thread_data->received_data.insert(thread_data->received_data.end(), buffer, buffer + bytes_received);
+            thread_data->cv.notify_one();
+        } else if (bytes_received < 0 && bytes_received != IPCF_HAL_E_TIMEOUT) {
+            pr_err("IPCF HAL receive error: %d\n", bytes_received);
+            std::lock_guard<std::mutex> lock(thread_data->mtx);
+            thread_data->error_occured = true;
+            thread_data->cv.notify_one();
+            break;
+        }
+        // If timeout, just continue polling
+    }
+    pr_info("Polling thread finished.\n");
+}
+
+bool init_ipcf_channel(const char* json_path, const char* chan_name, ipcfhal_chan_t* ch) {
+    
+    if (hb_ipcfhal_getchan_byjson(chan_name, ch, json_path) != IPCF_HAL_E_OK) {
+        pr_err("Get channel info failed for '%s'\n", chan_name);
+        return false;
+    }
+
+    if (hb_ipcfhal_init(ch) != IPCF_HAL_E_OK) {
+        pr_err("ipcfhal init failed\n");
+        return false;
+    }
+
+    if (hb_ipcfhal_config(ch) != IPCF_HAL_E_OK) {
+        pr_err("ipcfhal config failed\n");
+        hb_ipcfhal_deinit(ch);
+        return false;
+    }
+    return true;
+}
+
+
+std::unique_ptr<std::vector<uint8_t>> receive_message(ipcfhal_chan_t ch) {
+
+    poll_thread_data_t thread_data;
+    thread_data.ch = ch;
+    std::thread poller(polling_thread_func, &thread_data);
+
+    message_header_t header;
+    uint32_t total_payload_len = 0;
+    uint32_t expected_crc = 0;
+    
+    {
+        std::unique_lock<std::mutex> lock(thread_data.mtx);
+        pr_info("Waiting for message header...\n");
+        // Wait for header
+        if (!thread_data.cv.wait_for(lock, std::chrono::seconds(RECV_TIMEOUT_S), [&] {
+            return thread_data.received_data.size() >= sizeof(header) || thread_data.error_occured;
+        })) {
+            pr_err("Timeout waiting for message header.\n");
+            send_ack(ch, "timeout");
+            goto cleanup;
+        }
+
+        if (thread_data.error_occured) {
+            pr_err("Error occurred in polling thread.\n");
+            send_ack(ch, "error");
+            goto cleanup;
+        }
+
+        memcpy(&header, thread_data.received_data.data(), sizeof(header));
+        total_payload_len = header.length;
+        expected_crc = header.crc32;
+        
+        pr_info("Header received: total_payload_len=%u, crc32=0x%X\n", total_payload_len, expected_crc);
+
+        // Wait for the rest of the payload
+        pr_info("Waiting for payload...\n");
+        if (!thread_data.cv.wait_for(lock, std::chrono::seconds(RECV_TIMEOUT_S), [&] {
+            return (thread_data.received_data.size() >= (sizeof(header) + total_payload_len)) || thread_data.error_occured;
+        })) {
+            pr_err("Timeout waiting for full payload. Received %zu bytes, expected %u.\n", thread_data.received_data.size() - sizeof(header), total_payload_len);
+            send_ack(ch, "timeout");
+            goto cleanup;
+        }
+        
+        if (thread_data.error_occured) {
+            pr_err("Error occurred in polling thread while receiving payload.\n");
+            send_ack(ch, "error");
+            goto cleanup;
+        }
+    }
+
+    // At this point, we have all the data. The polling thread can be stopped.
+    {
+        std::lock_guard<std::mutex> lock(thread_data.mtx);
+        thread_data.stop_thread = true;
+    }
+    poller.join();
+
+    // Process received data
+    {
+        std::lock_guard<std::mutex> lock(thread_data.mtx);
+        
+        auto payload_ptr = thread_data.received_data.data() + sizeof(header);
+        size_t payload_size = thread_data.received_data.size() - sizeof(header);
+
+        if (payload_size < total_payload_len) {
+             pr_err("Incomplete payload received. Got %zu, expected %u\n", payload_size, total_payload_len);
+             send_ack(ch, "error");
+             hb_ipcfhal_deinit(&ch);
+             return nullptr;
+        }
+
+        uint32_t calculated_crc = crc32_calc(payload_ptr, total_payload_len);
+        pr_info("Payload received. Calculated CRC: 0x%X\n", calculated_crc);
+
+        if (calculated_crc == expected_crc) {
+            pr_info("CRC check OK.\n");
+            send_ack(ch, "ok");
+            auto payload = std::make_unique<std::vector<uint8_t>>(payload_ptr, payload_ptr + total_payload_len);
+            hb_ipcfhal_deinit(&ch);
+            return payload;
+        } else {
+            pr_err("CRC check FAILED. Expected 0x%X, got 0x%X\n", expected_crc, calculated_crc);
+            send_ack(ch, "error");
+        }
+    }
+
+cleanup:
+    {
+        std::lock_guard<std::mutex> lock(thread_data.mtx);
+        thread_data.stop_thread = true;
+    }
+    if(poller.joinable()) poller.join();
+    return nullptr;
+}
+
+/// @brief Saves an application from memory to the filesystem and makes it executable.
+/// @param app_ptr Pointer to the binary data in memory.
+/// @param app_size The size of the binary data in bytes.
+/// @param filename The path where the application will be saved.
+/// @return True if successful, false otherwise.
+bool save_and_make_executable(const void* app_ptr, size_t app_size, const std::string& filename) {
+    if (!app_ptr || app_size == 0) {
+        pr_err("Invalid application pointer or size.\n");
+        return false;
+    }
+
+    // 1. Create and open the file
+    std::ofstream outfile(filename, std::ios::binary | std::ios::trunc);
+    if (!outfile.is_open()) {
+        pr_err("Failed to open file for writing: %s\n", filename.c_str());
+        return false;
+    }
+
+    // 2. Write the binary content to the file
+    outfile.write(static_cast<const char*>(app_ptr), app_size);
+    if (!outfile) {
+        pr_err("Failed to write to file: %s\n", filename.c_str());
+        outfile.close();
+        return false;
+    }
+    outfile.close();
+
+    // 3. Grant execution permission to the file
+    if (chmod(filename.c_str(), S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH) != 0) { // rwxr-xr-x
+        pr_err("chmod() failed on file: %s\n", filename.c_str());
+        // The file is created, but permissions are not set. Depending on requirements,
+        // we might want to delete it. For now, we just report the error.
+        return false;
+    }
+
+    pr_info("Application saved to %s and made executable.\n", filename.c_str());
+    return true;
+}
+
+/// @brief Executes an application from the filesystem asynchronously.
+/// @param app_path The full path to the executable application.
+/// @param params A string containing the execution parameters (e.g., "-a -b").
+/// @return std::future<std::string> which will contain the output of the command upon completion.
+std::future<std::string> execute_from_filesystem_async(const std::string& app_path, const std::string& params) {
+    return std::async(std::launch::async, [app_path, params]() -> std::string {
+        // 1. Assemble and run the command
+        std::string command = app_path + " " + params;
+        std::string result;
+        std::array<char, 256> buffer;
+
+        // 2. Manage popen with a unique_ptr for safe resource management
+        std::unique_ptr<FILE, decltype(&pclose)> pipe(popen(command.c_str(), "r"), pclose);
+        if (!pipe) {
+            throw std::runtime_error("popen() failed for command: " + command);
+        }
+
+        // 3. Read the output
+        while (fgets(buffer.data(), buffer.size(), pipe.get()) != nullptr) {
+            result += buffer.data();
+        }
+
+        return result;
+    });
+}
+
+
+/*
+char* binaryToHex(const uint8_t* binaryData, size_t dataLength, char* hexString, size_t bufferSize) 
+{
+    if (bufferSize < (dataLength * 2 + 1)) {
+        return nullptr;
+    }
+
+    const char hexChars[] = "0123456789abcdef";
+    char* p = hexString;
+
+    for (size_t i = 0; i < dataLength; ++i) {
+        uint8_t byte = binaryData[i];
+        *p++ = hexChars[byte >> 4];
+        *p++ = hexChars[byte & 0x0F];
+    }
+
+    *p = '\0';  
+
+    return hexString;
+}
+
+int hexCharToValue(char c)
+{
+    if (c >= '0' && c <= '9') 
+	{
+        return c - '0';
+    }  
+    if (c >= 'a' && c <= 'f') 
+	{
+        return c - 'a' + 10;
+    }  
+    if (c >= 'A' && c <= 'F') 
+	{
+        return c - 'A' + 10;
+    } 
+
+    return -1;
+}
+
+int hexToBinary(const char* hexString, uint8_t* binaryData, size_t bufferSize) 
+{
+    size_t hexLen = strlen(hexString);
+
+    if (hexLen % 2 != 0) 
+	{
+        return -1;
+    }
+
+    size_t dataLength = hexLen / 2;
+    if (bufferSize < dataLength) 
+	{
+        return -1;
+    }
+
+    for (size_t i = 0; i < dataLength; ++i) 
+	{
+        int high = hexCharToValue(hexString[i * 2]);
+        int low = hexCharToValue(hexString[i * 2 + 1]);
+
+        if (high == -1 || low == -1) {
+            return -1;
+        }
+        binaryData[i] = (static_cast<uint8_t>(high) << 4) | static_cast<uint8_t>(low);
+    }
+    
+    return dataLength;
+}
+
+static void *tx_pthread(void *argv)
+{
+	int32_t ret = 0;
+	struct th_arg_t *pth_arg = (struct th_arg_t *)argv;
+	int32_t loop_cnt = 0;
+	uint8_t data[SMP_LEN] = {0u};	// tx buffer
+	char str[SMP_LEN] = {0u};		// str buffer
+	uint8_t dataLen = 0;
+	if (pth_arg == NULL) 
+	{
+		return NULL;
+	}
+
+	while (pth_arg->Is_Enable) 
+	{
+		loop_cnt++;
+		// convert to uint8_t[]
+		dataLen = hexToBinary(pth_arg->data, data, sizeof(data));
+		ret = hb_ipcfhal_send(data, dataLen, &pth_arg->ch);
+		if (ret != dataLen) 	// return data len
+		{
+			printf("[stil-ipc-sample] Ins[%u]Ch[%u] Send failed: %d\n", pth_arg->ch.instance, pth_arg->ch.id, ret);
+			pth_arg->result = false;
+		}
+		else
+		{
+			printf("[stil-ipc-sample] Ins[%u]Ch[%u] Data sent (cnt: %d): %s, length: %d\n", pth_arg->ch.instance, pth_arg->ch.id, loop_cnt, binaryToHex(data, ret, str, sizeof(str)), ret);		
+		}
+		
+		if(loop_cnt >= loop_send)
+		{
+			pth_arg->Is_Enable = false;	// only send once!
+		}
+		
+		usleep(pth_arg->sleep_time);
+	}
+	
+	return NULL;
+}
+
+static void *rx_pthread(void *argv)
+{
+	int32_t ret = 0;
+	struct th_arg_t *pth_arg = (struct th_arg_t *)argv;
+	uint8_t data[SMP_LEN] = {0u};	// rx buffer
+	int32_t timeout = SMP_TIMEOUT_VAL;
+	uint32_t rx_cnt = 0u;
+
+	char str[SMP_LEN] = {0u};	// str buffer
+
+	if (pth_arg == NULL) 
+	{
+		return NULL;
+	}
+
+	while (pth_arg->Is_Enable) 
+	{
+		
+		//memset(data, 0u, pth_arg->data_len);
+		ret = hb_ipcfhal_recv(data, pth_arg->data_len, timeout, &pth_arg->ch);	
+		if (ret != -IPCF_HAL_E_TIMEOUT && ret < 0)	// error
+		{
+			printf("[stil-ipc-sample] Ins[%u]Ch[%u] Receive failed: %d\n", pth_arg->ch.instance, pth_arg->ch.id, ret);
+			pth_arg->Is_Enable = false;
+			pth_arg->result = false;
+			break;
+		}
+		else if (ret > 0)	// receive
+		{
+			rx_cnt++;
+			printf("[stil-ipc-sample] Ins[%u]Ch[%u] Data received (cnt: %d): %s, length: %d\n", pth_arg->ch.instance, pth_arg->ch.id, rx_cnt, binaryToHex(data, ret, str, sizeof(str)), ret);
+		} 
+		else if (ret == -IPCF_HAL_E_TIMEOUT || ret == 0) 	// timeout
+		{
+			// do nothing
+			printf("[stil-ipc-sample] Ins[%u]Ch[%u] Receive timeout occurred!\n", pth_arg->ch.instance, pth_arg->ch.id);
+		}
+
+		usleep(SMP_USLEEP_1MS);
+	}
+
+	return NULL;
+}
+
+// usage
+static void print_usage(void)
+{
+	pr_raw("Usage: %s [-S/-R/-d/-T/-h]\n", "stil-ipc-sample");
+	pr_raw("  -S 	send hex data (default: \"5354494c\")\n");
+	pr_raw("  -d 	hex data to send (-d 001122ff)\n");
+	pr_raw("  -l 	number of data transmissions (default: 1)\n");
+	pr_raw("  -R 	start receiving data\n");
+	pr_raw("  -T 	timeout for receiving data [s] (default: 60s)\n");
+	pr_raw("  -h 	this help\n");
+}
+
+// parse options
+static void parse_opts(int32_t argc, char *argv[])
+{
+	int32_t cmd_ret;
+	const char short_options[] =
+		"Sd:l:"
+		"R"
+		"T:"
+		"h";
+	
+	while (1) {
+		cmd_ret = getopt_long(argc, argv, short_options, NULL, NULL);
+		if (cmd_ret == -1)
+			break;
+
+		switch (cmd_ret) {
+			case 'S':
+			mode_send = true;
+			break;
+		case 'd':
+			if (strlen(optarg) == 0 || optarg[0] == '#')
+			{
+				pr_info("Provide hex data after -d!\n");
+				exit(0);
+			}
+			else
+			{
+				data2send = optarg;
+				pr_info("Data = %s\n", data2send);
+			}
+			break;
+		case 'l':
+			if (strlen(optarg) == 0 || optarg[0] == '#')
+			{
+				pr_info("Provide number of loops after -l!\n");
+				exit(0);
+			}
+			else
+			{
+				loop_send = strtol(optarg, NULL, 0);
+				pr_info("Number of loops = %d\n", loop_send);
+			}
+			break;	
+		case 'R':
+			mode_rec = true;
+			break;
+		case 'T':
+			timeout = strtol(optarg, NULL, 0);
+			pr_info("Timeout = %ds\n", timeout);
+			break;
+		case 'h':
+			print_usage();
+			exit(0);
+			break;
+		default:
+			print_usage();
+			break;
+		}
+	}
+}
+
+*/
+
+volatile bool keep_running = true;
+
+// Signal handler for graceful shutdown
+void signal_handler(int signum) {
+    std::cout << "Interupt signal (" << signum << ") arrived. Shutting down..." << std::endl;
+    keep_running = false;
+}
+
+/// =============================================================================
+/// Main function
+int main(int argc, char *argv[])
+{
+    // Signal handlers registration
+    signal(SIGINT, signal_handler);
+    signal(SIGTERM, signal_handler);
+
+    pr_info("stil_main_service started.\n");
+
+    // Initialize IPCF channel
+    ipcfhal_chan_t ch;
+    if (!init_ipcf_channel(SMP_CFG_FILE, "cpu2mcu", &ch)) {
+        pr_err("Failed to initialize IPCF channel.\n");
+        return -1;
+    }
+
+    while (keep_running) 
+    {
+        pr_info("Waiting to receive message...\n");
+        // Call the new message receiving function 
+        auto payload = receive_message(ch);
+
+        if (payload) {
+            pr_info("Successfully received payload of size %zu bytes.\n", payload->size());
+            // Here you can process the payload, for example, print it as a hex string
+            std::stringstream ss;
+            for(size_t i = 0; i < payload->size(); ++i) {
+                ss << std::hex << std::setw(2) << std::setfill('0') << (int)(*payload)[i];
+            }
+            pr_info("Payload content: %s\n", ss.str().c_str());
+            
+        } 
+        else {
+            pr_info("No valid payload received.\n");
+        }
+
+        sleep(0.01); // Small delay to prevent busy looping
+    }
+
+    pr_info("Shutting down stil_main_service...\n");
+    // Deinitialize IPCF channel
+    if(hb_ipcfhal_deinit(&ch) != IPCF_HAL_E_OK) {
+        pr_err("IPCF channel deinit failed!\n");
+        return -1;
+    }
+    return 0;
+}
