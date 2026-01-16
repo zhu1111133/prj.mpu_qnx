@@ -17,6 +17,12 @@ set_target_properties(${SOFTWARE_COMPONENT_NAME} PROPERTIES POSITION_INDEPENDENT
 
 file(GLOB COMPONENT_SRC_LIST ./src/*.cpp ./inc/*.hpp ./inc/*.h)
 
+target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC ../../../../../../security/ota_security/inc)
+
+target_link_libraries(${SOFTWARE_COMPONENT_NAME} PUBLIC 
+       ${J6B_SDK_PATH}/out/debug-qnx-64/build/boschadpter/packages/secmanager/secmanager_build/ota_security/libota_security.a
+     )
+
 target_sources(${SOFTWARE_COMPONENT_NAME}
         PRIVATE
         ${COMPONENT_SRC_LIST}
