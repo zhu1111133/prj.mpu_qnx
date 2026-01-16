@@ -77,6 +77,9 @@ steps:
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) qac full ${{parameters.QAC_VARIANT}} --cli-config-path $(cli_config_path) --no-use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
   displayName: QAC full check ${{parameters.QAC_VARIANT}}
+  env:
+    TERM: xterm-256color
+    TERMINFO: /etc/terminfo
 
 - script: |
     set -exo pipefail
@@ -95,7 +98,7 @@ steps:
 - ${{ if and(parameters.VARIANT.qac.splunk_upload, not(parameters.ARTIFACTORY_UPLOAD)) }}:
   - template: ../../utils/splunk_hec_uploader.yml
     parameters:
-      condition: "or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))"
+      condition: "and(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule')))"
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       csv_paths: "$(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}/qacli-view-analysis.csv"
       index: "mpc4_hw_bsw_qac"

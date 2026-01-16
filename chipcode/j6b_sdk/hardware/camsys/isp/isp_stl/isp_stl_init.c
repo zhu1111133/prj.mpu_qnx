@@ -139,7 +139,7 @@ static int32_t aid_safety_powerbist_buffer_alloc(uint32_t hw_id)
 	p_hw_ctx->aid_mec.phy_addr_map_u32 = p_hw_ctx->aid_mec.cdma_buffer.iommu_paddr[0][0];
 	p_hw_ctx->aid_mec.raw_buffer_base_addr = (uint32_t)p_hw_ctx->aid_mec.phy_addr_map_u32;
 	p_hw_ctx->aid_mec.out_buffer_base_addr =
-	((uint32_t)p_hw_ctx->aid_mec.phy_addr_map_u32 + (ISP_STL_ION_TOTAL_SIZE / 2u));
+		((uint32_t)p_hw_ctx->aid_mec.phy_addr_map_u32 + (ISP_STL_ION_TOTAL_SIZE / 2u));
 	return HB_SUCCESS;
 }
 
@@ -183,6 +183,7 @@ int32_t aid_safety_config_init(uint32_t hw_id)
 
 	(HB_VOID) memset((HB_VOID *)&p_hw_ctx->aid_mec, 0x00, sizeof(aid_mechanism_config_t));
 	(HB_VOID) memset((HB_VOID *)&p_hw_ctx->aid_wrapper, 0x00, sizeof(aid_wrapper_config_t));
+
 
 	//init aid_mec
 
@@ -381,20 +382,6 @@ int32_t isp_stl_post_tests(uint32_t hw_id)
 		aid_mec_post_stop(hw_id);
 		aid_wrp_reg_stop(hw_id);
 		aid_mec_deinit(hw_id);
-
-		while (iterations < ISP_MAGIC_6) {
-			sched_status = acamera_frontend_mcfe_scheduler_status_read(phy_addr_isp(hw_id));
-			if (sched_status == (uint32_t)ACAMERA_FRONTEND_MCFE_SLOT_STATUS_IDLE) {
-				break;
-			}
-			osal_msleep(1);
-			iterations++;
-		}
-		LOG_PR_INFO("[hw%d]sched_status=%#x, cnt=%d", p_hw_ctx->hw_id, sched_status, iterations);
-		if (p_hw_ctx->aid_mec.cdma_buffer.ion_alloced != 0u && iterations != ISP_MAGIC_6) {
-			vio_ion_free(&p_hw_ctx->aid_mec.cdma_buffer);
-		}
-
 		return res;
 	}
 
@@ -425,6 +412,20 @@ int32_t isp_stl_post_tests(uint32_t hw_id)
 	aid_mec_post_stop(hw_id);
 	aid_wrp_reg_stop(hw_id);
 	aid_mec_deinit(hw_id);
+
+	while (iterations < ISP_MAGIC_6) {
+		sched_status = acamera_frontend_mcfe_scheduler_status_read(phy_addr_isp(hw_id));
+		if (sched_status == (uint32_t)ACAMERA_FRONTEND_MCFE_SLOT_STATUS_IDLE) {
+			break;
+		}
+		osal_msleep(1);
+		iterations++;
+	}
+	LOG_PR_INFO("[hw%d]sched_status=%#x, cnt=%d", p_hw_ctx->hw_id, sched_status, iterations);
+	if (p_hw_ctx->aid_mec.cdma_buffer.ion_alloced != 0u && iterations != ISP_MAGIC_6) {
+		vio_ion_free(&p_hw_ctx->aid_mec.cdma_buffer);
+	}
+
 	return res;
 }
 
