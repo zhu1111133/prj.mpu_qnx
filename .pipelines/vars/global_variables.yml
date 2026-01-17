@@ -92,7 +92,7 @@ variables:
 
 # Variables for release artifactory release information
   - name: artifactory_release_base_path
-    value: mpc4-generic-release-local/prj.mpc4_qnx/
+    value: mpc4-generic-release-local/prj.mpu_qnx
   - name: artifactory_dev_base_path
     value: mpc4-generic-develop-local/prj.mpc4_qnx/
   - name: artifactory_temp_base_path
