@@ -26,6 +26,7 @@
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
 #include <memory>
 #include <ostream>
+#include <ota_verify.hpp>
 
 namespace
 {
@@ -103,6 +104,11 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
         Log_Trace(m_paraRef.log) << toString(data);
+              //SignatureVerifyResult signature_verify(int hash_alg, std::string package_file_path, std::string ecdsa_file_path);
+        int hash_alg =1;
+        std::string package_file_path ="test";
+        std::string ecdsa_file_path ="test2";
+        auto SignatureVerifyResult = signature_verify(hash_alg,package_file_path,ecdsa_file_path);
         break;
     }
     case RID_VERSION_INSTALLATION: {

@@ -23,6 +23,11 @@ target_sources(${SOFTWARE_COMPONENT_NAME}
         #${CMAKE_BINARY_DIR}/gen
         )
 
+target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC ../../../../../../security/ota_security/inc)
+
+target_link_libraries(${SOFTWARE_COMPONENT_NAME} PUBLIC 
+       ${J6B_SDK_PATH}/out/debug-qnx-64/build/boschadpter/packages/secmanager/secmanager_build/ota_security/libota_security.so
+     )     
 ########   FINDING NEEDED PACKAGES BELOW  #######
 
 link_and_include_autosar(${SOFTWARE_COMPONENT_NAME})

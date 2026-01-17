@@ -6,10 +6,10 @@ set(ROOT_PROJECT_PATH "$ENV{ROOT_PROJECT_PATH}")
 set(J6B_SDK_PATH ${ROOT_PROJECT_PATH}/chipcode/j6b_sdk)
 
 
-add_library(${EXE_APP_NAME} STATIC)
+add_library(${EXE_APP_NAME} SHARED)
 set_target_properties(${EXE_APP_NAME} PROPERTIES POSITION_INDEPENDENT_CODE on)
 
-file(GLOB COMPONENT_SRC_LIST ./src/*.cpp ./inc/*.hpp)
+file(GLOB COMPONENT_SRC_LIST  ./src/*.cpp ./inc/*.hpp)
  
 target_sources(${EXE_APP_NAME}
         PRIVATE
