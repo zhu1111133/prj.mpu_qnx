@@ -68,6 +68,7 @@
 #define DWCEQOS_CMD_SQI 1007 // write command
 
 static bool g_thread_running = false;
+static char g_link_status;
 static std::atomic<std::uint8_t> g_send_requested{0};
 
 // definition for the global IPC status flag.
@@ -196,14 +197,14 @@ static int set_test_mode(int fd, uint32_t test_mode_value,uint8_t current_reques
 }
 
 // Function to read link status
-static int read_link_status(int fd, char link_status)
+static int read_link_status(int fd)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_LINKSTATUS;
     ifd.ifd_len = sizeof(char);
-    ifd.ifd_data = &link_status;
+    ifd.ifd_data = &g_link_status;
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
@@ -366,7 +367,7 @@ static void *ipc_tx_pthread(void *argv)
     th_arg_t* arg = (th_arg_t*)argv;
     uint8_t tx_data[30] = {0};
     uint32_t test_mode_value = 1; // test mode value
-    char link_status;
+   // char link_status;
     char SQI_status;
     uint32_t fail_cnt = 0u;
     
@@ -449,13 +450,13 @@ static void *ipc_tx_pthread(void *argv)
 
         if (current_request == 0x01) {
             //link status
-            uint8_t link_status_ret = read_link_status(fd, link_status);
+            uint8_t link_status_ret = read_link_status(fd);
             if (link_status_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "LF:%d", link_status_ret);
                 printf("Thread[%d] Link status read failed: %d\n", arg->num, link_status_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "LP:%u", link_status);
-                printf("Thread[%d] Link status read successfully: %u\n", arg->num, link_status);
+                snprintf((char*)tx_data, sizeof(tx_data), "LP:%u", g_link_status);
+                printf("Thread[%d] Link status read successfully: %u\n", arg->num, g_link_status);
             }
             
         } else if (current_request == 0x02) {
