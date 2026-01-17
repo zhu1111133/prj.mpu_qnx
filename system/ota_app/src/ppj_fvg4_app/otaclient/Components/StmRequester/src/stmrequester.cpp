@@ -421,8 +421,9 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     // constexpr ara::sm::CustomResetRequestDataType set_SysMode{static_cast<ara::sm::CustomResetRequestType>(0), 0};
     // Log_Info(m_paraRef.log) << "Request reset";
     // std::ignore = m_ecu_resetProxy->CustomResetRequest.Set(set_SysMode);
-    Log_Info(m_paraRef.log) << "Request reset, sleep 1s";
-    //std::ignore = sleep(1);
+    
+    // ECU reset temp solution for SW install post steps
+    Log_Info(m_paraRef.log) << "Request reset.";
     system("reboot");
 }
 
