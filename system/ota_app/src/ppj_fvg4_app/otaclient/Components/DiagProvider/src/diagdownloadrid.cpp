@@ -26,7 +26,7 @@
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
 #include <memory>
 #include <ostream>
-#include <ota_verify.hpp>
+#include "ota_verify.hpp"
 
 namespace
 {
