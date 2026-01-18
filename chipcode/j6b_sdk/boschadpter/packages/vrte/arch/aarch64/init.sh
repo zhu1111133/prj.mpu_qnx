@@ -1,12 +1,46 @@
+#cd /tmp
+#nohup sh -c '/ota/looptest/loop_test.sh'
+#sleep 3
+#nohup sh -c '/ota/target_dir/start.sh'
+
+sleep 1
+echo "start looptest"
+/ota/video_loop_test/loop_test.sh &
+sleep 1
+
+i2ctransfer -y -f 2 w3@0x42 0x00 0x02 0x03
+sleep 1
+i2ctransfer -y -f 2 w3@0x42 0x00 0x02 0x43
+
+
+unset ENV
+sleep 1
+/system/sbin/pfctl -d
+
+#echo "start viper"
+#env>/ota/env_changed.txt
+#cd /ota/target_dir
+#/bin/sh ./start.sh
+
+
 #!/bin/sh
 echo "BSW: App initialization"
-
+ 
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
-
+ 
+if [ -f /asw/target_dir/start.sh ]; then
+	echo "APP: start found, executing..."
+	# -3 hidden feature of ESME to start all run groups without external input.
+	# Necessary to run on read-only partitions.
+	nohup /asw/target_dir/start.sh -3 > /asw/target_dir/start.log 2>&1 &
+else
+    echo "APP: start not found"
+fi
+ 
 if [ -f /opt/vrte/etc/startup.sh ]; then
 	echo "VRTE: startup found, executing..."
 	/opt/vrte/etc/startup.sh
 else
-   echo "VRTE: startup not found"
+    echo "VRTE: startup not found"
 fi
