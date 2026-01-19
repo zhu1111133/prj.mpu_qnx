@@ -544,6 +544,10 @@ allow i2c_j6_t self:ability {
 derive_type i2c_j6_t run i2c_j6_t;
 
 # === Rules for type interrupt_t ============
+allow interrupt_t {
+    initrc_t
+}:channel connect;
+
 allow interrupt_t self:ability {
     nonroot
     pathspace
