@@ -68,6 +68,9 @@
 #define DWCEQOS_CMD_SQI 1007 // write command
 
 static bool g_thread_running = false;
+static char g_link_status;
+static char g_SQI_status;
+static uint32_t g_test_mode_value;
 static std::atomic<std::uint8_t> g_send_requested{0};
 
 // definition for the global IPC status flag.
@@ -162,7 +165,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 }
 
 // Function to set test mode
-static int set_test_mode(int fd, uint32_t test_mode_value,uint8_t current_request)
+static int set_test_mode(int fd, uint8_t current_request)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
@@ -189,35 +192,35 @@ static int set_test_mode(int fd, uint32_t test_mode_value,uint8_t current_reques
             break;
     }
     ifd.ifd_len = sizeof(uint32_t);
-    ifd.ifd_data = &test_mode_value;
+    ifd.ifd_data = &g_test_mode_value;
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
 }
 
 // Function to read link status
-static int read_link_status(int fd, char link_status)
+static int read_link_status(int fd)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_LINKSTATUS;
     ifd.ifd_len = sizeof(char);
-    ifd.ifd_data = &link_status;
+    ifd.ifd_data = &g_link_status;
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
 }
 
 // Function to read SQI status
-static int read_SQI_status(int fd, char SQI_status)
+static int read_SQI_status(int fd)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_SQI;
     ifd.ifd_len = sizeof(char);
-    ifd.ifd_data = &SQI_status;
+    ifd.ifd_data = &g_SQI_status;
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
@@ -365,9 +368,9 @@ static void *ipc_tx_pthread(void *argv)
     const char *json_path = g_ctx.ipcfhal_config;
     th_arg_t* arg = (th_arg_t*)argv;
     uint8_t tx_data[30] = {0};
-    uint32_t test_mode_value = 1; // test mode value
-    char link_status;
-    char SQI_status;
+    // uint32_t test_mode_value = 1; // test mode value
+    // char link_status;
+    // char SQI_status;
     uint32_t fail_cnt = 0u;
     
     // Timeout configuration
@@ -449,44 +452,44 @@ static void *ipc_tx_pthread(void *argv)
 
         if (current_request == 0x01) {
             //link status
-            uint8_t link_status_ret = read_link_status(fd, link_status);
+            uint8_t link_status_ret = read_link_status(fd);
             if (link_status_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "LF:%d", link_status_ret);
                 printf("Thread[%d] Link status read failed: %d\n", arg->num, link_status_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "LP:%u", link_status);
-                printf("Thread[%d] Link status read successfully: %u\n", arg->num, link_status);
+                snprintf((char*)tx_data, sizeof(tx_data), "LP:%u", g_link_status);
+                printf("Thread[%d] Link status read successfully: %u\n", arg->num, g_link_status);
             }
             
         } else if (current_request == 0x02) {
             //test mode
-            int set_ret = set_test_mode(fd, test_mode_value, current_request);
+            int set_ret = set_test_mode(fd, current_request);
             if (set_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
                 printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", test_mode_value);
-                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, test_mode_value);
+                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_test_mode_value);
+                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, g_test_mode_value);
             }
         }else if (current_request == 0x03) {
             //SQI mode
-            uint8_t set_ret = read_SQI_status(fd, SQI_status);
+            uint8_t set_ret = read_SQI_status(fd);
             if (set_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "SF:%d", set_ret);
                 printf("Thread[%d] Failed to set SQI_status mode: %d\n", arg->num, set_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "SP:%u", SQI_status);
-                printf("Thread[%d] SQI_status mode set successfully to: %u\n", arg->num, SQI_status);
+                snprintf((char*)tx_data, sizeof(tx_data), "SP:%u", g_SQI_status);
+                printf("Thread[%d] SQI_status mode set successfully to: %u\n", arg->num, g_SQI_status);
             }
         } else if (current_request >= 0x04) {
             //test mode
-            int set_ret = set_test_mode(fd, test_mode_value, current_request);
+            int set_ret = set_test_mode(fd, current_request);
             if (set_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
                 printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", test_mode_value);
-                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, test_mode_value);
+                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_test_mode_value);
+                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, g_test_mode_value);
             }
         }
         else{
