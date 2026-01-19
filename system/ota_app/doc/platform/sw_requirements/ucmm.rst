@@ -9,12 +9,15 @@ The following chapter describes all requirements for `ucmm`.
    :id: REQ_SW_FV_IF_OTA_UCMM_01
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
-   :da_safety_relevance: No
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
+   :da_test_platform: Review
+   :da_req_category: REQ
+   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
 
    The software shall provide VpkgFunctionManager component which responsible to manage the internal function status inside ucmm.
 
@@ -22,12 +25,15 @@ The following chapter describes all requirements for `ucmm`.
    :id: REQ_SW_FV_IF_OTA_UCMM_02
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: 
-   :da_safety_relevance: No
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
+   :da_test_platform: Review
+   :da_req_category: REQ
+   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
 
    The software shall provide UcmmProvider component which responsible to receive and parse the vehicle package from otaclient.
 
@@ -35,11 +41,14 @@ The following chapter describes all requirements for `ucmm`.
    :id: REQ_SW_FV_IF_OTA_UCMM_03
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: 
-   :da_safety_relevance: No
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
+   :da_test_platform: Review
+   :da_req_category: REQ
+   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
 
    The software shall provide UcmRequester component which responsible to request the ota package transfer to UCM.

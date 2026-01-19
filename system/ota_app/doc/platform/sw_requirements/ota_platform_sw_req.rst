@@ -1,13 +1,13 @@
-OTA Software Requirements
+OTA Platform Software Requirements
 =================================
 
-OTA (SYSTEM::OTA) Software Requirements
+OTA (SYSTEM::OTA) Platform Software Requirements
 
-This module contains the requirements pertaining to OTA, this is application
+This module contains the Platform requirements pertaining to OTA, this is application
 component which is responsible to parse the content of SW package incoming from the Cloud or OTA Master (Gateway) 
 and burn the SW images into each storage partition according to the defined partition layout and flash sequence.
 
-Software Requirements Summary
+OTA Platform Software Requirements Summary
 -----------------------------
 
 .. needtable::
@@ -20,6 +20,5 @@ Software Requirements Summary
     :maxdepth: 2
 
     ota_generic.rst
-    otaclient.rst
     ucm.rst
     ucmm.rst
