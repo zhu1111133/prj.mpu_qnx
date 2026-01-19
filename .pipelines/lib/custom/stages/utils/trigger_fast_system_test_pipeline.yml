@@ -28,7 +28,7 @@
 #=================================================================================
 
 stages:
-  - stage: trigger_fast_pipeline_system_test
+  - stage: trigger_fast_pipeline_system_test_ppj_fvg4
     displayName: Trigger FAST pipeline system_test
     dependsOn:
       - build_ppj_fvg4
