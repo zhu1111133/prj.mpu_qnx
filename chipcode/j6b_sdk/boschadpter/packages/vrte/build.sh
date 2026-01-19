@@ -51,6 +51,9 @@ function install_package()
     mkdir -p ${RB_INSTALL_PATH}/opt/app/persistency_manager/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/* ${RB_INSTALL_PATH}/opt/app/persistency_manager/
 
+    mkdir -p ${RB_INSTALL_PATH}/opt/camera_dv_test/
+    cp -rfP ${ROOT_PROJECT_PATH}/test/camera_dv_test/ {RB_INSTALL_PATH}/opt/camera_dv_test/
+
     cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh
     cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
 }

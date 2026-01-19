@@ -5,7 +5,7 @@
 
 sleep 1
 echo "start looptest"
-/ota/video_loop_test/loop_test.sh &
+/opt/camera_dv_test/camera_test.sh &
 sleep 1
 
 i2ctransfer -y -f 2 w3@0x42 0x00 0x02 0x03
