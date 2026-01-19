@@ -208,6 +208,13 @@ Compile in devcontainer and build SW from root
 ./build.sh -P cpj_gwm
 ```
 
+#### cpj_jetour variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P cpj_jetour
+```
+
 #### cpj_chery variant
 Compile in devcontainer and build SW from root
 
