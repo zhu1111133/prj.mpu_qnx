@@ -644,7 +644,8 @@ int32_t qnx_drv_start_irqthread(uint32_t irq, const char *name, irq_handler_t dr
 		osal_pr_err("failed to init pthread attr, ret %d\n", ret);
 		return ret;
 	}
-	
+	pthread_attr_setstacksize(&pattr, 32 * 1024);
+
 	ret = pthread_create(&p->tid, &pattr, common_irq_thread, p);
 	if (ret < 0) {
 		osal_pr_err("Failed to create irq thread, ret:%d \n", ret);

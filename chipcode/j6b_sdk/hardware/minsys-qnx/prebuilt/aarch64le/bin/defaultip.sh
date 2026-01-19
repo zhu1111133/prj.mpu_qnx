@@ -128,7 +128,6 @@ case "$board_id" in
 		debug_ip_addrss=10.43.0.28
 		board_netmask=255.255.255.0
 		debug_netmask=255.255.255.0
-		exit 1
         ;;
 esac
 
