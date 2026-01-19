@@ -53,12 +53,13 @@
 	QH_LOG_CONFIG_SLOG2__camsys="high:pages=8,min_sev=warning;low:pages=128;flags:discard_newline"
 	LIBC_STRINGS=aarch64_neon
 
+    # Push the security policy
     secpolpush
 
+	#on -u 0 secpolgenerate -u -t 300
     on -u 0 secpolgenerate -l -v
-	#secpolgenerate -u -t 50
 
-	hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
+	on -T initrc_t hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
 
 	#reopen /dev/ser1
 
@@ -565,7 +566,6 @@ libiconv.so.1
 [uid=0 gid=0 perms=644] /lib/libhost-prov.so=libhost-prov.so
 [uid=0 gid=0 perms=0744] /usr/bin/openssl=openssl
 [uid=0 gid=0 perms=0744] /etc/init.d/openssl.cnf = ../../../install/etc/init.d/openssl.cnf
-
 [uid=0 gid=0 perms=755] /sbin/optee=../../../install/aarch64le/sbin/optee
 [uid=0 gid=0 perms=755] /sbin/tee-supplicant=../../../install/aarch64le/sbin/tee-supplicant
 [uid=0 gid=0 perms=755] /sbin/tee-supplicant-qnx.sh=../../../install/aarch64le/sbin/tee-supplicant-qnx.sh
@@ -592,7 +592,6 @@ libiconv.so.1
 [uid=0 gid=0 perms=644] /lib/optee_armtz/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta=../../../install/aarch64le/lib/optee_armtz/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta     #md
 [uid=0 gid=0 perms=644] /lib/optee_armtz/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta=../../../install/aarch64le/lib/optee_armtz/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta     #pkcs11
 [uid=0 gid=0 perms=644] /lib/optee_armtz/ff96edcf-bf0b-4422-90bd-a7221864fcc2.ta=../../../install/aarch64le/lib/optee_armtz/ff96edcf-bf0b-4422-90bd-a7221864fcc2.ta     #akciper
-
 
 
 ###########################################################################

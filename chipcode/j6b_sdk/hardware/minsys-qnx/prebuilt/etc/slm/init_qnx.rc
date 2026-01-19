@@ -1,7 +1,8 @@
 # init.rc
 
-# Add this to the beginning of your init_qnx.rc file
-include /etc/slm/policies.te
+#service secpolpush /bin/secpolpush
+#    oneshot
+#    class early
 
 service slog /bin/slogger2
     waitfor /dev/shmem/slogger2
@@ -184,10 +185,8 @@ service dumper /usr/sbin/dumper -d /log/coredump -N 5
 
 service eth /system/sbin/io-sock -m fdt -m phy_fdt -d dwceqos
     depend service pinctrl
-    depend service slog
     waitfor /dev/io-sock/devs-dwceqos.so/dwceqos0
     type io_sock_t
-    class early
 
 service eth_ready /sbin/eth_ready
     oneshot
