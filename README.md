@@ -208,6 +208,13 @@ Compile in devcontainer and build SW from root
 ./build.sh -P cpj_gwm
 ```
 
+#### cpj_jetour variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P cpj_jetour
+```
+
 #### cpj_chery variant
 Compile in devcontainer and build SW from root
 
@@ -266,10 +273,10 @@ MPU unit test framework
 =======================
   Unit test build and execution for gcc on PC
    ```bash
-   conan install . -pr:h tools/conan/profiles/ut_gcc --build=missing
-   cmake --preset ut_gcc
-   cmake --build --preset ut_gcc --target mpc4_mcu_app_all_unit_tests
-   cmake --build --preset ut_gcc --target test
+   conan install . -pr:h tools/conan/profiles/ut_gcc_ppj_fvg4 --build=missing
+   cmake --preset ut_gcc_ppj_fvg4
+   cmake --build --preset ut_gcc_ppj_fvg4 --target mpc4_mcu_app_all_unit_tests
+   cmake --build --preset ut_gcc_ppj_fvg4 --target test
    ```
 
   Coco and unit test build and execution for gcc on PC
