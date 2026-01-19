@@ -93,10 +93,10 @@ parameters:
         setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
-        coverage_variants: ["coco_gcc"]
-        splunk_coverage_variants: ["coco_gcc"]
+        coverage_variants: ["coco_gcc_cpj_msil"]
+        splunk_coverage_variants: ["coco_gcc_cpj_msil"]
         splunk_upload: true
-        splunk_variant: "ppj_msil"
+        splunk_variant: "cpj_msil"
         splunk_oem: "Platform"
         artifactory_upload: false
       unittests:
@@ -104,7 +104,7 @@ parameters:
         setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["ut_gcc"]
+        unittest_variants: ["ut_gcc_cpj_msil"]
         splunk_upload: true
         artifactory_upload: false
       taco:
@@ -116,7 +116,7 @@ parameters:
         gtest:
           enabled: true
           setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
-          preset: ut_gcc
+          preset: ut_gcc_cpj_msil
           target: mpc4_mcu_app_all_unit_tests
         fast:
           enabled: false
@@ -155,6 +155,7 @@ stages:
     - template: ../lib/custom/stages/build/build.yml
       parameters:
         VARIANT: ${{ variant }}
+        SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
   - template: /.pipelines/lib/custom/stages/upload/upload_artifactory.yml
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}
@@ -166,4 +167,4 @@ stages:
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
   #- template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
   #  parameters:
-  #    VARIANTS: ${{ parameters.VARIANTS }}
+  #    VARIANT: ${{ parameters.VARIANTS }}
