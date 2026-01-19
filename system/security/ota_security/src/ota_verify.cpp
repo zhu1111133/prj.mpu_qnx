@@ -1,3 +1,4 @@
+
 #include <string>
 #include <iostream>
 #include <sstream>
@@ -9,10 +10,10 @@
 #include <fstream>
 #include <chrono>
 #include <iomanip>
-
+#include <hb_st_key_manager.h>
 #include <hsm_crypto_interface.h>
-
 #include "ota_verify.hpp"
+
 
 #define FILE_BUFFER_SIZE 10485760 /* 1024*1024*10 */
 
@@ -248,6 +249,7 @@ uint8_t calculateHash(const std::string &file_path, const EVP_MD *hashFunction,
 SignatureVerifyResult signature_verify(int hash_alg,
                          std::string package_file_path,
                          std::string ecdsa_file_path) {
+
     // Input validation
     if (package_file_path.empty() || ecdsa_file_path.empty()) {
         std::cout << "Invalid file paths provided\n";
