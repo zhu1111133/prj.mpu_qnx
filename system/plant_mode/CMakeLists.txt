@@ -1,17 +1,16 @@
 cmake_minimum_required(VERSION 3.13)
-set(IMAGE_SIZE 33554432) # 32MB
 
-# 4-byte binary value (little-endian)
-set(HEADER "\x57\x09\xBC\xCD")
+set(OUT "${CMAKE_BINARY_DIR}/plant_mode_entry.img")
+set(PROJECT_NAME ${OUT})
+project(${PROJECT_NAME} LANGUAGES CXX)
 
-math(EXPR PAD_SIZE "${IMAGE_SIZE} - 4")
-string(REPEAT "\0" ${PAD_SIZE} PADDING)
-
-file(GENERATE
-    OUTPUT "${CMAKE_BINARY_DIR}/plant_mode_entry.img"
-    CONTENT "${HEADER}${PADDING}"
+add_custom_command(
+    OUTPUT ${OUT}
+    COMMAND ${CMAKE_COMMAND} -E echo "Generating 32MB plant_mode_entry.img using Python"
+    COMMAND python3 ${CMAKE_CURRENT_LIST_DIR}/generate_img.py
+    COMMENT "Generating 32MB plant_mode_entry.img"
 )
 
 add_custom_target(generate_flag ALL
-    DEPENDS "${CMAKE_BINARY_DIR}/plant_mode_entry.img"
+    DEPENDS ${OUT}
 )
