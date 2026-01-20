@@ -5,6 +5,7 @@
 
 sleep 1
 echo "start looptest"
+chmod -R +x /opt/camera_dv_test/
 /opt/camera_dv_test/camera_test.sh &
 sleep 1
 
