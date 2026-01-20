@@ -399,6 +399,32 @@ public:
 private:
 };
 
+class DiagGetVehicleStatusReq : public MessageDiag
+{
+public:
+    DiagGetVehicleStatusReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagVehicleStatusCheck)}
+    {
+    }
+    ~DiagGetVehicleStatusReq() override = default;
+};
+
+class DiagGetVehicleStatusRes : public MessageDiag
+{
+public:
+    explicit DiagGetVehicleStatusRes(Bool vehicleStatus)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagVehicleStatusCheck)}
+        , m_vehicleStatus{vehicleStatus}
+    {
+    }
+    Bool getVehicleStatus() const
+    {
+        return m_vehicleStatus;
+    }
+private:
+    Bool m_vehicleStatus{false};
+};
+
 class DiagGetResultInd : public MessageDiag
 {
 public:

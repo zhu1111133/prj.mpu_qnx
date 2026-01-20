@@ -18,6 +18,8 @@ customers/ppj_fvg4/ @mpc4/sw-arch @mpc4/int
 customers/cpj_nissan/ @mpc4/sw-arch @mpc4/int
 customers/cpj_byd/ @mpc4/sw-arch @mpc4/int
 customers/cpj_ghac/ @mpc4/sw-arch @mpc4/int
+customers/cpj_gwm/ @mpc4/sw-arch @mpc4/int
+customers/cpj_jetour/ @mpc4/sw-arch @mpc4/int
 customers/cpj_chery/ @mpc4/sw-arch @mpc4/int
 com/ @mpc4/sw-arch @mpc4/int
 mcubin/ @mpc4/sw-arch @mpc4/int

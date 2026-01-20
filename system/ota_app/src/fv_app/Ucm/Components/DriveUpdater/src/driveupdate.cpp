@@ -268,24 +268,53 @@ Bool DriveUpdate::checkClonePackage()
     return true;
 }
 
-Bool DriveUpdate::clone()
+Bool DriveUpdate::partitionsync()
 {
     STUB;
-    if (!checkClonePackage()) {
-        // if there is no clone package, do not clone and return true now
-        return true;
+    Log_Info(m_paraRef.log) << "start sync partitions";
+    if (!checkInit()) {
+        return false;
     }
-    Bool ret = processUpdate(ota_paths::CLONE_ZIP.c_str());
+    
+    // For QNX, flashing log is in /dev/shmem/slogger2/Exe_PkgManager.<pid>
+    m_remoteLogProcess = "Exe_PkgManager";
+	if (ota_set_owner(OTA_SERVICE) != 0) {
+		return false;
+	}
+    startRemoteLogThread();
+    if (otaPartitionSync() < 0) {
+        Log_Error(m_paraRef.log) << "failed to sync partitions";
+        stopRemoteLogThread();
+        printRemoteLog();
+        return false;
+    }
+    stopRemoteLogThread();
+    printRemoteLog();
+    Log_Info(m_paraRef.log) << "end sync partitions";
+    return true;
+}
+
+
+// For J6B, need call otaPartitionSync() to perform the partition sync
+Bool DriveUpdate::clone()
+{
+    Bool ret = partitionsync();
+    //skip the nor flash bak partition sync
+    // if (ret) {
+    //     ret = updateNorFlashMain();
+    // }
+    clearFlags();
     return ret;
 }
 
 Bool DriveUpdate::revert()
 {
     Bool ret = clone();
-    if (ret) {
-        ret = updateNorFlashMain();
-    }
-    clearFlags();
+    // For J6B, confirmed with Horizon, no need perform back up for back partitions
+    // if (ret) {
+    //     ret = updateNorFlashMain();
+    // }
+    // clearFlags();
     return ret;
 }
 
@@ -455,7 +484,8 @@ void DriveUpdate::storeDeployChain()
 Bool DriveUpdate::checkDeploy()
 {
     Bool ret = checkDeployImpl();
-    clearFlags();
+    // can not clear flags after check deploy, need perform partition sync.
+    // clearFlags();
     return ret;
 }
 

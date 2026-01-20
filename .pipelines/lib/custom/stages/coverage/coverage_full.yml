@@ -117,6 +117,7 @@ stages:
         succeeded('generate_ut_and_coverage_splunk_reports'),
         eq(${{ parameters.VARIANT.coverage.splunk_upload }}, true),
         eq(${{ parameters.VARIANT.coverage.artifactory_upload }}, false),
+        eq(variables['Build.SourceBranch'], 'refs/heads/develop'),
         or(
           eq(variables['Build.Reason'], 'Manual'),
           eq(variables['Build.Reason'], 'Schedule')

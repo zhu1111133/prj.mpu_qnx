@@ -297,6 +297,26 @@ private:
     VectorVehicleData m_vehicleDatas;
 };
 
+class FuncStartQueryVehicleStatusReq : public MessageFunc
+{
+public:
+    FuncStartQueryVehicleStatusReq()
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartQueryVehicleStatus)}
+    {
+    }
+    ~FuncStartQueryVehicleStatusReq() override = default;
+};
+
+class FuncStartQueryVehicleStatusRes : public MessageFunc
+{
+public:
+    explicit FuncStartQueryVehicleStatusRes()
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartQueryVehicleStatus)}
+    {
+    }
+    ~FuncStartQueryVehicleStatusRes() override = default;
+};
+
 class FuncStopQueryVehicleStatusReq : public MessageFunc
 {
 public:

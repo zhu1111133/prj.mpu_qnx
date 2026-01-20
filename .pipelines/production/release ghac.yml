@@ -145,6 +145,7 @@ stages:
     - template: ../lib/custom/stages/build/build.yml
       parameters:
         VARIANT: ${{ variant }}
+        SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
   - template: /.pipelines/lib/custom/stages/upload/upload_artifactory.yml
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}
@@ -153,4 +154,4 @@ stages:
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
   - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
     parameters:
-      VARIANTS: ${{ parameters.VARIANTS }}
+      VARIANT: ${{ parameters.VARIANTS }}
