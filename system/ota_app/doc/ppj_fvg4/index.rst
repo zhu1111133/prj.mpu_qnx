@@ -9,4 +9,4 @@ Complete ppj_fvg4 documentation of the OTA component.
     :maxdepth: 2
     :caption: Content
 
-    sw_requirements/otaclient.rst
+    sw_requirements/ota_ppj_fvg4_sw_req.rst
