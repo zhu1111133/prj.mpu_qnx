@@ -1,71 +1,76 @@
-#include "diag_app_reset.h" // Your header
-#include <ara/core/promise.h>   // For ara::core::Promise
-#include <iostream>             // For std::cout
 
-namespace diagapp {
+#include "diag_app_reset.h" 
+
+#include "ara/diag/diag_error_domain.h"
+#include "ara/diag/diag_uds_nrc_error_domain.h"
+
+// Basic C++ includes
+#include <ara/core/promise.h>
+#include <ara/core/result.h>
+#include <ara/core/string.h>
+#include <ara/core/string_view.h>
+#include <iostream>
+#include <chrono> 
+#include <thread> 
+
+
+namespace diagapp { 
 
 
 EcuResetHardResetHandler::EcuResetHardResetHandler( const ara::core::StringView& root_ctx )
-   
+  
    : ara::diag::EcuResetRequest(
         ara::core::InstanceSpecifier(
             ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_EcuReset_Hard")
      )
 {
     std::cout << "[INFO] EcuResetHardResetHandler constructor called" << std::endl;
+    //
 }
 
 EcuResetHardResetHandler::~EcuResetHardResetHandler()
 {
     std::cout << "[INFO] EcuResetHardResetHandler destructor called" << std::endl;
+ 
 }
-
 
 ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
-    std::cout << "[INFO] EcuResetHardResetHandler::EnableRapidShutdown called, enable: " << enable << std::endl;
-
-    std::ignore = metaInfo;
-    std::ignore = cancellationHandler;
-
-    ara::core::Promise<void> promise {}; 
-    promise.set_value(); 
-    return promise.get_future(); 
+    std::cout << "EnableRapidShutdown called (dummy success)." << std::endl;
+    ara::core::Promise<void> promise;
+    promise.set_value();
+    return promise.get_future();
 }
 
-
-ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<std::uint8_t> id,
+ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
-    std::cout << "[INFO] EcuResetHardResetHandler::RequestReset called, resetType: "
-              << static_cast<uint32_t>(resetType) << ", id: ";
+  
+    ara::core::Promise<void, ara::core::ErrorCode> promise; 
 
-    if (id.has_value()) {
-       
-        std::cout << static_cast<uint32_t>(id.value_or(0));
-    } else {
-        std::cout << "N/A";
-    }
-    std::cout << std::endl;
-
+    std::cout << "RequestReset called for resetType: " << static_cast<uint32_t>(resetType) << std::endl;
     
-    std::ignore = metaInfo;
-    std::ignore = cancellationHandler;
+    if (resetType == ara::diag::ResetRequestType::kHardReset) {
+        std::cout << "Handling kHardReset (dummy success)." << std::endl;
+        
+        promise.set_value(); 
+    }
+  
+    else {
+        std::cout << "Unsupported ResetType received: " << static_cast<uint32_t>(resetType) << std::endl;
+        
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
 
-    ara::core::Promise<void> promise {}; 
-    promise.set_value(); 
-    return promise.get_future(); 
+    return promise.get_future();
 }
 
-void EcuResetHardResetHandler::ExecuteReset( const ara::diag::MetaInfo& metaInfo )
-{
-    std::cout << "[INFO] EcuResetHardResetHandler::ExecuteReset called." << std::endl;
-    std::ignore = metaInfo;
 
-   
-    std::cout << "[INFO] Simulating actual hard reset trigger on MCU via IPC." << std::endl;
-
-   
+void EcuResetHardResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo) {
+    std::cout << "ExecuteReset called (dummy, no actual reboot)." << std::endl;
+    
 }
+
+
 
 } // namespace diagapp
