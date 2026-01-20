@@ -264,20 +264,20 @@
 ################################################################################################
 ### General commands
 #################################################################################################
-/bin/confstr=${QNX_TARGET}/aarch64le/bin/confstr
-/bin/df=${QNX_TARGET}/aarch64le/bin/df
-/bin/hostname=${QNX_TARGET}/aarch64le/bin/hostname
-/bin/ksh=${QNX_TARGET}/aarch64le/bin/ksh
-/bin/mount=${QNX_TARGET}/aarch64le/bin/mount
-/bin/on=${QNX_TARGET}/aarch64le/bin/on
-/bin/pidin=${QNX_TARGET}/aarch64le/bin/pidin
-/bin/slay=${QNX_TARGET}/aarch64le/bin/slay
-/bin/slog2info=${QNX_TARGET}/aarch64le/bin/slog2info
-/bin/ps=${QNX_TARGET}/aarch64le/bin/ps
-/bin/slogger2=${QNX_TARGET}/aarch64le/bin/slogger2
-/bin/sync=${QNX_TARGET}/aarch64le/bin/sync
-/bin/umount=${QNX_TARGET}/aarch64le/bin/umount
-/bin/waitfor=${QNX_TARGET}/aarch64le/bin/waitfor
+#/bin/confstr=${QNX_TARGET}/aarch64le/bin/confstr
+#/bin/df=${QNX_TARGET}/aarch64le/bin/df
+#/bin/hostname=${QNX_TARGET}/aarch64le/bin/hostname
+#/bin/ksh=${QNX_TARGET}/aarch64le/bin/ksh
+#/bin/mount=${QNX_TARGET}/aarch64le/bin/mount
+#/bin/on=${QNX_TARGET}/aarch64le/bin/on
+#/bin/pidin=${QNX_TARGET}/aarch64le/bin/pidin
+#/bin/slay=${QNX_TARGET}/aarch64le/bin/slay
+#/bin/slog2info=${QNX_TARGET}/aarch64le/bin/slog2info
+#/bin/ps=${QNX_TARGET}/aarch64le/bin/ps
+#/bin/slogger2=${QNX_TARGET}/aarch64le/bin/slogger2
+#/bin/sync=${QNX_TARGET}/aarch64le/bin/sync
+#/bin/umount=${QNX_TARGET}/aarch64le/bin/umount
+#/bin/waitfor=${QNX_TARGET}/aarch64le/bin/waitfor
 
 #[uid=0 gid=0 perms=644] /lib/smmu-cfg-j6e.so=${DEPLOY_ROOTFS_DIR}/lib/smmu-cfg-j6e.so
 [uid=0 gid=0 perms=644] /lib/libotfcrc.so.1=${DEPLOY_ROOTFS_DIR}/lib/libotfcrc.so.1

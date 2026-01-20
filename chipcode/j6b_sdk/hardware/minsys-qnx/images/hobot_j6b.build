@@ -510,6 +510,23 @@ libiconv.so.1
 ###########################################################################
 [uid=0 gid=0 perms=755] /usr/bin/stty=stty
 
+################################################################################################
+### General commands
+#################################################################################################
+/bin/confstr=confstr
+/bin/df=df
+/bin/hostname=hostname
+/bin/ksh=ksh
+/bin/mount=mount
+/bin/on=on
+/bin/pidin=pidin
+/bin/slay=slay
+/bin/slog2info=slog2info
+/bin/ps=ps
+/bin/slogger2=slogger2
+/bin/sync=sync
+/bin/umount=umount
+/bin/waitfor=waitfor
 /bin/secpol=secpol
 /bin/secpolgenerate=secpolgenerate
 /bin/secpollaunch=secpollaunch
