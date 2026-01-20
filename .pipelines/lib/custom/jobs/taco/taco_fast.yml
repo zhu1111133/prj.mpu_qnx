@@ -38,9 +38,7 @@ steps:
 
       # Export needed variables
       export KAFKA_FILE=$(codey_kafka_file)
-      az upgrade --yes
-      az extension add --name azure-devops --yes
-      az extension update --name azure-devops --yes
+      export PIP_EXTRA_INDEX_URL="https://${LOGIN_USER}@bosch.com:${ARTIFACTORY02_BDC_TOKEN}@artifactory-02.boschdevcloud.com/artifactory/api/pypi/tcc-pypi-remote/simple"
       echo "$(System.AccessToken)" | az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/
 
       # In case of testing a new taco release, adapt this part accordingly
