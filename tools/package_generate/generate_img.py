@@ -1,7 +1,7 @@
 import argparse
 import os
 
-IMAGE_SIZE = 33554432  # 32MB
+IMAGE_SIZE = 32768  # 32KB
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--output", required=True, help="Output image path")
