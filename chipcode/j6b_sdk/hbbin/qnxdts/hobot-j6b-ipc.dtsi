@@ -21,6 +21,13 @@
 			no-map;
 			status = "okay";
 		};
+
+		ippc_oth_ddr_reserved: ippc_oth_ddr_reserved@B4400000 {
+			compatible = "ippc_oth_ddr";
+			reg = <0x0 IPPC_DDR_OTH_START_ADDR 0x0 IPPC_DDR_OTH_SIZE>;
+			no-map;
+			status = "okay";
+		};
 	};
 	soc {
 		ipc_sram_reserved: ipc_sram_reserved {
