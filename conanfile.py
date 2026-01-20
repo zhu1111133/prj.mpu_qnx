@@ -72,6 +72,9 @@ class Mpc4MpuConanfile(ConanFile):
             self.requires("prp-class1-sdk-package-conan2/21.0.0@vrte-ci-prj13/stable")
             self.requires("prp-class1-target-package-conan2/21.0.0@vrte-ci-prj13/stable")
             self.requires("vrteb-conan2/r25-07@vrte-ci-prj13/tools")
+            self.requires("ippc/0.1.2@ippc/testing")
+            self.requires("ippc_cfg_mpc/0.1.2@ippc_cfg_mpc/testing")
+            self.requires("ippcinterfacetypes/0.1.0@ippcinterfacetypes/testing")
     
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
