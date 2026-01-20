@@ -1,4 +1,6 @@
 #!/bin/sh
+# set pin for serializer
+gpio_debug -g 456 0 1
 
 # start SVC
 /opt/camera_dv_test/camera_sample -c /opt/camera_dv_test/case_svc_isx031_B1B2_sample/hb_j6dev.json -v /opt/camera_dv_test/case_svc_isx031_B1B2_sample/vpm_config.json -r 10000 -t b25 -s 1 &
