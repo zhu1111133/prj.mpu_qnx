@@ -92,7 +92,7 @@ do
             BUILD_TYPE=$OPTARG
             ;;
         P)
-            export CUSTOMER=$OPTARG
+            CUSTOMER=$OPTARG
             ;;
         v)
             CUSTOMER_VARIANT=$OPTARG
