@@ -12,7 +12,7 @@ mkdir -p ${BUILD_DIR}
 
 # --- Generation Step ---
 
-echo "--- Generating 32MB plant_mode_entry.img ---"
+echo "--- Generating 32KB plant_mode_entry.img ---"
 
 # Execute the python script, directing the output to the IMG_PATH
 python3 ${PYTHON_SCRIPT} --output ${IMG_PATH}
