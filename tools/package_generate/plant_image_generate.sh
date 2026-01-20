@@ -20,6 +20,7 @@ python3 ${PYTHON_SCRIPT} --output ${IMG_PATH}
 # --- Verification Step ---
 if [ -f "${IMG_PATH}" ]; then
     echo "Successfully generated image at ${IMG_PATH}"
+    cp "${IMG_PATH}" "${PRODUCT_IMAGE_DIR}/"
 else
     echo "Error: Image file not found!"
     exit 1
