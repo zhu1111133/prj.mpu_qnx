@@ -11,19 +11,21 @@ transmit their value in one single ReadDataByIdentifier positive response contai
 The following chapter describes all requirements for `OTA dia read data by identifier`.
 
 .. req-sw:: read data by identifier service of DID F0F0
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_01
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_01
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment:
+   :da_feature_name:
    :da_test_platform: BSW_HoL
-   :da_safety_relevance: No
+   :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: a)ECU power up
-                              b)Enter into Default/Extended session/programming session
-                              c)Enter 22 F0 F0
-                              d)Expected response is 62 F0 F0 41/42
    :da_cfr_index: Low
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
+                              c)Send 22 F0 F0
+                              d)Expected response is 62 F0 F0 41/42
 
    The SW shall send positive response. The response message format is as below:
 
@@ -33,23 +35,25 @@ The following chapter describes all requirements for `OTA dia read data by ident
       Byte Description:
          01    - Response SID (62h)
          02,03 - DID 2 byte (F0 F0)
-         04    - current partition(partition A = 41;partition B = 42)
+         04    - current partition(partition A = 0x41;partition B = 0x42)
 
 
 .. req-sw:: read data by identifier service of DID F0F2
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_02
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment:
+   :da_feature_name:
    :da_test_platform: BSW_HoL
-   :da_safety_relevance: No
+   :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: a)ECU power up
-                              b)Enter into Default/Extended session/programming session
-                              c)Enter 22 F0 F2
-                              d)Expected response is 62 F0 F2 xx xx
    :da_cfr_index: Low
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
+                              c)Send 22 F0 F2
+                              d)Expected response is 62 F0 F2 xx xx
 
    The SW shall send positive response. The response message format is as below:
 
@@ -67,47 +71,24 @@ The following chapter describes all requirements for `OTA dia read data by ident
             kInstallFailed = 0x04
             kVerifyFailed = 0x05
             kInvalid = 0xFF,  
-         05    - software reprogramming progress in percent 
-
-.. req-sw:: read data by identifier service of DID F011
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_03
-   :da_safety_integrity: QM
-   :derives:
-   :da_general_comment: No
-   :da_test_platform: BSW_HoL
-   :da_safety_relevance: No
-   :da_security_relevance: No
-   :da_status: Submitted
-   :da_verification_criteria: a)ECU power up
-                              b)Enter into Default/Extended session/programming session
-                              c)Enter 22 F0 11
-                              d)Expected response is 62 F0 11 xx xx xx xx xx xx xx xx xx xx
-   :da_cfr_index: Low
-
-   The SW shall send positive response. The response message format is as below:
-
-   .. code-block:: text
-
-      Response code : 62 F0 11
-      Byte Description:
-         01      - Response SID (62h)
-         02 & 03 - DID 2 byte (F0 11)
-         04 - 13 - Public srv data (ASCII), 10 bytes long
+         05    - software reprogramming progress in percent (example: 100% = 0x64)
 
 .. req-sw:: read data by identifier service of DID 198D
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_04
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_03
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment:
+   :da_feature_name:
    :da_test_platform: BSW_HoL
-   :da_safety_relevance: No
+   :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: a)ECU power up
-                              b)Enter into Default/Extended session/programming session
-                              c)Enter 22 19 8D
-                              d)Expected response is 62 19 8D xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx
    :da_cfr_index: Low
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
+                              c)Send 22 19 8D
+                              d)Expected response is 62 19 8D xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx
 
    The SW shall send positive response. The response message format is as below:
 
@@ -120,95 +101,84 @@ The following chapter describes all requirements for `OTA dia read data by ident
          04 - 18 - SW version info, 15 bytes long
 
 
-   .. req-sw:: read data by identifier service of DID F184
-      :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_08
-      :da_safety_integrity: QM
-      :derives:
-      :da_general_comment: No
-      :da_test_platform: BSW_HoL
-      :da_safety_relevance: No
-      :da_security_relevance: No
-      :da_status: Submitted
-      :da_verification_criteria: a) ECU power up
-                                 b) Enter into Default/Extended session/programming session
-                                 c) Enter 22 F1 84
-                                 d) Expected response is 62 F1 84 xx xx xx xx xx xx xx xx xx xx
-      :da_cfr_index: Low
-
-      The SW shall send positive response. The response message format is as below:
-
-      .. code-block:: text
-
-         Response code : 62 F1 84
-         Byte Description:
-            01      - Response SID (62h)
-            02 & 03 - DID 2 byte (F1 84)
-            04 - 13 - Fingerprint data (ASCII), 10 bytes long
-
-
-.. req-sw:: Diagnostic Read data by identifier service
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_05
+.. req-sw:: read data by identifier service of DID F184
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_04
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment:
+   :da_feature_name:
    :da_test_platform: BSW_HoL
-   :da_safety_relevance: No
+   :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: a)ECU power up
-                              b)Send invalid DID.
-                              d)NRC 31(Response code : 7F 22 31) is expected.
    :da_cfr_index: Low
+   :da_req_category: REQ
+   :da_verification_criteria: a) ECU power up and establish DoIP connection
+                              b) Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
+                              c) Send 22 F1 84
+                              d) Expected response is 62 F1 84 xx xx xx xx xx xx xx xx xx xx
 
-   The SW shall send NRC 31 for any invalid DID's are sent.
+   The SW shall send positive response. The response message format is as below:
+
+   .. code-block:: text
+
+      Response code : 62 F1 84
+      Byte Description:
+         01      - Response SID (62h)
+         02 & 03 - DID 2 byte (F1 84)
+         04 - 13 - Fingerprint data (ASCII), 10 bytes long
+
+
+.. req-sw:: Diagnostic Read data by identifier service NRC - Request out of range
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_05
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
+                              c)Send invalid DID.
+                              d)NRC 31(Response code : 7F 22 31) is expected.
+
+   The SW shall send NRC 31 for any invalid DID with diagnostic read data by identifier request.
 
    .. code-block:: text
    
       Example:
       Send: 22 01 02
-      Recv: 7F 22 31 // NRC 13 - Incorrect message length or invalid format
+      Recv: 7F 22 31
 
-.. req-sw:: Diagnostic Read data by identifier service for diagnostics
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_06
+.. req-sw:: Diagnostic Read data by identifier service NRC - Invalid message length
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_06
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment:
+   :da_feature_name:
    :da_test_platform: BSW_HoL
-   :da_safety_relevance: No
+   :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria:
-                              a)ECU power up
-                              b)Send invalid length(1 byte)
-                              c)NRC 13(Response code : 7F 22 13) is expected.
    :da_cfr_index: Low
+   :da_req_category: REQ
+   :da_verification_criteria:
+                              a)ECU power up and establish DoIP connection
+                              b)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
+                              c)Send DID with invalid length
+                              d)NRC 13(Response code : 7F 22 13) is expected.
 
-   The SW shall send NRC 13 for invalid length for diagnostic read data by identifier request.
+   The SW shall send NRC 13 for invalid length with diagnostic read data by identifier request.
    
    .. code-block:: text
    
-      Example:
-      Send: 22 01
-      Recv: 7F 22 13 // NRC 13 - Incorrect message length or invalid format
-
-.. req-sw:: Diagnostic Read data by identifier service - invalid length
-  :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_07
-  :da_safety_integrity: QM
-  :derives:
-  :da_general_comment: No
-  :da_test_platform: BSW_HoL
-  :da_safety_relevance: No
-  :da_security_relevance: No
-  :da_status: Submitted
-  :da_verification_criteria: a) ECU power up
-                             b) Send invalid length (3 bytes)
-                             c) NRC 13 (Response code: 7F 22 13) is expected
-  :da_cfr_index: Low
-
-   The SW shall send Negative Response Code 13 when the length of the diagnostic read data by identifier request is invalid.
-   
-   .. code-block:: text
-   
-      Example:
-      Send: 22 01 02 03
-      Recv: 7F 22 13 // NRC 13 - Incorrect message length or invalid format
+      Example 1:
+      Send: 22 f0
+      Recv: 7F 22 13
+      Example 2:
+      Send: 22 f0 f2 f3
+      Recv: 7F 22 13

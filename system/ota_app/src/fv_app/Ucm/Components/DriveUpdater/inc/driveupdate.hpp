@@ -97,6 +97,7 @@ private:
     Bool checkDeployImpl();
     void clearFlags();
     Bool checkClonePackage();
+    Bool partitionsync();
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "DriveUpdate"; }
