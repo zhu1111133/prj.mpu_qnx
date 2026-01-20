@@ -5,50 +5,17 @@
 # A should accept relative path to the project root and regex
 # It handles empty lines
 
-### DIA
-fv_if/fv_dia/.*
-ppj_fvg4/fsi/diagHandler/.*
-ppj_fvg4/fsi/rbdynet/.*
-ppj_fvg4/ov_dia/.*
+### DIAG_APP
+system/diag_app/.*
 
-### FM
-fv_if/fv_evm/.*
-ppj_fvg4/ov_evm/.*
+### OTA_APP
+system/ota_app/.*
 
-### PDM
-fv_if/fv_pdm/.*
-ppj_fvg4/ov_pdm/.*
+### PERSISTENCY_MANAGER
+system/persistency_manager/.*
+
+### QNX_BSP
+system/qnx_bsp/.*
 
 ### SECURITY
-fv_if/fv_sec/.*
-ppj_fvg4/ov_sec/.*
-
-### COM
-fv_if/fv_valin/.*
-ppj_fvg4/fsi/timeSyncCfg/.*
-ppj_fvg4/ov_net/.*
-ppj_fvg4/ov_valin/.*
-ppj_fvg4/ov_valout/.*
-fv_if/fv_net/.*
-
-### HSW
-fv_if/ssm/.*
-
-### Arch
-fv_if/tic/.*
-fv_if/trace/.*
-fv_if/ipcGateway/.*
-ppj_fvg4/config/.*
-ppj_fvg4/main/.*
-ppj_fvg4/ov_os/.*
-fv_if/hr_ipcAdapter/.*
-fv_if/uss/.*
-
-### CUBAS_INT
-ppj_fvg4/ov_cubas/.*
-
-### OTA
-fv_if/fv_ota/.*
-
-### StateMachine
-fv_if/stm/.*
+system/security/.*

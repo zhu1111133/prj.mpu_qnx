@@ -6,9 +6,6 @@
 # It handles empty lines
 
 
-### conan are not in scope
-.conan/.*
-
 ### testware that is not part of the release software from HSW
 test/.*
 
@@ -20,22 +17,27 @@ build/.*
 
 ### sourcecode form tools that is not part of the release software
 tools/.*
+tools_linux/.*
+tools_qnx/.*
+tools-bosch-proprietary/.*
+tools-bosch-shared/.*
 
 ### cmake files are not in scope of unittest
 cmake/.*
 
 ### Below are not the responsibility of platform
-cpj_isuzu/.*
-cpj_msil/.*
-cpj_nissan/.*
-c_if/.*
-fv_if/daddy_cfg/.*
-ppj_fvg4/config/cubas/.*
+customers/cpj_isuzu/.*
+customers/cpj_msil/.*
+customers/cpj_nissan/.*
+customers/cpj_byd/.*
+customers/cpj_cherry/.*
+customers/cpj_ghac/.*
+customers/cpj_gwm/.*
 
 ### Unittest is not required on externals
-platform/.*
-thirdparty/.*
-fv_if/cubas/.*
+3rdparty/.*
+chipcode
 
-### OS files are not in scope of Unitttest
-fv_if/os/.*
+### built-in_quality files are not in scope of Unitttest
+built-in_quality/.*
+
