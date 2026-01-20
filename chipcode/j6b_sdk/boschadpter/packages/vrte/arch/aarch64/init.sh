@@ -3,8 +3,10 @@
 #sleep 3
 #nohup sh -c '/ota/target_dir/start.sh'
 
+gpio_debug -g 456 0 1
+
 sleep 1
-echo "start looptest"
+echo "start camera_dv_test"
 chmod -R +x /opt/camera_dv_test/
 /opt/camera_dv_test/camera_test.sh &
 sleep 1
