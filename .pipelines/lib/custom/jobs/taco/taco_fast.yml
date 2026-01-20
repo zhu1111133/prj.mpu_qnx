@@ -40,6 +40,7 @@ steps:
       export KAFKA_FILE=$(codey_kafka_file)
       export PIP_EXTRA_INDEX_URL="https://${LOGIN_USER}@bosch.com:${ARTIFACTORY02_BDC_TOKEN}@artifactory-02.boschdevcloud.com/artifactory/api/pypi/tcc-pypi-remote/simple"
       az upgrade --yes
+      az config set extension.use_dynamic_install=yes_without_prompt
       echo "$(System.AccessToken)" | az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/ --debug
 
       # In case of testing a new taco release, adapt this part accordingly
