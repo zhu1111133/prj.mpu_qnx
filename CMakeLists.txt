@@ -15,8 +15,6 @@ if(MPC4_MPU_UNIT_TEST_ENABLED)
     add_subdirectory(system/diag_app/test)
 endif()
 
-add_subdirectory(system/plant_mode)
-
 #activate CCache
 include(ra6/ccache)
 ra6_activate_ccache(

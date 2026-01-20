@@ -1,15 +1,12 @@
 #!/bin/bash
-set -e # Exit immediately if a command exits with a non-zero status.
+set -e 
 
 # --- Define Paths ---
 BUILD_DIR="build_output"
 IMG_FILE="plant_mode_entry.img"
-# Define the path where the final image should end up
 IMG_PATH="${BUILD_DIR}/${IMG_FILE}" 
-# Define the path to your generation script relative to the current dir
 PYTHON_SCRIPT="tools/package_generate/generate_img.py"
 
-# --- Setup Output Directory ---
 echo "--- Setting up output directory: ${BUILD_DIR} ---"
 mkdir -p ${BUILD_DIR}
 
