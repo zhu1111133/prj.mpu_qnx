@@ -1,0 +1,72 @@
+# Copyright (C) 2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+  - name: VARIANT
+    type: object
+    default: ''
+  - name: SW_RELEASE_VERSION
+    type: string
+    default: ''
+
+jobs:
+  - job: upload_mpc4_${{ parameters.VARIANT.name }}_job
+    pool:
+      name: $(default_pool)
+    workspace:
+      clean: all
+    container: default_image
+    steps:
+      - task: DownloadPipelineArtifact@2
+        inputs:
+          artifactName: 'ET_GEN_1BOX_${{ parameters.VARIANT.name }}'
+          targetPath: $(Build.ArtifactStagingDirectory)/artifacts/1box/
+        condition: succeeded()
+        displayName: 'Download 1Box artifacts'
+        continueOnError: true
+      - task: DownloadPipelineArtifact@2
+        inputs:
+          artifactName: 'ET_GEN_2BOX_${{ parameters.VARIANT.name }}'
+          targetPath: $(Build.ArtifactStagingDirectory)/artifacts/2box/
+        condition: succeeded()
+        displayName: 'Download 2Box artifacts'
+        continueOnError: true
+      - bash: |
+          set -e
+          echo "Uploading artifacts for variant: ${{ parameters.VARIANT.name }}"
+          export CI=true
+          UPLOAD_DIR="$(Build.ArtifactStagingDirectory)/artifacts/"
+
+          if [ -d "$UPLOAD_DIR/1box" ]; then
+            echo "✅ Found 1Box artifacts"
+            set -x
+            jf rt u \
+              --url="$ARTIFACTORY02_SERVER_URL" \
+              --user="$ARTIFACTORY02_USER" \
+              --password="$ARTIFACTORY02_TOKEN" \
+              "$UPLOAD_DIR/1box/**" "$(artifactory_base_path)/${{ parameters.SW_RELEASE_VERSION }}_1B_B2/"
+          fi
+          if [ -d "$UPLOAD_DIR/2box" ]; then
+            echo "✅ Found 2Box artifacts"
+            set -x
+            echo $(artifactory_base_path)
+            echo "DEBUG: Full VARIANT object:"
+            echo '${{ convertToJson(parameters.VARIANT) }}'
+            echo ${{ parameters.VARIANT.et_container_generation.upload.base_path }}
+            jf rt u \
+              --url="$ARTIFACTORY02_SERVER_URL" \
+              --user="$ARTIFACTORY02_USER" \
+              --password="$ARTIFACTORY02_TOKEN" \
+              "$UPLOAD_DIR/2box/**" "$(artifactory_base_path)/${{ parameters.SW_RELEASE_VERSION }}_2B_B2/"
+          fi
+          
+          echo "✅ All artifacts uploaded successfully to JFrog!"
+        env:
+          ARTIFACTORY02_SERVER_URL: https://artifactory-02.boschdevcloud.com/artifactory/
+          ARTIFACTORY02_USER: $(technical-user-name-artifactory-02)
+          ARTIFACTORY02_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        displayName: 'Upload artifacts to JFrog'
