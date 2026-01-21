@@ -32,7 +32,7 @@ stages:
     displayName: Build software variant ${{ parameters.VARIANT.name }}
     dependsOn: [pipeline_preparation]
     variables:
-      myVarfromStageA: $[ stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.HAS_SOURCE_FILE_CHANGED'] ]
+      myVarfromStageA: $[ dependencies.pipeline_preparation.outputs['pre_job_clone_and_cache_repo.check_files.HAS_SOURCE_FILE_CHANGED'] ]
     jobs:
       - job: build_${{ parameters.VARIANT.name }}
         pool:
