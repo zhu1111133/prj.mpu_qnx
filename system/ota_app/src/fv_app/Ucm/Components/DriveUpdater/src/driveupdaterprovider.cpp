@@ -269,11 +269,12 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
             // clone() update A/B bootChain
             ret = this->m_driveUpdate.clone();
         }
-        if (ret) {
-            // we need to update norflash bak
-            Log_Info(m_paraRef.log) << "updating nor flash back partitions";
-            ret = this->m_driveUpdate.updateNorFlashBak();
-        }
+        // For J6B, confirmed with Horizon, no need perform back up for back partitions
+        // if (ret) {
+        //     // we need to update norflash bak
+        //     Log_Info(m_paraRef.log) << "updating nor flash back partitions";
+        //     ret = this->m_driveUpdate.updateNorFlashBak();
+        // }
 
         if (!ret) {
             resCode = swupdate::com::ErrorCode::CloneFailed;

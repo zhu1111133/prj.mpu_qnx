@@ -1,0 +1,82 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+
+trigger: none
+
+pr: none
+
+variables:
+  - group: technical-user-credentials
+  - template: ../vars/global_variables.yml
+  - template: ../vars/containers.yml
+
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+        
+
+parameters:
+  - name: VARIANTS
+    displayName: Stage Configuration of Variants
+    type: object
+    default:
+    - name: sdk_patched
+      qac:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
+        qac_variants: ["sdk_patched_C"]
+
+stages:
+- template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
+- ${{ each variant in parameters.VARIANTS }}:
+  - stage: sca_for_sdk_modified_files_${{ variant.name }}
+    displayName: Full static code analysis for SDK modified files
+    dependsOn: pipeline_preparation
+    condition: succeeded()
+    variables:
+      - template: /.pipelines/vars/global_variables.yml
+    jobs:
+      - ${{ each qac_variant in variant.qac.qac_variants }}:
+        - job: qac_for_sdk_modified_files_${{ qac_variant }}
+          displayName: Helix QAC for SDK modified files ${{ qac_variant }}
+          timeoutInMinutes: 240
+          pool:
+            name: $(default_pool)
+          workspace:
+            clean: all
+          container: default_image
+          condition: eq(${{ variant.qac.enabled }}, true)
+
+          steps:
+          - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+          - template: /.pipelines/lib/sofa/jobs/sca/qac/qac_full.yml
+            parameters:
+              VARIANT: ${{ variant }}
+              QAC_VARIANT: ${{ qac_variant }}
+              USE_BUILD_ARTIFACTS: false

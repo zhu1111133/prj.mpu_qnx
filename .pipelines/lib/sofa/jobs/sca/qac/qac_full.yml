@@ -75,8 +75,13 @@ steps:
     source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
     echo Helix QAC full report for ${{parameters.QAC_VARIANT}}
     source /opt/python/sofa-cli/bin/activate
+    # Replace placeholder for .conan2 folder for whitelisting
+    sed -i "s|AGENT_HOME_DIR|$HOME|g" $(Build.Repository.LocalPath)/.std_tools_config/sca/qac/qac_config_common.json
     $(cli_command) qac full ${{parameters.QAC_VARIANT}} --cli-config-path $(cli_config_path) --no-use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
   displayName: QAC full check ${{parameters.QAC_VARIANT}}
+  env:
+    TERM: xterm-256color
+    TERMINFO: /etc/terminfo
 
 - script: |
     set -exo pipefail
@@ -95,7 +100,7 @@ steps:
 - ${{ if and(parameters.VARIANT.qac.splunk_upload, not(parameters.ARTIFACTORY_UPLOAD)) }}:
   - template: ../../utils/splunk_hec_uploader.yml
     parameters:
-      condition: "or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))"
+      condition: "and(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule')))"
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       csv_paths: "$(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}/qacli-view-analysis.csv"
       index: "mpc4_hw_bsw_qac"

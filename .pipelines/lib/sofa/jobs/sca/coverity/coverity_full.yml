@@ -128,7 +128,7 @@ steps:
 - ${{ if and(parameters.VARIANT.coverity.splunk_upload, not(parameters.ARTIFACTORY_UPLOAD)) }}:
   - template: ../../utils/splunk_hec_uploader.yml
     parameters:
-      condition: "or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))"
+      condition: "and(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule')))"
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       csv_paths: "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/coverity-export-for-splunk.csv"
       index: "mpc4_hw_bsw_coverity"

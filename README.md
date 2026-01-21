@@ -87,12 +87,13 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_lib
 Arch patches are provided in these PRs:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/484<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/485<br>
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/524<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/530<br>
 ```
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_qnx_hang_fix.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_ram_opt_threadstack.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_ram_opt_isp_stl_bist_mem.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk/hardware/camsys/ sdk_patches/arch_patches/0001-feat-isp-RAT-10032-Optimize-Power-Bist-
+memory.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk/hardware/basesys-qnx/ sdk_patches/arch_patches/arch_ram_opt_threadstack.patch
 ```
 ## SECURITY patches
 Security patches were provided in this PR:<br>
@@ -200,6 +201,20 @@ Compile in devcontainer and build SW from root
 ./build.sh -P cpj_ghac
 ```
 
+#### cpj_gwm variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P cpj_gwm
+```
+
+#### cpj_jetour variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P cpj_jetour
+```
+
 #### cpj_chery variant
 Compile in devcontainer and build SW from root
 
@@ -258,10 +273,10 @@ MPU unit test framework
 =======================
   Unit test build and execution for gcc on PC
    ```bash
-   conan install . -pr:h tools/conan/profiles/ut_gcc --build=missing
-   cmake --preset ut_gcc
-   cmake --build --preset ut_gcc --target mpc4_mcu_app_all_unit_tests
-   cmake --build --preset ut_gcc --target test
+   conan install . -pr:h tools/conan/profiles/ut_gcc_ppj_fvg4 --build=missing
+   cmake --preset ut_gcc_ppj_fvg4
+   cmake --build --preset ut_gcc_ppj_fvg4 --target mpc4_mcu_app_all_unit_tests
+   cmake --build --preset ut_gcc_ppj_fvg4 --target test
    ```
 
   Coco and unit test build and execution for gcc on PC

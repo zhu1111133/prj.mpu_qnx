@@ -9,3 +9,4 @@ Complete cpj_nissan documentation of the OTA component.
     :maxdepth: 2
     :caption: Content
 
+    sw_requirements/otaclient.rst
