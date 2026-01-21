@@ -3,10 +3,6 @@ set -e
 export ROOT_PATH=$(pwd)
 export ROOT_BUILD_PATH=${ROOT_PATH}/build
 
-# trigger conan step
-conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
-source _build/conanbuild.sh
-
 source ${ROOT_BUILD_PATH}/core/early_common_init.sh
 
 init_early_variables
@@ -133,11 +129,35 @@ fi
 if [ -z "${SYSTEM_SUPPLIER_IDENTIFIER}" ]; then
   SYSTEM_SUPPLIER_IDENTIFIER="1ME"
 fi
+# Set conan profile based on customer
+set_conan_profile() {
+    case "$CUSTOMER" in
+        "ppj_fvg4")
+            CONAN_PROFILE="ppj_fvg4_neutrino_armv8_qcc122_debug"
+            ;;
+        *)
+            CONAN_PROFILE="neutrino_armv8_qcc122_debug"  # default profile
+            echo "Warning: Using default conan profile for customer: $CUSTOMER"
+            ;;
+    esac
+    echo "Using conan profile: $CONAN_PROFILE for customer: $CUSTOMER"
+}
+
+# Trigger conan step
+setup_conan() {
+    set_conan_profile
+    echo "Installing conan dependencies with profile: $CONAN_PROFILE"
+    conan install . -pr:h ./tools/conan/profiles/${CONAN_PROFILE} -of _build
+    source _build/conanbuild.sh
+}
+
 buildinfo
 check_parameter_valid
 if [ $? -ne 0 ]; then
     exit 1
 fi
+
+setup_conan
 
 source ${ROOT_BUILD_PATH}/core/main_build.sh ${CUSTOMER} ${CUSTOMER_VARIANT}
 

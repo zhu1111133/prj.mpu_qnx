@@ -1,0 +1,4 @@
+include(neutrino_armv8_qcc122_debug)
+
+[conf]
+user.mpc4_mpu:customer=ppj_fvg4

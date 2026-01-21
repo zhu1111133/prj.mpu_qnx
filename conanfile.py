@@ -74,7 +74,12 @@ class Mpc4MpuConanfile(ConanFile):
             self.requires("vrteb-conan2/r25-07@vrte-ci-prj13/tools")
 
             # integrate MCU binaries
-            self.requires("ppj_fvg4_app_1b/260115.1.esh2abt@mcubin/local")
+            customer = self.conf.get("user.mpc4_mpu:customer", "")
+            if customer == "ppj_fvg4":
+                self.requires("ppj_fvg4_app_1b/260121.1.esh2abt@mcubin/local")
+                self.requires("ppj_fvg4_app_2b/260121.1.esh2abt@mcubin/local")
+                self.requires("ppj_fvg4_sbl/260121.1.esh2abt@mcubin/local")
+                self.requires("ppj_fvg4_sbl_4gb/260121.1.esh2abt@mcubin/local")
     
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
@@ -109,8 +114,16 @@ class Mpc4MpuConanfile(ConanFile):
             buildenv.environment().define("VRTE_TARGET_ROOT", vrte_target_path)
 
             ### MCU bin integration ###
-            ppj_fvg4_app_1b_mcu_bin_path = self.dependencies["ppj_fvg4_app_1b"].package_folder
-            buildenv.environment().define("PPJ_FVG4_APP_1B_MCU_BIN_PATH", ppj_fvg4_app_1b_mcu_bin_path)
+            customer = self.conf.get("user.mpc4_mpu:customer", "")
+            if customer == "ppj_fvg4":
+                app_1b_mcu_bin_path = self.dependencies["ppj_fvg4_app_1b"].package_folder
+                buildenv.environment().define("APP_1B_MCU_BIN_PATH", app_1b_mcu_bin_path)
+                app_2b_mcu_bin_path = self.dependencies["ppj_fvg4_app_2b"].package_folder
+                buildenv.environment().define("APP_2B_MCU_BIN_PATH", app_2b_mcu_bin_path)
+                sbl_mcu_bin_path = self.dependencies["ppj_fvg4_sbl"].package_folder
+                buildenv.environment().define("SBL_MCU_BIN_PATH", sbl_mcu_bin_path)
+                sbl_4gb_mcu_bin_path = self.dependencies["ppj_fvg4_sbl_4gb"].package_folder
+                buildenv.environment().define("SBL_4GB_MCU_BIN_PATH", sbl_4gb_mcu_bin_path)
             
             buildenv.generate()
 
