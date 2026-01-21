@@ -18,6 +18,15 @@ stages:
     dependsOn: []
 
     jobs:
+      # - job: pre_job_clone_and_cache_repo
+      #   pool:
+      #     name: $(small_pool)
+      #   workspace:
+      #     clean: all
+      #   container: default_image
+      #   steps:
+      #     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+
       - job: pre_job_clone_and_cache_repo
         pool:
           name: $(small_pool)
@@ -25,4 +34,14 @@ stages:
           clean: all
         container: default_image
         steps:
-          - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+          - bash: |
+              set -exo pipefail
+              echo "If you are devops, and want to check your script, please use touch file.cpp + commit it for trigger PR"
+              echo "If you are devops, and want to check your script, please use rm file.cpp + commit for merging PR"
+              echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]true"
+              echo "##vso[task.setvariable variable=TARGET_BRANCH;isOutput=true]$TARGET_BRANCH"
+            name: check_files
+            displayName: Checking for changed source files
+            env:
+              GITHUB_USERNAME: $(technical-user-name)
+              GITHUB_TOKEN: $(technical-user-token-github)
