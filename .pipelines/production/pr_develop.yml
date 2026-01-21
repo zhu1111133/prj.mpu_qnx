@@ -45,8 +45,6 @@ name: PR-$(System.PullRequest.PullRequestNumber)-$(Date:yyyyMMdd)$(Rev:.r)
 appendCommitMessageToRunName: true
 
 variables:
-  - name: system.debug
-    value: 'true'
   - group: technical-user-credentials
   - group: kafka-credentials
   - template: ../vars/global_variables.yml
@@ -707,12 +705,12 @@ stages:
   - template: ../lib/sofa/stages/sca/sca_diff.yml
     parameters:
       VARIANT: ${{ variant }}
-  # - template: ../lib/custom/stages/unittest/unittest.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
-  # - template: ../lib/custom/stages/coverage/coverage_diff.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
+  - template: ../lib/custom/stages/unittest/unittest.yml
+    parameters:
+      VARIANT: ${{ variant }}
+  - template: ../lib/custom/stages/coverage/coverage_diff.yml
+    parameters:
+      VARIANT: ${{ variant }}
 # - template: ../lib/custom/stages/taco/taco.yml
 #   parameters:
 #     publish_needs: false
