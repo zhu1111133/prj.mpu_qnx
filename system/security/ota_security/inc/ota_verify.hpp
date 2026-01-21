@@ -1,6 +1,8 @@
 // Declaration for signature_verify function
 #include <string>
-
+#include "diagdownloadrid.hpp"
+#include "diagprovider.hpp"
+#include "typesdefine.hpp"
 // Define constants for better code maintainability
 const size_t CERT_SIGNATURE_OFFSET = 223;
 const size_t CERT_SIGNATURE_SIZE = 64;    // Typical ECDSA P256 signature size
@@ -31,4 +33,4 @@ enum class EcdsaVerifyResult : uint8_t {
     E_VERIFY_FAIL
 };
 
-SignatureVerifyResult signature_verify(int hash_alg, std::string package_file_path, std::string ecdsa_file_path);
+SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef,int hash_alg, std::string package_file_path, std::string ecdsa_file_path);

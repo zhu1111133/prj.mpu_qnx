@@ -23,7 +23,7 @@ uint8_t g_rootPubKey[65] = {0x04, 0x64, 0x7C, 0x81, 0xE3, 0x80,
         0x61, 0x3A, 0xF1, 0x99, 0x91, 0xEB, 0xF8, 0x2A, 0x58, 0xB9, 0x78, 0x79, 0x1D, 0xB9, 0x9E, 0xED,
         0xE3, 0x13, 0xFF, 0xF1, 0x73, 0x58, 0x7E, 0x1B, 0xB7, 0x3E, 0xA0};
 
-std::vector<uint8_t> get_ecdsa_hex(const std::string &ecdsa_filePath) {
+std::vector<uint8_t> get_ecdsa_hex( bosch::bsw::otaclient::ComponentParameterRef &m_paraRef ,const std::string &ecdsa_filePath) {
     std::vector<uint8_t> ecdsa_hex{};
     std::ifstream file(ecdsa_filePath);
 
@@ -36,7 +36,7 @@ std::vector<uint8_t> get_ecdsa_hex(const std::string &ecdsa_filePath) {
             
             // Check for parsing errors and value range
             if (ss.fail() || value > 0xFF) {
-                std::cout << "Invalid hex value in signature file: " << line << std::endl;
+                Log_Debug(m_paraRef.log)  << "Invalid hex value in signature file: " << line << std::endl;
                 file.close();
                 return {};  // Return empty vector on error
             }
@@ -46,21 +46,21 @@ std::vector<uint8_t> get_ecdsa_hex(const std::string &ecdsa_filePath) {
 
         file.close();
         if (ecdsa_hex.empty()) {
-            std::cout << "No valid data found in signature file" << std::endl;
+            Log_Debug(m_paraRef.log)  << "No valid data found in signature file" << std::endl;
         }
     } else {
-        std::cout << "cannot open the signature file: " << ecdsa_filePath
+        Log_Debug(m_paraRef.log)  << "cannot open the signature file: " << ecdsa_filePath
                   << std::endl;
     }
     return ecdsa_hex;
 }
 
-EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(const unsigned char *sig, size_t siglen,
+EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, const unsigned char *sig, size_t siglen,
                                    const unsigned char *tbs, size_t tbslen,
                                    const uint8_t *key, size_t keylen) {
     // Validate input parameters
     if (!sig || !tbs || !key || siglen == 0 || tbslen == 0 || keylen == 0) {
-        std::cout << "ECDSA verify: Invalid parameters\n";
+        Log_Debug(m_paraRef.log)  << "ECDSA verify: Invalid parameters\n";
         return EcdsaVerifyResult::E_INVALID_PARAMETERS;
     }
     
@@ -81,11 +81,11 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(const unsigned char *sig, size_t 
     
     ret = hb_akcipher_init(&context, &akcipher_config);
     if (ret != TEEC_SUCCESS) {
-        std::cout << "ECDSA P256 init fail with error code 0x" << std::hex << ret << "\n";
+        Log_Debug(m_paraRef.log)  << "ECDSA P256 init fail with error code 0x" << std::hex << ret << "\n";
         return EcdsaVerifyResult::E_INIT_FAIL;
     }
     
-    std::cout << "hb_akcipher_verify\n";
+    Log_Debug(m_paraRef.log)  << "hb_akcipher_verify\n";
     ret = hb_akcipher_verify(&context, &akcipher_param, tbs, tbslen, sig,
                                   siglen);
     
@@ -93,11 +93,11 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(const unsigned char *sig, size_t 
     hb_akcipher_destroy(&context);
     
     if (ret == TEEC_SUCCESS) {
-        std::cout << "ECDSA P256 verify success\n";
+        Log_Debug(m_paraRef.log)  << "ECDSA P256 verify success\n";
         return EcdsaVerifyResult::E_SUCCESS;
     }
     else {
-        std::cout << "ECDSA P256 verify fail with error code 0x" << std::hex << ret << "\n";
+        Log_Debug(m_paraRef.log)  << "ECDSA P256 verify fail with error code 0x" << std::hex << ret << "\n";
         return EcdsaVerifyResult::E_VERIFY_FAIL;
     }
 }
@@ -105,7 +105,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(const unsigned char *sig, size_t 
 // Unified function that can handle both file path and array data
 // For file: pass file_path, leave arrayData=nullptr (default)
 // For array: pass empty string for file_path, set arrayData and arraySize
-uint8_t calculateHash(const std::string &file_path, const EVP_MD *hashFunction,
+uint8_t calculateHash(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, const std::string &file_path, const EVP_MD *hashFunction,
                       std::vector<uint8_t> &hash_str, 
                       const uint8_t* arrayData = nullptr, 
                       size_t arraySize = 0) {
@@ -113,13 +113,13 @@ uint8_t calculateHash(const std::string &file_path, const EVP_MD *hashFunction,
     
     // Input validation
     if (hashFunction == nullptr) {
-        std::cout << "Invalid hash function parameter\n";
+        Log_Debug(m_paraRef.log)  << "Invalid hash function parameter\n";
         return rv;
     }
     
     unsigned int hashLength = EVP_MD_size(hashFunction);
     if (hashLength <= 0) {
-        std::cout << "Invalid hash length from hash function\n";
+        Log_Debug(m_paraRef.log)  << "Invalid hash length from hash function\n";
         return rv;
     }
     
@@ -129,23 +129,23 @@ uint8_t calculateHash(const std::string &file_path, const EVP_MD *hashFunction,
     
     // Validate mode consistency
     if (!isFileMode && arraySize == 0) {
-        std::cout << "Array mode requires non-zero array size\n";
+        Log_Debug(m_paraRef.log)  << "Array mode requires non-zero array size\n";
         return rv;
     }
     if (isFileMode && file_path.empty()) {
-        std::cout << "File mode requires non-empty file path\n";
+        Log_Debug(m_paraRef.log)  << "File mode requires non-empty file path\n";
         return rv;
     }
     const auto startTime = std::chrono::high_resolution_clock::now();
     
     EVP_MD_CTX *ctx = EVP_MD_CTX_new();
     if (ctx == nullptr) {
-        std::cout << "Create ctx failed\n";
+        Log_Debug(m_paraRef.log)  << "Create ctx failed\n";
         return rv;
     }
     
     if (EVP_DigestInit_ex(ctx, hashFunction, NULL) != 1) {
-        std::cout << "Failed to do EVP_DigestInit_ex.\n";
+        Log_Debug(m_paraRef.log)  << "Failed to do EVP_DigestInit_ex.\n";
         EVP_MD_CTX_free(ctx);
         return rv;
     }
@@ -154,25 +154,25 @@ uint8_t calculateHash(const std::string &file_path, const EVP_MD *hashFunction,
         // File processing mode - retain all original logic
         const char *temp_file_path = file_path.c_str();
         if (access(temp_file_path, F_OK) == -1) {
-            std::cout << "File " << temp_file_path << "does not exist\n";
+            Log_Debug(m_paraRef.log)  << "File " << temp_file_path << "does not exist\n";
             EVP_MD_CTX_free(ctx);
             return rv;
         }
         
         std::ifstream file{temp_file_path, std::ios::binary};
         if (!(file.is_open())) {
-            std::cout << "Open file" << file_path.c_str() << "failed\n";
+            Log_Debug(m_paraRef.log)  << "Open file" << file_path.c_str() << "failed\n";
             EVP_MD_CTX_free(ctx);
             return rv;
         } else {
-            std::cout << "Open file" << file_path.c_str() << "success\n";
+            Log_Debug(m_paraRef.log)  << "Open file" << file_path.c_str() << "success\n";
         }
         
         const size_t bufferSize{FILE_BUFFER_SIZE};
         std::vector<char> buffer(bufferSize);
         while (file.read(buffer.data(), bufferSize)) {
             if (EVP_DigestUpdate(ctx, buffer.data(), bufferSize) != 1) {
-                std::cout << "EVP_DigestUpdate failed.\n";
+                Log_Debug(m_paraRef.log)  << "EVP_DigestUpdate failed.\n";
                 file.close();
                 EVP_MD_CTX_free(ctx);
                 return rv;
@@ -180,7 +180,7 @@ uint8_t calculateHash(const std::string &file_path, const EVP_MD *hashFunction,
         }
         
         if (!file.eof()) {
-            std::cout << "Failed to read file.\n";
+            Log_Debug(m_paraRef.log)  << "Failed to read file.\n";
             file.close();
             EVP_MD_CTX_free(ctx);
             return rv;
@@ -189,7 +189,7 @@ uint8_t calculateHash(const std::string &file_path, const EVP_MD *hashFunction,
         std::streamsize remainingBytes = file.gcount();
         if (remainingBytes > 0) {
             if (EVP_DigestUpdate(ctx, buffer.data(), remainingBytes) != 1) {
-                std::cout << "EVP_DigestUpdate failed.\n";
+                Log_Debug(m_paraRef.log)  << "EVP_DigestUpdate failed.\n";
                 file.close();
                 EVP_MD_CTX_free(ctx);
                 return rv;
@@ -199,14 +199,14 @@ uint8_t calculateHash(const std::string &file_path, const EVP_MD *hashFunction,
     } else {
         // Array processing mode
         if (arraySize == 0 || arrayData == nullptr) {
-            std::cout << "Invalid array data or size\n";
+            Log_Debug(m_paraRef.log)  << "Invalid array data or size\n";
             EVP_MD_CTX_free(ctx);
             return rv;
         }
         
-        std::cout << "Processing array data of size " << arraySize << " bytes\n";
+        Log_Debug(m_paraRef.log)  << "Processing array data of size " << arraySize << " bytes\n";
         if (EVP_DigestUpdate(ctx, arrayData, arraySize) != 1) {
-            std::cout << "EVP_DigestUpdate failed.\n";
+            Log_Debug(m_paraRef.log)  << "EVP_DigestUpdate failed.\n";
             EVP_MD_CTX_free(ctx);
             return rv;
         }
@@ -214,31 +214,31 @@ uint8_t calculateHash(const std::string &file_path, const EVP_MD *hashFunction,
     
     // Finalize hash calculation
     if (EVP_DigestFinal_ex(ctx, hash_str.data(), &hashLength) != 1) {
-        std::cout << "Failed to finalize EVP_DigestFinal_ex.\n";
+        Log_Debug(m_paraRef.log)  << "Failed to finalize EVP_DigestFinal_ex.\n";
         EVP_MD_CTX_free(ctx);
         return rv;
     }
     
     // // Display results
     // if (isFileMode) {
-    //     std::cout << "Finish to calculate the hash value of file " << file_path << std::endl;
-    //     std::cout << "SHA(" << file_path << ")= 0x";
+    //     Log_Debug(m_paraRef.log)  << "Finish to calculate the hash value of file " << file_path << std::endl;
+    //     Log_Debug(m_paraRef.log)  << "SHA(" << file_path << ")= 0x";
     // } else {
-    //     std::cout << "Finish to calculate the hash value of array data\n";
-    //     std::cout << "SHA(array_data)= 0x";
+    //     Log_Debug(m_paraRef.log)  << "Finish to calculate the hash value of array data\n";
+    //     Log_Debug(m_paraRef.log)  << "SHA(array_data)= 0x";
     // }
     
     // // To use only 
     // // for (const auto &element : hash_str) {
-    // //     std::cout << std::setfill('0') << std::setw(2) << std::hex
+    // //     Log_Debug(m_paraRef.log)  << std::setfill('0') << std::setw(2) << std::hex
     // //               << static_cast<int>(element);
     // // }
-    // // std::cout << std::endl;
+    // // Log_Debug(m_paraRef.log)  << std::endl;
     
     const auto endTime = std::chrono::high_resolution_clock::now();
     const auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(
         endTime - startTime);
-    std::cout << "Time taken:" << std::dec << duration.count()
+    Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration.count()
               << " milliseconds\n";
     
     EVP_MD_CTX_free(ctx);
@@ -246,27 +246,28 @@ uint8_t calculateHash(const std::string &file_path, const EVP_MD *hashFunction,
     return rv;
 }
 
-SignatureVerifyResult signature_verify(int hash_alg,
+
+SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameterRef & m_paraRef,int hash_alg,
                          std::string package_file_path,
                          std::string ecdsa_file_path) {
-
+   // m_paraRef =m_paraRef1;
     // Input validation
     if (package_file_path.empty() || ecdsa_file_path.empty()) {
-        std::cout << "Invalid file paths provided\n";
+        Log_Debug(m_paraRef.log)  << "Invalid file paths provided\n";
         return SignatureVerifyResult::E_INVALID_FILE_PATHS;
     }
     
-    const std::vector<uint8_t> ecdsa_hex = get_ecdsa_hex(ecdsa_file_path);
+    const std::vector<uint8_t> ecdsa_hex = get_ecdsa_hex(m_paraRef,ecdsa_file_path);
     
     // Check if file reading failed
     if (ecdsa_hex.empty()) {
-        std::cout << "Failed to read ECDSA file or file is empty\n";
+        Log_Debug(m_paraRef.log)  << "Failed to read ECDSA file or file is empty\n";
         return SignatureVerifyResult::E_ECDSA_FILE_READ_FAIL;
     }
     
     // Validate minimum required size
     if (ecdsa_hex.size() < CONTAINER_SIGNATURE_OFFSET + 1) {
-        std::cout << "ECDSA data too small (" << ecdsa_hex.size() << " bytes). Minimum required: " << CONTAINER_SIGNATURE_OFFSET + 1 << " bytes\n";
+        Log_Debug(m_paraRef.log)  << "ECDSA data too small (" << ecdsa_hex.size() << " bytes). Minimum required: " << CONTAINER_SIGNATURE_OFFSET + 1 << " bytes\n";
         return SignatureVerifyResult::E_ECDSA_DATA_TOO_SMALL;
     }
     
@@ -276,7 +277,7 @@ SignatureVerifyResult signature_verify(int hash_alg,
         cert_signature_buffer.assign(ecdsa_hex.begin() + CERT_SIGNATURE_OFFSET, 
                                    ecdsa_hex.begin() + CERT_SIGNATURE_OFFSET + CERT_SIGNATURE_SIZE);
     } else {
-        std::cout << "ECDSA data too small for certificate signature extraction\n";
+        Log_Debug(m_paraRef.log)  << "ECDSA data too small for certificate signature extraction\n";
         return SignatureVerifyResult::E_CERT_SIGNATURE_EXTRACTION_FAIL;
     }
     
@@ -285,21 +286,21 @@ SignatureVerifyResult signature_verify(int hash_alg,
     if (ecdsa_hex.size() >= CERT_CONTENT_END_OFFSET + 1) {
         user_cert_buffer.assign(ecdsa_hex.begin(), ecdsa_hex.end() - CERT_SIGNATURE_SIZE - 3);
     } else {
-        std::cout << "ECDSA data too small for content extraction\n";
+        Log_Debug(m_paraRef.log)  << "ECDSA data too small for content extraction\n";
         return SignatureVerifyResult::E_CONTENT_EXTRACTION_FAIL;
     }
 
     // Step 3: Calculate hash of user certificate without signature
     std::vector<uint8_t> user_cert_hash;
-    uint8_t hash_result = calculateHash("", EVP_sha256(), user_cert_hash, 
+    uint8_t hash_result = calculateHash(m_paraRef,"", EVP_sha256(), user_cert_hash, 
                                        user_cert_buffer.data(), user_cert_buffer.size());
     if (hash_result != 0) {
-        std::cout << "Failed to calculate user certificate hash\n";
+        Log_Debug(m_paraRef.log)  << "Failed to calculate user certificate hash\n";
         return SignatureVerifyResult::E_USER_CERT_HASH_FAIL;
     }
 
     // Step 4: Verify certificate signature using root public key
-    EcdsaVerifyResult verify_result = hsm_engine_pkey_ecdsa_verify(
+    EcdsaVerifyResult verify_result = hsm_engine_pkey_ecdsa_verify(m_paraRef,
         reinterpret_cast<const unsigned char *>(cert_signature_buffer.data()),
         cert_signature_buffer.size(),
         reinterpret_cast<const unsigned char *>(user_cert_hash.data()),
@@ -309,7 +310,7 @@ SignatureVerifyResult signature_verify(int hash_alg,
 
     // Step 5: If certificate signature is verified, extract public key and verify container
     if (verify_result == EcdsaVerifyResult::E_SUCCESS) {
-        std::cout << "Certificate signature verification successful, extracting public key\n";
+        Log_Debug(m_paraRef.log)  << "Certificate signature verification successful, extracting public key\n";
         
         // Extract public key with bounds checking
         std::vector<uint8_t> public_key_buffer;
@@ -317,17 +318,17 @@ SignatureVerifyResult signature_verify(int hash_alg,
             public_key_buffer.assign(ecdsa_hex.begin() + PUBLIC_KEY_OFFSET + 1, 
                                     ecdsa_hex.begin() + PUBLIC_KEY_OFFSET + PUBLIC_KEY_SIZE); //+1 is added to skip the first byte from certificate
         } else {
-            std::cout << "ECDSA data too small for public key extraction\n";
+            Log_Debug(m_paraRef.log)  << "ECDSA data too small for public key extraction\n";
             return SignatureVerifyResult::E_PUBLIC_KEY_EXTRACTION_FAIL;
         }
                 
-        std::cout << "Public key extracted successfully, size: " << public_key_buffer.size() << " bytes\n";
+        Log_Debug(m_paraRef.log)  << "Public key extracted successfully, size: " << public_key_buffer.size() << " bytes\n";
         
         // Step 6: Calculate hash of the container/package file
         std::vector<uint8_t> hash_str_container;
-        uint8_t container_hash = calculateHash(package_file_path, EVP_sha256(), hash_str_container);
+        uint8_t container_hash = calculateHash(m_paraRef,package_file_path, EVP_sha256(), hash_str_container);
         if (container_hash != 0) {
-            std::cout << "Failed to calculate container file hash\n";
+            Log_Debug(m_paraRef.log)  << "Failed to calculate container file hash\n";
             return SignatureVerifyResult::E_CONTAINER_HASH_FAIL;
         }
         
@@ -336,12 +337,12 @@ SignatureVerifyResult signature_verify(int hash_alg,
         if (ecdsa_hex.size() > CONTAINER_SIGNATURE_OFFSET) {
             container_signature_buffer.assign(ecdsa_hex.begin() + CONTAINER_SIGNATURE_OFFSET, ecdsa_hex.end());
         } else {
-            std::cout << "ECDSA data too small for container signature extraction\n";
+            Log_Debug(m_paraRef.log)  << "ECDSA data too small for container signature extraction\n";
             return SignatureVerifyResult::E_CONTAINER_SIGNATURE_EXTRACTION_FAIL;
         }
         
         // Step 8: Verify container signature using extracted public key
-        EcdsaVerifyResult verify_result_container = hsm_engine_pkey_ecdsa_verify(
+        EcdsaVerifyResult verify_result_container = hsm_engine_pkey_ecdsa_verify(m_paraRef,
             reinterpret_cast<const unsigned char *>(container_signature_buffer.data()),
             container_signature_buffer.size(),
             reinterpret_cast<const unsigned char *>(hash_str_container.data()),
@@ -350,14 +351,14 @@ SignatureVerifyResult signature_verify(int hash_alg,
             public_key_buffer.size());
 
         if (verify_result_container == EcdsaVerifyResult::E_SUCCESS) {
-            std::cout << "Container signature verification successful\n";
+            Log_Debug(m_paraRef.log)  << "Container signature verification successful\n";
             return SignatureVerifyResult::E_SUCCESS;        
         } else {
-            std::cout << "Container signature verification failed\n";
+            Log_Debug(m_paraRef.log)  << "Container signature verification failed\n";
             return SignatureVerifyResult::E_CONTAINER_SIGNATURE_VERIFY_FAIL;
         }
     } else {
-        std::cout << "Certificate signature verification failed\n";
+        Log_Debug(m_paraRef.log)  << "Certificate signature verification failed\n";
         return SignatureVerifyResult::E_CERT_SIGNATURE_VERIFY_FAIL;
     }
 }
