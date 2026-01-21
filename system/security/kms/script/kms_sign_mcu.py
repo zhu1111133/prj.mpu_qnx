@@ -1,57 +1,92 @@
 import sys
 import os
-import kms_lib.kms.signing_proxy as proxy
-import kms_lib.logging.logging_util as log
-from kms_lib.crypto.hash.sha_hash import ShaHashFactory
-from kms_lib.signers.kms_ecdsa_signer \
-    import KmsEcdsaSigner
-from getpass import getpass
-from enum import Enum
 import configparser
 import logging
 import subprocess
+import ctypes
+import copy
+import binascii
+from enum import Enum
+from utility.progress_spinner import with_spinner, ProgressSpinner
+from env_bootstrap import ensure_customer_base_dir_interactive
+from kms_logging import setup_logging
+ensure_customer_base_dir_interactive()
+setup_logging()
 
-current_file_path = os.path.abspath(__file__)
-for _ in range(6):
-    current_file_path = os.path.dirname(current_file_path)
-prj_root_dir=current_file_path
-print(f"kms_sign_tool prj_root_dir: {prj_root_dir}")
+# KMS / ECUPKI specific imports
+import kms_lib.kms.signing_proxy as proxy
+import kms_lib.logging.logging_util as log
+from kms_lib.signers.kms_ecdsa_signer import KmsEcdsaSigner
+# from ecupki_proxy import EcupkiProxy
+from ecupki_proxy import EcupkiProxy
+
+def print_info(message: str):
+    print(f"[INFO] {message}")
+
+#from kms_lib.crypto.hash.sha_hash import ShaHashFactory
+#from lib_ecupki_client import EcupkiClient
+#from kms_lib.kms.kms_exceptions import escrypt_ecupki_client_getLastErrorMsg
 
 class SigKey_use_case_id(str, Enum):
     """Supported SigKey  Id."""
 
     PATITION_IA_SIGN_KEY = "ia_sign"
-    PATITION_OTA_SIGN_KEY =  "ota_sign"
+    PATITION_OTA_SIGN_KEY =  "ota_container_sign"
+
+def validate_use_case(key_use_case_id: SigKey_use_case_id):
+    if not isinstance(key_use_case_id, SigKey_use_case_id):
+        logging.error("Invalid key_use_case_id type: %s", type(key_use_case_id))
+        raise TypeError("key_use_case_id must be SigKey_use_case_id")
+
+    if key_use_case_id.value not in ("ia_sign", "ota_container_sign"):
+        logging.error("Unsupported key use case: %s", key_use_case_id)
+        raise ValueError(f"Unsupported key use case: {key_use_case_id}")
+	
+def init_smartcard_and_kmskeys(key_use_case_id: SigKey_use_case_id):
+    """
+    Resolve KMS key ID and smartcard PIN from config
+    """
+    validate_use_case(key_use_case_id)
+
+    try:
+        sig_keyinfo = get_key_values("ota_sign_keyinfo")
+        key_id = int(sig_keyinfo[key_use_case_id])
+
+        smcard_cfg = get_key_values("smartcard_info")
+        smart_card_pin = smcard_cfg["smartcard_pw"]
+
+        logging.info("Resolved KMS key_id=%s use_case=%s",key_id,key_use_case_id,)
+
+        return key_id, smart_card_pin
+
+    except (KeyError, FileNotFoundError) as e:
+        logging.error("Failed to resolve KMS key or PIN", exc_info=True)
+        raise RuntimeError("KMS key/PIN configuration error") from e
+
+def init_ecupki_client(smart_card_pin: str):
+    """
+    Initialize ECUPKI proxy, set PIN, return kms_api handle
+    """
+    proxy = EcupkiProxy()
+    proxy.set_pin(smart_card_pin)
+    return proxy._kms_api
+
 def get_key_values(section):
-    # RB_CUSTOMER_NAME_L = os.getenv('HR_BASE_BOARD_TYPE')
-    # RB_CUSTOMER_NAME = os.getenv('RB_CUSTOMER_NAME')
-    # print(f"RB_CUSTOMER_NAME_L: {RB_CUSTOMER_NAME_L}")
-    # print(f"RB_CUSTOMER_NAME: {RB_CUSTOMER_NAME}")
-    # if RB_CUSTOMER_NAME_L is not None:
-    #     if RB_CUSTOMER_NAME_L == 'midtrim':
-    #         if RB_CUSTOMER_NAME is not None:
-    #             RB_CUSTOMER_NAME_L = RB_CUSTOMER_NAME
-    #         else:
-    #             RB_CUSTOMER_NAME_L = 'jetour'
-    #     print(f"RB_CUSTOMER_NAME: {RB_CUSTOMER_NAME_L}")
-    #     if RB_CUSTOMER_NAME_L.endswith('_qnx'):
-    #         rb_customer_folder = RB_CUSTOMER_NAME_L[:-4]
-    #     else:
-    #         rb_customer_folder = RB_CUSTOMER_NAME_L
-    # else:
-    #     print("No customer specified when copying ser flash pub key")
-    #     sys.exit(1)
-    file_path = os.path.join(prj_root_dir, "ws", "system", "security", "kms","platform", "kms_dummykey.cfg")
+    file_path = os.getenv("KMS_KEY_CFG_PATH")
+    if not file_path:
+        raise EnvironmentError("KMS_KEY_CFG_PATH not set")
+
     if not os.path.exists(file_path):
-        raise FileNotFoundError(f"The file '{file_path}' does not exist.")
+        raise FileNotFoundError(f"KMS key config not found: {file_path}")
+
     config = configparser.ConfigParser()
-
     config.read(file_path)
+    print_info(f"Using KMS key config : {os.getenv('KMS_KEY_CFG_PATH')}")
 
-    if section in config:
-        return dict(config[section])
-    else:
-        raise KeyError(f"Section '{section}' not found in the configuration file.")
+    if section not in config:
+        raise KeyError(f"Section '{section}' not found in {file_path}")
+
+    return dict(config[section])
 
 def parse_ecdsa_signature(asn1_signature):
     if not isinstance(asn1_signature, bytes):
@@ -97,63 +132,84 @@ def parse_ecdsa_signature(asn1_signature):
     combined = r_bytes + s_bytes
     return combined
 
-def do_ecdsa_sign_kms(buf,sha_str, key_use_case_id: SigKey_use_case_id):
-    # Create signer instance
-    smart_card_pin = ""
-    if key_use_case_id in ("ia_sign", "ota_sign"):
-        try:
-            sig_keyinfo = get_key_values("sign_keyinfo")
-            key_id = sig_keyinfo[key_use_case_id]
+def get_signature_by_ecupkiclient(
+    data: bytes,
+    key_use_case_id: SigKey_use_case_id,
+    mechanism: str = "ECDSA",
+) -> bytes:
+    key_id, smart_card_pin = init_smartcard_and_kmskeys(key_use_case_id)
+    kms_api = init_ecupki_client(smart_card_pin)
 
-            smcard_cfg = get_key_values("smartcard_info")
-            smart_card_pin = smcard_cfg["smartcard_pw"]
+    # Output pointers
+    signature_ptr = ctypes.POINTER(ctypes.c_uint8)()
+    signature_len = ctypes.c_uint64()
 
-            print(f"sign kms_id and usecase: {key_id}, {key_use_case_id}")
-            #print("smc_pin:", smart_card_pin)
-        except (KeyError, FileNotFoundError) as e:
-            print(e)
-            sys.exit("sig key in key cfg error")
+    kms_api.escrypt_ecupki_client_generateSignature.restype = ctypes.c_int32
+    kms_api.escrypt_ecupki_client_generateSignature.argtypes = [
+        ctypes.c_int64,                                # key id
+        ctypes.c_char_p,                               # mechanism
+        ctypes.POINTER(ctypes.c_uint8),                # data buffer
+        ctypes.c_uint64,                               # data length
+        ctypes.POINTER(ctypes.POINTER(ctypes.c_uint8)),# signature out
+        ctypes.POINTER(ctypes.c_uint64),               # signature length
+    ]
+
+    data_buf = (ctypes.c_uint8 * len(data))(*data)
+    logging.debug("Calling ECUPKI generateSignature(key_id=%s, data_len=%d)",key_id,len(data),)
+
+    print_info("Signature generation started")
+    logging.info("Signature generation started")
+    
+    with with_spinner(f"Generating signature with key {key_id}"):
+        ret = kms_api.escrypt_ecupki_client_generateSignature(
+            ctypes.c_int64(int(key_id)),
+            ctypes.c_char_p(mechanism.encode()),
+            data_buf,
+            ctypes.c_uint64(len(data)),
+            ctypes.byref(signature_ptr),
+            ctypes.byref(signature_len),
+        )
+
+    if 0 == ret:
+        print_info(f"Signature generated successfully (length={signature_len.value} bytes)")
+        logging.info("Signature generated successfully (len=%d bytes, key_id=%s)",signature_len.value,key_id,)
+        signaturebyte_array = bytearray(signature_ptr[i] for i in range(signature_len.value))    # Convert the returned buffer to a Python bytearray
+        signaturebyte_array_copy = copy.deepcopy(signaturebyte_array)
+        #print(binascii.hexlify(signaturebyte_array))                                                # converting bytearray to hex format
     else:
-        print("key use case id out of range")
-        sys.exit("sign key use case out of range")
+        kms_api.escrypt_ecupki_client_getLastErrorMsg.restype = ctypes.c_char_p
+        lasterrormsg_p = kms_api.escrypt_ecupki_client_getLastErrorMsg()
+        print_info("[ERROR] signature generation failed:", lasterrormsg_p.decode("utf-8"))
+        logging.error("Signature generation failed (key_id=%s): %s",key_id,lasterrormsg_p.decode("utf-8"),)
+        raise RuntimeError(lasterrormsg_p.decode())
+        sys.exit(1)
 
-    # Initilize KMS
+    # ---- Copy signature ----
+    signature = bytes(signature_ptr[: signature_len.value])
+
+    # ---- Free ECUPKI memory ----
+    kms_api.escrypt_ecupki_client_free(signature_ptr)
+
+    return signature
+
+
+def do_ecdsa_sign_kms(buf: bytes, sha_str: str, key_use_case_id: SigKey_use_case_id,) -> bytes:
+    key_id, smart_card_pin = init_smartcard_and_kmskeys(key_use_case_id)
+
     kms = proxy.SigningProxy()
-    # Set Smartcard PIN
     kms.set_pin(smart_card_pin)
-    signer = KmsEcdsaSigner(key_id=int(key_id), hash_algo=sha_str.upper())
+    signer = KmsEcdsaSigner(key_id=int(key_id), hash_algo=sha_str.upper(),)
+
     # Sign digest
-    signature_ans1 = signer.sign_data(data=buf)
-    logging.info("kms signed:")
-    sign_hex=signature_ans1.hex()
-    #print("sig raw:", sign_hex)
-    signature_ef=parse_ecdsa_signature(signature_ans1)
-    #signature_ef_hex=signature_ef.hex()
-    #print("sig ef:", signature_ef_hex)
-    return signature_ef
+    signature_asn1 = signer.sign_data(data=buf)
+    signature_raw = parse_ecdsa_signature(signature_asn1)
 
-def get_pub_key_by_KeyId(key_use_case_id: SigKey_use_case_id, output_file_path: str):
-    # Create signer instance
-    smart_card_pin = ""
-    if key_use_case_id in ("ia_sign", "ota_sign"):
-        try:
-            sig_keyinfo = get_key_values("sign_keyinfo")
-            key_id = sig_keyinfo[key_use_case_id]
+    return signature_raw
 
-            smcard_cfg = get_key_values("smartcard_info")
-            smart_card_pin = smcard_cfg["smartcard_pw"]
 
-            print(f"Get cert: {key_id}, {key_use_case_id}")
-            #print("smc_pin:", smart_card_pin)
-            #print dest file path for the use case key
-            print(f"kms pubK Dst path: {output_file_path}")
-        except (KeyError, FileNotFoundError) as e:
-            print(e)
-            sys.exit("sig key in key cfg error")
-    else:
-        print("key use case id out of range")
-        sys.exit("sign key use case out of range")
-
+def get_pubkey_by_KeyId(key_use_case_id: SigKey_use_case_id, output_file_path: str):
+    key_id, smart_card_pin = init_smartcard_and_kmskeys(key_use_case_id)
+    
     # Initilize KMS
     kms = proxy.SigningProxy()
     # Set Smartcard PIN
@@ -180,3 +236,51 @@ def get_pub_key_by_KeyId(key_use_case_id: SigKey_use_case_id, output_file_path: 
     # Write the output to the specified file path
     with open(output_file_path, "w") as outfile:
         subprocess.run(command, stdout=outfile, check=True)
+
+def get_cvccertificate_by_ecupkiclient(key_use_case_id: SigKey_use_case_id,) -> bytes:
+    key_id, smart_card_pin = init_smartcard_and_kmskeys(key_use_case_id)
+    kms_api = init_ecupki_client(smart_card_pin)
+
+    class ECUPKI_DER_CERT_T(ctypes.Structure):
+        _fields_ = [
+            ("ptr", ctypes.POINTER(ctypes.c_uint8)),
+            ("size", ctypes.c_size_t),
+        ]
+
+    cert = ECUPKI_DER_CERT_T(None, 0)
+
+    kms_api.escrypt_ecupki_client_retrieveCertificate.restype = ctypes.c_int32
+    kms_api.escrypt_ecupki_client_retrieveCertificate.argtypes = [
+        ctypes.c_int64,
+        ctypes.POINTER(ECUPKI_DER_CERT_T),
+    ]
+
+    print_info("Certificate retrieval started")
+    logging.info("Certificate retrieval started")
+    with with_spinner(f"Retrieving certificate for key {key_id}"):
+        retrieveCertificateret = kms_api.escrypt_ecupki_client_retrieveCertificate(ctypes.c_int64(key_id),ctypes.byref(cert),)
+
+    if cert.size == 0:
+        logging.warning("Certificate retrieved but size is 0 bytes (key_id=%s)", key_id)
+
+    if 0 == retrieveCertificateret  or cert.ptr or cert.size > 0:
+        print_info(f"Certificate retrieved successfully (length={cert.size} bytes)")
+        logging.info("Certificate retrieved successfully (len=%d bytes, key_id=%s)",cert.size,key_id,)
+        cvccert_array = bytearray(cert.ptr[:cert.size])          # converting from custom struct to bytearray
+        cvccert_array_copy = copy.deepcopy(cvccert_array)                           # deep copy to another varaible to free the pointer.
+        print(binascii.hexlify(cvccert_array_copy))
+    else:
+        kms_api.escrypt_ecupki_client_getLastErrorMsg.restype = ctypes.c_char_p
+        lasterrormsg_p = kms_api.escrypt_ecupki_client_getLastErrorMsg()
+        #error_msg = lasterrormsg_p.decode("utf-8")
+        print_info("ERROR: Certificate retrieval failed")
+        logging.error("Certificate retrieval failed: %s", lasterrormsg_p.decode("utf-8"))
+        raise RuntimeError(lasterrormsg_p.decode())
+	    #raise RuntimeError("Certificate retrieval failed")
+        sys.exit(1)
+
+    print(f"[OUTPUT] Length of certificate received ({cert.size} bytes)")
+    # Free Memory Allocated by This Client Library
+    kms_api.escrypt_ecupki_client_free(cert.ptr)
+
+    return binascii.hexlify(cvccert_array_copy)

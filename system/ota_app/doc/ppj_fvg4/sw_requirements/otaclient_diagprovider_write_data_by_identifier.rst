@@ -11,19 +11,21 @@ transmit a positive response containing the associated dataRecord parameter(s).
 The following chapter describes all requirements for `OTA dia write data by identifier`.
 
 .. req-sw:: write data by identifier service of Fingerprint DID F184
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_WDBI_01
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_01
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
-   :da_test_platform: BSW_HoL
-   :da_safety_relevance: No
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: a) ECU power up
-                              b) Enter into Default/Extended session/programming session
-                              c) Enter 2E F1 84 <10 byte fingerprint data>
-                              d) Expected response is 6E F1 84
    :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a) ECU power up and establish DoIP connection
+                              b) Enter into Programming session(10 02) / Extended session(10 03)
+                              c) Send 2E F1 84 <10 byte fingerprint data>
+                              d) Expected response is 6E F1 84
 
    The SW shall send positive response. The response message format is as below:
 
@@ -35,23 +37,26 @@ The following chapter describes all requirements for `OTA dia write data by iden
          02,03 - DID 2 byte (F1 84)
 
 .. req-sw:: write data by identifier service of Fingerprint DID - invalid length
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_WDBI_02
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_02
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
-   :da_test_platform: BSW_HoL
-   :da_safety_relevance: No
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: a) ECU power up
-                              b) Send invalid length for fingerprint DID
-                              c) NRC 13 (Response code: 7F 2E 13) is expected
    :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a) ECU power up and establish DoIP connection
+                              b) Enter into Programming session(10 02) / Extended session(10 03)
+                              c) Send invalid length for fingerprint DID
+                              d) NRC 13 (Response code: 7F 2E 13) is expected
 
-   The SW shall send NRC 13 for invalid length for fingerprint DID write data by identifier request.
+   The SW shall send NRC 13 for invalid length with write data by identifier service.
 
    .. code-block:: text
 
       Example:
       Send: 2E F1 84 <invalid length data>
-      Recv: 7F 2E 13 // NRC 13 - Incorrect message length or invalid format
+      Recv: 7F 2E 13

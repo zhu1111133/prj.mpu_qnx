@@ -13,6 +13,7 @@ from enum import Enum
 import logging
 
 from kms_lib.kms.kms_exceptions import KmsKeyDerivationError
+# from lib_ecupki_client import EcupkiClient
 from lib_ecupki_client import EcupkiClient
 from kms_lib.kms.kms_proxy import KmsProxy
 

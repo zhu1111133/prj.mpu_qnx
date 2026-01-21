@@ -6,7 +6,6 @@ Platform FV::IF
 ---------------
 
 .. toctree::
-   :numbered:
    :maxdepth: 2
    :caption: FV::IF
 
@@ -16,7 +15,6 @@ Reference project PPJ_FVG4
 --------------------------
 
 .. toctree::
-   :numbered:
    :maxdepth: 2
    :caption: PPJ_FVG4
 
@@ -26,7 +24,6 @@ Customer project CPJ_BYD
 --------------------------
 
 .. toctree::
-   :numbered:
    :maxdepth: 2
    :caption: CPJ_BYD
 
@@ -36,7 +33,6 @@ Customer project CPJ_CHERY
 --------------------------
 
 .. toctree::
-   :numbered:
    :maxdepth: 2
    :caption: CPJ_CHERY
 
@@ -46,7 +42,6 @@ Customer project CPJ_GHAC
 --------------------------
 
 .. toctree::
-   :numbered:
    :maxdepth: 2
    :caption: CPJ_GHAC
 
@@ -56,7 +51,6 @@ Customer project CPJ_NISSAN
 --------------------------
 
 .. toctree::
-   :numbered:
    :maxdepth: 2
    :caption: CPJ_NISSAN
 
