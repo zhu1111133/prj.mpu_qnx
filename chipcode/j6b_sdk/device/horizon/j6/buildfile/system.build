@@ -77,6 +77,32 @@
 #[uid=0 gid=0 perms=755] /lib/pci_hw-hobot_J6e-dvb.so=${DEPLOY_ROOTFS_DIR}/lib/pci_hw-hobot_J6e-dvb.so
 [type=link] /lib/libvpf.so=libvpf.so.1
 [uid=0 gid=0 perms=644] /lib/libcamsys_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libcamsys_stl.so.1
+###########################################################################
+## OTA
+###########################################################################
+
+[uid=0 gid=0 perms=644] /lib/libupdate.so=${DEPLOY_ROOTFS_DIR}/lib/libupdate.so.1
+[uid=0 gid=0 perms=644] /lib/libota_common.so=${DEPLOY_ROOTFS_DIR}/lib/libota_common.so.1
+[uid=0 gid=0 perms=755] /sbin/ota_tool=${DEPLOY_ROOTFS_DIR}/bin/ota_tool
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/aonreg_write_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/aonreg_write_cmd
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_abort_ota=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/mcu_abort_ota
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_post_ota=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/mcu_post_ota
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_pre_reboot=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/mcu_pre_reboot
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_start_ota=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/mcu_start_ota
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/misc_write_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/misc_write_cmd
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_a2b_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/other_a2b_cmd
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_b2a_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/other_b2a_cmd
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/public_key.pem=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/public_key.pem
+
+[uid=0 gid=0 perms=644]/lib/libcam.so=${QNX_TARGET}/x86_64/lib/libcam.so
+[uid=0 gid=0 perms=644]/lib/dll/cam-disk.so=${QNX_TARGET}/aarch64le/lib/dll/cam-disk.so
+[uid=0 gid=0 perms=644]/lib/dll/cam-cdrom.so=${QNX_TARGET}/aarch64le/lib/dll/cam-cdrom.so
+[uid=0 gid=0 perms=644] /lib/libtracelog.so=${QNX_TARGET}/aarch64le/lib/libtracelog.so
+[uid=0 gid=0 perms=644] /lib/libunwind.so=${QNX_TARGET}/x86_64/usr/lib/libunwind.so
+[uid=0 gid=0 perms=644] /lib/libunwind-aarch64.so=${QNX_TARGET}/aarch64le/usr/lib/libunwind-aarch64.so
+[uid=0 gid=0 perms=644] /lib/libunwind-nto.so=${QNX_TARGET}/x86_64/usr/lib/libunwind-nto.so
+[uid=0 gid=0 perms=644] /lib/libbacktrace.so=${QNX_TARGET}/aarch64le/lib/libbacktrace.so
+
 #[uid=0 gid=0 perms=644] /lib/smmu-cfg-j6e.so=${DEPLOY_ROOTFS_DIR}/lib/smmu-cfg-j6e.so
 [uid=0 gid=0 perms=644] /lib/libotfcrc.so.1=${DEPLOY_ROOTFS_DIR}/lib/libotfcrc.so.1
 [uid=0 gid=0 perms=644] /lib/libminizip.so.1=${DEPLOY_ROOTFS_DIR}/lib/libminizip.so.1

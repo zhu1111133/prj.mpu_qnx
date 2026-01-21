@@ -9,6 +9,8 @@ fi
 ## Start SSH daemon
     echo "Starting SSH daemon ..."
     /system/usr/sbin/sshd
+
+record_timestamp ssh
 ## Start IP config
     # echo "Starting IP config ..."
     # ifconfig dwceqos0 inet 10.43.0.28 netmask 255.255.255.0
