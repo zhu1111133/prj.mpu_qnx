@@ -41,8 +41,14 @@ stages:
         condition: eq(${{ parameters.VARIANT.build.enabled }}, 'true')
 
         steps:
-          - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-          - template: ../../jobs/build/build.yml
-            parameters:
-              VARIANT: ${{ parameters.VARIANT }}
-              SW_RELEASE_VERSION: ${{ parameters.SW_RELEASE_VERSION }}
+          - bash: |
+              set -exo pipefail
+              echo "Variant name is: ${{ parameters.VARIANT.name }}"
+              echo "Target branch is: $(stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.TARGET_BRANCH'])"
+              echo $(TARGET_BRANCH)
+            displayName: Display variant and target branch info
+          # - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+          # - template: ../../jobs/build/build.yml
+          #   parameters:
+          #     VARIANT: ${{ parameters.VARIANT }}
+          #     SW_RELEASE_VERSION: ${{ parameters.SW_RELEASE_VERSION }}
