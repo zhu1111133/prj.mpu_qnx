@@ -100,6 +100,7 @@ stages:
     condition: eq(${{ parameters.VARIANT.compiler_warnings.enabled }}, 'true')
 
     steps:
+      - checkout: none
       - bash: |
           set -exo pipefail
           echo "Starting Compiler warnings test diff check for variant ${{ parameters.VARIANT.name }}"
