@@ -56,44 +56,44 @@ stages:
         echo "Target branch is: $( $[stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.TARGET_BRANCH']] )"
         echo $(TARGET_BRANCH)
       displayName: Display variant and target branch info
+    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+    - template: ../../jobs/sca/compiler_warnings/compiler_warnings_diff.yml
+      parameters:
+        VARIANT: ${{ parameters.VARIANT }}
+        USE_BUILD_ARTIFACTS: true
+
+  # - job: coverity_diff_${{ parameters.VARIANT.name }}
+  #   displayName: Coverity diff check for ${{ parameters.VARIANT.name }}
+  #   pool:
+  #     name: $(on_prem_pool)
+  #   workspace:
+  #     clean: all
+  #   container: default_image
+  #   condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
+
+  #   steps:
   #   - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-  #   - template: ../../jobs/sca/compiler_warnings/compiler_warnings_diff.yml
+
+  #   - template: ../../jobs/sca/coverity/coverity_diff.yml
   #     parameters:
   #       VARIANT: ${{ parameters.VARIANT }}
-  #       USE_BUILD_ARTIFACTS: true
+  #       USE_ONPREM_AGENT: true  # Run Coverity analysis on an on-prem agent, when you need to upload the results to a coverity on-prem server abt-coverity1.de.bosch.com:9090
 
-  # # - job: coverity_diff_${{ parameters.VARIANT.name }}
-  # #   displayName: Coverity diff check for ${{ parameters.VARIANT.name }}
-  # #   pool:
-  # #     name: $(on_prem_pool)
-  # #   workspace:
-  # #     clean: all
-  # #   container: default_image
-  # #   condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
+  - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:
+    - job: qac_diff_${{ qac_variant }}
+      displayName: Helix QAC diff check for ${{ qac_variant }}
+      timeoutInMinutes: 120
+      pool:
+        name: $(default_pool)
+      workspace:
+        clean: all
+      container: default_image
+      condition: eq(${{ parameters.VARIANT.qac.enabled }}, 'true')
 
-  # #   steps:
-  # #   - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-
-  # #   - template: ../../jobs/sca/coverity/coverity_diff.yml
-  # #     parameters:
-  # #       VARIANT: ${{ parameters.VARIANT }}
-  # #       USE_ONPREM_AGENT: true  # Run Coverity analysis on an on-prem agent, when you need to upload the results to a coverity on-prem server abt-coverity1.de.bosch.com:9090
-
-  # - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:
-  #   - job: qac_diff_${{ qac_variant }}
-  #     displayName: Helix QAC diff check for ${{ qac_variant }}
-  #     timeoutInMinutes: 120
-  #     pool:
-  #       name: $(default_pool)
-  #     workspace:
-  #       clean: all
-  #     container: default_image
-  #     condition: eq(${{ parameters.VARIANT.qac.enabled }}, 'true')
-
-  #     steps:
-  #     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-  #     - template: ../../jobs/sca/qac/qac_diff.yml
-  #       parameters:
-  #         VARIANT: ${{ parameters.VARIANT }}
-  #         QAC_VARIANT: ${{ qac_variant }}
-  #         USE_BUILD_ARTIFACTS: true
+      steps:
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+      - template: ../../jobs/sca/qac/qac_diff.yml
+        parameters:
+          VARIANT: ${{ parameters.VARIANT }}
+          QAC_VARIANT: ${{ qac_variant }}
+          USE_BUILD_ARTIFACTS: true
