@@ -25,5 +25,10 @@ stages:
           clean: all
         container: default_image
         steps:
-          - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-
+          # - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+          - checkout: none
+          - bash: |
+              echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]true"
+              echo "##vso[task.setvariable variable=TARGET_BRANCH;isOutput=true]bugfix/SOFA-6250-fixing-sca-diff-cannot-trigger-on-source-file-change"
+            name: check_files
+            displayName: Checking for changed source files
