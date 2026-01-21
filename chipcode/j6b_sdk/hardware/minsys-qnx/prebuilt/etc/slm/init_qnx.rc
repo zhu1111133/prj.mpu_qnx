@@ -85,15 +85,10 @@ service regmap /sbin/regmap
 
 service interrupt /system/sbin/interrupt
     waitfor /dev/irq_router
-    type interrupt_t
-    class early
-    depend service slog
-    depend service scmi
     id 1001 1001
 
 service pinctrl /system/sbin/pinctrl
     waitfor /dev/pinctrl
-    depend service scmi          # Add SCMI dependency
     type pinctrl_t
     id 1001 1001
 
@@ -225,16 +220,10 @@ service watchdog /system/sbin/watchdog
 service optee /system/sbin/optee
     waitfor /dev/teepriv0
     type optee_t
-    depend service scmi    # Add this dependency
-    depend service slog
-    depend service regmap      # Add this dependency
-    depend service fusa        # Add this dependency
-    class early
     id 1001 1001
 
 service tee_supp_sh /system/sbin/tee-supplicant-qnx.sh
     depend service optee
-    waitfor /dev/tee0 5        # Add waitfor with timeout
     oneshot
     type tee_supp_sh_t
 
@@ -253,20 +242,13 @@ service sversion /system/sbin/sversion
 service scmi /system/sbin/scmi
     waitfor /dev/scmi_smc
     type scmi_t
-    class early
-    depend service slog
-    depend service secpolpush
     id 1001 1001
 
 service remoteproc /system/sbin/remoteproc
     waitfor /dev/vdsp0
     depend service scmi
-    depend service slog          # Add logging dependency
-    depend service fusa          # Add FUSA dependency
-    depend service pinctrl       # Add pin control dependency
     depend service reset
     depend service hb_mem_mgr
-    waitfor /dev/remoteproc0
     depend service interrupt
     type remoteproc_t
     id 1001 1001
