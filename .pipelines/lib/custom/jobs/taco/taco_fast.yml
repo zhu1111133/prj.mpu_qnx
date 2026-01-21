@@ -38,6 +38,7 @@ steps:
 
       # Export needed variables
       export KAFKA_FILE=$(codey_kafka_file)
+      export PIP_EXTRA_INDEX_URL="https://pypi.org/simple/"
       echo "$(System.AccessToken)" | az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/ --debug
 
       # In case of testing a new taco release, adapt this part accordingly
