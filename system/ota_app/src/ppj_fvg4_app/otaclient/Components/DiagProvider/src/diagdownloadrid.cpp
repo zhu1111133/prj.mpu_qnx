@@ -106,9 +106,11 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Trace(m_paraRef.log) << toString(data);
               //SignatureVerifyResult signature_verify(int hash_alg, std::string package_file_path, std::string ecdsa_file_path);
         int hash_alg =1;
-        std::string package_file_path ="test";
-        std::string ecdsa_file_path ="test2";
+        std::string package_file_path ="ota/update.zip";
+        std::string ecdsa_file_path ="ota/update.ecdsa";
         auto SignatureVerifyResult = signature_verify(hash_alg,package_file_path,ecdsa_file_path);
+        Log_Debug(m_paraRef.log) <<"verify signature return value"<<uint8_t(SignatureVerifyResult);
+
         break;
     }
     case RID_VERSION_INSTALLATION: {
