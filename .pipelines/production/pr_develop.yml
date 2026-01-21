@@ -45,6 +45,8 @@ name: PR-$(System.PullRequest.PullRequestNumber)-$(Date:yyyyMMdd)$(Rev:.r)
 appendCommitMessageToRunName: true
 
 variables:
+  - name: system.debug
+    value: 'true'
   - group: technical-user-credentials
   - group: kafka-credentials
   - template: ../vars/global_variables.yml
