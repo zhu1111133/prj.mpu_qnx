@@ -3,19 +3,7 @@
 #sleep 3
 #nohup sh -c '/ota/target_dir/start.sh'
 
-sleep 1
-echo "start looptest"
-/ota/video_loop_test/loop_test.sh &
-sleep 1
-
-i2ctransfer -y -f 2 w3@0x42 0x00 0x02 0x03
-sleep 1
-i2ctransfer -y -f 2 w3@0x42 0x00 0x02 0x43
-
-
-unset ENV
-sleep 1
-/system/sbin/pfctl -d
+gpio_debug -g 456 0 1
 
 #echo "start viper"
 #env>/ota/env_changed.txt
@@ -44,3 +32,18 @@ if [ -f /opt/vrte/etc/startup.sh ]; then
 else
     echo "VRTE: startup not found"
 fi
+
+sleep 1
+echo "start camera_dv_test"
+chmod -R +x /opt/camera_dv_test/
+/opt/camera_dv_test/camera_test.sh &
+sleep 1
+
+i2ctransfer -y -f 2 w3@0x42 0x00 0x02 0x03
+sleep 1
+i2ctransfer -y -f 2 w3@0x42 0x00 0x02 0x43
+
+
+unset ENV
+sleep 1
+/system/sbin/pfctl -d
