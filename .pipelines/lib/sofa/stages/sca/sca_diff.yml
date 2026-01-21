@@ -31,7 +31,7 @@ stages:
   dependsOn: 
     - pipeline_preparation
     - build_${{ parameters.VARIANT.name }}
-  condition: and(succeeded(), eq(stageDependencies.pipeline_preparation.outputs['pre_job_clone_and_cache_repo.check_files.HAS_SOURCE_FILE_CHANGED'], 'true'), eq(dependencies.build_${{ parameters.VARIANT.name }}.result, 'Succeeded'))
+  condition: and(succeeded(), eq(dependencies.pipeline_preparation.outputs['pre_job_clone_and_cache_repo.check_files.HAS_SOURCE_FILE_CHANGED'], 'true'), eq(dependencies.build_${{ parameters.VARIANT.name }}.result, 'Succeeded'))
   variables:
     - template: ../../../../vars/global_variables.yml
 

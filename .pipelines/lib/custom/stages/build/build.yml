@@ -53,6 +53,5 @@ stages:
               set -exo pipefail
               echo "Starting build for variant ${{ parameters.VARIANT.name }}"
               echo $(myVarfromStageA)
-              echo $($[ stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.HAS_SOURCE_FILE_CHANGED'] ])
             name: Testing
             displayName: Checking for changed source files
