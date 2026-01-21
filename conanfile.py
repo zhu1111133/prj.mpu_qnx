@@ -72,7 +72,11 @@ class Mpc4MpuConanfile(ConanFile):
             self.requires("vrteb-conan2/r26-01@vrte-ci-prj13/tools")
 
             # integrate MCU binaries
-            self.requires("ppj_fvg4_app_1b/260115.1.esh2abt@mcubin/local")
+            customer = self.conf.get("user.mpc4_mpu:customer", "")
+            if customer == "ppj_fvg4":
+                self.requires("ppj_fvg4_app_1b/260121.1.esh2abt@mcubin/local")
+                self.requires("ppj_fvg4_app_2b/260121.1.esh2abt@mcubin/local")
+                self.requires("ppj_fvg4_sbl/260121.1.esh2abt@mcubin/local")
     
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
@@ -110,11 +114,15 @@ class Mpc4MpuConanfile(ConanFile):
 
 
             ### MCU bin integration ###
-            ppj_fvg4_app_1b_mcu_bin_path = self.dependencies["ppj_fvg4_app_1b"].package_folder
+            app_1b_mcu_bin_path = self.dependencies["ppj_fvg4_app_1b"].package_folder
+            app_2b_mcu_bin_path = self.dependencies["ppj_fvg4_app_2b"].package_folder
+            sbl_mcu_bin_path = self.dependencies["ppj_fvg4_sbl"].package_folder
             with open("mcu_bin_setup.sh", "w") as f:
                 f.write(f"#!/bin/bash\n")
                 f.write(f"# MCU binary integration setup\n")
-                f.write(f"export PPJ_FVG4_APP_1B_MCU_BIN_PATH=\"{ppj_fvg4_app_1b_mcu_bin_path}\"\n")
+                f.write(f"export APP_1B_MCU_BIN_PATH=\"{app_1b_mcu_bin_path}\"\n")
+                f.write(f"export APP_2B_MCU_BIN_PATH=\"{app_2b_mcu_bin_path}\"\n")
+                f.write(f"export SBL_MCU_BIN_PATH=\"{sbl_mcu_bin_path}\"\n")
 
         # rabit toolchain quality builds
         else:

@@ -2,6 +2,8 @@
 set -e
 project_variant=$1
 
+source ../../_build/mcu_bin_setup.sh
+
 copy_rpu_bin () {
     ROOT_RPU_BIN_PATH="${ROOT_PATH}/mcubin"
     CUSTOMER=${RB_CUSTOMER_NAME}
@@ -16,30 +18,48 @@ copy_rpu_bin () {
     else
         VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}" | tr '[:upper:]' '[:lower:]')
     fi
-    
-    # Select project variant if customer has more than 1 variant: like cpj_nissan has three variants(l21c, pk2c, l42p)
-    local prj_variant=${project_variant%%_*}
-    local hw_variant=${project_variant##*_}
-    if [ -z "$project_variant" ]; then 
-        RPU_BIN_IMAGE_NAME=$(echo "rpu_${CUSTOMER}" | tr '[:upper:]' '[:lower:]')
-    else
-        if [ -z "$hw_variant" ]; then
-            RPU_BIN_IMAGE_NAME=$(echo "rpu_${CUSTOMER}_${prj_variant}" | tr '[:upper:]' '[:lower:]')
+    if [ -z "$APP_1B_MCU_BIN_PATH" ]; then
+        # Select project variant if customer has more than 1 variant: like cpj_nissan has three variants(l21c, pk2c, l42p)
+        local prj_variant=${project_variant%%_*}
+        local hw_variant=${project_variant##*_}
+        if [ -z "$project_variant" ]; then 
+            RPU_BIN_IMAGE_NAME=$(echo "rpu_${CUSTOMER}" | tr '[:upper:]' '[:lower:]')
         else
-            RPU_BIN_IMAGE_NAME=$(echo "rpu_${CUSTOMER}_${project_variant}" | tr '[:upper:]' '[:lower:]')
+            if [ -z "$hw_variant" ]; then
+                RPU_BIN_IMAGE_NAME=$(echo "rpu_${CUSTOMER}_${prj_variant}" | tr '[:upper:]' '[:lower:]')
+            else
+                RPU_BIN_IMAGE_NAME=$(echo "rpu_${CUSTOMER}_${project_variant}" | tr '[:upper:]' '[:lower:]')
+            fi
         fi
     fi
 
     # List of source MCU bin files (input)
-    SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"
-    SOURCE_RPU_APP_BIN_2B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
+    if [ -z "$APP_1B_MCU_BIN_PATH" ]; then
+        # List of checked in MCU bin files
+        SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"
+        SOURCE_RPU_APP_BIN_2B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
+        SOURCE_RPU_SBL_BIN="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_sbl.bin"
+        SOURCE_RPU_SBL_PKG="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/sbl.pkg"
+    else
+        # List of Conan MCU bin files (input)
+        if [ -z "$APP_2B_MCU_BIN_PATH" ]; then
+            echo "Error: APP_2B_MCU_BIN_PATH is not set when APP_1B_MCU_BIN_PATH is provided"
+            exit 1
+        fi
+        if [ -z "$SBL_MCU_BIN_PATH" ]; then
+            echo "Error: SBL_MCU_BIN_PATH is not set when APP_1B_MCU_BIN_PATH is provided"
+            exit 1
+        fi
+        SOURCE_RPU_APP_BIN_1B="${APP_1B_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        SOURCE_RPU_APP_BIN_2B="${APP_2B_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        SOURCE_RPU_SBL_BIN="${SBL_MCU_BIN_PATH}/rpu_mpc4_ghsarm_sbl.bin"
+        SOURCE_RPU_SBL_PKG="${SBL_MCU_BIN_PATH}/sbl.pkg"
+    fi
     SOURCE_RPU_APP_BIN_1BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1bb_b2.bin"
     SOURCE_RPU_APP_BIN_2BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b2.bin"
     SOURCE_RPU_APP_BIN_2B_B_B1_SVC="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b1_svc.bin"
     SOURCE_RPU_APP_BIN_2B_B_B2_SVC="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b2_svc.bin"    
     SOURCE_RPU_APP_RECOVERY_BIN="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_recovery.bin"
-    SOURCE_RPU_SBL_BIN="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_sbl.bin"
-    SOURCE_RPU_SBL_PKG="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/sbl.pkg"
 
     # List of Target MCU bin files (output)
     TARGET_RPU_APP_BIN_1B=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_1B_B0_V1.0.bin
