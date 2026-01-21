@@ -77,6 +77,208 @@
 #[uid=0 gid=0 perms=755] /lib/pci_hw-hobot_J6e-dvb.so=${DEPLOY_ROOTFS_DIR}/lib/pci_hw-hobot_J6e-dvb.so
 [type=link] /lib/libvpf.so=libvpf.so.1
 [uid=0 gid=0 perms=644] /lib/libcamsys_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libcamsys_stl.so.1
+
+###########################################################################
+## OTA
+###########################################################################
+
+#[uid=0 gid=0 perms=644] /lib/libupdate.so=${DEPLOY_ROOTFS_DIR}/lib/libupdate.so.1
+#[uid=0 gid=0 perms=644] /lib/libota_common.so=${DEPLOY_ROOTFS_DIR}/lib/libota_common.so.1
+[uid=0 gid=0 perms=755] /sbin/ota_tool=${DEPLOY_ROOTFS_DIR}/bin/ota_tool
+#[uid=0 gid=0 perms=755] /usr/hobot/share/ota/aonreg_write_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/aonreg_write_cmd
+#[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_abort_ota=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/mcu_abort_ota
+#[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_post_ota=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/mcu_post_ota
+#[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_pre_reboot=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/mcu_pre_reboot
+#[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_start_ota=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/mcu_start_ota
+#[uid=0 gid=0 perms=755] /usr/hobot/share/ota/misc_write_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/misc_write_cmd
+#[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_a2b_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/other_a2b_cmd
+#[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_b2a_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/other_b2a_cmd
+#[uid=0 gid=0 perms=755] /usr/hobot/share/ota/public_key.pem=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/public_key.pem
+
+[uid=0 gid=0 perms=644]/lib/libcam.so=${QNX_TARGET}/x86_64/lib/libcam.so
+[uid=0 gid=0 perms=644]/lib/dll/cam-disk.so=${QNX_TARGET}/aarch64le/lib/dll/cam-disk.so
+[uid=0 gid=0 perms=644]/lib/dll/cam-cdrom.so=${QNX_TARGET}/aarch64le/lib/dll/cam-cdrom.so
+[uid=0 gid=0 perms=644] /lib/libtracelog.so=${QNX_TARGET}/aarch64le/lib/libtracelog.so
+[uid=0 gid=0 perms=644] /lib/libunwind.so=${QNX_TARGET}/x86_64/usr/lib/libunwind.so
+[uid=0 gid=0 perms=644] /lib/libunwind-aarch64.so=${QNX_TARGET}/aarch64le/usr/lib/libunwind-aarch64.so
+[uid=0 gid=0 perms=644] /lib/libunwind-nto.so=${QNX_TARGET}/x86_64/usr/lib/libunwind-nto.so
+[uid=0 gid=0 perms=644] /lib/libbacktrace.so=${QNX_TARGET}/aarch64le/lib/libbacktrace.so
+
+
+/usr/bin/getconf=${QNX_TARGET}/aarch64le/usr/bin/getconf
+/usr/bin/hd=${QNX_TARGET}/aarch64le/usr/bin/hd
+/usr/bin/ldd=${QNX_TARGET}/aarch64le/usr/bin/ldd
+/usr/bin/setconf=${QNX_TARGET}/aarch64le/usr/bin/setconf
+/usr/bin/top=${QNX_TARGET}/aarch64le/usr/bin/top
+/usr/bin/use=${QNX_TARGET}/aarch64le/usr/bin/use
+/usr/bin/vi=${QNX_TARGET}/aarch64le/bin/elvis
+/usr/bin/tr=${QNX_TARGET}/aarch64le/usr/bin/tr
+/usr/bin/curl=${QNX_TARGET}/aarch64le/usr/bin/curl
+
+/usr/sbin/dumper=${QNX_TARGET}/aarch64le/usr/sbin/dumper
+/usr/sbin/slm=${QNX_TARGET}/aarch64le/usr/sbin/slm
+/usr/sbin/coreinfo=${QNX_TARGET}/aarch64le/usr/bin/coreinfo
+/usr/sbin/random=${QNX_TARGET}/aarch64le/usr/sbin/random
+/usr/sbin/tracelogger=${QNX_TARGET}/aarch64le/usr/sbin/tracelogger
+/usr/sbin/traceprinter=${QNX_TARGET}/aarch64le/usr/bin/traceprinter
+/usr/bin/pted=${QNX_TARGET}/aarch64le/usr/bin/pted
+/usr/bin/awk=${QNX_TARGET}/aarch64le/usr/bin/awk
+/sbin/mkqnx6fs=${QNX_TARGET}/aarch64le/sbin/mkqnx6fs
+/sbin/chkqnx6fs=${QNX_TARGET}/aarch64le/sbin/chkqnx6fs
+#/sbin/devb-ram=${QNX_TARGET}/aarch64le/sbin/devb-ram
+/usr/bin/tftp_client=${DEPLOY_ROOTFS_DIR}/bin/tftp_client
+/usr/bin/iperf3=${QNX_TARGET}/aarch64le/usr/bin/iperf3
+
+/sbin/mqueue=${QNX_TARGET}/aarch64le/sbin/mqueue
+/sbin/pipe=${QNX_TARGET}/aarch64le/sbin/pipe
+/bin/uptime=${QNX_TARGET}/aarch64le/usr/bin/uptime
+
+
+
+################################################################################################
+### Toybox commands
+### Note: The toybox package combines many common Linux command line utilities together into
+###       a single, BSD-licensed executable. The following toybox commands are supported.
+###       Use one of the following commands to access help for a toybox command:
+###         toybox command_name --help
+###         command_name --help
+#################################################################################################
+/usr/bin/toybox=${QNX_TARGET}/aarch64le/usr/bin/toybox
+
+[type=link] /bin/cat=/usr/bin/toybox
+[type=link] /bin/chmod=/usr/bin/toybox
+[type=link] /bin/cp=/usr/bin/toybox
+[type=link] /bin/dd=/usr/bin/toybox
+[type=link] /bin/echo=/usr/bin/toybox
+[type=link] /bin/ln=/usr/bin/toybox
+[type=link] /bin/ls=/usr/bin/toybox
+[type=link] /bin/mkdir=/usr/bin/toybox
+[type=link] /bin/mv=/usr/bin/toybox
+[type=link] /bin/pwd=/usr/bin/toybox
+[type=link] /bin/rm=/usr/bin/toybox
+[type=link] /bin/sed=/usr/bin/toybox
+[type=link] /bin/uname=/usr/bin/toybox
+
+[type=link] /usr/bin/ascii=/usr/bin/toybox
+[type=link] /usr/bin/base64=/usr/bin/toybox
+[type=link] /usr/bin/basename=/usr/bin/toybox
+[type=link] /usr/bin/bc=/usr/bin/toybox
+[type=link] /usr/bin/bunzip2=/usr/bin/toybox
+[type=link] /usr/bin/bzcat=/usr/bin/toybox
+[type=link] /usr/bin/cal=/usr/bin/toybox
+[type=link] /usr/bin/chgrp=/usr/bin/toybox
+[type=link] /usr/bin/chown=/usr/bin/toybox
+[type=link] /usr/bin/cksum=/usr/bin/toybox
+[type=link] /usr/bin/clear=/usr/bin/toybox
+[type=link] /usr/bin/cmp=/usr/bin/toybox
+[type=link] /usr/bin/comm=/usr/bin/toybox
+[type=link] /usr/bin/cpio=/usr/bin/toybox
+[type=link] /usr/bin/crc32=/usr/bin/toybox
+[type=link] /usr/bin/cut=/usr/bin/toybox
+[type=link] /usr/bin/date=/usr/bin/toybox
+[type=link] /usr/bin/diff=/usr/bin/toybox
+[type=link] /usr/bin/dirname=/usr/bin/toybox
+[type=link] /usr/bin/dos2unix=/usr/bin/toybox
+[type=link] /usr/bin/du=/usr/bin/toybox
+[type=link] /usr/bin/egrep=/usr/bin/toybox
+[type=link] /usr/bin/env=/usr/bin/toybox
+[type=link] /usr/bin/expand=/usr/bin/toybox
+[type=link] /usr/bin/expr=/usr/bin/toybox
+[type=link] /usr/bin/false=/usr/bin/toybox
+[type=link] /usr/bin/fgrep=/usr/bin/toybox
+[type=link] /usr/bin/file=/usr/bin/toybox
+[type=link] /usr/bin/find=/usr/bin/toybox
+[type=link] /usr/bin/grep=/usr/bin/toybox
+[type=link] /usr/bin/groups=/usr/bin/toybox
+[type=link] /usr/bin/gunzip=/usr/bin/toybox
+[type=link] /usr/bin/gzip=/usr/bin/toybox
+[type=link] /usr/bin/head=/usr/bin/toybox
+[type=link] /usr/bin/id=/usr/bin/toybox
+[type=link] /usr/bin/install=/usr/bin/toybox
+[type=link] /usr/bin/link=/usr/bin/toybox
+[type=link] /usr/bin/logname=/usr/bin/toybox
+[type=link] /usr/bin/md5sum=/usr/bin/toybox
+[type=link] /usr/bin/mkfifo=/usr/bin/toybox
+[type=link] /usr/bin/mktemp=/usr/bin/toybox
+[type=link] /usr/bin/more=/usr/bin/toybox
+[type=link] /usr/bin/nl=/usr/bin/toybox
+[type=link] /usr/bin/nohup=/usr/bin/toybox
+[type=link] /usr/bin/od=/usr/bin/toybox
+[type=link] /usr/bin/paste=/usr/bin/toybox
+[type=link] /usr/bin/patch=/usr/bin/toybox
+[type=link] /usr/bin/printenv=/usr/bin/toybox
+[type=link] /usr/bin/printf=/usr/bin/toybox
+[type=link] /usr/bin/readlink=/usr/bin/toybox
+[type=link] /usr/bin/realpath=/usr/bin/toybox
+[type=link] /usr/bin/rmdir=/usr/bin/toybox
+[type=link] /usr/bin/seq=/usr/bin/toybox
+[type=link] /usr/bin/sha1sum=/usr/bin/toybox
+[type=link] /usr/bin/sleep=/usr/bin/toybox
+[type=link] /usr/bin/sort=/usr/bin/toybox
+[type=link] /usr/bin/split=/usr/bin/toybox
+[type=link] /usr/bin/stat=/usr/bin/toybox
+[type=link] /usr/bin/strings=/usr/bin/toybox
+[type=link] /usr/bin/tail=/usr/bin/toybox
+[type=link] /usr/bin/tar=/usr/bin/toybox
+[type=link] /usr/bin/tee=/usr/bin/toybox
+[type=link] /usr/bin/test=/usr/bin/toybox
+[type=link] /usr/bin/time=/usr/bin/toybox
+[type=link] /usr/bin/timeout=/usr/bin/toybox
+[type=link] /usr/bin/touch=/usr/bin/toybox
+[type=link] /usr/bin/true=/usr/bin/toybox
+[type=link] /usr/bin/truncate=/usr/bin/toybox
+[type=link] /usr/bin/tty=/usr/bin/toybox
+[type=link] /usr/bin/uniq=/usr/bin/toybox
+[type=link] /usr/bin/unix2dos=/usr/bin/toybox
+[type=link] /usr/bin/unlink=/usr/bin/toybox
+[type=link] /usr/bin/uudecode=/usr/bin/toybox
+[type=link] /usr/bin/uuencode=/usr/bin/toybox
+[type=link] /usr/bin/uuidgen=/usr/bin/toybox
+[type=link] /usr/bin/wc=/usr/bin/toybox
+[type=link] /usr/bin/which=/usr/bin/toybox
+[type=link] /usr/bin/whoami=/usr/bin/toybox
+[type=link] /usr/bin/xargs=/usr/bin/toybox
+[type=link] /usr/bin/xxd=/usr/bin/toybox
+[type=link] /usr/bin/yes=/usr/bin/toybox
+[type=link] /usr/bin/zcat=/usr/bin/toybox
+
+################################################################################################
+## Block driver support libraries
+################################################################################################
+/lib/dll/io-blk.so=${QNX_TARGET}/aarch64le/lib/dll/io-blk.so
+/lib/dll/fs-qnx6.so=${QNX_TARGET}/aarch64le/lib/dll/fs-qnx6.so
+/lib/dll/fs-dos.so=${QNX_TARGET}/aarch64le/lib/dll/fs-dos.so
+
+###########################################################################
+## reboot
+###########################################################################
+[uid=0 gid=0 perms=755] /usr/sbin/hb_reboot=${DEPLOY_ROOTFS_DIR}/sbin/hb_reboot
+[uid=0 gid=0 perms=755] /usr/sbin/reboot_ipc=${DEPLOY_ROOTFS_DIR}/sbin/reboot_ipc
+#[uid=0 gid=0 perms=644] /lib/libhb_shutdown.so=${DEPLOY_ROOTFS_DIR}/lib/libhb_shutdown.so
+
+[type=link] /usr/sbin/reboot=/usr/sbin/hb_reboot
+[type=link] /usr/sbin/poweroff=/usr/sbin/hb_reboot
+[type=link] /usr/sbin/shutdown=/usr/sbin/hb_reboot
+
+
+################################################################################################
+### General commands
+#################################################################################################
+/bin/confstr=${QNX_TARGET}/aarch64le/bin/confstr
+/bin/df=${QNX_TARGET}/aarch64le/bin/df
+/bin/hostname=${QNX_TARGET}/aarch64le/bin/hostname
+/bin/ksh=${QNX_TARGET}/aarch64le/bin/ksh
+/bin/mount=${QNX_TARGET}/aarch64le/bin/mount
+/bin/on=${QNX_TARGET}/aarch64le/bin/on
+/bin/pidin=${QNX_TARGET}/aarch64le/bin/pidin
+/bin/slay=${QNX_TARGET}/aarch64le/bin/slay
+/bin/slog2info=${QNX_TARGET}/aarch64le/bin/slog2info
+/bin/ps=${QNX_TARGET}/aarch64le/bin/ps
+/bin/slogger2=${QNX_TARGET}/aarch64le/bin/slogger2
+/bin/sync=${QNX_TARGET}/aarch64le/bin/sync
+/bin/umount=${QNX_TARGET}/aarch64le/bin/umount
+/bin/waitfor=${QNX_TARGET}/aarch64le/bin/waitfor
+
 #[uid=0 gid=0 perms=644] /lib/smmu-cfg-j6e.so=${DEPLOY_ROOTFS_DIR}/lib/smmu-cfg-j6e.so
 [uid=0 gid=0 perms=644] /lib/libotfcrc.so.1=${DEPLOY_ROOTFS_DIR}/lib/libotfcrc.so.1
 [uid=0 gid=0 perms=644] /lib/libminizip.so.1=${DEPLOY_ROOTFS_DIR}/lib/libminizip.so.1
