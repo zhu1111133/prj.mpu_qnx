@@ -74,6 +74,61 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
         return EcdsaVerifyResult::E_INVALID_PARAMETERS;
     }
     
+    // Log key information for debugging
+    Log_Debug(m_paraRef.log) << "ECDSA verify: keylen=" << keylen << ", siglen=" << siglen << ", tbslen=" << tbslen << "\n";
+    Log_Debug(m_paraRef.log) << "ECDSA verify: key first bytes: 0x" << std::hex << (int)key[0] << " 0x" << (int)key[1] << " 0x" << (int)key[2] << "\n";
+    
+    // Import the public key into HSM and get key ID
+    int64_t key_id = -1;
+    int64_t hb_res = HBST_OK;
+    hb_key_meta_data *key_meta_data = nullptr;
+    
+    // Initialize secure storage
+    hb_res = hb_st_key_init(nullptr, nullptr);
+    if (hb_res != 0) {
+        Log_Debug(m_paraRef.log) << "hb_st_key_init failed with code 0x" << std::hex << hb_res << "\n";
+        return EcdsaVerifyResult::E_INIT_FAIL;
+    }
+    
+    // Allocate key metadata
+    key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + keylen);
+    if (key_meta_data == nullptr) {
+        Log_Debug(m_paraRef.log) << "Failed to allocate memory for key metadata\n";
+        hb_st_key_deinit();
+        return EcdsaVerifyResult::E_INIT_FAIL;
+    }
+    
+    // Setup key metadata for ECDSA public key
+    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
+    key_meta_data->version = 0xbadbeef;
+    key_meta_data->key_src = 0;
+    key_meta_data->export_type = 0;
+    key_meta_data->key_st_type = 0b00000;  // Plain key
+    key_meta_data->key_type = TEE_TYPE_ECDSA_PUBLIC_KEY;
+    key_meta_data->keysize = 256;  // P256 curve
+    key_meta_data->keydata_len = keylen;
+    key_meta_data->digest_len = 0;
+    key_meta_data->store_mode = SECURE_STORAGE_PRIVATE_RPMB;
+    
+    // Copy key data to metadata
+    memcpy(key_meta_data->payload, key, keylen);
+    
+    // Import key and get key ID
+    key_id = hb_st_keydesc_import(nullptr, key_meta_data, "TEMP_ECDSA_VERIFY_KEY");
+    
+    // Cleanup key metadata
+    free(key_meta_data);
+    key_meta_data = nullptr;
+    
+    if (key_id < 0) {
+        Log_Debug(m_paraRef.log) << "Failed to import ECDSA key, error code: 0x" << std::hex << key_id << "\n";
+        hb_st_key_deinit();
+        return EcdsaVerifyResult::E_INIT_FAIL;
+    }
+    
+    Log_Debug(m_paraRef.log) << "Successfully imported ECDSA key with ID: " << std::dec << key_id << "\n";
+    
+    // Now use the key ID for verification
     hb_akcipher_config akcipher_config;
     struct hb_akcipher_params akcipher_param;
     struct hb_crypto_st context;
@@ -82,9 +137,9 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
     memset(&akcipher_config, 0, sizeof(hb_akcipher_config));
     memset(&akcipher_param, 0, sizeof(hb_akcipher_params));
     
-    // Use the provided key parameter
-    akcipher_config.key = (uint8_t *)key;
-    akcipher_config.keylen = (uint32_t)keylen;
+    // Use the key ID instead of raw key data
+    akcipher_config.key = (uint8_t *)&key_id;
+    akcipher_config.keylen = (uint32_t)sizeof(key_id);
     akcipher_config.mode = EN_MODE_VERIFY;
     akcipher_config.algo = TA_ALGO_ECDSA_P256;
     akcipher_param.algo = TA_ALGO_ECDSA_P256;
@@ -92,15 +147,16 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
     ret = hb_akcipher_init(&context, &akcipher_config);
     if (ret != TEEC_SUCCESS) {
         Log_Debug(m_paraRef.log)  << "ECDSA P256 init fail with error code 0x" << std::hex << ret << "\n";
+        hb_st_key_deinit();
         return EcdsaVerifyResult::E_INIT_FAIL;
     }
     
     Log_Debug(m_paraRef.log)  << "hb_akcipher_verify\n";
-    ret = hb_akcipher_verify(&context, &akcipher_param, tbs, tbslen, sig,
-                                  siglen);
+    ret = hb_akcipher_verify(&context, &akcipher_param, tbs, tbslen, sig, siglen);
     
     // Always cleanup resources
     hb_akcipher_destroy(&context);
+    hb_st_key_deinit();
     
     if (ret == TEEC_SUCCESS) {
         Log_Debug(m_paraRef.log)  << "ECDSA P256 verify success\n";
@@ -315,8 +371,8 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
         cert_signature_buffer.size(),
         reinterpret_cast<const unsigned char *>(user_cert_hash.data()),
         user_cert_hash.size(),
-        &g_rootPubKey[1],
-        (PUBLIC_KEY_SIZE-1));
+        g_rootPubKey,
+        PUBLIC_KEY_SIZE);
 
     // Step 5: If certificate signature is verified, extract public key and verify container
     if (verify_result == EcdsaVerifyResult::E_SUCCESS) {
