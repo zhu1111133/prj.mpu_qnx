@@ -76,11 +76,13 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/provide_cpj_nissa
 ## Viper patches
 Viper patches were provided in these PRs:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/257<br>
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/261
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/261<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/420<br>
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libcam_src_sensor_ovx8dstd_hr0.6.0.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/01_mirror_flip_settingfor2box_hr.0.6.0.patch
-git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libvpf_src_vpf_isp_tool_hb_isp_internal_data_hr.0.6.0.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libvpf_src_vpf_isp_tool_hb_isp_internal_data_hr_0.0.6.0.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libvpf_src_vpf_isp_tool_hb_isp_internal_data_hr_1.0.6.0.patch
 
 ```
 ## Arch patches
