@@ -10,6 +10,7 @@
 #include <iostream>
 #include "diag_app_read.h"
 #include "diag_app_ipc.h"
+#include "diag_app_secure_access.h"
 
 // QNX logging includes
 #include <sys/slog.h>
@@ -583,6 +584,7 @@ namespace Executable
 
     private:
         diagapp::MyReadWrite mMyReadWrite;
+        //ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
     };
 
     static void signalHandler(std::int32_t signal)
