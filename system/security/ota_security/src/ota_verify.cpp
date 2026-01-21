@@ -30,17 +30,27 @@ std::vector<uint8_t> get_ecdsa_hex( bosch::bsw::otaclient::ComponentParameterRef
     if (file.is_open()) {
         std::string line;
         while (std::getline(file, line, ',')) {
-            std::stringstream ss(line);
-            uint32_t value;  // Use uint32_t to detect overflow
+            // Trim whitespace
+            size_t start = line.find_first_not_of(" \t\n\r");
+            size_t end = line.find_last_not_of(" \t\n\r");
+            std::string token = (start == std::string::npos) ? "" : line.substr(start, end - start + 1);
+
+            // Remove 0x or 0X prefix if present
+            if (token.size() > 2 && (token[0] == '0') && (token[1] == 'x' || token[1] == 'X')) {
+                token = token.substr(2);
+            }
+
+            uint32_t value;
+            std::stringstream ss(token);
             ss >> std::hex >> value;
-            
+
             // Check for parsing errors and value range
             if (ss.fail() || value > 0xFF) {
                 Log_Debug(m_paraRef.log)  << "Invalid hex value in signature file: " << line << std::endl;
                 file.close();
                 return {};  // Return empty vector on error
             }
-            
+
             ecdsa_hex.push_back(static_cast<uint8_t>(value));
         }
 
