@@ -1,4 +1,5 @@
 #!/bin/sh
+record_timestamp asw_be
 echo "ASW: App initialization"
 
 if [ -f /asw/target_dir/start.sh ]; then
@@ -10,6 +11,7 @@ else
 	echo "APP: start not found"
 fi
 
+record_timestamp asw_af
 #echo "BSW: App initialization"
 
 # Temporary remount to rw : to be fixed
