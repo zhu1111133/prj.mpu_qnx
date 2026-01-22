@@ -391,7 +391,8 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
         return SignatureVerifyResult::E_USER_CERT_HASH_FAIL;
     }
 
-    // Step 4: Verify certificate signature using root public key
+
+    // Step 4: Verify certificate signature using hardcodedroot public key
     EcdsaVerifyResult verify_result = hsm_engine_pkey_ecdsa_verify(m_paraRef,
         reinterpret_cast<const unsigned char *>(cert_signature_buffer.data()),
         cert_signature_buffer.size(),
