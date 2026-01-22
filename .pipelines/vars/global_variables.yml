@@ -13,6 +13,8 @@
 # event of the grant of a patent, utility model or design.
 
 variables:
+  - name: system.debug
+    value: true
 # Variables for sofa-cli configuration
   - name: cli_command
     value: sofa-cli

@@ -28,10 +28,14 @@ stages:
 
 - stage: sca_diff_${{ parameters.VARIANT.name }}
   displayName: Static code analysis diff check for ${{ parameters.VARIANT.name }}
-  dependsOn: build_${{ parameters.VARIANT.name }}
-  condition: and(succeeded(), eq(stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.HAS_SOURCE_FILE_CHANGED'], 'true'))
+  dependsOn: 
+    - pipeline_preparation
+    - build_${{ parameters.VARIANT.name }}
+  condition: and(succeeded(), eq(dependencies.pipeline_preparation.outputs['pre_job_clone_and_cache_repo.check_files.HAS_SOURCE_FILE_CHANGED'], 'true'))
   variables:
     - template: ../../../../vars/global_variables.yml
+    - name: TARGET_BRANCH
+      value: $[ stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.TARGET_BRANCH']]
 
   jobs:
 

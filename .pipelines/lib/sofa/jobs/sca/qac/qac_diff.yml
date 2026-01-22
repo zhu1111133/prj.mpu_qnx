@@ -63,8 +63,8 @@ steps:
     export FLEXLM_TIMEOUT=3000000
     source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
     source /opt/python/sofa-cli/bin/activate
-    echo "Target branch is: $(stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.TARGET_BRANCH'])"
-    $(cli_command) qac diff ${{ parameters.QAC_VARIANT }} --cli-config-path $(cli_config_path) --target-branch origin/$(stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.TARGET_BRANCH']) --use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
+    echo "Target branch is: $(TARGET_BRANCH)"
+    $(cli_command) qac diff ${{ parameters.QAC_VARIANT }} --cli-config-path $(cli_config_path) --target-branch origin/$(TARGET_BRANCH) --use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
   displayName: QAC diff check ${{ parameters.QAC_VARIANT }}
   continueOnError: true
   env:
