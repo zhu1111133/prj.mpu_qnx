@@ -283,14 +283,14 @@ service add_mdma /system/sbin/resource_seed dma=dwc-mdma,0,1
 #    type videosys_t
 #    id 1001 1001
 
-service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
-    depend service hb_mem_mgr
-    depend service reset
-    depend service pinctrl
-    depend service global_time
-    depend service fusa
-    type camsys_t
-    id 1001 1001    
+#service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
+#    depend service hb_mem_mgr
+#    depend service reset
+#    depend service pinctrl
+#    depend service global_time
+#    depend service fusa
+#    type camsys_t
+#    id 1001 1001    
 
 service bootloader_log /system/sbin/bootloader_log
     waitfor /proc/bootloader_log
