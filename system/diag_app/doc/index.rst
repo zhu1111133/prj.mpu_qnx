@@ -10,3 +10,4 @@ Complete documentation of the SYSTEM::DIAGNOSTICS component.
     :caption: Content
 
     sw_requirements/diagnostics_sw_req.rst
+    cpj_byd/index.rst
