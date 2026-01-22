@@ -82,6 +82,8 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
     int64_t key_id = -1;
     int64_t hb_res = HBST_OK;
     hb_key_meta_data *key_meta_data = nullptr;
+    char key_path[] = "/storage/secure/temp_ecdsa_verify_key";
+    char key_name[] = "temp_ecdsa_verify_key";
     
     // Initialize secure storage
     hb_res = hb_st_key_init(nullptr, nullptr);
@@ -90,7 +92,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
         return EcdsaVerifyResult::E_INIT_FAIL;
     }
     
-    // Allocate key metadata
+    // Step 1: Store the key first
     key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + keylen);
     if (key_meta_data == nullptr) {
         Log_Debug(m_paraRef.log) << "Failed to allocate memory for key metadata\n";
@@ -98,14 +100,14 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
         return EcdsaVerifyResult::E_INIT_FAIL;
     }
     
-    // Setup key metadata for ECDSA public key
+    // Setup key metadata for ECDSA public key storage
     memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
     key_meta_data->version = 0xbadbeef;
     key_meta_data->key_src = 0;
     key_meta_data->export_type = 0;
     key_meta_data->key_st_type = 0b00000;  // Plain key
     key_meta_data->key_type = TEE_TYPE_ECDSA_PUBLIC_KEY;
-    key_meta_data->keysize = 256;  // P256 curve
+    key_meta_data->keysize = 512;  // P256 curve
     key_meta_data->keydata_len = keylen;
     key_meta_data->digest_len = 0;
     key_meta_data->store_mode = SECURE_STORAGE_PRIVATE_RPMB;
@@ -113,10 +115,34 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
     // Copy key data to metadata
     memcpy(key_meta_data->payload, key, keylen);
     
-    // Import key and get key ID
-    key_id = hb_st_keydesc_import(nullptr, key_meta_data, "TEMP_ECDSA_VERIFY_KEY");
+    // Store the key
+    hb_res = hb_st_key_store(key_path, key_meta_data);
+    if (hb_res < 0) {
+        Log_Debug(m_paraRef.log) << "Failed to store ECDSA key, error code: 0x" << std::hex << hb_res << "\n";
+        free(key_meta_data);
+        hb_st_key_deinit();
+        return EcdsaVerifyResult::E_INIT_FAIL;
+    }
     
-    // Cleanup key metadata
+    // Free the storage metadata
+    free(key_meta_data);
+    key_meta_data = nullptr;
+    
+    // Step 2: Import the stored key
+    key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data));
+    if (key_meta_data == nullptr) {
+        Log_Debug(m_paraRef.log) << "Failed to allocate memory for key import metadata\n";
+        hb_st_key_deinit();
+        return EcdsaVerifyResult::E_INIT_FAIL;
+    }
+    
+    memset(key_meta_data, 0, sizeof(hb_key_meta_data));
+    key_meta_data->store_mode = SECURE_STORAGE_PRIVATE_RPMB;
+    
+    // Import key and get key ID
+    key_id = hb_st_keydesc_import(key_path, key_meta_data, key_name);
+    
+    // Cleanup import metadata
     free(key_meta_data);
     key_meta_data = nullptr;
     
@@ -128,7 +154,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
     
     Log_Debug(m_paraRef.log) << "Successfully imported ECDSA key with ID: " << std::dec << key_id << "\n";
     
-    // Now use the key ID for verification
+    // Step 3: Use the key ID for verification
     hb_akcipher_config akcipher_config;
     struct hb_akcipher_params akcipher_param;
     struct hb_crypto_st context;
@@ -371,8 +397,8 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
         cert_signature_buffer.size(),
         reinterpret_cast<const unsigned char *>(user_cert_hash.data()),
         user_cert_hash.size(),
-        g_rootPubKey,
-        PUBLIC_KEY_SIZE);
+        &g_rootPubKey[1],
+        (PUBLIC_KEY_SIZE-1)); //-1 to skip the first byte from root public key
 
     // Step 5: If certificate signature is verified, extract public key and verify container
     if (verify_result == EcdsaVerifyResult::E_SUCCESS) {
