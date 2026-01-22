@@ -1,7 +1,7 @@
 set -e
 
 customer=$1
-customer_variant=$2
+project_variant=$2
 
 main_build_variables_init()
 {
@@ -47,11 +47,11 @@ main_build()
 
     local project_variant="" 
     if [ "$customer" = "cpj_nissan" ]; then
-        if [ "$customer_variant" = "l21c" ]; then
+        if [ "$project_variant" = "l21c" ]; then
             project_variant="1b_l21c"
-        elif [ "$customer_variant" = "pk2c" ]; then
+        elif [ "$project_variant" = "pk2c" ]; then
             project_variant="1b_pk2c"
-        elif [ "$customer_variant" = "l42p" ]; then
+        elif [ "$project_variant" = "l42p" ]; then
             project_variant="2b_l42p"
         else #keep old minset
             project_variant=""
