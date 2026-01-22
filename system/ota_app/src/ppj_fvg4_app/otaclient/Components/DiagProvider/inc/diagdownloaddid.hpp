@@ -49,14 +49,6 @@ constexpr UInt8 UDS_F184CMD_DAYS_MAX_VALUE = 31;
 constexpr UInt8 UDS_F184CMD_YEARS_DEFAULT_VALUE = 0;
 constexpr UInt8 UDS_F184CMD_MONTHS_DEFAULT_VALUE = 1;
 constexpr UInt8 UDS_F184CMD_DAYS_DEFAULT_VALUE = 1;
-// Format: 10 bytes total
-// Byte 0: Tool supplier identification
-// Byte 1: Programming year
-// Byte 2: Programming month
-// Byte 3: Programming date
-// Byte 4: Tester serial number (byte 0)
-// Byte 5-8: Tester serial number (byte 1-4)
-// Byte 9: Tester serial number (byte 5)
 constexpr UInt8 UDS_F184CMD_FINGERPRINT_TOTAL_LEN = 10;
 
 class DiagDownloadDid : public ara::diag::GenericDataIdentifier

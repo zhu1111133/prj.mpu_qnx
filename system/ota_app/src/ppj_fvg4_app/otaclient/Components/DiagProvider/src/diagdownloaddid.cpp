@@ -79,7 +79,7 @@ void DiagDownloadDid::handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8
         day = UDS_F184CMD_DAYS_DEFAULT_VALUE;
     }
     if (data.empty()) {
-        // Default to 10 bytes (supplier/year/month/day/serial(6)) filled with 0x00
+        // Default to 10 bytes filled with 0x00
         const String fillData(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, '\0');
         data = fillData;
     }
@@ -174,7 +174,6 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         UInt8 readMonth = 0;
         UInt8 readDay = 0;
         String strData{""};
-        // read stored raw fingerprint (10 bytes) if available
         strData = OtaPersistence::getFingerprintData(m_paraRef.persistence, strData);
 
         // If persistence returned 10 bytes, parse supplier/year/month/day and serial; otherwise fallback to defaults
@@ -184,9 +183,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             readYear = static_cast<UInt8>(raw[1]);
             readMonth = static_cast<UInt8>(raw[2]);
             readDay = static_cast<UInt8>(raw[3]);
-            // keep serial bytes as data (bytes 4..9)
             Vector<UInt8> serial{raw.begin() + 4, raw.begin() + 10};
-            // Construct response payload: supplier, year, month, day, serial(6)
             Vector<UInt8> payload{};
             payload.push_back(readSupplier);
             payload.push_back(readYear);
@@ -206,7 +203,11 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         handleFingerPrintReadData(readYear, readMonth, readDay, strData);
         Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint (default): " << strData;
         Vector<UInt8> vData(strData.begin(), strData.end());
-        DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readSupplier, readYear, readMonth, readDay, std::move(vData));
+        Vector<UInt8> serial(6, 0x00);
+        if (vData.size() >= 10) {
+            serial.assign(vData.begin() + 4, vData.begin() + 10);
+        }
+        DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readSupplier, readYear, readMonth, readDay, std::move(serial));
         Vector<UInt8> data{fingerPrintDataReading.getPayload()};
         Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();
         operationOutput.responseData.assign(data.begin(), data.end());
