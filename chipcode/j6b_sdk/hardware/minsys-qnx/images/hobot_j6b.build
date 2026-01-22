@@ -108,10 +108,16 @@
 ################################################################################################
 [uid=0 gid=0 perms=0755] /sbin/devb-sdmmc-hobotj6x=../../../install/aarch64le/sbin/devb-sdmmc-hobotj6x
 
+
 ################################################################################################
 ## Block driver support libraries
 ################################################################################################
 /lib/libcam.so=libcam.so
+/lib/dll/io-blk.so=io-blk.so
+/lib/dll/cam-disk.so=cam-disk.so
+/lib/dll/cam-cdrom.so=cam-cdrom.so
+/lib/dll/fs-qnx6.so=fs-qnx6.so
+/lib/dll/fs-dos.so=fs-dos.so
 
 ################################################################################################
 ## SPI driver
@@ -427,6 +433,11 @@ qnxdriver:x:1001
 [uid=0 gid=0 perms=644] /lib/libslog2shim.so=libslog2shim.so
 [+raw]/lib/libslog2.so.1=libslog2.so
 [type=link]/lib/libslog2.so=libslog2.so.1
+[uid=0 gid=0 perms=644] /lib/libtracelog.so=libtracelog.so
+[uid=0 gid=0 perms=644] /lib/libunwind.so=libunwind.so
+[uid=0 gid=0 perms=644] /lib/libunwind-aarch64.so=libunwind-aarch64.so
+[uid=0 gid=0 perms=644] /lib/libunwind-nto.so=libunwind-nto.so
+[uid=0 gid=0 perms=644] /lib/libbacktrace.so=libbacktrace.so
 
 
 
@@ -564,29 +575,29 @@ libiconv.so.1
 ###########################################################################
 ## reboot
 ###########################################################################
-[uid=0 gid=0 perms=755] /usr/sbin/hb_reboot=hb_reboot
-[uid=0 gid=0 perms=755] /usr/sbin/reboot_ipc=reboot_ipc
-[uid=0 gid=0 perms=644] /lib/libhb_shutdown.so=libhb_shutdown.so
+#[uid=0 gid=0 perms=755] /usr/sbin/hb_reboot=hb_reboot
+#[uid=0 gid=0 perms=755] /usr/sbin/reboot_ipc=reboot_ipc
+#[uid=0 gid=0 perms=644] /lib/libhb_shutdown.so=libhb_shutdown.so
 
-[type=link] /usr/sbin/reboot=/usr/sbin/hb_reboot
-[type=link] /usr/sbin/poweroff=/usr/sbin/hb_reboot
-[type=link] /usr/sbin/shutdown=/usr/sbin/hb_reboot
+#[type=link] /usr/sbin/reboot=/usr/sbin/hb_reboot
+#[type=link] /usr/sbin/poweroff=/usr/sbin/hb_reboot
+#[type=link] /usr/sbin/shutdown=/usr/sbin/hb_reboot
 
 ################################################################################################
 ### General commands
 #################################################################################################
 /bin/confstr=confstr
-/bin/df=df
-/bin/hostname=hostname
+#/bin/df=df
+#/bin/hostname=hostname
 /bin/ksh=ksh
 /bin/mount=mount
-/bin/on=on
+#/bin/on=on
 /bin/pidin=pidin
-/bin/slay=slay
+#/bin/slay=slay
 /bin/slog2info=slog2info
 /bin/ps=ps
 /bin/slogger2=slogger2
-/bin/sync=sync
+#/bin/sync=sync
 /bin/umount=umount
 /bin/waitfor=waitfor
 /bin/secpol=secpol
@@ -599,15 +610,15 @@ libiconv.so.1
 /sbin/mqueue=mqueue
 /sbin/pipe=pipe
 
-/usr/bin/getconf=getconf
-/usr/bin/hd=hd
-/usr/bin/ldd=ldd
-/usr/bin/setconf=setconf
-/usr/bin/top=top
-/usr/bin/use=use
-/usr/bin/vi=elvis
-/usr/bin/tr=tr
-/usr/bin/curl=curl
+#/usr/bin/getconf=getconf
+#/usr/bin/hd=hd
+#/usr/bin/ldd=ldd
+#/usr/bin/setconf=setconf
+#/usr/bin/top=top
+#/usr/bin/use=use
+#/usr/bin/vi=elvis
+#/usr/bin/tr=tr
+#/usr/bin/curl=curl
 
 /usr/sbin/dumper=dumper
 /usr/sbin/slm=slm
@@ -616,16 +627,16 @@ libiconv.so.1
 /usr/sbin/tracelogger=tracelogger
 /usr/sbin/traceprinter=traceprinter
 /usr/bin/pted=pted
-/usr/bin/awk=awk
+#/usr/bin/awk=awk
 /sbin/mkqnx6fs=mkqnx6fs
 /sbin/chkqnx6fs=chkqnx6fs
 /sbin/devb-ram=devb-ram
-/usr/bin/tftp_client=tftp_client
-/usr/bin/iperf3=iperf3
+#/usr/bin/tftp_client=tftp_client
+#/usr/bin/iperf3=iperf3
 
-/bin/devmem=devmem
-/bin/loglevel_util=loglevel_util
-/bin/uptime=uptime
+#/bin/devmem=devmem
+#/bin/loglevel_util=loglevel_util
+#/bin/uptime=uptime
 
 
 ################################################################################################
