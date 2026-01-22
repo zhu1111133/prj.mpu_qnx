@@ -45,20 +45,20 @@ main_build()
         action="print"
     fi
 
-    local project_variant="" 
+    local t_variant=""
     if [ "$customer" = "cpj_nissan" ]; then
         if [ "$project_variant" = "l21c" ]; then
-            project_variant="1b_l21c"
+            t_variant="1b_l21c"
         elif [ "$project_variant" = "pk2c" ]; then
-            project_variant="1b_pk2c"
+            t_variant="1b_pk2c"
         elif [ "$project_variant" = "l42p" ]; then
-            project_variant="2b_l42p"
+            t_variant="2b_l42p"
         else #keep old minset
-            project_variant=""
+            t_variant=""
         fi
     fi # empty for ppj
 
-    platform_build $action $modulename $project_variant
+    platform_build $action $modulename $t_variant
     if [ $? -ne 0 ]; then
         return 1
     fi
