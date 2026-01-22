@@ -125,6 +125,7 @@ steps:
       fi
     name: check_files
     displayName: Checking for changed source files
+    condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
     env:
       GITHUB_USERNAME: $(technical-user-name)
       GITHUB_TOKEN: $(technical-user-token-github)
