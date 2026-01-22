@@ -46,28 +46,33 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
   
-    ara::core::Promise<void, ara::core::ErrorCode> promise; 
+     std::cout << "[INFO] EcuResetSoftResetHandler::RequestReset called, resetType: "
+              << static_cast<uint32_t>(resetType) << ", id: ";
 
-    std::cout << "RequestReset called for resetType: " << static_cast<uint32_t>(resetType) << std::endl;
-    
-    if (resetType == ara::diag::ResetRequestType::kSoftReset) {
-        std::cout << "Handling kSoftReset (dummy success)." << std::endl;
-        
-        promise.set_value(); 
-    }
-  
-    else {
-        std::cout << "Unsupported ResetType received: " << static_cast<uint32_t>(resetType) << std::endl;
-        
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-    }
+    if (id.has_value()) {
 
+        std::cout << static_cast<uint32_t>(id.value_or(0));
+    } else {
+        std::cout << "N/A";
+    }
+    std::cout << std::endl;
+
+
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
+
+    ara::core::Promise<void> promise {};
+    promise.set_value();
     return promise.get_future();
 }
 
 
 void EcuResetSoftResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo) {
-    std::cout << "ExecuteReset called (dummy, no actual reboot)." << std::endl;
+    std::cout << "[INFO] EcuResetSoftResetHandler::ExecuteReset called." << std::endl;
+    std::ignore = metaInfo;
+
+
+    std::cout << "[INFO] Simulating actual hard reset trigger on MCU via IPC." << std::endl;
     
 }
 

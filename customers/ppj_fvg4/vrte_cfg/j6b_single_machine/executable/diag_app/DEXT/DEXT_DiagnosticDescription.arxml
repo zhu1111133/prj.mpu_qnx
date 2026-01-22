@@ -177,6 +177,9 @@
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-TRANSFER-EXIT">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_37</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SESSION-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSession_FOTA</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-REQUEST-FILE-TRANSFER">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_38</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostic_Description/DCM/UDS/ServiceInstances/Hard</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostic_Description/DCM/UDS/ServiceInstances/KeyOffOn</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostic_Description/DCM/UDS/ServiceInstances/Soft</SERVICE-INSTANCE-REF>
               </SERVICE-INSTANCE-REFS>
             </DIAGNOSTIC-SERVICE-TABLE>
           </ELEMENTS>
