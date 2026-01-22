@@ -107,8 +107,8 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 SRC_IMG_PACKAGES_DIR="$ROOT_DIR/img_packages"
 OTA_PACK_OUT_DIR="$ROOT_DIR/ota_pack_out"
 WORK_IMG_PACKAGES_DIR="$OTA_PACK_OUT_DIR/img_packages"
-OTA_PACK_TOOL_DIR="$OTA_PACK_OUT_DIR/ota_tools/ota_pack_tool.sh"
-OTA_BOSCH_PACK_TOOL_DIR="$OTA_PACK_OUT_DIR/ota_tools/ota_bosch_pack_tool"
+WORK_OTA_PACK_TOOL_DIR="$OTA_PACK_OUT_DIR/ota_tools/ota_pack_tool.sh"
+WORK_OTA_BOSCH_PACK_TOOL_DIR="$OTA_PACK_OUT_DIR/ota_tools/ota_bosch_pack_tool"
 
 echo "══════════════════════════════════════════════════════════════════"
 echo "                        Setting Variables"
@@ -117,7 +117,8 @@ echo "Set ROOT_DIR: $ROOT_DIR"
 echo "Set SRC_IMG_PACKAGES_DIR: $SRC_IMG_PACKAGES_DIR"
 echo "Set OTA_PACK_OUT_DIR: $OTA_PACK_OUT_DIR"
 echo "Set WORK_IMG_PACKAGES_DIR: $WORK_IMG_PACKAGES_DIR"
-echo "Set OTA_PACK_TOOL_DIR: $OTA_PACK_TOOL_DIR"
+echo "Set WORK_OTA_PACK_TOOL_DIR: $WORK_OTA_PACK_TOOL_DIR"
+echo "Set WORK_OTA_BOSCH_PACK_TOOL_DIR: $WORK_OTA_BOSCH_PACK_TOOL_DIR"
 
 echo "══════════════════════════════════════════════════════════════════"
 echo "                        Pre-processing"
@@ -154,8 +155,8 @@ if [ ! -f "$OTA_PACK_OUT_DIR/ota_tools/ota_pack_tool.sh" ]; then
     exit 1
 fi
 echo "Execute ota_pack_tool.sh with type: $OTAPKG_TYPE and work img_packages directory"
-echo "Command: bash [OTA_PACK_TOOL_DIR] -c [OTAPKG_TYPE] -d [WORK_IMG_PACKAGES_DIR]"
-    bash "$OTA_PACK_TOOL_DIR" -c $OTAPKG_TYPE -d "${WORK_IMG_PACKAGES_DIR}"
+echo "Command: bash [WORK_OTA_PACK_TOOL_DIR] -c [OTAPKG_TYPE] -d [WORK_IMG_PACKAGES_DIR]"
+    bash "$WORK_OTA_PACK_TOOL_DIR" -c $OTAPKG_TYPE -d "${WORK_IMG_PACKAGES_DIR}"
 
 echo "Step 6: Copy ota_packages to ota_pack_out folder"
 if [ -d "$OTA_PACK_OUT_DIR/ota_tools/out/ota_packages" ]; then
@@ -234,11 +235,11 @@ echo "                 Generating Bosch OTA Package"
 echo "══════════════════════════════════════════════════════════════════"
 
 echo "Step 9: Run command: python3 mk_bosch_otapkg.py -d [OTA_PACK_OUT_DIR]"
-if [ ! -f "$OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py" ]; then
+if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py" ]; then
     echo "Error: mk_bosch_otapkg.py not found!"
     exit 1
 fi
-python3 $OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py -d $OTA_PACK_OUT_DIR
+python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py -d $OTA_PACK_OUT_DIR
 if [ $? -ne 0 ]; then
     echo "Error: mk_bosch_otapkg.py run failed!"
     exit 1
