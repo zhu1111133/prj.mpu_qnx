@@ -49,13 +49,6 @@ stages:
     condition: eq(${{ parameters.VARIANT.compiler_warnings.enabled }}, 'true')
 
     steps:
-    - checkout: none
-    - bash: |
-        set -exo pipefail
-        echo "Variant name is: ${{ parameters.VARIANT.name }}"
-        echo "Target branch is: $( $[stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.TARGET_BRANCH']] )"
-        echo $(TARGET_BRANCH)
-      displayName: Display variant and target branch info
     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
     - template: ../../jobs/sca/compiler_warnings/compiler_warnings_diff.yml
       parameters:
