@@ -108,17 +108,6 @@
 ################################################################################################
 [uid=0 gid=0 perms=0755] /sbin/devb-sdmmc-hobotj6x=../../../install/aarch64le/sbin/devb-sdmmc-hobotj6x
 
-################################################################################################
-## Block driver support libraries
-################################################################################################
-/lib/libcam.so=libcam.so
-/lib/dll/io-blk.so=io-blk.so
-/lib/dll/cam-disk.so=cam-disk.so
-/lib/dll/cam-cdrom.so=cam-cdrom.so
-/lib/dll/fs-qnx6.so=fs-qnx6.so
-/lib/dll/fs-dos.so=fs-dos.so
-
-
 
 ################################################################################################
 ## SPI driver
@@ -434,11 +423,7 @@ qnxdriver:x:1001
 [uid=0 gid=0 perms=644] /lib/libslog2shim.so=libslog2shim.so
 [+raw]/lib/libslog2.so.1=libslog2.so
 [type=link]/lib/libslog2.so=libslog2.so.1
-[uid=0 gid=0 perms=644] /lib/libtracelog.so=libtracelog.so
-[uid=0 gid=0 perms=644] /lib/libunwind.so=libunwind.so
-[uid=0 gid=0 perms=644] /lib/libunwind-aarch64.so=libunwind-aarch64.so
-[uid=0 gid=0 perms=644] /lib/libunwind-nto.so=libunwind-nto.so
-[uid=0 gid=0 perms=644] /lib/libbacktrace.so=libbacktrace.so
+
 
 
 
@@ -499,7 +484,22 @@ libiconv.so.1
 [uid=0 gid=0 perms=644] /lib/libdevc_stl.so=../../../install/aarch64le/lib/libdevc_stl.so
 [uid=0 gid=0 perms=644] /lib/libspi_stl.so=../../../install/aarch64le/lib/libspi_stl.so
 
+###########################################################################
+## OTA
+###########################################################################
 
+[uid=0 gid=0 perms=644] /lib/libupdate.so=../../../install/aarch64le/lib/libupdate.so.1
+[uid=0 gid=0 perms=644] /lib/libota_common.so=../../../install/aarch64le/lib/libota_common.so.1
+[uid=0 gid=0 perms=755] /sbin/ota_tool=../../../install/aarch64le/bin/ota_tool
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/aonreg_write_cmd=../../../install/aarch64le/usr/hobot/share/ota/aonreg_write_cmd
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_abort_ota=../../../install/aarch64le/usr/hobot/share/ota/mcu_abort_ota
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_post_ota=../../../install/aarch64le/usr/hobot/share/ota/mcu_post_ota
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_pre_reboot=../../../install/aarch64le/usr/hobot/share/ota/mcu_pre_reboot
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_start_ota=../../../install/aarch64le/usr/hobot/share/ota/mcu_start_ota
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/misc_write_cmd=../../../install/aarch64le/usr/hobot/share/ota/misc_write_cmd
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_a2b_cmd=../../../install/aarch64le/usr/hobot/share/ota/other_a2b_cmd
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_b2a_cmd=../../../install/aarch64le/usr/hobot/share/ota/other_b2a_cmd
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/public_key.pem=../../../install/aarch64le/usr/hobot/share/ota/public_key.pem
 
 ###########################################################################
 ## CJSON MINIZIP LIBHPATCHZ
