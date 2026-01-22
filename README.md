@@ -76,13 +76,11 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/provide_cpj_nissa
 ## Viper patches
 Viper patches were provided in these PRs:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/257<br>
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/261<br>
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/420<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/261
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libcam_src_sensor_ovx8dstd_hr0.6.0.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/01_mirror_flip_settingfor2box_hr.0.6.0.patch
-git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libvpf_src_vpf_isp_tool_hb_isp_internal_data_hr_0.patch
-git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libvpf_src_vpf_isp_tool_hb_isp_internal_data_hr_1.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libvpf_src_vpf_isp_tool_hb_isp_internal_data_hr.0.6.0.patch
 
 ```
 ## Arch patches
@@ -90,12 +88,14 @@ Arch patches are provided in these PRs:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/484<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/485<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/530<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/596<br>
 ```
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_qnx_hang_fix.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk/hardware/camsys/ sdk_patches/arch_patches/0001-feat-isp-RAT-10032-Optimize-Power-Bist-
 memory.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk/hardware/basesys-qnx/ sdk_patches/arch_patches/arch_ram_opt_threadstack.patch
+git apply --directory=chipcode/j6b_sdk/vdsp_fw/ sdk_patches/arch_patches/0001-fix-vdsp-J6BSOLUTIO-995-Fix-vdsp-rsc_table-addr.patch --whitespace=nowarn
 ```
 ## SECURITY patches
 Security patches were provided in this PR:<br>
