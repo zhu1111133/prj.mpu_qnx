@@ -97,7 +97,7 @@ export HR_TARGET_MODE="debug"
 #
 # partition infomation
 #
-export GPT_CONFIG="${SRC_GPT_CONFIG_DIR}/j6b-gpt.json"
+export GPT_CONFIG="${SRC_GPT_CONFIG_DIR}/j6b-gpt-32g.json"
 export BLK_SZ=512
 export NOR_IMG_HEADER_SUPPORT="true"
 
