@@ -247,18 +247,6 @@
                 </AR-PACKAGE>
                 <AR-PACKAGE>
                   <SHORT-NAME>Mappings</SHORT-NAME>
-                  <ELEMENTS>
-                    <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
-                      <SHORT-NAME>DiagnosticServiceGenericMapping_0</SHORT-NAME>
-                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostic_Description/DCM/UDS/ServiceInstances/Hard</DIAGNOSTIC-SERVICE-INSTANCE-REF>
-                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/rb_stm/RootSwComponentPrototype_stm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
-                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/RB/VRTE/StateManagement/STM_Composition_Sw_Component/SwComponentPrototype_stm_ecureset</CONTEXT-COMPONENT-PROTOTYPE-REF>
-                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/VRTE/StateManagement/stm_component_ecureset_request/PP_EcuResetRequest</TARGET-P-PORT-PROTOTYPE-REF>
-                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                      <PROCESS-REF DEST="PROCESS-DESIGN">/ProcessDesigns/rb_stm_PD</PROCESS-REF>
-                    </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
-                  </ELEMENTS>
                 </AR-PACKAGE>
               </AR-PACKAGES>
             </AR-PACKAGE>

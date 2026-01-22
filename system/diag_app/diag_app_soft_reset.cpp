@@ -1,5 +1,5 @@
 
-#include "diag_app_reset.h" 
+#include "diag_app_soft_reset.h" 
 
 #include "ara/diag/diag_error_domain.h"
 #include "ara/diag/diag_uds_nrc_error_domain.h"
@@ -17,24 +17,24 @@
 namespace diagapp { 
 
 
-EcuResetHardResetHandler::EcuResetHardResetHandler( const ara::core::StringView& root_ctx )
+EcuResetSoftResetHandler::EcuResetSoftResetHandler( const ara::core::StringView& root_ctx )
   
    : ara::diag::EcuResetRequest(
         ara::core::InstanceSpecifier(
             ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_EcuSoftReset")
      )
 {
-    std::cout << "[INFO] EcuResetHardResetHandler constructor called" << std::endl;
+    std::cout << "[INFO] EcuResetSoftResetHandler constructor called" << std::endl;
     //
 }
 
-EcuResetHardResetHandler::~EcuResetHardResetHandler()
+EcuResetSoftResetHandler::~EcuResetSoftResetHandler()
 {
-    std::cout << "[INFO] EcuResetHardResetHandler destructor called" << std::endl;
+    std::cout << "[INFO] EcuResetSoftResetHandler destructor called" << std::endl;
  
 }
 
-ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
+ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
     std::cout << "EnableRapidShutdown called (dummy success)." << std::endl;
     ara::core::Promise<void> promise;
@@ -42,7 +42,7 @@ ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enab
     return promise.get_future();
 }
 
-ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
+ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
   
@@ -66,7 +66,7 @@ ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::Reset
 }
 
 
-void EcuResetHardResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo) {
+void EcuResetSoftResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo) {
     std::cout << "ExecuteReset called (dummy, no actual reboot)." << std::endl;
     
 }

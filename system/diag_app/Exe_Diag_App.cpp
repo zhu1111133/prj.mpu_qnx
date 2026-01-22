@@ -10,7 +10,8 @@
 #include <iostream>
 #include "diag_app_read.h"
 #include "diag_app_ipc.h"
-#include "diag_app_reset.h"
+#include "diag_app_hard_reset.h"
+#include "diag_app_soft_reset.h"
 
 // QNX logging includes
 #include <sys/slog.h>
@@ -563,7 +564,7 @@ namespace Executable
     class App
     {
     public:
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandler(root_ctx)
+        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx), mEcuResetHandlerSoft(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -572,7 +573,8 @@ namespace Executable
         {
             printf("[INFO] Initializing application\n");
             mMyReadWrite.Offer();
-            mEcuResetHandler.Offer();
+            mEcuResetHandlerHard.Offer();
+            mEcuResetHandlerSoft.Offer();
             printf("[INFO] Service offered\n");
         }
 
@@ -582,7 +584,8 @@ namespace Executable
 
     private:
         diagapp::MyReadWrite mMyReadWrite;
-        diagapp::EcuResetHardResetHandler mEcuResetHandler;
+        diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
+        diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
     };
 
     static void signalHandler(std::int32_t signal)
