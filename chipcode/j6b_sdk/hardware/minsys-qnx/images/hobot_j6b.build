@@ -461,6 +461,23 @@ libiconv.so.1
 [uid=0 gid=0 perms=644] /lib/libspi_stl.so=../../../install/aarch64le/lib/libspi_stl.so
 
 ###########################################################################
+## OTA
+###########################################################################
+
+[uid=0 gid=0 perms=644] /lib/libupdate.so=../../../install/aarch64le/lib/libupdate.so.1
+[uid=0 gid=0 perms=644] /lib/libota_common.so=../../../install/aarch64le/lib/libota_common.so.1
+[uid=0 gid=0 perms=755] /sbin/ota_tool=../../../install/aarch64le/bin/ota_tool
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/aonreg_write_cmd=../../../install/aarch64le/usr/hobot/share/ota/aonreg_write_cmd
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_abort_ota=../../../install/aarch64le/usr/hobot/share/ota/mcu_abort_ota
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_post_ota=../../../install/aarch64le/usr/hobot/share/ota/mcu_post_ota
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_pre_reboot=../../../install/aarch64le/usr/hobot/share/ota/mcu_pre_reboot
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_start_ota=../../../install/aarch64le/usr/hobot/share/ota/mcu_start_ota
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/misc_write_cmd=../../../install/aarch64le/usr/hobot/share/ota/misc_write_cmd
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_a2b_cmd=../../../install/aarch64le/usr/hobot/share/ota/other_a2b_cmd
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_b2a_cmd=../../../install/aarch64le/usr/hobot/share/ota/other_b2a_cmd
+[uid=0 gid=0 perms=755] /usr/hobot/share/ota/public_key.pem=../../../install/aarch64le/usr/hobot/share/ota/public_key.pem
+
+###########################################################################
 ## CJSON MINIZIP LIBHPATCHZ
 ###########################################################################
 [uid=0 gid=0 perms=644] /lib/libminizip.so=../../../install/aarch64le/lib/libminizip.so.1
@@ -533,6 +550,36 @@ libiconv.so.1
 /bin/secpolmonitor=secpolmonitor
 /bin/secpolpush=secpolpush
 /proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
+/sbin/mqueue=mqueue
+/sbin/pipe=pipe
+
+/usr/bin/getconf=getconf
+/usr/bin/hd=hd
+/usr/bin/ldd=ldd
+/usr/bin/setconf=setconf
+/usr/bin/top=top
+/usr/bin/use=use
+/usr/bin/vi=elvis
+/usr/bin/tr=tr
+/usr/bin/curl=curl
+
+/usr/sbin/dumper=dumper
+/usr/sbin/slm=slm
+/usr/sbin/coreinfo=coreinfo
+/usr/sbin/random=random
+/usr/sbin/tracelogger=tracelogger
+/usr/sbin/traceprinter=traceprinter
+/usr/bin/pted=pted
+/usr/bin/awk=awk
+/sbin/mkqnx6fs=mkqnx6fs
+/sbin/chkqnx6fs=chkqnx6fs
+/sbin/devb-ram=devb-ram
+/usr/bin/tftp_client=tftp_client
+/usr/bin/iperf3=iperf3
+
+/bin/devmem=devmem
+/bin/loglevel_util=loglevel_util
+/bin/uptime=uptime
 
 # Create a profile so telnet sessions will get environment variables
 /etc/profile={

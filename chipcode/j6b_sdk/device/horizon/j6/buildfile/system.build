@@ -84,7 +84,7 @@
 
 #[uid=0 gid=0 perms=644] /lib/libupdate.so=${DEPLOY_ROOTFS_DIR}/lib/libupdate.so.1
 #[uid=0 gid=0 perms=644] /lib/libota_common.so=${DEPLOY_ROOTFS_DIR}/lib/libota_common.so.1
-[uid=0 gid=0 perms=755] /sbin/ota_tool=${DEPLOY_ROOTFS_DIR}/bin/ota_tool
+#[uid=0 gid=0 perms=755] /sbin/ota_tool=${DEPLOY_ROOTFS_DIR}/bin/ota_tool
 #[uid=0 gid=0 perms=755] /usr/hobot/share/ota/aonreg_write_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/aonreg_write_cmd
 #[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_abort_ota=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/mcu_abort_ota
 #[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_post_ota=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/mcu_post_ota
@@ -104,34 +104,6 @@
 [uid=0 gid=0 perms=644] /lib/libunwind-nto.so=${QNX_TARGET}/x86_64/usr/lib/libunwind-nto.so
 [uid=0 gid=0 perms=644] /lib/libbacktrace.so=${QNX_TARGET}/aarch64le/lib/libbacktrace.so
 
-
-/usr/bin/getconf=${QNX_TARGET}/aarch64le/usr/bin/getconf
-/usr/bin/hd=${QNX_TARGET}/aarch64le/usr/bin/hd
-/usr/bin/ldd=${QNX_TARGET}/aarch64le/usr/bin/ldd
-/usr/bin/setconf=${QNX_TARGET}/aarch64le/usr/bin/setconf
-/usr/bin/top=${QNX_TARGET}/aarch64le/usr/bin/top
-/usr/bin/use=${QNX_TARGET}/aarch64le/usr/bin/use
-/usr/bin/vi=${QNX_TARGET}/aarch64le/bin/elvis
-/usr/bin/tr=${QNX_TARGET}/aarch64le/usr/bin/tr
-/usr/bin/curl=${QNX_TARGET}/aarch64le/usr/bin/curl
-
-/usr/sbin/dumper=${QNX_TARGET}/aarch64le/usr/sbin/dumper
-/usr/sbin/slm=${QNX_TARGET}/aarch64le/usr/sbin/slm
-/usr/sbin/coreinfo=${QNX_TARGET}/aarch64le/usr/bin/coreinfo
-/usr/sbin/random=${QNX_TARGET}/aarch64le/usr/sbin/random
-/usr/sbin/tracelogger=${QNX_TARGET}/aarch64le/usr/sbin/tracelogger
-/usr/sbin/traceprinter=${QNX_TARGET}/aarch64le/usr/bin/traceprinter
-/usr/bin/pted=${QNX_TARGET}/aarch64le/usr/bin/pted
-/usr/bin/awk=${QNX_TARGET}/aarch64le/usr/bin/awk
-/sbin/mkqnx6fs=${QNX_TARGET}/aarch64le/sbin/mkqnx6fs
-/sbin/chkqnx6fs=${QNX_TARGET}/aarch64le/sbin/chkqnx6fs
-#/sbin/devb-ram=${QNX_TARGET}/aarch64le/sbin/devb-ram
-/usr/bin/tftp_client=${DEPLOY_ROOTFS_DIR}/bin/tftp_client
-/usr/bin/iperf3=${QNX_TARGET}/aarch64le/usr/bin/iperf3
-
-/sbin/mqueue=${QNX_TARGET}/aarch64le/sbin/mqueue
-/sbin/pipe=${QNX_TARGET}/aarch64le/sbin/pipe
-/bin/uptime=${QNX_TARGET}/aarch64le/usr/bin/uptime
 
 
 
