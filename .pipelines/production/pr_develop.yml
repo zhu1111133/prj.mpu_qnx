@@ -237,15 +237,15 @@ parameters:
         setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["ut_gcc_cpj_nissan"]
+        unittest_variants: ["ut_gcc_cpj_nissan_l42p"]
         artifactory_upload: false
       coverage:
         enabled: true
         setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
-        coverage_variants: ["coco_gcc_cpj_nissan"]
-        splunk_coverage_variants: ["coco_gcc_cpj_nissan"]
+        coverage_variants: ["coco_gcc_cpj_nissan_l42p"]
+        splunk_coverage_variants: ["coco_gcc_cpj_nissan_l42p"]
         splunk_upload: false
         splunk_variant: "cpj_nissan_l42p"
         splunk_oem: "DF_NISSAN"
@@ -290,15 +290,15 @@ parameters:
         setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["cpj_nissan_ut_gcc"]
+        unittest_variants: ["ut_gcc_cpj_nissan_pk2c"]
         artifactory_upload: false
       coverage:
         enabled: true
         setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
-        coverage_variants: ["cpj_nissan_coco_gcc"]
-        splunk_coverage_variants: ["cpj_nissan_coco_gcc"]
+        coverage_variants: ["coco_gcc_cpj_nissan_pk2c"]
+        splunk_coverage_variants: ["coco_gcc_cpj_nissan_pk2c"]
         splunk_upload: false
         splunk_variant: "cpj_nissan_pk2c"
         splunk_oem: "DF_NISSAN"
