@@ -1423,7 +1423,7 @@
                                 <SHORT-NAME>DIA_0</SHORT-NAME>
                               </SDG-CAPTION>
                               <SD GID="doIpProtocolVersion">3</SD>
-                              <SD GID="ethernetName">dwceqos1</SD>
+                              <SD GID="ethernetName">dwceqos0</SD>
                               <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
                               <SD GID="vin">0</SD>
                               <SD GID="tcpBufferSize">2097172</SD>
