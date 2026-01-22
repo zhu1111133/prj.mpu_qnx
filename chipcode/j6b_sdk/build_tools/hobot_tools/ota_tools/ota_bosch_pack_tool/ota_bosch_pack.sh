@@ -153,9 +153,9 @@ if [ ! -f "$OTA_PACK_OUT_DIR/ota_tools/ota_pack_tool.sh" ]; then
     echo "Error: ota_pack_tool.sh not found!"
     exit 1
 fi
-echo "Execute ta_pack_tool.sh with type: $OTAPKG_TYPE and work img_packages directory"
+echo "Execute ota_pack_tool.sh with type: $OTAPKG_TYPE and work img_packages directory"
+echo "Command: bash [OTA_PACK_TOOL_DIR] -c [OTAPKG_TYPE] -d [WORK_IMG_PACKAGES_DIR]"
     bash "$OTA_PACK_TOOL_DIR" -c $OTAPKG_TYPE -d "${WORK_IMG_PACKAGES_DIR}"
-
 
 echo "Step 6: Copy ota_packages to ota_pack_out folder"
 if [ -d "$OTA_PACK_OUT_DIR/ota_tools/out/ota_packages" ]; then
@@ -233,7 +233,7 @@ echo "════════════════════════�
 echo "                 Generating Bosch OTA Package"
 echo "══════════════════════════════════════════════════════════════════"
 
-echo "Step 9: Run command: mk_bosch_otapkg.py -d $OTA_PACK_OUT_DIR"
+echo "Step 9: Run command: python3 mk_bosch_otapkg.py -d [OTA_PACK_OUT_DIR]"
 if [ ! -f "$OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py" ]; then
     echo "Error: mk_bosch_otapkg.py not found!"
     exit 1
