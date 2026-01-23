@@ -1,5 +1,10 @@
 menu "secmanager"
 
+config HB_PKG_SECMANAGER
+    depends on HB_COMP_VRTES
+    bool "Build package secmanager"
+    default y
+
 config HB_COMP_SECMANAGER
     bool "Build secmanager component"
     default y
