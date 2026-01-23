@@ -119,7 +119,7 @@
 #################################################################################################
 /bin/df=${QNX_TARGET}/aarch64le/bin/df
 /bin/hostname=${QNX_TARGET}/aarch64le/bin/hostname
-/bin/on=${QNX_TARGET}/aarch64le/bin/on
+#/bin/on=${QNX_TARGET}/aarch64le/bin/on
 /bin/slay=${QNX_TARGET}/aarch64le/bin/slay
 /bin/sync=${QNX_TARGET}/aarch64le/bin/sync
 /usr/bin/getconf=${QNX_TARGET}/aarch64le/usr/bin/getconf
@@ -131,7 +131,7 @@
 /usr/bin/vi=${QNX_TARGET}/aarch64le/bin/elvis
 /usr/bin/tr=${QNX_TARGET}/aarch64le/usr/bin/tr
 /usr/bin/curl=${QNX_TARGET}/aarch64le/usr/bin/curl
-/usr/bin/awk=${QNX_TARGET}/aarch64le/usr/bin/awk
+#/usr/bin/awk=${QNX_TARGET}/aarch64le/usr/bin/awk
 /usr/bin/tftp_client=${DEPLOY_ROOTFS_DIR}/bin/tftp_client
 /usr/bin/iperf3=${QNX_TARGET}/aarch64le/usr/bin/iperf3
 /bin/uptime=${QNX_TARGET}/aarch64le/usr/bin/uptime

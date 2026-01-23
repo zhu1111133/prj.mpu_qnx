@@ -591,7 +591,7 @@ libiconv.so.1
 #/bin/hostname=hostname
 /bin/ksh=ksh
 /bin/mount=mount
-#/bin/on=on
+/bin/on=on
 /bin/pidin=pidin
 #/bin/slay=slay
 /bin/slog2info=slog2info
@@ -627,7 +627,7 @@ libiconv.so.1
 /usr/sbin/tracelogger=tracelogger
 /usr/sbin/traceprinter=traceprinter
 /usr/bin/pted=pted
-#/usr/bin/awk=awk
+/usr/bin/awk=awk
 /sbin/mkqnx6fs=mkqnx6fs
 /sbin/chkqnx6fs=chkqnx6fs
 /sbin/devb-ram=devb-ram
@@ -637,6 +637,7 @@ libiconv.so.1
 #/bin/devmem=devmem
 #/bin/loglevel_util=loglevel_util
 #/bin/uptime=uptime
+[uid=0 gid=0 perms=755] /bin/record_timestamp=record_timestamp
 
 
 ################################################################################################
