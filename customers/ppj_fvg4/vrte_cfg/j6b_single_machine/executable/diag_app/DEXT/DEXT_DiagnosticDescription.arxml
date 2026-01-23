@@ -149,7 +149,7 @@
         </DIAGNOSTIC-ECU-INSTANCE-PROPS>
         <DIAGNOSTIC-SECURITY-LEVEL>
           <SHORT-NAME>SECA_LEV_1_SecurityAccess</SHORT-NAME>
-          <KEY-SIZE>1</KEY-SIZE>
+          <KEY-SIZE>2</KEY-SIZE>
           <NUM-FAILED-SECURITY-ACCESS>3</NUM-FAILED-SECURITY-ACCESS>
           <SECURITY-DELAY-TIME>10.0</SECURITY-DELAY-TIME>
           <SEED-SIZE>2</SEED-SIZE>
@@ -268,7 +268,7 @@
                       <SHORT-NAME>SECA_LEV_1_SecurityAccess_Service</SHORT-NAME>
                       <REQUEST-SEED-ID>1</REQUEST-SEED-ID>
                       <SECURITY-ACCESS-CLASS-REF DEST="DIAGNOSTIC-SECURITY-ACCESS-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SecurityAccessClass_0</SECURITY-ACCESS-CLASS-REF>
-                      <SECURITY-DELAY-TIME-ON-BOOT>10.0</SECURITY-DELAY-TIME-ON-BOOT>
+                      <SECURITY-DELAY-TIME-ON-BOOT>1.0</SECURITY-DELAY-TIME-ON-BOOT>
                       <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_1_SecurityAccess</SECURITY-LEVEL-REF>
                     </DIAGNOSTIC-SECURITY-ACCESS>
                   </ELEMENTS>
