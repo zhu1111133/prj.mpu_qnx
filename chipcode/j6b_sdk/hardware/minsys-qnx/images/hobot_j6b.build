@@ -624,8 +624,8 @@ libiconv.so.1
 #/proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
 [type=link] /lib/libalog.so=libalog.so.1
 [uid=0 gid=0 perms=644] /lib/libalog.so.1=../../../install/aarch64le/lib/libalog.so.1
-[uid=0 gid=0 perms=755] /bin/record_timestamp=../../../install/aarch64le/bin/record_timestamp
-[uid=0 gid=0 perms=755] /bin/timestamp=../../../install/aarch64le/bin/timestamp
+[uid=0 gid=0 perms=755] /bin/record_timestamp=record_timestamp
+[uid=0 gid=0 perms=755] /bin/timestamp=timestamp
 
 /sbin/mqueue=mqueue
 /sbin/pipe=pipe
