@@ -117,8 +117,8 @@
 ################################################################################################
 ### General commands
 #################################################################################################
-#/bin/df=${QNX_TARGET}/aarch64le/bin/df
-#/bin/hostname=${QNX_TARGET}/aarch64le/bin/hostname
+/bin/df=${QNX_TARGET}/aarch64le/bin/df
+/bin/hostname=${QNX_TARGET}/aarch64le/bin/hostname
 #/bin/on=${QNX_TARGET}/aarch64le/bin/on
 /bin/slay=${QNX_TARGET}/aarch64le/bin/slay
 /bin/sync=${QNX_TARGET}/aarch64le/bin/sync
