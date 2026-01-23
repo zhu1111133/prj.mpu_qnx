@@ -9,7 +9,6 @@ initialize_parameters()
     BUILD_MODULES_ONLY=false
     DV_VARIANT=false
     SW_VERSION="develop"
-    SBL_VARIANT="2GB"
     BUILD_HR_OTAPKG=false
     OTA_COMPRESS_TYPE="zip"
 }
@@ -32,7 +31,6 @@ print_early_parameters()
     echo "SW_VERSION = $SW_VERSION"
     echo "BUILD_HR_OTAPKG   = $BUILD_HR_OTAPKG"
     echo "OTA_COMPRESS_TYPE = $OTA_COMPRESS_TYPE"
-    echo "SBL_VARIANT = $SBL_VARIANT"
     echo "================================================================"
 }
 
