@@ -26,7 +26,7 @@ print_usage () {
     echo -en "Use -l to list all modules\n"
     echo -en "Use -d to define dv_variant build. true/false (default: false)\n"
     echo -en "Use -v to define sw release version. FVG4_2512.4.1_J6B (default: develop)\n"
-    echo -en "Use -O to define whether build HR OTA package\n"
+    echo -en "Use -O to define the HR OTA package type (default: false)\n"
     echo -en "Use -b to define sbl release version. 2GB/4GB (default: 2GB)\n"
 }
 
@@ -34,14 +34,45 @@ build_hr_ota_package()
 {
     
     echo "Build horizon ota pkg based on images under : ${PRODUCT_IMAGE_DIR}"
+
+    local build_type="$1"
     
     OTA_SCRIPT="${PRODUCT_IMAGE_DIR}/ota_tools/ota_pack_tool.sh"
     
     if [ -f "$OTA_SCRIPT" ]; then
-        echo "Executing ota packaging tool..."
-        bash "$OTA_SCRIPT" -c full -d "${PRODUCT_IMAGE_DIR}"
+        echo "Executing ota packaging tool with type: $build_type"
+        
+        case "$build_type" in
+            full)
+                bash "$OTA_SCRIPT" -c full -d "${PRODUCT_IMAGE_DIR}"
+                ;;
+            sys)
+                bash "$OTA_SCRIPT" -c sys -d "${PRODUCT_IMAGE_DIR}"
+                ;;
+            asw)
+                bash "$OTA_SCRIPT" -c asw -d "${PRODUCT_IMAGE_DIR}"
+                ;;
+            bsw)
+                bash "$OTA_SCRIPT" -c bsw -d "${PRODUCT_IMAGE_DIR}"
+                ;;
+            asw_bsw)
+                bash "$OTA_SCRIPT" -c asw_bsw -d "${PRODUCT_IMAGE_DIR}"
+                ;;
+            mcu)
+                bash "$OTA_SCRIPT" -c mcu -d "${PRODUCT_IMAGE_DIR}"
+                ;;
+            mcu_signed)
+                bash "$OTA_SCRIPT" -c mcu_signed -d "${PRODUCT_IMAGE_DIR}"
+                ;;
+            *)
+                echo "ERROR: Unknown ota package type: $build_type"
+                echo "Available types: full, sys, asw, bsw, asw_bsw, mcu, mcu_signed"
+                return 1
+                ;;
+        esac
     else
         echo "ERROR: OTA script not found: $OTA_SCRIPT"
+        return 1
     fi
 }
 
@@ -52,8 +83,8 @@ post_build()
 
     cp "${PRODUCT_IMAGE_DIR}/${FILE_NAME}" "${PRODUCT_IMAGE_DIR}/ota_tools/gpt.json"
 
-    if [ "$BUILD_HR_OTAPKG" = true ]; then
-        build_hr_ota_package
+    if [ "$BUILD_HR_OTAPKG" != false ]; then
+        build_hr_ota_package "$BUILD_HR_OTAPKG"
     fi
 }
 
@@ -75,7 +106,7 @@ function buildinfo(){
 
 #opt
 #echo $OPTIND
-while getopts :t:P:v:m:a:d:s:b:hclM:O OPT
+while getopts :t:P:v:m:a:d:s:b:hclM:O: OPT
 do
     case $OPT in
         h)
@@ -116,7 +147,7 @@ do
             BUILD_MODULES_ONLY=true
             ;;
         O)
-            BUILD_HR_OTAPKG=true
+            BUILD_HR_OTAPKG=$OPTARG
             ;;
         ?)
             echo "ERROR: unknown parameter \"$OPT\""
