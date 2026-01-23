@@ -102,6 +102,41 @@
               <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
             </P-PORT-PROTOTYPE>
             <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_DID_F012</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for DID F012</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_DID_F0A0</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for DID F0A0</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_DID_F0A1</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for DID F0A1</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_DID_F0A2</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for DID F0A2</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_DID_FD01</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for DID FD01</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
               <SHORT-NAME>PP_Program_Dependency_Check</SHORT-NAME>
               <DESC>
                 <L-2 L="FOR-ALL">Port for Programming dependency check rid ff01</L-2>
@@ -140,6 +175,27 @@
               <SHORT-NAME>PP_RID_C002</SHORT-NAME>
               <DESC>
                 <L-2 L="FOR-ALL">Port for RID C002</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_RID_02A0</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for RID 02A0</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_RID_02A2</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for RID 02A2</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_RID_FF06</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for RID FF06</L-2>
               </DESC>
               <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
             </P-PORT-PROTOTYPE>

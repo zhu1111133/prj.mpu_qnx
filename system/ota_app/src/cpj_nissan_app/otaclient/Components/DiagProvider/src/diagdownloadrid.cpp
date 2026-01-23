@@ -173,6 +173,48 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Info(m_paraRef.log) << "Start() for RID_C002 Done";
         break;
     }
+    case RID_02A0_FOTA_STATUS: {
+        Log_Info(m_paraRef.log) << "Start() for RID_02A0 write FOTA status";
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+
+        auto l_diagRid02A0FotaStatusStart = m_providerPtr->diagRid02A0FotaStatusStart(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{l_diagRid02A0FotaStatusStart.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Info(m_paraRef.log) << "Start() for RID_02A0 write FOTA status done";
+        break;
+    }
+    case RID_02A2_SWITCH_AB_BANK: {
+        Log_Info(m_paraRef.log) << "Start() for RID_02A2 switch AB bank";
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+
+        auto l_diagRid02A2SwitchAbBankStart = m_providerPtr->diagRid02A2SwitchAbBankStart(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{l_diagRid02A2SwitchAbBankStart.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Info(m_paraRef.log) << "Start() for RID_02A2 switch AB bank done";
+        break;
+    }
+    case RID_FF06_SELF_CHECK: {
+        Log_Info(m_paraRef.log) << "Start() for RID_FF06 self check";
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+
+        auto l_diagRidFF06SelfCheckStart = m_providerPtr->diagRidFF06SelfCheckStart(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{l_diagRidFF06SelfCheckStart.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Info(m_paraRef.log) << "Start() for RID_FF06 self check done";
+        break;
+    }
     default: {
         break;
     }
@@ -222,6 +264,26 @@ DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
         operationOutput.responseData.push_back(0x20);
         promise.set_value(operationOutput);
         Log_Info(m_paraRef.log) << "RequestResults() for RID_C002 Done";
+        break;
+    }
+    case RID_02A0_FOTA_STATUS: {
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_02A0 write FOTA status";
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        // Dummy response
+        operationOutput.responseData.push_back(static_cast<uint8_t>(RID_02A0_FotaStatus_StartAck::IndicatesType::Successful));
+        operationOutput.responseData.push_back(static_cast<uint8_t>(RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle));
+        promise.set_value(operationOutput);
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_02A0 write FOTA status Done";
+        break;
+    }
+    case RID_02A2_SWITCH_AB_BANK: {
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_02A2 switch AB bank";
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        // Dummy response
+        operationOutput.responseData.push_back(static_cast<uint8_t>(RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful));
+        operationOutput.responseData.push_back(static_cast<uint8_t>(RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA));
+        promise.set_value(operationOutput);
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_02A2 switch AB bank Done";
         break;
     }
     default: {
