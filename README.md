@@ -119,8 +119,10 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_temp_mcu_prede
 ## ota patches
 ota patches were provided in this PR:<br>
 https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/pull/139
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/pull/xxx
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/02_patch_ota_generation_script.patch
 ```
 
 ## BSP V3 patches
