@@ -105,8 +105,15 @@ def verify_signature(public_key, data, signature, output_dir):
 def create_app_1_package(output_dir, use_signed_zip):
     img_packages_dir = os.path.join(base_dir, "img_packages")
     ota_hr_packages_dir = os.path.join(base_dir, "ota_hr_packages")
+    # ota pkg
     all_in_one_dir = os.path.join(ota_hr_packages_dir, "all_in_one.zip")
+    all_in_one_full_dir = os.path.join(ota_hr_packages_dir, "all_in_one_full.zip")
     all_in_one_signed_dir = os.path.join(ota_hr_packages_dir, "all_in_one_signed.zip")
+    all_in_one_full_signed_dir = os.path.join(ota_hr_packages_dir, "all_in_one_full_signed.zip")
+    # inc ota pkg
+    #all_in_one_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_inc.zip")
+    all_in_one_signed_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_signed_inc.zip")
+    #all_in_one_full_signed_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_full_signed_inc.zip")
 
     os.makedirs(output_dir, exist_ok=True)
 
@@ -121,15 +128,23 @@ def create_app_1_package(output_dir, use_signed_zip):
         if os.path.exists(all_in_one_signed_dir):
             zip_filename = "all_in_one_signed.zip"
             sig_filename = "all_in_one_signed.signature"
-        else:
+        elif os.path.exists(all_in_one_full_signed_dir):
             zip_filename = "all_in_one_full_signed.zip"
             sig_filename = "all_in_one_full_signed.signature"
+        elif os.path.exists(all_in_one_signed_inc_dir):
+            zip_filename = "all_in_one_signed_inc.zip"
+            sig_filename = "all_in_one_signed_inc.signature"
+        else:
+            zip_filename = "all_in_one_full_signed_inc.zip"
+            sig_filename = "all_in_one_full_signed_inc.signature"
     else:
         sig_filename = None
         if os.path.exists(all_in_one_dir):
             zip_filename = "all_in_one.zip"
-        else:
+        elif os.path.exists(all_in_one_full_dir):
             zip_filename = "all_in_one_full.zip"
+        else:
+            zip_filename = "all_in_one_inc.zip"
 
     # Copy files
     files_to_copy = [zip_filename]
@@ -488,6 +503,8 @@ Exit code:
         OTA_CONFIG = load_ota_config()
         ota_bosch_package_unsigned_dir = os.path.join(base_dir, "ota_bosch_package")
         ota_bosch_package_signed_dir = os.path.join(base_dir, "ota_bosch_package_signed")
+        ota_inc_bosch_package_dir = os.path.join(base_dir, "ota_inc_bosch_package")
+        ota_inc_bosch_package_signed_dir = os.path.join(base_dir, "ota_inc_bosch_package_signed")
 
         ota_hr_packages_dir = os.path.join(base_dir, "ota_hr_packages")
         
@@ -502,18 +519,26 @@ Exit code:
         all_in_one_full_dir = os.path.join(ota_hr_packages_dir, "all_in_one_full.zip")
         all_in_one_signed_dir = os.path.join(ota_hr_packages_dir, "all_in_one_signed.zip")
         all_in_one_full_signed_dir = os.path.join(ota_hr_packages_dir, "all_in_one_full_signed.zip")
+        all_in_one_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_inc.zip")
+        all_in_one_signed_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_signed_inc.zip")
+        all_in_one_full_signed_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_full_signed_inc.zip")
 
         # Check if at least one required file exists
         has_unsigned = os.path.exists(all_in_one_dir) or os.path.exists(all_in_one_full_dir)
         has_signed = os.path.exists(all_in_one_signed_dir) or os.path.exists(all_in_one_full_signed_dir)
+        has_inc = os.path.exists(all_in_one_inc_dir)
+        has_signed_inc = os.path.exists(all_in_one_signed_inc_dir) or os.path.exists(all_in_one_full_signed_inc_dir)
         
-        if not has_unsigned and not has_signed:
+        if not has_unsigned and not has_signed and not has_inc and not has_signed_inc:
             print(f"Error: No required zip files were found in {ota_hr_packages_dir}")
             print("Required file name:")
             print("  - all_in_one.zip (Used to generate unsigned bosch OTA package)")
             print("  - all_in_one_full.zip (Used to generate unsigned bosch OTA package)")
             print("  - all_in_one_signed.zip and all_in_one_signed.signature (Used to generate signed bosch OTA package)")
             print("  - all_in_one_full_signed.zip and all_in_one_full_signed.signature (Used to generate signed bosch OTA package)")
+            print("  - all_in_one_inc.zip (Used to generate unsigned bosch inc OTA package)")
+            print("  - all_in_one_signed_inc.zip and all_in_one_signed_inc.signature (Used to generate signed bosch inc OTA package)")
+            print("  - all_in_one_full_signed_inc.zip and all_in_one_full_signed_inc.signature (Used to generate signed bosch inc OTA package)")
             sys.exit(0)
 
         if has_unsigned:
@@ -526,6 +551,16 @@ Exit code:
             create_bosch_ota_package(ota_bosch_package_signed_dir, use_signed_zip=True)
             print("Done signed Bosch OTA package generation!")
 
+        if has_inc:
+            print("==============  Start generating Bosch OTA inc package  ==============")
+            create_bosch_ota_package(ota_inc_bosch_package_dir, use_signed_zip=False)
+            print("Done signed Bosch inc OTA package generation!")
+
+        if has_signed_inc:
+            print("==============  Start generating signed Bosch OTA inc package  ==============")
+            create_bosch_ota_package(ota_inc_bosch_package_signed_dir, use_signed_zip=True)
+            print("Done signed Bosch inc OTA package generation!")
+
         if has_unsigned or has_signed:
             print("\n=============== Bosch OTA package generation done! ===============")
             print(f"base directlory: {base_dir}")
@@ -533,8 +568,15 @@ Exit code:
                 print(f"unsigned Bosch OTA package directory: {ota_bosch_package_unsigned_dir}")
             if has_signed:
                 print(f"signed Bosch OTA package directory: {ota_bosch_package_signed_dir}")
+        elif has_inc or has_signed_inc:
+            print("\n=============== Bosch OTA inc package generation done! ===============")
+            print(f"base directlory: {base_dir}")
+            if has_inc:
+                print(f"unsigned Bosch inc OTA package directory: {ota_inc_bosch_package_dir}")
+            if has_signed_inc:
+                print(f"signed Bosch inc OTA package directory: {ota_inc_bosch_package_signed_dir}")
         else:
-            print("No available Horizon package files found, no Bosch OTA package generated")
+            print("No available Horizon package files found, no any Bosch OTA package generated")
 
     except SystemExit:
         #Argparse calls SystemExit when displaying help or parsing errors
