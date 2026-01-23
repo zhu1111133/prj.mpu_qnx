@@ -3,7 +3,7 @@
 board_id=$(cat /sys/class/boardinfo/adc_boardid | tr -d ' \n')
 
 case "$board_id" in
-    0x71)
+    0x17)
 		echo "1Box B2 pinctrl adaption"
 		#peri pin conf configuration
 		devmem 0x25008010 0x14 > /dev/null  2>&1 &
@@ -31,7 +31,7 @@ case "$board_id" in
 		devmem 0x24061024 0x12 > /dev/null  2>&1 &
 		devmem 0x24061028 0x12 > /dev/null  2>&1 &
         ;;
-    0x41)
+    0x14|0xCC1|0xCC2)
         echo "2Box B2 pinctrl"
 		#peri pin conf configuration
 		devmem 0x25008010 0x14 > /dev/null  2>&1 &
