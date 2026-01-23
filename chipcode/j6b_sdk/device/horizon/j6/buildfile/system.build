@@ -77,6 +77,7 @@
 #[uid=0 gid=0 perms=755] /lib/pci_hw-hobot_J6e-dvb.so=${DEPLOY_ROOTFS_DIR}/lib/pci_hw-hobot_J6e-dvb.so
 [type=link] /lib/libvpf.so=libvpf.so.1
 [uid=0 gid=0 perms=644] /lib/libcamsys_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libcamsys_stl.so.1
+
 #[uid=0 gid=0 perms=644] /lib/smmu-cfg-j6e.so=${DEPLOY_ROOTFS_DIR}/lib/smmu-cfg-j6e.so
 [uid=0 gid=0 perms=644] /lib/libotfcrc.so.1=${DEPLOY_ROOTFS_DIR}/lib/libotfcrc.so.1
 [uid=0 gid=0 perms=644] /lib/libminizip.so.1=${DEPLOY_ROOTFS_DIR}/lib/libminizip.so.1
