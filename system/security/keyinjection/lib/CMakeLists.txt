@@ -60,23 +60,9 @@ target_include_directories(${EXE_LIB_NAME}
         ${CMAKE_CURRENT_SOURCE_DIR}/inc
 )
 
-set(_SECURE_STORAGE_HINT_DIRS
-        ${J6B_SDK_PATH}/tools/sdk_package_generate/package_sdk_debug/target/deploy/rootfs/lib
-        ${J6B_SDK_PATH}/out/debug-qnx-64/target/deploy/rootfs/lib
-        ${J6B_SDK_PATH}/install/aarch64le/lib
-)
-
-find_library(SECURE_STORAGE_LIB
-        NAMES secure_storage libsecure_storage.so libsecure_storage.so.1
-        HINTS ${_SECURE_STORAGE_HINT_DIRS}
-)
-
-if(NOT SECURE_STORAGE_LIB)
-        message(FATAL_ERROR "secure_storage library not found, checked in above mentioned paths: ${_SECURE_STORAGE_HINT_DIRS}")
-endif()
-
-target_link_directories(${EXE_LIB_NAME} PUBLIC ${_SECURE_STORAGE_HINT_DIRS})
-target_link_libraries(${EXE_LIB_NAME} PUBLIC ${SECURE_STORAGE_LIB})
+target_link_libraries(${EXE_LIB_NAME} PUBLIC 
+       ${J6B_SDK_PATH}/install/aarch64le/lib/libsecure_storage.so
+     )
 
 
 
