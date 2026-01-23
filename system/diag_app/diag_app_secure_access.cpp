@@ -15,6 +15,8 @@ SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
    : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/pSecAccOEUK"))
 {
    m_getSeedCalled = 0U;
+   m_OEMSeed = {0x36, 0x57};
+   m_OEMKey = {0xC9, 0xA9};
 }
 
 SecurityAccessAppl::~SecurityAccessAppl()
@@ -37,7 +39,6 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    ara::core::Promise<ara::core::Span<std::uint8_t>, ara::core::ErrorCode> promise {};
 
    m_getSeedCalled = 1U;
-   m_OEMSeed = {0x36, 0x57};
 
    std::cout << "OEMSeedSize = " << std::dec << m_OEMSeed.size() << std::endl;
    std::cout << "Server: sending Seed" << std::endl;
@@ -63,7 +64,6 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
    auto testerAddress = meta_info.GetValue( "kSA" ).value_or( ara::core::String {} );
 
    std::cout << "SecurityAccessAppl: RequestCompareKey - Tester Source Address: " << testerAddress << std::endl;
-   //ara::diag::swc1::MetaInfoUtil::setMetaInfoOfLastUdsRequest( meta_info );
 
    ara::core::Promise<KeyCompareResultType, ara::core::ErrorCode> promise {};
 
