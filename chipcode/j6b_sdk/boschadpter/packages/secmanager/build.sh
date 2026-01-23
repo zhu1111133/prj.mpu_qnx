@@ -4,7 +4,7 @@ echo "Build secmanager package..."
 
 . core-utils.sh
 
-TARGET_COMP_DIR="../../system/security/firewall"
+TARGET_COMP_DIR="../../system/security"
 
 function setup_env() {
     echo "$HR_TOP_DIR/out/tmp_environment_variables.sh"
@@ -30,6 +30,8 @@ function build_all() {
     echo "Start building security platform or customer components..."
     
     set -e -o pipefail
+
+    vrteb.sh install -o "$OUT_DIR"  -s "$(pwd)" $BUILD_OPTIONS -a "$VRTEB_ARCH" 
     
     # Check if required environment variables are set
     if [ -z "${HR_TOP_DIR}" ]; then
@@ -59,12 +61,12 @@ function build_all() {
     cd "${BUILD_DIR}"
     
     echo "Running CMake configuration for secmanager package..."
-    cmake "${HR_TOP_DIR}/boschadpter/packages/secmanager" \
-        -DCMAKE_BUILD_TYPE="${CMAKE_BUILD_TYPE}" \
-        -DCMAKE_INSTALL_PREFIX="${INSTALL_DIR}"
+    #cmake "${HR_TOP_DIR}/boschadpter/packages/secmanager" \
+       # -DCMAKE_BUILD_TYPE="${CMAKE_BUILD_TYPE}" \
+       # -DCMAKE_INSTALL_PREFIX="${INSTALL_DIR}"
     
     echo "Building security platform components..."
-    make -j$(nproc)
+    #make -j$(nproc)
     
     echo "Security platform components built successfully"
 }

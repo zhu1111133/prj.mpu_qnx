@@ -21,8 +21,6 @@ namespace security_app {
 class KeyInjectHandle {
 
  public:
-    KeyInjectHandle();
-    ~KeyInjectHandle() = default;
 
     uint8_t InitKeyInjection(uint8_t* f_key_payload);
     uint8_t InjectKeyIntoRPMB(uint8_t* f_key_payload, uint8_t f_key_size);
