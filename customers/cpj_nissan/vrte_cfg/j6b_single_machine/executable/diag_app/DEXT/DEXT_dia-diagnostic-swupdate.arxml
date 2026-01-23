@@ -173,6 +173,81 @@
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_C002</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F012</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F0A0</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F0A1</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F0A2</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_FD01</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_02A0</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_02A2</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_FF06</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F012</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F0A0</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F0A1</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F0A2</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_FD01</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/WDBI_FD01</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_02A0</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_02A2</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_FF06</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_F012</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_F0A0</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_F0A1</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_F0A2</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_FD01</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_02A0</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_02A2</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_FF06</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
           </ELEMENTS>
           <SERVICE-TABLES>
             <DIAGNOSTIC-SERVICE-TABLE-REF-CONDITIONAL>
@@ -472,6 +547,116 @@
                       </DATA-ELEMENTS>
                       <DID-SIZE>32</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_F012</SHORT-NAME>
+                      <ID>61458</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_F012_PARAM_0_DDE_0</SHORT-NAME>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>10</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_F0A0</SHORT-NAME>
+                      <ID>61600</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_F0A0_PARAM_0_DDE_0</SHORT-NAME>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>1</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_F0A1</SHORT-NAME>
+                      <ID>61601</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_F0A1_PARAM_0_DDE_0</SHORT-NAME>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>18</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_F0A2</SHORT-NAME>
+                      <ID>61602</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_F0A2_PARAM_0_DDE_0</SHORT-NAME>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>1</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_FD01</SHORT-NAME>
+                      <ID>64769</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_FD01_PARAM_0_DDE_0</SHORT-NAME>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>256</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -512,6 +697,41 @@
                       <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F194</DATA-IDENTIFIER-REF>
                       <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
                     </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>RDBI_F195</SHORT-NAME>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F195</DATA-IDENTIFIER-REF>
+                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
+                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>RDBI_F012</SHORT-NAME>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F012</DATA-IDENTIFIER-REF>
+                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
+                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>RDBI_F0A0</SHORT-NAME>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F0A0</DATA-IDENTIFIER-REF>
+                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
+                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>RDBI_F0A1</SHORT-NAME>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F0A1</DATA-IDENTIFIER-REF>
+                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
+                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>RDBI_F0A2</SHORT-NAME>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F0A2</DATA-IDENTIFIER-REF>
+                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
+                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>RDBI_FD01</SHORT-NAME>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_FD01</DATA-IDENTIFIER-REF>
+                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
+                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>WDBI_FD01</SHORT-NAME>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_FD01</DATA-IDENTIFIER-REF>
+                      <WRITE-CLASS-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/WriteDataByIdentifierClass</WRITE-CLASS-REF>
+                    </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
                     <DIAGNOSTIC-ROUTINE-CONTROL>
                       <SHORT-NAME>RoutineControl_Routine_FF01</SHORT-NAME>
                       <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
@@ -547,11 +767,6 @@
                       <CATEGORY></CATEGORY>
                       <REQUEST-FILE-TRANSFER-CLASS-REF DEST="DIAGNOSTIC-REQUEST-FILE-TRANSFER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RequestFileTransferClass_0</REQUEST-FILE-TRANSFER-CLASS-REF>
                     </DIAGNOSTIC-REQUEST-FILE-TRANSFER>
-                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
-                      <SHORT-NAME>RDBI_F195</SHORT-NAME>
-                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F195</DATA-IDENTIFIER-REF>
-                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
-                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
                     <DIAGNOSTIC-ROUTINE-CONTROL>
                       <SHORT-NAME>RoutineControl_Routine_C000</SHORT-NAME>
                       <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
@@ -566,6 +781,21 @@
                       <SHORT-NAME>RoutineControl_Routine_C002</SHORT-NAME>
                       <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
                       <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_C002</ROUTINE-REF>
+                    </DIAGNOSTIC-ROUTINE-CONTROL>
+                    <DIAGNOSTIC-ROUTINE-CONTROL>
+                      <SHORT-NAME>RoutineControl_Routine_02A0</SHORT-NAME>
+                      <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
+                      <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_02A0</ROUTINE-REF>
+                    </DIAGNOSTIC-ROUTINE-CONTROL>
+                    <DIAGNOSTIC-ROUTINE-CONTROL>
+                      <SHORT-NAME>RoutineControl_Routine_02A2</SHORT-NAME>
+                      <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
+                      <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_02A2</ROUTINE-REF>
+                    </DIAGNOSTIC-ROUTINE-CONTROL>
+                    <DIAGNOSTIC-ROUTINE-CONTROL>
+                      <SHORT-NAME>RoutineControl_Routine_FF06</SHORT-NAME>
+                      <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
+                      <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_FF06</ROUTINE-REF>
                     </DIAGNOSTIC-ROUTINE-CONTROL>
                   </ELEMENTS>
                 </AR-PACKAGE>
@@ -811,6 +1041,185 @@
                         </RESPONSES>
                       </START>
                     </DIAGNOSTIC-ROUTINE>
+                    <DIAGNOSTIC-ROUTINE>
+                      <SHORT-NAME>Routine_02A0</SHORT-NAME>
+                      <ID>672</ID>
+                      <REQUEST-RESULT>
+                        <SHORT-NAME>Routine_02A0_Results</SHORT-NAME>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_02A0_Results_Element_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>2</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </REQUEST-RESULT>
+                      <START>
+                        <SHORT-NAME>Routine_02A0_Start</SHORT-NAME>
+                        <REQUESTS>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_02A0_Start_Req_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </REQUESTS>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_02A0_Start_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>2</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </START>
+                    </DIAGNOSTIC-ROUTINE>
+                    <DIAGNOSTIC-ROUTINE>
+                      <SHORT-NAME>Routine_02A2</SHORT-NAME>
+                      <ID>674</ID>
+                      <REQUEST-RESULT>
+                        <SHORT-NAME>Routine_02A2_Results</SHORT-NAME>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_02A2_Results_Element_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>2</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </REQUEST-RESULT>
+                      <START>
+                        <SHORT-NAME>Routine_02A2_Start</SHORT-NAME>
+                        <REQUESTS>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_02A2_Start_Req_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </REQUESTS>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_02A2_Start_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>2</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </START>
+                    </DIAGNOSTIC-ROUTINE>
+                    <DIAGNOSTIC-ROUTINE>
+                      <SHORT-NAME>Routine_FF06</SHORT-NAME>
+                      <ID>65286</ID>
+                      <START>
+                        <SHORT-NAME>Routine_FF06_Start</SHORT-NAME>
+                        <REQUESTS>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_FF06_Start_Req_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>3</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </REQUESTS>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_FF06_Start_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>2</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </START>
+                    </DIAGNOSTIC-ROUTINE>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -893,6 +1302,56 @@
                         <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
                         <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
                         <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_DID_F195</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                    </DIAGNOSTIC-DATA-PORT-MAPPING>
+                    <DIAGNOSTIC-DATA-PORT-MAPPING>
+                      <SHORT-NAME>DiagnosticDataPortMapping_F012</SHORT-NAME>
+                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F012</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_DID_F012</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                    </DIAGNOSTIC-DATA-PORT-MAPPING>
+                    <DIAGNOSTIC-DATA-PORT-MAPPING>
+                      <SHORT-NAME>DiagnosticDataPortMapping_F0A0</SHORT-NAME>
+                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F0A0</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_DID_F0A0</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                    </DIAGNOSTIC-DATA-PORT-MAPPING>
+                    <DIAGNOSTIC-DATA-PORT-MAPPING>
+                      <SHORT-NAME>DiagnosticDataPortMapping_F0A1</SHORT-NAME>
+                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F0A1</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_DID_F0A1</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                    </DIAGNOSTIC-DATA-PORT-MAPPING>
+                    <DIAGNOSTIC-DATA-PORT-MAPPING>
+                      <SHORT-NAME>DiagnosticDataPortMapping_F0A2</SHORT-NAME>
+                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F0A2</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_DID_F0A2</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                    </DIAGNOSTIC-DATA-PORT-MAPPING>
+                    <DIAGNOSTIC-DATA-PORT-MAPPING>
+                      <SHORT-NAME>DiagnosticDataPortMapping_FD01</SHORT-NAME>
+                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_FD01</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_DID_FD01</TARGET-P-PORT-PROTOTYPE-REF>
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                       <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
                     </DIAGNOSTIC-DATA-PORT-MAPPING>
@@ -993,6 +1452,36 @@
                         <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
                         <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
                         <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_RID_C002</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                    </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                    <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                      <SHORT-NAME>DiagnosticServiceGenericMapping_02A0</SHORT-NAME>
+                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_02A0</DIAGNOSTIC-SERVICE-INSTANCE-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_RID_02A0</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                    </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                    <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                      <SHORT-NAME>DiagnosticServiceGenericMapping_02A2</SHORT-NAME>
+                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_02A2</DIAGNOSTIC-SERVICE-INSTANCE-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_RID_02A2</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                    </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                    <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                      <SHORT-NAME>DiagnosticServiceGenericMapping_FF06</SHORT-NAME>
+                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_FF06</DIAGNOSTIC-SERVICE-INSTANCE-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_RID_FF06</TARGET-P-PORT-PROTOTYPE-REF>
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                       <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
                     </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
