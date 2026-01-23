@@ -62,7 +62,7 @@ function buildinfo(){
    ./tools-bosch-shared/buildinfo/gen_buildinfo.sh
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_MODE "${BUILD_MODE}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add CUSTOMER "${CUSTOMER}"
-   ./tools-bosch-shared/buildinfo/buildinfo.sh add CUSTOMER "${CUSTOMER_VARIANT}"
+   ./tools-bosch-shared/buildinfo/buildinfo.sh add CUSTOMER "${PROJECT_VARIANT}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_TYPE "${BUILD_TYPE}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_TAG "${BUILD_TAG}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add PROJECT_ID "${PROJECT_ID}"
@@ -94,7 +94,7 @@ do
             CUSTOMER=$OPTARG
             ;;
         v)
-            CUSTOMER_VARIANT=$OPTARG
+            PROJECT_VARIANT=$OPTARG
             ;;
         m)
             MODULE_TYPE=$OPTARG
@@ -135,7 +135,7 @@ if [ $? -ne 0 ]; then
     exit 1
 fi
 
-source ${ROOT_BUILD_PATH}/core/main_build.sh ${CUSTOMER} ${CUSTOMER_VARIANT}
+source ${ROOT_BUILD_PATH}/core/main_build.sh ${CUSTOMER} ${PROJECT_VARIANT}
 
 main_setup
 if [ $? -ne 0 ]; then
