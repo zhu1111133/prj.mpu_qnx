@@ -41,3 +41,13 @@ System
    system/diag_app/doc/index.rst
    system/qnx_bsp/doc/index.rst
 
+.. toctree::
+
+   :numbered:
+
+   :maxdepth: 2
+
+   :caption: PF SW Integration
+
+
+   tools/sw_int_test/index.rst

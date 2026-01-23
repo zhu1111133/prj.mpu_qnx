@@ -84,42 +84,42 @@ steps:
         ARTIFACTORY02_USER: $(technical-user-name-artifactory-02)
         ARTIFACTORY02_TOKEN: $(technical-user-token-bdc-artifactory-02)
 
-    - bash: |
-        set -euo pipefail
+    # - bash: |
+    #     set -euo pipefail
 
-        echo "Sparse-checkout MCU test folder"
+    #     echo "Sparse-checkout MCU test folder"
 
-        mkdir mcu_repo
-        cd mcu_repo
+    #     mkdir mcu_repo
+    #     cd mcu_repo
 
-        # Init empty repo
-        git init
+    #     # Init empty repo
+    #     git init
 
-        # Add remote (GitHub repo containing MCU tests)
-        git remote add origin https://github.boschdevcloud.com/mpc4/prj.mcu_bsw.git
+    #     # Add remote (GitHub repo containing MCU tests)
+    #     git remote add origin https://github.boschdevcloud.com/mpc4/prj.mcu_bsw.git
 
-        # Enable sparse checkout
-        git sparse-checkout init --cone
-        git sparse-checkout set test/test_management
-        git fetch --depth=1 origin develop
-        git checkout FETCH_HEAD
+    #     # Enable sparse checkout
+    #     git sparse-checkout init --cone
+    #     git sparse-checkout set test/test_management
+    #     git fetch --depth=1 origin develop
+    #     git checkout FETCH_HEAD
 
-        echo "Contents checked out:"
-        ls -R test/test_management
+    #     echo "Contents checked out:"
+    #     ls -R test/test_management
 
-        echo "Copying test_management into MPU test folder"
-        SRC_DIR="test/test_management"
-        DEST_DIR="$(Build.SourcesDirectory)/test"
+    #     echo "Copying test_management into MPU test folder"
+    #     SRC_DIR="test/test_management"
+    #     DEST_DIR="$(Build.SourcesDirectory)/test"
 
-        if [ ! -d "$SRC_DIR" ]; then
-          echo "##vso[task.logissue type=error]Source folder not found: $SRC_DIR"
-          exit 1
-        fi
+    #     if [ ! -d "$SRC_DIR" ]; then
+    #       echo "##vso[task.logissue type=error]Source folder not found: $SRC_DIR"
+    #       exit 1
+    #     fi
 
-        rsync -av --delete "$SRC_DIR/" "$DEST_DIR/test_management/"
-        echo "Final MPU test layout:"
-        find "$DEST_DIR" -maxdepth 2 -type d
-      displayName: Sparse checkout MCU test folder
+    #     rsync -av --delete "$SRC_DIR/" "$DEST_DIR/test_management/"
+    #     echo "Final MPU test layout:"
+    #     find "$DEST_DIR" -maxdepth 2 -type d
+    #   displayName: Sparse checkout MCU test folder
 
   - bash: |
       set -exo pipefail

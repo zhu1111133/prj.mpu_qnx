@@ -1,0 +1,1 @@
+T1 300 ms #Public can message startup time
