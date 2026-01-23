@@ -21,8 +21,20 @@
  //Service identifier for Read DID service
  constexpr uint8_t SID_READ_DID = 0x22;
 
+ //Service identifier for Read DID service
+ constexpr uint8_t SID_ECU_RESET = 0x11;
+
+ //subfunction for soft reset
+ constexpr uint8_t SUBFUNC_SOFT_RESET = 0x03;
+
+  //subfunction for hard reset
+ constexpr uint8_t SUBFUNC_HARD_RESET = 0x01;
+
  //POSITIVE RESPONSE for Read DID
  constexpr uint8_t POS_RESP_READ_DID = 0x62;
+
+ //POSITIVE RESPONSE for ECU Reset
+ constexpr uint8_t POS_RESP_ECU_RESET = 0x51;
 
  //Maximum Response buffer size
  constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
