@@ -8,6 +8,17 @@
 			"src_height": 1080,
 			"format": 8
 		},
+   "timing_config":
+		{
+			"hbp": 4002,
+			"hfp": 841,
+			"hs": 83,
+			"vbp": 545,
+			"vfp": 544,
+			"vs": 22,
+			"vfp_cnt": 0,
+			"pixel_rate": 450000
+		},
 		"outputconfig":
 		{
 			"output_mode": 0,
@@ -21,7 +32,7 @@
 				"enable": 1,
 				"lanes": 2,
 				"datatype": 2,
-				"mipiclk": 2400
+				"mipiclk": 2800
 			},
 			"board": {
 				"board_type": 5,
