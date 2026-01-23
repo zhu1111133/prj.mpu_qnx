@@ -143,6 +143,9 @@ parameters:
         fast:
           enabled: false
           fast_variants: ["nightly_1box", "nightly_2box"]
+      dafuq:
+        enabled: true
+        artifactory_upload: false
 
     - name: ppj_fvg4B1
       build:
@@ -232,7 +235,9 @@ parameters:
         fast:
           enabled: false
           fast_variants: ["nightly_1box", "nightly_2box"]
-   
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
     - name: cpj_nissan
       build:
@@ -316,6 +321,9 @@ parameters:
         fast:
           enabled: false
           fast_variants: ["nightly_1box", "nightly_2box"]
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
     - name: cpj_msil
       build:
@@ -399,6 +407,9 @@ parameters:
         fast:
           enabled: false
           fast_variants: ["nightly_1box", "nightly_2box"]
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
     - name: cpj_byd
       build:
@@ -476,7 +487,93 @@ parameters:
           target: dummy
         fast:
           enabled: false
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
+    - name: cpj_ghac
+      build:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
+        docker_image: default_image
+        pool: default_pool
+      qac:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
+        docker_image: default_image
+        pool: default_pool
+        qac_variants: ["cpj_ghac_CPP"]
+        splunk_upload: false
+        splunk_variant: "cpj_ghac"
+        splunk_oem: "Customer"
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        qac_min_severity: 2
+        artifactory_upload: false
+      coverity:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
+        docker_image: default_image
+        pool: onprem_pool
+        splunk_upload: false
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        coverity_min_impact: "Medium" # for quality diff check tool
+        artifactory_upload: false
+      compiler_warnings:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+        docker_image: default_image
+        pool: default_pool
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        warning_min_severity: 0
+        artifactory_upload: false
+      doxygen:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/doxygen/setup_env_doxygen.yml
+        docker_image: default_image
+        pool: default_pool
+        doxygen_variants: ["doxygen_ppj_fvg4"]
+        splunk_upload: false
+        artifactory_upload: false
+      coverage:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
+        docker_image: default_image
+        pool: default_pool
+        coverage_variants: ["coco_gcc_cpj_nissan"]
+        splunk_coverage_variants: ["coco_gcc_cpj_nissan"]
+        splunk_upload: true
+        splunk_variant: "cpj_nissan"
+        splunk_oem: "DF-Nissan"
+        artifactory_upload: false
+      unittests:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+        docker_image: default_image
+        pool: default_pool
+        unittest_variants: ["ut_gcc_cpj_nissan"]
+        splunk_upload: true
+        artifactory_upload: false
+      taco:
+        enabled: false
+        docker_image: default_image
+        pool: default_pool
+        gtest:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+          preset: dummy
+          target: dummy
+        fast:
+          enabled: false
+          fast_variants: ["nightly_1box", "nightly_2box"]
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
     - name: cpj_chery
       build:
@@ -562,6 +659,9 @@ parameters:
           target: dummy
         fast:
           enabled: false
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
     - name: cpj_gwm
       build:
@@ -644,6 +744,9 @@ parameters:
           target: dummy
         fast:
           enabled: false
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
     - name: ppj_fvg4_dv
       build:
@@ -720,9 +823,13 @@ parameters:
         fast:
           enabled: false
           fast_variants: ["nightly_1box", "nightly_2box"]
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
 stages:
 - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
+
 - ${{ each variant in parameters.VARIANTS }}:
   - template: /.pipelines/lib/custom/stages/build/build.yml
     parameters:
@@ -748,35 +855,10 @@ stages:
   - template: /.pipelines/lib/custom/stages/doxygen/doxygen.yml
     parameters:
       VARIANT: ${{ variant }}
+  - template: /.pipelines/lib/sofa/stages/dafuq/dafuq.yml
+    parameters:
+      VARIANT: ${{ variant }}
 
-# - template: /.pipelines/lib/custom/stages/coverage/generate_summary_coverage.yml
-#   parameters:
-#     VARIANTS: ${{ parameters.VARIANTS }}
-
-# - template: /.pipelines/lib/custom/stages/utils/generate_splunk_reports.yml
-#   parameters:
-#     VARIANTS: ${{ parameters.VARIANTS }}
-
-# - template: /.pipelines/lib/custom/stages/utils/trigger_mpu_sync.yml
-#   parameters:
-#     VARIANTS: ${{ parameters.VARIANTS }}
-
-# - template: /.pipelines/lib/custom/stages/taco/taco.yml
-#   parameters:
-#     publish_needs: true
-#     gtest_check: true
-#     fast_check: true
-
-# run this stage only for ppj_fvg4 variant
-# loop handles addition of more variants
-# - ${{ each variant in parameters.VARIANTS }}:
-#   - ${{ if eq(variant.name, 'ppj_fvg4') }}:
-#     - ${{ each fast_variant in variant.taco.fast.fast_variants }}:
-#       - template: /.pipelines/lib/custom/stages/utils/trigger_fast_pipeline.yml
-#         parameters:
-#           FAST_VARIANT: ${{ fast_variant }}
-
-# - ${{ each downstream_prj in parameters.NIGHTLY_DOWNSTREAM_PIPELINE_PARAMS }}:
-- template: /.pipelines/lib/custom/stages/utils/trigger_fast_system_test_pipeline.yml
+- template: ../lib/custom/stages/utils/trigger_fast_system_test_pipeline.yml
   parameters:
     VARIANT: ${{ parameters.VARIANTS }}
