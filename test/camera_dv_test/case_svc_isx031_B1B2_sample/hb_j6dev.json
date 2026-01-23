@@ -7,6 +7,7 @@
 			"camerr_pin": [7,8,3,2],
 			"trig_pin": [0]
 		},
+    "lane_mode": "0x904",
 		"poc": {
 			"poc_addr": "0x70",
       "poc_mode": "0x03",
