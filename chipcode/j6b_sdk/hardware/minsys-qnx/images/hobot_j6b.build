@@ -53,11 +53,24 @@
 	QH_LOG_CONFIG_SLOG2__camsys="high:pages=8,min_sev=warning;low:pages=128;flags:discard_newline"
 	LIBC_STRINGS=aarch64_neon
 
-	secpolgenerate -u -t 50
+    echo "Calling slogger"
+    /bin/slogger2
 
-	hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
+    echo "Calling secpolgenerate"
 
-	reopen /dev/ser1
+#	secpolgenerate -u -t 50
+
+    echo "Calling serial"
+    /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,125
+
+    reopen /dev/ser1
+
+    echo "Calling slm"
+
+    slm -av -s default -t 5 /etc/slm/startup.xml
+	#hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
+
+    echo "After slm"	
 
 	waitfor /dev/service_ctl 10
 
@@ -274,6 +287,7 @@ fi
 [uid=0 gid=0 perms=644] /lib/dll/mods-phy_fdt-diag.so=mods-phy_fdt-diag.so
 [uid=0 gid=0 perms=644] /lib/dll/mods-phy_fdt-diag.so.sym=mods-phy_fdt-diag.so.sym
 #/lib/dll/mods-realtek.so=../../../install/aarch64le/lib/mods-realtek.so
+[uid=0 gid=0 perms=644] /lib/libpinctrl_client.so.1=../../../install/aarch64le/lib/libpinctrl_client.so.1
 
 [uid=0 gid=0 perms=755] /sbin/dhcpcd-run-hooks=../../../install/aarch64le/bin/dhcpcd-run-hooks
 [uid=0 gid=0 perms=755] /sbin/dhcpcd-hooks/20-resolv.conf=../../../install/etc/dhcpcd-hooks/20-resolv.conf
@@ -296,6 +310,8 @@ fi
 [uid=0 gid=0 perms=644] /etc/pf.conf=../../../install/etc/pf.conf
 [uid=0 gid=0 perms=644] /etc/pf_bosch.conf=../../../install/etc/pf_bosch.conf
 [uid=0 gid=0 perms=644] /etc/slm/init_qnx.rc=../../../install/etc/slm/init_qnx.rc
+[uid=0 gid=0 perms=0444] /etc/slm/startup.xml = ../../../install/etc/slm/startup.xml
+[uid=0 gid=0 perms=0444] /etc/slm/components.xml = ../../../install/etc/slm/components.xml
 ################################################################################################
 ## PCI
 ################################################################################################
@@ -605,7 +621,11 @@ libiconv.so.1
 /bin/secpollaunch=secpollaunch
 /bin/secpolmonitor=secpolmonitor
 /bin/secpolpush=secpolpush
-/proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
+#/proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
+[type=link] /lib/libalog.so=libalog.so.1
+[uid=0 gid=0 perms=644] /lib/libalog.so.1=../../../install/aarch64le/lib/libalog.so.1
+[uid=0 gid=0 perms=755] /bin/record_timestamp=record_timestamp
+[uid=0 gid=0 perms=755] /bin/timestamp=timestamp
 
 /sbin/mqueue=mqueue
 /sbin/pipe=pipe

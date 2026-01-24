@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE SLM_system [
+    <!ENTITY components SYSTEM 'components.xml'>
+]>
+
+<SLM:system xmlns:SLM="http://qnx.com/xmlns/slm" version="1.1">
+
+    &components;
+
+    <SLM:module name="default">
+
+     <!--  <SLM:member>secpolpush</SLM:member>  -->
+      
+        <SLM:member>pipe</SLM:member>
+
+       <!-- <SLM:member>io_sys</SLM:member> -->
+        
+        <SLM:member>boardinfo</SLM:member>
+        <SLM:member>emmc</SLM:member>
+
+        <SLM:member>ramdisk</SLM:member>
+        <SLM:member>mount</SLM:member>
+        
+        
+      <!--  <SLM:member>uart1</SLM:member> -->
+        <SLM:member>mqueue</SLM:member>
+        <SLM:member>random</SLM:member>
+
+        <SLM:member>wdtkick</SLM:member>
+        <SLM:member>regmap</SLM:member>
+
+        <SLM:member>interrupt</SLM:member>
+        <SLM:member>pinctrl</SLM:member>
+        <SLM:member>i2c0</SLM:member>
+        <SLM:member>i2c1</SLM:member>
+        <SLM:member>i2c2</SLM:member>
+        <SLM:member>i2c3</SLM:member>
+        <SLM:member>gpio</SLM:member>
+
+        <SLM:member>fusa</SLM:member>
+        <SLM:member>hobot_litemmu</SLM:member>
+        <SLM:member>hb_mem_mgr</SLM:member>
+
+        <SLM:member>mailbox</SLM:member>
+        <SLM:member>devc-pty</SLM:member>
+        <SLM:member>rtc</SLM:member>
+        <SLM:member>pps</SLM:member>
+
+        <SLM:member>global_time</SLM:member>
+        <SLM:member>dumper</SLM:member>
+        <SLM:member>eth</SLM:member>
+        <SLM:member>eth_ready</SLM:member>
+        <SLM:member>bpu</SLM:member>
+
+        <SLM:member>hobot_vspi</SLM:member>
+        <SLM:member>byname</SLM:member>
+        <SLM:member>reset</SLM:member>
+        <SLM:member>watchdog</SLM:member>
+
+        <SLM:member>optee</SLM:member>
+        <SLM:member>tee_supp_sh</SLM:member>
+        <SLM:member>optee_setup</SLM:member>
+        <SLM:member>sversion</SLM:member>
+
+        <SLM:member>scmi</SLM:member>
+        <SLM:member>remoteproc</SLM:member>
+        <SLM:member>remoteproctsync</SLM:member>
+        <SLM:member>ptp</SLM:member>
+
+        <SLM:member>defaultip</SLM:member>
+        <SLM:member>ddr_monitor</SLM:member>
+        <SLM:member>add_pdma</SLM:member>
+        <SLM:member>add_mdma</SLM:member>
+        <SLM:member>camsys</SLM:member>
+        <SLM:member>bootloader_log</SLM:member>
+
+        <SLM:member>hobot-log</SLM:member>
+        <SLM:member>hobot-log-renm</SLM:member>
+        <SLM:member>hobot-log-qnx</SLM:member>
+        <SLM:member>hobot-log-dsp0</SLM:member>
+        <SLM:member>hobot-log-mcu</SLM:member>
+        <SLM:member>hobot-log-bpu0</SLM:member>
+        <SLM:member>hobot-log-optee</SLM:member>
+        <SLM:member>hobot-log-hsm</SLM:member>
+        <SLM:member>stl_service</SLM:member>
+        <SLM:member>fusa_period_sh</SLM:member>
+        <SLM:member>reboot_ipc</SLM:member>
+
+    </SLM:module>
+
+</SLM:system>

@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<SLM:component name="secpolpush">
+    <SLM:command>/bin/secpolpush</SLM:command>
+    <SLM:args></SLM:args>
+    <!-- oneshot -->
+    <SLM:repair>none</SLM:repair>
+     <!-- Wait for successful exit -->
+ <!--   <SLM:waitfor wait="exits"></SLM:waitfor> -->
+    <!-- class early -->
+    <!-- <SLM:priority>10</SLM:priority> -->
+</SLM:component>
+
+<!--<SLM:component name="io_sys">
+    <SLM:command>/sbin/io-sys</SLM:command>
+    <SLM:priority>1</SLM:priority>
+    <SLM:args></SLM:args>
+</SLM:component>-->
+
+<!-- pipe -->
+<SLM:component name="pipe">
+    <SLM:command>/sbin/pipe</SLM:command>
+    <SLM:args></SLM:args>
+    <!-- waitfor -->
+    <SLM:waitfor wait="pathname">/dev/pipe</SLM:waitfor>
+    <!-- type -->
+    <SLM:type>pipe_t</SLM:type>
+    <!-- class early -->
+    <!-- <SLM:class>early</SLM:class> -->
+    <!-- dependencies -->
+    
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
+</SLM:component>
+
+
+<SLM:component name="boardinfo">
+    <SLM:command>/sbin/boardinfo</SLM:command>
+    <SLM:args></SLM:args>
+  <!-->  <SLM:waitfor wait="pathname">/sys/class/boardinfo</SLM:waitfor>-->
+    <SLM:type>boardinfo_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <!-- <SLM:class>early</SLM:class> --> 
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
+</SLM:component>
+
+<SLM:component name="emmc">
+    <SLM:command>/sbin/devb-sdmmc-hobotj6x</SLM:command>
+    <SLM:args>sdmmc partitions=on sdio addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk naming=0#@</SLM:args>
+    <SLM:waitfor wait="pathname">/dev/hd7</SLM:waitfor>
+    <!-- <SLM:class>early</SLM:class> -->    
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
+    <SLM:depend>fusa</SLM:depend>  
+</SLM:component>
+
+<SLM:component name="ramdisk">
+    <SLM:command>/sbin/devb-ram</SLM:command>
+    <SLM:args>ram capacity=1 blk ramdisk=8m,cache=512k,vnode=256</SLM:args>
+    <SLM:waitfor wait="pathname">/dev/ram0</SLM:waitfor> 
+    <SLM:type>ramdisk_t</SLM:type>
+  <!--    <SLM:priority>10</SLM:priority> --> 
+    <!-- <SLM:class>early</SLM:class> -->
+    <SLM:depend>emmc</SLM:depend> 
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
+</SLM:component>
+
+<SLM:component name="mount">
+    <SLM:command>/etc/init.d/mountall.sh</SLM:command>
+    <SLM:args>mount</SLM:args>
+   <!-- <SLM:waitfor wait="pathname">/tmp/initrc.pid</SLM:waitfor> -->
+    <!-- <SLM:class>early</SLM:class> -->
+    <!-- oneshot -->
+    <SLM:repair>none</SLM:repair>
+    <SLM:depend>emmc</SLM:depend>
+    <SLM:depend>ramdisk</SLM:depend>
+    
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
+</SLM:component>
+
+<SLM:component name="uart1">
+    <SLM:command>/sbin/devc-ser8250-dw</SLM:command>
+    <SLM:args>-b921600 -c200000000/16 -e -F 0x25005000^2,125</SLM:args>
+    <SLM:waitfor wait="pathname">/dev/ser1</SLM:waitfor>
+    <SLM:type>devc_ser8250_dw_t</SLM:type>
+    <SLM:depend>pinctrl</SLM:depend>
+</SLM:component>
+
+
+<SLM:component name="mqueue">
+    <SLM:command>/sbin/mqueue</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/mqueue</SLM:waitfor>
+    <SLM:type>mqueue_t</SLM:type>
+    <!-- <SLM:priority>10</SLM:priority> -->
+    
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
+</SLM:component>
+
+<SLM:component name="random">
+    <SLM:command>/usr/sbin/random</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/random</SLM:waitfor>
+    <SLM:type>random_t</SLM:type>
+    <!-- <SLM:priority>10</SLM:priority> -->
+    
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
+</SLM:component>
+
+<SLM:component name="wdtkick">
+    <SLM:command>/system/bin/wdtkick</SLM:command>
+    <SLM:args>-a 0x21090000 -t 5000 -W0x0c:0x76</SLM:args>
+    <SLM:type>wdtkick_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:depend>mount</SLM:depend>
+</SLM:component>
+
+<SLM:component name="regmap">
+    <SLM:command>/sbin/regmap</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/regmap</SLM:waitfor>
+    <SLM:type>regmap_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <!-- <SLM:priority>10</SLM:priority> -->
+    
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
+</SLM:component>
+
+<SLM:component name="interrupt">
+    <SLM:command>/system/sbin/interrupt</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/irq_router</SLM:waitfor>
+    <SLM:depend>mount</SLM:depend>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+</SLM:component>
+
+<SLM:component name="pinctrl">
+    <SLM:command>/system/sbin/pinctrl</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/pinctrl</SLM:waitfor>
+    <SLM:type>pinctrl_t</SLM:type>
+    <SLM:depend>mount</SLM:depend>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+</SLM:component>
+
+<SLM:component name="i2c0">
+    <SLM:command>/system/sbin/i2c-j6</SLM:command>
+    <SLM:args>-I0 --u0 -v5</SLM:args>
+    <SLM:waitfor wait="pathname">/dev/i2c0</SLM:waitfor>
+    <SLM:type>i2c_j6_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:depend>pinctrl</SLM:depend>
+    <SLM:depend>scmi</SLM:depend>
+    <SLM:depend>mount</SLM:depend>
+</SLM:component>
+
+
+<SLM:component name="i2c1">
+    <SLM:command>/system/sbin/i2c-j6</SLM:command>
+    <SLM:args>-I1 --u1 -v5</SLM:args>
+    <SLM:waitfor wait="pathname">/dev/i2c1</SLM:waitfor>
+    <SLM:type>i2c_j6_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:depend>pinctrl</SLM:depend>
+    <SLM:depend>scmi</SLM:depend>
+    <SLM:depend>mount</SLM:depend>
+</SLM:component>
+
+
+<SLM:component name="i2c2">
+    <SLM:command>/system/sbin/i2c-j6</SLM:command>
+    <SLM:args>-I2 --u2 -v5</SLM:args>
+    <SLM:waitfor wait="pathname">/dev/i2c2</SLM:waitfor>
+    <SLM:type>i2c_j6_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:depend>pinctrl</SLM:depend>
+    <SLM:depend>scmi</SLM:depend>
+    <SLM:depend>mount</SLM:depend>
+</SLM:component>
+
+<SLM:component name="i2c3">
+    <SLM:command>/system/sbin/i2c-j6</SLM:command>
+    <SLM:args>-I3 --u3 -v5</SLM:args>
+    <SLM:waitfor wait="pathname">/dev/i2c3</SLM:waitfor>
+    <SLM:type>i2c_j6_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:depend>pinctrl</SLM:depend>
+    <SLM:depend>scmi</SLM:depend>
+    <SLM:depend>mount</SLM:depend>
+</SLM:component>
+
+
+<SLM:component name="gpio">
+    <SLM:command>/system/sbin/gpio</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/gpio</SLM:waitfor>
+    <SLM:type>gpio_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:depend>pinctrl</SLM:depend>
+    <SLM:depend>scmi</SLM:depend>
+    <SLM:depend>mount</SLM:depend>
+</SLM:component>
+
+<SLM:component name="fusa">
+    <SLM:command>/sbin/fusa</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/diag_dev</SLM:waitfor>
+    <SLM:type>fusa_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <!-- <SLM:priority>10</SLM:priority> -->
+    <SLM:depend>regmap</SLM:depend>
+    
+    <!-- <SLM:depend>secpolpush</SLM:depend> -->
+</SLM:component>
+
+<SLM:component name="hobot_litemmu">
+    <SLM:command>/system/sbin/hobot_litemmu</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:depend>mount</SLM:depend>
+</SLM:component>
+
+<SLM:component name="hb_mem_mgr">
+    <SLM:command>/system/sbin/hb_mem_mgr</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/hbmem</SLM:waitfor>
+    <SLM:type>hb_mem_mgr_t</SLM:type>
+    <SLM:depend>mount</SLM:depend>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+</SLM:component>
+
+<SLM:component name="mailbox">
+    <SLM:command>/system/sbin/mailbox</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/ipcdrv</SLM:waitfor>
+    <SLM:type>mailbox_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:depend>fusa</SLM:depend>
+    <SLM:depend>mount</SLM:depend>
+</SLM:component>
+
+<SLM:component name="devc-pty">
+    <SLM:command>/system/sbin/devc-pty</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:type>devc_pty_t</SLM:type>
+    <SLM:depend>mount</SLM:depend>
+</SLM:component>
+
+<SLM:component name="rtc">
+    <SLM:command>/system/sbin/rtc</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:type>rtc_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+     <SLM:depend>mount</SLM:depend>
+</SLM:component>
+
+<SLM:component name="pps">
+    <SLM:command>/system/sbin/pps</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:type>pps_t</SLM:type>
+    <SLM:depend>mount</SLM:depend>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+</SLM:component>
+
+<SLM:component name="global_time">
+    <SLM:command>/system/sbin/global_time</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:type>global_time_t</SLM:type>
+    <SLM:depend>mount</SLM:depend>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+</SLM:component>
+
+<SLM:component name="dumper">
+    <SLM:command>/usr/sbin/dumper</SLM:command>
+    <SLM:args>-d /log/coredump -N 5</SLM:args>
+    <SLM:type>dumper_t</SLM:type>
+</SLM:component>
+
+<SLM:component name="eth">
+    <SLM:command>/system/sbin/io-sock</SLM:command>
+    <SLM:args>-m fdt -m phy_fdt -d dwceqos</SLM:args>
+    <SLM:waitfor wait="pathname">/dev/io-sock/devs-dwceqos.so/dwceqos0</SLM:waitfor>
+    <SLM:type>io_sock_t</SLM:type>
+    <SLM:depend>pinctrl</SLM:depend>
+</SLM:component>
+
+<SLM:component name="eth_ready">
+    <SLM:command>/sbin/eth_ready</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:repair>none</SLM:repair>
+    <SLM:depend>eth</SLM:depend>
+</SLM:component>
+
+<SLM:component name="bpu">
+    <SLM:command>/system/sbin/bpu</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/bpu</SLM:waitfor>
+    <SLM:type>bpu_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:depend>hb_mem_mgr</SLM:depend>
+    <SLM:depend>mailbox</SLM:depend>
+    <SLM:depend>fusa</SLM:depend>
+</SLM:component>
+
+<SLM:component name="hobot_vspi">
+    <SLM:command>/system/sbin/hobot_vspi</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/sys/class/vspiflash/part</SLM:waitfor>
+    <SLM:type>hobot_vspi_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+</SLM:component>
+
+<SLM:component name="byname">
+    <SLM:command>/etc/init.d/mountall.sh</SLM:command>
+    <SLM:args>byname</SLM:args>
+    <SLM:repair>none</SLM:repair>
+    <SLM:depend>hobot_vspi</SLM:depend>
+</SLM:component>
+
+<SLM:component name="reset">
+    <SLM:command>/system/sbin/reset</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/hb_reset</SLM:waitfor>
+    <SLM:type>reset_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+</SLM:component>
+
+<SLM:component name="watchdog">
+    <SLM:command>/system/sbin/watchdog</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/sys/devices/platform/soc/210C0000.wdt</SLM:waitfor>
+    <SLM:type>watchdog_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:depend>regmap</SLM:depend>
+    <SLM:depend>reset</SLM:depend>
+</SLM:component>
+
+
+<SLM:component name="optee">
+    <SLM:command>/system/sbin/optee</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/teepriv0</SLM:waitfor>
+    <SLM:type>optee_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+</SLM:component>
+
+<SLM:component name="tee_supp_sh">
+    <SLM:command>/system/sbin/tee-supplicant-qnx.sh</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:type>tee_supp_sh_t</SLM:type>
+    <SLM:repair>none</SLM:repair>
+    <SLM:depend>optee</SLM:depend>
+</SLM:component>
+
+<SLM:component name="optee_setup">
+    <SLM:command>/etc/init.d/optee_setup.sh</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:type>optee_setup_sh_t</SLM:type>
+    <SLM:repair>none</SLM:repair>
+    <SLM:depend>optee</SLM:depend>
+    <SLM:depend>eth</SLM:depend>
+    <SLM:depend>tee_supp_sh</SLM:depend>
+</SLM:component>
+
+<SLM:component name="sversion">
+    <SLM:command>/system/sbin/sversion</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/proc/version_hsm</SLM:waitfor>
+    <SLM:type>sversion_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+</SLM:component>
+
+<SLM:component name="scmi">
+    <SLM:command>/system/sbin/scmi</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/scmi_smc</SLM:waitfor>
+    <SLM:type>scmi_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+</SLM:component>
+
+<SLM:component name="remoteproc">
+    <SLM:command>/system/sbin/remoteproc</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/dev/vdsp0</SLM:waitfor>
+    <SLM:type>remoteproc_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:depend>scmi</SLM:depend>
+    <SLM:depend>reset</SLM:depend>
+    <SLM:depend>hb_mem_mgr</SLM:depend>
+    <SLM:depend>interrupt</SLM:depend>
+</SLM:component>
+
+<SLM:component name="remoteproctsync">
+    <SLM:command>/system/bin/hrut_remoteproc_timesync</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:type>hrut_remoteproc_timesync_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:depend>remoteproc</SLM:depend>
+</SLM:component>
+
+<SLM:component name="ptp">
+    <SLM:command>/system/sbin/ptp</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:type>ptp_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:depend>eth_ready</SLM:depend>
+</SLM:component>
+
+<SLM:component name="defaultip">
+    <SLM:command>/system/bin/defaultip.sh</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:repair>none</SLM:repair>
+    <SLM:depend>eth_ready</SLM:depend>
+</SLM:component>
+
+<SLM:component name="ddr_monitor">
+    <SLM:command>/system/sbin/ddr_monitor</SLM:command>
+    <SLM:args></SLM:args>
+</SLM:component>
+
+<SLM:component name="add_pdma">
+    <SLM:command>/system/sbin/resource_seed</SLM:command>
+    <SLM:args>dma=dwc-pdma,0,13</SLM:args>
+    <SLM:type>resource_seed_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:repair>none</SLM:repair>
+</SLM:component>
+
+<SLM:component name="add_mdma">
+    <SLM:command>/system/sbin/resource_seed</SLM:command>
+    <SLM:args>dma=dwc-mdma,0,1</SLM:args>
+    <SLM:type>resource_seed_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:repair>none</SLM:repair>
+</SLM:component>
+
+<SLM:component name="camsys">
+    <SLM:command>/system/sbin/camsys</SLM:command>
+    <SLM:args>-S /system/lib/libcamsys_stl.so</SLM:args>
+    <SLM:type>camsys_t</SLM:type>
+    <!-- <SLM:user>1001:1001</SLM:user> -->
+    <SLM:depend>hb_mem_mgr</SLM:depend>
+    <SLM:depend>reset</SLM:depend>
+    <SLM:depend>pinctrl</SLM:depend>
+    <SLM:depend>global_time</SLM:depend>
+    <SLM:depend>fusa</SLM:depend>
+</SLM:component>
+
+<SLM:component name="bootloader_log">
+    <SLM:command>/system/sbin/bootloader_log</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname">/proc/bootloader_log</SLM:waitfor>
+    <SLM:type>bootloader_log_t</SLM:type>
+</SLM:component>
+
+<SLM:component name="hobot-log">
+    <SLM:command>/system/bin/hobot-log</SLM:command>
+    <SLM:args></SLM:args>
+    <SLM:waitfor wait="pathname" timeout="40000">/tmp/hb_log_restart_flag</SLM:waitfor>
+    <SLM:type>hobot_log_t</SLM:type>
+
+    <SLM:depend>bootloader_log</SLM:depend>
+</SLM:component>
+
+<SLM:component name="hobot-log-renm">
+    <SLM:command>/system/usr/bin/python3</SLM:command>
+    <SLM:args>/system/bin/hobot-log-rename.py /log -m auto</SLM:args>
+    <SLM:waitfor wait="pathname" timeout="10000">/tmp/hb_log_rename_restart_flag</SLM:waitfor>
+    <SLM:type>hobot_log_start_t</SLM:type>
+    <SLM:depend>hobot-log</SLM:depend>
+</SLM:component>
+
+<SLM:component name="hobot-log-qnx">
+    <SLM:command>/system/bin/hobot-log-start</SLM:command>
+    <SLM:args>qnx_all</SLM:args>
+    <SLM:type>hobot_log_start_t</SLM:type>
+    <SLM:depend>hobot-log</SLM:depend>
+</SLM:component>
+
+<SLM:component name="hobot-log-dsp0">
+    <SLM:command>/system/bin/hobot-log-start</SLM:command>
+    <SLM:args>dsp0</SLM:args>
+    <SLM:type>hobot_log_start_t</SLM:type>
+    <SLM:depend>hobot-log</SLM:depend>
+    <SLM:depend>remoteproc</SLM:depend>
+</SLM:component>
+
+<SLM:component name="hobot-log-mcu">
+    <SLM:command>/system/bin/hobot-log-start</SLM:command>
+    <SLM:args>mcu</SLM:args>
+    <SLM:type>hobot_log_start_t</SLM:type>
+    <SLM:depend>hobot-log</SLM:depend>
+    <SLM:depend>remoteproc</SLM:depend>
+</SLM:component>
+
+<SLM:component name="hobot-log-bpu0">
+    <SLM:command>/system/bin/hobot-log-start</SLM:command>
+    <SLM:args>bpu0</SLM:args>
+    <SLM:type>hobot_log_start_t</SLM:type>
+    <SLM:depend>hobot-log</SLM:depend>
+    <SLM:depend>bpu</SLM:depend>
+</SLM:component>
+
+<SLM:component name="hobot-log-optee">
+    <SLM:command>/system/bin/hobot-log-start</SLM:command>
+    <SLM:args>optee</SLM:args>
+    <SLM:type>hobot_log_start_t</SLM:type>
+    <SLM:depend>hobot-log</SLM:depend>
+</SLM:component>
+
+<SLM:component name="hobot-log-hsm">
+    <SLM:command>/system/bin/hobot-init-hb_hsm_log_server.sh</SLM:command>
+    <SLM:type>hobot_init_hb_hsm_log_server_sh_t</SLM:type>
+    <SLM:depend>hobot-log</SLM:depend>
+    <SLM:depend>optee</SLM:depend>
+    <SLM:depend>tee_supp_sh</SLM:depend>
+</SLM:component>
+
+<SLM:component name="stl_service">
+    <SLM:command>/system/sbin/stl_service</SLM:command>
+    <SLM:waitfor>/dev/stl_service</SLM:waitfor>
+    <SLM:type>stl_service_t</SLM:type>
+    <SLM:depend>fusa</SLM:depend>
+    <SLM:depend>remoteproc</SLM:depend>
+    <SLM:depend>mailbox</SLM:depend>
+</SLM:component>
+
+<SLM:component name="fusa_period_sh">
+    <SLM:command>/system/bin/fusa_period_open.sh</SLM:command>
+    <SLM:type>fusa_period_open_sh_t</SLM:type>
+    <SLM:depend>stl_service</SLM:depend>
+</SLM:component>
+
+<SLM:component name="reboot_ipc">
+    <SLM:command>/usr/sbin/reboot_ipc</SLM:command>
+    <SLM:waitfor>/sys/kernel/debug/reboot_reason/reboot_reason</SLM:waitfor>
+    <SLM:type>reboot_ipc_t</SLM:type>
+    <SLM:depend>regmap</SLM:depend>
+</SLM:component>
