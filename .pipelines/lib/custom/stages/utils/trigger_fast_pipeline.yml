@@ -31,12 +31,23 @@ parameters:
 - name: VARIANT
   type: object
 
+- name: smoke_test_release
+  type: boolean
+  default: false
+
+- name: sw_release_version
+  type: string
+  default: 'none'
+
 stages:
 - ${{ if eq(parameters.VARIANT.name, 'ppj_fvg4') }}:
   - stage: trigger_fast_pipeline_${{ parameters.VARIANT.name }}
     displayName: Trigger FAST pipeline for ${{ parameters.VARIANT.name }}
-    dependsOn: build_${{ parameters.VARIANT.name }}
-    condition: succeeded()
+    ${{ if eq(parameters.smoke_test_release, false) }}:
+      dependsOn: build_${{ parameters.VARIANT.name }}
+      condition: succeeded()
+    ${{ else }}:
+      condition: always()
 
     variables:
     - template: /.pipelines/vars/global_variables.yml
@@ -52,34 +63,79 @@ stages:
         container: default_image
         steps:
           - checkout: none
-          - bash: |
-              #!/usr/bin/env bash
-              set -euo pipefail
+          - ${{ if eq(parameters.smoke_test_release, false) }}:
+            - bash: |
+                #!/usr/bin/env bash
+                set -euo pipefail
 
-              BUILD_ID="$(Build.BuildId)"
-              ARTIFACT_NAME="BUILD_${{ parameters.VARIANT.name }}"
+                BUILD_ID="$(Build.BuildId)"
+                ARTIFACT_NAME="BUILD_${{ parameters.VARIANT.name }}"
 
-              echo "Retrieving artifact '$ARTIFACT_NAME' for current build ID: $BUILD_ID"
+                echo "Retrieving artifact '$ARTIFACT_NAME' for current build ID: $BUILD_ID"
 
-              # Get artifact metadata from this build
-              ARTIFACT_URL=$(curl -s -u :$(System.AccessToken) \
-                "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/build/builds/${BUILD_ID}/artifacts?api-version=7.0" \
-                | jq -r --arg NAME "$ARTIFACT_NAME" '.value[] | select(.name == $NAME) | .resource.downloadUrl')
+                # Get artifact metadata from this build
+                ARTIFACT_URL=$(curl -s -u :$(System.AccessToken) \
+                  "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/build/builds/${BUILD_ID}/artifacts?api-version=7.0" \
+                  | jq -r --arg NAME "$ARTIFACT_NAME" '.value[] | select(.name == $NAME) | .resource.downloadUrl')
 
-              if [ -z "$ARTIFACT_URL" ] || [ "$ARTIFACT_URL" == "null" ]; then
-                echo "Artifact '$ARTIFACT_NAME' not found in current build ($BUILD_ID)"
-                exit 1
-              fi
+                if [ -z "$ARTIFACT_URL" ] || [ "$ARTIFACT_URL" == "null" ]; then
+                  echo "Artifact '$ARTIFACT_NAME' not found in current build ($BUILD_ID)"
+                  exit 1
+                fi
 
-              echo "Artifact '$ARTIFACT_NAME' download URL:"
-              echo "$ARTIFACT_URL"
+                echo "Artifact '$ARTIFACT_NAME' download URL:"
+                echo "$ARTIFACT_URL"
 
-              # Export URL for downstream jobs/steps
-              echo "##vso[task.setvariable variable=artifactUrl]$ARTIFACT_URL"
-            displayName: "Get artifact URL"
-            env:
-              SYSTEM_ACCESSTOKEN: $(System.AccessToken)
-            continueOnError: true
+                # Export URL for downstream jobs/steps
+                echo "##vso[task.setvariable variable=artifactUrl]$ARTIFACT_URL"
+              displayName: "Get artifact URL from current build"
+              env:
+                SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+              continueOnError: true
+
+          - ${{ if eq(parameters.smoke_test_release, true) }}:
+            - script: |
+                set -euo pipefail
+                export JFROG_CLI_LOG_LEVEL=error
+                export JFROG_CLI_OFFLINE=true
+                export CI=true
+                if [ "${{ parameters.sw_release_version }}" = "none" ]; then
+                  echo "##vso[task.logissue type=error]Release version is set to 'none'. Aborting."
+                  exit 1
+                fi
+                RAW_BASE_PATH=${ARTIFACTORY02_RELEASE_BASE_PATH}
+                CLEAN_BASE_PATH="${RAW_BASE_PATH%/}"
+                SEARCH_PATTERN="${CLEAN_BASE_PATH}/${{ parameters.sw_release_version }}/output_*/"
+                echo "Search pattern: ${SEARCH_PATTERN}"
+                jf rt search \
+                  --url="${ARTIFACTORY02_SERVER_URL}" \
+                  --user="${ARTIFACTORY02_USER}" \
+                  --password="${ARTIFACTORY02_TOKEN}" \
+                  --sort-by created \
+                  --sort-order desc \
+                  --limit 10 \
+                  "${SEARCH_PATTERN}" > search_results.json
+                ARTIFACT_PATH=$(
+                  jq -r '
+                    .[]
+                    | select(.path | test("/ppj_fvg4_[^/]*_output\\.tar\\.gz$"))
+                    | .path
+                  ' search_results.json
+                )
+                if [ -z "$ARTIFACT_PATH" ]; then
+                  echo "##vso[task.logissue type=error]No artifact found"
+                  exit 1
+                fi
+                ARTIFACTORY_PATH="${ARTIFACTORY02_SERVER_URL}/${ARTIFACT_PATH}"
+                echo "Resolved ARTIFACTORY_PATH=${ARTIFACTORY_PATH}"
+                echo "##vso[task.setvariable variable=artifactUrl]$ARTIFACTORY_PATH"
+              displayName: 'Fetch Release Artifact Path from Artifactory'
+              env:
+                ARTIFACTORY02_RELEASE_BASE_PATH: $(artifactory_release_base_path)
+                ARTIFACTORY02_SERVER_URL: $(artifactory_server_url)
+                ARTIFACTORY02_USER: $(technical-user-name-artifactory-02)
+                ARTIFACTORY02_TOKEN: $(technical-user-token-bdc-artifactory-02)
+              continueOnError: false
 
           - script: |
               set -euo pipefail
