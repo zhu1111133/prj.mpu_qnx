@@ -19,7 +19,7 @@ steps:
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
 
-  - template: ../utils/change_container_user.yml
+  - template: /.pipelines/lib/custom/jobs/utils/change_container_user.yml
   - bash: |
       set -eo pipefail
       echo "##vso[task.setvariable variable=COVERITY_USERNAME]$(technical-user-name)"
