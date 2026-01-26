@@ -41,13 +41,13 @@ steps:
       VARIANT: ${{ parameters.VARIANT }}
 
 - ${{ if eq(parameters.USE_BUILD_ARTIFACTS, true) }}:
-  - template: ../../utils/download_and_prepare_build_artifacts.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
       ITEM_PATTERN: "compile_commands_combined.json"
 
-  - template: ../../utils/download_and_prepare_build_artifacts.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
@@ -90,7 +90,7 @@ steps:
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.QAC_VARIANT }}/sca_tools.zip'
     replaceExistingArchive: true
 
-- template: ../../utils/publish_artifacts.yml
+- template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
   parameters:
     artifact_name: qac_diff_${{parameters.QAC_VARIANT}}
     path: $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
