@@ -41,7 +41,7 @@ steps:
       pool_name: ${{ parameters.VARIANT.taco.pool }}
 
   # Build the docs, may be separated
-  - template: ../docs/build.yml
+  - template: /.pipelines/lib/custom/jobs/docs/build.yml
     parameters:
       config: ${{ parameters.VARIANT.taco }}
 
