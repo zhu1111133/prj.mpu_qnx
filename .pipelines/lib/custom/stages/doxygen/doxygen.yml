@@ -40,7 +40,7 @@ stages:
   ${{ else }}:
     condition: always()
   variables:
-    - template: ../vars/global_variables.yml
+    - template: /.pipelines/vars/global_variables.yml
 
   jobs:
   - ${{ each doxygen_variant in parameters.VARIANT.doxygen.doxygen_variants }}:

@@ -47,7 +47,7 @@ variables:
     value: onsite_ci_agents_linux
   - name: small_pool
     value: vmss-ubuntu-mpc4fw-small
-  - template: ../vars/containers.yml
+  - template: /.pipelines/vars/containers.yml
 
 resources:
   containers:

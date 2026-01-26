@@ -37,8 +37,8 @@ pr: none
 variables:
   - group: technical-user-credentials
   - group: kafka-credentials
-  - template: ../vars/global_variables.yml
-  - template: ../vars/containers.yml
+  - template: /.pipelines/vars/global_variables.yml
+  - template: /.pipelines/vars/containers.yml
 
 resources:
   containers:

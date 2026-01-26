@@ -38,7 +38,7 @@ stages:
     - unittests_${{ parameters.VARIANT.name }}
   condition: succeeded()
   variables:
-    - template: ../vars/global_variables.yml
+    - template: /.pipelines/vars/global_variables.yml
 
   jobs:
   - ${{ each coverage_variant in parameters.VARIANT.coverage.coverage_variants }}:

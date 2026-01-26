@@ -31,7 +31,7 @@ stages:
   dependsOn: build_${{ parameters.VARIANT.name }}
   condition: and(succeeded(), eq(stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.HAS_SOURCE_FILE_CHANGED'], 'true'))
   variables:
-    - template: ../vars/global_variables.yml
+    - template: /.pipelines/vars/global_variables.yml
 
   jobs:
 

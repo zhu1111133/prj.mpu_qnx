@@ -36,7 +36,7 @@ stages:
   ${{ else }}:
     condition: always()
   variables:
-    - template: ../vars/global_variables.yml
+    - template: /.pipelines/vars/global_variables.yml
 
   jobs:
   - job: compiler_warnings_full_${{ parameters.VARIANT.name }}
