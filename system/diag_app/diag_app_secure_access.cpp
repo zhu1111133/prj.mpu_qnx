@@ -12,7 +12,7 @@ namespace diag {
 namespace swc1 {
 
 SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
-   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/pSecAccOEUK"))
+   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1"))
 {
    m_getSeedCalled = 0U;
    m_OEMSeed = {0x36, 0x57};

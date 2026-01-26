@@ -266,6 +266,7 @@
                     </DIAGNOSTIC-SESSION-CONTROL>
                     <DIAGNOSTIC-SECURITY-ACCESS>
                       <SHORT-NAME>SECA_LEV_1_SecurityAccess_Service</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
                       <REQUEST-SEED-ID>1</REQUEST-SEED-ID>
                       <SECURITY-ACCESS-CLASS-REF DEST="DIAGNOSTIC-SECURITY-ACCESS-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SecurityAccessClass_0</SECURITY-ACCESS-CLASS-REF>
                       <SECURITY-DELAY-TIME-ON-BOOT>1.0</SECURITY-DELAY-TIME-ON-BOOT>
