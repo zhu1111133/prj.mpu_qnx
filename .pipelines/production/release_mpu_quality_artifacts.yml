@@ -117,11 +117,11 @@ parameters:
 stages:
 - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
 - ${{ each variant in parameters.VARIANTS }}:
-  - template: ../lib/sofa/stages/sca/sca_full.yml
+  - template: /.pipelines/lib/sofa/stages/sca/sca_full.yml
     parameters:
       VARIANT: ${{ variant }}
       RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
-  - template: ../lib/custom/stages/unittest/unittest.yml
+  - template: /.pipelines/lib/custom/stages/unittest/unittest.yml
     parameters:
       VARIANT: ${{ variant }}
       RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}

@@ -50,7 +50,7 @@ stages:
 
     steps:
     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-    - template: ../jobs/sca/compiler_warnings/compiler_warnings_full.yml
+    - template: /.pipelines/lib/sofa/jobs/sca/compiler_warnings/compiler_warnings_full.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
         USE_BUILD_ARTIFACTS: true
@@ -69,7 +69,7 @@ stages:
 
     steps:
     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-    - template: ../jobs/sca/coverity/coverity_full.yml
+    - template: /.pipelines/lib/sofa/jobs/sca/coverity/coverity_full.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
         USE_ONPREM_AGENT: true  # Run Coverity analysis on an on-prem agent, when you need to upload the results to a coverity on-prem server abt-coverity1.de.bosch.com:9090
@@ -90,7 +90,7 @@ stages:
 
       steps:
       - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-      - template: ../jobs/sca/qac/qac_full.yml
+      - template: /.pipelines/lib/sofa/jobs/sca/qac/qac_full.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           QAC_VARIANT: ${{ qac_variant }}

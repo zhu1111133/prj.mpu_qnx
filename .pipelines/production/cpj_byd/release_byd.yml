@@ -144,7 +144,7 @@ stages:
               publishLocation: 'Container'
   - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
   - ${{ each variant in parameters.VARIANTS }}:
-    - template: ../lib/custom/stages/build/build.yml
+    - template: /.pipelines/lib/custom/stages/build/build.yml
       parameters:
         VARIANT: ${{ variant }}
         SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
@@ -154,6 +154,6 @@ stages:
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
       ARTIFACT_PATH: $(artifactory_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
-  - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
+  - template: /.pipelines/lib/custom/stages/utils/trigger_fast_pipeline.yml
     parameters:
       VARIANT: ${{ parameters.VARIANTS }}

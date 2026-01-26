@@ -52,6 +52,6 @@ stages:
 
       steps:
       - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-      - template: ../jobs/coverage/generate_summary_coverage.yml
+      - template: /.pipelines/lib/custom/jobs/coverage/generate_summary_coverage.yml
         parameters:
           VARIANTS: ${{ parameters.VARIANTS }}

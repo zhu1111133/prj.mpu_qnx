@@ -62,7 +62,7 @@ steps:
       VARIANT: ${{ parameters.VARIANT }}
 
 - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
-  - template: ../sofa/jobs/utils/download_and_prepare_release_artifacts.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_release_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
@@ -90,14 +90,14 @@ steps:
     TargetFolder: $(Build.ArtifactStagingDirectory)/${{parameters.UNITTEST_VARIANT}}
     preserveTimestamp: true
 
-- template: ../sofa/jobs/utils/publish_artifacts.yml
+- template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
   parameters:
     artifact_name: unittest_${{parameters.UNITTEST_VARIANT}}
     path: $(Build.ArtifactStagingDirectory)/${{parameters.UNITTEST_VARIANT}}
     publish_on_fail: true
 
 - ${{ if eq(parameters.VARIANT.unittests.artifactory_upload, true) }}:
-  - template: ../sofa/jobs/utils/publish_artifacts_to_artifactory.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts_to_artifactory.yml
     parameters:
       source_file_pattern: "${{ parameters.UNITTEST_VARIANT }}/**"
       target_repo_path: $(artifactory_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/unittests/

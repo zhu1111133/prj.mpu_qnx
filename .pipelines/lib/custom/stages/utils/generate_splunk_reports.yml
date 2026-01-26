@@ -53,6 +53,6 @@ stages:
 
       steps:
       - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-      - template: ../jobs/utils/generate_splunk_reports.yml
+      - template: /.pipelines/lib/custom/jobs/utils/generate_splunk_reports.yml
         parameters:
           VARIANTS: ${{ parameters.VARIANTS }}

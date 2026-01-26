@@ -804,44 +804,44 @@ parameters:
 stages:
 - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
 - ${{ each variant in parameters.VARIANTS }}:
-  - template: ../lib/custom/stages/build/build.yml
+  - template: /.pipelines/lib/custom/stages/build/build.yml
     parameters:
       VARIANT: ${{ variant }}
-  - template: ../lib/sofa/stages/sca/sca_full.yml
+  - template: /.pipelines/lib/sofa/stages/sca/sca_full.yml
     parameters:
       VARIANT: ${{ variant }}
-  - template: ../lib/sofa/stages/sca/sca_baseline.yml
+  - template: /.pipelines/lib/sofa/stages/sca/sca_baseline.yml
     parameters:
       VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/unittest/unittest.yml
+  - template: /.pipelines/lib/custom/stages/unittest/unittest.yml
     parameters:
       VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/coverage/coverage_full.yml
+  - template: /.pipelines/lib/custom/stages/coverage/coverage_full.yml
     parameters:
       VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/taco/taco.yml
+  - template: /.pipelines/lib/custom/stages/taco/taco.yml
     parameters:
       VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
+  - template: /.pipelines/lib/custom/stages/utils/trigger_fast_pipeline.yml
     parameters:
       VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/doxygen/doxygen.yml
+  - template: /.pipelines/lib/custom/stages/doxygen/doxygen.yml
     parameters:
       VARIANT: ${{ variant }}
 
-# - template: ../lib/custom/stages/coverage/generate_summary_coverage.yml
+# - template: /.pipelines/lib/custom/stages/coverage/generate_summary_coverage.yml
 #   parameters:
 #     VARIANTS: ${{ parameters.VARIANTS }}
 
-# - template: ../lib/custom/stages/utils/generate_splunk_reports.yml
+# - template: /.pipelines/lib/custom/stages/utils/generate_splunk_reports.yml
 #   parameters:
 #     VARIANTS: ${{ parameters.VARIANTS }}
 
-# - template: ../lib/custom/stages/utils/trigger_mpu_sync.yml
+# - template: /.pipelines/lib/custom/stages/utils/trigger_mpu_sync.yml
 #   parameters:
 #     VARIANTS: ${{ parameters.VARIANTS }}
 
-# - template: ../lib/custom/stages/taco/taco.yml
+# - template: /.pipelines/lib/custom/stages/taco/taco.yml
 #   parameters:
 #     publish_needs: true
 #     gtest_check: true
@@ -852,11 +852,11 @@ stages:
 # - ${{ each variant in parameters.VARIANTS }}:
 #   - ${{ if eq(variant.name, 'ppj_fvg4') }}:
 #     - ${{ each fast_variant in variant.taco.fast.fast_variants }}:
-#       - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
+#       - template: /.pipelines/lib/custom/stages/utils/trigger_fast_pipeline.yml
 #         parameters:
 #           FAST_VARIANT: ${{ fast_variant }}
 
 # - ${{ each downstream_prj in parameters.NIGHTLY_DOWNSTREAM_PIPELINE_PARAMS }}:
-- template: ../lib/custom/stages/utils/trigger_fast_system_test_pipeline.yml
+- template: /.pipelines/lib/custom/stages/utils/trigger_fast_system_test_pipeline.yml
   parameters:
     VARIANT: ${{ parameters.VARIANTS }}

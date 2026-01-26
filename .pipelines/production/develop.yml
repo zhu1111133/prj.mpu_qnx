@@ -446,6 +446,6 @@ parameters:
 stages:
 - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
 - ${{ each variant in parameters.VARIANTS }}:
-  - template: ../lib/custom/stages/build/build.yml
+  - template: /.pipelines/lib/custom/stages/build/build.yml
     parameters:
       VARIANT: ${{ variant }}

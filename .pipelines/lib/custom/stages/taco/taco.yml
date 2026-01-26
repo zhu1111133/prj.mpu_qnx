@@ -70,6 +70,6 @@ stages:
 
         steps:
           - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-          - template: ../jobs/taco/taco.yml
+          - template: /.pipelines/lib/custom/jobs/taco/taco.yml
             parameters:
               VARIANT: ${{ parameters.VARIANT }}

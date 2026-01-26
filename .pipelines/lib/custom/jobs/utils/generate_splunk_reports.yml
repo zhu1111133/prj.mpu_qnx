@@ -42,7 +42,7 @@ parameters:
 
 steps:
 - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
-  - template: ../sofa/jobs/utils/download_and_prepare_release_artifacts.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_release_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
@@ -79,14 +79,14 @@ steps:
     TargetFolder: $(Build.ArtifactStagingDirectory)/splunk_reports/${{ parameters.VARIANT.name }}
     preserveTimestamp: true
 
-- template: ../sofa/jobs/utils/publish_artifacts.yml
+- template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
   parameters:
     artifact_name: splunk_reports_ut_and_coverage_${{ parameters.VARIANT.name }}
     path: $(Build.ArtifactStagingDirectory)/splunk_reports/${{ parameters.VARIANT.name }}
     publish_on_fail: true
 
 - ${{ if eq(parameters.VARIANT.coverage.artifactory_upload, true) }}:
-  - template: ../sofa/jobs/utils/publish_artifacts_to_artifactory.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts_to_artifactory.yml
     parameters:
       source_file_pattern: "splunk_reports/${{ parameters.VARIANT.name }}/**"
       target_repo_path: $(artifactory_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/coverage/
