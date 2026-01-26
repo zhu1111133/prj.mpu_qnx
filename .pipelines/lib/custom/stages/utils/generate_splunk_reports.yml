@@ -41,7 +41,7 @@ stages:
   - generate_summary_coverage_reports
   # condition: succeeded()
   variables:
-    - template: ../../../../vars/global_variables.yml
+    - template: ../vars/global_variables.yml
 
   jobs:
     - job: generate_splunk_reports
@@ -53,6 +53,6 @@ stages:
 
       steps:
       - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-      - template: ../../jobs/utils/generate_splunk_reports.yml
+      - template: ../jobs/utils/generate_splunk_reports.yml
         parameters:
           VARIANTS: ${{ parameters.VARIANTS }}

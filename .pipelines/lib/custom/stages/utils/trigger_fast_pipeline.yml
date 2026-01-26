@@ -39,7 +39,7 @@ stages:
     condition: succeeded()
 
     variables:
-    - template: ../../../../vars/global_variables.yml
+    - template: ../vars/global_variables.yml
 
     jobs:
     - ${{ each fast_variant in parameters.VARIANT.taco.fast.fast_variants }}:

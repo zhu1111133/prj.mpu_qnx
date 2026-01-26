@@ -40,7 +40,7 @@ stages:
   ${{ else }}:
     condition: always()
   variables:
-    - template: ../../../../vars/global_variables.yml
+    - template: ../vars/global_variables.yml
 
   jobs:
   - ${{ each doxygen_variant in parameters.VARIANT.doxygen.doxygen_variants }}:
@@ -54,7 +54,7 @@ stages:
 
       steps:
       - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-      - template: ../../jobs/doxygen/doxygen.yml
+      - template: ../jobs/doxygen/doxygen.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           DOXYGEN_VARIANT: ${{ doxygen_variant }}

@@ -6,7 +6,7 @@
 # a patent, utility model or design.
 
 steps:
-  - template: ../build/setup_env_build.yml
+  - template: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
 
 # Because package gtest_rabbit fails to build with GHS so this command was added for temporarily fixing the issue
 # Package will be built with gcc and cached, then GHS don't build it again, the unit test will be executed with GHS

@@ -41,14 +41,14 @@ steps:
   - template: ${{ parameters.VARIANT.compiler_warnings.setup_env }}
 
 - ${{ if not(parameters.ARTIFACTORY_UPLOAD) }}:
-  - template: ../../utils/download_and_prepare_build_artifacts.yml
+  - template: ../utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
       ITEM_PATTERN: "**/compiler_warning_boschadpter.log"
 
 - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
-  - template: ../../utils/download_and_prepare_release_artifacts.yml
+  - template: ../utils/download_and_prepare_release_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
@@ -65,7 +65,7 @@ steps:
   target: ${{ parameters.VARIANT.compiler_warnings.docker_image }}
 
 - ${{ if and(parameters.VARIANT.compiler_warnings.splunk_upload, not(parameters.ARTIFACTORY_UPLOAD)) }}:
-  - template: ../../utils/splunk_hec_uploader.yml
+  - template: ../utils/splunk_hec_uploader.yml
     parameters:
       condition: "and(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule')))"
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
@@ -78,14 +78,14 @@ steps:
       custom_fields: >
         {\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}
 
-- template: ../../utils/publish_artifacts.yml
+- template: ../utils/publish_artifacts.yml
   parameters:
     artifact_name: warnings_full_${{ parameters.VARIANT.name }}
     path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     publish_on_fail: true
 
 - ${{ if eq(parameters.VARIANT.compiler_warnings.artifactory_upload, true) }}:
-  - template: ../../utils/publish_artifacts_to_artifactory.yml
+  - template: ../utils/publish_artifacts_to_artifactory.yml
     parameters:
       source_file_pattern: "${{ parameters.VARIANT.name }}/**"
       target_repo_path: $(artifactory_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/compiler_warnings/

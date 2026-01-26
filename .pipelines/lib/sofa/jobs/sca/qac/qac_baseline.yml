@@ -41,13 +41,13 @@ steps:
       VARIANT: ${{ parameters.VARIANT }}
 
 - ${{ if eq(parameters.USE_BUILD_ARTIFACTS, true) }}:
-  - template: ../../utils/download_and_prepare_build_artifacts.yml
+  - template: ../utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
       ITEM_PATTERN: "compile_commands_combined.json"
 
-  - template: ../../utils/download_and_prepare_build_artifacts.yml
+  - template: ../utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
@@ -67,7 +67,7 @@ steps:
     $(cli_command) qac baseline ${{parameters.QAC_VARIANT}} --cli-config-path $(cli_config_path) --upload --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}/qac/baseline
   displayName: QAC baseline for ${{ parameters.VARIANT.name }}
 
-- template: ../../utils/publish_artifacts.yml
+- template: ../utils/publish_artifacts.yml
   parameters:
     artifact_name: qac_baseline_${{parameters.QAC_VARIANT}}
     path: $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}/qac/baseline

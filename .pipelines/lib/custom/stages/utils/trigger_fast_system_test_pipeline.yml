@@ -36,7 +36,7 @@ stages:
     #   - build_${{ variant.name }}
     condition: succeeded('build_ppj_fvg4') 
     variables:
-      - template: ../../../../vars/global_variables.yml
+      - template: ../vars/global_variables.yml
     jobs:
       - job: trigger_fast_pipeline_system_test
         displayName: trigger_fast_pipeline_system_test_jobs

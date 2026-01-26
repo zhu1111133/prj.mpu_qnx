@@ -60,7 +60,7 @@ steps:
       VARIANT: ${{ parameters.VARIANT }}
 
 - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
-  - template: ../../../sofa/jobs/utils/download_and_prepare_release_artifacts.yml
+  - template: ../sofa/jobs/utils/download_and_prepare_release_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
@@ -150,14 +150,14 @@ steps:
       failIfCoverageEmpty: true
 
 
-- template: ../../../sofa/jobs/utils/publish_artifacts.yml
+- template: ../sofa/jobs/utils/publish_artifacts.yml
   parameters:
     artifact_name: coverage_summary_reports_${{ parameters.VARIANT.name }}
     path: $(Build.ArtifactStagingDirectory)/coverage_reports/${{ parameters.VARIANT.name }}
     publish_on_fail: true
 
 - ${{ if and(eq(parameters.VARIANT.coverage.artifactory_upload, true), eq(parameters.PR_REPORT, false)) }}:
-  - template: ../../../sofa/jobs/utils/publish_artifacts_to_artifactory.yml
+  - template: ../sofa/jobs/utils/publish_artifacts_to_artifactory.yml
     parameters:
       source_file_pattern: "coverage_reports/${{ parameters.VARIANT.name }}/**"
       target_repo_path: $(artifactory_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/coverage/

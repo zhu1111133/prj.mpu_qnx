@@ -42,7 +42,7 @@ stages:
 
         steps:
           - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-          - template: ../../jobs/build/build.yml
+          - template: ../jobs/build/build.yml
             parameters:
               VARIANT: ${{ parameters.VARIANT }}
               SW_RELEASE_VERSION: ${{ parameters.SW_RELEASE_VERSION }}

@@ -31,7 +31,7 @@ stages:
   dependsOn: build_${{ parameters.VARIANT.name }}
   condition: succeeded()
   variables:
-    - template: ../../../../vars/global_variables.yml
+    - template: ../vars/global_variables.yml
 
   jobs:
 
@@ -44,7 +44,7 @@ stages:
 
       steps:
       - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-      - template: ../../jobs/sca/compiler_warnings/compiler_warnings_baseline.yml
+      - template: ../jobs/sca/compiler_warnings/compiler_warnings_baseline.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           USE_BUILD_ARTIFACTS: true
@@ -62,7 +62,7 @@ stages:
 
         steps:
         - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-        - template: ../../jobs/sca/qac/qac_baseline.yml
+        - template: ../jobs/sca/qac/qac_baseline.yml
           parameters:
             VARIANT: ${{ parameters.VARIANT }}
             QAC_VARIANT: ${{ qac_variant }}

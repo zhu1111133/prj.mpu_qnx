@@ -36,7 +36,7 @@ stages:
   ${{ else }}:
     condition: always()
   variables:
-    - template: ../../../../vars/global_variables.yml
+    - template: ../vars/global_variables.yml
 
   jobs:
   - job: compiler_warnings_full_${{ parameters.VARIANT.name }}
@@ -50,7 +50,7 @@ stages:
 
     steps:
     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-    - template: ../../jobs/sca/compiler_warnings/compiler_warnings_full.yml
+    - template: ../jobs/sca/compiler_warnings/compiler_warnings_full.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
         USE_BUILD_ARTIFACTS: true
@@ -69,7 +69,7 @@ stages:
 
     steps:
     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-    - template: ../../jobs/sca/coverity/coverity_full.yml
+    - template: ../jobs/sca/coverity/coverity_full.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
         USE_ONPREM_AGENT: true  # Run Coverity analysis on an on-prem agent, when you need to upload the results to a coverity on-prem server abt-coverity1.de.bosch.com:9090
@@ -90,7 +90,7 @@ stages:
 
       steps:
       - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-      - template: ../../jobs/sca/qac/qac_full.yml
+      - template: ../jobs/sca/qac/qac_full.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           QAC_VARIANT: ${{ qac_variant }}
@@ -126,7 +126,7 @@ stages:
           GITHUB_USERNAME: $(technical-user-name)
           GITHUB_TOKEN: $(technical-user-token-github)
 
-      - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
+      - template: ../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
         parameters:
           jira_ticket_automation: ${{ parameters.VARIANT.qac.jira_ticket_automation }}
           current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/qacli-view-analysis.csv
@@ -163,7 +163,7 @@ stages:
         GITHUB_USERNAME: $(technical-user-name)
         GITHUB_TOKEN: $(technical-user-token-github)
 
-    - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
+    - template: ../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
       parameters:
         jira_ticket_automation: false
         current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/compiler_warnings_qcc.csv
@@ -200,7 +200,7 @@ stages:
         GITHUB_USERNAME: $(technical-user-name)
         GITHUB_TOKEN: $(technical-user-token-github)
 
-    - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
+    - template: ../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
       parameters:
         jira_ticket_automation: ${{ parameters.VARIANT.coverity.jira_ticket_automation }}
         current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/json-output-merged.csv

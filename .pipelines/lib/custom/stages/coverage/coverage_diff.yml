@@ -38,7 +38,7 @@ stages:
     - unittests_${{ parameters.VARIANT.name }}
   condition: succeeded()
   variables:
-    - template: ../../../../vars/global_variables.yml
+    - template: ../vars/global_variables.yml
 
   jobs:
   - ${{ each coverage_variant in parameters.VARIANT.coverage.coverage_variants }}:
@@ -51,7 +51,7 @@ stages:
       condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
       steps:
       - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-      - template: ../../jobs/coverage/coverage.yml
+      - template: ../jobs/coverage/coverage.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           COVERAGE_VARIANT: ${{ coverage_variant }}
@@ -70,13 +70,13 @@ stages:
     condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
     steps:
     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-    - template: ../../jobs/coverage/generate_summary_ut_and_coverage.yml
+    - template: ../jobs/coverage/generate_summary_ut_and_coverage.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
         ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverage.artifactory_upload }}
         PR_REPORT: true
   
-    - template: ../../jobs/coverage/checking_coverage_threshold.yml
+    - template: ../jobs/coverage/checking_coverage_threshold.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
 

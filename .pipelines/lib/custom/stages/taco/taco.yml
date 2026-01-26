@@ -57,7 +57,7 @@ stages:
       dependsOn: build_${{ parameters.VARIANT.name }}
       condition: succeeded()
     variables:
-      - template: ../../../../vars/global_variables.yml
+      - template: ../vars/global_variables.yml
 
     jobs:
       - job: taco_${{ parameters.VARIANT.name }}
@@ -70,6 +70,6 @@ stages:
 
         steps:
           - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-          - template: ../../jobs/taco/taco.yml
+          - template: ../jobs/taco/taco.yml
             parameters:
               VARIANT: ${{ parameters.VARIANT }}

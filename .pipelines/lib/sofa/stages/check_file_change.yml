@@ -21,8 +21,8 @@ stages:
 
         steps:
           - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-          - template: ../../../lib/sofa/steps/utils/login_github_cli.yml
-          - template: ../../../lib/sofa/steps/process_checker/check_files_changes_and_comment.yml
+          - template: ../lib/sofa/steps/utils/login_github_cli.yml
+          - template: ../lib/sofa/steps/process_checker/check_files_changes_and_comment.yml
             parameters:
               file_extensions: ".flux"
               content_of_comment: "- [ ] FLUX files changes are aligned with the Software Architecture developed in Enterprise Architect."
