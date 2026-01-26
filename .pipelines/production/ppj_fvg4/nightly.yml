@@ -35,7 +35,7 @@ trigger: none
 pr: none
 
 variables:
-  - group: technical-user-credentials-test
+  - group: technical-user-credentials
   - group: kafka-credentials
   - template: ../vars/global_variables.yml
   - template: ../vars/containers.yml
