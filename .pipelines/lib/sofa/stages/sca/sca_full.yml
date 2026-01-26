@@ -126,7 +126,7 @@ stages:
           GITHUB_USERNAME: $(technical-user-name)
           GITHUB_TOKEN: $(technical-user-token-github)
 
-      - template: ../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
+      - template: /.pipelines/lib/custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
         parameters:
           jira_ticket_automation: ${{ parameters.VARIANT.qac.jira_ticket_automation }}
           current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/qacli-view-analysis.csv
@@ -163,7 +163,7 @@ stages:
         GITHUB_USERNAME: $(technical-user-name)
         GITHUB_TOKEN: $(technical-user-token-github)
 
-    - template: ../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
+    - template: /.pipelines/lib/custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
       parameters:
         jira_ticket_automation: false
         current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/compiler_warnings_qcc.csv
@@ -200,7 +200,7 @@ stages:
         GITHUB_USERNAME: $(technical-user-name)
         GITHUB_TOKEN: $(technical-user-token-github)
 
-    - template: ../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
+    - template: /.pipelines/lib/custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
       parameters:
         jira_ticket_automation: ${{ parameters.VARIANT.coverity.jira_ticket_automation }}
         current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/json-output-merged.csv

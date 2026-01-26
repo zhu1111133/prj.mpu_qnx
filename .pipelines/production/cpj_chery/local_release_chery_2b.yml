@@ -56,7 +56,7 @@ parameters:
         pool: default_pool
       qac:
         enabled: false
-        setup_env: ../custom/jobs/sca/qac/setup_env_qac.yml
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
         qac_variants: ["cpj_chery_CPP"]
@@ -66,20 +66,20 @@ parameters:
         artifactory_upload: false
       coverity:
         enabled: false
-        setup_env: ../custom/jobs/sca/coverity/setup_env_coverity.yml
+        setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
         artifactory_upload: false
       compiler_warnings:
         enabled: false
-        setup_env:/.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+        setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
         artifactory_upload: false
       doxygen:
         enabled: false
-        setup_env: ../custom/jobs/unittest/setup_env_doxygen.yml
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
       coverage:
@@ -93,7 +93,7 @@ parameters:
         artifactory_upload: false
       unittests:
         enabled: false
-        setup_env: ../custom/jobs/unittest/setup_env_unittest.yml
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
         unittest_variants: ["ut_gcc"]
@@ -106,7 +106,7 @@ parameters:
         needs_upload: false
         gtest:
           enabled: false
-          setup_env: ../custom/jobs/unittest/setup_env_unittest.yml
+          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
           preset: ut_gcc
           target: mpc4_mcu_app_all_unit_tests
         fast:
