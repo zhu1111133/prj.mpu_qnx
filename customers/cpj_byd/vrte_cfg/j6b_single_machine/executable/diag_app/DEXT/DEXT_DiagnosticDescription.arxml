@@ -164,7 +164,7 @@
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SESSION-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSession_Extended</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_458</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F184</SERVICE-INSTANCE-REF>
-                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_DD03</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_FF12</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F0F0</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F0F1</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F0F2</SERVICE-INSTANCE-REF>
@@ -177,6 +177,8 @@
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-TRANSFER-EXIT">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_37</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SESSION-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSession_FOTA</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-REQUEST-FILE-TRANSFER">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_38</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_FF13</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_FF14</SERVICE-INSTANCE-REF>
               </SERVICE-INSTANCE-REFS>
             </DIAGNOSTIC-SERVICE-TABLE>
           </ELEMENTS>

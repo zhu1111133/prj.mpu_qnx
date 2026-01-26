@@ -102,9 +102,23 @@
               <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
             </P-PORT-PROTOTYPE>
             <P-PORT-PROTOTYPE>
-              <SHORT-NAME>PP_Version_Insatllation</SHORT-NAME>
+              <SHORT-NAME>PP_Version_Installation</SHORT-NAME>
               <DESC>
-                <L-2 L="FOR-ALL">Port for Version installation rid DD03</L-2>
+                <L-2 L="FOR-ALL">Port for Version installation rid FF12</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_SW_Install_Progress_Check</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for Software install progress check rid FF13</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_SW_Install_Status_Check</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for Software install status check rid FF14</L-2>
               </DESC>
               <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
             </P-PORT-PROTOTYPE>
