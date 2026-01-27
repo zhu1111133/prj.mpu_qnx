@@ -75,8 +75,11 @@ function mk_ota_pack()
 
     case "$pack_type" in
         "sys")
-            echo "create all_in_one"
+            echo "create all_in_one and all_in_one_signed"
             ${SCRIPT_DIR}/mk_otapackage.py sys_pkg \
+                --image_dir ${source_dir}
+            
+            ${SCRIPT_DIR}/mk_otapackage.py sys_pkg_signed \
                 --image_dir ${source_dir}
             ;;
         "full")
@@ -90,6 +93,21 @@ function mk_ota_pack()
         "app")
             echo "create app "
             ${SCRIPT_DIR}/mk_otapackage.py app_pkg \
+                --image_dir ${source_dir}
+            ;;
+        "asw")
+            echo "create asw "
+            ${SCRIPT_DIR}/mk_otapackage.py asw_pkg \
+                --image_dir ${source_dir}
+            ;;
+        "bsw")
+            echo "create bsw "
+            ${SCRIPT_DIR}/mk_otapackage.py bsw_pkg \
+                --image_dir ${source_dir}
+            ;;
+        "asw_bsw")
+            echo "create asw_bsw "
+            ${SCRIPT_DIR}/mk_otapackage.py asw_bsw_pkg \
                 --image_dir ${source_dir}
             ;;
         "middleware")
@@ -183,6 +201,24 @@ function mk_inc_pack()
         "app")
             echo "create app_inc"
             ${SCRIPT_DIR}/mk_otapackage.py app_pkg_inc \
+                --old_pkg "$old_pkg" \
+                --ota_pkg "$new_pkg"
+            ;;
+        "asw")
+            echo "create asw_inc"
+            ${SCRIPT_DIR}/mk_otapackage.py asw_pkg_inc \
+                --old_pkg "$old_pkg" \
+                --ota_pkg "$new_pkg"
+            ;;
+        "bsw")
+            echo "create bsw_inc"
+            ${SCRIPT_DIR}/mk_otapackage.py bsw_pkg_inc \
+                --old_pkg "$old_pkg" \
+                --ota_pkg "$new_pkg"
+            ;;
+        "asw_bsw")
+            echo "create asw_bsw_inc"
+            ${SCRIPT_DIR}/mk_otapackage.py asw_bsw_pkg_inc \
                 --old_pkg "$old_pkg" \
                 --ota_pkg "$new_pkg"
             ;;

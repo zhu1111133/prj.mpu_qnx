@@ -53,12 +53,17 @@ function install_package()
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/* ${RB_INSTALL_PATH}/opt/app/persistency_manager/
 
     cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh
-    cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
+    
+    if [ "$RB_CUSTOMER_NAME" = "cpj_isuzu" ]; then
+        cp -f arch/$TARGET_ARCHITECTURE/init_isuzu.sh ${RB_INSTALL_PATH}/opt/init.sh
+    else
+        cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
+    fi  
 }
 
 function update_software_version()
 {
-    HEADER_FILE="../../../../../mcubin/ppj_fvg4/build_version_info.h"
+    HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}/build_version_info.h"
     if [ -f "$HEADER_FILE" ]; then
         MCU_commit=$(grep "RBVINFO_BUILD_GIT_COMMIT_ID" "$HEADER_FILE" \
         | sed -E "s/.*\{(.*)\}.*/\1/" \
