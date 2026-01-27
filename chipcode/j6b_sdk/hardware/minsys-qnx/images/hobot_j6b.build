@@ -55,7 +55,9 @@
 
 	secpolgenerate -u -t 50
 
+    record_timestamp before_init
 	hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
+    record_timestamp after_init
 
 	reopen /dev/ser1
 
@@ -238,6 +240,9 @@ then
     done
 fi
 }
+
+[uid=0 gid=0 perms=755] /bin/record_timestamp=record_timestamp
+[uid=0 gid=0 perms=755] /bin/timestamp=timestamp
 ################################################################################################
 ## Network driver files
 ################################################################################################
