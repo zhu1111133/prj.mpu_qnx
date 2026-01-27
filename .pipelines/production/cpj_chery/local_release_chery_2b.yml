@@ -27,8 +27,8 @@ pr: none
 variables:
   - group: technical-user-credentials
   - group: kafka-credentials
-  - template: ../vars/global_variables.yml
-  - template: ../vars/containers.yml
+  - template: /.pipelines/vars/global_variables.yml
+  - template: /.pipelines/vars/containers.yml
   - name: artifactory_base_path
     ${{ if eq(parameters.upload_release, true) }}:
       value: $(artifactory_release_base_path)
@@ -38,75 +38,77 @@ variables:
 parameters:
   - name: sw_release_version
     type: string
-    default: 'CPJ_NISSAN_1B_PK2C'
-
+    default: 'CPJ_CHERY'
+  
   - name: upload_release
     type: boolean
     default: false
-  
+
   - name: VARIANTS
     displayName: Stage Configuration of Variants
     type: object
     default:
-    - name: cpj_nissan_pk2c
+    - name: cpj_chery
       build:
         enabled: true
-        setup_env: ../../../custom/jobs/build/setup_env_build.yml
+        setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: true
-        setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
-        qac_variants: ["cpj_nissan_CPP"]
+        qac_variants: ["cpj_chery_CPP"]
         splunk_upload: false
-        splunk_variant: "cpj_nissan"
-        splunk_oem: "Customer"
+        splunk_variant: "cpj_chery"
+        splunk_oem: "Chery"
         artifactory_upload: false
       coverity:
-        enabled: true
-        setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
         artifactory_upload: false
       compiler_warnings:
-        enabled: true
-        setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
         artifactory_upload: false
       doxygen:
         enabled: false
-        setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
       coverage:
         enabled: false
-        setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
+        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
-        coverage_variants: ["dummy"]
-        splunk_coverage_variants: ["dummy"]
+        coverage_variants: ["coco_gcc"]
+        splunk_coverage_variants: ["coco_gcc"]
         splunk_upload: false
         artifactory_upload: false
       unittests:
         enabled: false
-        setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["dummy"]
+        unittest_variants: ["ut_gcc"]
         artifactory_upload: false
       taco:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        variant: mpc4_base
+        needs_upload: false
         gtest:
           enabled: false
-          setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
-          preset: dummy
-          target: dummy
+          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+          preset: ut_gcc
+          target: mpc4_mcu_app_all_unit_tests
         fast:
           enabled: false
 
@@ -141,7 +143,7 @@ stages:
               publishLocation: 'Container'
   - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
   - ${{ each variant in parameters.VARIANTS }}:
-    - template: ../lib/custom/stages/build/build.yml
+    - template: /.pipelines/lib/custom/stages/build/build.yml
       parameters:
         VARIANT: ${{ variant }}
         SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
@@ -151,4 +153,3 @@ stages:
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
       ARTIFACT_PATH: $(artifactory_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
-    #  ./build.sh -P cpj_nissan -v pk2c -s ${{parameters.sw_release_version}}

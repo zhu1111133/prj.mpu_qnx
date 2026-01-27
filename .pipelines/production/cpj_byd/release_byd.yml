@@ -27,8 +27,8 @@ pr: none
 variables:
   - group: technical-user-credentials
   - group: kafka-credentials
-  - template: ../vars/global_variables.yml
-  - template: ../vars/containers.yml
+  - template: /.pipelines/vars/global_variables.yml
+  - template: /.pipelines/vars/containers.yml
   - name: artifactory_base_path
     ${{ if eq(parameters.upload_release, true) }}:
       value: $(artifactory_release_base_path)
@@ -49,43 +49,45 @@ parameters:
     type: object
     default:
   
-    - name: cpj_ghac
+    - name: cpj_byd
       build:
         enabled: true
-        setup_env: ../../../custom/jobs/build/setup_env_build.yml
+        setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
         docker_image: default_image
         pool: default_pool
       qac:
         enabled: false
-        setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
-        qac_variants: ["cpj_ghac_CPP"]
+        qac_variants: ["cpj_byd_CPP"]
         splunk_upload: false
-        splunk_variant: "cpj_ghac"
-        splunk_oem: "Customer"
+        splunk_variant: "cpj_byd"
+        splunk_oem: "BYD"
         artifactory_upload: false
       coverity:
         enabled: false
-        setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
+        setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
+        splunk_variant: "cpj_byd"
+        splunk_oem: "BYD"
         artifactory_upload: false
       compiler_warnings:
         enabled: false
-        setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+        setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
         artifactory_upload: false
       doxygen:
         enabled: false
-        setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
       coverage:
         enabled: false
-        setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
+        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
         coverage_variants: ["dummy"]
@@ -94,7 +96,7 @@ parameters:
         artifactory_upload: false
       unittests:
         enabled: false
-        setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
         unittest_variants: ["dummy"]
@@ -105,7 +107,7 @@ parameters:
         pool: default_pool
         gtest:
           enabled: false
-          setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
+          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
           preset: dummy
           target: dummy
         fast:
@@ -142,7 +144,7 @@ stages:
               publishLocation: 'Container'
   - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
   - ${{ each variant in parameters.VARIANTS }}:
-    - template: ../lib/custom/stages/build/build.yml
+    - template: /.pipelines/lib/custom/stages/build/build.yml
       parameters:
         VARIANT: ${{ variant }}
         SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
@@ -152,6 +154,6 @@ stages:
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
       ARTIFACT_PATH: $(artifactory_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
-  - template: ../lib/custom/stages/utils/trigger_fast_pipeline.yml
+  - template: /.pipelines/lib/custom/stages/utils/trigger_fast_pipeline.yml
     parameters:
       VARIANT: ${{ parameters.VARIANTS }}

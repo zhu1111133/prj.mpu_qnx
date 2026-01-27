@@ -27,86 +27,99 @@ pr: none
 variables:
   - group: technical-user-credentials
   - group: kafka-credentials
-  - template: ../vars/global_variables.yml
-  - template: ../vars/containers.yml
-  - name: artifactory_base_path
-    ${{ if eq(parameters.upload_release, true) }}:
-      value: $(artifactory_release_base_path)
-    ${{ else }}:
-      value: $(artifactory_dev_base_path)
+  - template: /.pipelines/vars/global_variables.yml
+  - template: /.pipelines/vars/containers.yml
+  # - name: artifactory_base_path
+  #   ${{ if eq(parameters.upload_release, true) }}:
+  #     value: $(artifactory_release_base_path)
+  #   ${{ else }}:
+  #     value: $(artifactory_dev_base_path)
 
 parameters:
   - name: sw_release_version
     type: string
     default: 'FVG4_2503'
   
-  - name: upload_release
-    type: boolean
-    default: false
+  # - name: upload_release
+  #   type: boolean
+  #   default: false
   
   - name: VARIANTS
     displayName: Stage Configuration of Variants
     type: object
     default:
-    - name: ppj_fvg4_dv
+    - name: cpj_msil
       build:
         enabled: true
-        setup_env: ../../../custom/jobs/build/setup_env_build.yml
+        setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
         docker_image: default_image
         pool: default_pool
-        dv: true
+        sbl: 2GB
       qac:
         enabled: false
-        setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
-        qac_variants: ["ppj_fvg4_CPP"]
-        splunk_upload: false
+        qac_variants: ["cpj_msil_CPP"]
+        splunk_upload: true
+        splunk_variant: "cpj_msil"
+        splunk_oem: "MSIL"
         artifactory_upload: false
       coverity:
         enabled: false
-        setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
+        setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
-        splunk_upload: false
+        splunk_upload: true
+        splunk_variant: "cpj_msil"
+        splunk_oem: "MSIL"
         artifactory_upload: false
       compiler_warnings:
         enabled: false
-        setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+        setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
+        splunk_upload: true
+        splunk_variant: "cpj_msil"
+        splunk_oem: "MSIL"
         artifactory_upload: false
       doxygen:
         enabled: false
-        setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
       coverage:
         enabled: false
-        setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
+        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
-        coverage_variants: ["dummy"]
-        splunk_upload: false
+        coverage_variants: ["coco_gcc_cpj_msil"]
+        splunk_coverage_variants: ["coco_gcc_cpj_msil"]
+        splunk_upload: true
+        splunk_variant: "cpj_msil"
+        splunk_oem: "Platform"
         artifactory_upload: false
       unittests:
         enabled: false
-        setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["dummy"]
+        unittest_variants: ["ut_gcc_cpj_msil"]
+        splunk_upload: true
         artifactory_upload: false
       taco:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        variant: mpc4_base
+        needs_upload: true
         gtest:
-          enabled: false
-          setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
-          preset: dummy
-          target: dummy
+          enabled: true
+          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+          preset: ut_gcc_cpj_msil
+          target: mpc4_mcu_app_all_unit_tests
         fast:
-          enabled: false 
+          enabled: false
 
 resources:
   containers:
@@ -117,29 +130,29 @@ resources:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-
+        
 stages:
-  - stage: build_mpu_qnx_version_info
-    displayName: 'MPU QNX Build Version Info' 
+  - stage: upload_release_version
+    displayName: 'Store and Publish Release Version'
     jobs:
       - job: archive_tag
-        displayName: 'Archive Release Version Info'
-        pool: mdp-mpc4-ubuntu-small
+        displayName: 'Archive Release Version'
+        pool: $(small_pool)
         container: default_image
         steps:
           - checkout: none
           - script: |
               echo "${{ parameters.sw_release_version }}" > $(Build.ArtifactStagingDirectory)/version.txt
-            displayName: 'Store release version'
+            displayName: 'Store Release Version'
           - task: PublishBuildArtifacts@1
-            displayName: 'Publish version artifact'
+            displayName: 'Publish Version Artifact'
             inputs:
               PathtoPublish: '$(Build.ArtifactStagingDirectory)/version.txt'
               ArtifactName: 'VersionInfo'
               publishLocation: 'Container'
   - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
   - ${{ each variant in parameters.VARIANTS }}:
-    - template: ../lib/custom/stages/build/build.yml
+    - template: /.pipelines/lib/custom/stages/build/build.yml
       parameters:
         VARIANT: ${{ variant }}
         SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
@@ -147,6 +160,11 @@ stages:
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
-      ARTIFACT_PATH: $(artifactory_base_path)
+      ${{ if or(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')) }}:
+        ARTIFACT_PATH: $(artifactory_release_base_path)
+      ${{ else }}:
+        ARTIFACT_PATH: $(artifactory_temp_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
-    #  ./build.sh -P ppj_fvg4 -d true -s ${{parameters.sw_release_version}}
+  #- template: /.pipelines/lib/custom/stages/utils/trigger_fast_pipeline.yml
+  #  parameters:
+  #    VARIANT: ${{ parameters.VARIANTS }}
