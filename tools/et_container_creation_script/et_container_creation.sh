@@ -3,6 +3,7 @@ set -e
 
 # Default values
 INPUT_IMG_PATH=""
+BASE_TMP_PATH="ET_GEN_TMP/"
 TMP_PATH="ET_GEN_TMP/img_packages"
 FLASHED_OUT_IMG_PATH="flashed_output"
 CONFIG_PATH=""
@@ -94,17 +95,21 @@ if [ -z "$TMP_PATH" ] || [ "$TMP_PATH" = "/" ]; then
     exit 1
 fi
 if [ $CLEAN ] ; then rm -rf "$TMP_PATH" ; fi
-tar -xzf $INPUT_IMG_PATH -C ET_GEN_TMP/
-
-# if [ -z "$TMP_PATH" ]; then
-#     echo "Error: Input image path is required (-i/--input)"
-#     exit 1
-# fi
-
-# if [ ! -d "$TMP_PATH" ]; then
-#     echo "Error: Input image directory not found: $TMP_PATH"
-#     exit 1
-# fi
+# tar -xzf $INPUT_IMG_PATH -C $BASE_TMP_PATH/
+if [ -f "$INPUT_IMG_PATH" ] ; then
+    # Input is a tar.gz file, extract it
+    echo "Extracting tar.gz: $INPUT_IMG_PATH"
+    tar -xzf "$INPUT_IMG_PATH" -C $BASE_TMP_PATH/
+    IMG_PACKAGES_DIR="$BASE_TMP_PATH/img_packages.tar.gz"
+    # extract the first time if instead  of folder img_packages we have the img_packages.tar.gz
+    # extract again 
+    if [ -f "$IMG_PACKAGES_DIR" ] && [ ! -d "$TMP_PATH" ]; then
+        # img_packages.tar.gz exists in the directory, extract it
+        echo "Found img_packages.tar.gz in $INPUT_IMG_PATH, extracting..."
+        tar -xzf "${INPUT_IMG_PATH}/img_packages.tar.gz" -C "$BASE_TMP_PATH/"
+        echo "Extracted to: $BASE_TMP_PATH/"
+    fi 
+fi
 
 # Validate flash type
 if [[ ! "$FLASH_TYPE_ENABLE" =~ ^(1Box|2Box)$ ]]; then

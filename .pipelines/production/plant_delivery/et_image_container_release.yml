@@ -44,7 +44,6 @@ resources:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
 
-
 parameters:
 - name: sw_release_version
   type: string
@@ -63,13 +62,10 @@ parameters:
       enabled: true
       download:
         # server: "https://artifactory-02.boschdevcloud.com"
-        img_path: "rbadas-shared-generic-dev-local/core/ET_2602.1.0/2025-12-15-20225758472/ET_etna_2/ET_etna_2-armv8-qnx8-opt/ET_etna_2_armv8_qnx_qcc12_opt_etna_config_251215_093629_2fb59919cc-fs_Full.tar.gz"
-      upload:
-        # server: "https://artifactory-02.boschdevcloud.com"
-        base_path: $(artifactory_base_path) # "mpc4-generic-release-local/plant_delivery/" # FVG4_2602.1.2_DV_1B_B2/
+        img_path: "rbadas-shared-generic-dev-local/core/ET_2602.3.1/2026-01-22-21232879612/ET_etna_2/ET_etna_2-armv8-qnx8-opt/ET_etna_2_armv8_qnx_qcc12_opt_etna_config_260120_114111_afed81de27-fs_Full.tar.gz"
       OneBox_generation: true
       TwoBox_generation: true
-
+      
 - name: ARTIFACT_TYPES
   displayName: Artifact types to upload to Artifactory
   type: object
