@@ -621,7 +621,7 @@ libiconv.so.1
 #/usr/bin/curl=curl
 
 /usr/sbin/dumper=dumper
-/usr/sbin/slm=slm
+#/usr/sbin/slm=slm
 /usr/sbin/coreinfo=coreinfo
 /usr/sbin/random=random
 /usr/sbin/tracelogger=tracelogger
