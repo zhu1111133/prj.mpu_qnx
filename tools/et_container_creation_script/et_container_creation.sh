@@ -100,13 +100,13 @@ if [ -f "$INPUT_IMG_PATH" ] ; then
     # Input is a tar.gz file, extract it
     echo "Extracting tar.gz: $INPUT_IMG_PATH"
     tar -xzf "$INPUT_IMG_PATH" -C $BASE_TMP_PATH/
-    IMG_PACKAGES_DIR="$BASE_TMP_PATH/img_packages.tar.gz"
+    IMG_PACKAGES_DIR="$(find $BASE_TMP_PATH/ -name img_packages.tar.gz)"
     # extract the first time if instead  of folder img_packages we have the img_packages.tar.gz
     # extract again 
     if [ -f "$IMG_PACKAGES_DIR" ] && [ ! -d "$TMP_PATH" ]; then
         # img_packages.tar.gz exists in the directory, extract it
         echo "Found img_packages.tar.gz in $INPUT_IMG_PATH, extracting..."
-        tar -xzf "${INPUT_IMG_PATH}/img_packages.tar.gz" -C "$BASE_TMP_PATH/"
+        tar -xzf "${IMG_PACKAGES_DIR}" -C "$BASE_TMP_PATH/"
         echo "Extracted to: $BASE_TMP_PATH/"
     fi 
 fi
