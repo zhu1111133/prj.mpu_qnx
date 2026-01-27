@@ -38,6 +38,6 @@ jobs:
         displayName: 'Download artifacts from Artifactory'
       - task: Cache@2
         inputs:
-          key: 'rbadas_et_${{ parameters.VARIANT.name }}_v1'
+          key: 'rbadas_et_${{ parameters.VARIANT.name }}_v$(Build.BuildId)'
           path: $(Build.ArtifactStagingDirectory)/downloaded_artifacts/${{ parameters.VARIANT.name }}
           cacheHitVar: 'CACHE_HIT'
