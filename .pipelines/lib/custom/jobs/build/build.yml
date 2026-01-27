@@ -175,7 +175,7 @@ steps:
     preserveTimestamp: true
   condition: eq(variables.BUILD_LOG_EXISTS, 'true')
 
-- template: ../../../sofa/jobs/utils/publish_artifacts.yml
+- template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
   parameters:
     artifact_name: BUILD_${{ parameters.VARIANT.name }}
     path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
