@@ -29,11 +29,11 @@ variables:
 
 # Variables for coverage threshold
   - name: C0_THRESHOLD_PERCENTAGE
-    value: 75
+    value: 100
   - name: C1_THRESHOLD_PERCENTAGE
-    value: 75
+    value: 100
   - name: MCDC_THRESHOLD_PERCENTAGE
-    value: 75
+    value: 100
 
 # Variables for build machine pool
   - name: default_pool
