@@ -52,11 +52,6 @@ jobs:
           fi
           if [ -d "$UPLOAD_DIR/2box" ]; then
             echo "✅ Found 2Box artifacts"
-            set -x
-            echo $(artifactory_base_path)
-            echo "DEBUG: Full VARIANT object:"
-            echo '${{ convertToJson(parameters.VARIANT) }}'
-            echo ${{ parameters.VARIANT.et_container_generation.upload.base_path }}
             jf rt u \
               --url="$ARTIFACTORY02_SERVER_URL" \
               --user="$ARTIFACTORY02_USER" \
