@@ -43,20 +43,27 @@ jobs:
 
           if [ -d "$UPLOAD_DIR/1box" ]; then
             echo "✅ Found 1Box artifacts"
-            set -x
+            ARTIFACTORY_PATH_1B="$(artifactory_base_path)/${{ parameters.SW_RELEASE_VERSION }}_1B_B2/"
+            echo "📤 Uploading to: ${ARTIFACTORY02_SERVER_URL}${ARTIFACTORY_PATH_1B}"
+            echo "📁 Source: $UPLOAD_DIR/1box/"
             jf rt u \
               --url="$ARTIFACTORY02_SERVER_URL" \
               --user="$ARTIFACTORY02_USER" \
               --password="$ARTIFACTORY02_TOKEN" \
-              "$UPLOAD_DIR/1box/**" "$(artifactory_base_path)/${{ parameters.SW_RELEASE_VERSION }}_1B_B2/"
+              --flat=true \
+              "$UPLOAD_DIR/1box/**" "${ARTIFACTORY_PATH_2B}"
           fi
           if [ -d "$UPLOAD_DIR/2box" ]; then
             echo "✅ Found 2Box artifacts"
+            ARTIFACTORY_PATH_2B="$(artifactory_base_path)/${{ parameters.SW_RELEASE_VERSION }}_2B_B2/"
+            echo "📤 Uploading to: ${ARTIFACTORY02_SERVER_URL}${ARTIFACTORY_PATH_2B}"
+            echo "📁 Source: $UPLOAD_DIR/2box/"
             jf rt u \
               --url="$ARTIFACTORY02_SERVER_URL" \
               --user="$ARTIFACTORY02_USER" \
               --password="$ARTIFACTORY02_TOKEN" \
-              "$UPLOAD_DIR/2box/**" "$(artifactory_base_path)/${{ parameters.SW_RELEASE_VERSION }}_2B_B2/"
+              --flat=true \
+              "$UPLOAD_DIR/2box/**" "${ARTIFACTORY_PATH_2B}"
           fi
           
           echo "✅ All artifacts uploaded successfully to JFrog!"
