@@ -46,13 +46,11 @@ jobs:
             ARTIFACTORY_PATH_1B="$(artifactory_base_path)${{ parameters.SW_RELEASE_VERSION }}_1B_B2/"
             echo "📤 Uploading to: ${ARTIFACTORY02_SERVER_URL}${ARTIFACTORY_PATH_1B}"
             echo "📁 Source: $UPLOAD_DIR/1box/"
-            set -x
             jf rt u \
               --url="$ARTIFACTORY02_SERVER_URL" \
               --user="$ARTIFACTORY02_USER" \
               --password="$ARTIFACTORY02_TOKEN" \
               --flat=true \
-              --verbose \
               "$UPLOAD_DIR/1box/**" "$(artifactory_base_path)${{ parameters.SW_RELEASE_VERSION }}_1B_B2/"
           fi
           if [ -d "$UPLOAD_DIR/2box" ]; then
@@ -60,13 +58,11 @@ jobs:
             ARTIFACTORY_PATH_2B="$(artifactory_base_path)${{ parameters.SW_RELEASE_VERSION }}_2B_B2/"
             echo "📤 Uploading to: ${ARTIFACTORY02_SERVER_URL}${ARTIFACTORY_PATH_2B}"
             echo "📁 Source: $UPLOAD_DIR/2box/"
-            set -x
             jf rt u \
               --url="$ARTIFACTORY02_SERVER_URL" \
               --user="$ARTIFACTORY02_USER" \
               --password="$ARTIFACTORY02_TOKEN" \
               --flat=true \
-              --verbose \
               "$UPLOAD_DIR/2box/**" "$(artifactory_base_path)${{ parameters.SW_RELEASE_VERSION }}_2B_B2/"
           fi
           
