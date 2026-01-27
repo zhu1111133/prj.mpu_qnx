@@ -27,6 +27,7 @@ steps:
       echo "##[section]Run dafuq tool for ${{ parameters.VARIANT.name }}"
       set -exo pipefail
       bash tools/dafuq_tool/run_dafuq.sh
+      ls -larth $(Build.Repository.LocalPath)/build/
     displayName: Run dafuq tool for ${{ parameters.VARIANT.name }}
 
   - task: CopyFiles@2
@@ -35,7 +36,7 @@ steps:
       SourceFolder: $(Build.Repository.LocalPath)/build/
       Contents: |
         metrics_mpc4_base_b1_rel_app/**
-        coco_gcc_ppj_mpc4_base_b1_rel_app/test_output/**
+        coco_gcc/test_output/**
         coco_ghsarm_ppj_mpc4_base_b1_rel_app/test_output/**
       TargetFolder: $(Build.ArtifactStagingDirectory)/dafuq_${{parameters.VARIANT.name}}
       preserveTimestamp: true
