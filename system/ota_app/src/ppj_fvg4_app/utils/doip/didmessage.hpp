@@ -113,14 +113,16 @@ protected:
     {
         Bool bRet = Deserialzers::parseMsg(buffer);
         /* PRQA S 3230 EOF #RB_DEVIATION_PJ-W3_qacpp_3230 */
+        bRet = bRet && getValue(supplierId);
         bRet = bRet && getValue(year);
         bRet = bRet && getValue(month);
         bRet = bRet && getValue(day);
-        bRet = bRet && getValue(data, 16);
+        bRet = bRet && getValue(data, 6);
         return bRet;
     }
 
 public:
+    UInt8 supplierId{};
     UInt8 year{};
     UInt8 month{};
     UInt8 day{};
@@ -147,16 +149,18 @@ class DID_F184_FingerPrintDataReadingAck : public DID_MessageBaseReadAck
 {
 public:
     DID_F184_FingerPrintDataReadingAck() = delete;
-    DID_F184_FingerPrintDataReadingAck(UInt8 inYear,
+    DID_F184_FingerPrintDataReadingAck(UInt8 inSupplier,
+                                       UInt8 inYear,
                                        UInt8 inMonth,
                                        UInt8 inDay,
                                        Vector<UInt8> inData)
-        : DID_MessageBaseReadAck{DID_SOFTWARE_FINGERPRINT}, year{inYear}, month{inMonth}, day{inDay}, data(std::move(inData))
+        : DID_MessageBaseReadAck{DID_SOFTWARE_FINGERPRINT}, supplierId{inSupplier}, year{inYear}, month{inMonth}, day{inDay}, data(std::move(inData))
     {
     }
 
     Vector<UInt8> serialzeMsg() override
     {
+        std::ignore = setValue(supplierId);
         std::ignore = setValue(year);
         std::ignore = setValue(month);
         std::ignore = setValue(day);
@@ -166,6 +170,7 @@ public:
 
     Vector<UInt8> getPayload() override
     {
+        std::ignore = setValue(supplierId);
         std::ignore = setValue(year);
         std::ignore = setValue(month);
         std::ignore = setValue(day);
@@ -174,6 +179,7 @@ public:
     }
 
 public:
+    UInt8 supplierId{};
     UInt8 year{};
     UInt8 month{};
     UInt8 day{};
