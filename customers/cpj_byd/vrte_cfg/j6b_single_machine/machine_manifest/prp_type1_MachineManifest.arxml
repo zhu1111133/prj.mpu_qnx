@@ -972,10 +972,10 @@
                                 <SD GID="actionListTimeout">30</SD>
                                 <SD GID="safeMemoryInMB">5</SD>
                                 <SD GID="loadDiagMonitorIf">false</SD>
-								<SD GID="loadEcuResetIf">true</SD>
+                                <SD GID="loadEcuResetIf">true</SD>
                                 <SD GID="loadUpdateAllowedIfAndUpdateRequestIf">false</SD>
                                 <SD GID="loadNetworkStateIf">false</SD>
-								<SD GID="loadPhmRecoveryIf">true</SD>
+                                <SD GID="loadPhmRecoveryIf">true</SD>
                               </SDG>
                               <SDG GID="StateMachineDefinitions">
                                 <SDG-CAPTION>
@@ -1561,7 +1561,7 @@
                         </DLT-CONTEXT-REF-CONDITIONAL>
                       </CONTEXTS>
                     </DLT-APPLICATION>
-					<DLT-APPLICATION>
+                    <DLT-APPLICATION>
                       <SHORT-NAME>DltApplication_CRYP</SHORT-NAME>
                       <APPLICATION-DESCRIPTION>Crypto Daemon</APPLICATION-DESCRIPTION>
                       <APPLICATION-ID>CRYP</APPLICATION-ID>
