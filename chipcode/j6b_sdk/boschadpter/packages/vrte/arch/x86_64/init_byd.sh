@@ -1,23 +1,23 @@
+#!/bin/sh
+echo "ASW: App initialization"
 
-#!/bin/ksh
-echo "BSW: App initialization"
- 
-# Temporary remount to rw : to be fixed
-mount -o remount,rw /opt/ /opt/
- 
- 
-if [ -f /ota/target_dir/start.sh ]; then
-	echo "APP: start found, executing..."
+if [ -f /asw/target_dir/start.sh ]; then
+	echo "APP: startup found, executing..."
 	# -3 hidden feature of ESME to start all run groups without external input.
 	# Necessary to run on read-only partitions.
-	nohup /ota/target_dir/start.sh -3 > /ota/target_dir/start.log 2>&1 &
+	nohup /asw/target_dir/start.sh -3 > /asw/target_dir/start.log 2>&1 &
 else
-    echo "APP: start not found"
+	echo "APP: start not found"
 fi
+
+echo "BSW: App initialization"
+
+# Temporary remount to rw : to be fixed
+mount -o remount,rw /opt/ /opt/
 
 if [ -f /opt/vrte/etc/startup.sh ]; then
 	echo "VRTE: startup found, executing..."
 	/opt/vrte/etc/startup.sh
 else
-   echo "VRTE: startup not found"
+	echo "VRTE: startup not found"
 fi
