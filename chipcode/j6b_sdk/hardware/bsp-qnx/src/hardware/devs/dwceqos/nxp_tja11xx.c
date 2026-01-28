@@ -563,6 +563,7 @@ int tja11xx_disable_test_mode(struct dwceqos_softc *sc){
 
 	return 0;
 }
+#endif
 
 int tja11xx_get_link_status(struct dwceqos_softc *sc, struct ifdrv *ifd){
 
@@ -581,7 +582,37 @@ int tja11xx_get_link_status(struct dwceqos_softc *sc, struct ifdrv *ifd){
 
 	int value = PHY_READEXT(phy, CL45_MMD_VEND1, PHY_STATUS_REG);
 
+	printf("link status value is 0x%X\n", value);
+
 	char retval = (value & (1<<6)) >> 6;
+
+	if (copyout(&retval, ifd->ifd_data, sizeof(char))){
+		return EFAULT;
+	}
+
+	return 0;
+}
+
+int tja11xx_get_link_losses_counter(struct dwceqos_softc *sc, struct ifdrv *ifd){
+
+	printf("get link losses counter\n");
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+	
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(char)){
+		return ENOBUFS;
+	}
+
+	int value = PHY_READEXT(phy, CL45_MMD_VEND1, PHY_LINK_LOSSES);
+
+	printf("link losses value is 0x%X\n", value);
+
+	char retval = (value & (1 << 10 | 1 <<11 | 1 << 12 | 1 << 13 | 1 << 14 | 1 << 15)) >> 10; 
 
 	if (copyout(&retval, ifd->ifd_data, sizeof(char))){
 		return EFAULT;
@@ -607,6 +638,8 @@ int tja11xx_get_sqi(struct dwceqos_softc *sc, struct ifdrv *ifd){
 
 	int value = PHY_READEXT(phy, CL45_MMD_VEND1, IGNAL_QUALITY_REG);
 
+	printf("sqi value is 0x%X\n", value);
+
 	char retval = value & (1<<2 | 1<<1 | 1<<0);
 
 	if (copyout(&retval, ifd->ifd_data, sizeof(char))){
@@ -615,4 +648,263 @@ int tja11xx_get_sqi(struct dwceqos_softc *sc, struct ifdrv *ifd){
 
 	return 0;
 }
-#endif
+
+int tja11xx_get_sqi_worst(struct dwceqos_softc *sc, struct ifdrv *ifd){
+
+	printf("get sqi worst\n");
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+	
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(char)){
+		return ENOBUFS;
+	}
+
+	int value = PHY_READEXT(phy, CL45_MMD_VEND1, IGNAL_QUALITY_REG);
+
+	printf("sqi worst value is 0x%X\n", value);
+
+	char retval = (value & (1<<6 | 1<<5 | 1<<4)) >> 4;
+
+	if (copyout(&retval, ifd->ifd_data, sizeof(char))){
+		return EFAULT;
+	}
+
+	return 0;
+}
+
+int tja11xx_set_master_slave(struct dwceqos_softc *sc, struct ifdrv *ifd){
+
+	int set_value = atoi(ifd->ifd_data);
+
+	printf("enter phy set master slave %d\n", set_value);
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(char)){
+		return ENOBUFS;
+	}
+
+	int value = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_CONTROL_REG);
+
+	printf("master slave value is 0x%X\n", value);
+
+	value &= ~(0x1 << 14);
+
+	value |= (set_value << 14);
+
+	PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, PMA_CONTROL_REG, value);
+
+	value = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_CONTROL_REG);
+
+	printf("master slave value is 0x%X\n", value);
+
+	return 0;
+}
+
+int tja11xx_activate_deactivate_phy(struct dwceqos_softc *sc, struct ifdrv *ifd){
+
+	int set_value = atoi(ifd->ifd_data);
+
+	printf("enter phy activate deactivate %d\n", set_value);
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(char)){
+		return ENOBUFS;
+	}		
+
+	int register_value = PHY_READEXT(phy, CL45_MMD_PMAPMD, PORT_FUNC_ENABLE);
+	
+	printf("Before set, EPHY register value is %d\n", register_value);
+
+	register_value &= ~(0x1 << 2);
+
+	register_value |= (set_value << 2);
+
+	PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, PORT_FUNC_ENABLE, register_value);
+
+	register_value = PHY_READEXT(phy, CL45_MMD_PMAPMD, PORT_FUNC_ENABLE);
+
+	printf("After set, EPHY register value is %d\n", register_value);
+
+	int enable_value = 0x1 & (register_value >> 2);
+
+	printf("EPHY enable value is %d\n", enable_value);
+
+	return 0;
+}
+
+int tja11xx_reset(struct dwceqos_softc *sc)
+{
+	printf("enter phy reset\n");
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+
+	if (!phy) {
+		return ENODEV;
+	}
+
+	tja11xxphy_c45_soft_reset(phy);
+
+	PHY_WRITEEXT(phy, CL45_MMD_VEND1, VEND1_DEVICE_CONTROL, DEVICE_CONTROL_CONFIG_GLOBAL_EN | DEVICE_CONTROL_CONFIG_ALL_EN);
+
+	int DEVICE_CONTROL_value = PHY_READEXT(phy, CL45_MMD_VEND1, VEND1_DEVICE_CONTROL);
+
+	printf("After reset, DEVICE_CONTROL_value is 0x%X\n", DEVICE_CONTROL_value);
+
+	return 0;
+}
+
+int tja11xx_get_cable_fault(struct dwceqos_softc *sc, struct ifdrv *ifd){
+
+	printf("get cable fault\n");
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+	
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(char)){
+		return ENOBUFS;
+	}
+
+	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 1<<1);//0x8108, enable test mode
+
+	int value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_REG);
+
+	printf("CABLE_TEST_REG value is 0x%X\n", value);
+
+	phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_REG, CABLE_TEST_EN);
+	phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_REG, CABLE_TEST_START);
+
+	while(1)
+	{
+		value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_REG);
+		if(value & CABLE_TEST_VALID)
+		{
+			printf("CABLE_TEST_VALID is 0x%X\n", value);
+			break;
+		}
+		DELAY(500);
+	}	
+
+	printf("After enable, CABLE_TEST_REG value is 0x%X\n", value);
+
+	char retval = value & (1<<2 | 1<<1 | 1<<0);
+
+	if (copyout(&retval, ifd->ifd_data, sizeof(char))){
+		return EFAULT;
+	}
+
+	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 0<<1);//0x8108, disable test mode
+
+	return 0;
+}
+
+int tja11xx_get_crc_error_count(struct dwceqos_softc *sc, struct ifdrv *ifd)
+{
+	printf("get crc error count\n");
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+	
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(int)){
+		return ENOBUFS;
+	}
+
+	int value = PHY_READEXT(phy, CL45_MMD_VEND1, R_BAD_FRAME_CNT_REG);
+
+	printf("Crc error count value is 0x%X\n", value);	
+
+	if (copyout(&value, ifd->ifd_data, sizeof(int))){
+		return EFAULT;
+	}
+
+	return 0;
+}
+
+int tja11xx_get_code_error_count(struct dwceqos_softc *sc, struct ifdrv *ifd)
+{
+	printf("get code error count\n");
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+	
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(int)){
+		return ENOBUFS;
+	}
+
+	int value = PHY_READEXT(phy, CL45_MMD_VEND1, R_SYMBOL_ERROR_COUNTER);
+
+	printf("Code error count value is 0x%X\n", value);	
+
+	if (copyout(&value, ifd->ifd_data, sizeof(int))){
+		return EFAULT;
+	}
+
+	return 0;
+}
+
+int tja11xx_activate_deactivate_port(struct dwceqos_softc *sc, struct ifdrv *ifd)
+{
+	int set_value = atoi(ifd->ifd_data);
+
+	printf("enter port activate deactivate %d\n", set_value);
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(char)){
+		return ENOBUFS;
+	}		
+
+	int register_value = PHY_READEXT(phy, CL45_MMD_VEND1, PORT_CONFIG_REG);
+	
+	printf("Before set, PORT register value is 0x%X\n", register_value);
+
+	register_value &= ~(0x1 << 14);
+
+	register_value |= (set_value << 14);
+
+	PHY_WRITEEXT(phy, CL45_MMD_VEND1, PORT_CONFIG_REG, register_value);
+
+	register_value = PHY_READEXT(phy, CL45_MMD_VEND1, PORT_CONFIG_REG);
+
+	printf("After set, PORT register value is 0x%X\n", register_value);
+
+	int enable_value = 0x1 & (register_value >> 14);
+
+	printf("PORT enable value is %d\n", enable_value);
+
+	return 0;
+}
