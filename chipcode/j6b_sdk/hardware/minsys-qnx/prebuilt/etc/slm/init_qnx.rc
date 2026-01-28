@@ -144,7 +144,8 @@ service fusa /sbin/fusa
     id 1001 1001
 
 service hobot_litemmu /system/sbin/hobot_litemmu
-    board MPC4_2B_B1_B2
+    board MPC4_2B_B1
+    board MPC4_2B_B2
 
 service hb_mem_mgr /system/sbin/hb_mem_mgr
     waitfor /dev/hbmem
@@ -255,6 +256,12 @@ service remoteproctsync /system/bin/hrut_remoteproc_timesync
     depend service remoteproc
     type hrut_remoteproc_timesync_t
     id 1001 1001
+
+service pinctrl_adaption /bin/pinctrl.sh
+    depend service pinctrl
+    depend service eth_ready
+    waitfor /sys/class/boardinfo/adc_boardid
+    oneshot
 
 service ptp /system/sbin/ptp
     depend service eth_ready
