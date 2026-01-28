@@ -271,9 +271,10 @@ void VehicleDataRequester::queryMcuVehicleData()
             continue;
         }
         m_reqID++;
-        reqVehicleSpeed();
-        reqPowerMode();
-        reqMcuSoftwareVersion();
+        //CY: comment for BYD BL01, as this feature is not ready in MCU yet
+        //reqVehicleSpeed();
+        //reqPowerMode();
+        //reqMcuSoftwareVersion();
         std::this_thread::sleep_for(std::chrono::seconds(30));
     }
     Log_Info(m_paraRef.log) << "exit queryMcuVehicleData thread";

@@ -88,12 +88,14 @@ Arch patches are provided in these PRs:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/484<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/485<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/530<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/596<br>
 ```
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_qnx_hang_fix.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk/hardware/camsys/ sdk_patches/arch_patches/0001-feat-isp-RAT-10032-Optimize-Power-Bist-
 memory.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk/hardware/basesys-qnx/ sdk_patches/arch_patches/arch_ram_opt_threadstack.patch
+git apply --directory=chipcode/j6b_sdk/vdsp_fw/ sdk_patches/arch_patches/0001-fix-vdsp-J6BSOLUTIO-995-Fix-vdsp-rsc_table-addr.patch --whitespace=nowarn
 ```
 ## SECURITY patches
 Security patches were provided in this PR:<br>
@@ -117,8 +119,10 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_temp_mcu_prede
 ## ota patches
 ota patches were provided in this PR:<br>
 https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/pull/139
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/pull/605
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/02_patch_ota_generation_script.patch
 ```
 
 ## BSP V3 patches
@@ -208,6 +212,13 @@ Compile in devcontainer and build SW from root
 ./build.sh -P cpj_gwm
 ```
 
+#### cpj_jetour variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P cpj_jetour
+```
+
 #### cpj_chery variant
 Compile in devcontainer and build SW from root
 
@@ -266,10 +277,10 @@ MPU unit test framework
 =======================
   Unit test build and execution for gcc on PC
    ```bash
-   conan install . -pr:h tools/conan/profiles/ut_gcc --build=missing
-   cmake --preset ut_gcc
-   cmake --build --preset ut_gcc --target mpc4_mcu_app_all_unit_tests
-   cmake --build --preset ut_gcc --target test
+   conan install . -pr:h tools/conan/profiles/ut_gcc_ppj_fvg4 --build=missing
+   cmake --preset ut_gcc_ppj_fvg4
+   cmake --build --preset ut_gcc_ppj_fvg4 --target mpc4_mcu_app_all_unit_tests
+   cmake --build --preset ut_gcc_ppj_fvg4 --target test
    ```
 
   Coco and unit test build and execution for gcc on PC

@@ -9,4 +9,4 @@ Complete platform documentation of the OTA component.
     :maxdepth: 2
     :caption: Content
 
-    sw_requirements/ota_sw_req.rst
+    sw_requirements/ota_platform_sw_req.rst

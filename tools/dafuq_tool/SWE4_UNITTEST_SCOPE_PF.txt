@@ -1,0 +1,43 @@
+# The purpose of this file is to annotate with files via regex that dont require testing.
+# This File will be used to map a column "ASPICE_SWE4_Relevance" via the script csv_mapper.py
+# If a line starts with # it's a Comment.
+# If a line starts with ###, the string following the ### will be applied to all the following lines as comment until there is an empty line.
+# A should accept relative path to the project root and regex
+# It handles empty lines
+
+
+### testware that is not part of the release software from HSW
+test/.*
+
+### generated code is tested via unit tests of the generators
+build/.*
+
+### testware that is not part of the release software
+.*/test/.*
+
+### sourcecode form tools that is not part of the release software
+tools/.*
+tools_linux/.*
+tools_qnx/.*
+tools-bosch-proprietary/.*
+tools-bosch-shared/.*
+
+### cmake files are not in scope of unittest
+cmake/.*
+
+### Below are not the responsibility of platform
+customers/cpj_isuzu/.*
+customers/cpj_msil/.*
+customers/cpj_nissan/.*
+customers/cpj_byd/.*
+customers/cpj_cherry/.*
+customers/cpj_ghac/.*
+customers/cpj_gwm/.*
+
+### Unittest is not required on externals
+3rdparty/.*
+chipcode
+
+### built-in_quality files are not in scope of Unitttest
+built-in_quality/.*
+

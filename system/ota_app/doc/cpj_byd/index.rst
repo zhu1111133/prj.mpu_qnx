@@ -1,5 +1,5 @@
 CPJ_BYD::OTA documentation
-=========================
+===========================
 
 Complete cpj_byd documentation of the OTA component.
 
@@ -9,3 +9,4 @@ Complete cpj_byd documentation of the OTA component.
     :maxdepth: 2
     :caption: Content
 
+    sw_requirements/otaclient.rst
