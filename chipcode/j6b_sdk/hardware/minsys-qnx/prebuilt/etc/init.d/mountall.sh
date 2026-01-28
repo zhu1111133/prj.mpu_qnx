@@ -133,6 +133,7 @@ function mount_all
 		mount_part system"$slot_suffix"
 	fi
 	mount_part log
+	mount_part aos
 	record_timestamp mount
 	mount_part asw"$slot_suffix"
 	mount_part bsw"$slot_suffix"
