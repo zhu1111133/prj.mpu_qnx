@@ -172,19 +172,7 @@ function update_system_version()
 {
 	# TODO Optimize the format of the system version number, "base version + date"
 	ID_NAME=$(id -u -n)
-	# --- Get QNX SDP Version ---
-    # Attempt to get the version using the standard 'qconfig' utility.
-    qnx_version_str=""
-    if command -v qconfig &> /dev/null; then
-    	# The 'NF' in awk prints the last field, which is robust for getting the version number.
-    	qnx_version_str=$(qconfig | grep "QNX Software Development Platform" | awk '{print $(NF)}')
-	fi
-
-	# If qconfig fails, provide a fallback to avoid an empty string.
-	if [ -z "$qnx_version_str" ]; then
-    	qnx_version_str="UNKNOWN"
-	fi
-
+    qnx_version_str = "8.0.0-2.0.4"
 	version="$ID_NAME@$(hostname) ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S') QNX-SDP-${qnx_version_str}"
 	if [ -n "${TAG_NAME}" ]; then
 		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S') QNX-SDP-${qnx_version_str}"
