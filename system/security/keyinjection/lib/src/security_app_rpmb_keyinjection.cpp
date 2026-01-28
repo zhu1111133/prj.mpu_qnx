@@ -10,81 +10,197 @@ extern "C" {
 }
 #endif
 
-constexpr uint16_t KEY_PAYLOAD_SIZE = {520u};
+constexpr uint16_t KEY_PAYLOAD_SIZE = {178}; // considering maximum key size is ecdsa256 public key
 // Look Up Table for key id, key type and key size
-std::map<uint8_t, std::tuple<uint32_t, uint16_t>> KeyList = 
+std::map<uint8_t, std::tuple<uint32_t, uint16_t, uint16_t>> KeyList = 
 {
-    {0x01, std::make_tuple(TEE_TYPE_AES, 16)}, // OTA Encryption key
-    {0x02, std::make_tuple(TEE_TYPE_ECDSA_PUBLIC_KEY, 64)}, // OTA signature verification key
+    {0x01, std::make_tuple(TEE_TYPE_AES, 16, 128)}, // OTA Encryption key
+    {0x02, std::make_tuple(TEE_TYPE_ECDSA_PUBLIC_KEY, 178, 256)}, // OTA signature verification key
 };
-uint16_t key_len = 0;
-uint8_t keyid = 0;
-uint8_t l_InjectedPayload[KEY_PAYLOAD_SIZE]  {0u};
+
 
 namespace security_app {
+KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int64_t f_key_result)
+{
+    KeyInjectHandle::E_rpmb_keyinject_ret_value retValue;
+    switch(f_key_result)
+    {
+        case HBST_STORE_ERR_GENERIC:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_GENERIC;
+        break;
 
-    uint8_t KeyInjectHandle::InitKeyInjection(uint8_t* f_key_payload) {
-        memcpy(f_key_payload, &l_InjectedPayload[0], KEY_PAYLOAD_SIZE);
+        case HBST_STORE_ERR_PARAM:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_PARAM_ERROR;
+        break;
+
+        case HBST_STORE_ERR_KEYPATH:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_KEYPATH_ERROR;
+        break;
+
+        case HBST_STORE_ERR_MALLOC:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_MALLOC;
+        break;
+
+        case HBST_STORE_ERR_FILEOPEN:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_FILEOPEN;
+        break;
+
+        case HBST_STORE_ERR_DELFILE:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_DELFILE;
+        break;
+
+        case HBST_STORE_ERR_FILEWR:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_FILEWR;
+        break;
+
+        case HBST_STORE_ERR_FILERD:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_KEYPATH_ERROR;
+        break;
+
+        case HBST_STORE_ERR_FILENULL:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_FILERD;
+        break;
+
+        case HBST_STORE_ERR_OLDFILE:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_OLDFILE;
+        break;
+
+        case HBST_STORE_ERR_BADFILE:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_BADFILE;
+        break;
+
+
+        case HBST_STORE_ERR_VERIFY:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_VERIFY;
+        break;
+
+
+        case HBST_STORE_ERR_ENCRYPT:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_ENCRYPT;
+        break;
+
+        // case HBST_STORE_ERR_FILELCK:
+        // retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_FILELCK;
+        // break;
+
+        // case HBST_STORE_ERR_FILEUNLCK:
+        // retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_FILEUNLCK;
+        // break;
+
+        case HBST_STORE_ERR_CIPHER:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_CIPHER;
+        break;
+
+        case HBST_STORE_ERR_HASH:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RPMB_ERR_HASH;
+        break;
+
+        case HBST_OK:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RESP_OK;
+        break;
+
+        default:
+        retValue = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RESP_NOT_OK;
+
+    }
+    return retValue;
+
+}
+
+    int KeyInjectHandle::InitKeyInjection(uint8_t* f_key_payload) {
+        std::cout<<"Entering InitKeyInjection"<<std::endl;
+        KeyInjectHandle::E_rpmb_keyinject_ret_value retVal;
+        uint8_t l_InjectedPayload[KEY_PAYLOAD_SIZE]  {0u};
+        memcpy(&l_InjectedPayload[0], f_key_payload , KEY_PAYLOAD_SIZE);
+        int64_t hb_res = HBST_OK;
+        std::cout<<"copied keypayload"<<std::endl;
         // extract key id, key type and key size from key_payload
         keyid = l_InjectedPayload[0];
+        key_len = ((static_cast<uint16_t>(l_InjectedPayload[1])) << 8 | (static_cast<uint16_t>(l_InjectedPayload[2])));
         // check if keyid is one of the key ids in key list
         if (KeyList.find(keyid) == KeyList.end()) {
-            // return E_KEYID_INVALID error code
+            std::cout<<"keyid not ok"<<std::endl;
+            retVal = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_KEYID_INVALID;
         }
-        key_len = ((static_cast<uint16_t>(l_InjectedPayload[1])) << 8 | (static_cast<uint16_t>(l_InjectedPayload[2])));
-
         // check if key size matched the expected size in key list corresponding to key id
-        if (key_len != std::get<1>(KeyList[keyid])) {
-            // return E_KEYSIZE_MISMATCH error code
+        else if (key_len != std::get<1>(KeyList[keyid])) {
+            std::cout<<"key_len not ok"<<std::endl;
+             retVal = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_KEY_TYPE_INVALID;
         }
         // Initialize key injection process
-        int64_t hb_res = HBST_OK;
+       else
+       {
         hb_res = hb_st_key_init(NULL, NULL);
         if (hb_res != HBST_OK) {
+            std::cout<<"hb_st_key_init not ok"<<std::endl;
+            retVal = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR;
             // return E_GENERAL_ERROR
         }
+        else{
+
+            retVal = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RESP_OK;
+        }
+      } 
         // change state variable to E_KEY_INJECT_INTO_RPMB
-        return hb_res;
+        return static_cast<int> (retVal);
     }
     
-    uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint8_t f_key_size) {
+    int KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size) {
         std::string key_file_name = STORAGE_PREFIX+std::to_string(keyid);
         int64_t hb_res = HBST_OK;
         hb_key_meta_data *key_meta_data = NULL;
+        KeyInjectHandle::E_rpmb_keyinject_ret_value retVal;
+        int64_t key_id_new = -1;
 
         if (f_key_payload == nullptr) {
-        // LOG error that pointer is null pointer.
+        retVal = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR;
         }
 
-        key_meta_data = (hb_key_meta_data*)malloc(sizeof(hb_key_meta_data) +
+       else{
+         key_meta_data = (hb_key_meta_data*)malloc(sizeof(hb_key_meta_data) +
                                                 key_len);
 
         memset(key_meta_data, 0, sizeof(hb_key_meta_data) + key_len);
         key_meta_data->version = 0xbadbeef;
         key_meta_data->key_src = 0;
         key_meta_data->export_type = 0;
-        key_meta_data->key_st_type = 0b00001;
         // extract key type from key list corresponding to key id
         key_meta_data->key_type = std::get<0>(KeyList[keyid]);
-        key_meta_data->keysize = 8 * key_len; // in bits
+        // extract key size from key list corresponding to key id
+        key_meta_data->keysize = std::get<2>(KeyList[keyid]);
         key_meta_data->keydata_len = key_len;
         key_meta_data->digest_len = 0;
         key_meta_data->store_mode = SECURE_STORAGE_PRIVATE_RPMB;
+        if(TEE_TYPE_AES == key_meta_data->key_type)
+        {
+            key_meta_data->key_st_type = 0b00001;
+        }
+        else{
+            key_meta_data->key_st_type = 0b00000;
+        }
         memcpy(key_meta_data->payload, (unsigned char *)f_key_payload, f_key_size);
         hb_res = hb_st_key_store(key_file_name.c_str(), key_meta_data);
-        if (hb_res != HBST_OK) {
-            // return error code
-        }
-        return hb_res;
+        retVal = InjectKeyResult(hb_res);
+        g_respRPMB = retVal;
+
+
+    //     if (0 == static_cast<int>(retVal))
+    //     {
+    //         std::cout<<"Entering key import"<<std::endl;
+    //         key_meta_data = (hb_key_meta_data*)malloc(sizeof(hb_key_meta_data) + key_len);
+    //         if (key_meta_data == nullptr) {
+    //             hb_st_key_deinit();
+    //             std::cout<<"Key metadata is a nullptr"<<std::endl;
+    //         }
+    //         memset(key_meta_data, 0, sizeof(hb_key_meta_data)+ key_len);
+    //         key_meta_data->store_mode = SECURE_STORAGE_PRIVATE_RPMB;
+            
+    //         // Import key and get key ID
+    //         key_id_new = hb_st_keydesc_import(key_file_name.c_str(), nullptr, nullptr);
+    //         std::cout<<"key_id_new is"<<key_id_new<<std::endl;
+    //    }
     }
+    return static_cast<int> (retVal);
+}
+    
 } // namespace security_app
-
-// int main(void)
-// {
-//     uint8_t payload[5] = {0,1,2,3,4};
-//     uint8_t x=0;
-//     security_app::KeyInjectHandle KeyInjectHandle_o; 
-//     x = KeyInjectHandle_o.InitKeyInjection(&payload[0]);
-//     x = KeyInjectHandle_o.InjectKeyIntoRPMB(&payload[0], 5);
-
-// }
