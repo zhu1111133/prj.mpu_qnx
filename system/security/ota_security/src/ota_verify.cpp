@@ -372,6 +372,17 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
     if (ecdsa_hex.size() >= CERT_SIGNATURE_OFFSET + CERT_SIGNATURE_SIZE) {
         cert_signature_buffer.assign(ecdsa_hex.begin() + CERT_SIGNATURE_OFFSET, 
                                    ecdsa_hex.begin() + CERT_SIGNATURE_OFFSET + CERT_SIGNATURE_SIZE);
+        
+        // Print the extracted certificate signature
+        Log_Debug(m_paraRef.log) << "Extracted certificate signature (" << cert_signature_buffer.size() << " bytes): ";
+        for (size_t i = 0; i < cert_signature_buffer.size(); ++i) {
+            Log_Debug(m_paraRef.log) << "0x" << std::setfill('0') << std::setw(2) << std::hex 
+                      << static_cast<int>(cert_signature_buffer[i]);
+            if (i < cert_signature_buffer.size() - 1) {
+                Log_Debug(m_paraRef.log) << " ";
+            }
+        }
+        Log_Debug(m_paraRef.log) << std::dec << std::endl;
     } else {
         Log_Debug(m_paraRef.log)  << "ECDSA data too small for certificate signature extraction\n";
         return SignatureVerifyResult::E_CERT_SIGNATURE_EXTRACTION_FAIL;
@@ -381,6 +392,17 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
     std::vector<uint8_t> user_cert_buffer;
     if (ecdsa_hex.size() >= CERT_CONTENT_END_OFFSET + 1) {
         user_cert_buffer.assign(ecdsa_hex.begin(), ecdsa_hex.end() - CERT_SIGNATURE_SIZE - 3);
+        
+        // Print the extracted user certificate buffer
+        Log_Debug(m_paraRef.log) << "Extracted user certificate buffer (" << user_cert_buffer.size() << " bytes): ";
+        for (size_t i = 0; i < user_cert_buffer.size(); ++i) {
+            Log_Debug(m_paraRef.log) << "0x" << std::setfill('0') << std::setw(2) << std::hex 
+                      << static_cast<int>(user_cert_buffer[i]);
+            if (i < user_cert_buffer.size() - 1) {
+                Log_Debug(m_paraRef.log) << " ";
+            }
+        }
+        Log_Debug(m_paraRef.log) << std::dec << std::endl;
     } else {
         Log_Debug(m_paraRef.log)  << "ECDSA data too small for content extraction\n";
         return SignatureVerifyResult::E_CONTENT_EXTRACTION_FAIL;
@@ -395,6 +417,17 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
         return SignatureVerifyResult::E_USER_CERT_HASH_FAIL;
     }
 
+    // Print the calculated user certificate hash
+    Log_Debug(m_paraRef.log) << "Calculated user certificate hash (" << user_cert_hash.size() << " bytes): ";
+    for (size_t i = 0; i < user_cert_hash.size(); ++i) {
+        Log_Debug(m_paraRef.log) << "0x" << std::setfill('0') << std::setw(2) << std::hex 
+                  << static_cast<int>(user_cert_hash[i]);
+        if (i < user_cert_hash.size() - 1) {
+            Log_Debug(m_paraRef.log) << " ";
+        }
+    }
+    Log_Debug(m_paraRef.log) << std::dec << std::endl;
+
 
     // Step 4: Verify certificate signature using hardcodedroot public key
     EcdsaVerifyResult verify_result = hsm_engine_pkey_ecdsa_verify(m_paraRef,
@@ -403,7 +436,7 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
         reinterpret_cast<const unsigned char *>(user_cert_hash.data()),
         user_cert_hash.size(),
         g_rootPubKey,
-        (sizeof(g_rootPubKey))); //-1 to skip the first byte from root public key
+        (sizeof(g_rootPubKey)));
 
     // Step 5: If certificate signature is verified, extract public key and verify container
     if (verify_result == EcdsaVerifyResult::E_SUCCESS) {
