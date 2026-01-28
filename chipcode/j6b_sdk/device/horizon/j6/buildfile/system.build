@@ -117,7 +117,7 @@
 ################################################################################################
 ### General commands
 #################################################################################################
-/bin/df=${QNX_TARGET}/aarch64le/bin/df
+#/bin/df=${QNX_TARGET}/aarch64le/bin/df
 /bin/hostname=${QNX_TARGET}/aarch64le/bin/hostname
 #/bin/on=${QNX_TARGET}/aarch64le/bin/on
 /bin/slay=${QNX_TARGET}/aarch64le/bin/slay
@@ -135,6 +135,7 @@
 /usr/bin/tftp_client=${DEPLOY_ROOTFS_DIR}/bin/tftp_client
 #/usr/bin/iperf3=${QNX_TARGET}/aarch64le/usr/bin/iperf3
 /bin/uptime=${QNX_TARGET}/aarch64le/usr/bin/uptime
+#/usr/sbin/tracelogger=${QNX_TARGET}/aarch64le/usr/sbin/tracelogger
 
 
 #[uid=0 gid=0 perms=644] /lib/smmu-cfg-j6e.so=${DEPLOY_ROOTFS_DIR}/lib/smmu-cfg-j6e.so

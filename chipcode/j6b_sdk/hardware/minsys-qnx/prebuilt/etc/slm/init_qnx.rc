@@ -25,14 +25,14 @@ service boardinfo /sbin/boardinfo
     depend service slog
     depend service secpolpush
 
-service emmc /sbin/devb-sdmmc-hobotj6x sdmmc partitions=on sdio addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk cache=5M,naming=0#@
+service emmc /sbin/devb-sdmmc-hobotj6x sdmmc partitions=on sdio addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk cache=1M,naming=0#@
     waitfor /dev/hd7
     class early
     depend service slog
     depend service secpolpush
     depend service fusa
 
-service ramdisk /sbin/devb-ram ram capacity=1 blk ramdisk=8m,cache=512k,vnode=256
+service ramdisk /sbin/devb-ram ram capacity=1 blk ramdisk=8m,cache=256k,vnode=256
     waitfor /dev/ram0
     depend service emmc
     type ramdisk_t
@@ -41,13 +41,15 @@ service ramdisk /sbin/devb-ram ram capacity=1 blk ramdisk=8m,cache=512k,vnode=25
     depend service secpolpush
 
 service mount /etc/init.d/mountall.sh mount
-    waitfor /tmp/initrc.pid
+   # waitfor /tmp/initrc.pid
     depend service emmc
     depend service ramdisk
     oneshot
     class early
     depend service slog
     depend service secpolpush
+
+
 
 service uart1 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,125
     waitfor /dev/ser1
@@ -58,14 +60,14 @@ service uart1 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,1
 service mqueue /sbin/mqueue
     waitfor /dev/mqueue
     type mqueue_t
-    class early
+    #class early
     depend service slog
     depend service secpolpush
 
 service random /usr/sbin/random
     waitfor /dev/random
     type random_t
-    class early
+    #class early
     depend service slog
     depend service secpolpush
 
@@ -77,7 +79,7 @@ service regmap /sbin/regmap
     waitfor /dev/regmap
     type regmap_t
     id 1001 1001
-    class early
+   # class early
     depend service slog
     depend service secpolpush
 
@@ -138,9 +140,9 @@ service fusa /sbin/fusa
     depend service regmap
     waitfor /dev/diag_dev
     type fusa_t
-    class early
-    depend service slog
-    depend service secpolpush
+   # class early
+    #depend service slog
+    #depend service secpolpush
     id 1001 1001
 
 service hobot_litemmu /system/sbin/hobot_litemmu

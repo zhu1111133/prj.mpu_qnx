@@ -587,7 +587,7 @@ libiconv.so.1
 ### General commands
 #################################################################################################
 /bin/confstr=confstr
-#/bin/df=df
+/bin/df=df
 #/bin/hostname=hostname
 /bin/ksh=ksh
 /bin/mount=mount

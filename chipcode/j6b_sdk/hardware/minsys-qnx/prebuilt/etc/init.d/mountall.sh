@@ -133,7 +133,10 @@ function mount_all
 		mount_part system"$slot_suffix"
 	fi
 	mount_part log
+	rm -rf /tmp/initrc.pid
+	touch /tmp/initrc.pid
 	record_timestamp mount
+	(
 	mount_part asw"$slot_suffix"
 	mount_part bsw"$slot_suffix"
 	mount_part basesystem"$slot_suffix"
@@ -143,11 +146,13 @@ function mount_all
 	#mount -ur /app
 	mkdir -p /userdata/tmp
 	mkdir -p /userdata/vrte_dlt
+	mkdir -p /log/coredump/
 	mkqnx6fs -q /dev/ram0
 	mount -t qnx6 /dev/ram0 /userdata/tmp
-	mkdir -p /log/coredump/
-	rm -rf /tmp/initrc.pid
-	touch /tmp/initrc.pid
+	)&
+	#mkdir -p /log/coredump/
+	#rm -rf /tmp/initrc.pid
+	#touch /tmp/initrc.pid
 }
 
 function create_mtd_alias
