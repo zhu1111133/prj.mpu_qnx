@@ -1,0 +1,19 @@
+# Copyright (C) 2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+---
+test_env: gTest
+da_test_platform: Debugger_SoL
+test_design_technique: requirementsbasedtesting
+automation: Automated Testing
+expected_result: see description (content field)
+precondition: see description (content field)
+instruction: see description (content field)
+postcondition: see description (content field)
+test_input: see description (content field)
+da_status: Approved
+da_feature_name: FEATURE_FV_IF

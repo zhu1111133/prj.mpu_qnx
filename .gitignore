@@ -8,6 +8,7 @@
 *.so
 _build/
 .env
+.build/
 buildinfo.txt
 conanbuild.sh
 conanbuildenv-debug-armv8.sh
