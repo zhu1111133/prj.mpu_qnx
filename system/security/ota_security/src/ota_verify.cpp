@@ -391,7 +391,7 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
     // Step 2: Extract user certificate without signature (bytes 0-220)
     std::vector<uint8_t> user_cert_buffer;
     if (ecdsa_hex.size() >= CERT_CONTENT_END_OFFSET + 1) {
-        user_cert_buffer.assign(ecdsa_hex.begin(), ecdsa_hex.end() - CERT_SIGNATURE_SIZE - 3);
+        user_cert_buffer.assign(ecdsa_hex.begin(), ecdsa_hex.end() - CERT_SIGNATURE_SIZE - 3 - CERT_SIGNATURE_SIZE);
         
         // Print the extracted user certificate buffer
         Log_Debug(m_paraRef.log) << "Extracted user certificate buffer (" << user_cert_buffer.size() << " bytes): ";
