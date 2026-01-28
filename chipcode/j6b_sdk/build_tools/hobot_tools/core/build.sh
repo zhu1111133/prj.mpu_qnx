@@ -172,7 +172,7 @@ function update_system_version()
 {
 	# TODO Optimize the format of the system version number, "base version + date"
 	ID_NAME=$(id -u -n)
-    qnx_version_str = "8.0.0-2.0.4"
+    qnx_version_str="8.0.0-2.0.4"
 	version="$ID_NAME@$(hostname) ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S') QNX-SDP-${qnx_version_str}"
 	if [ -n "${TAG_NAME}" ]; then
 		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S') QNX-SDP-${qnx_version_str}"
