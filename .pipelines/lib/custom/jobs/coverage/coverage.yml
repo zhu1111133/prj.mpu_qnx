@@ -64,7 +64,7 @@ steps:
         VARIANT: ${{ parameters.VARIANT }}
 
   - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
-    - template: ../../../sofa/jobs/utils/download_and_prepare_release_artifacts.yml
+    - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_release_artifacts.yml
       parameters:
         USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
         VARIANT: ${{ parameters.VARIANT }}
@@ -96,7 +96,7 @@ steps:
       TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.COVERAGE_VARIANT }}
       preserveTimestamp: true
 
-  - template: ../../../sofa/jobs/utils/publish_artifacts.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
     parameters:
       artifact_name: coverage_${{ parameters.COVERAGE_VARIANT }}
       path: $(Build.ArtifactStagingDirectory)/${{ parameters.COVERAGE_VARIANT }}

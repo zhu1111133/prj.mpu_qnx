@@ -47,7 +47,7 @@ variables:
     value: onsite_ci_agents_linux
   - name: small_pool
     value: vmss-ubuntu-mpc4fw-small
-  - template: ../vars/containers.yml
+  - template: /.pipelines/vars/containers.yml
 
 resources:
   containers:
@@ -95,7 +95,7 @@ stages:
             displayName: Throw error message
             condition: failed()
 
-  - template: ../lib/sofa/stages/check_file_change.yml
+  - template: /.pipelines/lib/sofa/stages/check_file_change.yml
 
   - stage: jira_issue_checker
     displayName: Run Jira Issue Checker Scan
@@ -114,7 +114,7 @@ stages:
           - checkout: self
             clean: true
             path: $(code_repo_name)
-          - template: ../lib/sofa/steps/utils/login_github_cli.yml
+          - template: /.pipelines/lib/sofa/steps/utils/login_github_cli.yml
           - bash: |
               set -eo pipefail
               pullRequestId=$(echo $(Build.SourceBranch) | grep -oP 'refs/pull/\K\d+(?=/merge)')
