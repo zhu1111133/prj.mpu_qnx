@@ -293,7 +293,6 @@ service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
     depend service global_time
     depend service fusa
     type camsys_t
-    class early
     id 1001 1001    
 
 service bootloader_log /system/sbin/bootloader_log
