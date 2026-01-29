@@ -252,7 +252,6 @@ service remoteproc /system/sbin/remoteproc
     depend service hb_mem_mgr
     depend service interrupt
     type remoteproc_t
-    class late
     id 1001 1001
 
 service remoteproctsync /system/bin/hrut_remoteproc_timesync
@@ -292,9 +291,9 @@ service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
     depend service reset
     depend service pinctrl
     depend service global_time
-    #depend service fusa
+    depend service fusa
     type camsys_t
-    class late
+    class early
     id 1001 1001    
 
 service bootloader_log /system/sbin/bootloader_log
@@ -361,5 +360,5 @@ service fusa_period_sh /system/bin/fusa_period_open.sh
 
 service reboot_ipc /usr/sbin/reboot_ipc
     depend service regmap
-    waitfor /sys/kernel/debug/reboot_reason/reboot_reason
+    waitfor /sys/kernel/debug/reboot_reason/reboot_reason 200
     type reboot_ipc_t
