@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""
+KMS-Aware partitions.py Wrapper
+
+This script wraps the original partitions.py to automatically select the correct
+partition configuration directory based on PART_BUILD_WITH_KMS_KEYS environment variable.
+
+Usage:
+    python3 partitions_kms_wrapper.py [original partitions.py arguments]
+
+Environment Variables:
+    PART_BUILD_WITH_KMS_KEYS - Set to 'y' for KMS mode, 'n' for local mode
+    
+KMS Mode (PART_BUILD_WITH_KMS_KEYS=y):
+    - Uses partition_config_files/sub_config_kms/
+    - Expects pre-signed images in ${PRODUCT_IMAGE_DIR}
+    - No pre_cmd execution
+    
+Local Mode (PART_BUILD_WITH_KMS_KEYS=n or unset):
+    - Uses partition_config_files/sub_config/
+    - Executes pre_cmd for on-demand signing
+    - Uses ${TARGET_DEPLOY_DIR}
+"""
+
+import os
+import sys
+import subprocess
+import json
+
+
+def validate_kms_signed_images():
+    """Validate that all required KMS-signed images exist in PRODUCT_IMAGE_DIR"""
+    product_dir = os.getenv('PRODUCT_IMAGE_DIR')
+    if not product_dir:
+        print("[ERROR] PRODUCT_IMAGE_DIR environment variable not set")
+        return False
+    
+    required_images = [
+        'bl31.img', 'bl31_r.img',
+        'optee.img', 'optee_r.img',
+        'uboot.img', 'uboot_r.img',
+        'acore_cfg.img', 'acore_cfg_r.img',
+        'vbmeta.img', 'vbmeta_r.img'
+    ]
+    
+    missing_images = []
+    for img in required_images:
+        img_path = os.path.join(product_dir, img)
+        if not os.path.exists(img_path):
+            missing_images.append(img)
+    
+    if missing_images:
+        print(f"[ERROR] Missing KMS-signed images in {product_dir}:")
+        for img in missing_images:
+            print(f"  ✗ {img}")
+        print("\nEnsure sign_secure_boot_images() completed successfully")
+        print("before running partitions.py in KMS mode")
+        return False
+    
+    print(f"[INFO] ✓ All KMS-signed images found in {product_dir}")
+    return True
+
+
+def setup_partition_config_dir():
+    """
+    Setup the correct partition config directory based on KMS mode
+    
+    Returns:
+        str: Path to partition config directory
+    """
+    kms_mode = os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n').lower()
+    
+    # Get base partition config directory
+    partition_config_base = os.getenv('SRC_PARTITION_CONFIG_DIR')
+    if not partition_config_base:
+        # Fallback to finding it relative to script location
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        sdk_root = os.path.abspath(os.path.join(script_dir, '../../../..'))
+        partition_config_base = os.path.join(
+            sdk_root, 'device/horizon/j6/partition_config_files'
+        )
+    
+    if kms_mode == 'y':
+        sub_config_dir = os.path.join(partition_config_base, 'sub_config_kms')
+        print(f"[INFO] KMS Mode: Using {sub_config_dir}")
+        
+        # Validate KMS signed images exist
+        if not validate_kms_signed_images():
+            sys.exit(1)
+    else:
+        sub_config_dir = os.path.join(partition_config_base, 'sub_config')
+        print(f"[INFO] Local Mode: Using {sub_config_dir}")
+    
+    if not os.path.exists(sub_config_dir):
+        print(f"[ERROR] Partition config directory not found: {sub_config_dir}")
+        sys.exit(1)
+    
+    # Export the sub_config directory for use by gen_gpt.py
+    os.environ['PARTITION_SUB_CONFIG_DIR'] = sub_config_dir
+    
+    return sub_config_dir
+
+
+def modify_gpt_config_for_kms(gpt_config_path, sub_config_dir):
+    """
+    Modify GPT config JSON to point to correct sub_config directory
+    
+    Args:
+        gpt_config_path: Path to GPT configuration JSON
+        sub_config_dir: Sub-config directory to use
+    """
+    try:
+        with open(gpt_config_path, 'r') as f:
+            gpt_config = json.load(f)
+        
+        # Update sub_config paths if present
+        modified = False
+        for part_name, part_info in gpt_config.items():
+            if isinstance(part_info, dict) and 'sub_config' in part_info:
+                old_path = part_info['sub_config']
+                # Replace sub_config with sub_config_kms (or vice versa)
+                new_path = old_path.replace('/sub_config/', f'/{os.path.basename(sub_config_dir)}/')
+                if old_path != new_path:
+                    part_info['sub_config'] = new_path
+                    modified = True
+        
+        if modified:
+            # Write back modified config
+            with open(gpt_config_path, 'w') as f:
+                json.dump(gpt_config, f, indent=2)
+            print(f"[INFO] Updated GPT config to use {os.path.basename(sub_config_dir)}")
+    
+    except Exception as e:
+        print(f"[WARNING] Could not modify GPT config: {e}")
+
+
+def main():
+    """Main wrapper function"""
+    print("=" * 70)
+    print("KMS-Aware Partitions Wrapper")
+    print("=" * 70)
+    
+    # Setup partition config directory
+    sub_config_dir = setup_partition_config_dir()
+    
+    # Get path to original partitions.py
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    original_partitions = os.path.join(script_dir, 'partitions_original.py')
+    
+    if not os.path.exists(original_partitions):
+        # If wrapper is used in-place, look for original in same directory
+        original_partitions = os.path.join(script_dir, 'partitions.py')
+        if os.path.basename(__file__) == 'partitions.py':
+            print("[ERROR] Cannot find original partitions.py")
+            print("Rename this wrapper to partitions_kms_wrapper.py and")
+            print("rename original partitions.py to partitions_original.py")
+            sys.exit(1)
+    
+    # Modify GPT config if needed
+    gpt_config = os.getenv('GPT_CONFIG')
+    if gpt_config and os.path.exists(gpt_config):
+        modify_gpt_config_for_kms(gpt_config, sub_config_dir)
+    
+    # Execute original partitions.py with all original arguments
+    cmd = [sys.executable, original_partitions] + sys.argv[1:]
+    
+    print(f"[INFO] Executing: {' '.join(cmd)}")
+    print("=" * 70)
+    
+    try:
+        result = subprocess.run(cmd)
+        sys.exit(result.returncode)
+    except KeyboardInterrupt:
+        print("\n[INFO] Interrupted by user")
+        sys.exit(130)
+    except Exception as e:
+        print(f"[ERROR] Failed to execute partitions.py: {e}")
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

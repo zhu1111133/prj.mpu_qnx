@@ -4,15 +4,14 @@ from kms_sign_mcu import SigKey_use_case_id
 
 payload = b"OTA firmware test payload"
 
-# This writes the buffer to update.ecdsa
+# This writes the hex formatted buffer to update.ecdsa in out folder
 get_ota_signing(
     data=payload,
     key_use_case_id=SigKey_use_case_id.PATITION_OTA_SIGN_KEY,
 )
 
-# Now read the file and print in 0xNN format
-with open("update.ecdsa", "rb") as f:
-    buffer = f.read()
-
-print("Output buffer:")
-print(", ".join(f"0x{b:02X}" for b in buffer))
+# Read and print the update.ecdsa file from out folder
+script_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+out_file = os.path.join(script_dir, "out", "update.ecdsa")
+with open(out_file, "r") as f:
+    print(f.read())

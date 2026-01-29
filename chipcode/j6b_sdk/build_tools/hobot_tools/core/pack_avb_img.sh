@@ -9,6 +9,43 @@ exec 2>&1
 . core-utils.sh
 # end
 
+# Setup avbtool path and KMS parameters based on PART_BUILD_WITH_KMS_KEYS
+if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
+    echo "[INFO] Using KMS-aware avbtool for AVB signing"
+    # Use KMS avbtool from system/security/kms/script
+    KMS_SCRIPT_DIR="${SRC_TOP_DIR}/system/security/kms/script"
+    AVBTOOL_CMD="python3 ${KMS_SCRIPT_DIR}/avbtool.py"
+    
+    # Get KMS smartcard PIN and key ID from environment or config
+    if [ -z "${SMARTCARD_PINCODE}" ]; then
+        echo "[ERROR] SMARTCARD_PINCODE not set for KMS signing"
+        exit 1
+    fi
+    
+    # Load key ID from KMS config
+    if [ -z "${KMS_KEY_CFG_PATH}" ]; then
+        echo "[ERROR] KMS_KEY_CFG_PATH not set"
+        exit 1
+    fi
+    
+    # Extract AVB key ID from config (assuming it's in the ota_sign_keyinfo section)
+    # This matches the key use case for AVB signing
+    KMS_KEY_ID=$(grep -A 5 "\[ota_sign_keyinfo\]" "${KMS_KEY_CFG_PATH}" | grep "ota_container_sign" | cut -d'=' -f2 | tr -d ' ')
+    
+    if [ -z "${KMS_KEY_ID}" ]; then
+        echo "[ERROR] Failed to read KMS key ID from config"
+        exit 1
+    fi
+    
+    # KMS avbtool uses --pincode and --key_id parameters instead of --signing_helper_with_files
+    KMS_SIGNING_PARAMS="--pincode ${SMARTCARD_PINCODE} --key_id ${KMS_KEY_ID}"
+    echo "[INFO] KMS signing enabled with key_id=${KMS_KEY_ID}"
+else
+    echo "[INFO] Using standard avbtool with local keys"
+    AVBTOOL_CMD="python3 avbtool"
+    KMS_SIGNING_PARAMS="--signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh"
+fi
+
 function pack_avb_boot()
 {
     local part_name=$1
@@ -26,12 +63,12 @@ function pack_avb_boot()
     fi
 
     mkdir -p "${avb_out_dir}"
-    echo "avbtool add_hashtree_footer to ${part_name}.img"
-    python3 avbtool add_hash_footer \
+    echo "avbtool add_hash_footer to ${part_name}.img"
+    ${AVBTOOL_CMD} add_hash_footer \
         --partition_name "${part_basename}" \
         --partition_size "${boot_size}" \
         --image "${boot_img}" \
-        --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
+        ${KMS_SIGNING_PARAMS} \
         --output_vbmeta_image "${avb_out_dir}/vbmeta_${part_name}.img" \
         --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
         --algorithm SHA256_RSA4096
@@ -47,11 +84,11 @@ function pack_avb_fs()
 
     mkdir -p "${avb_out_dir}"
     echo "avbtool add_hashtree_footer to ${part_name}.img part_size="${part_size}" cmdline=$cmdline"
-    python3 avbtool add_hashtree_footer \
+    ${AVBTOOL_CMD} add_hashtree_footer \
         --partition_name "${part_name}" \
         --partition_size "${part_size}" \
         --image "${part_img}" \
-        --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
+        ${KMS_SIGNING_PARAMS} \
         --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
         --algorithm SHA256_RSA4096 \
         --do_not_generate_fec \
@@ -77,11 +114,11 @@ function pack_avb_system()
     mkdir -p "${avb_out_dir}"
     echo "avbtool add_hashtree_footer to ${part_name}.img part_size="${part_size}" cmdline=$cmdline"
     if [ "${is_hashtree_verity}" == "True" ]; then
-        python3 avbtool add_hashtree_footer \
+        ${AVBTOOL_CMD} add_hashtree_footer \
         --partition_name "${part_name}" \
         --partition_size "${part_size}" \
         --image "${part_img}" \
-        --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
+        ${KMS_SIGNING_PARAMS} \
         --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
         --algorithm SHA256_RSA4096 \
         --do_not_generate_fec \
@@ -141,9 +178,9 @@ function pack_avb_vbmeta()
     fi
 
     if [ "$qnx" != "y" ]; then
-        python3 avbtool make_vbmeta_image \
+        ${AVBTOOL_CMD} make_vbmeta_image \
             --output ${vbmeta_img} \
-            --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
+            ${KMS_SIGNING_PARAMS} \
             --algorithm SHA256_RSA4096 \
             --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
             --kernel_cmdline "${cmdline}" \
@@ -153,9 +190,9 @@ function pack_avb_vbmeta()
                 exit 1
             }
     else
-        python3 avbtool make_vbmeta_image \
+        ${AVBTOOL_CMD} make_vbmeta_image \
             --output ${vbmeta_img} \
-            --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
+            ${KMS_SIGNING_PARAMS} \
             --algorithm SHA256_RSA4096 \
             --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
             --kernel_cmdline "${cmdline}" \
@@ -189,9 +226,9 @@ function pack_avb_vbmeta_append()
         echo "dm-verity closed"
     fi
 
-    python3 avbtool make_vbmeta_image \
+    ${AVBTOOL_CMD} make_vbmeta_image \
         --output ${vbmeta_img} \
-        --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
+        ${KMS_SIGNING_PARAMS} \
         --algorithm SHA256_RSA4096 \
         --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
         --kernel_cmdline "${cmdline}" \

@@ -40,15 +40,22 @@ class EcupkiKmsWrapper:
 
         print_info(f"Signature and certificate generated successfully "f"(total_length={len(cert_bytes + signature_bytes)} bytes)")
 
-        # Prepare the binary buffer to write to file
+        # Prepare the binary buffer
         binary_buffer = cert_bytes + signature_bytes
 
-        # Write the binary data to the 'update.ecdsa' file
-        output_file = "update.ecdsa"
+        # Create out directory in script folder
+        script_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        out_dir = os.path.join(script_dir, "out")
+        os.makedirs(out_dir, exist_ok=True)
+
+        # Write hex formatted data to update.ecdsa file
+        output_file = os.path.join(out_dir, "update.ecdsa")
 
         try:
-            with open(output_file, "wb") as f:
-                f.write(binary_buffer)
+            hex_output = ", ".join(f"0x{b:02X}" for b in binary_buffer)
+            with open(output_file, "w") as f:
+                # f.write("Output buffer:\n")
+                f.write(hex_output)
 
             print_info(
                 f"Output file written successfully: {output_file} "

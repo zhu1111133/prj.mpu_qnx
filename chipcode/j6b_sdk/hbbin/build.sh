@@ -196,6 +196,110 @@ function clean
 	fi
 }
 
+function sign_secure_boot_images
+{
+	# Sign secure boot images (BL31, OP-TEE, U-Boot, ACFG, vbmeta)
+	# using KMS or local keys based on PART_BUILD_WITH_KMS_KEYS environment variable
+	
+	echo "=== Starting Secure Boot Image Signing ==="
+	
+	# Check if SRC_HBBIN_DIR is set
+	if [ -z "${SRC_HBBIN_DIR}" ]; then
+		echo "WARNING: SRC_HBBIN_DIR not set, cannot locate signing script"
+		echo "Skipping secure boot signing"
+		return 0
+	fi
+
+	PARTITION_TOOLS_DIR="${SRC_HBBIN_DIR}/../build_tools/hobot_tools/partition_tools"
+	SIGNING_SCRIPT="${PARTITION_TOOLS_DIR}/sign_secure_boot_images.sh"
+	
+	if [ ! -f "${SIGNING_SCRIPT}" ]; then
+		echo "WARNING: Signing script not found: ${SIGNING_SCRIPT}"
+		echo "Skipping secure boot signing. Images will NOT be signed."
+		return 0
+	fi
+	
+	# Set RB_CUSTOMER_NAME from CUSTOMER environment variable or use default
+	RB_CUSTOMER_NAME="${CUSTOMER:-${RB_CUSTOMER_NAME:-ppj_fvg4}}"
+	
+	# Export environment variables needed by signing script
+	export HR_TARGET_MODE
+	export TARGET_DEPLOY_DIR
+	export TARGET_PRODUCT_DIR
+	export RB_CUSTOMER_NAME
+
+	echo "Executing signing script: ${SIGNING_SCRIPT}"
+	
+	if bash "${SIGNING_SCRIPT}"; then
+		echo "=== Secure Boot Image Signing Completed Successfully ==="
+		return 0
+	else
+		SIGNING_EXIT_CODE=$?
+		
+		# Check if KMS mode is enabled
+		if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
+			echo ""
+			echo "╔════════════════════════════════════════════════════════════════════════╗"
+			echo "║                                                                        ║"
+			echo "║                     ❌  BUILD FAILED  ❌                               ║"
+			echo "║                                                                        ║"
+			echo "║  Reason: KMS Secure Boot Signing Failed                               ║"
+			echo "║  Exit Code: ${SIGNING_EXIT_CODE}                                                          ║"
+			echo "║                                                                        ║"
+			echo "╠════════════════════════════════════════════════════════════════════════╣"
+			echo "║                                                                        ║"
+			echo "║  Most Common Causes:                                                   ║"
+			echo "║                                                                        ║"
+			echo "║  1. 🔴 SMARTCARD NOT INSERTED                                          ║"
+			echo "║     → Insert smartcard into reader and try again                      ║"
+			echo "║                                                                        ║"
+			echo "║  2. 🔴 WRONG PIN CODE                                                  ║"
+			echo "║     → Current PIN: ${SMARTCARD_PINCODE:-NOT SET}                                         ║"
+			echo "║     → Verify PIN is correct                                            ║"
+			echo "║                                                                        ║"
+			echo "║  3. 🔴 TIMEOUT (Process hung for 60+ seconds)                          ║"
+			echo "║     → Check smartcard reader connection                               ║"
+			echo "║     → Verify KMS/HSM service is running                               ║"
+			echo "║                                                                        ║"
+			echo "║  4. 🔴 KMS SERVICE UNAVAILABLE                                         ║"
+			echo "║     → Check network connection to HSM                                 ║"
+			echo "║     → Verify KMS client library is installed                          ║"
+			echo "║                                                                        ║"
+			echo "╠════════════════════════════════════════════════════════════════════════╣"
+			echo "║                                                                        ║"
+			echo "║  To Continue:                                                          ║"
+			echo "║                                                                        ║"
+			echo "║  Option A: Fix KMS issue and rebuild                                  ║"
+			echo "║    → Insert smartcard                                                  ║"
+			echo "║    → ./build.sh -P ppj_fvg4                                            ║"
+			echo "║                                                                        ║"
+			echo "║  Option B: Build without KMS (local keys)                             ║"
+			echo "║    → unset PART_BUILD_WITH_KMS_KEYS                                    ║"
+			echo "║    → ./build.sh -P ppj_fvg4                                            ║"
+			echo "║                                                                        ║"
+			echo "║  Detailed logs: chipcode/j6b_sdk/out/debug-qnx-64/log/                ║"
+			echo "║                                                                        ║"
+			echo "╚════════════════════════════════════════════════════════════════════════╝"
+			echo ""
+			return ${SIGNING_EXIT_CODE}  # FAIL the build in KMS mode
+		else
+			echo ""
+			echo "┌────────────────────────────────────────────────────────────────────────┐"
+			echo "│ WARNING: Secure Boot Signing Failed (exit code ${SIGNING_EXIT_CODE})                   │"
+			echo "│ Continuing build without signed images (local mode)                   │"
+			echo "└────────────────────────────────────────────────────────────────────────┘"
+			echo ""
+			return 0  # Only continue in local mode
+		fi
+	fi
+}
+
+# Initialize SRC_HBBIN_DIR if not set by parent script
+if [ -z "${SRC_HBBIN_DIR}" ]; then
+	SCRIPT_SOURCE="${BASH_SOURCE[0]:-$0}"
+	SRC_HBBIN_DIR="$(cd "$(dirname "${SCRIPT_SOURCE}")" && pwd)"
+fi
+
 cd ${SRC_HBBIN_DIR}
 
 # export OUT_DIR
@@ -211,4 +315,7 @@ else
     # start to build
     echo "start to make hbbin:"
     all
+    
+    # Sign secure boot images after build completes (non-fatal)
+    sign_secure_boot_images
 fi

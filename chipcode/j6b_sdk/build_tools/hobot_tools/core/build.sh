@@ -457,7 +457,9 @@ function build_img
 		fi
 	fi
 
-	partitions.py -m "${@:1}"
+	# Use KMS-aware partition wrapper instead of direct partitions.py call
+	# This wrapper automatically selects the correct partition configuration based on PART_BUILD_WITH_KMS_KEYS
+	partitions_kms_wrapper.py -m "${@:1}"
 	if [ x"${USE_MINI_HSM}" == x"true" ];then
 		cp ${PRODUCT_IMAGE_DIR}/fpt_nose.img ${PRODUCT_IMAGE_DIR}/fpt.img
 		cp ${PRODUCT_IMAGE_DIR}/SBL_nose.img ${PRODUCT_IMAGE_DIR}/SBL.img

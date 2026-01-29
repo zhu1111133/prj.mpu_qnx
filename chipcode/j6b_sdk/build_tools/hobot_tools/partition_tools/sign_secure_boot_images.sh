@@ -1,0 +1,178 @@
+#!/bin/bash
+#
+# Secure Boot Image Signing Script
+# 
+# This script signs all secure boot images (BL31, OP-TEE, U-Boot, ACFG, vbmeta)
+# using either KMS (Key Management Service) or local keys based on the
+# PART_BUILD_WITH_KMS_KEYS environment variable.
+#
+# Usage:
+#   export PART_BUILD_WITH_KMS_KEYS=y  # Enable KMS signing
+#   export SMARTCARD_PINCODE=<pin>     # Required for KMS mode
+#   ./sign_secure_boot_images.sh
+#
+# Or:
+#   export PART_BUILD_WITH_KMS_KEYS=n  # Use local keys
+#   ./sign_secure_boot_images.sh
+#
+
+# Enable immediate exit on error for KMS mode (fail fast)
+# We want the build to STOP if smartcard is missing or PIN is wrong
+if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
+    set -e  # Exit immediately if any command fails in KMS mode
+    echo "KMS Mode: Strict error checking enabled (build will stop on signing failure)"
+fi
+
+# Get script directory
+# Use BASH_SOURCE[0] with fallback to $0 for compatibility with different invocation methods
+SCRIPT_SOURCE="${BASH_SOURCE[0]:-$0}"
+if [ -z "$SCRIPT_SOURCE" ]; then
+    echo "WARNING: Cannot determine script location, trying to use relative paths"
+    SCRIPT_DIR="$(pwd)"
+else
+    SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_SOURCE")" 2>/dev/null && pwd)"
+fi
+
+# Validate SCRIPT_DIR
+if [ -z "$SCRIPT_DIR" ]; then
+    echo "ERROR: SCRIPT_DIR could not be determined"
+    exit 1
+fi
+
+# Find project root - use cd and pwd instead of realpath for better compatibility
+# Navigate 5 levels up: partition_tools -> hobot_tools -> build_tools -> j6b_sdk -> chipcode -> prj.mpu_qnx
+PROJECT_ROOT="$(cd "${SCRIPT_DIR}/../../../../.." 2>/dev/null && pwd)"
+
+if [ -z "$PROJECT_ROOT" ] || [ ! -d "$PROJECT_ROOT" ]; then
+    echo "ERROR: Could not determine PROJECT_ROOT from SCRIPT_DIR: ${SCRIPT_DIR}"
+    exit 1
+fi
+
+# KMS signing script location
+KMS_SCRIPT_DIR="${PROJECT_ROOT}/system/security/kms/script"
+SIGNING_SCRIPT="${KMS_SCRIPT_DIR}/create_signed_images.py"
+
+# Check if signing script exists
+if [ ! -f "${SIGNING_SCRIPT}" ]; then
+    echo "WARNING: Signing script not found: ${SIGNING_SCRIPT}"
+    echo "Skipping secure boot image signing"
+    exit 0  # Exit gracefully, not an error for backward compatibility
+fi
+
+# Determine signing mode
+if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
+    SIGNING_MODE="KMS"
+    echo "=== Secure Boot Signing Mode: KMS (Hardware Security Module) ==="
+    
+    # Check for smartcard PIN in KMS mode
+    if [ -z "${SMARTCARD_PINCODE}" ] || [ "${SMARTCARD_PINCODE}" = "000000" ]; then
+        echo "ERROR: KMS mode requires valid SMARTCARD_PINCODE environment variable"
+        echo "Please set: export SMARTCARD_PINCODE=<your_pin>"
+        exit 1
+    fi
+    PINCODE_ARG="--pincode ${SMARTCARD_PINCODE}"
+else
+    SIGNING_MODE="Local"
+    echo "=== Secure Boot Signing Mode: Local Keys ==="
+    PINCODE_ARG=""
+fi
+
+# Get deployment and image paths from environment or use defaults
+DEPLOY_PATH="${TARGET_DEPLOY_DIR:-${PROJECT_ROOT}/chipcode/j6b_sdk/out/${HR_TARGET_MODE:-debug}-qnx-64/target/deploy}"
+IMAGE_PATH="${TARGET_PRODUCT_DIR:-${PROJECT_ROOT}/chipcode/j6b_sdk/out/${HR_TARGET_MODE:-debug}-qnx-64/target/product}"
+
+echo "Deploy Path: ${DEPLOY_PATH}"
+echo "Image Path: ${IMAGE_PATH}"
+echo "OEM: ${RB_CUSTOMER_NAME:-ppj_fvg4}"
+echo ""
+
+# Check if deploy path exists and has bootloader binaries
+if [ ! -d "${DEPLOY_PATH}" ]; then
+    echo "ERROR: Deploy path does not exist: ${DEPLOY_PATH}"
+    echo "Please build bootloader binaries first"
+    exit 1
+fi
+
+# OEM name (use RB_CUSTOMER_NAME if set, otherwise default to ppj_fvg4)
+OEM_NAME="${RB_CUSTOMER_NAME:-ppj_fvg4}"
+
+# List of images to sign (normal and recovery variants)
+IMAGES_TO_SIGN=(
+    "bl31"
+    "bl31_r"
+    "optee"
+    "optee_r"
+    "uboot"
+    "uboot_r"
+    "acfg"
+    "acfg_r"
+    "vbmeta"
+    "vbmeta_r"
+)
+
+# Sign each image
+SIGN_SUCCESS=0
+SIGN_FAILED=0
+
+for image in "${IMAGES_TO_SIGN[@]}"; do
+    echo "----------------------------------------"
+    echo "Signing image: ${image}"
+    echo "----------------------------------------"
+    
+    # Build signing command
+    CMD="python3 ${SIGNING_SCRIPT} \
+        --deploy_path ${DEPLOY_PATH} \
+        --image_path ${IMAGE_PATH} \
+        --oem ${OEM_NAME} \
+        --image_name ${image} \
+        ${PINCODE_ARG}"
+    
+    # Execute signing
+    if ${CMD}; then
+        echo "[SUCCESS] Signed ${image}"
+        ((SIGN_SUCCESS++))
+    else
+        EXIT_CODE=$?
+        echo "[FAILED] Failed to sign ${image} (exit code: ${EXIT_CODE})"
+        ((SIGN_FAILED++))
+        
+        # In KMS mode, fail immediately on first error
+        if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
+            echo ""
+            echo "╔════════════════════════════════════════════════════════════════╗"
+            echo "║                    KMS SIGNING FAILED                          ║"
+            echo "╚════════════════════════════════════════════════════════════════╝"
+            echo ""
+            echo "ERROR: KMS signing failed for ${image}"
+            echo ""
+            echo "Possible causes:"
+            echo "  1. Smartcard not inserted or not detected"
+            echo "  2. Wrong PIN code (SMARTCARD_PINCODE)"
+            echo "  3. KMS/HSM service unavailable"
+            echo "  4. Timeout waiting for smartcard response"
+            echo ""
+            echo "Build STOPPED to prevent using unsigned images."
+            echo ""
+            exit 1
+        fi
+    fi
+    echo ""
+done
+
+# Summary
+echo "========================================"
+echo "Secure Boot Signing Summary"
+echo "========================================"
+echo "Mode: ${SIGNING_MODE}"
+echo "Successful: ${SIGN_SUCCESS}"
+echo "Failed: ${SIGN_FAILED}"
+echo "Total: ${#IMAGES_TO_SIGN[@]}"
+echo "========================================"
+
+if [ ${SIGN_FAILED} -gt 0 ]; then
+    echo "ERROR: Some images failed to sign"
+    exit 1
+else
+    echo "SUCCESS: All secure boot images signed successfully!"
+    exit 0
+fi
