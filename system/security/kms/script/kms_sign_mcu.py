@@ -32,13 +32,14 @@ class SigKey_use_case_id(str, Enum):
 
     PATITION_IA_SIGN_KEY = "ia_sign"
     PATITION_OTA_SIGN_KEY =  "ota_container_sign"
+    SECURE_BOOT_SIGN_KEY = "sec_boot_sign"
 
 def validate_use_case(key_use_case_id: SigKey_use_case_id):
     if not isinstance(key_use_case_id, SigKey_use_case_id):
         logging.error("Invalid key_use_case_id type: %s", type(key_use_case_id))
         raise TypeError("key_use_case_id must be SigKey_use_case_id")
 
-    if key_use_case_id.value not in ("ia_sign", "ota_container_sign"):
+    if key_use_case_id.value not in ("ia_sign", "ota_container_sign", "sec_boot_sign"):
         logging.error("Unsupported key use case: %s", key_use_case_id)
         raise ValueError(f"Unsupported key use case: {key_use_case_id}")
 	
@@ -49,7 +50,12 @@ def init_smartcard_and_kmskeys(key_use_case_id: SigKey_use_case_id):
     validate_use_case(key_use_case_id)
 
     try:
-        sig_keyinfo = get_key_values("ota_sign_keyinfo")
+        # Determine config section based on use case
+        if key_use_case_id == SigKey_use_case_id.SECURE_BOOT_SIGN_KEY:
+            sig_keyinfo = get_key_values("boot_sign_keyinfo")
+        else:
+            sig_keyinfo = get_key_values("ota_sign_keyinfo")
+        
         key_id = int(sig_keyinfo[key_use_case_id])
 
         smcard_cfg = get_key_values("smartcard_info")
@@ -328,21 +334,19 @@ def init_swsigning_client(smart_card_pin: str):
 
 def get_signature_by_swsigningclient(
     data: bytes,
-    key_id: int,
+    key_use_case_id: SigKey_use_case_id,
     hash_algo: str = "SHA2_256",
-    padding_algo: str = "PKCS_V1_5",
-    smart_card_pin: str = None
+    padding_algo: str = "PKCS_V1_5"
 ) -> bytes:
     """
     Sign hash data using ESCRYPT SW Signing Client library.
     
     Args:
         data: Hash data to sign (already hashed, e.g., SHA-256 digest)
-        key_id: KMS key identifier
+        key_use_case_id: Key use case identifier (e.g., SECURE_BOOT_SIGN_KEY)
         hash_algo: Hash algorithm name (e.g., "SHA2_256", "SHA2_512")
                    See SW_SIGNING_HASH_* constants in escrypt_sw_signing_client_def.h
         padding_algo: Padding algorithm ("PKCS_V1_5", "PSS", or "ECDSA")
-        smart_card_pin: Smartcard PIN (if None, will be read from config)
     
     Returns:
         Signature as bytes
@@ -350,10 +354,8 @@ def get_signature_by_swsigningclient(
     Raises:
         RuntimeError: If signing fails
     """
-    # Get PIN from config if not provided
-    if smart_card_pin is None:
-        smcard_cfg = get_key_values("smartcard_info")
-        smart_card_pin = smcard_cfg["smartcard_pw"]
+    # Resolve key ID and PIN from config
+    key_id, smart_card_pin = init_smartcard_and_kmskeys(key_use_case_id)
     
     # Initialize SW Signing Client
     sw_signing_lib = init_swsigning_client(smart_card_pin)
