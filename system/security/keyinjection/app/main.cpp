@@ -2,12 +2,7 @@
 #include <iostream>
 #include <cstdint>
 
-int main(int argc, char *argv[])
-{
-	std::ignore = argc;
-	std::ignore = argv;
-    std::cout<<"Entering keyinjectapp"<<std::endl;
-    uint8_t g_rootPubKey[181] = {0x02,0x00, 0xB2, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0x47, 0x49, 0x4E, 0x20, 0x50, 0x55, 0x42, 
+uint8_t g_rootPubKey[181] = {0x02,0x00, 0xB2, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0x47, 0x49, 0x4E, 0x20, 0x50, 0x55, 0x42, 
                                 0x4C, 0x49, 0x43, 0x20, 0x4B, 0x45, 0x59, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x0A, 0x4D, 0x46, 0x6B, 0x77, 0x45, 
                                 0x77, 0x59, 0x48, 0x4B, 0x6F, 0x5A, 0x49, 0x7A, 0x6A, 0x30, 0x43, 0x41, 0x51, 0x59, 0x49, 0x4B, 0x6F, 0x5A, 0x49,
                                 0x7A, 0x6A, 0x30, 0x44, 0x41, 0x51, 0x63, 0x44, 0x51, 0x67, 0x41, 0x45, 0x50, 0x67, 0x73, 0x31, 0x39, 0x5A, 0x71,
@@ -18,15 +13,47 @@ int main(int argc, char *argv[])
                                 0x2F, 0x54, 0x63, 0x77, 0x3D, 0x3D, 0x0A, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x45, 0x4E, 0x44, 0x20, 0x50, 0x55, 0x42, 
                                 0x4C, 0x49, 0x43, 0x20, 0x4B, 0x45, 0x59, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x0A};
 
-    uint8_t g_InjectedKeyPayload[182] __attribute__((aligned(16))) {0u};
-    int x=0;
-    std::cout<<"payload assigned"<<std::endl;
-    security_app::KeyInjectHandle KeyInjectHandle_o; 
-    x = KeyInjectHandle_o.InitKeyInjection(&g_rootPubKey[0]);
-    std::cout<<"Return value of InitKeyInjection is"<<x<<std::endl;
-    memcpy(&g_InjectedKeyPayload[0], &g_rootPubKey[3] , KeyInjectHandle_o.key_len);
-    x = KeyInjectHandle_o.InjectKeyIntoRPMB(&g_rootPubKey[0], KeyInjectHandle_o.key_len);
-    std::cout<<"Return value of is InjectKeyIntoRPMB "<<x<<std::endl;
-    return x;
+uint8_t aes_key[19] = {0x01, 0x00, 0x10, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F};
+
+int retVal=0;
+int trigger = 1;
+int subfunction = 1; 
+
+int main(int argc, char *argv[])
+{
+	std::ignore = argc;
+	std::ignore = argv;
+    std::cout<<"Entering keyinjectapp"<<std::endl;
+    security_app::KeyInjectHandle KeyInjectHandle_o;
+    if(trigger == 1)
+    {
+        if(subfunction == 1)
+        {
+            std::cout<<"Entering subfunction 1"<<std::endl;
+            retVal = KeyInjectHandle_o.security_app_subfunc01(&aes_key[0]);
+            std::cout<<"Key injection result: "<<retVal<<std::endl;
+            subfunction = 3; // change to subfunction 3 to get key injection status
+
+        }
+        else if(subfunction == 3)
+        {
+            std::cout<<"Entering subfunction 3"<<std::endl;
+            retVal = KeyInjectHandle_o.security_app_subfunc03();
+            std::cout<<"Get key injection status result: "<<retVal<<std::endl;
+            subfunction = 0; // end of operations
+        }
+        else
+        {
+            std::cout<<"Invalid subfunction"<<std::endl;
+        }
+        trigger ++;
+    }
+
+    else{
+        // do nothing
+    }
+
+    return retVal;
     
 }
+
