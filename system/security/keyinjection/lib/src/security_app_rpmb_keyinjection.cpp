@@ -209,7 +209,7 @@ KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int
                 std::cout<<"Key metadata is a nullptr"<<std::endl;
             }
             // Import key and get key ID
-            key_id_new = hb_st_key_import(key_file_name.c_str(), nullptr, nullptr);
+            key_id_new = hb_st_key_import(key_file_name.c_str(), nullptr);
             std::cout<<"key_id_new is "<<key_id_new<<std::endl;
        }
     }

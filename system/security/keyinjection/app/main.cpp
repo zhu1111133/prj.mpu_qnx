@@ -1,7 +1,15 @@
 #include "security_app_rpmb_keyinjection.hpp"
 #include <iostream>
 #include <cstdint>
-
+#include <chrono>
+#include <thread>
+#include <cstdlib>
+#include <iostream>
+#include <stdlib.h>
+#include <unistd.h>
+#include <atomic>
+// stub values for testing 
+/******************************************/
 uint8_t g_rootPubKey[181] = {0x02,0x00, 0xB2, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0x47, 0x49, 0x4E, 0x20, 0x50, 0x55, 0x42, 
                                 0x4C, 0x49, 0x43, 0x20, 0x4B, 0x45, 0x59, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x0A, 0x4D, 0x46, 0x6B, 0x77, 0x45, 
                                 0x77, 0x59, 0x48, 0x4B, 0x6F, 0x5A, 0x49, 0x7A, 0x6A, 0x30, 0x43, 0x41, 0x51, 0x59, 0x49, 0x4B, 0x6F, 0x5A, 0x49,
@@ -18,42 +26,68 @@ uint8_t aes_key[19] = {0x01, 0x00, 0x10, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x0
 int retVal=0;
 int trigger = 1;
 int subfunction = 1; 
+/******************************************/
+namespace Executable
+{
+	static volatile std::atomic<bool> stopMain{false};
+	class KeyInjectionApp
+	{
+
+	public:
+
+		KeyInjectionApp()
+		{
+			std::cout << "[INFO] KeyInjectionApp constructor called" << std::endl;
+		}
+
+		void Init() const
+		{
+			std::cout << "[INFO] Initializing KeyInjection application" << std::endl;
+		}
+
+		void Run()
+		{
+             security_app::KeyInjectHandle KeyInjectHandle_o;
+            std::cout << "[INFO] Running KeyInjection application" << std::endl;
+            if(trigger == 1 && subfunction == 1)
+            {
+                    std::cout<<"Entering subfunction 1"<<std::endl;
+                    retVal = KeyInjectHandle_o.security_app_subfunc01(&g_rootPubKey[0]);
+                    std::cout<<"Key injection result: "<<retVal<<std::endl;
+                    subfunction = 3; // change to subfunction 3 to get key injection status
+
+            }
+            else if(trigger == 1 && subfunction == 3)
+            {
+                    std::cout<<"Entering subfunction 3"<<std::endl;
+                    retVal = KeyInjectHandle_o.security_app_subfunc03();
+                    std::cout<<"Get key injection status result: "<<retVal<<std::endl;
+                    subfunction = 0; // end of operations
+            }
+            else
+            {
+                    std::cout<<"Invalid subfunction"<<std::endl;
+                    trigger ++;
+            }
+            }
+
+		};
+	} // namespace Executable
 
 int main(int argc, char *argv[])
 {
+
 	std::ignore = argc;
 	std::ignore = argv;
-    std::cout<<"Entering keyinjectapp"<<std::endl;
-    security_app::KeyInjectHandle KeyInjectHandle_o;
-    if(trigger == 1)
-    {
-        if(subfunction == 1)
-        {
-            std::cout<<"Entering subfunction 1"<<std::endl;
-            retVal = KeyInjectHandle_o.security_app_subfunc01(&aes_key[0]);
-            std::cout<<"Key injection result: "<<retVal<<std::endl;
-            subfunction = 3; // change to subfunction 3 to get key injection status
+	Executable::KeyInjectionApp KeyInjectionApp_o;
+    KeyInjectionApp_o.Init();
 
-        }
-        else if(subfunction == 3)
-        {
-            std::cout<<"Entering subfunction 3"<<std::endl;
-            retVal = KeyInjectHandle_o.security_app_subfunc03();
-            std::cout<<"Get key injection status result: "<<retVal<<std::endl;
-            subfunction = 0; // end of operations
-        }
-        else
-        {
-            std::cout<<"Invalid subfunction"<<std::endl;
-        }
-        trigger ++;
-    }
+	// Main loop
+	while (Executable::stopMain == false)
+	{
+		KeyInjectionApp_o.Run();
+		std::this_thread::sleep_for(std::chrono::seconds(5));
+	}
 
-    else{
-        // do nothing
-    }
-
-    return retVal;
-    
+    return EXIT_SUCCESS;
 }
-
