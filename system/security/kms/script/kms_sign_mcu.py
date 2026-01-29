@@ -284,3 +284,138 @@ def get_cvccertificate_by_ecupkiclient(key_use_case_id: SigKey_use_case_id,) -> 
     kms_api.escrypt_ecupki_client_free(cert.ptr)
 
     return binascii.hexlify(cvccert_array_copy)
+
+
+def init_swsigning_client(smart_card_pin: str):
+    """
+    Initialize ESCRYPT SW Signing Client library, set PIN, return library handle
+    
+    The library is part of the ESCRYPT Client Library SDK:
+    - Library: /usr/lib/client_library_sdk/libsigningclient.so
+    - Configuration: tools-bosch-shared/docker/client_library_sdk/signingclient.conf
+    - Registered in ldconfig, can be loaded directly by name
+    """
+    try:
+        sw_signing_lib = ctypes.CDLL("libsigningclient.so")
+        logging.info("Successfully loaded SW Signing Client library")
+    except OSError as ex:
+        raise RuntimeError(
+            f"Failed to load ESCRYPT SW Signing Client library: {ex}\n"
+            "Expected: libsigningclient.so in system library path\n"
+            "Location: /usr/lib/client_library_sdk/libsigningclient.so\n"
+            "Please ensure Client Library SDK is installed (see ClientLibrarySDK_UserGuide.pdf section 5)"
+        )
+    
+    # Initialize the library
+    ret = sw_signing_lib.escrypt_sw_signing_client_init()
+    if ret != 0:
+        sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg.restype = ctypes.c_char_p
+        error_msg = sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg()
+        raise RuntimeError(f"SW Signing Client init failed: {error_msg.decode()}")
+    
+    # Set smartcard PIN
+    ret = sw_signing_lib.escrypt_sw_signing_client_setTokenPasswd(
+        ctypes.c_char_p(smart_card_pin.encode('utf-8'))
+    )
+    if ret != 0:
+        sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg.restype = ctypes.c_char_p
+        error_msg = sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg()
+        raise RuntimeError(f"Failed to set token password: {error_msg.decode()}")
+    
+    logging.info("SW Signing Client initialized successfully")
+    return sw_signing_lib
+
+
+def get_signature_by_swsigningclient(
+    data: bytes,
+    key_id: int,
+    hash_algo: str = "SHA2_256",
+    padding_algo: str = "PKCS_V1_5",
+    smart_card_pin: str = None
+) -> bytes:
+    """
+    Sign hash data using ESCRYPT SW Signing Client library.
+    
+    Args:
+        data: Hash data to sign (already hashed, e.g., SHA-256 digest)
+        key_id: KMS key identifier
+        hash_algo: Hash algorithm name (e.g., "SHA2_256", "SHA2_512")
+                   See SW_SIGNING_HASH_* constants in escrypt_sw_signing_client_def.h
+        padding_algo: Padding algorithm ("PKCS_V1_5", "PSS", or "ECDSA")
+        smart_card_pin: Smartcard PIN (if None, will be read from config)
+    
+    Returns:
+        Signature as bytes
+    
+    Raises:
+        RuntimeError: If signing fails
+    """
+    # Get PIN from config if not provided
+    if smart_card_pin is None:
+        smcard_cfg = get_key_values("smartcard_info")
+        smart_card_pin = smcard_cfg["smartcard_pw"]
+    
+    # Initialize SW Signing Client
+    sw_signing_lib = init_swsigning_client(smart_card_pin)
+    
+    # Output pointers for signature
+    signature_ptr = ctypes.POINTER(ctypes.c_uint8)()
+    signature_len = ctypes.c_uint64()
+    
+    # Set up function signature
+    sw_signing_lib.escrypt_sw_signing_client_signHashBinary.restype = ctypes.c_int32
+    sw_signing_lib.escrypt_sw_signing_client_signHashBinary.argtypes = [
+        ctypes.c_int64,                                 # keyId
+        ctypes.c_char_p,                                # hashAlgo
+        ctypes.c_char_p,                                # paddingAlgo
+        ctypes.POINTER(ctypes.c_uint8),                 # hash data
+        ctypes.c_uint64,                                # hash length
+        ctypes.POINTER(ctypes.POINTER(ctypes.c_uint8)), # signature out
+        ctypes.POINTER(ctypes.c_uint64),                # signature length out
+    ]
+    
+    # Convert data to C buffer
+    data_buf = (ctypes.c_uint8 * len(data))(*data)
+    
+    print_info(f"SW Signing Client: Signing hash with key_id={key_id}, algo={hash_algo}/{padding_algo}")
+    logging.info(
+        "Calling SW Signing Client signHashBinary(key_id=%s, hash_algo=%s, padding=%s, data_len=%d)",
+        key_id, hash_algo, padding_algo, len(data)
+    )
+    
+    # Call signing function with progress spinner
+    with with_spinner(f"Signing with SW Signing Client (key {key_id})"):
+        ret = sw_signing_lib.escrypt_sw_signing_client_signHashBinary(
+            ctypes.c_int64(key_id),
+            ctypes.c_char_p(hash_algo.encode('utf-8')),
+            ctypes.c_char_p(padding_algo.encode('utf-8')),
+            data_buf,
+            ctypes.c_uint64(len(data)),
+            ctypes.byref(signature_ptr),
+            ctypes.byref(signature_len),
+        )
+    
+    if ret != 0:
+        # Get error message
+        sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg.restype = ctypes.c_char_p
+        error_msg = sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg()
+        print_info(f"[ERROR] SW Signing Client signing failed: {error_msg.decode('utf-8')}")
+        logging.error("SW Signing Client signing failed (key_id=%s): %s", key_id, error_msg.decode('utf-8'))
+        
+        # Cleanup
+        sw_signing_lib.escrypt_sw_signing_client_cleanup()
+        raise RuntimeError(f"Signing failed: {error_msg.decode('utf-8')}")
+    
+    # Success - copy signature data
+    print_info(f"Signature generated successfully (length={signature_len.value} bytes)")
+    logging.info("Signature generated successfully (len=%d bytes, key_id=%s)", signature_len.value, key_id)
+    
+    signature = bytes(signature_ptr[:signature_len.value])
+    
+    # Free memory allocated by SW Signing Client
+    sw_signing_lib.escrypt_sw_signing_client_free(signature_ptr)
+    
+    # Cleanup library
+    sw_signing_lib.escrypt_sw_signing_client_cleanup()
+    
+    return signature
