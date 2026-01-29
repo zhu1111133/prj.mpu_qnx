@@ -14,7 +14,8 @@ sys.path.insert(0, script_dir)
 from kms_sign_mcu import (
     get_signature_by_swsigningclient,
     get_key_values,
-    print_info
+    print_info,
+    SigKey_use_case_id
 )
 
 
@@ -59,12 +60,12 @@ def sign_with_kms(data_to_sign, pincode, key_id):
         print(f"[INFO] Using SW Signing Client: hash={hash_algo}, padding={padding_algo}", file=sys.stderr)
         
         # Sign using SW Signing Client library
+        # For AVB/vbmeta signing, use secure boot key use case
         signature = get_signature_by_swsigningclient(
             data=data_to_sign,
-            key_id=key_id,
+            key_use_case_id=SigKey_use_case_id.SECURE_BOOT_SIGN_KEY,
             hash_algo=hash_algo,
-            padding_algo=padding_algo,
-            smart_card_pin=pincode
+            padding_algo=padding_algo
         )
         
         print(f"[INFO] KMS signature received (sig_len={len(signature)})", file=sys.stderr)
