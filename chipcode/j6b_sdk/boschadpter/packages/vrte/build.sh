@@ -54,10 +54,8 @@ function install_package()
 
     cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh
     
-    if [ "$RB_CUSTOMER_NAME" = "cpj_isuzu" ]; then
-        cp -f arch/$TARGET_ARCHITECTURE/init_isuzu.sh ${RB_INSTALL_PATH}/opt/init.sh
-    elif [ "$RB_CUSTOMER_NAME" = "cpj_byd" ]; then
-        cp -f arch/$TARGET_ARCHITECTURE/init_byd.sh ${RB_INSTALL_PATH}/opt/init.sh
+    if [ -f "arch/$TARGET_ARCHITECTURE/init_$RB_CUSTOMER_NAME.sh" ]; then
+        cp -f arch/$TARGET_ARCHITECTURE/init_$RB_CUSTOMER_NAME.sh ${RB_INSTALL_PATH}/opt/init.sh
     else
         cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
     fi  
