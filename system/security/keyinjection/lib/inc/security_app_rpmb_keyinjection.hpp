@@ -55,6 +55,8 @@ class KeyInjectHandle {
     E_rpmb_keyinject_ret_value InjectKeyResult(int64_t f_key_result);
     int InitKeyInjection(uint8_t* f_key_payload);
     int InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size);
+    int security_app_subfunc01(uint8_t* f_key_payload);
+    int security_app_subfunc03();
     };
 } // namespace security_app
 #endif // __SECURITY_APP_RPMB_KEYINJECTION_HPP__

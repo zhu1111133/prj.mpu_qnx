@@ -10,13 +10,14 @@ extern "C" {
 }
 #endif
 
-constexpr uint16_t KEY_PAYLOAD_SIZE = {178}; // considering maximum key size is ecdsa256 public key
+constexpr uint16_t KEY_PAYLOAD_SIZE = {181}; // considering maximum key size is ecdsa256 public key
 // Look Up Table for key id, key type and key size
 std::map<uint8_t, std::tuple<uint32_t, uint16_t, uint16_t>> KeyList = 
 {
     {0x01, std::make_tuple(TEE_TYPE_AES, 16, 128)}, // OTA Encryption key
     {0x02, std::make_tuple(TEE_TYPE_ECDSA_PUBLIC_KEY, 178, 256)}, // OTA signature verification key
 };
+uint8_t g_InjectedKeyPayload[KEY_PAYLOAD_SIZE] __attribute__((aligned(16))) {0u};
 
 
 namespace security_app {
@@ -137,7 +138,7 @@ KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int
             // return E_GENERAL_ERROR
         }
         else{
-
+            memcpy(&g_InjectedKeyPayload[0], &l_InjectedPayload[3] , key_len);
             retVal = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RESP_OK;
         }
       } 
@@ -146,6 +147,7 @@ KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int
     }
     
     int KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size) {
+        std::cout<<"Entering InjectKeyIntoRPMB"<<std::endl;
         std::string key_file_name = STORAGE_PREFIX+std::to_string(keyid);
         int64_t hb_res = HBST_OK;
         hb_key_meta_data *key_meta_data = NULL;
@@ -157,50 +159,92 @@ KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int
         }
 
        else{
+       // size_t payload_len = hb_st_skey_read(static_cast<key_serial_t>(keyid),(char *)f_key_payload, f_key_size);
+       // std::cout<<"Payload length is "<<payload_len<<std::endl;
          key_meta_data = (hb_key_meta_data*)malloc(sizeof(hb_key_meta_data) +
-                                                key_len);
+                                                f_key_size);
 
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + key_len);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + f_key_size);
         key_meta_data->version = 0xbadbeef;
         key_meta_data->key_src = 0;
         key_meta_data->export_type = 0;
+        key_meta_data->key_workspace = 0; // HSM
+        key_meta_data->keydata_len = f_key_size;
+        key_meta_data->data_type = 0;
         // extract key type from key list corresponding to key id
         key_meta_data->key_type = std::get<0>(KeyList[keyid]);
+        std::cout<<"Key type is "<< key_meta_data->key_type<<std::endl;
         // extract key size from key list corresponding to key id
         key_meta_data->keysize = std::get<2>(KeyList[keyid]);
-        key_meta_data->keydata_len = key_len;
+        std::cout<<"Key size is "<< key_meta_data->keysize<<std::endl;
         key_meta_data->digest_len = 0;
         key_meta_data->store_mode = SECURE_STORAGE_PRIVATE_RPMB;
         if(TEE_TYPE_AES == key_meta_data->key_type)
         {
             key_meta_data->key_st_type = 0b00001;
+            
         }
         else{
             key_meta_data->key_st_type = 0b00000;
         }
+        std::cout<<"Key storage type is "<< key_meta_data->key_st_type<<std::endl;
         memcpy(key_meta_data->payload, (unsigned char *)f_key_payload, f_key_size);
         hb_res = hb_st_key_store(key_file_name.c_str(), key_meta_data);
+        std::cout<<"hb_res result is "<< hb_res <<std::endl;
         retVal = InjectKeyResult(hb_res);
         g_respRPMB = retVal;
+        free(key_meta_data);
+        key_meta_data = nullptr;
+        // Deinitialize key injection process
+        hb_st_key_deinit();
 
-
-    //     if (0 == static_cast<int>(retVal))
-    //     {
-    //         std::cout<<"Entering key import"<<std::endl;
-    //         key_meta_data = (hb_key_meta_data*)malloc(sizeof(hb_key_meta_data) + key_len);
-    //         if (key_meta_data == nullptr) {
-    //             hb_st_key_deinit();
-    //             std::cout<<"Key metadata is a nullptr"<<std::endl;
-    //         }
-    //         memset(key_meta_data, 0, sizeof(hb_key_meta_data)+ key_len);
-    //         key_meta_data->store_mode = SECURE_STORAGE_PRIVATE_RPMB;
-            
-    //         // Import key and get key ID
-    //         key_id_new = hb_st_keydesc_import(key_file_name.c_str(), nullptr, nullptr);
-    //         std::cout<<"key_id_new is"<<key_id_new<<std::endl;
-    //    }
+        // stub code to test import
+        if (0 == static_cast<int>(retVal))
+        {
+            hb_st_key_init(NULL, NULL);
+            std::cout<<"Entering key import"<<std::endl;
+            key_meta_data = (hb_key_meta_data*)malloc(sizeof(hb_key_meta_data) + f_key_size);
+            if (key_meta_data == nullptr) {
+                hb_st_key_deinit();
+                std::cout<<"Key metadata is a nullptr"<<std::endl;
+            }
+            // Import key and get key ID
+            key_id_new = hb_st_key_import(key_file_name.c_str(), nullptr, nullptr);
+            std::cout<<"key_id_new is "<<key_id_new<<std::endl;
+       }
     }
+    std::cout<<" InjectKeyIntoRPMB retVal is "<< static_cast<int>(retVal) <<std::endl;
     return static_cast<int> (retVal);
 }
+
+int KeyInjectHandle::security_app_subfunc01(uint8_t* f_key_payload)
+{
+    int retVal = 0;
+    retVal = InitKeyInjection(f_key_payload);
+    if(retVal != 0)
+    {
+        // send the exact retValue to MCU via IPC
+        std::cout<<"InitKeyInjection failed with return value "<<retVal<<std::endl;
+        
+    }
+    else{
+        // send the exact retValue to MCU via IPC
+       std::cout<<"InitKeyInjection succeeded"<<std::endl;
+       retVal = InjectKeyIntoRPMB(&g_InjectedKeyPayload[0], key_len);
+
+    }
+
+    return retVal;
+}
+
+int KeyInjectHandle::security_app_subfunc03()
+{
+    int retVal = 0;
+    retVal = static_cast<int> (g_respRPMB);
+    std::cout<<"retVal is " << retVal <<std::endl;
+
+   return retVal;
+}
+
     
 } // namespace security_app
