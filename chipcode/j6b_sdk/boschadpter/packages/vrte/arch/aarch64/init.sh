@@ -15,6 +15,8 @@ fi
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
 
+nohup /opt/bin/keyinject_app > dev/slog2/stdout 2>&1
+
 #if [ -f /opt/vrte/etc/startup.sh ]; then
 #	echo "VRTE: startup found, executing..."
 #	/opt/vrte/etc/startup.sh
