@@ -232,12 +232,12 @@ Compile in devcontainer and build SW from root
 ```
 
 # To build SDK compilation (executing from root of repository)
-
 ```
 ./build/core/copy_rpu_bin_to_sdk.sh
+conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
+source _build/qnxsdp_setup.sh
 cd chipcode/j6b_sdk
-source build_tools/Compiler/qnx800/qnxsdp-env.sh
-echo "3" | make lunch (choose options j6b_mpc4_debug_defconfig)
+echo "1" | make lunch
 source envsetup.sh full
 export JLEVEL=15
 ./build.sh all

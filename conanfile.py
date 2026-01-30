@@ -66,7 +66,7 @@ class Mpc4MpuConanfile(ConanFile):
     def requirements(self):
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
             #integrate QNX toolchain
-            self.requires("qnx_toolchain/0.6.0@horizon_sdk/release")
+            self.requires("qnx_build_tools_arm/8.0.2.1.0.1.02206t202512102320l-2@compiler-team/qoshrop_exp_c2_release")
 
             # integrate VRTE packages: SDK, target and VRTEB
             self.requires("prp-class1-sdk-package-conan2/21.0.0@vrte-ci-prj13/stable")
@@ -83,8 +83,8 @@ class Mpc4MpuConanfile(ConanFile):
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
             ### QNX toolchain integration ###
             # Get the path to the qnx_toolchain package
-            qnx_dep = self.dependencies["qnx_toolchain"]
-            qnx_package_path = qnx_dep.package_folder
+            qnx_dep = self.dependencies["qnx_build_tools_arm"]
+            qnx_package_path = os.path.join(qnx_dep.package_folder, "qos802")
             
             # Create environment variable
             env = Environment()
