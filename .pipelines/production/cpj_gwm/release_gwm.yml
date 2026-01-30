@@ -63,7 +63,7 @@ parameters:
         qac_variants: ["cpj_gwm_CPP"]
         splunk_upload: false
         splunk_variant: "cpj_gwm"
-        splunk_oem: "Customer"
+        splunk_oem: "GWM"
         artifactory_upload: false
       coverity:
         enabled: true
