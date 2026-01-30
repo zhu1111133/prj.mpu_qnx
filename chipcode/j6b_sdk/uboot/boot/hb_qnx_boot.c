@@ -116,7 +116,7 @@ int hb_do_bootqnx()
 
 	bootstage_mark_name(BOOTSTAGE_ID_BOOTM_HANDOFF, "start_qnx");
 #ifdef CONFIG_BOOTSTAGE_REPORT
-	bootstage_report();
+	 bootstage_report(); 
 #endif
 
 #ifdef CONFIG_HB_SEC_ENHANCE
