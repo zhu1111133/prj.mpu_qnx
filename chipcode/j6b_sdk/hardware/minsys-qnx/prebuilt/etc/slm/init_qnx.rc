@@ -71,7 +71,7 @@ service random /usr/sbin/random
     depend service slog
     depend service secpolpush
 
-service wdtkick /system/bin/wdtkick -a 0x21090000 -t 5000 -W0x0c:0x76
+service wdtkick /system/bin/wdtkick -a 0x21090000 -t 500 -W0x0c:0x76
     type wdtkick_t
     id 1001 1001
 
