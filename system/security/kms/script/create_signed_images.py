@@ -8,25 +8,14 @@ from pathlib import Path
 import shutil
 import sys
 
-# Check if KMS signing is enabled via environment variable
-# Note: This script should only be called when PART_BUILD_WITH_KMS_KEYS=y
-KMS_ENABLED = os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n') == 'y'
-
-if not KMS_ENABLED:
-    print("[ERROR] This script should only be called when PART_BUILD_WITH_KMS_KEYS=y")
-    print("[ERROR] For non-KMS builds, signing is disabled (same as develop branch)")
-    sys.exit(1)
-
-# Import KMS exceptions
-try:
-    from kms_lib.kms.kms_exceptions import KmsError, KmsLoginError
-except ImportError:
-    print("[WARNING] kms_lib not available - KMS signing will fail")
-    KmsError = Exception
-    KmsLoginError = Exception
+# Import KMS exceptions for proper error handling
+from kms_lib.kms.kms_exceptions import KmsError, KmsLoginError
 
 current_script_dir = Path(__file__).resolve().parent
 image_configs = os.path.join(current_script_dir, "kms_sign/configs/image_configs.json")
+
+# Check if KMS signing is enabled via environment variable
+KMS_ENABLED = os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n') == 'y'
 
 
 def print_info(message):
@@ -45,9 +34,9 @@ def parse_args():
 
 def run_script(script_args):
     """Execute a subprocess command and return status"""
-    # Set timeout: 60 seconds for KMS smartcard signing
+    # Set timeout: 60 seconds for KMS mode, 30 seconds for local mode
     # This prevents hanging indefinitely waiting for smartcard
-    timeout_seconds = 60
+    timeout_seconds = 60 if KMS_ENABLED else 30
     
     try:
         result = subprocess.run(script_args, capture_output=True, text=True, timeout=timeout_seconds)
@@ -65,9 +54,12 @@ def run_script(script_args):
     except subprocess.TimeoutExpired:
         print(f"[ERROR] Command timed out after {timeout_seconds} seconds")
         print(f"This usually means:")
-        print(f"  - Smartcard is not inserted or not responding")
-        print(f"  - Wrong PIN code in config file")
-        print(f"  - KMS/HSM service is not available")
+        if KMS_ENABLED:
+            print(f"  - Smartcard is not inserted or not responding")
+            print(f"  - Wrong PIN code provided")
+            print(f"  - KMS/HSM service is not available")
+        else:
+            print(f"  - Signing tool is hanging or not responding")
         return -1
 
 
@@ -154,12 +146,23 @@ def run_signing_with_kms_error_handling(sign_cmd):
 
 
 def sign_bootloader_image(args, configs):
-    """Sign bootloader images (BL31, OP-TEE, U-Boot, ACORE_CFG) using mk_hb_img_bosch_adapted.py"""
+    """Sign bootloader images (BL31, OP-TEE, U-Boot, ACORE_CFG) using mk_hb_img_bosch_adapted.py or SDK mk_hb_img.py"""
     
-    sign_script = os.path.join(current_script_dir, "mk_hb_img_bosch_adapted.py")
-    if not os.path.exists(sign_script):
-        print(f"[ERROR] KMS signing script not found: {sign_script}")
-        return -1
+    if KMS_ENABLED:
+        print_info(f"KMS Signing Mode: ENABLED")
+        sign_script = os.path.join(current_script_dir, "mk_hb_img_bosch_adapted.py")
+        if not os.path.exists(sign_script):
+            print(f"[ERROR] KMS signing script not found: {sign_script}")
+            return -1
+    else:
+        print_info(f"KMS Signing Mode: DISABLED (using local keys)")
+        # Use SDK standard mk_hb_img.py with local keys
+        sdk_secure_tools = os.path.join(current_script_dir, "../../../../chipcode/j6b_sdk/build_tools/hobot_tools/secure_tools")
+        sign_script = os.path.join(sdk_secure_tools, "mk_hb_img.py")
+        if not os.path.exists(sign_script):
+            print(f"[ERROR] Local signing script not found: {sign_script}")
+            print(f"       Expected at: {os.path.abspath(sign_script)}")
+            return -1
     
     key_id = configs[args.oem]["key_id"]
     img_cfg = configs[args.oem].get(args.image_name)
@@ -190,10 +193,51 @@ def sign_bootloader_image(args, configs):
     sign_cmd[0] = input_img
     sign_cmd[1] = tmp_img
     
-    # KMS signing with smartcard
-    # PIN is now read from KMS config file by kms_sign_mcu.py
-    # No need to pass it via command line anymore
-    sign_cmd = ["python3", sign_script] + sign_cmd + [key_id]
+    if KMS_ENABLED:
+        # KMS signing with smartcard
+        # PIN is now read from KMS config file by kms_sign_mcu.py
+        # No need to pass it via command line anymore
+        sign_cmd = ["python3", sign_script] + sign_cmd + [key_id]
+    else:
+        # Local signing with key file - use SDK mk_hb_img.py
+        local_key_file = configs[args.oem].get("local_key_file")
+        if not local_key_file:
+            print(f"[ERROR] No local_key_file specified in config for OEM: {args.oem}")
+            return -1
+        
+        # Resolve key file path relative to config directory
+        config_dir = os.path.join(current_script_dir, "./kms_sign/configs")
+        key_file_path = os.path.join(config_dir, local_key_file)
+        key_file_path = os.path.abspath(key_file_path)
+        
+        if not os.path.exists(key_file_path):
+            print(f"[ERROR] Local key file not found: {key_file_path}")
+            return -1
+        
+        # SDK mk_hb_img.py command line: 
+        # python3 mk_hb_img.py <in> <out> <key> <load_addr> <rb_ver> <pks> <sign_type> <spl_av> <hbimg_ver> <magic> [bl31] [optee] [uboot]
+        # sign_cmd indices: [0]=in, [1]=out, [2]=load_addr, [3-6]=flags, [7]=type
+        load_addr = sign_cmd[2]
+        rollback_ver = sign_cmd[3]
+        sign_type = sign_cmd[4]
+        spl_av_ver = sign_cmd[5]
+        hbimg_ver = sign_cmd[6]
+        img_magic = sign_cmd[7]  # "BL31", "BL32", "BL33", "ACFG"
+        
+        # Determine HB Image version from image type
+        if img_magic == "ACFG":
+            hb_ver = "4"
+        else:
+            hb_ver = "3"
+        
+        # Build SDK mk_hb_img.py command
+        sign_cmd = ["python3", sign_script, input_img, tmp_img, key_file_path, 
+                    load_addr, rollback_ver, None, sign_type, spl_av_ver, hb_ver, img_magic]
+        
+        # Remove None for optional pks_filename
+        sign_cmd = [str(x) if x is not None else "" for x in sign_cmd]
+        # Filter out empty string for optional parameter
+        sign_cmd = [x for x in sign_cmd if x != ""]
     
     # Add post-hash images for ACFG
     if img_cfg[7] == "ACFG":
@@ -240,18 +284,40 @@ def sign_vbmeta_image(args, configs):
         print(f"[ERROR] Boot image not found: {input_img}")
         return -1
     
-    # Sign with KMS
-    sign_cmd = (
-        ["python3", sign_script, "add_hash_footer"]
-        + ["--partition_name", img_cfg[0]]
-        + ["--partition_size", img_cfg[2]]
-        + ["--image", input_img]
-        + ["--key", pub_key]
-        + ["--algorithm", img_cfg[3]]
-        + ["--kernel_cmdline", "bootverify"]
-        + ["--pincode", args.pincode]
-        + ["--key_id", key_id]
-    )
+    if KMS_ENABLED:
+        print_info(f"KMS Signing Mode: ENABLED for vbmeta")
+        if args.pincode == "000000":
+            print("[ERROR] KMS mode requires valid smartcard PIN")
+            return -1
+        
+        # Sign with KMS
+        sign_cmd = (
+            ["python3", sign_script, "add_hash_footer"]
+            + ["--partition_name", img_cfg[0]]
+            + ["--partition_size", img_cfg[2]]
+            + ["--image", input_img]
+            + ["--key", pub_key]
+            + ["--algorithm", img_cfg[3]]
+            + ["--kernel_cmdline", "bootverify"]
+            + ["--pincode", args.pincode]
+            + ["--key_id", key_id]
+        )
+    else:
+        print_info(f"KMS Signing Mode: DISABLED for vbmeta (using local key)")
+        if not os.path.exists(pub_key):
+            print(f"[ERROR] Public key file not found: {pub_key}")
+            return -1
+        
+        # Sign with local key
+        sign_cmd = (
+            ["python3", sign_script, "add_hash_footer"]
+            + ["--partition_name", img_cfg[0]]
+            + ["--partition_size", img_cfg[2]]
+            + ["--image", input_img]
+            + ["--key", pub_key]
+            + ["--algorithm", img_cfg[3]]
+            + ["--kernel_cmdline", "bootverify"]
+        )
     
     print_info(f"Signing boot image footer...")
     if run_script(sign_cmd) == 0:
@@ -260,16 +326,25 @@ def sign_vbmeta_image(args, configs):
         print(f"[ERROR] Failed to sign boot image: {img_cfg[0]}")
         return -1
     
-    # Re-generate vbmeta blob with KMS signing
-    regenerate_cmd = (
-        ["python3", sign_script, "make_vbmeta_image"]
-        + ["--output", vbmeta_img]
-        + ["--key", pub_key]
-        + ["--algorithm", img_cfg[3]]
-        + ["--include_descriptors_from_image", input_img]
-        + ["--pincode", args.pincode]
-        + ["--key_id", key_id]
-    )
+    # Re-generate vbmeta blob
+    if KMS_ENABLED:
+        regenerate_cmd = (
+            ["python3", sign_script, "make_vbmeta_image"]
+            + ["--output", vbmeta_img]
+            + ["--key", pub_key]
+            + ["--algorithm", img_cfg[3]]
+            + ["--include_descriptors_from_image", input_img]
+            + ["--pincode", args.pincode]
+            + ["--key_id", key_id]
+        )
+    else:
+        regenerate_cmd = (
+            ["python3", sign_script, "make_vbmeta_image"]
+            + ["--output", vbmeta_img]
+            + ["--key", pub_key]
+            + ["--algorithm", img_cfg[3]]
+            + ["--include_descriptors_from_image", input_img]
+        )
     
     print_info(f"Generating vbmeta image...")
     if run_signing_with_kms_error_handling(regenerate_cmd) == 0:
@@ -286,7 +361,7 @@ if __name__ == "__main__":
     print_info(f"=== Image Signing Tool ===")
     print_info(f"OEM: {args.oem}")
     print_info(f"Image: {args.image_name}")
-    print_info(f"KMS Mode: ENABLED")
+    print_info(f"KMS Mode: {'ENABLED' if KMS_ENABLED else 'DISABLED'}")
     
     # Load configuration
     if not os.path.exists(image_configs):
