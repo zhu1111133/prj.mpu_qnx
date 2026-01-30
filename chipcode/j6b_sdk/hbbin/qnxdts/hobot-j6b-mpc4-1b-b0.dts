@@ -26,7 +26,7 @@
 
 		ion_carveout: ion_carveout@800000000 {
 			compatible = "ion-carveout";
-			reg = <0x0 0xD0000000 0x0 0x09000000>;
+			reg = <0x0 0xD0000000 0x0 0x0E000000>;
 			status = "okay";
 		};
 
