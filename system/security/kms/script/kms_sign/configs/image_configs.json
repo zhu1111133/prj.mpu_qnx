@@ -1,6 +1,6 @@
 {
     "ppj_fvg4": {
-        "key_id": "6022721",
+        "key_id": "5473167",
         "local_key_file": "../../../../../../chipcode/j6b_sdk/device/horizon/j6/secure_keys_files/spl_rsa_common_img_priv.pem",
         "bl31": [
             "bl31/bl31.bin",
