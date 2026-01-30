@@ -1,0 +1,83 @@
+Overview
+=====================================================================
+
+Assumptions and Limitations
+---------------------------------------------------------------------
+- A PWM driver module has 2 independent PWM channels.
+
+- Support two working modes: general operation mode (PWM pulse output), input capture mode.
+- The alignment of each PWM channel is optional, optional mode: center alignment mode or edge alignment mode.
+- The period and duty cycle of each PWM channel can be configured. The following restrictions must be satisfied:
+    - The cycle configuration granularity is clk_PWM, that is, the PWM peripheral clock, and the maximum clock count value is 4294967295.
+- When the alignment mode is set to the center alignment mode, the duty cycle must meet the following requirements:
+    - The minimum setting value: 1.
+    - The maximum setting value: period - 1.
+- When the alignment mode is set to the edge alignment mode, the duty cycle must meet the following requirements:
+    - The minimum setting value: 0.
+    - The maximum setting value: period, in this case, the duty cycle is 100%.
+- Note: When using DMA to update the period and duty cycle of a PWM channel, the configuration in the EB tool must meet the following requirements:
+    - The PWM_HIGH polarity mode uses rising edge triggering.
+    - The PWM_LOW polarity mode uses falling edge triggering.
+
+Dependencies
+---------------------------------------------------------------------
+- PORT Driver: To set the port pin functionality.
+- MCU Driver: To set prescaler, system clock, and PLL.
+- DET: Default error tracer in development mode.
+- RESOURCE: The RESOURCE module is used to select microcontroller derivatives.
+- OS: The operating system module is used for operating system configuration. The module requires the operating system to retrieve application information.
+- ICU: The input capture function of PWM can capture input pulse period, duty cycle, and other information. The ICU module is required to perform this specific function.
+
+File Structure
+---------------------------------------------------------------------
+
+File List
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+* PWM Files:
+
+ * /McalCdd/Pwm/src/Pwm_Lld.c
+ * /McalCdd/Pwm/src/Pwm.c
+ * /McalCdd/Pwm/inc/Pwm_Lld.h
+ * /McalCdd/Pwm/inc/Pwm_Types.h
+ * /McalCdd/Pwm/inc/Pwm.h
+
+
+* PWM Generated Files (Taking j6b_onebox_evm as an example, determine the directory based on the specific module type.)
+
+ * Config/McalCdd/project_onebox_evm_6b/j6b_onebox_evm/output/include/Pwm_PBCfg.h
+ * Config/McalCdd/project_onebox_evm_6b/j6b_onebox_evm/output/src/Pwm_PBCfg.c
+
+
+File Relationship Diagram
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/File.png
+    :align: center
+
+Description
+---------------------------------------------------------------------
+It provides a general API interface definition for PWM users, with underlying hardware operation APIs. The driver provides initialization and control functions for the microcontroller's internal PWM (Pulse Width Modulation).
+The PWM module generates pulses with variable pulse width, allowing the selection of duty cycle and signal period.
+
+.. image:: media_en/overview.png
+    :align: center
+
+**Hardware**
+
+When the PWM channel is configured to PWM generation mode via software, it has the following main features:
+
+J6B has 1 PWM, and each PWM IP has 2 channels.
+
+- Each channel is independent and supports IRQ request and DMA request.
+- Support hardware-triggered pulse output.
+- Each channel has its own independent clock division register.
+- All channels of the same IP share one interrupt.
+- When the target edge or pulse type arrives, it will trigger an interrupt or DMA request.
+- Support DMA to update period and duty cycle.
+- Support period edge alignment mode, which can be set to edge-aligned or center-aligned.
+
+**Software Drivers**
+
+- Support CPU to update PWM channel period and duty cycle.
+- Support DMA to update PWM channel period and duty cycle.
+- Support enabling and disabling PWM interrupts and setting PWM channel interrupt functions. Supported interrupt types: rising edge, falling edge, and dual-edge.
+- Read the internal state of the PWM output signal and return it.

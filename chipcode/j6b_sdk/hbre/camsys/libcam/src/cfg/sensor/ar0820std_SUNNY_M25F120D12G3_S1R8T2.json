@@ -1,0 +1,14 @@
+{
+	"comment": "sunny ar0820 std: 2.SUNNY_M25F120D12G3_S0R8T7E0",
+	"sensor_name": "ar0820std",
+	"serial_addr": "0x40",
+	"sensor_addr": "0x18",
+	"eeprom_addr": "0x50",
+	"sensor_mode": 5,
+	"fps": 30,
+	"width": 3840,
+	"height": 2160,
+	"extra_mode": 2,
+	"config_index": 0
+}
+

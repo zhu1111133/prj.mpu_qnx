@@ -1,0 +1,62 @@
+OTA Main Function Process Introduction
+=====================================================================
+
+The MCU-side OTA service is a passive and serially executed service, which serially carries out the commands received from the Acore side. It mainly supports the execution of the following commands: obtaining the partition table, writing images, issuing write commands, and reading images.
+
+Partition Table Retrieval Operation
+---------------------------------------------------------------------
+
+Obtain the partition table command. The process is shown in the following figure. The MCU determines whether to re-read partition information from the flash according to whether the partition needs to be reloaded.
+
+.. image:: media_en/image1.png
+    :align: center
+
+- 1. The Acore sends a command to obtain the partition table to the MCU via IPC.
+- 2. Upon receiving the command, the MCU first checks whether it needs to reload the partition table. A reload is only necessary if the FPT partition has been rewritten. If no reload is needed, the MCU directly returns the current partition information stored in variables back to the Acore via IPC.
+- 3. If it is necessary to reload the partition table, the hsm_ivt and host_ivt partition information must be re-read from the flash and verified. If the verification fails, an error code is directly returned to the Acore. If the partition information read from the flash is successfully verified, the partition table is obtained again and the partition table information is sent back to the Acore.
+- 4. Once the Acore receives the returned partition table information, the process of obtaining the partition table is complete.
+
+
+Partition Writing Operation
+---------------------------------------------------------------------
+
+The image writing operation varies depending on whether signature verification is required and the type of board. The process is shown in the figure below.
+
+.. image:: media_en/image2.png
+    :align: center
+
+- 1. The A-core sends an image write command to the MCU via IPC.
+- 2. Upon receiving the image write command from the A-core, the MCU determines whether a signature verification is required based on the current Flag signature type.
+- 3. If the Flag indicates that verification is not required, the board type is checked. If it is a secure board, re-encryption may be needed depending on the image type determined by the offset.
+- 4. If signature verification is required, the corresponding image package contains 2 KB of signature data at the end. In this case, the recorded image size should exclude the 2 KB signature data, and the offset of the signature data should be recorded. When the board's lifecycle is greater than or equal to OHP, the 2 KB signature data must be used for verification; if verification fails, the operation returns immediately.
+- 5. If signature verification succeeds, the system determines whether re-encryption is required based on the image type. After successful re-encryption, the erase operation begins on the corresponding flash region at the specified offset.
+- 6. After successful erasure, the image data is written to the designated area. Upon completion, the status is sent back to the A-core, finalizing the image write operation.
+
+
+
+Command Writing Operation
+---------------------------------------------------------------------
+
+In addition to writing images, the Acore can also issue write commands, which include AB partition synchronization, main/backup partition synchronization, misc write operation, and Aon register write operation.
+
+.. image:: media_en/image3.png
+    :align: center
+
+- 1. The A-core sends a write command to the MCU via IPC.
+- 2. Upon receiving the write command from the A-core, the MCU determines whether signature verification is required based on the current Flag's signature type.
+- 3. If signature verification is required, it is performed only on the command portion of the transmitted data. The command portion ends with 2 KB of signature data. The offset of this signature data is recorded. When the board's lifecycle is greater than or equal to OHP, the 2 KB signature data is used for verification; if verification fails, the operation returns immediately.
+- 4. After successful verification, the MCU executes corresponding operations based on the command type specified in the write command, such as partition synchronization, writing to the misc partition, or writing to the AON registers.
+- 5. Upon completion of the operations, the status is sent back to the A-core, finalizing the write command process.
+
+
+Partition Reading Operation
+---------------------------------------------------------------------
+
+The MCU's image reading operation mainly reads the image from the specified partition based on the offset and length provided by the Acore and sends the data back to the Acore via IPC.
+
+.. image:: media_en/image4.png
+    :align: center
+
+- 1. The A-core sends a read image command to the MCU via IPC.
+- 2. Upon receiving the read image command from the A-core, the MCU performs a Flash read operation based on the offset and length specified in the command.
+- 3. After the Flash read operation completes, the image data read from Flash is sent back to the A-core via IPC, completing the read image operation.

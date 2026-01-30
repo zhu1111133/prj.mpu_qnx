@@ -1,0 +1,9 @@
+
+
+FAQ
+======
+
+
+**Q1:** Why does gpio_request return -16, indicating failure to request the GPIO?
+
+**A1:** This indicates that the GPIO has already been requested by a driver, so the upper layer cannot request it again. You can ignore the -16 error and operate the GPIO directly.

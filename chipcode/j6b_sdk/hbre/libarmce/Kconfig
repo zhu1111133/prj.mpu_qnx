@@ -1,0 +1,13 @@
+menu "libarmce"
+
+config HB_PKG_LIBARMCE
+    depends on HB_COMP_HBRE
+    bool "Build libarmce driver"
+    default y
+
+config HB_PKG_LIBARMCE_PATH
+    depends on HB_PKG_LIBARMCE
+    string "Path to libarmce driver"
+    default "hbre/libarmce"
+
+endmenu

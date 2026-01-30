@@ -1,0 +1,14 @@
+menu "mdma"
+
+config HB_PKG_MDMA
+    select HB_PKG_LIBFUSA
+    select HB_PKG_SMMU
+    bool "MDMA"
+    default y
+
+config HB_PKG_MDMA_PATH
+    depends on HB_PKG_MDMA
+    string "Path to mdma driver"
+    default "hardware/bsp-qnx/src/hardware/lib/dma/j6e-mdma"
+
+endmenu

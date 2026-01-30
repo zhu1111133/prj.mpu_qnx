@@ -1,0 +1,13 @@
+%C Serial driver for 8250's
+
+%C [options] [port[^shift][,irq]] &
+%C specific options:
+ -t number    Set receive FIFO trigger level (0 - 3, default: 2)
+                  0: 1 character in the FIFO
+                  1: FIFO 1/4 full
+                  2: FIFO 1/2 full
+                  3: FIFO 2 less than full
+ -T number    Set number of characters to send to transmit FIFO (0 - 255, 0: disable, default: 14)
+
+Example:
+%C -b115200 -F -ohighwater=1500,disable=rx

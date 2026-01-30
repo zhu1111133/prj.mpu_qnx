@@ -1,0 +1,17 @@
+menu "ion"
+
+config HB_PKG_ION
+    depends on HB_COMP_HARDWARE
+    select HB_PKG_LIBMISCFS
+    select HB_PKG_LIBOF
+    select HB_PKG_LIBFUSA
+    select HB_PKG_MDMA
+    bool "Build package hb_mem_mgr"
+    default y
+
+config HB_PKG_ION_PATH
+    depends on HB_PKG_ION
+    string "Path to ion driver"
+    default "hardware/basesys-qnx/ion"
+
+endmenu

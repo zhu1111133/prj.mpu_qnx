@@ -1,0 +1,107 @@
+{
+	 "comment": "1v raw12 3840x2160: ovx8d(lce fov120) + 1v raw12 1920x1536: imx623(lce fov60) -> max96718 sub_board and 4v yuv422 1920x1536: 4xisx031(longhorn fov200) -> max96724 sub-board",
+	 "deserial_0": {
+		 "deserial_name": "max96718",
+		 "deserial_addr": "0x28",
+		 "deserial_gpio": {
+			 "camerr_pin": [0, 6],
+			 "trig_pin": [7]
+		 },
+		 "poc": {
+			 "poc_addr": "0x29",
+			 "poc_map": "0x10"
+		 }
+	 },
+	 "deserial_1": {
+		"deserial_name": "max96724",
+		"deserial_addr": "0x27",
+		"deserial_gpio": {
+			"camerr_pin": [7, 8, 3, 2],
+			"trig_pin": [0]
+		},
+		"flags": 8,
+		"poc": {
+			"poc_addr": "0x28",
+			"poc_map": "0x2013"
+		}
+	 },
+	 "port_0": {
+		 "sensor_name": "ovx8dstd",
+		 "serial_addr": "0x41",
+		 "sensor_addr": "0x11",
+		 "eeprom_addr": "0x51",
+		 "sensor_mode": 5,
+		 "fps": 30,
+		 "width": 3840,
+		 "height": 2160,
+		 "extra_mode": 2,
+		 "config_index": 512,
+		 "deserial_index": 0,
+		 "deserial_port": 0
+	  },
+	 "port_1": {
+		 "sensor_name": "imx623std",
+		 "serial_addr": "0x42",
+		 "sensor_addr": "0x12",
+		 "sensor_mode": 5,
+		 "fps": 30,
+		 "width": 1920,
+		 "height": 1536,
+		 "extra_mode": 6,
+		 "config_index": 512,
+		 "deserial_index": 0,
+		 "deserial_port": 1
+	 },
+	 "port_2": {
+		"sensor_name": "isx031std",
+		"serial_addr": "0x41",
+		"sensor_addr": "0x11",
+		"sensor_mode": 1,
+		"fps": 30,
+		"width": 1920,
+		"height": 1536,
+		"extra_mode": 10,
+		"config_index": 1024,
+		"deserial_index": 1,
+		"deserial_port": 0
+	},
+	"port_3": {
+		"sensor_name": "isx031std",
+		"serial_addr": "0x42",
+		"sensor_addr": "0x12",
+		"sensor_mode": 1,
+		"fps": 30,
+		"width": 1920,
+		"height": 1536,
+		"extra_mode": 10,
+		"config_index": 1024,
+		"deserial_index": 1,
+		"deserial_port": 1
+	},
+	"port_4": {
+		"sensor_name": "isx031std",
+		"serial_addr": "0x43",
+		"sensor_addr": "0x13",
+		"sensor_mode": 1,
+		"fps": 30,
+		"width": 1920,
+		"height": 1536,
+		"extra_mode": 10,
+		"config_index": 1024,
+		"deserial_index": 1,
+		"deserial_port": 2
+	},
+	"port_5": {
+		"sensor_name": "isx031std",
+		"serial_addr": "0x44",
+		"sensor_addr": "0x14",
+		"sensor_mode": 1,
+		"fps": 30,
+		"width": 1920,
+		"height": 1536,
+		"extra_mode": 10,
+		"config_index": 1024,
+		"deserial_index": 1,
+		"deserial_port": 3
+	}
+}

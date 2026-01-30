@@ -1,0 +1,39 @@
+menu "txser-adapter"
+
+config HB_PKG_TXSER_ADAPTER
+	depends on HB_COMP_HBRE
+	select HB_PKG_LIBVPF
+	select HB_PKG_LIBCAM
+	bool "Build package libdisp"
+	default y
+
+config HB_PKG_TXSER_ADAPTER_USE_REMOTE
+	depends on HB_PKG_TXSER_ADAPTER
+	bool "Using remote packages"
+	default n
+
+config HB_PKG_TXSER_ADAPTER_VERSION
+	depends on HB_PKG_TXSER_ADAPTER
+	string "deb version"
+	default "1.0.0"
+
+config HB_PKG_TXSER_ADAPTER_DEV_DEB
+	depends on HB_PKG_TXSER_ADAPTER && !HB_PKG_TXSER_ADAPTER_USE_REMOTE
+	bool "dev-deb"
+	default y
+
+config HB_PKG_TXSER_ADAPTER_RUNTIME_DEB
+	depends on HB_PKG_TXSER_ADAPTER && !HB_PKG_TXSER_ADAPTER_USE_REMOTE
+	bool "runtime-deb"
+	default y
+
+config HB_PKG_TXSER_ADAPTER_SRC_TAR
+	depends on HB_PKG_TXSER_ADAPTER && !HB_PKG_TXSER_ADAPTER_USE_REMOTE
+	bool "src-tar"
+
+config HB_PKG_TXSER_ADAPTER_PATH
+	depends on HB_PKG_TXSER_ADAPTER && !HB_PKG_TXSER_ADAPTER_USE_REMOTE
+	string "Path to package TXSER_ADAPTER"
+	default "hbre/camsys/txser-adapter"
+
+endmenu

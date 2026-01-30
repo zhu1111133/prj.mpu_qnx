@@ -1,0 +1,14 @@
+menu "libglobaltime"
+
+config HB_PKG_LIBGLOBALTIME
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBOF
+    bool "Build libglobaltime driver"
+    default y
+
+config HB_PKG_LIBGLOBALTIME_PATH
+    depends on HB_PKG_LIBGLOBALTIME
+    string "Path to libglobaltime driver"
+    default "hardware/basesys-qnx/libglobaltime"
+
+endmenu

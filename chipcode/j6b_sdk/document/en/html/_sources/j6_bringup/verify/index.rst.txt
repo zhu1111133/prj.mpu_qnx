@@ -1,0 +1,15 @@
+.. generated toc file
+
+Bringup Verification
+=====================
+
+.. toctree::
+   :caption: Contents:
+
+   ./build_and_download_en.rst
+   ./j6_bringup_i2c_verify_en.rst
+   ./j6_bringup_mcu_verify_en.rst
+   ./j6_bringup_mcu_eth_verify_en.rst
+   ./j6_bringup_mcu_can_verify_en.rst
+   ./j6_bringup_camera_verify_en.rst
+   ./j6_bringup_mipitx_verify_en.rst

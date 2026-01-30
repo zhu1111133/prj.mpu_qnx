@@ -1,0 +1,60 @@
+概览
+=====================================================================
+
+假设和限制
+---------------------------------------------------------------------
+MCU系统每个核有2个定时器，每个定时器有4路通道，每路通道的中断独立。其中通道不支持GPT_MODE_SLEEP模式。
+
+依赖
+---------------------------------------------------------------------
+- PORT：PORT 模块用于在 Gpt 模块使用端口引脚之前配置具有所需模式的端口引脚。
+- DET：DET 模块用于启用开发错误检测。使用的 API 函数是 Det_ReportError()。
+- Common：Common模块包含所有MCAL模块所需的通用文件/定义。
+- RESOURCE：RESOURCE模块用于选择微控制器衍生产品。
+- RTE：RTE 模块用于管理 Gpt 驱动器内部的专用区域。
+- OS：操作系统模块用于操作系统配置。MCAL模块需要操作系统来检索应用信息。
+- MCU：MCU 驱动程序为其他 MCAL 软件模块所需的基本微控制器初始化、关断功能、复位和微控制器特定功能提供服务。在使用 Gpt 驱动程序之前，需要初始化时钟。
+
+文件结构
+---------------------------------------------------------------------
+
+文件列表
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+- McalCdd\\Gpt\\src\\Gpt_Lld.c
+- McalCdd\\Gpt\\inc\\Gpt_Lld.h
+- McalCdd\\Gpt\\inc\\Gpt_Types.h
+- McalCdd\\Gpt\\inc\\Gpt.h
+- McalCdd\\Gpt\\src\\Gpt.c
+- Config\\McalCdd\\gen\\Gpt\\inc\\Gpt_Cfg.h
+- Config\\McalCdd\\gen\\Gpt\\inc\\Gpt_PBcfg.h
+- Config\\McalCdd\\gen\\Gpt\\src\\Gpt_PBcfg.c
+
+gen目录名称会根据实际调整
+
+文件关系图
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image0.png
+    :align: center
+
+描述
+---------------------------------------------------------------------
+
+.. _描述:
+
+GPT子系统用于向其他驱动模块和BSW层提供timer定时计数的功能。
+
+有部分GPT硬件资源被系统模块占用，用户不可配，其中：
+
+
+
+
+1. Instance0的Channel0-1用于PredefTimer；Channel2内部预留作其他用途；Channel3用于STBM；
+
+2. Instance1的Channel0-1用于内部WDG；
+
+3. 如果需要使用Adc toggle，在GPT EB申请固定通道，并调用GPT的ADC toggle接口即可。
+
+
+.. image:: media/image1.png
+    :align: center

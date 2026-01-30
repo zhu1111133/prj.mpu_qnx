@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Hobot J6B SOC ONEBOX Camsys config source
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+#include "hobot-j6b-camsys.dtsi"
+
+&vin_vcon0 {
+	bus = <0>;
+	gpio_des = <0 480 0 0 0 0 453 0 0 0>;
+	lpwm_chn = <0>;
+    rx_phy = <1 0>;
+};
+
+&vin_vcon4 {
+    bus = <1>;
+	gpio_poc = <489 491 0>;
+	gpio_des = <487 451 456 454 0 0 454 0 0 0 490>;
+    lpwm_chn = <1>;
+    rx_phy = <1 4>;
+};
+
+&vin_vcon6 {
+	bus = <0>;
+	gpio_ser = <0 452 455 455>;
+	tx_phy = <1 0>;
+};
+
+&lpwm0 {
+	channel = <1 1 0 0>;
+};

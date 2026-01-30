@@ -1,0 +1,15 @@
+menu "timesync_sample"
+
+config HB_PKG_TIMESYNC_SAMPLE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_LIBIPCFHAL
+    select HB_PKG_LIBTIMESYNCHAL
+    bool "Build timesync sample"
+    default y
+
+config HB_PKG_TIMESYNC_SAMPLE_PATH
+    depends on HB_PKG_TIMESYNC_SAMPLE
+    string "Path to timesync sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample"
+
+endmenu

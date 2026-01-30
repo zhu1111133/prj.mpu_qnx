@@ -1,0 +1,229 @@
+# output dir
+OUT_DIR = ${MODULE_OUT_DIR}
+BUILD_X5 = n
+BUILD_J6 = y
+
+# lib version
+CAM_VERSION_MAJOR := 1
+CAM_VERSION_MINOR := 2
+CAM_VERSION_PATCH := 0
+CAM_VERSION = $(CAM_VERSION_MAJOR).$(CAM_VERSION_MINOR).$(CAM_VERSION_PATCH)
+
+# lib target
+LINKNAME = libcam.so
+LIB_NAME_A = libcam.a
+SONAME = $(LINKNAME).$(CAM_VERSION_MAJOR)
+RELNAME = $(LINKNAME).$(CAM_VERSION)
+H_FILE = $(wildcard ../include/*.h)
+
+# target files
+LIB_SO = ${OUT_DIR}/$(RELNAME)
+LIB_A = ${OUT_DIR}/$(LIB_NAME_A)
+LIB_SOV = $(OUT_DIR)/$(SONAME)
+LIB_SOLINK = $(OUT_DIR)/$(LINKNAME)
+
+# sub modules
+SUB_DIRS = sensor deserial txser tools
+SUB_CLEAN  = $(addsuffix _clean,$(SUB_DIRS))
+SUB_INSTALL = $(addsuffix _install,$(SUB_DIRS))
+SUB_VER = $(addsuffix _version,$(SUB_DIRS))
+
+# make target
+.PHONY: build install clean $(SUB_DIRS) $(SUB_CLEAN) $(SUB_INSTALL) $(SUB_VER)
+
+# build target
+OBJECT = $(LIB_SO) $(LIB_A) $(LIB_SOV) $(LIB_SOLINK)
+
+# gen .autoconfig.mk by source
+$(shell [ -d $(OUT_DIR) ] || mkdir -p $(OUT_DIR))
+CONFIG_H = ./inc/private/cam_config.h
+CONFIG_MK = ${OUT_DIR}/.autoconfig.mk
+$(shell [ -f $(CONFIG_H) ] && cat $(CONFIG_H) |grep "^#define CAM_CONFIG_" |grep -v "__CAM" |sed -e 's/#define CAM_CONFIG_//g' -e 's/[ \t(]\{1,\}/ = /g' -e 's/)//g' -e 's/\(^[A-Z0-9_]\{1,\}$$\)/\1 = y/g' > $(CONFIG_MK))
+-include $(CONFIG_MK)
+
+# source files
+CAM_IF_SRCS = $(wildcard ./src/*.c)
+CAM_COMMON_SRCS = $(filter-out $(wildcard ./common/*qnx.c), $(wildcard ./common/*.c))
+CAM_RECOV_SRCS = $(wildcard ./recov/*.c)
+CAM_DIAG_SRCS = $(wildcard ./diag/*.c) $(wildcard ./diag/*/*.c)
+CAM_SENSOR_SRCS = $(wildcard ./sensor/*.c)
+CAM_DESERIAL_SRCS = $(wildcard ./deserial/*.c)
+CAM_TXSER_SRCS = $(wildcard ./txser/*.c)
+
+# sources to build
+SRCS = $(CAM_IF_SRCS) $(CAM_COMMON_SRCS)
+SRCS += $(CAM_SENSOR_SRCS) $(CAM_DESERIAL_SRCS) $(CAM_TXSER_SRCS)
+ifeq ($(HB_PKG_LIBCAM_DIAG), y)
+CFLAGS  += -DCAM_DIAG
+SRCS += $(CAM_DIAG_SRCS)
+ifeq ($(LIBDIAG_EN), y)
+INCS += -I${SRC_PATH}/../../libfusa/include
+LIBS += -ldiaglib
+endif
+else
+SRCS_IGN += $(CAM_DIAG_SRCS)
+endif
+ifeq ($(HB_PKG_LIBCAM_RECOV), y)
+CFLAGS  += -DCAM_RECOV
+SRCS += $(CAM_RECOV_SRCS)
+else
+SRCS_IGN += $(CAM_RECOV_SRCS)
+endif
+# build params
+CFLAGS += -Wall -fPIC
+CXXFLAGS += -Wall -fPIC
+CFLAGS_DYNAMIC += -fPIC -shared
+# CFLAGS_STATIC += -rcs
+LIBS += -lpthread -ldl
+LIBS += -lcjson
+ifneq ($(DEPLOY_ROOTFS_DEV_DIR),)
+INCS += -I$(DEPLOY_ROOTFS_DEV_DIR)/usr/include/cjson
+endif
+INCS := -I. -I$(SRC_PATH)/include -I$(SRC_PATH)/src/inc -I$(SRC_PATH)/src/inc/private -I$(SRC_PATH)/src/inc/develop $(INCS)
+INCS += -I$(SRC_PATH)/../include
+
+# use libalog?
+ifeq ($(LOG_USE_ALOG), y)
+LIBS += -lalog
+CFLAGS  += $(LOG_CFG)
+endif
+
+# use libvpf?
+ifeq ($(LIBVPF_EN), y)
+LIBS += -lvpf
+INCS += -I${SRC_PATH}/../libvpf/include -I${SRC_PATH}/../libvpf/src/vpf -I${SRC_PATH}/../libvpf/src/vpf/utils
+
+ifeq ($(BUILD_J6), y)
+INCS += -I${SRC_PATH}/../libvpf/src/vpf/vin
+endif
+
+ifeq ($(BUILD_X5), y)
+INCS += -I${SRC_PATH}/../libvpf/src/vpf/vin_x5
+endif
+# LDFLAGS += -L${OUT_BUILD_DIR}/hbre/libvps/j5/vpm
+else
+CFLAGS += -DCAMERA_NOVPF
+endif
+
+# CFLAGS += -Wno-unused-variable
+# CFLAGS += -Wno-pointer-sign
+# CFLAGS += -Wno-implicit-function-declaration
+# CFLAGS += -Wno-unused-function
+
+# gcov macro
+# CFLAGS += ${GCOV_CFLAGS}
+# LDFLAGS += ${GCOV_LDFLAGS}
+
+# target macro
+CFLAGS_THIS = -DVERSION=\"${CAM_VERSION}\"
+CFLAGS_THIS += -DCAM_VERSION_MAJOR=$(CAM_VERSION_MAJOR) -DCAM_VERSION_MINOR=$(CAM_VERSION_MINOR)  -DCAM_VERSION_PATCH=$(CAM_VERSION_PATCH)
+
+# build obj files
+OBJS = $(patsubst ./%,${OUT_DIR}/%,$(SRCS:.c=.o))
+OBJS_IGN = $(patsubst ./%,${OUT_DIR}/%,$(SRCS_IGN:.c=.o))
+
+# output files for clean
+OUTS = $(OBJECT)
+OUTS += $(OBJS) $(OBJS_IGN)
+
+# make
+build: $(OBJECT) $(SUB_DIRS)
+
+$(LIB_SO): $(OBJS)
+	$(Q)mkdir -p $(abspath $(dir $@))
+	$(Q)echo CC $@
+	$(Q)$(CC) $(CFLAGS_DYNAMIC) $^ $(LDFLAGS) $(LIBS) -Wl,-soname,$(SONAME) -o $@
+
+$(LIB_SOV): $(LIB_SO)
+	$(Q)echo LN $@
+	$(Q)ln -sf $(notdir $^) $@
+
+$(LIB_SOLINK): $(LIB_SOV)
+	$(Q)echo LN $@
+	$(Q)ln -sf $(notdir $^) $@
+
+$(LIB_A): $(OBJS)
+	$(Q)mkdir -p $(abspath $(dir $@))
+	$(Q)echo AR $@
+	$(Q)$(AR) $(CFLAGS_STATIC) $@ $^
+
+${OUT_DIR}/%.o: ./%.c
+	$(Q)if [ ! -d "$(dir $@)" ]; then \
+        mkdir -p $(abspath $(dir $@)); \
+    fi
+	$(Q)echo CC $@
+	$(Q)$(CC) $(CFLAGS) $(CFLAGS_THIS) $(INCS) -c $< -o $@
+
+$(SUB_DIRS): $(LIB_SO) $(LIB_A)
+	$(Q)echo MK sub: $(notdir $@) ----
+	$(Q)$(MAKE) BUILD_OUTPUT_PATH=${OUT_DIR}/$@ -C ./$@
+	$(Q)echo MK sub: $(notdir $@) ====
+
+$(SUB_CLEAN):
+	$(Q)echo CL $(subst _clean,,$@)
+	$(Q)$(MAKE) BUILD_OUTPUT_PATH=${OUT_DIR}/$(subst _clean,,$@) -C ./$(subst _clean,,$@) clean
+
+$(SUB_INSTALL):
+	$(Q)echo INS $(subst _install,,$@)
+	$(Q)$(MAKE) BUILD_OUTPUT_PATH=${OUT_DIR}/$(subst _install,,$@) -C ./$(subst _install,,$@) install
+
+$(SUB_VER):
+	$(Q)echo VER $(subst _version,,$@)
+	$(Q)$(MAKE) BUILD_OUTPUT_PATH=${OUT_DIR}/$(subst _version,,$@) -C ./$(subst _version,,$@) version
+
+clean: $(SUB_CLEAN)
+	$(Q)echo CLEAN $(notdir $(OUTS))
+	$(Q)rm -fr ${OUTS}
+
+install: $(LIB_SO) $(SUB_INSTALL)
+#对外的库、应用程序、头文件、配置等需要拷贝至deb目录，制作deb包
+#动态库的软链接不要在编译输出目录创建，在安装目录deb中再创建，否则install会把软链接安装为实体文件
+#各动态库，应用程序的所属组、权限模式、所有者请各owner考虑，install -g设定所属组，-m设定权限模式。-o设定所有者
+#制作runtime包需要准备的文件, runtime包安装在板子上
+ifeq ($(HB_PKG_LIBCAM_RUNTIME_DEB), y)
+    # 动态库，*.so.1和*.so.1.0.1
+	$(Q)echo INS RUN $(RELNAME) $(SONAME)
+	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/lib/
+	$(Q)install $(LIB_SO) ${MODULE_RUNTIME_DIR}/usr/hobot/lib/
+	$(Q)ln -srf ${MODULE_RUNTIME_DIR}/usr/hobot/lib/$(RELNAME) \
+		${MODULE_RUNTIME_DIR}/usr/hobot/lib/$(SONAME)
+    # 服务程序
+    # 配置文件/帮助文件
+else
+	$(Q)echo "not true HB_PKG_LIBCAM_RUNTIME_DEB"
+endif
+#制作dev包需要准备的文件，dev包安装在host主机上
+ifeq ($(HB_PKG_LIBCAM_DEV_DEB), y) #制作runtime包需要准备的文件
+    # 动态库，*.so.1 *.so.1.0.1和*.so
+	$(Q)echo INS DEV $(RELNAME) $(SONAME) $(LINKNAME)
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/lib/
+	$(Q)install $(LIB_SO) ${MODULE_DEV_DIR}/usr/hobot/lib/
+	$(Q)ln -srf ${MODULE_DEV_DIR}/usr/hobot/lib/$(RELNAME) \
+		${MODULE_DEV_DIR}/usr/hobot/lib/$(SONAME)
+	$(Q)ln -srf ${MODULE_DEV_DIR}/usr/hobot/lib/$(RELNAME) \
+		${MODULE_DEV_DIR}/usr/hobot/lib/$(LINKNAME)
+    # 静态库
+	$(Q)echo INS DEV $(LIB_NAME_A)
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/lib/
+	$(Q)install $(LIB_A) ${MODULE_DEV_DIR}/usr/hobot/lib/
+    # 头文件
+	$(Q)echo INS DEV $(nodir $(H_FILE))
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/include/
+	$(Q)install ${H_FILE} ${MODULE_DEV_DIR}/usr/hobot/include/
+    # sample
+else
+	$(Q)echo "not true HB_PKG_LIBCAM_DEV_DEB"
+endif
+	@if [ -n "${OUTPUT_HBROOTFS_DIR}" ]; then \
+		echo INS RFS $(notdir $(LIB_SO)); \
+		ln -srf $(LIB_SO) ${OUTPUT_HBROOTFS_DIR}/usr/lib/${LINKNAME}; \
+		ln -srf $(LIB_SO) ${OUTPUT_HBROOTFS_DIR}/usr/lib/${SONAME}; \
+		echo INS RFS $(notdir $(H_FILE)); \
+		$(foreach name,$(H_FILE), \
+			ln -srf ${SRC_PATH}/include/$(name) ${OUTPUT_HBROOTFS_DIR}/include/$(name); \
+		) \
+	fi \
+
+version: $(SUB_VER)
+	@echo VER $(LINKNAME): $(CAM_VERSION)
+

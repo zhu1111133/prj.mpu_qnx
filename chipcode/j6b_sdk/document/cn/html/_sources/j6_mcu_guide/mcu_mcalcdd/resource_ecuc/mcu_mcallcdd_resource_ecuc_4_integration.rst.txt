@@ -1,0 +1,59 @@
+集成指导
+=====================================================================
+Resource 配置
+---------------------------------------------------------------------
+（1）根据J6X芯片类型在EB工具新建工程选择Target：
+
+.. image:: media/image0.png
+    :align: center
+
+
+
+ResourceSubderivative信息会被部分模块获取，不匹配会报错：
+
+.. image:: media/image3.png
+    :align: center
+
+EcuC 配置
+---------------------------------------------------------------------
+配置一个EcucHardware，例如：
+
+.. image:: media/image4.png
+    :align: center
+
+配置一个PartitionCollection，以及具体的Partition分配定义，例如：
+
+.. image:: media/image5.png
+    :align: center
+
+.. image:: media/image6.png
+    :align: center
+
+具体的外设模块通过reference配置项关联EcucPartition。例如：
+
+.. image:: media/image7.png
+    :align: center
+
+.. image:: media/image8.png
+    :align: center
+
+Os 配置
+---------------------------------------------------------------------
+配置一个OsApplication，例如：
+
+.. image:: media/image9.png
+    :align: center
+
+外设模块在EcuC模块配置了EcucPartition的关联项之后，
+
+需要通过OsAppEcucPartitionRef和OsApplicationCoreRef，
+
+将EcucPartition和EcucCoreDefinition关联起来。例如：
+
+.. image:: media/image10.png
+    :align: center
+
+.. image:: media/image11.png
+    :align: center
+
+从而决定具体外设的硬件资源工作在哪个核上。

@@ -1,0 +1,9 @@
+eMMC Reliability Assessment (Lifetime Analysis)
+======================================================
+
+-  Due to differences in wear-leveling algorithms among eMMC manufacturers, the lifetime of eMMC depends on the specific model and needs to be evaluated based on the corresponding eMMC specifications.
+-  During actual operation, you can check the eMMC register ext_csd[269-268] to view the current percentage of lifetime usage as defined by the protocol.
+-  Additionally, you can check ext_csd[301-270] for manufacturer-defined health reports.
+-  Estimating eMMC Usage Time: Based on the manufacturer-provided lifetime equivalent size (TBW, similar to the definition used for commercial SSD), you can estimate the equivalent usable time for a unit amount of data written (unit_t_write). TBW represents the total amount of data that can be written to the eMMC under the manufacturer's wear-leveling algorithm. The eMMC usage time (life_t) can be calculated as follows:
+
+   life_t = TBW / unit_t_write

@@ -1,0 +1,43 @@
+#
+# Horizon SOC drivers
+#
+
+menu "Horizon SOC drivers"
+
+config HOBOT_ADC_BTYPE
+	bool "Support for differentiating board type by ADC"
+    default y if ARCH_HOBOT && ADC
+	help
+	  This driver is to setup board_type according to adc value.
+
+config HB_REBOOT_MODE
+	bool "Reboot mode driver for horizon"
+	default y if ARCH_HOBOT
+	help
+		Use smc to set/get reboot mode.
+
+config HB_REBOOT_REASON
+	bool "Reboot reason driver for horizon"
+	default y if ARCH_HOBOT
+	help
+		Use smc to set/get reboot reason.
+
+config HB_SCMI_CONTROL
+	bool "Scmi Control driver for horizon"
+	default y if ARCH_HOBOT
+	help
+		Use smc to set/get reboot reason.
+
+config HB_POWER_TEST
+	bool "power test driver for horizon"
+	default y if ARCH_HOBOT
+	help
+		Test power/clock/reset common api.
+
+config HB_IPC_TEST
+	bool "ipc test driver for horizon"
+	default y if ARCH_HOBOT
+	help
+		Cover all requirements in uboot stage.
+
+endmenu

@@ -1,0 +1,13 @@
+menu "libof"
+
+config HB_PKG_LIBOF
+    depends on HB_COMP_HARDWARE
+    bool "Build libof driver"
+    default y
+
+config HB_PKG_LIBOF_PATH
+    depends on HB_PKG_LIBOF
+    string "Path to libof driver"
+    default "hardware/basesys-qnx/libof"
+
+endmenu

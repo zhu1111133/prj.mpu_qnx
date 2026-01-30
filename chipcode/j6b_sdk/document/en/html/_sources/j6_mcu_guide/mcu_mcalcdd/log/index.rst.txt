@@ -1,0 +1,9 @@
+.. generated toc file
+
+MCU Log User Manual
+====================
+
+.. toctree::
+   :caption: Contents:
+
+   ./log_en.rst

@@ -1,0 +1,59 @@
+mainmenu "ddr main menu"
+
+config MAJRO_VERSION
+	int "Major version"
+	default 0
+	help
+		Major version number
+
+config MINOR_VERSION
+	int "Minor version"
+	default 0
+	help
+		Minor version number
+
+config PATCH_VERSION
+	int "Patch version"
+	default 0
+	help
+		Patch version number
+
+choice
+prompt  "SOC"
+default SIGI
+
+config SIGI
+	bool "Sigi"
+	help
+		Support Sigiriya Project
+
+endchoice
+
+if SIGI
+choice
+prompt "Platform"
+default SIGIP
+
+config SIGIP
+	bool "Sigi-P"
+	help
+		Support Sigiriya-P Platform
+
+config SIGIE
+	bool "Sigi-E"
+	help
+		Support Sigiriya-E Platform
+
+config SIGIB
+	bool "Sigi-B"
+	help
+		Support Sigiriya-B Platform
+
+endchoice
+endif
+
+# Compile menu
+source "build/Kconfig"
+
+# Drivers menu
+source "drivers/Kconfig"

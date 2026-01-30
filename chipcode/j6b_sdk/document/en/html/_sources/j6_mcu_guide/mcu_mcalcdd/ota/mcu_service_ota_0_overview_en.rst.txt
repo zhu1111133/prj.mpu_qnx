@@ -1,0 +1,19 @@
+Introduction
+=====================================================================
+
+This document aims to provide relevant information about the MCU-side OTA Service, including its functions, integration guidance, and main process description.
+
+Since all flash operations need to be executed on the MCU side, the MCU-side OTA Service mainly performs the read, write, and erase operations for the flash during OTA upgrades initiated by the Acore, and returns the results to the Acore via IPC. This is applicable to the Horizon J6X chip platform.
+
+Scope
+---------------------------------------------------------------------
+
+This document mainly describes the following contents related to MCU-side OTA:
+
+- Integration guidance.
+- Function process description.
+- Description of adding functional functions at important process nodes of OTA.
+
+Acore Side OTA-related Description
+---------------------------------------------------------------------
+For detailed information about the Acore side OTA, see :doc:`J6X OTA Introduction  <../../../../j6_sysdev/ota/j6_sysdev_ota_introduction_en>`.

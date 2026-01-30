@@ -1,0 +1,41 @@
+Introduction
+=====================================================================
+This user manual aims to provide information about the RTC driver, including its features, configuration parameters, APIs, and integration guidance.  
+
+The RTC driver is implemented based on AUTOSAR standards and is designed for Horizon's J6X series chips.
+
+Scope
+---------------------------------------------------------------------
+This document focuses on the following aspects of the RTC implementation:
+
+- J6X chip peripherals related to RTC.
+- File structure of RTC driver.
+- Configuration of RTC driver parameters.
+- API descriptions of RTC driver.
+- Integration guide.
+
+Abbreviations
+---------------------------------------------------------------------
++----------------+-----------------------------------------------------+
+|  Term/Acronym  |           Definition & Abbreviated Terms            |
++================+=====================================================+
+| RTC            | Real_Time Clock                                     |
++----------------+-----------------------------------------------------+
+| CDD            | Complex Device Drivers                              |
++----------------+-----------------------------------------------------+
+| API            | Application Programming Interface                   |
++----------------+-----------------------------------------------------+
+| MCAL           | Microcontroller Abstraction Layer                   |
++----------------+-----------------------------------------------------+
+
+References
+---------------------------------------------------------------------
++-----+----------------------------------+---------+
+| No. |              Title               | Version |
++=====+==================================+=========+
+| 1   | List of Basic Software Modules   | R4.4.0  |
+|     | AUTOSAR_TR_BSWModuleList.pdf     |         |
++-----+----------------------------------+---------+
+| 2   | Specification of Standard Types  | R4.4.0  |
+|     | AUTOSAR_SWS_StandardTypes.pdf    |         |
++-----+----------------------------------+---------+

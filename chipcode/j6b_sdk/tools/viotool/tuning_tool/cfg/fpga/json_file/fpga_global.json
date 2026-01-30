@@ -1,0 +1,8 @@
+{
+    "init_in_seq": 1,
+    "env": {
+        "CAM_DEBUG_LEVEL": "0",
+        "CAM_DIAG_DISABLE": "1",
+        "CAM_I2C_DUMMY": "2"
+    }
+}

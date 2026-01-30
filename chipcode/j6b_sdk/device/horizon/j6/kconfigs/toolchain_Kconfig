@@ -1,0 +1,96 @@
+
+
+menu "toolchain"
+
+config HR_CCACHE_SUPPORT
+    string "HR_CCACHE_SUPPORT"
+    default "true"
+
+config ARCH
+    string "ARCH"
+    default "arm${HR_TARGET_BIT}"
+
+config ARCH_KERNEL
+    string "ARCH_KERNEL"
+    default "$ARCH"
+
+config ARCH_UBOOT
+    string "ARCH_UBOOT"
+    default "arm"
+
+choice
+    prompt "GCC_VERSION"
+    help
+        select the version fo gcc
+    config gcc_9
+        bool "enable gcc_9.3"
+    config gcc_11
+        bool "enable gcc_11.4"
+    config gcc_12
+        bool "enable gcc_12.2"
+    config qnx
+        bool "enable qnx"
+endchoice
+
+config CC_VER_STR
+    string "CC_VER_STR"
+    default "gcc_9.3" if gcc_9
+    default "gcc_11.4" if gcc_11
+    default "gcc_12.2" if gcc_12
+    default "qnx" if qnx
+    help
+        compile version string used in output path
+
+config N
+    string "Number of parallel compilation threads"
+    default "$(( ($(cat /proc/cpuinfo |grep 'processor'|wc -l)  + 1 ) ))"
+
+config REMOTE_TOOLCHAIN_NAME
+    string "REMOTE_TOOLCHAIN_NAME"
+    default "aarch64-linux-hb-gcc"
+
+config REMOTE_TOOLCHAIN_32_NAME
+    string "REMOTE_TOOLCHAIN_32_NAME"
+    default "arm-none-eabi-gcc"
+
+config TOOLCHAIN_NAME
+    string "TOOLCHAIN_NAME"
+    default "gcc-ubuntu-9.3.0-2020.03-x86_64-aarch64-linux-gnu" if gcc_9
+    default "gcc-ubuntu-11.4.0-2022.03-x86_64-aarch64-linux-gnu" if gcc_11
+    default "arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu" if gcc_12
+    default "arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu" if qnx
+
+config TOOLCHAIN_32_NAME
+    string "TOOLCHAIN_32_NAME"
+    default "arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi"
+
+config OUT_TOOLCHAIN_DIR
+    string "OUT_TOOLCHAIN_DIR"
+    default "${HR_TOP_DIR}/out/host/toolchain/"
+
+config TOOLCHAIN_PATH
+    string "TOOLCHAIN_PATH"
+    default "${OUT_TOOLCHAIN_DIR}/${TOOLCHAIN_NAME}"
+
+config TOOLCHAIN_32_PATH
+    string "TOOLCHAIN_32_PATH"
+    default "${OUT_TOOLCHAIN_DIR}/${TOOLCHAIN_32_NAME}"
+
+config CROSS_COMPILE
+    string "CROSS_COMPILE"
+    default "${TOOLCHAIN_PATH}/bin/aarch64-linux-gnu-" if gcc_9
+    default "${TOOLCHAIN_PATH}/bin/aarch64-linux-gnu-" if gcc_11
+    default "${TOOLCHAIN_PATH}/bin/aarch64-none-linux-gnu-" if gcc_12
+    default "${TOOLCHAIN_PATH}/bin/aarch64-none-linux-gnu-" if qnx
+
+config CROSS_32_COMPILE
+    string "CROSS_32_COMPILE"
+    default "${TOOLCHAIN_32_PATH}/bin/arm-none-eabi-" if qnx
+
+config LD_LIBRARY_PATH
+    string "LD_LIBRARY_PATH"
+    default "${TOOLCHAIN_PATH}/lib/x86_64-linux-gnu/" if gcc_9
+    depends on !gcc_11
+    depends on !gcc_12
+
+endmenu

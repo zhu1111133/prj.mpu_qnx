@@ -1,0 +1,15 @@
+menu "pps"
+
+config HB_PKG_PPS
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBMISCFS
+    select HB_PKG_LIBOF
+    bool "Build pps driver"
+    default y
+
+config HB_PKG_PPS_PATH
+    depends on HB_PKG_PPS
+    string "Path to pps driver"
+    default "hardware/basesys-qnx/pps"
+
+endmenu

@@ -1,0 +1,70 @@
+概览
+=====================================================================
+
+.. _section-fls-constraints:
+
+假设和限制
+---------------------------------------------------------------------
+- Fls只能擦除或编程完整的Flash扇区或页面，即它不提供任何重写策略，因为它不使用任何内部缓冲区。
+- 闪存驱动程序不提供数据完整性的机制（例如校验和、冗余存储等）。
+- 默认是高速模式（8d-8d-8d）。写需要参考Flash手册按要求的写入字节数对齐写入。以gd25lx512me为例，写入字节数为8字节对齐写入，以S28HS512T为例，写入字节数为16字节对齐写入。
+- 同一时刻只能有一个上层应用调用Fls层驱动接口，假如存在多个应用调用FLS层驱动接口，则需要上层应用通过诸如Fls请求缓存队列之类的方式来使用Fls层驱动接口。
+  
+依赖
+---------------------------------------------------------------------
+- DET：DET模块用于启用开发错误检测，使用的API函数是Det_ReportError()，开发错误检测的激活或停用可使用 FLS_DEV_ERROR_DETECT配置参数进行配置。
+- COMMON：COMMON模块包含所有MCAL模块所需的通用文件或定义。
+- RESOURCE：RESOURCE模块用于选择微控制器衍生产品。
+- RTE：RTE模块用于管理DIO驱动器内部的专用区域。
+- ECUC：ECUC模块用于ECU 配置，MCAL模块需要ECUC来检索变体信息。
+- OS：OS模块用于操作系统配置，MCAL模块需要操作系统来检索应用信息。
+- MCU：MCU驱动程序为其他MCAL软件模块所需的基本微控制器初始化、关断功能、复位和微控制器特定功能提供服务，在使用FLS 驱动程序之前，需要初始化时钟。
+
+文件结构
+---------------------------------------------------------------------
+
+文件列表
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+- McalCdd\\Fls\\inc\\Fls.h
+- McalCdd\\Fls\\inc\\Fls_Lld.h
+- McalCdd\\Fls\\inc\\Xspi_Lld_Ip.h
+- McalCdd\\Fls\\inc\\flash\\Fls_Lld_NorCore.h
+- McalCdd\\Fls\\inc\\flash\\Fls_Lld_SpiNor.h
+- McalCdd\\Fls\\inc\\xspi\\Xspi_Lld_Common.h
+- McalCdd\\Fls\\inc\\xspi\\Xspi_Lld_Mem.h
+- McalCdd\\Fls\\src\\Fls.c
+- McalCdd\\Fls\\src\\Fls_Lld.c
+- McalCdd\\Fls\\src\\flash\\Fls_Lld_HyperFlash.c
+- McalCdd\\Fls\\src\\flash\\Fls_Lld_NorCore.c
+- McalCdd\\Fls\\src\\flash\\Fls_Lld_OspiFlash.c
+- McalCdd\\Fls\\src\\xspi\\Xspi_Lld_Common.c
+- McalCdd\\Fls\\src\\xspi\\Xspi_Lld_Direct.c
+- McalCdd\\Fls\\src\\xspi\\Xspi_Lld_Pio.c
+- McalCdd\\Fls\\src\\xspi\\Xspi_Lld_Stig.c
+- Config\\McalCdd\\gen\\inc\\Fls_Cfg.h
+- Config\\McalCdd\\gen\\inc\\Fls_PBcfg.h
+- Config\\McalCdd\\gen\\inc\\Xspi_Ip_Cfg.h
+- Config\\McalCdd\\gen\\inc\\Xspi_Ip_PBcfg.h
+- Config\\McalCdd\\gen\\src\\Fls_PBcfg.c
+- Config\\McalCdd\\gen\\src\\Xspi_Ip_PBcfg.c
+
+文件关系图
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image0.png
+    :align: center
+
+描述
+---------------------------------------------------------------------
+
+Flash Driver提供了读取、写入和擦除Flash
+memory的服务，如果底层硬件支持，还提供了用于设置和重置写保护，设置和重置擦除保护的配置接口。
+
+S01E09 Fls由 Flash Driver 和 XSPI Lowlevel Driver 以及XSPI
+STL构成，其中，XSPI Lowlevel
+Driver主要是面向硬件IP，直接操作硬件寄存器，Flash
+Driver部分提供符合AUTOSAR标准的API和数据类型定义等。XSPI
+STL提供了IP功能安全相关的操作。
+
+.. image:: media/image1.png
+    :align: center

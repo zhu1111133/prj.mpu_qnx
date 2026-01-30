@@ -1,0 +1,2 @@
+# <target name>	<source device>		<key file>	<options>
+# app /dev/block/platform/by-name/app_cur /etc/init.d/fde_default.bin cipher=aes-xts-plain64,size=512,ext4=y

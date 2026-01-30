@@ -1,0 +1,48 @@
+menu "project information configuration"
+
+choice
+    prompt "HR_TARGET_VENDOR"
+    default HORIZION
+    help
+      select vendor.
+    config HORIZION
+        bool "HORIZION"
+endchoice
+
+choice
+    prompt "HR_TARGET_PROJECT"
+    help
+      select the type of project.
+    config J6P
+        bool "J6P"
+    config J6E
+        bool "J6E"
+    config J6B
+        bool "J6B"
+endchoice
+
+config HR_TARGET_VENDOR
+    string
+    default "horizon" if HORIZION
+
+config HR_TARGET_PROJECT
+    string
+    default "j6p" if J6P
+    default "j6e" if J6E
+    default "j6b" if J6B
+
+ config HR_TARGET_VERSION
+    string
+    default "0.0.1"
+
+config HR_TARGET_ARCHITECTURE
+    string
+    default "all"
+
+config HR_CHIP_DIR
+    string
+    default "j6" if J6P
+    default "j6" if J6E
+    default "j6" if J6B
+
+endmenu

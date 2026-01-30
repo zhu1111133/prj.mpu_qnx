@@ -1,0 +1,46 @@
+python import thread_aware_rtos
+python thread_aware_rtos.k.rtos_support.dump_analysis_mode = True
+b main
+run
+
+restore vdsp0_ddr_2024-05-06-02-50-03.hex binary 0xf0000000
+restore vdsp0_iram_2024-05-06-02-50-03.hex binary 0x08080000
+restore vdsp0_dram0_2024-05-06-02-50-03.hex binary 0x08000000
+restore vdsp0_dram1_2024-05-06-02-50-03.hex binary 0x08040000
+
+  set $ar0 = 0xf00502a8
+  set $ar1 = 0xf3fdded0
+  set $ar2 = 0xf3fddd00
+  set $ar3 = 0x34
+  set $ar4 = 0x1b
+  set $ar5 = 0x5d
+  set $ar6 = 0x53
+  set $ar7 = 0x58
+  set $ar8 = 0xf0050192
+  set $ar9 = 0xf3fddeb0
+  set $ar10 = 0x4f
+  set $ar11 = 0xf3fddd00
+  set $ar12 = 0x0
+  set $ar13 = 0xf3fddee0
+  set $ar14 = 0xf3fddce0
+  set $ar15 = 0xf3fddd1b
+  set $ar16 = 0xf0065978
+  set $ar17 = 0xf3fddb60
+  set $ar18 = 0x4f
+  set $ar19 = 0xf002bea4
+  set $ar20 = 0x0
+  set $ar21 = 0xffffffb1
+  set $ar22 = 0x4f
+  set $ar23 = 0xffffffff
+  set $ar24 = 0x808100f
+  set $ar25 = 0xf3fddf00
+  set $ar26 = 0xf3fddf10
+  set $ar27 = 0x53113
+  set $ar28 = 0xf0050280
+  set $ar29 = 0xffffffff
+  set $ar30 = 0x0
+  set $ar31 = 0xf3fddf70
+  set $ps = 0x68
+  set $wb = 0x40000311
+  set $pc = 0xf0050057
+python thread_aware_rtos.k.rtos_support.XOS_initialized = True

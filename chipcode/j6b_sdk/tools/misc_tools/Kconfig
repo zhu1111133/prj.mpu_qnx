@@ -1,0 +1,12 @@
+menu "misc_tools"
+
+config HB_PKG_MISC_TOOLS
+	bool "Build package misc_tools"
+	default y
+
+config HB_PKG_MISC_TOOLS_PATH
+	depends on HB_PKG_MISC_TOOLS
+	string "Path to package misc_tools"
+	default "tools/misc_tools"
+
+endmenu

@@ -1,0 +1,7 @@
+集成指导
+=====================================================================
+
+示例代码
+---------
+
+请参考 :doc:`power management sample <../../../sample_doc/platform_samples/sample_doc_platform_samples_power_control_qnx>`

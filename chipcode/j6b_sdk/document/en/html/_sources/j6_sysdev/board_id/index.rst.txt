@@ -1,0 +1,9 @@
+.. generated toc file
+
+Board ID
+=========
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6b_sysdev_boardid_acore_update_qnx_en.md

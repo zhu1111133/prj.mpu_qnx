@@ -1,0 +1,19 @@
+.. generated toc file
+
+Basic Interface
+================
+
+.. toctree::
+   :caption: Contents:
+
+   ./api_basic_overview_en.rst
+   ./api_basic_BPU_Platform_API_en.rst
+   ./api_basic_VDSP_en.rst
+   ./api_basic_Security_API_en.rst
+   ./api_basic_hbmem_en.rst
+   ./api_basic_ota_en.rst
+   ./api_basic_boardinfo_en.rst
+   ./api_basic_powerctl_en.rst
+   ./api_basic_timesynchal_en.rst
+   ./api_basic_ipcf/index.rst
+   ./api_basic_diagnosis_en.rst

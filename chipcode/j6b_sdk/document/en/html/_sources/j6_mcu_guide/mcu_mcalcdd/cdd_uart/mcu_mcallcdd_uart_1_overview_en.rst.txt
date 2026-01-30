@@ -1,0 +1,52 @@
+Overview
+=====================================================================
+
+Assumptions and Limitations
+---------------------------------------------------------------------
+The software is currently designed for basic scenarios. It is extendable but may not fully cover all product requirements.
+
+
+
+- Maximum available UARTs on MCU: 2.
+- UART FIFO depth: 16 * 8bit, level: half full.
+
+- Supports common baud rates such as 4800, 9600, 38400, 115200, and 921600.
+- Support 5-8 data bit configuration.
+- Support parity check configuration.
+- Support 1, 1.5 and 2 stop bit configurations.
+- DMA mode support (In DMA mode, the data sending and receiving buffers need to be aligned to 64 bytes, and the data length means a multiple of 8 bytes).
+
+Restrictions exist for multi-core usage, For detailed information, refer to the relevant section: :ref:`UART Multicore Support`.
+
+Dependencies
+---------------------------------------------------------------------
+- PORT: Configures port pins with the required modes before the UART module uses them.
+- DET: Enables development error detection using the Det_ReportError() API function. Activation/deactivation can be configured using Development Error Detection parameters.
+- COMMON: COMMON module contains shared files/definitions required by all MCAL modules.
+- RESOURCE: Selects microcontroller derivatives.
+- OS: Used for operating system configuration. The module requires the OS to retrieve application information.
+- MCU: Provides basic microcontroller initialization, shutdown, reset, and specific functions needed by other MCAL modules. Clock initialization is required before using the UART driver.
+
+File Structure
+---------------------------------------------------------------------
+- McalCdd/Common/Register/inc/Uart_Register.h # Register definition.
+- McalCdd/Uart/src/Uart.c   # Driver code.
+- McalCdd/Uart/src/Uart_Lld.c # Low level driver code.
+- McalCdd/Uart/inc/Uart.h  # Driver header file.
+- McalCdd/Uart/inc/Uart_Lld.h # Low level driver header file.
+- Config(or Config_xxx)/McalCdd/gen_xxx/Uart/src/Uart_PBcfg.c  # The PB configuration code, with the directory determined by the specific board type.
+- Config(or Config_xxx)/McalCdd/gen_xxx/Uart/inc/Uart_PBcfg.h  # The PB configuration header file, with the directory determined by the specific board type.
+
+File Diagram
+---------------------------------------------------------------------
+.. image:: media_en/FileDiagram.png
+    :align: center
+
+Descriptions
+---------------------------------------------------------------------
+The UART driver is one of the CDD drivers in the standard AUTOSAR CDD framework. It abstracts the differences in UART hardware and provides a unified UART API to the upper layers.
+
+As shown in the figure below, UART provides interfaces to the upper layers while hiding the underlying hardware:
+
+.. image:: media_en/overview.png
+    :align: center

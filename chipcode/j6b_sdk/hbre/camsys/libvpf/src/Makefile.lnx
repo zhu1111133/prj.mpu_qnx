@@ -1,0 +1,12 @@
+.PHONY: build install clean
+
+build:
+	$(Q)$(MAKE) build -C vpf
+
+
+clean:
+	$(Q)$(MAKE) clean -C vpf
+
+
+install:
+	$(Q)$(MAKE) install -C vpf

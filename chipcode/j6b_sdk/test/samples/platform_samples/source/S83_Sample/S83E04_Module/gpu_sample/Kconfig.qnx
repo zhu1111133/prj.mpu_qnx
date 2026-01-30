@@ -1,0 +1,19 @@
+menu "gpu-sample"
+
+config HB_PKG_GPU_SAMPLE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_LIBDISP
+    select HB_PKG_LIBVIO
+    select HB_PKG_LIBCAM
+    select HB_PKG_LIBVPF
+    select HB_PKG_LIBVPFHL
+    select HB_PKG_LIBHBMEM
+    select HB_PKG_LIBGPU
+    bool "Build gpu sample"
+    default y
+
+config HB_PKG_GPU_SAMPLE_PATH
+    string "Path to gpu sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E04_Module/gpu_sample/"
+
+endmenu
