@@ -174,9 +174,17 @@ function clean
 function sign_secure_boot_images
 {
 	# Sign secure boot images (BL31, OP-TEE, U-Boot, ACFG, vbmeta)
-	# using KMS or local keys based on PART_BUILD_WITH_KMS_KEYS environment variable
+	# using KMS smartcard signing when PART_BUILD_WITH_KMS_KEYS=y
 	
-	echo "=== Starting Secure Boot Image Signing ==="
+	# Skip signing entirely if KMS mode is not enabled
+	# This maintains backward compatibility with develop branch behavior
+	if [ "${PART_BUILD_WITH_KMS_KEYS}" != "y" ]; then
+		echo "=== Secure Boot Signing: DISABLED (KMS mode not enabled) ==="
+		echo "Images will NOT be signed (same as develop branch behavior)"
+		return 0
+	fi
+	
+	echo "=== Starting Secure Boot Image Signing (KMS Mode) ==="
 	
 	# Check if SRC_HBBIN_DIR is set
 	if [ -z "${SRC_HBBIN_DIR}" ]; then

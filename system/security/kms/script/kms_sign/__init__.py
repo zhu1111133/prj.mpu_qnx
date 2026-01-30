@@ -78,3 +78,73 @@ def sign_with_kms(data_to_sign, pincode, key_id):
         traceback.print_exc(file=sys.stderr)
         raise RuntimeError(f"KMS signing failed: {e}")
 
+
+def do_rsa_pss_hsm(data, hash_algo, pincode, key_id):
+    """Sign data using RSA-PSS with HSM.
+    
+    This function is used by mk_hb_img_bosch_adapted.py for bootloader signing.
+    It hashes the data with SHA-256/SHA-512 and signs with RSA using PSS padding.
+    
+    Supports multiple RSA key sizes:
+    - RSA-2048: Returns 256-byte signature
+    - RSA-3072: Returns 384-byte signature
+    - RSA-4096: Returns 512-byte signature
+    
+    The actual key size is determined by the HSM based on the configured key_id.
+    
+    Args:
+        data: Binary data to hash and sign (bytes)
+        hash_algo: Hash algorithm name (e.g., "sha256", "sha512")
+        pincode: Smartcard PIN code (unused - retrieved from config)
+        key_id: KMS key ID (unused - retrieved from config based on use case)
+        
+    Returns:
+        RSA signature as bytes (size depends on key: 256/384/512 bytes)
+        
+    Raises:
+        RuntimeError: If signing fails
+    """
+    # Convert hash algorithm format: "sha256" -> "SHA2_256"
+    hash_algo_map = {
+        "sha256": "SHA2_256",
+        "sha512": "SHA2_512",
+        "sha384": "SHA2_384",
+    }
+    sw_hash_algo = hash_algo_map.get(hash_algo.lower(), "SHA2_256")
+    
+    print_info(f"RSA-PSS HSM signing: data_len={len(data)}, hash={sw_hash_algo}")
+    
+    try:
+        # Sign using SW Signing Client with RSA-PSS padding
+        # The signature size will be determined by the HSM based on the key:
+        #   - RSA-2048 key → 256-byte signature
+        #   - RSA-3072 key → 384-byte signature  
+        #   - RSA-4096 key → 512-byte signature
+        signature = get_signature_by_swsigningclient(
+            data=data,
+            key_use_case_id=SigKey_use_case_id.SECURE_BOOT_SIGN_KEY,
+            hash_algo=sw_hash_algo,
+            padding_algo="PSS"  # RSA-PSS padding for bootloader images
+        )
+        
+        # Validate signature size matches expected RSA key sizes
+        sig_len = len(signature)
+        expected_sizes = {
+            256: "RSA-2048",
+            384: "RSA-3072",
+            512: "RSA-4096"
+        }
+        
+        if sig_len in expected_sizes:
+            key_type = expected_sizes[sig_len]
+            print_info(f"RSA-PSS signature generated: {key_type} ({sig_len} bytes)")
+        else:
+            print_info(f"[WARNING] Unexpected signature size: {sig_len} bytes")
+            print_info(f"Expected: 256 (RSA-2048), 384 (RSA-3072), or 512 (RSA-4096)")
+        
+        return signature
+        
+    except Exception as e:
+        print_info(f"[ERROR] RSA-PSS signing failed: {e}")
+        raise RuntimeError(f"RSA-PSS HSM signing failed: {e}")
+
