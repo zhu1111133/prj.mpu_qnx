@@ -1,4 +1,3 @@
-
 #include "diag_app_hard_reset.h" 
 
 #include "ara/diag/diag_error_domain.h"
@@ -56,6 +55,7 @@ ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::Reset
         std::cout << "N/A";
     }
     std::cout << std::endl;
+
 
 
     std::ignore = metaInfo;

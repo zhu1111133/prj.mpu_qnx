@@ -54,8 +54,8 @@ add_custom_target(generate_sources ALL
 add_executable(${PROJECT_NAME} 
     ${EXE_APP_NAME}.cpp
     diag_app_read.cpp
-    diag_app_hard_reset.cpp
-    diag_app_soft_reset.cpp
+    0x11/diag_app_hard_reset.cpp
+    0x11/diag_app_soft_reset.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
 )
 
@@ -66,7 +66,8 @@ target_include_directories(${PROJECT_NAME}
     $ENV{HR_TOP_DIR}/hbre/libipc/libipcfhal/include/
     $ENV{HR_TOP_DIR}/external/liblog/include/
     PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x11
         ${CMAKE_BINARY_DIR}/gen
         ${dia_diagnostic_manager_INCLUDE_DIRS}
 )
