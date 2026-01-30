@@ -60,17 +60,12 @@ if [ ! -f "${SIGNING_SCRIPT}" ]; then
     exit 0  # Exit gracefully, not an error for backward compatibility
 fi
 
-# Determine signing mode
-if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
-    SIGNING_MODE="KMS"
-    echo "=== Secure Boot Signing Mode: KMS (Hardware Security Module) ==="
-    echo "Note: Smartcard PIN will be read from KMS config file"
-    PINCODE_ARG=""
-else
-    SIGNING_MODE="Local"
-    echo "=== Secure Boot Signing Mode: Local Keys ==="
-    PINCODE_ARG=""
-fi
+# This script is only called when PART_BUILD_WITH_KMS_KEYS=y
+# No need to check mode - always KMS
+SIGNING_MODE="KMS"
+echo "=== Secure Boot Signing Mode: KMS (Hardware Security Module) ==="
+echo "Note: Smartcard PIN will be read from KMS config file"
+PINCODE_ARG=""
 
 # Get deployment and image paths from environment or use defaults
 DEPLOY_PATH="${TARGET_DEPLOY_DIR:-${PROJECT_ROOT}/chipcode/j6b_sdk/out/${HR_TARGET_MODE:-debug}-qnx-64/target/deploy}"
