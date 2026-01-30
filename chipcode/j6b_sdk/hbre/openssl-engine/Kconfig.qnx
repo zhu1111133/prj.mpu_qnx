@@ -1,4 +1,0 @@
-source "hbre/openssl-engine/hsm_crypto/Kconfig.qnx"
-source "hbre/openssl-engine/hsm_engine/Kconfig.qnx"
-source "hbre/openssl-engine/hsm_provider/Kconfig.qnx"
-source "hbre/openssl-engine/hsm_provider/hsm_private/Kconfig.qnx"

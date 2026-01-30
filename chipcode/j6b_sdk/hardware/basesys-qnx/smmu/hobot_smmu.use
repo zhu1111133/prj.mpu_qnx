@@ -1,8 +1,0 @@
-Hobot SMMU.
-
-Syntax
-%C  &
-
-Examples:
-
-    hobot_smmu &

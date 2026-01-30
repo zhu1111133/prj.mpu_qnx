@@ -1,1 +1,0 @@
-../hrut_ddr_ssmod.c

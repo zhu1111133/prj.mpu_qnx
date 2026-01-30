@@ -1,1 +1,0 @@
-../hrut_ddr_tool_common.c
