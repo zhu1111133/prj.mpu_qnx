@@ -44,12 +44,7 @@ extern "C" {
 #endif
 
 #define VDSP_TCM_BASE_ADDR				(VDSP_TCM_BASE_DEV_ADDR)
-
-#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
-#define ARM_RESERVED_PA_DDR				(0xB2400000)
-#else
 #define ARM_RESERVED_PA_DDR				(0xB0000000)
-#endif
 
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 #define VDSP_TCM_SIZE               			(0x100000)
@@ -60,16 +55,12 @@ extern "C" {
 #define VDSP_DTCM_SIZE               			(0x40000U)
 
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
-#define VDSP_RESERVED_IOVA_DDR				(0xB2400000)
+#define VDSP_RESERVED_IOVA_DDR				(0xB0000000)
 #else
 #define VDSP_RESERVED_IOVA_DDR				(0xF0000000)
 #endif
 
-#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
-#define ARM_RESERVED_SIZE				(0x1c00000)
-#else
 #define ARM_RESERVED_SIZE				(0x4000000)
-#endif
 
 /* IPC share mem config */
 #define VDSP_IPC_MEM_ADDR_PA				(0xB3FDE000)
