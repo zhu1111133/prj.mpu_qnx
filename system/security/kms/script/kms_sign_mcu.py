@@ -8,9 +8,18 @@ import copy
 import binascii
 from enum import Enum
 from utility.progress_spinner import with_spinner, ProgressSpinner
-from env_bootstrap import ensure_customer_base_dir_interactive
+from env_bootstrap import set_kms_config_for_customer
 from kms_logging import setup_logging
-ensure_customer_base_dir_interactive()
+
+# Auto-detect customer from OEM environment variable (set by build scripts)
+# This replaces the need for manual KMS_KEY_CFG_PATH export
+oem_name = os.getenv("OEM", "ppj_fvg4")
+try:
+    set_kms_config_for_customer(oem_name)
+except Exception as e:
+    print(f"[WARNING] Could not auto-set KMS config for '{oem_name}': {e}")
+    print(f"[INFO] Falling back to KMS_KEY_CFG_PATH environment variable")
+
 setup_logging()
 
 # KMS / ECUPKI specific imports

@@ -108,6 +108,7 @@ export RB_CUSTOMER_NAME
 export CUSTOMER_BASE_DIR
 
 echo "INFO: Customer base dir = ${CUSTOMER_BASE_DIR}"
+echo "INFO: Exported RB_CUSTOMER_NAME=${RB_CUSTOMER_NAME} for KMS auto-detection"
 
 if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
     echo "INFO: Build with KMS ON"
