@@ -38,7 +38,7 @@ variables:
 parameters:
   - name: sw_release_version
     type: string
-    default: 'FVG4_2503'
+    default: 'CPJ_JETOUR'
 
   - name: upload_release
     type: boolean
