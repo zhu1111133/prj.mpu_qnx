@@ -4,7 +4,7 @@ import configparser
 import logging
 from enum import Enum
 from getpass import getpass
-from env_bootstrap import ensure_customer_base_dir_interactive
+from env_bootstrap import set_kms_config_for_customer
 from kms_logging import setup_logging
 
 import ecupki_proxy as proxy
@@ -12,7 +12,15 @@ import kms_lib.kms.pbdp_proxy as proxy1
 import kms_lib.logging.logging_util as log
 from kms_lib.kms.kms_exceptions import KmsError, KmsLoginError
 
-ensure_customer_base_dir_interactive()
+# Auto-detect customer from RB_CUSTOMER_NAME environment variable
+# This is set by key_image.sh based on customer.conf
+customer_name = os.getenv("RB_CUSTOMER_NAME", "ppj_fvg4")
+try:
+    set_kms_config_for_customer(customer_name)
+except Exception as e:
+    print(f"[WARNING] Could not auto-set KMS config for '{customer_name}': {e}")
+    print(f"[INFO] Falling back to KMS_KEY_CFG_PATH environment variable")
+
 setup_logging()
 logger = logging.getLogger(__name__)
 

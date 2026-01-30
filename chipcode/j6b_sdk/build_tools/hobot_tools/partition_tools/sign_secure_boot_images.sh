@@ -6,14 +6,15 @@
 # using either KMS (Key Management Service) or local keys based on the
 # PART_BUILD_WITH_KMS_KEYS environment variable.
 #
+# Smartcard PIN is automatically read from KMS config file based on project selection.
+#
 # Usage:
 #   export PART_BUILD_WITH_KMS_KEYS=y  # Enable KMS signing
-#   export SMARTCARD_PINCODE=<pin>     # Required for KMS mode
-#   ./sign_secure_boot_images.sh
+#   ./build.sh -P ppj_fvg4              # Project selection auto-detects config
 #
 # Or:
 #   export PART_BUILD_WITH_KMS_KEYS=n  # Use local keys
-#   ./sign_secure_boot_images.sh
+#   ./build.sh -P ppj_fvg4
 #
 
 # Enable immediate exit on error for KMS mode (fail fast)
@@ -63,14 +64,8 @@ fi
 if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
     SIGNING_MODE="KMS"
     echo "=== Secure Boot Signing Mode: KMS (Hardware Security Module) ==="
-    
-    # Check for smartcard PIN in KMS mode
-    if [ -z "${SMARTCARD_PINCODE}" ] || [ "${SMARTCARD_PINCODE}" = "000000" ]; then
-        echo "ERROR: KMS mode requires valid SMARTCARD_PINCODE environment variable"
-        echo "Please set: export SMARTCARD_PINCODE=<your_pin>"
-        exit 1
-    fi
-    PINCODE_ARG="--pincode ${SMARTCARD_PINCODE}"
+    echo "Note: Smartcard PIN will be read from KMS config file"
+    PINCODE_ARG=""
 else
     SIGNING_MODE="Local"
     echo "=== Secure Boot Signing Mode: Local Keys ==="
@@ -95,6 +90,10 @@ fi
 
 # OEM name (use RB_CUSTOMER_NAME if set, otherwise default to ppj_fvg4)
 OEM_NAME="${RB_CUSTOMER_NAME:-ppj_fvg4}"
+
+# Export OEM for Python scripts to auto-detect KMS config file
+# This eliminates the need for manual KMS_KEY_CFG_PATH export
+export OEM="${OEM_NAME}"
 
 # List of images to sign (normal and recovery variants)
 IMAGES_TO_SIGN=(
@@ -147,9 +146,10 @@ for image in "${IMAGES_TO_SIGN[@]}"; do
             echo ""
             echo "Possible causes:"
             echo "  1. Smartcard not inserted or not detected"
-            echo "  2. Wrong PIN code (SMARTCARD_PINCODE)"
+            echo "  2. Wrong PIN code in KMS config file ([smartcard_info] section)"
             echo "  3. KMS/HSM service unavailable"
             echo "  4. Timeout waiting for smartcard response"
+            echo "  5. Wrong KMS config file for this project"
             echo ""
             echo "Build STOPPED to prevent using unsigned images."
             echo ""

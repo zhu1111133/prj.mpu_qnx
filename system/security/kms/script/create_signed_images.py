@@ -26,7 +26,7 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Generate Signed Bootloader Images with KMS Support")
     parser.add_argument("--deploy_path", required=True, help="Deploy Path (bootloader binaries)")
     parser.add_argument("--image_path", required=True, help="Product Image Path (final signed images)")
-    parser.add_argument("--pincode", nargs="?", default="000000", help="SmartCard Pincode for KMS")
+    parser.add_argument("--pincode", nargs="?", default=None, help="SmartCard Pincode (optional - will read from config if not provided)")
     parser.add_argument("--oem", required=True, help="OEM/Customer Name")
     parser.add_argument("--image_name", required=True, help="Image Name (bl31|optee|uboot|acfg|vbmeta)")
     return parser.parse_args()
@@ -195,10 +195,9 @@ def sign_bootloader_image(args, configs):
     
     if KMS_ENABLED:
         # KMS signing with smartcard
-        if args.pincode == "000000":
-            print("[ERROR] KMS mode requires valid smartcard PIN (not default 000000)")
-            return -1
-        sign_cmd = ["python3", sign_script] + sign_cmd + [args.pincode, key_id]
+        # PIN is now read from KMS config file by kms_sign_mcu.py
+        # No need to pass it via command line anymore
+        sign_cmd = ["python3", sign_script] + sign_cmd + [key_id]
     else:
         # Local signing with key file - use SDK mk_hb_img.py
         local_key_file = configs[args.oem].get("local_key_file")
