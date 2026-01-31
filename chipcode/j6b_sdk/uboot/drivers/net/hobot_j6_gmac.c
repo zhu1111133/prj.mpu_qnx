@@ -752,17 +752,17 @@ static int eqos_start(struct udevice *dev)
 
 	udelay(10);
 
-	// eqos->reg_access_ok = true;
+	eqos->reg_access_ok = true;
 
-	// ret = wait_for_bit_le32(&eqos->dma_regs->mode,
-	//                         EQOS_DMA_MODE_SWR, false, 10, false);
-	// if (ret) {
-	// 	pr_err("%s: EQOS_DMA_MODE_SWR stuck\n", dev->name);
-	// 	goto err_stop_resets;
-	// }
-	// rate = eqos_get_tick_clk_rate(dev);
-	// val = (rate / 1000000) - 1;
-	// writel(val, &eqos->mac_regs->us_tic_counter);
+	ret = wait_for_bit_le32(&eqos->dma_regs->mode,
+	                        EQOS_DMA_MODE_SWR, false, 10, false);
+	if (ret) {
+		pr_err("%s: EQOS_DMA_MODE_SWR stuck\n", dev->name);
+		goto err_stop_resets;
+	}
+	rate = eqos_get_tick_clk_rate(dev);
+	val = (rate / 1000000) - 1;
+	writel(val, &eqos->mac_regs->us_tic_counter);
 
 #ifdef CONFIG_DM_ETH_PHY
 	phy_addr = eth_phy_get_addr(dev);
@@ -796,8 +796,6 @@ static int eqos_start(struct udevice *dev)
 		goto err_shutdown_phy;
 	}
 
-	udelay(1000 * 100);	
-
 	ret = phy_startup(eqos->phy);
 	if (ret < 0) {
 		pr_err("%s: phy_startup() failed: %d\n", dev->name, ret);
@@ -810,18 +808,6 @@ static int eqos_start(struct udevice *dev)
 		pr_err("%s: No link\n", dev->name);
 		goto err_shutdown_phy;
 	}
-
-	eqos->reg_access_ok = true;
-
-	ret = wait_for_bit_le32(&eqos->dma_regs->mode,
-	                        EQOS_DMA_MODE_SWR, false, 10, false);
-	if (ret) {
-		pr_err("%s: EQOS_DMA_MODE_SWR stuck\n", dev->name);
-		goto err_stop_resets;
-	}
-	rate = eqos_get_tick_clk_rate(dev);
-	val = (rate / 1000000) - 1;
-	writel(val, &eqos->mac_regs->us_tic_counter);
 
 
 #ifdef CONFIG_HOBOT_J6_XPCS
