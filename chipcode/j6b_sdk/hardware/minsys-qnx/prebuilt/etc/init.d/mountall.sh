@@ -50,6 +50,10 @@ function mount_part
 		mount_part_name="/opt"
 	fi
 
+	if [ "$mount_part_name" == "asw_b" ]; then
+		mount_part_name="/opt/aos"
+	fi
+
 	# local is_mount=$(mount | grep /$mount_part_name)
 	# if [ -n "$is_mount" ]; then
 	# 	return 0
@@ -133,9 +137,9 @@ function mount_all
 		mount_part system"$slot_suffix"
 	fi
 	mount_part log
-	mount_part aos
 	record_timestamp mount
 	mount_part asw"$slot_suffix"
+	mount_part asw_b
 	mount_part bsw"$slot_suffix"
 	mount_part basesystem"$slot_suffix"
 	mount_part ota
@@ -149,7 +153,6 @@ function mount_all
 	mkdir -p /log/coredump/
 	rm -rf /tmp/initrc.pid
 	touch /tmp/initrc.pid
-	mkdir -p /aos/
 }
 
 function create_mtd_alias

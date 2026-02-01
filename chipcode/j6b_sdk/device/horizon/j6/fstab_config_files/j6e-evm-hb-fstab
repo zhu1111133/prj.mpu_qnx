@@ -7,5 +7,4 @@
 /dev/block/platform/by-name/app_param /app_param ext4 defaults,noatime,nosuid,nodev,discard  0  1
 /dev/block/platform/by-name/map /map ext4 defaults,noatime,nosuid,nodev,discard  0  1
 /dev/block/platform/by-name/log /log ext4 defaults,noatime,nosuid,nodev,noexec,discard  0  1
-/dev/block/platform/by-name/aos /aos ext4 defaults,noatime,nosuid,nodev,noexec,discard  0  1
 /dev/block/platform/by-name/backhaul /backhaul ext4 defaults,noatime,nosuid,nodev,discard  0  1

@@ -38,7 +38,6 @@
 	"system": "system_common",
 	"basesystem": "basesystem_common",
 	"asw": "asw_common",
-	"aos": "aos_common",
 	"bsw": "bsw_common",
 	"ota": "ota_common",
 	"log": "log_common",
