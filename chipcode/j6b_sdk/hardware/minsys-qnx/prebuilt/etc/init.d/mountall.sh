@@ -153,6 +153,7 @@ function mount_all
 	mkdir -p /log/coredump/
 	rm -rf /tmp/initrc.pid
 	touch /tmp/initrc.pid
+	rm -rf /opt/aos/*
 }
 
 function create_mtd_alias
