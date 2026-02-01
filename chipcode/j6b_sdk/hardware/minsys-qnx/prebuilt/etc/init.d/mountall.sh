@@ -51,7 +51,7 @@ function mount_part
 	fi
 
 	if [ "$mount_part_name" == "asw_b" ]; then
-		mount_part_name="/opt/aos"
+		mount_part_name="/aos"
 	fi
 
 	# local is_mount=$(mount | grep /$mount_part_name)
@@ -138,7 +138,7 @@ function mount_all
 	fi
 	mount_part log
 	record_timestamp mount
-	mount_part asw"$slot_suffix"
+	mount_part asw_a
 	mount_part asw_b
 	mount_part bsw"$slot_suffix"
 	mount_part basesystem"$slot_suffix"
