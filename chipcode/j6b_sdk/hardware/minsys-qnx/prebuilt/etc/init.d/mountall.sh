@@ -38,7 +38,7 @@ function mount_part
 
 	local dev_name="hd0.${partition_uuid}.${mount_part_name}"
 
-	if [ "$mount_part_name" != "app_param" ]; then
+	if [ "$mount_part_name" != "app_param" ] && [ "$mount_part_name" != "asw_b" ]; then
 		mount_part_name=${mount_part_name%_*}
 	fi
 
@@ -51,7 +51,7 @@ function mount_part
 	fi
 
 	if [ "$mount_part_name" == "asw_b" ]; then
-		mount_part_name="/aos"
+		mount_part_name="/opt/aos"
 	fi
 
 	# local is_mount=$(mount | grep /$mount_part_name)
@@ -138,7 +138,7 @@ function mount_all
 	fi
 	mount_part log
 	record_timestamp mount
-	mount_part asw_a
+	mount_part asw"$slot_suffix"
 	mount_part asw_b
 	mount_part bsw"$slot_suffix"
 	mount_part basesystem"$slot_suffix"
