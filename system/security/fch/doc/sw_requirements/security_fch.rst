@@ -22,7 +22,7 @@ Security Mechanisms
 * **Symmetric Secret Session Key (SSK)** exchange using SECP256R1 ECDH
 * **Frame authentication** in streaming mode using 128-bit GMAC
 
-Reference DocumentationA
+Reference Documentation
 -----------------------
 
 * `Confluence: Front Camera Head Authentication <https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/686989511/Front+Camera+Head+Authentication>`_
