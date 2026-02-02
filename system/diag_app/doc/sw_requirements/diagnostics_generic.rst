@@ -29,7 +29,7 @@ The following chapter describes all requirements for `system diag_app`.
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_verification_criteria: Configuration Review,Software Test,System Test,Integration Test.
-   :da_cfr_index: Medium
+   :da_cfr_index: low
    :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
@@ -45,6 +45,7 @@ The following chapter describes all requirements for `system diag_app`.
    :da_status: Submitted
    :da_test_platform: BSW_HoL
    :da_verification_criteria: Configuration Review,Software Test,System Test,Integration Test
+   :da_cfr_index: low
 
    The ECU shall support the following DoIP parameters as part of ISO 13400 compliant configuration and their required values shall be supported:
 

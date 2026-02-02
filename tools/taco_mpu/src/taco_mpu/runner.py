@@ -27,7 +27,7 @@ class RunnerABC(taco.das.DASRunnerABC):
         self.needs_file_pipeline = Path(__file__).parents[4] / "needs.json"
         self.needs_file_repo = Path(__file__).parents[4] / ".build" / "html" / "needs.json"
         self.rst_directory = Path(__file__).parents[4] / "tools" / "taco_mpu" / "examples" / "rst"
-        self.test_suite = Path(__file__).parents[4] / "test" / "test_management" / "platform" / "test_suites"
+        self.test_suite = Path(__file__).parents[4] / "test" / "test_management" / "test_suites"
 
         # Output and Handler
         self.output_converter = OutputConverter()
@@ -76,3 +76,17 @@ class RunnerABC(taco.das.DASRunnerABC):
         }
         test_outcome_info = {}
         return context_info, prov_info, test_outcome_info
+
+    def run(self) -> None:
+        """Overloaded run function from taco.RunnerABC."""
+        self._common_setup()
+        dataframe = self._input()
+        dataframe = self._filter(dataframe=dataframe)
+        self._generate_test_selection(dataframe=dataframe)
+        job_handles = self._convert_and_run(dataframe=dataframe)
+        self._output(job_handles=job_handles)
+        self._upload(job_handles=job_handles)
+
+        for job_handle in job_handles:
+            if not job_handle.handle:
+                raise RuntimeError("At least one job failed.")
