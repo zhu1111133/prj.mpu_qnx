@@ -17,7 +17,7 @@ production_builds:
       - conan install . -pr:h tools/conan/profiles/ut_gcc_ppj_fvg4 --build=missing
       - ./tools/cx-scripts/setup_and_configure.sh . ut_gcc_ppj_fvg4 ut_gcc_ppj_fvg4
       - ./tools/cx-scripts/build-cmake.sh . ut_gcc_ppj_fvg4 ut_gcc_ppj_fvg4
-      - ./tools/dafuq_tool/flist_to_bom.sh ./build/ut_gcc_ppj_fvg4/flist/flist.txt ./build/ut_gcc_ppj_fvg4/bom.txt
+      - ./tools/dafuq_tool/flist_to_bom.sh ./tools/dafuq_tool/generate_flist.sh ./_build/ut_gcc_ppj_fvg4/bom.txt
 
     # compiler_warnings: # SBB should implement rabbit_sca first
     #   - ./tools/cx-scripts/compiler-warnings.sh . xR7_PF_MEM_B2_SAM_B0_01_ARM_LGU xR7_PF_MEM_B2_SAM_B0_01_ARM_LGU
@@ -32,7 +32,7 @@ test_builds:
       - conan install . -pr:h tools/conan/profiles/coco_gcc_ppj_fvg4 --build=missing
       - ./tools/cx-scripts/setup_and_configure.sh . coco_gcc_ppj_fvg4 coco_gcc_ppj_fvg4
       - ./tools/cx-scripts/build-cmake.sh . coco_gcc_ppj_fvg4 coco_gcc_ppj_fvg4
-      - ./tools/dafuq_tool/flist_to_bom.sh ./build/coco_gcc_ppj_fvg4/flist/flist.txt ./build/coco_gcc_ppj_fvg4/bom.txt
+      - ./tools/dafuq_tool/flist_to_bom.sh ./tools/dafuq_tool/generate_flist.sh ./_build/coco_gcc_ppj_fvg4/conan/bom.txt
 
     ctests:
       - ctest --preset=coco_gcc_ppj_fvg4  -R .*test.*
