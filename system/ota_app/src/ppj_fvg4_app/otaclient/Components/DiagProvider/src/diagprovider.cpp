@@ -649,6 +649,12 @@ void DiagProvider::test_diag_transfer(void){
     }
     
     auto return_value =m_diagHandler->transferData(UDS_36_TransmittingData_test).get();
+    //    UInt8 blockSequenceCounter;
+    //Vector<UInt8> transferResponseParameterRecord{};
+    ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
+    return_value.getUdsNrcError(m_udsNrcErrc);
+   Log_Warn(m_paraRef.log) << "return_value.blockSequenceCounter"<< return_value.blockSequenceCounter;
+   Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc"<< int32_t(m_udsNrcErrc);
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
     Log_Warn(m_paraRef.log) << "exit test_diag_transfer ";
 
