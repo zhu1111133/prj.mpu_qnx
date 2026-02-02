@@ -24,16 +24,30 @@
  //POSITIVE RESPONSE for Read DID
  constexpr uint8_t POS_RESP_READ_DID = 0x62;
 
+  //POSITIVE RESPONSE for SECURITY ACCESS
+ constexpr uint8_t POS_RESP_SECURITY_ACCESS = 0x67;
+
  //Maximum Response buffer size
  constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
 
  //Array index 0
  constexpr size_t ARRAY_INDEX_0 = 0U;
 
+  //Array index 1
+ constexpr size_t ARRAY_INDEX_1 = 1U;
+
+   //Array index 2
+ constexpr size_t ARRAY_INDEX_2 = 2U;
+
  //Array index 3
  constexpr size_t ARRAY_INDEX_3 = 3U;
 
+ //Security access service SID
+ constexpr uint8_t SID_SECURITY_ACCESS = 0x27;
 
+ constexpr uint8_t SEC_LEVEL1_SUBFUN_01 = 0x01;
+
+ constexpr uint8_t SEC_LEVEL1_SUBFUN_02 = 0x02;
 
 // Initialize IPC channel
 bool initialize_ipc();
