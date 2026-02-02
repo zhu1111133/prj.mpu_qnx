@@ -543,16 +543,15 @@ static int sdhci_hobot_probe(struct udevice *dev)
 #endif
 
 	struct sci_boot_flags *boot_flags_p = (struct sci_boot_flags *)SCI_BOOT_FLAGS_BASE;
-	if ((boot_flags_p->boardid_adc_ch0 == 0x07)          // for 1B-B0 [B1]
-	   || (boot_flags_p->boardid_adc_ch0 == 0x05))       // for 2B-B  [B0]
+	if (boot_flags_p->boardid_adc_ch0 == 0x07) // for 1B-B0 [B1]
 	{
 		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_4, ARRAY_SIZE(sdemmc_pins_DS_4), true, true);
 	}
-	else if ((boot_flags_p->boardid_adc_ch0 == 0x04)     // for 2B-B  [B1]
-	        || (boot_flags_p->boardid_adc_ch0 == 0x17)   // for 1B-B0 [B2]
-			|| (boot_flags_p->boardid_adc_ch0 == 0x14)   // for 2B-B  [B2]
-			|| (boot_flags_p->boardid_adc_ch0 == 0xCC1)  // for 2B-B  [B2] Chery
-			|| (boot_flags_p->boardid_adc_ch0 == 0xCC2)) // for 2B-B  [B2] Chery
+	else if (boot_flags_p->boardid_adc_ch0 == 0x05) // for 2B-B [B0]
+	{
+		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_4, ARRAY_SIZE(sdemmc_pins_DS_4), true, true);
+	}
+	else if (boot_flags_p->boardid_adc_ch0 == 0x04) // for 2B-B [B1]
 	{
 		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_5, ARRAY_SIZE(sdemmc_pins_DS_5), true, true);
 	}
@@ -560,6 +559,7 @@ static int sdhci_hobot_probe(struct udevice *dev)
 	{
 		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_5, ARRAY_SIZE(sdemmc_pins_DS_5), true, true);
 	}
+
 	// enable sd internal clock
 	ret = sdhci_hobot_enable_internal_clk(host);
 	if (ret)
