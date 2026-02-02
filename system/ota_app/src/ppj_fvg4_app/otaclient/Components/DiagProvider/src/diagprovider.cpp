@@ -623,7 +623,46 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
     else {
         Log_Error(m_paraRef.log) << "msg error";
     }
-}  // namespace otaclient
+} 
+UDS_34_RequestingtoDownload UDS_34_RequestingtoDownload_test;
+
+
+void DiagProvider::test_diag(void){
+    Log_Warn(m_paraRef.log) << "entertest_diag ";
+    UDS_34_RequestingtoDownload_test.fileSize = 0x10000;
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
+    auto return_value = m_diagHandler->transferReq(UDS_34_RequestingtoDownload_test).get();
+    Log_Warn(m_paraRef.log) << "exit test_diag ";
+}
+UDS_36_TransmittingData  UDS_36_TransmittingData_test; 
+int i =0;
+
+void DiagProvider::test_diag_transfer(void){
+    Log_Warn(m_paraRef.log) << "test_diag_transfer ";
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
+
+    UDS_36_TransmittingData_test.blockSequenceCounter++;
+    for (i =0; i<255; i++){
+        UDS_36_TransmittingData_test.data.push_back(i);
+    }
+    
+    auto return_value =m_diagHandler->transferData(UDS_36_TransmittingData_test).get();
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    Log_Warn(m_paraRef.log) << "exit test_diag_transfer ";
+
+}
+
+void DiagProvider::test_diag_transfer_exit(void){
+    Log_Warn(m_paraRef.log) << "test_diag_transfer_exit ";
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());    
+    auto return_value =m_diagHandler->transferExit(0x10000).get();
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    Log_Warn(m_paraRef.log) << "exit test_diag_transfer_exit ";
+
+}
 
 Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
 {

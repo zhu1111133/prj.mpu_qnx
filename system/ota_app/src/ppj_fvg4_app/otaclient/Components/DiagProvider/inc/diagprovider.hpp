@@ -34,6 +34,7 @@
 #include "message.hpp"
 #include "message_diag.hpp"
 
+
 namespace bosch
 {
 namespace bsw
@@ -104,6 +105,12 @@ public:
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
     void diagGetVehicleStatusRes(Message& msg);
+    void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
+    DoPromiseType&& safeMapAt(SeqId seqId);
+    void safeMapErase(SeqId seqId);
+    void test_diag(void);
+    void test_diag_transfer(void);
+    void test_diag_transfer_exit(void);
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
@@ -117,9 +124,8 @@ private:
     UInt16 getTransferDataTotalResetCounter() const;
     void incTransferDataTotalResetCounter();
     Bool judgeDiagTransmittingDataSequence(UInt8 seq);
-    void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
-    DoPromiseType&& safeMapAt(SeqId seqId);
-    void safeMapErase(SeqId seqId);
+ 
+
 
 private:
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
