@@ -8,7 +8,7 @@ And response is send back to mpu and then to doip tester.
    :da_req_category: req
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed by VMT2KOR-systemtest team.
+   :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
    :da_test_platform: BSW_HoL
    :da_feature_name: Ecu Reset
    :da_safety_relevance: NO
@@ -29,7 +29,7 @@ And response is send back to mpu and then to doip tester.
    :da_req_category: req
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed by VMT2KOR-systemtest team.
+   :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
    :da_test_platform: BSW_HoL
    :da_feature_name: Ecu Reset
    :da_safety_relevance: NO
@@ -48,7 +48,7 @@ And response is send back to mpu and then to doip tester.
    :da_req_category: req
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed by VMT2KOR-systemtest team.
+   :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
    :da_test_platform: BSW_HoL
    :da_feature_name: Ecu Reset
    :da_safety_relevance: NO
@@ -56,7 +56,7 @@ And response is send back to mpu and then to doip tester.
    :da_status: Submitted
    :da_verification_criteria:
                              a)Flash memory has to be erased or flash all image((MCU and MPU))
-                              b)Enter 10 03 or 10 01
+                              b)Enter 10 03 or 10 01 or 10 02
                               c)Send invalid subfunction
                               d)NRC 12 (Response code : 7F 31 12) is expected
    :da_cfr_index: Low
