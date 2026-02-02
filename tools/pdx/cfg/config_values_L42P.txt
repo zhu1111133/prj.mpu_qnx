@@ -1,0 +1,8 @@
+OTA_PACKAGE_PATH=../../chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/ota_tools/out/ota_packages
+OTA_PACKAGE_NAME=all_in_one_full.zip
+OTA_PACKAGE_BLOCK=FD01
+OTA_PACKAGE_START_ADDRESS=00000000
+DID_F012_OperationalReference=284E72JJ0A
+DID_F191_VehicleManufacturerECUHardwareNumber=479520023N
+DID_F194_SystemSupplierECUSoftwareNumber=L42P_MPC4_BL02_V01
+DID_F195_SystemSupplierECUSoftwareVersionNumber=L42P_MPC4_BL02_V01
