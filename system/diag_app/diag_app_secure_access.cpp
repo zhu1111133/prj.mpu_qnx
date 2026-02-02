@@ -6,6 +6,7 @@
 #include <ara/core/promise.h>
 #include <iostream>
 #include <diag_app_secure_access.h>
+#include "diag_app_ipc.h"
 
 namespace ara {
 namespace diag {
@@ -15,8 +16,8 @@ SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
    : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1"))
 {
    m_getSeedCalled = 0U;
-   m_OEMSeed = {0x36, 0x57};
-   m_OEMKey = {0xC9, 0xA9};
+   //m_OEMSeed = {0x36, 0x57};
+   //m_OEMKey = {0xC9, 0xA9};
 }
 
 SecurityAccessAppl::~SecurityAccessAppl()
@@ -27,14 +28,15 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
                                                                               const ara::diag::MetaInfo&          meta_info,
                                                                               ara::diag::CancellationHandler      cancellation_handler )
 {
-   (void) security_access_data_record;
-   (void) meta_info;
+   std::ignore = security_access_data_record;
+   std::ignore = meta_info;
+   std::ignore = cancellation_handler;
 
-   std::cout << "SecurityAccessAppl: Request GetSeed received \n" << std::endl;
+   //std::cout << "SecurityAccessAppl: Request GetSeed received \n" << std::endl;
 
-   auto testerAddress = meta_info.GetValue( "kSA" ).value_or( ara::core::String {} );
+   //auto testerAddress = meta_info.GetValue( "kSA" ).value_or( ara::core::String {} );
 
-   std::cout << "SecurityAccessAppl: RequestGetSeed - Tester Source Address : " << testerAddress << std::endl;
+   //std::cout << "SecurityAccessAppl: RequestGetSeed - Tester Source Address : " << testerAddress << std::endl;
    
    ara::core::Promise<ara::core::Span<std::uint8_t>, ara::core::ErrorCode> promise {};
 
@@ -50,7 +52,30 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
       std::cout << " seed[ " << std::dec << i << " ]: 0x" << std::hex << static_cast<int>( elem ) << std::endl;
       ++i;
    }
-   promise.set_value( getSeed_output );
+
+    const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_01;
+    std::vector<uint8_t> request_msg;
+
+    request_msg.push_back(SID_SECURITY_ACCESS); // SID
+    request_msg.push_back(static_cast<uint8_t>(subfunc_to_request));
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+
+    int result = ipc_request_response(request_msg, response_msg);
+
+
+   if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS) 
+   {
+      // Store 2 bytes from response_msg as output
+      std::array<uint8_t, 2> output = {response_msg[ARRAY_INDEX_2], response_msg[ARRAY_INDEX_3]};
+      promise.set_value(ara::core::Span<uint8_t>(output.data(), output.size()));
+   } 
+   else 
+   {
+      promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+   }
+
+   //promise.set_value( getSeed_output );
 
    return promise.get_future();
 }
@@ -59,6 +84,9 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
                                                                         const ara::diag::MetaInfo&          meta_info,
                                                                         ara::diag::CancellationHandler      cancellation_handler )
 {
+   std::ignore = meta_info;
+   std::ignore = cancellation_handler;
+
    std::cout << "SecurityAccessAppl: Request CompareKey received \n" << std::endl;
 
    auto testerAddress = meta_info.GetValue( "kSA" ).value_or( ara::core::String {} );
@@ -74,30 +102,32 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
    }
    else
    {
-      bool unlock = true;
+      // Unlocking the server
+      std::cout << " Unlocking the server... \n";
 
-      // check whether the key given is equal to the key calculated in the server side.
-      if( !std::equal( key.begin(), key.end(), m_OEMKey.begin(), m_OEMKey.end() ) )
-      {
-         unlock = false;
-      }
+      const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;
+      const uint16_t key_to_request = 0x3657;
+      std::vector<uint8_t> request_msg;
+      request_msg.push_back(SID_SECURITY_ACCESS);
+      request_msg.push_back(subfunc_to_request);
+      request_msg.push_back(static_cast<uint8_t>(key_to_request >> BITS_PER_BYTE));   
+      request_msg.push_back(static_cast<uint8_t>(key_to_request & G_CONST_MASK_VALUE)); 
 
-      if( unlock )
-      {
-         // Unlocking the server
-         std::cout << " Unlocking the server... \n";
+      std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+      int result = ipc_request_response(request_msg, response_msg);
 
-         // Value returned
-         promise.set_value( KeyCompareResultType::kKeyValid );
-         m_getSeedCalled = 0U;
-      }
-      else
-      {
-         std::cout << " key comparison failed, locking the server... \n";
-         // Setting ErrorCode in the answer
-         promise.set_value( KeyCompareResultType::kKeyInvalid );
-         std::cout << " Unlocking failed: wrong key ... \n";
-      }
+
+          if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS) 
+          {
+            // Pass only one index (ARRAY_INDEX_1) as KeyCompareResultType
+            promise.set_value(static_cast<KeyCompareResultType>(response_msg[ARRAY_INDEX_1]));
+          } 
+          else 
+          {
+             promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+          }
+
+      m_getSeedCalled = 0U;
    }
    return promise.get_future();
 }
