@@ -97,10 +97,12 @@ public:
     UDS_37_RequestingtoExitDownloadingModeAck handlerDiagRequestingtoExitDownloadingMode(UInt64 size) const;
 
     Future<RID_DD03_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
+    Future<RID_DD03_VersionInstallationStartAck> STMdiagVersionInstallation(const Vector<UInt8> &payload);
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
 
     void diagVersionInstallationRes(const Message& msg);
+    void STMdiagVersionInstallationRes(const Message &msg);
     void diagSecuritySignatureVerifyRes(Message& msg);
 
     void resetTransferDataCounter();
