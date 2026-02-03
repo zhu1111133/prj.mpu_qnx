@@ -110,7 +110,7 @@ private:
         {MsgId::kError, std::bind(&CampaignPhaseCheck::Error, this, std::placeholders::_1)},
         {MsgId::kFuncGetVariantInfo, std::bind(&CampaignPhaseCheck::getVariantInfoRes, this, std::placeholders::_1)},
         {MsgId::kSecurityCheck, std::bind(&CampaignPhaseCheck::verifyCheckRes, this, std::placeholders::_1)},
-        {MsgId::kFuncGetVehicleStatus, std::bind(&CampaignPhaseCheck::vehicleStatusCheckRes, this, std::placeholders::_1)},
+       // {MsgId::kFuncGetVehicleStatus, std::bind(&CampaignPhaseCheck::vehicleStatusCheckRes, this, std::placeholders::_1)},
         {MsgId::kSecurityLifeCycle, std::bind(&CampaignPhaseCheck::securityLifeCycleRes, this, std::placeholders::_1)},
     };
 

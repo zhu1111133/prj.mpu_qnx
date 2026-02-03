@@ -297,24 +297,24 @@ private:
     VectorVehicleData m_vehicleDatas;
 };
 
-class FuncStartQueryVehicleStatusReq : public MessageFunc
+class McuDiagReq : public MessageFunc
 {
 public:
-    FuncStartQueryVehicleStatusReq()
-        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartQueryVehicleStatus)}
+    McuDiagReq()
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncMcuDiagRequest)}
     {
     }
-    ~FuncStartQueryVehicleStatusReq() override = default;
+    ~McuDiagReq() override = default;
 };
 
-class FuncStartQueryVehicleStatusRes : public MessageFunc
+class McuDiagRes : public MessageFunc
 {
 public:
-    explicit FuncStartQueryVehicleStatusRes()
-        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartQueryVehicleStatus)}
+    explicit McuDiagRes()
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncMcuDiagRequest)}
     {
     }
-    ~FuncStartQueryVehicleStatusRes() override = default;
+    ~McuDiagRes() override = default;
 };
 
 class FuncStopQueryVehicleStatusReq : public MessageFunc

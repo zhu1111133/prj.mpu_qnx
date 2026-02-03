@@ -121,7 +121,7 @@ McuDiagProvider::McuDiagProvider(ComponentParameterRef& paraRef, Event::Ptr even
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create McuDiagProvider";
-    registerEventCallback(MsgId::kFuncStartQueryVehicleStatus, std::bind(&McuDiagProvider::startQueryReq, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kFuncMcuDiagRequest, std::bind(&McuDiagProvider::startQueryReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStopQueryVehicleStatus, std::bind(&McuDiagProvider::stopQueryReq, this, std::placeholders::_1));
 }
 void McuDiagProvider::start()

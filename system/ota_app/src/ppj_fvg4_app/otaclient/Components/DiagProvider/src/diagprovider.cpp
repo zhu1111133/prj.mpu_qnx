@@ -643,6 +643,7 @@ void DiagProvider::test_diag_transfer(void){
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
     m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
 
+     UDS_36_TransmittingData_test.blockSequenceCounter =0;
     UDS_36_TransmittingData_test.blockSequenceCounter++;
     for (i =0; i<255; i++){
         UDS_36_TransmittingData_test.data.push_back(i);

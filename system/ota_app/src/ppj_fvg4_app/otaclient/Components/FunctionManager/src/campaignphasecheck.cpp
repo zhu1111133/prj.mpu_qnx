@@ -129,7 +129,7 @@ PhaseId CampaignPhaseCheck::getVariantInfoRes(Message& msg)
             if (m_pkgMgr->checkEcuSoftwareVer(boardSoftwareVersion)) {
                 Log_Info(m_paraRef.log) << "version check passed";
                 // do vehicle status check after version check passed.
-                return vehicleStatusCheckReq(msg);
+                //return vehicleStatusCheckReq(msg);
             }
             else {
                 stsId = StsId::kCancelling;

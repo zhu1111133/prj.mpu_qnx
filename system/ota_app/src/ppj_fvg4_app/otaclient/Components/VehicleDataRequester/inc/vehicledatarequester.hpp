@@ -50,6 +50,7 @@ enum class IPCRequesID : UInt8
     VehicleSpeed = 0x01,
     PowerMode = 0x02, 
     McuSoftwareVersion = 0x03,
+    Handshake =0x04,
 };
 
 using ActualGearEnum = enum class ActualGearEnumType : UInt8 {
@@ -120,6 +121,11 @@ private:
     void startQueryReq(const Message& msg);
     void startQueryThread();
     void stopQueryThread();
+    void ReadIPCdataPerEachcycle(void);
+    void reqMcuHandshake(void);
+    void DecodeUDSmsg(void);
+    bool Programing_session = false;
+    int counter =0;
 
 private:
     using Lock = std::lock_guard<std::mutex>;

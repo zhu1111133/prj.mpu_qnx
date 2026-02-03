@@ -121,8 +121,8 @@ VehicleDataRequester::VehicleDataRequester(ComponentParameterRef& paraRef, Event
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create VehicleDataRequester";
-    registerEventCallback(MsgId::kFuncGetVehicleStatus, std::bind(&VehicleDataRequester::funcGetVehicleStatusReq, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kFuncStartQueryVehicleStatus, std::bind(&VehicleDataRequester::startQueryReq, this, std::placeholders::_1));
+  //  registerEventCallback(MsgId::kFuncGetVehicleStatus, std::bind(&VehicleDataRequester::funcGetVehicleStatusReq, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kFuncMcuDiagRequest, std::bind(&VehicleDataRequester::startQueryReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStopQueryVehicleStatus, std::bind(&VehicleDataRequester::stopQueryReq, this, std::placeholders::_1));
 }
 void VehicleDataRequester::start()
@@ -130,6 +130,30 @@ void VehicleDataRequester::start()
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
     init();
+    ReadIPCdataPerEachcycle();
+}
+
+void VehicleDataRequester::ReadIPCdataPerEachcycle(void){
+
+   while(1){
+    if(Programing_session == false ){
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        reqMcuHandshake();
+    }
+    else if(Programing_session == true){
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        DecodeUDSmsg();
+    }
+    else {
+      ;
+    }
+
+
+   }
+
+}
+void VehicleDataRequester::DecodeUDSmsg(void){
+
 }
 void VehicleDataRequester::stop()
 {
@@ -346,6 +370,28 @@ UInt8 VehicleDataRequester::reqPowerMode()
     }
 }
 
+void VehicleDataRequester::reqMcuHandshake()
+{
+    //Log_Debug(m_paraRef.log) << "[req] Software Version from MCU";
+    Vector<UInt8> request_msg;
+    request_msg.push_back(static_cast<UInt8>(IPCRequesID::Handshake));
+    Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
+
+    Int32 result = ipc_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::Handshake)) {
+        UInt8 resp_length = response_msg[1];
+        if(resp_length == 15) {
+            Log_Debug(m_paraRef.log) << "[resp] MCU SW Version = " 
+                         << std::string(response_msg.begin()+2, response_msg.end());
+        } else {
+            Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
+        }
+    } else {
+        Log_Warn(m_paraRef.log) << "[resp] wrong Resp_ID" << static_cast<UInt8>(response_msg[0]) << "received from MCU";
+    }
+}
+
 void VehicleDataRequester::reqMcuSoftwareVersion()
 {
     //Log_Debug(m_paraRef.log) << "[req] Software Version from MCU";
@@ -535,6 +581,7 @@ Int32 VehicleDataRequester::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* d
 
     return 0;
 }
+
 
 }  // namespace otaclient
 }  // namespace bsw
