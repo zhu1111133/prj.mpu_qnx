@@ -94,19 +94,31 @@ stages:
               continueOnError: true
 
           - ${{ if eq(parameters.smoke_test_release, true) }}:
+            - template: /.pipelines/lib/sofa/jobs/utils/detect_release_version.yml
+              parameters:
+                RELEASE_VERSION: ${{ parameters.sw_release_version }}
+
             - script: |
                 set -euo pipefail
                 export JFROG_CLI_LOG_LEVEL=error
                 export JFROG_CLI_OFFLINE=true
                 export CI=true
-                if [ "${{ parameters.sw_release_version }}" = "none" ]; then
+
+                if [ "$(RELEASE_VERSION)" = "none" ]; then
                   echo "##vso[task.logissue type=error]Release version is set to 'none'. Aborting."
                   exit 1
                 fi
+
+                if [ "$(Build.SourceBranchName)" != "develop" ]; then
+                  echo "Non-develop branch detected"
+                  ARTIFACTORY02_RELEASE_BASE_PATH=$(artifactory_temp_base_path)
+                fi
+
                 RAW_BASE_PATH=${ARTIFACTORY02_RELEASE_BASE_PATH}
                 CLEAN_BASE_PATH="${RAW_BASE_PATH%/}"
-                SEARCH_PATTERN="${CLEAN_BASE_PATH}/${{ parameters.sw_release_version }}/output_*/"
+                SEARCH_PATTERN="${CLEAN_BASE_PATH}/$(RELEASE_VERSION)/output_*/"
                 echo "Search pattern: ${SEARCH_PATTERN}"
+
                 jf rt search \
                   --url="${ARTIFACTORY02_SERVER_URL}" \
                   --user="${ARTIFACTORY02_USER}" \
@@ -115,6 +127,7 @@ stages:
                   --sort-order desc \
                   --limit 10 \
                   "${SEARCH_PATTERN}" > search_results.json
+
                 ARTIFACT_PATH=$(
                   jq -r '
                     .[]
@@ -122,10 +135,12 @@ stages:
                     | .path
                   ' search_results.json
                 )
+
                 if [ -z "$ARTIFACT_PATH" ]; then
                   echo "##vso[task.logissue type=error]No artifact found"
                   exit 1
                 fi
+
                 ARTIFACTORY_PATH="${ARTIFACTORY02_SERVER_URL}/${ARTIFACT_PATH}"
                 echo "Resolved ARTIFACTORY_PATH=${ARTIFACTORY_PATH}"
                 echo "##vso[task.setvariable variable=artifactUrl]$ARTIFACTORY_PATH"
