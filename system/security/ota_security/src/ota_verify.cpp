@@ -149,14 +149,12 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
     TEEC_Result ret;
 
     memset(&akcipher_config, 0, sizeof(hb_akcipher_config));
-    memset(&akcipher_param, 0, sizeof(hb_akcipher_params));
     
     // Use the key ID instead of raw key data
     akcipher_config.key = (uint8_t *)&key_id;
     akcipher_config.keylen = (uint32_t)sizeof(key_id);
     akcipher_config.mode = EN_MODE_VERIFY;
     akcipher_config.algo = TA_ALGO_ECDSA_P256;
-    akcipher_param.algo = TA_ALGO_ECDSA_P256;
     
     ret = hb_akcipher_init(&context, &akcipher_config);
     if (ret != TEEC_SUCCESS) {
@@ -167,6 +165,9 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
         hb_st_key_deinit();
         return EcdsaVerifyResult::E_INIT_FAIL;
     }
+
+    memset(&akcipher_param, 0, sizeof(hb_akcipher_params));
+    akcipher_param.algo = TA_ALGO_ECDSA_P256;
     
     Log_Debug(m_paraRef.log)  << "hb_akcipher_verify\n";
     ret = hb_akcipher_verify(&context, &akcipher_param, tbs, tbslen, sig, siglen);
