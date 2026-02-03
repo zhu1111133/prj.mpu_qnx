@@ -108,13 +108,14 @@ Future<UDS_36_TransmittingDataAck> DiagDownloadHandler::transferData(UDS_36_Tran
     Promise<UDS_36_TransmittingDataAck> p;
     Future<UDS_36_TransmittingDataAck> f = p.get_future();
     UDS_36_TransmittingDataAck ack{};
-
+    Log_Debug(m_paraRef.log) << "transferData";
     // length check:
     // transmittingData.getPayload() including sid, SID_36_MINIUM_DATA_LENGTH_DOWNLOAD includes complete message length
     if (transmittingData.getPayload().size() < SID_36_MINIUM_DATA_LENGTH_DOWNLOAD) {
         ack.setError(UDSMessage::UDSErrorDef::UDSNG);
         ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
         p.set_value(ack);
+         Log_Debug(m_paraRef.log) << "SID_36_MINIUM_DATA_LENGTH_DOWNLOAD";
     }
     else {
         if (m_diagRequestSeq == DiagHanderRequestSequence::kStateReqTrasferFile || m_diagRequestSeq == DiagHanderRequestSequence::kStateTransferData) {
@@ -131,11 +132,13 @@ Future<UDS_36_TransmittingDataAck> DiagDownloadHandler::transferData(UDS_36_Tran
             f.wait();
 
             m_diagRequestSeq = DiagHanderRequestSequence::kStateTransferData;
+            Log_Debug(m_paraRef.log) << "transferData ::Correct sequence";
         }
         else {
             ack.setError(UDSMessage::UDSErrorDef::UDSNG);
             ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
             p.set_value(ack);
+            Log_Debug(m_paraRef.log) << "transferData ::kRequestSequenceError";
 
             m_diagRequestSeq = DiagHanderRequestSequence::kStateInit;
         }
