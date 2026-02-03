@@ -138,6 +138,19 @@ enum class MsgId : UInt16
     kParameterProviderCancelAsRevert = 0x0082,
     kParameterProviderCancelAsRollback = 0x0083,
 
+    // NissanStateManager message id
+    kNissanFotaSession = 0x0090,
+    kNissanBackToIdle = 0x0091,
+    kNissanCancelRequest = 0x0092,
+    kNissanInstallationComplete = 0x0093,
+    kNissanActivationComplete = 0x0094,
+    kNissanChangeToCopyingInProgress = 0x0095,
+    kNissanSwitchRequest = 0x0096,
+    kNissanRebootRequest = 0x0097,
+    kNissanDiagReprogrammingRequest = 0x0098,
+    kNissanRollbackRequest = 0x0099,
+    kNissanGetState = 0x009a,
+
     /// VehiclePackageManagement 0x1---
     ///  Method                  0x10--
     kVpmAllowCampaign = 0x1001,
