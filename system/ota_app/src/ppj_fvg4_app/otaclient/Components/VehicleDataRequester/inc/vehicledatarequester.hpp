@@ -50,6 +50,7 @@ enum class IPCRequesID : UInt8
     VehicleSpeed = 0x01,
     PowerMode = 0x02, 
     McuSoftwareVersion = 0x03,
+    McuOtaPkg = 0x04,
 };
 
 using ActualGearEnum = enum class ActualGearEnumType : UInt8 {
@@ -103,6 +104,7 @@ private:
     UInt32 reqVehicleSpeed();
     UInt8 reqPowerMode();
     void reqMcuSoftwareVersion();
+    void reqMcuOtaPkg();
     void processVehicleData(const Vector<UInt8>& data);
 
     // Initialize IPC channel
@@ -110,6 +112,7 @@ private:
     // De-initializes the global IPC channels(Rx and Tx) before the application exits.
     void cleanup_ipc();
     Int32 ipc_request_response(const Vector<UInt8>& request_msg, Vector<UInt8>& response_msg);
+
     void write_int32(UInt8 * s, int num);
     Int32 ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len);
 
@@ -118,7 +121,7 @@ private:
     void funcGetVehicleStatusReq(Message& msg);
     void stopQueryReq(const Message& msg);
     void startQueryReq(const Message& msg);
-    void startQueryThread();
+    void startQueryOtaPkgThread();
     void stopQueryThread();
 
 private:

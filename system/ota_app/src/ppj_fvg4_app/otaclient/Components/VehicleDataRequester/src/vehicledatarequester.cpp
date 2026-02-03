@@ -23,7 +23,8 @@
 #include "messageid.hpp"
 #include "commonconst.hpp"
 #include "typesdefine.hpp"
-
+#include "otaclientpath.hpp"
+#include "logcontextcapturer.hpp"
 /******************************************************************************/
 /*----------------------------------Includes----------------------------------*/
 /******************************************************************************/
@@ -39,6 +40,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <fstream>
+#include <iostream>
 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
@@ -92,6 +95,7 @@ static ipcfhal_chan_t ipcf_generic_ch;
 static bool flag_initialized = false;
 static ipcfhal_chan_t ipcf_generic_ch_tx;
 static bool flag_initialized_tx = false;
+static uint8_t reqCtr = 0;
 
 
 namespace
@@ -130,6 +134,7 @@ void VehicleDataRequester::start()
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
     init();
+    startQueryOtaPkgThread();
 }
 void VehicleDataRequester::stop()
 {
@@ -256,6 +261,24 @@ void VehicleDataRequester::startQueryReq(const Message& msg)
     m_stopQuery = false;
 }
 
+void VehicleDataRequester::startQueryOtaPkgThread()
+{
+    Log_Info(m_paraRef.log) << "start QueryOtaPkg thead";
+    bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("QueryOtaPkg");
+    // call the EventService::stop() will set the flag to true
+    while (!m_endflag && !m_stopQuery && (reqCtr < 16)) {
+        if (!g_ipc_is_ready) {
+            Log_Warn(m_paraRef.log) << __func__ << " ipc not ready";
+            std::this_thread::sleep_for(std::chrono::seconds(2));
+            continue;
+        }
+        reqMcuOtaPkg();
+        reqCtr ++;
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
+    Log_Info(m_paraRef.log) << "exit QueryOtaPkg thread";
+}
+
 void VehicleDataRequester::queryMcuVehicleData()
 {
     Log_Info(m_paraRef.log) << "start queryMcuVehicleData thead";
@@ -289,7 +312,7 @@ void VehicleDataRequester::queryMcuVehicleData()
         // Fill Vehicle Data into map
         for (const auto& item : vectorVehicleData) {
             m_paraRef.dataMgr->updateVehicleStatus(item.key, item.value);
-        }
+        }   
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
     Log_Info(m_paraRef.log) << "exit queryMcuVehicleData thread";
@@ -360,6 +383,35 @@ void VehicleDataRequester::reqMcuSoftwareVersion()
         if(resp_length == 15) {
             Log_Debug(m_paraRef.log) << "[resp] MCU SW Version = " 
                          << std::string(response_msg.begin()+2, response_msg.end());
+        } else {
+            Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
+        }
+    } else {
+        Log_Warn(m_paraRef.log) << "[resp] wrong Resp_ID" << static_cast<UInt8>(response_msg[0]) << "received from MCU";
+    }
+}
+
+void VehicleDataRequester::reqMcuOtaPkg()
+{
+    //Log_Debug(m_paraRef.log) << "[req] Software Version from MCU";
+    Vector<UInt8> request_msg;
+    request_msg.push_back(static_cast<UInt8>(IPCRequesID::McuOtaPkg));
+    Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
+
+    Int32 result = ipc_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::McuOtaPkg)) {
+        UInt16 resp_length = static_cast<UInt16>((response_msg[1] << 8U) | response_msg[2]);
+        if(resp_length == 256) {
+            Log_Debug(m_paraRef.log) << "[resp] MCU Ota Pkg first 2 bytes data: 0x" << std::hex << static_cast<Int32>(response_msg[3]) << ", 0x" << std::hex << static_cast<Int32>(response_msg[4]);
+
+            const String testPath = ota_paths::test_PACKAGE_PATH;
+            std::fstream fs{testPath.c_str(), std::ofstream::binary | std::ofstream::app};
+            /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
+            const char* data_ptr = reinterpret_cast<const char*>(response_msg.data() + 3);
+            std::ignore = fs.write(data_ptr, static_cast<std::streamsize>(resp_length));
+
+            fs.close();
         } else {
             Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
         }
@@ -534,7 +586,7 @@ Int32 VehicleDataRequester::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* d
     }
 
     return 0;
-}
+    }
 
 }  // namespace otaclient
 }  // namespace bsw

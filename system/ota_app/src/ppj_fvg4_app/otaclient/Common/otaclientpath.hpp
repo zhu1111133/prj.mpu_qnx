@@ -32,6 +32,7 @@ const String OTACLIENT_WORK_DIR = OTACLIENT_DIR + "/tmp";
 const String VIHICLE_PACKAGE_NAME = "vehiclepkg";
 const String OTACLIENT_MANIFEST_NAME = "manifest.json";
 const String SW_PACKAGE_PATH = BASE_DIR + "/update.zip";
+const String test_PACKAGE_PATH = BASE_DIR + "/testdata.bin";
 const String RSA_PATH = BASE_DIR + "/update.rsa";
 const String SIGNATURE_PATH = BASE_DIR + "/sig";
 }  // namespace ota_paths
