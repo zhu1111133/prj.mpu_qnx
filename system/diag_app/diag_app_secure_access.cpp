@@ -46,7 +46,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS) 
    {
       std::array<uint8_t, 2> output = {response_msg[ARRAY_INDEX_2], response_msg[ARRAY_INDEX_3]};
-      promise.set_value(ara::core::Span<uint8_t>(output.data(), output.size()));
+      promise.set_value(output);
    } 
    else 
    {
