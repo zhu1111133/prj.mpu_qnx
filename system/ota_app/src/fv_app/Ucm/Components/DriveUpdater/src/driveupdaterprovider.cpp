@@ -314,6 +314,9 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
             SeqId seqId = rmsg->getSeqId();
             Thread([this, seqId, artifactType]() {
                 bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("revert");
+                // add this delay for slog2 finish logging
+                std::this_thread::sleep_for(std::chrono::seconds(2));
+                Log_Info(m_paraRef.log) << "wait 2s, start revert";
                 removeInactiveBootChainUnavailableFileIfExists();
                 Bool rs = m_driveUpdate.revert();
                 if (!rs) {
