@@ -668,7 +668,7 @@ void DiagProvider::test_diag_transfer_exit(void){
     Log_Warn(m_paraRef.log) << "test_diag_transfer_exit ";
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
    // m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());    
-    auto return_value =m_diagHandler->transferExit(0x10000).get();
+    auto return_value =m_diagHandler->transferExit(0).get();
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
     Log_Warn(m_paraRef.log) << "exit test_diag_transfer_exit ";
 }
