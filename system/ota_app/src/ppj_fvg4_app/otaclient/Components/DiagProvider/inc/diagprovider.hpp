@@ -140,7 +140,6 @@ private:
 
     DiagGetResultInd::DiagGetResultDef m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     UInt8 m_installProgress{0};
-    DiagDownloadHandler::Ptr  m_DiagDownloadHandler;
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};
