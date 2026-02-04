@@ -34,3 +34,4 @@ enum class EcdsaVerifyResult : uint8_t {
 };
 
 SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef,int hash_alg, std::string package_file_path, std::string ecdsa_file_path);
+int64_t Ecdsa256_sample(bosch::bsw::otaclient::ComponentParameterRef &m_paraRef);

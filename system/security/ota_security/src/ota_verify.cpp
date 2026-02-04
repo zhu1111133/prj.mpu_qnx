@@ -9,9 +9,20 @@
 #include <fstream>
 #include <chrono>
 #include <iomanip>
-#include <hb_st_key_manager.h>
-#include <hsm_crypto_interface.h>
 #include "ota_verify.hpp"
+#include "hb_st_key_manager.h"
+#include "hsm_crypto_interface.h"
+#include "stdlib.h"
+#include "stdio.h"
+#include <iomanip>
+
+#include <openssl/pem.h>
+#include <openssl/core_dispatch.h>
+#include <openssl/core_names.h>
+#include <openssl/ecdsa.h>
+#include <openssl/obj_mac.h>
+
+#include <openssl/provider.h>
 
 
 #define FILE_BUFFER_SIZE 10485760 /* 1024*1024*10 */
@@ -19,20 +30,137 @@
 // Root public key file path - can be modified as needed
 const char* g_rootPubKeyPath = "/ota/root_public_key.pem";
 
-static size_t read_file_data(const unsigned char *filepath, unsigned char *buffer, size_t buflen)
+static size_t read_file_data(bosch::bsw::otaclient::ComponentParameterRef &m_paraRef, const unsigned char *filepath, unsigned char *buffer, size_t buflen)
 {
 	FILE *fp = NULL;
 	size_t ret;
 
 	fp = fopen((const char *)filepath, "r");
 	if (fp == NULL) {
-		printf("Unknown filepath %s\n", filepath);
+		Log_Debug(m_paraRef.log) << "Unknown filepath " << filepath << std::endl;
 		return 0;
 	}
 	ret = fread(buffer, 1, buflen, fp);
 	fclose(fp);
 	return ret;
 }
+
+static int der_to_raw_ecdsa256(const unsigned char* der_sig, size_t der_len, unsigned char* raw_sig) {
+    ECDSA_SIG* sig = NULL;
+    const BIGNUM *r_bn = NULL, *s_bn = NULL;
+    int r_len, s_len;
+    int ret = -1;
+
+    sig = d2i_ECDSA_SIG(NULL, &der_sig, der_len);
+    if (sig == NULL) {
+        goto cleanup;
+    }
+
+    ECDSA_SIG_get0(sig, &r_bn, &s_bn);
+    if (r_bn == NULL || s_bn == NULL) {
+        goto cleanup;
+    }
+
+    r_len = BN_num_bytes(r_bn);
+    s_len = BN_num_bytes(s_bn);
+
+    if (r_len != 32 || s_len != 32) {
+        goto cleanup;
+    }
+
+    BN_bn2bin(r_bn, raw_sig + (32 - r_len));
+    BN_bn2bin(s_bn, raw_sig + 64 - s_len);
+
+    ret = 0;
+
+cleanup:
+    if (sig) {
+        ECDSA_SIG_free(sig);
+    }
+    return ret;
+}
+
+int64_t Ecdsa256_sample(bosch::bsw::otaclient::ComponentParameterRef &m_paraRef)
+{
+	int64_t ret;
+	hb_key_meta_data *key_meta_data = NULL;
+	ret = hb_st_key_init(NULL, NULL);
+	if (ret != 0) {
+		return ret;
+	}
+
+	int64_t ecdsa256_pub_keyid;
+
+	unsigned char *ecdsa256_pub_path = (unsigned char *)"/ota/ecdsa_public_key.pem";
+	unsigned char *ecdsa256_sig_path = (unsigned char *)"/ota/signature.bin";
+	unsigned char *data_path = (unsigned char *)"/ota/data.txt";
+
+	unsigned char ecdsa256_pub[512] = {0};
+	unsigned char ecdsa256_sig_der[100] = {0};
+	unsigned char ecdsa256_sig_raw[64] = {0};
+	unsigned char data[64] = {0};
+	unsigned char data_hash[64] = {0};
+
+	size_t pub_len;
+	size_t sig_len;
+	size_t data_len;
+
+	int dig_len = 0;
+
+	pub_len = read_file_data(m_paraRef,ecdsa256_pub_path, ecdsa256_pub, 512);
+	if (pub_len == 0) {
+		ret = -1;
+		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
+	}
+
+	//print public key
+	Log_Debug(m_paraRef.log) << "ecdsa256_pub: ";
+	for (size_t i = 0; i < pub_len; i++) {
+		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(ecdsa256_pub[i]);
+	}
+	Log_Debug(m_paraRef.log) << std::endl;
+
+	sig_len = read_file_data(m_paraRef, ecdsa256_sig_path, ecdsa256_sig_der, 100);
+	if (sig_len == 0) {
+		ret = -1;
+		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
+	}
+
+	//print der signature
+	Log_Debug(m_paraRef.log) << "ecdsa256_sig_der: ";
+	for (size_t i = 0; i < sig_len; i++) {
+		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(ecdsa256_sig_der[i]);
+	}
+	Log_Debug(m_paraRef.log) << std::endl;
+
+	ret = der_to_raw_ecdsa256(ecdsa256_sig_der, sig_len, ecdsa256_sig_raw);
+	if (ret != 0) {
+		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
+	}
+
+	//print raw signature
+	Log_Debug(m_paraRef.log) << "ecdsa256_sig_raw: ";
+	for (size_t i = 0; i < sizeof(ecdsa256_sig_raw); i++) {
+		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(ecdsa256_sig_raw[i]);
+	}
+	Log_Debug(m_paraRef.log) << std::endl;
+
+	data_len = read_file_data(m_paraRef,data_path, data, 64);
+	if (data_len == 0) {
+		ret = -1;
+		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
+	}
+
+	//print data
+	Log_Debug(m_paraRef.log) << "data: ";
+	for (size_t i = 0; i < data_len; i++) {
+		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(data[i]);
+	}
+	Log_Debug(m_paraRef.log) << std::endl;
+
+    return ret;
+}
+
 
 std::vector<uint8_t> get_ecdsa_hex( bosch::bsw::otaclient::ComponentParameterRef &m_paraRef ,const std::string &ecdsa_filePath) {
     std::vector<uint8_t> ecdsa_hex{};
@@ -454,12 +582,14 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
 
     // Step 4: Read root public key from file and verify certificate signature
     unsigned char root_pub_key[512] = {0};
-    size_t root_pub_len = read_file_data((const unsigned char *)g_rootPubKeyPath, root_pub_key, 512);
+    size_t root_pub_len = read_file_data(m_paraRef,(const unsigned char *)g_rootPubKeyPath, root_pub_key, 512);
     if (root_pub_len == 0) {
         Log_Debug(m_paraRef.log) << "Failed to read root public key from file: " << g_rootPubKeyPath << std::endl;
         return SignatureVerifyResult::E_CERT_SIGNATURE_VERIFY_FAIL;
     }
     Log_Debug(m_paraRef.log) << "Root public key loaded successfully, size: " << root_pub_len << " bytes" << std::endl;
+
+    unsigned char hash[32] = {0};
     
     EcdsaVerifyResult verify_result = hsm_ecdsa_verify_with_key_management(m_paraRef,
         reinterpret_cast<const unsigned char *>(cert_signature_buffer.data()),
