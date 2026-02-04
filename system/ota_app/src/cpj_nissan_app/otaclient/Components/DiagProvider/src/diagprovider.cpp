@@ -131,6 +131,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diagVersionInstallationRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kStmEnterUpdateMode,
+                          std::bind(&DiagProvider::STMdiagVersionInstallationRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVerifyCheck,
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
@@ -483,6 +485,22 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     return f;
 }
 
+Future<RID_DD03_VersionInstallationStartAck> DiagProvider::STMdiagVersionInstallation(const Vector<UInt8> &payload)
+{
+    RID_DD03_VersionInstallationStart ridDd03VersionInstallationStart{};
+    std::ignore = ridDd03VersionInstallationStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "diagVersionInstallation";
+
+    Promise<RID_DD03_VersionInstallationStartAck> p;
+    Future<RID_DD03_VersionInstallationStartAck> f = p.get_future();
+    auto msgPtr = std::make_unique<StmEnterUpdateModeReq>();
+    const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+    f.wait();
+    return f;
+}
+
 void DiagProvider::diagVersionInstallationRes(const Message& msg)
 {
     STUB;
@@ -508,6 +526,27 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
         Log_Info(m_paraRef.log) << "$DD03 send StmEnterUpdateModeReq to FM";
     }
     else {
+        Log_Error(m_paraRef.log) << "This error will block the Response";
+    }
+}
+
+void DiagProvider::STMdiagVersionInstallationRes(const Message &msg)
+{
+    STUB;
+    // initialize status and progress of installing
+    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
+    m_installProgress = 0;
+    RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
+
+    auto pr = safeMapAt(msg.getSeqId());
+    auto *p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);
+    if (nullptr != p)
+    {
+        p->set_value(ridDd03VersionInstallationStartAck);
+        safeMapErase(msg.getSeqId());
+    }
+    else
+    {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
 }
