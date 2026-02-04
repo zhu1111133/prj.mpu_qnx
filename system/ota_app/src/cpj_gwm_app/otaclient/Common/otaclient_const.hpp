@@ -40,12 +40,15 @@ static constexpr UInt16 DID_VIN_DATA_IDENTIFIER = 0xF190;
 static constexpr UInt16 DID_HASH_VALUE = 0xF162;
 
 // ReadDataByIdentifier
-static constexpr UInt16 DID_SOFTWARE_FINGERPRINT = 0xF184;
+static constexpr UInt16 DID_SOFTWARE_FINGERPRINT = 0xF0FF;//F184
 static constexpr UInt16 DID_CURRENT_RUNNING_PATITION_INFO = 0xF0F0;
 static constexpr UInt16 DID_NUMBER_OF_PROGRAM_ATTEMPTS = 0xF0F1;
-static constexpr UInt16 DID_INSTALLATION_PROGRESS = 0xF0F2;
+static constexpr UInt16 DID_INSTALLATION_PROGRESS = 0xF1BA; //0xF0F2
 static constexpr UInt16 DID_NUMBER_OF_PROGRAM_SUCCESS = 0xF0F3;
-static constexpr UInt16 DID_SW_VERSION = 0x198D;
+static constexpr UInt16 DID_SW_VERSION = 0xF1BC;
+static constexpr UInt16 DID_HW_VERSION = 0xF1BD;
+static constexpr UInt16 DID_DIAGmod_VERSION = 0xF1EF;
+static constexpr UInt16 DID_ECULOG_GET = 0xF1BB;
 
 // File paths
 static constexpr Char SW_VERSION_FILE_PATH[] = "/opt/version";
