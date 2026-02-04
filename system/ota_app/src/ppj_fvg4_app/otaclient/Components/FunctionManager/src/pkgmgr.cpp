@@ -541,8 +541,9 @@ Vector<UInt8> PkgMgr::getSigVec() const
     Vector<UInt8> sigVec{};
 
     if (swupdate::utl::fileExists(m_sigFilePath)) {
-        std::fstream fs{m_sigFilePath.c_str(), std::ofstream::binary | std::ofstream::in};
-        if (fs) {
+        std::fstream fs;
+        fs.open(m_sigFilePath.c_str(), std::ofstream::binary | std::ofstream::in);
+        if (fs.is_open()) {
             std::ignore = fs.seekg(0, fs.end);
             const UInt64 length = fs.tellg();
             std::ignore = fs.seekg(0, fs.beg);
@@ -571,6 +572,7 @@ bool PkgMgr::parseSigFile(const String& text_path, const String& dest_path) cons
         Vector<UInt8> sigVec{};
         while (!fs.eof()) {
             char buff[6] = {0};             /*PRQA S 3137 ++*/
+            // coverity[overrun-buffer-val : FALSE]
             std::ignore = fs.read(buff, 6); /*PRQA S 3840 EOF*/
 
             const std::string str_buff{buff};

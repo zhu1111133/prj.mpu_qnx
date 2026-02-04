@@ -62,7 +62,8 @@ Bool LifeCycleCounter::increaseLifeCycleCounter()
             const UInt32 current = m_config->getUInt(counter_key.c_str(), 0);
 
             m_config->setUInt(counter_key.c_str(), (current + 1) % UINT8_MAX);
-            std::ofstream config{json_path.c_str(), std::ofstream::out};
+            std::ofstream config;
+            config.open(json_path.c_str(), std::ofstream::out);
             m_config->save(config);
             config.close();
             return true;
@@ -106,7 +107,7 @@ void LifeCycleCounter::loadFile()
             try {
                 std::ofstream ofs;
                 ofs.open(json_path.c_str(), std::ofstream::out);
-                if (ofs.good()) {
+                if (ofs.is_open()) {
                     ofs << "{}";
                 }
                 ofs.close();

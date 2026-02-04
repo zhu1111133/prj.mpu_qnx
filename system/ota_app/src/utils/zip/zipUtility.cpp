@@ -55,20 +55,29 @@ private:
 };
 Bool DecompressHandler::decompress()
 {
-    std::ifstream in(m_filePath.c_str(), std::ios::binary);
-    if (!in) {
+	if (m_filePath.empty()) {
         m_ok = false;
-        m_info = "input file not exist";
+        m_info = "input file path is empty";
         return m_ok;
     }
+
+    std::ifstream in(m_filePath.c_str(), std::ios::binary);
+    if (!in.is_open()) {  // fix for coverity high impact, CID: 3619251
+        m_ok = false;
+        m_info = "input file not exist or cannot be opened";
+        return m_ok;
+    }
+
     Poco::Path outputDir;
     {
         std::ignore = outputDir.parseDirectory(m_outDir.c_str());
     }
     Poco::Zip::Decompress c(in, outputDir);
     DelegateResult result(*this);
+    // PRQA S 3618311 OFF  // False positive: Poco initializes EError in constructor
     c.EError += Poco::Delegate<DelegateResult, std::pair<const Poco::Zip::ZipLocalFileHeader, const std::string> >(&result, &DelegateResult::onError);
     c.EOk += Poco::Delegate<DelegateResult, std::pair<const Poco::Zip::ZipLocalFileHeader, const Poco::Path> >(&result, &DelegateResult::onOk);
+    // PRQA S 3618311 ON
     {
         std::ignore = c.decompressAllFiles();
     }
@@ -79,12 +88,19 @@ Bool DecompressHandler::decompress()
 
 Bool DecompressHandler::decompress(const String& singleFile)
 {
-    std::ifstream in(m_filePath.c_str(), std::ios::binary);
-    if (!in) {
+    if (m_filePath.empty()) {
         m_ok = false;
-        m_info = "input file not exist";
+        m_info = "input file path is empty";
         return m_ok;
     }
+
+    std::ifstream in(m_filePath.c_str(), std::ios::binary);
+    if (!in.is_open()) {  // fix for coverity high impact, CID: 3619251
+        m_ok = false;
+        m_info = "input file not exist or cannot be opened";
+        return m_ok;
+    }
+
     const Poco::Zip::ZipArchive arch(in);
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
     const Poco::Zip::ZipArchive::FileHeaders::const_iterator it = arch.findHeader(singleFile.c_str());
@@ -96,8 +112,9 @@ Bool DecompressHandler::decompress(const String& singleFile)
     in.clear();
     Poco::Zip::ZipInputStream zipin(in, it->second);
     const String outFile = m_outDir + "/" + utl::fileGetName(singleFile);
-    std::ofstream out(outFile.c_str(), std::ios::binary);
-    if (!out) {
+    std::ofstream out;
+    out.open(outFile.c_str(), std::ios::binary);
+    if (!out.is_open()) {
         m_ok = false;
         m_info = String("could not create ") + outFile;
         return m_ok;

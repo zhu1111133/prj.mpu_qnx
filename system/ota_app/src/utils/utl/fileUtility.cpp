@@ -41,7 +41,12 @@ std::size_t fileGetSize(const String& fileName)
 {
     std::size_t size = 0;
 
-    std::ifstream ifs(fileName.c_str(), std::ios::in | std::ios::binary);
+    if(fileName.empty()){
+        return size;
+    }
+
+    std::ifstream ifs;
+    ifs.open(fileName.c_str(), std::ios::in | std::ios::binary);
 
     if (!ifs.good()) {
         ifs.close();
@@ -108,7 +113,13 @@ std::size_t dirGetSize(const String& dir)
 
 void fileGetBuffer(const String& fileName, Char* buffer, std::size_t size)
 {
-    std::ifstream ifs(fileName.c_str(), std::ios::in | std::ios::binary);
+
+    if(fileName.empty()){
+        return;
+    }
+
+    std::ifstream ifs;
+    ifs.open(fileName.c_str(), std::ios::in | std::ios::binary);
 
     if (!ifs.good()) {
         ifs.close();
@@ -129,9 +140,19 @@ void fileGetBuffer(const String& fileName, Char* buffer, std::size_t size)
 
 void copyFile(const Char* fromFileName, const Char* toFileName)
 {
+    if (!fromFileName || !toFileName) {
+        return; 
+    }
     const std::ifstream ifs(fromFileName, std::ios::in | std::ios::binary);
+    if (!ifs.is_open()) {
+        std::cerr << "copyFile: failed to open source file: " << fromFileName << std::endl;
+        return;
+    }
     std::ofstream ofs(toFileName, std::ios::out | std::ios::binary);
-
+    if (!ofs.is_open()) {
+        std::cerr << "copyFile: failed to open destination file: " << toFileName << std::endl;
+        return;
+    }
     ofs << ifs.rdbuf();
     ofs.close();
     const Int32 ret = chmod(fromFileName, static_cast<mode_t>(511));
@@ -147,8 +168,9 @@ Bool fileExists(const String& fileName)
         return false;
     }
 
-    std::ifstream ifs(fileName.c_str());
-    return ifs.good();
+    std::ifstream ifs;
+    ifs.open(fileName.c_str());
+    return ifs.is_open();
 }
 
 Bool dirExists(const String& dir)
@@ -214,7 +236,8 @@ String fileGetName(const String& fileName)
 
 void printFile(std::ostream& ostr, const String& filename)
 {
-    std::ifstream file(filename.c_str());
+    std::ifstream file;
+    file.open(filename.c_str());
     if (file.is_open()) {
         ostr << file.rdbuf();
         file.close();
