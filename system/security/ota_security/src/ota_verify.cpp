@@ -80,86 +80,86 @@ cleanup:
     return ret;
 }
 
-int64_t Ecdsa256_sample(bosch::bsw::otaclient::ComponentParameterRef &m_paraRef)
-{
-	int64_t ret;
-	hb_key_meta_data *key_meta_data = NULL;
-	ret = hb_st_key_init(NULL, NULL);
-	if (ret != 0) {
-		return ret;
-	}
+// int64_t Ecdsa256_sample(bosch::bsw::otaclient::ComponentParameterRef &m_paraRef)
+// {
+// 	int64_t ret;
+// 	hb_key_meta_data *key_meta_data = NULL;
+// 	ret = hb_st_key_init(NULL, NULL);
+// 	if (ret != 0) {
+// 		return ret;
+// 	}
 
-	int64_t ecdsa256_pub_keyid;
+// 	int64_t ecdsa256_pub_keyid;
 
-	unsigned char *ecdsa256_pub_path = (unsigned char *)"/ota/ecdsa_public_key.pem";
-	unsigned char *ecdsa256_sig_path = (unsigned char *)"/ota/signature.bin";
-	unsigned char *data_path = (unsigned char *)"/ota/data.txt";
+// 	unsigned char *ecdsa256_pub_path = (unsigned char *)"/ota/ecdsa_public_key.pem";
+// 	unsigned char *ecdsa256_sig_path = (unsigned char *)"/ota/signature.bin";
+// 	unsigned char *data_path = (unsigned char *)"/ota/data.txt";
 
-	unsigned char ecdsa256_pub[512] = {0};
-	unsigned char ecdsa256_sig_der[100] = {0};
-	unsigned char ecdsa256_sig_raw[64] = {0};
-	unsigned char data[64] = {0};
-	unsigned char data_hash[64] = {0};
+// 	unsigned char ecdsa256_pub[512] = {0};
+// 	unsigned char ecdsa256_sig_der[100] = {0};
+// 	unsigned char ecdsa256_sig_raw[64] = {0};
+// 	unsigned char data[64] = {0};
+// 	unsigned char data_hash[64] = {0};
 
-	size_t pub_len;
-	size_t sig_len;
-	size_t data_len;
+// 	size_t pub_len;
+// 	size_t sig_len;
+// 	size_t data_len;
 
-	int dig_len = 0;
+// 	int dig_len = 0;
 
-	pub_len = read_file_data(m_paraRef,ecdsa256_pub_path, ecdsa256_pub, 512);
-	if (pub_len == 0) {
-		ret = -1;
-		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
-	}
+// 	pub_len = read_file_data(m_paraRef,ecdsa256_pub_path, ecdsa256_pub, 512);
+// 	if (pub_len == 0) {
+// 		ret = -1;
+// 		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
+// 	}
 
-	//print public key
-	Log_Debug(m_paraRef.log) << "ecdsa256_pub: ";
-	for (size_t i = 0; i < pub_len; i++) {
-		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(ecdsa256_pub[i]);
-	}
-	Log_Debug(m_paraRef.log) << std::endl;
+// 	//print public key
+// 	Log_Debug(m_paraRef.log) << "ecdsa256_pub: ";
+// 	for (size_t i = 0; i < pub_len; i++) {
+// 		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(ecdsa256_pub[i]);
+// 	}
+// 	Log_Debug(m_paraRef.log) << std::endl;
 
-	sig_len = read_file_data(m_paraRef, ecdsa256_sig_path, ecdsa256_sig_der, 100);
-	if (sig_len == 0) {
-		ret = -1;
-		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
-	}
+// 	sig_len = read_file_data(m_paraRef, ecdsa256_sig_path, ecdsa256_sig_der, 100);
+// 	if (sig_len == 0) {
+// 		ret = -1;
+// 		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
+// 	}
 
-	//print der signature
-	Log_Debug(m_paraRef.log) << "ecdsa256_sig_der: ";
-	for (size_t i = 0; i < sig_len; i++) {
-		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(ecdsa256_sig_der[i]);
-	}
-	Log_Debug(m_paraRef.log) << std::endl;
+// 	//print der signature
+// 	Log_Debug(m_paraRef.log) << "ecdsa256_sig_der: ";
+// 	for (size_t i = 0; i < sig_len; i++) {
+// 		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(ecdsa256_sig_der[i]);
+// 	}
+// 	Log_Debug(m_paraRef.log) << std::endl;
 
-	ret = der_to_raw_ecdsa256(ecdsa256_sig_der, sig_len, ecdsa256_sig_raw);
-	if (ret != 0) {
-		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
-	}
+// 	ret = der_to_raw_ecdsa256(ecdsa256_sig_der, sig_len, ecdsa256_sig_raw);
+// 	if (ret != 0) {
+// 		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
+// 	}
 
-	//print raw signature
-	Log_Debug(m_paraRef.log) << "ecdsa256_sig_raw: ";
-	for (size_t i = 0; i < sizeof(ecdsa256_sig_raw); i++) {
-		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(ecdsa256_sig_raw[i]);
-	}
-	Log_Debug(m_paraRef.log) << std::endl;
+// 	//print raw signature
+// 	Log_Debug(m_paraRef.log) << "ecdsa256_sig_raw: ";
+// 	for (size_t i = 0; i < sizeof(ecdsa256_sig_raw); i++) {
+// 		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(ecdsa256_sig_raw[i]);
+// 	}
+// 	Log_Debug(m_paraRef.log) << std::endl;
 
-	data_len = read_file_data(m_paraRef,data_path, data, 64);
-	if (data_len == 0) {
-		ret = -1;
-		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
-	}
+// 	data_len = read_file_data(m_paraRef,data_path, data, 64);
+// 	if (data_len == 0) {
+// 		ret = -1;
+// 		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
+// 	}
 
-	//print data
-	Log_Debug(m_paraRef.log) << "data: ";
-	for (size_t i = 0; i < data_len; i++) {
-		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(data[i]);
-	}
-	Log_Debug(m_paraRef.log) << std::endl;
+// 	//print data
+// 	Log_Debug(m_paraRef.log) << "data: ";
+// 	for (size_t i = 0; i < data_len; i++) {
+// 		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(data[i]);
+// 	}
+// 	Log_Debug(m_paraRef.log) << std::endl;
 
-    return ret;
-}
+//     return ret;
+// }
 
 
 std::vector<uint8_t> get_ecdsa_hex( bosch::bsw::otaclient::ComponentParameterRef &m_paraRef ,const std::string &ecdsa_filePath) {

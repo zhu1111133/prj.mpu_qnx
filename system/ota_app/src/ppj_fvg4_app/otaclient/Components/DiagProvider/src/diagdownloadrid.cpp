@@ -111,12 +111,15 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
         //ComponentParameterRef& m_paraRef;
 
-        auto SignatureVerifyResult = signature_verify(m_paraRef,hash_alg,package_file_path,ecdsa_file_path);
-        Log_Debug(m_paraRef.log) <<"verify signature return value"<<uint8_t(SignatureVerifyResult);
 
         int64_t ret;
         ret = Ecdsa256_sample(m_paraRef);
         Log_Debug(m_paraRef.log) <<"Ecdsa256_sample return value"<<ret;
+        
+        auto SignatureVerifyResult = signature_verify(m_paraRef,hash_alg,package_file_path,ecdsa_file_path);
+        Log_Debug(m_paraRef.log) <<"verify signature return value"<<uint8_t(SignatureVerifyResult);
+
+        
 
         break;
     }
