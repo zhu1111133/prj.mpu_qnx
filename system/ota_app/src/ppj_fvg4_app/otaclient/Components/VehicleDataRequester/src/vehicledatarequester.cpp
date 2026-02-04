@@ -382,13 +382,12 @@ void VehicleDataRequester::reqMcuHandshake()
     if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::Handshake)) {
         UInt8 resp_length = response_msg[1];
         if(resp_length == 15) {
-            Log_Debug(m_paraRef.log) << "[resp] MCU SW Version = " 
-                         << std::string(response_msg.begin()+2, response_msg.end());
+            //Log_Debug(m_paraRef.log) << "[resp] MCU SW Version = "<< std::string(response_msg.begin()+2, response_msg.end());
         } else {
-            Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
+           // Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
         }
     } else {
-        Log_Warn(m_paraRef.log) << "[resp] wrong Resp_ID" << static_cast<UInt8>(response_msg[0]) << "received from MCU";
+        //Log_Warn(m_paraRef.log) << "[resp] wrong Resp_ID" << static_cast<UInt8>(response_msg[0]) << "received from MCU";
     }
 }
 
