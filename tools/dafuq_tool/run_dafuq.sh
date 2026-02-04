@@ -33,4 +33,4 @@ echo PROJECT_ROOT=$PROJECT_ROOT
 # python -m dafuq.metrics.src.metrics -i tools/dafuq_tool_new/RA7_PF_BSW.yaml -lf RA7_PF_BSW.log --no_builds --no_compiler_warnings --no_helix --no_coverity --no_metrics
 
 #metrics
-python -m dafuq.metrics.src.metrics -i tools/dafuq_tool/mpc4_base_b1_rel_app.yaml -lf MPC4_ghsarm.log --logging_level INFO --no_compiler_warnings --no_helix --no_coverity
+python -m dafuq.profile_runner.src.profile_runner -i tools/dafuq_tool/mpc4_base_b1_rel_app.yaml -lf RAMPC4_ghsarm7_PF.log --no_compiler_warnings --no_helix
