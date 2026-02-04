@@ -142,14 +142,14 @@ int64_t Ecdsa256_sample(bosch::bsw::otaclient::ComponentParameterRef &m_paraRef)
 
 	int64_t ecdsa256_pub_keyid;
 
-	unsigned char *ecdsa256_pub_path = (unsigned char *)"/ota/ecdsa_public_key.pem";
-	unsigned char *ecdsa256_sig_path = (unsigned char *)"/ota/signature.bin";
-	unsigned char *data_path = (unsigned char *)"/ota/data.txt";
+	unsigned char *ecdsa256_pub_path = (unsigned char *)"/ota/root_public_key.pem";
+	unsigned char *ecdsa256_sig_path = (unsigned char *)"/ota/signature_binary.bin";
+	unsigned char *data_path = (unsigned char *)"/ota/original_data.bin";
 
 	unsigned char ecdsa256_pub[512] = {0};
 	unsigned char ecdsa256_sig_der[100] = {0};
 	unsigned char ecdsa256_sig_raw[64] = {0};
-	unsigned char data[64] = {0};
+	unsigned char data[300] = {0};
 	unsigned char data_hash[64] = {0};
 
 	size_t pub_len;
@@ -199,7 +199,7 @@ int64_t Ecdsa256_sample(bosch::bsw::otaclient::ComponentParameterRef &m_paraRef)
 	}
 	Log_Debug(m_paraRef.log) << std::endl;
 
-	data_len = read_file_data(m_paraRef,data_path, data, 64);
+	data_len = read_file_data(m_paraRef,data_path, data, 300);
 	if (data_len == 0) {
 		ret = -1;
 		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
