@@ -9,158 +9,23 @@
 #include <fstream>
 #include <chrono>
 #include <iomanip>
+#include <hb_st_key_manager.h>
+#include <hsm_crypto_interface.h>
 #include "ota_verify.hpp"
-#include "hb_st_key_manager.h"
-#include "hsm_crypto_interface.h"
-#include "stdlib.h"
-#include "stdio.h"
-#include <iomanip>
-
-#include <openssl/pem.h>
-#include <openssl/core_dispatch.h>
-#include <openssl/core_names.h>
-#include <openssl/ecdsa.h>
-#include <openssl/obj_mac.h>
-
-#include <openssl/provider.h>
 
 
 #define FILE_BUFFER_SIZE 10485760 /* 1024*1024*10 */
 
-// Root public key file path - can be modified as needed
-const char* g_rootPubKeyPath = "/ota/root_public_key.pem";
-
-static size_t read_file_data(bosch::bsw::otaclient::ComponentParameterRef &m_paraRef, const unsigned char *filepath, unsigned char *buffer, size_t buflen)
-{
-	FILE *fp = NULL;
-	size_t ret;
-
-	fp = fopen((const char *)filepath, "r");
-	if (fp == NULL) {
-		Log_Debug(m_paraRef.log) << "Unknown filepath " << filepath << std::endl;
-		return 0;
-	}
-	ret = fread(buffer, 1, buflen, fp);
-	fclose(fp);
-	return ret;
-}
-
-static int der_to_raw_ecdsa256(const unsigned char* der_sig, size_t der_len, unsigned char* raw_sig) {
-    ECDSA_SIG* sig = NULL;
-    const BIGNUM *r_bn = NULL, *s_bn = NULL;
-    int r_len, s_len;
-    int ret = -1;
-
-    sig = d2i_ECDSA_SIG(NULL, &der_sig, der_len);
-    if (sig == NULL) {
-        goto cleanup;
-    }
-
-    ECDSA_SIG_get0(sig, &r_bn, &s_bn);
-    if (r_bn == NULL || s_bn == NULL) {
-        goto cleanup;
-    }
-
-    r_len = BN_num_bytes(r_bn);
-    s_len = BN_num_bytes(s_bn);
-
-    if (r_len != 32 || s_len != 32) {
-        goto cleanup;
-    }
-
-    BN_bn2bin(r_bn, raw_sig + (32 - r_len));
-    BN_bn2bin(s_bn, raw_sig + 64 - s_len);
-
-    ret = 0;
-
-cleanup:
-    if (sig) {
-        ECDSA_SIG_free(sig);
-    }
-    return ret;
-}
-
-// int64_t Ecdsa256_sample(bosch::bsw::otaclient::ComponentParameterRef &m_paraRef)
-// {
-// 	int64_t ret;
-// 	hb_key_meta_data *key_meta_data = NULL;
-// 	ret = hb_st_key_init(NULL, NULL);
-// 	if (ret != 0) {
-// 		return ret;
-// 	}
-
-// 	int64_t ecdsa256_pub_keyid;
-
-// 	unsigned char *ecdsa256_pub_path = (unsigned char *)"/ota/ecdsa_public_key.pem";
-// 	unsigned char *ecdsa256_sig_path = (unsigned char *)"/ota/signature.bin";
-// 	unsigned char *data_path = (unsigned char *)"/ota/data.txt";
-
-// 	unsigned char ecdsa256_pub[512] = {0};
-// 	unsigned char ecdsa256_sig_der[100] = {0};
-// 	unsigned char ecdsa256_sig_raw[64] = {0};
-// 	unsigned char data[64] = {0};
-// 	unsigned char data_hash[64] = {0};
-
-// 	size_t pub_len;
-// 	size_t sig_len;
-// 	size_t data_len;
-
-// 	int dig_len = 0;
-
-// 	pub_len = read_file_data(m_paraRef,ecdsa256_pub_path, ecdsa256_pub, 512);
-// 	if (pub_len == 0) {
-// 		ret = -1;
-// 		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
-// 	}
-
-// 	//print public key
-// 	Log_Debug(m_paraRef.log) << "ecdsa256_pub: ";
-// 	for (size_t i = 0; i < pub_len; i++) {
-// 		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(ecdsa256_pub[i]);
-// 	}
-// 	Log_Debug(m_paraRef.log) << std::endl;
-
-// 	sig_len = read_file_data(m_paraRef, ecdsa256_sig_path, ecdsa256_sig_der, 100);
-// 	if (sig_len == 0) {
-// 		ret = -1;
-// 		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
-// 	}
-
-// 	//print der signature
-// 	Log_Debug(m_paraRef.log) << "ecdsa256_sig_der: ";
-// 	for (size_t i = 0; i < sig_len; i++) {
-// 		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(ecdsa256_sig_der[i]);
-// 	}
-// 	Log_Debug(m_paraRef.log) << std::endl;
-
-// 	ret = der_to_raw_ecdsa256(ecdsa256_sig_der, sig_len, ecdsa256_sig_raw);
-// 	if (ret != 0) {
-// 		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
-// 	}
-
-// 	//print raw signature
-// 	Log_Debug(m_paraRef.log) << "ecdsa256_sig_raw: ";
-// 	for (size_t i = 0; i < sizeof(ecdsa256_sig_raw); i++) {
-// 		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(ecdsa256_sig_raw[i]);
-// 	}
-// 	Log_Debug(m_paraRef.log) << std::endl;
-
-// 	data_len = read_file_data(m_paraRef,data_path, data, 64);
-// 	if (data_len == 0) {
-// 		ret = -1;
-// 		Log_Debug(m_paraRef.log) << __func__ << " " << __LINE__ << std::endl;
-// 	}
-
-// 	//print data
-// 	Log_Debug(m_paraRef.log) << "data: ";
-// 	for (size_t i = 0; i < data_len; i++) {
-// 		Log_Debug(m_paraRef.log) << std::setfill('0') << std::setw(2) << std::hex << static_cast<int>(data[i]);
-// 	}
-// 	Log_Debug(m_paraRef.log) << std::endl;
-
-//     return ret;
-// }
-
+uint8_t g_rootPubKey[178] = {0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0x47, 0x49, 0x4E, 0x20, 0x50, 0x55, 0x42,
+        0x4C, 0x49, 0x43, 0x20, 0x4B, 0x45, 0x59, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x0A, 0x4D, 0x46, 0x6B, 0x77, 0x45,
+        0x77, 0x59, 0x48, 0x4B, 0x6F, 0x5A, 0x49, 0x7A, 0x6A, 0x30, 0x43, 0x41, 0x51, 0x59, 0x49, 0x4B, 0x6F, 0x5A, 0x49,
+         0x7A, 0x6A, 0x30, 0x44, 0x41, 0x51, 0x63, 0x44, 0x51, 0x67, 0x41, 0x45, 0x50, 0x67, 0x73, 0x31, 0x39, 0x5A, 0x71,
+          0x6E, 0x2F, 0x35, 0x33, 0x66, 0x2B, 0x45, 0x78, 0x53, 0x37, 0x65, 0x64, 0x53, 0x31, 0x4E, 0x5A, 0x4B, 0x71, 0x67,
+           0x59, 0x58, 0x0A, 0x7A, 0x4C, 0x74, 0x4E, 0x37, 0x59, 0x63, 0x2F, 0x6D, 0x2B, 0x6A, 0x4B, 0x73, 0x58, 0x6F, 0x35,
+            0x77, 0x71, 0x57, 0x52, 0x72, 0x66, 0x4D, 0x42, 0x48, 0x32, 0x4B, 0x6F, 0x6A, 0x44, 0x45, 0x4D, 0x7A, 0x45, 0x57,
+            0x55, 0x68, 0x74, 0x64, 0x67, 0x58, 0x2F, 0x34, 0x47, 0x2F, 0x66, 0x66, 0x4E, 0x56, 0x6D, 0x30, 0x38, 0x76, 0x6C,
+            0x2F, 0x54, 0x63, 0x77, 0x3D, 0x3D, 0x0A, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x45, 0x4E, 0x44, 0x20, 0x50, 0x55, 0x42,
+            0x4C, 0x49, 0x43, 0x20, 0x4B, 0x45, 0x59, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x0A};
 
 std::vector<uint8_t> get_ecdsa_hex( bosch::bsw::otaclient::ComponentParameterRef &m_paraRef ,const std::string &ecdsa_filePath) {
     std::vector<uint8_t> ecdsa_hex{};
@@ -204,147 +69,125 @@ std::vector<uint8_t> get_ecdsa_hex( bosch::bsw::otaclient::ComponentParameterRef
     return ecdsa_hex;
 }
 
-int ecdsa_verify_hsm_crypto(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, 
-                           unsigned char *src, size_t src_len,
-                           unsigned char *key, uint32_t keylen,
-                           unsigned char *sig, size_t sig_len)
-{
-    TEEC_Result result;
-    struct hb_crypto_st context;
-    hb_akcipher_config config;
-    struct hb_akcipher_params akcipher_param;
-
-    memset(&config, 0, sizeof(config));
-
-    config.algo = TA_ALGO_ECDSA_P256;
-    config.mode = EN_MODE_VERIFY;
-    config.key = key;
-    config.keylen = keylen;
-
-    result = hb_akcipher_init(&context, &config);
-    if (result != TEEC_SUCCESS) {
-        Log_Debug(m_paraRef.log) << "Failed to initialize ecdsa verify context: 0x" << std::hex << result << "\n";
-        return result;
-    }
-
-    Log_Debug(m_paraRef.log) << "Init done\n";
-    memset(&akcipher_param, 0, sizeof(akcipher_param));
-
-    akcipher_param.algo = TA_ALGO_ECDSA_P256;
-
-    result = hb_akcipher_verify(&context, &akcipher_param, src, src_len, sig, sig_len);
-    if (result != TEEC_SUCCESS) {
-        Log_Debug(m_paraRef.log) << "Failed to ecdsa verify: 0x" << std::hex << result << "\n";
-        hb_akcipher_destroy(&context);
-        return result;
-    } else {
-        Log_Debug(m_paraRef.log) << "ECDSA verify success\n";
-    }
-
-    hb_akcipher_destroy(&context);
-
-    return TEEC_SUCCESS;
-}
-
-EcdsaVerifyResult hsm_ecdsa_verify_with_key_management(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, 
-                                                      const unsigned char *sig, size_t siglen,
-                                                      const unsigned char *tbs, size_t tbslen,
-                                                      const uint8_t *key, size_t keylen) {
+EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, const unsigned char *sig, size_t siglen,
+                                   const unsigned char *tbs, size_t tbslen,
+                                   const uint8_t *key, size_t keylen) {
     // Validate input parameters
     if (!sig || !tbs || !key || siglen == 0 || tbslen == 0 || keylen == 0) {
-        Log_Debug(m_paraRef.log) << "ECDSA verify: Invalid parameters\n";
+        Log_Debug(m_paraRef.log)  << "ECDSA verify: Invalid parameters\n";
         return EcdsaVerifyResult::E_INVALID_PARAMETERS;
     }
     
-    // Log information for debugging
+    // Log key information for debugging
     Log_Debug(m_paraRef.log) << "ECDSA verify: keylen=" << keylen << ", siglen=" << siglen << ", tbslen=" << tbslen << "\n";
+    Log_Debug(m_paraRef.log) << "ECDSA verify: key first bytes: 0x" << std::hex << (int)key[0] << " 0x" << (int)key[1] << " 0x" << (int)key[2] << "\n";
     
-    int64_t ret;
-    hb_key_meta_data *key_meta_data = NULL;
-    ret = hb_st_key_init(NULL, NULL);
-    if (ret != 0) {
-        Log_Debug(m_paraRef.log) << "hb_st_key_init failed with code 0x" << std::hex << ret << "\n";
+    // Import the public key into HSM and get key ID
+    int64_t key_id = -1;
+    int64_t hb_res = HBST_OK;
+    hb_key_meta_data *key_meta_data = nullptr;
+    char key_path[] = "/storage/secure/temp_ecdsa_verify_key";
+    char key_name[] = "temp_ecdsa_verify_key";
+    int dig_len = 0;  // Add digest length variable like in test.cpp
+    
+    // Initialize secure storage
+    hb_res = hb_st_key_init(nullptr, nullptr);
+    if (hb_res != 0) {
+        Log_Debug(m_paraRef.log) << "hb_st_key_init failed with code 0x" << std::hex << hb_res << "\n";
+        return EcdsaVerifyResult::E_INIT_FAIL;
+    }
+    
+    // Step 1: Store the key first
+    key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + keylen + dig_len);
+    if (key_meta_data == nullptr) {
+        Log_Debug(m_paraRef.log) << "Failed to allocate memory for key metadata\n";
+        hb_st_key_deinit();
+        return EcdsaVerifyResult::E_INIT_FAIL;
+    }
+    
+    // Setup key metadata for ECDSA public key storage
+    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
+    key_meta_data->version = 0xbadbeef;
+    key_meta_data->key_src = 0;
+    key_meta_data->export_type = 0;
+    key_meta_data->key_st_type = 0b00000;  // Plain key
+    key_meta_data->key_type = TEE_TYPE_ECDSA_PUBLIC_KEY;
+    key_meta_data->keysize = 256;  // P256 curve
+    key_meta_data->keydata_len = keylen;
+    key_meta_data->digest_len = 0;
+    key_meta_data->store_mode = 0;  // RPMB
+    
+    // Copy key data to metadata
+    memcpy(key_meta_data->payload, key, keylen);
+    
+    // Store the key
+    hb_res = hb_st_key_store(key_path, key_meta_data);
+    if (hb_res < 0) {
+        Log_Debug(m_paraRef.log) << "Failed to store ECDSA key, error code: 0x" << std::hex << hb_res << "\n";
+        free(key_meta_data);
+        hb_st_key_deinit();
+        return EcdsaVerifyResult::E_INIT_FAIL;
+    }
+    
+    // Step 2: Import the stored key using the same metadata structure
+    // Import key and get key ID
+    key_id = hb_st_keydesc_import(key_path, key_meta_data, key_name);
+    
+    if (key_id < 0) {
+        Log_Debug(m_paraRef.log) << "Failed to import ECDSA key, error code: 0x" << std::hex << key_id << "\n";
+        free(key_meta_data);
+        hb_st_key_deinit();
+        return EcdsaVerifyResult::E_INIT_FAIL;
+    }
+    
+    Log_Debug(m_paraRef.log) << "Successfully imported ECDSA key with ID: " << std::dec << key_id << "\n";
+    
+    // Step 3: Use the key ID for verification
+    hb_akcipher_config akcipher_config;
+    struct hb_akcipher_params akcipher_param;
+    struct hb_crypto_st context;
+    TEEC_Result ret;
+
+    memset(&akcipher_config, 0, sizeof(hb_akcipher_config));
+    
+    // Use the key ID instead of raw key data
+    akcipher_config.key = (uint8_t *)&key_id;
+    akcipher_config.keylen = (uint32_t)sizeof(key_id);
+    akcipher_config.mode = EN_MODE_VERIFY;
+    akcipher_config.algo = TA_ALGO_ECDSA_P256;
+    
+    ret = hb_akcipher_init(&context, &akcipher_config);
+    if (ret != TEEC_SUCCESS) {
+        Log_Debug(m_paraRef.log)  << "ECDSA P256 init fail with error code 0x" << std::hex << ret << "\n";
+        hb_st_key_invalidate(key_id);
+        hb_st_key_delete(key_path, key_meta_data);
+        free(key_meta_data);
+        hb_st_key_deinit();
         return EcdsaVerifyResult::E_INIT_FAIL;
     }
 
-    int64_t ecdsa256_pub_keyid;
-    char key_path[] = "/storage/secure/temp_ecdsa_verify_key";
-    char key_name[] = "temp_ecdsa_verify_key";
-    int dig_len = 0;
-
-    // Store the ecdsa256 pub key into RPMB (following test.cpp pattern exactly)
-    Log_Debug(m_paraRef.log) << "store the ecdsa256 pub key into RPMB\n";
-    key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + keylen + dig_len);
-    if (key_meta_data == NULL) {
-        ret = -1;
-        Log_Debug(m_paraRef.log) << "Failed to allocate memory for key metadata\n";
-        goto __exit;
-    }
+    memset(&akcipher_param, 0, sizeof(hb_akcipher_params));
+    akcipher_param.algo = TA_ALGO_ECDSA_P256;
     
-    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
-    key_meta_data->version     = 0xbadbeef;
-    key_meta_data->key_src     = 0;
-    key_meta_data->export_type = 0;
-    key_meta_data->key_st_type = 0b00000;
-    key_meta_data->key_type    = TEE_TYPE_ECDSA_PUBLIC_KEY;
-    key_meta_data->keysize     = 256;
-    key_meta_data->keydata_len = keylen;
-    key_meta_data->digest_len  = dig_len;
-    key_meta_data->store_mode  = 0;  // RPMB
-    memcpy(key_meta_data->payload, key, keylen);
-
-    ret = hb_st_key_store(key_path, key_meta_data);
-    if (ret != 0) {
-        Log_Debug(m_paraRef.log) << "Failed to store ECDSA key, error code: 0x" << std::hex << ret << "\n";
-        goto __exit;
-    }
-
-    // Import the ecdsa256 pub key into HSM and get keyid (following test.cpp pattern)
-    Log_Debug(m_paraRef.log) << "import the ecdsa256 pub key into HSM and get keyid\n";
-    ecdsa256_pub_keyid = hb_st_keydesc_import(key_path, key_meta_data, key_name);
-    if (ecdsa256_pub_keyid < 0) {
-        Log_Debug(m_paraRef.log) << "Failed to import ECDSA key, error code: 0x" << std::hex << ecdsa256_pub_keyid << "\n";
-        ret = ecdsa256_pub_keyid;
-        goto __exit;
-    } else {
-        Log_Debug(m_paraRef.log) << "ecdsa_pub keyid = " << std::dec << ecdsa256_pub_keyid << "\n";
-    }
-
-    // Using keyid to verify signature (following test.cpp pattern exactly)
-    Log_Debug(m_paraRef.log) << "using keyid to verify signature\n";
-    ret = ecdsa_verify_hsm_crypto(m_paraRef, (unsigned char*)tbs, tbslen, 
-                                 (unsigned char *)&ecdsa256_pub_keyid, sizeof(ecdsa256_pub_keyid), 
-                                 (unsigned char*)sig, siglen);
-    if (ret) {
-        Log_Debug(m_paraRef.log) << "ecdsa256 verify fail with error code: 0x" << std::hex << ret << "\n";
-        ret = -6;
-        goto __exit;
-    }
-
-    // Release the keyid and remove the key from RPMB (following test.cpp pattern)
-    Log_Debug(m_paraRef.log) << "release the keyid and remove the key from RPMB\n";
-    ret = hb_st_key_invalidate(ecdsa256_pub_keyid);
-    if (ret != 0) {
-        Log_Debug(m_paraRef.log) << "Failed to invalidate key, error code: 0x" << std::hex << ret << "\n";
-        goto __exit;
-    }
-
-    ret = hb_st_key_delete(key_path, key_meta_data);
-    if (ret != 0) {
-        Log_Debug(m_paraRef.log) << "Failed to delete key, error code: 0x" << std::hex << ret << "\n";
-    }
-
-__exit:
-    if (key_meta_data != NULL)
-        free(key_meta_data);
-
+    Log_Debug(m_paraRef.log)  << "hb_akcipher_verify\n";
+    ret = hb_akcipher_verify(&context, &akcipher_param, tbs, tbslen, sig, siglen);
+    
+    // Always cleanup resources
+    hb_akcipher_destroy(&context);
+    
+    // Cleanup key like in test.cpp
+    hb_st_key_invalidate(key_id);
+    hb_st_key_delete(key_path, key_meta_data);
+    
+    free(key_meta_data);
     hb_st_key_deinit();
     
-    if (ret == 0) {
-        Log_Debug(m_paraRef.log) << "ECDSA P256 verify success\n";
+    if (ret == TEEC_SUCCESS) {
+        Log_Debug(m_paraRef.log)  << "ECDSA P256 verify success\n";
         return EcdsaVerifyResult::E_SUCCESS;
-    } else {
-        Log_Debug(m_paraRef.log) << "ECDSA P256 verify fail\n";
+    }
+    else {
+        Log_Debug(m_paraRef.log)  << "ECDSA P256 verify fail with error code 0x" << std::hex << ret << "\n";
         return EcdsaVerifyResult::E_VERIFY_FAIL;
     }
 }
@@ -539,10 +382,10 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
         return SignatureVerifyResult::E_CERT_SIGNATURE_EXTRACTION_FAIL;
     }
     
-    // Step 2: Extract user certificate without signature (bytes 0-220)
+    // Step 2: Extract user certificate without signature (bytes 5-220)
     std::vector<uint8_t> user_cert_buffer;
     if (ecdsa_hex.size() >= CERT_CONTENT_END_OFFSET + 1) {
-        user_cert_buffer.assign(ecdsa_hex.begin(), ecdsa_hex.end() - CERT_SIGNATURE_SIZE - 3 - CERT_SIGNATURE_SIZE);
+        user_cert_buffer.assign(ecdsa_hex.begin() + 5, ecdsa_hex.end() - CERT_SIGNATURE_SIZE - 3 - CERT_SIGNATURE_SIZE);
         
         // Print the extracted user certificate buffer
         Log_Debug(m_paraRef.log) << "Extracted user certificate buffer (" << user_cert_buffer.size() << " bytes): ";
@@ -580,24 +423,14 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
     Log_Debug(m_paraRef.log) << std::dec << std::endl;
 
 
-    // Step 4: Read root public key from file and verify certificate signature
-    unsigned char root_pub_key[512] = {0};
-    size_t root_pub_len = read_file_data(m_paraRef,(const unsigned char *)g_rootPubKeyPath, root_pub_key, 512);
-    if (root_pub_len == 0) {
-        Log_Debug(m_paraRef.log) << "Failed to read root public key from file: " << g_rootPubKeyPath << std::endl;
-        return SignatureVerifyResult::E_CERT_SIGNATURE_VERIFY_FAIL;
-    }
-    Log_Debug(m_paraRef.log) << "Root public key loaded successfully, size: " << root_pub_len << " bytes" << std::endl;
-
-    unsigned char hash[32] = {0};
-    
-    EcdsaVerifyResult verify_result = hsm_ecdsa_verify_with_key_management(m_paraRef,
+    // Step 4: Verify certificate signature using hardcodedroot public key
+    EcdsaVerifyResult verify_result = hsm_engine_pkey_ecdsa_verify(m_paraRef,
         reinterpret_cast<const unsigned char *>(cert_signature_buffer.data()),
         cert_signature_buffer.size(),
         reinterpret_cast<const unsigned char *>(user_cert_hash.data()),
         user_cert_hash.size(),
-        root_pub_key,
-        root_pub_len);
+        g_rootPubKey,
+        (sizeof(g_rootPubKey)));
 
     // Step 5: If certificate signature is verified, extract public key and verify container
     if (verify_result == EcdsaVerifyResult::E_SUCCESS) {
@@ -633,7 +466,7 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
         }
         
         // Step 8: Verify container signature using extracted public key
-        EcdsaVerifyResult verify_result_container = hsm_ecdsa_verify_with_key_management(m_paraRef,
+        EcdsaVerifyResult verify_result_container = hsm_engine_pkey_ecdsa_verify(m_paraRef,
             reinterpret_cast<const unsigned char *>(container_signature_buffer.data()),
             container_signature_buffer.size(),
             reinterpret_cast<const unsigned char *>(hash_str_container.data()),
