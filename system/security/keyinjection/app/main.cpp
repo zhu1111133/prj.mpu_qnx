@@ -3,10 +3,6 @@
 #include <cstdint>
 #include <chrono>
 #include <thread>
-#include <cstdlib>
-#include <iostream>
-#include <stdlib.h>
-#include <unistd.h>
 #include <atomic>
 // stub values for testing 
 /******************************************/
@@ -23,71 +19,67 @@ uint8_t g_rootPubKey[181] = {0x02,0x00, 0xB2, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42
 
 uint8_t aes_key[19] = {0x01, 0x00, 0x10, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F};
 
-int retVal=0;
+int retVal = 0;
 int trigger = 1;
-int subfunction = 1; 
+int subfunction = 1;
 /******************************************/
 namespace Executable
 {
-	static volatile std::atomic<bool> stopMain{false};
-	class KeyInjectionApp
-	{
+        static std::atomic<bool> stopMain{false};
 
-	public:
+        class KeyInjectionApp
+        {
+        public:
+                KeyInjectionApp()
+                {
+                        std::cout << "[INFO] KeyInjectionApp constructor called" << std::endl;
+                }
 
-		KeyInjectionApp()
-		{
-			std::cout << "[INFO] KeyInjectionApp constructor called" << std::endl;
-		}
+                void Init() const
+                {
+                        std::cout << "[INFO] Initializing KeyInjection application" << std::endl;
+                }
 
-		void Init() const
-		{
-			std::cout << "[INFO] Initializing KeyInjection application" << std::endl;
-		}
-
-		void Run()
-		{
-             security_app::KeyInjectHandle KeyInjectHandle_o;
-            std::cout << "[INFO] Running KeyInjection application" << std::endl;
-            if(trigger == 1 && subfunction == 1)
-            {
-                    std::cout<<"Entering subfunction 1"<<std::endl;
-                    retVal = KeyInjectHandle_o.security_app_subfunc01(&g_rootPubKey[0]);
-                    std::cout<<"Key injection result: "<<retVal<<std::endl;
-                    subfunction = 3; // change to subfunction 3 to get key injection status
-
-            }
-            else if(trigger == 1 && subfunction == 3)
-            {
-                    std::cout<<"Entering subfunction 3"<<std::endl;
-                    retVal = KeyInjectHandle_o.security_app_subfunc03();
-                    std::cout<<"Get key injection status result: "<<retVal<<std::endl;
-                    subfunction = 0; // end of operations
-            }
-            else
-            {
-                    std::cout<<"Invalid subfunction"<<std::endl;
-                    trigger ++;
-            }
-            }
-
-		};
-	} // namespace Executable
+                void Run()
+                {
+                        // Move KeyInjectHandle_o to be a local variable, not a member, to reduce persistent memory usage
+                        security_app::KeyInjectHandle KeyInjectHandle_o;
+                        std::cout << "[INFO] Running KeyInjection application" << std::endl;
+                        if (trigger == 1 && subfunction == 1)
+                        {
+                                std::cout << "Entering subfunction 1" << std::endl;
+                                retVal = KeyInjectHandle_o.security_app_subfunc01(g_rootPubKey);
+                                std::cout << "Key injection result: " << retVal << std::endl;
+                                subfunction = 3; // change to subfunction 3 to get key injection status
+                        }
+                        else if (trigger == 1 && subfunction == 3)
+                        {
+                                std::cout << "Entering subfunction 3" << std::endl;
+                                retVal = KeyInjectHandle_o.security_app_subfunc03();
+                                std::cout << "Get key injection status result: " << retVal << std::endl;
+                                subfunction = 0; // end of operations
+                        }
+                        else
+                        {
+                                std::cout << "Invalid subfunction" << std::endl;
+                        }
+                }
+        };
+} // namespace Executable
 
 int main(int argc, char *argv[])
 {
+        std::ignore = argc;
+        std::ignore = argv;
+        Executable::KeyInjectionApp KeyInjectionApp_o;
+        KeyInjectionApp_o.Init();
 
-	std::ignore = argc;
-	std::ignore = argv;
-	Executable::KeyInjectionApp KeyInjectionApp_o;
-    KeyInjectionApp_o.Init();
+        // Main loop
+        while (!Executable::stopMain)
+        {
+                KeyInjectionApp_o.Run();
+                std::this_thread::sleep_for(std::chrono::seconds(5));
+        }
 
-	// Main loop
-	while (Executable::stopMain == false)
-	{
-		KeyInjectionApp_o.Run();
-		std::this_thread::sleep_for(std::chrono::seconds(5));
-	}
-
-    return EXIT_SUCCESS;
+        return EXIT_SUCCESS;
 }

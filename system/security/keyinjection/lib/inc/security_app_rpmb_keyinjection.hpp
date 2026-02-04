@@ -2,26 +2,13 @@
 #define __SECURITY_APP_RPMB_KEYINJECTION_HPP__
 
 #include <cstdint>
-#include <sstream>
-#include <iomanip>
-#include <memory>
-#include <map>
-#include <vector>
-#include <tuple>
-#include <cstring>
 
 namespace security_app {
-
-
-//--KEY_IDX--||--KEY_LEN--||----KEY_VALUE
-//--1 byte --||---2 byte--||--<key len>byte
 
 #define STORAGE_PREFIX "/storage/secure/RB_SEC_STORAGE_"
 
 class KeyInjectHandle {
-
  public:
-
     enum class E_rpmb_keyinject_ret_value : int
     {
         E_RESP_OK = 0x00,
@@ -49,14 +36,16 @@ class KeyInjectHandle {
         E_RESP_NOT_OK = 0x16
     };
 
-    E_rpmb_keyinject_ret_value g_respRPMB = E_rpmb_keyinject_ret_value::E_RESP_PENDING;
-    uint16_t key_len = 0;
-    uint8_t keyid = 0;
+    E_rpmb_keyinject_ret_value g_respRPMB;
+    uint16_t key_len;
+    uint8_t keyid;
+
     E_rpmb_keyinject_ret_value InjectKeyResult(int64_t f_key_result);
     int InitKeyInjection(uint8_t* f_key_payload);
     int InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size);
     int security_app_subfunc01(uint8_t* f_key_payload);
     int security_app_subfunc03();
-    };
+};
+
 } // namespace security_app
 #endif // __SECURITY_APP_RPMB_KEYINJECTION_HPP__
