@@ -162,7 +162,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     std::ignore = dataIdentifier;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
-
+    Log_Debug(m_paraRef.log) << "Start() did is " << dataIdentifier;
     //    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read, sid: " << std::hex << Int32(dataIdentifier);
     ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput, ara::core::ErrorCode> promise;
     // we make a promise of OperationOutput and ErrorCode (default if not written)
@@ -215,7 +215,20 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         promise.set_value(operationOutput);
         Log_Trace(m_paraRef.log) << toString(data);
 
-        break;
+        // break;
+            {
+                Vector<UInt8> data{};
+                if (m_providerPtr) {
+                    Log_Info(m_paraRef.log) << "Start() DID_SOFTWARE_FINGERPRINT";
+                    data.push_back('E'); /*PRQA S 3715 EOF*/
+                    operationOutput.responseData.assign(data.begin(), data.end());
+                    promise.set_value(operationOutput);
+                }
+                else {
+                    Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+                }
+            }
+            break;
     }
     case DID_SW_VERSION: {
         String strData{""};
@@ -289,6 +302,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     }
     case DID_INSTALLATION_PROGRESS: {
         if (nullptr != m_providerPtr) {
+            Log_Warn(m_paraRef.log) << "Start() DID_INSTALLATION_PROGRESS";
             auto installProgressObtaining = m_providerPtr->diagInstallationProgressandResultObtaining().get(); /*PRQA S 0469 ++*/
 
             Vector<UInt8> data{installProgressObtaining.getPayload()};
@@ -304,6 +318,53 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
+    case DID_HW_VERSION: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_HW_VERSION AB";
+                data.push_back('A'); /*PRQA S 3715 EOF*/
+                data.push_back('B');
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    case DID_DIAGmod_VERSION: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_DIAGmod_VERSION";
+                data.push_back('C'); /*PRQA S 3715 EOF*/
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    case DID_ECULOG_GET: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_ECULOG_GET";
+                data.push_back('D'); /*PRQA S 3715 EOF*/
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    
     case DID_NUMBER_OF_PROGRAM_SUCCESS: {
         UInt32 installSuccessCounter{0};
         installSuccessCounter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, installSuccessCounter);
@@ -446,13 +507,14 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
                 // Persist raw 10-byte fingerprint as string
                 OtaPersistence::setFingerprintData(m_paraRef.persistence, combinedData);
 
-                promise.set_value();
-            }
-            else {
-                Log_Error(m_paraRef.log) << "Write fingerprint: writing data is illegal!";
-                promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
-            }
-        }
+        //         promise.set_value();
+        //     }
+        //     else {
+        //         Log_Error(m_paraRef.log) << "Write fingerprint: writing data is illegal!";
+        //         promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+        //     }
+        // }
+        promise.set_value();
     }
 
     return promise.get_future();

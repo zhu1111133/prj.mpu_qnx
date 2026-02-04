@@ -106,6 +106,12 @@ void DiagProvider::stop()
         }
     }
 
+    for (auto& diagSecureAccessLn : m_diagSecureAccessVector) {
+        if (diagSecureAccessLn != nullptr) {
+            diagSecureAccessLn->StopOffer();
+        }
+    }
+
     EventService::stop();
     Log_Debug(m_paraRef.log) << "stop";
 }
@@ -187,6 +193,15 @@ void DiagProvider::startServer()
     m_diagDownloadRidVector.push_back(std::move(versionInstallationPtr));
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
         std::ignore = diagDownloadRid->Offer();
+    }
+
+    auto diagSecureAccessLevel01Ptr = std::make_unique<DiagSecLevel31>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SecurityLevel01"), this->shared_from_this());
+    m_diagSecureAccessVector.push_back(std::move(diagSecureAccessLevel01Ptr));
+
+    auto diagSecureAccessLevel35Ptr = std::make_unique<DiagSecLevel31>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SecurityLevel35"), this->shared_from_this());
+    m_diagSecureAccessVector.push_back(std::move(diagSecureAccessLevel35Ptr));
+    for (auto& diagSecureAccessLn : m_diagSecureAccessVector) {
+        std::ignore = diagSecureAccessLn->Offer();
     }
 }
 
