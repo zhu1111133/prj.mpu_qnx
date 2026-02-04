@@ -104,6 +104,27 @@ using bosch::bsw::UInt32;
 
 // PRQA S 1510 EOF # RB_DEVIATION_PJ-W3_rcma_1510
 // PRQA S 2427 EOF # RB_DEVIATION_PJ-W3_qacpp_2427
+
+inline uint8_t readOtaMode() {
+    std::ifstream file("/ota/bsw/persist/mode.db");
+    if (!file) {
+        return 1; // no file, normal
+    }
+    
+    std::string line;
+    if (std::getline(file, line)) {
+        try {
+            int val = std::stoi(line);
+            if (val == 0) return 0; // update
+            if (val == 1) return 1; // normal
+        } catch (...) {
+            
+        }
+    }
+    return 1; // default, normal
+}
+
+
 int main(int argc, char* argv[])
 {
     try {
@@ -153,6 +174,7 @@ int main(int argc, char* argv[])
         AsyncLogWriter::Ptr logWriter = std::make_shared<AsyncLogWriter>();
         logger->setWriter(logWriter);
 
+        uint8_t otaMode = readOtaMode();
         // use block to make sure no more component log written to logger after AsyncLogWriter and Logger destroy.
         {
 			
@@ -182,28 +204,43 @@ int main(int argc, char* argv[])
             Log_Info(logger) << "configuration: ";
             Log_Info(logger) << ss.str();
 
-            const auto componentsManager = std::make_unique<ComponentsManager>(std::make_unique<::ara::exec::ExecutionClient>(), parameterRef);
-            Log_Info(logger) << "start components ...";
-            componentsManager->start(
-                std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
-                std::make_unique<UCMMProvider>(parameterRef, std::make_unique<Event>(EventId::EventUcmmProvider), ara::com::InstanceIdentifier("829"), ara::com::MethodCallProcessingMode::kEvent),
-                std::make_unique<VdaProvider>(parameterRef, std::make_unique<Event>(EventId::EventVdaProvider), ara::com::InstanceIdentifier("6829"), ara::com::MethodCallProcessingMode::kEvent),
-                std::make_unique<VsmProvider>(parameterRef, std::make_unique<Event>(EventId::EventVsmProvider), ara::com::InstanceIdentifier("6230"), ara::com::MethodCallProcessingMode::kEvent),
-                std::make_unique<UCMRequesterMgr>(parameterRef, std::make_unique<Event>(EventId::EventUcmRequesterMgr), cmdLinePtr->getUcmNumber())
+            // 0 - update mode
+            if (otaMode == 0)
+            {
+                const auto componentsManager = std::make_unique<ComponentsManager>(std::make_unique<::ara::exec::ExecutionClient>(), parameterRef);
+                Log_Info(logger) << "start components ...";
+                componentsManager->start(
+                    std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
+                    std::make_unique<UCMMProvider>(parameterRef, std::make_unique<Event>(EventId::EventUcmmProvider), ara::com::InstanceIdentifier("829"), ara::com::MethodCallProcessingMode::kEvent),
+                    std::make_unique<VdaProvider>(parameterRef, std::make_unique<Event>(EventId::EventVdaProvider), ara::com::InstanceIdentifier("6829"), ara::com::MethodCallProcessingMode::kEvent),
+                    std::make_unique<VsmProvider>(parameterRef, std::make_unique<Event>(EventId::EventVsmProvider), ara::com::InstanceIdentifier("6230"), ara::com::MethodCallProcessingMode::kEvent),
+                    std::make_unique<UCMRequesterMgr>(parameterRef, std::make_unique<Event>(EventId::EventUcmRequesterMgr), cmdLinePtr->getUcmNumber())
 				);
+                std::ignore = sleep(3);
 
-            std::ignore = sleep(3);
+                Log_Info(logger) << "[VpkgMgr]: Finish.";
 
-            Log_Info(logger) << "[VpkgMgr]: Finish.";
+                // Wait for someone to stop the executable via a SIGINT (ctrl+C)
+                while (Executable::stopMain.load() == false) {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(500));
+                }
+                Log_Info(logger) << "Main: Stopped!";
 
-            // Wait for someone to stop the executable via a SIGINT (ctrl+C)
-            while (Executable::stopMain.load() == false) {
-                std::this_thread::sleep_for(std::chrono::milliseconds(500));
+                std::cout << "Main: Stopped!" << std::endl;
+                componentsManager->stop();
             }
-            Log_Info(logger) << "Main: Stopped!";
+            else
+            {
+                const std::unique_ptr<ComponentsManager> componentsManager = std::make_unique<ComponentsManager>(std::make_unique<::ara::exec::ExecutionClient>(), parameterRef); 
+                Log_Info(logger) << "[VpkgMgr]: Start nothing.";
+                componentsManager->startNormal();
+                // Wait for someone to stop the executable via a SIGINT (ctrl+C)
+                while (Executable::stopMain.load() == false) {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(500));
+                }
+                Log_Info(logger) << "Main: Stopped!";
+            }
 
-            std::cout << "Main: Stopped!" << std::endl;
-            componentsManager->stop();
         }
 
         Log_Info(logger) << "Main: Return";

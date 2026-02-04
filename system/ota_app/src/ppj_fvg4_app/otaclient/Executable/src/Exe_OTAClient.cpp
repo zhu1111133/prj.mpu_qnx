@@ -174,31 +174,52 @@ int main(int argc, char* argv[])
 
             Log_Info(logger) << "start components ...";
             /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
-            componentsManager->start(
-                std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
-                std::make_shared<DiagProvider>(parameterRef, std::make_unique<Event>(EventId::EventDiagProvider)),
-                //std::make_shared<DaProvider>(parameterRef, std::make_unique<Event>(EventId::EventDaProvider)),
-                std::make_unique<StmRequester>(parameterRef, std::make_unique<Event>(EventId::EventStmRequester)),
-                std::make_unique<UCMMRequester>(parameterRef, std::make_unique<Event>(EventId::EventUcmmRequester), payloadSize),
-                //std::make_unique<VariantRequester>(parameterRef, std::make_unique<Event>(EventId::EventVariantRequester)),
-                std::make_unique<VehicleDataRequester>(parameterRef, std::make_unique<Event>(EventId::EventVehicleDataRequester)),
-                std::make_unique<VdaRequester>(parameterRef, std::make_unique<Event>(EventId::EventVdaRequester)),
-                std::make_unique<VsmRequester>(parameterRef, std::make_unique<Event>(EventId::EventVsmRequester)),
-                //std::make_unique<DiagRequester>(parameterRef, std::make_unique<Event>(EventId::EventDiagRequester)),
-                //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
-                std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))
-                );
+            // componentsManager->start(
+            //     std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
+            //     std::make_shared<DiagProvider>(parameterRef, std::make_unique<Event>(EventId::EventDiagProvider)),
+            //     //std::make_shared<DaProvider>(parameterRef, std::make_unique<Event>(EventId::EventDaProvider)),
+            //     std::make_unique<StmRequester>(parameterRef, std::make_unique<Event>(EventId::EventStmRequester)),
+            //     std::make_unique<UCMMRequester>(parameterRef, std::make_unique<Event>(EventId::EventUcmmRequester), payloadSize),
+            //     //std::make_unique<VariantRequester>(parameterRef, std::make_unique<Event>(EventId::EventVariantRequester)),
+            //     std::make_unique<VehicleDataRequester>(parameterRef, std::make_unique<Event>(EventId::EventVehicleDataRequester)),
+            //     std::make_unique<VdaRequester>(parameterRef, std::make_unique<Event>(EventId::EventVdaRequester)),
+            //     std::make_unique<VsmRequester>(parameterRef, std::make_unique<Event>(EventId::EventVsmRequester)),
+            //     //std::make_unique<DiagRequester>(parameterRef, std::make_unique<Event>(EventId::EventDiagRequester)),
+            //     //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
+            //     std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))
+            //     );
 
-            std::ignore = sleep(3);
+            // ========== 1. Prepare threads that only need start in update mode ==========
+            auto ucmmRequester = std::make_unique<UCMMRequester>(parameterRef, std::make_unique<Event>(EventId::EventUcmmRequester), payloadSize);
+            auto vdaRequester = std::make_unique<VdaRequester>(parameterRef, std::make_unique<Event>(EventId::EventVdaRequester));
+            auto vsmRequester = std::make_unique<VsmRequester>(parameterRef, std::make_unique<Event>(EventId::EventVsmRequester));
+            auto bootChainProvider = std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider));  
+            componentsManager->setStartUpdateModules(std::move(ucmmRequester),std::move(bootChainProvider),std::move(vdaRequester),std::move(vsmRequester));
 
-            Log_Info(logger) << "[Exe_OTAClient]: Finish.";
+            // ========== 2. create update mode start thread callback to FunctionManager ==========
+            auto installCallback = [cm = componentsManager.get()]() {
+                // request start
+                cm->requestStartUpdateModules();};
 
-            // Wait for someone to stop the executable via a SIGINT (ctrl+C)
+            // ========== 3. Prepare threads need start in normal and update mode ==========
+            auto functionManager = std::make_unique<FunctionManager>(parameterRef,std::make_unique<Event>(EventId::EventFunctionManager),installCallback);
+            auto diagProvider = std::make_shared<DiagProvider>(parameterRef,std::make_unique<Event>(EventId::EventDiagProvider));
+            auto stmRequester = std::make_unique<StmRequester>(parameterRef,std::make_unique<Event>(EventId::EventStmRequester));
+            auto vehicleDataRequester = std::make_unique<VehicleDataRequester>(parameterRef, std::make_unique<Event>(EventId::EventVehicleDataRequester));                       
+            
+            // ========== 4. Start threads which can be bring up in normal mode ==========
+            Log_Info(logger) << "Starting initial components...";
+            componentsManager->startNormal(std::move(functionManager), std::move(diagProvider), std::move(stmRequester), std::move(vehicleDataRequester));
+            std::ignore = sleep(1);
+            Log_Info(logger) << "[Exe_OTAClient]: Initial startup finished.";
+            
+            // ========== 5. main loop, Wait for someone to stop the executable via a SIGINT (ctrl+C) and handling the update mode threads bringup==========
             while (Executable::stopMain.load() == false) {
+                //handle startup actions
+                componentsManager->processPendingActions(); 
                 std::this_thread::sleep_for(std::chrono::milliseconds(500));
             }
             Log_Info(logger) << "Main: Stopped!";
-
             std::cout << "Main: Stopped!" << std::endl;
             componentsManager->stop();
         }

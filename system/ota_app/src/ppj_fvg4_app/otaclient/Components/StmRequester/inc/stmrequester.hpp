@@ -86,7 +86,7 @@ private:
     void funcSystemRebootReq(const Message& msg);
     void stmEnterUpdateModeReq(StmSystemMode mode = StmSystemMode::kUpdate);
     void stmExitUpdateModeReq(StmSystemMode mode = StmSystemMode::kNormal);
-
+    bool writeOtaModeAtomic(const std::string& path, uint32_t mode);
     bool isUpdateMode();
     bool isNormalMode();
     //void updateModeSyncStatus(const ara::sm::EcuModeType& status);

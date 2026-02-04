@@ -69,7 +69,7 @@ public:
         VsmProvider::Ptr vsmProvider,
         UCMRequesterMgr::Ptr ucmRequesterMgr
         );
-
+    void startNormal();  
     void stop() const;
 
 private:

@@ -36,12 +36,13 @@ namespace otaclient
 using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::SeqId;
 
-FunctionManager::FunctionManager(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
+FunctionManager::FunctionManager(ComponentParameterRef& paraRef, Event::Ptr eventPtr, InstallTriggerCallback onInstallNeeded)
     : EventService{std::move(eventPtr), "FuncManager"}
     , m_funcId{FuncId::kinit}
     , m_currentFunction{nullptr}
     , m_paraRef{paraRef}
     , m_pkgMgr{std::make_shared<PkgMgr>(paraRef)}
+    , m_onInstallNeeded{std::move(onInstallNeeded)}
 {
     Log_Debug(m_paraRef.log) << "create FunctionManager";
 }
@@ -80,6 +81,11 @@ FunctionBase::Ptr FunctionManager::buildFunc(const FuncId funcId)
         return std::make_unique<FuncSync>(m_paraRef, m_event);
     }
     case FuncId::kCampaign: {
+        // start install needed threads
+        Log_Info(m_paraRef.log) << "Start Campaign, need bringup threads runs in update mode first";
+        m_onInstallNeeded();
+        std::ignore = sleep(2);
+        Log_Info(m_paraRef.log) << "Start Campaign!";
         return std::make_unique<FuncCampaign>(m_paraRef, m_event, m_pkgMgr);
     }
     // case FuncId::kDelPkg: {

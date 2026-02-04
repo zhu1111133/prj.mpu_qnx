@@ -77,7 +77,20 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager, UCMMProvider
     // the last one, let's get ucm requester ready before we providing service to OTAClient
     m_ucmmProvider->start();
 }
+void ComponentsManager::startNormal()
+{
+    Log_Info(m_paraRef.log) << "ComponentsManager::start normal";
 
+    Log_Info(m_paraRef.log) << "Reporting ExecutionState::kRunning state ...";
+    // Notify this application started
+    if (!reportExecutionState(::ara::exec::ExecutionState::kRunning)) {
+        Log_Warn(m_paraRef.log) << "Reporting ExecutionState::kRunning failed";
+    }
+    else {
+        Log_Info(m_paraRef.log) << "Reporting ExecutionState::kRunning successful";
+    }
+
+}
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

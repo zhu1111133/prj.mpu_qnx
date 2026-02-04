@@ -66,7 +66,7 @@ public:
         DriveUpdaterProvider::Ptr driveUpdaterProvider
         // StmRequester::Ptr stmRequester
         );
-
+    void startNormal();     
     void stop() const;
 
 private:

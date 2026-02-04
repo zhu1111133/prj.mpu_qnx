@@ -47,7 +47,11 @@ public:
     using Ptr = std::unique_ptr<FunctionManager>;
 
     /// Explicit parameterized constructor
-    explicit FunctionManager(ComponentParameterRef& paraRef, Event::Ptr eventPtr);
+    explicit FunctionManager(
+        ComponentParameterRef& paraRef, 
+        Event::Ptr eventPtr,
+        InstallTriggerCallback onInstallNeeded = nullptr
+    );
 
     /// Copy Semantics
     FunctionManager(const FunctionManager&) = delete;
@@ -82,6 +86,7 @@ private:
     FunctionBase::Ptr m_currentFunction;
     ComponentParameterRef& m_paraRef;
     PkgMgr::Ptr m_pkgMgr;
+    InstallTriggerCallback m_onInstallNeeded;
 };
 
 }  // namespace otaclient

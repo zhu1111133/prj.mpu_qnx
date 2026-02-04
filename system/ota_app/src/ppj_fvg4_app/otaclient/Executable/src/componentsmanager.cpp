@@ -94,6 +94,86 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     //// the last one, for waiting UCMM ready for service
     m_stmRequester->start();
 }
+
+
+/* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
+void ComponentsManager::startNormal(
+                            FunctionManager::Ptr functionManager,
+                            DiagProvider::Ptr diagProvider,
+                            StmRequester::Ptr stmRequester,
+                            VehicleDataRequester::Ptr vehicleDataRequester
+                            )
+{
+    Log_Info(m_paraRef.log) << "ComponentsManager::start first";
+    m_functionManager = std::move(functionManager);
+    m_diagProvider = std::move(diagProvider);
+    m_vehicleDataRequester = std::move(vehicleDataRequester);
+    m_stmRequester = std::move(stmRequester);
+    m_functionManager->start();
+    m_diagProvider->start();
+
+    Log_Info(m_paraRef.log) << "Reporting ExecutionState::kRunning state ...";
+    // Notify this application started
+    if (!reportExecutionState(::ara::exec::ExecutionState::kRunning)) {
+        Log_Warn(m_paraRef.log) << "Reporting ExecutionState::kRunning failed";
+    }
+    else {
+        Log_Info(m_paraRef.log) << "Reporting ExecutionState::kRunning successful";
+    }
+    m_vehicleDataRequester->start();
+    m_stmRequester->start();
+}
+
+void ComponentsManager::setStartUpdateModules(
+                            UCMMRequester::Ptr ucmmRequester,
+                            //VariantRequester::Ptr variantRequester,
+                            BootChainProvider::Ptr bootChainProvider,
+                            
+                            VdaRequester::Ptr vdaRequester,
+                            VsmRequester::Ptr vsmRequester)
+{
+    m_ucmmRequester = std::move(ucmmRequester);
+    //m_variantRequester = std::move(variantRequester);
+    
+    m_vdaRequester = std::move(vdaRequester);
+    m_vsmRequester = std::move(vsmRequester);
+    m_bootChainProvider = std::move(bootChainProvider);
+}
+
+void ComponentsManager::requestStartUpdateModules() {
+    std::lock_guard<std::mutex> lock(m_queueMutex);
+    if (!m_UpdateModulesStarted) {
+        m_pendingActions.push([this]() {
+            this->doStartUpdateModules();
+        });
+    }
+}
+void ComponentsManager::processPendingActions() {
+    std::queue<std::function<void()>> local;
+    {
+        std::lock_guard<std::mutex> lock(m_queueMutex);
+        local.swap(m_pendingActions);
+    }
+
+    while (!local.empty()) {
+        local.front()();
+        local.pop();
+    }
+}
+
+void ComponentsManager::doStartUpdateModules() {
+    Log_Info(m_paraRef.log) << "Starting Update modules before";
+    if (m_UpdateModulesStarted) return;
+    Log_Info(m_paraRef.log) << "Starting Update modules for OTA install...";
+    m_ucmmRequester->start();
+    
+    m_vdaRequester->start();
+    m_vsmRequester->start();
+    m_bootChainProvider->start();
+    m_UpdateModulesStarted = true;
+    Log_Info(m_paraRef.log) << "Update modules started successfully.";
+}
+
 bool ComponentsManager::reportExecutionState(ara::exec::ExecutionState state) const
 {
     const bool clientIsAvailable = m_executionClient.get() != nullptr;

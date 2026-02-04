@@ -22,7 +22,7 @@
 #include "stmrequester.hpp"
 #include "messageid.hpp"
 #include "message_fun.hpp"
-
+#include <fstream>
 namespace
 {
 // inline std::string toString(const ara::sm::SysModeType& sysModeType)
@@ -196,10 +196,25 @@ void StmRequester::init()
     Log_Info(m_paraRef.log) << "End Init().";
 }
 
+bool StmRequester::writeOtaModeAtomic(const std::string& path, uint32_t mode) {
+    std::string tmpPath = path + ".tmp";
+    
+    std::ofstream tmpFile(tmpPath);
+    if (!tmpFile.is_open()) return false;
+    
+    tmpFile << mode;
+    tmpFile.flush();
+    tmpFile.close();
+    
+    return (::rename(tmpPath.c_str(), path.c_str()) == 0);
+}
+
 void StmRequester::funcSystemModeChangeReq(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncSystemModeChangeReq* const reqmsg = dynamic_cast<FuncSystemModeChangeReq*>(&msg);
+    const std::string modePath = "/ota/bsw/persist/mode.db";
+
     if (nullptr == reqmsg) {
         Log_Error(m_paraRef.log) << "not FuncSystemModeChangeReq message";
         getEvent().sendEvent(msg.getSeqId(),
@@ -222,12 +237,16 @@ void StmRequester::funcSystemModeChangeReq(Message& msg)
     // }
 
     if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kSWUpdate) {
-        Log_Info(m_paraRef.log) << "request stm to change system mode to update";
+        
         OtaPersistence::setSystemMode(m_paraRef.persistence, 0);        
+        writeOtaModeAtomic(modePath, 0);
+        Log_Info(m_paraRef.log) << "request stm to change system mode to update";
     }
     else if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kNormal) {
+        
+        OtaPersistence::setSystemMode(m_paraRef.persistence, 1);      
+        writeOtaModeAtomic(modePath, 1);  
         Log_Info(m_paraRef.log) << "request stm to change system mode to nomal";
-        OtaPersistence::setSystemMode(m_paraRef.persistence, 1);        
     }
     else {
         Log_Error(m_paraRef.log) << "request stm to change to unknown system mode ";

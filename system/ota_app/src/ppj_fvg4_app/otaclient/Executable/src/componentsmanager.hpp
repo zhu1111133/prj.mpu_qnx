@@ -81,12 +81,31 @@ public:
         //SecurityRequester::Ptr securityRequester,
         BootChainProvider::Ptr bootChainProvider
         );
+    void startNormal(
+        FunctionManager::Ptr functionManager,
+        DiagProvider::Ptr diagProvider,
+        StmRequester::Ptr stmRequester,
+        VehicleDataRequester::Ptr vehicleDataRequester
+    );
+
+    void setStartUpdateModules(
+        UCMMRequester::Ptr ucmmRequester,
+        //VariantRequester::Ptr variantRequester,
+        BootChainProvider::Ptr bootChainProvider,
+        VdaRequester::Ptr vdaRequester,
+        VsmRequester::Ptr vsmRequester
+    );    
+
+    // call back for function manager
+    void requestStartUpdateModules();
+
+    void processPendingActions();
 
     void stop() const;
 
 private:
     bool reportExecutionState(ara::exec::ExecutionState state) const;
-
+    void doStartUpdateModules();
 private:
     std::unique_ptr<ara::exec::ExecutionClient> m_executionClient;
     ComponentParameterRef& m_paraRef;
@@ -103,6 +122,13 @@ private:
     //DiagRequester::Ptr m_diagRequester{nullptr};
     //SecurityRequester::Ptr m_securityRequester{nullptr};
     BootChainProvider::Ptr m_bootChainProvider{nullptr};
+
+    bool m_UpdateModulesStarted = false;
+    bool m_running = true;
+
+    std::queue<std::function<void()>> m_pendingActions;
+    mutable std::mutex m_queueMutex;
+
 };
 
 }  // namespace otaclient
