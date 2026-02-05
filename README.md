@@ -48,6 +48,7 @@ Content after applying patch compared to tag --> almost equal (differences in .g
 ## INT patches
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/enable_bosch_adapter.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/enable_cpj_variants.patch
 ```
 ## Viper patches
 
