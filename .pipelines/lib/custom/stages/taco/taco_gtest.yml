@@ -1,0 +1,69 @@
+# Copyright (C) 2025-2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+  # @param VARIANT - Object of the variant to execute software test on
+  # Example:
+  # - name: ghsarm_ppj_mpc4_base_b1_rel_app
+  #   taco:
+  #     enabled: true
+  #     docker_image: default_image
+  #     pool: default_pool
+  #     variant: mpc4_base
+  #     needs_upload: true
+  #     test_selection: test/test_management/test_selections/example/example.tp.yaml
+  #     filter: {}
+  #     gtest:
+  #       enabled: true
+  #       preset: ut_gcc_ppj_mpc4_base_b1_rel_app
+  #     fast:
+  #       enabled: false
+  - name: VARIANT
+    type: object
+
+stages:
+  - stage: taco_stage_${{ parameters.VARIANT.name }}_gtest
+    displayName: Run gTest Software Tests via Taco for ${{ parameters.VARIANT.name }}
+    ${{ if eq(parameters.VARIANT.name, 'fast_poc') }}:
+      condition: always()
+    ${{ else }}:
+      dependsOn: build_${{ parameters.VARIANT.name }}
+      condition: succeeded()
+    variables:
+      - template: /.pipelines/vars/global_variables.yml
+
+    jobs:
+      - job: taco_job_${{ parameters.VARIANT.name }}_gtest
+        timeoutInMinutes: 120
+        pool:
+          name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
+        workspace:
+          clean: all
+        container: ${{ parameters.VARIANT.taco.docker_image }}
+        condition: eq(${{ parameters.VARIANT.taco.enabled }}, 'true')
+
+        steps:
+          - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+
+          - template: /.pipelines/lib/custom/jobs/taco/taco_gtest.yml
+            parameters:
+              VARIANT: ${{ parameters.VARIANT }}

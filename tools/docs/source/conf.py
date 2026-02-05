@@ -50,7 +50,7 @@ add_extensions = []
 add_exclude_patterns = []
 add_extra_tags = []
 add_needs_types = []
-add_needs_extra_options = ["owner","external_tool_test_case_id", "external_tool_test_unit"]
+add_needs_extra_options = ["owner","external_tool_test_case_id", "external_tool_test_unit", "testcase_name"]
 add_needs_extra_links = []
 add_needs_warnings = {}
 add_needs_string_links = {}
@@ -108,6 +108,7 @@ extensions = [
     "sphinx.ext.inheritance_diagram",
     "sphinx_design",
     "sphinxcontrib.jquery",
+    "sphinx_needs_jira_linker",
     "taco.tm_extension",
     "taco.tc_extension",
 ]
@@ -164,7 +165,7 @@ taco_tm_output = f"{mpu_repo}/tools/taco_mpu/docs/generated/sw-test-management/"
 
 ## Test Cases
 # taco_tc_debug = True
-taco_tc_dirs = [f"{mpu_repo}/tools/taco_mpu/examples/variant_example/"]
+taco_tc_dirs = [f"{mpu_repo}/tools/sw_int_test/**/"]
 taco_tc_output = f"{mpu_repo}/tools/taco_mpu/docs/generated/sw-test/"
 taco_tc_template_dir = f"{mpu_repo}/tools/taco_mpu/docs/templates/"
 taco_tc_template_mapping = {
@@ -219,10 +220,27 @@ needs_layouts = {
             ],
             "meta": ["<<meta_all(no_links=True)>>", "<<meta_links_all()>>"],
         },
+    },
+    "test_case_layout": {
+        "grid": "simple",
+        "layout": {
+            "head": [
+                '<<meta("type_name")>>: **<<meta("title")>>** <<meta_id()>> <<permalink()>> <<collapse_button("meta", '
+                'collapsed="icon:arrow-down-circle", visible="icon:arrow-right-circle", initial=False)>> '
+            ],
+            "meta": [
+               "<<meta_all(no_links=True)>>",
+               "<<meta_links_all()>>",
+               "Test Outcomes: <<link('https\://rb-itoa-spl-artemis.de.bosch.com:8000/en-US/app/tamer_std_mpc4HwSw/std_taco_details?form.tcidentifier=urn%3Ampc4-mpu-bsw%3A{{id}}', text='Splunk Dashboard', is_dynamic=False)>>",  # noqa: W605
+            ],
+        },
     }
 }
 
 needs_default_layout = "default"
+needs_global_options = {
+    "layout": ("test_case_layout", 'type == "test-case"', "default"),
+}
 
 # elefanto
 rel_template_path = "templates"

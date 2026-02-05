@@ -35,7 +35,7 @@ steps:
     displayName: Build documentation
 
   - ${{ if eq(parameters.config.needs_upload, true) }}:
-      - template: /.pipelines/lib/custom/jobs/taco/setup_env_kafka.yml
+      - template: ../taco/setup_env_kafka.yml
         parameters:
           origin: docs
           pool_name: ${{ parameters.config.pool }}
