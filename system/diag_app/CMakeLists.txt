@@ -15,23 +15,45 @@ project(${PROJECT_NAME} LANGUAGES CXX)
 
 set(HB_IPCFHAL_JSON_CONFIG ${CMAKE_CURRENT_SOURCE_DIR}/EvM_ipcfhal_config.json)
 
+# --- SDK Path and Platform Configuration ---
+set(DIAG_APP_BASE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+set(J6B_SDK_PATH "${DIAG_APP_BASE_DIR}/../../chipcode/j6b_sdk")
+get_filename_component(J6B_SDK_PATH "${J6B_SDK_PATH}" ABSOLUTE)
+
+# Confirmed location for HR-specific and common libraries after SDK compilation
+set(HR_SDK_BUILT_LIBS_DIR "${J6B_SDK_PATH}/install/aarch64le/lib")
+set(HR_SDK_BUILT_INCLUDES_DIR "${J6B_SDK_PATH}/install/usr/include")
+
+set(CUR_PREBUILD_LIB_DIR "qnx_aarch64")
+set(DRIVE_UPDATE_LIB_DIRS "${DIAG_APP_BASE_DIR}/prebuild/lib/${CUR_PREBUILD_LIB_DIR}/libHBre/")
+get_filename_component(DRIVE_UPDATE_LIB_DIRS "${DRIVE_UPDATE_LIB_DIRS}" ABSOLUTE)
+
+
+# Detect QNX environment for conditional compilation and linking
+if (CMAKE_SYSTEM_NAME MATCHES "QNX" OR EXISTS "$ENV{QNX_TARGET}")
+    set(QNX TRUE)
+    add_definitions(-DQNX_AARCH64)
+else()
+    set(QNX FALSE)
+endif()
+# --- End SDK Configuration ---
+
+
 ###### Find needed packages ######
 # ARA::EXEC
 find_package(exm-executionclient-lib CONFIG REQUIRED)
 
 # ARA::DIA
 find_package(dia-diagnostic-manager CONFIG REQUIRED)
-
 #find_package(ara-core REQUIRED)
 #find_package(ara-log REQUIRED)
-
 
 
 include(vrteb_fs_cli)
 set(ARXML_FILES
     # Component Specific
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/DiagApp.arxml
-    #${RB_CFG_PATH}/j6e_single_machine/executable/DiagApp/Components/DEXT_DiagnosticDescription.arxml
+	#${RB_CFG_PATH}/j6e_single_machine/executable/DiagApp/Components/DEXT_DiagnosticDescription.arxml
     # someip interfaces
     #${ROOT_PROJECT_PATH}/com/vrte/interfaces/DiagApp_interface.arxml
 )
@@ -51,11 +73,9 @@ add_custom_target(generate_sources ALL
 )
 
 # Main application
-add_executable(${PROJECT_NAME} 
+add_executable(${PROJECT_NAME}
     ${EXE_APP_NAME}.cpp
     diag_app_read.cpp
-    0x11/diag_app_hard_reset.cpp
-    0x11/diag_app_soft_reset.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
 )
 
@@ -65,12 +85,28 @@ target_include_directories(${PROJECT_NAME}
     PUBLIC
     $ENV{HR_TOP_DIR}/hbre/libipc/libipcfhal/include/
     $ENV{HR_TOP_DIR}/external/liblog/include/
+
+    ${J6B_SDK_PATH}/hbre/libipc/libipcfhal/include/
+    ${J6B_SDK_PATH}/out/debug-qnx-64/hbrootfs/include/
+    ${J6B_SDK_PATH}/out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/
+    ${J6B_SDK_PATH}/out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/aarch64-linux-gnu/
+   
     PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/0x11
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/0x11
         ${CMAKE_BINARY_DIR}/gen
         ${dia_diagnostic_manager_INCLUDE_DIRS}
 )
+
+# Conditional QNX specific include paths
+if(QNX)
+    target_include_directories(${PROJECT_NAME} PUBLIC
+        ${HR_SDK_BUILT_INCLUDES_DIR} 
+        $ENV{QNX_TARGET}/aarch64le/usr/include
+        ${J6B_SDK_PATH}/install/usr/include 
+        ${DRIVE_UPDATE_LIB_DIRS}/../include 
+    )
+endif(QNX)
 
 TARGET_LINK_DIRECTORIES(
         ${PROJECT_NAME}
@@ -79,7 +115,16 @@ TARGET_LINK_DIRECTORIES(
         $ENV{SRC_INSTALL_DIR}/lib
         $ENV{QNX_TARGET}/aarch64le/lib
         $ENV{QNX_TARGET}/aarch64le/usr/lib
+)
+
+# Conditional QNX specific linker search paths
+if(QNX)
+    TARGET_LINK_DIRECTORIES(${PROJECT_NAME} PUBLIC
+        ${HR_SDK_BUILT_LIBS_DIR}
+        ${J6B_SDK_PATH}/install/aarch64le/lib 
+        ${DRIVE_UPDATE_LIB_DIRS}
     )
+endif(QNX)
 
 add_library(acl INTERFACE)
 target_link_libraries(acl
@@ -87,31 +132,33 @@ target_link_libraries(acl
     $ENV{DEPLOY_ROOTFS_DEV_DIR}/usr/lib/aarch64-linux-gnu/libacl.so.1
 )
 
-
 # Socket and network libraries required for ioctl functionality
 find_library(SOCKET_LIB socket)
 
-# Define a variable that points to the correct library directory,
-# using the HR_TOP_DIR environment variable for the root path.
-set(CUSTOM_LIB_DIR "$ENV{HR_TOP_DIR}/tools/sdk_package_generate/package_sdk_debug/target/deploy/rootfs/lib")
-
-# Check that this directory actually exists
-if(NOT EXISTS "${CUSTOM_LIB_DIR}")
-    message(FATAL_ERROR "Custom library directory does not exist: ${CUSTOM_LIB_DIR}")
-endif()
-
-# Link the libraries using the variable.
-# The -L flag tells the linker to search in the specified directory.
+# Link the libraries.
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
         dia-diagnostic-manager::rb-diag
-        -L${CUSTOM_LIB_DIR}
+        ${EXM_EXECUTIONCLIENT_LIB_LIBRARIES}
+        ${SOCKET_LIB}
+)
+
+# Conditional QNX specific direct library links
+if(QNX)
+    target_link_libraries(${PROJECT_NAME} PRIVATE
+        # Core HR-specific libraries explicitly requested
+        "${HR_SDK_BUILT_LIBS_DIR}/libjsoncpp.so"
+        "${HR_SDK_BUILT_LIBS_DIR}/libalog.so"
+        "${HR_SDK_BUILT_LIBS_DIR}/libhbipcfhal.so"
+    )
+else() 
+    target_link_libraries(${PROJECT_NAME} PRIVATE
+        alog
         jsoncpp
         hbipcfhal
-        alog
-        ${SOCKET_LIB}
-	    ${EXM_EXECUTIONCLIENT_LIB_LIBRARIES}
-)
+    )
+endif()
+
 
 # install the binary
 vrteb_strip_debug(TARGET_NAME ${PROJECT_NAME} INSTALL_STRIPPED_DIR /${INSTALL_PATH}/opt/app/diag_app/bin)
