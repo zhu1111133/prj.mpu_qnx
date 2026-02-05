@@ -147,6 +147,9 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
         OtaPersistence::setRebootAfterActivateFlag(m_paraRef.persistence, reqMsg->getRebootAfterActivateFlag());
         OtaPersistence::setAutoFinishFlag(m_paraRef.persistence, reqMsg->getAutoFinishFlag());
 
+        //set system mode to update mode - 0
+        OtaPersistence::setSystemMode(m_paraRef.persistence, 0);
+
         //set update flag
         OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, true);
 
@@ -394,6 +397,29 @@ FuncId FuncIdle::daNotifyResult(Message& msg) const
     m_event.sendEvent(msg.getSeqId(), EventId::EventDaProvider, std::make_unique<DaNotifyResultRes>());
     return FuncId::kIdle;
 }
+
+FuncId FuncIdle::diagVehicleStatusCheck(Message& msg) const
+{
+    std::ignore = msg;
+
+    Log_Info(m_paraRef.log) << "conditionCheck start Query thread";
+    m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStartQueryVehicleStatusReq>());
+    // wait for query thread start and has received vehicle data
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+
+    if (!m_paraRef.dataMgr->checkVehicleConditions()) {
+        Log_Info(m_paraRef.log) << "Vehicle Condition Check Failed for OTA";
+        m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagGetVehicleStatusRes>(false));
+    }
+    else {
+        Log_Info(m_paraRef.log) << "Vehicle Condition Check Passed for OTA";
+        m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagGetVehicleStatusRes>(true));
+    }
+    Log_Info(m_paraRef.log) << "conditionCheck done, stop Query thread";
+    m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStopQueryVehicleStatusReq>());
+    return FuncId::kIdle;
+}
+
 
 }  // namespace otaclient
 }  // namespace bsw
