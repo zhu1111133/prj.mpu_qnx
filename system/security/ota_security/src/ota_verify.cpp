@@ -4,6 +4,9 @@
 #include <memory>
 #include <vector>
 #include <openssl/evp.h>
+#include <openssl/ec.h>
+#include <openssl/pem.h>
+#include <openssl/bio.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <fstream>
@@ -26,6 +29,116 @@ uint8_t g_rootPubKey[178] = {0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0x47, 0x4
             0x55, 0x68, 0x74, 0x64, 0x67, 0x58, 0x2F, 0x34, 0x47, 0x2F, 0x66, 0x66, 0x4E, 0x56, 0x6D, 0x30, 0x38, 0x76, 0x6C,
             0x2F, 0x54, 0x63, 0x77, 0x3D, 0x3D, 0x0A, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x45, 0x4E, 0x44, 0x20, 0x50, 0x55, 0x42,
             0x4C, 0x49, 0x43, 0x20, 0x4B, 0x45, 0x59, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x0A};
+
+// Function to convert 65-byte raw ECDSA public key to PEM format
+std::vector<uint8_t> convert_raw_ecdsa_to_pem(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, 
+                                              const std::vector<uint8_t>& raw_key_65bytes) {
+    std::vector<uint8_t> pem_vector;
+    
+    // Validate input
+    if (raw_key_65bytes.size() != 65) {
+        Log_Debug(m_paraRef.log) << "Invalid raw key size: " << raw_key_65bytes.size() << ", expected 65 bytes\n";
+        return pem_vector;
+    }
+    
+    // Verify it's uncompressed format (first byte should be 0x04)
+    if (raw_key_65bytes[0] != 0x04) {
+        Log_Debug(m_paraRef.log) << "Invalid public key format, expected uncompressed (0x04), got: 0x" 
+                  << std::hex << static_cast<int>(raw_key_65bytes[0]) << std::dec << "\n";
+        return pem_vector;
+    }
+    
+    // Create EC_KEY with secp256r1 curve
+    EC_KEY *ec_key = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);
+    if (!ec_key) {
+        Log_Debug(m_paraRef.log) << "Failed to create EC_KEY\n";
+        return pem_vector;
+    }
+    
+    const EC_GROUP *group = EC_KEY_get0_group(ec_key);
+    
+    // Create EC_POINT from the 65-byte raw data
+    EC_POINT *pub_point = EC_POINT_new(group);
+    if (!pub_point) {
+        Log_Debug(m_paraRef.log) << "Failed to create EC_POINT\n";
+        EC_KEY_free(ec_key);
+        return pem_vector;
+    }
+    
+    // Set the point from the raw bytes (65 bytes including 0x04 prefix)
+    if (!EC_POINT_oct2point(group, pub_point, raw_key_65bytes.data(), 65, NULL)) {
+        Log_Debug(m_paraRef.log) << "Failed to set EC_POINT from raw data\n";
+        EC_POINT_free(pub_point);
+        EC_KEY_free(ec_key);
+        return pem_vector;
+    }
+    
+    // Set public key
+    if (!EC_KEY_set_public_key(ec_key, pub_point)) {
+        Log_Debug(m_paraRef.log) << "Failed to set public key\n";
+        EC_POINT_free(pub_point);
+        EC_KEY_free(ec_key);
+        return pem_vector;
+    }
+    
+    // Verify the key is valid
+    if (!EC_KEY_check_key(ec_key)) {
+        Log_Debug(m_paraRef.log) << "Invalid EC key\n";
+        EC_POINT_free(pub_point);
+        EC_KEY_free(ec_key);
+        return pem_vector;
+    }
+    
+    // Create EVP_PKEY
+    EVP_PKEY *pkey = EVP_PKEY_new();
+    if (!pkey || !EVP_PKEY_assign_EC_KEY(pkey, ec_key)) {
+        Log_Debug(m_paraRef.log) << "Failed to create EVP_PKEY\n";
+        if (pkey) EVP_PKEY_free(pkey);
+        EC_POINT_free(pub_point);
+        EC_KEY_free(ec_key);
+        return pem_vector;
+    }
+    
+    EC_POINT_free(pub_point);
+    // ec_key is now owned by pkey, don't free it
+    
+    // Convert EVP_PKEY to PEM format
+    BIO *bio = BIO_new(BIO_s_mem());
+    if (!bio) {
+        Log_Debug(m_paraRef.log) << "Error creating BIO\n";
+        EVP_PKEY_free(pkey);
+        return pem_vector;
+    }
+    
+    if (!PEM_write_bio_PUBKEY(bio, pkey)) {
+        Log_Debug(m_paraRef.log) << "Error writing pkey to PEM\n";
+        BIO_free(bio);
+        EVP_PKEY_free(pkey);
+        return pem_vector;
+    }
+    
+    // Get PEM data from BIO
+    char *pem_data = nullptr;
+    long pem_len = BIO_get_mem_data(bio, &pem_data);
+    if (pem_len <= 0 || !pem_data) {
+        Log_Debug(m_paraRef.log) << "Failed to get PEM data from BIO\n";
+        BIO_free(bio);
+        EVP_PKEY_free(pkey);
+        return pem_vector;
+    }
+    
+    // Copy PEM data to vector
+    pem_vector.assign(pem_data, pem_data + pem_len);
+    
+    // Cleanup
+    BIO_free(bio);
+    EVP_PKEY_free(pkey);
+    
+    Log_Debug(m_paraRef.log) << "Successfully converted raw ECDSA key to PEM format (" 
+              << pem_vector.size() << " bytes)\n";
+    
+    return pem_vector;
+}
 
 std::vector<uint8_t> get_ecdsa_hex( bosch::bsw::otaclient::ComponentParameterRef &m_paraRef ,const std::string &ecdsa_filePath) {
     std::vector<uint8_t> ecdsa_hex{};
@@ -439,14 +552,32 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
         // Extract public key with bounds checking
         std::vector<uint8_t> public_key_buffer;
         if (ecdsa_hex.size() >= PUBLIC_KEY_OFFSET + PUBLIC_KEY_SIZE) {
-            public_key_buffer.assign(ecdsa_hex.begin() + PUBLIC_KEY_OFFSET + 1, 
-                                    ecdsa_hex.begin() + PUBLIC_KEY_OFFSET + PUBLIC_KEY_SIZE); //+1 is added to skip the first byte from certificate
+            public_key_buffer.assign(ecdsa_hex.begin() + PUBLIC_KEY_OFFSET, 
+                                    ecdsa_hex.begin() + PUBLIC_KEY_OFFSET + PUBLIC_KEY_SIZE);
         } else {
             Log_Debug(m_paraRef.log)  << "ECDSA data too small for public key extraction\n";
             return SignatureVerifyResult::E_PUBLIC_KEY_EXTRACTION_FAIL;
         }
                 
         Log_Debug(m_paraRef.log)  << "Public key extracted successfully, size: " << public_key_buffer.size() << " bytes\n";
+        
+        // Convert raw 65-byte public key to PEM format
+        std::vector<uint8_t> public_key_pem_vector = convert_raw_ecdsa_to_pem(m_paraRef, public_key_buffer);
+        if (public_key_pem_vector.empty()) {
+            Log_Debug(m_paraRef.log) << "Failed to convert raw public key to PEM format\n";
+            return SignatureVerifyResult::E_PUBLIC_KEY_EXTRACTION_FAIL;
+        }
+        
+        // Print the PEM formatted public key
+        Log_Debug(m_paraRef.log) << "PEM formatted public key (" << public_key_pem_vector.size() << " bytes): ";
+        for (size_t i = 0; i < public_key_pem_vector.size(); ++i) {
+            Log_Debug(m_paraRef.log) << "0x" << std::setfill('0') << std::setw(2) << std::hex 
+                      << static_cast<int>(public_key_pem_vector[i]);
+            if (i < public_key_pem_vector.size() - 1) {
+                Log_Debug(m_paraRef.log) << " ";
+            }
+        }
+        Log_Debug(m_paraRef.log) << std::dec << std::endl;
         
         // Step 6: Calculate hash of the container/package file
         std::vector<uint8_t> hash_str_container;
@@ -455,6 +586,17 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
             Log_Debug(m_paraRef.log)  << "Failed to calculate container file hash\n";
             return SignatureVerifyResult::E_CONTAINER_HASH_FAIL;
         }
+        
+        // Print the calculated container hash
+        Log_Debug(m_paraRef.log) << "Calculated container hash (" << hash_str_container.size() << " bytes): ";
+        for (size_t i = 0; i < hash_str_container.size(); ++i) {
+            Log_Debug(m_paraRef.log) << "0x" << std::setfill('0') << std::setw(2) << std::hex 
+                      << static_cast<int>(hash_str_container[i]);
+            if (i < hash_str_container.size() - 1) {
+                Log_Debug(m_paraRef.log) << " ";
+            }
+        }
+        Log_Debug(m_paraRef.log) << std::dec << std::endl;
         
         // Step 7: Extract container signature with bounds checking
         std::vector<uint8_t> container_signature_buffer;
@@ -465,14 +607,25 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
             return SignatureVerifyResult::E_CONTAINER_SIGNATURE_EXTRACTION_FAIL;
         }
         
+        // Print the extracted container signature
+        Log_Debug(m_paraRef.log) << "Extracted container signature (" << container_signature_buffer.size() << " bytes): ";
+        for (size_t i = 0; i < container_signature_buffer.size(); ++i) {
+            Log_Debug(m_paraRef.log) << "0x" << std::setfill('0') << std::setw(2) << std::hex 
+                      << static_cast<int>(container_signature_buffer[i]);
+            if (i < container_signature_buffer.size() - 1) {
+                Log_Debug(m_paraRef.log) << " ";
+            }
+        }
+        Log_Debug(m_paraRef.log) << std::dec << std::endl;
+        
         // Step 8: Verify container signature using extracted public key
         EcdsaVerifyResult verify_result_container = hsm_engine_pkey_ecdsa_verify(m_paraRef,
             reinterpret_cast<const unsigned char *>(container_signature_buffer.data()),
             container_signature_buffer.size(),
             reinterpret_cast<const unsigned char *>(hash_str_container.data()),
             hash_str_container.size(),
-            public_key_buffer.data(),
-            public_key_buffer.size());
+            public_key_pem_vector.data(),
+            public_key_pem_vector.size());
 
         if (verify_result_container == EcdsaVerifyResult::E_SUCCESS) {
             Log_Debug(m_paraRef.log)  << "Container signature verification successful\n";
