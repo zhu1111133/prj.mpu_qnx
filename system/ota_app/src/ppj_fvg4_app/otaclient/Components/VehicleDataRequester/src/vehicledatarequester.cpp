@@ -122,7 +122,7 @@ VehicleDataRequester::VehicleDataRequester(ComponentParameterRef& paraRef, Event
 {
     Log_Debug(m_paraRef.log) << "create VehicleDataRequester";
   //  registerEventCallback(MsgId::kFuncGetVehicleStatus, std::bind(&VehicleDataRequester::funcGetVehicleStatusReq, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kFuncMcuDiagRequest, std::bind(&VehicleDataRequester::startQueryReq, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kFuncMcuDiagRequest, std::bind(&VehicleDataRequester::prepareMcuUDSmsg, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStopQueryVehicleStatus, std::bind(&VehicleDataRequester::stopQueryReq, this, std::placeholders::_1));
 }
 void VehicleDataRequester::start()
@@ -142,7 +142,7 @@ void VehicleDataRequester::ReadIPCdataPerEachcycle(void){
     }
     else if(Programing_session == true){
         std::this_thread::sleep_for(std::chrono::milliseconds(10));
-        DecodeUDSmsg();
+        
     }
     else {
       ;
@@ -152,7 +152,7 @@ void VehicleDataRequester::ReadIPCdataPerEachcycle(void){
    }
 
 }
-void VehicleDataRequester::DecodeUDSmsg(void){
+void VehicleDataRequester::prepareMcuUDSmsg(Message& msg){
 
 }
 void VehicleDataRequester::stop()
@@ -389,6 +389,17 @@ void VehicleDataRequester::reqMcuHandshake()
     } else {
         //Log_Warn(m_paraRef.log) << "[resp] wrong Resp_ID" << static_cast<UInt8>(response_msg[0]) << "received from MCU";
     }
+}
+
+void VehicleDataRequester::McuDecodeUDSMsg(void){
+    //uint8_t ptr = 0;
+    // payload;
+
+    auto msgPtr = std::make_unique<McuDiagReq>();
+    msgPtr->m_ptrpayload = payload;
+    const SeqId id = getEvent().setMsgId(*msgPtr.get());
+    getEvent().sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
+
 }
 
 void VehicleDataRequester::reqMcuSoftwareVersion()

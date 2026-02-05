@@ -123,10 +123,12 @@ private:
     void stopQueryThread();
     void ReadIPCdataPerEachcycle(void);
     void reqMcuHandshake(void);
-    void DecodeUDSmsg(void);
+    void prepareMcuUDSmsg(Message& msg);
     bool Programing_session = false;
     int counter =0;
-
+    void McuDecodeUDSMsg(void);
+    uint8_t payload[4096];
+  
 private:
     using Lock = std::lock_guard<std::mutex>;
     ComponentParameterRef& m_paraRef;

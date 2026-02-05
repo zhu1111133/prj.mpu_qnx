@@ -103,16 +103,6 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
         Log_Trace(m_paraRef.log) << toString(data);
-        if (counter ==0){
-            m_providerPtr->test_diag();
-        }
-        counter++;
-        if(counter <10 ){
-            m_providerPtr->test_diag_transfer();
-        }
-        if(counter >10){
-            m_providerPtr->test_diag_transfer_exit();
-        }
         Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
         break;
     }

@@ -33,6 +33,7 @@
 #include "didmessage.hpp"
 #include "message.hpp"
 #include "message_diag.hpp"
+#include "message_fun.hpp"
 
 
 namespace bosch
@@ -108,7 +109,7 @@ public:
     void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
     DoPromiseType&& safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
-    void test_diag(void);
+    void test_diag(Message& msg);
     void test_diag_transfer(void);
     void test_diag_transfer_exit(void);
 
@@ -140,6 +141,7 @@ private:
 
     DiagGetResultInd::DiagGetResultDef m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     UInt8 m_installProgress{0};
+
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};

@@ -300,21 +300,27 @@ private:
 class McuDiagReq : public MessageFunc
 {
 public:
-    McuDiagReq()
+    explicit McuDiagReq() //const uint8_t ptrpayload
         : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncMcuDiagRequest)}
+       // , m_ptrpayload {ptrpayload}
     {
+      
     }
     ~McuDiagReq() override = default;
+    uint8_t* m_ptrpayload;
 };
 
 class McuDiagRes : public MessageFunc
 {
 public:
-    explicit McuDiagRes()
+    explicit McuDiagRes(uint8_t* ptrpayload)
         : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncMcuDiagRequest)}
+        , m_ptrpayload {ptrpayload}
     {
+       
     }
     ~McuDiagRes() override = default;
+    uint8_t* m_ptrpayload;
 };
 
 class FuncStopQueryVehicleStatusReq : public MessageFunc

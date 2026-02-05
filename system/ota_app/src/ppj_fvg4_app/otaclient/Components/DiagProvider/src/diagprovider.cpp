@@ -138,6 +138,9 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVehicleStatusCheck,
                           std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kFuncMcuDiagRequest,
+                          std::bind(&DiagProvider::test_diag, this, std::placeholders::_1));
+
 }
 void DiagProvider::startServer()
 {
@@ -626,52 +629,48 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
     }
 } 
 UDS_34_RequestingtoDownload UDS_34_RequestingtoDownload_test;
+UDS_36_TransmittingData  UDS_36_TransmittingData_test; 
+uint8_t TranmissionBlockNum=0;
 
-
-void DiagProvider::test_diag(void){
+void DiagProvider::test_diag(Message& msg){
+    
     Log_Warn(m_paraRef.log) << "entertest_diag ";
     UDS_34_RequestingtoDownload_test.fileSize = 0x10000;
+    const McuDiagReq* const rmsg = dynamic_cast<McuDiagReq*>(&msg);
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
-    m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
-    UDS_34_RequestingtoDownloadAck return_value = m_diagHandler->transferReq(UDS_34_RequestingtoDownload_test).get();
+ 
+    if(rmsg->m_ptrpayload[0] == 0x34){
+        UDS_34_RequestingtoDownload_test.fileSize = rmsg->m_ptrpayload[1];
+        m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
+        UDS_34_RequestingtoDownloadAck return_value = m_diagHandler->transferReq(UDS_34_RequestingtoDownload_test).get();
+    }
+    else if (rmsg->m_ptrpayload[0] == 0x36){
+        for (int i =0; i<15; i++){  
+            if(TranmissionBlockNum++ >255) {
+                TranmissionBlockNum =0;
+            }
+            if(TranmissionBlockNum == rmsg->m_ptrpayload[(i*257) +1]){
+                UDS_36_TransmittingData_test.blockSequenceCounter++;
+                std::copy(&(rmsg->m_ptrpayload[(i*257) +2]), &(rmsg->m_ptrpayload[(i*257) +2+257]), std::back_inserter(UDS_36_TransmittingData_test.data));
+                UDS_36_TransmittingDataAck return_value =m_diagHandler->transferData(UDS_36_TransmittingData_test).get();
+                ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
+                return_value.getUdsNrcError(m_udsNrcErrc);
+                Log_Warn(m_paraRef.log) << "return_value.blockSequenceCounter"<< return_value.blockSequenceCounter;
+                Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc"<< int32_t(m_udsNrcErrc);
+            }
+            
+        }
+     }
+    else if (rmsg->m_ptrpayload[0] == 0x37){
+       auto return_value =m_diagHandler->transferExit(0).get();
+       ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
+       return_value.getUdsNrcError(m_udsNrcErrc);
+       Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc"<< int32_t(m_udsNrcErrc);
+    }
     Log_Warn(m_paraRef.log) << "exit test_diag ";
    // return UDS_34_RequestingtoDownloadAck;
 }
-UDS_36_TransmittingData  UDS_36_TransmittingData_test; 
-int i =0;
 
-void DiagProvider::test_diag_transfer(void){
-    Log_Warn(m_paraRef.log) << "test_diag_transfer ";
-    std::this_thread::sleep_for(std::chrono::milliseconds(100));
-   // m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
-
-     UDS_36_TransmittingData_test.blockSequenceCounter =0;
-    UDS_36_TransmittingData_test.blockSequenceCounter++;
-    for (i =0; i<255; i++){
-        UDS_36_TransmittingData_test.data.push_back(i);
-    }
-    
-    UDS_36_TransmittingDataAck return_value =m_diagHandler->transferData(UDS_36_TransmittingData_test).get();
-    //    UInt8 blockSequenceCounter;
-    //Vector<UInt8> transferResponseParameterRecord{};
-    ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
-    return_value.getUdsNrcError(m_udsNrcErrc);
-   Log_Warn(m_paraRef.log) << "return_value.blockSequenceCounter"<< return_value.blockSequenceCounter;
-   Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc"<< int32_t(m_udsNrcErrc);
-    std::this_thread::sleep_for(std::chrono::milliseconds(100));
-    Log_Warn(m_paraRef.log) << "exit test_diag_transfer ";
-   // return UDS_36_TransmittingDataAck;
-
-}
-
-void DiagProvider::test_diag_transfer_exit(void){
-    Log_Warn(m_paraRef.log) << "test_diag_transfer_exit ";
-    std::this_thread::sleep_for(std::chrono::milliseconds(100));
-   // m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());    
-    auto return_value =m_diagHandler->transferExit(0).get();
-    std::this_thread::sleep_for(std::chrono::milliseconds(100));
-    Log_Warn(m_paraRef.log) << "exit test_diag_transfer_exit ";
-}
 
 Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
 {
