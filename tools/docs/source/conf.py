@@ -133,6 +133,7 @@ include_patterns = [
     "system/diag_app/doc/**",
     "system/qnx_bsp/doc/**",
     "arch/doc/**",
+    "tools/sw_int_test/**",
 ]
 
 needs_plus_file_path = str(build_path /"output"/"needs_plus.json")
