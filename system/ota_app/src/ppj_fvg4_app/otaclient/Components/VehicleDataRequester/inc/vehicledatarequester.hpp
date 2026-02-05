@@ -110,7 +110,7 @@ private:
     Bool initialize_ipc();
     // De-initializes the global IPC channels(Rx and Tx) before the application exits.
     void cleanup_ipc();
-    Int32 ipc_request_response(const Vector<UInt8>& request_msg, Vector<UInt8>& response_msg);
+    Int32 ipc_request_response( Vector<UInt8>& response_msg);
     void write_int32(UInt8 * s, int num);
     Int32 ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len);
 
@@ -122,10 +122,8 @@ private:
     void startQueryThread();
     void stopQueryThread();
     void ReadIPCdataPerEachcycle(void);
-    void reqMcuHandshake(void);
+    int reqMcuHandshake(void);
     void prepareMcuUDSmsg(Message& msg);
-    bool Programing_session = false;
-    int counter =0;
     void McuDecodeUDSMsg(void);
     uint8_t McuUDSpayload[4096];
     void McuSendUDSMsg(Message& msg);

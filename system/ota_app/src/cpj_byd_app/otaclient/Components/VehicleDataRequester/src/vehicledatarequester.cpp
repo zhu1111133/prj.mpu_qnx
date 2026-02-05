@@ -261,6 +261,7 @@ void VehicleDataRequester::stopQueryReq(const Message& msg)
 
 void VehicleDataRequester::queryMcuVehicleData()
 {
+    #if 0
     Log_Info(m_paraRef.log) << "start queryMcuVehicleData thead";
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("queryVeData");
     // call the EventService::stop() will set the flag to true
@@ -277,97 +278,11 @@ void VehicleDataRequester::queryMcuVehicleData()
         std::this_thread::sleep_for(std::chrono::seconds(30));
     }
     Log_Info(m_paraRef.log) << "exit queryMcuVehicleData thread";
+    #endif
 }
 
-void VehicleDataRequester::reqVehicleSpeed()
-{
-    Log_Debug(m_paraRef.log) << "[req] Vehicle Speed from MCU";
-    Vector<UInt8> request_msg;
-    request_msg.push_back(static_cast<UInt8>(IPCRequesID::VehicleSpeed));
-    Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
 
-    int32_t result = ipc_request_response(request_msg, response_msg);
 
-    if (result > 0 && response_msg[0] == static_cast<uint8_t>(IPCRequesID::VehicleSpeed)) {
-        int8_t resp_length = response_msg[1];
-        if(resp_length == 4) {
-            int32_t l_vehicleSpeedRaw = ((static_cast<int32_t>(response_msg[2]) << 24) |
-                                         (static_cast<int32_t>(response_msg[3]) << 16) |
-                                         (static_cast<int32_t>(response_msg[4]) << 8)  |
-                                         (static_cast<int32_t>(response_msg[5])));
-            float l_VehicleSpeedPhy = l_vehicleSpeedRaw * 0.01;              
-            Log_Debug(m_paraRef.log) << "[resp] Vehicle Speed Raw = " << l_vehicleSpeedRaw << ", Phy = " << l_VehicleSpeedPhy;
-        } else {
-            Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
-        }
-    } else {
-        int8_t Resp_ID = static_cast<int8_t>(response_msg[0]);
-        Log_Warn(m_paraRef.log) << "[resp] wrong Resp_ID" << Resp_ID << "received from MCU";
-    }
-}
-
-void VehicleDataRequester::reqPowerMode()
-{
-    Log_Debug(m_paraRef.log) << "[req] Power Mode from MCU";
-    Vector<UInt8> request_msg;
-    request_msg.push_back(static_cast<UInt8>(IPCRequesID::PowerMode));
-    Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
-
-    int32_t result = ipc_request_response(request_msg, response_msg);
-
-    if (result > 0 && response_msg[0] == static_cast<uint8_t>(IPCRequesID::PowerMode)) {
-        int8_t resp_length = response_msg[1];
-        if(resp_length == 1) {
-            uint8_t l_PowerMode = static_cast<uint8_t>(response_msg[2]);
-            Log_Debug(m_paraRef.log) << "[resp] Power Mode = 0x" << std::hex << static_cast<int>(l_PowerMode) << std::dec;
-        } else {
-            Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
-        }
-    } else {
-        int8_t Resp_ID = static_cast<int8_t>(response_msg[0]);
-        Log_Warn(m_paraRef.log) << "[resp] wrong Resp_ID" << Resp_ID << "received from MCU";
-    }
-}
-
-void VehicleDataRequester::reqMcuSoftwareVersion()
-{
-    Log_Debug(m_paraRef.log) << "[req] Software Version from MCU";
-    Vector<UInt8> request_msg;
-    request_msg.push_back(static_cast<UInt8>(IPCRequesID::McuSoftwareVersion));
-    Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
-
-    int32_t result = ipc_request_response(request_msg, response_msg);
-
-    if (result > 0 && response_msg[0] == static_cast<uint8_t>(IPCRequesID::McuSoftwareVersion)) {
-        int8_t resp_length = response_msg[1];
-        if(resp_length == 15) {
-            Log_Debug(m_paraRef.log) << "[resp] MCU SW Version = " 
-                         << std::string(response_msg.begin()+2, response_msg.end());
-        } else {
-            Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
-        }
-    } else {
-        uint8_t Resp_ID = static_cast<uint8_t>(response_msg[0]);
-        Log_Warn(m_paraRef.log) << "[resp] wrong Resp_ID" << Resp_ID << "received from MCU";
-    }
-}
-
-void VehicleDataRequester::funcGetVehicleStatusReq(Message& msg)
-{
-    VectorVehicleData vectorVehicleData{};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncGetVehicleStatusReq* const reqMsg = dynamic_cast<FuncGetVehicleStatusReq*>(&msg);
-    if (nullptr != reqMsg) {
-        if (!g_ipc_is_ready) {
-            Log_Warn(m_paraRef.log) << __func__ << " ipc not ready";
-        }
-        else {
-            reqVehicleSpeed();
-            reqPowerMode();
-        }
-    }
-    getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncGetVehicleStatusRes>(vectorVehicleData));
-}
 
 Bool VehicleDataRequester::initialize_ipc()
 {
