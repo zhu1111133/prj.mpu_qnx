@@ -5,45 +5,57 @@
 
 namespace security_app {
 
+// Prefix for secure storage file paths
 #define STORAGE_PREFIX "/storage/secure/RB_SEC_STORAGE_"
 
+// Class to handle RPMB key injection operations
 class KeyInjectHandle {
  public:
+    // Return values for RPMB key injection operations
     enum class E_rpmb_keyinject_ret_value : int
     {
-        E_RESP_OK = 0x00,
-        E_KEYID_INVALID = 0x01,
-        E_KEY_TYPE_INVALID = 0x02,
-        E_RESP_GENERAL_ERROR = 0x03,
-        E_RPMB_ERR_GENERIC = 0x04,
-        E_RPMB_PARAM_ERROR = 0x05,
-        E_RPMB_KEYPATH_ERROR = 0X06,
-        E_RPMB_ERR_MALLOC = 0x07,
-        E_RPMB_ERR_FILEOPEN = 0x08,
-        E_RPMB_ERR_DELFILE = 0x09,
-        E_RPMB_ERR_FILEWR = 0x0A,
-        E_RPMB_ERR_FILERD = 0x0B,
-        E_RPMB_ERR_FILENULL = 0x0C,
-        E_RPMB_ERR_OLDFILE = 0x0D,
-        E_RPMB_ERR_BADFILE = 0x0E,
-        E_RPMB_ERR_VERIFY = 0x0F,
-        E_RPMB_ERR_ENCRYPT = 0x10,
-        E_RPMB_ERR_FILELCK = 0x11,
-        E_RPMB_ERR_FILEUNLCK = 0x12,
-        E_RPMB_ERR_CIPHER = 0x13,
-        E_RPMB_ERR_HASH = 0x14,
-        E_RESP_PENDING = 0x15,
-        E_RESP_NOT_OK = 0x16
+        E_RESP_OK = 0x00,             // Operation successful
+        E_KEYID_INVALID = 0x01,       // Invalid key ID
+        E_KEY_TYPE_INVALID = 0x02,    // Invalid key type
+        E_RESP_GENERAL_ERROR = 0x03,  // General error
+        E_RPMB_ERR_GENERIC = 0x04,    // Generic RPMB error
+        E_RPMB_PARAM_ERROR = 0x05,    // Parameter error
+        E_RPMB_KEYPATH_ERROR = 0X06,  // Key path error
+        E_RPMB_ERR_MALLOC = 0x07,     // Memory allocation error
+        E_RPMB_ERR_FILEOPEN = 0x08,   // File open error
+        E_RPMB_ERR_DELFILE = 0x09,    // File delete error
+        E_RPMB_ERR_FILEWR = 0x0A,     // File write error
+        E_RPMB_ERR_FILERD = 0x0B,     // File read error
+        E_RPMB_ERR_FILENULL = 0x0C,   // Null file error
+        E_RPMB_ERR_OLDFILE = 0x0D,    // Old file error
+        E_RPMB_ERR_BADFILE = 0x0E,    // Bad file error
+        E_RPMB_ERR_VERIFY = 0x0F,     // Verification error
+        E_RPMB_ERR_ENCRYPT = 0x10,    // Encryption error
+        E_RPMB_ERR_FILELCK = 0x11,    // File lock error
+        E_RPMB_ERR_FILEUNLCK = 0x12,  // File unlock error
+        E_RPMB_ERR_CIPHER = 0x13,     // Cipher error
+        E_RPMB_ERR_HASH = 0x14,       // Hash error
+        E_RESP_PENDING = 0x15,        // Operation pending
+        E_RESP_NOT_OK = 0x16          // Operation not successful
     };
 
-    E_rpmb_keyinject_ret_value g_respRPMB;
-    uint16_t key_len;
-    uint8_t keyid;
+    E_rpmb_keyinject_ret_value g_respRPMB; // Last response code
+    uint16_t key_len;                      // Length of the key
+    uint8_t keyid;                         // Key identifier
 
+    // Set the result of key injection based on the result code
     E_rpmb_keyinject_ret_value InjectKeyResult(int64_t f_key_result);
+
+    // Initialize key injection with the provided key payload
     int InitKeyInjection(uint8_t* f_key_payload);
+
+    // Inject the key into RPMB with the given payload and size
     int InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size);
+
+    // Subfunction 01 for key injection 
     int security_app_subfunc01(uint8_t* f_key_payload);
+
+    // Subfunction 03 for key injection 
     int security_app_subfunc03();
 };
 

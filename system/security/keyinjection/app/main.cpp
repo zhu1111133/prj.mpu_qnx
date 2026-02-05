@@ -25,8 +25,10 @@ int subfunction = 1;
 /******************************************/
 namespace Executable
 {
-        static std::atomic<bool> stopMain{false};
+        // Atomic flag to signal main loop termination
+        static volatile std::atomic<bool> stopMain{false};
 
+        // Main application class for key injection
         class KeyInjectionApp
         {
         public:
@@ -35,29 +37,35 @@ namespace Executable
                         std::cout << "[INFO] KeyInjectionApp constructor called" << std::endl;
                 }
 
+                // Initialization logic for the application
                 void Init() const
                 {
                         std::cout << "[INFO] Initializing KeyInjection application" << std::endl;
                 }
 
+                // Main logic for running key injection operations
                 void Run()
                 {
-                        // Move KeyInjectHandle_o to be a local variable, not a member, to reduce persistent memory usage
+                        // KeyInjectHandle_o is a local variable to minimize persistent memory usage
                         security_app::KeyInjectHandle KeyInjectHandle_o;
                         std::cout << "[INFO] Running KeyInjection application" << std::endl;
                         if (trigger == 1 && subfunction == 1)
                         {
                                 std::cout << "Entering subfunction 1" << std::endl;
+                                // Perform key injection of the root public key
                                 retVal = KeyInjectHandle_o.security_app_subfunc01(g_rootPubKey);
                                 std::cout << "Key injection result: " << retVal << std::endl;
-                                subfunction = 3; // change to subfunction 3 to get key injection status
+                                // Move to subfunction 3 to get key injection status
+                                subfunction = 3;
                         }
                         else if (trigger == 1 && subfunction == 3)
                         {
                                 std::cout << "Entering subfunction 3" << std::endl;
+                                // Get key injection status
                                 retVal = KeyInjectHandle_o.security_app_subfunc03();
                                 std::cout << "Get key injection status result: " << retVal << std::endl;
-                                subfunction = 0; // end of operations
+                                // End of operations
+                                subfunction = 0;
                         }
                         else
                         {
@@ -69,15 +77,18 @@ namespace Executable
 
 int main(int argc, char *argv[])
 {
+        // Suppress unused parameter warnings
         std::ignore = argc;
         std::ignore = argv;
+        // Create and initialize the KeyInjectionApp instance
         Executable::KeyInjectionApp KeyInjectionApp_o;
         KeyInjectionApp_o.Init();
 
-        // Main loop
+        // Main loop: runs until stopMain is set to true
         while (!Executable::stopMain)
         {
                 KeyInjectionApp_o.Run();
+                // Sleep for 5 seconds between iterations
                 std::this_thread::sleep_for(std::chrono::seconds(5));
         }
 
