@@ -207,7 +207,8 @@ void DriveUpdate::findRemoteLogFile()
             // Check if the line starts with "ota_process" or "Exe_PkgManager"
             if (line.find(m_remoteLogProcess) == 0) {
                 // Split the line at ':'
-                std::istringstream iss(line);
+                std::istringstream iss;
+                iss.str(line);
                 std::string processName;
                 std::getline(iss, processName, ':');
 

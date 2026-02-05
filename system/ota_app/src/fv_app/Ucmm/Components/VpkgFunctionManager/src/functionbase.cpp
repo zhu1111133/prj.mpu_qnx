@@ -60,6 +60,7 @@ FuncId FunctionBase::Error(const Message& msg) const
     //    className = abi::__cxa_demangle(typeid(msg).name(), NULL, NULL, &status);
 
     std::ostringstream out;
+    // coverity[uninit_use : FALSE]
     out << "(src:";
     out << srcId;
     out << ", type:";

@@ -75,6 +75,7 @@ void VsmRequester::init()
     Log_Info(m_paraRef.log) << "[VSM APP] Enter Init().";
 
     {
+        // coverity[uninit_use : FALSE]
         const ara::com::InstanceIdentifier instance_("6230");
         Log_Info(m_paraRef.log) << "[VSM APP] Finding service for instance(" << instance_.ToString() << ")... ";
 

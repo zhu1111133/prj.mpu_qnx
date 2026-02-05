@@ -164,6 +164,7 @@ void VdaRequester::init() /*PRQA S 2755 EOF*/
 {
     Log_Debug(m_paraRef.log) << "Enter Init().";
     {
+        // coverity[uninit_use : FALSE]
         const ara::com::InstanceIdentifier instance_("6829");
         Log_Debug(m_paraRef.log) << "Finding service for instance(" << instance_.ToString() << ")... ";
 

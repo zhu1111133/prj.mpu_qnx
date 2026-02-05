@@ -170,8 +170,9 @@ Bool PkgMgr::parseAppManifest()
         Log_Info(m_paraRef.log) << "manifest not exist";
         return false;
     }
-    std::ifstream in(getManifestPath().c_str());
-    if (!in.good()) {
+    std::ifstream in;
+    in.open(getManifestPath().c_str());
+    if (!in.is_open()) {
         Log_Error(m_paraRef.log) << "can not open manifest " << getManifestPath();
         return false;
     }
@@ -239,8 +240,9 @@ Bool PkgMgr::parseParaManifest()
         Log_Info(m_paraRef.log) << paraManifestPath << " manifest not exist";
         return false;
     }
-    std::ifstream in(paraManifestPath.c_str());
-    if (!in.good()) {
+    std::ifstream in;
+    in.open(paraManifestPath.c_str());
+    if (!in.is_open()) {
         Log_Error(m_paraRef.log) << "can not open manifest " << paraManifestPath;
         return false;
     }
@@ -282,8 +284,9 @@ Bool PkgMgr::parseSocManifest()
         Log_Info(m_paraRef.log) << socManifestPath << " manifest not exist";
         return false;
     }
-    std::ifstream in(socManifestPath.c_str());
-    if (!in.good()) {
+    std::ifstream in;
+    in.open(socManifestPath.c_str());
+    if (!in.is_open()) {
         Log_Error(m_paraRef.log) << "can not open manifest " << socManifestPath;
         return false;
     }

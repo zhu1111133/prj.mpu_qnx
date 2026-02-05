@@ -252,6 +252,7 @@ void UCMMRequester::init()
 {
     Log_Info(m_paraRef.log) << "Enter Init().";
     {
+        // coverity[uninit_use : FALSE]
         const ara::com::InstanceIdentifier instanceID("829");
 
         Log_Debug(m_paraRef.log) << "Finding service for instance(" << instanceID.ToString() << ")... ";

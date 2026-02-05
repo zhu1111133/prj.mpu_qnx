@@ -50,6 +50,7 @@ PhaseId CampaignPhaseBase::Error(const Message& msg) const
     const auto msgId = msg.getMsgId();
 
     std::ostringstream out;
+    // coverity[uninit_use : FALSE]
     out << "(src:";
     out << srcId;
     out << ", type:";

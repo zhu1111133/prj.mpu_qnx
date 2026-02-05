@@ -361,7 +361,12 @@ PhaseId CampaignPhaseCheck::verifyCheckReq(Message& msg)
         // ToDo use the securityRequester to verify the signature vaule
         const String sigPath = ota_paths::SIGNATURE_PATH;
 
-        std::fstream fs{sigPath.c_str(), std::ofstream::binary | std::ofstream::out};
+        std::fstream fs;
+        fs.open(sigPath.c_str(), std::ofstream::binary | std::ofstream::out);
+        if(!fs.is_open()){
+            Log_Error(m_paraRef.log) << "Failed to open signature file";
+            return changeSts(StsId::kIdle);
+        }
         /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
         std::ignore = fs.write(reinterpret_cast<char*>(diagVerifyReq->getSecuritySignatureValue().data()), static_cast<std::streamsize>(diagVerifyReq->getSecuritySignatureValue().size()));
         fs.close();

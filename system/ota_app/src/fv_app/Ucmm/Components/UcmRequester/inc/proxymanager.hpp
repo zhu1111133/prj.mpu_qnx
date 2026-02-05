@@ -79,6 +79,7 @@ public:
         /* PRQA S 4235 EOF #RB_DEVIATION_PJ-W3_qacpp_4235 */
         /* PRQA S 4295 EOF #RB_DEVIATION_PJ-W3_qacpp_4295 */
         for (UInt32 id = 1U; id < num + 1; id++) {
+            // coverity[uninit_use : FALSE] InstanceIdentifier is properly initialized from valid std::string.
             const ara::com::InstanceIdentifier instance(std::to_string(id));
             while (Executable::stopMain.load() == false) {
                 const ara::core::Result<ara::com::ServiceHandleContainer<Handle>> result = Proxy::FindService(instance);

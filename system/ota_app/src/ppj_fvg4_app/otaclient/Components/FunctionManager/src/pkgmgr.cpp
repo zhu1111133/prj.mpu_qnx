@@ -268,8 +268,9 @@ Bool PkgMgr::parseManifest()
         Log_Info(m_paraRef.log) << "manifest not exist";
         return false;
     }
-    std::ifstream in(getManifestPath().c_str());
-    if (!in.good()) {
+    std::ifstream in;
+    in.open(getManifestPath().c_str());
+    if (!in.is_open()) {
         Log_Error(m_paraRef.log) << "can not open manifest " << getManifestPath();
         return false;
     }
@@ -568,7 +569,8 @@ bool PkgMgr::parseSigFile(const String& text_path, const String& dest_path) cons
     }
 
     try {
-        std::fstream fs(text_path.c_str(), std::ofstream::in);
+        std::fstream fs;
+        fs.open(text_path.c_str(), std::ofstream::in);
         Vector<UInt8> sigVec{};
         while (!fs.eof()) {
             char buff[6] = {0};             /*PRQA S 3137 ++*/
@@ -586,11 +588,13 @@ bool PkgMgr::parseSigFile(const String& text_path, const String& dest_path) cons
         }
         fs.close();
 
-        std::fstream fs_sig_file(dest_path.c_str(), std::ofstream::out | std::ofstream::binary | std::ofstream::trunc);
-        if (fs_sig_file) {
-            /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
-            std::ignore = fs_sig_file.write(reinterpret_cast<char*>(sigVec.data()), static_cast<std::streamsize>(sigVec.size()));
+        std::fstream fs_sig_file;
+        fs_sig_file.open(dest_path.c_str(), std::ofstream::out | std::ofstream::binary | std::ofstream::trunc);
+        if (!fs_sig_file.is_open()) {
+            Log_Error(m_paraRef.log) << "failed to create binary sig file";
+            return false;
         }
+        std::ignore = fs_sig_file.write(reinterpret_cast<char*>(sigVec.data()), static_cast<std::streamsize>(sigVec.size()));
         fs_sig_file.close();
     }
     catch (const std::exception& ex) {
@@ -637,7 +641,9 @@ Bool PkgMgr::checkEcuSoftwareVer(const String& boardSoftwareVer)
 /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
 Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
 {
+    // coverity[uninit_use : FALSE]
     std::istringstream stream1(ver1.c_str());
+    // coverity[uninit_use : FALSE]
     std::istringstream stream2(ver2.c_str());
     UInt16 part1 = 0;
     UInt16 part2 = 0;
