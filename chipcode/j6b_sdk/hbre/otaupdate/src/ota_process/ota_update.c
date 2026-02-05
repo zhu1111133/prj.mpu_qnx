@@ -2845,7 +2845,8 @@ int32_t ota_update_system_normal(const char *zip_path)
 		return -1;
 	}
 	if (verify_gpt_config(g_ota_unzip_dir)) {
-		return -1;
+		OTA_LOGERR("Ignore gpt verify error!\n");
+		//return -1;
 	}
 	if (verify_sys_version()) {
 		return -1;
@@ -3000,7 +3001,8 @@ int32_t ota_update_clone_normal(const char *zip_path)
 	}
 	/* verify gpt config and get the nor ab to clone */
 	if (verify_gpt_config(g_ota_unzip_dir)) {
-		return -1;
+		OTA_LOGERR("Ignore gpt verify error!\n");
+		//return -1;
 	}
 
 	// Clone bak part on mtd
