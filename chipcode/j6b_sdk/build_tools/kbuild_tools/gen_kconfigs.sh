@@ -30,6 +30,13 @@ function handle_vendor()
 		append_line "source \"${project_dir_rel}/kconfigs/out_dir_Kconfig\"\n" "${project_kconfig_f}"
 		append_line "source \"${project_dir_rel}/kconfigs/package_Kconfig\"\n" "${project_kconfig_f}"
 		append_line "source \"${project_dir_rel}/kconfigs/sample_Kconfig\"\n" "${project_kconfig_f}"
+		local bosh_kconfig_file="${project_dir_rel}/kconfigs/bosch_${RB_CUSTOMER_NAME}_Kconfig"
+		if [ -f "${bosh_kconfig_file}" ]; then
+			append_line "source \"${project_dir_rel}/kconfigs/bosch_${RB_CUSTOMER_NAME}_Kconfig\"\n" "${project_kconfig_f}"
+			echo "bosh_kconfig_file: ${bosh_kconfig_file} exist, append to ${project_kconfig_f}"
+		else
+			echo "Warning: ${bosh_kconfig_file} not exist!!!"
+		fi
 		if [ -e "${HR_TOP_DIR}/test/qualitytest/IntegrationTest_Kconfig" ]; then
 			append_line "source \"test/qualitytest/IntegrationTest_Kconfig\"\n" "${project_kconfig_f}"
 		fi

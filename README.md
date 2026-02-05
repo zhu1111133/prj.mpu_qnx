@@ -46,7 +46,9 @@ https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f386eb50df8e135026
 Content after applying patch compared to tag --> almost equal (differences in .gitignore and .gitattributes)
 
 ## INT patches
-
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/enable_bosch_adapter.patch
+```
 ## Viper patches
 
 ## Arch patches
