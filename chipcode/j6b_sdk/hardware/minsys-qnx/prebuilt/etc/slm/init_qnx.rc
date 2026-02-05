@@ -25,7 +25,7 @@ service boardinfo /sbin/boardinfo
     depend service slog
     depend service secpolpush
 
-service emmc /sbin/devb-sdmmc-hobotj6x cam async=25,bounce=1024k,maxio=512k:512K sdmmc partitions=on,priority=10 sdio pm=500:10000,addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk naming=0#@
+service emmc /sbin/devb-sdmmc-hobotj6x cam async=25,bounce=1024k,maxio=512k:512K sdmmc partitions=on,priority=10 sdio pm=500:10000,addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk cache=5M,naming=0#@
     waitfor /dev/hd7
     class early
     depend service slog
@@ -105,6 +105,13 @@ service i2c1 /system/sbin/i2c-j6 -I1 --u1 -v5
     depend service pinctrl
     depend service scmi
     waitfor /dev/i2c1
+    type i2c_j6_t
+    id 1001 1001
+
+service i2c2 /system/sbin/i2c-j6 -I2 --u2 -v5
+    depend service pinctrl
+    depend service scmi
+    waitfor /dev/i2c2
     type i2c_j6_t
     id 1001 1001
 
@@ -194,6 +201,7 @@ service bpu  /system/sbin/bpu
     depend service fusa
     depend service hb_powman
     waitfor /dev/bpu
+    affinity 0
     type bpu_t
     id 1001 1001
 
@@ -266,6 +274,12 @@ service remoteproctsync /system/bin/hrut_remoteproc_timesync
     type hrut_remoteproc_timesync_t
     id 1001 1001
 
+service pinctrl_adaption /bin/pinctrl.sh
+    depend service pinctrl
+    depend service eth_ready
+    waitfor /sys/class/boardinfo/adc_boardid
+    oneshot
+
 service ptp /system/sbin/ptp
     depend service eth_ready
     type ptp_t
@@ -300,12 +314,12 @@ service add_mdma /system/sbin/resource_seed dma=dwc-mdma,0,1
     type resource_seed_t
     id 1001 1001
 
-service videosys /system/sbin/videosys
-    depend service hb_mem_mgr
-    depend service reset
-    depend service hb_powman
-    type videosys_t
-    id 1001 1001
+#service videosys /system/sbin/videosys
+#    depend service hb_mem_mgr
+#    depend service reset
+#    depend service hb_powman
+#    type videosys_t
+#    id 1001 1001
 
 service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
     depend service hb_mem_mgr
@@ -314,6 +328,7 @@ service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
     depend service global_time
     depend service fusa
     depend service hb_powman
+    affinity 0
     type camsys_t
     id 1001 1001
 

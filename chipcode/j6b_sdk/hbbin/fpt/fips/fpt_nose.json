@@ -87,6 +87,34 @@
 								"noota": {
 									"part_offset": "{part_offset}",
 									"part_name": "noota"
+								},
+								"bosch_nvm": {
+									"part_offset": "{part_offset}",
+									"part_name": "bosch_nvm"
+								},
+								"reserved_1": {
+									"part_offset": "{part_offset}",
+									"part_name": "reserved_1"
+								},
+								"ffdc": {
+									"part_offset": "{part_offset}",
+									"part_name": "ffdc"
+								},
+								"reserved_2": {
+									"part_offset": "{part_offset}",
+									"part_name": "reserved_2"
+								},
+								"param_mirror": {
+									"part_offset": "{part_offset}",
+									"part_name": "param_mirror"
+								},
+								"static_config": {
+									"part_offset": "{part_offset}",
+									"part_name": "static_config"
+								},
+								"plant_mode": {
+									"part_offset": "{part_offset}",
+									"part_name": "plant_mode"
 								}
 							}
 						},

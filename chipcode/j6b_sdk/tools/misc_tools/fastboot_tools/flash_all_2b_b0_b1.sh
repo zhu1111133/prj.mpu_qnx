@@ -282,14 +282,21 @@ fastboot_flash_app() {
 	if [ x"${mode_app}" == x"false" ];then
 		return
 	fi
-	echo "this will flash all img to app"
+	echo "this will flash all img to asw and bsw"
 	fastboot oem interface:blk
 
 	if [ x"${slot_a}" == x"true" ];then
-		fastboot flash -S 32M app_a "${img_dir}/app.img"
+		fastboot flash -S 32M asw_a "${img_dir}/asw.img"
 	fi
 	if [ x"${slot_b}" == x"true" ];then
-		fastboot flash -S 32M app_b "${img_dir}/app.img"
+		fastboot flash -S 32M asw_b "${img_dir}/asw.img"
+	fi
+
+	if [ x"${slot_a}" == x"true" ];then
+		fastboot flash -S 32M bsw_a "${img_dir}/bsw.img"
+	fi
+	if [ x"${slot_b}" == x"true" ];then
+		fastboot flash -S 32M bsw_b "${img_dir}/bsw.img"
 	fi
 }
 
@@ -307,7 +314,7 @@ flash_recovery_img=""
 bootintf=""
 secflag=""
 soc_name=""
-hw_name=""
+hw_name="MPC4_2B_B0"
 version=""
 
 security_mode_force=""
@@ -380,10 +387,10 @@ case $flash_mode in
         ;;
 	*)
 		echo "fastboot flash mode [default]"
-		mode_disk="false"
-		mode_mtd="true"
+		mode_disk="true"
+		mode_mtd="false"
 		mode_blk="true"
-		mode_app="false"
+		mode_app="true"
 		mode_recovery="true"
         ;;
 esac
@@ -410,7 +417,7 @@ fastboot_get_board_env() {
 	bootintf=$(fastboot getvar bootintf 2>&1 | grep bootintf | cut -d' ' -f2)
 	secflag=$(fastboot getvar secflag 2>&1 | grep secflag | cut -d' ' -f2)
 	soc_name=$(fastboot getvar soc_name 2>&1 | grep soc_name | cut -d' ' -f2)
-	hw_name=$(fastboot getvar hw_name 2>&1 | grep hw_name | cut -d' ' -f2)
+	#hw_name=$(fastboot getvar hw_name 2>&1 | grep hw_name | cut -d' ' -f2)
 	version=$(fastboot getvar version 2>&1 | grep version | cut -d' ' -f2)
 	lifecycle=$(fastboot getvar lifecycle 2>&1 | grep lifecycle | cut -d' ' -f2)
 	echo "fastboot get board env..."

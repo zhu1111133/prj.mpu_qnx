@@ -16,6 +16,34 @@ Therefore stored patches cannot be applied on the repo. They are just kept as re
 
 # Order of applied patches
 ## BSP patches
+### Complete patch for V3
+Documented in https://inside-docupedia.bosch.com/confluence2/x/bgC8Nw (v13) <br>
+Patch is taken from here:<br>
+https://inside-docupedia.bosch.com/confluence2/download/attachments/935067758/All_in_one_BSP_SDK080.7z?version=1&modificationDate=1770195566000&api=v2  v.1
+```
+git apply --reject --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/All_in_one_BSP_SDK080.patch
+
+--> Results in
+Checking patch chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6B_BootLoader_DEBUG_NoDDR.bin...
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6B_BootLoader_DEBUG_NoDDR.bin' (02e2adc8c5c241dac1e4103efad09138436a0c80), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6B_BootLoader_DEBUG_NoDDR.bin: patch does not apply
+Checking patch chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin...
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin' (bd8cf1a3af95662d05dba8cf160fb975685669d8), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin: patch does not apply
+Checking patch chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6B_BootLoader_DEBUG_NoDDR.bin...
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6B_BootLoader_DEBUG_NoDDR.bin' (bdd65343ab35414347711d3e52d4d9e76c731e42), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6B_BootLoader_DEBUG_NoDDR.bin: patch does not apply
+Checking patch chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin...
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin' (81a112fd2be2e1f9c67b584008a866d576bfee2b), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin: patch does not apply
+
+Resolved by using files from https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/tree/release_0.8.0_sdk_for_BSP_V3<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f386eb50df8e135026e9c60dba7dad39bbc8f69e/hbbin/mcubin/sbl/debug/J6B_BootLoader_DEBUG_NoDDR.bin<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f386eb50df8e135026e9c60dba7dad39bbc8f69e/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f386eb50df8e135026e9c60dba7dad39bbc8f69e/hbbin/mcubin/sbl/release/J6B_BootLoader_DEBUG_NoDDR.bin<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f386eb50df8e135026e9c60dba7dad39bbc8f69e/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin<br>
+```
+Content after applying patch compared to tag --> almost equal (differences in .gitignore and .gitattributes)
 
 ## INT patches
 
