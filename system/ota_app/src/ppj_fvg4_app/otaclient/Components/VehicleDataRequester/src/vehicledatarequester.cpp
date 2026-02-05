@@ -124,6 +124,7 @@ VehicleDataRequester::VehicleDataRequester(ComponentParameterRef& paraRef, Event
   //  registerEventCallback(MsgId::kFuncGetVehicleStatus, std::bind(&VehicleDataRequester::funcGetVehicleStatusReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncMcuDiagRequest, std::bind(&VehicleDataRequester::prepareMcuUDSmsg, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStopQueryVehicleStatus, std::bind(&VehicleDataRequester::stopQueryReq, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kFuncMcuDiagRequest, std::bind(&VehicleDataRequester::McuSendUDSMsg, this, std::placeholders::_1));
 }
 void VehicleDataRequester::start()
 {
@@ -137,11 +138,11 @@ void VehicleDataRequester::ReadIPCdataPerEachcycle(void){
 
    while(1){
     if(Programing_session == false ){
-        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
         reqMcuHandshake();
     }
     else if(Programing_session == true){
-        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
         
     }
     else {
@@ -392,15 +393,27 @@ void VehicleDataRequester::reqMcuHandshake()
 }
 
 void VehicleDataRequester::McuDecodeUDSMsg(void){
-    //uint8_t ptr = 0;
-    // payload;
 
     auto msgPtr = std::make_unique<McuDiagReq>();
-    msgPtr->m_ptrpayload = payload;
+    msgPtr->m_ptrpayload = McuUDSpayload;
     const SeqId id = getEvent().setMsgId(*msgPtr.get());
     getEvent().sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
 
 }
+//Message& msg
+void VehicleDataRequester::McuSendUDSMsg(Message& msg){
+
+    const McuDiagRes* const rmsg = dynamic_cast<McuDiagRes*>(&msg);
+   // msgPtr->m_ptrpayload = McuUDSpayload;
+    McuUdsResponse[0] =rmsg->m_ptrpayload[0];
+    McuUdsResponse[1] =rmsg->m_ptrpayload[1];
+    //   Int32 ipc_Mcu_response(const std::vector<UInt8>& request_msg);
+    //std::vector<UInt8> request_msg;
+
+    ipc_Mcu_response(rmsg->m_ptrpayload);
+
+}
+
 
 void VehicleDataRequester::reqMcuSoftwareVersion()
 {
@@ -563,6 +576,17 @@ Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& reque
     }
 
     return recv_ret; // Return the result 
+}
+
+Int32 VehicleDataRequester::ipc_Mcu_response(const std::vector<UInt8>& request_msg) {
+    
+    // 1. Send the request to MCU
+    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), request_msg.size());
+    if (send_ret < 0) {
+        Log_Debug(m_paraRef.log) << " send to MCU failed!";
+        return -1; 
+    }
+    return send_ret; // Return the result 
 }
 
 void VehicleDataRequester::write_int32(UInt8 * s, int num)

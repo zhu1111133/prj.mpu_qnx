@@ -127,7 +127,10 @@ private:
     bool Programing_session = false;
     int counter =0;
     void McuDecodeUDSMsg(void);
-    uint8_t payload[4096];
+    uint8_t McuUDSpayload[4096];
+    void McuSendUDSMsg(Message& msg);
+    uint8_t McuUdsResponse[10];
+    Int32 ipc_Mcu_response(const std::vector<UInt8>& request_msg);
   
 private:
     using Lock = std::lock_guard<std::mutex>;

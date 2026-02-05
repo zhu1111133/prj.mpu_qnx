@@ -307,20 +307,19 @@ public:
       
     }
     ~McuDiagReq() override = default;
-    uint8_t* m_ptrpayload;
+     UInt8*  m_ptrpayload;
 };
 
 class McuDiagRes : public MessageFunc
 {
 public:
-    explicit McuDiagRes(uint8_t* ptrpayload)
+    explicit McuDiagRes()
         : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncMcuDiagRequest)}
-        , m_ptrpayload {ptrpayload}
-    {
+           {
        
     }
     ~McuDiagRes() override = default;
-    uint8_t* m_ptrpayload;
+    std::vector<uint8_t> m_ptrpayload;
 };
 
 class FuncStopQueryVehicleStatusReq : public MessageFunc

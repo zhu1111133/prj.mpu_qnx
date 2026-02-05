@@ -139,7 +139,7 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kDiagVehicleStatusCheck,
                           std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncMcuDiagRequest,
-                          std::bind(&DiagProvider::test_diag, this, std::placeholders::_1));
+                          std::bind(&DiagProvider::McuUDSRequestProcess, this, std::placeholders::_1));
 
 }
 void DiagProvider::startServer()
@@ -632,17 +632,23 @@ UDS_34_RequestingtoDownload UDS_34_RequestingtoDownload_test;
 UDS_36_TransmittingData  UDS_36_TransmittingData_test; 
 uint8_t TranmissionBlockNum=0;
 
-void DiagProvider::test_diag(Message& msg){
+void DiagProvider::McuUDSRequestProcess(Message& msg){
     
     Log_Warn(m_paraRef.log) << "entertest_diag ";
-    UDS_34_RequestingtoDownload_test.fileSize = 0x10000;
     const McuDiagReq* const rmsg = dynamic_cast<McuDiagReq*>(&msg);
-    std::this_thread::sleep_for(std::chrono::milliseconds(100));
  
     if(rmsg->m_ptrpayload[0] == 0x34){
         UDS_34_RequestingtoDownload_test.fileSize = rmsg->m_ptrpayload[1];
-        m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
-        UDS_34_RequestingtoDownloadAck return_value = m_diagHandler->transferReq(UDS_34_RequestingtoDownload_test).get();
+        m_McudiagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
+        UDS_34_RequestingtoDownloadAck return_value = m_McudiagHandler->transferReq(UDS_34_RequestingtoDownload_test).get();
+        auto msgPtr = std::make_unique<McuDiagRes>();
+        ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
+        return_value.getUdsNrcError(m_udsNrcErrc);
+        Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc"<< int32_t(m_udsNrcErrc);
+        msgPtr->m_ptrpayload[0] =0x74;
+        msgPtr->m_ptrpayload[1] =uint8_t(m_udsNrcErrc);;
+        getEvent().sendEvent(EventId::EventVehicleDataRequester, std::move(msgPtr));
+        
     }
     else if (rmsg->m_ptrpayload[0] == 0x36){
         for (int i =0; i<15; i++){  
@@ -652,9 +658,13 @@ void DiagProvider::test_diag(Message& msg){
             if(TranmissionBlockNum == rmsg->m_ptrpayload[(i*257) +1]){
                 UDS_36_TransmittingData_test.blockSequenceCounter++;
                 std::copy(&(rmsg->m_ptrpayload[(i*257) +2]), &(rmsg->m_ptrpayload[(i*257) +2+257]), std::back_inserter(UDS_36_TransmittingData_test.data));
-                UDS_36_TransmittingDataAck return_value =m_diagHandler->transferData(UDS_36_TransmittingData_test).get();
+                UDS_36_TransmittingDataAck return_value =m_McudiagHandler->transferData(UDS_36_TransmittingData_test).get();
                 ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
-                return_value.getUdsNrcError(m_udsNrcErrc);
+                return_value.getUdsNrcError(m_udsNrcErrc); 
+                auto msgPtr = std::make_unique<McuDiagRes>();
+                msgPtr->m_ptrpayload[0] =0x76;
+                msgPtr->m_ptrpayload[1] =uint8_t(m_udsNrcErrc);;
+                getEvent().sendEvent(EventId::EventVehicleDataRequester, std::move(msgPtr));       
                 Log_Warn(m_paraRef.log) << "return_value.blockSequenceCounter"<< return_value.blockSequenceCounter;
                 Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc"<< int32_t(m_udsNrcErrc);
             }
@@ -662,13 +672,16 @@ void DiagProvider::test_diag(Message& msg){
         }
      }
     else if (rmsg->m_ptrpayload[0] == 0x37){
-       auto return_value =m_diagHandler->transferExit(0).get();
+       auto return_value =m_McudiagHandler->transferExit(0).get();
        ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
        return_value.getUdsNrcError(m_udsNrcErrc);
+       auto msgPtr = std::make_unique<McuDiagRes>();
+       msgPtr->m_ptrpayload[0] =0x77;
+       msgPtr->m_ptrpayload[1] =uint8_t(m_udsNrcErrc);;
+       getEvent().sendEvent(EventId::EventVehicleDataRequester, std::move(msgPtr));  
        Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc"<< int32_t(m_udsNrcErrc);
     }
     Log_Warn(m_paraRef.log) << "exit test_diag ";
-   // return UDS_34_RequestingtoDownloadAck;
 }
 
 

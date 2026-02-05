@@ -109,7 +109,7 @@ public:
     void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
     DoPromiseType&& safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
-    void test_diag(Message& msg);
+    void McuUDSRequestProcess(Message& msg);
     void test_diag_transfer(void);
     void test_diag_transfer_exit(void);
 
@@ -145,6 +145,7 @@ private:
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};
+    std::shared_ptr<DiagHandlerBase> m_McudiagHandler{nullptr};
 };
 
 }  // namespace otaclient
