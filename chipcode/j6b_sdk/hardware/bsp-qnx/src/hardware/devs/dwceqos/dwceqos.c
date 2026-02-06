@@ -151,6 +151,7 @@ SYSCTL_INT(_qnx_driver, OID_AUTO, dwceqos, CTLFLAG_RD, &drvr_ver, 0, "Version");
 int32_t debug_ptp = 0;
 int32_t debug_reg_dump = 0;
 int g_tx_reap_interval = DWCEQOS_DEFAULT_TX_REAP_INTERVAL;
+int g_enable_osf = 1;  /* Enable Operate on Second Frame (0=disabled, 1=enabled) */
 static struct mtx g_harvest_stats_mtx;
 struct dwceqos_mmc_counters mmc_counters;
 int g_disable_iolevel_check;
@@ -170,6 +171,8 @@ SYSCTL_INT(_hw_dwceqos, OID_AUTO, debug_reg_dump, CTLFLAG_RWTUN,
     &debug_reg_dump, 0, "Enable PHY/MAC register dumps");
 SYSCTL_INT(_hw_dwceqos, OID_AUTO, tx_reap_interval, CTLFLAG_RWTUN,
     &g_tx_reap_interval, 0, "Tx packet reap interval");
+SYSCTL_INT(_hw_dwceqos, OID_AUTO, enable_osf, CTLFLAG_RWTUN,
+    &g_enable_osf, 0, "Enable Operate on Second Frame for improved throughput (0=disabled, 1=enabled)");
 SYSCTL_INT(_hw_dwceqos, OID_AUTO, disable_iolevel_check, CTLFLAG_RDTUN,
     &g_disable_iolevel_check, 0, "Disable iolevel check when setting clock mux on S32G3");
 
@@ -1899,8 +1902,12 @@ rx_desc_alloc:
 	if (pbl > 32) {
 		pbl = 32;
 	}
-	/* Set transmit programmable burst length */
-	WRITE4(sc, DMA_CHi_TX_CTRL(0), (TXPBL_MASK & TXPBL(pbl)));
+	/* Set transmit programmable burst length and OSF if enabled */
+	reg = (TXPBL_MASK & TXPBL(pbl));
+	if (g_enable_osf) {
+		reg |= OSF;
+	}
+	WRITE4(sc, DMA_CHi_TX_CTRL(0), reg);
 
 	/* Set receive programmable burst length */
 	WRITE4(sc, DMA_CHi_RX_CTRL(0),
