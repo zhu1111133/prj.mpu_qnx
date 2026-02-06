@@ -17,21 +17,22 @@ using swupdate::com::MsgType;
 
 using StateType = enum class NissanState 
 {
-    kIdle,
-    kInstallationInProgress,
-    kCopyingInProgress,
-    kVehicleConditionCheckInProgress,
-    kReadyForActivation,
-    kSwitchInProgress,
-    kRebootInProgress,
-    kComponentVersionCheckInProgress,
-    kConfigurationInstallInProgress,
-    kActivationComplete,
-    kErrorDetected,
-    kUpdateErrorDetected,
-    kRollBackInProgress,
-    kRollbackComplete,
-    kUnkown
+    kIdle = 0x00,
+    kInstallationInProgress = 0x01,
+    kCopyingInProgress = 0x02,
+    kVehicleConditionCheckInProgress = 0x03,
+    kReadyForActivation = 0x04,
+    kSwitchInProgress = 0x05,
+    kRebootInProgress = 0x06,
+    kComponentVersionCheckInProgress = 0x07,
+    kConfigurationInstallInProgress = 0x0A,
+    kActivationComplete = 0x0B,
+    kErrorDetected = 0x80,
+    kCancelInProgress = 0x81,
+    kUpdateErrorDetected = 0x82,
+    kRollBackInProgress = 0x83,
+    kRollbackComplete = 0x84,
+    kUnkown = 0xFF
 };
 
 class MessageNissan : public Message

@@ -108,11 +108,12 @@ public:
         return m_currentState;
     }
 
-    void setCurrentState(NissanState state) {
-        m_currentState = state;
-    }
+    // void setCurrentState(NissanState state) {
+    //     m_currentState = state;
+    // }
 
     // 工具函数：状态和事件转字符串（保持不变）
+    // Utility functions: Convert states and events to strings (while keeping them unchanged).
     std::string stateToString(NissanState state);
     NissanState stringToState(String stateStr);
 
@@ -195,15 +196,17 @@ private:
     std::atomic<DiagGetResultInd::DiagGetResultDef> m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     
     // 线程控制
+    // Thread control
     std::thread m_installMonitorThread;
     std::atomic<bool> m_monitorRunning{false};
     std::mutex m_statusMutex;
     std::condition_variable m_statusCV;
     
     // 回调函数类型
+    // Callback function type
     StatusCallback m_statusCallback;
 };
 
-}  // namespace ucm
+}  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
