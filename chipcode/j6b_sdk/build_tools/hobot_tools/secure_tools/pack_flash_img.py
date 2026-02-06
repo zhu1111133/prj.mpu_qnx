@@ -20,6 +20,18 @@ import logging
 from parse_env import env_setup
 from hb_sec import nor_img_sec
 
+# KMS integration imports
+try:
+    # Add KMS script path to Python path
+    kms_script_path = os.path.join(os.getenv('SRC_BUILD_TOOLS_DIR', ''), '../system/security/kms/script')
+    if os.path.exists(kms_script_path):
+        sys.path.insert(0, kms_script_path)
+    from kms_keyderive_mcu import do_key_deriving_kms
+    KMS_AVAILABLE = True
+except ImportError as e:
+    logging.warning("KMS module not available: %s", e)
+    KMS_AVAILABLE = False
+
 g_env = env_setup()
 g_sec_env = env_setup("ENV_SECURE_CONFIG_FILE")
 
@@ -142,9 +154,46 @@ class IMAGE_HEADER(object):
 
         self.imgsec = nor_img_sec()
 
+        # Check if KMS mode is enabled
+        is_kms_enabled = os.getenv("PART_BUILD_WITH_KMS_KEYS", "n")
+        
         if header_key_file is not None:
-            with open(header_key_file, "r") as f:
-                self.header_key = f.read()
+            if is_kms_enabled == "y" and KMS_AVAILABLE:
+                # KMS mode - derive encryption key from HSM
+                logging.info("[KMS] Fetching encryption key from KMS for partition: %s", conf["base_name"])
+                
+                # Map partition base_name to KMS key use case
+                partition_to_kms_key = {
+                    "sbl": "sbl_encrypt",
+                    "sbl_r": "sbl_r_encrypt",
+                    "spl": "spl_encrypt",
+                    "mcu": "mcu_encrypt",
+                    "mcuos": "mcu_encrypt",
+                    "keyimage": "keyimg_encrypt",
+                    # Add more mappings as needed
+                }
+                
+                kms_key_id = partition_to_kms_key.get(conf["base_name"])
+                
+                if kms_key_id:
+                    try:
+                        self.header_key = do_key_deriving_kms(kms_key_id)
+                        logging.info("[KMS] Successfully retrieved encryption key from KMS for %s", conf["base_name"])
+                    except Exception as e:
+                        logging.error("[KMS] Failed to derive key from KMS: %s", e)
+                        logging.warning("[KMS] Falling back to local key file")
+                        with open(header_key_file, "r") as f:
+                            self.header_key = f.read()
+                else:
+                    logging.warning("[KMS] No KMS key mapping for partition '%s', using local key", conf["base_name"])
+                    with open(header_key_file, "r") as f:
+                        self.header_key = f.read()
+            else:
+                # KMS OFF mode or KMS not available - use local keys
+                if is_kms_enabled == "y" and not KMS_AVAILABLE:
+                    logging.warning("[KMS] KMS mode requested but KMS module not available, using local keys")
+                with open(header_key_file, "r") as f:
+                    self.header_key = f.read()
         # with open(part_key_file, "rb") as f:
         #     part_key = f.read()
         #     self.part_key = \

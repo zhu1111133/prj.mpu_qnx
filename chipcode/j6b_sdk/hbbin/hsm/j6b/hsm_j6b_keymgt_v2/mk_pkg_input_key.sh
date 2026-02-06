@@ -37,7 +37,22 @@ img_pgk()
 	echo "make secure images fips lifecycle =< HIP"
 	./hpack -f xml/$1 -i xml/$2 -a 0 -s 1 -p 0 -k 0 -n
 	sync
-	python3 ./sign.py images/out
+	
+	# Check if KMS mode is enabled
+	if [ "$PART_BUILD_WITH_KMS_KEYS" = "y" ]; then
+		echo "[KMS] Using KMS-based HSM firmware signing"
+		# KMS-aware signing (requires sign_kms.py script)
+		if [ -f ./sign_kms.py ]; then
+			python3 ./sign_kms.py images/out
+		else
+			echo "[WARNING] sign_kms.py not found, falling back to local signing"
+			python3 ./sign.py images/out
+		fi
+	else
+		echo "[LOCAL] Using local key-based HSM firmware signing"
+		python3 ./sign.py images/out
+	fi
+	
 	./hpack -c xml/j6b_cmd_info.xml -a 0 -s 1 -p 0 -k 0 -n
 	cp -rf images/out/* output/secure/efusekey/fips_lc_less_hip/
 	rm -rf images/out/*
@@ -45,7 +60,21 @@ img_pgk()
 	echo "make secure images fips lifecycle > HIP"
 	./hpack -f xml/$1 -i xml/$2 -a 1 -s 1 -p 1 -k 0 -n
 	sync
-	python3 ./sign.py images/out
+	
+	# Check if KMS mode is enabled
+	if [ "$PART_BUILD_WITH_KMS_KEYS" = "y" ]; then
+		echo "[KMS] Using KMS-based HSM firmware signing"
+		if [ -f ./sign_kms.py ]; then
+			python3 ./sign_kms.py images/out
+		else
+			echo "[WARNING] sign_kms.py not found, falling back to local signing"
+			python3 ./sign.py images/out
+		fi
+	else
+		echo "[LOCAL] Using local key-based HSM firmware signing"
+		python3 ./sign.py images/out
+	fi
+	
 	./hpack -c xml/j6b_cmd_info.xml -a 1 -s 1 -p 1 -k 0 -n
 	cp -rf images/out/* output/secure/efusekey/fips_lc_more_hip/
 	rm -rf images/out/*
@@ -59,7 +88,21 @@ img_pgk()
 	echo "make secure images oscca sm4 lifecycle =< HIP"
 	./hpack -f xml/$1 -i xml/$2 -a 0 -s 1 -p 0 -k 1
 	sync
-	python3 ./sign.py images/out
+	
+	# Check if KMS mode is enabled
+	if [ "$PART_BUILD_WITH_KMS_KEYS" = "y" ]; then
+		echo "[KMS] Using KMS-based HSM firmware signing"
+		if [ -f ./sign_kms.py ]; then
+			python3 ./sign_kms.py images/out
+		else
+			echo "[WARNING] sign_kms.py not found, falling back to local signing"
+			python3 ./sign.py images/out
+		fi
+	else
+		echo "[LOCAL] Using local key-based HSM firmware signing"
+		python3 ./sign.py images/out
+	fi
+	
 	./hpack -c xml/j6b_cmd_info.xml -a 0 -s 1 -p 0 -k 1
 	cp -rf images/out/* output/secure/testkey/oscca_lc_less_hip/
 	rm -rf images/out/*

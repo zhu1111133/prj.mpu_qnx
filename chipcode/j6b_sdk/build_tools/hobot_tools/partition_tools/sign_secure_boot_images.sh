@@ -65,6 +65,31 @@ fi
 SIGNING_MODE="KMS"
 echo "=== Secure Boot Signing Mode: KMS (Hardware Security Module) ==="
 echo "Note: Smartcard PIN will be read from KMS config file"
+echo ""
+
+# Check if kms_lib is available (required Python package)
+if ! python3 -c "import kms_lib" 2>/dev/null; then
+    echo "╔════════════════════════════════════════════════════════════════╗"
+    echo "║            KMS LIBRARY NOT FOUND - BUILD FAILED               ║"
+    echo "╚════════════════════════════════════════════════════════════════╝"
+    echo ""
+    echo "ERROR: kms_lib Python package is not installed or not in PYTHONPATH"
+    echo ""
+    echo "KMS signing requires the kms_lib package which is installed in the Docker container."
+    echo ""
+    echo "Solution:"
+    echo "  1. Run build inside Docker container:"
+    echo "     ./build_docker.sh ./build.sh -P ppj_fvg4"
+    echo ""
+    echo "  OR"
+    echo ""
+    echo "  2. Disable KMS signing:"
+    echo "     export PART_BUILD_WITH_KMS_KEYS=n"
+    echo "     ./build.sh -P ppj_fvg4"
+    echo ""
+    exit 1
+fi
+
 PINCODE_ARG=""
 
 # Get deployment and image paths from environment or use defaults

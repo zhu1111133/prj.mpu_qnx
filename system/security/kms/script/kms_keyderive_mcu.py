@@ -35,8 +35,13 @@ class Key_use_case_id(str, Enum):
 
     KEY_IMAG_HEADER_ENCRYPT_KEY = "keyimg_encrypt"
     SBL_HEADER_ENCRYPT_KEY = "sbl_encrypt"
-    KEYSTORE_ENCRYPT_KEY = "keystore_encrypt"
     SBL_R_HEADER_ENCRYPT_KEY = "sbl_r_encrypt"
+    SPL_HEADER_ENCRYPT_KEY = "spl_encrypt"
+    MCU_HEADER_ENCRYPT_KEY = "mcu_encrypt"
+    FPT_ENCRYPT_KEY = "fpt_encrypt"
+    HSM_FW_ENCRYPT_KEY = "hsm_fw_encrypt"
+    IVF_ENCRYPT_KEY = "ivf_encrypt"
+    KEYSTORE_ENCRYPT_KEY = "keystore_encrypt"
 
 
 def get_key_values(section):
@@ -154,6 +159,244 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
         else:
             print("kms service out of range")
             sys.exit("kms service out of range")
+    
+    elif key_use_case_id == "spl_encrypt":
+        try:
+            splencry_keyinfo = get_key_values("splencypt_keyinfo")
+
+            splencry_kms_service = splencry_keyinfo["kms_service"]
+            splencry_key_id = splencry_keyinfo["key_id"]
+            splencry_label = splencry_keyinfo["label"]
+            splencry_context = splencry_keyinfo["context"]
+            print("splencry_key_id:", splencry_key_id)
+
+            smcard_cfg = get_key_values("smartcard_info")
+            smart_card_pin = smcard_cfg["smartcard_pw"]
+        except (KeyError, FileNotFoundError) as e:
+            print(e)
+            sys.exit("key Cfg file error")
+        
+        spl_encrypt_type = os.getenv('PART_MISC_ENC_MODE')
+        if spl_encrypt_type == "fips":
+            derivedkey_len = 32
+        else:
+            derivedkey_len = 16  # sm4 key length is 16bytes
+
+        encoded_label = splencry_label.encode()
+        encoded_context = splencry_context.encode()
+        
+        if splencry_kms_service == "PBDP":
+            kms_pbdp = proxy1.PbdpProxy()
+            kms_pbdp.set_pin(smart_card_pin)
+            key = kms_pbdp.get_password_from_keyid(
+                key_id=int(splencry_key_id), 
+                label=encoded_label, 
+                context=encoded_context, 
+                password_len=derivedkey_len
+            )
+            key_hex = key.hex()
+        elif splencry_kms_service == "ECUPKI":
+            kms_ecupki = proxy.EcupkiProxy()
+            kms_ecupki.set_pin(smart_card_pin)
+            key = kms_ecupki.derive_key_from_keyid(
+                key_id=int(splencry_key_id), 
+                label=encoded_label, 
+                context=encoded_context, 
+                derivedkey_len=derivedkey_len
+            )
+            key_hex = key.hex()
+        else:
+            print("kms service out of range")
+            sys.exit("kms service out of range")
+    
+    elif key_use_case_id == "mcu_encrypt":
+        try:
+            mcuencry_keyinfo = get_key_values("mcuencypt_keyinfo")
+
+            mcuencry_kms_service = mcuencry_keyinfo["kms_service"]
+            mcuencry_key_id = mcuencry_keyinfo["key_id"]
+            mcuencry_label = mcuencry_keyinfo["label"]
+            mcuencry_context = mcuencry_keyinfo["context"]
+            print("mcuencry_key_id:", mcuencry_key_id)
+
+            smcard_cfg = get_key_values("smartcard_info")
+            smart_card_pin = smcard_cfg["smartcard_pw"]
+        except (KeyError, FileNotFoundError) as e:
+            print(e)
+            sys.exit("key Cfg file error")
+        
+        # MCU uses SM4-GCM (16 bytes) or AES-256 (32 bytes)
+        mcu_encrypt_type = os.getenv('PART_MISC_ENC_MODE')
+        if mcu_encrypt_type == "fips":
+            derivedkey_len = 32
+        else:
+            derivedkey_len = 16  # SM4-GCM default
+
+        encoded_label = mcuencry_label.encode()
+        encoded_context = mcuencry_context.encode()
+        
+        if mcuencry_kms_service == "PBDP":
+            kms_pbdp = proxy1.PbdpProxy()
+            kms_pbdp.set_pin(smart_card_pin)
+            key = kms_pbdp.get_password_from_keyid(
+                key_id=int(mcuencry_key_id), 
+                label=encoded_label, 
+                context=encoded_context, 
+                password_len=derivedkey_len
+            )
+            key_hex = key.hex()
+        elif mcuencry_kms_service == "ECUPKI":
+            kms_ecupki = proxy.EcupkiProxy()
+            kms_ecupki.set_pin(smart_card_pin)
+            key = kms_ecupki.derive_key_from_keyid(
+                key_id=int(mcuencry_key_id), 
+                label=encoded_label, 
+                context=encoded_context, 
+                derivedkey_len=derivedkey_len
+            )
+            key_hex = key.hex()
+        else:
+            print("kms service out of range")
+            sys.exit("kms service out of range")
+    
+    elif key_use_case_id == "fpt_encrypt":
+        try:
+            fptencry_keyinfo = get_key_values("fptencypt_keyinfo")
+
+            fptencry_kms_service = fptencry_keyinfo["kms_service"]
+            fptencry_key_id = fptencry_keyinfo["key_id"]
+            fptencry_label = fptencry_keyinfo["label"]
+            fptencry_context = fptencry_keyinfo["context"]
+            print("fptencry_key_id:", fptencry_key_id)
+
+            smcard_cfg = get_key_values("smartcard_info")
+            smart_card_pin = smcard_cfg["smartcard_pw"]
+        except (KeyError, FileNotFoundError) as e:
+            print(e)
+            sys.exit("key Cfg file error")
+        
+        # FPT uses AES-256 for CMAC
+        derivedkey_len = 32
+
+        encoded_label = fptencry_label.encode()
+        encoded_context = fptencry_context.encode()
+        
+        if fptencry_kms_service == "PBDP":
+            kms_pbdp = proxy1.PbdpProxy()
+            kms_pbdp.set_pin(smart_card_pin)
+            key = kms_pbdp.get_password_from_keyid(
+                key_id=int(fptencry_key_id), 
+                label=encoded_label, 
+                context=encoded_context, 
+                password_len=derivedkey_len
+            )
+            key_hex = key.hex()
+        elif fptencry_kms_service == "ECUPKI":
+            kms_ecupki = proxy.EcupkiProxy()
+            kms_ecupki.set_pin(smart_card_pin)
+            key = kms_ecupki.derive_key_from_keyid(
+                key_id=int(fptencry_key_id), 
+                label=encoded_label, 
+                context=encoded_context, 
+                derivedkey_len=derivedkey_len
+            )
+            key_hex = key.hex()
+        else:
+            print("kms service out of range")
+            sys.exit("kms service out of range")
+    
+    elif key_use_case_id == "hsm_fw_encrypt":
+        try:
+            hsmfwencry_keyinfo = get_key_values("hsmfwencypt_keyinfo")
+
+            hsmfwencry_kms_service = hsmfwencry_keyinfo["kms_service"]
+            hsmfwencry_key_id = hsmfwencry_keyinfo["key_id"]
+            hsmfwencry_label = hsmfwencry_keyinfo["label"]
+            hsmfwencry_context = hsmfwencry_keyinfo["context"]
+            print("hsmfwencry_key_id:", hsmfwencry_key_id)
+
+            smcard_cfg = get_key_values("smartcard_info")
+            smart_card_pin = smcard_cfg["smartcard_pw"]
+        except (KeyError, FileNotFoundError) as e:
+            print(e)
+            sys.exit("key Cfg file error")
+        
+        # HSM_FW uses AES-256-GCM
+        derivedkey_len = 32
+
+        encoded_label = hsmfwencry_label.encode()
+        encoded_context = hsmfwencry_context.encode()
+        
+        if hsmfwencry_kms_service == "PBDP":
+            kms_pbdp = proxy1.PbdpProxy()
+            kms_pbdp.set_pin(smart_card_pin)
+            key = kms_pbdp.get_password_from_keyid(
+                key_id=int(hsmfwencry_key_id), 
+                label=encoded_label, 
+                context=encoded_context, 
+                password_len=derivedkey_len
+            )
+            key_hex = key.hex()
+        elif hsmfwencry_kms_service == "ECUPKI":
+            kms_ecupki = proxy.EcupkiProxy()
+            kms_ecupki.set_pin(smart_card_pin)
+            key = kms_ecupki.derive_key_from_keyid(
+                key_id=int(hsmfwencry_key_id), 
+                label=encoded_label, 
+                context=encoded_context, 
+                derivedkey_len=derivedkey_len
+            )
+            key_hex = key.hex()
+        else:
+            print("kms service out of range")
+            sys.exit("kms service out of range")
+    
+    elif key_use_case_id == "ivf_encrypt":
+        try:
+            ivfencry_keyinfo = get_key_values("ivfencypt_keyinfo")
+
+            ivfencry_kms_service = ivfencry_keyinfo["kms_service"]
+            ivfencry_key_id = ivfencry_keyinfo["key_id"]
+            ivfencry_label = ivfencry_keyinfo["label"]
+            ivfencry_context = ivfencry_keyinfo["context"]
+            print("ivfencry_key_id:", ivfencry_key_id)
+
+            smcard_cfg = get_key_values("smartcard_info")
+            smart_card_pin = smcard_cfg["smartcard_pw"]
+        except (KeyError, FileNotFoundError) as e:
+            print(e)
+            sys.exit("key Cfg file error")
+        
+        # IVF uses AES-256-GCM
+        derivedkey_len = 32
+
+        encoded_label = ivfencry_label.encode()
+        encoded_context = ivfencry_context.encode()
+        
+        if ivfencry_kms_service == "PBDP":
+            kms_pbdp = proxy1.PbdpProxy()
+            kms_pbdp.set_pin(smart_card_pin)
+            key = kms_pbdp.get_password_from_keyid(
+                key_id=int(ivfencry_key_id), 
+                label=encoded_label, 
+                context=encoded_context, 
+                password_len=derivedkey_len
+            )
+            key_hex = key.hex()
+        elif ivfencry_kms_service == "ECUPKI":
+            kms_ecupki = proxy.EcupkiProxy()
+            kms_ecupki.set_pin(smart_card_pin)
+            key = kms_ecupki.derive_key_from_keyid(
+                key_id=int(ivfencry_key_id), 
+                label=encoded_label, 
+                context=encoded_context, 
+                derivedkey_len=derivedkey_len
+            )
+            key_hex = key.hex()
+        else:
+            print("kms service out of range")
+            sys.exit("kms service out of range")
+    
     elif key_use_case_id == "sbl_r_encrypt":
         try:
             sblencry_keyinfo = get_key_values("sbl_r_encypt_keyinfo")

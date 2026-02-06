@@ -14,11 +14,20 @@ from kms_logging import setup_logging
 # Auto-detect customer from OEM environment variable (set by build scripts)
 # This replaces the need for manual KMS_KEY_CFG_PATH export
 oem_name = os.getenv("OEM", "ppj_fvg4")
+print("\n" + "="*80)
+print("[DEBUG:kms_sign_mcu.py] Auto-detecting KMS config")
+print("="*80)
+print(f"[DEBUG:kms_sign_mcu.py] OEM environment variable = '{oem_name}'")
+print(f"[DEBUG:kms_sign_mcu.py] Current KMS_KEY_CFG_PATH = {os.getenv('KMS_KEY_CFG_PATH')}")
 try:
     set_kms_config_for_customer(oem_name)
+    print(f"[DEBUG:kms_sign_mcu.py] After set_kms_config_for_customer: KMS_KEY_CFG_PATH = {os.getenv('KMS_KEY_CFG_PATH')}")
+    print("="*80 + "\n")
 except Exception as e:
-    print(f"[WARNING] Could not auto-set KMS config for '{oem_name}': {e}")
-    print(f"[INFO] Falling back to KMS_KEY_CFG_PATH environment variable")
+    print(f"[WARNING:kms_sign_mcu.py] Could not auto-set KMS config for '{oem_name}': {e}")
+    print(f"[INFO:kms_sign_mcu.py] Falling back to KMS_KEY_CFG_PATH environment variable")
+    print(f"[DEBUG:kms_sign_mcu.py] Fallback KMS_KEY_CFG_PATH = {os.getenv('KMS_KEY_CFG_PATH')}")
+    print("="*80 + "\n")
 
 setup_logging()
 
@@ -56,21 +65,44 @@ def init_smartcard_and_kmskeys(key_use_case_id: SigKey_use_case_id):
     """
     Resolve KMS key ID and smartcard PIN from config
     """
+    print("\n" + "="*80)
+    print("[DEBUG:kms_sign_mcu.py] init_smartcard_and_kmskeys() called")
+    print("="*80)
+    print(f"[DEBUG:kms_sign_mcu.py] key_use_case_id = {key_use_case_id}")
+    print(f"[DEBUG:kms_sign_mcu.py] key_use_case_id.value = {key_use_case_id.value}")
+    print(f"[DEBUG:kms_sign_mcu.py] KMS_KEY_CFG_PATH = {os.getenv('KMS_KEY_CFG_PATH')}")
+    print(f"[DEBUG:kms_sign_mcu.py] OEM = {os.getenv('OEM')}")
+    
     validate_use_case(key_use_case_id)
 
     try:
         # Determine config section based on use case
         if key_use_case_id == SigKey_use_case_id.SECURE_BOOT_SIGN_KEY:
+            print(f"[DEBUG:kms_sign_mcu.py] Using SECURE_BOOT_SIGN_KEY - reading 'boot_sign_keyinfo' section")
             sig_keyinfo = get_key_values("boot_sign_keyinfo")
         else:
+            print(f"[DEBUG:kms_sign_mcu.py] Using OTA_SIGN_KEY - reading 'ota_sign_keyinfo' section")
             sig_keyinfo = get_key_values("ota_sign_keyinfo")
         
-        key_id = int(sig_keyinfo[key_use_case_id])
+        print(f"[DEBUG:kms_sign_mcu.py] sig_keyinfo dict contents: {sig_keyinfo}")
+        print(f"[DEBUG:kms_sign_mcu.py] Looking for key: '{key_use_case_id.value}' in sig_keyinfo")
+        
+        if key_use_case_id.value not in sig_keyinfo:
+            print(f"[ERROR:kms_sign_mcu.py] Key '{key_use_case_id.value}' NOT FOUND in sig_keyinfo!")
+            print(f"[ERROR:kms_sign_mcu.py] Available keys: {list(sig_keyinfo.keys())}")
+            raise KeyError(f"Key '{key_use_case_id.value}' not found in config section")
+        
+        key_id = int(sig_keyinfo[key_use_case_id.value])
+        print(f"[DEBUG:kms_sign_mcu.py] Successfully parsed key_id = {key_id}")
 
         smcard_cfg = get_key_values("smartcard_info")
+        print(f"[DEBUG:kms_sign_mcu.py] smartcard_info dict contents: {smcard_cfg}")
         smart_card_pin = smcard_cfg["smartcard_pw"]
+        print(f"[DEBUG:kms_sign_mcu.py] smart_card_pin = {'*' * len(smart_card_pin)} (length: {len(smart_card_pin)})")
 
         logging.info("Resolved KMS key_id=%s use_case=%s",key_id,key_use_case_id,)
+        print("[DEBUG:kms_sign_mcu.py] init_smartcard_and_kmskeys() completed successfully")
+        print("="*80 + "\n")
 
         return key_id, smart_card_pin
 
@@ -87,21 +119,36 @@ def init_ecupki_client(smart_card_pin: str):
     return proxy._kms_api
 
 def get_key_values(section):
+    print(f"\n[DEBUG:kms_sign_mcu.py] get_key_values() called for section: '{section}'")
+    
     file_path = os.getenv("KMS_KEY_CFG_PATH")
+    print(f"[DEBUG:kms_sign_mcu.py] KMS_KEY_CFG_PATH env var = {file_path}")
+    
     if not file_path:
+        print("[ERROR:kms_sign_mcu.py] KMS_KEY_CFG_PATH environment variable is NOT SET!")
         raise EnvironmentError("KMS_KEY_CFG_PATH not set")
 
+    print(f"[DEBUG:kms_sign_mcu.py] Checking if file exists: {file_path}")
     if not os.path.exists(file_path):
+        print(f"[ERROR:kms_sign_mcu.py] Config file does NOT exist at: {file_path}")
         raise FileNotFoundError(f"KMS key config not found: {file_path}")
-
+    
+    print(f"[DEBUG:kms_sign_mcu.py] Config file found, reading...")
     config = configparser.ConfigParser()
     config.read(file_path)
     print_info(f"Using KMS key config : {os.getenv('KMS_KEY_CFG_PATH')}")
+    
+    print(f"[DEBUG:kms_sign_mcu.py] Available sections in config file: {config.sections()}")
 
     if section not in config:
+        print(f"[ERROR:kms_sign_mcu.py] Section '{section}' NOT FOUND in config file!")
+        print(f"[ERROR:kms_sign_mcu.py] Available sections: {config.sections()}")
         raise KeyError(f"Section '{section}' not found in {file_path}")
-
-    return dict(config[section])
+    
+    section_dict = dict(config[section])
+    print(f"[DEBUG:kms_sign_mcu.py] Section '{section}' contents: {section_dict}")
+    
+    return section_dict
 
 def parse_ecdsa_signature(asn1_signature):
     if not isinstance(asn1_signature, bytes):
