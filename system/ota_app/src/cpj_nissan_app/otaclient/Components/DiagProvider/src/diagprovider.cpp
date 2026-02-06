@@ -137,9 +137,12 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
         m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
     }
     Log_Info(m_paraRef.log) << "sync update state to --> " << static_cast<UInt32>(m_installStatus) << " " << DiagGetResultInd::str(m_installStatus);
+    Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
 
     registerEventCallback(MsgId::kDiagGetResultInd,
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kGetFOTAStatus,
+                          std::bind(&DiagProvider::diagF0A0ReadCallback, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diagVersionInstallationRes, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kStmEnterUpdateMode,
@@ -255,6 +258,8 @@ void DiagProvider::startServer()
 
 UDS_34_RequestingtoDownloadAck DiagProvider::handlerDiagRequestingtoDownload(const Vector<UInt8>& payload)
 {
+    Log_Debug(m_paraRef.log) << "handlerDiagRequestingtoDownload";
+    m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kInstallationInProgress;
     STUB;
     UDS_34_RequestingtoDownload udsdownloadreq{};
     UDS_34_RequestingtoDownloadAck uDS_34_RequestingtoTransferFileAck{};
@@ -282,6 +287,8 @@ UDS_34_RequestingtoDownloadAck DiagProvider::handlerDiagRequestingtoDownload(con
 
 UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransferFile(const Vector<UInt8>& payload)
 {
+    Log_Debug(m_paraRef.log) << "handlerDiagRequestingtoTransferFile";
+    m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kInstallationInProgress;
     STUB;
     UDS_38_RequestingtoTransferFile udstransfile{};
     UDS_38_RequestingtoTransferFileAck uDS_38_RequestingtoTransferFileAck{};
@@ -522,6 +529,7 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
+    m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress;
     const RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
     // if (!msg.isError()) {
     //     DiagUpgradeStartRes& diagUpgradeStartRes = static_cast<DiagUpgradeStartRes&>(msg);
@@ -551,6 +559,7 @@ void DiagProvider::STMdiagVersionInstallationRes(const Message &msg)
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
+    m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress;
     RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
 
     auto pr = safeMapAt(msg.getSeqId());
@@ -606,6 +615,36 @@ void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
         }
         else {
             Log_Warn(m_paraRef.log) << "not DiagGetResultInd msg";
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "msg error";
+    }
+}
+
+Future<DID_F0A0_FotaStatusReadAck> DiagProvider::f_diagF0A0Read()
+{
+    Log_Debug(m_paraRef.log) << "f_diagF0A0Read()";
+    Promise<DID_F0A0_FotaStatusReadAck> p;
+    Future<DID_F0A0_FotaStatusReadAck> f = p.get_future();
+    DID_F0A0_FotaStatusReadAck didF0A0FotaStatusReadAck{};
+    didF0A0FotaStatusReadAck.data[0] = static_cast<UInt8>(m_DiagProviderFOTAStatus);
+    p.set_value(didF0A0FotaStatusReadAck);
+    return f;
+}
+
+void DiagProvider::diagF0A0ReadCallback(Message& msg)
+{
+    Log_Debug(m_paraRef.log) << "diagF0A0ReadCallback()";
+    if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const DiagFOTAStatus* const diagFOTAStatus = dynamic_cast<DiagFOTAStatus*>(&msg);
+        if (diagFOTAStatus != nullptr) {
+            m_DiagProviderFOTAStatus = diagFOTAStatus->getFOTAStatus();
+            Log_Trace(m_paraRef.log) << "m_DiagProviderFOTAStatus:" << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagFOTAStatus msg";
         }
     }
     else {
