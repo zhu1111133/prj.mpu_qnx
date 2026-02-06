@@ -24,11 +24,6 @@ get_filename_component(J6B_SDK_PATH "${J6B_SDK_PATH}" ABSOLUTE)
 set(HR_SDK_BUILT_LIBS_DIR "${J6B_SDK_PATH}/install/aarch64le/lib")
 set(HR_SDK_BUILT_INCLUDES_DIR "${J6B_SDK_PATH}/install/usr/include")
 
-set(CUR_PREBUILD_LIB_DIR "qnx_aarch64")
-set(DRIVE_UPDATE_LIB_DIRS "${DIAG_APP_BASE_DIR}/prebuild/lib/${CUR_PREBUILD_LIB_DIR}/libHBre/")
-get_filename_component(DRIVE_UPDATE_LIB_DIRS "${DRIVE_UPDATE_LIB_DIRS}" ABSOLUTE)
-
-
 # Detect QNX environment for conditional compilation and linking
 if (CMAKE_SYSTEM_NAME MATCHES "QNX" OR EXISTS "$ENV{QNX_TARGET}")
     set(QNX TRUE)
@@ -107,8 +102,7 @@ if(QNX)
         ${HR_SDK_BUILT_INCLUDES_DIR} 
         $ENV{QNX_TARGET}/aarch64le/usr/include
         ${J6B_SDK_PATH}/install/usr/include 
-        ${DRIVE_UPDATE_LIB_DIRS}/../include 
-    )
+      )
 endif(QNX)
 
 TARGET_LINK_DIRECTORIES(
@@ -125,8 +119,7 @@ if(QNX)
     TARGET_LINK_DIRECTORIES(${PROJECT_NAME} PUBLIC
         ${HR_SDK_BUILT_LIBS_DIR}
         ${J6B_SDK_PATH}/install/aarch64le/lib 
-        ${DRIVE_UPDATE_LIB_DIRS}
-    )
+      )
 endif(QNX)
 
 add_library(acl INTERFACE)
