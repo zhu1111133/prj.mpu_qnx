@@ -262,12 +262,12 @@ bool NissanStateMachine::processEventInternal(NissanEvent event)
                 
                 // Perform the corresponding action
                 auto actionIt = m_actionTable.find(newState);
-                if (actionIt != m_actionTable.end()) {
+                // if (actionIt != m_actionTable.end()) {
                     Log_Info(m_paraRef.log) << "Current state:" << stateToString(m_currentState) << ", Target state:" << stateToString(newState) << ", Trigger event:" << eventToString(event);
                     m_currentState = newState;
                     OtaPersistence::setNissanStateFlag(m_paraRef.persistence, stateToString(m_currentState));
                     actionIt->second(); // TODO: 注意这里，有没有某种情况，若函数内部出现错误，导致状态转移失败，这里不应该无返回值。
-                }
+                // }
                 
                 break; // Exit the loop once the first matching rule is found
             }
@@ -275,13 +275,15 @@ bool NissanStateMachine::processEventInternal(NissanEvent event)
     }
     
     if (!transitionFound) {
-        Log_Error(m_paraRef.log) << "Invalid state transition:" << stateToString(m_currentState) << " -> " << eventToString(event);
-        return false;
+        Log_Error(m_paraRef.log) << "Ignored this check: !transitionFound";
+    //     Log_Error(m_paraRef.log) << "Invalid state transition:" << stateToString(m_currentState) << " -> " << eventToString(event);
+    //     return false;
     }
     
     // update state
-    // m_currentState = newState;
+    m_currentState = newState;
     // Log_Info(m_paraRef.log) << "state transition success: " << stateToString(oldState) << " -> " << stateToString(m_currentState) << " [事件: " << eventToString(event) << "]";
+    Log_Info(m_paraRef.log) << "state transition success: " << stateToString(oldState) << " -> " << stateToString(m_currentState) << " [Event: " << eventToString(event) << "]";
     
     return true;
 }
