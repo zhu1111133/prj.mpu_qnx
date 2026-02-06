@@ -151,6 +151,10 @@ extern "C"
 #define IPC_MAX_BUF_SIZE        (512U)
 
 #define DDR_CACHE_COHERENCY     (1U)
+
+#define IPC_SHADOW_BUF_TAG      (1)
+
+#define DDR_CACHE_COHERENCY_SIZE     (64U)
 /*======================================================================================================================
  *                                        TYPEDEFS (STRUCTURES, UNIONS, ENUMS)
 ======================================================================================================================*/

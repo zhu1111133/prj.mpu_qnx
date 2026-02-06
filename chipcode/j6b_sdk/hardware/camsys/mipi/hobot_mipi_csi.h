@@ -131,7 +131,7 @@ typedef struct mipi_attr_ex_s {
  * @NO{S10E03C01}
  */
 typedef struct mipi_csi_device_s {
-	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],   ## violation reason 5_7_violation
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],   ## violation reason SYSSW_V_5.7_01
 	osal_mutex_t mutex;
 	int32_t index;
 	uint32_t open_cnt;

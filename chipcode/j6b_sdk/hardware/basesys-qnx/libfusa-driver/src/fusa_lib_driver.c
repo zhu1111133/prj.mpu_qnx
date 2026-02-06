@@ -595,8 +595,8 @@ static void *fusa_lib_assign_ops(void *arg) {
 				break;
 			}
 			case INJECT_CB: {
-				if (s_lib_register_info[module_id].fusa_handler_cb == NULL) {
-					osal_pr_err("[%s, %d] [%d] fusa_handler_cb func NULL!\n", __func__, __LINE__, module_id);
+				if (s_lib_register_info[module_id].inject_cb == NULL) {
+					osal_pr_err("[%s, %d] [%d] inject_cb func NULL!\n", __func__, __LINE__, module_id);
 					//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 					goto fusa_lib_free;
 				}
@@ -626,10 +626,6 @@ static void *fusa_lib_assign_ops(void *arg) {
 			case SELFCHECK_CB: {
 				if (s_lib_register_info[module_id].selfcheck_cb == NULL) {
 					osal_pr_err("[%s, %d] [%d] selfcheck_cb func NULL!\n", __func__, __LINE__, module_id);
-					ret_r = osal_ioctl(s_fusa_fd, SELFCHECK_CB, &module_id, sizeof(module_id));
-					if (ret_r) {
-						osal_pr_err("[%s, %d] SELFCHECK_CB [%d] osal_ioctl failed\n", __func__, __LINE__, module_id);
-					}
 					//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 					goto fusa_lib_free;
 				}
@@ -662,14 +658,17 @@ static void *fusa_lib_assign_ops(void *arg) {
 					//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 					goto fusa_lib_free;
 				}
-				ret_r = s_lib_register_info[module_id].clear_cb(data, &stl_register_info_first->cb_info);
-				if (ret_r != 0) {
-					if (ret_r == CLEAR_INCOMPLETE) {
-						osal_pr_debug("[%s, %d]module_id (%d) jump out interrupt clear error \n", __func__, __LINE__,
-							module_id);
-					} else {
-						osal_pr_debug("[%s, %d]clear_cb of module_id (%d) id failed\n", __func__, __LINE__, module_id);
-					}
+				struct diag_cb_info clear_cb_info;
+				clear_cb_info = stl_register_info_first->cb_info;
+				ret_r = s_lib_register_info[module_id].clear_cb(data, &clear_cb_info);
+				if (ret_r == 0) {
+					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+					(void)fchm_code_detect_switch(clear_cb_info.fchm_err.fchm_id, clear_cb_info.fchm_err.fchm_err_code, FCHM_INT_ON);
+				} else if (ret_r == CLEAR_INCOMPLETE) {
+					osal_pr_debug("[%s, %d]module_id (%d) jump out interrupt clear error \n", __func__, __LINE__,
+						module_id);
+				} else {
+					osal_pr_debug("[%s, %d]clear_cb of module_id (%d) id failed\n", __func__, __LINE__, module_id);
 				}
 				break;
 			}

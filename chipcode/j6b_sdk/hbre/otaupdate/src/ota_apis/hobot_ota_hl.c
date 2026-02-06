@@ -96,78 +96,6 @@ static void *pipe_communicate(void *args)
 /**
  * @NO{S21E03C02U}
  * @ASIL{B}
- * @brief Extract the ota process and call it for burning
- *
- * @param[in] zip_path: zip package path string pointer
- *
- * @data_read None
- * @data_updated None
- * @compatibility None
- *
- * @callgraph
- * @callergraph
- * @design
- */
-static int32_t ota_process(const char *zip_path)
-{
-	char  process_path[ARRAY_128] = { 0 };
-	char *cmd[] = { PROCESS_NAME, "-z", NULL, "-p", PIPE_FILE, NULL, NULL };
-	char *env[] = { NULL, NULL, NULL };
-	char  env_ld[512] = { 0 };
-	int32_t ret = 0;
-
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
-	cmd[2] = (char *)zip_path;
-	if ((zip_path == NULL) || (strlen(zip_path) == 0U)) {
-		OTA_LOGERR("OTA package %s is invalid\n", zip_path);
-		return -1;
-	}
-	if (makedir(PROCESS_PATH) != 0) {
-		OTA_LOGERR("make ota process path: %s failed\n", PROCESS_PATH);
-		return -1;
-	}
-
-	/* Get ota_process from the first zip package */
-	ret = get_ota_process(zip_path, process_path, ARRAY_128);
-	#ifdef OTA_ZST_TAR
-	if (ret)
-	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		goto err_exit;
-	#endif
-
-	/* /ota/process/process -z "zip_path" -p /tmp/ota_pipe */
-	/*temp code*/
-	const char *ld_env = getenv("LD_LIBRARY_PATH");
-	//OTA_LOGINFO("LD:%s\n", ld_env);
-	snprintf(env_ld, sizeof(env_ld), "LD_LIBRARY_PATH=%s", ld_env);
-	env[0] = env_ld;
-	#ifdef __QNX__
-	env[1] = "QH_LOG_CONFIG_CTX=all:slog2=info";
-	#endif
-
-	//printf("path:%s, cmd:%s, env:%s\n", process_path, cmd[1], env[0]);
-	#ifdef OTA_ZST_TAR
-	ret = chmod(process_path, 0755);
-	if (ret != 0) {
-		perror("chmod ota_process failed");
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		goto err_exit;
-	}
-	#endif
-	ret = execve(process_path, cmd, env);
-	OTA_LOGERR("ota process exit abnormal!!!!,ret:%d errno:%s\n", ret,
-		   strerror(errno));
-#ifdef OTA_ZST_TAR
-err_exit:
-#endif
-	//coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
-	exit(-1);
-}
-
-/**
- * @NO{S21E03C02U}
- * @ASIL{B}
  * @brief OTA process exit processing function
  *
  * @param[in] signo: signal type
@@ -600,6 +528,7 @@ int32_t otaSetPartition(uint8_t partition)
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t otaRequestStart(const char *zip_path, ota_update_owner_e owner)
 {
 	pid_t	  pid;
@@ -642,6 +571,52 @@ int32_t otaRequestStart(const char *zip_path, ota_update_owner_e owner)
 
 	memset(&g_upgrade_info, 0, sizeof(g_upgrade_info));
 
+	char  process_path[ARRAY_128] = { 0 };
+	char *cmd[] = { PROCESS_NAME, "-z", NULL, "-p", PIPE_FILE, NULL, NULL };
+	char *env[] = { NULL, NULL, NULL };
+	char  env_ld[512] = { 0 };
+
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+	cmd[2] = (char *)zip_path;
+	if ((zip_path == NULL) || (strlen(zip_path) == 0U)) {
+		OTA_LOGERR("OTA package %s is invalid\n", zip_path);
+		return -1;
+	}
+	if (makedir(PROCESS_PATH) != 0) {
+		OTA_LOGERR("make ota process path: %s failed\n", PROCESS_PATH);
+		return -1;
+	}
+
+	/* Get ota_process from the first zip package */
+	ret = get_ota_process(zip_path, process_path, ARRAY_128);
+	#ifdef OTA_ZST_TAR
+	if (ret)
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto ret_pipe;
+	#endif
+	OTA_LOGINFO("ota_process extracted\n");
+
+	/* /ota/process/process -z "zip_path" -p /tmp/ota_pipe */
+	/*temp code*/
+	const char *ld_env = getenv("LD_LIBRARY_PATH");
+	//OTA_LOGINFO("LD:%s\n", ld_env);
+	snprintf(env_ld, sizeof(env_ld), "LD_LIBRARY_PATH=%s", ld_env);
+	env[0] = env_ld;
+	#ifdef __QNX__
+	env[1] = "QH_LOG_CONFIG_CTX=all:slog2=info";
+	#endif
+
+	//printf("path:%s, cmd:%s, env:%s\n", process_path, cmd[1], env[0]);
+	#ifdef OTA_ZST_TAR
+	ret = chmod(process_path, 0755);
+	if (ret != 0) {
+		perror("chmod ota_process failed");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto ret_pipe;
+	}
+	#endif
+
 	if (pthread_create(&thread_pipe, NULL, pipe_communicate, NULL) != 0) {
 		OTA_LOGERR("creat upgrade thread fail\n");
 		ret = -(int32_t)OTAERR_THREAD_CREATE;
@@ -653,7 +628,9 @@ int32_t otaRequestStart(const char *zip_path, ota_update_owner_e owner)
 
 	if (pid == 0) {
 		usleep(100 * 1000);
-		ota_process(zip_path);
+		ret = execve(process_path, cmd, env);
+		//coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
+		exit(-1);
 	} else if (pid > 0) {
 		struct sigaction act;
 		memset(&act, 0, sizeof(act));

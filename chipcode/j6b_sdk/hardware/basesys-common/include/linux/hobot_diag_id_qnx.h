@@ -58,6 +58,7 @@
 #define DIAG_CALLBACK_GET               3
 
 #define DIAG_PERIODIC_CHECK_MASK_INVALID      -4
+#define FUSA_QNX_THREAD_STACK_SIZE		(32 * 1024)
 
 /** @brief Autogen:typedef_ModuleId_QNX */
 typedef enum {

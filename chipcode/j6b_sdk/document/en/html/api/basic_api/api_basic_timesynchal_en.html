@@ -46,7 +46,7 @@
   
   
   
-    <title>1.8. TimesyncHal</title>
+    <title>1.9. TimesyncHal API</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -64,8 +64,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="1.9. IPC API Introduction" href="api_basic_ipcf/index.html" />
-    <link rel="prev" title="1.7. Powerctl Introduction" href="api_basic_powerctl_en.html" />
+    <link rel="next" title="1.10. IPC API" href="api_basic_ipcf/index.html" />
+    <link rel="prev" title="1.8. Powerctl Introduction" href="api_basic_powerctl_en.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 1.8. TimesyncHal </span>
+          <span class="md-header-nav__topic"> 1.9. TimesyncHal API </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -252,7 +252,7 @@
     <li class="md-nav__item">
     
     
-      <a href="api_basic_VDSP_en.html" class="md-nav__link">1.3. VDSP</a>
+      <a href="api_basic_VDSP_en.html" class="md-nav__link">1.3. VDSP API</a>
       
     
     </li>
@@ -280,7 +280,14 @@
     <li class="md-nav__item">
     
     
-      <a href="api_basic_powerctl_en.html" class="md-nav__link">1.7. Powerctl Introduction</a>
+      <a href="api_basic_boardinfo_en.html" class="md-nav__link">1.7. Boardinfo API Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_powerctl_en.html" class="md-nav__link">1.8. Powerctl Introduction</a>
       
     
     </li>
@@ -288,57 +295,57 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.8. TimesyncHal </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.9. TimesyncHal API </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">1.8. TimesyncHal</a>
+      <a href="#" class="md-nav__link md-nav__link--active">1.9. TimesyncHal API</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-timesynchal-en--page-root" class="md-nav__link">1.8. TimesyncHal</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-timesynchal-en--page-root" class="md-nav__link">1.9. TimesyncHal API</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#timesynchal-userspace-api-description" class="md-nav__link">1.8.1. TimesyncHal Userspace API Description</a>
+        <li class="md-nav__item"><a href="#timesynchal-userspace-api-description" class="md-nav__link">1.9.1. TimesyncHal Userspace API Description</a>
         </li>
-        <li class="md-nav__item"><a href="#timesynchal-userspace-api-introduction" class="md-nav__link">1.8.2. TimesyncHal Userspace API Introduction</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#timesynchal-userspace-api-introduction" class="md-nav__link">1.9.2. TimesyncHal Userspace API Introduction</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#timesyncopenclock" class="md-nav__link">1.8.2.1. timesyncOpenClock</a>
+        <li class="md-nav__item"><a href="#timesyncopenclock" class="md-nav__link">1.9.2.1. timesyncOpenClock</a>
         </li>
-        <li class="md-nav__item"><a href="#timesynccloseclock" class="md-nav__link">1.8.2.2. timesyncCloseClock</a>
+        <li class="md-nav__item"><a href="#timesynccloseclock" class="md-nav__link">1.9.2.2. timesyncCloseClock</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncgetcurrenttime" class="md-nav__link">1.8.2.3. timesyncGetCurrentTime</a>
+        <li class="md-nav__item"><a href="#timesyncgetcurrenttime" class="md-nav__link">1.9.2.3. timesyncGetCurrentTime</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncsetcurrenttime" class="md-nav__link">1.8.2.4. timesyncSetCurrentTime</a>
+        <li class="md-nav__item"><a href="#timesyncsetcurrenttime" class="md-nav__link">1.9.2.4. timesyncSetCurrentTime</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncadjclocktime" class="md-nav__link">1.8.2.5. timesyncAdjClockTime</a>
+        <li class="md-nav__item"><a href="#timesyncadjclocktime" class="md-nav__link">1.9.2.5. timesyncAdjClockTime</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncsetclockfreq" class="md-nav__link">1.8.2.6. timesyncSetClockFreq</a>
+        <li class="md-nav__item"><a href="#timesyncsetclockfreq" class="md-nav__link">1.9.2.6. timesyncSetClockFreq</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncgetclockfreq" class="md-nav__link">1.8.2.7. timesyncGetClockFreq</a>
+        <li class="md-nav__item"><a href="#timesyncgetclockfreq" class="md-nav__link">1.9.2.7. timesyncGetClockFreq</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncgetmaxclockfreq" class="md-nav__link">1.8.2.8. timesyncGetMaxClockFreq</a>
+        <li class="md-nav__item"><a href="#timesyncgetmaxclockfreq" class="md-nav__link">1.9.2.8. timesyncGetMaxClockFreq</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncsetclocksnapshotsource" class="md-nav__link">1.8.2.9. timesyncSetClockSnapshotSource</a>
+        <li class="md-nav__item"><a href="#timesyncsetclocksnapshotsource" class="md-nav__link">1.9.2.9. timesyncSetClockSnapshotSource</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncgetclocksnapshottime" class="md-nav__link">1.8.2.10. timesyncGetClockSnapshotTime</a>
+        <li class="md-nav__item"><a href="#timesyncgetclocksnapshottime" class="md-nav__link">1.9.2.10. timesyncGetClockSnapshotTime</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncclockgeneratepps" class="md-nav__link">1.8.2.11. timesyncClockGeneratePPS</a>
+        <li class="md-nav__item"><a href="#timesyncclockgeneratepps-not-enabled-for-now" class="md-nav__link">1.9.2.11. timesyncClockGeneratePPS(Not enabled for now)</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncopenpps" class="md-nav__link">1.8.2.12. timesyncOpenPPS</a>
+        <li class="md-nav__item"><a href="#timesyncopenpps" class="md-nav__link">1.9.2.12. timesyncOpenPPS</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncfetchpps" class="md-nav__link">1.8.2.13. timesyncFetchPPS</a>
+        <li class="md-nav__item"><a href="#timesyncfetchpps" class="md-nav__link">1.9.2.13. timesyncFetchPPS</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncclosepps" class="md-nav__link">1.8.2.14. timesyncClosePPS</a>
+        <li class="md-nav__item"><a href="#timesyncclosepps" class="md-nav__link">1.9.2.14. timesyncClosePPS</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncgetclockcapability" class="md-nav__link">1.8.2.15. timesyncGetClockCapability</a>
+        <li class="md-nav__item"><a href="#timesyncgetclockcapability" class="md-nav__link">1.9.2.15. timesyncGetClockCapability</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#data-structure" class="md-nav__link">1.8.3. Data Structure</a>
+        <li class="md-nav__item"><a href="#data-structure" class="md-nav__link">1.9.3. Data Structure</a>
         </li>
-        <li class="md-nav__item"><a href="#timesynchal-userspace-api-error-code" class="md-nav__link">1.8.4. TimesyncHal Userspace API Error Code</a>
+        <li class="md-nav__item"><a href="#timesynchal-userspace-api-error-code" class="md-nav__link">1.9.4. TimesyncHal Userspace API Error Code</a>
         </li>
-        <li class="md-nav__item"><a href="#complete-sample-for-api-usage" class="md-nav__link">1.8.5. Complete Sample for API Usage</a>
+        <li class="md-nav__item"><a href="#complete-sample-for-api-usage" class="md-nav__link">1.9.5. Complete Sample for API Usage</a>
         </li></ul>
             </nav>
         </li>
@@ -348,35 +355,35 @@
     <li class="md-nav__item">
     
     
-      <a href="#timesynchal-userspace-api-description" class="md-nav__link">1.8.1. TimesyncHal Userspace API Description</a>
+      <a href="#timesynchal-userspace-api-description" class="md-nav__link">1.9.1. TimesyncHal Userspace API Description</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#timesynchal-userspace-api-introduction" class="md-nav__link">1.8.2. TimesyncHal Userspace API Introduction</a>
+      <a href="#timesynchal-userspace-api-introduction" class="md-nav__link">1.9.2. TimesyncHal Userspace API Introduction</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#data-structure" class="md-nav__link">1.8.3. Data Structure</a>
+      <a href="#data-structure" class="md-nav__link">1.9.3. Data Structure</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#timesynchal-userspace-api-error-code" class="md-nav__link">1.8.4. TimesyncHal Userspace API Error Code</a>
+      <a href="#timesynchal-userspace-api-error-code" class="md-nav__link">1.9.4. TimesyncHal Userspace API Error Code</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#complete-sample-for-api-usage" class="md-nav__link">1.8.5. Complete Sample for API Usage</a>
+      <a href="#complete-sample-for-api-usage" class="md-nav__link">1.9.5. Complete Sample for API Usage</a>
       
     
     </li></ul>
@@ -385,7 +392,14 @@
     <li class="md-nav__item">
     
     
-      <a href="api_basic_ipcf/index.html" class="md-nav__link">1.9. IPC API Introduction</a>
+      <a href="api_basic_ipcf/index.html" class="md-nav__link">1.10. IPC API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_diagnosis_en.html" class="md-nav__link">1.11. Diagnostic API</a>
       
     
     </li></ul>
@@ -398,6 +412,13 @@
       
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      
     
     </li>
     <li class="md-nav__item">
@@ -456,49 +477,49 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-timesynchal-en--page-root" class="md-nav__link">1.8. TimesyncHal</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-timesynchal-en--page-root" class="md-nav__link">1.9. TimesyncHal API</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#timesynchal-userspace-api-description" class="md-nav__link">1.8.1. TimesyncHal Userspace API Description</a>
+        <li class="md-nav__item"><a href="#timesynchal-userspace-api-description" class="md-nav__link">1.9.1. TimesyncHal Userspace API Description</a>
         </li>
-        <li class="md-nav__item"><a href="#timesynchal-userspace-api-introduction" class="md-nav__link">1.8.2. TimesyncHal Userspace API Introduction</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#timesynchal-userspace-api-introduction" class="md-nav__link">1.9.2. TimesyncHal Userspace API Introduction</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#timesyncopenclock" class="md-nav__link">1.8.2.1. timesyncOpenClock</a>
+        <li class="md-nav__item"><a href="#timesyncopenclock" class="md-nav__link">1.9.2.1. timesyncOpenClock</a>
         </li>
-        <li class="md-nav__item"><a href="#timesynccloseclock" class="md-nav__link">1.8.2.2. timesyncCloseClock</a>
+        <li class="md-nav__item"><a href="#timesynccloseclock" class="md-nav__link">1.9.2.2. timesyncCloseClock</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncgetcurrenttime" class="md-nav__link">1.8.2.3. timesyncGetCurrentTime</a>
+        <li class="md-nav__item"><a href="#timesyncgetcurrenttime" class="md-nav__link">1.9.2.3. timesyncGetCurrentTime</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncsetcurrenttime" class="md-nav__link">1.8.2.4. timesyncSetCurrentTime</a>
+        <li class="md-nav__item"><a href="#timesyncsetcurrenttime" class="md-nav__link">1.9.2.4. timesyncSetCurrentTime</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncadjclocktime" class="md-nav__link">1.8.2.5. timesyncAdjClockTime</a>
+        <li class="md-nav__item"><a href="#timesyncadjclocktime" class="md-nav__link">1.9.2.5. timesyncAdjClockTime</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncsetclockfreq" class="md-nav__link">1.8.2.6. timesyncSetClockFreq</a>
+        <li class="md-nav__item"><a href="#timesyncsetclockfreq" class="md-nav__link">1.9.2.6. timesyncSetClockFreq</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncgetclockfreq" class="md-nav__link">1.8.2.7. timesyncGetClockFreq</a>
+        <li class="md-nav__item"><a href="#timesyncgetclockfreq" class="md-nav__link">1.9.2.7. timesyncGetClockFreq</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncgetmaxclockfreq" class="md-nav__link">1.8.2.8. timesyncGetMaxClockFreq</a>
+        <li class="md-nav__item"><a href="#timesyncgetmaxclockfreq" class="md-nav__link">1.9.2.8. timesyncGetMaxClockFreq</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncsetclocksnapshotsource" class="md-nav__link">1.8.2.9. timesyncSetClockSnapshotSource</a>
+        <li class="md-nav__item"><a href="#timesyncsetclocksnapshotsource" class="md-nav__link">1.9.2.9. timesyncSetClockSnapshotSource</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncgetclocksnapshottime" class="md-nav__link">1.8.2.10. timesyncGetClockSnapshotTime</a>
+        <li class="md-nav__item"><a href="#timesyncgetclocksnapshottime" class="md-nav__link">1.9.2.10. timesyncGetClockSnapshotTime</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncclockgeneratepps" class="md-nav__link">1.8.2.11. timesyncClockGeneratePPS</a>
+        <li class="md-nav__item"><a href="#timesyncclockgeneratepps-not-enabled-for-now" class="md-nav__link">1.9.2.11. timesyncClockGeneratePPS(Not enabled for now)</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncopenpps" class="md-nav__link">1.8.2.12. timesyncOpenPPS</a>
+        <li class="md-nav__item"><a href="#timesyncopenpps" class="md-nav__link">1.9.2.12. timesyncOpenPPS</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncfetchpps" class="md-nav__link">1.8.2.13. timesyncFetchPPS</a>
+        <li class="md-nav__item"><a href="#timesyncfetchpps" class="md-nav__link">1.9.2.13. timesyncFetchPPS</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncclosepps" class="md-nav__link">1.8.2.14. timesyncClosePPS</a>
+        <li class="md-nav__item"><a href="#timesyncclosepps" class="md-nav__link">1.9.2.14. timesyncClosePPS</a>
         </li>
-        <li class="md-nav__item"><a href="#timesyncgetclockcapability" class="md-nav__link">1.8.2.15. timesyncGetClockCapability</a>
+        <li class="md-nav__item"><a href="#timesyncgetclockcapability" class="md-nav__link">1.9.2.15. timesyncGetClockCapability</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#data-structure" class="md-nav__link">1.8.3. Data Structure</a>
+        <li class="md-nav__item"><a href="#data-structure" class="md-nav__link">1.9.3. Data Structure</a>
         </li>
-        <li class="md-nav__item"><a href="#timesynchal-userspace-api-error-code" class="md-nav__link">1.8.4. TimesyncHal Userspace API Error Code</a>
+        <li class="md-nav__item"><a href="#timesynchal-userspace-api-error-code" class="md-nav__link">1.9.4. TimesyncHal Userspace API Error Code</a>
         </li>
-        <li class="md-nav__item"><a href="#complete-sample-for-api-usage" class="md-nav__link">1.8.5. Complete Sample for API Usage</a>
+        <li class="md-nav__item"><a href="#complete-sample-for-api-usage" class="md-nav__link">1.9.5. Complete Sample for API Usage</a>
         </li></ul>
             </nav>
         </li>
@@ -511,27 +532,31 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="timesynchal">
-<h1 id="api-basic-api-api-basic-timesynchal-en--page-root"><span class="section-number">1.8. </span>TimesyncHal<a class="headerlink" href="#api-basic-api-api-basic-timesynchal-en--page-root" title="Link to this heading">¶</a></h1>
+  <section id="timesynchal-api">
+<h1 id="api-basic-api-api-basic-timesynchal-en--page-root"><span class="section-number">1.9. </span>TimesyncHal API<a class="headerlink" href="#api-basic-api-api-basic-timesynchal-en--page-root" title="Link to this heading">¶</a></h1>
 <p>Header File: hobot_clock_hal.h</p>
 <p>Library: libhbTimesyncHal.so.1.0.0</p>
 <section id="timesynchal-userspace-api-description">
-<h2 id="timesynchal-userspace-api-description"><span class="section-number">1.8.1. </span>TimesyncHal Userspace API Description<a class="headerlink" href="#timesynchal-userspace-api-description" title="Link to this heading">¶</a></h2>
+<h2 id="timesynchal-userspace-api-description"><span class="section-number">1.9.1. </span>TimesyncHal Userspace API Description<a class="headerlink" href="#timesynchal-userspace-api-description" title="Link to this heading">¶</a></h2>
 <p>Application Background:
 In certain scenarios, standard gPTP cannot be used for time synchronization-for example, synchronizing the MCU-side RTC time with the Acore network card PHC clock. In such cases, time synchronization between different clocks must be achieved using a PPS (pulse-per-second)-based mechanism. This mechanism relies on various hardware capabilities provided by the system software, such as PPS timestamp capture, frequency adjustment, and phase adjustment. TimesyncHal is responsible for providing the aforementioned capabilities.</p>
 <p>Basic Features:</p>
 <ul class="simple">
-<li><p>Supported clocks include: network card PHC clock, RTC clock, and OS system time. Note that the PCIe clock is considered a lower-priority feature and is currently disabled.</p></li>
+<li><p>Supported clocks include: network card PHC clock, RTC clock, and OS system time.</p></li>
 <li><p>Supported hardware capabilities include: setting the PPS source, capturing PPS timestamps, retrieving the current time, retrieving snapshot time, frequency adjustment, and phase adjustment.</p></li>
 <li><p>Hardware capabilities vary across different clocks. For example, the network card PHC supports all the listed capabilities, while the RTC only supports reading snapshot time and current time. The supported capabilities of each clock can be queried via the API.</p></li>
 <li><p>Provides a unified interface for all clock hardware resources, abstracting away underlying hardware differences and allowing users to focus on time synchronization logic.</p></li>
 <li><p>Provides a unified interface for PPS operations.</p></li>
 </ul>
+<p>Note: Due to the presence of multiple PPS signals, to prevent confusion, the PPS signal for the current time synchronization
+software is uniformly sourced from the MCU-side PHC or RTC. Therefore, the function to configure the Acore network card to output PPS
+in Timesynchal is temporarily disabled. Users may refer to the PPS documentation section to configure network card PPS output for functions
+such as exposure synchronization.</p>
 </section>
 <section id="timesynchal-userspace-api-introduction">
-<h2 id="timesynchal-userspace-api-introduction"><span class="section-number">1.8.2. </span>TimesyncHal Userspace API Introduction<a class="headerlink" href="#timesynchal-userspace-api-introduction" title="Link to this heading">¶</a></h2>
+<h2 id="timesynchal-userspace-api-introduction"><span class="section-number">1.9.2. </span>TimesyncHal Userspace API Introduction<a class="headerlink" href="#timesynchal-userspace-api-introduction" title="Link to this heading">¶</a></h2>
 <section id="timesyncopenclock">
-<h3 id="timesyncopenclock"><span class="section-number">1.8.2.1. </span>timesyncOpenClock<a class="headerlink" href="#timesyncopenclock" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncopenclock"><span class="section-number">1.9.2.1. </span>timesyncOpenClock<a class="headerlink" href="#timesyncopenclock" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncOpenClock(enum timesynClockID clock_id, timesyncClock *hb_clock);</p>
 <p>[Parameter Description]</p>
@@ -550,7 +575,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 <p>Reference Code: <a class="reference internal" href="#id1"><span class="std std-ref">timesyncGetCurrentTime</span></a>.</p>
 </section>
 <section id="timesynccloseclock">
-<h3 id="timesynccloseclock"><span class="section-number">1.8.2.2. </span>timesyncCloseClock<a class="headerlink" href="#timesynccloseclock" title="Link to this heading">¶</a></h3>
+<h3 id="timesynccloseclock"><span class="section-number">1.9.2.2. </span>timesyncCloseClock<a class="headerlink" href="#timesynccloseclock" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncCloseClock(const timesyncClock *hb_clock);</p>
 <p>[Parameter Description]</p>
@@ -573,7 +598,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </div>
 </section>
 <section id="timesyncgetcurrenttime">
-<h3 id="timesyncgetcurrenttime"><span class="section-number">1.8.2.3. </span>timesyncGetCurrentTime<a class="headerlink" href="#timesyncgetcurrenttime" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncgetcurrenttime"><span class="section-number">1.9.2.3. </span>timesyncGetCurrentTime<a class="headerlink" href="#timesyncgetcurrenttime" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncGetCurrentTime(const timesyncClock *hb_clock, struct timespec *ts);</p>
 <p>[Parameter Description]</p>
@@ -600,7 +625,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </div>
 </section>
 <section id="timesyncsetcurrenttime">
-<h3 id="timesyncsetcurrenttime"><span class="section-number">1.8.2.4. </span>timesyncSetCurrentTime<a class="headerlink" href="#timesyncsetcurrenttime" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncsetcurrenttime"><span class="section-number">1.9.2.4. </span>timesyncSetCurrentTime<a class="headerlink" href="#timesyncsetcurrenttime" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncSetCurrentTime(const timesyncClock *hb_clock, const struct timespec *ts);</p>
 <p>[Parameter Description]</p>
@@ -628,7 +653,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </div>
 </section>
 <section id="timesyncadjclocktime">
-<h3 id="timesyncadjclocktime"><span class="section-number">1.8.2.5. </span>timesyncAdjClockTime<a class="headerlink" href="#timesyncadjclocktime" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncadjclocktime"><span class="section-number">1.9.2.5. </span>timesyncAdjClockTime<a class="headerlink" href="#timesyncadjclocktime" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncAdjClockTime(const timesyncClock *hb_clock, int64_t step);</p>
 <p>[Parameter Description]</p>
@@ -653,7 +678,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </div>
 </section>
 <section id="timesyncsetclockfreq">
-<h3 id="timesyncsetclockfreq"><span class="section-number">1.8.2.6. </span>timesyncSetClockFreq<a class="headerlink" href="#timesyncsetclockfreq" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncsetclockfreq"><span class="section-number">1.9.2.6. </span>timesyncSetClockFreq<a class="headerlink" href="#timesyncsetclockfreq" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncSetClockFreq(const timesyncClock *hb_clock, double freq);</p>
 <p>[Parameter Description]</p>
@@ -685,7 +710,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </div>
 </section>
 <section id="timesyncgetclockfreq">
-<h3 id="timesyncgetclockfreq"><span class="section-number">1.8.2.7. </span>timesyncGetClockFreq<a class="headerlink" href="#timesyncgetclockfreq" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncgetclockfreq"><span class="section-number">1.9.2.7. </span>timesyncGetClockFreq<a class="headerlink" href="#timesyncgetclockfreq" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncGetClockFreq(const timesyncClock *hb_clock, double *freq);</p>
 <p>[Parameter Description]</p>
@@ -704,7 +729,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 <p>Reference Code: <a class="reference internal" href="#id3"><span class="std std-ref">timesyncSetClockFreq</span></a>.</p>
 </section>
 <section id="timesyncgetmaxclockfreq">
-<h3 id="timesyncgetmaxclockfreq"><span class="section-number">1.8.2.8. </span>timesyncGetMaxClockFreq<a class="headerlink" href="#timesyncgetmaxclockfreq" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncgetmaxclockfreq"><span class="section-number">1.9.2.8. </span>timesyncGetMaxClockFreq<a class="headerlink" href="#timesyncgetmaxclockfreq" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncGetMaxClockFreq(const timesyncClock *hb_clock);</p>
 <p>[Parameter Description]</p>
@@ -728,7 +753,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </div>
 </section>
 <section id="timesyncsetclocksnapshotsource">
-<h3 id="timesyncsetclocksnapshotsource"><span class="section-number">1.8.2.9. </span>timesyncSetClockSnapshotSource<a class="headerlink" href="#timesyncsetclocksnapshotsource" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncsetclocksnapshotsource"><span class="section-number">1.9.2.9. </span>timesyncSetClockSnapshotSource<a class="headerlink" href="#timesyncsetclocksnapshotsource" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncSetClockSnapshotSource(const timesyncClock *hb_clock, enum timesyncSnapshotSource pps_source);</p>
 <p>[Parameter Description]</p>
@@ -755,7 +780,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </div>
 </section>
 <section id="timesyncgetclocksnapshottime">
-<h3 id="timesyncgetclocksnapshottime"><span class="section-number">1.8.2.10. </span>timesyncGetClockSnapshotTime<a class="headerlink" href="#timesyncgetclocksnapshottime" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncgetclocksnapshottime"><span class="section-number">1.9.2.10. </span>timesyncGetClockSnapshotTime<a class="headerlink" href="#timesyncgetclocksnapshottime" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncGetClockSnapshotTime(const timesyncClock *hb_clock, struct timespec *snapshot);</p>
 <p>[Parameter Description]</p>
@@ -781,8 +806,8 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </pre></div>
 </div>
 </section>
-<section id="timesyncclockgeneratepps">
-<h3 id="timesyncclockgeneratepps"><span class="section-number">1.8.2.11. </span>timesyncClockGeneratePPS<a class="headerlink" href="#timesyncclockgeneratepps" title="Link to this heading">¶</a></h3>
+<section id="timesyncclockgeneratepps-not-enabled-for-now">
+<h3 id="timesyncclockgeneratepps-not-enabled-for-now"><span class="section-number">1.9.2.11. </span>timesyncClockGeneratePPS(Not enabled for now)<a class="headerlink" href="#timesyncclockgeneratepps-not-enabled-for-now" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncClockGeneratePPS(const timesyncClock *hb_clock, int32_t enable);</p>
 <p>[Parameter Description]</p>
@@ -796,7 +821,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 <li><p>Failure: Negative error code, refer to <a class="reference internal" href="#timesync-error-code"><span class="std std-ref">TimesyncHal Userspace API Error Code</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>Actively trigger the PPS pulse signal.</p>
+<p>Actively trigger the PPS pulse signal.Note: The NIC already provides the ethtool tool for fine-grained PPS configuration. This interface is temporarily disabled to prevent conflicts.</p>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
 <span class="k">enum</span><span class="w"> </span><span class="n">timesynClockID</span><span class="w"> </span><span class="n">phc_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLOCK_PHC0_ID</span><span class="p">;</span>
@@ -809,7 +834,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </div>
 </section>
 <section id="timesyncopenpps">
-<h3 id="timesyncopenpps"><span class="section-number">1.8.2.12. </span>timesyncOpenPPS<a class="headerlink" href="#timesyncopenpps" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncopenpps"><span class="section-number">1.9.2.12. </span>timesyncOpenPPS<a class="headerlink" href="#timesyncopenpps" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncOpenPPS(const char *path, timesyncPPS *hb_pps);</p>
 <p>[Parameter Description]</p>
@@ -833,7 +858,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </div>
 </section>
 <section id="timesyncfetchpps">
-<h3 id="timesyncfetchpps"><span class="section-number">1.8.2.13. </span>timesyncFetchPPS<a class="headerlink" href="#timesyncfetchpps" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncfetchpps"><span class="section-number">1.9.2.13. </span>timesyncFetchPPS<a class="headerlink" href="#timesyncfetchpps" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncFetchPPS(const timesyncPPS *hb_pps, pps_info_t *infobuf)</p>
 <p>[Parameter Description]</p>
@@ -857,7 +882,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </div>
 </section>
 <section id="timesyncclosepps">
-<h3 id="timesyncclosepps"><span class="section-number">1.8.2.14. </span>timesyncClosePPS<a class="headerlink" href="#timesyncclosepps" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncclosepps"><span class="section-number">1.9.2.14. </span>timesyncClosePPS<a class="headerlink" href="#timesyncclosepps" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncClosePPS(const timesyncPPS *hb_pps);</p>
 <p>[Parameter Description]</p>
@@ -880,7 +905,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </div>
 </section>
 <section id="timesyncgetclockcapability">
-<h3 id="timesyncgetclockcapability"><span class="section-number">1.8.2.15. </span>timesyncGetClockCapability<a class="headerlink" href="#timesyncgetclockcapability" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncgetclockcapability"><span class="section-number">1.9.2.15. </span>timesyncGetClockCapability<a class="headerlink" href="#timesyncgetclockcapability" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t timesyncGetClockCapability(const timesyncClock *hb_clock, timesynCapability *clock_cap);</p>
 <p>[Parameter Description]</p>
@@ -908,7 +933,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </section>
 </section>
 <section id="data-structure">
-<h2 id="data-structure"><span class="section-number">1.8.3. </span>Data Structure<a class="headerlink" href="#data-structure" title="Link to this heading">¶</a></h2>
+<h2 id="data-structure"><span class="section-number">1.9.3. </span>Data Structure<a class="headerlink" href="#data-structure" title="Link to this heading">¶</a></h2>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="n">timesynClockType</span><span class="w"> </span><span class="p">{</span>
 <span class="w"> </span><span class="n">CLOCK_SYS</span><span class="p">,</span>
 <span class="w"> </span><span class="n">CLOCK_PHC</span><span class="p">,</span>
@@ -953,7 +978,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 <span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">get_clock_freq</span><span class="p">;</span>
 <span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">get_max_clock_freq</span><span class="p">;</span>
 <span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">set_clock_snapshot_source</span><span class="p">;</span>
-<span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">hb_get_snapshort_time</span><span class="p">;</span>
+<span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">hb_get_snapshot_time</span><span class="p">;</span>
 <span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">timesyncClockGeneratePPS</span><span class="p">;</span>
 <span class="p">}</span><span class="w"> </span><span class="n">timesynCapability</span><span class="p">;</span>
 
@@ -965,8 +990,8 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </div>
 </section>
 <section id="timesynchal-userspace-api-error-code">
-<span id="timesync-error-code"></span><h2 id="timesynchal-userspace-api-error-code"><span class="section-number">1.8.4. </span>TimesyncHal Userspace API Error Code<a class="headerlink" href="#timesynchal-userspace-api-error-code" title="Link to this heading">¶</a></h2>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define HB_TSYNC_ERR_OPEN_DEV        -1     </span><span class="cm">/* open device faile */</span>
+<span id="timesync-error-code"></span><h2 id="timesynchal-userspace-api-error-code"><span class="section-number">1.9.4. </span>TimesyncHal Userspace API Error Code<a class="headerlink" href="#timesynchal-userspace-api-error-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define HB_TSYNC_ERR_OPEN_DEV        -1     </span><span class="cm">/* open device failed */</span>
 <span class="cp">#define HB_TSYNC_ERR_GET_CAP         -2     </span><span class="cm">/* get support feature failed */</span>
 <span class="cp">#define HB_TSYNC_ERR_GET_PARAM       -3     </span><span class="cm">/* get parameter failed */</span>
 <span class="cp">#define HB_TSYNC_ERR_SET_PARAM       -4     </span><span class="cm">/* set parameter failed */</span>
@@ -978,7 +1003,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </div>
 </section>
 <section id="complete-sample-for-api-usage">
-<h2 id="complete-sample-for-api-usage"><span class="section-number">1.8.5. </span>Complete Sample for API Usage<a class="headerlink" href="#complete-sample-for-api-usage" title="Link to this heading">¶</a></h2>
+<h2 id="complete-sample-for-api-usage"><span class="section-number">1.9.5. </span>Complete Sample for API Usage<a class="headerlink" href="#complete-sample-for-api-usage" title="Link to this heading">¶</a></h2>
 <p>Please refer to: <a class="reference internal" href="../../sample_doc/platform_samples/sample_doc_platform_samples_timesync_sample_qnx_en.html"><span class="doc">Timesync Sample</span></a>.</p>
 </section>
 </section>
@@ -993,7 +1018,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="api_basic_powerctl_en.html" title="1.7. Powerctl Introduction"
+            <a href="api_basic_powerctl_en.html" title="1.8. Powerctl Introduction"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -1002,17 +1027,17 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.7. </span>Powerctl Introduction </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.8. </span>Powerctl Introduction </span>
               </div>
             </a>
           
           
-            <a href="api_basic_ipcf/index.html" title="1.9. IPC API Introduction"
+            <a href="api_basic_ipcf/index.html" title="1.10. IPC API"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.9. </span>IPC API Introduction </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.10. </span>IPC API </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -1030,7 +1055,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

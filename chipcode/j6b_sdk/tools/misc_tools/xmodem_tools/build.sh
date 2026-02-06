@@ -31,7 +31,9 @@ function gen_xmodem_tools
     cp ${PRODUCT_IMAGE_DIR}/fpt*                              ${evm_xmodem_dir}
     cp ${PRODUCT_IMAGE_DIR}/keyimage*                         ${evm_xmodem_dir}
     cp ${PRODUCT_IMAGE_DIR}/SBL.img                           ${evm_xmodem_dir}
+    cp ${PRODUCT_IMAGE_DIR}/SBL_ohp.img                       ${evm_xmodem_dir}
     cp ${PRODUCT_IMAGE_DIR}/spl.img                           ${evm_xmodem_dir}
+    cp ${PRODUCT_IMAGE_DIR}/spl_ohp.img                       ${evm_xmodem_dir}
     cp ${PRODUCT_IMAGE_DIR}/MCU_J6B*                          ${evm_xmodem_dir}
     cp ${PRODUCT_IMAGE_DIR}/acore_cfg.img                     ${evm_xmodem_dir}
     cp ${PRODUCT_IMAGE_DIR}/bl31.img                          ${evm_xmodem_dir}
@@ -52,9 +54,6 @@ function gen_xmodem_tools
 		cp ${TARGET_DEPLOY_DIR}/hsm/hsmrca.pkg                    ${PRODUCT_IMAGE_DIR}
 		cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmrca.pkg                ${PRODUCT_IMAGE_DIR}/hsmrca_ohp.pkg
 	fi
-    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/cmd_load_hsmfw            ${PRODUCT_IMAGE_DIR}/cmd_load_hsmfw_ohp
-    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmfw_se.pkg              ${PRODUCT_IMAGE_DIR}/hsmfw_se_ohp.pkg
-    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/cmd_exit_hsmfw            ${PRODUCT_IMAGE_DIR}/cmd_exit_hsmfw_ohp
 }
 
 function all

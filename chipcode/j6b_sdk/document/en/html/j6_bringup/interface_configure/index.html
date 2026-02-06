@@ -65,7 +65,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="2.1. Configuration of the storage system" href="j6_bringup_storage_system_config_en.html" />
-    <link rel="prev" title="1.7. Boot strap check" href="../board_configure/boot_strap_check_en.html" />
+    <link rel="prev" title="1.7. Boot Strap Check" href="../board_configure/boot_strap_check_en.html" />
   
    
 
@@ -239,14 +239,14 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_bringup_spi_config_qnx_en.html" class="md-nav__link">2.2. SPI Configuration</a>
+      <a href="j6_bringup_eth_config_en.html" class="md-nav__link">2.2. ETH Configuration</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_bringup_eth_config_en.html" class="md-nav__link">2.3. ETH Configuration</a>
+      <a href="j6_bringup_camera_configure_en.html" class="md-nav__link">2.3. Camera Integration Adaptation</a>
       
     
     </li>
@@ -254,13 +254,6 @@
     
     
       <a href="j6_bringup_mipitx_config_en.html" class="md-nav__link">2.4. MIPI TX Display Adaptation</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_bringup_camera_configure_en.html" class="md-nav__link">2.5. Camera Integration Adaptation</a>
       
     
     </li></ul>
@@ -293,6 +286,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -381,24 +381,19 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_bringup_spi_config_qnx_en.html">2.2. SPI Configuration</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_bringup_spi_config_qnx_en.html#j6x-spi-interface-description">2.2.1. J6X SPI Interface Description</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_bringup_spi_config_qnx_en.html#spi-device-profile-description">2.2.2. SPI Device Profile Description</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_bringup_eth_config_en.html">2.2. ETH Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_bringup_eth_config_en.html#pinctrl">2.2.1. PINCTRL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_bringup_eth_config_en.html#phy">2.2.2. PHY</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_bringup_eth_config_en.html">2.3. ETH Configuration</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_bringup_eth_config_en.html#pinctrl">2.3.1. pinctrl</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_bringup_eth_config_en.html#phy">2.3.2. Phy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_bringup_camera_configure_en.html">2.3. Camera Integration Adaptation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_bringup_camera_configure_en.html#mipi-device-enablement">2.3.1. MIPI Device Enablement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_bringup_camera_configure_en.html#deserializer">2.3.2. Deserializer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_bringup_camera_configure_en.html#camera">2.3.3. Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_bringup_camera_configure_en.html#exposure-synchronization">2.3.4. Exposure Synchronization</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="j6_bringup_mipitx_config_en.html">2.4. MIPI TX Display Adaptation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="j6_bringup_camera_configure_en.html">2.5. Camera Integration Adaptation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_bringup_camera_configure_en.html#mipi-device-enablement">2.5.1. MIPI Device Enablement</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_bringup_camera_configure_en.html#deserializer">2.5.2. Deserializer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_bringup_camera_configure_en.html#camera">2.5.3. Camera</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_bringup_camera_configure_en.html#exposure-synchronization">2.5.4. Exposure Synchronization</a></li>
-</ul>
-</li>
 </ul>
 </div>
 </section>
@@ -413,7 +408,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../board_configure/boot_strap_check_en.html" title="1.7. Boot strap check"
+            <a href="../board_configure/boot_strap_check_en.html" title="1.7. Boot Strap Check"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -422,7 +417,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.7. </span>Boot strap check </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.7. </span>Boot Strap Check </span>
               </div>
             </a>
           
@@ -450,7 +445,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

@@ -65,7 +65,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="1. MCU Development Manual" href="mcu_os_dev_guide/index.html" />
-    <link rel="prev" title="3.4. IDU Configuration" href="../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_idu_en.html" />
+    <link rel="prev" title="8.4. IDU Configuration" href="../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_idu_en.html" />
   
    
 
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       
     
     </li></ul>
@@ -257,6 +257,13 @@
     
     
       <a href="../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -339,7 +346,6 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_0_build_en.html#mcu-integration-overview">1.1.4. MCU Integration Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_0_build_en.html#flash-py-usage-instructions">1.1.5. flash.py Usage Instructions</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_1_img_download_en.html">1.2. MCU Image Flashing Guide</a><ul>
@@ -351,12 +357,6 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_1_img_download_en.html#notes-for-usb-flashing-after-using-the-key-injection-feature">1.2.2. Notes for USB Flashing after Using the Key Injection Feature</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_1_img_download_en.html#flashing-images-to-norflash-using-lauterbach-debugger">1.2.3. Flashing Images to norflash Using Lauterbach Debugger</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_1_img_download_en.html#tool-usage-command-description">1.2.3.1. Tool Usage Command Description</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_1_img_download_en.html#description-of-operating-modes">1.2.3.2. Description of Operating Modes</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_1_img_download_en.html#typical-usage-scenarios">1.2.3.3. Typical Usage Scenarios</a></li>
-</ul>
-</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_1_1_img_secure_download_en.html">1.3. MCU Image Flashing Guide in Secure Mode</a><ul>
@@ -405,8 +405,11 @@
 <li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_4_lite_integration_en.html#shell-related-functions">1.6.2.7. Shell Related Functions:</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_4_lite_integration_en.html#acoreboot-related-functions">1.6.2.8. Acoreboot Related Functions:</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_4_lite_integration_en.html#housekeeping">1.6.2.9. HouseKeeping服务：</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_4_lite_integration_en.html#add-files-to-the-compilation-path">1.6.2.10. Add files to the compilation path</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_4_lite_integration_en.html#add-other-functions">1.6.2.11. Add other functions</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_4_lite_integration_en.html#adding-new-functionality">1.6.3. Adding New Functionality</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_4_lite_integration_en.html#add-files-to-the-compilation-path">1.6.3.1. Add files to the compilation path</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_4_lite_integration_en.html#add-other-functions">1.6.3.2. Add other functions</a></li>
 </ul>
 </li>
 </ul>
@@ -431,24 +434,19 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html">1.10. Summary of J6X Flash Usage</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#upgrade-related">1.10.1. Upgrade Related</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#startup-stage">1.10.1.1. Startup Stage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html">1.10. J6X Flash Usage Summary</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#upgrade-related">1.10.1. Upgrade-related</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#startup-phase">1.10.1.1. Startup Phase</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#image-upgrade">1.10.1.2. Image Upgrade</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#partition-synchronization">1.10.1.3. Partition Synchronization</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#primary-backup-synchronization">1.10.1.3.1. Primary-backup Synchronization</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#ab-synchronization">1.10.1.3.2. AB Synchronization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#partition-synchronization">1.10.1.3. Partition Synchronization</a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#boot-related">1.10.2. Boot Related</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#crypto-related">1.10.3. Crypto Related</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#hsm-related">1.10.4. HSM Related</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#acore-related">1.10.5. Acore Related</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#boot-related">1.10.2. Boot-related</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#crypto-related">1.10.3. Crypto-related</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#hsm-related">1.10.4. HSM-related</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#main-domain-related">1.10.5. Main Domain-related</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#hb-version">1.10.5.1. hb_version</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#ota-tool">1.10.5.2. ota_tool</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_8_flash_usage_en.html#operations-to-query-device-board-type">1.10.5.3. Operations to Query Device Board Type</a></li>
 </ul>
 </li>
 </ul>
@@ -465,12 +463,13 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="mcu_intergration_en.html#extended-function-integration-guide">2.2. Extended Function Integration Guide</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="mcu_intergration_en.html#mcu-sram-adjustment-guide">2.2.1. MCU SRAM Adjustment Guide</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_intergration_en.html#data-abort-exception-handling-integration-guide">2.2.2. Data Abort Exception Handling Integration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_intergration_en.html#functional-safety-integration-guide">2.2.2. Functional Safety Integration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_intergration_en.html#data-abort-exception-handling-integration-guide">2.2.3. Data Abort Exception Handling Integration Guide</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="mcu_mcalcdd/index.html">3. J6X MCU MCAL/CDD Development Manual</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="mcu_mcalcdd/index.html">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd/adc/index.html">3.1. ADC User Manual</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_0_introduction_en.html">3.1.1. Introduction</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_0_introduction_en.html#scope">3.1.1.1. Scope</a></li>
@@ -536,26 +535,15 @@
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-enablegroupnotification">3.1.4.2.9. Adc_EnableGroupNotification</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-disablegroupnotification">3.1.4.2.10. Adc_DisableGroupNotification</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-getgroupstatus">3.1.4.2.11. Adc_GetGroupStatus</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-getstreamlastpointer">3.1.4.2.12. Adc_GetStreamLastPointer</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-getversioninfo">3.1.4.2.13. Adc_GetVersionInfo</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-setpowerstate">3.1.4.2.14. Adc_SetPowerState</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-getcurrentpowerstate">3.1.4.2.15. Adc_GetCurrentPowerState</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-gettargetpowerstate">3.1.4.2.16. Adc_GetTargetPowerState</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-preparepowerstate">3.1.4.2.17. Adc_PreparePowerState</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-enablewdgnotification">3.1.4.2.18. Adc_EnableWdgNotification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-disablewdgnotification">3.1.4.2.19. Adc_DisableWdgNotification</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-getversioninfo">3.1.4.2.12. Adc_GetVersionInfo</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-enablewdgnotification">3.1.4.2.13. Adc_EnableWdgNotification</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-disablewdgnotification">3.1.4.2.14. Adc_DisableWdgNotification</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#callback-notifications">3.1.4.3. Callback Notifications</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#scheduled-functions">3.1.4.4. Scheduled Functions</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#adc-main-powertransitionmanager">3.1.4.4.1. Adc_Main_PowerTransitionManager</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#interrupt-handling">3.1.4.5. Interrupt Handling</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#exclusive-zone">3.1.4.6. Exclusive Zone</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#error-classification">3.1.4.7. Error Classification</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#det-errors">3.1.4.7.1. DET Errors</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#dem-errors">3.1.4.7.2. DEM Errors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#interrupt-handling">3.1.4.3. Interrupt Handling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#exclusive-zone">3.1.4.4. Exclusive Zone</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#error-classification">3.1.4.5. Error Classification</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_3_api_en.html#det-errors">3.1.4.5.1. DET Errors</a></li>
 </ul>
 </li>
 </ul>
@@ -563,7 +551,7 @@
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_4_integration_en.html">3.1.5. Integration Guide</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_4_integration_en.html#eb-configuration">3.1.5.1. EB Configuration</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_4_integration_en.html#adc-page">3.1.5.1.1. ADC Page</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_4_integration_en.html#config-variant-post-build-variant-used">3.1.5.1.1.1. Config Variant &amp; Post Build Variant Used</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_4_integration_en.html#config-variant">3.1.5.1.1.1. Config Variant</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_4_integration_en.html#adcgeneral">3.1.5.1.1.2. AdcGeneral</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_4_integration_en.html#autosarext">3.1.5.1.1.3. AUTOSARExt</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_4_integration_en.html#adcpublishedinformation">3.1.5.1.1.4. AdcPublishedInformation</a></li>
@@ -603,7 +591,6 @@
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_4_integration_en.html#interface-call-flow-description">3.1.5.6.3. Interface Call Flow Description</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/adc/mcu_mcallcdd_adc_4_integration_en.html#others">3.1.5.7. Others</a></li>
 </ul>
 </li>
 </ul>
@@ -842,31 +829,33 @@
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#version-parameters">3.3.3.2. Version Parameters</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#eb-tresos-configuration">3.3.3.3. EB tresos Configuration</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#container-cryptogeneral">3.3.3.3.1. Container: CryptoGeneral</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptodeverrordetect">3.3.3.3.1.1. Parameter: CryptoDevErrorDetect</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoversioninfoapi">3.3.3.3.1.2. Parameter: CryptoVersionInfoApi</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoinstanceid">3.3.3.3.1.3. Parameter: CryptoInstanceId</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptomainfunctionperiod">3.3.3.3.1.4. Parameter: CryptoMainFunctionPeriod</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoecucpartitionref">3.3.3.3.1.5. Parameter: CryptoEcucPartitionRef</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptojobkeymanagement">3.3.3.3.1.6. Parameter: CryptoJobKeyManagement</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptojobnum">3.3.3.3.1.7. Parameter: CryptoJobNum</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-enablestorage">3.3.3.3.1.8. Parameter: Enablestorage</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-storagemaxslicesize">3.3.3.3.1.9. Parameter: StorageMaxSliceSize</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-storagemaxauthsize">3.3.3.3.1.10. Parameter: StorageMaxAuthSize</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-storageinfosramaddr">3.3.3.3.1.11. Parameter: StorageInfoSramAddr</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptooperatestorage">3.3.3.3.1.12. Parameter: CryptoOperatestorage</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoenableredirection">3.3.3.3.1.13. Parameter: CryptoEnableRedirection</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoasyncjobprocessmethod">3.3.3.3.1.14. Parameter: CryptoAsyncJobProcessMethod</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptomulticoresupport">3.3.3.3.1.15. Parameter: CryptoMulticoreSupport</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoalternatejobkeymapping">3.3.3.3.1.16. Parameter: CryptoAlternateJobKeyMapping</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptojobkeymanagement">3.3.3.3.1.1. Parameter: CryptoJobKeyManagement</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptodeverrordetect">3.3.3.3.1.2. Parameter: CryptoDevErrorDetect</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptojobnum">3.3.3.3.1.3. Parameter: CryptoJobNum</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-enablestorage">3.3.3.3.1.4. Parameter: Enablestorage</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-storagemaxslicesize">3.3.3.3.1.5. Parameter: StorageMaxSliceSize</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-usekek">3.3.3.3.1.6. Parameter: UseKEK</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptolowprioritythreshold">3.3.3.3.1.7. Parameter: CryptoLowPriorityThreshold</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-storagemaxauthsize">3.3.3.3.1.8. Parameter: StorageMaxAuthSize</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-storageinfosramaddr">3.3.3.3.1.9. Parameter: StorageInfoSramAddr</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptooperatestorage">3.3.3.3.1.10. Parameter: CryptoOperatestorage</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoenableredirection">3.3.3.3.1.11. Parameter: CryptoEnableRedirection</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoasyncjobprocessmethod">3.3.3.3.1.12. Parameter: CryptoAsyncJobProcessMethod</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptomulticoresupport">3.3.3.3.1.13. Parameter: CryptoMulticoreSupport</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoinstanceid">3.3.3.3.1.14. Parameter: CryptoInstanceId</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoalternatejobkeymapping">3.3.3.3.1.15. Parameter: CryptoAlternateJobKeyMapping</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptomainfunctionperiod">3.3.3.3.1.16. Parameter: CryptoMainFunctionPeriod</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoversioninfoapi">3.3.3.3.1.17. Parameter: CryptoVersionInfoApi</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoecucpartitionref">3.3.3.3.1.18. Parameter: CryptoEcucPartitionRef</a></li>
 </ul>
 </li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#container-cryptodriverobjects">3.3.3.3.2. Container: CryptoDriverObjects</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptodriverobject">3.3.3.3.2.1. Parameter: CryptoDriverObject</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptodriverobjectid">3.3.3.3.2.2. Parameter: CryptoDriverObjectId</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoqueuesize">3.3.3.3.2.3. Parameter: CryptoQueueSize</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptodriverobjectecucpartitionref">3.3.3.3.2.4. Parameter: CryptoDriverObjectEcucPartitionRef</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoprimitivetype">3.3.3.3.2.5. Parameter: CryptoPrimitiveType</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoprimitiveref">3.3.3.3.2.6. Parameter: CryptoPrimitiveRef</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoprimitivetype">3.3.3.3.2.4. Parameter: CryptoPrimitiveType</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoprimitiveref">3.3.3.3.2.5. Parameter: CryptoPrimitiveRef</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptodriverobjectecucpartitionref">3.3.3.3.2.6. Parameter: CryptoDriverObjectEcucPartitionRef</a></li>
 </ul>
 </li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#container-cryptokeys">3.3.3.3.3. Container: CryptoKeys</a><ul>
@@ -878,27 +867,27 @@
 </li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#container-cryptokeyelements">3.3.3.3.4. Container: CryptoKeyElements</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelement">3.3.3.3.4.1. Parameter: CryptoKeyElement</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementallowpartialaccess">3.3.3.3.4.2. Parameter: CryptoKeyElementAllowPartialAccess</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementformat">3.3.3.3.4.3. Parameter: CryptoKeyElementFormat</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementid">3.3.3.3.4.4. Parameter: CryptoKeyElementId</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementinitvalue">3.3.3.3.4.5. Parameter: CryptoKeyElementInitValue</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementpersist">3.3.3.3.4.6. Parameter: CryptoKeyElementPersist</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-hsmkeytype">3.3.3.3.4.7. Parameter: HSMKeyType</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cipherblockmode">3.3.3.3.4.8. Parameter: CipherBlockMode</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-hsmecccurveid">3.3.3.3.4.9. Parameter: HsmEccCurveId</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-hsmkeyusageflag">3.3.3.3.4.10. Parameter: HsmKeyUsageFlag</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-encryptedkeyexport">3.3.3.3.4.11. Parameter: EncryptedKeyExport</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authenticatedkeyexport">3.3.3.3.4.12. Parameter: AuthenticatedKeyExport</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-keyexport">3.3.3.3.4.13. Parameter: KeyExport</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-encryptedkeyimport">3.3.3.3.4.14. Parameter: EncryptedKeyImport</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authenticatedkeyimport">3.3.3.3.4.15. Parameter: AuthenticatedKeyImport</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementreadaccess">3.3.3.3.4.16. Parameter: CryptoKeyElementReadAccess</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementsize">3.3.3.3.4.17. Parameter: CryptoKeyElementSize</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-referencekeyid">3.3.3.3.4.18. Parameter: ReferenceKeyId</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementwriteaccess">3.3.3.3.4.19. Parameter: CryptoKeyElementWriteAccess</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authenticatedexportpublickey">3.3.3.3.4.20. Parameter: AuthenticatedExportPublicKey</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authkeyidexport">3.3.3.3.4.21. Parameter: AuthKeyIdExport</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementvirtualtargetref">3.3.3.3.4.22. Parameter: CryptoKeyElementVirtualTargetRef</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementpersist">3.3.3.3.4.2. Parameter: CryptoKeyElementPersist</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementwriteaccess">3.3.3.3.4.3. Parameter: CryptoKeyElementWriteAccess</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-hsmkeytype">3.3.3.3.4.4. Parameter: HSMKeyType</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-encryptedkeyexport">3.3.3.3.4.5. Parameter: EncryptedKeyExport</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-keyexport">3.3.3.3.4.6. Parameter: KeyExport</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-encryptedkeyimport">3.3.3.3.4.7. Parameter: EncryptedKeyImport</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authenticatedkeyimport">3.3.3.3.4.8. Parameter: AuthenticatedKeyImport</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authenticatedkeyexport">3.3.3.3.4.9. Parameter: AuthenticatedKeyExport</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authenticatedexportpublickey">3.3.3.3.4.10. Parameter: AuthenticatedExportPublicKey</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authkeyidexport">3.3.3.3.4.11. Parameter: AuthKeyIdExport</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementinitvalue">3.3.3.3.4.12. Parameter: CryptoKeyElementInitValue</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementsize">3.3.3.3.4.13. Parameter: CryptoKeyElementSize</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cipherblockmode">3.3.3.3.4.14. Parameter: CipherBlockMode</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-referencekeyid">3.3.3.3.4.15. Parameter: ReferenceKeyId</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementvirtualtargetref">3.3.3.3.4.16. Parameter: CryptoKeyElementVirtualTargetRef</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-hsmkeyusageflag">3.3.3.3.4.17. Parameter: HsmKeyUsageFlag</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-hsmecccurveid">3.3.3.3.4.18. Parameter: HsmEccCurveId</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementallowpartialaccess">3.3.3.3.4.19. Parameter: CryptoKeyElementAllowPartialAccess</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementid">3.3.3.3.4.20. Parameter: CryptoKeyElementId</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementreadaccess">3.3.3.3.4.21. Parameter: CryptoKeyElementReadAccess</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementformat">3.3.3.3.4.22. Parameter: CryptoKeyElementFormat</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-encryptedkeyidimport">3.3.3.3.4.23. Parameter: EncryptedKeyIdImport</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-hsmaeadciphermode">3.3.3.3.4.24. Parameter: HsmAeadCipherMode</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-tag">3.3.3.3.4.25. Parameter: Tag</a></li>
@@ -915,40 +904,51 @@
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id2">3.3.3.3.4.36. Parameter: ExportHashAlgo</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exportsaltlength">3.3.3.3.4.37. Parameter: ExportSaltLength</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id3">3.3.3.3.4.38. Parameter: ExportHashAlgo</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exportcontext">3.3.3.3.4.39. Parameter: ExportContext</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exportmode">3.3.3.3.4.40. Parameter: ExportMode</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exportidentity">3.3.3.3.4.41. Parameter: ExportIdentity</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authenticatedkeyidimport">3.3.3.3.4.42. Parameter: AuthenticatedKeyIdImport</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-encryptedkeyidexport">3.3.3.3.4.43. Parameter: EncryptedKeyIdExport</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authdata">3.3.3.3.4.44. Parameter: AUTHData</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authdatalength">3.3.3.3.4.45. Parameter: AUTHDataLength</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-hsmkeyflag">3.3.3.3.4.46. Parameter: HsmKeyFlag</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exporthsmaeadciphermode">3.3.3.3.4.47. Parameter: ExportHsmAeadCipherMode</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id4">3.3.3.3.4.48. Parameter: ExportHsmCipherAlgo</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exportaeadinitializationvector">3.3.3.3.4.49. Parameter: ExportAeadInitializationVector</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exportaadheaderdata">3.3.3.3.4.50. Parameter: ExportAadHeaderData</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exporthsmcipherblockmode">3.3.3.3.4.51. Parameter: ExportHsmCipherBlockMode</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id5">3.3.3.3.4.52. Parameter: ExportHsmCipherAlgo</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id4">3.3.3.3.4.39. Parameter: ExportHashAlgo</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exportcontext">3.3.3.3.4.40. Parameter: ExportContext</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exportmode">3.3.3.3.4.41. Parameter: ExportMode</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exportidentity">3.3.3.3.4.42. Parameter: ExportIdentity</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authenticatedkeyidimport">3.3.3.3.4.43. Parameter: AuthenticatedKeyIdImport</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-encryptedkeyidexport">3.3.3.3.4.44. Parameter: EncryptedKeyIdExport</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authdata">3.3.3.3.4.45. Parameter: AUTHData</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-authdatalength">3.3.3.3.4.46. Parameter: AUTHDataLength</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-hsmkeyflag">3.3.3.3.4.47. Parameter: HsmKeyFlag</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exporthsmaeadciphermode">3.3.3.3.4.48. Parameter: ExportHsmAeadCipherMode</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id5">3.3.3.3.4.49. Parameter: ExportHsmCipherAlgo</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exportaeadinitializationvector">3.3.3.3.4.50. Parameter: ExportAeadInitializationVector</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exportaadheaderdata">3.3.3.3.4.51. Parameter: ExportAadHeaderData</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exporthsmcipherblockmode">3.3.3.3.4.52. Parameter: ExportHsmCipherBlockMode</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id6">3.3.3.3.4.53. Parameter: ExportHsmCipherAlgo</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exportlabel">3.3.3.3.4.54. Parameter: ExportLabel</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-exporthsmhashalgo">3.3.3.3.4.55. Parameter: ExportHsmHashAlgo</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id7">3.3.3.3.4.56. Parameter: ExportHsmCipherAlgo</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id7">3.3.3.3.4.54. Parameter: ExportInitializationVector</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-hashalgo">3.3.3.3.4.55. Parameter: HashAlgo</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-saltlength">3.3.3.3.4.56. Parameter: SaltLength</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id8">3.3.3.3.4.57. Parameter: HashAlgo</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id9">3.3.3.3.4.58. Parameter: HashAlgo</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-context">3.3.3.3.4.59. Parameter: Context</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-mode">3.3.3.3.4.60. Parameter: Mode</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-identity">3.3.3.3.4.61. Parameter: Identity</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id10">3.3.3.3.4.62. Parameter: HashAlgo</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id11">3.3.3.3.4.63. Parameter: InitializationVector</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id12">3.3.3.3.4.64. Parameter: HsmCipherAlgo</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cipheralgorithm">3.3.3.3.4.65. Parameter: CipherAlgorithm</a></li>
 </ul>
 </li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#container-cryptokeytypes">3.3.3.3.5. Container: CryptoKeyTypes</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeytype">3.3.3.3.5.1. Parameter: CryptoKeyType</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptokeyelementref">3.3.3.3.5.2. Parameter: CryptoKeyElementRef</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id13">3.3.3.3.5.3. Parameter: AUTHData</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#id14">3.3.3.3.5.4. Parameter: AUTHDataLength</a></li>
 </ul>
 </li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#container-cryptoprimitives">3.3.3.3.6. Container: CryptoPrimitives</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoprimitive">3.3.3.3.6.1. Parameter: CryptoPrimitive</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoprimitivealgorithmfamily">3.3.3.3.6.2. Parameter: CryptoPrimitiveAlgorithmFamily</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoprimitivealgorithmmode">3.3.3.3.6.3. Parameter: CryptoPrimitiveAlgorithmMode</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoprimitivealgorithmsecondaryfamily">3.3.3.3.6.4. Parameter: CryptoPrimitiveAlgorithmSecondaryFamily</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoprimitivealgorithmsecondaryfamily">3.3.3.3.6.2. Parameter: CryptoPrimitiveAlgorithmSecondaryFamily</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoprimitivealgorithmfamily">3.3.3.3.6.3. Parameter: CryptoPrimitiveAlgorithmFamily</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoprimitivealgorithmmode">3.3.3.3.6.4. Parameter: CryptoPrimitiveAlgorithmMode</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-cryptoprimitiveservice">3.3.3.3.6.5. Parameter: CryptoPrimitiveService</a></li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#container-commonpublishedinfomation">3.3.3.3.7. Container: CommonPublishedInfomation</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#container-commonpublishedinformation">3.3.3.3.7. Container: CommonPublishedInformation</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-ar-release-major-version">3.3.3.3.7.1. Parameter: Ar Release Major Version</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-ar-release-minor-version">3.3.3.3.7.2. Parameter: Ar Release Minor Version</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_2_configuration_en.html#parameter-ar-release-revision-version">3.3.3.3.7.3. Parameter: Ar Release Revision Version</a></li>
@@ -1000,15 +1000,25 @@
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-efuseoperate">3.3.4.2.19. Crypto_EfuseOperate</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-lifecycleoperate">3.3.4.2.20. Crypto_LifecycleOperate</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-autosenseoperate">3.3.4.2.21. Crypto_AutosenseOperate</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-installkeyelement">3.3.4.2.22. Crypto_InstallKeyElement</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-importkeyelementfromfls">3.3.4.2.23. Crypto_ImportKeyElementFromFls</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-getkeyidinimage">3.3.4.2.24. Crypto_GetKeyIdInImage</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-gethsmversion">3.3.4.2.25. Crypto_GetHsmVersion</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#log-hsmsramlogsizeget">3.3.4.2.26. Log_HsmSramLogSizeGet</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#log-hsmflashlogsizeget">3.3.4.2.27. Log_HsmFlashLogSizeGet</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#log-hsmlogread">3.3.4.2.28. Log_HsmLogRead</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#log-hsmlogpartformat">3.3.4.2.29. Log_HsmLogPartFormat</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#log-hsmlogwriteflash">3.3.4.2.30. Log_HsmLogWriteFlash</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-firmwarerecypto">3.3.4.2.22. Crypto_FirmwareRecypto</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-installkeyelement">3.3.4.2.23. Crypto_InstallKeyElement</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-importkeyelementfromfls">3.3.4.2.24. Crypto_ImportKeyElementFromFls</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-getkeyidinimage">3.3.4.2.25. Crypto_GetKeyIdInImage</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-gethsmversion">3.3.4.2.26. Crypto_GetHsmVersion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-provisionsetmode">3.3.4.2.27. Crypto_ProvisionSetMode</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-provisionfinish">3.3.4.2.28. Crypto_ProvisionFinish</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#crypto-provisionefuse">3.3.4.2.29. Crypto_ProvisionEfuse</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#provision-imageefuse">3.3.4.2.30. Provision_ImageEfuse</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#provision-getlifecycle">3.3.4.2.31. Provision_GetLifecycle</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#provision-keepreset">3.3.4.2.32. Provision_KeepReset</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#provision-setmode">3.3.4.2.33. Provision_SetMode</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#provision-getpartitontable">3.3.4.2.34. Provision_GetPartitonTable</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#log-hsmsramlogsizeget">3.3.4.2.35. Log_HsmSramLogSizeGet</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#log-hsmflashlogsizeget">3.3.4.2.36. Log_HsmFlashLogSizeGet</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#log-hsmlogread">3.3.4.2.37. Log_HsmLogRead</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#log-hsmlogpartformat">3.3.4.2.38. Log_HsmLogPartFormat</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#log-hsmlogwriteflash">3.3.4.2.39. Log_HsmLogWriteFlash</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#log-hsmflashhasheader">3.3.4.2.40. Log_HsmFlashHasHeader</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_3_api_en.html#callback-notifications">3.3.4.3. Callback Notifications</a></li>
@@ -1055,12 +1065,24 @@
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#cryptojobnum-configuration-descriptions">3.3.5.6.2.2. CryptoJobNum Configuration Descriptions</a></li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#hsm-log-function-convention">3.3.5.6.3. HSM Log Function Convention</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#hardware-resources">3.3.5.6.3.1. Hardware Resources</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#erase-log-partition">3.3.5.6.3.2. Erase Log Partition</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#write-the-log-from-sram-to-flash">3.3.5.6.3.3. Write the log from SRAM to flash.</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#abnormal-log">3.3.5.6.3.4. Abnormal Log</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#api-usage-notes">3.3.5.6.3.5. API Usage Notes</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#key-import-and-export-parameter-convention">3.3.5.6.3. Key Import and Export Parameter Convention</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#keymaterial-layout-of-imported-parameter-for-key-management">3.3.5.6.3.1. KeyMaterial Layout of Imported Parameter for Key Management</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#auth-tag-layout-in-key-management-input-parameters">3.3.5.6.3.2. Auth Tag Layout in Key Management Input Parameters</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#gcm-cipher-tag-arrangement">3.3.5.6.3.3. gcm Cipher tag arrangement</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#keystore-function-convention">3.3.5.6.4. KeyStore Function Convention</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#hsm-log-function-convention">3.3.5.6.5. HSM Log Function Convention</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#hardware-resources">3.3.5.6.5.1. Hardware Resources</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#erase-log-partition">3.3.5.6.5.2. Erase Log Partition</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#write-the-log-from-sram-to-flash">3.3.5.6.5.3. Write the log from SRAM to flash.</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#abnormal-log">3.3.5.6.5.4. Abnormal Log</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#api-usage-notes">3.3.5.6.5.5. API Usage Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#provision-feature-limitations-and-remarks">3.3.5.6.6. Provision Feature: Limitations and Remarks</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#efuse-operations">3.3.5.6.6.1. Efuse operations</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#id1">3.3.5.6.6.2. API Usage Notes</a></li>
 </ul>
 </li>
 </ul>
@@ -1124,7 +1146,7 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/dio/mcu_mcallcdd_dio_2_configuration_en.html#container-commonpublishedinfomation">3.4.3.3.3. Container: CommonPublishedInfomation</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/dio/mcu_mcallcdd_dio_2_configuration_en.html#container-commonpublishedinformation">3.4.3.3.3. Container: CommonPublishedInformation</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/dio/mcu_mcallcdd_dio_2_configuration_en.html#parameter-ar-release-major-version">3.4.3.3.3.1. Parameter: Ar Release Major Version</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/dio/mcu_mcallcdd_dio_2_configuration_en.html#parameter-ar-release-minor-version">3.4.3.3.3.2. Parameter: Ar Release Minor Version</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/dio/mcu_mcallcdd_dio_2_configuration_en.html#parameter-ar-release-revision-version">3.4.3.3.3.3. Parameter: Ar Release Revision Version</a></li>
@@ -1161,6 +1183,7 @@
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/dio/mcu_mcallcdd_dio_3_api_en.html#dio-writechannelgroup">3.4.4.2.6. Dio_WriteChannelGroup</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/dio/mcu_mcallcdd_dio_3_api_en.html#dio-getversioninfo">3.4.4.2.7. Dio_GetVersionInfo</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/dio/mcu_mcallcdd_dio_3_api_en.html#dio-flipchannel">3.4.4.2.8. Dio_FlipChannel</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/dio/mcu_mcallcdd_dio_3_api_en.html#dio-maskedwriteport">3.4.4.2.9. Dio_MaskedWritePort</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/dio/mcu_mcallcdd_dio_3_api_en.html#callback-notifications">3.4.4.3. Callback Notifications</a></li>
@@ -1262,7 +1285,7 @@
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_2_configuration_en.html#reference-ethctrlecucpartitionref">3.5.3.3.5.10. Reference: EthCtrlEcucPartitionRef</a></li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlcethctrlvendorspecificonfig">3.5.3.3.6. Container: EthCtrlCEthCtrlVendorSpecificonfig</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlvendorspecific">3.5.3.3.6. Container: EthCtrlVendorSpecific</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfiggeneral">3.5.3.3.7. Container: EthCtrlConfigGeneral</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethduplexmode">3.5.3.3.7.1. Parameter: EthDuplexMode</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethtimestamprequiredaccuracy">3.5.3.3.7.2. Parameter: EthTimeStampRequiredAccuracy</a></li>
@@ -1455,11 +1478,10 @@
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_3_api_en.html#scheduling-functions">3.5.4.4. Scheduling Functions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_3_api_en.html#interrupt-handlings">3.5.4.5. Interrupt Handlings</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_3_api_en.html#exclusive-zones">3.5.4.6. Exclusive Zones</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_3_api_en.html#error-classification">3.5.4.7. Error Classification</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_3_api_en.html#error-classification-for-dets">3.5.4.7.1. Error Classification for DETs</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_3_api_en.html#error-classification-for-dems">3.5.4.7.2. Error Classification for DEMs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_3_api_en.html#exclusive-zones">3.5.4.5. Exclusive Zones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_3_api_en.html#error-classification">3.5.4.6. Error Classification</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_3_api_en.html#error-classification-for-dets">3.5.4.6.1. Error Classification for DETs</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/eth/mcu_mcallcdd_eth_3_api_en.html#error-classification-for-dems">3.5.4.6.2. Error Classification for DEMs</a></li>
 </ul>
 </li>
 </ul>
@@ -1555,7 +1577,6 @@
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/pwm/mcu_mcallcdd_pwm_4_integration_en.html#sequence">3.6.5.3. Sequence</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/pwm/mcu_mcallcdd_pwm_4_integration_en.html#memmap">3.6.5.4. Memmap</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/pwm/mcu_mcallcdd_pwm_4_integration_en.html#multicore">3.6.5.5. Multicore</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/pwm/mcu_mcallcdd_pwm_4_integration_en.html#other">3.6.5.6. Other</a></li>
 </ul>
 </li>
 </ul>
@@ -1614,7 +1635,7 @@
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_2_configuration_en.html#parameter-flsmaxwritenormalmode">3.7.3.3.2.7. Parameter: FlsMaxWriteNormalMode</a></li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_2_configuration_en.html#container-commonpublishedinfomation">3.7.3.3.3. Container: CommonPublishedInfomation</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_2_configuration_en.html#container-commonpublishedinformation">3.7.3.3.3. Container: CommonPublishedInformation</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_2_configuration_en.html#ar-release-major-version">3.7.3.3.3.1. Ar Release Major Version</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_2_configuration_en.html#ar-release-minor-version">3.7.3.3.3.2. Ar Release Minor Version</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_2_configuration_en.html#ar-release-revision-version">3.7.3.3.3.3. Ar Release Revision Version</a></li>
@@ -1677,7 +1698,7 @@
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#example-flsmemcfg">3.7.5.1.5. Example: FlsMemCfg</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#example-flsmeminfo">3.7.5.1.6. Example: FlsMemInfo</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#example-flslldcfg">3.7.5.1.7. Example: FlsLldCfg</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#example-how-to-change-the-configuration-of-the-xspi-controller">3.7.5.1.8. Example: How to Change the Configuration of the xspi Controller</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#example-how-to-change-the-configuration-of-the-xspi-controller">3.7.5.1.8. Example: How to Change the Configuration of the Xspi Controller</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#changing-controller-output-clk-frequency">3.7.5.1.8.1. Changing Controller Output clk Frequency</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#using-the-interrupt-mode">3.7.5.1.8.2. Using the Interrupt Mode</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#time-sequence-adjustment-configurations">3.7.5.1.8.3. Time Sequence Adjustment Configurations</a></li>
@@ -1687,17 +1708,17 @@
 </li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#example-how-to-adapt-a-new-flash-particle">3.7.5.1.9. Example: How to Adapt a New Flash Particle</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#adding-a-new-flsmemcfg-node">3.7.5.1.9.1. Adding a New FlsMemCfg Node</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#adding-a-new-flsmeminfo-node">3.7.5.1.9.2. Adding a New flsMemInfo Node</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#adding-a-new-flsmeminfo-node">3.7.5.1.9.2. Adding a New FlsMemInfo Node</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#selecting-the-specified-flash-particle">3.7.5.1.9.3. Selecting the Specified Flash Particle</a></li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#example-how-to-configure-the-setcor-size-to-4k">3.7.5.1.10. Example: How to Configure the Setcor Size to 4K</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#example-how-to-configure-flash-compatibility">3.7.5.1.11. Example: How to configure flash compatibility.</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#example-how-to-configure-the-fls-sector-size-to-4k">3.7.5.1.10. Example: How to Configure the Fls Sector Size to 4K</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#example-how-to-configure-flash-compatibility">3.7.5.1.11. Example: How to configure Flash compatibility.</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#example-how-to-configure-nodqs-flash">3.7.5.1.12. Example: How to configure NoDqs Flash.</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#example-how-to-configure-qspi-flash">3.7.5.1.13. Example: How to configure Qspi Flash.</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#configuration-notes">3.7.5.1.14. Configuration Notes</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#ensuring-the-sector-size-configuration-is-consistent">3.7.5.1.14.1. Ensuring the Sector Size Configuration is Consistent</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#ensuring-the-selected-flash-configuration-is-consistent-with-the-actual-board">3.7.5.1.14.2. Ensuring the Selected flash Configuration is Consistent with the Actual Board</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#ensuring-the-selected-flash-configuration-is-consistent-with-the-actual-board">3.7.5.1.14.2. Ensuring the Selected Flash Configuration is Consistent with the Actual Board</a></li>
 </ul>
 </li>
 </ul>
@@ -1710,8 +1731,8 @@
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#memmap">3.7.5.4. Memmap</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#fls-write-protection">3.7.5.5. Fls write protection</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#multicore-support">3.7.5.6. Multicore Support</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#multicore-support">3.7.5.5. Multicore Support</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#fls-write-protection">3.7.5.6. FLS write protection</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration_en.html#other">3.7.5.7. Other</a></li>
 </ul>
 </li>
@@ -1746,39 +1767,50 @@
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-gptchannelconfigset">3.8.3.3.1. Container: GptChannelConfigSet</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-gptchannelconfiguration">3.8.3.3.2. Container: GptChannelConfiguration</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptchannelid">3.8.3.3.2.1. Parameter: GptChannelId</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptchannelmode">3.8.3.3.2.2. Parameter: GptChannelMode</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptchanneltickvaluemax">3.8.3.3.2.3. Parameter: GptChannelTickValueMax</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptnotification">3.8.3.3.2.4. Parameter: GptNotification</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#reference-gptchannelecucpartitionref">3.8.3.3.2.5. Reference: GptChannelEcucPartitionRef</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-gpthwinstances">3.8.3.3.2.6. Container: GptHwInstances</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gpthwinstance">3.8.3.3.2.7. Parameter: GptHwInstance</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-gpthwchannels">3.8.3.3.2.8. Container: GptHwChannels</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gpthwchannels">3.8.3.3.2.9. Parameter: GptHwChannels</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-gptconfigurationofoptapiservices">3.8.3.3.2.10. Container: GptConfigurationOfOptApiServices</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptdeinitapi">3.8.3.3.2.11. Parameter: GptDeinitApi</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptenabledisablenotificationapi">3.8.3.3.2.12. Parameter: GptEnableDisableNotificationApi</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gpttimeelapsedapi">3.8.3.3.2.13. Parameter: GptTimeElapsedApi</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gpttimeremainingapi">3.8.3.3.2.14. Parameter: GptTimeRemainingApi</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptversioninfoapi">3.8.3.3.2.15. Parameter: GptVersionInfoApi</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptpredeftimerfunctionalityapi">3.8.3.3.2.16. Parameter: GptPredefTimerFunctionalityApi</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-instance">3.8.3.3.2.2. Parameter: Instance</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-channel">3.8.3.3.2.3. Parameter: Channel</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptchannelmode">3.8.3.3.2.4. Parameter: GptChannelMode</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptchanneltickvaluemax">3.8.3.3.2.5. Parameter: GptChannelTickValueMax</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptnotification">3.8.3.3.2.6. Parameter: GptNotification</a></li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-gptdriverconfiguration">3.8.3.3.3. Container: GptDriverConfiguration</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptdeverrordetect">3.8.3.3.3.1. Parameter: GptDevErrorDetect</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptpredeftimer100us32bitenable">3.8.3.3.3.2. Parameter: GptPredefTimer100us32bitEnable</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptpredeftimer1usenablinggrade">3.8.3.3.3.3. Parameter: GptPredefTimer1usEnablingGrade</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#reference-gptecucpartitionref">3.8.3.3.3.4. Reference: GptEcucPartitionRef</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-gptconfigurationofoptapiservices">3.8.3.3.3. Container: GptConfigurationOfOptApiServices</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptdeinitapi">3.8.3.3.3.1. Parameter: GptDeinitApi</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptenabledisablenotificationapi">3.8.3.3.3.2. Parameter: GptEnableDisableNotificationApi</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gpttimeelapsedapi">3.8.3.3.3.3. Parameter: GptTimeElapsedApi</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gpttimeremainingapi">3.8.3.3.3.4. Parameter: GptTimeRemainingApi</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptversioninfoapi">3.8.3.3.3.5. Parameter: GptVersionInfoApi</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptpredeftimerfunctionalityapi">3.8.3.3.3.6. Parameter: GptPredefTimerFunctionalityApi</a></li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-commonpublishedinfomation">3.8.3.3.4. Container: CommonPublishedInfomation</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#ar-release-major-version">3.8.3.3.4.1. Ar Release Major Version</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#ar-release-minor-version">3.8.3.3.4.2. Ar Release Minor Version</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#ar-release-revision-version">3.8.3.3.4.3. Ar Release Revision Version</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#vendor-id">3.8.3.3.4.4. Vendor Id</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#module-id">3.8.3.3.4.5. Module Id</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#sw-major-version">3.8.3.3.4.6. Sw Major Version</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#sw-minor-version">3.8.3.3.4.7. Sw Minor Version</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#sw-patch-version">3.8.3.3.4.8. Sw Patch Version</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-gptdriverconfiguration">3.8.3.3.4. Container: GptDriverConfiguration</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gptdeverrordetect">3.8.3.3.4.1. Parameter: GptDevErrorDetect</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-gptpredeftimerconfiguration">3.8.3.3.5. Container: GptPredefTimerConfiguration</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-gptpredeftimer-1us-16bit">3.8.3.3.5.1. Container: GptPredefTimer_1us_16Bit</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gpthwinstance">3.8.3.3.5.2. Parameter: GptHwInstance</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#parameter-gpthwchannel">3.8.3.3.5.3. Parameter: GptHwChannel</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-gptpredeftimer-1us-24bit">3.8.3.3.5.4. Container: GptPredefTimer_1us_24Bit</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#id1">3.8.3.3.5.5. Parameter: GptHwInstance</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#id2">3.8.3.3.5.6. Parameter: GptHwChannel</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-gptpredeftimer-1us-32bit">3.8.3.3.5.7. Container: GptPredefTimer_1us_32Bit</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#id3">3.8.3.3.5.8. Parameter: GptHwInstance</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#id4">3.8.3.3.5.9. Parameter: GptHwChannel</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-gptpredeftimer-100us-32bit">3.8.3.3.5.10. Container: GptPredefTimer_100us_32Bit</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#id5">3.8.3.3.5.11. Parameter: GptHwInstance</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#id6">3.8.3.3.5.12. Parameter: GptHwChannel</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#container-commonpublishedinfomation">3.8.3.3.6. Container: CommonPublishedInfomation</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#ar-release-major-version">3.8.3.3.6.1. Ar Release Major Version</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#ar-release-minor-version">3.8.3.3.6.2. Ar Release Minor Version</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#ar-release-revision-version">3.8.3.3.6.3. Ar Release Revision Version</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#vendor-id">3.8.3.3.6.4. Vendor Id</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#module-id">3.8.3.3.6.5. Module Id</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#sw-major-version">3.8.3.3.6.6. Sw Major Version</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#sw-minor-version">3.8.3.3.6.7. Sw Minor Version</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/gpt/mcu_mcallcdd_gpt_2_configuration_en.html#sw-patch-version">3.8.3.3.6.8. Sw Patch Version</a></li>
 </ul>
 </li>
 </ul>
@@ -1966,7 +1998,7 @@
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_2_configuration_en.html#parameter-clockrate">3.10.3.3.6.4. Parameter: ClockRate</a></li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_2_configuration_en.html#container-commonpublishedinfomation">3.10.3.3.7. Container: CommonPublishedInfomation</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_2_configuration_en.html#container-commonpublishedinformation">3.10.3.3.7. Container: CommonPublishedInformation</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_2_configuration_en.html#parameter-ar-release-major-version">3.10.3.3.7.1. Parameter: Ar Release Major Version</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_2_configuration_en.html#parameter-ar-release-minor-version">3.10.3.3.7.2. Parameter: Ar Release Minor Version</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_2_configuration_en.html#parameter-ar-release-revision-version">3.10.3.3.7.3. Parameter: Ar Release Revision Version</a></li>
@@ -1981,7 +2013,7 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html">3.10.4. API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html">3.10.4. Application Programming Interface (API)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html#types">3.10.4.1. Types</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html#imported-types">3.10.4.1.1. Imported Types</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html#type-definitions">3.10.4.1.2. Type Definitions</a><ul>
@@ -2003,9 +2035,8 @@
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html#mcu-getresetreason">3.10.4.2.6. Mcu_GetResetReason</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html#mcu-getresetrawvalue">3.10.4.2.7. Mcu_GetResetRawValue</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html#mcu-performreset">3.10.4.2.8. Mcu_PerformReset</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html#mcu-setmode">3.10.4.2.9. Mcu_SetMode</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html#mcu-getversioninfo">3.10.4.2.10. Mcu_GetVersionInfo</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html#mcu-getramstate">3.10.4.2.11. Mcu_GetRamState</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html#mcu-getversioninfo">3.10.4.2.9. Mcu_GetVersionInfo</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html#mcu-getramstate">3.10.4.2.10. Mcu_GetRamState</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_3_api_en.html#callback-notifications">3.10.4.3. Callback Notifications</a></li>
@@ -2021,14 +2052,14 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration_en.html">3.10.5. Integration Guide</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration_en.html#configurations">3.10.5.1. Configurations</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration_en.html#example-steps-to-configure-an-mcu-clock">3.10.5.1.1. Example: Steps to Configure an MCU Clock</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration_en.html#example-steps-to-configure-an-mcu-clock">3.10.5.1.1. Example: Steps to Configure an Mcu Clock</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration_en.html#example-step-to-enable-mcu-reset">3.10.5.1.2. Example: Step to enable Mcu Reset</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration_en.html#initialization-and-scheduling">3.10.5.2. Initialization and Scheduling</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration_en.html#sequence">3.10.5.3. Sequence</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration_en.html#mcu-initialization-services">3.10.5.3.1. MCU initialization services</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration_en.html#mcu-perform-reset-api">3.10.5.3.2. MCU Perform Reset Api</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration_en.html#mcu-initialization-services">3.10.5.3.1. Mcu initialization services</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration_en.html#mcu-perform-reset-api">3.10.5.3.2. Mcu Perform Reset Api</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration_en.html#memmap">3.10.5.4. Memmap</a></li>
@@ -2118,7 +2149,7 @@
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/port/mcu_mcallcdd_port_2_configuration_en.html#parameter-portpowergroup12">3.11.3.3.4.13. Parameter: PortPowerGroup12</a></li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/port/mcu_mcallcdd_port_2_configuration_en.html#container-commonpublishedinfomation">3.11.3.3.5. Container: CommonPublishedInfomation</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/port/mcu_mcallcdd_port_2_configuration_en.html#container-commonpublishedinformation">3.11.3.3.5. Container: CommonPublishedInformation</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/port/mcu_mcallcdd_port_2_configuration_en.html#ar-release-major-version">3.11.3.3.5.1. Ar Release Major Version</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/port/mcu_mcallcdd_port_2_configuration_en.html#ar-release-minor-version">3.11.3.3.5.2. Ar Release Minor Version</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/port/mcu_mcallcdd_port_2_configuration_en.html#ar-release-revision-version">3.11.3.3.5.3. Ar Release Revision Version</a></li>
@@ -2133,7 +2164,7 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/port/mcu_mcallcdd_port_3_api_en.html">3.11.4. API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/port/mcu_mcallcdd_port_3_api_en.html">3.11.4. Application Programming Interface (API)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/port/mcu_mcallcdd_port_3_api_en.html#types">3.11.4.1. Types</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/port/mcu_mcallcdd_port_3_api_en.html#imported-types">3.11.4.1.1. Imported Types</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/port/mcu_mcallcdd_port_3_api_en.html#type-definitions">3.11.4.1.2. Type Definitions</a><ul>
@@ -2335,8 +2366,7 @@
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/spi/mcu_mcallcdd_spi_3_api_en.html#id1">3.12.4.4.1. Spi_MainFunction_Handling</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/spi/mcu_mcallcdd_spi_3_api_en.html#interrupt-handlings">3.12.4.5. Interrupt Handlings</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/spi/mcu_mcallcdd_spi_3_api_en.html#exclusive-zones">3.12.4.6. Exclusive Zones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/spi/mcu_mcallcdd_spi_3_api_en.html#exclusive-zones">3.12.4.5. Exclusive Zones</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/spi/mcu_mcallcdd_spi_4_integration_en.html">3.12.5. Integration Guidance</a><ul>
@@ -2359,7 +2389,7 @@
 </li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/spi/mcu_mcallcdd_spi_4_integration_en.html#spisequence-page">3.12.5.1.6. SpiSequence Page</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/spi/mcu_mcallcdd_spi_4_integration_en.html#id1">3.12.5.1.6.1. General</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/spi/mcu_mcallcdd_spi_4_integration_en.html#spijobassigment">3.12.5.1.6.2. SpiJobAssigment</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/spi/mcu_mcallcdd_spi_4_integration_en.html#spijobassignment">3.12.5.1.6.2. SpiJobAssignment</a></li>
 </ul>
 </li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/spi/mcu_mcallcdd_spi_4_integration_en.html#publishedinformation-page">3.12.5.1.7. PublishedInformation Page</a></li>
@@ -2516,8 +2546,8 @@
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_3_api_en.html#callback-notifications">3.13.4.3. Callback Notifications</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_3_api_en.html#scheduling-functions">3.13.4.4. Scheduling Functions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_3_api_en.html#interrupt-handlings">3.13.4.5. Interrupt Handlings</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_3_api_en.html#exclusive-zones">3.13.4.6. Exclusive Zones</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_3_api_en.html#interrupt-handling">3.13.4.5. Interrupt Handling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_3_api_en.html#exclusive-area">3.13.4.6. Exclusive Area</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_3_api_en.html#error-classification">3.13.4.7. Error Classification</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_3_api_en.html#error-classification-for-dets">3.13.4.7.1. Error Classification for DETs</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_3_api_en.html#error-classification-for-dems">3.13.4.7.2. Error Classification for DEMs</a></li>
@@ -2532,8 +2562,8 @@
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_4_integration_en.html#initialization-and-scheduling">3.13.5.2. Initialization and Scheduling</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_4_integration_en.html#sequence">3.13.5.3. Sequence</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_4_integration_en.html#watchdog-refresh-trigger-conditions-and-mode-switching">3.13.5.3.1. Watchdog Refresh Trigger Conditions and Mode Switching</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_4_integration_en.html#watchdog-driver-and-hardware-interaction">3.13.5.3.2. Watchdog Driver and Hardware Interaction</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_4_integration_en.html#watchdog-refresh-trigger-conditions-and-mode-switching">3.13.5.3.1. WatchDog Refresh Trigger Conditions and Mode Switching</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_4_integration_en.html#watchdog-driver-and-hardware-interaction">3.13.5.3.2. WatchDog Driver and Hardware Interaction</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_4_integration_en.html#memmap">3.13.5.4. Memmap</a></li>
@@ -2543,7 +2573,7 @@
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_4_integration_en.html#notes">3.13.5.6.2. Notes</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_4_integration_en.html#eb-configuration-wdgenableflushbyself-enabled">3.13.5.6.2.1. EB Configuration: WdgEnableFlushByself Enabled</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_4_integration_en.html#eb-configuration-wdgenableflushbyself-disabled">3.13.5.6.2.2. EB Configuration: WdgEnableFlushByself Disabled</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_4_integration_en.html#handling-wdg-timeout-events">3.13.5.6.2.3. Handling WDG Timeout Events</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_4_integration_en.html#handling-watchdog-timeout-due-to-not-being-refreshed">3.13.5.6.2.3. Handling WatchDog timeout due to not being refreshed</a></li>
 </ul>
 </li>
 </ul>
@@ -2570,21 +2600,18 @@
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#attrindex">3.14.2.1.6. AttrIndex</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-dump-type">3.14.2.1.7. MPU_Dump_Type</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#dumpdata">3.14.2.1.8. DumpData</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#function-definitions">3.14.2.2. Function Definitions</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-init">3.14.2.2.1. MPU_Init</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-deinit">3.14.2.2.2. MPU_Deinit</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-enablecontroller">3.14.2.2.3. MPU_EnableController</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-disablecontroller">3.14.2.2.4. MPU_DisableController</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-enableregion">3.14.2.2.5. MPU_EnableRegion</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-disableregion">3.14.2.2.6. MPU_DisableRegion</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-setregionaddr">3.14.2.2.7. MPU_SetRegionAddr</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-setregionaccesspermission">3.14.2.2.8. MPU_SetRegionAccessPermission</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-selectregiontattr">3.14.2.2.9. MPU_SelectRegiontAttr</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-setregionshareability">3.14.2.2.10. MPU_SetRegionShareability</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-setregionexecutable">3.14.2.2.11. MPU_SetRegionExecutable</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-dump">3.14.2.2.12. MPU_Dump</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-init">3.14.2.1.9. MPU_Init</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-deinit">3.14.2.1.10. MPU_Deinit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-enablecontroller">3.14.2.1.11. MPU_EnableController</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-disablecontroller">3.14.2.1.12. MPU_DisableController</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-enableregion">3.14.2.1.13. MPU_EnableRegion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-disableregion">3.14.2.1.14. MPU_DisableRegion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-setregionaddr">3.14.2.1.15. MPU_SetRegionAddr</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-setregionaccesspermission">3.14.2.1.16. MPU_SetRegionAccessPermission</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-selectregiontattr">3.14.2.1.17. MPU_SelectRegiontAttr</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-setregionshareability">3.14.2.1.18. MPU_SetRegionShareability</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-setregionexecutable">3.14.2.1.19. MPU_SetRegionExecutable</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_cpusys/mcu_mcalcdd_mpu_api_en.html#mpu-dump">3.14.2.1.20. MPU_Dump</a></li>
 </ul>
 </li>
 </ul>
@@ -2742,7 +2769,7 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/index.html">3.17. pvt</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/index.html">3.17. PVT User Manual</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_0_introduction_en.html">3.17.1. Introduction</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_0_introduction_en.html#scope">3.17.1.1. Scope</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_0_introduction_en.html#abbreviations">3.17.1.2. Abbreviations</a></li>
@@ -2751,13 +2778,13 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_1_overview_en.html">3.17.2. Overview</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_1_overview_en.html#assumptions-and-limitations">3.17.2.1. Assumptions and Limitations</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_1_overview_en.html#denpendencies">3.17.2.2. Denpendencies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_1_overview_en.html#dependencies">3.17.2.2. Dependencies</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_1_overview_en.html#file-structure">3.17.2.3. File Structure</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_1_overview_en.html#file-list">3.17.2.3.1. File List</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_1_overview_en.html#descriptions">3.17.2.4. Descriptions</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_1_overview_en.html#sensor">3.17.2.4.1. Sensor</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_1_overview_en.html#sensor-illustration">3.17.2.4.1. Sensor illustration</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_1_overview_en.html#sensor-reading">3.17.2.4.2. Sensor Reading</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_1_overview_en.html#hardware-alarm">3.17.2.4.3. Hardware Alarm</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_1_overview_en.html#software-alarm">3.17.2.4.4. Software Alarm</a></li>
@@ -2802,15 +2829,15 @@
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#id8">3.17.3.3.3.9. Parameter: LowSoft</a></li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#container-commonpublishedinfomation">3.17.3.3.4. Container: CommonPublishedInfomation</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-ar-release-major-version">3.17.3.3.4.1. Parameter: Ar Release Major Version</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-ar-release-minor-version">3.17.3.3.4.2. Parameter: Ar Release Minor Version</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-ar-release-revision-version">3.17.3.3.4.3. Parameter: Ar Release Revision Version</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#container-commonpublishedinformation">3.17.3.3.4. Container: CommonPublishedInformation</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-autosar-release-major-version">3.17.3.3.4.1. Parameter: Autosar Release Major Version</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-autosar-release-minor-version">3.17.3.3.4.2. Parameter: Autosar Release Minor Version</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-autosar-release-revision-version">3.17.3.3.4.3. Parameter: Autosar Release Revision Version</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-vendor-id">3.17.3.3.4.4. Parameter: Vendor Id</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-module-id">3.17.3.3.4.5. Parameter: Module Id</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-sw-major-version">3.17.3.3.4.6. Parameter: Sw Major Version</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-sw-minor-version">3.17.3.3.4.7. Parameter: Sw Minor Version</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-sw-patch-version">3.17.3.3.4.8. Parameter: Sw Patch Version</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-software-major-version">3.17.3.3.4.6. Parameter: Software Major Version</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-software-minor-version">3.17.3.3.4.7. Parameter: Software Minor Version</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_2_configuration_en.html#parameter-software-patch-version">3.17.3.3.4.8. Parameter: Software Patch Version</a></li>
 </ul>
 </li>
 </ul>
@@ -2839,7 +2866,7 @@
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_3_api_en.html#scheduled-functions">3.17.4.4. Scheduled Functions</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_3_api_en.html#interrupt-handling">3.17.4.5. Interrupt Handling</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_3_api_en.html#excusive-zone">3.17.4.6. Excusive Zone</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_3_api_en.html#exclusive-zone">3.17.4.6. Exclusive Zone</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_3_api_en.html#error-classification">3.17.4.7. Error Classification</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_3_api_en.html#det-error">3.17.4.7.1. DET Error</a></li>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_3_api_en.html#dem-error">3.17.4.7.2. DEM Error</a></li>
@@ -2849,9 +2876,9 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_4_integration_en.html">3.17.5. Integration Guide</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_4_integration_en.html#configurations">3.17.5.1. Configurations</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_4_integration_en.html#example-general">3.17.5.1.1. Example: General</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_4_integration_en.html#example-tsmapconfig">3.17.5.1.2. Example: TsMapConfig</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_4_integration_en.html#example-vmmapconfig">3.17.5.1.3. Example: VmMapConfig</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_4_integration_en.html#general">3.17.5.1.1. General</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_4_integration_en.html#tsmapconfig">3.17.5.1.2. TsMapConfig</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_4_integration_en.html#vmmapconfig">3.17.5.1.3. VmMapConfig</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_4_integration_en.html#initialization">3.17.5.2. Initialization</a></li>
@@ -2908,7 +2935,7 @@
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_2_configuration_en.html#parameter-bufsize">3.18.3.3.2.9. Parameter: BufSize</a></li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_2_configuration_en.html#container-commonpublishedinfomation">3.18.3.3.3. Container: CommonPublishedInfomation</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_2_configuration_en.html#container-commonpublishedinformation">3.18.3.3.3. Container: CommonPublishedInformation</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_2_configuration_en.html#parameter-ar-release-major-version">3.18.3.3.3.1. Parameter: Ar Release Major Version</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_2_configuration_en.html#parameter-ar-release-minor-version">3.18.3.3.3.2. Parameter: Ar Release Minor Version</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_2_configuration_en.html#parameter-ar-release-revision-version">3.18.3.3.3.3. Parameter: Ar Release Revision Version</a></li>
@@ -2969,7 +2996,8 @@
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_4_integration_en.html#initialization-and-scheduling">3.18.5.2. Initialization and Scheduling</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_4_integration_en.html#sequence-diagrams">3.18.5.3. Sequence Diagrams</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_4_integration_en.html#sending-data-with-interrupt-receive">3.18.5.3.1. Sending Data with Interrupt Receive</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_4_integration_en.html#sending-data-with-poll-receive">3.18.5.3.1. Sending Data with Poll Receive</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_4_integration_en.html#sending-data-with-interrupt-receive">3.18.5.3.2. Sending Data with Interrupt Receive</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_4_integration_en.html#memory-mapping">3.18.5.4. Memory Mapping</a></li>
@@ -3104,7 +3132,8 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_uart/mcu_mcallcdd_uart_4_integration_en.html#asynchronous-variable-length-data-reception-notes">3.19.5.6. Asynchronous Variable-Length Data Reception Notes.</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_uart/mcu_mcallcdd_uart_4_integration_en.html#asynchronous-data-receive-notes">3.19.5.6. Asynchronous Data Receive Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_uart/mcu_mcallcdd_uart_4_integration_en.html#asynchronous-data-transmit-notes">3.19.5.7. Asynchronous Data Transmit Notes</a></li>
 </ul>
 </li>
 </ul>
@@ -3206,13 +3235,10 @@
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#i2c-init">3.21.4.1. I2c_Init</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#i2c-deinit">3.21.4.2. I2c_DeInit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#i2c-syncdatatrans">3.21.4.3. I2c_SyncDataTrans</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#id1">3.21.4.4. I2c_Init</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#id2">3.21.4.5. I2c_DeInit</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#id3">3.21.4.6. I2c_SyncDataTrans</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#i2c-syncmultidatatrans">3.21.4.7. I2c_SyncMultiDataTrans</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#i2c-asyncdatatrans">3.21.4.8. I2c_AsyncDataTrans</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#i2c-statusget">3.21.4.9. I2c_StatusGet</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#i2c-getversioninfo">3.21.4.10. I2c_GetVersionInfo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#i2c-syncmultidatatrans">3.21.4.4. I2c_SyncMultiDataTrans</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#i2c-asyncdatatrans">3.21.4.5. I2c_AsyncDataTrans</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#i2c-statusget">3.21.4.6. I2c_StatusGet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_3_api_en.html#i2c-getversioninfo">3.21.4.7. I2c_GetVersionInfo</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/cdd_i2c/mcu_mcallcdd_i2c_4_integration_en.html">3.21.5. Integration Guide</a><ul>
@@ -3246,7 +3272,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_1_overview_en.html">3.22.2. Overview</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_1_overview_en.html#assumptions-and-limitations">3.22.2.1. Assumptions and Limitations</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_1_overview_en.html#dependencies">3.22.2.2. Dependencies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_1_overview_en.html#description">3.22.2.2. Description</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_1_overview_en.html#file-structure">3.22.2.3. File Structure</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_1_overview_en.html#file-list">3.22.2.3.1. File List</a></li>
 </ul>
@@ -3256,13 +3282,13 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html">3.22.3. Configuration Descriptions</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html#configuration-concept">3.22.3.1. Configuration Concept</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html#classification">3.22.3.1.1. Classification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html#variant">3.22.3.1.2. Variant</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html#configuration-concepts">3.22.3.1. Configuration Concepts</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html#configuration-classes">3.22.3.1.1. Configuration Classes</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html#variants">3.22.3.1.2. Variants</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html#version-parameter">3.22.3.2. Version Parameter</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html#eb-tresos-configurations">3.22.3.3. EB Tresos Configurations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html#version-parameters">3.22.3.2. Version Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html#eb-tresos-configuration">3.22.3.3. EB Tresos Configuration</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html#container-generalconfiguration">3.22.3.3.1. Container: GeneralConfiguration</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html#parameters-crcenableusermodesupport">3.22.3.3.1.1. Parameters: CrcEnableUserModeSupport</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_2_configuration_en.html#parameters-crcmulticoreenable">3.22.3.3.1.2. Parameters: CrcMultiCoreEnable</a></li>
@@ -3314,7 +3340,7 @@
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html">3.22.5. Integration Guide</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html#eb-configurations">3.22.5.1. EB Configurations</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html#general-page">3.22.5.1.1. General Page</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html#config-variant-post-build-variant-used">3.22.5.1.1.1. Config Variant &amp; Post Build Variant Used</a></li>
+<li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html#config-variant">3.22.5.1.1.1. Config Variant</a></li>
 <li class="toctree-l6"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html#generalconfiguration">3.22.5.1.1.2. GeneralConfiguration</a></li>
 </ul>
 </li>
@@ -3326,12 +3352,11 @@
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html#initialization-and-scheduling">3.22.5.2. Initialization and Scheduling</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html#timing-diagram">3.22.5.3. Timing Diagram</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html#crc-task-sequence">3.22.5.3.1. CRC Task Sequence</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html#task-timing-calculation">3.22.5.3.2. Task Timing Calculation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html#calculation-task-timing">3.22.5.3.2. Calculation Task Timing</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html#memmap">3.22.5.4. Memmap</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html#multicore-support">3.22.5.5. Multicore Support</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/cdd_crc/mcu_mcallcdd_crc_4_integration_en.html#others">3.22.5.6. Others</a></li>
 </ul>
 </li>
 </ul>
@@ -3350,8 +3375,8 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/eb_installation/mcu_mcallcdd_eb_installation_en.html#verifying-installation-success">3.23.6. Verifying Installation Success</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/eb_installation/mcu_mcallcdd_eb_installation_en.html#open-the-software">3.23.6.1. (1) Open the Software</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/eb_installation/mcu_mcallcdd_eb_installation_en.html#import-a-project">3.23.6.2. (2) Import a Project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/eb_installation/mcu_mcallcdd_eb_installation_en.html#open-the-software">3.23.6.1. Open the Software</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/eb_installation/mcu_mcallcdd_eb_installation_en.html#import-a-project">3.23.6.2. Import a Project</a></li>
 </ul>
 </li>
 </ul>
@@ -3391,13 +3416,19 @@
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#pmicgpio-configuration">3.24.5.6. PmicGpio Configuration</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#loading-images">3.24.5.7. Loading Images</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#image-verification-and-execution">3.24.5.8. Image Verification and Execution</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#mcu-boot">3.24.5.9. MCU Boot</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#main-boot">3.24.5.10. Main Boot</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#abnormal-reboot-description">3.24.5.11. Abnormal Reboot Description</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#mcu-boot-recovery-partition-entry-mechanism">3.24.5.12. MCU Boot Recovery Partition Entry Mechanism</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#rom-bootcount-description">3.24.5.13. ROM BootCount Description</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#ivf-update-api-usage-instructions">3.24.5.14. IVF Update API Usage Instructions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#sbl-board-level-customization-architecture">3.24.5.15. SBL Board-Level Customization Architecture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#key-rotation">3.24.5.9. Key Rotation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#mcu-boot">3.24.5.10. MCU Boot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#main-boot">3.24.5.11. Main Boot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#abnormal-reboot-description">3.24.5.12. Abnormal Reboot Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#mcu-boot-recovery-partition-entry-mechanism">3.24.5.13. MCU Boot Recovery Partition Entry Mechanism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#bootrom-boot-count-description">3.24.5.14. BootROM boot_count Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#ivf-update-api-usage-instructions">3.24.5.15. IVF Update API Usage Instructions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#sbl-board-level-customization-architecture">3.24.5.16. SBL Board-Level Customization Architecture</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#framework-overview">3.24.5.16.1. Framework Overview</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#handler-function-interfaces">3.24.5.16.2. Handler Function Interfaces</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#how-to-use-this-framework">3.24.5.16.3. How to Use This Framework</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_api_guide_en.html">3.24.6. API</a><ul>
@@ -3438,7 +3469,7 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd/power_management/index.html">3.25. Power Management Manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd/power_management/index.html">3.25. Power Management User Manual</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/power_management/power_management_0_introduction_en.html">3.25.1. Introduction</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/power_management/power_management_0_introduction_en.html#scope">3.25.1.1. Scope</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/power_management/power_management_0_introduction_en.html#abbreviations">3.25.1.2. Abbreviations</a></li>
@@ -3464,10 +3495,10 @@
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/ota/mcu_service_ota_1_introduction_en.html#partition-reading-operation">3.26.2.4. Partition Reading Operation</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/ota/mcu_service_ota_2_integration_en.html">3.26.3. Integrated Guidance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/ota/mcu_service_ota_2_integration_en.html">3.26.3. Integration Guide</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/ota/mcu_service_ota_2_integration_en.html#mcal-flash-driver-integration">3.26.3.1. Mcal Flash Driver Integration</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/ota/mcu_service_ota_2_integration_en.html#ota-service-integration">3.26.3.2. OTA service Integration</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/ota/mcu_service_ota_2_integration_en.html#integration-of-crypto">3.26.3.3. Integration of crypto</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/ota/mcu_service_ota_2_integration_en.html#ota-service-integration">3.26.3.2. OTA Service Integration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/ota/mcu_service_ota_2_integration_en.html#crypto-integration">3.26.3.3. Crypto Integration</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/ota/mcu_service_ota_3_user_function_en.html">3.26.4. OTA Custom Feature Addition</a><ul>
@@ -3493,13 +3524,16 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html">3.27. MCU Log System</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html#log-config">3.27.1. Log Config</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html#log-serial-port-printing">3.27.2. Log Serial Port Printing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html#log-acore-transfer">3.27.3. Log Acore Transfer</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html#mcu-side-log-writing">3.27.3.1. MCU-side Log Writing</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html#log-send-to-acore">3.27.3.2. Log_Send_To_Acore</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html#acore-side-log-reading">3.27.3.3. Acore Side Log Reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd/log/index.html">3.27. MCU Log User Manual</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html">3.27.1. MCU Log System</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html#log-instruction">3.27.1.1. Log Instruction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html#log-serial-port-printing">3.27.1.2. Log Serial Port Printing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html#log-acore-transfer">3.27.1.3. Log Acore Transfer</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html#mcu-side-log-writing">3.27.1.3.1. MCU-side Log Writing</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html#log-send-to-acore">3.27.1.3.2. Log_Send_To_Acore</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcalcdd/log/log_en.html#acore-side-log-reading">3.27.1.3.3. Acore Side Log Reading</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -3520,7 +3554,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_idu_en.html" title="3.4. IDU Configuration"
+            <a href="../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_idu_en.html" title="8.4. IDU Configuration"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -3529,7 +3563,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.4. </span>IDU Configuration </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.4. </span>IDU Configuration </span>
               </div>
             </a>
           
@@ -3557,7 +3591,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

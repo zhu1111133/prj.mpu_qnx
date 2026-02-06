@@ -18,6 +18,7 @@
 #include "drivers/ddr/ddr_para.h"
 #include "ddrp_api.h"
 #include "snps_sys_api.h"
+#include <io/sys_io.h>
 
 /*********************************************************************
  ******************* Macro Enumeration Definition  *******************
@@ -49,6 +50,12 @@ struct pcb_info {
  */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const struct pcb_info pcb_info_table[] = {
+#if defined(CONFIG_SIGIP)
+	{0,	180,  	LPDDR5,  	SINGLE_RANK, 	SWAP_TYPE0,	8},
+	{181,  	360,  	LPDDR5,  	DUAL_RANK, 	SWAP_TYPE0,	8},
+	{361,  	560,  	LPDDR5,  	SINGLE_RANK, 	SWAP_TYPE1,	8},
+	{561,  	780,  	LPDDR5,  	DUAL_RANK,	SWAP_TYPE1,	8},
+#elif defined(CONFIG_SIGIE)
 	{0,	40,  	LPDDR4,  	SINGLE_RANK, 	SWAP_TYPE0,	3},
 	{41,  	80,  	LPDDR4,  	DUAL_RANK, 	SWAP_TYPE0,	3},
 	{81,  	140,  	LPDDR4,  	SINGLE_RANK, 	SWAP_TYPE1,	3},
@@ -65,44 +72,31 @@ static const struct pcb_info pcb_info_table[] = {
 	{1381,  1520,  	LPDDR5,  	DUAL_RANK,	SWAP_TYPE0,	2},
 	{1521,  1660,  	TYPE_RESERVED,  SINGLE_RANK,	SWAP_TYPE0,	3},
 	{1661,  1800,  	TYPE_RESERVED,  SINGLE_RANK,	SWAP_TYPE0,	3},
+#elif defined(CONFIG_SIGIB)
+	{0,	180,  	LPDDR5,  	SINGLE_RANK, 	SWAP_TYPE0,	1},
+	{181,  	360,  	LPDDR5,  	DUAL_RANK, 	SWAP_TYPE0,	1},
+	{361,  	560,  	LPDDR5,  	SINGLE_RANK, 	SWAP_TYPE1,	1},
+	{561,  	780,  	LPDDR5,  	DUAL_RANK,	SWAP_TYPE1,	1},
+	{781,	1010,  	LPDDR4x,  	SINGLE_RANK, 	SWAP_TYPE0,	1},
+	{1011,  1250,  	LPDDR4x,  	SINGLE_RANK, 	SWAP_TYPE1,	1},
+	{1251,  1490,  	LPDDR4,  	SINGLE_RANK, 	SWAP_TYPE0,	1},
+	{1491,  1800,  	LPDDR4,  	SINGLE_RANK,	SWAP_TYPE1,	1},
+#else
+	#error "Unkonwn platform"
+#endif
 };
 
-#if defined(CONFIG_PARA_R52)
-int8_t sys_parser_adc(uint32_t adc, uint8_t* board_id, uint8_t *ddr_type, uint8_t *cs_num, uint8_t *swap_type)
+#ifdef CONFIG_SIGIP
+static bool ddr_sys3_exist(void)
 {
-	uint32_t i;
-	const struct pcb_info *pcb_info = NULL;
-
-	for (i = 0; i < ARRAY_SIZE(pcb_info_table); i++) {
-		if (adc >= pcb_info_table[i].adc_min_mv && adc <= pcb_info_table[i].adc_max_mv) {
-			pcb_info = &pcb_info_table[i];
-			break;
-		}
-	}
-
-	if (pcb_info == NULL) {
-		return -1;
-	}
-
-	if (board_id != NULL) {
-		*board_id = i;
-	}
-
-	if (ddr_type != NULL) {
-		*ddr_type = pcb_info->ddr_type;
-	}
-
-	if (cs_num != NULL) {
-		*cs_num = pcb_info->cs_num;
-	}
-
-	if (swap_type != NULL) {
-		*swap_type = pcb_info->swap_type;
-	}
-
-	return 0;
+	if (readl(CHIP_PG_MAP) & BIT(26))
+		return FALSE;
+	else
+		return TRUE;
 }
-#else
+#endif
+
+
 int8_t
 sys_parser_adc(uint32_t board_id, uint8_t* out_board_id, uint8_t *ddr_type,
 		uint8_t *cs_num, uint8_t *swap_type, uint8_t *board_ddr_num)
@@ -125,6 +119,9 @@ sys_parser_adc(uint32_t board_id, uint8_t* out_board_id, uint8_t *ddr_type,
 
 	if (cs_num != NULL) {
 		*cs_num = (uint8_t)pcb_info_ptr->cs_num;
+	#if defined(CONFIG_FORCE_RANK_NUM)
+		*cs_num = CONFIG_FORCE_RANK_NUM;
+	#endif
 	}
 
 	if (swap_type != NULL) {
@@ -133,11 +130,15 @@ sys_parser_adc(uint32_t board_id, uint8_t* out_board_id, uint8_t *ddr_type,
 
 	if (board_ddr_num != NULL) {
 		*board_ddr_num = pcb_info_ptr->board_ddr_num;
+	#if defined (CONFIG_SIGIP)
+		if (ddr_sys3_exist() == FALSE) {
+			*board_ddr_num = 6;
+		}
+	#endif
 	}
 
 	return 0;
 }
-#endif
 
 
 

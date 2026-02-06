@@ -269,6 +269,11 @@ static int prov_img_recovery(enum image_tag_t tag, uint32_t img_len)
 	uint32_t bytes_written;
 	int fd;
 
+	if (access(RECOVERY_PATH, F_OK) != 0) {
+		printf("not have recovery partition .\n");
+		return 0;
+	}
+
 	printf("%s : tag = %d, img_len = %d\n", __func__, tag, img_len);
 
 	buffer = (uint8_t *)malloc(img_len + SIGN_LEN_BYTE);
@@ -353,19 +358,20 @@ static int prov_imgs()
 		return res;
 	}
 
-	res = prov_img(HSMFW_PATH, HSMFW_BAK_PATH, HSMFW_LEN_BYTE);
-	if (res == FAILD) {
-		printf("hsmfw re-encrypt failed\n");
-		goto end;
-	}
-
-	res = prov_img_recovery(TAG_HSMFW, HSMFW_LEN_BYTE);
-	if (res == FAILD) {
-		printf("hsmfw_r re-encrypt failed\n");
-		goto end;
-	}
-
+	printf("prov imgs lifecycle %d\n", lc);
 	if (lc == 2) {
+		res = prov_img(HSMFW_PATH, HSMFW_BAK_PATH, HSMFW_LEN_BYTE);
+		if (res == FAILD) {
+			printf("hsmfw re-encrypt failed\n");
+			goto end;
+		}
+
+		res = prov_img_recovery(TAG_HSMFW, HSMFW_LEN_BYTE);
+		if (res == FAILD) {
+			printf("hsmfw_r re-encrypt failed\n");
+			goto end;
+		}
+
 		res = prov_img(FPT_PATH, NULL, FPT_LEN_BYTE);
 		if (res == FAILD) {
 			printf("fpt re-encrypt failed\n");
@@ -550,14 +556,32 @@ int main(int argc, char *argv[])
 					return res;
 				}
 				printf("efusemap provision success\n");
-#ifdef KEYMGT_V2
-				printf("start Re-encryption.\n");
+				printf("start Re-encryption 1.\n");
 				res = prov_imgs();
 				if (res == FAILD) {
 					printf("hsmfw, hsmrca, ivt, xspicp provision failed\n");
 				}
 				printf("hsmfw, sbl, ivt, xspicp re-encryt end\n");
-#endif
+				res = hb_hsm_prov_fw_finish();
+				if (res != 0) {
+					printf("set lifecycle to HIP failed\n");
+					res = FAILD;
+					return res;
+				}
+				printf("start Re-encryption 2.\n");
+				res = prov_imgs();
+				if (res == FAILD) {
+					printf("hsmfw, hsmrca, keyimage provision failed\n");
+				}
+				printf("hsmfw, hsmrca, keyimage re-encryt end\n");
+
+				res = hb_hsm_prov_fw_finish();
+				if (res != 0) {
+					printf("set lifecycle to OHP failed\n");
+					res = FAILD;
+					return res;
+				}
+				printf("all provision end, and lifecycle=OHP\n");
 				res = SUCCESS;
 				return res;
 

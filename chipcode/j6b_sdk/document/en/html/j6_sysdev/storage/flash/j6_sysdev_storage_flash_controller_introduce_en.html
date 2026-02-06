@@ -290,7 +290,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -372,6 +372,27 @@
       <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -400,6 +421,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -469,14 +497,14 @@
             
   <section id="j6x-virtual-xspi-nor-flash-workflow-diagram">
 <h1 id="j6-sysdev-storage-flash-j6-sysdev-storage-flash-controller-introduce-en--page-root"><span class="section-number">15.3.1. </span>J6X Virtual xSPI NOR Flash Workflow Diagram<a class="headerlink" href="#j6-sysdev-storage-flash-j6-sysdev-storage-flash-controller-introduce-en--page-root" title="Link to this heading">¶</a></h1>
-<p>The xSPI controller resides in the MCU domain, and the Xspi-NOR flash driver is implemented in the MCU domain as well. For the Acore to access NOR flash media, inter-core communication is used for indirect access.</p>
+<p>The xSPI controller resides in the MCU domain, and the xSPI-NOR flash driver is implemented in the MCU domain as well. For the Acore to access NOR flash media, inter-core communication is used for indirect access.</p>
 <img alt="" class="align-center" src="../../../_images/image001_zh_CN.png"/>
-<p>As illustrated in the diagram: The user initiates read/write requests through the MTD layer, and then the MTD layer calls the driver interface of the virt-xspi layer, which sends the read/write requests to the MCU side via IPC.
+<p>As illustrated in the diagram: the user initiates read/write requests through the MTD layer, and then the MTD layer calls the driver interface of the virt-xSPI layer, which sends the read/write requests to the MCU side via IPC.
 The MCU-side service receives the request and initiates flash read or write operations, with flash data transferred through shared memory.
 In the kernel, write operations performed by the MCU side are signature-verified to prevent Acore from arbitrarily writing data that might corrupt MCU-domain flash.</p>
 <ul class="simple">
-<li><p>note1: In the current version, write signature verification is not enabled. Acore can directly read/write some regions of NOR flash (excluding the NVM region).</p></li>
-<li><p>note2: Acore does not support configuring the MCU-side Xspi controller or flash.</p></li>
+<li><p>Note1: In the current version, write signature verification is not enabled. Acore can directly read/write some regions of NOR flash (excluding the NVM region).</p></li>
+<li><p>Note2: Acore does not support configuring the MCU-side xSPI controller or flash.</p></li>
 </ul>
 </section>
 
@@ -527,7 +555,7 @@ In the kernel, write operations performed by the MCU side are signature-verified
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

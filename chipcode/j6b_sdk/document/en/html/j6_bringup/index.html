@@ -65,7 +65,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="1. Board-level Configuration Modification" href="board_configure/index.html" />
-    <link rel="prev" title="18.1. J6X Acore Board Id Modification and Adaptation" href="../j6_sysdev/board_id/j6b_sysdev_boardid_acore_update_qnx_en.html" />
+    <link rel="prev" title="21.1. Kdump Introduction" href="../j6_sysdev/kdump/j6_sysdev_kdump_en.html" />
   
    
 
@@ -263,6 +263,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
       
     
@@ -330,17 +337,17 @@
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="board_configure/index.html">1. Board-level Configuration Modification</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="board_configure/add_board_support_qnx_en.html">1.1. Build system adds a board support</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board_configure/board_id_config_en.html">1.2. Board ID Definition and Adaptation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board_configure/uboot_dts_config_en.html">1.3. U-Boot DTS Definition and Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_configure/add_board_support_qnx_en.html">1.1. Build System Adds A Board Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_configure/board_id_config_en.html">1.2. Board ID Definition And Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_configure/uboot_dts_config_en.html">1.3. Uboot DTS Definition And Adaptation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="board_configure/uboot_defconfig_en.html">1.4. Uboot Configuration Definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board_configure/kernel_dts_config_en.html">1.5. Definition and adaptation of System dts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board_configure/build_system_config_qnx_en.html">1.6. Build system definition and adaptation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="board_configure/build_system_config_qnx_en.html#adaptation-of-rootfs-and-slm">1.6.1. Adaptation of Rootfs and Slm</a></li>
-<li class="toctree-l3"><a class="reference internal" href="board_configure/build_system_config_qnx_en.html#modifications-to-the-partition-table">1.6.2. Modifications to the partition table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_configure/kernel_dts_config_en.html">1.5. Definition And Adaptation Of System DTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_configure/build_system_config_qnx_en.html">1.6. Build System Definition And Adaptation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="board_configure/build_system_config_qnx_en.html#adaptation-of-rootfs-and-slm">1.6.1. Adaptation Of Rootfs And Slm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="board_configure/build_system_config_qnx_en.html#modifications-to-the-partition-table">1.6.2. Modifications To The Partition Table</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="board_configure/boot_strap_check_en.html">1.7. Boot strap check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_configure/boot_strap_check_en.html">1.7. Boot Strap Check</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="interface_configure/index.html">2. Configurations of Key External Components and Interfaces</a><ul>
@@ -360,24 +367,19 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="interface_configure/j6_bringup_spi_config_qnx_en.html">2.2. SPI Configuration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_spi_config_qnx_en.html#j6x-spi-interface-description">2.2.1. J6X SPI Interface Description</a></li>
-<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_spi_config_qnx_en.html#spi-device-profile-description">2.2.2. SPI Device Profile Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface_configure/j6_bringup_eth_config_en.html">2.2. ETH Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_eth_config_en.html#pinctrl">2.2.1. PINCTRL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_eth_config_en.html#phy">2.2.2. PHY</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="interface_configure/j6_bringup_eth_config_en.html">2.3. ETH Configuration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_eth_config_en.html#pinctrl">2.3.1. pinctrl</a></li>
-<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_eth_config_en.html#phy">2.3.2. Phy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface_configure/j6_bringup_camera_configure_en.html">2.3. Camera Integration Adaptation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_camera_configure_en.html#mipi-device-enablement">2.3.1. MIPI Device Enablement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_camera_configure_en.html#deserializer">2.3.2. Deserializer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_camera_configure_en.html#camera">2.3.3. Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_camera_configure_en.html#exposure-synchronization">2.3.4. Exposure Synchronization</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="interface_configure/j6_bringup_mipitx_config_en.html">2.4. MIPI TX Display Adaptation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="interface_configure/j6_bringup_camera_configure_en.html">2.5. Camera Integration Adaptation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_camera_configure_en.html#mipi-device-enablement">2.5.1. MIPI Device Enablement</a></li>
-<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_camera_configure_en.html#deserializer">2.5.2. Deserializer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_camera_configure_en.html#camera">2.5.3. Camera</a></li>
-<li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_camera_configure_en.html#exposure-synchronization">2.5.4. Exposure Synchronization</a></li>
-</ul>
-</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="verify/index.html">3. Bringup Verification</a><ul>
@@ -406,14 +408,19 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_spi_verify_qnx_en.html">3.3. SPI Verification</a></li>
-<li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_mcu_eth_verify_en.html">3.4. MCU MCAL Ethernet Verification</a></li>
-<li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_camera_verify_en.html">3.5. Camera Access Verification</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="verify/j6_bringup_camera_verify_en.html#running-example">3.5.1. Running Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_mcu_verify_en.html">3.3. MCU Verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="verify/j6_bringup_mcu_verify_en.html#key-focus-points">3.3.1. Key Focus Points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="verify/j6_bringup_mcu_verify_en.html#test-steps">3.3.2. Test steps</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_mipitx_verify_en.html">3.6. MIPI TX Verification</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="verify/j6_bringup_mipitx_verify_en.html#max96717">3.6.1. MAX96717</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_mcu_eth_verify_en.html">3.4. MCU MCAL Ethernet Verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_mcu_can_verify_en.html">3.5. MCU MCAL Can Verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_camera_verify_en.html">3.6. Camera Access Verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="verify/j6_bringup_camera_verify_en.html#running-example">3.6.1. Running Example</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_mipitx_verify_en.html">3.7. MIPI TX Verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="verify/j6_bringup_mipitx_verify_en.html#max96717">3.7.1. MAX96717</a></li>
 </ul>
 </li>
 </ul>
@@ -432,7 +439,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../j6_sysdev/board_id/j6b_sysdev_boardid_acore_update_qnx_en.html" title="18.1. J6X Acore Board Id Modification and Adaptation"
+            <a href="../j6_sysdev/kdump/j6_sysdev_kdump_en.html" title="21.1. Kdump Introduction"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -441,7 +448,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">18.1. </span>J6X Acore Board Id Modification and Adaptation </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">21.1. </span>Kdump Introduction </span>
               </div>
             </a>
           
@@ -469,7 +476,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

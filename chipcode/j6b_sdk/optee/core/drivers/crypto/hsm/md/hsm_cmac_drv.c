@@ -25,6 +25,7 @@
 #include <hsm_crypto_ipc.h>
 
 #include <hb_km_secure_key.h>
+#include "hsm_ipc_service.h"
 
 static const struct crypto_mac_ops hsm_cmac_ops;
 
@@ -395,6 +396,11 @@ static TEE_Result hsm_cmac_final(struct crypto_mac_ctx *ctx, uint8_t *digest, si
 	TEE_Result ret;
 	uint32_t req_id;
 	uint32_t reply_id = HSM_INITIAL_REQ_ID - 1U;
+#ifdef DDR_CACHE_COHERENCY
+	uint8_t digest_tmp[64] __attribute__((aligned(64))) = {0};
+#else
+	void *digest_tmp = NULL;
+#endif /* DDR_CACHE_COHERENCY */
 
 	if (ctx == NULL)
 		return TEE_ERROR_BAD_PARAMETERS;
@@ -405,6 +411,12 @@ static TEE_Result hsm_cmac_final(struct crypto_mac_ctx *ctx, uint8_t *digest, si
 	if (c == NULL)
 		return TEE_ERROR_BAD_PARAMETERS;
 
+#ifdef DDR_CACHE_COHERENCY
+	memcpy(digest_tmp, digest, len);
+#else
+	digest_tmp = digest;
+#endif /* DDR_CACHE_COHERENCY */
+
 	req_id = c->hsm_req_id;
 
 	memset((void*)&cmac_msg, 0, sizeof(Hsm_MsgSrvType));
@@ -412,9 +424,9 @@ static TEE_Result hsm_cmac_final(struct crypto_mac_ctx *ctx, uint8_t *digest, si
 	cmac_msg.HsmSrv.CryptoReq.Cmd = HSM_CRYPT_CMD_MAC;
 	cmac_req = &cmac_msg.HsmSrv.CryptoReq.Srv.MacReq;
 
-	hsm_cmac_final_preapre(cmac_req, req_id, c, digest, len);
+	hsm_cmac_final_preapre(cmac_req, req_id, c, digest_tmp, len);
 
-	cache_operation(TEE_CACHEFLUSH, digest, len);
+	cache_operation(TEE_CACHEFLUSH, digest_tmp, len);
 
 	ret = hsm_crypto_ipc(&cmac_msg, &reply_msg);
 	if (reply_msg != NULL) {
@@ -429,7 +441,11 @@ static TEE_Result hsm_cmac_final(struct crypto_mac_ctx *ctx, uint8_t *digest, si
 
 	c->hsm_req_id = HSM_INITIAL_REQ_ID;
 
-	cache_operation(TEE_CACHEINVALIDATE, digest, len);
+	cache_operation(TEE_CACHEINVALIDATE, digest_tmp, len);
+
+#ifdef DDR_CACHE_COHERENCY
+	memcpy(digest, digest_tmp, len);
+#endif /* DDR_CACHE_COHERENCY */
 
 	return ret;
 }

@@ -347,17 +347,22 @@ void check_fusa_interrupt_storm(uint16_t fchm_id, uint16_t fchm_err_code, int64_
     uint8_t fusa_mask_cnt;
     uint8_t oldest_index;
     int64_t difftime;
+    uint32_t selfcheck_irq_count;
 
     module_id = diag_get_moduleid_by_errcode(fchm_id, fchm_err_code);
-    if (diag_get_stl_phase(module_id) == (uint8_t)SELFCHECK_PHASE) {
-        return;
-    }
     diag_set_time_by_errcode(fchm_id, fchm_err_code, fusa_time);
     diag_set_index_by_errcode(fchm_id, fchm_err_code);
     cb_info = diag_get_info_by_errcode(fchm_id, fchm_err_code);
     if (NULL == cb_info) {
         return;
     }
+
+    if (diag_get_stl_phase(module_id) == (uint8_t)SELFCHECK_PHASE) {
+        selfcheck_irq_count = diag_get_ncf_errcode_count(fchm_id, fchm_err_code);
+        if (selfcheck_irq_count > DIAG_SLEFCHECK_IRQ_NUM_THRESHOLD)
+            osal_pr_info("[%s, %d]magic1_id:%d, magic2_id:%d selfcheck count %d!\n", __func__, __LINE__, fchm_id, fchm_err_code, selfcheck_irq_count);
+    }
+
     if (diag_get_partion_id_by_errcode(fchm_id, fchm_err_code) == g_os_vm_id)
         fusa_mask_cnt = cb_info->fusa_mask_cnt;
     else

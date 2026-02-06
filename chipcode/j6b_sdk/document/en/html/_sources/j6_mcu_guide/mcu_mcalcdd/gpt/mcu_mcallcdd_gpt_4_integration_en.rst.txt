@@ -118,7 +118,7 @@ Multicore Restrictions
 
 * Core0 calls Gpt_Init to complete the initialization of all Gpt Channels.
 
-* Each GPT Timer resource (Instance) contains four Channel resources**. Channels are the smallest granularity and can be independently called by tasks without being bound to a core. For example:
+* Each GPT Timer resource (Instance) contains four Channel resources. Channels are the smallest granularity and can be independently called by tasks without being bound to a core. For example:
 
   Instance_2_Channel_0 -> Task_0 -> Core0
 

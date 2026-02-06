@@ -1,0 +1,13 @@
+Application Scenarios
+=====================
+- CIM connects to 2 RAW sensors, OTF output to ISP:
+
+.. image:: media_en/CIM_image_2v_raw_otf.jpg
+
+- CIM connects to 2 RAW sensors, DDR output to ISP:
+
+.. image:: media_en/CIM_image_2v_raw_ddr.jpg
+
+- CIM connects to 4 YUV sensors, DDR output to PYM:
+
+.. image:: media_en/CIM_image5.png

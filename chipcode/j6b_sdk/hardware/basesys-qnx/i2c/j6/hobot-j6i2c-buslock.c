@@ -28,7 +28,7 @@ static int i2clock_close(struct inode *pinode, struct file *pfile)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	i2clock_cdev = (struct i2clock_cdev *)pfile->private_data;
 	dev = i2clock_cdev->dev;
-	if(i2clock_cdev->lock_cdev.pid == i2clock_cdev->client_pid) {
+	if (pfile->peer_pid == i2clock_cdev->client_pid) {
 		i2clock_cdev->client_pid = 0;
 		i2clock_cdev->client_tid = 0;
 	}
@@ -52,7 +52,7 @@ static long i2clock_ioctl(struct file *pfile, unsigned int cmd, unsigned long ar
 	switch (cmd) {
 	case I2C_BUSLOCK_LOCK:
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_04
-		osal_copy_from_app(&i2c_client_info,(void __user *) args, sizeof(struct i2c_client_info));
+		(void)osal_copy_from_app(&i2c_client_info,(void __user *) args, sizeof(struct i2c_client_info));
 		if (i2clock_cdev->client_pid == 0 && i2clock_cdev->client_tid == 0) {
 			i2clock_cdev->client_pid = i2c_client_info.pid;
 			i2clock_cdev->client_tid = i2c_client_info.tid;
@@ -63,7 +63,7 @@ static long i2clock_ioctl(struct file *pfile, unsigned int cmd, unsigned long ar
 		break;
 	case I2C_BUSLOCK_UNLOCK:
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_04
-		osal_copy_from_app(&i2c_client_info,(void __user *) args, sizeof(struct i2c_client_info));
+		(void)osal_copy_from_app(&i2c_client_info,(void __user *) args, sizeof(struct i2c_client_info));
 		if (i2clock_cdev->client_pid == i2c_client_info.pid &&
 				i2clock_cdev->client_tid == i2c_client_info.tid)
 		{
@@ -79,7 +79,7 @@ static long i2clock_ioctl(struct file *pfile, unsigned int cmd, unsigned long ar
 		i2c_client_info.pid = i2clock_cdev->client_pid;
 		i2c_client_info.tid = i2clock_cdev->client_tid;
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_04
-		osal_copy_to_app((void __user *) args, &i2c_client_info, sizeof(struct i2c_client_info));
+		(void)osal_copy_to_app((void __user *) args, &i2c_client_info, sizeof(struct i2c_client_info));
 		break;
 	default:
 		dev_warn(dev, "%s can't match cmd %x", __func__, cmd);

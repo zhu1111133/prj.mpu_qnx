@@ -14,7 +14,7 @@
 #include "hobot_dev_cim.h"
 #include "cim_hw_api.h"
 
-//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS],	## violation reason 8_5_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS],	## violation reason SYSSW_V_8.5_01
 extern uint32_t g_cim_tp_blank;
 
 /**
@@ -23,7 +23,7 @@ extern uint32_t g_cim_tp_blank;
  * Range: hobot_cim_hw_reg.c
  * Attention: NA
  */
-//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason 9_3_01
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason SYSSW_V_9.3_01
 static struct vio_reg_def cim_regs[NUM_OF_CIM_REG]={
 	{"CIM_CTRL",                 0x0000, RW, 0x700},
 	{"CIM_ISP_OUT_CH_EN",        0x0004, RW, 0x0},
@@ -111,27 +111,27 @@ static struct vio_reg_def cim_roi_regs[NUM_OF_CIM_ROI_REG]={
 	{"CIM_ROI_OUTPUT_SIZE",          0x0008, RW, 0x0},
 };
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason SYSSW_V_8.9_01
-//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason 9_3_01
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason SYSSW_V_9.3_01
 static struct vio_reg_def cim_isp_roi_regs[NUM_OF_CIM_ISP_ROI_REG]={
 	{"CIM_ISP_ROI_ON",               0x0000, RW, 0x0},
 	{"CIM_ISP_ROI_START",                0x0004, RW, 0x0},
 	{"CIM_ISP_ROI_OUTPUT_SIZE",          0x0008, RW, 0x0},
 };
-//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason 9_3_01
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason SYSSW_V_9.3_01
 static struct vio_reg_def raws_regs[NUM_OF_RAWS_REG]={
 	{"RAWS_CTRL",               0x0000, RW, 0x0},
 	{"RAWS_SIZE",               0x0004, RW, 0x0},
 	{"RAWS_WEIGHT01",           0x0008, RW, 0x31931339},
 	{"RAWS_WEIGHT23",		    0x000C, RW, 0x93313913},
 };
-//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason 9_3_01
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason SYSSW_V_9.3_01
 static struct vio_reg_def fifo_dma_cmn_regs[NUM_OF_FIFO_DMA_CMN_REG]={
 	{"DMA_CMN_STATUS",                   0x0000, RO, 0x0},
 	{"SIZE_ERR",                 0x0004, RO, 0x0},
 	{"DATA_MNR0",                0x0008, RW, 0x0},
 	{"DATA_MNR1",                0x000C, RW, 0x0},
 };
-//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason 9_3_01
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason SYSSW_V_9.3_01
 static struct vio_reg_def fifo_dma_ch_regs[NUM_OF_FIFO_DMA_CH_REG]={
 	{"DMA_CH_STATUS",                            0x0000, RW, 0x0},
 	{"INT_EN",                            0x0004, RW, 0x0},
@@ -145,7 +145,7 @@ static struct vio_reg_def fifo_dma_ch_regs[NUM_OF_FIFO_DMA_CH_REG]={
 	{"GEN_INT_LINE_NUM45",                0x0024, RW, 0x0},
 	{"GEN_INT_LINE_NUM67",                0x0028, RW, 0x0},
 };
-//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason 9_3_01
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason SYSSW_V_9.3_01
 static struct vio_reg_def dec_regs[NUM_OF_DEC_REG]={
 	{"DEC_ON",                              0x0000, RW, 0x0},
 	{"DEC_VALID_IDX",                       0x0004, RW, 0x0},
@@ -255,7 +255,7 @@ static struct vio_reg_def dec_regs[NUM_OF_DEC_REG]={
 	{"DEC_LUT_SLOPE_32",                       0x0680, RW, 0x0},
 };
 
-//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason 9_3_01
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason SYSSW_V_9.3_01
 static struct vio_reg_def cpd_regs[NUM_OF_CPD_REG]={
 	{"CPD_ON",                              0x0000, RW, 0x0},
 	{"CPD_VALID_IDX",                       0x0004, RW, 0x0},
@@ -365,7 +365,7 @@ static struct vio_reg_def cpd_regs[NUM_OF_CPD_REG]={
 	{"CPD_LUT_SLOPE_32",                       0x0680, RW, 0x0},
 };
 
-//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason 9_3_01
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason SYSSW_V_9.3_01
 static struct vio_reg_def dpc_regs[NUM_OF_DPC_REG]={
 	{"DPC_ON",                                       0x0000, RW, 0x0},
 	{"DPC_SETTING",                                  0x0004, RW, 0x0},
@@ -397,7 +397,7 @@ static struct vio_reg_def dpc_regs[NUM_OF_DPC_REG]={
 	{"DPC_SHOW_DP_ENABLE",                           0x006C, RW, 0x0},
 };
 
-//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason 9_3_01
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason SYSSW_V_9.3_01
 static struct vio_reg_def rgbir_regs[NUM_OF_RGBIR_REG]={
 	{"RGBIR_CTRL",                            0x0000, RW, 0x0},
 	{"RGBIR_MAX_VAL",                         0x0004, RW, 0x0},
@@ -425,7 +425,7 @@ static struct vio_reg_def rgbir_regs[NUM_OF_RGBIR_REG]={
 	{"RGBIR_BLENDING_RECP_H",                 0x0060, RW, 0x0},
 	{"RGBIR_IR_MODE_CFG",                     0x0064, RW, 0x0},
 };
-//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason 9_3_01
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason SYSSW_V_9.3_01
 static struct vio_reg_def cim_emb_regs[NUM_OF_CIM_EMB_REG]={
 	{"CIM_EMB_EN",                            0x0000, RW, 0x0},
 	{"EMB_ROI_START",                         0x0004, RW, 0x0},
@@ -523,7 +523,7 @@ static struct vio_field_def fifo_dma_ch_fields[NUM_OF_FIFO_DMA_CH_FIELD] = {
 	{(u32)BUSCTRL, (u32)HW_CFG_EN,       17, 1 , 0x0},
 	{(u32)BUSCTRL, (u32)SW_MEM_MAX_DEPTH, 9, 8 , 0x0},
 	{(u32)BUSCTRL, (u32)SW_WORD_DROP_CNT, 8, 1 , 0x0},
-	{(u32)BUSCTRL, (u32)SW_BUSCTRL,       0, 8 , 0x0},
+	{(u32)BUSCTRL, (u32)SW_BUSCTRL,       4, 4 , 0x0},
 	{(u32)IMG_WIDTH, (u32)SW_IMG_WIDTH,   0, 15 , 0x0},
 	{(u32)IMG_HEIGHT, (u32)SW_IMG_HEIGHT, 0, 12 , 0x0},
 	{(u32)GEN_INT_LINE_NUM01, (u32)GEN_INT_LINE_NUM1,   16, 13 , 0x0},
@@ -752,16 +752,18 @@ static struct vio_field_def cim_ipi_fields[NUM_OF_CIM_IPI_FIELD] = {
 static void __iomem* chn_to_dma_ch_base_for_sigib(void __iomem *base_addr, u8 ipi_chn, u8 wr_chn)
 {
 	if (wr_chn == MAIN_WR_CH) {
-			vio_warn("sigib not support main write channel\n");
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
 			return (base_addr + FIFO_DMA0_REG_OFFSET + FIFO_DMA_WCHN0_OFFSET +
 					ipi_chn * FIFO_DMA_CHN_REG_SIZE);
 	}
 	if (wr_chn == ROI_WR_CH) {
-		if (ipi_chn < 2u)
+		if (ipi_chn < 2u) {
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
 			return (base_addr + FIFO_DMA0_REG_OFFSET + FIFO_DMA_WCHN0_OFFSET +
 					(ipi_chn + 2u) * FIFO_DMA_CHN_REG_SIZE);
+		} else {
+			vio_warn("sigib cim0 only support ipi[0/1]\n");
+		}
 	}
 
 	if (wr_chn == EMB_WR_CH)
@@ -930,10 +932,10 @@ void cim_set_ipi_hw_drop(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 			&cim_fields[field_offset]);
 
 	if (enable)
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 		reg_value |= (u32)(1u << (u32)ipi_chn);
 	else
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 		reg_value &= ~(u32)(1u << (u32)ipi_chn);
 
 	vio_hw_set_field(base_reg, &cim_regs[CIM_DROP_EN],
@@ -967,10 +969,10 @@ void cim_set_ipi_drop(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 			&cim_fields[field_offset]);
 
 	if (enable)
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 		reg_value |= (u32)(1u << (u32)ipi_chn);
 	else
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 		reg_value &= ~(u32)(1u << (u32)ipi_chn);
 
 	vio_hw_set_field(base_reg, &cim_regs[CIM_DROP_EN],
@@ -1004,10 +1006,10 @@ void cim_set_ipi_drop_done(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 			&cim_fields[field_offset]);
 
 	if (enable)
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 		reg_value |= (u32)(1u << (u32)ipi_chn);
 	else
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 		reg_value &= ~(u32)(1u << (u32)ipi_chn);
 
 	vio_hw_set_field(base_reg, &cim_regs[CIM_DROP_EN],
@@ -2565,7 +2567,8 @@ void dma_set_intr_linenum(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u8 inde
 	void __iomem* base_addr;
 
 	base_addr = chn_to_dma_ch_base(base_reg, ipi_chn, wr_chn);
-
+	if (base_addr == NULL)
+		return;
 	offset = (u32)GEN_INT_LINE_NUM01 + ((u32)index / REG_STEP);
 	field_offset = (u32)GEN_INT_LINE_NUM0 - ((u32)index % REG_STEP);
 	vio_hw_set_field(base_addr, &fifo_dma_ch_regs[offset],
@@ -2595,7 +2598,8 @@ void dma_set_intr_mask(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u8 cfg)
 	void __iomem* base_addr;
 
 	base_addr = chn_to_dma_ch_base(base_reg, ipi_chn, wr_chn);
-
+	if (base_addr == NULL)
+		return;
 	offset = (u32)INT_EN;
 	field_offset = (u32)SW_IMG_INT_EN;
 	vio_hw_set_field(base_addr, &fifo_dma_ch_regs[offset],
@@ -2622,15 +2626,32 @@ void dma_set_base_addr(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u32 addr)
 {
 	void __iomem* base_addr;
 	u32 offset;
+
+	base_addr = chn_to_dma_ch_base(base_reg, ipi_chn, wr_chn);
+	if (base_addr == NULL)
+		return;
+	offset = (u32)BASE_ADDR;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason SYSSW_V_10.4_01
+	vio_hw_set_reg(base_addr, &fifo_dma_ch_regs[offset], addr | 0x2);
+}
+
+void dma_set_data_endian_mode(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u32 endian_mode)
+{
+	void __iomem* base_addr;
+	u32 offset;
 	u32 field_offset;
 
 	base_addr = chn_to_dma_ch_base(base_reg, ipi_chn, wr_chn);
-
-	offset = (u32)BASE_ADDR;
-	field_offset = (u32)SW_BASE_ADDR;
+	if (base_addr == NULL)
+		return;
+	offset = (u32)BUSCTRL;
+	field_offset = (u32)SW_BUSCTRL;
 	vio_hw_set_field(base_addr, &fifo_dma_ch_regs[offset],
-			&fifo_dma_ch_fields[field_offset], addr >> 2);
+			&fifo_dma_ch_fields[field_offset], endian_mode);
 }
+
+
 
 /**
  * @NO{S10E04C01}
@@ -2654,7 +2675,8 @@ void dma_set_stride_len(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u32 len)
 	u32 offset;
 
 	base_addr = chn_to_dma_ch_base(base_reg, ipi_chn, wr_chn);
-
+	if (base_addr == NULL)
+		return;
 	offset = (u32)STRIDE_LEN;
 	vio_hw_set_reg(base_addr, &fifo_dma_ch_regs[offset], len);
 }
@@ -2683,7 +2705,8 @@ void dma_set_res_size(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn,
 	u32 offset;
 
 	base_addr = chn_to_dma_ch_base(base_reg, ipi_chn, wr_chn);
-
+	if (base_addr == NULL)
+		return;
 	offset = (u32)IMG_WIDTH;
 	vio_hw_set_reg(base_addr, &fifo_dma_ch_regs[offset], width);
 

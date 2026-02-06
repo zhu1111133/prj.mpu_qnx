@@ -30,6 +30,25 @@ static inline void osal_waitqueue_init(osal_waitqueue_t *wq)
 }
 
 /**
+ * @brief destroy a waitqueue
+ *
+ * @param[in] wq: waitqueue instance to be destroyed
+ *
+ * @return 0 on success, an error code on failure.
+ */
+static inline int32_t osal_waitqueue_destroy(osal_waitqueue_t *wq)
+{
+	int32_t ret = 0;
+
+	ret = pthread_mutex_destroy(&wq->lock);
+	if (ret != EOK) {
+		osal_pr_err("osal_waitqueue_destroy failed, ret: %d\n", ret);
+	}
+	return -ret;
+}
+
+
+/**
  * @brief wait for event with condition
  *
  * @param[in]        wq: osal_waitqueue_t, waitqueue instance

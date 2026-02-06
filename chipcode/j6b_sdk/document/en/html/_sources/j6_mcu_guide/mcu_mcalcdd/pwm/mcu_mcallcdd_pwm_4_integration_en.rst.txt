@@ -94,9 +94,9 @@ Independently configure a list of each PWM channel
 Contains multiple parameters:
 
 
-   Channel ID (0 -> 1)
+Channel ID (0 -> 1)
 
-Pwm的逻辑通道(0 -> 1)
+   The logical channel of PWM(0 -> 1)
 
 
 PwmHwChannels
@@ -111,7 +111,7 @@ PwmHwChannels
 
 List of configuring PWM hardware IP
 
-   Contains 2 sub containers
+Contains 2 sub containers
 
 Pwm Module Id
 
@@ -137,7 +137,7 @@ Pwm Hardware Channel Id
 
    Hardware PWM channel index
 
-Channel Clock Div Ratio (0 -> 15)
+Channel Clock Div Ratio (0 -> 255)
 
    Channel clock division coefficient
 
@@ -150,6 +150,9 @@ Channel Period
    PWM Period
 
 
+   The value of this configuration parameter is equal to the channel clock frequency divided by the desired PWM frequency. On the J6X platform, the channel clock frequency is calculated as 200 MHz (PWM IP clock) divided by (Channel Clock Div Ratio + 1). For example, if the desired PWM frequency is 500 Hz and the Channel Clock Div Ratio for this channel is configured as 1,  the value of this configuration parameter would be 200,000,000 / (1 + 1) / 500 = 200,000
+
+
 Channel Edge Mode
 
    Interrupt or DMA triggered edge type
@@ -159,6 +162,9 @@ Channel Duty Cycle
    PWM duty cycle
 
    The value of this configuration parameter is equal to the Channel Period value multiplied by the desired duty cycle. For example, if a 50% PWM duty cycle is desired, the value of this configuration parameter should be the Channel Period value multiplied by 50%
+
+   Assuming a PWM frequency of 500 Hz and a duty cycle of 50% is desired, and a Channel Clock Div Ratio of 1 for this channel,  the value of this configuration parameter would be 200000000 / ( 1 + 1 ) / 500 * 50% = 100000
+
 
 Channel Align Mode
 
@@ -286,9 +292,6 @@ Multicore
 
 PWM has only one IP, thus concurrent multi-core usage is not supported. However, single-core operation with core migration is possible. In the EB configuration, after selecting the desired operating core via the "Pwm Core Operating Id" parameter, initialization and other driver interfaces must be called on the specified core. Calling these driver interfaces from any non-designated core will have no effect.
 
-Other
----------------------------------------------------------------------
-None
 
 
 .. |image1| image:: media_en/image1.png

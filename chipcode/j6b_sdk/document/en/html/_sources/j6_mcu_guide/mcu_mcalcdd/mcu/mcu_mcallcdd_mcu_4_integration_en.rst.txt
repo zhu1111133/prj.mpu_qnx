@@ -31,12 +31,12 @@ J6B Default Frequency Configuration (Fixed)
 +------------+---------------+
 | CANFD      |       40      |
 +------------+---------------+
-| ADC        |     41.66     |
+| ADC        |       40      |
 +------------+---------------+
 | SYSCNT     |       40      |
 +------------+---------------+
 
-Example: Steps to Configure an MCU Clock
+Example: Steps to Configure an Mcu Clock
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Check the Mcu Clock Init Api checkbox
 
@@ -83,19 +83,19 @@ Initialization and Scheduling
 ---------------------------------------------------------------------
 The Mcu driver initialization function is Mcu_Init(...).
 
-he MCU module does not have periodic scheduling.
+he Mcu module does not have periodic scheduling.
 
 Sequence
 ---------------------------------------------------------------------
 The following sequence diagram is from AUTOSAR_SWS_MCUDriver.pdf.
 
-MCU initialization services
+Mcu initialization services
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. image:: media_en/image8.png
     :align: center
 
-MCU Perform Reset Api
+Mcu Perform Reset Api
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. image:: media_en/image9.png

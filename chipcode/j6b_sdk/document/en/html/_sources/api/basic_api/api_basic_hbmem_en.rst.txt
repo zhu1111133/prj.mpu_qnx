@@ -4592,6 +4592,120 @@ Alloc for memory of a specified size, or import the corresponding buffer. When s
     }
 
 
+hb_mem_get_buffer_process_cons_info_with_share_id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[Function Declaration]
+
+int32_t hb_mem_get_buffer_process_cons_info_with_share_id(int32_t share_id, int32_t * hb_pid, int32_t * cnt, int32_t num, int32_t * ret_num);
+
+[Parameter Description]
+
+- [IN] share_id: The shared ID of the buffer has a value range of (0, ).
+
+- [OUT] hb_pid: The process ID holding the specified buffer consume cnt
+
+- [OUT] cnt: Holds the value of the specified buffer consume cnt
+
+- [IN] num: The expected number of processes to be acquired, with a value range of [1:16].
+
+- [OUT] ret_num: The actual number of processes holding consume cnt
+
+..
+
+[Return Value]
+
+- 0: Success.
+
+- HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
+
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+
+..
+
+[Feature Description]
+
+Based on the share id of the input buffer, obtain the process information and corresponding count value of the consume cnt that holds the buffer.
+
+.. _hb_mem_get_buffer_process_cons_info_with_share_id:
+
+[Sample Code]
+
+.. code:: c
+
+    int main(int argc, char *argv[])
+    {
+        uint64_t size = 64 * 1024;
+        int64_t flags = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
+        hb_mem_common_buf_t com_buf = {0, };
+        hb_mem_common_buf_t out_buf = {0, };
+        int32_t hb_pid[16] = {0};
+        int32_t cnt[16] = {0};
+        int32_t ret_num = -1;
+
+        ret = hb_mem_module_open();
+        if (ret != 0) {
+            printf("hb_mem_module_open failed\n");
+            return ret;
+        }
+
+        ret = hb_mem_alloc_com_buf(size, flags, &com_buf);
+        if (ret != 0) {
+            printf("hb_mem_alloc_com_buf failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_import_com_buf(&com_buf, &out_buf);
+        if (ret != 0) {
+            printf("hb_mem_import_com_buf failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_inc_com_buf_consume_cnt(&com_buf);
+        if (ret != 0) {
+            printf("hb_mem_inc_com_buf_consume_cnt failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_get_buffer_process_cons_info_with_share_id(com_buf.share_id, hb_pid, cnt, 16, &ret_num);
+        if (ret != 0) {
+            printf("hb_mem_get_buffer_process_cons_info_with_share_id failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_dec_consume_cnt(com_buf.fd);
+        if (ret != 0) {
+            printf("hb_mem_dec_consume_cnt failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_free_buf(out_buf.fd);
+        if (ret != 0) {
+            printf("hb_mem_free_buf import buffer failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_free_buf(com_buf.fd);
+        if (ret != 0) {
+            printf("hb_mem_free_buf alloca buffer failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_module_close();
+        if (ret != 0) {
+            printf("hb_mem_module_close failed\n");
+            return ret;
+        }
+    }
+
+
 Hbmem Return Values
 --------------------------------------------------------
 

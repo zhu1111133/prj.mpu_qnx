@@ -21,6 +21,7 @@ MCU Minimal System Guide
 Refer to: :doc:`MCU Minimum System Development <./mcu_os_dev_guide/j6_sysdev_mcu_en>`.
 
 
+
 MCU Basic Function Integration Guide
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -34,6 +35,11 @@ MCU SRAM Adjustment Guide
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Refer to: :doc:`MCU SRAM Adjustment Guide<./mcu_os_dev_guide/j6_sysdev_mcu_7_sram_partition_en>`.
+
+Functional Safety Integration Guide
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Refer to: :doc:`STL Functionality and Integration <../j6_safety/stl/j6_safty_mcu_stl_en>`.
 
 
 
@@ -50,7 +56,7 @@ The key points here are:
 
 Background information:
 
-1. As mentioned earlier, access to the main domain is all through the bdiso interface, which ensures that the instructions are A32 through compiler options, meaning that each instruction is fixed at 4 bytes.
+1. As mentioned earlier, access to the main domain is all through the Bdiso interface, which ensures that the instructions are A32 through compiler options, meaning that each instruction is fixed at 4 bytes.
 
 2. On the R52, when a Data Abort exception occurs, the value in the LR_abt register is the PC + 8 that caused the exception.
 
@@ -58,7 +64,7 @@ Data Abort Handling Process:
 
 .. image:: ./media_en/data_abort_handle.png
 
-As shown in the above exception handling, it involves some modifications to the OS code. Here we take the common exception handling code as an example to illustrate several key points:
+As shown in the above exception handling, it involves some modifications to the OS code. Here, we take the common exception handling code as an example to illustrate several key points:
 
 .. code:: asm
 
@@ -169,8 +175,6 @@ Determine whether the exception was caused by accessing the main domain, impleme
 
 .. code:: c
 
-    // Access to these addresses belongs to the MCU domain
-    // Exceptions caused by accessing other addresses belong to the Main domain
     #define MCU_START_AREA      (0x00000000)
     #define MCU_END_AREA        (0x209fffff)
     #define MCU_SRAM_START_AREA (0x3FE00000)
@@ -262,7 +266,7 @@ Details:
 
 1. In the assembly, the saving of exception registers and the LR/SPSR registers follows a strict order. This order corresponds to the AbortInfo structure in the C code. Please ensure that their stack pushing order is not changed.
 
-2. After an exception occurs while accessing the main domain and returning to execution, the system will return to the bdiso interface. The bdiso interface can detect this situation and will return an error code.
+2. After an exception occurs while accessing the main domain and returning to execution, the system will return to the Bdiso interface. The Bdiso interface can detect this situation and will return an error code.
 
 3. Users can modify the handling strategy based on the actual project requirements.
 

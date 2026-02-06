@@ -154,6 +154,9 @@
 #define FIFO_WCH_BITS 0x3Fu
 #define FIFO_WCH_NUM 0x6u
 
+#define CIM_FIFO_DMA_OFFSET 			0x1000u
+#define CIM_FIFO_CH_STL_OFFSET			0x2Cu
+
 enum cim_stl_reg_e {
 	CIM_PASSWORD,
 	CIM_FUSA_CTRL,

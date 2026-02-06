@@ -28,10 +28,11 @@ If there is no available serial port, users can log in to the board via SSH and 
 
 .. code:: shell
 
+   #hrut_remoteproc_log --help can be used to view the parameter meanings and instructions
    #Default startup command executed at boot for J6X VDSP0, log path: /log/dsp0/message
    hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc1/log -f /log/dsp0/message -r 2048 -n 200
 
-VDSP FW logs are written into Shared Memory and stored in the file system by the CPU-side log service process. Therefore, users can view the logs in the following paths, but it should be noted that these logs are not real-time.
+VDSP FW logs are written into share memory and stored in the file system by the CPU-side log service process. Therefore, users can view the logs in the following paths, but it should be noted that these logs are not real-time.
 
 .. code:: shell
 
@@ -93,11 +94,11 @@ Currently, XOS can handle the following types of exceptions:
 	#define EXCCAUSE_CP_DISABLED            UINT32_C(8)
 	/*  Reserved 9-15  */
 
-Exception handlers should not be registered on VQ8 for exception reasons 4 (Debug Exception), 5 (SYSCALL Exception), or 8 (Coprocessor Exception), as these are reserved for system use.
+Exception handlers should not be registered on V130 for exception reasons 4 (Debug Exception), 5 (SYSCALL Exception), or 8 (Coprocessor Exception), as these are reserved for system use.
 It should be noted that: 9-15 are reserved types and should also be skipped.
 
 Offline debugging method:
-When VDSP encounters a coredump, Acore will write all possible memory spaces (iram/dram0/dram1/reserved ddr) used by VDSP into the specified file system, with the following path:
+When VDSP encounters a coredump, Acore will write all possible memory spaces (dram0/dram1/reserved ddr) used by VDSP into the specified file system, with the following path: (The V130 does not have iram, ignore it)
 
 .. code:: shell
 
@@ -105,7 +106,7 @@ When VDSP encounters a coredump, Acore will write all possible memory spaces (ir
    /log/coredump/
 
 
-Create a new restore.script.sh script, and set the paths of the four memory dump files according to the actual project's storage path. Copy the obtained CPU registers to the corresponding locations in the script, as shown below:
+Create a new restore.script.sh script, and set the paths of the memory dump files according to the actual project's storage path. Copy the obtained CPU registers to the corresponding locations in the script, as shown below:
 
 .. code:: shell
 
@@ -117,9 +118,8 @@ Create a new restore.script.sh script, and set the paths of the four memory dump
 	run
 
 	restore vdsp0_ddr_1970-01-07-00-31-06.hex binary 0xB2400000
-	restore vdsp0_dram0_1970-01-07-00-31-06.hex binary 0x23080000
+	restore vdsp0_dram0_1970-01-07-00-31-06.hex binary 0x23000000
 	restore vdsp0_dram1_1970-01-07-00-31-06.hex binary 0x23080000
-	restore vdsp0_iram_1970-01-07-00-31-06.hex binary 0x23000000
 
 	set $ar0 = 0xb2432d4e
 	set $ar1 = 0xb246e9a0
@@ -166,7 +166,6 @@ Open the xt-gdb command line (either using Xplorer or command line mode), and pe
 
    xt-gdb vdsp0 (Target executable file)
    (xt-gdb) >> source restore.script.sh
-   (xt-gdb) >> run
    ctrl+c //Cancel execution
    (xt-gdb) >> stepi
    (xt-gdb) >> info threads  
@@ -213,7 +212,7 @@ Currently, the VDSP address attribute configuration mainly consists of three par
 
 (1) Attribute configuration for the ION space: XTHAL_MEM_WRITEBACK
 
-(2) Attribute configuration for the two shared memory regions: XTHAL_MEM_NON_CACHEABLE
+(2) Attribute configuration for the two share memory regions: XTHAL_MEM_NON_CACHEABLE
 
 (3) Attribute configuration for all other segments except (1) and (2): XTHAL_MEM_WRITEBACK
 

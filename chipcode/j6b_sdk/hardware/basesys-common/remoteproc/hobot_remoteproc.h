@@ -17,6 +17,11 @@
 #define WWDT_DISABLE_STR				("$wdt_off")
 #define WWDT_ENABLE_STR					("wdt_on")
 
+#define HEARTBEAT_ENABLE			(1U)
+#define HEARTBEAT_DISABLE			(0U)
+
+#define REMOTEPROC_NAME_LEN			(32U)
+
 /**< bootargs is stored at the beginning of the log shm and must be <
  * log_size(which defined in dts)
  */
@@ -29,6 +34,7 @@ enum hb_vdsp_notification_type {
 
 typedef struct hb_vdsp_notification {
 	enum hb_vdsp_notification_type type;
+	uint32_t msg_mode;
 } hb_vdsp_notification_t;
 
 typedef int32_t (*hb_vdsp_notifier)(int32_t dsp_id, struct hb_vdsp_notification *);
@@ -55,6 +61,29 @@ typedef int32_t (*hb_vdsp_notifier)(int32_t dsp_id, struct hb_vdsp_notification 
  * @design
  */
 int32_t hobot_remoteproc_boot_vdsp(int32_t dsp_id, int32_t timeout, const char *total_path);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief vdsp boot with msg_mode
+ *
+ * @param[in] dsp_id: vdsp id
+ * @param[in] timeout: timeout
+ * @param[in] total_path: firmware path with name
+ *
+ * @retval "0": succeed
+ * @retval <0: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hobot_remoteproc_boot_vdsp_with_msg_mode(int32_t dsp_id, int32_t timeout, const char *total_path);
 
 /**
  * @NO{S05E05C01U}
@@ -314,5 +343,26 @@ int32_t hobot_remoteproc_set_notifier(int32_t dsp_id, hb_vdsp_notifier notifier)
  * @design
  */
 const char* hobot_remoteproc_vdsp_notification_str(struct hb_vdsp_notification * notification);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief get device_op rpmsg handle lock
+ *
+ * @param[in] dsp_id: vdsp id
+ *
+ * @retval rpmsg_handle_lock: succeed
+ * @retval NULL: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+struct mutex *hb_get_rpmsg_handle_lock(int32_t dsp_id);
 
 #endif /*HOBOT_VDSP_REMOTEPROC_H*/

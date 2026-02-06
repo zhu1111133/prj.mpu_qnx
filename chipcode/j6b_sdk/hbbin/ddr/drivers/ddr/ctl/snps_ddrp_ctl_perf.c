@@ -40,10 +40,15 @@ static uint32_t ddrctl_perf_reg_offset[] = {
 	DDRCTL_PERFLPR1_OFFSET,
 	DDRCTL_PERFWR1_OFFSET,
 	DDRCTL_SCHED0_OFFSET,
-	DDRCTL_SCHED3_OFFSET,
-	DDRCTL_SCHED4_OFFSET,
+#if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
+ 	DDRCTL_SCHED3_OFFSET,
+ 	DDRCTL_SCHED4_OFFSET,
+#elif defined(CONFIG_SIGIB)
+	DDRCTL_ADDRMAP12_OFFSET,
+#endif
 };
 
+#if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static struct ddrctl_perf_para ddrctl_perf_reg_val_single = {
 	.schedtmg0 = {
@@ -113,6 +118,60 @@ static struct ddrctl_perf_para ddrctl_perf_reg_val_dual = {
 		.bits.wr_page_exp_cycles = 0x8,
 	},
 };
+
+#elif defined(CONFIG_SIGIB)
+static struct ddrctl_perf_para ddrctl_perf_reg_val_single = {
+	.schedtmg0 = {
+		.bits.pageclose_timer = 0,
+	},
+	.perflpr1 = {
+		.bits.lpr_max_starve = 251,
+		.bits.lpr_xact_run_length = 64,
+	},
+	.perfwr1 = {
+		.bits.w_max_starve = 251,
+		.bits.w_xact_run_length = 64,
+	},
+	.sched0 = {
+		.bits.pageclose = 1,
+		.bits.opt_wrcam_fill_level = 1,
+		.bits.opt_vprw_sch = 1,
+		.bits.lpddr5_opt_act_timing = 1,
+		.bits.lpr_num_entries = 0x3f,
+		.bits.lpddr4_opt_act_timing = 1,
+		.bits.lpddr5_opt_act_timing = 1,
+	},
+	.addrmap12 = {
+		.bits.bank_hash_en = 1,
+	},
+};
+
+static struct ddrctl_perf_para ddrctl_perf_reg_val_dual = {
+	.schedtmg0 = {
+		.bits.pageclose_timer = 0,
+	},
+	.perflpr1 = {
+		.bits.lpr_max_starve = 512,
+		.bits.lpr_xact_run_length = 64,
+	},
+	.perfwr1 = {
+		.bits.w_max_starve = 512,
+		.bits.w_xact_run_length = 64,
+	},
+	.sched0 = {
+		.bits.pageclose = 1,
+		.bits.opt_wrcam_fill_level = 1,
+		.bits.opt_vprw_sch = 1,
+		.bits.lpddr5_opt_act_timing = 1,
+		.bits.lpr_num_entries = 0x3f,
+		.bits.lpddr4_opt_act_timing = 1,
+		.bits.lpddr5_opt_act_timing = 1,
+	},
+	.addrmap12 = {
+		.bits.bank_hash_en = 1,
+	},
+};
+#endif
 
 
 /* Static Check:

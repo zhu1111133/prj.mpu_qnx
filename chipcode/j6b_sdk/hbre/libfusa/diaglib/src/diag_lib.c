@@ -694,6 +694,56 @@ int32_t hb_set_fchm_error_switch(uint16_t fchm_id, uint16_t fchm_err_code, enum 
     return 0;
 }
 
+
+/**
+ * @NO{S20E02C02}
+ * @ASIL{B}
+ * @brief Switch fchm_err_code detection
+ *
+ * @param[in] fchm_id: fchm id with l1_fchm
+ * @param[in] fchm_err_code: fchm error code with l2_fchm
+ * @param[in] on_off_flag: FCHM_INT_ON = 1, FCHM_INT_OFF = 2
+ * @param[out] None
+ *
+ * @retval 0: mean succ!
+ * @retval <0: mean fail!
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t hb_open_clear_fchm_switch(uint16_t fchm_id, uint16_t fchm_err_code)
+{
+    struct switch_fchm_info info;
+    int32_t fd;
+    int32_t ret;
+
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
+        pr_err("[hb_open_clear_fchm_switch]open diag dev error\n");
+        return -2;
+    }
+    info.fchm_id = fchm_id;
+    info.fchm_err_code = fchm_err_code;
+    info.switch_flag = (uint8_t)TURN_ON_DETECTION;
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_CLEAR_ERRCODE_SWITCH, &info, sizeof(struct switch_fchm_info));
+    if (ret < 0) {
+        pr_err("[hb_open_clear_fchm_switch]osal_ioctl diag dev error, IOCS_ERRCODE_SWITCH ret:%d\n", ret);
+        close(fd);
+        return -1;
+    }
+    close(fd);
+    return 0;
+}
+
 /**
  * @NO{S20E02C02}
  * @ASIL{B}

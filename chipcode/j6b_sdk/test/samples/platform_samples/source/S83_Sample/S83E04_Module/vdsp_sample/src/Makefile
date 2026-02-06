@@ -39,4 +39,6 @@ install:
 	$(Q)install -d ${TEST_INSTALL_DIR}/sample/S83_Sample/S83E04_Module/vdsp_sample/bin/
 	$(Q)install -d ${TEST_INSTALL_DIR}/sample/S83_Sample/S83E04_Module/vdsp_sample/res/
 	$(Q)install -m 0755 $(OBJECT) ${TEST_INSTALL_DIR}/sample/S83_Sample/S83E04_Module/vdsp_sample/bin/
-	$(Q)install -m 0644 ../res/q8sample ${TEST_INSTALL_DIR}/sample/S83_Sample/S83E04_Module/vdsp_sample/res/
+	$(Q)install -m 0644 ${HR_TOP_DIR}/vdsp_fw/samples/libxi-sample/vdsp0_libxi ${TEST_INSTALL_DIR}/sample/S83_Sample/S83E04_Module/vdsp_sample/res/
+
+	ln -sfv vdsp0_libxi ${TEST_INSTALL_DIR}/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample

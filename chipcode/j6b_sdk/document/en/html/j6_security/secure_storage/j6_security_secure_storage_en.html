@@ -235,6 +235,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -272,13 +279,13 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#overview" class="md-nav__link">3.1.1. Overview</a>
         </li>
-        <li class="md-nav__item"><a href="#terminology" class="md-nav__link">3.1.2. Terminology</a>
+        <li class="md-nav__item"><a href="#terminology-and-abbreviations" class="md-nav__link">3.1.2. Terminology and Abbreviations</a>
         </li></ul>
             </nav>
         </li>
         <li class="md-nav__item"><a href="#solution-description" class="md-nav__link">3.2. Solution Description</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#j6x-information-security-architecture" class="md-nav__link">3.2.1. J6X Information Security Architecture</a>
+        <li class="md-nav__item"><a href="#j6x-overall-information-security-architecture" class="md-nav__link">3.2.1. J6X Overall Information Security Architecture</a>
         </li></ul>
             </nav>
         </li>
@@ -286,19 +293,19 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#overall-solution" class="md-nav__link">3.3.1. Overall Solution</a>
         </li>
-        <li class="md-nav__item"><a href="#key-storage-and-import-solution" class="md-nav__link">3.3.2. Key Storage and Import Solution</a>
+        <li class="md-nav__item"><a href="#key-storage-and-subsequent-key-import-scheme" class="md-nav__link">3.3.2. Key Storage and Subsequent Key Import Scheme</a>
         </li>
         <li class="md-nav__item"><a href="#hb-secure-save-ta" class="md-nav__link">3.3.3. hb_secure_save TA</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#plaintext-direct-import" class="md-nav__link">3.3.3.1. Plaintext Direct Import</a>
         </li>
-        <li class="md-nav__item"><a href="#hsm-key-export-and-import" class="md-nav__link">3.3.3.2. HSM Key Export and Import</a>
+        <li class="md-nav__item"><a href="#hsm-key-export-and-subsequent-import" class="md-nav__link">3.3.3.2. HSM Key Export and Subsequent Import</a>
         </li></ul>
             </nav>
         </li>
         <li class="md-nav__item"><a href="#optee-secure-storage-solution" class="md-nav__link">3.3.4. OPTEE Secure Storage Solution</a>
         </li>
-        <li class="md-nav__item"><a href="#encrypted-key-and-one-device-one-key" class="md-nav__link">3.3.5. Encrypted Key and One-Device-One-Key</a>
+        <li class="md-nav__item"><a href="#encrypted-keys-and-unique-key-per-device" class="md-nav__link">3.3.5. Encrypted Keys and Unique Key per Device</a>
         </li>
         <li class="md-nav__item"><a href="#key-update" class="md-nav__link">3.3.6. Key Update</a>
         </li>
@@ -310,9 +317,9 @@
         </li>
         <li class="md-nav__item"><a href="#common-key-import-methods" class="md-nav__link">3.3.8. Common Key Import Methods</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#solution-1" class="md-nav__link">3.3.8.1. Solution 1</a>
+        <li class="md-nav__item"><a href="#method-one" class="md-nav__link">3.3.8.1. Method One</a>
         </li>
-        <li class="md-nav__item"><a href="#solution-2" class="md-nav__link">3.3.8.2. Solution 2</a>
+        <li class="md-nav__item"><a href="#solution-two" class="md-nav__link">3.3.8.2. Solution Two</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -332,7 +339,7 @@
         </li>
         <li class="md-nav__item"><a href="#keyimage-img-header" class="md-nav__link">3.4.2.1.3. keyimage.img.header</a>
         </li>
-        <li class="md-nav__item"><a href="#keyimage-img-encryption" class="md-nav__link">3.4.2.1.4. keyimage.img Encryption</a>
+        <li class="md-nav__item"><a href="#keyimage-img-encryption" class="md-nav__link">3.4.2.1.4. keyimage.img encryption</a>
         </li></ul>
             </nav>
         </li>
@@ -340,13 +347,13 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#key-replacement" class="md-nav__link">3.4.2.2.1. Key Replacement</a>
         </li>
-        <li class="md-nav__item"><a href="#key-addition" class="md-nav__link">3.4.2.2.2. Key Addition</a>
+        <li class="md-nav__item"><a href="#adding-new-keys" class="md-nav__link">3.4.2.2.2. Adding New Keys</a>
         </li>
         <li class="md-nav__item"><a href="#ktk-management" class="md-nav__link">3.4.2.2.3. KTK Management</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#packaging-command" class="md-nav__link">3.4.2.3. Packaging Command</a>
+        <li class="md-nav__item"><a href="#packaging-commands" class="md-nav__link">3.4.2.3. Packaging Commands</a>
         </li></ul>
             </nav>
         </li>
@@ -358,7 +365,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#rpmb-and-lifecycle" class="md-nav__link">3.5.1. RPMB and Lifecycle</a>
         </li>
-        <li class="md-nav__item"><a href="#ree-fs-used-by-optee-and-lifecycle" class="md-nav__link">3.5.2. REE FS Used by OPTEE and Lifecycle</a>
+        <li class="md-nav__item"><a href="#optee-s-ree-fs-and-lifecycle" class="md-nav__link">3.5.2. OPTEE’s REE FS and Lifecycle</a>
         </li></ul>
             </nav>
         </li>
@@ -375,7 +382,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#terminology" class="md-nav__link">3.1.2. Terminology</a>
+      <a href="#terminology-and-abbreviations" class="md-nav__link">3.1.2. Terminology and Abbreviations</a>
       
     
     </li></ul>
@@ -389,7 +396,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#j6x-information-security-architecture" class="md-nav__link">3.2.1. J6X Information Security Architecture</a>
+      <a href="#j6x-overall-information-security-architecture" class="md-nav__link">3.2.1. J6X Overall Information Security Architecture</a>
       
     
     </li></ul>
@@ -410,7 +417,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#key-storage-and-import-solution" class="md-nav__link">3.3.2. Key Storage and Import Solution</a>
+      <a href="#key-storage-and-subsequent-key-import-scheme" class="md-nav__link">3.3.2. Key Storage and Subsequent Key Import Scheme</a>
       
     
     </li>
@@ -431,7 +438,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#encrypted-key-and-one-device-one-key" class="md-nav__link">3.3.5. Encrypted Key and One-Device-One-Key</a>
+      <a href="#encrypted-keys-and-unique-key-per-device" class="md-nav__link">3.3.5. Encrypted Keys and Unique Key per Device</a>
       
     
     </li>
@@ -501,7 +508,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#ree-fs-used-by-optee-and-lifecycle" class="md-nav__link">3.5.2. REE FS Used by OPTEE and Lifecycle</a>
+      <a href="#optee-s-ree-fs-and-lifecycle" class="md-nav__link">3.5.2. OPTEE’s REE FS and Lifecycle</a>
       
     
     </li></ul>
@@ -547,42 +554,49 @@
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">9. Lifecycle</a>
+      <a href="../provision/j6_security_provision-tool_qnx_en.html" class="md-nav__link">9. Provision_Tool Function</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../key_manager/index.html" class="md-nav__link">10. key manager</a>
+      <a href="../lifecycle/index.html" class="md-nav__link">10. Lifecycle</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../hsm_log/index.html" class="md-nav__link">11. hsm log</a>
+      <a href="../key_manager/index.html" class="md-nav__link">11. key manager</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../optee_log/index.html" class="md-nav__link">12. optee log</a>
+      <a href="../hsm_log/index.html" class="md-nav__link">12. hsm log</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">13. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      <a href="../optee_log/index.html" class="md-nav__link">13. optee log</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_debug/index.html" class="md-nav__link">14. Secure Debug</a>
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">14. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">15. Secure Debug</a>
       
     
     </li></ul>
@@ -641,13 +655,13 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#overview" class="md-nav__link">3.1.1. Overview</a>
         </li>
-        <li class="md-nav__item"><a href="#terminology" class="md-nav__link">3.1.2. Terminology</a>
+        <li class="md-nav__item"><a href="#terminology-and-abbreviations" class="md-nav__link">3.1.2. Terminology and Abbreviations</a>
         </li></ul>
             </nav>
         </li>
         <li class="md-nav__item"><a href="#solution-description" class="md-nav__link">3.2. Solution Description</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#j6x-information-security-architecture" class="md-nav__link">3.2.1. J6X Information Security Architecture</a>
+        <li class="md-nav__item"><a href="#j6x-overall-information-security-architecture" class="md-nav__link">3.2.1. J6X Overall Information Security Architecture</a>
         </li></ul>
             </nav>
         </li>
@@ -655,19 +669,19 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#overall-solution" class="md-nav__link">3.3.1. Overall Solution</a>
         </li>
-        <li class="md-nav__item"><a href="#key-storage-and-import-solution" class="md-nav__link">3.3.2. Key Storage and Import Solution</a>
+        <li class="md-nav__item"><a href="#key-storage-and-subsequent-key-import-scheme" class="md-nav__link">3.3.2. Key Storage and Subsequent Key Import Scheme</a>
         </li>
         <li class="md-nav__item"><a href="#hb-secure-save-ta" class="md-nav__link">3.3.3. hb_secure_save TA</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#plaintext-direct-import" class="md-nav__link">3.3.3.1. Plaintext Direct Import</a>
         </li>
-        <li class="md-nav__item"><a href="#hsm-key-export-and-import" class="md-nav__link">3.3.3.2. HSM Key Export and Import</a>
+        <li class="md-nav__item"><a href="#hsm-key-export-and-subsequent-import" class="md-nav__link">3.3.3.2. HSM Key Export and Subsequent Import</a>
         </li></ul>
             </nav>
         </li>
         <li class="md-nav__item"><a href="#optee-secure-storage-solution" class="md-nav__link">3.3.4. OPTEE Secure Storage Solution</a>
         </li>
-        <li class="md-nav__item"><a href="#encrypted-key-and-one-device-one-key" class="md-nav__link">3.3.5. Encrypted Key and One-Device-One-Key</a>
+        <li class="md-nav__item"><a href="#encrypted-keys-and-unique-key-per-device" class="md-nav__link">3.3.5. Encrypted Keys and Unique Key per Device</a>
         </li>
         <li class="md-nav__item"><a href="#key-update" class="md-nav__link">3.3.6. Key Update</a>
         </li>
@@ -679,9 +693,9 @@
         </li>
         <li class="md-nav__item"><a href="#common-key-import-methods" class="md-nav__link">3.3.8. Common Key Import Methods</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#solution-1" class="md-nav__link">3.3.8.1. Solution 1</a>
+        <li class="md-nav__item"><a href="#method-one" class="md-nav__link">3.3.8.1. Method One</a>
         </li>
-        <li class="md-nav__item"><a href="#solution-2" class="md-nav__link">3.3.8.2. Solution 2</a>
+        <li class="md-nav__item"><a href="#solution-two" class="md-nav__link">3.3.8.2. Solution Two</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -701,7 +715,7 @@
         </li>
         <li class="md-nav__item"><a href="#keyimage-img-header" class="md-nav__link">3.4.2.1.3. keyimage.img.header</a>
         </li>
-        <li class="md-nav__item"><a href="#keyimage-img-encryption" class="md-nav__link">3.4.2.1.4. keyimage.img Encryption</a>
+        <li class="md-nav__item"><a href="#keyimage-img-encryption" class="md-nav__link">3.4.2.1.4. keyimage.img encryption</a>
         </li></ul>
             </nav>
         </li>
@@ -709,13 +723,13 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#key-replacement" class="md-nav__link">3.4.2.2.1. Key Replacement</a>
         </li>
-        <li class="md-nav__item"><a href="#key-addition" class="md-nav__link">3.4.2.2.2. Key Addition</a>
+        <li class="md-nav__item"><a href="#adding-new-keys" class="md-nav__link">3.4.2.2.2. Adding New Keys</a>
         </li>
         <li class="md-nav__item"><a href="#ktk-management" class="md-nav__link">3.4.2.2.3. KTK Management</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#packaging-command" class="md-nav__link">3.4.2.3. Packaging Command</a>
+        <li class="md-nav__item"><a href="#packaging-commands" class="md-nav__link">3.4.2.3. Packaging Commands</a>
         </li></ul>
             </nav>
         </li>
@@ -727,7 +741,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#rpmb-and-lifecycle" class="md-nav__link">3.5.1. RPMB and Lifecycle</a>
         </li>
-        <li class="md-nav__item"><a href="#ree-fs-used-by-optee-and-lifecycle" class="md-nav__link">3.5.2. REE FS Used by OPTEE and Lifecycle</a>
+        <li class="md-nav__item"><a href="#optee-s-ree-fs-and-lifecycle" class="md-nav__link">3.5.2. OPTEE’s REE FS and Lifecycle</a>
         </li></ul>
             </nav>
         </li>
@@ -745,10 +759,10 @@
 <h1 id="j6-security-secure-storage-j6-security-secure-storage-en--page-root"><span class="section-number">3.1. </span>Introduction<a class="headerlink" href="#j6-security-secure-storage-j6-security-secure-storage-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="overview">
 <h2 id="overview"><span class="section-number">3.1.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
-<p>This document mainly introduces the usage of the J6X secure storage solution, focusing on an overall overview of the RPMB-based solution on the Acore side and the keyimage-based solution on the MCU side. It emphasizes how this solution can be adapted to fit the customer’s requirements, including the use of interface libraries, key update and replacement, etc.</p>
+<p>This document mainly introduces the usage of the J6X secure storage solution, focusing on an overall introduction to the secure storage schemes on the Acore side based on RPMB and on the MCU side based on keyimage. It emphasizes how to adapt this solution into customer designs, including the use of interface libraries, key updates and replacements.</p>
 </section>
-<section id="terminology">
-<h2 id="terminology"><span class="section-number">3.1.2. </span>Terminology<a class="headerlink" href="#terminology" title="Link to this heading">¶</a></h2>
+<section id="terminology-and-abbreviations">
+<h2 id="terminology-and-abbreviations"><span class="section-number">3.1.2. </span>Terminology and Abbreviations<a class="headerlink" href="#terminology-and-abbreviations" title="Link to this heading">¶</a></h2>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Term/Acronym</p></th>
@@ -787,7 +801,7 @@
 <td><p>True Random Number Generator</p></td>
 </tr>
 <tr class="row-even"><td><p>ECB</p></td>
-<td><p>Electronic Codebook Book</p></td>
+<td><p>Electronic Codebook</p></td>
 </tr>
 <tr class="row-odd"><td><p>CBC</p></td>
 <td><p>Cipher Block Chaining</p></td>
@@ -819,22 +833,22 @@
 </section>
 <section id="solution-description">
 <h1 id="solution-description"><span class="section-number">3.2. </span>Solution Description<a class="headerlink" href="#solution-description" title="Link to this heading">¶</a></h1>
-<section id="j6x-information-security-architecture">
-<h2 id="j6x-information-security-architecture"><span class="section-number">3.2.1. </span>J6X Information Security Architecture<a class="headerlink" href="#j6x-information-security-architecture" title="Link to this heading">¶</a></h2>
-<img alt="" class="img-zoomable align-center" src="../../_images/image124.png"/>
-<p>Acore provides a secure storage external library in REE. Customers can directly use information security-related interfaces such as secure storage, encryption and decryption.</p>
-<p>Acore provides secure storage TAs in SEL0. Customers can use them without secondary development or customize their own TAs to achieve customized functionalities.</p>
-<p>The MCU side supports the standardized AUTOSAR interface.</p>
-<p>On the MCU side, secure storage is performed through keyimage, which can currently only be updated via OTA and does not support dynamic storage or key update during MCU operation.</p>
+<section id="j6x-overall-information-security-architecture">
+<h2 id="j6x-overall-information-security-architecture"><span class="section-number">3.2.1. </span>J6X Overall Information Security Architecture<a class="headerlink" href="#j6x-overall-information-security-architecture" title="Link to this heading">¶</a></h2>
+<img alt="" class="img-zoomable align-center" src="../../_images/image128.png"/>
+<p>On the Acore side, secure storage is provided to external users via a library in REE, allowing customers to directly use secure storage, encryption/decryption, and other information security-related interfaces.</p>
+<p>On the Acore side, a Trusted Application (TA) for secure storage is provided in SEL0. Customers do not need secondary development. However, customers may also customize their own TA to achieve specific functionalities.</p>
+<p>On the MCU side, AutoSar standard interfaces are supported.</p>
+<p>On the MCU side, secure storage is implemented via keyimage. Currently, keyimage can only be updated via OTA and does not support dynamic storage or key updates during MCU runtime.</p>
 </section>
 </section>
 <section id="acore-secure-storage-solution">
 <h1 id="acore-secure-storage-solution"><span class="section-number">3.3. </span>Acore Secure Storage Solution<a class="headerlink" href="#acore-secure-storage-solution" title="Link to this heading">¶</a></h1>
 <section id="overall-solution">
 <h2 id="overall-solution"><span class="section-number">3.3.1. </span>Overall Solution<a class="headerlink" href="#overall-solution" title="Link to this heading">¶</a></h2>
-<p>J6X Acore secure storage solution provides APIs through the libsecure_storage library, enabling functions such as key injection, export, and generation. The plaintext keys are stored in the HSM or OPTEE. Users can utilize the OpenSSL interface to perform cryptographic operations using the keys via key IDs.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image214.png"/>
-<p>Details:</p>
+<p>The J6X Acore secure storage solution provides APIs through the libsecure_storage library to achieve functions such as key injection, export, and generation. Plaintext keys are stored in HSM or OP-TEE. Users can perform cryptographic operations using the OpenSSL interface by referencing keys via key ID.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image219.png"/>
+<p>Detailed explanation:</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Module</p></th>
@@ -886,35 +900,35 @@
 </tr>
 </tbody>
 </table>
-<p>Example:</p>
-<p>Key Storage Process: Perform decryption and signature verification on the key through hb_secure_save TA. Once verified, the key is stored in RPMB via the hb_secure_storage TA. This process is for informational purposes only and is already implemented within the secure storage API.</p>
-<p>Key Import Process: Upon startup, J6X retrieves keys from RPMB using hb_secure_storage TA, then injects them into HSM using hb_secure_save TA, and returns a keyid. This process is for informational purposes only and is already implemented within the secure storage API.</p>
+<p>For example:</p>
+<p>Key storage process: The hb_secure_save TA decrypts and verifies the signature of the key. After verification, the key is stored into RPMB via the hb_secure_storage TA. Users only need to be aware of this; the secure storage API has already implemented this process internally.</p>
+<p>Key import process: After J6X boots up, the hb_secure_storage TA reads the key from RPMB, then the hb_secure_save TA injects the key into the HSM and returns the keyid. Users only need to be aware of this; the secure storage API has already implemented this process internally.</p>
 </section>
-<section id="key-storage-and-import-solution">
-<h2 id="key-storage-and-import-solution"><span class="section-number">3.3.2. </span>Key Storage and Import Solution<a class="headerlink" href="#key-storage-and-import-solution" title="Link to this heading">¶</a></h2>
-<p>J6X supports secure storage of keys, allowing keys to be stored in RPMB or REEFS used by OPTEE. Additionally, keys stored in RPMB or REEFS used by OPTEE can be imported into HSM. The following details describe the implementation of the interfaces. This part is for understanding only and does not require secondary development.</p>
-<p>The hb_st_key_store interface supports saving keys to RPMB or REEFS used by OPTEE. For interface details, refer to <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#hb-st-key-store"><span class="std std-ref">hb_st_key_store</span></a>. When saving keys to RPMB or REEFS used by OPTEE, the key content can be either plaintext or ciphertext and may include signature data. This content is encrypted using KEK before being stored in RPMB or REEFS used by OPTEE. The header information during storage must indicate the encryption and signature status, which is used when importing the key into the HSM.</p>
-<p>The hb_st_key_import interface supports importing keys stored in RPMB or REEFS used by OPTEE into the HSM. For interface details, refer to <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#hb-st-key-import"><span class="std std-ref">hb_st_key_import</span></a>. During the HSM import process, the KEK is first used to decrypt the entire content, then the key data is processed according to the encryption and signature status indicated in the header information, and finally it is imported into the HSM.</p>
-<p>The workflow is showed as follows:</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image142.png"/>
+<section id="key-storage-and-subsequent-key-import-scheme">
+<h2 id="key-storage-and-subsequent-key-import-scheme"><span class="section-number">3.3.2. </span>Key Storage and Subsequent Key Import Scheme<a class="headerlink" href="#key-storage-and-subsequent-key-import-scheme" title="Link to this heading">¶</a></h2>
+<p>J6X supports using secure storage for keys, capable of storing keys in RPMB or REEFS used by OPTEE, and importing keys stored in RPMB or REEFS into the HSM. The following details the interface implementation, which users only need to understand and do not need to re-develop.</p>
+<p>The hb_st_key_store interface supports saving keys to RPMB or REEFS used by OP-TEE. For interface details, refer to <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#hb-st-key-store"><span class="std std-ref">hb_st_key_store</span></a>. When saving keys to RPMB or REEFS used by OP-TEE, the key content can be either plaintext or ciphertext and may include signature data. These contents are encrypted with KEK and then saved into RPMB or REEFS used by OP-TEE. The header information during saving must mark the encryption and signature status for proper processing when importing into the HSM.</p>
+<p>The hb_st_key_import interface supports importing keys saved in RPMB or REEFS used by OP-TEE into the HSM. For interface details, refer to <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#hb-st-key-import"><span class="std std-ref">hb_st_key_import</span></a>. During the import process into the HSM, the data is first decrypted using KEK. Then, based on the flag information in the header, the key content is processed accordingly before being imported into the HSM.</p>
+<p>The workflow is illustrated below:</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image145.png"/>
 </section>
 <section id="hb-secure-save-ta">
 <h2 id="hb-secure-save-ta"><span class="section-number">3.3.3. </span>hb_secure_save TA<a class="headerlink" href="#hb-secure-save-ta" title="Link to this heading">¶</a></h2>
-<p>Users can flexibly customize the hb_secure_save TA according to their business needs. The current key import methods supported by hb_secure_save TA are as follows.</p>
+<p>Users can flexibly customize the hb_secure_save TA according to their specific business requirements. Currently, the following key import methods are supported by hb_secure_save TA.</p>
 <section id="plaintext-direct-import">
 <h3 id="plaintext-direct-import"><span class="section-number">3.3.3.1. </span>Plaintext Direct Import<a class="headerlink" href="#plaintext-direct-import" title="Link to this heading">¶</a></h3>
-<p>The hb_secure_save TA supports importing key content in plaintext. For plaintext keys imported from user space, they will be directly imported into the HSM. For plaintext content saved to RPMB or REEFS used by OPTEE via the key storage interface and then imported, the plaintext will be imported into the HSM after KEK decryption, which is performed after reading from RPMB or REEFS used by OPTEE.</p>
+<p>The hb_secure_save TA supports importing keys in plaintext format. For plaintext keys imported from user space, they are directly imported into the HSM. For plaintext content that was saved to RPMB or REEFS used by OP-TEE via the key saving interface and then imported, after being read from RPMB or REEFS used by OP-TEE, KEK decryption is performed first, and then the resulting plaintext is imported into the HSM.</p>
 </section>
-<section id="hsm-key-export-and-import">
-<h3 id="hsm-key-export-and-import"><span class="section-number">3.3.3.2. </span>HSM Key Export and Import<a class="headerlink" href="#hsm-key-export-and-import" title="Link to this heading">¶</a></h3>
-<p>The following describes the process implemented in hb_secure_save TA for exporting keys used in the HSM from the HSM and then importing them back into the HSM.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image125.png"/>
-<p>Details:</p>
+<section id="hsm-key-export-and-subsequent-import">
+<h3 id="hsm-key-export-and-subsequent-import"><span class="section-number">3.3.3.2. </span>HSM Key Export and Subsequent Import<a class="headerlink" href="#hsm-key-export-and-subsequent-import" title="Link to this heading">¶</a></h3>
+<p>The following describes the process implemented in the hb_secure_save TA for exporting keys used in HSM from the HSM, and then re-importing them back into the HSM.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image129.png"/>
+<p>Detailed explanation:</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Key</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Function</p></th>
+<th class="head"><p>Key Type</p></th>
+<th class="head"><p>Key Function</p></th>
 <th class="head"><p>Source</p></th>
 </tr>
 </thead>
@@ -930,39 +944,39 @@
 </section>
 <section id="optee-secure-storage-solution">
 <h2 id="optee-secure-storage-solution"><span class="section-number">3.3.4. </span>OPTEE Secure Storage Solution<a class="headerlink" href="#optee-secure-storage-solution" title="Link to this heading">¶</a></h2>
-<p>Usage Instruction: J6X directly uses the open-source OPTEE secure storage solution. It is for informational purposes only without the need for secondary development.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image410.png"/>
+<p>Usage Note: J6X directly adopts the open-source OPTEE secure storage solution. Users only need to understand it and do not need secondary development.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image413.png"/>
 </section>
-<section id="encrypted-key-and-one-device-one-key">
-<h2 id="encrypted-key-and-one-device-one-key"><span class="section-number">3.3.5. </span>Encrypted Key and One-Device-One-Key<a class="headerlink" href="#encrypted-key-and-one-device-one-key" title="Link to this heading">¶</a></h2>
-<p>Usage Instruction: If users adopt the Horizon solution, this section is for understanding only and does not require secondary development.</p>
-<p>To ensure the uniqueness and security of keys, keys in plaintext are typically not used in products due to the risk of leakage. During mass production, a key is typically derived using an HSM module combined with unique chip ID and other information, and then burned into the eMMC RPMB partition on the production line. The key generated in this mode has the following features:</p>
+<section id="encrypted-keys-and-unique-key-per-device">
+<h2 id="encrypted-keys-and-unique-key-per-device"><span class="section-number">3.3.5. </span>Encrypted Keys and Unique Key per Device<a class="headerlink" href="#encrypted-keys-and-unique-key-per-device" title="Link to this heading">¶</a></h2>
+<p>Usage Note: If users adopt Horizon’s solution, they only need to understand this part and do not need secondary development.</p>
+<p>To ensure key uniqueness and security, plaintext keys are generally not used in actual products due to the risk of leakage. During mass production, an HSM module is typically used together with chip-unique information such as unique ID to derive a key, which is then written into the EMMC RPMB partition on the production line. Keys generated in this manner have the following characteristics:</p>
 <ol class="arabic simple">
-<li><p>One-device-one-key: The key itself is derived by the HSM from HUK (Hardware Unique Key) in combination with the unique ID and other information, ensuring that each chip has a different key.</p></li>
-<li><p>Confidentiality: The derived key is not stored on the chip’s host side. Instead, it is derived again by the HSM during usage. This ensures that external attackers cannot directly obtain the key information.</p></li>
+<li><p>Unique Key per Device: The key is derived by the HSM using the HUK (Hardware Unique Key) combined with unique ID and other information, ensuring each chip has a different key.</p></li>
+<li><p>Encrypted Nature: The derived key is not stored directly on the chip’s host side. Instead, it is re-derived by the HSM when needed. This ensures external attackers cannot directly obtain the key information.</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image58.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image514.png"/>
 </section>
 <section id="key-update">
 <h2 id="key-update"><span class="section-number">3.3.6. </span>Key Update<a class="headerlink" href="#key-update" title="Link to this heading">¶</a></h2>
-<p>Users can replace the following keys:</p>
+<p>Users can replace the following keys</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Key</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Function</p></th>
+<th class="head"><p>Key Type</p></th>
+<th class="head"><p>Key Function</p></th>
 <th class="head"><p>Source</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>root_pub_key</p></td>
 <td><p>RSA2048</p></td>
-<td><p>Root public key: Verifies the signature of the secondary public key servicePub</p></td>
+<td><p>Root public key: used to verify the signature of the second-level public key servicePub</p></td>
 <td><p>Defined in TA code</p></td>
 </tr>
 <tr class="row-odd"><td><p>security_pri_key</p></td>
 <td><p>RSA4096</p></td>
-<td><p>The key used to decrypt the secondary kek (encryptedAeskey), and the secondary public key verifies the SHA-256 signature of the plaintext of the secondary KEK (AesKey)</p></td>
+<td><p>Private key for decrypting secondary kek (encryptedAeskey); second-level public key verifies the plaintext signature (SHA256) of secondary kek (AesKey)</p></td>
 <td><p>Defined in keyimage</p></td>
 </tr>
 <tr class="row-even"><td><p>Cloud_Rsa_Pub</p></td>
@@ -972,22 +986,22 @@
 </tr>
 <tr class="row-odd"><td><p>servicePub&amp;sig</p></td>
 <td><p>RSA</p></td>
-<td><p>Secondary public key: Verifies the signature of externally injected keys</p></td>
+<td><p>Second-level public key, used as the key to verify signatures of externally injected keys</p></td>
 <td><p>Externally injected</p></td>
 </tr>
 <tr class="row-even"><td><p>encryptedAeskek</p></td>
 <td><p>AES</p></td>
-<td><p>Secondary kek: Decrypts externally injected keys</p></td>
+<td><p>Secondary kek, used as the key to decrypt externally injected keys</p></td>
 <td><p>Externally injected</p></td>
 </tr>
 <tr class="row-odd"><td><p>encryptedkey</p></td>
 <td><p>AES</p></td>
-<td><p>Externally injected key, encrypted by the secondary KEK</p></td>
+<td><p>Externally injected key, encrypted by secondary kek</p></td>
 <td><p>Externally injected</p></td>
 </tr>
 </tbody>
 </table>
-<p>The above keys can be generated in the following ways:</p>
+<p>The above keys can be generated using the following methods:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generate RSA private key</span>
 openssl<span class="w"> </span>genpkey<span class="w"> </span>-algorithm<span class="w"> </span>RSA<span class="w"> </span>-out<span class="w"> </span>security_pri_key.pem<span class="w"> </span>-pkeyopt<span class="w"> </span>rsa_keygen_bits:4096
 <span class="c1"># Generate RSA public key</span>
@@ -1001,32 +1015,32 @@ openssl<span class="w"> </span>rand<span class="w"> </span>-out<span class="w"> 
 <h2 id="secure-storage-api"><span class="section-number">3.3.7. </span>Secure Storage API<a class="headerlink" href="#secure-storage-api" title="Link to this heading">¶</a></h2>
 <section id="libsecure-storage-library-interface">
 <h3 id="libsecure-storage-library-interface"><span class="section-number">3.3.7.1. </span>libsecure_storage Library Interface<a class="headerlink" href="#libsecure-storage-library-interface" title="Link to this heading">¶</a></h3>
-<p>For details, refer to the J6X Platform Low-Level Software Interface Manual: <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#securestorage-api"><span class="std std-ref">SecureStorage API</span></a>.</p>
+<p>See: J6X Platform Low-level Software Interface Manual <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#securestorage-api"><span class="std std-ref">SecureStorage API</span></a>.</p>
 </section>
 </section>
 <section id="common-key-import-methods">
 <h2 id="common-key-import-methods"><span class="section-number">3.3.8. </span>Common Key Import Methods<a class="headerlink" href="#common-key-import-methods" title="Link to this heading">¶</a></h2>
-<p>The following provides common methods for saving keys to RPMB and then importing them into HSM.</p>
-<section id="solution-1">
-<h3 id="solution-1"><span class="section-number">3.3.8.1. </span>Solution 1<a class="headerlink" href="#solution-1" title="Link to this heading">¶</a></h3>
+<p>Below are common methods for saving keys to RPMB and then importing them into HSM.</p>
+<section id="method-one">
+<h3 id="method-one"><span class="section-number">3.3.8.1. </span>Method One<a class="headerlink" href="#method-one" title="Link to this heading">¶</a></h3>
 <ol class="arabic simple">
-<li><p>The user provides the plaintext key as an input parameter and calls the key storage interface provided by Horizon to store the key in the RPMB partition. After a device restart, the key will not be lost.</p></li>
+<li><p>The user calls Horizon’s provided key storage interface with the plaintext key as a parameter to save the key into the RPMB partition. After device reboot, the key will not be lost.</p></li>
 </ol>
-<p>Note: This step can be implemented during the provision process, meaning that the plaintext key is only exposed in the REE during provision. In subsequent processes, only the encrypted key is used, and the REE will not be able to read the plaintext key.</p>
+<p>Note: This step can be implemented during the provisioning process, meaning that the plaintext key is exposed in the REE only during provisioning. In subsequent processes, only the ciphertext of the key is used, and the REE cannot read out the plaintext key.</p>
 <ol class="arabic simple" start="2">
-<li><p>Each time the device restarts, the user calls the interface provided by Horizon to import the key from RPMB into the HSM and obtains the keyid.</p></li>
+<li><p>Each time the device restarts, the user calls Horizon’s provided interface to import the key from RPMB into the HSM and obtain the keyid.</p></li>
 <li><p>The user performs operations using the keyid.</p></li>
 </ol>
-<p>This solution is relatively simple to maintain. It only requires ensuring the security of the REE during the provision process. In subsequent operations, the key will not appear in plaintext in the REE.</p>
+<p>This solution is relatively simple to maintain, requiring only REE security during the provisioning process. Afterward, the key will never appear in plaintext form within the REE.</p>
 </section>
-<section id="solution-2">
-<h3 id="solution-2"><span class="section-number">3.3.8.2. </span>Solution 2<a class="headerlink" href="#solution-2" title="Link to this heading">¶</a></h3>
+<section id="solution-two">
+<h3 id="solution-two"><span class="section-number">3.3.8.2. </span>Solution Two<a class="headerlink" href="#solution-two" title="Link to this heading">¶</a></h3>
 <ol class="arabic simple">
-<li><p>The user provides the encrypted key as an input parameter and calls the key storage interface provided by Horizon to save the key to the RPMB partition. After a device restart, the key will not be lost. Additionally, the key used to encrypt this key must also be saved to the RPMB partition by storing its ciphertext (encrypted with security_pri_key) via the key storage interface. This key is referred to as the AesKey.</p></li>
-<li><p>After each device restart, the user calls the interface provided by Horizon to first import the AesKey into HSM, and then import the key encrypted by the AesKey into HSM.</p></li>
+<li><p>The user calls Horizon’s provided key storage interface with the ciphertext of the key as a parameter to save the key into the RPMB partition. After device reboot, the key will not be lost. Additionally, the encryption key used to encrypt this key must also be saved into the RPMB. This is done by encrypting the key with security_pri_key, then saving the resulting ciphertext into the RPMB partition via the key storage interface. This key is referred to as AesKey.</p></li>
+<li><p>Each time the device restarts, the user first calls Horizon’s provided interface to import AesKey into the HSM, then imports the key encrypted by AesKey into the HSM.</p></li>
 <li><p>The user performs operations using the keyid.</p></li>
 </ol>
-<p>This solution also requires maintaining keys such as security_pri_key in the keyimage, making it more complex to maintain, but it ensures that only encrypted keys exist in the REE throughout the entire process.</p>
+<p>This solution requires additional management of keys within the keyimage, such as security_pri_key, making maintenance more complex. However, it ensures that only ciphertext of keys ever exists in the REE throughout the entire process.</p>
 </section>
 </section>
 </section>
@@ -1034,20 +1048,21 @@ openssl<span class="w"> </span>rand<span class="w"> </span>-out<span class="w"> 
 <span id="id1"></span><h1 id="keyimage"><span class="section-number">3.4. </span>keyimage<a class="headerlink" href="#keyimage" title="Link to this heading">¶</a></h1>
 <section id="definition">
 <h2 id="definition"><span class="section-number">3.4.1. </span>Definition<a class="headerlink" href="#definition" title="Link to this heading">¶</a></h2>
-<p>In the J6X flash partition, a dedicated keyimage partition is allocated for storing user keys. The current keyimage contains the following keys.</p>
-<p>The keys in the above keyimage are stored in the build_tools directory of the SDK package.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image66.png"/>
+<p>In the J6X flash partition, a dedicated keyimage partition is allocated for storing user keys.
+Currently, the keyimage contains the following keys.</p>
+<p>The keys in the above keyimage are stored in the build_tools directory of the SDK software package.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image610.png"/>
 </section>
 <section id="packaging">
 <h2 id="packaging"><span class="section-number">3.4.2. </span>Packaging<a class="headerlink" href="#packaging" title="Link to this heading">¶</a></h2>
-<p>The SDK released by Horizon contains a demo for packaging the keyimage.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image76.png"/>
+<p>In the SDK released by Horizon, there is a DEMO for packaging keyimage.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image79.png"/>
 <section id="software-package-introduction">
 <h3 id="software-package-introduction"><span class="section-number">3.4.2.1. </span>Software Package Introduction<a class="headerlink" href="#software-package-introduction" title="Link to this heading">¶</a></h3>
 <section id="keyimage-bin-header">
 <h4 id="keyimage-bin-header"><span class="section-number">3.4.2.1.1. </span>keyimage.bin.header<a class="headerlink" href="#keyimage-bin-header" title="Link to this heading">¶</a></h4>
-<p>The keyimage.bin header information can be configured through the JSON file in the build_tools. In most cases, customers can use the default configuration directly.</p>
-<p>The keyimage_tool automatically generates the keyimage.bin header information during the compilation process.</p>
+<p>Header information of keyimage.bin, which can be configured via the JSON file in build_tools. In general, customers can directly use the default configuration.</p>
+<p>The keyimage.bin header information is automatically generated during the keyimage_tool compilation process.</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Address offset</p></th>
@@ -1097,8 +1112,8 @@ openssl<span class="w"> </span>rand<span class="w"> </span>-out<span class="w"> 
 </section>
 <section id="keymaterial-header">
 <h4 id="keymaterial-header"><span class="section-number">3.4.2.1.2. </span>keymaterial.header<a class="headerlink" href="#keymaterial-header" title="Link to this heading">¶</a></h4>
-<p>The keyimage.bin header information can be configured through the JSON file in the build_tools. In most cases, customers can use the default configuration directly.</p>
-<p>The keyimage_tool automatically generates it during the compilation process.</p>
+<p>Header information of keyimage.bin, which can be configured via the JSON file in build_tools. In general, customers can directly use the default configuration.</p>
+<p>Automatically generated during the keyimage_tool compilation process.</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Address offset</p></th>
@@ -1183,74 +1198,75 @@ openssl<span class="w"> </span>rand<span class="w"> </span>-out<span class="w"> 
 </section>
 <section id="keyimage-img-header">
 <h4 id="keyimage-img-header"><span class="section-number">3.4.2.1.3. </span>keyimage.img.header<a class="headerlink" href="#keyimage-img-header" title="Link to this heading">¶</a></h4>
-<p>It can be generated directly using the Horizon SDK compilation system without any modifications.</p>
+<p>Can be directly generated using Horizon SDK’s build system, no modification required.</p>
 </section>
 <section id="keyimage-img-encryption">
-<h4 id="keyimage-img-encryption"><span class="section-number">3.4.2.1.4. </span>keyimage.img Encryption<a class="headerlink" href="#keyimage-img-encryption" title="Link to this heading">¶</a></h4>
-<p>The keyimage.img output image is an encrypted ciphertext using KTK (AES-GCM algorithm). For more information about KTK, refer to <a class="reference internal" href="#ktkmanage"><span class="std std-ref">KTK Management</span></a>.</p>
-<p>Note: The encryption of keyimage is automatically completed during the packaging process and does not require modification by the customer. However, customers need to manage the KTK key.</p>
-<p>Customers must replace the KTK key in the SDK package with their own key.</p>
-<p>Customers need to burn the KTK key into the corresponding customer efuse bank.</p>
-<p>Note: There is also a keyimage image in the recovery partition, which must be encrypted using the 0 key. To ensure the security of the keys in the official keyimage, the key content in the recovery keyimage must be different from that in the official keyimage.</p>
+<h4 id="keyimage-img-encryption"><span class="section-number">3.4.2.1.4. </span>keyimage.img encryption<a class="headerlink" href="#keyimage-img-encryption" title="Link to this heading">¶</a></h4>
+<p>The output image of keyimage.img is ciphertext encrypted by ktk (using AES-GCM algorithm). See <a class="reference internal" href="#ktkmanage"><span class="std std-ref">ktk management</span></a> section for details on ktk.</p>
+<p>Note: keyimage encryption is automatically completed during the packaging process and does not require customer modification, but customers must manage the ktk key.</p>
+<p>Customers need to replace the ktk key in the SDK package with their own key.</p>
+<p>The customer needs to burn the ktk key into the corresponding customer efuse bank.</p>
+<p>Note: There is also a keyimage image in the recovery partition, which needs to be encrypted with a zero key. To ensure the security of the keys in the official keyimage, the key content in the recovery keyimage must be different from that in the official keyimage.</p>
 </section>
 </section>
 <section id="id2">
 <h3 id="id2"><span class="section-number">3.4.2.2. </span>Key Update<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <section id="key-replacement">
 <span id="keychange"></span><h4 id="key-replacement"><span class="section-number">3.4.2.2.1. </span>Key Replacement<a class="headerlink" href="#key-replacement" title="Link to this heading">¶</a></h4>
-<p>Replacement method: During the build package process, users can directly replace the key files described in the keyimage_tools as follows.</p>
+<p>Replacement method: During the software package build process, users can directly replace the key files described in keyimage_tools, as follows.</p>
 </section>
-<section id="key-addition">
-<h4 id="key-addition"><span class="section-number">3.4.2.2.2. </span>Key Addition<a class="headerlink" href="#key-addition" title="Link to this heading">¶</a></h4>
-<p>If the user needs to add a new key, it can be done by modifying the key_image.json file.</p>
+<section id="adding-new-keys">
+<h4 id="adding-new-keys"><span class="section-number">3.4.2.2.2. </span>Adding New Keys<a class="headerlink" href="#adding-new-keys" title="Link to this heading">¶</a></h4>
+<p>If users need to add new keys, they can do so by modifying the key_image.json file.</p>
 <ol class="arabic simple">
 <li><p>Modify the following field: “KeyCount”: “0xa”, where 0xa indicates that the current keyimage contains 10 keys.</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image132.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image135.png"/>
 <ol class="arabic simple" start="2">
-<li><p>In the key_image.json file, for configurations such as “key_material_header_element_1”, you can refer to the Key Attributes section in <a class="reference internal" href="../key_manager/index.html"><span class="doc">key_manager</span></a>.</p></li>
+<li><p>In the key_image.json file, configurations such as “key_material_header_element_1” can be referenced in the Key Attributes section of the <a class="reference internal" href="../key_manager/index.html"><span class="doc">key_manager</span></a>.</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image96.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image99.png"/>
 </section>
 <section id="ktk-management">
 <span id="ktkmanage"></span><h4 id="ktk-management"><span class="section-number">3.4.2.2.3. </span>KTK Management<a class="headerlink" href="#ktk-management" title="Link to this heading">¶</a></h4>
-<p>KTK Definition: Customer keyimage transport key.</p>
-<p>KTK Function: Since the keyimage.img package stores user keys, it needs to be protected for confidentiality.
-The J6X keyimage solution uses KTK to protect the confidentiality of the keyimage.img in the software package.</p>
-<p>KTK Key Replacement in SDK Package</p>
+<p>KTK Definition: Customer Keyimage Transport Key.</p>
+<p>KTK Purpose: Since the keyimage.img package contains user keys, it requires confidentiality protection.
+The J6X keyimage solution uses KTK to provide confidentiality protection for keyimage.img within the software package.</p>
+<p>Replacing the KTK key in the SDK package.</p>
+<p>Replacement Path: device/horizon/j6/secure_keys_files/keyimage/header_keyimage_sm4.key</p>
 </section>
 </section>
-<section id="packaging-command">
-<h3 id="packaging-command"><span class="section-number">3.4.2.3. </span>Packaging Command<a class="headerlink" href="#packaging-command" title="Link to this heading">¶</a></h3>
-<p>After the key replacement is complete, you can follow the steps in the following directory to repackage:</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image66.png"/>
+<section id="packaging-commands">
+<h3 id="packaging-commands"><span class="section-number">3.4.2.3. </span>Packaging Commands<a class="headerlink" href="#packaging-commands" title="Link to this heading">¶</a></h3>
+<p>After completing the key replacement, follow the steps below in the indicated directory to repack:</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image610.png"/>
 <p>Compile keyimage.bin.
-Two sets of JSON configurations are provided by default: key_image.json corresponds to FIPS and key_image_oscca.json corresponds to OSCCA</p>
-<p>Compilation command: ./key_image.sh debug key_image_oscca.json</p>
-<p>Generate the image: keyimage.bin</p>
-<p>Replace the existing keyimage.bin in hbbin/keyimage with the newly generated keyimage.bin.
-For FIPS, replace hbbin/keyimage/fips/keyimage.bin
-For OSCCA, replace hbbin/keyimage/oscca/keyimage.bin</p>
-<p>Repackage the J6X image to generate the keyimage.img.</p>
+Two JSON configurations are provided by default: key_image.json for FIPS, and key_image_oscca.json for OSCCA.</p>
+<p>Build Command: ./key_image.sh debug key_image_oscca.json</p>
+<p>Generated Image: keyimage.bin</p>
+<p>Replace the keyimage.bin file in hbbin/keyimage with the newly generated keyimage.bin.
+For FIPS, replace hbbin/keyimage/fips/keyimage.bin.
+For OSCCA, replace hbbin/keyimage/oscca/keyimage.bin.</p>
+<p>Repackage the J6X image to generate keyimage.img.</p>
 </section>
 </section>
 <section id="upgrade">
 <h2 id="upgrade"><span class="section-number">3.4.3. </span>Upgrade<a class="headerlink" href="#upgrade" title="Link to this heading">¶</a></h2>
-<p>Introduction to keyimage upgrade, this section is for understanding only. Users can directly reuse Horizon’s solution without modifying the software. Simply replace the keys involved in <a class="reference internal" href="#keychange"><span class="std std-ref">Key Replacement</span></a>.</p>
-<p>It is important to note that for the first bare-board upgrade on the production line, the Horizon-provided ProvisionTool must be used to upgrade the keyimage and KTK. After that, OTA upgrades can be used.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image1110.png"/>
+<p>Keyimage upgrade introduction—this section is for informational purposes only. Users can directly reuse Horizon’s solution without modifying software, only replacing the keys involved in <a class="reference internal" href="#keychange"><span class="std std-ref">key replacement</span></a>.</p>
+<p>It is worth noting that for the first production line upgrade on bare boards, Horizon’s ProvisionTool must be used to upgrade both keyimage and KTK. Subsequent upgrades can be performed via OTA.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image1112.png"/>
 </section>
 </section>
 <section id="secure-storage-and-lifecycle">
 <h1 id="secure-storage-and-lifecycle"><span class="section-number">3.5. </span>Secure Storage and Lifecycle<a class="headerlink" href="#secure-storage-and-lifecycle" title="Link to this heading">¶</a></h1>
-<p>When upgrading Lifecycle from below OHP to OHP, the HUK will be burned simultaneously. Most of the keys used internally during OPTEE runtime are derived from the HUK, so upgrading Lifecycle will affect the functionality of secure storage.</p>
+<p>When Lifecycle is upgraded from below OHP to OHP, the HUK is also programmed simultaneously. Most of the keys used internally during OPTEE operation are derived from the HUK, so upgrading the Lifecycle affects the functionality of secure storage.</p>
 <section id="rpmb-and-lifecycle">
 <h2 id="rpmb-and-lifecycle"><span class="section-number">3.5.1. </span>RPMB and Lifecycle<a class="headerlink" href="#rpmb-and-lifecycle" title="Link to this heading">¶</a></h2>
-<p>Since the key used to access RPMB is derived from the HUK and can only be written to RPMB once, to avoid writing incorrect keys to RPMB, a virtual RPMB is used when the lifecycle is less than OHP and during provision autosense testing. After a reboot, the information stored in the virtual RPMB will be lost.</p>
+<p>Since the key used to access RPMB is derived from the HUK, and the key for accessing RPMB can only be written to RPMB once, a virtual RPMB is used when Lifecycle is below OHP or during provision autosense testing, to prevent incorrect keys from being written to RPMB. After a reboot, any information stored in the virtual RPMB will be lost.</p>
 </section>
-<section id="ree-fs-used-by-optee-and-lifecycle">
-<h2 id="ree-fs-used-by-optee-and-lifecycle"><span class="section-number">3.5.2. </span>REE FS Used by OPTEE and Lifecycle<a class="headerlink" href="#ree-fs-used-by-optee-and-lifecycle" title="Link to this heading">¶</a></h2>
-<p>The keys used to read data from REE FS used by OPTEE are derived from the HUK. Therefore, after the provision is completed and the HUK changes, the data in OPTEE’s REE FS cannot be read. As a result, data that needs to be persistently stored in OPTEE’s REE FS should only be saved after the lifecycle reaches OHP.</p>
+<section id="optee-s-ree-fs-and-lifecycle">
+<h2 id="optee-s-ree-fs-and-lifecycle"><span class="section-number">3.5.2. </span>OPTEE’s REE FS and Lifecycle<a class="headerlink" href="#optee-s-ree-fs-and-lifecycle" title="Link to this heading">¶</a></h2>
+<p>Since the key used to read data from the REE FS used by OPTEE is derived from the HUK, after provisioning completes and the HUK changes, the data in the REE FS used by OPTEE becomes unreadable. Therefore, any data that needs to be persistently stored in the REE FS used by OPTEE must be saved only after reaching OHP.</p>
 </section>
 </section>
 
@@ -1301,7 +1317,7 @@ For OSCCA, replace hbbin/keyimage/oscca/keyimage.bin</p>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

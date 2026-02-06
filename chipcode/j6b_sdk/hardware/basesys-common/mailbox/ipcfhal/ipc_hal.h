@@ -45,9 +45,16 @@
 #define	IPCF_IO_CHECK_VERSION		_IOWR(IPCF_IOC_MAGIC, 10, struct ipcf_ver_check_info)
 #endif
 #define	IPCF_IO_MASK_CHANNEL_REQUEST	_IOWR(IPCF_IOC_MAGIC, 13, struct request_chan_info_t)
+// ipcf ctrl cmd
+#define IPCF_VDSP_MSG_CTRL		_IOWR(IPCF_IOC_MAGIC, 100, struct ipcf_vdsp_ctrl)
+#define IPCF_VDSP_MSG_CONN_CREATE	_IOWR(IPCF_IOC_MAGIC, 101, struct ipcf_vdsp_ctrl)
+#define IPCF_VDSP_MSG_CONN_DESTROY	_IOWR(IPCF_IOC_MAGIC, 102, struct ipcf_vdsp_ctrl)
+#define IPCF_VDSP_MSG_RECV_ABORT	_IOWR(IPCF_IOC_MAGIC, 103, struct ipcf_vdsp_ctrl)
+#define IPCF_VDSP_MSG_SEND		_IOWR(IPCF_IOC_MAGIC, 104, int)
+#define IPCF_VDSP_MSG_RECV		_IOWR(IPCF_IOC_MAGIC, 105, int)
 
 #define	IPCF__VER_MAJOR			(1)/**< major version*/
-#define	IPCF__VER_MINOR			(0)/**< minor version*/
+#define	IPCF__VER_MINOR			(1)/**< minor version*/
 #define	IPCF_CHAN_NUM_MIN		(0U)/**< min channel */
 #define	IPCF_CHAN_NUM_MAX		(32U)/**< max channel num */
 #define	IPCF_BUF_NUM_MAX		(1024U)/**< max buf num */
@@ -95,6 +102,41 @@
 #define shm_log_ratelimited(level, fmt, ...) \
 		printk_ratelimited(level shm_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
 
+struct ipcf_vdsp_ctrl {
+	uint32_t dsp_id;
+	union {
+		uint32_t enable_flag;
+		struct {
+			//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+			uint32_t pid;
+			uint32_t cid;
+			int32_t cleanup;
+		};
+	};
+};
+
+struct vdsp_msg_hdr {
+	union {
+		uint32_t header[6];
+		struct {
+			uint32_t dsp_id;
+			uint32_t cid;
+			uint32_t seq;
+			uint32_t payload_size;
+			int32_t timeout;
+			union {
+				uint32_t flags;
+				struct {
+					uint32_t close_request :1;
+					uint32_t close_confirm: 1;
+					uint32_t recv_abort: 1;
+				};
+			};
+		};
+	};
+	uint8_t payload[0];
+};
+
 /**
  * @enum dts_ele_idx_e
  * Define the descriptor of ipcfhal dts element idx.
@@ -137,6 +179,7 @@ struct ipc_recv_ts_t {
 
 #ifdef __QNX__
 int32_t kstrtoint_from_user(const char __user *s, size_t count, unsigned int base, int32_t *res);
+void init_default_attr(pthread_attr_t *attr);
 #endif
 
 #endif

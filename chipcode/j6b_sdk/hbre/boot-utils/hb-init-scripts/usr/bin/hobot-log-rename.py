@@ -91,7 +91,7 @@ def check_log_cnt(log_dir: str, max_count: int):
 
         try:
             val_str = f"{val:04d}"
-            oldest = sorted(glob(os.path.join(log_dir, f"*-{val_str}-*")), key=os.path.getmtime)[0]
+            oldest = sorted([os.path.join(log_dir, f) for f in files if f"-{val_str}-" in f], key=os.path.getmtime)[0]
             logger.debug(f"remove {oldest}")
             os.remove(oldest)
         except Exception as e:

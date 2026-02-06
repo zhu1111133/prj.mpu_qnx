@@ -1,12 +1,13 @@
 Introduction
 =====================================================================
-This user manual aims to provide information about the Crypto driver, including its features, configuration parameters, APIs, and integration guidelines. It also covers HSM log-related functionality, APIs, usage instructions, and more.
+This user manual aims to provide information about the Crypto driver, including its features, configuration parameters, APIs, and integration guidelines. It also covers HSM log, provision-related functionality, APIs, usage instructions.
 
 The Crypto driver is implemented based on AUTOSAR standards and is tailored for the Horizon J6X chip.
 
 Scope
 ---------------------------------------------------------------------
-This document primarily covers the following content related to Crypto and HSM log implementation:
+This document primarily elaborates on the following content related to Crypto implementation:
+
 - File structure of the Crypto driver.
 - Configuration of Crypto driver parameters.
 - API documentation for the Crypto driver.
@@ -15,6 +16,10 @@ This document primarily covers the following content related to Crypto and HSM l
 - File structure of the HSM log functionality.
 - API documentation for the HSM log functionality.
 - Integration guidelines for the HSM log functionality.
+
+- File structure of the provision functionality.
+- API documentation for the provision functionality.
+- Integration guidelines for the provision functionality.
 
 
 

@@ -130,15 +130,18 @@ I2C Testing
 Check i2cdev Node
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Verify whether the i2c-dev node is created. All the following devices are configured as master.
+You can view the onboard I2C device nodes with the following command:
 
 .. code:: shell
 
    root@hobot:/# ls /dev/i2c*
-   /dev/i2c0  /dev/i2c1  /dev/i2c2  /dev/i2c3
+   /dev/i2c0       /dev/i2c1       /dev/i2c3
+   /dev/i2c0_lock  /dev/i2c1_lock  /dev/i2c3_lock
 
 Test Steps
 ~~~~~~~~~~~~~~~~~~~~~~~~
+
+Note that the results may vary between different boards; the following test log is for reference only.
 
 | Test command: i2cdetect
 | Test example as follows:
@@ -182,8 +185,8 @@ MCU Descriptions
    McalCdd/I2c/src/I2c_Lld.c # Low-level driver source code
    McalCdd/I2c/inc/I2c.h  # Driver header file
    McalCdd/I2c/inc/I2c_Lld.h # Low-level driver header file
-   Config/McalCdd/gen_matrix_A/I2c/src/I2c_PBcfg.c  # PB configuration source file (gen_matrix_A as example; path varies by board type) 
-   Config/McalCdd/gen_matrix_A/I2c/inc/I2c_PBcfg.h  # PB configuration header file
+   Config/McalCdd/gen_twobox_plus_evm_6b/I2c/src/I2c_PBcfg.c  # PB configuration source file (gen_twobox_plus_evm_6b as example; path varies by board type) 
+   Config/McalCdd/gen_twobox_plus_evm_6b/I2c/inc/I2c_PBcfg.h  # PB configuration header file
 
 **Base Address Description**
 
@@ -227,6 +230,8 @@ You can configure master/slave mode and speed in `I2c_PBcfg.c`.
 
 User-Level Configurations
 ----------------------------------------------------------------
+
+Note that the results may vary between different boards; the following test log is for reference only.
 
 For user operations, the MCU provides three commands: `i2cset`, `i2cget`, and `i2cdetect` for debugging and verifying I2C functionality.
 

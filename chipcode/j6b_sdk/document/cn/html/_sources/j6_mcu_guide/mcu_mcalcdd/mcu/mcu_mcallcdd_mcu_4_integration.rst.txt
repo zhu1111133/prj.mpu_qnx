@@ -30,7 +30,7 @@ J6B Default Frequency Configuration (不可更改)
 +------------+---------------+
 | CANFD      |       40      |
 +------------+---------------+
-| ADC        |     41.66     |
+| ADC        |       40      |
 +------------+---------------+
 | SYSCNT     |       40      |
 +------------+---------------+
@@ -45,21 +45,21 @@ J6B Default Frequency Configuration (不可更改)
 
 初始化和调度
 ---------------------------------------------------------------------
-MCU驱动初始化函数为Mcu_Init(...)。
+Mcu驱动初始化函数为Mcu_Init(...)。
 
-MCU模块没有周期调度。
+Mcu模块没有周期调度。
 
 时序图
 ---------------------------------------------------------------------
 如下序列图来自AUTOSAR_SWS_MCUDriver.pdf。
 
-MCU initialization services
+Mcu initialization services
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. image:: media/image8.png
     :align: center
 
-MCU Perform Reset Api
+Mcu Perform Reset Api
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. image:: media/image9.png

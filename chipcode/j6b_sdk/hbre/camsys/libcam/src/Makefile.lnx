@@ -35,8 +35,9 @@ SUB_VER = $(addsuffix _version,$(SUB_DIRS))
 OBJECT = $(LIB_SO) $(LIB_A) $(LIB_SOV) $(LIB_SOLINK)
 
 # gen .autoconfig.mk by source
+$(shell [ -d $(OUT_DIR) ] || mkdir -p $(OUT_DIR))
 CONFIG_H = ./inc/private/cam_config.h
-CONFIG_MK = ./.autoconfig.mk
+CONFIG_MK = ${OUT_DIR}/.autoconfig.mk
 $(shell [ -f $(CONFIG_H) ] && cat $(CONFIG_H) |grep "^#define CAM_CONFIG_" |grep -v "__CAM" |sed -e 's/#define CAM_CONFIG_//g' -e 's/[ \t(]\{1,\}/ = /g' -e 's/)//g' -e 's/\(^[A-Z0-9_]\{1,\}$$\)/\1 = y/g' > $(CONFIG_MK))
 -include $(CONFIG_MK)
 
@@ -147,7 +148,9 @@ $(LIB_A): $(OBJS)
 	$(Q)$(AR) $(CFLAGS_STATIC) $@ $^
 
 ${OUT_DIR}/%.o: ./%.c
-	$(Q)mkdir -p $(abspath $(dir $@))
+	$(Q)if [ ! -d "$(dir $@)" ]; then \
+        mkdir -p $(abspath $(dir $@)); \
+    fi
 	$(Q)echo CC $@
 	$(Q)$(CC) $(CFLAGS) $(CFLAGS_THIS) $(INCS) -c $< -o $@
 

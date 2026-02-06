@@ -22,7 +22,7 @@ osal_waitqueue_t stl_service_call;
 osal_atomic_t stl_service_num;
 
 #define STL_SERVICE_FILE    "/dev/stl_service"
-
+#define STL_END_CLEAR_CB    13
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 static void* handle_stl_service(void *arg) {
 	int32_t ret_r;
@@ -46,10 +46,13 @@ static void* handle_stl_service(void *arg) {
         diag_out_fchm_kfifo(&to_user_fchm_info);
 
         ret_r = osal_ioctl(fd, IOCS_GET_FCHM_INFO, &to_user_fchm_info, sizeof(struct diag_fchm_info));
-        if (ret_r) {
-            osal_atomic_dec(&stl_service_num);
-            close(fd);
-            continue;;
+        if (ret_r != 0) {
+            if(ret_r == STL_END_CLEAR_CB) {
+                //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+                (void)diag_fchm_detect_storm_judge(to_user_fchm_info.fchm_id, to_user_fchm_info.fchm_err_code, FCHM_INT_ON);
+            } else {
+                osal_pr_err("[%s, %d] module_id %d ioctl IOCS_GET_FCHM_INFO faild\n", __func__, __LINE__, to_user_fchm_info.module_id);
+            }
         }
 
         osal_atomic_dec(&stl_service_num);
@@ -62,16 +65,21 @@ static void* handle_stl_service(void *arg) {
 int32_t stl_qnx_init(void) {
     struct platform_device *pdev;
     pthread_t pth_handle_stl_service;
+    pthread_attr_t pattr;
 
     pdev = qnx_drv_register_device(NULL, "hobot,stl-common-driver", stl_common_probe);
-	if (pdev == NULL) {
+    if (pdev == NULL) {
         osal_pr_warn("hobot,stl-common-driver DTS empty\n");
-	}
+    }
 
-    if (pthread_create(&pth_handle_stl_service, NULL, handle_stl_service, NULL) != 0) {
+    pthread_attr_init(&pattr);
+    pthread_attr_setstacksize(&pattr, FUSA_QNX_THREAD_STACK_SIZE);
+
+    if (pthread_create(&pth_handle_stl_service, &pattr, handle_stl_service, NULL) != 0) {
         osal_pr_err("Create handle_stl_service error\n");
         return -1;
     }
+    (void)pthread_setname_np(pth_handle_stl_service, "handle_stl_service_qnx");
 
     return 0;
 }

@@ -177,7 +177,12 @@ else
 endif
 else ifeq (${CPU},r52)
 # compile tool for cortex-r52
-CROSS_COMPILE = $(srctree)/$(CONFIG_TOOLCHAIN_PATH)/$(CONFIG_R52_TOOLCHAIN)
+CROSS_COMPILE = $(CONFIG_R52_TOOLCHAIN)
+    ifneq (${CROSS_32_COMPILE},)
+        ifneq ($(wildcard ${CROSS_32_COMPILE}gcc),)
+            CROSS_COMPILE = $(CROSS_32_COMPILE)
+        endif
+    endif
 endif
 
 # extra parameters
@@ -230,7 +235,10 @@ DEFINE  += $(HOSTNAME)
 DEFINES := $(addprefix -D, $(DEFINE))
 
 ifeq (${CPU},a78)
-KBUILD_CFLAGS	:= ${DEFINES} -march=armv8.2-a -mlittle-endian -Werror -O1 -g -c -fno-builtin -ffunction-sections -fdata-sections -fno-stack-protector -fpie -fstrict-volatile-bitfields  -nostartfiles -mgeneral-regs-only
+KBUILD_CFLAGS	:= ${DEFINES} -march=armv8.2-a -mlittle-endian -Werror -O1 \
+		-g -c -fno-builtin -ffunction-sections -fdata-sections \
+		-fno-stack-protector -fpie -fstrict-volatile-bitfields \
+		-nostartfiles -mgeneral-regs-only -fno-common -ffixed-x18
 LDFLAGS	:= -static -nostdlib -N
 ENTRY_DIR		:= boot/armv8a/
 ENTRY_FILE		:= ${ENTRY_DIR}hobot_ddr_entrypoint.o

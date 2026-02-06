@@ -1,0 +1,7 @@
+PYM软件功能
+===========
+
+参数配置介绍
+--------------
+相关配置文件参数请参考： :doc:`VPM配置 <../vio_config/j6_media_debug_vio_config_video_scenario_vpm>` 。
+

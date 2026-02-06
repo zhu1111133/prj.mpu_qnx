@@ -44,9 +44,9 @@ Interface List
 +---------------------------------------------------------+------------------------------------------------+
 | Interface Prototype                                     | Description                                    |
 +---------------------------------------------------------+------------------------------------------------+
-| int32_t otaInitLib(void);                               | Initializes the dynamic library                |
+| int32_t otaInitLib(void);                               | Initialize the dynamic library                 |
 +---------------------------------------------------------+------------------------------------------------+
-| int32_t otaDeinitLib(void);                             | Deinitializes the dynamic library              |
+| int32_t otaDeinitLib(void);                             | Deinitialize the dynamic library               |
 +---------------------------------------------------------+------------------------------------------------+
 | int32_t otaGetLibVersion(char \*version, int32_t len);  | Gets the dynamic library version               |
 +---------------------------------------------------------+------------------------------------------------+
@@ -89,13 +89,13 @@ Interface: otaInitLib
 +-------------------+----------------------------------------------------------------+
 | Output Parameters | N/A                                                            |
 +-------------------+----------------------------------------------------------------+
-| Return Value      | 0: Success                                                     |
+| Return Value      | OTA_SUCCES: Success                                            |
 |                   |                                                                |
 |                   | -OTAERR_REPEAT: Repeated initialization                        |
 +-------------------+----------------------------------------------------------------+
-| Description       | Initializes the board-side flashing interface dynamic library  |
+| Description       | Initialize the board-side flashing interface dynamic library   |
 |                   |                                                                |
-|                   | Primarily initializes the global structure g_upgrade_info      |
+|                   | Primarily initialize the global structure g_upgrade_info       |
 +-------------------+----------------------------------------------------------------+
 
 .. _otaInitLib:
@@ -133,7 +133,7 @@ Interface: otaDeinitLib
 +-------------------+-----------------------------------------------------------------------------------+
 | Output Parameters | N/A                                                                               |
 +-------------------+-----------------------------------------------------------------------------------+
-| Return Value      | 0: Success                                                                        |
+| Return Value      | OTA_SUCCES: Success                                                               |
 |                   |                                                                                   |
 |                   | -OTAERR_NOTINIT: Cannot deinitialize because the library has not been initialized |
 +-------------------+-----------------------------------------------------------------------------------+
@@ -158,7 +158,7 @@ Interface: otaGetLibVersion
 |                   |                                                                |
 |                   | Returned as a three-part string (e.g., 1.0.0)                  |
 +-------------------+----------------------------------------------------------------+
-| Return Value      | 0: Success                                                     |
+| Return Value      | OTA_SUCCES: Success                                            |
 |                   |                                                                |
 |                   | -OTAERR_NULLPOINTER: version a null pointer                    |
 |                   |                                                                |
@@ -199,7 +199,7 @@ Interface: otaRequestStart
 +-------------------+------------------------------------------------------------------------------------------------------------+
 | Output Parameters | N/A                                                                                                        |
 +-------------------+------------------------------------------------------------------------------------------------------------+
-| Return Value      | 0: Success                                                                                                 |
+| Return Value      | OTA_SUCCES: Success                                                                                        |
 |                   |                                                                                                            |
 |                   | -OTAERR_NULLPOINTER: image_name is a null pointer                                                          |
 |                   |                                                                                                            | 
@@ -329,7 +329,7 @@ Interface: otaGetUpdatingImageName
 |                   |    all_img_finish--Upgrade completed; app_param--Application parameters |
 |                   |    Any other package name ending with".img"                             |
 +-------------------+-------------------------------------------------------------------------+
-| Return Value      | 0: Success                                                              |
+| Return Value      | OTA_SUCCES: Success                                                     |
 |                   |                                                                         |
 |                   | -OTAERR_NULLPOINTER: image_name is a null pointer                       |
 |                   |                                                                         |
@@ -337,7 +337,7 @@ Interface: otaGetUpdatingImageName
 |                   |                                                                         |
 |                   | -OTAERR_SHORTBUF: Buffer length is too short                            |
 +-------------------+-------------------------------------------------------------------------+
-| Description       | Gets the image currently being upgrade                                  |
+| Description       | Gets the image currently being upgraded                                 |
 +-------------------+-------------------------------------------------------------------------+
 
 [Sample Code]
@@ -358,7 +358,7 @@ Interface: otaGetSysVersion
 |                   |                                                                                                          |
 |                   | The system software version is stored in version, beginning with the version date in the format yyyymmdd |
 +-------------------+----------------------------------------------------------------------------------------------------------+
-| Return Value      | 0: Success                                                                                               |
+| Return Value      | OTA_SUCCES: Success                                                                                      |
 |                   |                                                                                                          |
 |                   | -OTAERR_NULLPOINTER: version is a null pointer                                                           |
 |                   |                                                                                                          |
@@ -399,11 +399,11 @@ Interface: otaGetPartition
 | Output Parameters | partition: Address of the variable to store the current partition            |
 |                   | \*partition=0: Current partition is A; \*partition=1: Current partition is B |
 +-------------------+------------------------------------------------------------------------------+
-| Return Value      | 0: Success                                                                   |
+| Return Value      | OTA_SUCCES: Success                                                          |
 |                   |                                                                              |
 |                   | -OTAERR_NULLPOINTER: partition is a null pointer                             |
 |                   |                                                                              |
-|                   | -OTAERR_IO: I/O error, please retr                                           |
+|                   | -OTAERR_IO: I/O error, please retry                                          |
 +-------------------+------------------------------------------------------------------------------+
 | Description       | Gets the currently booted A/B partition                                      |
 +-------------------+------------------------------------------------------------------------------+
@@ -424,7 +424,7 @@ Interface: otaSetPartition
 +-------------------+--------------------------------------------------------------------------------------------------------------------------+
 | Output Parameters | N/A                                                                                                                      |
 +-------------------+--------------------------------------------------------------------------------------------------------------------------+
-| Return Value      | 0: Success                                                                                                               |
+| Return Value      | OTA_SUCCES: Success                                                                                                      |
 |                   |                                                                                                                          |
 |                   | -OTAERR_NOTINIT: The dynamic library has not been initialized                                                            |
 |                   |                                                                                                                          |
@@ -453,7 +453,7 @@ Interface: otaGetOwnerFlag
 +-------------------+---------------------------------------------------------------------------------------------+
 | Output Parameters | owner: Variable to receive the current upgrade owner. Please refer to enum ota_update_owner |
 +-------------------+---------------------------------------------------------------------------------------------+
-| Return Value      | 0: Success                                                                                  |
+| Return Value      | OTA_SUCCES: Success                                                                         |
 |                   |                                                                                             |
 |                   | -OTAERR_NULLPOINTER: owner is a null pointer                                                |
 |                   |                                                                                             |
@@ -520,7 +520,7 @@ Interface: otaMarkOTASuccessful
 +-------------------+----------------------------------------------+
 | Output Parameters | N/A                                          |
 +-------------------+----------------------------------------------+
-| Return Value      | 0: Success                                   |
+| Return Value      | OTA_SUCCES: Success                          |
 |                   |                                              |
 |                   | -OTAERR_NOTINIT: Not initialized             |
 |                   |                                              |
@@ -545,7 +545,7 @@ Interface: otaCheckUpdate
 +-------------------+------------------------------------------------------------------------+
 | Output Parameters | N/A                                                                    |
 +-------------------+------------------------------------------------------------------------+
-| Return Value      | 0: Success                                                             |
+| Return Value      | OTA_SUCCES: Success                                                    |
 |                   |                                                                        |
 |                   | -OTAERR_IO: I/O error, please retry                                    |
 |                   |                                                                        |
@@ -553,7 +553,7 @@ Interface: otaCheckUpdate
 |                   |                                                                        |
 |                   | -OTAERR_IMAGE_WRITE: Failed to write image                             |
 |                   |                                                                        |
-|                   | -OTAERR_BOOT_FAILED New image failed to boot or partition not switched |
+|                   | -OTAERR_BOOT_FAILED: New image failed to boot or partition not switched|
 +-------------------+------------------------------------------------------------------------+
 | Description       | Checks whether the current upgrade was successful                      |
 +-------------------+------------------------------------------------------------------------+
@@ -601,7 +601,7 @@ Interface: otaPartitionSync
 |                   |                                                        |
 |                   | -OTAERR_REPEAT: Conflicts with another upgrade process |
 |                   |                                                        |
-|                   | 0: Success                                             |
+|                   | OTA_SUCCES: Success                                    |
 +-------------------+--------------------------------------------------------+
 | Description       | Synchronizes the A/B and backup partitions             |
 +-------------------+--------------------------------------------------------+

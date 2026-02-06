@@ -523,7 +523,7 @@ Parameter: BufSize
 +------------------+-----------------------------------+-----+--------------+
 
 
-Container: CommonPublishedInfomation
+Container: CommonPublishedInformation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Parameter: Ar Release Major Version

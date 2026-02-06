@@ -627,9 +627,8 @@ static inline void hobot_ynr_stl_fusa_config(struct hobot_ynr_stl *stl, uint32_t
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason  SYSSW_V_18.4_03
 			hobot_ynr_setreg(stl->base_reg + YNR_FUSA_MISSION_INT_MASK0, 0xFFC00002);
 #else
-			/*YNR_FRAME_CRC5_MISSON/YNR_FRAME_CRC4_MISSON/YNR_ADD_REG_PARITY_ERR */
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason  SYSSW_V_18.4_03
-			hobot_ynr_setreg(stl->base_reg + YNR_FUSA_MISSION_INT_MASK0, 0xC00002);
+			hobot_ynr_setreg(stl->base_reg + YNR_FUSA_MISSION_INT_MASK0, 0);
 #endif
 			/* mask time out */
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason  SYSSW_V_18.4_03
@@ -741,8 +740,12 @@ static inline void hobot_ynr_cdc_enable(struct hobot_ynr_stl *stl, uint32_t enab
  */
 static void hobot_ynr_framecrc_enable(struct hobot_ynr_stl *stl, uint32_t enable)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	hobot_ynr_write_register(stl->base_reg, &ynr_fusa_register_table[YNR_FRAME_CRC_EN], enable);
 	vio_dbg("%s %d framecrc_en = %d", __func__, __LINE__, enable);
+#else
+	vio_dbg("%s %d empty interface", __func__, __LINE__);
+#endif
 }
 
 /**

@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.5. </span>ETH User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -421,15 +421,13 @@
         </li>
         <li class="md-nav__item"><a href="#scheduling-functions" class="md-nav__link">3.5.4.4. Scheduling Functions</a>
         </li>
-        <li class="md-nav__item"><a href="#interrupt-handlings" class="md-nav__link">3.5.4.5. Interrupt Handlings</a>
+        <li class="md-nav__item"><a href="#exclusive-zones" class="md-nav__link">3.5.4.5. Exclusive Zones</a>
         </li>
-        <li class="md-nav__item"><a href="#exclusive-zones" class="md-nav__link">3.5.4.6. Exclusive Zones</a>
-        </li>
-        <li class="md-nav__item"><a href="#error-classification" class="md-nav__link">3.5.4.7. Error Classification</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#error-classification" class="md-nav__link">3.5.4.6. Error Classification</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#error-classification-for-dets" class="md-nav__link">3.5.4.7.1. Error Classification for DETs</a>
+        <li class="md-nav__item"><a href="#error-classification-for-dets" class="md-nav__link">3.5.4.6.1. Error Classification for DETs</a>
         </li>
-        <li class="md-nav__item"><a href="#error-classification-for-dems" class="md-nav__link">3.5.4.7.2. Error Classification for DEMs</a>
+        <li class="md-nav__item"><a href="#error-classification-for-dems" class="md-nav__link">3.5.4.6.2. Error Classification for DEMs</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -529,7 +527,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -585,7 +583,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -599,7 +597,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -611,6 +609,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -782,15 +787,13 @@
         </li>
         <li class="md-nav__item"><a href="#scheduling-functions" class="md-nav__link">3.5.4.4. Scheduling Functions</a>
         </li>
-        <li class="md-nav__item"><a href="#interrupt-handlings" class="md-nav__link">3.5.4.5. Interrupt Handlings</a>
+        <li class="md-nav__item"><a href="#exclusive-zones" class="md-nav__link">3.5.4.5. Exclusive Zones</a>
         </li>
-        <li class="md-nav__item"><a href="#exclusive-zones" class="md-nav__link">3.5.4.6. Exclusive Zones</a>
-        </li>
-        <li class="md-nav__item"><a href="#error-classification" class="md-nav__link">3.5.4.7. Error Classification</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#error-classification" class="md-nav__link">3.5.4.6. Error Classification</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#error-classification-for-dets" class="md-nav__link">3.5.4.7.1. Error Classification for DETs</a>
+        <li class="md-nav__item"><a href="#error-classification-for-dets" class="md-nav__link">3.5.4.6.1. Error Classification for DETs</a>
         </li>
-        <li class="md-nav__item"><a href="#error-classification-for-dems" class="md-nav__link">3.5.4.7.2. Error Classification for DEMs</a>
+        <li class="md-nav__item"><a href="#error-classification-for-dems" class="md-nav__link">3.5.4.6.2. Error Classification for DEMs</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -818,11 +821,11 @@
 <td><p><strong>Imported Type</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 <tr class="row-even"><td><p>ComStack_Types</p></td>
@@ -1195,7 +1198,7 @@ Type
 Eth_FilterActionType
 describes the
 action to be
-taklen for
+taken for
 the MAC
 address given
 in
@@ -1808,7 +1811,7 @@ etherStatsMulticastPkts.</p></td>
 <td><p>RxStatsCrcAlignErrors</p></td>
 <td><p>The total number of packets
 received that had a length of
-bertween 64 and 1518 octets that
+between  64 and 1518 octets that
 had either a bad Frame Check
 Sequence (FCS) with an integral
 number of octets (FCS Error) or
@@ -3123,7 +3126,7 @@ Id[hex]</strong></p></td>
 <td><p>Synchronous</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><em>Reentrancy*</em></p></td>
+<tr class="row-even"><td><p><strong>Reentrancy</strong></p></td>
 <td><p>Non Reentrant</p></td>
 <td></td>
 </tr>
@@ -3342,8 +3345,7 @@ Transmission Error
 Counters out of IETF
 RFC1213 and
 RFC1643 defined with
-Eth_TxE
-rrorCounterValuesType,
+Eth_TxErrorCounterValuesType,
 where the maximal
 possible value shall
 denote an invalid
@@ -3431,7 +3433,7 @@ out of the HW
 registers according to
 the capability of the
 HW.</p>
-<p>Is the HW resolution
+<p>If the HW resolution
 is lower than the
 Eth_TimeStampType
 resolution resp.
@@ -3511,16 +3513,12 @@ stamping</p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Return
+<tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Activates egress time
 stamping on a
 dedicated message
@@ -3537,7 +3535,7 @@ message type is always
 “time stamped” by
 network design.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Available
+<tr class="row-odd"><td><p><strong>Available
 via</strong></p></td>
 <td><p>Eth.h</p></td>
 <td></td>
@@ -3900,11 +3898,7 @@ byte order</p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Return
+<tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: success</p>
@@ -3912,12 +3906,12 @@ value</strong></p></td>
 failed</p>
 </td>
 </tr>
-<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Triggers transmission
 of a previously filled
 transmit buffer</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Available
+<tr class="row-odd"><td><p><strong>Available
 via</strong></p></td>
 <td><p>Eth.h</p></td>
 <td></td>
@@ -4544,8 +4538,7 @@ for controller errors
 and lost frames. Used
 for polling state
 changes. Calls
-Et
-hIf_CtrlModeIndication
+EthIf_CtrlModeIndication
 when the controller
 mode changed.</p></td>
 </tr>
@@ -4557,64 +4550,8 @@ via</strong></p></td>
 </tbody>
 </table>
 </section>
-<section id="interrupt-handlings">
-<h2 id="interrupt-handlings"><span class="section-number">3.5.4.5. </span>Interrupt Handlings<a class="headerlink" href="#interrupt-handlings" title="Link to this heading">¶</a></h2>
-<p>The following ISRs are used by the Ethernet driver when interrupts are switched on:</p>
-<table>
-<tbody>
-<tr class="row-odd"><td><p>ISR Name</p></td>
-<td><p>Hardware Interrupt Vector</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_TxCh0Isr</p></td>
-<td><p>153</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_TxCh1Isr</p></td>
-<td><p>154</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_TxCh2Isr</p></td>
-<td><p>155</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_TxCh3Isr</p></td>
-<td><p>156</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_TxCh4Isr</p></td>
-<td><p>157</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_TxCh5Isr</p></td>
-<td><p>158</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_RxCh0Isr</p></td>
-<td><p>159</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_RxCh1Isr</p></td>
-<td><p>160</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_RxCh2Isr</p></td>
-<td><p>161</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_RxCh3Isr</p></td>
-<td><p>162</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_RxCh4Isr</p></td>
-<td><p>163</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_RxCh5Isr</p></td>
-<td><p>164</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_SbdIsr</p></td>
-<td><p>165</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_PmtIsr</p></td>
-<td><p>166</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_LpiIsr</p></td>
-<td><p>167</p></td>
-</tr>
-</tbody>
-</table>
-</section>
 <section id="exclusive-zones">
-<h2 id="exclusive-zones"><span class="section-number">3.5.4.6. </span>Exclusive Zones<a class="headerlink" href="#exclusive-zones" title="Link to this heading">¶</a></h2>
+<h2 id="exclusive-zones"><span class="section-number">3.5.4.5. </span>Exclusive Zones<a class="headerlink" href="#exclusive-zones" title="Link to this heading">¶</a></h2>
 <p>The following exclusive zones are handled by Eth driver:</p>
 <p>SchM_Enter_Eth_ExclusiveZone_00
 SchM_Exit_Eth_ExclusiveZone_00</p>
@@ -4622,9 +4559,9 @@ SchM_Exit_Eth_ExclusiveZone_00</p>
 buffer of driver.</p>
 </section>
 <section id="error-classification">
-<h2 id="error-classification"><span class="section-number">3.5.4.7. </span>Error Classification<a class="headerlink" href="#error-classification" title="Link to this heading">¶</a></h2>
+<h2 id="error-classification"><span class="section-number">3.5.4.6. </span>Error Classification<a class="headerlink" href="#error-classification" title="Link to this heading">¶</a></h2>
 <section id="error-classification-for-dets">
-<h3 id="error-classification-for-dets"><span class="section-number">3.5.4.7.1. </span>Error Classification for DETs<a class="headerlink" href="#error-classification-for-dets" title="Link to this heading">¶</a></h3>
+<h3 id="error-classification-for-dets"><span class="section-number">3.5.4.6.1. </span>Error Classification for DETs<a class="headerlink" href="#error-classification-for-dets" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Type or error</strong></p></td>
@@ -4667,7 +4604,7 @@ Mode</p></td>
 </table>
 </section>
 <section id="error-classification-for-dems">
-<h3 id="error-classification-for-dems"><span class="section-number">3.5.4.7.2. </span>Error Classification for DEMs<a class="headerlink" href="#error-classification-for-dems" title="Link to this heading">¶</a></h3>
+<h3 id="error-classification-for-dems"><span class="section-number">3.5.4.6.2. </span>Error Classification for DEMs<a class="headerlink" href="#error-classification-for-dems" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Type or error</strong></p></td>
@@ -4776,7 +4713,7 @@ Collision</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

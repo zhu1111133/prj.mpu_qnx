@@ -73,7 +73,7 @@
 
 #define lpwm_stl_fmtn(fmt)	"[HOBOT_LPWM_STL|%s+%d: " fmt
 #define lpwm_stl_fmtw(fmt)	"[HOBOT_LPWM_STL|%s+%d]: fchm_id:%d, fchm_err_code: %d, fchm_fault_sequence: %d, " fmt
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason 20_10_violation
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define lpwm_stl_pr_warp(p_func_, fusa, fmt, ...) do { \
 		if ((fusa) == NULL) { \
 			p_func_(lpwm_stl_fmtn(fmt), __func__, __LINE__,  ##__VA_ARGS__); \
@@ -86,13 +86,13 @@
 		} \
 	} while(0)
 
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS],	## violation reason 20_10_violation
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS],	## violation reason SYSSW_V_20.10_01
 #define lpwm_stl_debug(fusa, fmt, ...)	lpwm_stl_pr_warp(osal_pr_debug, fusa, fmt, ##__VA_ARGS__)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason 20_10_violation
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define lpwm_stl_info(fusa, fmt, ...)	lpwm_stl_pr_warp(osal_pr_info, fusa, fmt, ##__VA_ARGS__)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason 20_10_violation
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define lpwm_stl_warn(fusa, fmt, ...)	lpwm_stl_pr_warp(osal_pr_warn, fusa, fmt, ##__VA_ARGS__)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason 20_10_violation
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define lpwm_stl_err(fusa, fmt, ...)	lpwm_stl_pr_warp(osal_pr_err, fusa, fmt, ##__VA_ARGS__)
 
 #define lpwm_for_each_module_id(id)	\

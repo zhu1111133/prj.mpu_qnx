@@ -34,5 +34,8 @@ int32_t mipi_dsi_host_fusa_unregister(int32_t port);
 struct mipi_dsi_host_priv_s* mipi_dsi_host_get_priv_data(int32_t port);
 int32_t mipi_dsi_host_clock_configure(struct mipi_dsi_host_priv_s *priv, struct clk* clk, uint64_t freq);
 int32_t dsi_color_coding_to_ide_format(uint32_t color_coding);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+void mipi_dsi_host_cmm_ctrl(uint32_t id, uint32_t on_off);
+#endif
 extern struct mipi_dsi_host_hw_ops hobot_mipi_dsi_host_hw_ops;
 #endif

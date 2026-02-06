@@ -2066,6 +2066,33 @@ int32_t hb_mem_get_heap_size(uint64_t flag, uint64_t *size);
 int32_t hb_mem_scatter_alloc_com_buf_with_label(uint64_t* sizes, int64_t* flags,
 		uint32_t num, const char* label, bool shared, hb_mem_common_buf_t * buf);
 
+/**
+ * @NO{S21E04C02U}
+ * @ASIL{B}
+ * @brief Get all the process consume cnt and pid of the buffer
+ *
+ * @param[in] share_id: buffer share id
+ * @param[out] hb_pid: process pid which hold the buffer consume cnt
+ * @param[out] cnt: process pid which hold the buffer
+ * @param[in] num: target num of the process which hold the buffer
+ * @param[out] ret_num: total num of the process which hold the buffer
+ *
+ * @retval "0": succeed
+ * @retval "HB_MEM_ERR_MODULE_NOT_FOUND": The memory module is not open
+ * @retval "HB_MEM_ERR_INVALID_PARAMS": invalid parameter
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J3/J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+*/
+int32_t hb_mem_get_buffer_process_cons_info_with_share_id(int32_t share_id,
+		int32_t *hb_pid, int32_t *cnt, int32_t num, int32_t *ret_num);
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

@@ -1,5 +1,5 @@
-VDSP
-=======
+VDSP API
+===========
 
 核间通信RPMSG接口
 --------------------------
@@ -122,9 +122,9 @@ Flags参数的使用（使用位操作符）:
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
 
 ..
 
@@ -212,9 +212,9 @@ int32_t hb_rpmsg_stop_server(rpmsg_handle\* handle);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
 
 ..
 
@@ -252,9 +252,9 @@ uint32_t len);
 
 【返回值】
 
-- 成功：实际发送的字节数
+- 成功: 实际发送的字节数
 
-- 失败：异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
 
 ..
 
@@ -292,9 +292,9 @@ len);
 
 【返回值】
 
-- 成功：实际接收的字节数
+- 成功: 实际接收的字节数
 
-- 失败：异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
 
 ..
 
@@ -334,9 +334,9 @@ uint32_t len, uint32_t timeout);
 
 【返回值】
 
-- 成功：实际发送的字节数
+- 成功: 实际发送的字节数
 
-- 失败：异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
 
 ..
 
@@ -432,9 +432,9 @@ len, uint32_t timeout);
 
 【返回值】
 
-- 成功：实际接收的字节数
+- 成功: 实际接收的字节数
 
-- 失败：异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
 
 ..
 
@@ -492,9 +492,9 @@ Flags参数的使用（使用位操作符）:
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
 
 ..
 
@@ -602,9 +602,9 @@ int32_t hb_rpmsg_disconnect_server(rpmsg_handle\* handle);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
 
 ..
 
@@ -644,9 +644,9 @@ int32_t len);
 
 【返回值】
 
-- 成功：实际发送的字节数
+- 成功: 实际发送的字节数
 
-- 失败：异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
 
 ..
 
@@ -686,9 +686,9 @@ len);
 
 【返回值】
 
-- 成功：实际接收的字节数
+- 成功: 实际接收的字节数
 
-- 失败：异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
 
 ..
 
@@ -719,9 +719,9 @@ int32_t len, int32_t timeout);
 
 【返回值】
 
-- 成功：实际发送的字节数
+- 成功: 实际发送的字节数
 
-- 失败：异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
 
 ..
 
@@ -824,9 +824,9 @@ len, int32_t timeout);
 
 【返回值】
 
-- 成功：实际接收的字节数
+- 成功: 实际接收的字节数
 
-- 失败：异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
 
 ..
 
@@ -864,9 +864,9 @@ int32_t hb_rpmsg_get_version(uint32_t\* major, uint32_t\* minor, uint32_t\* patc
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`核间通信RPMSG API 返回值 <vdsp_api_return>`
 
 ..
 
@@ -895,9 +895,9 @@ const char\* hb_rpmsg_error_message(int32_t error_code);
 
 【返回值】
 
-- 成功：错误描述字符串
+- 成功: 错误描述字符串
 
-- 失败：NULL
+- 失败: NULL
 
 ..
 
@@ -975,7 +975,7 @@ int32_t hb_ipcfhal_init(ipcfhal_chan_t \*channel);
 
 【返回值】
 
-- 成功: =0
+- 成功: 0
 
 - 失败: <0，参考 :ref:`核间通信IPCFHAL API返回值 <vdsp_ipchal_api_return>`
 
@@ -1206,7 +1206,7 @@ int32_t hb_ipcfhal_deinit(ipcfhal_chan_t \*channel);
 
 【返回值】
 
-- 成功: =0
+- 成功: 0
 
 - 失败: <0，参考 :ref:`核间通信IPCFHAL API返回值 <vdsp_ipchal_api_return>`
 
@@ -1241,7 +1241,7 @@ int32_t hb_ipcfhal_trans_err(int32_t err_code, char \*\*err_str);
 
 【返回值】
 
-- 成功: =0
+- 成功: 0
 
 - 失败: <0，参考 :ref:`核间通信IPCFHAL API返回值 <vdsp_ipchal_api_return>`
 
@@ -1278,7 +1278,7 @@ int32_t hb_ipcfhal_get_version(uint32_t \*major, uint32_t \*minor, uint32_t \*pa
 
 【返回值】
 
-- 成功: =0
+- 成功: 0
 
 - 失败: <0，参考 :ref:`核间通信IPCFHAL API返回值 <vdsp_ipchal_api_return>`
 
@@ -1310,7 +1310,7 @@ int32_t HorizonHal_IPCF_Init(IPCFHAL_Channel \*channel);
 
 【返回值】
 
-- 成功: =0
+- 成功: 0
 
 - 失败: <0，参考 :ref:`核间通信IPCFHAL API返回值 <vdsp_ipchal_api_return>`
 
@@ -1533,7 +1533,7 @@ int32_t HorizonHal_IPCF_Deinit(IPCFHAL_Channel \*channel);
 
 【返回值】
 
-- 成功: =0
+- 成功: 0
 
 - 失败: <0，参考 :ref:`核间通信IPCFHAL API返回值 <vdsp_ipchal_api_return>`
 
@@ -1566,9 +1566,9 @@ int32_t hb_ipcfhal_register_callback(uint8_t \*user_data, user_cb_t user_cb, ipc
 
 【返回值】
 
-- 成功: =0
+- 成功: 0
 
-- 失败: !0，参考 :ref:`核间通信IPCFHAL API返回值 <vdsp_ipchal_api_return>`
+- 失败: !=0，参考 :ref:`核间通信IPCFHAL API返回值 <vdsp_ipchal_api_return>`
 
 ..
 
@@ -1676,7 +1676,7 @@ int32_t hb_mem_heap_initialize(hb_mem_heap_t heap_id, void
 
 【返回值】
 
-- 成功: =0
+- 成功: 0
 
 - 失败: <0，参考 :ref:`HEAP分配 API 返回值 <vdsp_heap_api_return>`
 
@@ -1727,7 +1727,7 @@ int32_t hb_mem_heap_deinitialize(hb_mem_heap_t heap_id);
 
 【返回值】
 
-- 成功: =0
+- 成功: 0
 
 - 失败: <0，参考 :ref:`HEAP分配 API 返回值 <vdsp_heap_api_return>`
 
@@ -1785,7 +1785,7 @@ uint32_t align, void \*\* vaddr);
 
 【返回值】
 
-- 成功: =0
+- 成功: 0
 
 - 失败: <0，参考 :ref:`HEAP分配 API 返回值 <vdsp_heap_api_return>`
 
@@ -1849,7 +1849,7 @@ int32_t hb_mem_heap_free(hb_mem_heap_t heap_id, void \*vaddr);
 
 【返回值】
 
-- 成功: =0
+- 成功: 0
 
 - 失败: <0，参考 :ref:`HEAP分配 API 返回值 <vdsp_heap_api_return>`
 
@@ -1918,7 +1918,7 @@ hb_mem_heap_status_t \*heap_status);
 
 【返回值】
 
-- 成功: =0
+- 成功: 0
 
 - 失败: <0，参考 :ref:`HEAP分配 API 返回值 <vdsp_heap_api_return>`
 
@@ -2034,9 +2034,9 @@ int32_t hb_vdsp_get_version(uint32_t \*major, uint32_t \*minor, uint32_t \*patch
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2083,9 +2083,9 @@ int32_t hb_vdsp_init(int32_t dsp_id);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2138,9 +2138,9 @@ int32_t hb_vdsp_deinit(int32_t dsp_id);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2176,9 +2176,9 @@ int32_t hb_vdsp_start(int32_t dsp_id, int32_t timeout, const char \*pathname);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2246,8 +2246,8 @@ int32_t hb_vdsp_start(int32_t dsp_id, int32_t timeout, const char \*pathname);
         return ret;
     }
 
-    boot_lib_sync_test(0, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample");
-    boot_lib_sync_test(1, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample");
+    boot_lib_sync_test(0, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0");
+    boot_lib_sync_test(1, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0");
 
 ..
 
@@ -2331,8 +2331,8 @@ int32_t hb_vdsp_start(int32_t dsp_id, int32_t timeout, const char \*pathname);
         return ret;
     }
 
-    boot_lib_async_test(0, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample");
-    boot_lib_async_test(1, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample");
+    boot_lib_async_test(0, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0");
+    boot_lib_async_test(1, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0");
 
 
 hb_vdsp_stop
@@ -2350,9 +2350,9 @@ int32_t hb_vdsp_stop(int32_t dsp_id);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2384,9 +2384,9 @@ int32_t hb_vdsp_get_status(int32_t dsp_id, int32_t \*status);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2416,9 +2416,9 @@ int32_t hb_vdsp_reset(int32_t dsp_id);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2490,8 +2490,8 @@ int32_t hb_vdsp_reset(int32_t dsp_id);
         return ret;
     }
 
-    boot_lib_reset_test(0, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample");
-    boot_lib_reset_test(1, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample");
+    boot_lib_reset_test(0, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0");
+    boot_lib_reset_test(1, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0");
 
 
 hb_vdsp_set_path
@@ -2510,9 +2510,9 @@ int32_t hb_vdsp_set_path(int32_t dsp_id, const char* path);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2590,8 +2590,8 @@ int32_t hb_vdsp_set_path(int32_t dsp_id, const char* path);
         return ret;
     }
 
-    boot_lib_set_pathname_test(0, "/app/testcase/S05_VDSP/testsuite", "q8sample");
-    boot_lib_set_pathname_test(1, "/app/testcase/S05_VDSP/testsuite", "q8sample");
+    boot_lib_set_pathname_test(0, "/app/testcase/S05_VDSP/testsuite", "vdsp0");
+    boot_lib_set_pathname_test(1, "/app/testcase/S05_VDSP/testsuite", "vdsp0");
 
 hb_vdsp_set_name
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -2609,9 +2609,9 @@ int32_t hb_vdsp_set_name(int32_t dsp_id, const char* name);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2644,9 +2644,9 @@ int32_t hb_vdsp_get_fd(int32_t dsp_id, int32_t \*retfd);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2678,9 +2678,9 @@ int32_t hb_vdsp_close_fd(int32_t fd);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2720,9 +2720,9 @@ int32_t hb_vdsp_mem_alloc(int32_t dsp_id, uint64_t size, int64_t flags, uint64_t
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2796,9 +2796,9 @@ int32_t hb_vdsp_mem_free(int32_t dsp_id, uint64_t va);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2835,9 +2835,9 @@ int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t \*i
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2958,9 +2958,9 @@ int32_t hb_vdsp_mmu_unmap(int32_t dsp_id, uint64_t va);
 
 【返回值】
 
-- 成功：0
+- 成功: 0
 
-- 失败：异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
+- 失败: 异常为负值错误码，参考 :ref:`VDSP启停控制 API 返回值 <vdspboot_api_return>`
 
 ..
 
@@ -2974,3 +2974,598 @@ int32_t hb_vdsp_mmu_unmap(int32_t dsp_id, uint64_t va);
 参考 :ref:`映射内存为设备地址 <hb_vdsp_mmu_map>`
 
 
+VDSP消息转发接口
+--------------------------
+
+消息转发头文件和链接库
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- VDSP侧
+
+  头文件：hb_msg_interface.h
+
+  链接库：无
+
+- Acore侧
+
+  头文件：hb_vdsp_mgr.h
+
+  链接库：libvdsp.so
+
+.. _msg_api_return:
+
+消息转发 API 返回值
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+VDSP侧
+
+.. code:: c
+
+	#define HB_MSG_ERR_MODE_OFF                 (-1)
+	#define HB_MSG_ERR_INVALID_PARAMS           (-2)
+	#define HB_MSG_ERR_IPCF_SEND_FAIL           (-3)
+
+
+Acore侧
+
+.. code:: c
+
+    #define HB_VDSP_OPEN_DEV_ERR                (-1)
+    #define HB_VDSP_START_IOCTL_ERR             (-2)
+    #define HB_VDSP_STOP_IOCTL_ERR              (-4)
+    #define HB_VDSP_GET_STATUS_IOCTL_ERR        (-5)
+    #define HB_VDSP_RESET_IOCTL_ERR             (-6)
+    #define HB_VDSP_PARAM_INVALID               (-7)
+    #define HB_VDSP_SET_PATH_ERR                (-8)
+    #define HB_VDSP_SET_NAME_ERR                (-9)
+    #define HB_VDSP_CLOSE_DEV_ERR               (-10)
+    #define HB_VDSP_ERR_IOC_GET_VERSION_INFO    (-11)
+    #define HB_VDSP_ERR_INIT                    (-16)
+    #define HB_VDSP_ERR_DEINIT                  (-17)
+    #define HB_VDSP_ERR_NOT_INITED              (-18)
+    #define HB_VDSP_ERR_ALLOC_COM_BUF           (-19)
+    #define HB_VDSP_ERR_FREE_MEMBUF             (-20)
+    #define HB_VDSP_ERR_GET_COM_BUF_WITH_VADDR  (-21)
+    #define HB_VDSP_ERR_CHECK_VERSION           (-24)
+    #define HB_VDSP_ERR_INSUFFICIENT_MEM        (-25)
+    #define HB_VDSP_ERR_MISMATCH_INTERFACE      (-26)
+    #define HB_VDSP_ERR_RBTREE_CREATE_NODE      (-27)
+    #define HB_VDSP_ERR_RBTREE_INSERT_NODE      (-28)
+    #define HB_VDSP_ERR_RBTREE_SEARCH_NODE      (-29)
+    #define HB_VDSP_ERR_MSG_NOT_ENABLE          (-30)
+    #define HB_VDSP_ERR_MSG_TIMEOUT             (-31)
+    #define HB_VDSP_ERR_MSG_INVALID             (-32)
+    #define HB_VDSP_ERR_MSG_ABORT               (-33)
+    #define HB_VDSP_ERR_MSG_IPCF_SEND_FAIL      (-34)
+    #define HB_VDSP_ERR_MSG_IPCF_RECV_FAIL      (-35)
+    #define HB_VDSP_ERR_MSG_IPCF_RECV_OVERFLOW  (-36)
+
+
+消息转发(VDSP侧) API
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+hb_vdsp_msg_callback_register
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vdsp_msg_callback_register(hb_vdsp_msg_callback cb, void \*user_data);
+
+【参数描述】
+
+- [IN] cb: msg recv handler
+
+- [IN] user_data: handler private uesr data
+
+
+..
+
+【说明】
+
+cb参数的使用:
+
+- 空指针 注销回调函数
+
+- 非空指针 注册回调函数
+
+
+
+..
+
+【返回值】
+
+- 成功: 0
+
+- 失败: 异常为负值错误码，参考 :ref:`消息转发 API 返回值 <msg_api_return>`
+
+..
+
+【功能描述】
+
+register or unregister user msg recv callback.
+
+
+.. _hb_vdsp_msg_callback_register:
+
+【示例代码】
+
+.. code:: c
+
+    #include <string.h>
+    #include <stdlib.h>
+    #include <stdint.h>
+    #include <xtensa/xtutil.h>
+    #include <xtensa/xos.h>
+    #include <hb_vdsp_log.h>
+    #include <hb_msg_interface.h>
+    #include "hb_auto_test.h"
+
+    static void hb_vdsp_msg_callback_test_worker(
+        unit64_t vch_id, const uint8_t *msg_data, uint32_t msg_size, void *userdata)
+    {
+        QueuePush(&g_task_worker_thread_ctx->q, vch_id, msg_data, msg_size, E_REQTYPE_NORMAL);
+    }
+
+    static void hb_vdsp_event_callback_test(
+        unit64_t vch_id, const struct hb_vdsp_event *event, void *userdata)
+    {
+        struct task_worker_thread_ctx_s *ctx = userdata;
+        Queue *q = &ctx->q;
+        uint32_t cid = get_cid_by_vch_id(vch_id);
+
+        DSP_INFO("cid:%d pid:%d event type:%d begin\n", cid, event->pid, event->type);
+
+        xos_mutex_lock(&q->lock);
+        QueueNode *current = q->front;
+        while (current != NULL) {
+            struct TestTaskMsgRequestWorker *request = (struct TestTaskMsgRequestWorker*)current->data;
+            DSP_INFO("cid:%d \n", cid);
+            current = current->next;
+        }
+        xos_mutex_unlock(&q->lock);
+
+        struct hb_vdsp_user_msg user_msg = {
+            .pid = event->pid,
+        };
+        QueuePush(&ctx->q, vch_id, &user_msg, sizeof(user_msg), E_REQTYPE_INVALID_TASK);
+        xos_sem_get(&ctx->invalidDoneSem);
+
+        DSP_INFO("cid:%d pid:%d event type:%d end\n", cid, event->pid, event->type);
+    }
+
+    static void hb_vdsp_msg_work_thread_start()
+    {
+        static bool start_flag = 0;
+        if (start_flag) {
+            return;
+        }
+        start_flag = 1;
+
+        int32_t ret = 0;
+
+        struct task_worker_thread_ctx_s *ctx = malloc(sizeof(*ctx));
+        struct thread_cxt_s *base = &ctx->base;
+        base->th_name = "task_worker";
+        base->th_func = task_worker_thread_func;
+        base->prio = 6;
+
+        xos_sem_create(&ctx->invalidDoneSem, 0, 0);
+
+        QueueInit(&ctx->q);
+
+        ret = xos_thread_create(&base->th, 0, base->th_func, ctx, base->th_name,
+            base->stack, sizeof(base->stack), base->prio, 0, 0);
+
+        g_task_worker_thread_ctx = ctx;
+    }
+
+	int32_t vdsp_msg_test()
+	{
+        int32_t ret = 0;
+		hb_vdsp_msg_work_thread_start();
+		ret += hb_vdsp_msg_callback_register(hb_vdsp_msg_callback_test_worker, g_task_worker_thread_ctx);
+		ret += hb_vdsp_event_callback_register(hb_vdsp_event_callback_test, g_task_worker_thread_ctx);
+		return ret;
+	}
+
+
+hb_vdsp_event_callback_register
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vdsp_event_callback_register(hb_vdsp_event_callback cb, void \*user_data);
+
+【参数描述】
+
+- [IN] cb: event recv handler
+
+- [IN] user_data: handler private uesr data
+
+
+..
+
+【说明】
+
+cb参数的使用:
+
+- 空指针 注销回调函数
+
+- 非空指针 注册回调函数
+
+
+
+..
+
+【返回值】
+
+- 成功: 0
+
+- 失败: 异常为负值错误码，参考 :ref:`消息转发 API 返回值 <msg_api_return>`
+
+..
+
+【功能描述】
+
+register or unregister user event recv callback.
+
+
+
+
+
+
+
+
+【示例代码】
+
+参考 :ref:`hb_vdsp_msg_callback_register <hb_vdsp_msg_callback_register>`
+
+hb_vdsp_msg_reply
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vdsp_msg_reply(uint64_t vch_id, const uint8_t \*msg_data, uint32_t msg_size);
+
+【参数描述】
+
+- [IN] vch_id: msg connection unique identifier, obtain it from the input parameters of msg callback or event callback
+
+- [IN] msg_data: msg
+
+- [IN] msg_size: msg size
+
+
+..
+
+【返回值】
+
+- 成功: 实际回复的字节数
+
+- 失败: 异常为负值错误码，参考 :ref:`消息转发 API 返回值 <msg_api_return>`
+
+..
+
+【功能描述】
+
+msg reply
+
+
+
+
+
+
+
+【示例代码】
+
+参考 :ref:`hb_vdsp_msg_callback_register <hb_vdsp_msg_callback_register>`
+
+
+
+消息转发(Acore侧) API
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+hb_vdsp_start_with_msg_mode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vdsp_start_with_msg_mode(int32_t dsp_id, int32_t timeout, const char* pathname);
+
+【参数描述】
+
+- [IN] dsp_id: dsp id, range:\[0,1\]
+
+- [IN] timeout: timeout
+
+- [IN] pathname: vdsp image path(length<256) & name(length<256)，  NULL: use default path & name
+
+..
+
+【说明】
+
+timeout参数的使用:
+
+- =0:asynchronous start
+
+- <0:synchronous start, unlimited waiting
+
+- >0:synchronous start, wait time(ms)
+
+
+..
+
+【返回值】
+
+- 成功: 0
+
+- 失败: 异常为负值错误码，参考 :ref:`消息转发 API 返回值 <msg_api_return>`
+
+..
+
+【功能描述】
+
+start vdsp with enable msg mode
+
+
+
+
+
+
+
+.. _hb_vdsp_start_with_msg_mode:
+
+【示例代码】
+
+.. code:: c
+
+    #include <gtest/gtest.h>
+    #include <stdlib.h>
+    #include "hb_vdsp_mgr.h"
+
+    int main(int argc, char *argv[])
+    {
+        int32_t status = -1;
+        struct hb_vdsp_user_msg user_msg;
+        char buf[RPMSG_SIZE];
+        int32_t ret = 0;
+
+        ASSERT_EQ(hb_vdsp_init(g_i_vdsp_id), (int32_t)HB_VDSP_OK);
+
+        EXPECT_EQ(hb_vdsp_start_with_msg_mode(g_i_vdsp_id, VDSP_BOOT_MODE_SYNC, g_str_vdsp_pathname), (int32_t)HB_VDSP_OK);
+
+        snprintf(buf, sizeof(buf), "vdsp_msg#%d", TC_MSG_LOOPBACK);
+        EXPECT_EQ(rpmsg_test(buf), HB_VDSP_OK);
+
+        ret = hb_vdsp_msg_connection_create(g_i_vdsp_id);
+        printf("%s\n", hb_vdsp_strerror(ret));
+
+        EXPECT_EQ(hb_vdsp_msg_send(g_i_vdsp_id, &user_msg, sizeof(user_msg)), HB_VDSP_OK);
+
+        //after send
+        EXPECT_EQ(hb_vdsp_get_msg_status(g_i_vdsp_id, &status), HB_VDSP_OK);
+        EXPECT_EQ(status, HB_VDSP_MSG_BUSY);
+        EXPECT_EQ(hb_vdsp_msg_recv(g_i_vdsp_id, &user_msg, sizeof(user_msg), 500), (int32_t)sizeof(user_msg));
+        EXPECT_EQ(hb_vdsp_msg_connection_destroy(g_i_vdsp_id), HB_VDSP_OK);
+        EXPECT_EQ(hb_vdsp_stop(g_i_vdsp_id), (int32_t)HB_VDSP_OK);
+        EXPECT_EQ(hb_vdsp_deinit(g_i_vdsp_id), (int32_t)HB_VDSP_OK);
+    }
+
+hb_vdsp_strerror
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+const char* hb_vdsp_strerror(int32_t errcode);
+
+【参数描述】
+
+- [IN] errcode: error code
+
+..
+
+【返回值】
+
+- error string
+
+..
+
+【功能描述】
+
+query string by errcode
+
+
+
+
+
+
+
+【示例代码】
+
+参考 :ref:`hb_vdsp_start_with_msg_mode <hb_vdsp_start_with_msg_mode>`
+
+
+hb_vdsp_msg_connection_create
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vdsp_msg_connection_create(int32_t dsp_id);
+
+【参数描述】
+
+- [IN] dsp_id: dsp id, range:\[0,1\]
+
+
+..
+
+【返回值】
+
+- 成功: 0
+
+- 失败: 异常为负值错误码，参考 :ref:`消息转发 API 返回值 <msg_api_return>`
+
+..
+
+【功能描述】
+
+create msg connection
+
+
+
+
+
+
+
+【示例代码】
+
+参考 :ref:`hb_vdsp_start_with_msg_mode <hb_vdsp_start_with_msg_mode>`
+
+
+hb_vdsp_msg_connection_destroy
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vdsp_msg_connection_destroy(int32_t dsp_id);
+
+【参数描述】
+
+- [IN] dsp_id: dsp id, range:\[0,1\]
+
+..
+
+【返回值】
+
+- 成功: 0
+
+- 失败: 异常为负值错误码，参考 :ref:`消息转发 API 返回值 <msg_api_return>`
+
+..
+
+【功能描述】
+
+destroy msg connection
+
+
+hb_vdsp_get_msg_status
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vdsp_get_msg_status(int32_t dsp_id, int32_t \*msg_status);
+
+【参数描述】
+
+- [IN] dsp_id: dsp id, range:\[0,1\]
+
+- [OUT] msg_status: msg status
+
+
+..
+
+【返回值】
+
+- 成功: 0
+
+- 失败: 异常为负值错误码，参考 :ref:`消息转发 API 返回值 <msg_api_return>`
+
+..
+
+【功能描述】
+
+check whether have user msg is running
+
+
+【示例代码】
+
+
+参考 :ref:`hb_vdsp_start_with_msg_mode <hb_vdsp_start_with_msg_mode>`
+
+
+
+
+hb_vdsp_msg_send
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vdsp_msg_send(int32_t dsp_id, const struct hb_vdsp_user_msg \*user_msg, size_t msg_size);
+
+【参数描述】
+
+- [IN] dsp_id: dsp id, range:\[0,1\]
+
+- [IN] user_msg: need to send msg @hb_vdsp_user_msg
+
+- [IN] msg_size: msg size to send
+
+..
+
+【返回值】
+
+- 成功: 0
+
+- 失败: 异常为负值错误码，参考 :ref:`消息转发 API 返回值 <msg_api_return>`
+
+..
+
+【功能描述】
+
+send msg to vdsp core
+
+
+
+
+
+
+
+【示例代码】
+
+参考 :ref:`hb_vdsp_start_with_msg_mode <hb_vdsp_start_with_msg_mode>`
+
+
+hb_vdsp_msg_recv
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vdsp_msg_recv(int32_t dsp_id, struct hb_vdsp_user_msg \*user_msg, size_t msg_size, int32_t timeout);
+
+【参数描述】
+
+- [IN] dsp_id: dsp id, range:\[0,1\]
+
+- [IN] user_msg: store msg reply @hb_vdsp_user_msg
+
+- [IN] timeout: <0 infinite timeout, 0 return immediately, >0 maximum wait ms
+
+..
+
+【返回值】
+
+- 成功: 接收的消息字节
+
+- 失败: 异常为负值错误码，参考 :ref:`消息转发 API 返回值 <msg_api_return>`
+
+..
+
+【功能描述】
+
+recv msg reply from vdsp core
+
+
+【示例代码】
+
+参考 :ref:`hb_vdsp_start_with_msg_mode <hb_vdsp_start_with_msg_mode>`
+
+
+
+注意
+--------------------------
+
+- VDSP消息转发接口与IPCFHAL接口是互斥的，只能使用其中一套接口。
+- 使用hb_vdsp_start_with_msg_mode接口会使能消息转发功能，只能使用消息转发接口，不能使用IPCFHAL接口。
+- 使用hb_vdsp_start接口或者命令行启动vdsp_fw，则根据启动参数选择模式。
+- 使用启动参数配置消息模式的方法为：echo "vdsp0.msgmode=1 vdsp1.msgmode=1" > /sys/module/hobot_remoteproc/parameters/bootargs
+- 部分型号没有VDSP1，使用时需要确认。命令：ls /log/ | grep dsp

@@ -1,71 +1,71 @@
 Fastboot(UDP)
 --------------
 
-
-Access method
+Entry Method
 ^^^^^^^^^^^^^^^^
 
-.. _kernel:
+.. _kernel内-1:
 
-Kernel
-""""""""""""
+Inside Kernel
+""""""""""""""""
 
 .. code:: shell
 
         reboot
 
-Press Enter to enter uboot
+Press Enter to enter U-Boot.
 
-.. _uboot:
+.. _uboot内-1:
 
-Uboot
+Inside U-Boot
 """"""""""""""""
 
 .. code:: shell
 
         fastboot udp
 
-Instructions
-^^^^^^^^^^^^^^^
+Usage
+^^^^^^^^^^^
 
-The development board enters Fastboot mode through the above method and connects to the PC through Ethernet. Use Fastboot to flash the image.
+Enter Fastboot mode on the development board using the method above, and connect the board to the PC via Ethernet; use Fastboot to flash images.
 
-Command line interface
-^^^^^^^^^^^^^^^^^^^^^^^^^
+Board-side Commands
+^^^^^^^^^^^^^^^^^^^^^^
 
-Configure board IP
+Configure board IP:
 
 .. code:: shell
 
         setenv ipaddr xx.xx.xx.xx
         setenv gatewayip xx.xx.xx.xx
         setenv netmask xx.xx.xx.x
+        saveenv
 
-View the mmc partition table
+View MMC partition table:
 
 .. code:: shell
 
         mmc part
 
-View mtd partition table
+
+View MTD partition table:
 
 .. code:: shell
 
         mtd list
 
-PC terminal command
-^^^^^^^^^^^^^^^^^^^^^^
+PC-side Commands
+^^^^^^^^^^^^^^^^^^^^
 
-You can operate a partition individually. The “xx.xx.xx.xx” in the following command is the board IP.
+You can operate individual partitions. In the following commands, "xx.xx.xx.xx" refers to the board's IP address.
 
-Update the partition related to norflash:
-
+Update NOR flash-related partitions:
 
 .. code:: shell
 
         fastboot -s udp:xx.xx.xx.xx:5554 oem interface:mtd
 
-Update emmc partitions:
+Update eMMC-related partitions:
 
 .. code:: shell
 
@@ -73,13 +73,13 @@ Update emmc partitions:
         fastboot -s udp:xx.xx.xx.xx:5554 oem bootdevice:mmc
 
 
-Separate partition write command:
+Command to flash a single partition:
 
 .. code:: shell
 
         fastboot -s udp:xx.xx.xx.xx:5554 flash -S 32M [part] [file]
 
-The `part` is the name of the partition, and `file` is the file to be burned or written.
+Where "part" is the partition name and "file" is the file to be flashed, for example:
 
 .. code:: shell
 

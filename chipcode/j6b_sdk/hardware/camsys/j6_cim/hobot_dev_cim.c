@@ -772,7 +772,15 @@ static s32 cim_video_get_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned long
  */
 static void cim_video_get_frameid(struct vio_node *vnode, struct frame_id_desc *frameid)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	struct vio_node *master_vnode;
+#endif
 	if (vnode != NULL && osal_test_bit((s32)VIO_NODE_INIT, &vnode->state)) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		master_vnode = cim_get_master_vnode(vnode->hw_id);
+		if (master_vnode != NULL)
+			vnode = master_vnode;
+#endif
 		cim_set_group_frameid(vnode);
 		memcpy(frameid, &vnode->frameid, sizeof(struct frame_id_desc));
 	}

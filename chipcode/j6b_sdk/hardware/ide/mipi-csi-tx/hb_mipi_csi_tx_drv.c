@@ -474,9 +474,9 @@ static int32_t hobot_mipi_csi_tx_parse_dt(struct platform_device *pdev,
 	int32_t port;
 
 	port = of_alias_get_id(np, "mipidev");
-	if (port >= MIPI_DEV_MAX_NUM) {
+	if (port >= MIPITX_DEV_MAX_NUM) {
 		DRM_DEV_ERROR(dev, "Port %d >= %d overflow error\n", port,
-			      MIPI_DEV_MAX_NUM);
+			      MIPITX_DEV_MAX_NUM);
 		return -ERANGE;
 	}
 	csi_tx->port = port;
@@ -570,6 +570,18 @@ static int32_t hobot_mipi_csi_tx_clk_init(struct platform_device *pdev,
 		DRM_DEV_ERROR(dev, "Failed to get apbclk[%d].\n", ret);
 		return ret;
 	}
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	mipi_csi_dev_cmm_ctrl(priv->port, 1U);
+	priv->gp_lanebyte_clk = devm_clk_get(dev, "mipi_tx_gp_clk");
+	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
+	if (IS_ERR_OR_NULL(priv->gp_lanebyte_clk)) {
+		ret = -ENOMEM;
+		DRM_DEV_ERROR(dev, "Failed to get mipi_tx_gp_clk[%d].\n", ret);
+		return ret;
+	}
+	clk_prepare_enable(priv->gp_lanebyte_clk);
+#endif
 
 #else
 	clk_rate = MIPI_DEV_SPARKLER_CLK;

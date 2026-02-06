@@ -464,7 +464,7 @@ static int32_t gmac_uio_init(struct gmac_uio_info *uio_info, uint16_t module_id)
 	close(size_fd);
 	hb_stl_uio_lock(module_id);
 #endif
-	return 0;
+	return ret;
 
 #ifndef __QNX__
 err_exit:

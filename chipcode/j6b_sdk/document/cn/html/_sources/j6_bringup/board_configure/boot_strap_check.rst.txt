@@ -1,4 +1,4 @@
-Boot strap检查
+Boot Strap检查
 *************************
 
 J6B 的strap pin 引脚对应的功能定义如下：

@@ -143,7 +143,8 @@ if __name__ == "__main__":
 	PLAT = target.split('_')[2]
 	TARGET_DEFCONFIG = target + '_defconfig'
 	if args.ddrc == "":
-		DDRC_IMG_PATH = os.path.join(SRC_TOP_PATH, "ddrc_bin", f"ddrc_init_{PLAT}.bin")
+		DDRC_IMG_PATH = os.path.join(
+			SRC_TOP_PATH, "ddrc_bin", CHIP, f"ddrc_init_{PLAT}.bin")
 	else:
 		DDRC_IMG_PATH = os.path.abspath(args.ddrc)
 
