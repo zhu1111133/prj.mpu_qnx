@@ -13,6 +13,12 @@
 #include "hb_vdsp_common.h"
 #include "ns16550.h"
 
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define VDSP_COREDUMP_DEV_ADDR				(0x22400000)
+#else
+#define VDSP_COREDUMP_DEV_ADDR				(0x00000004)
+#endif
+
 int32_t hb_uart_getparam_test(void)
 {
 	int32_t ret = VDSP_OK;
@@ -76,7 +82,7 @@ int32_t hb_loglevel_check_test(rpmsg_handle *handle_test, int32_t *param)
 int32_t hb_coredump_test(rpmsg_handle *handle_test, int32_t *param)
 {
 	int32_t ret = 0;
-	char *p = (char*)0x0;
+	char *p = (char*)VDSP_COREDUMP_DEV_ADDR;
 	*p = 0;
 	return ret;
 }

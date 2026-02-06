@@ -3,6 +3,8 @@
 
 #include "hobot_diag.h"
 #include "diag_dev.h"
+#include <ipc_os.h>
+#include <hb_ipc_interface.h>
 
 #ifndef BIT
 #define BIT(n)				(1u << n)
@@ -16,6 +18,7 @@
 #define FUNC_CLEAR_CB_BIT               BIT(4)
 #define FUNC_PERIODIC_NOTIFY_BIT        BIT(5)
 
+#define memcpy_fromio(a,c,l)	__memcpy_fromio((a),(c),(l))
 
 #if defined(__linux__)
 #define osal_ioctl(handle, cmd, data, size) ioctl((handle), (cmd), (data))

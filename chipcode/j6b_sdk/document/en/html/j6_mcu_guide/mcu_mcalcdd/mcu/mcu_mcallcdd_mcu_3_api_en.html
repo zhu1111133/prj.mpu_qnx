@@ -46,7 +46,7 @@
   
   
   
-    <title>3.10.4. API</title>
+    <title>3.10.4. Application Programming Interface (API)</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 3.10.4. API </span>
+          <span class="md-header-nav__topic"> 3.10.4. Application Programming Interface (API) </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.10. </span>Mcu User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -336,15 +336,15 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.10.4. API </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.10.4. Application Programming Interface (API) </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">3.10.4. API</a>
+      <a href="#" class="md-nav__link md-nav__link--active">3.10.4. Application Programming Interface (API)</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-3-api-en--page-root" class="md-nav__link">3.10.4. API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-3-api-en--page-root" class="md-nav__link">3.10.4. Application Programming Interface (API)</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#types" class="md-nav__link">3.10.4.1. Types</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -384,11 +384,9 @@
         </li>
         <li class="md-nav__item"><a href="#mcu-performreset" class="md-nav__link">3.10.4.2.8. Mcu_PerformReset</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-setmode" class="md-nav__link">3.10.4.2.9. Mcu_SetMode</a>
+        <li class="md-nav__item"><a href="#mcu-getversioninfo" class="md-nav__link">3.10.4.2.9. Mcu_GetVersionInfo</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-getversioninfo" class="md-nav__link">3.10.4.2.10. Mcu_GetVersionInfo</a>
-        </li>
-        <li class="md-nav__item"><a href="#mcu-getramstate" class="md-nav__link">3.10.4.2.11. Mcu_GetRamState</a>
+        <li class="md-nav__item"><a href="#mcu-getramstate" class="md-nav__link">3.10.4.2.10. Mcu_GetRamState</a>
         </li></ul>
             </nav>
         </li>
@@ -469,7 +467,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -525,7 +523,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -539,7 +537,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -551,6 +549,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -610,7 +615,7 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-3-api-en--page-root" class="md-nav__link">3.10.4. API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-3-api-en--page-root" class="md-nav__link">3.10.4. Application Programming Interface (API)</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#types" class="md-nav__link">3.10.4.1. Types</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -650,11 +655,9 @@
         </li>
         <li class="md-nav__item"><a href="#mcu-performreset" class="md-nav__link">3.10.4.2.8. Mcu_PerformReset</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-setmode" class="md-nav__link">3.10.4.2.9. Mcu_SetMode</a>
+        <li class="md-nav__item"><a href="#mcu-getversioninfo" class="md-nav__link">3.10.4.2.9. Mcu_GetVersionInfo</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-getversioninfo" class="md-nav__link">3.10.4.2.10. Mcu_GetVersionInfo</a>
-        </li>
-        <li class="md-nav__item"><a href="#mcu-getramstate" class="md-nav__link">3.10.4.2.11. Mcu_GetRamState</a>
+        <li class="md-nav__item"><a href="#mcu-getramstate" class="md-nav__link">3.10.4.2.10. Mcu_GetRamState</a>
         </li></ul>
             </nav>
         </li>
@@ -685,8 +688,8 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="api">
-<h1 id="j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-3-api-en--page-root"><span class="section-number">3.10.4. </span>API<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-3-api-en--page-root" title="Link to this heading">¶</a></h1>
+  <section id="application-programming-interface-api">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-3-api-en--page-root"><span class="section-number">3.10.4. </span>Application Programming Interface (API)<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-3-api-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="types">
 <h2 id="types"><span class="section-number">3.10.4.1. </span>Types<a class="headerlink" href="#types" title="Link to this heading">¶</a></h2>
 <section id="imported-types">
@@ -699,11 +702,11 @@ File</strong></p></td>
 <td><p><strong>Imported Type</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 </tbody>
@@ -1338,68 +1341,8 @@ void )</p></td>
 </tbody>
 </table>
 </section>
-<section id="mcu-setmode">
-<h3 id="mcu-setmode"><span class="section-number">3.10.4.2.9. </span>Mcu_SetMode<a class="headerlink" href="#mcu-setmode" title="Link to this heading">¶</a></h3>
-<table>
-<tbody>
-<tr class="row-odd"><td><p><strong>Service
-Name</strong></p></td>
-<td><p>Mcu_SetMode</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
-<td><p>void
-Mcu_SetMode (
-Mcu_ModeType
-McuMode )</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
-<td><p>0x08</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar specification</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
-<td><p>Synchronous</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Reentrancy</strong></p></td>
-<td><p>Reentrant</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
-<td><p>McuMode</p></td>
-<td><p>Set different MCU power
-modes configured in the
-configuration set.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Parameters(out)</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Return value</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>This service activates the MCU power modes.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>Available via</strong></p></td>
-<td><p>Mcu.h</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-</section>
 <section id="mcu-getversioninfo">
-<h3 id="mcu-getversioninfo"><span class="section-number">3.10.4.2.10. </span>Mcu_GetVersionInfo<a class="headerlink" href="#mcu-getversioninfo" title="Link to this heading">¶</a></h3>
+<h3 id="mcu-getversioninfo"><span class="section-number">3.10.4.2.9. </span>Mcu_GetVersionInfo<a class="headerlink" href="#mcu-getversioninfo" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -1460,7 +1403,7 @@ of this module.</p></td>
 </table>
 </section>
 <section id="mcu-getramstate">
-<h3 id="mcu-getramstate"><span class="section-number">3.10.4.2.11. </span>Mcu_GetRamState<a class="headerlink" href="#mcu-getramstate" title="Link to this heading">¶</a></h3>
+<h3 id="mcu-getramstate"><span class="section-number">3.10.4.2.10. </span>Mcu_GetRamState<a class="headerlink" href="#mcu-getramstate" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -1659,7 +1602,7 @@ failed</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

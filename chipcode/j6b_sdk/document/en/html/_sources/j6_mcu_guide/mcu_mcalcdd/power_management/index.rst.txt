@@ -1,7 +1,7 @@
 .. generated toc file
 
-Power Management Manual
-========================
+Power Management User Manual
+=============================
 
 .. toctree::
    :caption: Contents:

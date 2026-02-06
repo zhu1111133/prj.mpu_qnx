@@ -38,10 +38,10 @@ Imported Types
 |                  | ComStackTypes.h    |                         |
 +------------------+--------------------+-------------------------+
 | Std_Types        |                    | Std_ReturnType          |
-|                  | StandardTypes.h    |                         |
+|                  | Std_Types.h        |                         |
 +------------------+--------------------+-------------------------+
 |                  |                    | Std_VersionInfoType     |
-|                  | StandardTypes.h    |                         |
+|                  | Std_Types.h        |                         |
 +------------------+--------------------+-------------------------+
 
 Type Definitions

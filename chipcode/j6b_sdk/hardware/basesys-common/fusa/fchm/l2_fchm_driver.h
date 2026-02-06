@@ -40,6 +40,7 @@
 #define L2_FCHM_CTRL_NCF_EN_FIELD 0x1
 #define L2_FCHM_CTRL_SW_ERR 0x710
 #define L2_FCHM_CTRL_SW_ERR_FIELD 0x1
+#define FH_MAX_NUM 100 // Note: that if the fchm_id of the SoC exceeds 100, the maximum value needs to be increased
 
 #define L2_FCHM_NCF_OFFSET (0x704u)
 #define L2_FCHM_NCF_EN_OFFSET (0x70cu)
@@ -104,7 +105,7 @@ struct l2_fchm_hw_config {
     uint32_t err2_bit;            //19
     uint8_t status;               //20
     uint32_t pm_status;
-    osal_mutex_t pm_sta_mutex;
+    osal_raw_spinlock_t pm_sta_spinlock;
     uint8_t load_status;
 };
 
@@ -176,6 +177,7 @@ void l2_fchm_dynamics_hw_deinit(uint16_t fchm_id);
 void l2_fchm_enable_errcode(uint16_t fchm_id);
 void l2_fchm_disable_errcode(uint16_t fchm_id);
 int32_t l2_fchm_hw_init(uint16_t fchm_id);
+void l2_fchm_hw_deinit(uint16_t fchm_id);
 void l2_fchm_vid_init(uint16_t fchm_id, int8_t core_flag);
 void l2_fchm_set_answer_core(uint16_t fchm_id);
 #ifdef __QNX__

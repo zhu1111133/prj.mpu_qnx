@@ -255,8 +255,6 @@
             </nav>
         </li>
         <li class="md-nav__item"><a href="#mcu-integration-overview" class="md-nav__link">1.1.4. MCU Integration Overview</a>
-        </li>
-        <li class="md-nav__item"><a href="#flash-py-usage-instructions" class="md-nav__link">1.1.5. flash.py Usage Instructions</a>
         </li></ul>
             </nav>
         </li>
@@ -288,13 +286,6 @@
     
     
       <a href="#mcu-integration-overview" class="md-nav__link">1.1.4. MCU Integration Overview</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#flash-py-usage-instructions" class="md-nav__link">1.1.5. flash.py Usage Instructions</a>
       
     
     </li></ul>
@@ -359,7 +350,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_mcu_8_flash_usage_en.html" class="md-nav__link">1.10. Summary of J6X Flash Usage</a>
+      <a href="j6_sysdev_mcu_8_flash_usage_en.html" class="md-nav__link">1.10. J6X Flash Usage Summary</a>
       
     
     </li>
@@ -382,7 +373,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       
     
     </li></ul>
@@ -392,6 +383,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -466,8 +464,6 @@
             </nav>
         </li>
         <li class="md-nav__item"><a href="#mcu-integration-overview" class="md-nav__link">1.1.4. MCU Integration Overview</a>
-        </li>
-        <li class="md-nav__item"><a href="#flash-py-usage-instructions" class="md-nav__link">1.1.5. flash.py Usage Instructions</a>
         </li></ul>
             </nav>
         </li>
@@ -485,7 +481,7 @@
 <section id="basic-information">
 <h2 id="basic-information"><span class="section-number">1.1.1. </span>Basic Information<a class="headerlink" href="#basic-information" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>The MCU compilation toolchain currently supports the GreenHills toolchain. For the GreenHills toolchain, Horizon has tested versions 2021.01.04 and 2022.01.04 internally. In principle, any GreenHills version supporting ARMV8-R Cortex-R52 can be used.</p></li>
+<li><p>The MCU compilation toolchain currently supports the GreenHills toolchain. For the GreenHills toolchain, Horizon has tested version 2022.01.04 internally. To avoid inconsistency issues, please use the 2022 version where possible.</p></li>
 <li><p>MCAL development follows the AUTOSAR 4.4 standard.</p></li>
 <li><p>The MCU core is ARM R52+. You can refer the ARM website for details: <a class="reference external" href="https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation">Arm® Cortex®-R52+ Processor Technical Reference Manual</a> .</p></li>
 </ol>
@@ -551,7 +547,7 @@ Note that the tool must be placed inside a directory with the same name. For exa
 <li><p>Building a Product Image (Product image refers to a complete AUTOSAR-based product image. You need to supplement it with your own BSW/RTE/SWC source code as needed and adjust the build configuration files according to your specific project to resolve any potential build issues.)</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Navigate to the Build/Autosar directory. If using the GreenHills toolchain:</span>
-python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b<span class="w">       </span><span class="c1"># # 'evm onebox' indicates the board/project name (e.g., Horizon Matrix board)</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b<span class="w">       </span><span class="c1"># # 'evm onebox' indicates the board/project name (e.g., Horizon evm onebox board)</span>
 python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>debug<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># Equivalent to the above; default builds as a debug image using GreenHills</span>
 </pre></div>
 </div>
@@ -606,16 +602,20 @@ python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span 
 </ul>
 </div></blockquote>
 </li>
+</ol>
+<ol class="arabic">
 <li><p>Compilation Success Output</p>
 <blockquote>
 <div><p>If the build is successful, you will see output similar to the following:</p>
 <img alt="../../_images/build_success.png" src="../../_images/build_success.png"/>
 </div></blockquote>
 </li>
+</ol>
+<ol class="arabic" start="3">
 <li><p>Description of Compilation Artifacts</p>
 <blockquote>
 <div><p>The generated files are located in the output directory of the source package, specifically under mcu/output/dbg. This directory contains essential build artifacts such as .rsp, .elf, and .bin files.
-If your environment is set up correctly, the output will also include a packaged .img file. For example, if you run the command: python build_autosar.py product matrix A, The output will be found in mcu/output/dbg/J6M_MCU_Matrix_V1.1, and will include files like:</p>
+If your environment is set up correctly, the output will also include a packaged .img file. For example, if you run the command: python build_autosar.py product evm onebox j6b, The output will be found in mcu/output/dbg/J6B_MCU_EVM_ONEBOX_V1.0, and will include files like:</p>
 <blockquote>
 <div><img alt="../../_images/j6b_build_output_en.png" src="../../_images/j6b_build_output_en.png"/>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>J6_MCU_DEBUG.dla
@@ -684,7 +684,7 @@ MCU_J6B_EVM_ONEBOX_V1.0.img<span class="w">  </span><span class="c1"># Final out
 <div><ul>
 <li><p>Build Configuration File: .yaml</p>
 <blockquote>
-<div><p>Locate the configuration directory at: mcu/Build/Autosar/build_config/J6B. Based on your specific needs, create a new .yaml file. The file name should correspond to your desired build command.For example, if you create a file named <strong>product-evm-onebox</strong>.yaml, then the associated build command would be: python build_autosar.py <strong>product-evm-onebox</strong></p>
+<div><p>Locate the configuration directory at: mcu/Build/Autosar/build_config/J6B. Based on your specific needs, create a new .yaml file. The file name should correspond to your desired build command.For example, if you create a file named <strong>product-evm-onebox</strong>.yaml, then the associated build command would be: python build_autosar.py product evm onebox j6b</p>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
 <p>Hyphens (-) are not allowed in any directory names starting from the mcu folder and below.</p>
@@ -703,7 +703,7 @@ MacroDefinition:<span class="w">                </span><span class="c1"># List o
 -<span class="w"> </span>MY_IMAGE_MACRO
 BuildPath:<span class="w">                      </span><span class="c1"># Code directories to compile (must include a SConscript file)</span>
 -<span class="w"> </span>McalCdd
--<span class="w"> </span>Config/McalCdd/gen_evm
+-<span class="w"> </span>Config/McalCdd/gen_onebox_evm_6b
 -<span class="w"> </span>Platform
 -<span class="w"> </span>BootLoader/Xmodem
 -<span class="w"> </span>Service/PowerManagement
@@ -799,29 +799,6 @@ AsmPath:<span class="w">                        </span><span class="c1"># Direct
 <p>Modifying parameters such as <cite>-thumb -align8</cite>, etc., may affect data structure alignment and instruction generation, potentially leading to issues.</p>
 </div>
 </section>
-<section id="flash-py-usage-instructions">
-<h2 id="flash-py-usage-instructions"><span class="section-number">1.1.5. </span>flash.py Usage Instructions<a class="headerlink" href="#flash-py-usage-instructions" title="Link to this heading">¶</a></h2>
-<p>Install tqdm in the pip3 environment:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>tqdm<span class="w"> </span><span class="c1"># Install tqdm in the python3 environment.</span>
-</pre></div>
-</div>
-<ol class="arabic simple">
-<li><p>For non-secure mode, refer to the Serial USB Non-Secure Boot method to download to the SBL stage (Steps 1 and 2). You can see <span class="xref std std-ref">Serial Usb NonSecure Boot</span>.</p></li>
-</ol>
-<p>For secure mode, refer to the Serial USB Secure Boot method to download to the SBL stage (Steps 1, 2, and 3). You can see <span class="xref std std-ref">Serial Usb Secure Boot</span>.</p>
-<p>2. In non-secure mode, place the J6_MCU_DEBUG.bin file in the same directory as flash.py.
-In secure mode, place the J6_MCU_DEBUG.img file in the same directory as flash_secure.py.</p>
-<ol class="arabic simple" start="3">
-<li><p>In non-secure mode, execute:</p></li>
-</ol>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>flash.py
-</pre></div>
-</div>
-<p>In secure mode, execute:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>flash_secure.py
-</pre></div>
-</div>
-</section>
 </section>
 
 
@@ -871,7 +848,7 @@ In secure mode, place the J6_MCU_DEBUG.img file in the same directory as flash_s
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

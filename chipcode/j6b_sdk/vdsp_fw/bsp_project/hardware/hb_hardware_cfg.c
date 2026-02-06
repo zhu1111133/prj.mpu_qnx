@@ -489,7 +489,6 @@ else
 void NMI_Handler()
 {
 	printf("NMI_Handler WWDT_READ_COUNTDOWN=0x%x\n", WWDT_READ_COUNTDOWN());
-	xthal_set_intclear(1 << XCHAL_NMILEVEL);
 	hb_vdsp_reginter_handler0((void*)CPU_TRIG_VDSP_INTERRUPT0);
 }
 #endif

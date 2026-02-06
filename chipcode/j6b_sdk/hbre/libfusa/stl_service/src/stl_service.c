@@ -273,7 +273,6 @@ static int32_t stl_get_fchm_diag(struct diag_fchm_info *info)
     close(fd);
     return 0;
 }
-#endif /* end of linux */
 
 /**
  * @NO{S20E02C01I}
@@ -305,8 +304,7 @@ void handle_fchm_err(struct user_stl_func* stl_info)
             pr_err("user_stl_clear failed! module_id:%d\n", stl_info->module_id);
             return;
         }
-        ret = hb_set_fchm_error_switch(stl_info->fchm_info.fchm_id, stl_info->fchm_info.fchm_err_code,
-            TURN_ON_DETECTION);
+        ret = hb_open_clear_fchm_switch(stl_info->fchm_info.fchm_id, stl_info->fchm_info.fchm_err_code);
         return;
     }
     ret = user_stl_handle(stl_info);
@@ -315,8 +313,6 @@ void handle_fchm_err(struct user_stl_func* stl_info)
         return;
     }
 }
-
-#ifdef __linux__
 
 /**
  * @NO{S20E02C01I}

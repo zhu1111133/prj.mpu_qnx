@@ -133,6 +133,7 @@ config HB_COMP_HARDWARE
 source "hardware/basesys-qnx/boardinfo/Kconfig"
 source "hardware/basesys-qnx/libof/Kconfig"
 source "hardware/basesys-qnx/sysfs/Kconfig"
+source "hardware/basesys-qnx/cpu/power/Kconfig"
 source "hardware/basesys-qnx/cpu/stl/Kconfig"
 source "hardware/basesys-qnx/apbtimer/Kconfig"
 source "hardware/basesys-qnx/libregmap/Kconfig"
@@ -158,7 +159,6 @@ source "hardware/basesys-qnx/tee/optee_service/Kconfig"
 source "hardware/basesys-qnx/tee/security/Kconfig.qnx"
 source "hardware/basesys-qnx/hb_reboot/Kconfig"
 source "hardware/basesys-qnx/bootloader_log/Kconfig.qnx"
-source "hardware/basesys-qnx/smmu/Kconfig.qnx"
 source "hardware/basesys-qnx/litemmu/Kconfig.qnx"
 
 
@@ -173,6 +173,7 @@ source "hardware/basesys-qnx/scmi/Kconfig"
 source "hardware/basesys-qnx/reset/Kconfig"
 source "hardware/basesys-qnx/vspiflash/Kconfig.qnx"
 source "hardware/basesys-qnx/bl31_log/Kconfig.qnx"
+source "hardware/basesys-qnx/ddr_version/Kconfig.qnx"
 source "hardware/basesys-qnx/ddr_monitor/Kconfig.qnx"
 source "hardware/basesys-qnx/hbinitrc/Kconfig"
 source "hardware/basesys-qnx/watchdog/Kconfig.qnx"
@@ -182,6 +183,7 @@ source "hardware/bsp-qnx/src/hardware/lib/dma/j6e-mdma/Kconfig"
 source "hardware/bsp-qnx/src/hardware/lib/dma/j6e-pdma/Kconfig"
 source "hardware/bsp-qnx/src/hardware/devs/dwceqos/Kconfig"
 source "hardware/bsp-qnx/src/hardware/devb/Kconfig"
+source "hardware/basesys-qnx/libhb_powman/Kconfig"
 
 endmenu
 

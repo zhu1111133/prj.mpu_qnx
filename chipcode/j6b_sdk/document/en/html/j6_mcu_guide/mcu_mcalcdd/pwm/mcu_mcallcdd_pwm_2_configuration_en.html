@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.6. </span>Pwm User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -419,7 +419,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -475,7 +475,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -489,7 +489,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -501,6 +501,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -601,18 +608,18 @@ Pwm_PBCfg.h mainly includes macro switches for all functions as well as defined 
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Pre-compile time</p></td>
-<td><p>All code and data is decided before the
+<td><p>All code and data are decided before the
 compiler runs</p></td>
 </tr>
 <tr class="row-odd"><td><p>Link time</p></td>
-<td><p>No data is added when compiling a code, the
+<td><p>No data is added when compiling code. The
 data is added from other modules by the linker
 during the linking phase</p></td>
 </tr>
 <tr class="row-even"><td><p>Post-build time</p></td>
 <td><p>The data used in the code is not added to the
-code after the compilation and linking is
-completed, but the code point to a flash
+code after the compilation and linking are
+completed, but the code points to a flash
 address by means of a pointer, and the data is
 usually provide during the manufacture process
 or at a later stage.</p></td>
@@ -707,7 +714,7 @@ time, Link time and Post-build time.</p></td>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Module Name</strong></p></td>
-<td><p><em>Pwm</em></p></td>
+<td><p>Pwm</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Module Description</strong></p></td>
 <td><p>Configuration of Pwm (Pulse Width
@@ -717,8 +724,7 @@ Modulation) module.</p></td>
 <td><p>true</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Supported Config Variants</strong></p></td>
-<td><p>VARIANT-POST-BUILD,
-VARIANT-PRE-COMPILE</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 </tbody>
 </table>
@@ -763,13 +769,13 @@ Containers</strong></p></td>
 <tr class="row-odd"><td><p>PwmChannel</p></td>
 <td><p>1</p></td>
 <td><p>This container contains the
-parameters for configuration the
+parameters for configuring the
 PwmChannel feature.</p></td>
 </tr>
 <tr class="row-even"><td><p>PwmModule</p></td>
 <td><p>1</p></td>
 <td><p>This container contains the
-parameters for configuration the
+parameters for configuring the
 Pwm running module.</p></td>
 </tr>
 </tbody>
@@ -792,7 +798,7 @@ Container</strong></p></td>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="3"><p>Channel Id of the PWM channel.</p>
 <p>This value will be assigned to the symbolic name
-derived of the PwmChannel container short name.</p>
+derived from the PwmChannel container short name.</p>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicit</strong></p></td>
@@ -908,7 +914,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Path of configuring pwm parameters.</p></td>
+<td colspan="3"><p>Configuration path for PWM parameters.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>0..*</p></td>
@@ -993,7 +999,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.2 <strong>参数： PwmCoreId</strong></p>
+<p>1.2.2 <strong>Parameter: PwmCoreId</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1171,7 +1177,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>[0 .. 15]</p></td>
+<td><p>[0 .. 255]</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1221,7 +1227,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>ture or false</p></td>
+<td><p>true or false</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1420,13 +1426,13 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>ture or false</p></td>
+<td><p>true or false</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 value</strong></p></td>
-<td><p>ture</p></td>
+<td><p>true</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1519,13 +1525,13 @@ and hw_trig in generation mode.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>ture or false</p></td>
+<td><p>true or false</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 value</strong></p></td>
-<td><p>ture</p></td>
+<td><p>true</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1622,7 +1628,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>ture or false</p></td>
+<td><p>true or false</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1826,7 +1832,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>ture or false</p></td>
+<td><p>true or false</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1863,7 +1869,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>No used, set as default ture.</p></td>
+<td colspan="3"><p>No used, set as default true.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -1882,7 +1888,7 @@ Container</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 value</strong></p></td>
-<td><p>ture</p></td>
+<td><p>true</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2127,7 +2133,7 @@ this function.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>ture or false</p></td>
+<td><p>true or false</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2282,13 +2288,13 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>ture or false</p></td>
+<td><p>true or false</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 value</strong></p></td>
-<td><p>false, but recommend ture</p></td>
+<td><p>false, but recommend true</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2337,7 +2343,7 @@ BooleanParamDef</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 value</strong></p></td>
-<td colspan="2"><p>false, but recommend ture</p></td>
+<td colspan="2"><p>false, but recommend true</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
@@ -2385,7 +2391,7 @@ Container</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 value</strong></p></td>
-<td colspan="2"><p>false, but recommend ture</p></td>
+<td colspan="2"><p>false, but recommend true</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
@@ -3016,7 +3022,7 @@ value</strong></p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

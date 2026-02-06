@@ -114,7 +114,7 @@ static ssize_t hb_globaltime_store(struct device *dev,
 			systime->globaltime = (uint32_t)val;
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
 			if ((int32_t)GLOBAL_TIME_PHC == val || (int32_t)GLOBAL_TIME_RTC == val){
-			    hb_set_hwts_src((uint32_t)val);
+			    hb_set_hwts_src(val);
 			}
 #endif
 			osal_pr_info("set globaltime:%d\n", val);
@@ -147,7 +147,7 @@ static ssize_t hb_phcindex_store(struct device *dev,
 		if (val >= (int32_t)0) {
 			systime->phc_index = (uint32_t)val;
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
-			hb_set_gmac_index((uint32_t)val);
+			hb_set_gmac_index(val);
 #endif
 			osal_pr_info("set phc index:%d\n", val);
 		} else {
@@ -268,6 +268,7 @@ static int32_t hb_globaltime_probe(struct platform_device *pdev)
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	hw_ts_sel_reg = (void *)mmap_device_io(res->end - res->start, (uint64_t)res->start);
 	if (IS_ERR(hw_ts_sel_reg)) {
 		ret = (int32_t)PTR_ERR(hw_ts_sel_reg);
@@ -276,6 +277,7 @@ static int32_t hb_globaltime_probe(struct platform_device *pdev)
 	}
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 1);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	gmac_index_sel_reg = (void *)mmap_device_io(res->end - res->start, (uint64_t)res->start);
 	if (IS_ERR(gmac_index_sel_reg)) {
 		ret = (int32_t)PTR_ERR(gmac_index_sel_reg);

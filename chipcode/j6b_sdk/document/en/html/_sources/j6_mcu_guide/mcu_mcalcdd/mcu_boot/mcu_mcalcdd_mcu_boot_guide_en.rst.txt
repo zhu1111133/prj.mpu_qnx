@@ -29,7 +29,6 @@ External Dependencies and Description
 ------------------------------------------------------
 
 - Fls: When using the Flash boot method, the Flash module needs to be initialized, and both Flash read and write operations must be normal.
-- In Usb startup mode, the USB serial port on the PC is connected normally.
 - In Uart startup mode, the PC serial port download tool supports the xmodem protocol.
 - SBL and MCU images share the same set of boot drivers.
 - SBL runs in the EL2 stage.

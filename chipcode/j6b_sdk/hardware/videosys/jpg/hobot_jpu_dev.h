@@ -44,5 +44,9 @@ int32_t jpu_init_system_device(const struct platform_device *pdev,
 					hb_jpu_dev_t *dev, struct file_operations *fops);
 void jpu_free_lock(const struct file *filp, hb_jpu_dev_t *dev,
 					hb_jpu_drv_instance_pool_t *jip, uint32_t inst_idx);
+#if CONFIG_PM_SLEEP
+int32_t jpu_suspend(struct device *pdev);
+int32_t jpu_resume(struct device *pdev);
+#endif
 
 #endif /* HOBOT_JPU_DEV_H */

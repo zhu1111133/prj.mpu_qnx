@@ -7,7 +7,7 @@ Uboot
 ext4
 ~~~~~~~~~~~~~~
 
-Under U-Boot, the common `ext4 ls/load/write` command is supported: 
+Under U-Boot, the common ext4 ls/load/write command is supported:
 
 .. code:: bash
 
@@ -56,7 +56,7 @@ eMMC under QNX supports the use of the qnx6fs file system, and the following are
 
 .. code:: bash
 
-    ##Assume that the emmc target partition device under qnx is /dev/mmc0.ms.32
+    ##Assume that the eMMC target partition device under qnx is /dev/mmc0.ms.32
     format: mkqnx6fs -q /dev/mmc0.ms.32 -v userdata
     filesystem check: chkqnx6fs -vf /dev/mmc0.ms.32
     mount: mount -t qnx6 -o noatime /dev/mmc0.ms.32 /userdata

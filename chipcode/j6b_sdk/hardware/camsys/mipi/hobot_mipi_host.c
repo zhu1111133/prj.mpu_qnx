@@ -379,7 +379,7 @@ static int32_t hobot_mipi_host_probe_alloc_hdev(struct platform_device *pdev, st
 		port = 0;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	hdev = (struct mipi_hdev_s *)osal_kmalloc(sizeof(struct mipi_hdev_s), OSAL_KMALLOC_KERNEL);
 	if (hdev == NULL) {

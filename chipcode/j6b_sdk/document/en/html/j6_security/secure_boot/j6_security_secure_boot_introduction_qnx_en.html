@@ -235,6 +235,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -318,9 +325,9 @@
         </li>
         <li class="md-nav__item"><a href="#introduction-to-sbl-secure-boot" class="md-nav__link">7.3. Introduction to SBL Secure Boot</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">7.3.1. Secure Boot Conditions</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">7.3.1. Secure Boot Conditions</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">7.3.2. Secure Boot Implementation</a>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">7.3.2. Secure Boot Implementation</a>
         </li></ul>
             </nav>
         </li>
@@ -380,14 +387,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#id1" class="md-nav__link">7.3.1. Secure Boot Conditions</a>
+      <a href="#id2" class="md-nav__link">7.3.1. Secure Boot Conditions</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id2" class="md-nav__link">7.3.2. Secure Boot Implementation</a>
+      <a href="#id3" class="md-nav__link">7.3.2. Secure Boot Implementation</a>
       
     
     </li></ul>
@@ -468,42 +475,49 @@
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">9. Lifecycle</a>
+      <a href="../provision/j6_security_provision-tool_qnx_en.html" class="md-nav__link">9. Provision_Tool Function</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../key_manager/index.html" class="md-nav__link">10. key manager</a>
+      <a href="../lifecycle/index.html" class="md-nav__link">10. Lifecycle</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../hsm_log/index.html" class="md-nav__link">11. hsm log</a>
+      <a href="../key_manager/index.html" class="md-nav__link">11. key manager</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../optee_log/index.html" class="md-nav__link">12. optee log</a>
+      <a href="../hsm_log/index.html" class="md-nav__link">12. hsm log</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">13. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      <a href="../optee_log/index.html" class="md-nav__link">13. optee log</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_debug/index.html" class="md-nav__link">14. Secure Debug</a>
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">14. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">15. Secure Debug</a>
       
     
     </li></ul>
@@ -580,9 +594,9 @@
         </li>
         <li class="md-nav__item"><a href="#introduction-to-sbl-secure-boot" class="md-nav__link">7.3. Introduction to SBL Secure Boot</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">7.3.1. Secure Boot Conditions</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">7.3.1. Secure Boot Conditions</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">7.3.2. Secure Boot Implementation</a>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">7.3.2. Secure Boot Implementation</a>
         </li></ul>
             </nav>
         </li>
@@ -722,7 +736,7 @@ Once the HSM FW starts, it verifies the legitimacy and integrity of the subseque
 <section id="verification-of-keys">
 <h3 id="verification-of-keys"><span class="section-number">7.2.2.4. </span>Verification of Keys<a class="headerlink" href="#verification-of-keys" title="Link to this heading">¶</a></h3>
 <p>Depending on the lifecycle stage, the keys used for HSM secure boot are divided into two cases: one before provision, where the lifecycle is less than OHP; and the other after provision, where the lifecycle is greater than or equal to OHP. For details on how to perform provision:
-Please refer to <span class="xref std std-doc">Provision Tool</span>.</p>
+Please refer to <a class="reference internal" href="../provision/j6_security_provision-tool_qnx_en.html"><span class="doc">Provision Tool</span></a>.</p>
 <p><strong>Before Provision</strong></p>
 <table>
 <thead>
@@ -834,9 +848,9 @@ Please refer to <span class="xref std std-doc">Provision Tool</span>.</p>
 </section>
 </section>
 <section id="introduction-to-sbl-secure-boot">
-<h1 id="introduction-to-sbl-secure-boot"><span class="section-number">7.3. </span>Introduction to SBL Secure Boot<a class="headerlink" href="#introduction-to-sbl-secure-boot" title="Link to this heading">¶</a></h1>
-<section id="id1">
-<h2 id="id1"><span class="section-number">7.3.1. </span>Secure Boot Conditions<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<span id="id1"></span><h1 id="introduction-to-sbl-secure-boot"><span class="section-number">7.3. </span>Introduction to SBL Secure Boot<a class="headerlink" href="#introduction-to-sbl-secure-boot" title="Link to this heading">¶</a></h1>
+<section id="id2">
+<h2 id="id2"><span class="section-number">7.3.1. </span>Secure Boot Conditions<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>The J6X SBL determines whether to apply secure boot by checking the bootmode bits in the boot strap.</p>
 <ul class="simple">
 <li><p>bootmode 1.x : Secure boot</p></li>
@@ -845,8 +859,8 @@ Please refer to <span class="xref std std-doc">Provision Tool</span>.</p>
 <p><strong>Note:
 Since secure boot is constrained to be determined solely by the bootmode, for official product releases, please disable the 2.s, 3.s, and 3.f boot modes in the eFuse, as these modes are illegal for the bootloader.</strong></p>
 </section>
-<section id="id2">
-<h2 id="id2"><span class="section-number">7.3.2. </span>Secure Boot Implementation<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h2 id="id3"><span class="section-number">7.3.2. </span>Secure Boot Implementation<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>The J6X SBL implements hash verification and signature verification for subsequent boot images to ensure the legitimacy and integrity of the images.</p>
 <p><strong>Protected Partition Images</strong></p>
 <table>
@@ -911,7 +925,7 @@ openssl<span class="w"> </span>ecparam<span class="w"> </span>-name<span class="
 </figure>
 </section>
 <section id="secure-boot-condition-1">
-<span id="id3"></span><h2 id="secure-boot-condition-1"><span class="section-number">7.4.2. </span>Secure Boot Conditions<a class="headerlink" href="#secure-boot-condition-1" title="Link to this heading">¶</a></h2>
+<span id="id4"></span><h2 id="secure-boot-condition-1"><span class="section-number">7.4.2. </span>Secure Boot Conditions<a class="headerlink" href="#secure-boot-condition-1" title="Link to this heading">¶</a></h2>
 <p>J6X SPL determines whether to apply secure boot by checking the bootmode bits in the boot strap.</p>
 <ul class="simple">
 <li><p>bootmode 1.x : secure boot applied</p></li>
@@ -921,7 +935,7 @@ openssl<span class="w"> </span>ecparam<span class="w"> </span>-name<span class="
 Because J6X constrained secure boot relies solely on the bootmode for determination, it is required to disable boot modes 2.s, 3.s, and 3.f in eFuse for official product releases, as these modes are considered illegal by the bootloader.</strong></p>
 </section>
 <section id="secure-boot-implementation-1">
-<span id="id4"></span><h2 id="secure-boot-implementation-1"><span class="section-number">7.4.3. </span>Secure Boot Implementation<a class="headerlink" href="#secure-boot-implementation-1" title="Link to this heading">¶</a></h2>
+<span id="id5"></span><h2 id="secure-boot-implementation-1"><span class="section-number">7.4.3. </span>Secure Boot Implementation<a class="headerlink" href="#secure-boot-implementation-1" title="Link to this heading">¶</a></h2>
 <p>J6X SPL implements hash verification and signature verification for the subsequent boot images to ensure their legitimacy and integrity.</p>
 <p><strong>Protected Partition Images</strong></p>
 <table>
@@ -1013,11 +1027,11 @@ resetting<span class="w"> </span>...
 <h1 id="introduction-to-u-boot-secure-boot"><span class="section-number">7.5. </span>Introduction to U-Boot Secure Boot<a class="headerlink" href="#introduction-to-u-boot-secure-boot" title="Link to this heading">¶</a></h1>
 <p>U-Boot uses Android AVB (Android Verified Boot) technology to verify subsequent boot images. On the J6X platform, U-Boot primarily uses AVB to verify the kernel image. It performs a check on the kernel image’s legality and integrity before booting the kernel, using U-Boot AVB commands. For more technical details about AVB, you can refer to (which may require VPN access): <a class="reference external" href="https://source.android.google.cn/docs/security/features/verifiedboot/avb?hl=zh-cn">https://source.android.google.cn/docs/security/features/verifiedboot/avb?hl=zh-cn</a>.</p>
 <section id="secure-boot-condition-2">
-<span id="id5"></span><h2 id="secure-boot-condition-2"><span class="section-number">7.5.1. </span>Secure Boot Conditions<a class="headerlink" href="#secure-boot-condition-2" title="Link to this heading">¶</a></h2>
+<span id="id6"></span><h2 id="secure-boot-condition-2"><span class="section-number">7.5.1. </span>Secure Boot Conditions<a class="headerlink" href="#secure-boot-condition-2" title="Link to this heading">¶</a></h2>
 <p>Similar to the J6X SPL secure boot conditions, U-Boot also determines whether to apply secure boot by checking the bootmode. It shares the same constraints.</p>
 </section>
 <section id="secure-boot-implementation-2">
-<span id="id6"></span><h2 id="secure-boot-implementation-2"><span class="section-number">7.5.2. </span>Secure Boot Implementation<a class="headerlink" href="#secure-boot-implementation-2" title="Link to this heading">¶</a></h2>
+<span id="id7"></span><h2 id="secure-boot-implementation-2"><span class="section-number">7.5.2. </span>Secure Boot Implementation<a class="headerlink" href="#secure-boot-implementation-2" title="Link to this heading">¶</a></h2>
 <p><strong>Protected Partition Images</strong></p>
 <table>
 <thead>
@@ -1094,7 +1108,7 @@ xxd<span class="w"> </span>-i<span class="w"> </span>-c<span class="w"> </span><
 </div>
 </section>
 <section id="exception-handling-2">
-<span id="id7"></span><h2 id="exception-handling-2"><span class="section-number">7.5.3. </span>Exception Handling<a class="headerlink" href="#exception-handling-2" title="Link to this heading">¶</a></h2>
+<span id="id8"></span><h2 id="exception-handling-2"><span class="section-number">7.5.3. </span>Exception Handling<a class="headerlink" href="#exception-handling-2" title="Link to this heading">¶</a></h2>
 <p>When U-Boot AVB verification of the subsequent image fails, it will trigger an exception and reboot.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">## Android Verified Boot 2.0 version 1.1.0</span>
 avb_vbmeta_image.c:46:<span class="w"> </span>ERROR:<span class="w"> </span>Magic<span class="w"> </span>is<span class="w"> </span>incorrect.<span class="w"> </span><span class="c1">##vbmeta verification failed</span>
@@ -1154,7 +1168,7 @@ resetting<span class="w"> </span>...
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

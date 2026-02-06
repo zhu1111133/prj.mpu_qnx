@@ -1,7 +1,7 @@
 .. generated toc file
 
-J6X MCU MCAL/CDD Development Manual
-====================================
+J6X MCU MCAL/CDD/SERVICE Development Manual
+============================================
 
 .. toctree::
    :caption: Contents:

@@ -33,6 +33,7 @@
 #define IOCS_DYNAMIC_FCHM_FUNC                      _IOWR(FUSA_DEV_MAGIC, 0x53, int)
 #define IOCS_UIO_LOCK                               _IOWR(FUSA_DEV_MAGIC, 0x52, int)
 #define IOCS_ERRCODE_SWITCH                         _IOWR(FUSA_DEV_MAGIC, 0x51, int)
+#define IOCS_CLEAR_ERRCODE_SWITCH                   _IOWR(FUSA_DEV_MAGIC, 0x62, int)
 #define IOCS_ERRCODE_ANS_CORE                       _IOWR(FUSA_DEV_MAGIC, 0x54, int)
 #define IOCS_USER_EVENT_INFO                        _IOWR(FUSA_DEV_MAGIC, 0x35, int)
 #define IOCS_INJECT_ERR_INFO                        _IOWR(FUSA_DEV_MAGIC, 0x39, int)

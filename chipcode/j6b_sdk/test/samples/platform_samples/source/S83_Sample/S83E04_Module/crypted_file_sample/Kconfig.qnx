@@ -1,0 +1,17 @@
+menu "crypted_file_sample"
+
+config HB_PKG_CRYPTED_FILE_SAMPLE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_EXTERNAL
+    select HB_PKG_LIBSECURE_STORAGE
+    select HB_PKG_LIBHB_CRYPTO
+    select HB_PKG_HSM_PROVIDER
+    bool "Build crypted file sample"
+    default y
+
+config HB_PKG_CRYPTED_FILE_SAMPLE_PATH
+    depends on HB_PKG_CRYPTED_FILE_SAMPLE
+    string "Path to crypted file sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E04_Module/crypted_file_sample"
+
+endmenu

@@ -254,7 +254,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_bringup_spi_verify_qnx_en.html" class="md-nav__link">3.3. SPI Verification</a>
+      <a href="j6_bringup_mcu_verify_en.html" class="md-nav__link">3.3. MCU Verification</a>
       
     
     </li>
@@ -268,14 +268,21 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_bringup_camera_verify_en.html" class="md-nav__link">3.5. Camera Access Verification</a>
+      <a href="j6_bringup_mcu_can_verify_en.html" class="md-nav__link">3.5. MCU MCAL Can Verification</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_bringup_mipitx_verify_en.html" class="md-nav__link">3.6. MIPI TX Verification</a>
+      <a href="j6_bringup_camera_verify_en.html" class="md-nav__link">3.6. Camera Access Verification</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_bringup_mipitx_verify_en.html" class="md-nav__link">3.7. MIPI TX Verification</a>
       
     
     </li></ul>
@@ -301,6 +308,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -370,7 +384,7 @@
             
   <section id="image-build-and-flashing">
 <h1 id="j6-bringup-verify-build-and-download-en--page-root"><span class="section-number">3.1. </span>Image Build and Flashing<a class="headerlink" href="#j6-bringup-verify-build-and-download-en--page-root" title="Link to this heading">¶</a></h1>
-<p>For build/flashing details, refer to the <a class="reference internal" href="../../j6_sysdev/index.html"><span class="doc">System Software Development Manual</span></a>. Basic commands are as follows:</p>
+<p>For build/flashing details, refer to the <a class="reference internal" href="../../j6_sysdev/download/index.html"><span class="doc">Flashing Solutions</span></a>. Basic commands are as follows:</p>
 <p>Build:
 Before building the QNX image, please follow the official QNX documentation to install the license.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>envsetup.sh<span class="w"> </span>lunch
@@ -382,7 +396,7 @@ bdall
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$TOP</span>/out/debug-qnx-64/target/product/img_packages/
 <span class="c1">#Configure fastboot peer information. Replace xx.xx.xx.xx with a board IP address, which must be in the same subnet as the server.</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">ANDROID_SERIAL</span><span class="o">=</span>udp:xx.xx.xx.xx:5554
-<span class="c1">#Execute the following script to fully flush the image</span>
+<span class="c1">#Execute the following script to fully flash the image</span>
 ./flash_all.sh
 </pre></div>
 </div>
@@ -435,7 +449,7 @@ bdall
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

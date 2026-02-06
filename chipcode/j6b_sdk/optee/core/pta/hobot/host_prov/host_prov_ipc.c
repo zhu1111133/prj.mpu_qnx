@@ -46,7 +46,7 @@
 static TEE_Result host_ipc_prov_prepare_common(Hsm_MsgSrvType *send_msg)
 {
 	send_msg->Magic = HSM_MSG_DATA_MAGIC;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	send_msg->SrvType = HSM_SRV_HOSTPT;
 	send_msg->Session = 0;
 	send_msg->ChanId  = 0;
@@ -85,28 +85,28 @@ TEE_Result host_ipc_prov_efusemap(uint8_t *efusemap_buf, uint32_t efusemap_bufsi
 	HostProvKeyMap *hostProv_img_req;
 	memset((void*)&host_prov_msg, 0, sizeof(Hsm_MsgSrvType));
 	res = host_ipc_prov_prepare_common(&host_prov_msg);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	host_prov_msg.HsmSrv.HostprovReq.Cmd = HOST_PROV_IPC_CMD_EFUSEMAP;
 	hostProv_img_req = &host_prov_msg.HsmSrv.HostprovReq.HostProvSrv.HostProvKeyMapReq;
 	hostProv_img_req->KeymapPaddr =  virt_to_phys(efusemap_buf);
 	hostProv_img_req->KeymapBufSize = efusemap_bufsize;
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_PA(hostProv_img_req->KeymapPaddr, efusemap_buf);
 
 	cache_operation(TEE_CACHEFLUSH, efusemap_buf, efusemap_bufsize);
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	crc = hb_crc32(0, efusemap_buf, efusemap_bufsize);
 	IMSG("%s %d:KeymapPaddr 0x%lx, KeymapBufSize 0x%x, crc 0x%x\n",
 		__func__, __LINE__, hostProv_img_req->KeymapPaddr, hostProv_img_req->KeymapBufSize, crc);
 
 	res = hsm_ipc_service_request(&host_prov_msg, &host_prov_msg ,IPC_SERVICE_NEED_COPY);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	res = host_ipc_fw_update_check_reply(&host_prov_msg, HOST_PROV_IPC_CMD_EFUSEMAP);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	return TEE_SUCCESS;
 }
@@ -119,30 +119,30 @@ TEE_Result host_ipc_prov_finish(uint8_t *efusemap_buf, uint32_t efusemap_bufsize
 	HostProvKeyMap *hostProv_img_req;
 	memset((void*)&host_prov_msg, 0, sizeof(Hsm_MsgSrvType));
 	res = host_ipc_prov_prepare_common(&host_prov_msg);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	host_prov_msg.HsmSrv.HostprovReq.Cmd = HOST_PROV_IPC_CMD_FINISH;
 	hostProv_img_req = &host_prov_msg.HsmSrv.HostprovReq.HostProvSrv.HostProvKeyMapReq;
 	hostProv_img_req->KeymapPaddr =  virt_to_phys(efusemap_buf);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_PA(hostProv_img_req->KeymapPaddr, efusemap_buf);
 	hostProv_img_req->KeymapBufSize = efusemap_bufsize;
 
 	cache_operation(TEE_CACHEFLUSH, efusemap_buf, efusemap_bufsize);
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	crc = hb_crc32(0, efusemap_buf, efusemap_bufsize);
 	IMSG("%s %d:KeymapPaddr 0x%lx, KeymapBufSize 0x%x, crc 0x%x\n",
 		__func__, __LINE__, hostProv_img_req->KeymapPaddr, hostProv_img_req->KeymapBufSize, crc);
 
 	res = hsm_ipc_service_request(&host_prov_msg, &host_prov_msg ,IPC_SERVICE_NEED_COPY);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	res = host_ipc_fw_update_check_reply(&host_prov_msg, HOST_PROV_IPC_CMD_FINISH);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	return TEE_SUCCESS;
 }
@@ -153,15 +153,15 @@ TEE_Result host_ipc_prov_set_mode(uint32_t mode)
 	Hsm_MsgSrvType host_prov_msg;
 	memset((void*)&host_prov_msg, 0, sizeof(Hsm_MsgSrvType));
 	res = host_ipc_prov_prepare_common(&host_prov_msg);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	host_prov_msg.HsmSrv.HostprovReq.Cmd = HOST_PROV_IPC_CMD_SET_MODE;
 	host_prov_msg.HsmSrv.HostprovReq.HostProvSrv.Mode = mode;
 	res = hsm_ipc_service_request(&host_prov_msg, &host_prov_msg ,IPC_SERVICE_NEED_COPY);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	res = host_ipc_fw_update_check_reply(&host_prov_msg, HOST_PROV_IPC_CMD_SET_MODE);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	return TEE_SUCCESS;
 }
@@ -172,14 +172,14 @@ TEE_Result host_ipc_prov_get_chipmode(uint32_t *mode)
 	Hsm_MsgSrvType host_prov_msg;
 	memset((void*)&host_prov_msg, 0, sizeof(Hsm_MsgSrvType));
 	res = host_ipc_prov_prepare_common(&host_prov_msg);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	host_prov_msg.HsmSrv.HostprovReq.Cmd = HOST_PROV_IPC_CMD_GET_CHIPMODE;
 	res = hsm_ipc_service_request(&host_prov_msg, &host_prov_msg, IPC_SERVICE_NEED_COPY);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	res = host_ipc_fw_update_check_reply(&host_prov_msg, HOST_PROV_IPC_CMD_GET_CHIPMODE);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	*mode = host_prov_msg.HsmSrv.HostprovReq.HostProvSrv.Mode;
 	IMSG("[DBG]Mode is %d\n", *mode);
@@ -193,14 +193,14 @@ TEE_Result host_ipc_prov_get_provsta(uint32_t *provsta)
 	Hsm_MsgSrvType host_prov_msg;
 	memset((void*)&host_prov_msg, 0, sizeof(Hsm_MsgSrvType));
 	res = host_ipc_prov_prepare_common(&host_prov_msg);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	host_prov_msg.HsmSrv.HostprovReq.Cmd = HOST_PROV_IPC_CMD_GET_PROVSTA;
 	res = hsm_ipc_service_request(&host_prov_msg, &host_prov_msg, IPC_SERVICE_NEED_COPY);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	res = host_ipc_fw_update_check_reply(&host_prov_msg, HOST_PROV_IPC_CMD_GET_PROVSTA);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	*provsta = host_prov_msg.HsmSrv.HostprovReq.HostProvSrv.ProvSta;
 	return TEE_SUCCESS;

@@ -251,27 +251,24 @@ static uint32_t fifo_copy_from_user(osal_fifo_t *fifo,
 {
 	uint32_t size = fifo->mask + 1U;
 	uint32_t l;
-	uint32_t ret;
 
 	off &= fifo->mask;
 
 	l = osal_fifo_min(len, size - off);
     //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	ret = (uint32_t)copy_from_user(fifo->data + off, from, l);
-	if (osal_cmn_unlikely(ret)) {
-		ret = ret + len - l;
-	} else {
-        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		ret = (uint32_t)copy_from_user(fifo->data, from + l, (size_t)len - l);
-	}
+	(void)copy_from_user(fifo->data + off, from, l);
+
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	(void)copy_from_user(fifo->data, from + l, (size_t)len - l);
+
 	/*
 	 * make sure that the data in the fifo is up to date before
 	 * incrementing the fifo->in index counter
 	 */
 	smp_wmb();
-	*copied = len - ret;
+	*copied = len;
 	/* return the number of elements which are not copied */
-	return ret;
+	return 0;
 }
 
 /**
@@ -315,28 +312,25 @@ static uint32_t fifo_copy_to_user(osal_fifo_t *fifo, void __user *to,
 		uint32_t len, uint32_t off, uint32_t *copied)
 {
 	uint32_t l;
-	uint32_t ret;
 	uint32_t size = fifo->mask + 1U;
 
 	off &= fifo->mask;
 
 	l = osal_fifo_min(len, size - off);
-    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	ret = (uint32_t)copy_to_user(to, fifo->data + off, l);
-	if (osal_cmn_unlikely(ret)) {
-		ret = ret + len - l;
-	} else {
-        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		ret = (uint32_t)copy_to_user(to + l, fifo->data, (size_t)len - l);
-	}
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	(void)copy_to_user(to, fifo->data + off, l);
+
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	(void)copy_to_user(to + l, fifo->data, (size_t)len - l);
+
 	/*
 	 * make sure that the data is copied before
 	 * incrementing the fifo->out index counter
 	 */
 	smp_wmb();
-	*copied = len - ret;
+	*copied = len;
 	/* return the number of elements which are not copied */
-	return ret;
+	return 0;
 }
 
 /**

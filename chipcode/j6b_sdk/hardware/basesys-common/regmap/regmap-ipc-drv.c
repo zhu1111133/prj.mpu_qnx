@@ -373,6 +373,9 @@ regmap_ipc_ops(void *context, enum regmap_ipc_ops_type ops, uint32_t offset,
 		val64 = sram_readq(&share_mem->config.receive_count);
 		osal_pr_err("global receive_count: \t%llu\n", val64);
 
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1.01
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 		debug_count = min((uint64_t)REGMAP_IPC_TIMESTAMP_SIZE, send_count);
 		for (i = 1; i <= debug_count; i++) {
 			timestamp_ptr = &core_data->debug_info->timestamp[(send_count - debug_count + i) % REGMAP_IPC_TIMESTAMP_SIZE];
@@ -519,6 +522,8 @@ static const struct regmap_bus regmap_ipc = {
 	.reg_read = regmap_ipc_read,
 	.reg_update_bits = regmap_ipc_update_bits,
 	.val_format_endian_default = REGMAP_ENDIAN_LITTLE,
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
+	.free_on_exit = false,
 };
 
 /**

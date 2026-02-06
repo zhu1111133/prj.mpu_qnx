@@ -443,6 +443,8 @@ static const struct regmap_bus regmap_tee = {
 	.reg_update_bits = regmap_tee_update_bits,
 	.free_context = regmap_tee_free_context,
 	.val_format_endian_default = REGMAP_ENDIAN_LITTLE,
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
+	.free_on_exit = false,
 };
 
 /**

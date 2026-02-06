@@ -21,7 +21,7 @@ is_usb_gadget() {
     #     return 1
     # fi
 
-    # if [ $usb_mode == "device" ]; then
+    # if [[ $usb_mode == "device" ]]; then
     #     return 0
     # fi
 

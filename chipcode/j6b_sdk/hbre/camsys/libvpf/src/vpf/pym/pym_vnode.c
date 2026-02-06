@@ -198,8 +198,8 @@ hbn_vnode_handle_t pym_vnode_init(void *pym)
 		alloc_attr.is_contig = 1;
 		alloc_attr.flags = (int64_t)((uint64_t)HB_MEM_USAGE_CPU_READ_OFTEN | (uint64_t)HB_MEM_USAGE_CPU_WRITE_OFTEN);
 		if (pym_cfg->out_buf_noncached == 0u) {
-			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1.01
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
 			alloc_attr.flags |= (uint64_t)HB_MEM_USAGE_CACHED;
 		}
 		ret = hbn_vnode_set_ochn_buf_attr(vnode_magic_id, 0, &alloc_attr);

@@ -88,11 +88,11 @@ int main(int argc, char **argv)
 
 		shutdown_reason_set((uint32_t)SHUTDOWN_REASON_REBOOT);
 
-		hb_shutdown_system(type);
+		hb_shutdown_system(type, shut_mode);
 	} else {
 		osal_pr_info("system %s!\n", argv[0]);
 
-		hb_shutdown_system(type);
+		hb_shutdown_system(type, shut_mode);
 	}
 
 	return ret;

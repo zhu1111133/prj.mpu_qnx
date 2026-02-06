@@ -10,6 +10,7 @@ config HB_PKG_VIDEOSYS
         select HB_PKG_LIBREGMAP
         select HB_PKG_LIBMISCFS
         select HB_PKG_LIBGLOBALTIME
+        select HB_PKG_LIBHB_POWMAN
         bool "Build HOBOT Videosys drivers"
         default y
 

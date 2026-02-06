@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.8. </span>GPT User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -421,7 +421,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -477,7 +477,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -491,7 +491,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -503,6 +503,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -625,19 +632,19 @@
 </section>
 <section id="file-relationship-diagram">
 <h3 id="file-relationship-diagram"><span class="section-number">3.8.2.3.2. </span>File Relationship Diagram<a class="headerlink" href="#file-relationship-diagram" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image09.png" class="align-center" src="../../../_images/image09.png"/>
+<img alt="../../../_images/image07.png" class="align-center" src="../../../_images/image07.png"/>
 </section>
 </section>
 <section id="description">
 <h2 id="description"><span class="section-number">3.8.2.4. </span>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
-<p>GPT subsystem is used to provide timer counting function to other driver modules and the BSW layer.</p>
+<p id="id1">GPT subsystem is used to provide timer counting function to other driver modules and the BSW layer.</p>
 <p>Some GPT hardware resources are occupied by system modules and cannot be configured by the user:</p>
 <ol class="arabic simple">
 <li><p>The Channel0-1 of Instance0 are used for PredefTimer, Channel2 is used for other purpose, and Channel3 is used for STBM.</p></li>
 <li><p>The Channel0-1 of Instance1 are used for internal WDGs.</p></li>
 <li><p>If ADC toggle needs, user should apply for a fixed channel in GPT EB and call the GPT ADC toggle interface.</p></li>
 </ol>
-<img alt="../../../_images/image140.png" class="align-center" src="../../../_images/image140.png"/>
+<img alt="../../../_images/image148.png" class="align-center" src="../../../_images/image148.png"/>
 </section>
 </section>
 
@@ -688,7 +695,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

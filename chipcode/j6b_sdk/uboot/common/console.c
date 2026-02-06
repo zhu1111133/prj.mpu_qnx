@@ -21,6 +21,7 @@
 #include <watchdog.h>
 #include <asm/global_data.h>
 #include <linux/delay.h>
+#include <last_log.h>
 
 DECLARE_GLOBAL_DATA_PTR;
 
@@ -732,9 +733,19 @@ void puts(const char *s)
 }
 
 #ifdef CONFIG_CONSOLE_RECORD
+
+__weak int plat_console_record_init(void)
+{
+	return -1;
+}
+
 int console_record_init(void)
 {
 	int ret;
+
+	ret = plat_console_record_init();
+	if (ret == 0)
+		return 0;
 
 #ifdef CONFIG_ARCH_HOBOT
 	int size_f = 0;

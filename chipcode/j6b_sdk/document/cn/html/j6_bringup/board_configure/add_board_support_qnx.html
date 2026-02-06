@@ -65,7 +65,7 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="1.2. Board id 定义和适配" href="board_id_config.html" />
+    <link rel="next" title="1.2. Board Id 定义和适配" href="board_id_config.html" />
     <link rel="prev" title="1. 板级配置修改" href="index.html" />
   
    
@@ -234,28 +234,28 @@
     <li class="md-nav__item">
     
     
-      <a href="board_id_config.html" class="md-nav__link">1.2. Board id 定义和适配</a>
+      <a href="board_id_config.html" class="md-nav__link">1.2. Board Id 定义和适配</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="uboot_dts_config.html" class="md-nav__link">1.3. Uboot dts的定义和适配</a>
+      <a href="uboot_dts_config.html" class="md-nav__link">1.3. Uboot DTS的定义和适配</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="uboot_defconfig.html" class="md-nav__link">1.4. Uboot config定义</a>
+      <a href="uboot_defconfig.html" class="md-nav__link">1.4. Uboot Config定义</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="kernel_dts_config.html" class="md-nav__link">1.5. System dts的定义和适配</a>
+      <a href="kernel_dts_config.html" class="md-nav__link">1.5. System DTS的定义和适配</a>
       
     
     </li>
@@ -269,7 +269,7 @@
     <li class="md-nav__item">
     
     
-      <a href="boot_strap_check.html" class="md-nav__link">1.7. Boot strap检查</a>
+      <a href="boot_strap_check.html" class="md-nav__link">1.7. Boot Strap检查</a>
       
     
     </li></ul>
@@ -309,6 +309,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -411,7 +418,7 @@
 <span class="w">        </span>kernel<span class="w"> </span>/ifs-hobot-j6b.bin
 <span class="w">        </span>fdt<span class="w"> </span>/hobot/hobot-j6b-evm-onebox.dtb
 
-其中extqnx文件头中的CHIP和BASE分别由device/horizon/j6/defconfig/目录下的deconfig配置文件中的HR_TARGET_PROJECT和HR_BASE_BOARD_TYPE决定，也可以增加HR_SUB_BOARD_TYPE来修饰BASE
+其中extqnx文件头中的CHIP和BASE分别由device/horizon/j6/defconfig/目录下的defconfig配置文件中的HR_TARGET_PROJECT和HR_BASE_BOARD_TYPE决定，也可以增加HR_SUB_BOARD_TYPE来修饰BASE
 </pre></div>
 </div>
 <p>3.device/horizon/j6/kconfigs/目录下存放的是Kconfig信息，是make menuconfig时读取的信息，和kernel的kconfig类似，动态配置用，相对应的device/horizon/j6/defconfig/中的是静态的默认配置。如下：</p>
@@ -429,7 +436,7 @@
 └──<span class="w"> </span>toolchain_Kconfig
 </pre></div>
 </div>
-<p>4.修改设备对应的*gpt.json，位于$TOPDIR/device/horizon/j6/partition_config_files/目录下，并在json内通过key去查找在sub_config下的具体配置，决定分区表分配，参考 <a class="reference internal" href="build_system_config_qnx.html#id1"><span class="std std-ref">分区表的修改</span></a></p>
+<p>4.修改设备对应的*gpt.json，位于$TOPDIR/device/horizon/j6/partition_config_files/目录下，并在json内通过key去查找在sub_config下的具体配置，决定分区表分配，参考 <a class="reference internal" href="build_system_config_qnx.html#id1"><span class="std std-ref">分区表的修改</span></a>。</p>
 <p>5.修改hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh，增加或删除需要变化的分区。</p>
 </section>
 
@@ -457,12 +464,12 @@
             </a>
           
           
-            <a href="board_id_config.html" title="1.2. Board id 定义和适配"
+            <a href="board_id_config.html" title="1.2. Board Id 定义和适配"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.2. </span>Board id 定义和适配 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.2. </span>Board Id 定义和适配 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

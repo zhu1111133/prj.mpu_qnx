@@ -53,12 +53,26 @@ static void hb_reserved_mmu(void)
 #define SERIALSRC_UART  0x0
 #define SERIALSRC_CAN   0x1
 
-static u32 hb_spl_get_bootmode(void)
+#define CURSLOT_IDX_BLKA      0
+#define CURSLOT_IDX_BLKB      1
+#define CURSLOT_IDX_BLKR      2
+#define CURSLOT_IDX_SERIAL    3
+#define CURSLOT_IDX_UART      4
+u32 hb_spl_get_bootmode(void)
 {
 	uint32_t strap_pin = U32_VAL(BOOTSTRAP_REG);
 	uint32_t ret = BOOT_MODE_FLASH;
+	u32 bootsrc = PIN_STRAP_BOOTSRC(strap_pin);
+	u32 curslot_idx = U32_VAL(SPL_INFO_CURSLOT_IDX);
 
-	if (PIN_STRAP_BOOTSRC(strap_pin) == BOOTSRC_SERIAL) {
+
+	if (curslot_idx == CURSLOT_IDX_UART)
+		return BOOT_MODE_UART;
+
+	if (curslot_idx == CURSLOT_IDX_SERIAL)
+		bootsrc = BOOTSRC_SERIAL;
+
+	if (bootsrc == BOOTSRC_SERIAL) {
 		switch (PIN_STRAP_SERIALSRC(strap_pin)) {
 			case SERIALSRC_UART:
 				ret = BOOT_MODE_UART;
@@ -79,8 +93,7 @@ void hb_enable_mmu_cache(void)
 	printf("%s\n", __func__);
 
 	icache_enable();
-	if (hb_spl_get_bootmode() == BOOT_MODE_UART)
-		dcache_enable();
+	dcache_enable();
 }
 
 static void hb_blkcache_configure(void)
@@ -110,9 +123,19 @@ void board_init_f(ulong dummy)
 	hb_reserved_mmu();
 }
 
+static u32 j6b_ddr_fw_base[] = {0x25FF0000, 0x27870000, 0x27850000, 0x27860000, 0x27890000};
+
 static void hb_spl_set_dram_firewall(void)
 {
+	u32 i;
+
 	printf("%s\n", __func__);
+	for (i = 0; i < ARRAY_SIZE(j6b_ddr_fw_base); ++i) {
+		memset_io((void __iomem *)(uintptr_t)j6b_ddr_fw_base[i], 0, 0x1800);
+		writel(0xfffff000, (void __iomem *)(uintptr_t)(j6b_ddr_fw_base[i] + 0x8));
+		writel(0xfff, (void __iomem *)(uintptr_t)(j6b_ddr_fw_base[i] + 0xC));
+	}
+
 	return;
 }
 

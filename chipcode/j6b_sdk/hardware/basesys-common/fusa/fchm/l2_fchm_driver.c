@@ -42,16 +42,22 @@ struct l2_fchm_hw_config *l2fchm_hw_config = NULL;
 struct l2_fchm_ctrl_info *l2_fchm_ctrl = NULL;
 extern uint32_t g_os_vm_id;
 static osal_raw_spinlock_t g_l2fchm_switch_spinlock;
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+uint32_t fchm_init_cb[FH_MAX_NUM] = {0};
 
 #ifdef __linux__
+struct cluster_fchm_inf {
+    uint16_t first_fchm_id;
+    uint16_t sum_fchm;
+};
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[misra_c_2012_rule_9_3_violation:SUPPRESS], ## violation reason SYSSW_V_9.3_01
-uint16_t g_cluster_fchmid[MAX_CLUSTER] = {69U,   /* Cluster 0 */
-                                          67U,   /* Cluster 1 */
-                                          65U,   /* Cluster 2 */
-                                          63U,   /* Cluster 3 */
-                                          71U};  /* Cluster 4 */
+struct cluster_fchm_inf g_cluster_fchmid[MAX_CLUSTER] = {{69U, 2U},   /* Cluster 0 */
+                                                         {67U, 2U},   /* Cluster 1 */
+                                                         {65U, 2U},   /* Cluster 2 */
+                                                         {63U, 2U},   /* Cluster 3 */
+                                                         {71U, 2U}};  /* Cluster 4 */
 
 static void hobot_get_cpu_mpidr(void *mpidr)
 {
@@ -73,18 +79,23 @@ static void hobot_cpu_get_hw_id(uint32_t cpu, uint32_t *hw_cluster_id)
     *hw_cluster_id = MPIDR_AFFINITY_LEVEL(mpidr, 2U);
 }
 
+extern void fchm_dynamics_init(uint16_t fchm_id);
+extern void fchm_dynamics_deinit(uint16_t fchm_id);
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static int32_t l2fchm_cpu_online_cb(uint32_t cpu)
 {
     uint32_t hw_cluster_id;
     uint16_t fchm_id;
+    uint16_t fchm_id_max;
+    uint16_t i;
 
     hobot_cpu_get_hw_id(cpu, &hw_cluster_id);
-
-    fchm_id = g_cluster_fchmid[hw_cluster_id];
-    osal_mutex_lock(&l2fchm_hw_config[fchm_id].pm_sta_mutex);
-    l2fchm_hw_config[fchm_id].pm_status = 1U;
-    osal_mutex_unlock(&l2fchm_hw_config[fchm_id].pm_sta_mutex);
+    fchm_id = g_cluster_fchmid[hw_cluster_id].first_fchm_id;
+    if (fchm_init_cb[fchm_id] == 1U) {
+        fchm_id_max = fchm_id + g_cluster_fchmid[hw_cluster_id].sum_fchm;
+        for (i = fchm_id; i < fchm_id_max; i++)
+            fchm_dynamics_init(i);
+    }
     return 0;
 }
 
@@ -96,6 +107,8 @@ static int32_t l2fchm_cpu_offline_cb(uint32_t cpu)
     uint16_t fchm_id;
     uint32_t hw_cluster_id;
     uint32_t other_hw_cluster_id;
+    uint16_t fchm_id_max;
+    uint16_t i;
 
     hobot_cpu_get_hw_id(cpu, &hw_cluster_id);
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -110,10 +123,10 @@ static int32_t l2fchm_cpu_offline_cb(uint32_t cpu)
         }
     }
     if (other_cpu_state == 0U) {
-        fchm_id = g_cluster_fchmid[hw_cluster_id];
-        osal_mutex_lock(&l2fchm_hw_config[fchm_id].pm_sta_mutex);
-        l2fchm_hw_config[fchm_id].pm_status = 0U;
-        osal_mutex_unlock(&l2fchm_hw_config[fchm_id].pm_sta_mutex);
+        fchm_id = g_cluster_fchmid[hw_cluster_id].first_fchm_id;
+        fchm_id_max = fchm_id + g_cluster_fchmid[hw_cluster_id].sum_fchm;
+        for (i = fchm_id; i < fchm_id_max; i++)
+            fchm_dynamics_deinit(i);
     }
     return 0;
 }
@@ -301,6 +314,87 @@ int32_t l2_fchm_hw_init(uint16_t fchm_id)
     l2_fchm_ctrl[fchm_id].init_status = (uint8_t)INIT_OK;
     osal_pr_info("[%s, %d]l2_fchm(%d) hw init succ!\n", __func__, __LINE__, fchm_id);
     return 0;
+}
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+void l2_fchm_hw_deinit(uint16_t fchm_id)
+{
+    osal_iounmap(l2_fchm_ctrl[fchm_id].fchm_err_code);
+    osal_iounmap(l2_fchm_ctrl[fchm_id].cf_fchm_err_code);
+    osal_iounmap(l2_fchm_ctrl[fchm_id].fchm_err_code_en);
+    osal_iounmap(l2_fchm_ctrl[fchm_id].fchm_reg_passwd);
+    osal_iounmap(l2_fchm_ctrl[fchm_id].fchm_fusa_ctrl);
+    osal_iounmap(l2_fchm_ctrl[fchm_id].fchm_ex_vid_set);
+    osal_iounmap(l2_fchm_ctrl[fchm_id].fchm_hw_vid_set);
+    osal_iounmap(l2_fchm_ctrl[fchm_id].fchm_sw_vid_set);
+    osal_iounmap(l2_fchm_ctrl[fchm_id].fchm_ex_en_set);
+    osal_iounmap(l2_fchm_ctrl[fchm_id].fchm_hw_en_set);
+    osal_iounmap(l2_fchm_ctrl[fchm_id].fchm_sw_en_set);
+    l2_fchm_ctrl[fchm_id].init_status = (uint8_t)NOT_INIT_OK;
+    osal_pr_info("[%s, %d]l2_fchm(%d) hw deinit succ!\n", __func__, __LINE__, fchm_id);
+}
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int32_t fchm_code_get_enable(uint16_t fchm_id, uint16_t fchm_err_code)
+{
+    //coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+    uint16_t ex_err_num;
+    uint16_t hw_err_num;
+    uint16_t max_errcode;
+    void __iomem *addr;
+    uint32_t count;
+    uint32_t bit;
+    uint32_t val;
+    uint64_t flags;
+
+    if (fchm_id == (uint16_t)0 || fchm_id >= (uint16_t)g_acore_fchmid_max ||
+        fchm_err_code == (uint16_t)0) {
+        osal_pr_err("[%s, %d]magic1_id:%d or magic2_id:%d is wrong\n",
+            __func__, __LINE__, fchm_id, fchm_err_code);
+        return -1;
+    }
+    max_errcode = diag_get_max_errorcod(fchm_id);
+    if (fchm_err_code > max_errcode) {
+        osal_pr_err("[%s, %d] magic1_id:%d magic2_id:%d is wrong\n", __func__,
+            __LINE__, fchm_id, fchm_err_code);
+        return -2;
+    }
+    if (l2fchm_hw_config[fchm_id].status != (uint8_t)enable) {
+        return -3;
+    }
+    if (l2_fchm_ctrl[fchm_id].init_status != (uint8_t)INIT_OK) {
+        return -4;
+    }
+    ex_err_num = (uint16_t)l2fchm_hw_config[fchm_id].ex_err_num;
+    hw_err_num = (uint16_t)l2fchm_hw_config[fchm_id].hw_err_num;
+    fchm_err_code = fchm_err_code - (uint16_t)VAL_1;
+    if (fchm_err_code < ex_err_num) {
+        bit = (uint32_t)fchm_err_code % VAL_32;
+        addr = l2_fchm_ctrl[fchm_id].fchm_ex_en_set;
+    } else if (fchm_err_code < (ex_err_num + hw_err_num)) {
+        fchm_err_code = fchm_err_code - ex_err_num;
+        count = (uint32_t)fchm_err_code / VAL_32;
+        bit = (uint32_t)fchm_err_code % VAL_32;
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+        addr = l2_fchm_ctrl[fchm_id].fchm_hw_en_set + count*VAL_4;
+    } else {
+        fchm_err_code = fchm_err_code - ex_err_num - hw_err_num;
+        count = (uint32_t)fchm_err_code / VAL_32;
+        bit = (uint32_t)fchm_err_code % VAL_32;
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+        addr = l2_fchm_ctrl[fchm_id].fchm_sw_en_set + count*VAL_4;
+    }
+    osal_raw_spin_lock_irqsave(&g_l2fchm_switch_spinlock, &flags);
+    val = __raw_readl(addr);
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    val = (val >> bit) & 0x1;
+    osal_raw_spin_unlock_irqrestore(&g_l2fchm_switch_spinlock, &flags);
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+    return val;
 }
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
@@ -541,6 +635,7 @@ void l2_fchm_dynamics_hw_deinit(uint16_t fchm_id)
     l2_fchm_ctrl_disable(fchm_id);
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 int32_t l2_fchm_probe(struct platform_device *pdev)
@@ -562,7 +657,7 @@ int32_t l2_fchm_probe(struct platform_device *pdev)
         l2fchm_hw_config[fchm_id].status = (uint8_t)disable;
         l2fchm_hw_config[fchm_id].pm_status = 0U;
         l2fchm_hw_config[fchm_id].load_status = 0U;
-        osal_mutex_init(&l2fchm_hw_config[fchm_id].pm_sta_mutex);
+        osal_raw_spin_init(&l2fchm_hw_config[fchm_id].pm_sta_spinlock);
     }
 
     osal_raw_spin_init(&g_l2fchm_switch_spinlock);

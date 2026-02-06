@@ -41,7 +41,7 @@ init_crypto() {
                 mke2fs=""
                 skip=""
                 # Parse the src field for UUID= and convert to real device names
-                if [ "${src%%=*}" == "UUID" ]; then
+                if [[ "${src%%=*}" == "UUID" ]]; then
                         src=$(/sbin/blkid -t "$src" -l -o device)
                 elif [ "${src/^\/dev\/disk\/by-uuid\/}" != "$src" ]; then
                         src=$(__readlink $src)
@@ -166,4 +166,11 @@ init_crypto() {
 
 if [ -f /etc/hb-crypttab ]; then
         init_crypto
+
+        if [ -d "/userdata" ]; then
+                if [ ! -d "/userdata/data" ]; then
+                        mkdir -p /userdata/data
+                fi
+                ln -sf /userdata/data /
+        fi
 fi

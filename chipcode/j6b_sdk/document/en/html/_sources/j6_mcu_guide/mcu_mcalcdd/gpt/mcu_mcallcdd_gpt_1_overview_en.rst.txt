@@ -40,6 +40,8 @@ File Relationship Diagram
 Description
 ---------------------------------------------------------------------
 
+.. _Description:
+
 GPT subsystem is used to provide timer counting function to other driver modules and the BSW layer.
 
 Some GPT hardware resources are occupied by system modules and cannot be configured by the user:

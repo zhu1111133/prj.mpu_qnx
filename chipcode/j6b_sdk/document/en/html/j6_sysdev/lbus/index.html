@@ -65,7 +65,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="8.1. I2C" href="i2c/index.html" />
-    <link rel="prev" title="7.1.3. FAQ" href="../soc/gpio/j6_sysdev_soc_gpio_debug_gpio_pinctrl_FAQ_qnx_en.html" />
+    <link rel="prev" title="7.2.5. Watchdog monitoring solution" href="../soc/watchdog/j6_sysdev_soc_watchdog_monitor_qnx_en.html" />
   
    
 
@@ -274,14 +274,7 @@
     <li class="md-nav__item">
     
     
-      <a href="spi/index.html" class="md-nav__link">8.2. SPI</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="uart/index.html" class="md-nav__link">8.3. UART</a>
+      <a href="uart/index.html" class="md-nav__link">8.2. UART</a>
       
     
     </li></ul>
@@ -318,7 +311,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -356,6 +349,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -384,6 +398,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -457,7 +478,7 @@
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="i2c/index.html">8.1. I2C</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="i2c/j6_sysdev_lbus_i2c_qnx_en.html">8.1.1. I2C Uer Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="i2c/j6_sysdev_lbus_i2c_qnx_en.html">8.1.1. I2C User Guide</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="i2c/j6_sysdev_lbus_i2c_qnx_en.html#driver">8.1.1.1. Driver</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="i2c/j6_sysdev_lbus_i2c_qnx_en.html#interface-speed-configuration">8.1.1.1.1. Interface Speed Configuration</a></li>
 </ul>
@@ -476,44 +497,16 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="spi/index.html">8.2. SPI</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_introduce_en.html">8.2.1. Introduction</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_introduce_en.html#purpose">8.2.1.1. Purpose</a></li>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_introduce_en.html#scope">8.2.1.2. Scope</a></li>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_introduce_en.html#terms-definitions-and-abbreviations">8.2.1.3. Terms, Definitions and Abbreviations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="uart/index.html">8.2. UART</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html">8.2.1. UART User Guide</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html#code-path">8.2.1.1. Code Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html#uart-device-configuration">8.2.1.2. UART Device Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html#usage-examples">8.2.1.3. Usage Examples</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html#check-uart-nodes">8.2.1.3.1. Check UART Nodes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html#serial-port-operations">8.2.1.3.2. Serial Port Operations</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_hw_en.html">8.2.2. SPI Hardware Description</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_hw_en.html#j6x-spi-interface-description">8.2.2.1. J6X SPI Interface Description</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_sw_qnx_en.html">8.2.3. SPI Software Description</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_sw_qnx_en.html#software-architecture">8.2.3.1. Software Architecture</a></li>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_sw_qnx_en.html#spi-related-code-location">8.2.3.2. SPI Related Code Location</a></li>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_sw_qnx_en.html#spi-device-configuration-description">8.2.3.3. SPI Device Configuration Description</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_debug_en.html">8.2.4. SPI Verification and Debugging</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_debug_en.html#j6x-spi-function-verification">8.2.4.1. J6X SPI Function Verification</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_debug_en.html#test-environment-preparation">8.2.4.1.1. Test Environment Preparation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_debug_en.html#spi-internal-loopback-test">8.2.4.1.2. SPI Internal Loopback Test</a></li>
-<li class="toctree-l4"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_debug_en.html#spi-external-loopback-test">8.2.4.1.3. SPI External Loopback Test</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="uart/index.html">8.3. UART</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html">8.3.1. UART User Guide</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html#code-path">8.3.1.1. Code Path</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html#uart-device-configuration">8.3.1.2. UART Device Configuration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html#usage-examples">8.3.1.3. Usage Examples</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html#check-uart-nodes">8.3.1.3.1. Check UART Nodes</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html#serial-port-operations">8.3.1.3.2. Serial Port Operations</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html#notes">8.3.1.4. Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_qnx_en.html#notes">8.2.1.4. Notes</a></li>
 </ul>
 </li>
 </ul>
@@ -532,7 +525,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../soc/gpio/j6_sysdev_soc_gpio_debug_gpio_pinctrl_FAQ_qnx_en.html" title="7.1.3. FAQ"
+            <a href="../soc/watchdog/j6_sysdev_soc_watchdog_monitor_qnx_en.html" title="7.2.5. Watchdog monitoring solution"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -541,7 +534,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">7.1.3. </span>FAQ </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">7.2.5. </span>Watchdog monitoring solution </span>
               </div>
             </a>
           
@@ -569,7 +562,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

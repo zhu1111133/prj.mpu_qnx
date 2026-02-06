@@ -42,9 +42,9 @@
 // 	status = "disabled";
 // };
 
-// &i2c3 {
-// 	status = "disabled";
-// };
+&i2c3 {
+status = "disabled";
+};
 
 /* ---------------MPC4 1-box Pinctrl configuration--------------- */
 &pinctrl_peri {

@@ -6,7 +6,7 @@ include $(QCONFIG)
 
 include $(MKFILES_ROOT)/qmacros.mk
 
-LIBS+=diaglib alog
+LIBS+=diaglib alog regex
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 WARNING_SET = -Wno-unused-but-set-variable -Wno-unusedd-function -Wno-unused-variable -Wno-pointer-sign

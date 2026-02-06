@@ -48,7 +48,7 @@ RUN python3 -m venv ${HOME}/.local/build-python3-env
 RUN . ${HOME}/.local/build-python3-env/bin/activate && \
     python3 -m pip install --upgrade pip && \
     pip3 install cffi cryptography progressbar pycparser pyelftools fastecdsa \
-    meson==0.63.0 ninja==1.11.1 zstandard==0.23.0\
+    meson==0.63.0 ninja==1.11.1 zstandard==0.23.0 bitstruct==8.21.0\
     GitPython==3.1.41 sel4-deps==0.3.1 pyopenssl -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 # for lantin hypervisor

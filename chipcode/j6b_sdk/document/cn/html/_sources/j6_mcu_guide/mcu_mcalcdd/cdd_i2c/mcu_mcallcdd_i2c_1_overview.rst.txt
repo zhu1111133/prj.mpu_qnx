@@ -3,9 +3,9 @@
 
 假设和限制
 ---------------------------------------------------------------------
-- 符合AUTOSAR4.4.0规范
-- 若要保证对设备的写请求-读请求连续，需要使用批量传输接口
-- 使用I2C异步接口，需要将对应通道的I2C中断分配在使用该通道的CPU核上
+- 符合AUTOSAR4.4.0规范。
+- 若要保证对设备的写请求-读请求连续，需要使用批量传输接口。
+- 使用I2C异步接口，需要将对应通道的I2C中断分配在使用该通道的CPU核上。
 
 文件结构
 ---------------------------------------------------------------------
@@ -13,13 +13,14 @@
 文件列表
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- McalCdd/Common/Register/inc/I2c_Register.h # 寄存器相关内容
-- McalCdd/I2c/src/I2c.c   # 驱动代码
-- McalCdd/I2c/src/I2c_Lld.c # 底层驱动代码
-- McalCdd/I2c/inc/I2c.h  # 驱动头文件
-- McalCdd/I2c/inc/I2c_Lld.h # 底层驱动头文件
-- Config/McalCdd/gen_matrix_A/I2c/src/I2c_PBcfg.c  # PB配置文件，gen_matrix_A为样例，根据具体板块类型确定目录
-- Config/McalCdd/gen_matrix_A/I2c/inc/I2c_PBcfg.h  # PB配置头文件
+- McalCdd/Common/Register/inc/I2c_Register.h # 寄存器相关内容。
+- McalCdd/I2c/src/I2c.c   # 驱动代码。
+- McalCdd/I2c/src/I2c_Lld.c # 底层驱动代码。
+- McalCdd/I2c/inc/I2c.h  # 驱动头文件。
+- McalCdd/I2c/inc/I2c_Lld.h # 底层驱动头文件。
+
+- Config/McalCdd/gen_onebox_evm_6b/I2c/src/I2c_PBcfg.c  # PB配置文件，gen_onebox_evm_6b为样例，根据具体板块类型确定目录。
+- Config/McalCdd/gen_onebox_evm_6b/I2c/inc/I2c_PBcfg.h  # PB配置头文件。
 
 文件关系图
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

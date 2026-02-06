@@ -11,10 +11,10 @@
 |            | File**          |                     |
 +------------+-----------------+---------------------+
 | Std_Types  |                 | Std_ReturnType      |
-|            | StandardTypes.h |                     |
+|            | Std_Types.h     |                     |
 +------------+-----------------+---------------------+
 | Std_Types  |                 | Std_VersionInfoType |
-|            | StandardTypes.h |                     |
+|            | Std_Types.h     |                     |
 +------------+-----------------+---------------------+
 
 类型定义
@@ -65,7 +65,7 @@
 +--------------------+---------------------------------------------------------+
 | **Description:**   | type of sensor                                          |
 +--------------------+---------------------------------------------------------+
-| **Available via:** | Pvt_Lld_J6.h                                            |
+| **Available via:** | Pvt_Types.h                                             |
 +--------------------+---------------------------------------------------------+
 
 +--------------------+---------------------------------------------------------+
@@ -251,8 +251,8 @@ Pvt_SetAlarmThreshold
 |                 | Pvt_SetAlarmThreshold    |                          |
 |                 | (Pvt_Lld_SensorType      |                          |
 |                 | SensorId,                |                          |
-|                 | Pvt_AlarmThresholdType*  |                          |
-|                 | Threshold)               |                          |
+|                 | Pvt_AlarmThresholdType   |                          |
+|                 | \*Threshold)             |                          |
 +-----------------+--------------------------+--------------------------+
 | **Service       | None                     |                          |
 | Id[hex]**       |                          |                          |
@@ -297,8 +297,8 @@ Pvt_GetAlarmThreshold
 |                 | Pvt_GetAlarmThreshold    |                          |
 |                 | (Pvt_Lld_SensorType      |                          |
 |                 | SensorId,                |                          |
-|                 | Pvt_AlarmThresholdType*  |                          |
-|                 | Threshold)               |                          |
+|                 | Pvt_AlarmThresholdType   |                          |
+|                 | \*Threshold)             |                          |
 +-----------------+--------------------------+--------------------------+
 | **Service       | None                     |                          |
 | Id[hex]**       |                          |                          |
@@ -431,8 +431,9 @@ Pvt_ReportPowerOffEventCallback
 +-----------------+------------------------+-----+
 | **Source**      | feature                |     |
 +-----------------+------------------------+-----+
-| **Description** | Check ts and vm        |     |
-|                 | periodically           |     |
+| **Description** | Software monitor       |     |
+|                 | temperature and        |     |
+|                 | voltage periodically   |     |
 +-----------------+------------------------+-----+
 | **Available     | PvtM.h                 |     |
 | via**           |                        |     |

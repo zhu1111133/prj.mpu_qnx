@@ -14,4 +14,17 @@ PUBLIC_INCVPATH += $(PROJECT_ROOT)/include
    USE_INSTALL_ROOT=1
 ##############################################################
 
+ifdef J6B
+CALIB_DIR := $(subst ",,$(SRC_HBRE_DIR))/camsys/libcam/res/sensor_calibration/
+CALIB_SO_FILES := $(shell find $(CALIB_DIR) -type f -name "*.so")
+DST_DIR =  $(subst ",,$(SRC_HBRE_DIR))/../install/aarch64le/hobot/lib/sensor/
+POST_INSTALL = \
+	@echo "Copying calibration files to $(DST_DIR)"; \
+	mkdir -p  $(DST_DIR); \
+	for f in $(CALIB_SO_FILES); do \
+		echo "cp $$f -> $(DST_DIR)"; \
+		cp -f $$f $(DST_DIR)/; \
+	done
+endif
+
 include $(MKFILES_ROOT)/qtargets.mk

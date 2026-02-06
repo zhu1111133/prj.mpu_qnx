@@ -16,9 +16,11 @@ EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx/rpmsg
 EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx/remoteproc
 EXTRA_INCVPATH += $(HARDWARE_DIR)/osal/common/inc
 EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx/libof/include
+EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx/libof/src
 EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx/libregmap/include
 EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx/interrupt
 EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx
+EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx/libhb_powman/include
 
 EXTRA_SRCVPATH += $(PROJECT_ROOT)
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/..
@@ -44,6 +46,7 @@ EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx/helper
 EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-common/rpmsg
 EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-common/remoteproc
 EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx/sysfs
+EXTRA_INCVPATH += $(BASESYS_COMMON_DIR)/mailbox/ipcfhal
 
 EXTRA_SRCVPATH += $(VDSP_PROJECT_ROOT)
 EXTRA_SRCVPATH += $(VDSP_PROJECT_ROOT)/qnx

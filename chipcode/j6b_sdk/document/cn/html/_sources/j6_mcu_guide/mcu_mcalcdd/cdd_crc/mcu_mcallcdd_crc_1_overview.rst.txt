@@ -32,13 +32,13 @@
 File List
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Mcalcdd/Common/Register/Crc_Register.h # 寄存器相关内容
+- McalCdd/Common/Register/Crc_Register.h # 寄存器相关内容
 - McalCdd/Crc/src/Crc_Hw.c   # 驱动文件
 - McalCdd/Crc/src/Crc_Lld.c  # 底层驱动文件
 - McalCdd/Crc/inc/Crc_Hw.h   # 驱动头文件
 - McalCdd/Crc/inc/Crc_Lld.h  # 底层驱动头文件
-- Config/McalCdd/gen_matrix_A/Crc/src/Crc_PBcfg.c  # PB配置文件，gen_matrix_A为样例，根据具体板块类型确定目录
-- Config/McalCdd/gen_matrix_A/Crc/inc/Crc_PBcfg.h  # PB配置头文件
+- Config/McalCdd/gen_xxxxxx/Crc/src/Crc_PBcfg.c  # PB配置文件，根据具体板块类型确定目录
+- Config/McalCdd/gen_xxxxxx/Crc/inc/Crc_PBcfg.h  # PB配置头文件
 
 文件关系图
 ---------------------------------------------------------------------

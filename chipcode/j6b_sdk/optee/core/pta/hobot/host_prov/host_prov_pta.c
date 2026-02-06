@@ -39,8 +39,8 @@ static TEE_Result hobot_host_prov_efusemap(uint32_t types,
 	uint32_t efusemap_bufsize;
 	IMSG("%s %d:entry\n", __func__, __LINE__);
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_MEMREF_INPUT,
 				     TEE_PARAM_TYPE_NONE,
 				     TEE_PARAM_TYPE_NONE,
@@ -49,11 +49,11 @@ static TEE_Result hobot_host_prov_efusemap(uint32_t types,
 		     types);
 		return TEE_ERROR_BAD_PARAMETERS;
 	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	efusemap_buf = params[0].memref.buffer;
 	efusemap_bufsize = params[0].memref.size;
 	res = host_ipc_prov_efusemap(efusemap_buf, efusemap_bufsize);
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEE_SUCCESS) {
 		EMSG("%s %d:ERROR\n", __func__, __LINE__);
 		return res;
@@ -70,8 +70,8 @@ static TEE_Result hobot_host_prov_finish(uint32_t types,
 	uint32_t efusemap_size;
 	IMSG("%s %d:entry\n", __func__, __LINE__);
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_MEMREF_INPUT,
 				     TEE_PARAM_TYPE_NONE,
 				     TEE_PARAM_TYPE_NONE,
@@ -80,11 +80,11 @@ static TEE_Result hobot_host_prov_finish(uint32_t types,
 		     types);
 		return TEE_ERROR_BAD_PARAMETERS;
 	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	efusemap = params[0].memref.buffer;
 	efusemap_size = params[0].memref.size;
 	res = host_ipc_prov_finish(efusemap, efusemap_size);
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEE_SUCCESS) {
 		EMSG("%s %d:ERROR\n", __func__, __LINE__);
 		return res;
@@ -100,8 +100,8 @@ static TEE_Result hobot_host_prov_set_mode(uint32_t types,
 	uint32_t mode;
 	IMSG("%s %d:entry\n", __func__, __LINE__);
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_VALUE_INPUT,
 				     TEE_PARAM_TYPE_NONE,
 				     TEE_PARAM_TYPE_NONE,
@@ -112,7 +112,7 @@ static TEE_Result hobot_host_prov_set_mode(uint32_t types,
 	}
 	mode = params[0].value.a;
 	res = host_ipc_prov_set_mode(mode);
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEE_SUCCESS) {
 		EMSG("%s %d:ERROR\n", __func__, __LINE__);
 		return res;
@@ -128,8 +128,8 @@ static TEE_Result hobot_host_prov_get_chipmode(uint32_t types,
 	uint32_t mode;
 	IMSG("%s %d:entry\n", __func__, __LINE__);
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_VALUE_OUTPUT,
 				     TEE_PARAM_TYPE_NONE,
 				     TEE_PARAM_TYPE_NONE,
@@ -139,7 +139,7 @@ static TEE_Result hobot_host_prov_get_chipmode(uint32_t types,
 		return TEE_ERROR_BAD_PARAMETERS;
 	}
 	res = host_ipc_prov_get_chipmode(&mode);
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEE_SUCCESS) {
 		EMSG("%s %d:ERROR\n", __func__, __LINE__);
 		return res;
@@ -155,8 +155,8 @@ static TEE_Result hobot_host_prov_get_provsta(uint32_t types,
 	uint32_t provsta;
 	IMSG("%s %d:entry\n", __func__, __LINE__);
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_VALUE_OUTPUT,
 				     TEE_PARAM_TYPE_NONE,
 				     TEE_PARAM_TYPE_NONE,
@@ -166,7 +166,7 @@ static TEE_Result hobot_host_prov_get_provsta(uint32_t types,
 		return TEE_ERROR_BAD_PARAMETERS;
 	}
 	res = host_ipc_prov_get_provsta(&provsta);
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEE_SUCCESS) {
 		EMSG("%s %d:ERROR\n", __func__, __LINE__);
 		return res;

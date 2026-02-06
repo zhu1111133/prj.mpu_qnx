@@ -23,17 +23,17 @@
 struct lpwm_fusa g_fusa[LPWM_INUM];
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason 8_9_violation
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason SYSSW_V_8.9_01
 uint32_t core_id = CORE_BEGIN_BIT;
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason 8_9_violation
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason SYSSW_V_8.9_01
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 uint32_t apb_id = APB_BEGIN_BIT;
 
 static struct work_struct clear_work;
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason 8_9_violation
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason SYSSW_V_8.9_01
 static struct workqueue_struct *clear_workqueue;
-//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS],	## violation reason 2_2_violation
+//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS],	## violation reason SYSSW_V_2.2_01
 static osal_fifo_t lpwm_kfifo;
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
@@ -77,29 +77,29 @@ static int32_t lpwm_fusa_inject_cb(void *data, struct diag_cb_info *cb_info)
 	regmap_write(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS].sfr_offset, 0);
 
 	if (fchm_err_code > LPWM_ERR_DCLS_CORE_MAX) {
-		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS],	## violation reason 10_6_violation
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS],	## violation reason SYSSW_V_10.6_01
 		i_id = fchm_err_code - LPWM_ERR_DCLS_APB_0;
 		if (i_id != (uint32_t)fusa->dev_idx) {
 			lpwm_stl_err(NULL, "i_id not match, fusa->dev_idx = %d , i_id = %d\n", fusa->dev_idx, i_id);
 			ret = -1;
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 			goto err_lock;
 		}
 		ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS_SET].sfr_offset,
-									//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+									//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 									BIT(APB_BEGIN_BIT + i_id), BIT(APB_BEGIN_BIT + i_id));
 		lpwm_stl_info(NULL, "lpwm%d apb inject done\n", i_id);
 	} else {
-		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS],	## violation reason 10_6_violation
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS],	## violation reason SYSSW_V_10.6_01
 		i_id = fchm_err_code - LPWM_ERR_DCLS_CORE_0;
 		if (i_id != (uint32_t)fusa->dev_idx) {
 			lpwm_stl_err(NULL, "i_id not match, fusa->dev_idx = %d , i_id = %d\n", fusa->dev_idx, i_id);
 			ret = -1;
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 			goto err_lock;
 		}
 		ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS_SET].sfr_offset,
-									//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+									//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 									BIT(CORE_BEGIN_BIT + i_id), BIT(CORE_BEGIN_BIT + i_id));
 		lpwm_stl_info(NULL, "lpwm%d core inject done\n", i_id);
 	}
@@ -132,30 +132,30 @@ static int32_t lpwm_fusa_selfcheck_cb(void *data, struct diag_cb_info* cb_info)
 	lpwm_stl_info(NULL, "begin to selfcheck\n");
 
 	/* Unlock password */
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 	ret = regmap_write(g_fusa[0].map, cam_sub_sys_regs[PASSWORD].sfr_offset, 0x95F2D303);
 
 	/*open irq mask*/
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 	ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS].sfr_offset, BIT(core_id), BIT(core_id));
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 	ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_MASK].sfr_offset, BIT(core_id), 0);
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 	ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS].sfr_offset, BIT(apb_id), BIT(apb_id));
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 	ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_MASK].sfr_offset, BIT(apb_id), 0);
 
 	/* Fault inject */
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 	ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS_SET].sfr_offset, BIT(core_id), BIT(core_id));
 
 	ret = osal_sema_down_timeout(&g_fusa[0].selcheck_sem, LPWM_INT_WAIT_MS);
@@ -164,8 +164,8 @@ static int32_t lpwm_fusa_selfcheck_cb(void *data, struct diag_cb_info* cb_info)
 	else
 		lpwm_stl_info(NULL, "lpwm core%d selfcheck done\n", core_id);
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 	ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS_SET].sfr_offset, BIT(apb_id), BIT(apb_id));
 
 	ret = osal_sema_down_timeout(&g_fusa[0].selcheck_sem, LPWM_INT_WAIT_MS);
@@ -208,20 +208,20 @@ static int32_t lpwm_fusa_clear_cb(void *data, struct diag_cb_info *cb_info)
 {
 	uint32_t wlen = 0;
 	struct fchm_info finfo;
-	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS],	## violation reason 8_5_violation
-	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS],	## violation reason 8_6_violation
+	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS],	## violation reason SYSSW_V_8.5_01
+	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS],	## violation reason SYSSW_V_8.6_01
 	lpwm_stl_debug(NULL, "enter clear cb\n");
 
-	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS],	## violation reason 2_2_violation
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS],	## violation reason SYSSW_V_2.2_01
 	finfo.fchm_err_code = cb_info->fchm_err.fchm_err_code;
-	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS],	## violation reason 2_2_violation
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS],	## violation reason SYSSW_V_2.2_01
     finfo.fchm_id = cb_info->fchm_err.fchm_id;
-	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS],	## violation reason 2_2_violation
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS],	## violation reason SYSSW_V_2.2_01
     finfo.fchm_fault_sequence = cb_info->fchm_err.fchm_fault_sequence;
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
-	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],	## violation reason 5_7_violat4ion
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],	## violation reason SYSSW_V_5.7_01
     wlen = osal_fifo_in(&lpwm_kfifo, &finfo, sizeof(struct fchm_info));
     if (wlen < sizeof(struct fchm_info)) {
         lpwm_stl_err(NULL, "kfifo_in failed, written:%d, size:%ld\n", wlen, sizeof(struct fchm_info));
@@ -242,19 +242,19 @@ static void clear_work_handler(struct work_struct *work)
 
 	/* Unlock password */
 	regmap_write(g_fusa[0].map, cam_sub_sys_regs[PASSWORD].sfr_offset, 0x95F2D303);
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason SYSSW_V_10.4_01
     while (0 == osal_fifo_is_empty(&lpwm_kfifo)) {
-		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
-		//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],	## violation reason 5_7_violation
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
+		//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],	## violation reason SYSSW_V_5.7_01
 		ret = osal_fifo_out(&lpwm_kfifo, &finfo, sizeof(struct fchm_info));
 		if(ret)
 			lpwm_stl_info(NULL, "kfifo_out, fchm_id: %d: fchm_err_code: %d\n", finfo.fchm_id, finfo.fchm_err_code);
 
         if (finfo.fchm_err_code > LPWM_ERR_DCLS_CORE_MAX) {
-			//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason 10_7_violation
+			//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason SYSSW_V_10.7_01
 			i_id = (uint32_t)APB_BEGIN_BIT + (finfo.fchm_err_code - LPWM_ERR_DCLS_APB_0);
-			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 			ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS].sfr_offset, BIT(i_id), BIT(i_id));
 
 			ret = regmap_read(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS].sfr_offset, &val);
@@ -267,9 +267,9 @@ static void clear_work_handler(struct work_struct *work)
 			}
 
         } else {
-			//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason 10_7_violation
+			//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason SYSSW_V_10.7_01
 			i_id = (uint32_t)CORE_BEGIN_BIT + (finfo.fchm_err_code - LPWM_ERR_DCLS_CORE_0);
-			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 			ret = regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS].sfr_offset, BIT(i_id), BIT(i_id));
 
 			ret = regmap_read(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS].sfr_offset, &val);
@@ -281,7 +281,7 @@ static void clear_work_handler(struct work_struct *work)
 				break;
 			}
         }
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		fchm_code_detect_switch(finfo.fchm_id, finfo.fchm_err_code, FCHM_INT_ON);
     }
 	osal_sema_up(&g_fusa[0].selcheck_sem);
@@ -326,7 +326,7 @@ static int32_t lpwm_fusa_func_register(struct lpwm_fusa *fusa)
 	osal_sema_init(&g_fusa[0].selcheck_sem, 0);
 
 	for (i = 0u; i < LPWM_INUM; i++) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		module_id = i + (uint16_t)ModuleId_Lpwm0;
 		register_info.module_id = module_id;
 		fusa[i].dev_idx = (int32_t)i;
@@ -365,9 +365,9 @@ int32_t lpwm_fusa_func_unregister(void)
 	int32_t ret = LPWM_RET_OK;
 	uint16_t module_id;
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason SYSSW_V_10.4_01
 	lpwm_for_each_module_id(module_id) {
 		ret = diag_fusa_func_unregister(module_id);
 		if (ret) {
@@ -398,7 +398,7 @@ static ssize_t lpwm_fusa_show(struct device *dev, struct device_attribute *attr,
 
 	return len;
 }
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason 8_9_01
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason SYSSW_V_8.9_01
 static DEVICE_ATTR_RO(lpwm_fusa);
 
 static int32_t lpwm_stl_report_single(uint16_t module_id, enum lpwm_stl_status status)
@@ -461,9 +461,9 @@ int32_t lpwm_stl_report_status(enum lpwm_stl_status status)
 	uint16_t module_id;
 	int32_t ret = LPWM_RET_OK;
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason SYSSW_V_10.4_01
 	lpwm_for_each_module_id(module_id) {
 		ret = lpwm_stl_report_single(module_id, status);
 		if (ret != LPWM_RET_OK)
@@ -491,8 +491,8 @@ int32_t lpwm_stl_report_status(enum lpwm_stl_status status)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],	## violation reason 8_4_violation
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason 8_7_violation
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],	## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason SYSSW_V_8.7_01
 int32_t lpwm_stl_probe(struct platform_device *pdev)
 {
 	uint32_t i;
@@ -506,43 +506,43 @@ int32_t lpwm_stl_probe(struct platform_device *pdev)
 	/*
 	 * Set location of stl
 	 */
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason SYSSW_V_10.4_01
 	lpwm_for_each_module_id(module_id) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		diag_set_stl_location(module_id, KERNEL_SPACE_STL);
 	}
 
 	for (i = 0u; i < LPWM_INUM; i++) {
 		g_fusa[i].map = syscon_ipc_node_to_regmap(pdev->dev.of_node, 0);
-		//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS],	## violation reason 11_2_violation
+		//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS],	## violation reason SYSSW_V_11.2_01
 		if (IS_ERR(g_fusa[i].map)){
 			lpwm_stl_err(NULL, "syscon_ipc_node_to_regmap failed\n");
-			//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS],	## violation reason 11_2_violation
+			//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS],	## violation reason SYSSW_V_11.2_01
 			return (int32_t)PTR_ERR(g_fusa[i].map);
 		}
 	}
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
     clear_workqueue = create_workqueue("clear_workqueue");
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason SYSSW_V_10.4_01
     INIT_WORK(&clear_work, clear_work_handler);
 
-	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS],	## violation reason 4_12_violation
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS],	## violation reason SYSSW_V_4.12_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason SYSSW_V_10.4_01
 	lpwm_kfifo_buffer = osal_kmalloc(LPWM_FCHM_INFO_NUM * sizeof(struct fchm_info),
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
         OSAL_KMALLOC_KERNEL);
     if (lpwm_kfifo_buffer == NULL) {
         lpwm_stl_err(NULL, "lpwm_kfifo_buffer allocate fail\n");
         return -1;
     }
-	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],	## violation reason 5_7_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],	## violation reason SYSSW_V_5.7_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason SYSSW_V_10.4_01
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
-	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS],	## violation reason 2_2_violation
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS],	## violation reason SYSSW_V_2.2_01
     osal_fifo_init(&lpwm_kfifo, lpwm_kfifo_buffer, LPWM_FCHM_INFO_NUM *
         sizeof(struct fchm_info));
 #ifdef __QNX__

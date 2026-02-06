@@ -16,6 +16,7 @@
 #if defined __QNX__
 #include <ipc_os.h>
 #include <hb_ipc_interface.h>
+#include "../diag/diag_qnx.h"
 #else
 #include <linux/notifier.h>
 #include <linux/reboot.h>
@@ -36,7 +37,7 @@
 #endif
 
 #if defined __QNX__
-#define memcpy_fromio(a,c,l)	__memcpy_fromio((a),(c),(l))
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern void memcpy_toio(volatile void __iomem *to, const void *from, long count);
 #else
 /* Linux */
@@ -47,6 +48,52 @@ extern struct atomic_notifier_head panic_notifier_list;
 static struct notifier_block heart_panic_blk;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static struct notifier_block heart_stop_blk;
+#endif
+
+#if defined(__linux__)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+static inline void diag_ipc_memcpy_toio(volatile void __iomem *to, const void *from, size_t count)
+{
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    const uint8_t *f = from;
+    size_t i = 0;
+    for (i = 0; i < count; i++) {
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+        memcpy_toio(to + i, (const void *)(f + i), sizeof(uint8_t));
+    }
+}
+
+static inline void diag_ipc_memcpy_fromio(void *to, const volatile void __iomem *from, size_t count)
+{
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    uint8_t *t = to;
+    size_t i = 0;
+    for (i = 0; i < count; i++) {
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+        memcpy_fromio((void *)(t + i), from + i, sizeof(uint8_t));
+    }
+}
+#elif defined(__QNX__)
+static inline void diag_ipc_memcpy_toio(volatile void __iomem *to, const void *from, size_t count)
+{
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    const uint8_t *f = from;
+    size_t i = 0;
+    for (i = 0; i < count; i++) {
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+        iowrite8(*(f + i), to + i);
+    }
+}
+static inline void diag_ipc_memcpy_fromio(void *to, const volatile void __iomem *from, size_t count)
+{
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    uint8_t *t = to;
+    size_t i = 0;
+    for (i = 0; i < count; i++) {
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+    *(t + i) = ioread8(from + i);
+    }
+}
 #endif
 
 static int32_t heart_send = A_M_HEART_ALLOW_SEND;
@@ -69,7 +116,7 @@ static void acore_mcu_heart_ipc_send(struct heart_msg *hh_msg)
     }
     hh_msg->checksum = diag_ipc_checksum((uint8_t *)hh_msg, (uint32_t)sizeof(struct heart_msg));
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-    memcpy_toio((void *)heart_buf, (void *)hh_msg, sizeof(struct heart_msg));
+    diag_ipc_memcpy_toio((void *)heart_buf, (void *)hh_msg, sizeof(struct heart_msg));
     ret = hb_ipc_send(g_diag_cf_instance, ACORE_MCU_HEART_CHANNEL, heart_buf, sizeof(struct heart_msg));
     if (ret < 0) {
         osal_pr_err("[%s:%d]hb_ipc_send(ins[%d], ch[%d]) failed: %d\n", __func__, __LINE__,
@@ -150,7 +197,7 @@ void heartbeat_handle_cb(uint8_t *arg, int32_t instance, int32_t chan_id, uint8_
     int32_t ret = 0;
 //  uint32_t checksum;
 
-    memcpy_fromio((uint8_t *)&hh_msg, buf, sizeof(struct heart_msg));
+    diag_ipc_memcpy_fromio((uint8_t *)&hh_msg, buf, sizeof(struct heart_msg));
     ret = hb_ipc_release_buf(instance, chan_id, buf);
     if(ret != 0) {
         osal_pr_err("[%s, %d]hb_ipc_release_buf(ins[%d], ch[%d]) failed: %d\n", __func__, __LINE__,

@@ -45,6 +45,8 @@ void pym_set_clk_gate(void __iomem *base_addr, u32 enable);
 void pym_set_shd_select(void __iomem *base_addr, u8 cfg);
 void pym_set_timeout_grp(void __iomem *base_addr, u32 timeout);
 void pym_set_roi_err_clr(void __iomem *base_addr);
+void pym_set_burst_len(void __iomem *base_reg, u8 burst_len);
+
 void pym_shd_set_disp_param(void __iomem *base_addr, u8 shadow_index,
 		u32 cfg);
 void pym_shd_set_src_resolution(void __iomem *base_addr, u8 shadow_index,

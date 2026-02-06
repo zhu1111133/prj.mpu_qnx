@@ -23,8 +23,7 @@ OBJS = $(addprefix ${OUT_DIR}/, $(patsubst %.c, %.o, ${SRCS}))
 OBJECT += ${OUT_DIR}/$(RELNAME)
 H_FILE += ../include/hobot_clock_hal.h
 
-CFLAGS += -Wall $(DEFINEVER) $(DEFINEUIO) -D J6
-CXXFLAGS += -Wall $(DEFINEVER) $(DEFINEUIO)
+CFLAGS += -Wall $(DEFINEVER) $(DEFINEUIO) -DJ6 -D_GNU_SOURCE
 LDFLAGS := -L${OUT_DIR} -L${SRC_PATH}/third_party/json/lib ${LDFLAGS} -fPIC
 LIBS += -lm -lalog -lhbpcie
 INCS := -I${SRC_PATH}/include -I${DEPLOY_ROOTFS_DEV_DIR}/usr/include $(INCS)
@@ -34,13 +33,13 @@ build: ${OBJECT}
 $(OBJECT): $(OBJS)
 	$(Q)mkdir -p $(abspath $(dir $@))
 	$(Q)echo CC $@
-	$(Q)$(CXX) $(CFLAGS_DYNAMIC) $(INCS) $^ $(LDFLAGS) $(LIBS) -Wl,-soname,$(SONAME) -o $@
+	$(Q)$(CC) $(CFLAGS_DYNAMIC) $(INCS) $^ $(LDFLAGS) $(LIBS) -Wl,-soname,$(SONAME) -o $@
 	ln -rsf $@ ${OUT_DIR}/$(LINKNAME)
 
 ${OUT_DIR}/%.o: %.c
 	$(Q)mkdir -p $(abspath $(dir $@))
-	$(Q)echo CXX $@
-	$(Q)${CXX} $(INCS) $(LDFLAGS) $(CFLAGS) -c $< -o $@
+	$(Q)echo CC $@
+	$(Q)${CC} $(INCS) $(LDFLAGS) $(CFLAGS) -c $< -o $@
 
 clean:
 

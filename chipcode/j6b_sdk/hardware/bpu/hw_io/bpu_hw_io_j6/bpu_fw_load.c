@@ -164,6 +164,11 @@ static void bc_reg_init(struct bpu_core_hp *core_hp)
 	bpu_core_hp_writel(core_hp, tmp_val, 0x1014U);
 	bpu_core_hp_writel(core_hp, tmp_val, 0x1034U);
 
+	bpu_core_hp_writel(core_hp, 0x42335541, REG_BPU_SYS_REG_PASSWORD);
+	bpu_core_hp_writel(core_hp, 0x3f, REG_BPU_SYS_REG_FUSA_CTRL);
+	bpu_core_hp_writel(core_hp, 0x1f, REG_BPU_SYS_REG_APM_SPU_FUSA_CTRL);
+	bpu_core_hp_writel(core_hp, 0, REG_BPU_SYS_REG_PASSWORD);
+
 	/* extra bpu log, default off */
 	// bpu_core_hp_writel(core_hp, 0x9C000000, REG_BPU_SYS_REG_DUMMY1);
 	// bpu_core_hp_writel(core_hp, 0x0, REG_BPU_SYS_REG_DUMMY2);
@@ -193,6 +198,16 @@ static void bc_rst_assert(struct bpu_core_hp *core_hp)
 	bpu_core_hp_writel(core_hp, 0xFFFFFFFF, REG_BPU_CTRL_RST1_EN_UNSET);
 	bpu_core_hp_writel(core_hp, 0, REG_BPU_CTRL_PASSWORD);
 #endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+	bpu_core_hp_writel(core_hp, 0x42335541, REG_BPU_CTRL_PASSWORD);
+	bpu_core_hp_writel(core_hp, 0x1FFFFFFF, REG_BPU_CTRL_CLK0_EN_UNSET);
+	bpu_core_hp_writel(core_hp, 0xFFFFFFFF, REG_BPU_CTRL_CLK1_EN_UNSET);
+	bpu_core_hp_writel(core_hp, 0x1FFFFFFF, REG_BPU_CTRL_RST0_EN_UNSET);
+	bpu_core_hp_writel(core_hp, 0xFFFFFFFF, REG_BPU_CTRL_RST1_EN_UNSET);
+	bpu_core_hp_writel(core_hp, 0, REG_BPU_CTRL_PASSWORD);
+#endif
+
 	bpu_core_hp_writel(core_hp, APM_SPU_RESETN_UNSET, REG_BPU_SYS_REG_APM_SPU_RESETN);
 	osal_mdelay(1);
 	bpu_core_hp_writel(core_hp, APM_SPU_RESETN_SET, REG_BPU_SYS_REG_APM_SPU_RESETN);
@@ -201,6 +216,7 @@ static void bc_rst_assert(struct bpu_core_hp *core_hp)
 /**
  * @brief bpu core reset deassert
  *
+ * @param[in] core: bpu core struct pointer
  * @param[in] core_hp: bpu core hyper struct pointer
  *
  * @data_read None
@@ -211,7 +227,7 @@ static void bc_rst_assert(struct bpu_core_hp *core_hp)
  * @callergraph
  * @design
  */
-static void bc_rst_deassert(struct bpu_core_hp *core_hp)
+static void bc_rst_deassert(struct bpu_core *core, struct bpu_core_hp *core_hp)
 {
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	bpu_core_hp_writel(core_hp, 0x42335541, REG_BPU_CTRL_PASSWORD);
@@ -221,6 +237,25 @@ static void bc_rst_deassert(struct bpu_core_hp *core_hp)
 	bpu_core_hp_writel(core_hp, 0xFFFFFFFF, REG_BPU_CTRL_CLK1_EN_SET);
 	bpu_core_hp_writel(core_hp, 0, REG_BPU_CTRL_PASSWORD);
 #endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+	bpu_core_hp_writel(core_hp, 0x42335541, REG_BPU_CTRL_PASSWORD);
+	bpu_core_hp_writel(core_hp, 0x1FFFFFFF, REG_BPU_CTRL_RST0_EN_SET);
+	bpu_core_hp_writel(core_hp, 0xFFFFFFFF, REG_BPU_CTRL_RST1_EN_SET);
+	bpu_core_hp_writel(core_hp, 0x1FFFFFFF, REG_BPU_CTRL_CLK0_EN_SET);
+	bpu_core_hp_writel(core_hp, 0xFFFFFFFF, REG_BPU_CTRL_CLK1_EN_SET);
+	bpu_core_hp_writel(core_hp, 0, REG_BPU_CTRL_PASSWORD);
+#endif
+
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	osal_mdelay(1);
+	if (core->host->extra_ops != NULL) {
+		if (core->host->extra_ops->addition != NULL) {
+			core->host->extra_ops->addition(core->stl_dev, 0u);
+		}
+	}
+#endif
+
 	bpu_core_hp_writel(core_hp, APM_SPU_RESETN_UNSET, REG_BPU_SYS_REG_APM_SPU_RESETN);
 	osal_mdelay(1);
 	bpu_core_hp_writel(core_hp, APM_SPU_CLK_ENA_SET, REG_BPU_SYS_REG_APM_SPU_CLK_ENA);
@@ -382,7 +417,7 @@ static int32_t load_fw_to_core(bpu_core_hw_inst_t *core_inst, struct bpu_core *c
 	bpu_core_hp_writel(core_hp, 0x0, 0xFFCU);
 #endif
 
-	bc_rst_deassert(core_hp);
+	bc_rst_deassert(core, core_hp);
 
 	return 0;
 }
@@ -411,7 +446,7 @@ static int32_t fw_mem_check(bpu_core_hw_inst_t *core_inst, struct bpu_core *core
 
 	if ((fw_mem->phy_addr == 0u) || (fw_mem->size == 0u)) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
-		bpu_dev_err(core, "No valid memory for bpu firmware 0x%lx 0x%x\n",
+		bpu_dev_err(core, "No valid memory for bpu firmware 0x%lx 0x%lx\n",
 						fw_mem->phy_addr, fw_mem->size);
 		return -1;
 	}

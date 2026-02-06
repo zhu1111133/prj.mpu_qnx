@@ -923,7 +923,7 @@ static int hsm_cipher_cbc_ecb_final(void *vctx, unsigned char *out, size_t *outl
                 return -1;
             }
 
-            tmplen = 2 * AES_BLOCK_SIZE;
+            tmplen = AES_BLOCK_SIZE;
             //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
             ret = hb_skcipher_update(&actx->context, ctx->remain, ctx->remain_len, final_out, &tmplen);
             if (ret)  {
@@ -966,13 +966,12 @@ static int hsm_cipher_cbc_ecb_final(void *vctx, unsigned char *out, size_t *outl
             //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
             //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
             memset(final_out + ctx->remain_len, padding, padding);
-            tmplen = 2 * AES_BLOCK_SIZE;
+            tmplen = AES_BLOCK_SIZE;
             //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
             ret = hb_skcipher_update(&actx->context, final_out, AES_BLOCK_SIZE, out, &tmplen);
             if (ret)  {
                 Log_Error("[%s:%d] decryption of buffer update len %ld failed with 0x%x\n",
                         __func__, __LINE__, ctx->remain_len, ret);
-                hb_skcipher_destroy(&actx->context);
                 return -1;
             }
             *outl = tmplen;

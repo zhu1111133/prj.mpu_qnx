@@ -1,4 +1,4 @@
-VDSP
+VDSP API
 ==============
 
 Inter-core Communication RPMSG Interface
@@ -1568,7 +1568,7 @@ int32_t hb_ipcfhal_register_callback(uint8_t \*user_data, user_cb_t user_cb, ipc
 
 - Success: 0.
 
-- Failure: !0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <vdsp_ipchal_api_return>`.
+- Failure: !=0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <vdsp_ipchal_api_return>`.
 
 ..
 
@@ -2083,7 +2083,7 @@ int32_t hb_vdsp_init(int32_t dsp_id);
 
 [Return Value]
 
-- Success: 0
+- Success: 0.
 
 - Failure: Negative error code, refer to :ref:`VDSP Start/Stop Control - API Return Values <vdspboot_api_return>`.
 
@@ -2246,8 +2246,8 @@ Start VDSP.
         return ret;
     }
 
-    boot_lib_sync_test(0, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample");
-    boot_lib_sync_test(1, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample");
+    boot_lib_sync_test(0, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0");
+    boot_lib_sync_test(1, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0");
 
 ..
 
@@ -2331,8 +2331,8 @@ Start VDSP.
         return ret;
     }
 
-    boot_lib_async_test(0, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample");
-    boot_lib_async_test(1, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample");
+    boot_lib_async_test(0, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0");
+    boot_lib_async_test(1, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0");
 
 
 hb_vdsp_stop
@@ -2490,8 +2490,8 @@ Reset VDSP.
         return ret;
     }
 
-    boot_lib_reset_test(0, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample");
-    boot_lib_reset_test(1, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample");
+    boot_lib_reset_test(0, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0");
+    boot_lib_reset_test(1, "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0");
 
 
 hb_vdsp_set_path
@@ -2590,8 +2590,8 @@ Set VDSP image file path.
         return ret;
     }
 
-    boot_lib_set_pathname_test(0, "/app/testcase/S05_VDSP/testsuite", "q8sample");
-    boot_lib_set_pathname_test(1, "/app/testcase/S05_VDSP/testsuite", "q8sample");
+    boot_lib_set_pathname_test(0, "/app/testcase/S05_VDSP/testsuite", "vdsp0");
+    boot_lib_set_pathname_test(1, "/app/testcase/S05_VDSP/testsuite", "vdsp0");
 
 hb_vdsp_set_name
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2976,3 +2976,596 @@ Unmap a VDSP device address via libvdsp.
 Refer to :ref:`Map Virtual Memory to Device Address <hb_vdsp_mmu_map>`.
 
 
+VDSP MSG Interface
+--------------------------
+
+MSG - Header File and Library
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- On VDSP side:
+
+  Header File: hb_msg_interface.h
+
+  Library: 无
+
+- On Acore side:
+
+  Header File: hb_vdsp_mgr.h
+
+  Library: libvdsp.so
+
+.. _msg_api_return:
+
+MSG - API Return Values
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+On VDSP side:
+
+.. code:: c
+
+	#define HB_MSG_ERR_MODE_OFF                 (-1)
+	#define HB_MSG_ERR_INVALID_PARAMS           (-2)
+	#define HB_MSG_ERR_IPCF_SEND_FAIL           (-3)
+
+
+On Acore side:
+
+.. code:: c
+
+    #define HB_VDSP_OPEN_DEV_ERR                (-1)
+    #define HB_VDSP_START_IOCTL_ERR             (-2)
+    #define HB_VDSP_STOP_IOCTL_ERR              (-4)
+    #define HB_VDSP_GET_STATUS_IOCTL_ERR        (-5)
+    #define HB_VDSP_RESET_IOCTL_ERR             (-6)
+    #define HB_VDSP_PARAM_INVALID               (-7)
+    #define HB_VDSP_SET_PATH_ERR                (-8)
+    #define HB_VDSP_SET_NAME_ERR                (-9)
+    #define HB_VDSP_CLOSE_DEV_ERR               (-10)
+    #define HB_VDSP_ERR_IOC_GET_VERSION_INFO    (-11)
+    #define HB_VDSP_ERR_INIT                    (-16)
+    #define HB_VDSP_ERR_DEINIT                  (-17)
+    #define HB_VDSP_ERR_NOT_INITED              (-18)
+    #define HB_VDSP_ERR_ALLOC_COM_BUF           (-19)
+    #define HB_VDSP_ERR_FREE_MEMBUF             (-20)
+    #define HB_VDSP_ERR_GET_COM_BUF_WITH_VADDR  (-21)
+    #define HB_VDSP_ERR_CHECK_VERSION           (-24)
+    #define HB_VDSP_ERR_INSUFFICIENT_MEM        (-25)
+    #define HB_VDSP_ERR_MISMATCH_INTERFACE      (-26)
+    #define HB_VDSP_ERR_RBTREE_CREATE_NODE      (-27)
+    #define HB_VDSP_ERR_RBTREE_INSERT_NODE      (-28)
+    #define HB_VDSP_ERR_RBTREE_SEARCH_NODE      (-29)
+    #define HB_VDSP_ERR_MSG_NOT_ENABLE          (-30)
+    #define HB_VDSP_ERR_MSG_TIMEOUT             (-31)
+    #define HB_VDSP_ERR_MSG_INVALID             (-32)
+    #define HB_VDSP_ERR_MSG_ABORT               (-33)
+    #define HB_VDSP_ERR_MSG_IPCF_SEND_FAIL      (-34)
+    #define HB_VDSP_ERR_MSG_IPCF_RECV_FAIL      (-35)
+    #define HB_VDSP_ERR_MSG_IPCF_RECV_OVERFLOW  (-36)
+
+
+MSG API (VDSP side)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+hb_vdsp_msg_callback_register
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Function Declaration]
+
+int32_t hb_vdsp_msg_callback_register(hb_vdsp_msg_callback cb, void \*user_data);
+
+[Parameter Description]
+
+- [IN] cb: msg recv handler
+
+- [IN] user_data: handler private uesr data
+
+
+..
+
+[Explanation]
+
+cb using:
+
+- NULL: unregister callback
+
+- UNNULL: register callback
+
+
+
+..
+
+[Return Value]
+
+- Success: 0.
+
+- Failure: Negative error code, refer to :ref:`MSG - API Return Values <msg_api_return>`
+
+..
+
+[Feature Description]
+
+register or unregister user msg recv callback.
+
+
+.. _hb_vdsp_msg_callback_register:
+
+[Sample Code]
+
+.. code:: c
+
+    #include <string.h>
+    #include <stdlib.h>
+    #include <stdint.h>
+    #include <xtensa/xtutil.h>
+    #include <xtensa/xos.h>
+    #include <hb_vdsp_log.h>
+    #include <hb_msg_interface.h>
+    #include "hb_auto_test.h"
+
+    static void hb_vdsp_msg_callback_test_worker(
+        unit64_t vch_id, const uint8_t *msg_data, uint32_t msg_size, void *userdata)
+    {
+        QueuePush(&g_task_worker_thread_ctx->q, vch_id, msg_data, msg_size, E_REQTYPE_NORMAL);
+    }
+
+    static void hb_vdsp_event_callback_test(
+        unit64_t vch_id, const struct hb_vdsp_event *event, void *userdata)
+    {
+        struct task_worker_thread_ctx_s *ctx = userdata;
+        Queue *q = &ctx->q;
+        uint32_t cid = get_cid_by_vch_id(vch_id);
+
+        DSP_INFO("cid:%d pid:%d event type:%d begin\n", cid, event->pid, event->type);
+
+        xos_mutex_lock(&q->lock);
+        QueueNode *current = q->front;
+        while (current != NULL) {
+            struct TestTaskMsgRequestWorker *request = (struct TestTaskMsgRequestWorker*)current->data;
+            DSP_INFO("cid:%d \n", cid);
+            current = current->next;
+        }
+        xos_mutex_unlock(&q->lock);
+
+        struct hb_vdsp_user_msg user_msg = {
+            .pid = event->pid,
+        };
+        QueuePush(&ctx->q, vch_id, &user_msg, sizeof(user_msg), E_REQTYPE_INVALID_TASK);
+        xos_sem_get(&ctx->invalidDoneSem);
+
+        DSP_INFO("cid:%d pid:%d event type:%d end\n", cid, event->pid, event->type);
+    }
+
+    static void hb_vdsp_msg_work_thread_start()
+    {
+        static bool start_flag = 0;
+        if (start_flag) {
+            return;
+        }
+        start_flag = 1;
+
+        int32_t ret = 0;
+
+        struct task_worker_thread_ctx_s *ctx = malloc(sizeof(*ctx));
+        struct thread_cxt_s *base = &ctx->base;
+        base->th_name = "task_worker";
+        base->th_func = task_worker_thread_func;
+        base->prio = 6;
+
+        xos_sem_create(&ctx->invalidDoneSem, 0, 0);
+
+        QueueInit(&ctx->q);
+
+        ret = xos_thread_create(&base->th, 0, base->th_func, ctx, base->th_name,
+            base->stack, sizeof(base->stack), base->prio, 0, 0);
+
+        g_task_worker_thread_ctx = ctx;
+    }
+
+	int32_t vdsp_msg_test()
+	{
+        int32_t ret = 0;
+		hb_vdsp_msg_work_thread_start();
+		ret += hb_vdsp_msg_callback_register(hb_vdsp_msg_callback_test_worker, g_task_worker_thread_ctx);
+		ret += hb_vdsp_event_callback_register(hb_vdsp_event_callback_test, g_task_worker_thread_ctx);
+		return ret;
+	}
+
+
+hb_vdsp_event_callback_register
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Function Declaration]
+
+int32_t hb_vdsp_event_callback_register(hb_vdsp_event_callback cb, void \*user_data);
+
+[Parameter Description]
+
+- [IN] cb: event recv handler
+
+- [IN] user_data: handler private uesr data
+
+
+..
+
+[Explanation]
+
+cb using:
+
+- NULL: unregister callback
+
+- UNNULL: register callback
+
+
+
+..
+
+[Return Value]
+
+- Success: 0.
+
+- Failure: Negative error code, refer to :ref:`MSG - API Return Values <msg_api_return>`
+
+..
+
+[Feature Description]
+
+register or unregister user event recv callback.
+
+
+
+
+
+
+
+
+[Sample Code]
+
+Refer to :ref:`hb_vdsp_msg_callback_register <hb_vdsp_msg_callback_register>`
+
+hb_vdsp_msg_reply
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Function Declaration]
+
+int32_t hb_vdsp_msg_reply(uint64_t vch_id, const uint8_t \*msg_data, uint32_t msg_size);
+
+[Parameter Description]
+
+- [IN] vch_id: msg connection unique identifier, obtain it from the input parameters of msg callback or event callback
+
+- [IN] msg_data: msg
+
+- [IN] msg_size: msg size
+
+
+..
+
+[Return Value]
+
+- Success: Actual number of bytes reply
+
+- Failure: Negative error code, refer to :ref:`MSG - API Return Values <msg_api_return>`
+
+..
+
+[Feature Description]
+
+msg reply
+
+
+
+
+
+
+
+[Sample Code]
+
+Refer to :ref:`hb_vdsp_msg_callback_register <hb_vdsp_msg_callback_register>`
+
+
+
+MSG API (Acore side)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+hb_vdsp_start_with_msg_mode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Function Declaration]
+
+int32_t hb_vdsp_start_with_msg_mode(int32_t dsp_id, int32_t timeout, const char* pathname);
+
+[Parameter Description]
+
+- [IN] dsp_id: dsp id, range:\[0,1\]
+
+- [IN] timeout: timeout
+
+- [IN] pathname: vdsp image path(length<256) & name(length<256), NULL: use default path & name
+
+..
+
+[Explanation]
+
+timeout using:
+
+- =0:asynchronous start
+
+- <0:synchronous start, unlimited waiting
+
+- >0:synchronous start, wait time(ms)
+
+
+..
+
+[Return Value]
+
+- Success: 0.
+
+- Failure: Negative error code, refer to :ref:`MSG - API Return Values <msg_api_return>`
+
+..
+
+[Feature Description]
+
+start vdsp with enable msg mode
+
+
+
+
+
+
+
+.. _hb_vdsp_start_with_msg_mode:
+
+[Sample Code]
+
+.. code:: c
+
+    #include <gtest/gtest.h>
+    #include <stdlib.h>
+    #include "hb_vdsp_mgr.h"
+
+    int main(int argc, char *argv[])
+    {
+        int32_t status = -1;
+        struct hb_vdsp_user_msg user_msg;
+        char buf[RPMSG_SIZE];
+        int32_t ret = 0;
+
+        ASSERT_EQ(hb_vdsp_init(g_i_vdsp_id), (int32_t)HB_VDSP_OK);
+
+        EXPECT_EQ(hb_vdsp_start_with_msg_mode(g_i_vdsp_id, VDSP_BOOT_MODE_SYNC, g_str_vdsp_pathname), (int32_t)HB_VDSP_OK);
+
+        snprintf(buf, sizeof(buf), "vdsp_msg#%d", TC_MSG_LOOPBACK);
+        EXPECT_EQ(rpmsg_test(buf), HB_VDSP_OK);
+
+        ret = hb_vdsp_msg_connection_create(g_i_vdsp_id);
+        printf("%s\n", hb_vdsp_strerror(ret));
+
+        EXPECT_EQ(hb_vdsp_msg_send(g_i_vdsp_id, &user_msg, sizeof(user_msg)), HB_VDSP_OK);
+
+        //after send
+        EXPECT_EQ(hb_vdsp_get_msg_status(g_i_vdsp_id, &status), HB_VDSP_OK);
+        EXPECT_EQ(status, HB_VDSP_MSG_BUSY);
+        EXPECT_EQ(hb_vdsp_msg_recv(g_i_vdsp_id, &user_msg, sizeof(user_msg), 500), (int32_t)sizeof(user_msg));
+        EXPECT_EQ(hb_vdsp_msg_connection_destroy(g_i_vdsp_id), HB_VDSP_OK);
+        EXPECT_EQ(hb_vdsp_stop(g_i_vdsp_id), (int32_t)HB_VDSP_OK);
+        EXPECT_EQ(hb_vdsp_deinit(g_i_vdsp_id), (int32_t)HB_VDSP_OK);
+    }
+
+hb_vdsp_strerror
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Function Declaration]
+
+const char* hb_vdsp_strerror(int32_t errcode);
+
+[Parameter Description]
+
+- [IN] errcode: error code
+
+..
+
+[Return Value]
+
+- error string
+
+..
+
+[Feature Description]
+
+query string by errcode
+
+
+
+
+
+
+
+[Sample Code]
+
+Refer to :ref:`hb_vdsp_start_with_msg_mode <hb_vdsp_start_with_msg_mode>`
+
+
+hb_vdsp_msg_connection_create
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Function Declaration]
+
+int32_t hb_vdsp_msg_connection_create(int32_t dsp_id);
+
+[Parameter Description]
+
+- [IN] dsp_id: dsp id, range:\[0,1\]
+
+
+..
+
+[Return Value]
+
+- Success: 0.
+
+- Failure: Negative error code, refer to :ref:`MSG - API Return Values <msg_api_return>`
+
+..
+
+[Feature Description]
+
+create msg connection
+
+
+
+
+
+
+
+[Sample Code]
+
+Refer to :ref:`hb_vdsp_start_with_msg_mode <hb_vdsp_start_with_msg_mode>`
+
+
+hb_vdsp_msg_connection_destroy
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Function Declaration]
+
+int32_t hb_vdsp_msg_connection_destroy(int32_t dsp_id);
+
+[Parameter Description]
+
+- [IN] dsp_id: dsp id, range:\[0,1\]
+
+..
+
+[Return Value]
+
+- Success: 0.
+
+- Failure: Negative error code, refer to :ref:`MSG - API Return Values <msg_api_return>`
+
+..
+
+[Feature Description]
+
+destroy msg connection
+
+
+hb_vdsp_get_msg_status
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Function Declaration]
+
+int32_t hb_vdsp_get_msg_status(int32_t dsp_id, int32_t \*msg_status);
+
+[Parameter Description]
+
+- [IN] dsp_id: dsp id, range:\[0,1\]
+
+- [OUT] msg_status: msg status
+
+
+..
+
+[Return Value]
+
+- Success: 0.
+
+- Failure: Negative error code, refer to :ref:`MSG - API Return Values <msg_api_return>`
+
+..
+
+[Feature Description]
+
+check whether have user msg is running
+
+
+[Sample Code]
+
+
+Refer to :ref:`hb_vdsp_start_with_msg_mode <hb_vdsp_start_with_msg_mode>`
+
+
+
+
+hb_vdsp_msg_send
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Function Declaration]
+
+int32_t hb_vdsp_msg_send(int32_t dsp_id, const struct hb_vdsp_user_msg \*user_msg, size_t msg_size);
+
+[Parameter Description]
+
+- [IN] dsp_id: dsp id, range:\[0,1\]
+
+- [IN] user_msg: need to send msg @hb_vdsp_user_msg
+
+- [IN] msg_size: msg size to send
+
+..
+
+[Return Value]
+
+- Success: 0.
+
+- Failure: Negative error code, refer to :ref:`MSG - API Return Values <msg_api_return>`
+
+..
+
+[Feature Description]
+
+send msg to vdsp core
+
+
+
+
+
+
+
+[Sample Code]
+
+Refer to :ref:`hb_vdsp_start_with_msg_mode <hb_vdsp_start_with_msg_mode>`
+
+
+hb_vdsp_msg_recv
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Function Declaration]
+
+int32_t hb_vdsp_msg_recv(int32_t dsp_id, struct hb_vdsp_user_msg \*user_msg, size_t msg_size, int32_t timeout);
+
+[Parameter Description]
+
+- [IN] dsp_id: dsp id, range:\[0,1\]
+
+- [IN] user_msg: store msg reply @hb_vdsp_user_msg
+
+- [IN] timeout: <0 infinite timeout, 0 return immediately, >0 maximum wait ms
+
+..
+
+[Return Value]
+
+- Success: Actual number of bytes received
+
+- Failure: Negative error code, refer to :ref:`MSG - API Return Values <msg_api_return>`
+
+..
+
+[Feature Description]
+
+recv msg reply from vdsp core
+
+
+[Sample Code]
+
+Refer to :ref:`hb_vdsp_start_with_msg_mode <hb_vdsp_start_with_msg_mode>`
+
+Note
+--------------------------
+
+- The VDSP MSG interface and the IPCFHAL interface are mutually exclusive, and only one set of interfaces can be used.
+- Using the hb_vdsp_start_with_msg_mode interface enables the msg mode. Only the MSG interface can be used, and the IPCFHAL interface cannot be used.
+- If you start vdsp_fw using the hb_vdsp_start interface or the command line, select the mode based on the boot parameters.
+- Using the boot parameters configuration msg mode: echo "vdsp0.msgmode=1 vdsp1.msgmode=1" > /sys/module/hobot_remoteproc/parameters/bootargs
+- Some platform do not have VDSP1. Please confirm when using it. command: ls /log/ | grep dsp

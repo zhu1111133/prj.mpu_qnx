@@ -123,7 +123,7 @@ int32_t pymProcessImage(hbn_vnode_handle_t handle, void *inputBufferY, void *inp
 	if (ret < 0) {
 		/*! <explain> pym buffer addr check failed*/
 		vpfhl_err("pym_buffer_addr_check failed [ret=%d]", ret);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err1;
 	}
 
@@ -132,14 +132,14 @@ int32_t pymProcessImage(hbn_vnode_handle_t handle, void *inputBufferY, void *inp
 	if (ret < 0) {
 		/*! <explain> pym init process failed*/
 		vpfhl_err("pym_init_process failed [ret=%d]", ret);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 	ret = pym_buffer_process(handle, inputBufferY, inputBufferUv, &pym_cfg, outputBufferY, outputBufferUv);
 	if (ret < 0) {
 		/*! <explain> pym buffer process failed*/
 		vpfhl_err("pym_buffer_process failed [ret=%d]", ret);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 err:
@@ -251,14 +251,14 @@ int32_t gdcProcessImage(hbn_vnode_handle_t handle, void *inputBufferY, void *inp
 	if (vnode == NULL) {
 		ret = -HBN_STATUS_INVALID_NODE;
 		vpfhl_err("wrong handle 0x%llx\n", handle);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err1;
 	}
 
 	ret = hb_mem_get_com_buf_with_vaddr(user_gdc_cfg->config_addr, &com_buf);
 	if (ret != 0) {
 		vpfhl_err("hb_mem_get_com_buf_with_vaddr error \n");
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err1;
 	}
 	gdc_setting.gdc_config.config_addr = 0ULL;
@@ -282,25 +282,25 @@ int32_t gdcProcessImage(hbn_vnode_handle_t handle, void *inputBufferY, void *inp
 		ret = hbn_vnode_set_attr(handle, &gdc_setting);
 		if (ret < 0) {
 			vpfhl_err("hbn_vnode_set_attr error\n");
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 		}
 		ret = hbn_vnode_set_ichn_attr(handle, 0, &gdc_setting);
 		if (ret < 0) {
 			vpfhl_err("hbn_vnode_set_ichn_attr error\n");
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 		}
 		ret = hbn_vnode_set_ochn_attr(handle, 0, &gdc_setting);
 		if (ret < 0) {
 			vpfhl_err("hbn_vnode_set_ochn_attr error\n");
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 		}
 		ret = hbn_vnode_start(handle);
 		if (ret < 0) {
 			vpfhl_err("hbn_vnode_start fail ret %d\n", ret);
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 		}
 
@@ -308,7 +308,7 @@ int32_t gdcProcessImage(hbn_vnode_handle_t handle, void *inputBufferY, void *inp
 		ret = hbn_vnode_set_attr_ex(handle, &gdc_setting);
 		if (ret < 0) {
 			vpfhl_err("hbn_vnode_set_attr_ex error\n");
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 		}
 	}
@@ -317,7 +317,7 @@ int32_t gdcProcessImage(hbn_vnode_handle_t handle, void *inputBufferY, void *inp
 	if (ret < 0) {
 		/*! <explain> gdc process failed*/
 		vpfhl_err("gdc_userbuff_to_src_image failed [ret=%d]", ret);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 
@@ -325,28 +325,28 @@ int32_t gdcProcessImage(hbn_vnode_handle_t handle, void *inputBufferY, void *inp
 	if (ret < 0) {
 		/*! <explain> gdc process failed*/
 		vpfhl_err("gdc_userbuff_to_dst_image failed [ret=%d]", ret);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 
 	ret = hbn_vnode_set_output_frame(handle, 0, &out_img);
 	if (ret < 0) {
 		vpfhl_err("hbn vnode send output frame failed [ret=%d]\n", ret);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 
 	ret = hbn_vnode_sendframe(handle, 0, &src_img);
 	if (ret < 0) {
 		vpfhl_err("hbn vnode sendframe failed [ret=%d]\n", ret);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 
 	ret = hbn_vnode_get_output_frame(handle, 0, &out_img);
 	if (ret < 0) {
 		vpfhl_err("hbn vnode getframe failed [ret=%d]\n", ret);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 err:

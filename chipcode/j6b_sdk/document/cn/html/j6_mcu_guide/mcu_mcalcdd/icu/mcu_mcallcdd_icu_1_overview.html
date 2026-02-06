@@ -508,6 +508,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -586,8 +593,8 @@
 <ul class="simple">
 <li><p>J6 MCU ICU模块依赖其他几个模块 MCU、PORT、EcuC。</p></li>
 <li><p>ICU驱动器取决于系统时钟、预分频器和PLL。因此，ICU计时器刻度的长度取决于模块MCU中的时钟设置。</p></li>
-<li><p>ICU驱动程序不负责在初始化功能中设置配置全局时钟、全局预分频器和PLL的寄存器。这必须由MCU模块完成。ICU驱动程序仅配置本地（ICU外围设备特定）时钟、预分频器等。</p></li>
-<li><p>ICU驱动程序使用中断，因此依赖于配置中断源的OS，它将仅提供回调功能。</p></li>
+<li><p>ICU驱动程序不负责在初始化功能中配置全局时钟、全局预分频器和PLL的寄存器。这必须由MCU模块完成。ICU驱动程序仅配置本地（ICU外围设备特定）时钟、预分频器等。</p></li>
+<li><p>ICU驱动程序使用中断，因此依赖于配置中断源的OS，ICU驱动仅提供回调功能。</p></li>
 <li><p>ICU驱动程序将不负责在其Init函数中设置中断关联的寄存器。中断系统的总体分配和激活由操作系统完成。</p></li>
 <li><dl class="simple">
 <dt>Module PORT:</dt><dd><ul>
@@ -596,8 +603,7 @@
 </dd>
 </dl>
 </li>
-<li><p>ICU驱动程序将向EcuM报告唤醒中断。</p></li>
-<li><p>ICU支持多核运行，可由EB工具配置，具体事项请参考3.9.5.3节。</p></li>
+<li><p>ICU支持多核运行，可由EB工具配置，具体事项请参考 <a class="reference internal" href="mcu_mcallcdd_icu_4_integration.html#id6"><span class="std std-ref">ICU多核配置说明</span></a>。</p></li>
 </ul>
 </section>
 <section id="id3">
@@ -632,26 +638,24 @@
 </section>
 <section id="id5">
 <h3 id="id5"><span class="section-number">3.9.2.2.2. </span>文件关系图<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/File1.png" class="align-center" src="../../../_images/File1.png"/>
+<img alt="../../../_images/File.png" class="align-center" src="../../../_images/File.png"/>
 </section>
 </section>
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.9.2.3. </span>描述<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<p>本文档描述的ICU模块是基于J6X 芯片解决方案的一个软件子模块，在整个系统属于基础服务软件。在J6X整体设计中，ICU软件主要是对系统内有输入捕获属性的硬件进行软件抽象并统一管理，硬件层IP涉及到PWM和GPIO两个硬件。所以将ICU整个软件分成4个组件，ICU SWS driver， ICU Lowlevel driver，PWM icu driver，GPIO icu driver。</p>
+<p>本文档描述的ICU模块是基于J6X 芯片解决方案的一个软件子模块，在整个系统属于基础服务软件。在J6X整体设计中，ICU软件主要是对系统内有输入捕获属性的硬件进行软件抽象并统一管理，硬件层IP涉及到PWM和GPIO两个硬件。所以将ICU整个软件分成4个组件，ICU SWS driver， ICU Lowlevel driver，PWM ICU driver，GPIO ICU driver。</p>
 <ul class="simple">
 <li><p>ICU SWS driver：AUTOSAR ICU MCAL层代码，给业务层提供ICU API</p></li>
 <li><p>ICU Lowlevel driver：ICU中间层代码，统一管理PWM GPIO PPS 硬件代码</p></li>
-<li><p>PWM icu driver：对PWM input capture mode进行封装</p></li>
-<li><p>GPIO icu driver：对GPIO input interrupt mode进行封装</p></li>
+<li><p>PWM ICU driver：对PWM input capture mode进行封装</p></li>
+<li><p>GPIO ICU driver：对GPIO input interrupt mode进行封装</p></li>
 </ul>
 <p>硬件涉及到PWM，GPIO 两个IP</p>
-<ul class="simple">
-<li><p>Pwm IP：</p></li>
-</ul>
-<p>J6B 有1个PWM，每个pwm IP 有2个通道。 PWM 硬件通道可以软件配置为input capture mode。</p>
+<p>PWM IP：</p>
+<p>J6B 有1个PWM，每个PWM IP 有2个通道。 PWM 硬件通道可以软件配置为input capture mode。</p>
 <p>当PWM通道作为input capture mode时，硬件具有以下的主要feature:</p>
 <ul class="simple">
-<li><p>1.当目标边沿或者脉冲类型被捕获到的话，会触发irq requset或者dma req</p></li>
+<li><p>1.当目标边沿或者脉冲类型被捕获到的话，会触发IRQ request或者DMA request</p></li>
 <li><p>2.支持目标边沿捕获，上升沿，下降沿和双边沿</p></li>
 <li><p>3.支持目标脉冲捕获，高电平脉冲，低电平脉冲</p></li>
 <li><p>4.支持时间戳捕获</p></li>
@@ -660,9 +664,9 @@
 <li><p>7.可以支持硬件触发脉冲输出</p></li>
 <li><p>8.每个通道有自己独立的时钟分频寄存器</p></li>
 <li><p>9.所有通道共享一个中断</p></li>
-<li><p>GPIO IP：</p></li>
 </ul>
-<p>每个通道支持捕获上升沿下降沿，双边沿，并且触发中断</p>
+<p>GPIO IP：</p>
+<p>每个通道支持捕获上升沿下降沿，双边沿，并且触发中断。</p>
 </section>
 </section>
 

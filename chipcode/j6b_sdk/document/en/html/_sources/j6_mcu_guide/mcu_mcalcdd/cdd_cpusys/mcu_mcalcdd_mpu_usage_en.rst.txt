@@ -8,13 +8,13 @@ Basic Information
 
 1. On the J6X, the MPU supports **24 configurable regions**. 
 
-2. Configuration details of the key registers related to the J6 startup process are described in :doc:`MCU development <../../mcu_os_dev_guide/j6_sysdev_mcu_en>`.
+2. Configuration details of the key registers related to the J6 startup process are described in :doc:`MCU Minimum System Development <../../mcu_os_dev_guide/j6_sysdev_mcu_en>`.
 
 3. The range of each MPU region cannot overlap.  If regions overlap, an abort exception will occur when the MCU accesses the overlapping area.
 
 4. The minimum size of an MPU region is 64 bytes.
 
-5. For detailed information about MPU-related registers, refer to the ARM documentation or see the explanations in :ref:`MPU related registers <MPU related registers>`.
+5. For detailed information about MPU-related registers, refer to the ARM documentation or see the explanations in :ref:`Cache/MPU Usage Instructions <MPU related registers>`.
 
 MPU API Instructions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

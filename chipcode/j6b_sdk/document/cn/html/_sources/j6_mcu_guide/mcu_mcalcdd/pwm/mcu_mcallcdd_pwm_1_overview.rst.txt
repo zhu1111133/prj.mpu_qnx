@@ -68,11 +68,11 @@ PWM 通道通过软件配置为PWM generation mode时，具有以下的主要fea
 J6X 有1个PWM，每个PWM IP 有2个通道。
 
 
-- 每个通道都是独立的，支持irq requset和dma requset
+- 每个通道都是独立的，支持IRQ request和DMA request
 - 可以支持硬件触发脉冲输出
 - 每个通道有自己独立的时钟分频寄存器
 - 每个IP所有通道共享一个中断
-- 当目标边沿或者脉冲类型到来的时候，会触发中断或者dma req
+- 当目标边沿或者脉冲类型到来的时候，会触发中断或者DMA request
 - 支持DMA更新 period和duty
 - 支持周期边沿对齐方式设置，可以设置为边沿对齐或者中心对齐
 

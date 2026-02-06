@@ -9,7 +9,7 @@
 
 #include "hobot-j6b-soc.dtsi"
 #include "hobot-j6b-evm-plus-camsys.dtsi"
-
+#include "hobot-j6b-litemmu.dtsi"
 / {
 	compatible = "hobot,j6b-mpc4-2b-b0";
 	model = "Horizon Robotics J6B MPC4 twobox";
@@ -37,6 +37,10 @@
 			status = "okay";
 		};
 	};
+};
+
+&globaltime {
+	phc-index = <0>;
 };
 
 /* ---------------MPC4 2-box Pinctrl configuration--------------- */

@@ -32,7 +32,7 @@ case "$board_id" in
 		devmem 0x24061028 0x12 > /dev/null  2>&1 &
         ;;
     0x14|0xCC1|0xCC2)
-        echo "2Box B2 pinctrl"
+        echo "2Box B2 pinctrl adaption"
 		#peri pin conf configuration
 		devmem 0x25008010 0x14 > /dev/null  2>&1 &
 		devmem 0x25008014 0x14 > /dev/null  2>&1 &
@@ -62,7 +62,7 @@ case "$board_id" in
 		devmem 0x2406102c 0x12 > /dev/null  2>&1 &
         ;;
     *)
-        echo "Unknown board id: $board_id"
+        echo "Pinctrl not adaption board id: $board_id"
 		exit 1
         ;;
 esac

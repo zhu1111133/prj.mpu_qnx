@@ -74,11 +74,11 @@ log的文件生成和目录空间管控主要是由hobot-log和hobot-log-rename.
 
    -  容量管控：
 
-      -  在hobot-log脚本中配置了各个模块的日志文件大小和数量限制，这些限制会通过入参传递给各个模块日志进程。每个模块日志文件限制说明见: :ref:`log分区 <log_partition>`
+      -  在hobot-log脚本中配置了各个模块的日志文件大小和数量限制，这些限制会通过入参传递给各个模块日志进程。每个模块日志文件限制说明见： :ref:`log分区 <log_partition>`
 
       -  各个模块的进程管理各自的日志文件大小和数量限制，超过限制后会删除产生时间比较早的文件
 
-   -  log文件重命名归档:
+   -  log文件重命名归档：
 
       -  启动时，转存uboot，命名格式如下：
 
@@ -94,11 +94,11 @@ log的文件生成和目录空间管控主要是由hobot-log和hobot-log-rename.
 
             -  命名说明：[board]_[module]-[count]-[time]_<inode>.Log
 
-               -  board: J6X
+               -  board：J6X
 
-               -  module: Kernel，Uboot等首字母大写
+               -  module：Kernel，Uboot等首字母大写
 
-               -  count: 4位数字，0000到9999，示例中代表第3次重启
+               -  count：4位数字，0000到9999，示例中代表第3次重启
 
                -  time：如2025_05_06_08_01_00
 

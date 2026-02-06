@@ -24,6 +24,9 @@
 #include <hsm_crypto_ipc.h>
 
 #include <hb_km_secure_key.h>
+#include "hsm_ipc_service.h"
+
+#define HSM_AEAD_DST_LENGTH (32)
 
 /**
  * @struct hsm_aead_ctx
@@ -595,6 +598,10 @@ static TEE_Result hsm_aead_update_payload_process(struct hsm_aead_ctx *c, Hsm_Ms
 	uint8_t *src;
 	uint32_t src_len;
 	uint64_t src_addr;
+	void *payload_tmp = NULL;
+#ifdef DDR_CACHE_COHERENCY
+	uint8_t cache_flag = 0;
+#endif /* DDR_CACHE_COHERENCY */
 
 	aead_req = &aead_msg->HsmSrv.CryptoReq.Srv.AeadReq;
 	update_req = &aead_req->Req.UpdateReq;
@@ -623,9 +630,26 @@ static TEE_Result hsm_aead_update_payload_process(struct hsm_aead_ctx *c, Hsm_Ms
 		aligned_src = src;
 	}
 
+#ifdef DDR_CACHE_COHERENCY
+	if ((0 == ((uintptr_t)d->dst.data & 0x3F)) && (0 == d->dst.length % DDR_CACHE_COHERENCY_SIZE)) {
+		payload_tmp = d->dst.data;
+	} else {
+		payload_tmp = hsm_mem_alloc(d->dst.length, HSM_MEM_TYPE_ALIGN | HSM_MEM_TYPE_ZEROED);
+		if (NULL == payload_tmp) {
+			ret = TEE_ERROR_OUT_OF_MEMORY;
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto err;
+		}
+		memcpy(payload_tmp, d->dst.data, d->dst.length);
+		cache_flag = 1;
+	}
+#else
+	payload_tmp = d->dst.data;
+#endif /* DDR_CACHE_COHERENCY */
+
 	update_req->SrcPhyaddr = virt_to_phys(aligned_src);
 	update_req->SrcLength = src_len;
-	update_req->DstPhyaddr = virt_to_phys(d->dst.data);
+	update_req->DstPhyaddr = virt_to_phys(payload_tmp);
 	update_req->DstLength = (uint32_t)d->dst.length;
 
 	ret = hsm_mem_check_dma_addr(update_req->SrcPhyaddr, update_req->DstPhyaddr);
@@ -636,7 +660,7 @@ static TEE_Result hsm_aead_update_payload_process(struct hsm_aead_ctx *c, Hsm_Ms
 	}
 
 	cache_operation(TEE_CACHECLEAN, aligned_src, src_len);
-	cache_operation(TEE_CACHEFLUSH, d->dst.data, d->dst.length);
+	cache_operation(TEE_CACHEFLUSH, payload_tmp, d->dst.length);
 
 	ret = hsm_aead_update_ipc_request(c, aead_msg);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -646,9 +670,20 @@ static TEE_Result hsm_aead_update_payload_process(struct hsm_aead_ctx *c, Hsm_Ms
 		goto err;
 	}
 
-	cache_operation(TEE_CACHEINVALIDATE, d->dst.data, d->dst.length);
+	cache_operation(TEE_CACHEINVALIDATE, payload_tmp, d->dst.length);
+#ifdef DDR_CACHE_COHERENCY
+	if (cache_flag) {
+		memcpy(d->dst.data, payload_tmp, d->dst.length);
+	}
+#endif /* DDR_CACHE_COHERENCY */
+
 
 err:
+#ifdef DDR_CACHE_COHERENCY
+	if (NULL != payload_tmp && 1 == cache_flag) {
+		hsm_mem_free(payload_tmp);
+	}
+#endif /* DDR_CACHE_COHERENCY */
 	if (src_addr % 4U) {
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 		free(aligned_src);
@@ -748,7 +783,11 @@ static TEE_Result hsm_aead_final_update(struct hsm_aead_ctx *ctx, struct drvcryp
 {
 	Hsm_CryptoReply *reply_msg = NULL;
 	Hsm_AeadReq *aead_req = NULL;
-	uint8_t last_dst[32];
+#ifdef DDR_CACHE_COHERENCY
+	uint8_t last_dst[2 * HSM_AEAD_DST_LENGTH] __attribute__((aligned(DDR_CACHE_COHERENCY_SIZE)));
+#else
+	uint8_t last_dst[HSM_AEAD_DST_LENGTH];
+#endif /* DDR_CACHE_COHERENCY */
 	uint32_t last_dst_len;
 	uint32_t src_len;
 	uint8_t *dst;
@@ -771,7 +810,7 @@ static TEE_Result hsm_aead_final_update(struct hsm_aead_ctx *ctx, struct drvcryp
 	
 	aead_req = &req_msg->HsmSrv.CryptoReq.Srv.AeadReq;
 
-	last_dst_len = (uint32_t)sizeof(last_dst);
+	last_dst_len = HSM_AEAD_DST_LENGTH;
 
 	hsm_aead_final_update_prepare(ctx, aead_req, dfinal, last_dst, last_dst_len);
 
@@ -795,6 +834,9 @@ static TEE_Result hsm_aead_final_update(struct hsm_aead_ctx *ctx, struct drvcryp
 	if (ctx->encrypt) {
 		tag = dfinal->tag.data;
 		tag_len = dfinal->tag.length;
+#ifdef DDR_CACHE_COHERENCY
+		cache_operation(TEE_CACHEINVALIDATE, reply_msg->Out, tag_len);
+#endif /* DDR_CACHE_COHERENCY */
 		memcpy(tag, reply_msg->Out, tag_len);
 	}
 

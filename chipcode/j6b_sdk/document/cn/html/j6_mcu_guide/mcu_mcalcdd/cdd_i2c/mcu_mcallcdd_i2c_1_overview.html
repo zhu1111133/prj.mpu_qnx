@@ -508,6 +508,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -584,9 +591,9 @@
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.21.2.1. </span>假设和限制<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>符合AUTOSAR4.4.0规范</p></li>
-<li><p>若要保证对设备的写请求-读请求连续，需要使用批量传输接口</p></li>
-<li><p>使用I2C异步接口，需要将对应通道的I2C中断分配在使用该通道的CPU核上</p></li>
+<li><p>符合AUTOSAR4.4.0规范。</p></li>
+<li><p>若要保证对设备的写请求-读请求连续，需要使用批量传输接口。</p></li>
+<li><p>使用I2C异步接口，需要将对应通道的I2C中断分配在使用该通道的CPU核上。</p></li>
 </ul>
 </section>
 <section id="id3">
@@ -594,25 +601,25 @@
 <section id="id4">
 <h3 id="id4"><span class="section-number">3.21.2.2.1. </span>文件列表<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>McalCdd/Common/Register/inc/I2c_Register.h # 寄存器相关内容</p></li>
-<li><p>McalCdd/I2c/src/I2c.c   # 驱动代码</p></li>
-<li><p>McalCdd/I2c/src/I2c_Lld.c # 底层驱动代码</p></li>
-<li><p>McalCdd/I2c/inc/I2c.h  # 驱动头文件</p></li>
-<li><p>McalCdd/I2c/inc/I2c_Lld.h # 底层驱动头文件</p></li>
-<li><p>Config/McalCdd/gen_matrix_A/I2c/src/I2c_PBcfg.c  # PB配置文件，gen_matrix_A为样例，根据具体板块类型确定目录</p></li>
-<li><p>Config/McalCdd/gen_matrix_A/I2c/inc/I2c_PBcfg.h  # PB配置头文件</p></li>
+<li><p>McalCdd/Common/Register/inc/I2c_Register.h # 寄存器相关内容。</p></li>
+<li><p>McalCdd/I2c/src/I2c.c   # 驱动代码。</p></li>
+<li><p>McalCdd/I2c/src/I2c_Lld.c # 底层驱动代码。</p></li>
+<li><p>McalCdd/I2c/inc/I2c.h  # 驱动头文件。</p></li>
+<li><p>McalCdd/I2c/inc/I2c_Lld.h # 底层驱动头文件。</p></li>
+<li><p>Config/McalCdd/gen_onebox_evm_6b/I2c/src/I2c_PBcfg.c  # PB配置文件，gen_onebox_evm_6b为样例，根据具体板块类型确定目录。</p></li>
+<li><p>Config/McalCdd/gen_onebox_evm_6b/I2c/inc/I2c_PBcfg.h  # PB配置头文件。</p></li>
 </ul>
 </section>
 <section id="id5">
 <h3 id="id5"><span class="section-number">3.21.2.2.2. </span>文件关系图<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/FileDiagram.png" class="align-center" src="../../../_images/FileDiagram.png"/>
+<img alt="../../../_images/FileDiagram1.png" class="align-center" src="../../../_images/FileDiagram1.png"/>
 </section>
 </section>
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.21.2.3. </span>描述<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <p>I2C子系统的主要功能是实现单片机与外围设备之间的串行通信。它可以驱动mipi子卡、pmic芯片和其他常用的外围设备。</p>
 <p>I2C子系统的总体架构如下图所示:</p>
-<img alt="../../../_images/overview.png" class="align-center" src="../../../_images/overview.png"/>
+<img alt="../../../_images/overview2.png" class="align-center" src="../../../_images/overview2.png"/>
 </section>
 </section>
 

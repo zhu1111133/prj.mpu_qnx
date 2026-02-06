@@ -52,7 +52,7 @@ struct errcode_struct l2_fchm_errcode_info_cpe0[] = {
     {  39U,  39U,        (uint16_t)ModuleId_Cim0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, raws_mem_crc_mission_int*/
     {  41U,  41U,        (uint16_t)ModuleId_Cim0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, ipi_mem_crc_mission_int*/
     {  43U,  43U,        (uint16_t)ModuleId_Cim0, (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, cim_timestamp_parity_mission_int*/
-    {  44U,  44U,        (uint16_t)ModuleId_Cim0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 6,},  /*HW, u_cim_wrap, cim_ipi_data_stuck_mission_int*/
+    {  44U,  44U,        (uint16_t)ModuleId_Cim0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_cim_wrap, cim_ipi_data_stuck_mission_int*/
     {  45U,  45U,        (uint16_t)ModuleId_Cim0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_cim_wrap, cim_ipi_regparity_mission_int*/
     {  46U,  46U,        (uint16_t)ModuleId_Cim0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, cim_ipi_input_parity_mission_int*/
     {  47U,  47U,        (uint16_t)ModuleId_Cim0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_cim_wrap, cim_ipi_herr_mission_int*/
