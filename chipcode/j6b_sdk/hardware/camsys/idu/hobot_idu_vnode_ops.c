@@ -1552,7 +1552,9 @@ void idu_channel_frame_handle(struct vio_subdev *vdev, struct vio_frame *frame)
 	}
 
 	framemgr = &vdev->framemgr;
-	if (vdev->prev != NULL && framemgr->queued_count[FS_PROCESS] != 0u) {
+	if (vdev->prev != NULL && framemgr->queued_count[FS_PROCESS] != 0u
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		&& (0 == osal_test_bit((uint32_t)IDU_ONESHOT_MODE, &idu->subnode.mode))) {
 		vio_frame_done(vdev);
 	}
 	vio_e_barrier_irqs(framemgr, flags);
@@ -1585,6 +1587,7 @@ void idu_channel_frame_handle(struct vio_subdev *vdev, struct vio_frame *frame)
 		frame->frameinfo.num_planes);
 	osal_clear_bit(layer, &subnode->frame_state);
 	vio_fps_calculate(&vdev->fdebug, &vdev->vnode->frameid);
+	(void)memcpy(&vdev->vnode->frameid, &frame->frameinfo.frameid, sizeof(struct frame_id_desc));
 
 	if (idu->hw->fusa_ops.input_status_report != NULL) {
 		idu->hw->fusa_ops.input_status_report(idu->port, layer, idu->layer_state);
@@ -1610,6 +1613,11 @@ void idu_channel_frame_handle(struct vio_subdev *vdev, struct vio_frame *frame)
 	if (0 != dc_hw_plane_set_rd_channel(idu->hw, (int32_t)layer)) {
 		IDU_VNODE_ERR("[S%d][P%d][V%d]Set plane buffer addr failed\n",
 			idu->vnode.flow_id, idu->port, layer);
+	}
+
+	if (osal_test_bit((uint32_t)IDU_ONESHOT_MODE, &idu->subnode.mode)) {
+		idu->subnode.frame_end = 0;
+		dc_hw_trigger_oneshot(idu->hw);
 	}
 
 	return;
@@ -2271,6 +2279,7 @@ static int32_t idu_ochn_csi_attr_update(void			   *cfg,
 	set_cfg->vpg_mode = usr_cfg->vpg_mode;
 	set_cfg->vpg_hsyncpkt_en = usr_cfg->vpg_hsyncpkt_en;
 	set_cfg->lpclk_mode = usr_cfg->lpclk_mode;
+	set_cfg->idi_enable = 0;	//idi bypass function use mipidev driver, idu output default disable idi_enable
 
 	return ret;
 }
@@ -2469,7 +2478,7 @@ int32_t idu_set_ochn_attr(struct vio_video_ctx *vctx, unsigned long arg)
 			idu->vnode.flow_id, idu->port, vctx->id);
 		return ret;
 	}
-	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
+	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01 SYSSW_V_4.14_01
 	return idu_set_ochn_attr_nocheck(vctx, ochn_cfg, 0);
 }
 
@@ -2533,7 +2542,7 @@ int32_t idu_set_attr_output(struct vio_video_ctx *vctx, unsigned long arg)
 					  idu->vnode.flow_id, idu->port, vctx->id);
 		return -EFAULT;
 	}
-	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
+	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01 SYSSW_V_4.14_01
 	ret = idu_set_attr_output_ex(vctx, &disp_attr_ex.output_cfg);
 	if (0 != ret) {
 		IDU_VNODE_ERR("[S%d][P%d][V%d]Failed to set dynamic output cfg.[%d]\n",
@@ -2973,7 +2982,7 @@ int32_t idu_allow_bind(struct vio_subdev *vdev, struct vio_subdev *remote_vdev, 
 			vdev->vnode->flow_id, idu->port, vdev->id, bind_type);
 		return -EINVAL;
 	}
-
+	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
 	if (vdev->id < (uint32_t)IDU_ICH_MAX) {
 		if (remote_vdev->vnode->id != VIN_MODULE &&
 		remote_vdev->vnode->id != ISP_MODULE &&
@@ -2997,12 +3006,27 @@ int32_t idu_allow_bind(struct vio_subdev *vdev, struct vio_subdev *remote_vdev, 
 		}
 
 		if (remote_vdev->chn_attr.format != (int32_t)ichn_cfg->format) {
-			IDU_VNODE_ERR("[S%d][P%d][V%d]wrong format(%d), expect(%d)",
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			if(remote_vdev->chn_attr.format == MEM_PIX_FMT_RAW16 &&
+				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+				ichn_cfg->format == MEM_PIX_FMT_UYVY422) {
+				IDU_VNODE_INFO("[S%d][P%d][V%d]input format(%d), override(%d)",
+					vdev->vnode->flow_id, idu->port, vdev->id,
+					remote_vdev->chn_attr.format, ichn_cfg->format);
+			} else {
+				IDU_VNODE_ERR("[S%d][P%d][V%d]wrong format(%d), expect(%d)",
 				vdev->vnode->flow_id, idu->port, vdev->id,
 				remote_vdev->chn_attr.format, ichn_cfg->format);
-			return -EFAULT;
+				return -EFAULT;
+			}
 		}
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	} else if (vdev->id == (uint32_t)IDU_OCH_WRITEBACK + VNODE_ID_CAP) {
+		vdev->chn_attr.width = subnode->idu_cfg.output_cfg.width;
+		vdev->chn_attr.height = subnode->idu_cfg.output_cfg.height;
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		vdev->chn_attr.format = subnode->idu_cfg.output_cfg.wb_cfg.format;
+#endif
 	}
 
 	return ret;

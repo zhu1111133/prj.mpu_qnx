@@ -9,7 +9,7 @@
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
- */	
+ */
 #include "diag_dev.h"
 
 #include <devctl.h>
@@ -46,9 +46,75 @@ extern const struct file_operations diag_dev_fops;
 extern void diag_inject_result_init(void);
 
 #define DIAG_RIGISTER_WAIT_TIME  1000 //ms
-#define DIAG_PERIODIC_WAIT_TIME  60 //ms
+#define DIAG_PERIODIC_WAIT_TIME  100 //ms
 
 #define DIAG_QNX_THREAD_SCHED_PRIORITY  70
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+void memcpy_toio(volatile void __iomem *to, const void *from, long count)
+{
+	/* Optimize co-aligned transfers.  Everything else gets handled
+	   a byte at a time. */
+	/* FIXME -- align FROM.  */
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (count >= 8 && ((u64)to & 7) == ((u64)from & 7)) {
+		count -= 8;
+		do {
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			__raw_writeq(*(const u64 *)from, to);
+			count -= 8;
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+			to += 8;
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+			from += 8;
+		} while (count >= 0);
+		count += 8;
+	}
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (count >= 4 && ((u64)to & 3) == ((u64)from & 3)) {
+		count -= 4;
+		do {
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			__raw_writel(*(const u32 *)from, to);
+			count -= 4;
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+			to += 4;
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+			from += 4;
+		} while (count >= 0);
+		count += 4;
+	}
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (count >= 2 && ((u64)to & 1) == ((u64)from & 1)) {
+		count -= 2;
+		do {
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			__raw_writew(*(const u16 *)from, to);
+			count -= 2;
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+			to += 2;
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+			from += 2;
+		} while (count >= 0);
+		count += 2;
+	}
+
+	while (count > 0) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		__raw_writeb(*(const u8 *) from, to);
+		count--;
+		to++;
+		from++;
+	}
+	mb();
+}
 
 struct hobot_diag_dev_os {
 	char name[32];
@@ -84,6 +150,18 @@ int32_t diag_qnx_handle_get_restart_status(unsigned long arg) {
 
     return ret;
 }
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+int32_t diag_qnx_pm_close_period(void) {
+    int32_t ret = 0;
+    struct diaglib_period_permit period_permit = {0};
+    period_permit.all_period_permit = TURN_OFF_STL_PERIOD_CHECK;
+    period_permit.period_time = 0;
+    diag_set_stl_period(&period_permit);
+    diag_notify_stl_period_info();
+    ret = diag_set_stl_service_period(&period_permit);
+    return ret;
+}
+
 
 int32_t diag_qnx_handle_set_permit_ops(unsigned long arg) {
     int32_t ret = 0;
@@ -142,7 +220,7 @@ void diag_polling_check_service_deinit(void) {
     return;
 }
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-void diag_notify_stl_period_info(void) 
+void diag_notify_stl_period_info(void)
 {
     struct diag_module *diag_module_t = NULL;
     struct diag_cb_info error;
@@ -376,7 +454,7 @@ static long diag_ipc_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
             osal_pr_warn("[%s, %d]register_info allocate failed\n", __func__, __LINE__);
             return DIAG_EINVAL;
         }
-    
+
         //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
         register_info->module_id = register_qnx.module_id;
 
@@ -582,7 +660,7 @@ static long diag_ipc_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
                 ret = DIAG_EINVAL;
                 break;
             }
-            ret = fchm_code_detect_switch(detect_switch_info.fchm_info.fchm_id, detect_switch_info.fchm_info.fchm_err_code,
+            ret = diag_fchm_detect_storm_judge(detect_switch_info.fchm_info.fchm_id, detect_switch_info.fchm_info.fchm_err_code,
                                             detect_switch_info.on_off_flag);
             break;
         }
@@ -801,7 +879,7 @@ static const struct file_operations diag_ipc_fops = {
     .compat_ioctl      =    diag_ipc_ioctl,
 };
 
-static int32_t diag_qnx_probe(struct platform_device *pdev) 
+static int32_t diag_qnx_probe(struct platform_device *pdev)
 {
     int32_t ret;
     ret = diag_probe(pdev);
@@ -943,6 +1021,7 @@ int32_t diag_rt_handle_thread_init(void)
     if (osal_thread_id(&g_diag_info->ncf_event_handle_thread) == 0U) {
         memset(&attr, 0, sizeof(attr));
         snprintf(attr.name, sizeof(attr.name), "ncf_handler");
+        attr.stack_size = FUSA_QNX_THREAD_STACK_SIZE;
         ret = osal_thread_init(&g_diag_info->ncf_event_handle_thread, &attr, diag_ncf_handler_thread, NULL);
         if (ret < 0) {
                 osal_pr_err("fusa diag create %s thread failed\n", attr.name);
@@ -959,6 +1038,7 @@ int32_t diag_rt_handle_thread_init(void)
     if (osal_thread_id(&g_diag_info->cf_event_handle_thread) == 0U) {
         memset(&attr, 0, sizeof(attr));
         snprintf(attr.name, sizeof(attr.name), "cf_handler");
+        attr.stack_size = FUSA_QNX_THREAD_STACK_SIZE;
         ret = osal_thread_init(&g_diag_info->cf_event_handle_thread, &attr, diag_cf_handler_thread, NULL);
         if (ret < 0) {
                 osal_pr_err("fusa diag create %s thread failed\n", attr.name);

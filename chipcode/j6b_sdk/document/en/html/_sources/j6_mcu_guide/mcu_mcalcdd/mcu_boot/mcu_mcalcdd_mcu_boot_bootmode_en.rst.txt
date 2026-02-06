@@ -11,7 +11,7 @@ Serial NonSecure Boot
 
 In Serial NonSecure Boot, the BootRom directly loads the SBL image, which sequentially loads the SPL and MCU images. The MCU image initiates the SPL, and the SPL image guides the Acore Boot.
 
-.. image:: media_en/Nonsecure_Serial.png
+.. image:: media_en/Nonsecure_Serial_en.png
     :align: center
 
 Flash NonSecure Boot
@@ -27,7 +27,7 @@ Serial Secure Boot
 
 In Serial Secure Boot mode, the BootRom first loads the HSM firmware, which then loads the SBL image. The SBL image loads the SPL and MCU images in sequence. The MCU image starts the SPL, and the SPL image guides the Acore Boot.
 
-.. image:: media_en/Secure_Serial.png
+.. image:: media_en/Secure_Serial_en.png
     :align: center
 
 Flash Secure Boot

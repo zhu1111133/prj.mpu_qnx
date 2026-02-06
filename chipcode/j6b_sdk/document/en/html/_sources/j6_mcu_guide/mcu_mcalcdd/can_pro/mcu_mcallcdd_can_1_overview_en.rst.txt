@@ -52,12 +52,12 @@ File List
 - McalCdd\\Can_Pro\\inc\\Can_Lld_Ip.h
 - McalCdd\\Can_Pro\\inc\\Can_Lld_Ip_Irq.h
 - McalCdd\\Can_Pro\\inc\\Can_Lld_Ip_Types.h
-- Config\\McalCdd\\gen_matrix_A\\Can\\src\\Can_PBcfg.c
-- Config\\McalCdd\\gen_matrix_A\\Can\\src\\Can_Lld_Ip_PBcfg.c
-- Config\\McalCdd\\gen_matrix_A\\Can\\inc\\Can_Cfg.h
-- Config\\McalCdd\\gen_matrix_A\\Can\\inc\\Can_PBcfg.h
-- Config\\McalCdd\\gen_matrix_A\\Can\\inc\\Can_Lld_Ip_Cfg.h
-- Config\\McalCdd\\gen_matrix_A\\Can\\inc\\Can_Lld_Ip_PBcfg.h
+- Config\\McalCdd\\gen_xxx\\Can\\src\\Can_PBcfg.c
+- Config\\McalCdd\\gen_xxx\\Can\\src\\Can_Lld_Ip_PBcfg.c
+- Config\\McalCdd\\gen_xxx\\Can\\inc\\Can_Cfg.h
+- Config\\McalCdd\\gen_xxx\\Can\\inc\\Can_PBcfg.h
+- Config\\McalCdd\\gen_xxx\\Can\\inc\\Can_Lld_Ip_Cfg.h
+- Config\\McalCdd\\gen_xxx\\Can\\inc\\Can_Lld_Ip_PBcfg.h
 
 File Diagram
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -64,7 +64,7 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="1.10. Summary of J6X Flash Usage" href="j6_sysdev_mcu_8_flash_usage_en.html" />
+    <link rel="next" title="1.10. J6X Flash Usage Summary" href="j6_sysdev_mcu_8_flash_usage_en.html" />
     <link rel="prev" title="1.8. Flash Partition Table" href="j6_sysdev_mcu_6_flash_partition_en.html" />
   
    
@@ -346,7 +346,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_mcu_8_flash_usage_en.html" class="md-nav__link">1.10. Summary of J6X Flash Usage</a>
+      <a href="j6_sysdev_mcu_8_flash_usage_en.html" class="md-nav__link">1.10. J6X Flash Usage Summary</a>
       
     
     </li>
@@ -369,7 +369,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       
     
     </li></ul>
@@ -379,6 +379,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -516,7 +523,7 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
 <section id="sbl-build-related-file-modification">
 <h4 id="sbl-build-related-file-modification"><span class="section-number">1.9.2.2.2. </span>SBL Build-Related File Modification<a class="headerlink" href="#sbl-build-related-file-modification" title="Link to this heading">¶</a></h4>
 <p>Change Bin_StartAddr in mcu/Build/Autosar/build_config/J6B/boot.yaml to the new address:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Bin_StartAddr:<span class="w"> </span>0x0CD97400
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Bin_StartAddr:<span class="w"> </span>0x3FE00000
 </pre></div>
 </div>
 <p>Change load_address、entry_address in mcu/Build/Autosar/package_tools/boot/pack_flash_img_j6b.py to the new address:</p>
@@ -527,7 +534,7 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
 </pre></div>
 </div>
 <p>Change entry_address in mcu/Build/Autosar/package_tools/boot/sbl_hpack_j6b.py to the new address:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">entry_address</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0cd97400
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">entry_address</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FE00000
 </pre></div>
 </div>
 </section>
@@ -536,13 +543,13 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
 <span id="id3"></span><h3 id="log-region-adjustment"><span class="section-number">1.9.2.3. </span>LOG Region Adjustment<a class="headerlink" href="#log-region-adjustment" title="Link to this heading">¶</a></h3>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>If the LOG region needs to be expanded, the SBL region must also be adjusted accordingly. For modifications to the SBL, refer to the previous sections.</p>
+<p>If the LOG area needs to be expanded, then the SBL area should also be adjusted simultaneously. For the modifications to the SBL, please refer to <a class="reference internal" href="#sbl-region-adjustment"><span class="std std-ref">SBL Region Adjustment</span></a>.</p>
 </div>
 <p>The 8K LOG region is planned as follows: the first 6K is used to store logs, 1K is used to store the index, and the remaining 1K is reserved for shell input commands. Therefore, this involves modifying code files related to logs and the shell.</p>
 <section id="log-code-modification">
 <h4 id="log-code-modification"><span class="section-number">1.9.2.3.1. </span>Log Code Modification<a class="headerlink" href="#log-code-modification" title="Link to this heading">¶</a></h4>
 <p>Modify the <cite>MCU_LOG_ADDR</cite> macro definition address in <cite>mcu/Service/Log/Common/inc/Log_Acore.h</cite> to the new address:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCU_LOG_ADDR (0x0CDD7400)</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCU_LOG_ADDR (0x3FFE6000U)</span>
 </pre></div>
 </div>
 </section>
@@ -586,12 +593,12 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
             </a>
           
           
-            <a href="j6_sysdev_mcu_8_flash_usage_en.html" title="1.10. Summary of J6X Flash Usage"
+            <a href="j6_sysdev_mcu_8_flash_usage_en.html" title="1.10. J6X Flash Usage Summary"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.10. </span>Summary of J6X Flash Usage </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.10. </span>J6X Flash Usage Summary </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -609,7 +616,7 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

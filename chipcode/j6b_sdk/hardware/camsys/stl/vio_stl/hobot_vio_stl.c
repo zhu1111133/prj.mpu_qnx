@@ -150,18 +150,17 @@ static void vio_fusa_check_rback_error(void __iomem *base_addr, const struct vio
 			break;
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_01
 		writel(val, base_addr + reg->sfr_offset);
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+		vio_warn("module_id(%d) %s the value from register 0x%x != which write 0x%x, retry(%d)",
+				vio_get_module_id((u64)base_addr, reg->reg_name), reg->reg_name, rb_value, val, i);
 	}
 
-	if (i > 0u) {
-		vio_warn("%s the value from register 0x%x != which write 0x%x, retry(%d)",
-				reg->reg_name, vio_hw_get_reg(base_addr, reg), val, i);
-		if (i == FUSA_RBACK_TIMES) {
-			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
-			module_id = vio_get_module_id((u64)base_addr, reg->reg_name);
-			ret = diag_send_event_software(module_id, (u16)EventId_RBackErr, (u8)CF_LEVEL, (u8)EventStaFail);
-			if (ret < 0)
-				vio_err("%s diagnose_send_event failed\n", __func__);
-		}
+	if (i == FUSA_RBACK_TIMES) {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+		module_id = vio_get_module_id((u64)base_addr, reg->reg_name);
+		ret = diag_send_event_software(module_id, (u16)EventId_RBackErr, (u8)CF_LEVEL, (u8)EventStaFail);
+		if (ret < 0)
+			vio_err("%s diagnose_send_event failed\n", __func__);
 	}
 }
 #ifdef __QNX__

@@ -162,7 +162,11 @@ static int32_t deserial_fop_release(struct inode *pinode, struct file *pfile)
 	int32_t minor = (int32_t)iminor(pinode);
 	struct deserial_device_s *des = deserial_dev_by_minor(minor);
 	struct os_dev *dev = &des->osdev;
+#if defined __linux__
 	cur_pid = (int32_t)osal_get_pid();
+#elif defined __QNX__
+	cur_pid = pfile->peer_pid;
+#endif
 
 	for (i = 0; (uint32_t)i < DESERIAL_LINK_NUM_MAX; i++) {
 		if (des->link[i].init_by_pid == cur_pid) {
@@ -200,8 +204,11 @@ static long deserial_fop_ioctl(struct file *pfile, uint32_t cmd, unsigned long a
 	int32_t ret;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct deserial_device_s *des = (struct deserial_device_s *)pfile->private_data;
-
+#if defined __linux__
 	ret = deserial_device_ioctl(des, cmd, arg);
+#elif defined __QNX__
+	ret = deserial_device_ioctl(des, cmd, arg, pfile->peer_pid);
+#endif
 	return ret;
 }
 

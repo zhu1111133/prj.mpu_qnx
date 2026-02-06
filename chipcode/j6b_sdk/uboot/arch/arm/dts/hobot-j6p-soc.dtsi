@@ -183,7 +183,7 @@
 			refclk-mode = <0>;/* 0:internal; 1:external; */
 			xpcs-speed = <0 0 0 5000 10000 10000>; /*gmac0, gmac1, gmac2, xgmac0, xgmac1, xgmac2*/
 			hobot-txeq = <0 0 0 1 2 4>; /* gmac0/1/2 xgmac0/1/2 tx equalization control*/
-			hobot-vboost = <0 0 0 5 5 5>; /*gmac0/1/2 xgmac0/1/2*/
+			hobot-vboost = <5 5 5 5 5 5>; /*gmac0/1/2 xgmac0/1/2*/
 			#address-cells = <2>;
 			#size-cells = <2>;
 			ranges;

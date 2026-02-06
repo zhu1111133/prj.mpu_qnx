@@ -540,6 +540,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -943,6 +950,7 @@ info_type, void *info);</p>
 <li><p>HB_VIO_ISP_IMG_INFO： 获取ISP 图像信息。</p></li>
 <li><p>HB_VIO_PYM_V2_IMG_INFO： 获取pym各个层的图像信息，J6X不支持。</p></li>
 <li><p>HB_VIO_PYM_V3_IMG_INFO： 获取pym各个层的图像信息。</p></li>
+<li><p>HB_VIO_GDC_BUF_INFO： 获取gdc输入输出buffer的信息。</p></li>
 </ul>
 <p>【示例代码】</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>VIO_INFO_TYPE_E<span class="w"> </span><span class="nv">info_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>HB_VIO_PYM_V3_IMG_INFO<span class="p">;</span>
@@ -960,6 +968,12 @@ vio_gtest_dbg<span class="o">(</span><span class="s2">"pym layer(%d)info.buf cou
 <span class="w">   </span>pym_info<span class="o">[</span>pym_layer<span class="o">]</span>.buf_count,
 <span class="w">   </span>pym_info<span class="o">[</span>pym_layer<span class="o">]</span>.width,
 <span class="w">   </span>pym_info<span class="o">[</span>pym_layer<span class="o">]</span>.height<span class="o">)</span><span class="p">;</span>
+vio_buf_info_t<span class="w"> </span><span class="nv">gdc_buf_info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="m">0</span><span class="o">}</span><span class="p">;</span>
+<span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_vio_get_param<span class="o">(</span>pipeline,<span class="w"> </span>HB_VIO_GDC_BUF_INFO,<span class="w"> </span><span class="o">(</span>void<span class="w"> </span>*<span class="o">)(</span><span class="p">&amp;</span>gdc_buf_info<span class="o">))</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="o">(</span>ret<span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+<span class="w">   </span>vio_gtest_dbg<span class="o">(</span><span class="s2">"hb_vio_get_param failed with returned value: %d.\n"</span>,<span class="w"> </span>ret<span class="o">)</span><span class="p">;</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span>ret<span class="p">;</span>
+<span class="o">}</span>
 </pre></div>
 </div>
 </section>
@@ -2577,6 +2591,7 @@ uint32_t *cfg_buf, uint64_t cfg_size);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。</p></li>
+<li><p>[IN] uint32_t gdc_id：gdc硬件标识号，取值0或1(J6B只支持0)。</p></li>
 <li><p>[IN] uint32_t *cfg_buf：gdc cfg bin的buf。</p></li>
 <li><p>[IN] uint64_t cfg_size：gdc cfg bin文件的大小，取值范围1到65536。</p></li>
 </ul>
@@ -2667,6 +2682,7 @@ int32_t rotate);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。</p></li>
+<li><p>[IN] uint32_t gdc_id：gdc硬件标识号，取值0或1(J6B只支持0)。</p></li>
 <li><p>[IN] hb_vio_buffer_t *src_img_info：需要处理gdc的buffer信息，数据结构参考 <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a> 。</p></li>
 <li><p>[OUT] hb_vio_buffer_t *dst_img_info：gdc处理完成的图片信息，数据结构参考 <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a> 。</p></li>
 <li><p>[IN] int32_t rotate：表示需要处理的旋转角度，支持角度0，90，180，270。</p></li>
@@ -2677,6 +2693,7 @@ int32_t rotate);</p>
 <li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vio-return"><span class="std std-ref">VIO 返回值说明</span></a> 。</p></li>
 </ul>
 <p>【功能描述】</p>
+<p>使能gdc进行处理（gdc offline模式使用，运行前需要设置gdc对应cfg bin，J6B只支持gdc id 0）。此API不推荐使用，可用hb_vio_run_gdc替换。</p>
 <p>【示例代码】见 <a class="reference internal" href="#gdc-sample1-code"><span class="std std-ref">示例代码</span></a> 。</p>
 <p>差异点如下：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pthread_mutex_lock<span class="o">(</span><span class="p">&amp;</span>GdcTest_lock<span class="o">)</span><span class="p">;</span>
@@ -2697,6 +2714,7 @@ int32_t rotate);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。</p></li>
+<li><p>[IN] uint32_t gdc_id：gdc硬件标识号，取值0或1(J6B只支持0)。</p></li>
 <li><p>[IN] const gdc_config_t *gdc_cfg：用户自定义的gdc配置，layout json文件的输入输出不需要16bit对齐，但是这里需要保证输入和输出的宽的16bit对齐，数据结构参考 <a class="reference internal" href="#gdc-config-t"><span class="std std-ref">gdc_config_t</span></a> 。</p></li>
 <li><p>[IN] hb_vio_buffer_t *src_img_info：需要处理gdc的buffer信息，数据结构参考 <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a> 。</p></li>
 <li><p>[OUT] hb_vio_buffer_t *dst_img_info：gdc处理完成的图片信息，数据结构参考 <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a> 。</p></li>
@@ -2708,6 +2726,7 @@ int32_t rotate);</p>
 <li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vio-return"><span class="std std-ref">VIO 返回值说明</span></a> 。</p></li>
 </ul>
 <p>【功能描述】</p>
+<p>使能gdc进行处理（gdc offline模式使用，并传入cfg bin 参数，J6B只支持gdc id 0）。</p>
 <p>【示例代码】</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>TEST_F<span class="o">(</span>VpmGdcTest,<span class="w"> </span>gdc_process_adv<span class="o">)</span>
 <span class="o">{</span>
@@ -4397,19 +4416,14 @@ isp_module_ctrl_u *mod_ctrl);</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>api_test_hb_isp_module_control<span class="o">(</span>VpmISPApiTest,<span class="w"> </span>vpm_api_test_hb_isp_module_control<span class="o">)</span>
 <span class="o">{</span>
 
+<span class="w">        </span>isp_module_ctrl_u<span class="w"> </span>unModCtrl<span class="p">;</span>
+<span class="w">        </span>isp_module_ctrl_u<span class="w"> </span>get_unModCtrl<span class="p">;</span>
 
-<span class="w">        </span>std::cout<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"TEST_F VpmIspTest vpm_isp_file_raw_feedback"</span><span class="w"> </span><span class="s">&lt;&lt; std::endl;</span>
-<span class="s">        isp_module_ctrl_u unModCtrl;</span>
-<span class="s">        isp_module_ctrl_u get_unModCtrl;</span>
-
-<span class="s">        //ASSERT_EQ(hb_cam_init(cam_index, cam_cfg_file), 0);</span>
-<span class="s">        ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);</span>
-<span class="s">        ASSERT_EQ(hb_vio_st</span>art_pipeline<span class="o">(</span>pipe_id<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
-<span class="w">        </span>//ASSERT_EQ<span class="o">(</span>hb_cam_start<span class="o">(</span>pipe_id<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
+<span class="w">        </span>ASSERT_EQ<span class="o">(</span>hb_vio_init<span class="o">(</span>vio_cfg_file<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
+<span class="w">        </span>ASSERT_EQ<span class="o">(</span>hb_vio_start_pipeline<span class="o">(</span>pipe_id<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
 
 <span class="w">        </span>//<span class="w"> </span>not<span class="w"> </span>set_module_control
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_get_module_control<span class="o">(</span><span class="m">0</span>,<span class="w"> </span><span class="p">&amp;</span>unModCtrl<span class="o">)</span>,<span class="w"> </span>HB_SUCCESS<span class="o">)</span><span class="p">;</span>
-<span class="w">        </span>printf<span class="o">(</span><span class="s2">"pipeline = %d, unModCtrl.isp_module_ctrl_reg1.u32Key = %d\n"</span>,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>unModCtrl.isp_module_ctrl_reg1.u32Key<span class="o">)</span><span class="p">;</span>
 
 <span class="w">        </span>//<span class="w"> </span>normal
 <span class="w">        </span>unModCtrl.isp_module_ctrl_reg1.u32Key<span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb967ffe4<span class="p">;</span>
@@ -4423,20 +4437,15 @@ isp_module_ctrl_u *mod_ctrl);</p>
 <span class="w">        </span>unModCtrl.isp_module_ctrl_reg2.bitBypassPFCorrection<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span>
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_set_module_control<span class="o">(</span><span class="m">0</span>,<span class="w"> </span><span class="p">&amp;</span>unModCtrl<span class="o">)</span>,<span class="w"> </span>HB_SUCCESS<span class="o">)</span><span class="p">;</span>
 
-<span class="w">        </span>TEST_OBJECTIVES<span class="o">(</span><span class="s2">"set&amp;get unModCtrl eq NULL"</span><span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_set_module_control<span class="o">(</span><span class="m">0</span>,<span class="w"> </span>NULL<span class="o">)</span>,<span class="w"> </span>-HB_VIO_ISP_NULL_POINTER<span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_get_module_control<span class="o">(</span><span class="m">0</span>,<span class="w"> </span>NULL<span class="o">)</span>,<span class="w"> </span>-HB_VIO_ISP_NULL_POINTER<span class="o">)</span><span class="p">;</span>
 
-<span class="w">        </span>TEST_OBJECTIVES<span class="o">(</span><span class="s2">"pipeline_id eq 24"</span><span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_set_module_control<span class="o">(</span><span class="m">24</span>,<span class="w"> </span><span class="p">&amp;</span>unModCtrl<span class="o">)</span>,<span class="w"> </span>-HB_VIO_ISP_ILLEGAL_PARAM<span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_get_module_control<span class="o">(</span><span class="m">24</span>,<span class="w"> </span><span class="p">&amp;</span>unModCtrl<span class="o">)</span>,<span class="w"> </span>-HB_VIO_ISP_ILLEGAL_PARAM<span class="o">)</span><span class="p">;</span>
 
-<span class="w">        </span>TEST_OBJECTIVES<span class="o">(</span><span class="s2">"pipeline_id uninitialized"</span><span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_set_module_control<span class="o">(</span><span class="m">7</span>,<span class="w"> </span><span class="p">&amp;</span>unModCtrl<span class="o">)</span>,<span class="w"> </span>-HB_VIO_ISP_NOT_INIT<span class="o">)</span><span class="p">;</span>
 
-<span class="w">        </span>//ASSERT_EQ<span class="o">(</span>hb_cam_stop<span class="o">(</span>pipe_id<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>ASSERT_EQ<span class="o">(</span>hb_vio_stop_pipeline<span class="o">(</span>pipe_id<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
-<span class="w">        </span>//ASSERT_EQ<span class="o">(</span>hb_cam_deinit<span class="o">(</span>cam_index<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>ASSERT_EQ<span class="o">(</span>hb_vio_deinit<span class="o">()</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
 
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_set_module_control<span class="o">(</span><span class="m">0</span>,<span class="w"> </span><span class="p">&amp;</span>unModCtrl<span class="o">)</span>,<span class="w"> </span>-HB_VIO_ISP_NOT_INIT<span class="o">)</span><span class="p">;</span>
@@ -5389,7 +5398,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 </pre></div>
 </div>
 <p>关于时钟源的选择详见 <a class="reference internal" href="../../j6_sysdev/timesync/j6_sysdev_global_time.html#global-time"><span class="std std-ref">全局时间源配置</span></a>。</p>
-<p>关于trig_tv的详细说明见 <a class="reference internal" href="../../j6_sysdev/exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN_qnx.html#lpwm-trigger-time"><span class="std std-ref">LPWM trigger 时间</span></a>。</p>
+<p>关于trig_tv的详细说明见 <a class="reference internal" href="../../j6_sysdev/exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#lpwm-trigger-time"><span class="std std-ref">LPWM trigger 时间</span></a>。</p>
 <p><strong>chn_img_info_s</strong></p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">chn_img_info_s</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">width</span><span class="p">;</span><span class="c1">//图像数据宽度</span>
@@ -6476,7 +6485,7 @@ module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>1、yuv data-&gt;pym-&gt;yuv data。</p>
 <p>2、yuv data-&gt;gdc-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image8" src="../../_images/image813.png"/></p>
+<p><img alt="image8" src="../../_images/image815.png"/></p>
 </section>
 <section id="id20">
 <h3 id="id20"><span class="section-number">2.1.5.2. </span>单路视频流模式<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
@@ -6484,7 +6493,7 @@ module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>1、sensor-&gt;cim-&gt;isp-&gt;pym-&gt;yuv data。</p>
 <p>2、sensor-&gt;cim-&gt;isp-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image9" src="../../_images/image916.png"/></p>
+<p><img alt="image9" src="../../_images/image917.png"/></p>
 </section>
 <section id="id21">
 <h3 id="id21"><span class="section-number">2.1.5.3. </span>多路视频流模式<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
@@ -6492,7 +6501,7 @@ module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>1、sensor-&gt;cim-&gt;isp-&gt;pym-&gt;yuv data。</p>
 <p>2、sensor-&gt;cim-&gt;isp-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image10" src="../../_images/image1012.png"/></p>
+<p><img alt="image10" src="../../_images/image1013.png"/></p>
 <p>更多软件通路的流程也和单路流程一样，用pipe_id区分相关的API调用。</p>
 </section>
 <section id="id22">
@@ -6502,7 +6511,7 @@ module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>2、sensor-&gt;cim-&gt;isp-&gt;pym-&gt;yuv data-&gt;gdc-&gt;yuv data。</p>
 <p>3、sensor-&gt;cim-&gt;isp-&gt;yuv data-&gt;gdc-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image11" src="../../_images/image1117.png"/></p>
+<p><img alt="image11" src="../../_images/image1119.png"/></p>
 </section>
 </section>
 </section>

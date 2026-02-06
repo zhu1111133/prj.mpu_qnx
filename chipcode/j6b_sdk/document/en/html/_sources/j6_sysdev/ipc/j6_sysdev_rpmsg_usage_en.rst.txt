@@ -61,7 +61,7 @@ Sysfs Debug Nodes (Acore Side)
 Statistic Debug Nodes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-It prints statistical communication information, including send_frame_count, recv_frame_count, and recv_frame_count.
+It prints statistical communication information, including send_frame_count, recv_frame_count .eg.
 
 [Node Path]
 
@@ -75,7 +75,7 @@ It prints statistical communication information, including send_frame_count, rec
 .. code:: bash
 
 	#Count received and sent data for the service channel.
-	#Print statistical information for dcore0_rpmsg_op, including:
+	#Print statistical information for dcore0_rpmsg_op, including valid value and struct debug_statistics:
 	struct debug_statistics {
 		int32_t send_frame_count;
 		int32_t send_nonblock_fail_count;

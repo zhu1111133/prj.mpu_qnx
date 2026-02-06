@@ -124,7 +124,7 @@ A核控制MCU OTA流程
 用户自定义的功能只需在上述的callback函数中做相应的功能实现即可，对应的代码文件位于Service/HouseKeeping/OtaFlash/src/OtaFlash_UserFun.c 文件中。
 
 - 对于同步的操作，callback函数中执行完，直接返回执行结果即可。
-- 对于异步的操作，callback函数也是支持的，下面的示例代码中，以异步的Fls_Read操作为例，当Fls_Read操作没有执行完，可直接返回E_Ret_Pending状态，在下一次的周期性task调用OtaFlash_MainFunction时，callback会被再次调用，直至callback函数调用返回 E_Ret_Success或者E_Ret_Fail
+- 对于异步的操作，callback函数也是支持的，下面的示例代码中，以异步的Fls_Read操作为例，当Fls_Read操作没有执行完，可直接返回E_Ret_Pending状态，在下一次的周期性task调用OtaFlash_MainFunction时，callback会被再次调用，直至callback函数调用返回 E_Ret_Success或者E_Ret_Fail。
 
 .. code-block:: C
 

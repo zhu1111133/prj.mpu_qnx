@@ -54,12 +54,12 @@ kernel
       Jan 01 03:21:56.602               logtest.26992717                 high      0  ALOG: [E] alog_test********4********
       Jan 01 03:21:56.602               logtest.26992717                  low      0  ALOG: [V] alog_test*ALOG test end***
 
-mcu
+MCU
 -----------
 
 1. 推荐直接使用LogSync接口。
 
-dsp
+DSP
 -----------
 
 1. 推荐使用DSP_ERR、DSP_WARN、DSP_INFO、DSP_DBG接口。

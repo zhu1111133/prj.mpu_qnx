@@ -16,23 +16,23 @@
 #include <sys/poll.h>
 #include <pm_runtime.h>
 #include <hb_hwspinlock.h>
+#include <ratelimit.h>
 
 // common
 #if !defined __read_mostly
 #define __read_mostly
 #endif
 
-struct ratelimit_state {
-	int lock;
-	int		interval;
-	int		burst;
-	int		printed;
-	int		missed;
-	unsigned long	begin;
-	unsigned long	flags;
-};
-#if !defined __ratelimit
-#define __ratelimit(state) (0)
+static inline int ___ratelimit(struct ratelimit_state *rs, const char *func)
+{
+	return __ratelimit(rs, func);
+}
+
+#undef __ratelimit
+#define __ratelimit(state) ___ratelimit(state, __func__)
+
+#if !defined access_ok
+#define access_ok(...) (0)
 #endif
 
 // module

@@ -66,6 +66,7 @@
 #[uid=0 gid=0 perms=755] /lib/dll/screen-gles2blt.so=${DEPLOY_ROOTFS_DIR}/lib/dll/screen-gles2blt.so
 [type=link] /lib/libhbcanhal.so=libhbcanhal.so.1
 [uid=0 gid=0 perms=644] /lib/libbpu.so.2=${DEPLOY_ROOTFS_DIR}/lib/libbpu.so.2
+[type=link] /lib/libbpu.so=libbpu.so.2
 [uid=0 gid=0 perms=644] /lib/libvdsp.so.1=${DEPLOY_ROOTFS_DIR}/lib/libvdsp.so.1
 [type=link] /lib/libmax9295.so=libmax9295.so.1
 [type=link] /lib/libpersistency.so=libpersistency.so.1
@@ -95,7 +96,6 @@
 #[uid=0 gid=0 perms=644] /lib/devb-ufs-hobot-j6x.so=${DEPLOY_ROOTFS_DIR}/lib/devb-ufs-hobot-j6x.so
 [uid=0 gid=0 perms=644] /lib/libota_common.so.1=${DEPLOY_ROOTFS_DIR}/lib/libota_common.so.1
 [uid=0 gid=0 perms=644] /lib/libgdcbin.so.1=${DEPLOY_ROOTFS_DIR}/lib/libgdcbin.so.1
-[uid=0 gid=0 perms=644] /lib/libbpu.so=${DEPLOY_ROOTFS_DIR}/lib/libbpu.so.2
 [type=link] /lib/libhpatchz.so=libhpatchz.so.1
 [uid=0 gid=0 perms=644] /lib/chagall.bin=${DEPLOY_ROOTFS_DIR}/lib/chagall.bin
 [type=link] /lib/libsecure_storage.so=libsecure_storage.so.1
@@ -380,10 +380,11 @@
 [type=link] /lib/libavcodec.so=libavcodec.so.59
 [type=link] /lib/libmailbox_stl.so.1=libmailbox_stl.so
 #[uid=0 gid=0 perms=755] /sbin/devb-ufs=${DEPLOY_ROOTFS_DIR}/sbin/devb-ufs
+[uid=0 gid=0 perms=755] /sbin/hb_a520_sbist=${DEPLOY_ROOTFS_DIR}/sbin/hb_a520_sbist
+[uid=0 gid=0 perms=755] /sbin/cpupower=${DEPLOY_ROOTFS_DIR}/sbin/cpupower
 [uid=0 gid=0 perms=755] /sbin/watchdog=${DEPLOY_ROOTFS_DIR}/sbin/watchdog
 [uid=0 gid=0 perms=755] /sbin/bpu=${DEPLOY_ROOTFS_DIR}/sbin/bpu
 [uid=0 gid=0 perms=644] /lib/firmware/bpu_apm.bin=${DEPLOY_ROOTFS_DIR}/lib/firmware/bpu_apm.bin
-[uid=0 gid=0 perms=755] /sbin/spi-dwc-hobotj6x=${DEPLOY_ROOTFS_DIR}/sbin/spi-dwc-hobotj6x
 [uid=0 gid=0 perms=755] /sbin/io-usb-otg=${DEPLOY_ROOTFS_DIR}/sbin/io-usb-otg
 [uid=0 gid=0 perms=755] /sbin/route=${DEPLOY_ROOTFS_DIR}/sbin/route
 [uid=0 gid=0 perms=755] /sbin/stl_service=${DEPLOY_ROOTFS_DIR}/sbin/stl_service
@@ -402,6 +403,7 @@
 [uid=0 gid=0 perms=755] /sbin/tee-supplicant-qnx.sh=${DEPLOY_ROOTFS_DIR}/sbin/tee-supplicant-qnx.sh
 [uid=0 gid=0 perms=755] /sbin/tee-supplicant-emu-rpmb=${DEPLOY_ROOTFS_DIR}/sbin/tee-supplicant-emu-rpmb
 [uid=0 gid=0 perms=755] /sbin/bl31_log=${DEPLOY_ROOTFS_DIR}/sbin/bl31_log
+[uid=0 gid=0 perms=755] /sbin/ddr_version=${DEPLOY_ROOTFS_DIR}/sbin/ddr_version
 [uid=0 gid=0 perms=755] /sbin/usb=${DEPLOY_ROOTFS_DIR}/sbin/usb
 [uid=0 gid=0 perms=755] /sbin/videosys=${DEPLOY_ROOTFS_DIR}/sbin/videosys
 [uid=0 gid=0 perms=755] /sbin/boardinfo=${DEPLOY_ROOTFS_DIR}/sbin/boardinfo
@@ -510,6 +512,7 @@
 [type=link] /lib/libboardinfo.so=libboardinfo.so.1
 [uid=0 gid=0 perms=644] /lib/libboardinfo.so.1=${DEPLOY_ROOTFS_DIR}/lib/libboardinfo.so.1
 [uid=0 gid=0 perms=755] /bin/hobot-log-rename.py=${DEPLOY_ROOTFS_DIR}/bin/hobot-log-rename.py
+[uid=0 gid=0 perms=755] /bin/hobot-optee-reefs-reinit.sh=${DEPLOY_ROOTFS_DIR}/bin/hobot-optee-reefs-reinit.sh
 [uid=0 gid=0 perms=755] /bin/hrut_log_utils=${DEPLOY_ROOTFS_DIR}/bin/hrut_log_utils
 [type=link] /usr/bin/python3=python3.11
 [uid=0 gid=0 perms=755] /usr/bin/python3.11=${DEPLOY_ROOTFS_DIR}/usr/bin/python3.11

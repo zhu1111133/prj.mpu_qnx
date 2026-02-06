@@ -13,9 +13,7 @@ function pack_j6p()
 	cp -rf ${PART_CRYPT_KEY_PATH} ${pack_dir}/
 
 	# hpack hsm hsmrca
-	cp -rf ${SRC_HBBIN_DIR}/hsm/j6p/hsm_j6p_keymgt_v2 ${pack_dir}
-	sed -i 's#../../../../device/horizon/j6p/#../#' ${pack_dir}/hsm_j6p_keymgt_v2/xml/j6p_cmd_info.xml
-	sed -i 's#../../../../device/horizon/j6p/#../#' ${pack_dir}/hsm_j6p_keymgt_v2/xml/j6p_file_info.xml
+	cp -rf ${SRC_HBBIN_DIR}/hsm ${pack_dir}
 
 	# efuse map
 	cp -rf ${HB_PKG_MISC_TOOLS_PATH}/provision_tool/efusemap_parse_tool ${pack_dir}
@@ -27,9 +25,7 @@ function pack_j6p()
 	cp ${TARGET_DEPLOY_DIR}/img/keyimage_ohp.json ${pack_dir}/keyimage_tools/
 
 	# fpt ivt/xspicp
-	cp -rf ${SRC_HBBIN_DIR}/fpt_input_key ${pack_dir}/
-	sed -i 's#../../../device/horizon/j6p/#../../#' ${pack_dir}/fpt_input_key/hpack/xml/j6p/j6p_file_info.xml
-	sed -i 's#KEY_PATH=.*#KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/keys/#' ${pack_dir}/fpt_input_key/hpack/mk_pkg_input_key.sh
+	cp -rf ${SRC_HBBIN_DIR}/fpt ${pack_dir}/
 
 	# nor img add header
 	mkdir -p ${pack_dir}/nor_img

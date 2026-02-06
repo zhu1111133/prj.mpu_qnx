@@ -10,6 +10,7 @@
 		lpwm0 = &lpwm0;
 		vcon0= &vin_vcon0;
 		vcon4= &vin_vcon4;
+		vcon6= &vin_vcon6;
 		mipiphy = &mipi_phy;
 		mipihost0 = &mipi_host0;
 		mipihost4 = &mipi_host4;
@@ -257,6 +258,16 @@
 			status = "okay";
 		};
 
+		vin_vcon6: vcon@6 {
+			compatible = "hobot,vin-vcon";
+			type = <0>;
+			bus = <2>;
+			tx_phy = <1 0>;
+			/* pinctrl-names = "default"; */
+			/* pinctrl-0 = <&vcon4_gpios_func>; */
+			status = "okay";
+		};
+
 		vin_node0: vin_node0 {
 				compatible = "hobot,j6-vin_node";
 				id = <0>;
@@ -290,7 +301,7 @@
 				reset-names = "idu0_rst";
 				clocks =  <&clk_62p5m>,
 					 <&clk_62p5m>,
-					 <&clk_62p5m>;
+					  <&scmi_smc_clk CLK_IDX_ISP_D2_CLK>;
 				clock-names = "idu_apb", "idu_axi", "idu_dpi";
 
 				idu0_out: port {

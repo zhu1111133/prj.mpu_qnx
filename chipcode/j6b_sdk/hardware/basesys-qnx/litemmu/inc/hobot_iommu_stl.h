@@ -37,5 +37,7 @@ struct hobot_iommu_stl_map {
 
 int32_t hobot_iommu_stl_init(void);
 void hobot_iommu_stl_exit(void);
+int32_t hobot_iommu_stl_init_with_id(uint32_t hw_id);
+int32_t hobot_iommu_stl_deinit_with_id(uint32_t hw_id);
 
 #endif

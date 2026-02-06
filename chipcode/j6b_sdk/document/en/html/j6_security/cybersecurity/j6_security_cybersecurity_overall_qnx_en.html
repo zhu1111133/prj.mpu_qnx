@@ -235,6 +235,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -595,42 +602,49 @@
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">9. Lifecycle</a>
+      <a href="../provision/j6_security_provision-tool_qnx_en.html" class="md-nav__link">9. Provision_Tool Function</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../key_manager/index.html" class="md-nav__link">10. key manager</a>
+      <a href="../lifecycle/index.html" class="md-nav__link">10. Lifecycle</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../hsm_log/index.html" class="md-nav__link">11. hsm log</a>
+      <a href="../key_manager/index.html" class="md-nav__link">11. key manager</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../optee_log/index.html" class="md-nav__link">12. optee log</a>
+      <a href="../hsm_log/index.html" class="md-nav__link">12. hsm log</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">13. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      <a href="../optee_log/index.html" class="md-nav__link">13. optee log</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_debug/index.html" class="md-nav__link">14. Secure Debug</a>
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">14. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">15. Secure Debug</a>
       
     
     </li></ul>
@@ -883,10 +897,10 @@
 <td><p>HSM is an independent security subsystem, and both HSM and HSM Firmware serve as the Root of Trust for J6. The HSM cannot be accessed externally and only receives external security service requests through IPC.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Secure Domain</p></td>
-<td><p>Secure Domain refers to the secure world outside of HSM. It encompasses A78 processor operating in the secure state, R52+ processor of the MCU, other Masters and slaves configured as Secure, as well as secure firmware, operating systems and other components that are part of the secure environment.</p></td>
+<td><p>Secure Domain refers to the secure world outside of HSM. It encompasses Acore processor operating in the secure state, R52+ processor of the MCU, other Masters and slaves configured as Secure, as well as secure firmware, operating systems and other components that are part of the secure environment.</p></td>
 </tr>
 <tr class="row-even"><td><p>Non-Secure Domain</p></td>
-<td><p>Non-Secure Domain represents the Normal world outside of HSM. It encompasses A78 processor operating in the Non-Secure state, along with other Masters and slaves configured as Non-Secure, as well as non-secure firmware, operating systems and other components that do not belong to the secure environment.</p></td>
+<td><p>Non-Secure Domain represents the Normal world outside of HSM. It encompasses Acore processor operating in the Non-Secure state, along with other Masters and slaves configured as Non-Secure, as well as non-secure firmware, operating systems and other components that do not belong to the secure environment.</p></td>
 </tr>
 </tbody>
 </table>
@@ -915,7 +929,7 @@
 </tr>
 <tr class="row-odd"><td><p>Acore EL1</p></td>
 <td><p>OS Kernel</p></td>
-<td><p>Linux Kernel supports the standard tee driver.</p></td>
+<td><p>OS Kernel supports the standard tee driver.</p></td>
 </tr>
 <tr class="row-even"><td><p>Acore SEL0</p></td>
 <td><p>Optee-OS Userspace</p></td>
@@ -994,7 +1008,7 @@ This solution encompasses not only the conventional information security softwar
 <td><p>Horizon provides solutions</p></td>
 </tr>
 <tr class="row-even"><td><p>Operating System Security</p></td>
-<td><p>Introducing the security policy based on Linux.</p></td>
+<td><p>Introducing the security policy based on OS.</p></td>
 <td><p>Horizon provides solutions</p></td>
 </tr>
 </tbody>
@@ -1016,7 +1030,7 @@ Similarly, the BootMode can be disabled through the eFuse bits located in the cu
 <h2 id="boot-mode"><span class="section-number">1.3.2. </span>Boot Mode<a class="headerlink" href="#boot-mode" title="Link to this heading">¶</a></h2>
 <section id="bootmode1">
 <h3 id="bootmode1"><span class="section-number">1.3.2.1. </span>BootMode1<a class="headerlink" href="#bootmode1" title="Link to this heading">¶</a></h3>
-<img alt="" class="align-center" src="../../_images/image72.png"/>
+<img alt="" class="align-center" src="../../_images/image73.png"/>
 <p>BootMode1 is the standard boot method:</p>
 <ol class="arabic simple">
 <li><p>The HSM Boot ROM guides the HSM Firmware to load.</p></li>
@@ -1026,7 +1040,7 @@ Similarly, the BootMode can be disabled through the eFuse bits located in the cu
 </section>
 <section id="bootmode3">
 <h3 id="bootmode3"><span class="section-number">1.3.2.2. </span>BootMode3<a class="headerlink" href="#bootmode3" title="Link to this heading">¶</a></h3>
-<img alt="" class="align-center" src="../../_images/image82.png"/>
+<img alt="" class="align-center" src="../../_images/image83.png"/>
 <p>BootMode3 is a boot method that bypasses the HSM Firmware:</p>
 <ol class="arabic simple">
 <li><p>The HSM Boot ROM directly guides the Host SBL to boot.</p></li>
@@ -1038,7 +1052,7 @@ Similarly, the BootMode can be disabled through the eFuse bits located in the cu
 <h2 id="levels-of-verification"><span class="section-number">1.3.3. </span>Levels of verification<a class="headerlink" href="#levels-of-verification" title="Link to this heading">¶</a></h2>
 <img alt="" class="align-center" src="../../_images/j6b_secureboot.png"/>
 <ol class="arabic simple">
-<li><p>Bootrom is responsible for loading IVT and HSCP and authenticating them using HCK; Bootrom loads hsmfw and decrypts and verifies it using HRK.</p></li>
+<li><p>Bootrom is responsible for loading IVF, IVT and HSCP, and authenticating them using HCK. Bootrom loads hsmfw and decrypts and verifies it using HRK.</p></li>
 <li><p>HSMFW is responsible for loading FPT and authenticating it using HCK; HSMFW loads the keyimage and uses HUK to decrypt and authenticate it.</p></li>
 <li><p>hsmfw is responsible for loading sbl and decrypting and authenticating it using HUK2.</p></li>
 <li><p>SBL is responsible for loading MCU FW and decrypting and authenticating it using HUK4.</p></li>
@@ -1100,7 +1114,7 @@ After Provision:  Mcu/SPL Firmware on the Flash filesystem is re-encrypted using
 <h2 id="one-device-one-key"><span class="section-number">1.4.3. </span>One Device One Key<a class="headerlink" href="#one-device-one-key" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>J6X supports customers to use the provision tool to complete the burning of one machine, one password for huk.</p></li>
-<li><p>HUK supports the following generation methods: custom data input or invoking the TRNG inside HSM to generate random numbers. Customers can choose whether HUK adopts a unique key for each device according to their needs.</p></li>
+<li><p>HUK/HRK supports the following generation methods: custom data input or invoking the TRNG inside HSM to generate random numbers. Customers can choose whether HUK/HRK adopts a unique key for each device according to their needs.</p></li>
 <li><p>It is worth noting that currently Horizon only provides the function of using the provision_tool tool to burn huk into one machine one password. As for how to manage and use these one machine one password keys, customers need to customize and develop according to their own business functions.</p></li>
 </ol>
 </section>
@@ -1114,11 +1128,11 @@ After Provision:  Mcu/SPL Firmware on the Flash filesystem is re-encrypted using
 <p>J6 supports two authentication modes for debugging: one is based on password comparison, and the other is based on symmetric algorithms. Customers can select the specific authentication method by setting the Debug_Method_Select in eFuse.</p>
 <section id="password-comparison-authentication">
 <h3 id="password-comparison-authentication"><span class="section-number">1.5.1.1. </span>Password Comparison Authentication<a class="headerlink" href="#password-comparison-authentication" title="Link to this heading">¶</a></h3>
-<p>In this method, a password is input through the JTAG interface and compared with the password permanently stored in the eFuse. If they match, authentication is successful. For the specific process, please refer to the Security Debugging section in the Information Security Guide Manual (To Be Supplemented).</p>
+<p>In this method, a password is input through the JTAG interface and compared with the password permanently stored in the eFuse. If they match, authentication is successful.</p>
 </section>
 <section id="symmetric-challenge-response-authentication">
 <h3 id="symmetric-challenge-response-authentication"><span class="section-number">1.5.1.2. </span>Symmetric Challenge-Response Authentication<a class="headerlink" href="#symmetric-challenge-response-authentication" title="Link to this heading">¶</a></h3>
-<p>This method offers a higher level of security. During the authentication process, HSM generates and outputs a random nonce internally. The external debugger must then encrypt this nonce using a debug key and input the encrypted result. HSM performs the same encryption operation internally. If the encrypted results match, authentication is successful. For the specific process, please refer to the Security Debugging section in the Information Security Guide Manual (To Be Supplemented).</p>
+<p>This method offers a higher level of security. During the authentication process, HSM generates and outputs a random nonce internally. The external debugger must then encrypt this nonce using a debug key and input the encrypted result. HSM performs the same encryption operation internally. If the encrypted results match, authentication is successful.</p>
 </section>
 </section>
 <section id="debug-key">
@@ -1159,7 +1173,7 @@ After Provision:  Mcu/SPL Firmware on the Flash filesystem is re-encrypted using
 <img alt="" class="align-center" src="../../_images/tee.png"/>
 <p>Note:</p>
 <ol class="arabic simple">
-<li><p>J6X currently supports Linux as the OS for the normal world, with tee-supplicant and libteec directly adopting open-source TEE solutions.</p></li>
+<li><p>J6X currently supports OS as the OS for the normal world, with tee-supplicant and libteec directly adopting open-source TEE solutions.</p></li>
 <li><p>J6X currently supports Optee OS as the Trust OS for the secure world.</p></li>
 <li><p>J6X supports customers adopting the CA/TA development model to customize their own TrustApps. The REE can access cryptographic algorithms and other services of the HSM through the TEE via the CA/TA model.</p></li>
 </ol>
@@ -1175,13 +1189,13 @@ After Provision:  Mcu/SPL Firmware on the Flash filesystem is re-encrypted using
 <ol class="arabic simple">
 <li><p>Provided by the Arm Cryptographic Extension (hereinafter referred to as ARM-CE).</p></li>
 </ol>
-<p>ARM-CE provides AES symmetric encryption/decryption and SHA2 hashing algorithms within the Linux kernel. Users can also use the open-source libkcapi library to invoke these algorithms.</p>
+<p>ARM-CE provides AES symmetric encryption/decryption and SHA2 hashing algorithms within the OS kernel. Users can also use the open-source libkcapi library to invoke these algorithms.</p>
 <ol class="arabic simple" start="2">
 <li><p>Provided by the Hardware Security Module (HSM).</p></li>
 </ol>
 <p>HSM contains a crypto provider that supports invoking symmetric algorithms, hashing algorithms, asymmetric algorithms, key agreement algorithms, and more using hardware encryption/decryption engines.</p>
 <p>Users can invoke HSM algorithms using the openssl standard API or libhb_crypto. libhb_crypto is used to supplement some algorithm types that are not currently supported by openssl, such as ECIES, and others.</p>
-<img alt="" class="align-center" src="../../_images/crypto.png"/>
+<img alt="" class="align-center" src="../../_images/crypto_qnx.png"/>
 <p>TEE cryptographic algorithms can refer to  <a class="reference internal" href="../crypto_algo/j6_security_crypto_algo_interface_qnx_en.html"><span class="doc">J6X Cryptographic Algorithms</span></a>。</p>
 </section>
 <section id="secure-memory-configuration">
@@ -1218,7 +1232,7 @@ After Provision:  Mcu/SPL Firmware on the Flash filesystem is re-encrypted using
 <li><p>Freeze Service: Controls hibernation/wakeup, main reset, power down, etc.</p></li>
 <li><p>Fusa: Reports NCF (Non-Conformance Failure), error injection, and other fault conditions.</p></li>
 <li><p>A/B/R Slot: Manages and switches between A, B, and Recovery slots.</p></li>
-<li><p>Secure Boot: Loads keyimage, boots the SBL (Secondary Boot Loader), and supports USB/UART boot.</p></li>
+<li><p>Secure Boot: Loads keyimage, boots the SBL (Secondary Boot Loader), and supports CAN/UART boot.</p></li>
 <li><p>Secure Debug: Enables authentication-based access between HSM and HOST for debugging.</p></li>
 <li><p>Provision: Factory tooling that includes customer Efuse programming, HSM FW/HSM RCA/Keyimage upgrades, and brick recovery.</p></li>
 </ol>
@@ -1286,7 +1300,7 @@ The planning for kernel vulnerability repairs after product delivery will be agr
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

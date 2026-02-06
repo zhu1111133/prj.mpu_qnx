@@ -6,6 +6,23 @@ echo "/etc/init.d/pre_shutdown.sh"
 stl_service_tool -F 10 -o 2
 sync
 
+BOARD_NAME_FILE="/sys/class/boardinfo/board_name"
+TARGET_BOARD="J6B_EVM_PLUS_V1.0"
+
+if [ -f "$BOARD_NAME_FILE" ]; then
+	current_board=$(cat "$BOARD_NAME_FILE" | tr -d ' \n')
+
+	if [ "$current_board" = "$TARGET_BOARD" ]; then
+		ifconfig dwceqos0 down
+	else
+		ifconfig dwceqos0 down
+		ifconfig dwceqos1 down
+	fi
+else
+	echo "boardname $BOARD_NAME_FILE not exist"
+fi
+
+
 killall -s SIGKILL -f wdtkick
 killall -s SIGKILL -f dumper
 

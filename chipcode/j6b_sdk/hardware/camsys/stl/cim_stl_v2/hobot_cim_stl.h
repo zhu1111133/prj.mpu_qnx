@@ -118,6 +118,7 @@
 #define CIM_DEC_STL_OFFSET          		0x900u
 #define CIM_CPD_STL_OFFSET          		0x900u
 #define CIM_FIFO_DMA_STL_OFFSET 			0x300u
+#define CIM_FIFO_CH_STL_OFFSET				0x2Cu
 
 enum cim_stl_reg_e {
 	CIM_PASSWORD,

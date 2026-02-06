@@ -23,6 +23,7 @@
 #include "hb_vin_data_info.h"
 #include "hb_vpm_data_info.h"
 #include "hb_vio_interface.h"
+#include "hbn_vpf_data_info.h"
 #include "hb_mem_mgr.h"
 
 #define RUN_OK  (0)
@@ -339,6 +340,8 @@ static int gdc_cfg_bin_gen(const char *layout_file, char* config_file, void **cf
     char* json = NULL;
     FILE* file = NULL;
     param_t gdc_param = {0};
+    vio_buf_info_t gdc_buf_info = {0};
+    uint32_t stride_multiplier = 1u;
 
     if (layout_file == NULL || config_file == NULL || cfg_buf == NULL || config_size == NULL) {
         gdc_print_err("Invalid parameter: layout_file(%p), config_file(%p), cfg_buf(%p), config_size(%p),\n",
@@ -397,6 +400,31 @@ static int gdc_cfg_bin_gen(const char *layout_file, char* config_file, void **cf
 
     if(wnd_num == 0) {
         gdc_print_err("Warning: no windows are specified.\n");
+        ret = RUN_ERR;
+        goto clean;
+    }
+
+    ret = hb_vio_get_param(g_gdc_default_pipe, HB_VIO_GDC_BUF_INFO, (void *)(&gdc_buf_info));
+    if (ret != 0) {
+        gdc_print_err("hb_vio_get_param failed with returned value: %d.\n", ret);
+        ret = RUN_ERR;
+        goto clean;
+    }
+
+    if (gdc_buf_info.ibuf.buf_num > 0 && gdc_buf_info.ibuf.buf[0].format != MEM_PIX_FMT_NV12) {
+        stride_multiplier = 2u;
+    }
+
+    if (gdc_buf_info.ibuf.buf_num < 1 || gdc_buf_info.obuf.buf_num < 1 ||
+        gdc_buf_info.ibuf.buf[0].stride < gdc_param.in.w * stride_multiplier || gdc_buf_info.ibuf.buf[0].vstride < gdc_param.in.h ||
+        gdc_buf_info.obuf.buf[0].stride < gdc_param.out.w * stride_multiplier || gdc_buf_info.obuf.buf[0].vstride < gdc_param.out.h) {
+        gdc_print_err("buffer size is less than gdcbin required size, "
+		      "ibuf size: %dx%d, buf_num: %d; obuf size: %dx%d, buf_num: %d; "
+		      "gdcbin ibuf size: %dx%d, obuf size: %dx%d.",
+		      gdc_buf_info.ibuf.buf[0].stride, gdc_buf_info.ibuf.buf[0].vstride, gdc_buf_info.ibuf.buf_num,
+		      gdc_buf_info.obuf.buf[0].stride, gdc_buf_info.obuf.buf[0].vstride, gdc_buf_info.obuf.buf_num,
+		      gdc_param.in.w, gdc_param.in.h,
+		      gdc_param.out.w, gdc_param.out.h);
         ret = RUN_ERR;
         goto clean;
     }

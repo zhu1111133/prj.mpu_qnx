@@ -219,6 +219,18 @@ s32 vio_subdev_qbuf(struct vio_subdev *vdev, const struct frame_info *frameinfo)
 }
 EXPORT_SYMBOL(vio_subdev_qbuf);
 
+static void vio_clear_vctx_event(struct vio_subdev *vdev, u32 ctx_index)
+{
+	struct vio_video_ctx *vctx = NULL;
+
+	if (ctx_index < VIO_MAX_SUB_PROCESS) {
+		vctx = vdev->vctx[ctx_index];
+		if (vctx != NULL) {
+			vctx->event = VIO_FRAME_NONE;
+			vio_dbg("[%s][C%d] %s: clear event done", vdev->name, ctx_index, __func__);
+		}
+	}
+}
 /**
  * @NO{S09E05C01}
  * @ASIL{B}
@@ -252,6 +264,7 @@ s32 vio_subdev_dqbuf(struct vio_subdev *vdev, struct frame_info *frameinfo)
 	framemgr = vdev->cur_fmgr;
 	vnode = vdev->vnode;
 	vio_e_barrier_irqs(framemgr, flags);/*PRQA S 2996*/
+	vio_clear_vctx_event(vdev, frameinfo->bit_map);
 	frame = peek_frame(framemgr, FS_COMPLETE);
 	if (frame != NULL) {  /*first process to fetch buffer*/
 		trans_frame(framemgr, frame, FS_USED);
@@ -318,6 +331,7 @@ s32 vio_push_buf_to_next(struct vio_subdev *vdev)
 	if (next_vdev != NULL) {
 		vnode = next_vdev->vnode;
 		if (osal_test_bit((u32)VIO_NODE_START, &vnode->state)) {
+			frameinfo.bit_map = INVALID_CTX_INDEX;
 			ret = vio_subdev_dqbuf(vdev, &frameinfo);
 			ret = vio_subdev_qbuf(next_vdev, &frameinfo);
 		}
@@ -359,6 +373,7 @@ s32 vio_return_buf_to_prev(struct vio_subdev *vdev)
 	if (pre_vdev != NULL) {
 		vnode = pre_vdev->vnode;
 		if (osal_test_bit((u32)VIO_NODE_START, &vnode->state)) {
+			frameinfo.bit_map = INVALID_CTX_INDEX;
 			ret = vio_subdev_dqbuf(vdev, &frameinfo);
 			ret = vio_subdev_qbuf(pre_vdev, &frameinfo);
 		}

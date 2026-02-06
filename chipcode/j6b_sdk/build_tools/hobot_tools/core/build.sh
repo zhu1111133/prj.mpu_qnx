@@ -177,6 +177,9 @@ function update_system_version()
 		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
 	fi
 	if [ "$qnx" = "y" ]; then
+		if [ ! -d "${HR_TOP_DIR}/install/etc/" ]; then
+			mkdir -p ${HR_TOP_DIR}/install/etc/
+		fi
 		if [ ! -f "${HR_TOP_DIR}/install/etc/version" ]; then
 			touch "${HR_TOP_DIR}/install/etc/version"
 		fi
@@ -433,16 +436,9 @@ function build_misc
 	fi
 	${HB_PKG_MISC_TOOLS_PATH}/xmodem_tools/build.sh
 }
-function build_img
-{
-	if [[ "$1" == "--help" ]]; then
-		echo "Usage: build.sh [docker] img <part_name>"
-		echo "part_name=uboot_a, boot_a, all disk ... etc."
-		echo "(e.g.) make disk.img, run \"build.sh img disk\""
-		return
-	fi
 
-    echo "==========Start build diskimg==========="
+function build_gpt
+{
 	if [ "$qnx" = "y" ]; then
 		PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
 		update_system_version
@@ -455,6 +451,24 @@ function build_img
 		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/runtime_config ] || [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/hb-fstab ]; then
 			update_runtime_config
 		fi
+	fi
+	# parse partition table for OTA build
+	GPTParse.py -p
+}
+
+function build_img
+{
+	if [[ "$1" == "--help" ]]; then
+		echo "Usage: build.sh [docker] img <part_name>"
+		echo "part_name=uboot_a, boot_a, all disk ... etc."
+		echo "(e.g.) make disk.img, run \"build.sh img disk\""
+		return
+	fi
+
+    echo "==========Start build diskimg==========="
+
+	if [ "$qnx" = "y" ]; then
+		PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
 	fi
 
 	partitions.py -m "${@:1}"
@@ -575,6 +589,12 @@ function build_preaction
 		if [ ! -d "${HR_TOP_DIR}/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu" ]; then
 			dpkg-deb -x ${HR_TOP_DIR}/out/host/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb ${HR_TOP_DIR}/out/host/toolchain/
 		fi
+		if [ -f "${HR_TOP_DIR}/prebuilt/toolchain/arm-none-eabi-gcc_14.2.1_amd64.deb" ]; then
+			cp ${HR_TOP_DIR}/prebuilt/toolchain/arm-none-eabi-gcc_14.2.1_amd64.deb ${HR_TOP_DIR}/out/host/toolchain/
+			if [ ! -d "${HR_TOP_DIR}/out/host/toolchain/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi" ]; then
+				dpkg-deb -x ${HR_TOP_DIR}/out/host/toolchain/arm-none-eabi-gcc_14.2.1_amd64.deb ${HR_TOP_DIR}/out/host/toolchain/
+			fi
+		fi
 	fi
 }
 
@@ -585,6 +605,11 @@ function build_module
 		echo "part_name=uboot, kernel, hbutils ... etc."
 		echo "(e.g.) compile kernel, run \"build.sh module kernel\""
 		return
+	fi
+
+	gpt_name=`basename $GPT_CONFIG`
+	if [ ! -f "${PRODUCT_IMAGE_DIR}/$gpt_name" ];then
+		build_gpt
 	fi
 
 	echo "==========Start build $1 module==========="
@@ -636,6 +661,8 @@ function build_all
 		return
 	fi
 
+	build_gpt
+
 	export HR_BUILD_ALL_FROM_TOP="true"
 	# List relationship information
 	echo "============================================"
@@ -686,6 +713,7 @@ function build_disk
 		return
 	fi
 
+	build_gpt
 	export HR_BUILD_ALL_FROM_TOP="true"
 	# List relationship information
 	echo "============================================"

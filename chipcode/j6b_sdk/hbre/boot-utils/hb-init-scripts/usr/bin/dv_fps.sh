@@ -110,17 +110,17 @@ LOGR()
 
 # args.
 for arg in $*; do
-	if [ "${arg}" == "-h"  ]; then
+	if [[ "${arg}" == "-h"  ]]; then
 		usage
 		exit 0
-	elif [ "${arg:0:2}" == "-f"  ]; then
+	elif [[ "${arg:0:2}" == "-f"  ]]; then
 		FPS="${arg:2}"
-	# elif [ "${arg:0:2}" == "-t"  ]; then
+	# elif [[ "${arg:0:2}" == "-t"  ]]; then
 	# 	SEPT="${arg:2}"
-	elif [ "${arg:0:2}" == "-w"  ]; then
+	elif [[ "${arg:0:2}" == "-w"  ]]; then
 		if [ -z "${arg:2}" ]; then
 			WARN_ASOK=y
-		elif [ "${arg:2:1}" == "-" ]; then
+		elif [[ "${arg:2:1}" == "-" ]]; then
 			WARN_ASOK=y
 			if [ ! -z "${arg:3}" ]; then
 				FPS_WARN="${arg:3}"
@@ -128,13 +128,13 @@ for arg in $*; do
 		else
 			FPS_WARN="${arg:2}"
 		fi
-	# elif [ "${arg}" == "-W"  ]; then
+	# elif [[ "${arg}" == "-W"  ]]; then
 	# 	WARN_ASERR=y
-	elif [ "${arg}" == "-n"  ]; then
+	elif [[ "${arg}" == "-n"  ]]; then
 		FPS_PARSE=
-	# elif [ "${arg}" == "-s"  ]; then
+	# elif [[ "${arg}" == "-s"  ]]; then
 	# 	SERR=y
-	# elif [ "${arg}" == "-S"  ]; then
+	# elif [[ "${arg}" == "-S"  ]]; then
 	# 	SOUT=y
 	# 	SERR=y
 	elif [ "${arg//./}" != "${arg}" ]; then
@@ -148,7 +148,7 @@ for arg in $*; do
 		fi
 	elif [ -z "${arg//[0-9]/}" ]; then
 		RUNT=${arg}
-	elif [ "${arg:0:1}" == "-"  ]; then
+	elif [[ "${arg:0:1}" == "-"  ]]; then
 		echo "** not support ${arg}"
 		exit 1
 	else

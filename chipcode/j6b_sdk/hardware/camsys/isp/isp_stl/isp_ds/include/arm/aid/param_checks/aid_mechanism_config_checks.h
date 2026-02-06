@@ -54,7 +54,7 @@ static inline aid_error_t aid_check_mechanism_config( const aid_mechanism_config
         }
     }
 
-    // valid = valid && ( cfg->out_buffer_base_addr != cfg->raw_buffer_base_addr );
+    valid = valid && ( cfg->out_buffer_base_addr != cfg->raw_buffer_base_addr );
 
     return valid ? AID_SUCCESS : AID_ERR_INVALID_PARAMETER;
 }

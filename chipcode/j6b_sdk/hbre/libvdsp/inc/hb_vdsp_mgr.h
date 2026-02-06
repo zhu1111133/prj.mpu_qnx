@@ -49,6 +49,26 @@ extern "C" {
 #define HB_VDSP_ERR_RBTREE_CREATE_NODE				(-27)
 #define HB_VDSP_ERR_RBTREE_INSERT_NODE				(-28)
 #define HB_VDSP_ERR_RBTREE_SEARCH_NODE				(-29)
+#define HB_VDSP_ERR_MSG_NOT_ENABLE				(-30)
+#define HB_VDSP_ERR_MSG_TIMEOUT					(-31)
+#define HB_VDSP_ERR_MSG_INVALID					(-32)
+#define HB_VDSP_ERR_MSG_ABORT					(-33)
+#define HB_VDSP_ERR_MSG_IPCF_SEND_FAIL				(-34)
+#define HB_VDSP_ERR_MSG_IPCF_RECV_FAIL				(-35)
+#define HB_VDSP_ERR_MSG_IPCF_RECV_OVERFLOW			(-36)
+
+enum hb_vdsp_msg_status {
+	HB_VDSP_MSG_DISABLED = 0,
+	HB_VDSP_MSG_IDLE = 1,
+	HB_VDSP_MSG_BUSY = 2,
+};
+
+struct hb_vdsp_user_msg {
+	uint32_t pid;
+	uint32_t msg_type;
+	uint64_t timestamp;
+	uint8_t msg_data[0];
+};
 
 /**
  * @NO{S05E06C01I}
@@ -101,6 +121,35 @@ int32_t hb_vdsp_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch);
  * @design
  */
 int32_t hb_vdsp_start(int32_t dsp_id, int32_t timeout, const char* pathname);
+
+/**
+ * @NO{S05E06C01I}
+ * @ASIL{B}
+ * @brief start vdsp with enable msg mode
+ *
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
+ * @param[in] timeout: timeout
+ *			  =0:asynchronous start
+ *			  <0:synchronous start, unlimited waiting
+ *			  >0:synchronous start, wait time(ms)
+ * @param[in] pathname: vdsp image path(length<256) & name(length<256)
+ *			NULL: use default path & name
+ *
+ * @retval HB_VDSP_OK: successful
+ * @retval HB_VDSP_PARAM_INVALID: invalid params
+ * @retval HB_VDSP_ERR_NOT_INITED: get vdsp mgr error
+ * @retval HB_VDSP_START_IOCTL_ERR: ioctl error
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_vdsp_start_with_msg_mode(int32_t dsp_id, int32_t timeout, const char* pathname);
 
 /**
  * @NO{S05E06C01I}
@@ -425,6 +474,151 @@ int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t *vd
  * @design
  */
 int32_t hb_vdsp_mmu_unmap(int32_t dsp_id, uint64_t va);
+
+/**
+ * @NO{S05E06C01I}
+ * @ASIL{B}
+ * @brief query string by errcode
+ *
+ * @param[in] errcode: error code
+ *
+ * @retval error string
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 0.0.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+const char* hb_vdsp_strerror(int32_t errcode);
+
+/**
+ * @NO{S05E06C01I}
+ * @ASIL{B}
+ * @brief create msg connection
+ *
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
+ *
+ * @retval HB_VDSP_OK: successful
+ * @retval HB_VDSP_ERR_NOT_INITED: vdsp not init
+ * @retval HB_VDSP_ERR_MSG_INVALID: ioctl failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 0.0.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_vdsp_msg_connection_create(int32_t dsp_id);
+
+/**
+ * @NO{S05E06C01I}
+ * @ASIL{B}
+ * @brief destroy msg connection
+ *
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
+ *
+ * @retval HB_VDSP_OK: successful
+ * @retval HB_VDSP_ERR_NOT_INITED: vdsp not init
+ * @retval HB_VDSP_ERR_MSG_INVALID: ioctl failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 0.0.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_vdsp_msg_connection_destroy(int32_t dsp_id);
+
+/**
+ * @NO{S05E06C01I}
+ * @ASIL{B}
+ * @brief check whether have user msg is running
+ *
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
+ * @param[out] msg_status HB_VDSP_MSG_DISABLED: msg mode is disable status
+ *                        HB_VDSP_MSG_IDLE: idle status
+ *                        HB_VDSP_MSG_BUSY: busy status
+ *
+ * @retval HB_VDSP_OK: get msg status successful
+ * @retval HB_VDSP_PARAM_INVALID: invalid param
+ * @retval HB_VDSP_ERR_NOT_INITED: vdsp not init
+ * @retval HB_VDSP_ERR_MSG_INVALID: ioctl failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 0.0.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_vdsp_get_msg_status(int32_t dsp_id, int32_t *msg_status);
+
+/**
+ * @NO{S05E06C01I}
+ * @ASIL{B}
+ * @brief send msg to vdsp core
+ *
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
+ * @param[in] user_msg: need to send msg @hb_vdsp_user_msg
+ * @param[in] msg_size: msg size to send
+ *
+ * @retval HB_VDSP_OK: send successful
+ * @retval HB_VDSP_ERR_NOT_INITED: vdsp not init
+ * @retval HB_VDSP_ERR_INSUFFICIENT_MEM: memory alloc fail
+ * @retval HB_VDSP_ERR_MSG_NOT_ENABLE: msg mode not enable
+ * @retval HB_VDSP_ERR_MSG_IPCF_SEND_FAIL: ipcf send fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 0.0.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_vdsp_msg_send(int32_t dsp_id, const struct hb_vdsp_user_msg *user_msg, size_t msg_size);
+
+/**
+ * @NO{S05E06C01I}
+ * @ASIL{B}
+ * @brief recv msg reply from vdsp core
+ *
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
+ * @param[out] user_msg: store msg reply @hb_vdsp_user_msg
+ * @param[in] timeout: <0 infinite timeout, 0 return immediately, >0 maximum wait ms
+ *
+ * @retval >= sizeof(user_msg): successful, received msg size
+ * @retval HB_VDSP_ERR_NOT_INITED: vdsp not init
+ * @retval HB_VDSP_ERR_INSUFFICIENT_MEM: memory alloc fail
+ * @retval HB_VDSP_ERR_MSG_NOT_ENABLE: msg mode not enable
+ * @retval HB_VDSP_ERR_MSG_TIMEOUT: wait recv msg timeout
+ * @retval HB_VDSP_ERR_MSG_ABORT: recv be abort
+ * @retval HB_VDSP_ERR_MSG_INVALID: invalid param
+ * @retval HB_VDSP_ERR_MSG_IPCF_RECV_FAIL: ipcf recv fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 0.0.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_vdsp_msg_recv(int32_t dsp_id, struct hb_vdsp_user_msg *user_msg, size_t msg_size, int32_t timeout);
 
 #ifdef __cplusplus
 }

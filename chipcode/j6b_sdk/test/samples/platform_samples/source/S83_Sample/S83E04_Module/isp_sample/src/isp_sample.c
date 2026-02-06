@@ -320,8 +320,7 @@ int main(int argc, char *argv[])
 		}
 
 		pipe_id[id] = id;
-		ret = pthread_create(&thid[id], NULL, isp_feedback_worker_thread, (void *)(&pipe_id[id]));
-
+		(void)pthread_create(&thid[id], NULL, isp_feedback_worker_thread, (void *)(&pipe_id[id]));
 		isp_print_dbg("pipe(%d)Test isp work thread---running.\n", id);
 	}
 

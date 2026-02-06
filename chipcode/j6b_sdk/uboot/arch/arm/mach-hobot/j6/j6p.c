@@ -21,7 +21,7 @@ typedef enum mmap_region_type {
 	MMAP_LOW_DDR_3,
 	MMAP_LOW_DDR_4,
 	MMAP_HIGH_DDR,
-#if defined(CONFIG_HOBOT_J6E) || defined(CONFIG_HOBOT_J6P)
+#if defined(CONFIG_PCI)
 	MMAP_HIGH_PCIE,
 #endif
 	MMAP_MCU_SRAM,
@@ -73,7 +73,7 @@ static struct mm_region j6p_mem_map[] = {
 		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
 			PTE_BLOCK_INNER_SHARE
 	},
-#if defined(CONFIG_HOBOT_J6E) || defined(CONFIG_HOBOT_J6P)
+#if defined(CONFIG_PCI) 
 	[MMAP_HIGH_PCIE] = {
 		.virt = MMAP_HIGH_PCIE_BASE,
 		.phys = MMAP_HIGH_PCIE_BASE,

@@ -181,6 +181,31 @@ int32_t idu_vnode_close(vnode_entity_t *vnode)
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t idu_get_dpi_clk_rate(hbn_vnode_handle_t vnode_fd, uint64_t *dpiclk_rate)
+{
+	int32_t ret = 0;
+	vpf_ext_ctrl_t ext_ctrl;
+
+	ext_ctrl.id = (uint32_t)DISPLAY_EXT_GET_DPICLK;
+	ext_ctrl.arg = (void *)dpiclk_rate;
+#ifdef __QNX__
+	ext_ctrl.data_size = (int32_t)sizeof(uint64_t);
+#endif
+
+	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_ctrl);
+	if (0 != ret) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+		vpf_err("Failed to get dpi clk rate(ret = %d)\n", ret);
+		return -HB_DISP_GET_DISP_DONE_FAIL;
+	}
+
+	vpf_dbg("get dpi clk rate(ret = %lld)\n", *dpiclk_rate);
+
+	return 0;
+}
+
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 hbn_vnode_handle_t idu_vnode_init(void *idu)
@@ -192,6 +217,8 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 	hbn_vnode_handle_t vnode_magic_id;
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	hbn_buf_alloc_attr_t alloc_attr;
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	uint64_t dpi_clk = 0;
 #endif
 	vnode_entity_t *vnode = NULL;
 
@@ -229,6 +256,31 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 	memcpy(&g_disp_cfg[disp_cfg->disp_id], disp_cfg, sizeof(disp_cfg_t));
 	board_info_binding(&g_disp_cfg[disp_cfg->disp_id].board_info, &disp_cfg->output_cfg.dsi_cfg);
 	vnode->priv_data = &g_disp_cfg[disp_cfg->disp_id];
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	idu_get_dpi_clk_rate(vnode_magic_id, &dpi_clk);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (dpi_clk == MAX_PLUS_IDU_PCLK) {
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		disp_cfg->output_cfg.timing.pix_rate = MAX_PLUS_IDU_PCLK / 1000U;
+		ret = idu_cal_timing_param(disp_cfg->output_cfg.width,
+					disp_cfg->output_cfg.height,
+					disp_cfg->output_cfg.csi_tx_cfg.fps,
+					&disp_cfg->output_cfg.timing.pix_rate,
+					&disp_cfg->output_cfg.timing.hbp,
+					&disp_cfg->output_cfg.timing.hfp,
+					&disp_cfg->output_cfg.timing.hs,
+					&disp_cfg->output_cfg.timing.vbp,
+					&disp_cfg->output_cfg.timing.vfp,
+					&disp_cfg->output_cfg.timing.vs);
+		if (ret) {
+			vpf_err("Calculation %dx%d@%d timing param failed\n", disp_cfg->output_cfg.width,
+						disp_cfg->output_cfg.height,
+						disp_cfg->output_cfg.csi_tx_cfg.fps);
+			return ret;
+		}
+	}
+#endif
 
 	ret = hbn_vnode_set_attr(vnode_magic_id, disp_cfg);
 	if (ret < 0) {

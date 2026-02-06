@@ -892,6 +892,21 @@ static int32_t format_imgname(const char *src, char *dst, int32_t buflen) {
 			OTA_LOGINFO("formate_hsmrca_imgname: %s\n",dst);
 			return ret;
 		}
+
+		#ifdef OTA_MCU_SPL_OHP
+		if (NULL != strstr(src, "spl")){
+			/* process  spl */
+			ret = formate_keyimage_imgname(src, dst, buflen);
+			OTA_LOGINFO("formate_imgname: %s\n",dst);
+			return ret;
+		}
+
+		if (NULL != strstr(src, "MCU")){
+			/* process MCU */
+			ret = formate_keyimage_imgname(src, src_copy, buflen);
+			OTA_LOGINFO("formate_imgname: %s\n",dst);
+		}
+		#endif
 	}
 #endif
 

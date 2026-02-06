@@ -25,6 +25,7 @@
 #endif
 #define JPU_HEAP_FLAG ION_HEAP_TYPE_CMA_RESERVED_MASK
 #define osal_jpu_get_dev(i_cdev) osal_list_entry(i_cdev, hb_jpu_dev_t, cdev)
+#define osal_jpu_to_platform_device(__pdev)	to_platform_device(__pdev)
 #define osal_jpu_timeout_ts_get(__timeout_ms) (jiffies + ((__timeout_ms) * (unsigned long)HZ) / 1000UL)
 #define osal_jpu_timeout_ts_arrived(__timeout_ts) (time_after(jiffies, (__timeout_ts)))
 #define osal_jpu_down_killable(__sema)	down_killable(__sema)
@@ -38,6 +39,7 @@
 #include "qnx/osal_waitqueue.h"
 #define JPU_HEAP_FLAG ION_HEAP_CMA_RESERVED_MASK
 #define osal_jpu_get_dev(i_cdev) osal_list_entry(i_cdev, hb_jpu_dev_t, jpu_cdev)
+#define osal_jpu_to_platform_device(__pdev)	osal_list_entry(__pdev, struct platform_device, dev)
 #define osal_jpu_timeout_ts_get(__timeout_ms) (osal_time_get_ns() + (__timeout_ms)*1000000UL)
 #define osal_jpu_timeout_ts_arrived(__timeout_ts) (osal_time_get_ns() > (__timeout_ts))
 #define osal_jpu_down_killable(__sema)	(-EINTR)
@@ -3671,6 +3673,36 @@ static int32_t __init jpu_init_system_irq(struct platform_device *pdev,
 }
 
 #ifdef __linux__
+#if CONFIG_PM_SLEEP
+static int32_t jpu_setup_device_link(const struct platform_device *pdev)
+{
+	struct device_node *iommu_node;
+	struct platform_device *iommu_pdev;
+	struct device_link *iommu_link;
+	iommu_node = of_parse_phandle(pdev->dev.of_node, "iommus", 0);
+	if (iommu_node == NULL) {
+		JPU_ERR_DEV(&pdev->dev, "No iommus phandle found in device tree\n");
+		return -ENODEV;
+	}
+	iommu_pdev = of_find_device_by_node(iommu_node);
+	of_node_put(iommu_node);
+	if (iommu_pdev == NULL) {
+		JPU_ERR_DEV(&pdev->dev, "IOMMU platform device not found\n");
+		return -EPROBE_DEFER;
+	}
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+	iommu_link = device_link_add((struct device *)&pdev->dev, &iommu_pdev->dev,
+			(u32)DL_FLAG_PM_RUNTIME | (u32)DL_FLAG_AUTOREMOVE_CONSUMER);
+	put_device(&iommu_pdev->dev);
+	if (iommu_link == NULL) {
+		JPU_ERR_DEV(&pdev->dev, "failed to setup device link with IOMMU\n");
+		return -ENOMEM;
+	}
+
+	return 0;
+}
+#endif
+
 //coverity[HIS_metric_violation:SUPPRESS]
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
@@ -3735,6 +3767,15 @@ int32_t jpu_init_system_device(const struct platform_device *pdev,
 		jpu_send_diag_error_event((u16)EventIdJPUDevCreateDevErr, (u8)ERR_SEQ_3, 0, __LINE__);
 		return err;
 	}
+
+#if CONFIG_PM_SLEEP
+	err = jpu_setup_device_link(pdev);
+	if (err < 0) {
+		JPU_ERR_DEV(&pdev->dev, "failed to setup device link\n");
+		jpu_destroy_resource(dev);
+		return err;
+	}
+#endif
 
 	return err;
 }
@@ -4090,9 +4131,9 @@ int32_t jpu_remove(struct platform_device *pdev) /* PRQA S 3673 */
 	return 0;
 }
 
-#ifdef __linux__
-#ifdef CONFIG_PM
-static int32_t jpu_suspend(struct device *pdev) /* PRQA S 3673 */
+#ifdef CONFIG_PM_SLEEP
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t jpu_suspend(struct device *pdev) /* PRQA S 3673 */
 {
 	hb_jpu_dev_t *dev;
 
@@ -4100,7 +4141,7 @@ static int32_t jpu_suspend(struct device *pdev) /* PRQA S 3673 */
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	dev = (hb_jpu_dev_t *) platform_get_drvdata(to_platform_device(pdev));
+	dev = (hb_jpu_dev_t *) platform_get_drvdata(osal_jpu_to_platform_device(pdev));
 	// PRQA S 3469,2810,1021,3430,0306,0497 --
 	if (dev == NULL) {
 		JPU_ERR("The jpu dev is NULL!\n");
@@ -4119,8 +4160,8 @@ static int32_t jpu_suspend(struct device *pdev) /* PRQA S 3673 */
 	JPU_INFO_DEV(dev->device, "[-]jpu_suspend leave\n");
 	return 0;
 }
-
-static int32_t jpu_resume(struct device *pdev) /* PRQA S 3673 */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t jpu_resume(struct device *pdev) /* PRQA S 3673 */
 {
 	hb_jpu_dev_t *dev;
 #if defined(CONFIG_HOBOT_FUSA_DIAG)
@@ -4136,7 +4177,7 @@ static int32_t jpu_resume(struct device *pdev) /* PRQA S 3673 */
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	dev = (hb_jpu_dev_t *) platform_get_drvdata(to_platform_device(pdev));
+	dev = (hb_jpu_dev_t *) platform_get_drvdata(osal_jpu_to_platform_device(pdev));
 	// PRQA S 3469,2810,1021,3430,0306,0497 --
 	if (dev == NULL) {
 		JPU_ERR("The jpu dev is NULL!\n");
@@ -4158,8 +4199,9 @@ static int32_t jpu_resume(struct device *pdev) /* PRQA S 3673 */
 #else
 #define    jpu_suspend    NULL
 #define    jpu_resume    NULL
-#endif /* !CONFIG_PM */
+#endif /* !CONFIG_PM_SLEEP */
 
+#ifdef __linux__
 /* Power management */
 static const struct dev_pm_ops jpu_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS((jpu_suspend), (jpu_resume))

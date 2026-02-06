@@ -387,6 +387,7 @@ struct _hobot_j6i2c_t {
 	int16_t				bus_num;
 	uint64_t			to;
 	uint32_t			irq;
+	bool				is_suspend;
 	struct sigevent     intrevent;		/**< i2c interrupt event */
 	struct i2c_bus_recovery_info rinfo;
 #ifdef CONFIG_I2C_DEBUG

@@ -60,8 +60,8 @@ Detailed explanation:
     :widths: 10, 30
 
     "HSM", "HSM is an independent security subsystem, and both HSM and HSM Firmware serve as the Root of Trust for J6. The HSM cannot be accessed externally and only receives external security service requests through IPC."
-    "Secure Domain", "Secure Domain refers to the secure world outside of HSM. It encompasses A78 processor operating in the secure state, R52+ processor of the MCU, other Masters and slaves configured as Secure, as well as secure firmware, operating systems and other components that are part of the secure environment."
-    "Non-Secure Domain", "Non-Secure Domain represents the Normal world outside of HSM. It encompasses A78 processor operating in the Non-Secure state, along with other Masters and slaves configured as Non-Secure, as well as non-secure firmware, operating systems and other components that do not belong to the secure environment."
+    "Secure Domain", "Secure Domain refers to the secure world outside of HSM. It encompasses Acore processor operating in the secure state, R52+ processor of the MCU, other Masters and slaves configured as Secure, as well as secure firmware, operating systems and other components that are part of the secure environment."
+    "Non-Secure Domain", "Non-Secure Domain represents the Normal world outside of HSM. It encompasses Acore processor operating in the Non-Secure state, along with other Masters and slaves configured as Non-Secure, as well as non-secure firmware, operating systems and other components that do not belong to the secure environment."
 
 
 Software Architecture
@@ -80,7 +80,7 @@ Detailed explanation:
     :widths: 10, 15, 45
 
     "Acore EL0", "OS Userspace", "It supports secure storage, OpenSSL, and other external libraries, allowing customers to directly invoke information security-related interfaces such as secure storage and encryption/decryption through these libraries. Additionally, it also enables customers to customize their own CA (Certificate Authority) to fulfill customized functionalities."
-    "Acore EL1", "OS Kernel", "Linux Kernel supports the standard tee driver."
+    "Acore EL1", "OS Kernel", "OS Kernel supports the standard tee driver."
     "Acore SEL0", "Optee-OS Userspace", "It provides Trusted Applications (TAs) for secure storage, encryption, decryption, and other security-related functionalities, which customers can directly use. Additionally, it also supports customers in customizing their own TAs to fulfill specific and customized functionalities."
     "Acore SEL1", "Optee-OS Kernel", "Optee Kernel is an open-source project that includes Horizon' encryption and decryption drivers, key management drivers, and platform-specific Trusted Applications (PTAs) implemented based on the HSM."
     "Acore EL2", "NA", "NA"
@@ -107,7 +107,7 @@ This solution encompasses not only the conventional information security softwar
     "TEE", "TEE (Trusted Execution Environment) encompasses ARM TrustZone, encryption and decryption capabilities, KeyManager, CA/TA (Client Application/Trusted Application), and IPC (Inter-Process Communication).", "Horizon provides solutions"
     "HSM", "It provides services based on hardware engines, including encryption and decryption, key management, TRNG (True Random Number Generator), OTP (One-Time Programmable), IPC (Inter-Process Communication), lifecycle management, rollback protection, and HSM freeze capabilities.", "Horizon provides solutions"
     "MCU Crypto Driver", "On MCU side, interfaces are provided to access HSM services, encompassing both standard Autosar interfaces related to encryption and decryption, as well as non-standard Autosar interfaces for requesting services such as OTA, OTP operations, hibernation/wake-up,etc.", "Horizon provides solutions"
-    "Operating System Security ", "Introducing the security policy based on Linux.", "Horizon provides solutions"
+    "Operating System Security ", "Introducing the security policy based on OS.", "Horizon provides solutions"
 
 
 Secure Boot
@@ -171,7 +171,7 @@ Levels of verification
    :align: center
    :alt:
 
-1. Bootrom is responsible for loading IVT and HSCP and authenticating them using HCK; Bootrom loads hsmfw and decrypts and verifies it using HRK.
+1. Bootrom is responsible for loading IVF, IVT and HSCP, and authenticating them using HCK. Bootrom loads hsmfw and decrypts and verifies it using HRK.
 
 2. HSMFW is responsible for loading FPT and authenticating it using HCK; HSMFW loads the keyimage and uses HUK to decrypt and authenticate it.
 
@@ -246,7 +246,7 @@ One Device One Key
 
 1. J6X supports customers to use the provision tool to complete the burning of one machine, one password for huk.
 
-2. HUK supports the following generation methods: custom data input or invoking the TRNG inside HSM to generate random numbers. Customers can choose whether HUK adopts a unique key for each device according to their needs.
+2. HUK/HRK supports the following generation methods: custom data input or invoking the TRNG inside HSM to generate random numbers. Customers can choose whether HUK/HRK adopts a unique key for each device according to their needs.
 
 3. It is worth noting that currently Horizon only provides the function of using the provision_tool tool to burn huk into one machine one password. As for how to manage and use these one machine one password keys, customers need to customize and develop according to their own business functions.
 
@@ -268,12 +268,12 @@ J6 supports two authentication modes for debugging: one is based on password com
 Password Comparison Authentication
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In this method, a password is input through the JTAG interface and compared with the password permanently stored in the eFuse. If they match, authentication is successful. For the specific process, please refer to the Security Debugging section in the Information Security Guide Manual (To Be Supplemented).
+In this method, a password is input through the JTAG interface and compared with the password permanently stored in the eFuse. If they match, authentication is successful.
 
 Symmetric Challenge-Response Authentication
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This method offers a higher level of security. During the authentication process, HSM generates and outputs a random nonce internally. The external debugger must then encrypt this nonce using a debug key and input the encrypted result. HSM performs the same encryption operation internally. If the encrypted results match, authentication is successful. For the specific process, please refer to the Security Debugging section in the Information Security Guide Manual (To Be Supplemented).
+This method offers a higher level of security. During the authentication process, HSM generates and outputs a random nonce internally. The external debugger must then encrypt this nonce using a debug key and input the encrypted result. HSM performs the same encryption operation internally. If the encrypted results match, authentication is successful.
 
 
 Debug Key
@@ -320,7 +320,7 @@ J6X supports ARM TrustZone technology, with the corresponding software architect
 
 Note:
 
-1. J6X currently supports Linux as the OS for the normal world, with tee-supplicant and libteec directly adopting open-source TEE solutions.
+1. J6X currently supports OS as the OS for the normal world, with tee-supplicant and libteec directly adopting open-source TEE solutions.
 
 2. J6X currently supports Optee OS as the Trust OS for the secure world.
 
@@ -339,7 +339,7 @@ J6X's cryptographic algorithms are divided into two categories:
 
 1. Provided by the Arm Cryptographic Extension (hereinafter referred to as ARM-CE).
 
-ARM-CE provides AES symmetric encryption/decryption and SHA2 hashing algorithms within the Linux kernel. Users can also use the open-source libkcapi library to invoke these algorithms.
+ARM-CE provides AES symmetric encryption/decryption and SHA2 hashing algorithms within the OS kernel. Users can also use the open-source libkcapi library to invoke these algorithms.
 
 2. Provided by the Hardware Security Module (HSM).
 
@@ -347,7 +347,7 @@ HSM contains a crypto provider that supports invoking symmetric algorithms, hash
 
 Users can invoke HSM algorithms using the openssl standard API or libhb_crypto. libhb_crypto is used to supplement some algorithm types that are not currently supported by openssl, such as ECIES, and others.
 
-.. image:: ./media_en/crypto.png
+.. image:: ./media_en/crypto_qnx.png
    :align: center
    :alt:
 
@@ -410,7 +410,7 @@ HSM provides services to the Acore and XCU sides in the form of:
 
 9. A/B/R Slot: Manages and switches between A, B, and Recovery slots.
 
-10. Secure Boot: Loads keyimage, boots the SBL (Secondary Boot Loader), and supports USB/UART boot.
+10. Secure Boot: Loads keyimage, boots the SBL (Secondary Boot Loader), and supports CAN/UART boot.
 
 11. Secure Debug: Enables authentication-based access between HSM and HOST for debugging.
 

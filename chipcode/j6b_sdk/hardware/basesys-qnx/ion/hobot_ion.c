@@ -67,6 +67,8 @@
 
 #define DMA_TRANSFER_TIMEOUT_MS		1000	//1s
 
+#define HOBOT_ION_IN_RANGE(addr, start, len) ((addr) >= (start) && (addr) < ((start) + (len)))
+
 /**
  * Purpose: Store ion device, ion heaps and dma channel information
  * Value: NA
@@ -184,6 +186,112 @@ static struct ion_platform_heap hobot_heaps[] = {
 };
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+static int32_t hobot_ion_dma_transfer_buffer(struct ion_buffer *dst_buffer, struct ion_buffer *src_buffer,
+		dma_addr_t dst, dma_addr_t src, size_t total_size, size_t *transfered_size)
+{
+	int32_t ret;
+	struct ion_buffer *priv_dst_buffer, *priv_src_buffer;
+	size_t dma_copy_size, dst_remain_size, src_remain_size;
+	dma_addr_t dst_start_phys_addr1 = 0, dst_start_phys_addr2 = 0;
+	size_t dst_len1 = 0, dst_len2 = 0;
+	dma_addr_t src_start_phys_addr1 = 0, src_start_phys_addr2 = 0;
+	size_t src_len1 = 0, src_len2 = 0;
+	dma_addr_t sec_dst_phys_addr, sec_src_phys_addr;
+
+	if (IS_ERR(dst_buffer)) {
+		(void)pr_err("%s: error dst buffer ptr:0x%pK\n", __func__, dst_buffer);
+		return -EINVAL;
+	}
+
+	if (IS_ERR(src_buffer)) {
+		(void)pr_err("%s: error src buffer ptr:0x%pK\n", __func__, src_buffer);
+		return -EINVAL;
+	}
+
+	//get dst buffer information
+	ret = dst_buffer->heap->ops->phys(dst_buffer->heap, dst_buffer, &dst_start_phys_addr1, &dst_len1);
+	if (ret != 0) {
+		pr_err("%s: Failed to get dst physical address\n", __func__);
+		return ret;
+	}
+
+	if (dst_buffer->priv_buffer != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		priv_dst_buffer = (struct ion_buffer *)dst_buffer->priv_buffer;
+		ret =dst_buffer->heap->ops->phys(dst_buffer->heap, priv_dst_buffer, &dst_start_phys_addr2, &dst_len2);
+		if (ret != 0) {
+			pr_err("%s: Failed to get dst second buffer physical address\n", __func__);
+			return ret;
+		}
+		dst_len1 -= dst_len2;
+	} else {
+		dst_start_phys_addr2 = dst_start_phys_addr1 + dst_len1;
+	}
+
+	//get src buffer information
+	ret = src_buffer->heap->ops->phys(src_buffer->heap, src_buffer, &src_start_phys_addr1, &src_len1);
+	if (ret != 0) {
+		pr_err("%s: Failed to get src physical address\n", __func__);
+		return ret;
+	}
+
+	if (src_buffer->priv_buffer != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		priv_src_buffer = (struct ion_buffer *)src_buffer->priv_buffer;
+		ret = src_buffer->heap->ops->phys(src_buffer->heap, priv_src_buffer, &src_start_phys_addr2, &src_len2);
+		if (ret != 0) {
+			pr_err("%s: Failed to get src second buffer physical address\n", __func__);
+			return ret;
+		}
+		src_len1 -= src_len2;
+	} else {
+		src_start_phys_addr2 = src_start_phys_addr1 + src_len1;
+	}
+
+	//calculate dst remain size
+	if (HOBOT_ION_IN_RANGE(dst, dst_start_phys_addr1, dst_len1)) {
+		dst_remain_size = (dst_start_phys_addr1 + dst_len1) - dst;
+	} else {
+		sec_dst_phys_addr = dst - dst_start_phys_addr1 - dst_len1 + dst_start_phys_addr2;
+		if (HOBOT_ION_IN_RANGE(sec_dst_phys_addr, dst_start_phys_addr2, dst_len2)) {
+			dst_remain_size = (dst_start_phys_addr2 + dst_len2) - sec_dst_phys_addr;
+		} else {
+			(void)pr_err("%s: invalid dst addr:0x%lx\n", __func__, dst);
+			return -EINVAL;
+		}
+		dst = sec_dst_phys_addr;
+	}
+
+	//calculate src remain size
+	if (HOBOT_ION_IN_RANGE(src, src_start_phys_addr1, src_len1)) {
+		src_remain_size = (src_start_phys_addr1 + src_len1) - src;
+	} else {
+		sec_src_phys_addr = src - src_start_phys_addr1 - src_len1 + src_start_phys_addr2;
+		if (HOBOT_ION_IN_RANGE(sec_src_phys_addr, src_start_phys_addr2, src_len2)) {
+			src_remain_size = (src_start_phys_addr2 + src_len2) - sec_src_phys_addr;
+		} else {
+			(void)pr_err("%s: invalid src addr:0x%lx\n", __func__, src);
+			return -EINVAL;
+		}
+		src = sec_src_phys_addr;
+	}
+
+	dma_copy_size = min(min(dst_remain_size, src_remain_size), total_size);
+	ret = hobot_ion_dma_transfer(dst, src, dma_copy_size);
+	if (ret != 0) {
+		(void)pr_err("%s: failed to dma transfer, dst addr:0x%lx, src addr:0x%lx, size:0x%lx\n",
+				__func__, dst, src, dma_copy_size);
+		return -EINVAL;
+	}
+	*transfered_size = dma_copy_size;
+
+	return ret;
+}
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static int32_t hobot_ion_dma_copy(struct ion_client *client, int32_t dst_handle_id, int32_t src_handle_id,
 		dma_addr_t dst, dma_addr_t src, size_t len)
 {
@@ -191,9 +299,16 @@ static int32_t hobot_ion_dma_copy(struct ion_client *client, int32_t dst_handle_
 	int32_t ret = 0;
 	struct ion_buffer *dst_buffer, *src_buffer;
 	struct ion_handle *dst_handle, *src_handle;
+	size_t remain_size, complete_size;
+	dma_addr_t transfer_src, transfer_dst;
 
 	if (client == NULL) {
 		(void)pr_err("%s: client cannot be null\n", __func__);
+		return -EINVAL;
+	}
+
+	if (len == 0UL) {
+		(void)pr_err("%s: invalid input len:0x%lx\n", __func__, len);
 		return -EINVAL;
 	}
 
@@ -222,22 +337,22 @@ static int32_t hobot_ion_dma_copy(struct ion_client *client, int32_t dst_handle_
 	src_buffer = src_handle->buffer;
 	osal_mutex_unlock(&client->lock);
 
-	if (src_buffer->priv_buffer == NULL) {
-		// the src handle buffer is not alloc from ion or not import
-		if (dst_buffer->priv_buffer != NULL) {
-			//this buffer is sg buffer
-			//ret = hobot_ion_dma_copy_contig2sg(src_buffer, dst_buffer, dst, src, len);
-		} else {
-			//this dst buffer is not sg buffer
-			osal_mutex_lock(&hb_ion->dma_lock);
-			ret = hobot_ion_dma_transfer(dst, src, len);
-			osal_mutex_unlock(&hb_ion->dma_lock);
+	remain_size = len;
+	transfer_src = src;
+	transfer_dst = dst;
+	osal_mutex_lock(&hb_ion->dma_lock);
+	while (remain_size > 0UL) {
+		ret = hobot_ion_dma_transfer_buffer(dst_buffer, src_buffer, transfer_dst,
+				transfer_src, remain_size, &complete_size);
+		if (ret != 0) {
+			(void)pr_err("%s: hobot ion dma transfer failed\n", __func__);
+			break;
 		}
-	} else {
-		// the src handle buffer is alloc from ion
-		//src_buffer = src_handle->buffer;
-		//ret = hobot_ion_dma_copy_sg2contig(src_buffer, dst_buffer, dst, src, len);
+		remain_size -= complete_size;
+		transfer_dst += complete_size;
+		transfer_src += complete_size;
 	}
+	osal_mutex_unlock(&hb_ion->dma_lock);
 	ion_handle_put(dst_handle);
 	ion_handle_put(src_handle);
 
@@ -1119,7 +1234,8 @@ int32_t qnx_common_alloc(struct ion_heap *heap, struct ion_buffer *buffer,
 	}
 
 	MEMLOG(TRACE, "%s <%s:%d> Buffer phys=0x%llx, virt=0x%llx, size=%llu [-]\n", TAG, __FUNCTION__, __LINE__,
-		buffer->priv_phys, buffer->vaddr, buffer->size);
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		buffer->priv_phys, (uint64_t)buffer->vaddr, buffer->size);
 
 	return 0;
 }
@@ -1156,7 +1272,8 @@ int32_t qnx_buffer_map(struct ion_heap *heap, phys_addr_t heap_base,
 	MEMLOG(TRACE, "%s <%s:%d> heap name=%s, len=%lu, flags=%lu [+]\n", TAG, __FUNCTION__, __LINE__,
 		heap->name, len, flags);
 	MEMLOG(TRACE, "%s <%s:%d> heap base:0x%lx, paddr:0x%lx, vaddr_base:0x%lx [+]\n", TAG, __FUNCTION__, __LINE__,
-		heap_base, paddr, buffer->vaddr);
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		heap_base, paddr, (uint64_t)buffer->vaddr);
 
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	buffer->vaddr = (void *)(paddr - heap_base + align);
@@ -1194,7 +1311,8 @@ int32_t qnx_buffer_map(struct ion_heap *heap, phys_addr_t heap_base,
 	}
 
 	MEMLOG(TRACE, "%s <%s:%d> Buffer phys=0x%llx, virt=0x%llx, size=%llu, pid=%d [-]\n", TAG, __FUNCTION__, __LINE__,
-		buffer->priv_phys, buffer->vaddr, buffer->size, buffer->hb_pid);
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		buffer->priv_phys, (uint64_t)buffer->vaddr, buffer->size, buffer->hb_pid);
 
 	return 0;
 }
@@ -1203,7 +1321,8 @@ int32_t qnx_buffer_map(struct ion_heap *heap, phys_addr_t heap_base,
 void qnx_buffer_unmap(struct ion_buffer *buffer)
 {
 	MEMLOG(TRACE, "%s <%s:%d> Buffer phys=0x%llx, virt=0x%llx, size=%llu [+]\n", TAG, __FUNCTION__, __LINE__,
-		buffer->priv_phys, buffer->vaddr, buffer->size);
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		buffer->priv_phys, (uint64_t)buffer->vaddr, buffer->size);
 
 	if (munmap(buffer->vaddr, buffer->size) != 0) {
 		MEMLOG(ERR, "%s <%s:%d> Fail to do munmap(%s).\n", TAG, __FUNCTION__, __LINE__, strerror(errno));
@@ -1299,7 +1418,7 @@ static int32_t hb_mem_server_open(resmgr_context_t *ctp, io_open_t *msg,
 
 	ocb->reserved = (void *)ctx;
 
-	MEMLOG(TRACE, "%s <%s:%d> opened by client <%ld>, uid<%ld>, gid<%ld>[-]\n", TAG, __FUNCTION__, __LINE__,
+	MEMLOG(TRACE, "%s <%s:%d> opened by client <%d>, uid<%d>, gid<%d>[-]\n", TAG, __FUNCTION__, __LINE__,
 			ctp->info.pid, client->hb_uid, client->hb_gid);
 
 	return 0;
@@ -1311,7 +1430,7 @@ static int32_t hb_mem_server_close(resmgr_context_t *ctp, void *reserved, RESMGR
 	struct hb_mem_ctx *ctx = (struct hb_mem_ctx *)ocb->reserved;
 	struct hobot_ion *mem_server = (struct hobot_ion *)ctx->server;
 
-	MEMLOG(TRACE, "%s <%s:%d> share client=%d <%ld>[+]\n", TAG, __FUNCTION__, __LINE__, ctx->share_client, ctp->info.pid);
+	MEMLOG(TRACE, "%s <%s:%d> share client=%d <%d>[+]\n", TAG, __FUNCTION__, __LINE__, ctx->share_client, ctp->info.pid);
 
 	if (ctx->share_client != 0) {
 		if ((ctx->share_handle != 0) && (ctx->share_buffer != NULL)) {
@@ -1326,7 +1445,7 @@ static int32_t hb_mem_server_close(resmgr_context_t *ctp, void *reserved, RESMGR
 	osal_free((void *)ctx);
 	osal_free(ocb);
 
-	MEMLOG(TRACE, "%s <%s:%d> <%ld>[-]\n", TAG, __FUNCTION__, __LINE__, ctp->info.pid);
+	MEMLOG(TRACE, "%s <%s:%d> <%d>[-]\n", TAG, __FUNCTION__, __LINE__, ctp->info.pid);
 
 	return 0;
 }

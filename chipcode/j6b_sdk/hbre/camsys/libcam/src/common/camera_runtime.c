@@ -3732,3 +3732,36 @@ void camera_runtime_init_done(void)
 	set_diag_thread_status((int32_t)DIAG_JUDGE_CAM_INIT_DONE);
 #endif
 }
+
+
+int32_t camera_run_state_clear(int32_t camera_index)
+{
+	int32_t ret;
+	camera_handle_st *hcam = NULL;
+	sensor_info_t *sen_if = NULL;
+	deserial_info_t *des_if = NULL;
+
+
+	ret = camera_run_cam_get(camera_index, NULL, &hcam, &sen_if, NULL);
+	if ((ret < 0) || (sen_if == NULL) || (hcam == NULL)) {
+		cam_err("camera%d runtime clear error\n",
+			camera_index);
+		return -HBN_STATUS_CAM_NOT_INITIALIZED;
+	}
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	des_if = (deserial_info_t *)(sen_if->deserial_info);
+	if (des_if == NULL) {
+		cam_err("camera%d %s deserial info error\n",
+			hcam->camera_index, hcam->cam_config.name);
+		return -HBN_STATUS_CAM_NOT_INITIALIZED;
+	}
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	ret = camera_deserial_state_clear(des_if, sen_if->deserial_port);
+	if (ret < 0)
+		cam_err("camera%d %s start clear error %d\n",
+			hcam->camera_index, hcam->cam_config.name, ret);
+
+	return ret;
+}

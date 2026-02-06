@@ -21,6 +21,15 @@ typedef raw_spinlock_t osal_raw_spinlock_t;
 /**
  * @NO{S21E13C06U}
  * @ASIL{B}
+ * @brief destroy a spin lock
+ *
+ * @param[in] lock: the spinlock instance to be destroyed
+ */
+#define osal_spin_destroy(lock)
+
+/**
+ * @NO{S21E13C06U}
+ * @ASIL{B}
  * @brief lock a spinlock, busyloop if the lock is on contention
  *
  * @param[in] lock: the spinlock instance to operate

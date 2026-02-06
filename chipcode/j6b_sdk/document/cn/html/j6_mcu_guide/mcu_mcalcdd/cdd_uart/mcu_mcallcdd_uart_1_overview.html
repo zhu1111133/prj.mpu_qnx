@@ -506,6 +506,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -579,24 +586,24 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-cdd-uart-mcu-mcallcdd-uart-1-overview--page-root"><span class="section-number">3.19.2. </span>概览<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-cdd-uart-mcu-mcallcdd-uart-1-overview--page-root" title="Link to this heading">¶</a></h1>
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.19.2.1. </span>假设和限制<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>该软件目前是根据基本场景设计的，可扩展，但不能完全覆盖所有产品需求。</p>
 <ul class="simple">
-<li><p>该软件目前是根据基本场景设计的，可扩展，但不能完全覆盖所有产品需求</p></li>
-<li><p>MCU最大可用UART数量：2个</p></li>
-<li><p>UART FIFO 深度：16 * 8bit，水位：half full</p></li>
-<li><p>支持4800、9600、38400、115200、921600等常用波特率</p></li>
-<li><p>支持5-8位数据位配置</p></li>
-<li><p>支持奇偶校验配置</p></li>
-<li><p>支持1、1.5、2位停止位配置</p></li>
-<li><p>支持DMA模式（DMA模式下数据发送和接收buffer需要64字节对齐，且数据长度表示8字节倍数）</p></li>
+<li><p>MCU最大可用UART数量：2个。</p></li>
+<li><p>UART FIFO 深度：16 * 8bit，水位：half full。</p></li>
+<li><p>支持4800、9600、38400、115200、921600等常用波特率。</p></li>
+<li><p>支持5-8位数据位配置。</p></li>
+<li><p>支持奇偶校验配置。</p></li>
+<li><p>支持1、1.5、2位停止位配置。</p></li>
+<li><p>支持DMA模式（DMA模式下数据发送和接收buffer需要64字节对齐，且数据长度表示8字节倍数）。</p></li>
 </ul>
-<p>多核使用有一些限制，详细内容请参考相关章节：<a class="reference internal" href="mcu_mcallcdd_uart_4_integration.html#id5"><span class="std std-ref">多核支持</span></a>。</p>
+<p>多核使用有一些限制，详细内容，请参考相关章节: <a class="reference internal" href="mcu_mcallcdd_uart_4_integration.html#id5"><span class="std std-ref">多核支持</span></a>。</p>
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.19.2.2. </span>依赖<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>PORT：PORT模块用于在UART模块使用端口引脚之前，配置具有所需模式的端口引脚。</p></li>
 <li><p>DET：DET模块用于启用开发错误检测。使用的API函数是Det_ReportError()。开发错误检测的激活/停用可使用Development Error Detection 配置参数进行配置。</p></li>
-<li><p>Common：Common模块包含所有MCAL模块所需的通用文件/定义。</p></li>
+<li><p>COMMON：COMMON模块包含所有MCAL模块所需的通用文件/定义。</p></li>
 <li><p>RESOURCE：RESOURCE模块用于选择微控制器衍生产品。</p></li>
 <li><p>OS：操作系统模块用于操作系统配置。模块需要操作系统来检索应用信息。</p></li>
 <li><p>MCU：MCU驱动程序为其他MCAL软件模块所需的基本微控制器初始化、关断功能、复位和微控制器特定功能提供服务。在使用UART驱动程序之前，需要初始化时钟。</p></li>
@@ -605,24 +612,24 @@
 <section id="id4">
 <h2 id="id4"><span class="section-number">3.19.2.3. </span>文件结构<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>McalCdd/Common/Register/inc/Uart_Register.h # 寄存器相关内容</p></li>
+<li><p>McalCdd/Common/Register/inc/Uart_Register.h # 寄存器相关定义</p></li>
 <li><p>McalCdd/Uart/src/Uart.c   # 驱动代码</p></li>
 <li><p>McalCdd/Uart/src/Uart_Lld.c # 底层驱动代码</p></li>
 <li><p>McalCdd/Uart/inc/Uart.h  # 驱动头文件</p></li>
 <li><p>McalCdd/Uart/inc/Uart_Lld.h # 底层驱动头文件</p></li>
-<li><p>Config/McalCdd/gen_matrix_A/Uart/src/Uart_PBcfg.c  # PB配置文件，gen_matrix_A为样例，根据具体板块类型确定目录</p></li>
-<li><p>Config/McalCdd/gen_matrix_A/Uart/inc/Uart_PBcfg.h  # PB配置头文件</p></li>
+<li><p>Config(或Config_xxx)/McalCdd/gen_xxx/Uart/src/Uart_PBcfg.c  # PB配置代码，根据具体单板类型确定目录</p></li>
+<li><p>Config(或Config_xxx)/McalCdd/gen_xxx/Uart/inc/Uart_PBcfg.h  # PB配置头文件，根据具体单板类型确定目录</p></li>
 </ul>
 </section>
 <section id="id5">
 <h2 id="id5"><span class="section-number">3.19.2.4. </span>文件关系图<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
-<img alt="../../../_images/FileDiagram2.png" class="align-center" src="../../../_images/FileDiagram2.png"/>
+<img alt="../../../_images/FileDiagram4.png" class="align-center" src="../../../_images/FileDiagram4.png"/>
 </section>
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.19.2.5. </span>描述<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <p>UART驱动程序是标准AUTOSAR CDD中的CDD驱动程序之一，它抽象了UART硬件的差异，向上层提供统一的UART API。</p>
 <p>如下图所示，UART为上层提供接口，并隐藏底层硬件:</p>
-<img alt="../../../_images/overview3.png" class="align-center" src="../../../_images/overview3.png"/>
+<img alt="../../../_images/overview6.png" class="align-center" src="../../../_images/overview6.png"/>
 </section>
 </section>
 

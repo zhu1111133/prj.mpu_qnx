@@ -810,6 +810,20 @@ static int32_t hobot_mipi_dsi_host_clk_init(struct platform_device *pdev,
 		return ret;
 	}
 #endif
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	mipi_dsi_host_cmm_ctrl(priv->port, 1U);
+	priv->gp_lanebyte_clk = devm_clk_get(dev, "mipi_tx_gp_clk");
+	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
+	if (IS_ERR_OR_NULL(priv->gp_lanebyte_clk)) {
+		ret = -ENOMEM;
+		DRM_DEV_ERROR(dev, "Failed to get mipi_tx_gp_clk[%d].\n", ret);
+		return ret;
+	}
+	clk_prepare_enable(priv->gp_lanebyte_clk);
+#endif
+
 	return 0;
 }
 

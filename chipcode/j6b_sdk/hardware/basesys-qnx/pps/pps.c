@@ -101,9 +101,7 @@ static long pps_cdev_ioctl_kc_bind(struct pps_device *pps, void __user *uarg)
 	if (0 == capable(CAP_SYS_TIME))
 		return -EPERM;
 
-	if (copy_from_user((void *)&bind_args, uarg,
-				sizeof(struct pps_bind_args)) != 0)
-		return -EFAULT;
+	(void)copy_from_user((void *)&bind_args, uarg, sizeof(struct pps_bind_args));
 
 	/* Check for supported capabilities */
 	if (((unsigned int)bind_args.edge & ~(unsigned int)pps->info.mode) != 0U) {

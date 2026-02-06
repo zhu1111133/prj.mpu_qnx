@@ -9,10 +9,19 @@ PC Environment Setup
 Serial Port / Network Port Connection Software
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The PC connected to the development board needs to be equipped with software that can communicate with the board either via USB through the serial port or via the network port using the SSH protocol.
+The PC connected to the development board needs to be equipped with software that can communicate with the board:
 
-When using Windows to connect to the J6X 
-EVM board via serial port, Need to install the corresponding driver, driver download link: \ http://www.ftdichip.cn/Drivers/VCP.htm\, the correshe COM ports are numbered starting from one, the third one is used for acore, the last one is used for mcu. serial port baudrate: 921600.
+- via USB through the serial port;
+
+- via the network port using the SSH protocol.
+
+When using Windows to connect to the J6X, Please note the following matters:
+
+1. Need to install the corresponding driver, driver download link: \ http://www.ftdichip.cn/Drivers/VCP.htm\ .
+
+2. the correshe COM ports are numbered starting from one, the third one is used for acore, the last one is used for mcu.
+
+3. serial port baudrate: 921600.
 
 Horizon Burning Tool
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -71,7 +80,7 @@ Place the kernel-related images in the /tftpboot directory.
 Board-side TFTP Download
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In U-Boot
+U-Boot command line
 """""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 .. code:: shell
@@ -170,8 +179,6 @@ Main Domain:
 - Supports 1 MIPI CSI TX interface
 
 - Supports 4 I2C interfaces
-
-- Supports 2 SPI master interfaces
 
 - Supports 1 UART interface
 
@@ -313,3 +320,5 @@ VDSP needs to be compiled on a PC with Cadence VDSP License, xplorer, and VDSP c
 
 .. |image15| image:: ./media_en/image32.png
    
+
+.. |image16| image:: ./media_en/image_arch_j6p.png

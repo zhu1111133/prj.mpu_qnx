@@ -1,10 +1,10 @@
 .. generated toc file
 
-exposure_sync
+Exposure Sync
 ==============
 
 .. toctree::
    :caption: Contents:
 
    ./j6_sysdev_exposure_sync_introduction_en.rst
-   ./j6_sysdev_exposure_sync_usage_qnx_en.rst
+   ./j6_sysdev_exposure_sync_usage_en.rst

@@ -9,17 +9,17 @@ The chip goes through eight lifecycle stages from production to decommissioning,
 For mass production, it is recommended to upgrade the Lifecycle to IFD.
 
 .. csv-table::
-    :header: "Lifecycle", "Description", "Upgrade Method", "Customer Proactive Participation"
+    :header: "Lifecycle", "Description", "Upgrade Method", "Customer Active Participation Required"
     :widths: 10, 30, 30, 20
 
-    "ATE", "Horizon completes chip testing and injects basic information into efuse", "Initial phase of the chip", "No need for customer proactive evolution"
-    "HKP", "Injection of sensitive information such as Horizon keys", "Customer production line upgrade", "Customer proactive evolution required"
-    "RKG", "Injection of sensitive information such as chip Root Key", "Customer production line upgrade", "Customer proactive evolution required"
-    "HIP", "HSM firmware installation", "Customer production line upgrade: Provision tool provided by Horizon for evolution to this lifecycle", "Customer proactive evolution required"
-    "OHP", "Host efuse information, KeyImage installation", "Customer production line upgrade: Provision tool provided by Horizon for evolution to this lifecycle", "Customer proactive evolution required"
-    "IFD", "The functionality is ready, and authentication is required to enable Host-side JTAG debug. The product is finally delivered to the customer", "Customer decides whether to enable this lifecycle according to their needs, and can upgrade to this stage using the provision_tool command", "It is recommended that the customer upgrade to this lifecycle"
-    "RMA", "Return to the factory stage: The chip is sent back to Horizon for defect analysis. Once upgraded to this stage, the software will never boot again. Use with caution", "Customer decides whether to enable this lifecycle according to their needs. Upgrade requires permission check", "Customer's customized choice"
-    "RIP", "Permanent decommissioning stage: Once upgraded to this stage, the software will never boot again. Use with caution","Customer decides whether to enable this lifecycle according to their needs. Upgrade requires permission check", "Customer's customized choice"
+    "ATE", "Horizon completes chip testing and injects basic information into efuse", "Chip initial stage", "No customer-driven evolution required"
+    "HKP", "Not currently used, customers need not concern themselves", "", ""
+    "RKG", "Not currently used, customers need not concern themselves", "", ""
+    "HIP", "Indicates efuse programming is complete; firmware is re-encrypted", "Customer production-line upgrade: Horizon-supplied Provision tool used to advance to this lifecycle", "Automatically upgraded during provision flow; refer to provision chapter for details"
+    "OHP", "Indicates provision is finished", "Customer production-line upgrade: Horizon-supplied Provision tool used to advance to this lifecycle", "Upgraded during provision flow; refer to provision chapter for details"
+    "IFD", "Functionality is ready; Host-side JTAG debug requires authentication before being enabled; final product delivered to customer", "Customer may choose whether to enable this lifecycle based on their needs; customer can use provision_tool command to upgrade to this stage", "Customers are advised to upgrade to this lifecycle"
+    "RMA", "Return-to-factory stage: chip returned to Horizon for defect analysis", "Upgrade method provided by Horizon", "Horizon provides method to upgrade to RMA"
+    "RIP", "Permanent scrap stage: once upgraded to this stage, software can never boot again—use with extreme caution", "Customer may choose whether to enable this lifecycle based on their needs; upgrading to this lifecycle requires permission check", "Customer-specific choice"
 
 .. _Lifecycleusage:
 

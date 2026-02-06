@@ -295,7 +295,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#adc" class="md-nav__link">3.1.5.1.1. Adc 页面</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#config-variant-post-build-variant-used" class="md-nav__link">3.1.5.1.1.1. Config Variant & Post Build Variant Used</a>
+        <li class="md-nav__item"><a href="#config-variant" class="md-nav__link">3.1.5.1.1.1. Config Variant</a>
         </li>
         <li class="md-nav__item"><a href="#adcgeneral" class="md-nav__link">3.1.5.1.1.2. AdcGeneral</a>
         </li>
@@ -362,8 +362,6 @@
         <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.1.5.6.3. 接口调用流程说明</a>
         </li></ul>
             </nav>
-        </li>
-        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.1.5.7. 其它</a>
         </li></ul>
             </nav>
         </li>
@@ -570,6 +568,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -622,7 +627,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#adc" class="md-nav__link">3.1.5.1.1. Adc 页面</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#config-variant-post-build-variant-used" class="md-nav__link">3.1.5.1.1.1. Config Variant & Post Build Variant Used</a>
+        <li class="md-nav__item"><a href="#config-variant" class="md-nav__link">3.1.5.1.1.1. Config Variant</a>
         </li>
         <li class="md-nav__item"><a href="#adcgeneral" class="md-nav__link">3.1.5.1.1.2. AdcGeneral</a>
         </li>
@@ -689,8 +694,6 @@
         <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.1.5.6.3. 接口调用流程说明</a>
         </li></ul>
             </nav>
-        </li>
-        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.1.5.7. 其它</a>
         </li></ul>
             </nav>
         </li>
@@ -710,23 +713,16 @@
 <p>J6X Adc 有一个Adc硬件，包含0-8共9个通道</p>
 <section id="adc">
 <h3 id="adc"><span class="section-number">3.1.5.1.1. </span>Adc 页面<a class="headerlink" href="#adc" title="Link to this heading">¶</a></h3>
-<section id="config-variant-post-build-variant-used">
-<h4 id="config-variant-post-build-variant-used"><span class="section-number">3.1.5.1.1.1. </span>Config Variant &amp; Post Build Variant Used<a class="headerlink" href="#config-variant-post-build-variant-used" title="Link to this heading">¶</a></h4>
+<section id="config-variant">
+<h4 id="config-variant"><span class="section-number">3.1.5.1.1.1. </span>Config Variant<a class="headerlink" href="#config-variant" title="Link to this heading">¶</a></h4>
+<img alt="../../../_images/EB_013.png" class="align-center" src="../../../_images/EB_013.png"/>
 <ul class="simple">
-<li><p>指示配置文件生成的时机是预编译生成、链接时生成还是编译后生成。有效配置项：</p></li>
+<li><p>Config Variant：指示配置文件生成的时机，不支持配置</p></li>
 </ul>
-<ul class="simple">
-<li><p>VariantLinkTime</p></li>
-<li><p>Post Build Variant Used</p></li>
-</ul>
-<ul class="simple">
-<li><p>如下图示例:</p></li>
-</ul>
-<img alt="../../../_images/EB_01.png" class="align-center" src="../../../_images/EB_01.png"/>
 </section>
 <section id="adcgeneral">
 <h4 id="adcgeneral"><span class="section-number">3.1.5.1.1.2. </span>AdcGeneral<a class="headerlink" href="#adcgeneral" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/EB_02.png" class="align-center" src="../../../_images/EB_02.png"/>
+<img alt="../../../_images/EB_023.png" class="align-center" src="../../../_images/EB_023.png"/>
 <ul class="simple">
 <li><p>Adc_StartStopGroup API：是否打开Adc的Start 和 Stop 组的功能</p></li>
 <li><p>Adc_ReadGroup API：是否打开Adc的Read Group的功能</p></li>
@@ -748,7 +744,7 @@
 <ul class="simple">
 <li><p>使用默认配置即可。如下图示例:</p></li>
 </ul>
-<img alt="../../../_images/EB_03.png" class="align-center" src="../../../_images/EB_03.png"/>
+<img alt="../../../_images/EB_033.png" class="align-center" src="../../../_images/EB_033.png"/>
 <ul class="simple">
 <li><p>Adc Use Software Injected Groups：是否打开Adc软件触发injected采样功能</p></li>
 <li><p>Adc Enable DMA support：是否打开Adc的DMA的功能（暂不支持）</p></li>
@@ -757,10 +753,10 @@
 <li><p>Adc Enable Watchdog Api ：是否打开Adc的watchdog功能</p></li>
 <li><p>Adc Enable Raw Data Read Api：是否打开Adc的读raw数据的功能</p></li>
 <li><p>Adc Get Injected Conversions Status API：是否打开Adc的获取Injected 转换状态的功能</p></li>
-<li><p>Adc Timeout Method*：Adc Timeout所用的计时方式</p></li>
+<li><p>Adc Timeout Method：Adc Timeout所用的计时方式</p></li>
 <li><p>Adc Timeout Value (0 -&gt; 4294967295)：Adc Timeout时间</p></li>
 <li><p>Adc Set HW Unit Power Mode API：是否打开Adc的设置power mode功能（暂不支持）</p></li>
-<li><p>Adc Enable Configure Threshold API：是否打开Adc的watchdog配置水位的功能</p></li>
+<li><p>Adc Enable Configure Threshold API：是否打开Adc的watchdog配置阈值的功能</p></li>
 <li><p>Adc Enable Calibration API：是否打开Adc的Calibration的功能</p></li>
 <li><p>Adc Enable Self Test API：是否打开Adc的Self Test的功能</p></li>
 <li><p>Adc Channel Indexes Symbolic Names：Adc 组名字独立设置（暂不支持）</p></li>
@@ -774,7 +770,7 @@
 <ul class="simple">
 <li><p>使用默认配置即可。如下图示例:</p></li>
 </ul>
-<img alt="../../../_images/EB_04.png" class="align-center" src="../../../_images/EB_04.png"/>
+<img alt="../../../_images/EB_043.png" class="align-center" src="../../../_images/EB_043.png"/>
 <ul class="simple">
 <li><p>Adc Channel Value Signed：不会使用</p></li>
 <li><p>Adc Group First Channel Fixed：不会使用</p></li>
@@ -784,13 +780,13 @@
 </section>
 <section id="adchwunit">
 <h3 id="adchwunit"><span class="section-number">3.1.5.1.2. </span>AdcHwUnit 页面<a class="headerlink" href="#adchwunit" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_05.png" class="align-center" src="../../../_images/EB_05.png"/>
+<img alt="../../../_images/EB_053.png" class="align-center" src="../../../_images/EB_053.png"/>
 <ul class="simple">
 <li><p>双击对应行的Index既可进入以下页面，以下页面主要描述Adc的配置信息</p></li>
 </ul>
 <section id="general">
 <h4 id="general"><span class="section-number">3.1.5.1.2.1. </span>General<a class="headerlink" href="#general" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/EB_06.png" class="align-center" src="../../../_images/EB_06.png"/>
+<img alt="../../../_images/EB_063.png" class="align-center" src="../../../_images/EB_063.png"/>
 <ul class="simple">
 <li><p>Adc Hardware Unit：Adc硬件单元</p></li>
 <li><p>Adc Logical Unit ID：Adc逻辑id</p></li>
@@ -802,13 +798,13 @@
 </section>
 <section id="adcgroup">
 <h4 id="adcgroup"><span class="section-number">3.1.5.1.2.2. </span>AdcGroup<a class="headerlink" href="#adcgroup" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/EB_07.png" class="align-center" src="../../../_images/EB_07.png"/>
+<img alt="../../../_images/EB_073.png" class="align-center" src="../../../_images/EB_073.png"/>
 <ul class="simple">
 <li><p>双击对应行的Index既可进入以下页面，以下页面主要描述Adc各个Group配置信息</p></li>
 </ul>
 <section id="id2">
 <h5 id="id2"><span class="section-number">3.1.5.1.2.2.1. </span>General<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h5>
-<img alt="../../../_images/EB_08.png" class="align-center" src="../../../_images/EB_08.png"/>
+<img alt="../../../_images/EB_082.png" class="align-center" src="../../../_images/EB_082.png"/>
 <ul class="simple">
 <li><p>Adc Group Id：Adc组id</p></li>
 <li><p>Adc Group Conversion Type：Adc组转换类型：normal or injected</p></li>
@@ -821,7 +817,7 @@
 <li><p>Adc Group Streaming Number Samples：Adc streaming采样数</p></li>
 <li><p>Adc Group Streaming Results Reorder：Adc streaming 结果记录</p></li>
 <li><p>Adc Group Notification：Adc组采样完成通知回调函数</p></li>
-<li><p>Adc Group Conversion Mode：Adc组转换模式：oneshot or continuous</p></li>
+<li><p>Adc Group Conversion Mode：Adc组转换模式：oneshot（continuous目前不支持）</p></li>
 <li><p>Adc Group Enable/Disable channels：Adc组enable or disable 通道</p></li>
 <li><p>Adc Group Priority：Adc组优先级（目前不支持）</p></li>
 <li><p>Adc Group Hardware Trigger Signal：Adc硬件触发边沿配置（不支持配置）</p></li>
@@ -829,7 +825,7 @@
 </section>
 <section id="adcgroupdefinition">
 <h5 id="adcgroupdefinition"><span class="section-number">3.1.5.1.2.2.2. </span>AdcGroupDefinition<a class="headerlink" href="#adcgroupdefinition" title="Link to this heading">¶</a></h5>
-<img alt="../../../_images/EB_09.png" class="align-center" src="../../../_images/EB_09.png"/>
+<img alt="../../../_images/EB_091.png" class="align-center" src="../../../_images/EB_091.png"/>
 <ul class="simple">
 <li><p>AdcGroupDefinition：该Group包含了哪些channel</p></li>
 </ul>
@@ -853,9 +849,9 @@
 <li><p>Adc Physical Channel Name：Adc 物理通道名字（eg：ADC_CH_00_ChanNum0）</p></li>
 <li><p>Adc Logical Channel ID：Adc 逻辑通道id</p></li>
 <li><p>Adc Physical Channel ID：Adc 物理通道id （与Adc Physical Channel Name对应）</p></li>
-<li><p>Adc Enable Threshold：Adc通道是否使能水位配置</p></li>
+<li><p>Adc Enable Threshold：Adc通道是否使能阈值配置</p></li>
 <li><p>Adc Channel Watchdog Notification：Adc通道watchdog回调函数</p></li>
-<li><p>Adc Threshold Control Register：Adc水位配置参数选择</p></li>
+<li><p>Adc Threshold Control Register：Adc阈值配置参数选择</p></li>
 <li><p>Adc Channel Low Limit：Adc limit检查的低位值</p></li>
 <li><p>Adc Channel High Limit ：Adc limit检查的高位值</p></li>
 <li><p>Adc Channel Range Select：Adc组通道检查范围选择</p></li>
@@ -871,10 +867,10 @@
 </ul>
 <img alt="../../../_images/EB_14.png" class="align-center" src="../../../_images/EB_14.png"/>
 <ul class="simple">
-<li><p>Adc Low Threshold value：Adc watchdog低水位值</p></li>
-<li><p>Adc High Threshold value：Adc watchdog高水位值</p></li>
-<li><p>Adc Threshold Config：Adc水位范围配置：低于低水位、高于高水位、高水位与低水位之间、低于低水位或高于高水位</p></li>
-<li><p>Adc Channel Threshold Config：Adc水位配置的通道</p></li>
+<li><p>Adc Low Threshold value：Adc watchdog下限阈值</p></li>
+<li><p>Adc High Threshold value：Adc watchdog上限阈值</p></li>
+<li><p>Adc Threshold Config：Adc阈值范围配置：低于下限阈值、高于上限阈值、上限阈值与下限阈值之间、低于下限阈值或高于上限阈值</p></li>
+<li><p>Adc Channel Threshold Config：Adc阈值配置的通道</p></li>
 </ul>
 </section>
 <section id="adchwunitecucpartitionref">
@@ -893,8 +889,9 @@
 </ul>
 <img alt="../../../_images/EB_17.png" class="align-center" src="../../../_images/EB_17.png"/>
 <ul class="simple">
-<li><p>Adc Group Hardware Trigger Source：硬件触发时选择硬件触发源（PWM0-11、Timer0-Timer5）</p></li>
+<li><p>Adc Group Hardware Trigger Source：硬件触发时选择硬件触发源（PWM1-2、Timer0-Timer3）</p></li>
 </ul>
+<p>有部分Timer硬件资源被系统模块占用，具体参考 <a class="reference internal" href="../gpt/mcu_mcallcdd_gpt_1_overview.html#id8"><span class="std std-ref">描述</span></a></p>
 </section>
 <section id="adcecucpartitionref">
 <h3 id="adcecucpartitionref"><span class="section-number">3.1.5.1.4. </span>AdcEcucPartitionRef<a class="headerlink" href="#adcecucpartitionref" title="Link to this heading">¶</a></h3>
@@ -1029,9 +1026,6 @@ every reset.</p></td>
 <p>ADC运行于轮询模式时，一个可参考的接口调用流程如下图所示，如果用户开启“Adc Development Error Detection”的使能，注意在Adc_Init接口后调用Adc_SetupResultBuffer接口</p>
 <img alt="../../../_images/Adc_polling2.png" class="align-center" src="../../../_images/Adc_polling2.png"/>
 </section>
-</section>
-<section id="id12">
-<h2 id="id12"><span class="section-number">3.1.5.7. </span>其它<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
 </section>
 </section>
 

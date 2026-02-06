@@ -1,18 +1,18 @@
 MCU Log System
 =====================================================================
 
-Log Config
+Log Instruction
 ---------------------------------------------------------------------
 
-LogSync used for printing logs with lower priority.
+LogSync is used printing logs with lower priority.
 
 	LogSync will output normally to the serial port in the debug image, but will stop serial port output in the release image, retaining only the function of transferring Acore.
 
-LogNotice used for printing logs with higher priority.
+LogNotice is used printing logs with higher priority.
 
 	LogNotice will be output to the serial port and transferred to Acore normally for both debug and release images.
 
-LogAsync used for asynchronous printing.
+LogAsync is used asynchronous printing.
 
 	LogAsync will output to the buffer normally in the debug image, but in the release image, it will stop writing to the buffer and only retain the function of transferring to Acore.
 
@@ -35,9 +35,7 @@ Log Serial Port Printing
 
 The Horizon MCU keeps the `LOG_SEND_TO_UART` macro enabled by default in the Log interface.
 
-Log serial port output is implemented by calling the UART interface `Uart_SyncDataTrans`, ultimately sending data through the UART hardware's Transmit FIFO to the terminal.
-
-The maximum length of a single log entry is 256 bytes.
+Log serial port output is implemented by calling the UART interface `Uart_SyncDataTrans`, ultimately sending data through the UART hardware's Transmit FIFO to the terminal.The maximum length of a single log entry is 256 bytes.
 
 .. attention::
 	Since all logs use the same UART hardware, race conditions may occur in multi-core, high-load scenarios, potentially causing log disorder or loss.
@@ -55,7 +53,7 @@ The maximum length of a single log entry is 256 bytes.
 
 * **LogNotice** behaves like LogSync in the first half —— pushing data to the FIFO, after that it continues to occupy the CPU and waits for the UART FIFO to empty.
 
-    Note: Some system performance may sacrifices when waiting for the UART FIFO to empty, but timely output of critical information is ensured.
+    Note: Some system performance may sacrificed when waiting for the UART FIFO to empty, but timely output of critical information is ensured.
 
 2. **Asynchronous printing (LogAsync and Log_Output)**
 
@@ -68,16 +66,14 @@ The maximum length of a single log entry is 256 bytes.
 
     Note: Asynchronous logging can be adapted to different load scenarios by adjusting buffer capacity and scheduling period. The Horizon default settings are buffer capacity=64 and scheduling period=10ms.
 
-3. **Mixed Usage Consideration**
-
-When synchronous and asynchronous logging are used together, preemption conflicts may still occur due to race conditions. Users should carefully design timing sequences.
-
 
 Log Acore Transfer
 ---------------------------------------------------------------------
 
 .. image:: media_en/Log_Acore.png
 	:align: center
+
+The log transfer function of the MCU is implemented by using a continuous area of the MCU SRAM as shared memory.
 
 In the above figure,
 
@@ -301,8 +297,8 @@ However, changing this parameter will impact the CPU usage and also affect the r
 		}
 
 		while (1) {
-
-			usleep(40000);		# Sleep time, control the log node reading cycle
+			# Sleep time, control the log node reading cycle
+			usleep(40000);
 
 			# Reset the count
 			write_count = 0;

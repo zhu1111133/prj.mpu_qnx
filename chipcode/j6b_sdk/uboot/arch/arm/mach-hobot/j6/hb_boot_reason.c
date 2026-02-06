@@ -15,6 +15,7 @@
 #include "fdt_support.h"
 #include "mtd_node.h"
 #include <hobot/hb_reboot_reason_ctrl.h>
+#include <last_log.h>
 
 static bool in_panic = false;
 
@@ -33,6 +34,10 @@ void board_reset(void)
 	} else {
 		hb_reboot_reason_set(HB_REBOOT_REASON_NORMAL);
 	}
+
+#if defined(CONFIG_HOBOT_CONSOLE_RECORD)
+	plat_console_record_flush();
+#endif
 
 	return;
 }

@@ -232,7 +232,7 @@
 						}
 					}
 				},
-				"img.ivt_body.img.sbl_load_map.val": 12,
+				"img.ivt_body.img.sbl_load_map.val": 3,
 				"img.ivt_body.img.boot_load_part": {
 					"type": "array",
 					"size": "60",

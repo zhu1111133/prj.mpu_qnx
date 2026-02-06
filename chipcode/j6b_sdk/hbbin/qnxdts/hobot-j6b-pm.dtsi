@@ -25,7 +25,6 @@
 		mode-bootloader = <BOOT_FASTBOOT>;
 		mode-whole = <BOOT_WHOLE>;
 		mode-osoff = <BOOT_OS_SHUTDOWN>;
-		mode-main = <BOOT_OS_REBOOT>;
 		mode-wholeoff = <BOOT_WHOLE_SHUTDOWN>;
 		mode-usb-download = <BOOT_WHOLE_USB>;
 		mode-uart-download = <BOOT_WHOLE_UART>;

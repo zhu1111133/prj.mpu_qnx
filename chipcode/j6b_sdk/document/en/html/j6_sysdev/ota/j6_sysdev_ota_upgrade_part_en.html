@@ -46,7 +46,7 @@
   
   
   
-    <title>6.6. J6X OTA Upgrade Client Introduction</title>
+    <title>6.6. J6X OTA Upgrade Endpoint Introduction</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 6.6. J6X OTA Upgrade Client Introduction </span>
+          <span class="md-header-nav__topic"> 6.6. J6X OTA Upgrade Endpoint Introduction </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -281,15 +281,15 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 6.6. J6X OTA Upgrade Client Introduction </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 6.6. J6X OTA Upgrade Endpoint Introduction </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">6.6. J6X OTA Upgrade Client Introduction</a>
+      <a href="#" class="md-nav__link md-nav__link--active">6.6. J6X OTA Upgrade Endpoint Introduction</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root" class="md-nav__link">6.6. J6X OTA Upgrade Client Introduction</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root" class="md-nav__link">6.6. J6X OTA Upgrade Endpoint Introduction</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#ota-tool-usage" class="md-nav__link">6.6.1. ota_tool Usage</a>
         </li>
@@ -369,7 +369,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -407,6 +407,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -435,6 +456,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -494,7 +522,7 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root" class="md-nav__link">6.6. J6X OTA Upgrade Client Introduction</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root" class="md-nav__link">6.6. J6X OTA Upgrade Endpoint Introduction</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#ota-tool-usage" class="md-nav__link">6.6.1. ota_tool Usage</a>
         </li>
@@ -517,12 +545,12 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="j6x-ota-upgrade-client-introduction">
-<h1 id="j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root"><span class="section-number">6.6. </span>J6X OTA Upgrade Client Introduction<a class="headerlink" href="#j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root" title="Link to this heading">¶</a></h1>
-<p>J6X provides <cite>libupdate.so</cite>, which contains the APIs required for upgrades. For API definitions, please refer to <a class="reference internal" href="../../api/basic_api/api_basic_ota_en.html"><span class="doc">OTA api</span></a></p>
+  <section id="j6x-ota-upgrade-endpoint-introduction">
+<h1 id="j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root"><span class="section-number">6.6. </span>J6X OTA Upgrade Endpoint Introduction<a class="headerlink" href="#j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root" title="Link to this heading">¶</a></h1>
+<p>J6X provides libupdate.so externally, which contains the APIs required for upgrades. For API definitions, please refer to <a class="reference internal" href="../../api/basic_api/api_basic_ota_en.html"><span class="doc">OTA api</span></a>.</p>
 <section id="ota-tool-usage">
 <h2 id="ota-tool-usage"><span class="section-number">6.6.1. </span>ota_tool Usage<a class="headerlink" href="#ota-tool-usage" title="Link to this heading">¶</a></h2>
-<p><cite>ota_tool</cite> is a tool implemented using the <cite>libupdate.so</cite> API for manually initiating OTA upgrades on the device-side. It can serve as a sample reference during OTA Service development. The source code is located at <cite>hbre/otaupdate/src/ota_tool</cite>.</p>
+<p><cite>ota_tool</cite> is a utility that implements the <cite>libupdate.so</cite> API, used to manually initiate OTA upgrades on the board. ota_tool can serve as a sample reference during OTA Service development. The code is located at hbre/otaupdate/src/ota_tool.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ota_tool Usage:
    -v, --version                      get this library's version,
                                           system version,
@@ -538,174 +566,174 @@
    -h, --help                         Display this help screen.
 </pre></div>
 </div>
-<p>Before using <cite>ota_tool</cite> for an upgrade, upload the OTA upgrade package to the device.</p>
-<p>Parameter descriptions:
-- <cite>-h</cite>: Get help information
-- <cite>-v</cite>: Get the version of <cite>libupdate.so</cite>, current system software version, and antirollback version
-- <cite>-b</cite>: Check the upgrade result after boot (automatically started after system boot, users need not intervene)
-- <cite>-s</cite>: Set the next boot A/B slot
-- <cite>-g</cite>: Get the current A/B slot
-- <cite>-p</cite>: Specify the upgrade package
-- <cite>-n</cite>: Do not automatically reboot after a successful upgrade
-- <cite>-c</cite>: Enable signature verification
-- <cite>-i</cite>: Specify the signature file (must follow <cite>-p</cite>)
-- <cite>-k</cite>: Skip switching partition</p>
-<p>Example:
-.. code:: c</p>
-<blockquote>
-<div><p>ota_tool -p all_in_one_full.zip</p>
-</div></blockquote>
+<p>Before using <cite>ota_tool</cite> for an upgrade, the OTA upgrade package must be uploaded to the board.</p>
+<p>Parameter descriptions:</p>
+<ul class="simple">
+<li><p>-h displays help information</p></li>
+<li><p>-v retrieves the libupdate.so version, current system software version, and antirollback version</p></li>
+<li><p>-b checks the OTA update status upon boot (this is automatically triggered after system startup; users need not concern themselves with it)</p></li>
+<li><p>-s sets the next boot A/B slot</p></li>
+<li><p>-g retrieves the current A/B slot</p></li>
+<li><p>-p specifies the upgrade package</p></li>
+<li><p>-n prevents automatic reboot after a successful upgrade</p></li>
+<li><p>-c enables signature verification</p></li>
+<li><p>-i specifies the signature file (must follow -p)</p></li>
+<li><p>-k skips switching partitions</p></li>
+</ul>
+<p>Example:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ota_tool</span><span class="w"> </span><span class="o">-</span><span class="n">p</span><span class="w"> </span><span class="n">all_in_one_full</span><span class="p">.</span><span class="n">zip</span>
+</pre></div>
+</div>
 </section>
 <section id="ota-tool-implementation">
 <h2 id="ota-tool-implementation"><span class="section-number">6.6.2. </span>ota_tool Implementation<a class="headerlink" href="#ota-tool-implementation" title="Link to this heading">¶</a></h2>
-<p><cite>ota_tool</cite> is implemented in C language, with the source code contained in a single file <cite>otainterface.c</cite>.
-It implements functions such as getting the system software version, checking upgrade results, setting/getting the AB slot, OTA upgrade, forced upgrade, and OTA package signature verification.
-If the <cite>-c</cite> parameter is passed, it uses the provided signature file to verify the signature of the upgrade package.
-Finally, it calls <cite>ota_update_all_img</cite> to start the upgrade.</p>
+<p>ota_tool is implemented in C, with source code contained in a single file, <cite>otainterface.c</cite>.
+It implements functions such as retrieving the system software version, checking upgrade results, setting/getting ab slots, performing OTA upgrades, forced upgrades, and OTA package signature verification.</p>
+<p>If the -c parameter is provided, the specified signature file is used to verify the upgrade package’s signature.</p>
+<p>Finally, <cite>ota_update_all_img</cite> is called to start the upgrade.</p>
 <section id="ota-update-all-img">
 <h3 id="ota-update-all-img"><span class="section-number">6.6.2.1. </span>ota_update_all_img<a class="headerlink" href="#ota-update-all-img" title="Link to this heading">¶</a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">ota_update_all_img</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">zip_path</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w">              </span><span class="n">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w">              </span><span class="n">next_slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int32_t</span><span class="w">              </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="n">ota_update_result_e</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">char</span><span class="w">                 </span><span class="n">part_name</span><span class="p">[</span><span class="n">ARRAY_32</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">     </span><span class="kt">uint8_t</span><span class="w">             </span><span class="n">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="kt">uint8_t</span><span class="w">             </span><span class="n">next_slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="kt">int32_t</span><span class="w">             </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="n">ota_update_result_e</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="kt">char</span><span class="w">                </span><span class="n">part_name</span><span class="p">[</span><span class="n">ARRAY_32</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
 
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetPartition</span><span class="p">(</span><span class="o">&amp;</span><span class="n">slot</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">     </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetPartition</span><span class="p">(</span><span class="o">&amp;</span><span class="n">slot</span><span class="p">);</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
 
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">slot</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">next_slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"The slot [%d] to be burned</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">next_slot</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">next_slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">slot</span><span class="p">;</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"The slot [%d] to be burned</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">next_slot</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">slot</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">next_slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"The slot [%d] to be burned</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">next_slot</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">next_slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">slot</span><span class="p">;</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"The slot [%d] to be burned</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">next_slot</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaInitLib</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"error:init failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">     </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaInitLib</span><span class="p">();</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error:init failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaRequestStart</span><span class="p">(</span><span class="n">zip_path</span><span class="p">,</span><span class="w"> </span><span class="n">OTA_TOOL</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: start ota update failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
-<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">otaGetResult</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OTA_UPGRADE_SUCCESS</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">otaGetResult</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OTA_UPGRADE_FAILED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetProgress</span><span class="p">();</span>
-<span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetResult</span><span class="p">();</span>
-<span class="w">        </span><span class="n">otaGetUpdatingImageName</span><span class="p">(</span><span class="n">part_name</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">part_name</span><span class="p">));</span>
+<span class="w">     </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaRequestStart</span><span class="p">(</span><span class="n">zip_path</span><span class="p">,</span><span class="w"> </span><span class="n">OTA_TOOL</span><span class="p">);</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: start ota update failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">             </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">     </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">otaGetResult</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OTA_UPGRADE_SUCCESS</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">otaGetResult</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OTA_UPGRADE_FAILED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetProgress</span><span class="p">();</span>
+<span class="w">             </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetResult</span><span class="p">();</span>
+<span class="w">             </span><span class="n">otaGetUpdatingImageName</span><span class="p">(</span><span class="n">part_name</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">part_name</span><span class="p">));</span>
 
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">UPGRADE_FAILED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: ota update failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">            </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
-<span class="w">            </span><span class="k">break</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="n">OTA_show_Process_Bar</span><span class="p">(</span><span class="n">part_name</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">,</span>
-<span class="w">                     </span><span class="s">"OTA is upgrading ..."</span><span class="p">);</span>
-<span class="w">        </span><span class="n">usleep</span><span class="p">(</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">             </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">UPGRADE_FAILED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: ota update failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                     </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">                     </span><span class="k">break</span><span class="p">;</span>
+<span class="w">             </span><span class="p">}</span>
+<span class="w">             </span><span class="n">OTA_show_Process_Bar</span><span class="p">(</span><span class="n">part_name</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">,</span>
+<span class="w">                                  </span><span class="s">"OTA is upgrading ..."</span><span class="p">);</span>
+<span class="w">             </span><span class="n">usleep</span><span class="p">(</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
 
 <span class="nl">err</span><span class="p">:</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">otaGetResult</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">OTA_UPGRADE_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaSetPartition</span><span class="p">(</span><span class="n">next_slot</span><span class="p">);</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: set partition failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_is_reboot</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"reboot system!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">            </span><span class="n">ota_system_exe</span><span class="p">(</span><span class="s">"reboot"</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"ota update success and waiting for reboot!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">otaDeinitLib</span><span class="p">();</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">otaGetResult</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">OTA_UPGRADE_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaSetPartition</span><span class="p">(</span><span class="n">next_slot</span><span class="p">);</span>
+<span class="w">             </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: set partition failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                     </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">             </span><span class="p">}</span>
+<span class="w">             </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_is_reboot</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="n">printf</span><span class="p">(</span><span class="s">"reboot system!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                     </span><span class="n">ota_system_exe</span><span class="p">(</span><span class="s">"reboot"</span><span class="p">);</span>
+<span class="w">             </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="n">printf</span><span class="p">(</span><span class="s">"ota update success and waiting for reboot!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="p">}</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">     </span><span class="n">otaDeinitLib</span><span class="p">();</span>
 
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <ol class="arabic simple">
-<li><p>Call <cite>otaGetPartition</cite> to get the current AB slot</p></li>
-<li><p>Call <cite>otaInitLib</cite> to initialize <cite>libupdate.so</cite></p></li>
-<li><p>Call <cite>otaRequestStart</cite> with the upgrade package and owner (<cite>OTA_TOOL</cite>) to start the upgrade</p></li>
-<li><p>Wait for <cite>otaGetResult</cite> to return <cite>OTA_UPGRADE_SUCCESS</cite> or <cite>OTA_UPGRADE_FAILED</cite>. During the wait, call <cite>otaGetProgress</cite>, <cite>otaGetResult</cite>, and <cite>otaGetUpdatingImageName</cite> to get the upgrade progress, result, and the image being upgraded, then use <cite>OTA_show_Process_Bar</cite> to print to the console</p></li>
-<li><p>If <cite>otaGetResult</cite> returns <cite>OTA_UPGRADE_SUCCESS</cite>, the upgrade is successful. Call <cite>otaSetPartition</cite> to set the AB slot to the opposite slot, then reboot the SoC</p></li>
+<li><p>Call <cite>otaGetPartition</cite> to retrieve the current AB slot</p></li>
+<li><p>Call <cite>otaInitLib</cite> to initialize libupdate.so</p></li>
+<li><p>Call <cite>otaRequestStart</cite> with the upgrade package and owner (OTA_TOOL) to start the upgrade</p></li>
+<li><p>Wait until <cite>otaGetResult</cite> returns <cite>OTA_UPGRADE_SUCCESS</cite> or <cite>OTA_UPGRADE_FAILED</cite>. During the wait, call <cite>otaGetProgress</cite>, <cite>otaGetResult</cite>, and <cite>otaGetUpdatingImageName</cite> to obtain upgrade progress, result, and the image being upgraded, and call <cite>OTA_show_Process_Bar</cite> to display this information on the console</p></li>
+<li><p>If the upgrade result <cite>otaGetResult</cite> is <cite>OTA_UPGRADE_SUCCESS</cite>, consider the upgrade successful, call <cite>otaSetPartition</cite> to set the ab slot to the opposite slot, then reboot the SoC</p></li>
 </ol>
 <img alt="Framework" class="align-center" src="../../_images/otatool-ota_update_all_img.png"/>
-<p>After rebooting when the upgrade process ends, <cite>ota_tool -b</cite> should be started to check and verify the upgrade result, then perform subsequent operations.</p>
+<p>After the upgrade process completes and the system reboots, <cite>ota_tool -b</cite> should be executed to verify the upgrade result and perform subsequent operations.</p>
 </section>
 <section id="ota-boot-check">
 <h3 id="ota-boot-check"><span class="section-number">6.6.2.2. </span>ota_boot_check<a class="headerlink" href="#ota-boot-check" title="Link to this heading">¶</a></h3>
-<p>After J6 boots, it starts a <cite>hobot-otatool.service</cite> service, which calls <cite>ota_tool -b</cite>. This option checks whether the file <cite>/ota/ota_tool_force_upgrade</cite> exists. If it does, it enters the upgrade process (this process will call the upgrade command again).
-If the file does not exist, it enters the upgrade verification process <cite>ota_boot_check</cite>.</p>
+<p>After J6 boots, a <cite>hobot-otatool.service</cite> service is started, which calls <cite>ota_tool -b</cite>. This option checks whether the file <cite>/ota/ota_tool_force_upgrade</cite> exists. If it exists, the upgrade process is entered (this process will re-invoke the upgrade command). If the file does not exist, the upgrade verification process <cite>ota_boot_check</cite> is entered.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">ota_boot_check</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="kt">int32_t</span><span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="n">ota_update_owner</span><span class="w"> </span><span class="n">owner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="kt">int32_t</span><span class="w">               </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="k">enum</span><span class="w"> </span><span class="n">ota_update_owner</span><span class="w"> </span><span class="n">owner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaInitLib</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: init failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaInitLib</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: init failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
 
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetOwnerFlag</span><span class="p">(</span><span class="o">&amp;</span><span class="n">owner</span><span class="p">))</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: Get owner flag failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetOwnerFlag</span><span class="p">(</span><span class="o">&amp;</span><span class="n">owner</span><span class="p">))</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: Get owner flag failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
 
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">owner</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">NORMAL_BOOT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Normal boot</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaMarkOTASuccessful</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: mark boot success failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">owner</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">NORMAL_BOOT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"Normal boot</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaMarkOTASuccessful</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: mark boot success failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="p">}</span>
+<span class="w">             </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
 
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">owner</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OTA_TOOL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"ota_tool is not owner, owner is [%d]</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">owner</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">owner</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OTA_TOOL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"ota_tool is not owner, owner is [%d]</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">owner</span><span class="p">);</span>
+<span class="w">             </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
 
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaCheckUpdate</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: boot check failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaCheckUpdate</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: boot check failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
 
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaMarkOTASuccessful</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: mark boot success failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaMarkOTASuccessful</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: mark boot success failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
 
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaPartitionSync</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: partition sync failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaPartitionSync</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: partition sync failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaDeinitLib</span><span class="p">();</span>
+<span class="w">     </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaDeinitLib</span><span class="p">();</span>
 
 <span class="nl">exit</span><span class="p">:</span>
-<span class="w">    </span><span class="n">otaClearFlags</span><span class="p">();</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">     </span><span class="n">otaClearFlags</span><span class="p">();</span>
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <ol class="arabic simple">
 <li><p>Call <cite>otaInitLib</cite></p></li>
-<li><p>Call <cite>otaGetOwnerFlag</cite> to get the upgrade owner</p></li>
-<li><p>If <cite>owner</cite> is <cite>NORMAL_BOOT</cite>, call <cite>otaMarkOTASuccessful</cite> to mark a successful boot, then exit</p></li>
-<li><p>If <cite>owner</cite> is not <cite>OTA_TOOL</cite>, exit normally</p></li>
-<li><p>Call <cite>otaCheckUpdate</cite> to get the upgrade result. If the upgrade result is abnormal, call <cite>otaClearFlags</cite> to clear OTA flags and terminate the OTA process</p></li>
-<li><p>Call <cite>otaMarkOTASuccessful</cite> to mark a successful boot</p></li>
+<li><p>Call <cite>otaGetOwnerFlag</cite> to retrieve the upgrade owner</p></li>
+<li><p>If the owner is <cite>NORMAL_BOOT</cite>, call <cite>otaMarkOTASuccessful</cite> to mark boot success, then exit</p></li>
+<li><p>If the owner is not <cite>OTA_TOOL</cite>, exit normally</p></li>
+<li><p>Call <cite>otaCheckUpdate</cite> to retrieve the upgrade result. If the upgrade result is abnormal, call <cite>otaClearFlags</cite> to clear the OTA flag and terminate the OTA process</p></li>
+<li><p>Call <cite>otaMarkOTASuccessful</cite> to mark boot success</p></li>
 <li><p>Call <cite>otaPartitionSync</cite> to synchronize AB partitions and BAK partitions</p></li>
 </ol>
 <img alt="Framework" class="align-center" src="../../_images/otatool-ota_boot_check.png"/>
@@ -760,7 +788,7 @@ If the file does not exist, it enters the upgrade verification process <cite>ota
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

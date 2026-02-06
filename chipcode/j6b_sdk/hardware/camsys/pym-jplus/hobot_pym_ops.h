@@ -32,6 +32,7 @@
 
 #define TIMEOUT_CNT 10u
 #define MSLEEP_TIME 10u
+#define MAXIMUM_BLEN 0xfu
 
 #define ROI_STATUS_INDEX 3
 #define DS_Y_STATUS 0x3f0000u
@@ -54,6 +55,7 @@
 #endif
 
 #define IN_LINEBUF_WATERMARK 0xCu
+#define IN_LINEBUF_WATERMARK_SIGIB_LITE 0x9u
 #define PIXEL_NUM_BEFORE_SOL 2u
 
 #define ONLINE_FROM_CIM 1u

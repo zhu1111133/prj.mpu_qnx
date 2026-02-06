@@ -68,7 +68,7 @@
 	],
 	"FLAGRegion": [
 		{
-			"RegionName_Comment" : "HUK_unique_flag",
+			"RegionName_Comment" : "HUK_HRK_unique_flag",
 			"RegionType" : "KeyStr" ,
 			"KeyStr" : "0x0"
 		}

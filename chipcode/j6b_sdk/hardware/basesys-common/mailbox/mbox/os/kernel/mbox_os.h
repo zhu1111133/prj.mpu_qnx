@@ -30,6 +30,8 @@
 #define mbox_dbg(fmt, ...)	pr_debug("mbox-drv: %s()[%d] debug: "fmt, __func__, __LINE__, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define mbox_info(fmt, ...)	pr_info("mbox-drv: %s()[%d] info: "fmt, __func__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define mbox_warn(fmt, ...)	pr_warn("mbox-drv: %s()[%d] warn: "fmt, __func__, __LINE__, ##__VA_ARGS__)
 
 static inline uint32_t os_read_register(uint8_t *addr)
 {

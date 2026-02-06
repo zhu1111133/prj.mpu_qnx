@@ -5,7 +5,7 @@
 ID=${VDSP_ID:-"0"}
 BTYPE=${VDSP_BTYPE:-"debug"}
 TC=${VDSP_TC:-"yes"}
-SW_VERSION=${VDSP_SW_VERSION:-"1.4.20"}
+SW_VERSION=${VDSP_SW_VERSION:-"1.5.1"}
 PLATFORM_INIT_BUILTIN_THREADS=${VDSP_PLATFORM_INIT_BUILTIN_THREADS:-"yes"}
 
 export VDSP_TARGET_ID=$ID
@@ -20,7 +20,7 @@ export PLATFORM_INIT_BUILTIN_THREADS
 export LM_LICENSE_FILE=5280@10.9.9.21:5280@10.9.9.22:5280@10.9.9.23
 
 if [ _"$HR_TARGET_PROJECT" == _"j6b" ]; then
-	export XTENSA_VERSION=${XTENSA_VERSION:-"RJ-2024.3-linux"}
+	export XTENSA_VERSION=${XTENSA_VERSION:-"RJ-2025.5-linux"}
 	export XTENSA_CORE=${XTENSA_CORE:-"v130_real_config"}
 	export MLSP=${MLSP:-${PWD}/custom_lsp/v130-min-rt}
 	export VDSP_CORETYPE="V130"
@@ -28,9 +28,10 @@ fi
 
 export XTENSA_DIR=${XTENSA_DIR:-"/opt/xtensa"}
 # version history:
-# - RJ-2024.3-linux for V130
+# - RJ-2025.5-linux +FUSA for V130 (default)
+# - RJ-2024.3-linux +NON-FUSA for V130
 # - RI-2024.4-linux +NON-FUSA
-# - RI-2023.11-linux +FUSA
+# - RI-2023.11-linux +FUSA (default)
 # - RI-2021.7-linux +FUSA
 export XTENSA_VERSION=${XTENSA_VERSION:-"RI-2023.11-linux"}
 export XTENSA_CORE=${XTENSA_CORE:-"Vision_Q8"} # set default core
@@ -45,10 +46,10 @@ export XTENSA_CONFIG=${XTENSA_DIR}/XtDevTools/install/builds/${XTENSA_VERSION}/$
 
 export MLSP=${MLSP:-${PWD}/custom_lsp/q8-min-rt}
 
+BUILD_FILE="include/buildinfo.h"
+
 function gen_buildinfo()
 {
-	BUILD_FILE="include/buildinfo.h"
-
 	COMPILE_TIME=$(date +"%Y%m%d%H%M%S")
 	VDSP_VERSION="VDSP"$ID"_"V$SW_VERSION"_"$COMPILE_TIME"_$BTYPE"
 	GIT_SHA_ID=$(git rev-parse HEAD 2>/dev/null || echo 0)
@@ -66,6 +67,11 @@ function gen_buildinfo()
 
 #endif
 EOF
+}
+
+function del_buildinfo()
+{
+	rm $BUILD_FILE
 }
 
 # probe vdsp build env and try build fw from source code
