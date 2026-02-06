@@ -164,10 +164,10 @@ void VdaRequester::init() /*PRQA S 2755 EOF*/
 {
     Log_Debug(m_paraRef.log) << "Enter Init().";
     {
-        // coverity[uninit_use : FALSE]
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: ara::com::InstanceIdentifier is fully initialized from valid std::string per AUTOSAR AP spec. */
         const ara::com::InstanceIdentifier instance_("6829");
         Log_Debug(m_paraRef.log) << "Finding service for instance(" << instance_.ToString() << ")... ";
-
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: ara::com::InstanceIdentifier is fully initialized from valid std::string per AUTOSAR AP spec. */
         const auto FindServiceResult = ::ara::ucm::pkgmgr::vdi::proxy::VehicleDriverApplicationProxy::FindService(instance_);
 
         if (FindServiceResult.HasValue()) {

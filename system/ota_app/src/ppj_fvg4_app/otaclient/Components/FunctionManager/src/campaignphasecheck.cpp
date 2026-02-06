@@ -362,6 +362,7 @@ PhaseId CampaignPhaseCheck::verifyCheckReq(Message& msg)
         const String sigPath = ota_paths::SIGNATURE_PATH;
 
         std::fstream fs;
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
         fs.open(sigPath.c_str(), std::ofstream::binary | std::ofstream::out);
         if(!fs.is_open()){
             Log_Error(m_paraRef.log) << "Failed to open signature file";

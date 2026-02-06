@@ -252,10 +252,11 @@ void UCMMRequester::init()
 {
     Log_Info(m_paraRef.log) << "Enter Init().";
     {
-        // coverity[uninit_use : FALSE]
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: ara::com::InstanceIdentifier is fully initialized from valid std::string per AUTOSAR AP spec. */
         const ara::com::InstanceIdentifier instanceID("829");
 
         Log_Debug(m_paraRef.log) << "Finding service for instance(" << instanceID.ToString() << ")... ";
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: ara::com::InstanceIdentifier is fully initialized from valid std::string per AUTOSAR AP spec. */
         const auto handles_result = ara::ucm::vpkgmgr::proxy::VehiclePackageManagementProxy::FindService(instanceID);
         if (handles_result.HasValue()) {
             auto handles = handles_result.Value();

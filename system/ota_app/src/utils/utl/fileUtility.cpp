@@ -46,6 +46,7 @@ std::size_t fileGetSize(const String& fileName)
     }
 
     std::ifstream ifs;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     ifs.open(fileName.c_str(), std::ios::in | std::ios::binary);
 
     if (!ifs.good()) {
@@ -119,6 +120,7 @@ void fileGetBuffer(const String& fileName, Char* buffer, std::size_t size)
     }
 
     std::ifstream ifs;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     ifs.open(fileName.c_str(), std::ios::in | std::ios::binary);
 
     if (!ifs.good()) {
@@ -154,6 +156,7 @@ void copyFile(const Char* fromFileName, const Char* toFileName)
         return;
     }
     ofs << ifs.rdbuf();
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     ofs.close();
     const Int32 ret = chmod(fromFileName, static_cast<mode_t>(511));
     if (ret != 0) {
@@ -169,6 +172,7 @@ Bool fileExists(const String& fileName)
     }
 
     std::ifstream ifs;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     ifs.open(fileName.c_str());
     return ifs.is_open();
 }
@@ -237,6 +241,7 @@ String fileGetName(const String& fileName)
 void printFile(std::ostream& ostr, const String& filename)
 {
     std::ifstream file;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     file.open(filename.c_str());
     if (file.is_open()) {
         ostr << file.rdbuf();

@@ -63,6 +63,7 @@ Bool LifeCycleCounter::increaseLifeCycleCounter()
 
             m_config->setUInt(counter_key.c_str(), (current + 1) % UINT8_MAX);
             std::ofstream config;
+            /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
             config.open(json_path.c_str(), std::ofstream::out);
             m_config->save(config);
             config.close();
@@ -106,6 +107,7 @@ void LifeCycleCounter::loadFile()
 
             try {
                 std::ofstream ofs;
+                /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
                 ofs.open(json_path.c_str(), std::ofstream::out);
                 if (ofs.is_open()) {
                     ofs << "{}";

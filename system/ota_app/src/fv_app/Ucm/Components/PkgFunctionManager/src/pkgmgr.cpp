@@ -171,6 +171,7 @@ Bool PkgMgr::parseAppManifest()
         return false;
     }
     std::ifstream in;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     in.open(getManifestPath().c_str());
     if (!in.is_open()) {
         Log_Error(m_paraRef.log) << "can not open manifest " << getManifestPath();
@@ -241,6 +242,7 @@ Bool PkgMgr::parseParaManifest()
         return false;
     }
     std::ifstream in;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     in.open(paraManifestPath.c_str());
     if (!in.is_open()) {
         Log_Error(m_paraRef.log) << "can not open manifest " << paraManifestPath;
@@ -285,6 +287,7 @@ Bool PkgMgr::parseSocManifest()
         return false;
     }
     std::ifstream in;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     in.open(socManifestPath.c_str());
     if (!in.is_open()) {
         Log_Error(m_paraRef.log) << "can not open manifest " << socManifestPath;

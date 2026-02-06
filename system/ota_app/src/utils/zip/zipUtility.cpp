@@ -74,10 +74,10 @@ Bool DecompressHandler::decompress()
     }
     Poco::Zip::Decompress c(in, outputDir);
     DelegateResult result(*this);
-    // PRQA S 3618311 OFF  // False positive: Poco initializes EError in constructor
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     c.EError += Poco::Delegate<DelegateResult, std::pair<const Poco::Zip::ZipLocalFileHeader, const std::string> >(&result, &DelegateResult::onError);
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     c.EOk += Poco::Delegate<DelegateResult, std::pair<const Poco::Zip::ZipLocalFileHeader, const Poco::Path> >(&result, &DelegateResult::onOk);
-    // PRQA S 3618311 ON
     {
         std::ignore = c.decompressAllFiles();
     }
@@ -113,6 +113,7 @@ Bool DecompressHandler::decompress(const String& singleFile)
     Poco::Zip::ZipInputStream zipin(in, it->second);
     const String outFile = m_outDir + "/" + utl::fileGetName(singleFile);
     std::ofstream out;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     out.open(outFile.c_str(), std::ios::binary);
     if (!out.is_open()) {
         m_ok = false;

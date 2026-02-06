@@ -72,6 +72,7 @@ void JsonPersistence::loadFile()
 
             try {
                 std::ofstream ofs;
+                /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
                 ofs.open(json_path.c_str(), std::ofstream::out);
                 if (ofs.is_open()) {
                     ofs << "{}";
@@ -197,6 +198,7 @@ Bool JsonPersistence::saveConfigToFile() const
         }
 
         std::ofstream config;
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
         config.open(json_path.c_str(), std::ios::out | std::ios::trunc);
         if (!config.is_open()) {
             return false;

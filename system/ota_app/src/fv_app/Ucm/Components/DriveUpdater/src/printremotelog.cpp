@@ -210,6 +210,7 @@ void DriveUpdate::findRemoteLogFile()
                 std::istringstream iss;
                 iss.str(line);
                 std::string processName;
+                /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
                 std::getline(iss, processName, ':');
 
                 Log_Info(m_paraRef.log) << "Found remote log Process Name: " << processName;

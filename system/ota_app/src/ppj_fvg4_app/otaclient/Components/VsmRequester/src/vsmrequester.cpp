@@ -75,10 +75,10 @@ void VsmRequester::init()
     Log_Info(m_paraRef.log) << "[VSM APP] Enter Init().";
 
     {
-        // coverity[uninit_use : FALSE]
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: ara::com::InstanceIdentifier is fully initialized from valid std::string per AUTOSAR AP spec. */
         const ara::com::InstanceIdentifier instance_("6230");
         Log_Info(m_paraRef.log) << "[VSM APP] Finding service for instance(" << instance_.ToString() << ")... ";
-
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: ara::com::InstanceIdentifier is fully initialized from valid std::string per AUTOSAR AP spec. */
         const auto FindServiceResult = ::ara::ucm::pkgmgr::proxy::VehicleStateManagerProxy::FindService(instance_);
 
         if (FindServiceResult.HasValue()) {

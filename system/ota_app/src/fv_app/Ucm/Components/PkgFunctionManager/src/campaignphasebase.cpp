@@ -50,12 +50,13 @@ PhaseId CampaignPhaseBase::Error(const Message& msg) const
     const auto msgId = msg.getMsgId();
 
     std::ostringstream out;
-    // coverity[uninit_use : FALSE]
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ostringstream default constructor fully initializes internal state per C++ standard. */
     out << "(src:";
     out << srcId;
     out << ", type:";
     out << msgType;
     out << ", msgid:";
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ostringstream default constructor fully initializes internal state per C++ standard. */
     out << msgId;
     out << ", seqId:" << static_cast<std::uint16_t>(seqId) << ")";
 

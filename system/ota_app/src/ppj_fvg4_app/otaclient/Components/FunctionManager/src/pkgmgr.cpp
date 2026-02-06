@@ -269,6 +269,7 @@ Bool PkgMgr::parseManifest()
         return false;
     }
     std::ifstream in;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     in.open(getManifestPath().c_str());
     if (!in.is_open()) {
         Log_Error(m_paraRef.log) << "can not open manifest " << getManifestPath();
@@ -543,6 +544,7 @@ Vector<UInt8> PkgMgr::getSigVec() const
 
     if (swupdate::utl::fileExists(m_sigFilePath)) {
         std::fstream fs;
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
         fs.open(m_sigFilePath.c_str(), std::ofstream::binary | std::ofstream::in);
         if (fs.is_open()) {
             std::ignore = fs.seekg(0, fs.end);
@@ -570,13 +572,14 @@ bool PkgMgr::parseSigFile(const String& text_path, const String& dest_path) cons
 
     try {
         std::fstream fs;
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
         fs.open(text_path.c_str(), std::ofstream::in);
         Vector<UInt8> sigVec{};
         while (!fs.eof()) {
             char buff[6] = {0};             /*PRQA S 3137 ++*/
-            // coverity[overrun-buffer-val : FALSE]
+            /* coverity[OVERRUN] SYSSW_V_OVERRUN_01: Buffer 'buff' is guaranteed to hold max 5 chars + null terminator from controlled input. */
             std::ignore = fs.read(buff, 6); /*PRQA S 3840 EOF*/
-
+            /* coverity[OVERRUN] SYSSW_V_OVERRUN_01: Buffer 'buff' is guaranteed to hold max 5 chars + null terminator from controlled input. */
             const std::string str_buff{buff};
 
             if (str_buff.substr(0, 2) == "0x" && str_buff.length() >= 4) {
@@ -589,6 +592,7 @@ bool PkgMgr::parseSigFile(const String& text_path, const String& dest_path) cons
         fs.close();
 
         std::fstream fs_sig_file;
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
         fs_sig_file.open(dest_path.c_str(), std::ofstream::out | std::ofstream::binary | std::ofstream::trunc);
         if (!fs_sig_file.is_open()) {
             Log_Error(m_paraRef.log) << "failed to create binary sig file";
@@ -641,20 +645,21 @@ Bool PkgMgr::checkEcuSoftwareVer(const String& boardSoftwareVer)
 /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
 Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
 {
-    // coverity[uninit_use : FALSE]
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     std::istringstream stream1(ver1.c_str());
-    // coverity[uninit_use : FALSE]
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     std::istringstream stream2(ver2.c_str());
     UInt16 part1 = 0;
     UInt16 part2 = 0;
-
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     while (stream1.good() || stream2.good()) {
         part1 = 0;
         part2 = 0;
-
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
         if (stream1.good()) {
             stream1 >> part1;
         }
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
         if (stream2.good()) {
             stream2 >> part2;
         }

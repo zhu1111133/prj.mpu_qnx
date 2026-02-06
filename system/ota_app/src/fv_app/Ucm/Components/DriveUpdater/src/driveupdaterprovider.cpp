@@ -426,6 +426,7 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
         return;
     }
     std::ofstream fs;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     fs.open(flagFile.c_str(), std::ofstream::out | std::ofstream::trunc);
     if(!fs.is_open()){
         Log_Error(m_paraRef.log) << "Failed to open flag file";

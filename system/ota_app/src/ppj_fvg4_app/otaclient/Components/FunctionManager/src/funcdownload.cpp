@@ -147,6 +147,7 @@ UInt64 FuncDownload::getFileSize(const String& filePath) {
     }
 
     std::ifstream localFs;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     localFs.open(filePath.c_str(), std::ios::binary | std::ios::ate);
     
     if (!localFs.is_open()) {
