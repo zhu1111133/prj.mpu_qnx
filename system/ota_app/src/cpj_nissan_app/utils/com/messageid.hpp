@@ -151,6 +151,9 @@ enum class MsgId : UInt16
     kNissanRollbackRequest = 0x0099,
     kNissanGetState = 0x009a,
 
+    // Nissan other message id
+    kGetFOTAStatus = 0x009b,
+
     /// VehiclePackageManagement 0x1---
     ///  Method                  0x10--
     kVpmAllowCampaign = 0x1001,
@@ -421,6 +424,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kDiagTransferData, "kDiagTransferData"},
             {MsgId::kDiagTransferExit, "kDiagTransferExit"},
             {MsgId::kDiagGetResultInd, "kDiagGetResultInd"},
+            {MsgId::kGetFOTAStatus, "kGetFOTAStatus"},
             {MsgId::kDiagGetActiveBootChain, "kDiagGetActiveBootChain"},
             {MsgId::kDiagVehicleStatusCheck, "kDiagVehicleStatusCheck"},
             {MsgId::kSecurityCheck, "kSecurityCheck"},

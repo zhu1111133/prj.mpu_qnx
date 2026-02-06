@@ -70,6 +70,7 @@ public:
         Promise<RID_02A0_FotaStatus_StartAck>,
         Promise<RID_02A2_SwitchAbBank_StartAck>,
         Promise<RID_FF06_SelfCheck_StartAck>,
+        Promise<DID_F0A0_FotaStatusReadAck>,
         Promise<void>>;  /// using ara::core::Variant
 
     /// Explicit parameterized constructor
@@ -100,6 +101,7 @@ public:
     Future<RID_DD03_VersionInstallationStartAck> STMdiagVersionInstallation(const Vector<UInt8> &payload);
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
+    Future<DID_F0A0_FotaStatusReadAck> f_diagF0A0Read();
 
     void diagVersionInstallationRes(const Message& msg);
     void STMdiagVersionInstallationRes(const Message &msg);
@@ -107,6 +109,7 @@ public:
 
     void resetTransferDataCounter();
     void diagInstallationProgressandResultObtainingInd(Message& msg);
+    void diagF0A0ReadCallback(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
 
@@ -159,6 +162,8 @@ private:
 
     DiagGetResultInd::DiagGetResultDef m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     UInt8 m_installProgress{0};
+
+    DiagFOTAStatus::DiagFOTAStatusDef m_DiagProviderFOTAStatus{DiagFOTAStatus::DiagFOTAStatusDef::kIdle};
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};
