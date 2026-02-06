@@ -1,5 +1,3 @@
-
-
 /// ==============================================================================
 /// C O P Y R I G H T
 /// ------------------------------------------------------------------------------
@@ -22,6 +20,7 @@
 #include "diagprovider.hpp"
 #include "udsmessage.hpp"
 #include "message_diag.hpp"
+#include "message_Nissan.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
 
@@ -64,6 +63,18 @@ inline std::string toString(const bosch::bsw::otaclient::UDS_36_TransmittingData
     out << "blockSequenceCounter: " << std::hex << static_cast<bosch::bsw::UInt32>(transmittingData.blockSequenceCounter);
     //std::ignore = out.flags(ostFlag);
     out << "data size: " << transmittingData.data.size();
+    return out.str();
+}
+
+inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
+{
+    std::ostringstream out{};
+    //std::ios::fmtflags ostFlag(out.flags());
+    for (auto& byte : payload) {
+        out << std::hex << std::setfill('0') << std::setw(2) << static_cast<bosch::bsw::UInt32>(byte) << " ";
+    }
+    //std::ignore = out.flags(ostFlag);
+    /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
 }
 }  // namespace
@@ -131,8 +142,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diagVersionInstallationRes, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kStmEnterUpdateMode,
-                          std::bind(&DiagProvider::STMdiagVersionInstallationRes, this, std::placeholders::_1));
+    // registerEventCallback(MsgId::kStmEnterUpdateMode,
+    //                       std::bind(&DiagProvider::STMdiagVersionInstallationRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVerifyCheck,
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
@@ -143,8 +154,12 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diag_RID_C001_Res, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diag_RID_C002_Res, this, std::placeholders::_1));
-    // registerEventCallback(MsgId::kDiagUpgradeStart,
-    //                       std::bind(&DiagProvider::diagRid02A0FotaStatusRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kNissanBackToIdle,
+                          std::bind(&DiagProvider::diagRid02A0FotaStatusRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kNissanChangeToCopyingInProgress,
+                          std::bind(&DiagProvider::diagRid02A0FotaStatusRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kNissanActivationComplete,
+                          std::bind(&DiagProvider::diagRid02A0FotaStatusRes, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diagRid02A2SwitchAbBankRes, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
@@ -766,7 +781,7 @@ Future<RID_C001_StartAck> DiagProvider::diag_RID_C001_Start(const Vector<UInt8>&
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    f.wait();
+    // f.wait();
     return f;
 }
 
@@ -783,6 +798,7 @@ void DiagProvider::diag_RID_C001_Res(const Message& msg)
 
     if (nullptr != p) {
         p->set_value(m_RID_C001_StartAck);
+        Log_Info(m_paraRef.log) << "p->set_value(m_RID_C001_StartAck)";
         safeMapErase(msg.getSeqId());
         //in the res handling function trigger the ECU enter update mode
         m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
@@ -838,6 +854,81 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
     RID_02A0_FotaStatus_Start l_diagRid02A0FotaStatusStart{};
     std::ignore = l_diagRid02A0FotaStatusStart.deserialzeMsg(payload);
     Log_Debug(m_paraRef.log) << "diagRid02A0FotaStatusStart()";
+    Log_Debug(m_paraRef.log) << "payload: " << toString(payload);
+
+    /*
+    kNissanBackToIdle = 0x0091,
+    kNissanCancelRequest = 0x0092,
+    kNissanInstallationComplete = 0x0093,   ?
+    kNissanActivationComplete = 0x0094,
+    kNissanChangeToCopyingInProgress = 0x0095,
+    kNissanSwitchRequest = 0x0096,
+    kNissanRebootRequest = 0x0097,
+    kNissanDiagReprogrammingRequest = 0x0098,
+    kNissanRollbackRequest = 0x0099,
+    kNissanGetState = 0x009a,
+    */
+    std::unique_ptr<Message> msgPtr;
+    RID_02A0_FotaStatus_StartAck::FotaStatusType state = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(payload[0]);
+    switch (state) {
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle: {
+            Log_Info(m_paraRef.log) << "Trigger NissanBackToIdleReq";
+            msgPtr = std::make_unique<NissanBackToIdleReq>();
+            break;
+        }
+        // case RID_02A0_FotaStatus_StartAck::FotaStatusType::CancelInProgress: {
+        //     Log_Info(m_paraRef.log) << "Trigger NissanCancelRequestReq";
+        //     auto msgPtr = std::make_unique<NissanCancelRequestReq>();
+        //     m_event.sendEvent(EventId::EventNissanStateManager, std::move(msgPtr));
+        //     break;
+        // }
+        // kInstallationComplete is turned directly to kCopyingInProgress
+        // case RID_02A0_FotaStatus_StartAck::FotaStatusType::InstallationComplete: {
+        //     Log_Info(m_paraRef.log) << "Trigger NissanInstallationCompleteReq";
+        //     auto msgPtr = std::make_unique<NissanInstallationCompleteReq>();
+        //     m_event.sendEvent(EventId::EventNissanStateManager, std::move(msgPtr));
+        //     break;
+        // }
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ActivationComplete: {
+            Log_Info(m_paraRef.log) << "Trigger NissanActivationCompleteReq";
+            msgPtr = std::make_unique<NissanActivationCompleteReq>();
+            break;
+        }
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::CopyingInProgress: {
+            Log_Info(m_paraRef.log) << "Trigger NissanChangeToCopyingInProgressReq";
+            msgPtr = std::make_unique<NissanChangeToCopyingInProgressReq>();
+            break;
+        }
+        // below state is changed by RID 02A2
+        // case RID_02A0_FotaStatus_StartAck::FotaStatusType::SwitchInProgress: {
+        //     Log_Info(m_paraRef.log) << "Trigger NissanSwitchRequestReq";
+        //     auto msgPtr = std::make_unique<NissanSwitchRequestReq>();
+        //     m_event.sendEvent(EventId::EventNissanStateManager, std::move(msgPtr));
+        //     break;
+        // }
+        // below state is changed by $11
+        // case RID_02A0_FotaStatus_StartAck::FotaStatusType::RebootInProgress: {
+        //     Log_Info(m_paraRef.log) << "Trigger NissanRebootRequestReq";
+        //     auto msgPtr = std::make_unique<NissanRebootRequestReq>();
+        //     m_event.sendEvent(EventId::EventNissanStateManager, std::move(msgPtr));
+        //     break;
+        // }
+        // not supported now
+        // case RID_02A0_FotaStatus_StartAck::FotaStatusType::RollBackInProgress: {
+        //     Log_Info(m_paraRef.log) << "Trigger NissanRollbackRequestReq";
+        //     auto msgPtr = std::make_unique<NissanRollbackRequestReq>();
+        //     m_event.sendEvent(EventId::EventNissanStateManager, std::move(msgPtr));
+        //     break;
+        // }
+        default: {
+            Log_Warn(m_paraRef.log) << "Unknown state: " << static_cast<int>(state);
+            Promise<RID_02A0_FotaStatus_StartAck> p;
+            Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+            p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Failure,
+                                                     RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle});
+            return f;
+        }
+    }
 
     Promise<RID_02A0_FotaStatus_StartAck> p;
     Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
@@ -845,9 +936,13 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
     // do something here then wait() 
     // f.wait();
 
-    // dummy set_value to ignore wait()
-    p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
-                                             RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle});
+    // // dummy set_value to ignore wait()
+    // p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
+    //                                          RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle});
+
+    const SeqId id = m_event.setMsgId(*msgPtr.get());
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventNissanStateManager, std::move(msgPtr));
 
     return f;
 }
@@ -856,8 +951,8 @@ void DiagProvider::diagRid02A0FotaStatusRes(const Message& msg)
 {
     STUB;
     // initialize status and progress of installing
-    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
-    m_installProgress = 0;
+    // m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
+    // m_installProgress = 0;
     const RID_02A0_FotaStatus_StartAck l_diagRid02A0FotaStatusStartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
                                                                        RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle};
     auto pr = safeMapAt(msg.getSeqId());
