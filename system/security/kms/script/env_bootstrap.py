@@ -100,17 +100,26 @@ def set_kms_config_for_customer(customer_name: str) -> str:
     Returns:
         Path to KMS key config file
     """
+    print(f"\n[DEBUG:env_bootstrap.py] set_kms_config_for_customer() called with: '{customer_name}'")
+    
     # Normalize customer name
     customer_name = customer_name.lower().strip()
+    print(f"[DEBUG:env_bootstrap.py] Normalized customer name: '{customer_name}'")
+    
+    print(f"[DEBUG:env_bootstrap.py] Available customers in KMS_KEY_CFG_MAP: {list(KMS_KEY_CFG_MAP.keys())}")
     
     # Validate customer exists in mapping
     if customer_name not in KMS_KEY_CFG_MAP:
         valid_customers = ", ".join(KMS_KEY_CFG_MAP.keys())
+        print(f"[ERROR:env_bootstrap.py] Customer '{customer_name}' NOT FOUND in KMS_KEY_CFG_MAP!")
+        print(f"[ERROR:env_bootstrap.py] Valid customers: {valid_customers}")
         raise ValueError(
             f"Unknown customer '{customer_name}'. Valid options: {valid_customers}"
         )
     
     entry = KMS_KEY_CFG_MAP[customer_name]
+    print(f"[DEBUG:env_bootstrap.py] Customer entry: {entry}")
+    print(f"[DEBUG:env_bootstrap.py] PRJ_ROOT = {PRJ_ROOT}")
     
     # Build absolute path to kms_key.cfg (handle both workspace structures)
     # Try build workspace path first
@@ -121,6 +130,9 @@ def set_kms_config_for_customer(customer_name: str) -> str:
         entry["file"],
     )
     
+    print(f"[DEBUG:env_bootstrap.py] Trying build workspace path: {kms_key_cfg_path}")
+    print(f"[DEBUG:env_bootstrap.py] File exists: {os.path.exists(kms_key_cfg_path)}")
+    
     if not os.path.exists(kms_key_cfg_path):
         # Try dev workspace path
         kms_key_cfg_path = os.path.join(
@@ -129,8 +141,11 @@ def set_kms_config_for_customer(customer_name: str) -> str:
             *entry["dir"],
             entry["file"],
         )
+        print(f"[DEBUG:env_bootstrap.py] Trying dev workspace path: {kms_key_cfg_path}")
+        print(f"[DEBUG:env_bootstrap.py] File exists: {os.path.exists(kms_key_cfg_path)}")
     
     if not os.path.exists(kms_key_cfg_path):
+        print(f"[ERROR:env_bootstrap.py] KMS key config file NOT FOUND at: {kms_key_cfg_path}")
         raise FileNotFoundError(
             f"KMS key config file does not exist: {kms_key_cfg_path}"
         )
@@ -139,6 +154,11 @@ def set_kms_config_for_customer(customer_name: str) -> str:
     os.environ["CUSTOMER_NAME"] = customer_name
     os.environ["KMS_WORKSPACE_ROOT"] = PRJ_ROOT
     os.environ["KMS_KEY_CFG_PATH"] = kms_key_cfg_path
+    
+    print(f"[DEBUG:env_bootstrap.py] Environment variables set:")
+    print(f"[DEBUG:env_bootstrap.py]   CUSTOMER_NAME       = {customer_name}")
+    print(f"[DEBUG:env_bootstrap.py]   KMS_WORKSPACE_ROOT  = {PRJ_ROOT}")
+    print(f"[DEBUG:env_bootstrap.py]   KMS_KEY_CFG_PATH    = {kms_key_cfg_path}")
     
     logger.info("Auto-detected customer   : %s", customer_name)
     logger.info("KMS_KEY_CFG_PATH         : %s", kms_key_cfg_path)

@@ -8,25 +8,70 @@ from pathlib import Path
 import shutil
 import sys
 
+# Print debug header
+print("\n" + "="*80)
+print("[DEBUG:create_signed_images.py] Script starting")
+print("="*80)
+
 # Check if KMS signing is enabled via environment variable
 # Note: This script should only be called when PART_BUILD_WITH_KMS_KEYS=y
 KMS_ENABLED = os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n') == 'y'
 
+print(f"[DEBUG:create_signed_images.py] PART_BUILD_WITH_KMS_KEYS = {os.getenv('PART_BUILD_WITH_KMS_KEYS')}")
+print(f"[DEBUG:create_signed_images.py] KMS_ENABLED = {KMS_ENABLED}")
+
 if not KMS_ENABLED:
-    print("[ERROR] This script should only be called when PART_BUILD_WITH_KMS_KEYS=y")
-    print("[ERROR] For non-KMS builds, signing is disabled (same as develop branch)")
+    print("[ERROR:create_signed_images.py] This script should only be called when PART_BUILD_WITH_KMS_KEYS=y")
+    print("[ERROR:create_signed_images.py] For non-KMS builds, signing is disabled (same as develop branch)")
     sys.exit(1)
 
+# Print environment variables for debugging
+print(f"[DEBUG:create_signed_images.py] Environment Variables:")
+print(f"[DEBUG:create_signed_images.py]   OEM = {os.getenv('OEM')}")
+print(f"[DEBUG:create_signed_images.py]   RB_CUSTOMER_NAME = {os.getenv('RB_CUSTOMER_NAME')}")
+print(f"[DEBUG:create_signed_images.py]   KMS_KEY_CFG_PATH = {os.getenv('KMS_KEY_CFG_PATH')}")
+print(f"[DEBUG:create_signed_images.py]   HR_TARGET_MODE = {os.getenv('HR_TARGET_MODE')}")
+print(f"[DEBUG:create_signed_images.py]   PYTHONPATH = {os.getenv('PYTHONPATH', 'Not set')}")
+print(f"[DEBUG:create_signed_images.py]   PATH = {os.getenv('PATH', 'Not set')[:200]}...")  # First 200 chars
+print(f"[DEBUG:create_signed_images.py] Python executable = {sys.executable}")
+print(f"[DEBUG:create_signed_images.py] Python version = {sys.version}")
+print(f"[DEBUG:create_signed_images.py] Current working directory = {os.getcwd()}")
+print(f"[DEBUG:create_signed_images.py] Script directory = {Path(__file__).resolve().parent}")
+
 # Import KMS exceptions
+print(f"[DEBUG:create_signed_images.py] Attempting to import kms_lib...")
 try:
     from kms_lib.kms.kms_exceptions import KmsError, KmsLoginError
-except ImportError:
+    print(f"[DEBUG:create_signed_images.py] ✓ Successfully imported kms_lib.kms.kms_exceptions")
+except ImportError as e:
+    print(f"[DEBUG:create_signed_images.py] ✗ FAILED to import kms_lib: {e}")
     print("[WARNING] kms_lib not available - KMS signing will fail")
+    print("")
+    print("╔════════════════════════════════════════════════════════════════╗")
+    print("║            kms_lib NOT FOUND - SIGNING WILL FAIL              ║")
+    print("╚════════════════════════════════════════════════════════════════╝")
+    print("")
+    print("This Python environment does not have kms_lib installed.")
+    print("")
+    print("Solution:")
+    print("  1. Run build inside Docker container where kms_lib is installed:")
+    print("     ./build_docker.sh ./build.sh -P ppj_fvg4")
+    print("")
+    print("  OR")
+    print("")
+    print("  2. Install kms_lib in your current environment:")
+    print("     pip3 install kms_lib kms-cli-tools kms-gui-tools")
+    print("")
+    print("Continuing anyway (will fail when signing is attempted)...")
+    print("")
     KmsError = Exception
     KmsLoginError = Exception
 
 current_script_dir = Path(__file__).resolve().parent
 image_configs = os.path.join(current_script_dir, "kms_sign/configs/image_configs.json")
+
+print(f"[DEBUG:create_signed_images.py] Image configs path = {image_configs}")
+print("="*80 + "\n")
 
 
 def print_info(message):
@@ -283,32 +328,62 @@ def sign_vbmeta_image(args, configs):
 if __name__ == "__main__":
     args = parse_args()
     
-    print_info(f"=== Image Signing Tool ===")
-    print_info(f"OEM: {args.oem}")
-    print_info(f"Image: {args.image_name}")
-    print_info(f"KMS Mode: ENABLED")
+    print("\n" + "="*80)
+    print_info(f"[create_signed_images.py] === Image Signing Tool ===")
+    print("="*80)
+    print_info(f"[create_signed_images.py] Arguments received:")
+    print_info(f"[create_signed_images.py]   --oem           = {args.oem}")
+    print_info(f"[create_signed_images.py]   --image_name    = {args.image_name}")
+    print_info(f"[create_signed_images.py]   --deploy_path   = {args.deploy_path}")
+    print_info(f"[create_signed_images.py]   --image_path    = {args.image_path}")
+    print_info(f"[create_signed_images.py]   --pincode       = {'***SET***' if args.pincode else 'None (will read from config)'}")
+    print_info(f"[create_signed_images.py] KMS Mode: ENABLED")
+    
+    # Show current environment after argument parsing
+    print(f"[DEBUG:create_signed_images.py] Current KMS_KEY_CFG_PATH = {os.getenv('KMS_KEY_CFG_PATH')}")
+    
+    # Check paths exist
+    print(f"[DEBUG:create_signed_images.py] Checking paths:")
+    print(f"[DEBUG:create_signed_images.py]   Deploy path exists: {os.path.exists(args.deploy_path)}")
+    if not os.path.exists(args.deploy_path):
+        print(f"[ERROR:create_signed_images.py] Deploy path does not exist: {args.deploy_path}")
+    print(f"[DEBUG:create_signed_images.py]   Image path directory: {os.path.dirname(args.image_path)}")
+    print(f"[DEBUG:create_signed_images.py]   Image path dir exists: {os.path.exists(os.path.dirname(args.image_path))}")
     
     # Load configuration
+    print(f"[DEBUG:create_signed_images.py] Loading configuration from: {image_configs}")
     if not os.path.exists(image_configs):
-        print(f"[ERROR] Configuration file not found: {image_configs}")
+        print(f"[ERROR:create_signed_images.py] Configuration file not found: {image_configs}")
         sys.exit(1)
     
     with open(image_configs, "r") as config_file:
         configs = json.load(config_file)
     
+    print(f"[DEBUG:create_signed_images.py] Available OEMs in config: {list(configs.keys())}")
+    
     if args.oem not in configs:
-        print(f"[ERROR] OEM '{args.oem}' not found in configuration")
-        print(f"Available OEMs: {list(configs.keys())}")
+        print(f"[ERROR:create_signed_images.py] OEM '{args.oem}' not found in configuration")
+        print(f"[ERROR:create_signed_images.py] Available OEMs: {list(configs.keys())}")
         sys.exit(1)
+    
+    print(f"[DEBUG:create_signed_images.py] OEM '{args.oem}' found in configuration")
+    print(f"[DEBUG:create_signed_images.py] Available images for {args.oem}: {[k for k in configs[args.oem].keys() if not k.startswith('_')]}")
+    print("="*80 + "\n")
     
     # Route to appropriate signing function
     if args.image_name in ["vbmeta", "vbmeta_r"]:
+        print_info(f"[create_signed_images.py] Routing to: sign_vbmeta_image()")
         status = sign_vbmeta_image(args, configs)
     else:
+        print_info(f"[create_signed_images.py] Routing to: sign_bootloader_image()")
         status = sign_bootloader_image(args, configs)
     
     if status == 0:
-        print_info(f"=== Image signing completed successfully ===")
+        print("\n" + "="*80)
+        print_info(f"[create_signed_images.py] === Image signing completed successfully ===")
+        print("="*80 + "\n")
     else:
-        print(f"[ERROR] Image signing failed")
+        print("\n" + "="*80)
+        print(f"[ERROR:create_signed_images.py] Image signing failed with status code: {status}")
+        print("="*80 + "\n")
         sys.exit(1)
