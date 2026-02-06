@@ -13,24 +13,25 @@
 from conans import tools
 from conan import ConanFile
 import os
+import glob
 
 class J6BSDKConanfile(ConanFile):
     name = "j6bsdk"
-    version = "0.6.0.1"
+    version = "0.8.0.2602.5.0"
     user = "horizon"
     channel = "release"
     settings = "os", "compiler", "arch", "build_type"
-    options = {
-        "excludeCamSys": [True, False],
-    }
-    default_options = {
-        "excludeCamSys": False,
-    }
 
     def package(self):
         sdk_root_path = "../../chipcode/j6b_sdk/"
 
-        self.copy("*.h", dst="install/usr/include", src=os.path.join(sdk_root_path, "install/usr/include/"), excludes="stl_service.h")
+        # Exclude all header files from camsys (files are owned by HR Camera Stack Repo)
+        camSysHeaderList = ([os.path.basename(p) for p in glob.glob(os.path.join(sdk_root_path, "hbre/camsys/**/*.h"), recursive=True) if os.path.isfile(p)])
+        camSysHeaderList.append("stl_service.h")
+
+        self.output.info(f"SDK root path: {sdk_root_path}")
+        self.output.info(f"Include path: {os.path.join(sdk_root_path, 'install/usr/include/')}")
+        self.copy("*.h", dst="install/usr/include", src=os.path.join(sdk_root_path, "install/usr/include/"), excludes=camSysHeaderList)
         # Only debug build available. Exclude libs for other build_types
         libs_path = os.path.join(sdk_root_path, "out/debug-qnx-64/")
         # if (self.settings.build_type == "Debug"):
@@ -82,15 +83,8 @@ class J6BSDKConanfile(ConanFile):
             "vdsp",
             "gpio_client",
             "gpio_stl",
-            "idu"
+            "idu",
+            "diaglib"
         ]
-
-        if (self.options.excludeCamSys == False):
-            self.cpp_info.libs.extend([
-                "cam",
-                "vio",
-                "vpf",
-                ]
-            )
 
         self.cpp_info.sharedlinkflags = ["-Wl,-unresolved-symbols=ignore-in-shared-libs"]
