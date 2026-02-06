@@ -47,6 +47,7 @@
 #include "mipi-dsi/hb_mipi_dsi_host_drv.h"
 #include "mipi-dsi/hb_mipi_dsi_host_ops.h"
 #endif
+#include "hb_ide_wrapper_drv.h"
 
 #define DRV_NAME "hobot-drm"
 #define DRV_DESC "Horizon Journey SoC Chipset6 DRM driver"
@@ -287,6 +288,11 @@ static void ide_drm_release(struct drm_device * drm_dev, struct drm_file *file_p
 			dsi_host->dsi_priv = NULL;
 			if (0 != ret) {
 				DRM_ERROR("Failed to release dsi_host-%d[%d]\n", i, ret);
+			}
+
+			ret = hb_ide_wrppaer_reset_dpi(i);
+			if (0 !=  ret) {
+				DRM_ERROR("Failed to reset idu%d dpi (ret = %d).\n", i, ret);
 			}
 		}
 	}

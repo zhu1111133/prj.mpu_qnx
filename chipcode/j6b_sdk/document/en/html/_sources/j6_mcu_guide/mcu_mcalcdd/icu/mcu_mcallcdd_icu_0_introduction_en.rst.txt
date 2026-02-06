@@ -11,7 +11,7 @@ This document focuses on the following ICU implementations:
 - J6X chip peripherals related to ICU
 - The file structure of the ICU driver
 - Configure ICU driver parameters
-- Description of the ICU driven API
+- Description of the ICU driver API
 - Integration guidance
 
 Abbreviations

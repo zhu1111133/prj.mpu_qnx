@@ -145,7 +145,7 @@ static int32_t iq_get_calib_group(uint32_t id, camera_calib_t *ptr, iq_calib_par
 			ret = -CALIB_MALLOC_ERR;
 			break;
 		}
-		//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason
+		//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 #if defined __linux__
 		if (osal_copy_from_app((void *)ptmp, (const void __user *)p_calib->temp.lut[i].ptr, tmp_c)) {
 #elif defined __QNX__
@@ -161,7 +161,7 @@ static int32_t iq_get_calib_group(uint32_t id, camera_calib_t *ptr, iq_calib_par
 			break;
 		}
 		p_calib->param[id].lut[i].ptr = ptmp;
-		//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason
+		//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 		size += tmp_c;
 		ptmp = (void *)&p_calib->calib_mem[id][size];
 	}
@@ -189,7 +189,7 @@ static int32_t calib_create(camera_calib_t *ptr, int64_t c_file)
 	for (c = 0; (c < IQ_CALIBRATION_MAX_ID) && (c < ptr->total_calib); c++) {
 		ret = iq_get_calib_group(c, ptr, &(calib_ctx->calib));
 		if (ret) {
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_copy;
 		}
 	}
@@ -281,7 +281,7 @@ static int32_t calib_fops_open(struct inode *p_inode, struct file *f)
 static int calib_fops_release(struct inode *p_inode, struct file *f)
 {
 	int32_t ret = 0;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct calib_dev_s *p_ctx = (struct calib_dev_s *)f->private_data;
 
 	if (p_ctx != &calib_dev_ctx) {
@@ -293,7 +293,7 @@ static int calib_fops_release(struct inode *p_inode, struct file *f)
 
 	if (p_ctx->dev_opened) {
 		p_ctx->dev_opened--;
-		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS],        ## violation reason 11_4_violation
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS],        ## violation reason SYSSW_V_11.4_01
 		clear_calib_by_slot_file((int64_t)f);
 		if (p_ctx->dev_opened == 0) {
 			f->private_data = NULL;
@@ -360,63 +360,63 @@ static long calib_fops_ioctl(struct file *p_file, uint32_t cmd, unsigned long ar
 	osal_mutex_lock(&p_ctx->fops_lock);
 
 	if (arg == (unsigned long)0) {
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_arg;
 	}
 
 	switch (cmd) {
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason 10_1_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	case AC_CALIB_INIT: {
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (osal_copy_from_app((void *)&pcalib, (void __user *)arg, sizeof(camera_calib_t))) {
 			sen_err(dev, "copy data is failed.");
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_copy;
 		}
 
 		dev = sensor_osdev_get(pcalib.flow_id);
 		if (pcalib.flow_id >= (uint32_t)(SENSOR_IQ_MAX_CTX_NUM)) {
 			sen_err(dev, "[flow%d] is max than %d.", pcalib.flow_id, SENSOR_IQ_MAX_CTX_NUM);
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_arg;
 		}
-		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS],        ## violation reason 11_4_violation
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS],        ## violation reason SYSSW_V_11.4_01
 		rc = calib_create(&pcalib, (int64_t)p_file);
 	} break;
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason 10_1_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	case AC_CALIB_RELEASE: { /*PRQA S 0591, 4513*/ /*linux macro*/
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (osal_copy_from_app((void *)&pcalib, (void __user *)arg, sizeof(camera_calib_t))) {
 			sen_err(dev, "copy data is failed.");
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_copy;
 		}
 
 		dev = sensor_osdev_get(pcalib.flow_id);
 		if (pcalib.flow_id >= (uint32_t)(SENSOR_IQ_MAX_CTX_NUM)) {
 			sen_err(dev, "[flow%d] is max than %d.", pcalib.flow_id, SENSOR_IQ_MAX_CTX_NUM);
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_arg;
 		}
 
 		rc = calib_destory(pcalib.flow_id);
 	} break;
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason 10_1_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	case AC_CALIB_TOTAL_SIZE: { /*PRQA S 0591,4513*/ /*linux macro*/
 		uint32_t calib_total_size = IQ_CALIBRATION_TOTAL_SIZE;
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (osal_copy_to_app((void __user *)arg, (void *)&calib_total_size, sizeof(uint32_t))) {
 			sen_err(NULL, "copy data is failed.");
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_copy;
 		}
 	} break;
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason 10_1_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	case AC_CALIB_GET_VERSION: { /*PRQA S 0591,4513*/ /*linux macro*/
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (osal_copy_to_app((void __user *)arg, (void *)&p_ctx->ver, sizeof(p_ctx->ver))) {
 			sen_err(NULL, "copy version is failed.");
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_copy;
 		}
 	} break;
@@ -425,18 +425,18 @@ static long calib_fops_ioctl(struct file *p_file, uint32_t cmd, unsigned long ar
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (osal_copy_from_app((void *)&share_info, (void __user *)arg, sizeof(share_info))) {
 			sen_err(NULL, "copy share_info is failed.");
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_copy;
 		}
 		rc = sen_get_buffer_handle(&share_info, p_file->peer_pid);
 		if (rc != 0) {
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_copy;
 		}
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (osal_copy_to_app((void __user *)arg, (void *)&share_info, sizeof(share_info))) {
 			sen_err(NULL, "copy share_info is failed.");
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_copy;
 		}
 	} break;
@@ -444,12 +444,12 @@ static long calib_fops_ioctl(struct file *p_file, uint32_t cmd, unsigned long ar
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (osal_copy_from_app((void *)&share_info, (void __user *)arg, sizeof(share_info))) {
 			sen_err(NULL, "copy share_info is failed.");
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_copy;
 		}
 		rc = sen_put_buffer_handle(&share_info);
 		if (rc != 0) {
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_copy;
 		}
 	} break;
@@ -472,10 +472,12 @@ err_copy:
 	return rc;
 }
 
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int calib_dev_s_init(struct calib_dev_s *p_ctx)
 {
 	int ret = 0;
+
 	static struct file_operations calib_fops = {
 		.owner = THIS_MODULE,
 		.open = calib_fops_open,
@@ -486,23 +488,46 @@ static int calib_dev_s_init(struct calib_dev_s *p_ctx)
 		.compat_ioctl = calib_fops_ioctl,
 	};
 
+#if defined(__linux__)
+	struct device *dev;
+    ret = alloc_chrdev_region(&p_ctx->devno, 0, 1, p_ctx->dev_name);
+    if (ret < 0) {
+        sen_err(NULL, "alloc_chrdev_region failed, ret: %d", ret);
+        return ret;
+    }
+
+	cdev_init(&p_ctx->calib_cdev, &calib_fops);
+	p_ctx->calib_cdev.owner = THIS_MODULE;
+
+    ret = cdev_add(&p_ctx->calib_cdev, p_ctx->devno, 1);
+    if (ret < 0) {
+        sen_err(NULL, "cdev_add failed, ret: %d", ret);
+        unregister_chrdev_region(p_ctx->devno, 1);
+        return ret;
+    }
+
+	p_ctx->calibclass = class_create(THIS_MODULE, p_ctx->dev_name);
+	dev = device_create(p_ctx->calibclass, NULL, MKDEV(MAJOR(p_ctx->devno), 0u), NULL, p_ctx->dev_name);
+	if (IS_ERR((void *)dev)) {
+		class_destroy(p_ctx->calibclass);
+		unregister_chrdev_region(p_ctx->devno, 1);
+		return -EINVAL;
+	}
+	p_ctx->dev_minor_id = 0;
+#elif defined(__QNX__)
 	p_ctx->calib_dev.minor = MISC_DYNAMIC_MINOR;
 	p_ctx->calib_dev.fops = &calib_fops;
-#ifdef __QNX__
 	p_ctx->calib_dev.cdev.io_size = 512*1024;
 	p_ctx->calib_dev.cdev.pool_attr.hi_water = 6U;
-#endif
-
 	ret = misc_register(&p_ctx->calib_dev);
 	if (ret != 0) {
 		sen_err(NULL, "register CALIB device failed, ret: %d", ret);
 		return ret;
 	}
-
 	p_ctx->dev_minor_id = p_ctx->calib_dev.minor;
+#endif
 
 	osal_mutex_init(&p_ctx->fops_lock);
-
 	p_ctx->dev_inited = 1;
 
 	sen_debug(NULL, "calib_dev_s(%s) v%u.%u init OK.",
@@ -570,11 +595,13 @@ int32_t sensor_iq_calib_dev_init(void)
 	ret = sensor_iq_ctx_create();
 
 	// dev info init
+#if defined(__QNX__)
 	calib_dev_ctx.calib_dev.name = CHARDEV_CALIB_NAME;
+#endif
 	calib_dev_ctx.dev_name = CHARDEV_CALIB_NAME;
 	ret = calib_dev_s_init(&calib_dev_ctx);
 	if (ret != 0) {
-		sen_err(NULL, "calib_dev_s_init failed for dev: %s.", calib_dev_ctx.calib_dev.name);
+		sen_err(NULL, "calib_dev_s_init failed for dev: %s.", calib_dev_ctx.dev_name);
 	} else {
 		sensor_iq_init_common_ops();
 	}
@@ -605,7 +632,14 @@ void sensor_iq_calib_dev_destroy(void)
 	sensor_iq_ctx_destory();
 
 	if (calib_dev_ctx.dev_inited) {
+#if defined(__linux__)
+		device_destroy(calib_dev_ctx.calibclass, calib_dev_ctx.devno);
+		class_destroy(calib_dev_ctx.calibclass);
+		cdev_del(&calib_dev_ctx.calib_cdev);
+		unregister_chrdev_region(calib_dev_ctx.devno, 1);
+#elif defined(__QNX__)
 		misc_deregister(&calib_dev_ctx.calib_dev);
+#endif
 		calib_dev_ctx.dev_inited = 0;
 	} else {
 		sen_debug(NULL, "dev not inited, do nothing.");

@@ -27,6 +27,8 @@
  * dummy is ok if no mipidev insmod
  */
 static uint32_t dummy_ok = 0;
+//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 osal_module_param(dummy_ok, uint, 0644);
 
 /**
@@ -135,6 +137,7 @@ static int32_t hobot_mipi_dev_dummy_mdev_get(int32_t port, struct mipi_mdev_s **
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static int32_t hobot_mipi_dev_dummy_init(struct mipi_mdev_s *mdev, struct mipi_dev_cfg_s *cfg)
 {
 	struct os_dev *dev;
@@ -182,6 +185,7 @@ static int32_t hobot_mipi_dev_dummy_init(struct mipi_mdev_s *mdev, struct mipi_d
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_mipi_dev_dummy_start(struct mipi_mdev_s *mdev)
 {
 	struct os_dev *dev;
@@ -216,6 +220,7 @@ static int32_t hobot_mipi_dev_dummy_start(struct mipi_mdev_s *mdev)
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_mipi_dev_dummy_stop(struct mipi_mdev_s *mdev)
 {
 	struct os_dev *dev;
@@ -250,6 +255,7 @@ static int32_t hobot_mipi_dev_dummy_stop(struct mipi_mdev_s *mdev)
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_mipi_dev_dummy_deinit(struct mipi_mdev_s *mdev)
 {
 	struct os_dev *dev;
@@ -284,6 +290,7 @@ static int32_t hobot_mipi_dev_dummy_deinit(struct mipi_mdev_s *mdev)
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_mipi_dev_dummy_open(struct mipi_mdev_s *mdev)
 {
 	struct os_dev *dev;
@@ -318,6 +325,7 @@ static int32_t hobot_mipi_dev_dummy_open(struct mipi_mdev_s *mdev)
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_mipi_dev_dummy_close(struct mipi_mdev_s *mdev)
 {
 	struct os_dev *dev;
@@ -366,6 +374,7 @@ static struct mdev_csi_ops_s mipi_dev_dummy_ops = {
  * @design
  */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_mipi_dev_setup_init(void)
 {
 	struct vio_callback_ops *cops;
@@ -384,7 +393,7 @@ static int32_t hobot_mipi_dev_setup_init(void)
 		osal_mutex_init(&mdev->user.open_mutex);
 	}
 	/* cops get */
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	cops = vio_get_callback_ops(&mipi_dev_dummy_ops, MDEV_COP_MODULE, MDEV_COPT_CSI);
 	if ((cops != NULL) && (cops->cops != NULL)) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04

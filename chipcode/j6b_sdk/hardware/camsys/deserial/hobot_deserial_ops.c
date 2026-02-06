@@ -338,7 +338,7 @@ static int32_t deserial_opu_do(struct deserial_device_s *des, deserial_op_info_t
 	}
 	osal_mutex_unlock(&p_user->ops_mutex);
 	// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
-	// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
+	// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 	// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
@@ -464,7 +464,7 @@ static int32_t deserial_opk_do(struct deserial_device_s *des, deserial_op_info_t
 		if (op_timeout_ms == -1) {
 			/* wait forever */
 			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
-			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
+			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 			// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
@@ -477,7 +477,7 @@ static int32_t deserial_opk_do(struct deserial_device_s *des, deserial_op_info_t
 			toout = 1;
 			// coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason SYSSW_V_10.7_01
 			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
-			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
+			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 			// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
@@ -800,7 +800,7 @@ static int32_t deserial_init_req(struct deserial_device_s *des, unsigned long ar
 		if (timeout_ms != 0U) {
 			// coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason SYSSW_V_10.7_01
 			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
-			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
+			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 			// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
@@ -808,7 +808,7 @@ static int32_t deserial_init_req(struct deserial_device_s *des, unsigned long ar
 				p_user->pre_done, timeout_ms);
 		} else {
 			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
-			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
+			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 			// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
@@ -1032,7 +1032,7 @@ static int32_t deserial_start_req(struct deserial_device_s *des, unsigned long a
 		if (timeout_ms != 0U) {
 			// coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason SYSSW_V_10.7_01
 			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
-			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
+			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 			// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
@@ -1040,7 +1040,7 @@ static int32_t deserial_start_req(struct deserial_device_s *des, unsigned long a
 				p_user->pre_done, timeout_ms);
 		} else {
 			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
-			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
+			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 			// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
@@ -1596,16 +1596,28 @@ static int32_t deserial_get_version(struct deserial_device_s *des, unsigned long
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+#if defined __linux__
 static int32_t deserial_state_check(struct deserial_device_s *des, unsigned long arg)
+#elif defined __QNX__
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int32_t deserial_state_check(struct deserial_device_s *des, unsigned long arg, int32_t client_pid)
+#endif
 {
 	struct deserial_user_s *p_user;
 	struct os_dev *dev;
 	uint32_t check_id;
-	int32_t cur_pid = (int32_t)osal_get_pid();
 	int32_t init_pid;
 
 	if (des == NULL)
 		return -ENODEV;
+
+#if defined __linux__
+	int32_t cur_pid = (int32_t)osal_get_pid();
+#elif defined __QNX__
+	int32_t cur_pid = client_pid;
+#endif
+
 	p_user = &des->muser;
 	dev = &des->osdev;
 
@@ -1641,16 +1653,27 @@ static int32_t deserial_state_check(struct deserial_device_s *des, unsigned long
 
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+#if defined __linux__
 static int32_t deserial_state_confirm(struct deserial_device_s *des, unsigned long arg)
+#elif defined __QNX__
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int32_t deserial_state_confirm(struct deserial_device_s *des, unsigned long arg, int32_t client_pid)
+#endif
 {
 	struct deserial_user_s *p_user;
 	struct os_dev *dev;
 	uint32_t confirm_id;
-	int32_t cur_pid = (int32_t)osal_get_pid();
 	int32_t init_pid;
 
 	if (des == NULL)
 		return -ENODEV;
+
+#if defined __linux__
+	int32_t cur_pid = (int32_t)osal_get_pid();
+#elif defined __QNX__
+	int32_t cur_pid = client_pid;
+#endif
 	p_user = &des->muser;
 	dev = &des->osdev;
 
@@ -1684,16 +1707,28 @@ static int32_t deserial_state_confirm(struct deserial_device_s *des, unsigned lo
 
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+#if defined __linux__
 static int32_t deserial_state_clear(struct deserial_device_s *des, unsigned long arg)
+#elif defined __QNX__
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int32_t deserial_state_clear(struct deserial_device_s *des, unsigned long arg, int32_t client_pid)
+#endif
 {
 	struct deserial_user_s *p_user;
 	struct os_dev *dev;
 	uint32_t confirm_id;
-	int32_t cur_pid = (int32_t)osal_get_pid();
 	int32_t init_pid;
 
 	if (des == NULL)
 		return -ENODEV;
+
+#if defined __linux__
+	int32_t cur_pid = (int32_t)osal_get_pid();
+#elif defined __QNX__
+	int32_t cur_pid = client_pid;
+#endif
+
 	p_user = &des->muser;
 	dev = &des->osdev;
 
@@ -1749,7 +1784,13 @@ static int32_t deserial_state_clear(struct deserial_device_s *des, unsigned long
  */
  //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+#if defined __linux__
 int32_t deserial_device_ioctl(struct deserial_device_s *des, uint32_t cmd, unsigned long arg)
+#elif defined __QNX__
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+int32_t deserial_device_ioctl(struct deserial_device_s *des, uint32_t cmd, unsigned long arg, int32_t client_pid)
+#endif
 {
 	struct os_dev *dev;
 	int32_t ret;
@@ -1795,6 +1836,7 @@ int32_t deserial_device_ioctl(struct deserial_device_s *des, uint32_t cmd, unsig
 	case (uint32_t)DESERIAL_GET_VERSION:
 		ret = deserial_get_version(des, arg);
 		break;
+#if defined __linux__
 	case (uint32_t)DESERIAL_STATE_CHECK:
 		ret = deserial_state_check(des, arg);
 		break;
@@ -1804,6 +1846,17 @@ int32_t deserial_device_ioctl(struct deserial_device_s *des, uint32_t cmd, unsig
 	case (uint32_t)DESERIAL_STATE_CLEAR:
 		ret = deserial_state_clear(des, arg);
 		break;
+#elif defined __QNX__
+	case (uint32_t)DESERIAL_STATE_CHECK:
+		ret = deserial_state_check(des, arg, client_pid);
+		break;
+	case (uint32_t)DESERIAL_STATE_CONFIRM:
+		ret = deserial_state_confirm(des, arg, client_pid);
+		break;
+	case (uint32_t)DESERIAL_STATE_CLEAR:
+		ret = deserial_state_clear(des, arg, client_pid);
+		break;
+#endif
 	default:
 		des_err(dev, "ioctl cmd 0x%x is err\n", cmd);
 		ret = -1;

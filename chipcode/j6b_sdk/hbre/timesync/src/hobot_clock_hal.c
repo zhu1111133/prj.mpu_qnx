@@ -189,7 +189,7 @@ static int32_t set_phc_pps(int32_t fd, int32_t enable)
     struct ptp_perout_request perout_request;
 
     (void *)memset(&perout_request, 0, sizeof(perout_request));
-    /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 #ifdef __linux__
     ret = clock_gettime(FD_TO_CLOCKID(fd), &ts);
 #endif
@@ -213,9 +213,9 @@ static int32_t set_phc_pps(int32_t fd, int32_t enable)
         perout_request.period.sec = 0;
         perout_request.period.nsec = 0;
     }
-    /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
-    /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
-    /* coverity[misra_c_2012_rule_12_2_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    //coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
     ret = ioctl(fd, PTP_PEROUT_REQUEST, &perout_request);
     if (ret < 0)
         return ret;
@@ -241,11 +241,11 @@ static int32_t phc_set_snapshot_source(int32_t phcfd, enum timesyncSnapshotSourc
 #endif
     (void *)memset(&extts, 0, sizeof(extts));
     extts.index = phc_pps_source[(uint32_t)pps_source];
-    /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     extts.flags = PTP_ENABLE_FEATURE;
-    /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
-    /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
-    /* coverity[misra_c_2012_rule_12_2_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    //coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
     ret = ioctl(phcfd, PTP_EXTTS_REQUEST, &extts);
     if (ret < 0)
         return -1;
@@ -284,20 +284,20 @@ static int32_t clockadj_set_freq(clockid_t clkid, double freq)
     /* With system clock set also the tick length. */
     if (clkid == CLOCK_REALTIME && realtime_nominal_tick != 0)
     {
-        /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
-        /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
         tx.modes |= ADJ_TICK;
         tx.tick = (long)(round(freq / 1e3 / realtime_hz)) + realtime_nominal_tick;
-        /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
         freq -= (double)(1e3 * realtime_hz * (tx.tick - realtime_nominal_tick));
     }
 
-    /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
-    /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     tx.modes |= ADJ_FREQUENCY;
-    /* coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] */
-    /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
-    /* coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
     tx.freq = freq * 65.536;
     if (clock_adjtime(clkid, &tx) < 0)
         return -1;
@@ -324,11 +324,11 @@ static int32_t clockadj_step(clockid_t clkid, int64_t step)
         step *= -1;
     }
     (void *)memset(&tx, 0, sizeof(tx));
-    /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     tx.modes = ADJ_SETOFFSET | ADJ_NANO;
-    /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     tx.time.tv_sec = (long)(sign * (step / NS_PER_SEC));
-    /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     tx.time.tv_usec = (long)(sign * (step % NS_PER_SEC));
 
     /*
@@ -357,7 +357,7 @@ static void sysclk_set_sync(void)
     clockid_t clkid = CLOCK_REALTIME;
     struct timex tx;
     (void *)memset(&tx, 0, sizeof(tx));
-    /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     tx.modes = ADJ_STATUS | ADJ_MAXERROR;
     //tx.status = realtime_leap_bit;
     if (clock_adjtime(clkid, &tx) < 0)
@@ -431,7 +431,7 @@ static int32_t phc_open(const char *phc)
         return -1;
 
 #ifdef __linux__
-    /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     clkid = FD_TO_CLOCKID(fd);
     /* check if clkid is valid */
     if (clock_gettime(clkid, &ts)) {
@@ -476,7 +476,7 @@ static int32_t clockadj_get_freq(clockid_t clkid, double *freq)
     } else {
         f = (double)(tx.freq) / 65.536;
         if (clkid == CLOCK_REALTIME && realtime_nominal_tick != 0 && tx.tick != 0)
-            /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
+            //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
             f += 1e3 * realtime_hz * (tx.tick - realtime_nominal_tick);
     }
     *freq = f;
@@ -501,9 +501,8 @@ static int32_t clockadj_max_freq(clockid_t clkid)
     if (clock_adjtime(clkid, &tx) < 0)
         pr_err("Failed to read out the clock maximum adjustment\n");
 
-    /* coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] */
-    /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
-    /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     f = tx.tolerance / 65.536;
     if (f == 0)
         f = 500000;
@@ -512,7 +511,7 @@ static int32_t clockadj_max_freq(clockid_t clkid)
      * it only if the overall frequency of the clock can be adjusted
      * continuously with the tick and freq fields (i.e. hz <= 1000).
      */
-    /* coverity[misra_c_2012_rule_10_7_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
     if (clkid == CLOCK_REALTIME && (realtime_nominal_tick != 0 && 2 * f >=
             1000 * realtime_hz))
         f = (int32_t)(realtime_nominal_tick / 10 * 1000 * realtime_hz);
@@ -533,16 +532,17 @@ static int32_t phc_max_adj(clockid_t clkid) {
     int32_t err;
     struct ptp_clock_caps caps;
 
-    /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
-    /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
-    /* coverity[misra_c_2012_rule_12_2_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    //coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
+    //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
     err = ioctl(CLOCKID_TO_FD(clkid), PTP_CLOCK_GETCAPS, &caps);
     if (err)
         return 0;
 
     max = caps.max_adj;
 
-    /* coverity[misra_c_2012_rule_14_3_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_14_3_violation:SUPPRESS], ## violation reason SYSSW_V_14.3_01
     if (BITS_PER_LONG == (uint32_t)32 && max > MAX_PPB_32)
         max = (int32_t)MAX_PPB_32;
 
@@ -596,7 +596,7 @@ static int32_t get_phc_snapshot(int32_t phcfd, struct timespec *snapshot)
     struct ptp_extts_event event = {0};
     struct ptp_extts_event last_event = {0};
     struct pollfd pfd = {0};
-    /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     pfd.events = POLLIN | POLLPRI;
     pfd.fd = phcfd;
     int32_t cnt;
@@ -615,9 +615,9 @@ static int32_t get_phc_snapshot(int32_t phcfd, struct timespec *snapshot)
             //do nothing
         }
 
-        /* coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
         ret = read(phcfd, &event, sizeof(event));
-        /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
         if (ret != sizeof(event)) {
             pr_err("Failed to get_phc_snapshot\n");
             return HB_TSYNC_ERR_GET_PARAM;
@@ -704,9 +704,9 @@ int32_t timesyncOpenClock(enum timesynClockID clock_id, timesyncClock *hb_clock)
             pr_err("Open rtc failed, ret:%d\n", fd);
             return HB_TSYNC_ERR_OPEN_DEV;
         }
-        /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
-        /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
-        /* coverity[misra_c_2012_rule_12_2_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+        //coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
         hb_clock->fd = fd;
         break;
     default:
@@ -743,7 +743,7 @@ int32_t timesyncGetCurrentTime(const timesyncClock *hb_clock, struct timespec *t
         ret = clock_gettime(CLOCK_REALTIME, ts);
         break;
     case CLOCK_PHC:
-        /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 #ifdef __linux__
         clkid = FD_TO_CLOCKID(hb_clock->fd);
         ret = clock_gettime(clkid, ts);
@@ -794,7 +794,7 @@ int32_t timesyncSetCurrentTime(const timesyncClock *hb_clock, const struct times
         ret = clock_settime(CLOCK_REALTIME, ts);
         break;
     case CLOCK_PHC:
-        /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 #ifdef __linux__
         clkid = FD_TO_CLOCKID(hb_clock->fd);
         ret = clock_settime(clkid, ts);
@@ -851,7 +851,7 @@ int32_t timesyncAdjClockTime(const timesyncClock *hb_clock, int64_t step)
         ret = clockadj_step(CLOCK_REALTIME, step);
         break;
     case CLOCK_PHC:
-        /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         clkid = FD_TO_CLOCKID(hb_clock->fd);
         //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.07_01
         ret = clockadj_step(clkid, step);
@@ -897,7 +897,7 @@ int32_t timesyncSetClockFreq(const timesyncClock *hb_clock, double freq)
 		sysclk_set_sync();
         break;
     case CLOCK_PHC:
-        /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         clkid = FD_TO_CLOCKID(hb_clock->fd);
         clockcheck_set_freq(clkid, &freq);
         ret = clockadj_set_freq(clkid, freq);
@@ -940,7 +940,7 @@ int32_t timesyncGetClockFreq(const timesyncClock *hb_clock, double *freq)
         ret = clockadj_get_freq(CLOCK_REALTIME, freq);
         break;
     case CLOCK_PHC:
-        /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         clkid = FD_TO_CLOCKID(hb_clock->fd);
         ret = clockadj_get_freq(clkid, freq);
         break;
@@ -980,7 +980,7 @@ int32_t timesyncGetMaxClockFreq(const timesyncClock *hb_clock)
         f = clockadj_max_freq(CLOCK_REALTIME);
         break;
     case CLOCK_PHC:
-        /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         clkid = FD_TO_CLOCKID(hb_clock->fd);
         f = phc_max_adj(clkid);
         break;
@@ -1154,9 +1154,9 @@ int32_t timesyncCloseClock(const timesyncClock *hb_clock)
 #endif
     case CLOCK_EXRTC_32000:
     case CLOCK_EXRTC_32768:
-        /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
-        /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
-        /* coverity[misra_c_2012_rule_12_2_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+        //coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
         ret = close(hb_clock->fd);
         break;
     default:
@@ -1288,7 +1288,7 @@ int32_t timesyncOpenPPS(const char *path, timesyncPPS *hb_pps)
     }
     hb_pps->avail_mode = &avail_mode;
 
-    /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     if ((avail_mode & (int32_t)PPS_CAPTUREASSERT) == 0)
     {
         return HB_TSYNC_ERR_GET_CAP;
@@ -1300,13 +1300,13 @@ int32_t timesyncOpenPPS(const char *path, timesyncPPS *hb_pps)
     {
         return HB_TSYNC_ERR_GET_PARAM;
     }
-    /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     params.mode |= (int)PPS_CAPTUREASSERT;
     /* Override any previous offset if possible */
-    /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     if ((avail_mode & (int32_t)PPS_OFFSETASSERT) != 0)
     {
-        /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         params.mode |= (int)PPS_OFFSETASSERT;
         params.assert_offset = offset_assert;
     }
@@ -1337,7 +1337,7 @@ int32_t timesyncFetchPPS(const timesyncPPS *hb_pps, pps_info_t *infobuf)
     timeout.tv_nsec = 200000000;
 
     while (1) {
-        /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         if (*avail_mode & (int32_t)PPS_CANWAIT) /* waits for the next event */ {
             errno = 0;	
             ret = time_pps_fetch(handle, (const int)PPS_TSFMT_TSPEC, infobuf, &timeout);

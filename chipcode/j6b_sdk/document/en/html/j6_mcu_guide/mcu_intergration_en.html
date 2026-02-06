@@ -64,7 +64,7 @@
     <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="3. J6X MCU MCAL/CDD Development Manual" href="mcu_mcalcdd/index.html" />
+    <link rel="next" title="3. J6X MCU MCAL/CDD/SERVICE Development Manual" href="mcu_mcalcdd/index.html" />
     <link rel="prev" title="1.11. MCU Interrupt IDs and Module Assignments" href="mcu_os_dev_guide/j6_sysdev_mcu_irq_table_en.html" />
   
    
@@ -257,7 +257,9 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#mcu-sram-adjustment-guide" class="md-nav__link">2.2.1. MCU SRAM Adjustment Guide</a>
         </li>
-        <li class="md-nav__item"><a href="#data-abort-exception-handling-integration-guide" class="md-nav__link">2.2.2. Data Abort Exception Handling Integration Guide</a>
+        <li class="md-nav__item"><a href="#functional-safety-integration-guide" class="md-nav__link">2.2.2. Functional Safety Integration Guide</a>
+        </li>
+        <li class="md-nav__item"><a href="#data-abort-exception-handling-integration-guide" class="md-nav__link">2.2.3. Data Abort Exception Handling Integration Guide</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -309,7 +311,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#data-abort-exception-handling-integration-guide" class="md-nav__link">2.2.2. Data Abort Exception Handling Integration Guide</a>
+      <a href="#functional-safety-integration-guide" class="md-nav__link">2.2.2. Functional Safety Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#data-abort-exception-handling-integration-guide" class="md-nav__link">2.2.3. Data Abort Exception Handling Integration Guide</a>
       
     
     </li></ul>
@@ -320,7 +329,7 @@
     <li class="md-nav__item">
     
     
-      <a href="mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       
     
     </li></ul>
@@ -330,6 +339,13 @@
     
     
       <a href="../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -405,7 +421,9 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#mcu-sram-adjustment-guide" class="md-nav__link">2.2.1. MCU SRAM Adjustment Guide</a>
         </li>
-        <li class="md-nav__item"><a href="#data-abort-exception-handling-integration-guide" class="md-nav__link">2.2.2. Data Abort Exception Handling Integration Guide</a>
+        <li class="md-nav__item"><a href="#functional-safety-integration-guide" class="md-nav__link">2.2.2. Functional Safety Integration Guide</a>
+        </li>
+        <li class="md-nav__item"><a href="#data-abort-exception-handling-integration-guide" class="md-nav__link">2.2.3. Data Abort Exception Handling Integration Guide</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -448,8 +466,12 @@
 <h3 id="mcu-sram-adjustment-guide"><span class="section-number">2.2.1. </span>MCU SRAM Adjustment Guide<a class="headerlink" href="#mcu-sram-adjustment-guide" title="Link to this heading">¶</a></h3>
 <p>Refer to: <a class="reference internal" href="mcu_os_dev_guide/j6_sysdev_mcu_7_sram_partition_en.html"><span class="doc">MCU SRAM Adjustment Guide</span></a>.</p>
 </section>
+<section id="functional-safety-integration-guide">
+<h3 id="functional-safety-integration-guide"><span class="section-number">2.2.2. </span>Functional Safety Integration Guide<a class="headerlink" href="#functional-safety-integration-guide" title="Link to this heading">¶</a></h3>
+<p>Refer to: <a class="reference internal" href="../j6_safety/stl/j6_safty_mcu_stl_en.html"><span class="doc">STL Functionality and Integration</span></a>.</p>
+</section>
 <section id="data-abort-exception-handling-integration-guide">
-<h3 id="data-abort-exception-handling-integration-guide"><span class="section-number">2.2.2. </span>Data Abort Exception Handling Integration Guide<a class="headerlink" href="#data-abort-exception-handling-integration-guide" title="Link to this heading">¶</a></h3>
+<h3 id="data-abort-exception-handling-integration-guide"><span class="section-number">2.2.3. </span>Data Abort Exception Handling Integration Guide<a class="headerlink" href="#data-abort-exception-handling-integration-guide" title="Link to this heading">¶</a></h3>
 <p>On the J6X, if R52 receives a Data Abort exception, certain checks need to be made to determine whether the Abort is caused by the MCU accessing the powered-off area of the main domain. If this is the case, the MCU can resume operation. However, if it is caused within the MCU domain, the normal exception handling process should be carried out.</p>
 <p>The key points here are:</p>
 <ol class="arabic simple">
@@ -458,12 +480,12 @@
 </ol>
 <p>Background information:</p>
 <ol class="arabic simple">
-<li><p>As mentioned earlier, access to the main domain is all through the bdiso interface, which ensures that the instructions are A32 through compiler options, meaning that each instruction is fixed at 4 bytes.</p></li>
+<li><p>As mentioned earlier, access to the main domain is all through the Bdiso interface, which ensures that the instructions are A32 through compiler options, meaning that each instruction is fixed at 4 bytes.</p></li>
 <li><p>On the R52, when a Data Abort exception occurs, the value in the LR_abt register is the PC + 8 that caused the exception.</p></li>
 </ol>
 <p>Data Abort Handling Process:</p>
 <img alt="../_images/data_abort_handle.png" src="../_images/data_abort_handle.png"/>
-<p>As shown in the above exception handling, it involves some modifications to the OS code. Here we take the common exception handling code as an example to illustrate several key points:</p>
+<p>As shown in the above exception handling, it involves some modifications to the OS code. Here, we take the common exception handling code as an example to illustrate several key points:</p>
 <div class="highlight-asm notranslate"><div class="highlight"><pre><span></span><span class="nl">Abort:</span>
 <span class="w">    </span><span class="c1">// Save some general registers</span>
 <span class="w">    </span><span class="nf">push</span><span class="w"> </span><span class="p">{</span><span class="no">r0</span><span class="p">}</span>
@@ -568,9 +590,7 @@
 </pre></div>
 </div>
 <p>Determine whether the exception was caused by accessing the main domain, implemented using the following C code:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Access to these addresses belongs to the MCU domain</span>
-<span class="c1">// Exceptions caused by accessing other addresses belong to the Main domain</span>
-<span class="cp">#define MCU_START_AREA      (0x00000000)</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define MCU_START_AREA      (0x00000000)</span>
 <span class="cp">#define MCU_END_AREA        (0x209fffff)</span>
 <span class="cp">#define MCU_SRAM_START_AREA (0x3FE00000)</span>
 <span class="cp">#define MCU_SRAM_END_AREA   (0x42ffffff)</span>
@@ -660,7 +680,7 @@
 <p>Details:</p>
 <ol class="arabic simple">
 <li><p>In the assembly, the saving of exception registers and the LR/SPSR registers follows a strict order. This order corresponds to the AbortInfo structure in the C code. Please ensure that their stack pushing order is not changed.</p></li>
-<li><p>After an exception occurs while accessing the main domain and returning to execution, the system will return to the bdiso interface. The bdiso interface can detect this situation and will return an error code.</p></li>
+<li><p>After an exception occurs while accessing the main domain and returning to execution, the system will return to the Bdiso interface. The Bdiso interface can detect this situation and will return an error code.</p></li>
 <li><p>Users can modify the handling strategy based on the actual project requirements.</p></li>
 </ol>
 </section>
@@ -691,12 +711,12 @@
             </a>
           
           
-            <a href="mcu_mcalcdd/index.html" title="3. J6X MCU MCAL/CDD Development Manual"
+            <a href="mcu_mcalcdd/index.html" title="3. J6X MCU MCAL/CDD/SERVICE Development Manual"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -714,7 +734,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

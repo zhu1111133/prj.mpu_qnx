@@ -80,6 +80,10 @@
 #define BPU_INS_MIN			(32)/**< bpu instance min*/
 #define BPU_INS_MAX			(35)/**< bpu instance max*/
 #endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#define MCU_FUSA_CF_INS			(13)/**< fusa cf instance*/
+#define MCU_FUSA_NCF_INS		(14)/**< fusa ncf instance*/
+#endif
 #elif defined(IPC_UBOOT)
 #define INS_ENABLE_NUM			(1)/**< enable ipc instance number*/
 #endif

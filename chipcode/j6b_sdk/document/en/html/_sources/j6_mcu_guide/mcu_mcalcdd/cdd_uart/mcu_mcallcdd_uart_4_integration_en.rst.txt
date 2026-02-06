@@ -36,6 +36,10 @@ GeneralConfiguration
 * UART Callback Capability: Enables or disables callback functionality.
 * UART Callback: Sets the name of the callback function.
 
+It is worth noting that the callback function set by UartCallback is invoked in an interrupt context; therefore, time-consuming user operations are not recommended within the callback function.
+
+In addition, the internal state of the UART module relies on interrupts for updates. As a result, repeatedly calling the Uart_StatusGet interface within the callback function will not correctly retrieve the UART's internal state and may cause internal UART anomalies. This is a typical integration error.
+
 UartGlobalConfig
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 * Use the default configurations. The following figure shows an example:
@@ -73,11 +77,9 @@ PublishedInformation Page
 
 Initialization and Scheduling
 ---------------------------------------------------------------------
-The initialization of general I/O pins is outside the scope of the UART driver and should be performed first by the PORT driver.
+The use of the UART hardware function relies on the initialization of the PORT module `Port_Init()` to complete the relevant configuration of the UART pins.
 
-Once the I/O initialization is complete, the UART driver can be used.
-
-The UART driver initialization function is `Uart_Init()`.
+The initialization function of the UART module itself is `Uart_Init()`.
 
 Timing Diagrams
 ---------------------------------------------------------------------
@@ -183,9 +185,8 @@ Then, integrate the corresponding UART interrupt processing function into the UA
       UART_Lld_IRQHandler(1);
     }
 
-At this point, the core binding for the UART asynchronous interrupt mode is complete.
-
-Note: In the reference project, **UART0** is default used by the shell and log so the interrupt is already bound to a specific Core0.
+.. attention::
+    UART0 is by default used by the Shell and Log functions of the Service in the Horizon reference project, and has been bound to a core.
 
 UART Asynchronous DMA Mode Core Binding
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -198,13 +199,13 @@ Additionally, integrate the DMA interrupt processing function into the `pdmach0`
 
     ISR(PDMA0_Ch0Isr)
     {
-      Dma_Lld_PdmaISR();
+        Dma_IrqHandler(MCU_PDMA_UARTx); // Replace 'x' with the actual UART interface number being used
     }
 
 At this point, the core binding for the UART DMA interrupt mode is complete.
 
 
-Asynchronous Variable-Length Data Reception Notes.
+Asynchronous Data Receive Notes
 ---------------------------------------------------------------------
 
 .. image:: media_en/Uart_AsyncDataReceive.png
@@ -220,6 +221,22 @@ Refer to Horizon sample code: mcu/samples/Uart_Async_Receive.
 
 4. It is recommended to directly call Uart_AsyncDataReceive() within the callback function. The user only needs to ensure that the time elapsed from the UART interrupt trigger to the end of the callback execution is shorter than the data frame interval.
 
-  Note: Since the execution occurs in an interrupt context, the system also expects the internal design of the callback function to consume as little time as possible.
+.. attention::
 
-5. The parameter BufferSize of Uart_AsyncDataReceive must be larger than the data frame length, i.e., BufferSize > max(n, m). Otherwise, data loss may occur.
+    Since the execution occurs in an interrupt context, the system also expects the internal design of the callback function to consume as little time as possible.
+
+5. The parameter BufferSize of Uart_AsyncDataReceive must be larger than the data frame length, i.e., BufferSize > max(n, m). Otherwise, data truncation may occur.
+
+Asynchronous Data Transmit Notes
+---------------------------------------------------------------------
+
+1. Uart_AsyncDataTrans() enables the UART transmission empty interrupt and waits for data output.
+
+2. None data wrote to the Tx signal line triggers an idle interrupt, then data will be wrote in the interrupt handling function.
+
+.. attention::
+
+    At the moment of idle interrupt pulling up, when synchronous data writing occurs, the interrupt signal will be pulled back, which may cause false interrupt problems.
+
+    Therefore, it is not recommended for users to mix "synchronous sending" and "asynchronous sending" for the same UART resource.
+

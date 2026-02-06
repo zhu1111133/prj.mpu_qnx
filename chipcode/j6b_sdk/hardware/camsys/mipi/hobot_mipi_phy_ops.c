@@ -57,6 +57,7 @@ uint32_t rx_cfg_clk_enum = (uint32_t)CFG_CLK_25_0_MHZ;
 #else
 uint32_t rx_cfg_clk_enum = (uint32_t)CFG_CLK_26_0_MHZ; //j6p
 #endif
+#define PHY_WARP_PASSWD_KEY			(0x95F2D303U)
 
 /* global var */
 /* the main struct pointer of mipi dphy
@@ -126,7 +127,7 @@ int32_t mipi_phy_register(int32_t type, int32_t port, const struct mipi_phy_sub_
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	if (sub->param != NULL) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		pg_map = *((volatile uint32_t *)sub->param);
 		if ((pg_map & MIPI_HOST_CPE1_PG) != 0u)
 			mipi_partial_good_rx1 = 1;
@@ -412,7 +413,7 @@ uint32_t mipi_host_read_field(uint8_t id, const void *regbase, enum mipi_csi_hos
 	case ACC_MAX:
 		break;
 	default:
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason 18_4_violation
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		mipi_read_field(regbase, info->reg, info->offset, info->length);
 		break;
@@ -455,7 +456,7 @@ void mipi_host_write_field(const void *regbase, enum mipi_csi_host_field_name fi
 	default:
 		mipi_dbg(param, dev, "Set register base[0x%pK] offset[0x%x] bit[%d:%d] val[0x%x]", iomem,
 			   info->reg, info->offset, info->offset + info->length - 1u, field_value);
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason 18_4_violation
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		mipi_write_field(iomem, info->reg, info->offset, info->length, field_value);
 		break;
@@ -2226,7 +2227,7 @@ static int32_t mipi_phy_param_show_do(struct mipi_pdev_s *pdev,
 	if ((pdev == NULL) || (s == NULL)) {
 		return -EFAULT;
 	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	param = (uint32_t *)((void *)(&pdev->dphy.param));
 
 	idx = mipi_phy_param_idx(name);
@@ -2250,7 +2251,7 @@ static int32_t mipi_phy_param_store_do(struct mipi_pdev_s *pdev,
 	if ((pdev == NULL) || (buf == NULL)) {
 		return -EFAULT;
 	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	param = (uint32_t *)((void *)(&pdev->dphy.param));
 
 	idx = mipi_phy_param_idx(name);
@@ -2330,7 +2331,7 @@ static int32_t mipi_phy_status_host_show_do(struct mipi_pdev_s *pdev,
 			l += sprintf(&s[l], "%-15s: %u\n", "lane", phy->lane);
 			l += sprintf(&s[l], "%-15s: %u Mbps\n", "mipiclk", phy->mipiclk);
 			l += sprintf(&s[l], "%-15s: %u\n", "settle", phy->settle);
-			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 			pll_sel = (const struct pll_sel_table_s *)phy->pll_sel;
 			if (pll_sel != NULL) {
 				l += sprintf(&s[l], "%-15s: %u Mbps\n", "laneclk", pll_sel->freq);
@@ -2490,8 +2491,14 @@ int32_t hobot_mipi_phy_probe_do(struct mipi_pdev_s *pdev)
 	} else {
 		mipi_info(&pdev->osdev, "probe with %s done\n", pdev->ops->name);
 	}
-
 	g_pdev = pdev;
+
+#ifdef CONFIG_HOBOT_DIAG_FUSA
+	(void)mipi_phy_wrap_write_reg(mipi_phy_wrap_get_phy_base(), MIPI_PHY_WRAP_R_PASSWORD, PHY_WARP_PASSWD_KEY);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	(void)mipi_phy_wrap_write_field(mipi_phy_wrap_get_phy_base(),
+		(uint32_t)MIPI_PHY_WRAP_R_FUSA_CTRL_F_PARITY_DECODER_ENABLE, ENABLE);
+#endif
 	return 0;
 }
 

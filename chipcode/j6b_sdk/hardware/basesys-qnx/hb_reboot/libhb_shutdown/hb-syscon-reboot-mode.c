@@ -106,7 +106,9 @@ struct reboot_mode_info {
  */
 static struct reboot_mode_info reboot_mode_arr[] = {
 	{"normal", (uint32_t)SHUTDOWN_MODE_NORMAL, 0},
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	{"main", (uint32_t)SHUTDOWN_MODE_OS_REBOOT, 0},
+#endif
 	{"osoff", (uint32_t)SHUTDOWN_MODE_OS_OFF, 0},
 	{"whole", (uint32_t)SHUTDOWN_MODE_SYS_REBOOT, 0},
 	{"wholeoff", (uint32_t)SHUTDOWN_MODE_SYS_OFF, 0},
@@ -184,6 +186,40 @@ static uint32_t shutdown_mode_magic_get(uint32_t mode_id)
 		mode_info = &reboot_mode_arr[i];
 		if (mode_id == mode_info->mode_id) {
 			return mode_info->magic;
+		}
+	}
+
+	return 0;
+}
+
+
+/**
+ * @NO{S15E07C01U}
+ * @ASIL{B}
+ * @brief Reboot mode id get by mode_magic
+ *
+ * @param[in] mode_magic: reboot mode magic
+ *
+ * @return the reboot mode index
+ *
+ * @data_read reboot_mode_arr
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static uint32_t shutdown_mode_id_get(uint32_t mode_magic)
+{
+	uint32_t i = 0;
+	struct reboot_mode_info *mode_info = NULL;
+	uint32_t mode_info_max = (uint32_t)ARRAY_SIZE(reboot_mode_arr);
+
+	for (i = 0; i < mode_info_max; i++) {
+		mode_info = &reboot_mode_arr[i];
+		if (mode_magic == mode_info->magic) {
+			return mode_info->mode_id;
 		}
 	}
 
@@ -515,6 +551,51 @@ int32_t shutdown_mode_set(uint32_t mode)
 
 	return hb_syscon_reboot_mode_reboot_handler(magic);
 }
+
+/**
+ * @NO{S15E07C01I0003}
+ * @ASIL{B}
+ * @brief Reboot mode get
+ *
+ * @param[out] mode: the reboot mode id
+ *
+ * @retval 0: Success
+ * @retval <0: Error code on failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t shutdown_mode_get(uint32_t *mode)
+{
+	struct arm_smccc_res res;
+	struct hb_syscon_reboot_mode *hb_syscon_rbm = g_hb_syscon_rbm;
+
+	if (hb_syscon_rbm == NULL) {
+		osal_pr_err("hb_syscon_reboot_mode is NULL\n");
+		return -EINVAL;
+	}
+
+	qnx_privilege_enable();
+
+	arm_smccc_smc(hb_syscon_rbm->fid, (uintptr_t)hb_syscon_rbm->g_cmd,
+			0, 0, 0, 0, 0,
+			SMC_CLIENT_ID_LINUX_DEFAULT, &res);
+	if (res.a0 != 0UL) {
+		osal_pr_err("%s: return failed with status %ld\n", __func__,
+			 res.a0);
+
+		return (int32_t)res.a0;
+	}
+	*mode = shutdown_mode_id_get((uint32_t)res.a1);
+
+	return 0;
+}
 #endif
 
 /**
@@ -617,4 +698,3 @@ int32_t hb_reboot_mode_probe(struct platform_device *pdev)
 	return hb_syscon_reboot_mode_probe(pdev);
 }
 #endif
-

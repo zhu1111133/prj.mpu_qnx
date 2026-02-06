@@ -22,6 +22,7 @@
 #include "hobot-uio.h"
 #include "diag_lib.h"
 #include "qnx_cdev.h"
+#include "test_libs.h"
 
 #define PATH_NAME_LEN_DIAG 32
 struct hobot_stl_service_os {
@@ -29,12 +30,12 @@ struct hobot_stl_service_os {
     //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],  ## violation reason SYSSW_V_5.7_01
 	struct qnx_cdev cdev;
 };
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static struct hobot_stl_service_os os_stl_service;
 
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern int32_t user_stl_inject(struct user_stl_func *stl_info);
-extern void handle_fchm_err(struct user_stl_func* stl_info);
 
 static int32_t stl_service_open(struct inode *inode_t, struct file *file_t)
 {
@@ -44,6 +45,30 @@ static int32_t stl_service_open(struct inode *inode_t, struct file *file_t)
 static int32_t stl_service_close(struct inode *inode_t, struct file *file_t)
 {
     return 0;
+}
+
+static int32_t handle_fchm_err_qnx(struct user_stl_func* stl_info)
+{
+    int32_t stl_status;
+    int32_t ret = 0;
+
+    stl_status = stl_get_stl_status(stl_info->module_id);
+    if (STL_ON_SELFCHECK == stl_status) {
+        ret = user_stl_clear(stl_info);
+        if (ret) {
+            pr_err("user_stl_clear failed! module_id:%d\n", stl_info->module_id);
+            return ret;
+        }
+        ret = STL_END_CLEAR_CB;
+        return ret;
+    }
+    ret = user_stl_handle(stl_info);
+    if (ret) {
+        pr_err("user_stl_handle failed!module_id:%d\n", stl_info->module_id);
+        return ret;
+    }
+
+    return ret;
 }
 
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
@@ -68,8 +93,7 @@ static long stl_service_ioctl(struct file *file_t, uint32_t cmd, unsigned long a
             stl_info.fchm_info.fchm_id = info.fchm_id;
             stl_info.fchm_info.fchm_err_code = info.fchm_err_code;
             stl_info.fchm_info.fchm_fault_sequence = info.fchm_fault_index;
-            handle_fchm_err(&stl_info);
-            ret = 0;
+            ret = handle_fchm_err_qnx(&stl_info);
             break;
         }
         case IOCS_INJECT_CB: {
@@ -82,9 +106,7 @@ static long stl_service_ioctl(struct file *file_t, uint32_t cmd, unsigned long a
 			}
             pr_debug("inject_err_thread, module_id:%d, magic1_id:%d, magic2_id:%d, err_source_id:%d\n",
                 stl_info.module_id, stl_info.fchm_info.fchm_id, stl_info.fchm_info.fchm_err_code, stl_info.source_id);
-            iofunc_attr_unlock(&os_stl_service.cdev.iofunc_attr);
             ret = user_stl_inject(&stl_info);
-            iofunc_attr_lock(&os_stl_service.cdev.iofunc_attr);
             if (ret) {
                 pr_err("user_stl_inject failed\n");
 				ret = -EINVAL;
@@ -109,7 +131,6 @@ static long stl_service_ioctl(struct file *file_t, uint32_t cmd, unsigned long a
             ret = -EINVAL;
     }
     return ret;
-
 }
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const struct file_operations stl_service_fops = {
@@ -144,7 +165,7 @@ int main(void)
     }
 
 	memcpy(os_stl_service.name, "stl_service", 12);
-	ret = qnx_drv_register_ops(&os_stl_service.cdev, os_stl_service.name, 0, &stl_service_fops);
+	ret = qnx_drv_register_ops_unlocked(&os_stl_service.cdev, os_stl_service.name, 0, &stl_service_fops);
 	if (ret) {
 		pr_err("Failed Register char device %s", os_stl_service.name);
 		return -1;

@@ -653,7 +653,7 @@ static int32_t mipi_dphy_clk_range(struct hobot_mipi_tx_dphy_state *ctrl, uint16
 			 g_pll_sel_table[index + 1].freq,
 			 g_pll_sel_table[index].value);
 			if (osc_freq != NULL) {
-				if (MIPI_VERSION_GE(ctrl->ctrl_base, MIPI_IP_VERSION_1P4) != 0) {
+				if (MIPI_TX_VERSION_GE(ctrl->ctrl_base, MIPI_IP_VERSION_1P4) != 0) {
 					is_1p4 = 1;
 				}
 
@@ -695,29 +695,29 @@ static int32_t mipi_csi_tx_dphy_set_freqrange(int32_t port, void __iomem *phy_ba
 			REG_J5SYS_MIPI_DEV1_CTRL3,
 		};
 		reg = reg_dev_ctrl3[port];
-		val = mipi_getreg(phy_base, reg);
-		val &= ~DP_VMASK(J5SYS_MIPI_DEV_SEL_CLR_MASK, J5SYS_MIPI_DEV_SEL_CLR_OFFS);
-		val |= DP_V2REG(1, J5SYS_MIPI_DEV_SEL_CLR_MASK, J5SYS_MIPI_DEV_SEL_CLR_OFFS);
-		val &= ~DP_VMASK(J5SYS_MIPI_DEV_SHADOW_CTL_MASK, J5SYS_MIPI_DEV_SHADOW_CTL_OFFS);
-		val |= DP_V2REG(1, J5SYS_MIPI_DEV_SHADOW_CTL_MASK, J5SYS_MIPI_DEV_SHADOW_CTL_OFFS);
-		mipi_putreg(phy_base, reg, val);
+		val = mipi_tx_getreg(phy_base, reg);
+		val &= ~TX_DP_VMASK(J5SYS_MIPI_DEV_SEL_CLR_MASK, J5SYS_MIPI_DEV_SEL_CLR_OFFS);
+		val |= TX_DP_V2REG(1, J5SYS_MIPI_DEV_SEL_CLR_MASK, J5SYS_MIPI_DEV_SEL_CLR_OFFS);
+		val &= ~TX_DP_VMASK(J5SYS_MIPI_DEV_SHADOW_CTL_MASK, J5SYS_MIPI_DEV_SHADOW_CTL_OFFS);
+		val |= TX_DP_V2REG(1, J5SYS_MIPI_DEV_SHADOW_CTL_MASK, J5SYS_MIPI_DEV_SHADOW_CTL_OFFS);
+		mipi_tx_putreg(phy_base, reg, val);
 
 		reg = reg_dev_ctrl0[port];
-		val = mipi_getreg(phy_base, reg);
+		val = mipi_tx_getreg(phy_base, reg);
 		switch (region) {
 		case MIPI_TX_CFGCLKFREQRANGE:
-			val &= ~DP_VMASK(J5SYS_MIPI_DEVN_CFGCLK_FRANGE_MASK, J5SYS_MIPI_DEVN_CFGCLK_FRANGE_OFFS);
-			val |= DP_V2REG(value, J5SYS_MIPI_DEVN_CFGCLK_FRANGE_MASK, J5SYS_MIPI_DEVN_CFGCLK_FRANGE_OFFS);
+			val &= ~TX_DP_VMASK(J5SYS_MIPI_DEVN_CFGCLK_FRANGE_MASK, J5SYS_MIPI_DEVN_CFGCLK_FRANGE_OFFS);
+			val |= TX_DP_V2REG(value, J5SYS_MIPI_DEVN_CFGCLK_FRANGE_MASK, J5SYS_MIPI_DEVN_CFGCLK_FRANGE_OFFS);
 			break;
 		case MIPI_TX_HSFREQRANGE:
-			val &= ~DP_VMASK(J5SYS_MIPI_DEVN_HS_FRANGE_MASK, J5SYS_MIPI_DEVN_HS_FRANGE_OFFS);
-			val |= DP_V2REG(value, J5SYS_MIPI_DEVN_HS_FRANGE_MASK, J5SYS_MIPI_DEVN_HS_FRANGE_OFFS);
+			val &= ~TX_DP_VMASK(J5SYS_MIPI_DEVN_HS_FRANGE_MASK, J5SYS_MIPI_DEVN_HS_FRANGE_OFFS);
+			val |= TX_DP_V2REG(value, J5SYS_MIPI_DEVN_HS_FRANGE_MASK, J5SYS_MIPI_DEVN_HS_FRANGE_OFFS);
 			break;
 		default:
 			ret = -1;
 			break;
 		}
-		mipi_putreg(phy_base, reg, val);
+		mipi_tx_putreg(phy_base, reg, val);
 	} else {
 		ret = -1;
 	}
@@ -743,14 +743,14 @@ static int32_t mipi_csi_tx_dphy_get_freqrange(int32_t port, void __iomem *phy_ba
 		};
 		reg = reg_dev_ctrl[port];
 		// spin_lock_irqsave(&dphy->lock, flags); /* PRQA S 2996 */ /* spin_lock_irqsave macro */
-		val = mipi_getreg(phy_base, reg);
+		val = mipi_tx_getreg(phy_base, reg);
 		// spin_unlock_irqrestore(&dphy->lock, flags); /* PRQA S 2996 */ /* spin_unlock_irqrestore macro */
 		switch (region) {
 			case MIPI_TX_CFGCLKFREQRANGE:
-				ret = DP_REG2V(val, J5SYS_MIPI_DEVN_CFGCLK_FRANGE_MASK, J5SYS_MIPI_DEVN_CFGCLK_FRANGE_OFFS);
+				ret = TX_DP_REG2V(val, J5SYS_MIPI_DEVN_CFGCLK_FRANGE_MASK, J5SYS_MIPI_DEVN_CFGCLK_FRANGE_OFFS);
 				break;
 			case MIPI_TX_HSFREQRANGE:
-				ret = DP_REG2V(val, J5SYS_MIPI_DEVN_HS_FRANGE_MASK, J5SYS_MIPI_DEVN_HS_FRANGE_OFFS);
+				ret = TX_DP_REG2V(val, J5SYS_MIPI_DEVN_HS_FRANGE_MASK, J5SYS_MIPI_DEVN_HS_FRANGE_OFFS);
 				break;
 			default:
 				ret = -1;
@@ -860,7 +860,7 @@ static int32_t mipi_csi_tx_dphy_initialize(struct hobot_mipi_tx_dphy_state *ctrl
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	MIPI_INFO("\tsettle:%d\n", settle);
 	/*Configure the D-PHY PLL*/
-	mipi_putreg(ctrl->ctrl_base, mipi_csi_dev_regs[MIPI_CSI_DEV_R_PHY0_TST_CTRL0].offset, DPHY_TEST_RESETN);
+	mipi_tx_putreg(ctrl->ctrl_base, mipi_csi_dev_regs[MIPI_CSI_DEV_R_PHY0_TST_CTRL0].offset, DPHY_TEST_RESETN);
 	/*Ensure that testclk and testen is set to low*/
 	ret = mipi_dev_dphy_initialize_automode(ctrl, phy_base, setclk, lane);
 	if (ret != 0) {
@@ -899,7 +899,7 @@ static void mipi_tx_phy_wrap_write_field(void *reg_base, enum mipi_phy_wrap_fiel
 	MIPI_DBG("Set register[0x%pK] field [0x%x][%d:%d]: 0x%x\n", reg_base,
 			info->reg_offset, info->field_offset + info->field_length - 1U, info->field_offset, field_value);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
-	mipi_write_field(reg_base, info->reg_offset, info->field_offset, info->field_length, field_value);
+	mipitx_write_field(reg_base, info->reg_offset, info->field_offset, info->field_length, field_value);
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_02
@@ -920,7 +920,7 @@ uint32_t mipi_tx_phy_wrap_read_field(void *reg_base, enum mipi_phy_wrap_field_na
 
 	info = &mipi_tx_phy_wrap_fields[field];
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
-	mipi_read_field(reg_base, info->reg_offset, info->field_offset, info->field_length);
+	mipitx_read_field(reg_base, info->reg_offset, info->field_offset, info->field_length);
 
 	return val;
 }
@@ -941,7 +941,7 @@ void mipi_tx_phy_wrap_write_reg(void *reg_base, enum mipi_phy_wrap_reg_name reg,
 	MIPI_DBG("Set register base[0x%pK] offset[0x%x] val[0x%x]", reg_base,
 		mipi_tx_phy_wrap_regs[reg].offset, value);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
-	mipi_write_reg(reg_base, mipi_tx_phy_wrap_regs[reg].offset, value);
+	mipitx_write_reg(reg_base, mipi_tx_phy_wrap_regs[reg].offset, value);
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_02
@@ -959,7 +959,7 @@ uint32_t mipi_tx_phy_wrap_read_reg(void *reg_base, enum mipi_phy_wrap_reg_name r
 		return 0;
 	}
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
-	val = mipi_read_reg(reg_base, mipi_tx_phy_wrap_regs[reg].offset);
+	val = mipitx_read_reg(reg_base, mipi_tx_phy_wrap_regs[reg].offset);
 
 	return val;
 }
@@ -1268,7 +1268,7 @@ static int32_t mipi_tx_dphy_wait_srcal_done(void *ctrl_data)
 		}
 		ncount++;
 		osal_msleep(MIPI_DPHY_SLEWRATE_CAL_TIMEOUT);
-	} while (ncount <= MAX_OF_MIPI_CHECK);
+	} while (ncount <= MAX_OF_MIPITX_CHECK);
 	MIPI_ERR("Timeout of 2.5s to wait slewrate calibration done");
 
 	return -ETIME;
@@ -1295,7 +1295,6 @@ static int32_t mipi_tx_dphy_initialize_ops(struct hobot_mipi_tx_dphy_state *ctrl
 	set_test_code set_cb = NULL;
 	get_test_code get_cb = NULL;
 	uint32_t id = 0;
-#ifdef __linux__
 	struct mipi_dphy_debug_pri_s *dphy_debug = g_dphy_debug;
 	uint32_t tx_fixed_lane_rate = dphy_debug->param.tx_fixed_lane_rate;
 	uint32_t tx_shadow_control = dphy_debug->param.tx_shadow_control;
@@ -1304,15 +1303,6 @@ static int32_t mipi_tx_dphy_initialize_ops(struct hobot_mipi_tx_dphy_state *ctrl
 	uint32_t clkzero = dphy_debug->param.clkzero;
 	uint32_t dataprepare = dphy_debug->param.dataprepare;
 	uint32_t datazero = dphy_debug->param.datazero;
-#else
-	uint32_t tx_fixed_lane_rate = 0;
-	uint32_t tx_shadow_control = 0;
-	uint32_t dsi_tx_shadow_control = 0;
-	uint32_t clkprepare = 0;
-	uint32_t clkzero = 0;
-	uint32_t dataprepare = 0;
-	uint32_t datazero = 0;
-#endif
 
 	void __iomem *regbase = ctrl->ctrl_base;
 
@@ -1389,6 +1379,11 @@ static int32_t mipi_tx_dphy_initialize_ops(struct hobot_mipi_tx_dphy_state *ctrl
 	set_cb = ctrl->set_cb;
 	get_cb = ctrl->get_cb;
 	id = (uint32_t)ctrl->ctrl_port;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (id >= MAX_MIPI_TX) {
+		osal_pr_err("dphy index %d out of range\n", id);
+		return -EINVAL;
+	}
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	outclk = (uint16_t)mipi_tx_pll_div(ctrl->ctrl_port, TX_REFSCLK_DEFAULT, (uint16_t)bitrate, &n, &m, &vco);
 	if (0u == outclk) {
@@ -1463,17 +1458,17 @@ static int32_t mipi_tx_dphy_initialize_ops(struct hobot_mipi_tx_dphy_state *ctrl
 			sr_osc_freq_target = 657;
 		}
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
-		set_cb(id, regbase, REGS_TX_SLEW_0, 0);
+		set_cb(id, regbase, REGS_TX_SLEW_0, TX_SLEW0_DEFAULT_VAL);
 #endif
 		set_cb(id, regbase, REGS_TX_SLEW_5, OSC_FREQ_TARGET_7_0(sr_osc_freq_target));
 		set_cb(id, regbase, REGS_TX_SLEW_6, OSC_FREQ_TARGET_11_8(sr_osc_freq_target));
 		set_cb(id, regbase, REGS_TX_SLEW_7, TX_SR_SEL_ON(1u) | sr_range);
 		/* Lanes that are disabled should not run slew-rate calibration. Set below registers*/
-		for (i = 0; i < MAX_OF_PHY_LANES - cfg->lanemode; i++) {
+		for (i = 0; i < MAX_OF_TX_PHY_LANES - cfg->lanemode; i++) {
 			set_cb(id, regbase, REGS_TX_LANEX_SLEWRATE_0((int16_t)i), TX_LANE_SR_BYPASS);
 		}
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
-		for (; i < MAX_OF_PHY_LANES; i++) {
+		for (; i < MAX_OF_TX_PHY_LANES; i++) {
 			set_cb(id, regbase, REGS_TX_LANEX_SLEWRATE_0((int16_t)i), 0);
 		}
 #endif
@@ -1482,7 +1477,7 @@ static int32_t mipi_tx_dphy_initialize_ops(struct hobot_mipi_tx_dphy_state *ctrl
 		set_cb(id, regbase, REGS_TX_SLEW_5, OSC_FREQ_TARGET_7_0(SR_FREQ_DEFAULT));
 		set_cb(id, regbase, REGS_TX_SLEW_6, OSC_FREQ_TARGET_11_8(SR_FREQ_DEFAULT));
 #endif
-		for (i = 0; i < MAX_OF_PHY_LANES; i++) {
+		for (i = 0; i < MAX_OF_TX_PHY_LANES; i++) {
 			set_cb(id, regbase, REGS_TX_LANEX_SLEWRATE_0((int16_t)i), TX_LANE_SR_BYPASS);
 		}
 		set_cb(id, regbase, REGS_TX_SLEW_0, TX_SRCAL_BYPASS);
@@ -1597,7 +1592,7 @@ static int32_t mipi_csi_tx_dphy_reset(struct hobot_mipi_tx_dphy_state *ctrl)
 
 	/* record host */
 	if (ctrl != NULL) {
-		mipi_putreg(ctrl->ctrl_base, mipi_csi_dev_regs[MIPI_CSI_DEV_R_PHY0_TST_CTRL0].offset, DPHY_TEST_CLEAR);
+		mipi_tx_putreg(ctrl->ctrl_base, mipi_csi_dev_regs[MIPI_CSI_DEV_R_PHY0_TST_CTRL0].offset, DPHY_TEST_CLEAR);
 		ctrl->reset_cnt ++;
 	}
 

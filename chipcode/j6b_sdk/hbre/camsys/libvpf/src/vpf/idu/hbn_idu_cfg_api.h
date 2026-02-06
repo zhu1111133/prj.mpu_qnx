@@ -26,5 +26,8 @@ int32_t hbn_disp_board_deinit(board_info_t *board_info);
 int32_t hbn_disp_txser_parse_cfg(disp_cfg_t *disp_cfg, const cJSON *board_node);
 int32_t hbn_disp_txser_init(disp_cfg_t *disp_cfg);
 int32_t hbn_disp_txser_deinit(disp_cfg_t *disp_cfg);
+int32_t idu_cal_timing_param(uint32_t width, uint32_t height, uint32_t fps, uint32_t *pixclk,
+		uint32_t *hbp, uint32_t *hfp, uint32_t *hs,
+		uint32_t *vbp, uint32_t *vfp, uint32_t *vs);
 
 #endif //__HBN_IDU_CFG_INTERFACE_H__

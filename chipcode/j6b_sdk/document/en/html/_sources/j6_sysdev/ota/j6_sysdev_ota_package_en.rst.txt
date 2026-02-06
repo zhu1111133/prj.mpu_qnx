@@ -42,8 +42,8 @@ Upgrade Package Types
 ---------------------
 
 In the J6X system, OTA upgrade packages are divided into system packages and application packages.
-- **System Package**: According to partition configuration during OTA, it can be a separate flash image package, separate block device (eMMC & UFS) image package, or a hybrid type package.
-- **Application Package**: Refers to the app image package. It does not depend on the system package and can be upgraded independently (on non-secure development boards, it must be upgraded together with the system package).
+- System Package: According to partition configuration during OTA, it can be a separate flash image package, separate block device (eMMC & UFS) image package, or a hybrid type package.
+- Application Package: Refers to the app image package. It does not depend on the system package and can be upgraded independently (on non-secure development boards, it must be upgraded together with the system package).
 
 OTA Configuration File
 ----------------------

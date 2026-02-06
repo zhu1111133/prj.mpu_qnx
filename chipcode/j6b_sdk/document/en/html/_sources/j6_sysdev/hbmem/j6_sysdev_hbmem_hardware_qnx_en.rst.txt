@@ -1,6 +1,10 @@
 Hardware Information
 =============================================
 
+You can change the configuration of all the heap sizes of Hbmem in dts, but you need to reserve enough memory for the system.
+
+When modifying the Hbmem reserved memory in the J6B-Plus EVM suite, please contact Horizon Robotics staff for assistance.
+
 Memory Size and Modes Supported by J6B
 ----------------------------------------------------
 
@@ -9,6 +13,12 @@ Currently, J6B supports 2GB memory size. The address space is shown as follows:
 ==================== =========================
 model                 Address Space
 2G                   0x80000000~0xFFFFFFFF
+==================== =========================
+
+==================== =========================
+model                 Address Space
+4G                    0x80000000~0xFFFFFFFF
+                      0x280000000~0x2FFFFFFFF
 ==================== =========================
 
 Default ION Reserved Memory on J6B
@@ -20,6 +30,12 @@ For users, J6B by default supports three types of heaps: carveout, cma, and cma_
 model                ION_HEAP_TYPE_CMA_RESERVED(cma_reserved)  ION_HEAP_TYPE_CARVEOUT(carveout) ION_HEAP_TYPE_DMA(cma)
 2G                   0x0000000C0000000..                       0x0000000D0000000..              0x0000000E0000000..
                      0x0000000CFFFFFFF(256M)                   0x0000000DFFFFFFF(256M)          0x0000000EFFFFFFF(256M)
+==================== ========================================= ================================ =============================
+
+==================== ========================================= ================================ =============================
+model                ION_HEAP_TYPE_CMA_RESERVED(cma_reserved)  ION_HEAP_TYPE_CARVEOUT(carveout) ION_HEAP_TYPE_DMA(cma)
+4G                   0x000000280000000..                       0x0000002A0000000..              0x0000002C0000000..
+                     0x00000029FFFFFFF(512M)                   0x0000002AFFFFFFF(256M)          0x0000002CFFFFFFF(256M)
 ==================== ========================================= ================================ =============================
 
 

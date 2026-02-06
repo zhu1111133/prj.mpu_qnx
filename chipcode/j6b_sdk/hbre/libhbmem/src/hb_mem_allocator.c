@@ -4824,6 +4824,41 @@ int32_t hb_mem_get_buffer_process_info(uint64_t virt_addr, int32_t *pid, int32_t
 	return ret;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t hb_mem_get_buffer_process_cons_info_with_share_id(int32_t share_id,
+		int32_t *hb_pid, int32_t *cnt, int32_t num, int32_t *ret_num)
+{
+	int32_t ret = 0;
+	mem_manager_ctx_t * ctx;
+	char mem_err_str[HB_MEM_ERR_MAX_STR_SIZE];
+
+	if ((share_id <= 0) || (hb_pid == NULL) || (cnt == NULL) || (ret_num == NULL) || (num <= 0) || (num > MAX_PROCESS_INFO)) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid param(share_id: %d, pid: %p, num: %d, ret_num: %p).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, share_id, hb_pid, num, ret_num);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	ctx = mem_manager_get_ctx();
+	if (ctx == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Memory module is not found.\n",
+			MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_MODULE_NOT_FOUND;
+	}
+
+	ret = mem_osal_get_buffer_process_cons_info(ctx->mem_alloc_fd, share_id, hb_pid, cnt, num, ret_num);
+	if (ret != 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to mem_osal_get_buffer_process_cons_info(%s).\n",
+			MEM_TAG, __FUNCTION__, __LINE__,
+			hb_mem_make_error_string(ret, mem_err_str,
+			sizeof(mem_err_str)/sizeof(mem_err_str[0])));
+	}
+
+	mem_manager_dec_ref(ctx);
+
+	return ret;
+}
+
+
 /**
  * @NO{S21E04C02U}
  * @ASIL{B}

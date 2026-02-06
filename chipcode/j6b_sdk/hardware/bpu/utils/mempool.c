@@ -459,50 +459,42 @@ void *mem_pool_alloc(mem_pool_t *mp, m_size_t wantsize)
 
 				total_needed_size += gap;
 				if (_free->alloc_mem  >= total_needed_size) {
-					//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
-					if ((_free->alloc_mem - total_needed_size) > 0) {
-						_not_free = _free;
-						//_free = (mem_block_t *)vmalloc(sizeof(mem_block_t));
+					_not_free = _free;
+					//_free = (mem_block_t *)vmalloc(sizeof(mem_block_t));
+					_free = mb_pool_get(mp->mb_pool_head);
+					if (_free == NULL) {
+						tmp_mb_pool_head = mb_pool_init(MB_POOL_NUM);
+						if (tmp_mb_pool_head == NULL) {
+							osal_spin_unlock_irqrestore(&mp->spin_lock, &flags);
+							return NULL;
+						}
+						mb_pool_append(mp->mb_pool_head, tmp_mb_pool_head);
 						_free = mb_pool_get(mp->mb_pool_head);
-						if (_free == NULL) {
-							tmp_mb_pool_head = mb_pool_init(MB_POOL_NUM);
-							if (tmp_mb_pool_head == NULL) {
-								osal_spin_unlock_irqrestore(&mp->spin_lock, &flags);
-								return NULL;
-							}
-							mb_pool_append(mp->mb_pool_head, tmp_mb_pool_head);
-							_free = mb_pool_get(mp->mb_pool_head);
-						}
-
-						*_free = *_not_free;
-						//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS] ## violation reason SYSSW_V_18.4_02
-						_free->start += total_needed_size;
-						_free->alloc_mem -= total_needed_size;
-
-
-						// update free_list
-						if (_free->prev == NULL) {
-							mm->free_list = _free;
-							if (_free->next != NULL) {
-								_free->next->prev = _free;
-							}
-						} else {
-							_free->prev->next = _free;
-							if (_free->next != NULL) {
-								_free->next->prev = _free;
-							}
-						}
-
-						//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
-						_not_free->is_free = 0;
-						_not_free->alloc_mem = total_needed_size;
-
-					} else {
-						_not_free = _free;
-						dlinklist_delete(mm->free_list, _not_free);
-						//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
-						_not_free->is_free = 0;
 					}
+
+					*_free = *_not_free;
+					//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS] ## violation reason SYSSW_V_18.4_02
+					_free->start += total_needed_size;
+					_free->alloc_mem -= total_needed_size;
+
+
+					// update free_list
+					if (_free->prev == NULL) {
+						mm->free_list = _free;
+						if (_free->next != NULL) {
+							_free->next->prev = _free;
+						}
+					} else {
+						_free->prev->next = _free;
+						if (_free->next != NULL) {
+							_free->next->prev = _free;
+						}
+					}
+
+					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+					_not_free->is_free = 0;
+					_not_free->alloc_mem = total_needed_size;
+
 
 					//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS] ## violation reason SYSSW_V_20.7_01
 					dlinklist_insert_front(mm->alloc_list, _not_free);

@@ -135,7 +135,7 @@ calculate_rotate_num()
 	if [ $? -eq 0 ]; then
 		local system_log_size=$((${ROTATESIZE} * ${ROTATEGENS_ALL}))
 		if [ "${log_part_size}" -le "${system_log_size}" ]; then
-			output "WARN: ${SOURCE_DIR} part size is less then all log size"
+			output "WARN: ${SOURCE_DIR} part size is less than all log size"
 		fi
 	fi
 

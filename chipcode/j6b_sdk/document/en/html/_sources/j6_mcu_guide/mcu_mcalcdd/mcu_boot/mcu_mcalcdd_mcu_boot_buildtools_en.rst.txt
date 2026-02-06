@@ -11,25 +11,25 @@ Execute the following commands in the Build/Autosar directory in the MCU code re
 .. code:: bash
 
      # If compiling with the GreenHills toolchain
-     python build_autosar.py boot
+     python build_autosar.py boot j6b
      # If compiling with the hightec toolchain
-     python build_autosar.py boot hightec
+     python build_autosar.py boot j6b hightec
 
 - Release version compilation (while retaining full debug version functionality, but without serial log printing):
 
 .. code:: bash
 
      # If compiling with the GreenHills toolchain
-     python build_autosar.py boot release
+     python build_autosar.py boot j6b release
      # If compiling with the hightec toolchain
-     python build_autosar.py boot release hightec
+     python build_autosar.py boot j6b release hightec
 
 After executing the compilation command, SBL will be generated in the ``output/dbg`` directory.
 Serial NonSecure Boot use cmd_load_sbl, cmd_exit, sbl.pkg.
 Flash Boot or Serial Secure Boot use SBL_fips.img.
 Flash NonSecure Boot use SBL_nose.img.
 
-.. attention::
+.. note::
 
 	The MCU SRAM allocated for the SBL image is 256KB, so the size of J6_BootLoader_DEBUG.bin does not exceed (256KB-0x4c0), where 0x4c0 is the header size of the SBL.img.
 

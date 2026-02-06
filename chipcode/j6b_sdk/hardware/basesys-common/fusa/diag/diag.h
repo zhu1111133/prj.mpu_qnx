@@ -355,5 +355,6 @@ void diag_send_open_switch(void);
 void diag_send_close_switch(void);
 void diag_send_open_debug_switch(void);
 void diag_send_close_debug_switch(void);
+int32_t diag_fchm_detect_storm_judge(uint16_t fchm_id, uint16_t fchm_err_code, int8_t on_off_flag);
 #endif  /* end of __DIAGNOSE_DRIVER_HOBOT_H__ */
 

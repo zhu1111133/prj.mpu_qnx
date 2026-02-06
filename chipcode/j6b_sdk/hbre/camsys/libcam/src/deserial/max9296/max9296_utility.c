@@ -33,7 +33,7 @@ typedef struct pipe_info_s {
 	int32_t pipe_vc_arry[LINK_MAX][VC_MAX];
 	uint32_t pdata[LINK_MAX][SETTING_SIZE];
 	uint32_t setting_size[LINK_MAX];
-// coverity[misra_c_2012_rule_5_6_violation:SUPPRESS]
+// coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 }pipe_info_t;
 
 
@@ -72,9 +72,9 @@ static int32_t max9296_get_deserial_link_info(deserial_info_t *deserial_if,
 	for (i = 0; i < LINK_MAX; i++) {
 		if (deserial_if->sensor_info[i] != NULL) {
 			if (((sensor_info_t *)(deserial_if->sensor_info[i]))->sensor_ops != NULL) {
-                                // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-                                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-                                // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+				// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+				// coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+				// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 				tmp |= (1 << SENSOR_INFO(i)->deserial_port);
 				ret = vin_sensor_emode_parse(SENSOR_INFO(i), 'D');
 				if (ret < 0) {
@@ -94,9 +94,9 @@ static int32_t max9296_get_deserial_link_info(deserial_info_t *deserial_if,
 			}
 			pipe_info->pipe_num++;
 		} else if (deserial_if->port_desp[i] != NULL) {
-                        // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+			// coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			tmp |= (1 << i);
 			ret = vin_string_parse(deserial_if->port_desp[i], 'D');
 			if (ret < 0) {
@@ -131,7 +131,7 @@ static void max9296_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe_
 	for (i = 0; i < LINK_MAX; i ++) {
 		if (deserial_if->sensor_info[i] != NULL) {
 			link_vc_arry[i][0] = vc++;
-                        // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
+            // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
 			if (SENSOR_INFO(i)->config_index & BIT(B_DUAL_ROI))
 				link_vc_arry[i][1] = vc++;
 			else
@@ -141,9 +141,9 @@ static void max9296_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe_
 		if (deserial_if->port_desp[i] != NULL) {
 			link_vc_arry[i][0] = vc++;
 			ret = vin_string_parse(deserial_if->port_desp[i], PDESP_F_SEN_CONFIG_INDEX);
-            // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
-            // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
-            // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
+            // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
+            // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+            // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
             if ((ret >= 0) && (ret & BIT(B_DUAL_ROI)))
 				link_vc_arry[i][1] = vc++;
 			else
@@ -181,7 +181,7 @@ static int32_t max9296_change_pipe_setting(uint32_t *pdata, pipe_info_t *pipe_in
 	return 0;
 }
 
-// coverity[HIS_metric_violation:SUPPRESS]
+// coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t max9296_get_pipe_setting(pipe_info_t *pipe_info)
 {
 	int32_t ret = RET_OK;
@@ -424,7 +424,7 @@ static int32_t max9296_trig_mode_config(deserial_info_t *deserial_if, uint8_t de
 	reg_addr = (uint16_t)(REG_ADDR_GPIO((uint16_t)gpio_index));
 	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg_addr, val);
 	if (ret < 0) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+        // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
 			slave_addr,
 			GPIO_BASE_REG + (gpio_index * 3U),
@@ -505,8 +505,8 @@ static int32_t max9296_diag_mode_config(deserial_info_t *deserial_if, uint8_t de
 		slave_addr, deserial_link, gpio_index, reg_addr, val);
 	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg_addr, val);
 	if (ret < 0) {
-                // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
 			slave_addr,
 			GPIO_BASE_REG + (gpio_index * 3),
@@ -705,7 +705,7 @@ static int32_t data_intf_init(deserial_info_t *deserial_if, pipe_info_t *pipe_in
 		deserial_if->index, deserial_if->deserial_name,
 		pipe_info->pipe_num, pipe_info->pipe_config_index, *intf_init);
 	for (i = 0; i < (uint32_t)LINK_MAX; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		if (pipe_info->pipe_config_index & BIT(i)) {
 			desport = (int32_t)i;
 		} else {
@@ -1046,11 +1046,11 @@ static void sub_node_init(deserial_info_t *max9296_info, diag_node_info_t *paren
 	entry_num = get_enrty_num_of_sen(max9296_info);
 	entry_num = (entry_num < 0) ? 0xf : entry_num;
 	for (i = 0, bit_field = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+        // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		if ((sub_node.mask & (1u << i)) != 0U) {
 			link = ((bool)sub_node.subevent_id) ? (sub_node.subevent_id + bit_field) : (i+1U);
-                        // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
+			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			m_diag_id = CAM_DES_DIAG_ID(entry_num, link, sub_node.subtype, sub_node.subid);
 			link_mask = (sub_node.subevent_id == LINK_ALL_FLAG) ? LINK_MASK_ALL : BIT(link-1U);
 			m_port_mask = vin_port_mask_of_des(max9296_info, (int32_t)link_mask);
@@ -1075,8 +1075,8 @@ static void sub_node_init(deserial_info_t *max9296_info, diag_node_info_t *paren
 			sub_reg_node->diag_type = (uint32_t)CAM_DIAG_REG;
                         //不允许移动超过 7 位。移动量为 10。
                         //左操作数 "0U" 的基本类型（带符号型）与右操作数 "4U" 的基本类型（无符号型）不同。
-                        // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+                        // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
+                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			sub_reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE((uint32_t)BIT_TYPE, (uint32_t)REG16_VAL8);
 			sub_reg_node->diag_info.t.reg.reg_bus = (uint8_t)max9296_info->bus_num;
 			sub_reg_node->diag_info.t.reg.reg_dev = (uint8_t)max9296_info->deserial_addr;
@@ -1106,11 +1106,11 @@ static void node_init(deserial_info_t *max9296_info, node_info_t node)
 	entry_num = get_enrty_num_of_sen(max9296_info);
 	entry_num = (entry_num < 0) ? 0xf : entry_num;
 	for (i = 0, bit_field = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		if ((node.mask & (1u << i)) != 0U) {
 			link = (node.subevent_id != 0U) ? (node.subevent_id + bit_field) : (i+1U);
-            // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-            // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+            // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+            // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			m_diag_id = CAM_DES_DIAG_ID(entry_num, link, node.subtype, node.subid);
 			link_mask = (node.subevent_id == LINK_ALL_FLAG) ? LINK_MASK_ALL : BIT(link-1U);
 			m_port_mask = vin_port_mask_of_des(max9296_info, (int32_t)link_mask);
@@ -1135,8 +1135,8 @@ static void node_init(deserial_info_t *max9296_info, node_info_t node)
 			reg_node->diag_type = (uint32_t)(CAM_DIAG_REG);
                         //不允许移动超过 7 位, 移动量为 10。
                         //左操作数 "0U" 的基本类型（带符号型）与右操作数 "4U" 的基本类型（无符号型）不同
-                        // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+                        // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
+                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE((uint32_t)(BIT_TYPE), (uint32_t)REG16_VAL8);
 			reg_node->diag_info.t.reg.reg_bus = (uint8_t)max9296_info->bus_num;
 			reg_node->diag_info.t.reg.reg_dev = (uint8_t)max9296_info->deserial_addr;
@@ -1184,7 +1184,7 @@ static int32_t decode_fault_clear(struct diag_node_info_s * node)
 	dev = (int32_t)node->diag_info.t.reg.reg_dev;
 
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
 			switch (i) {
 			case 0:
@@ -1211,7 +1211,7 @@ static int32_t test_decode_fault_inject(struct diag_node_info_s * node, int32_t 
 	sensor_info_t *sen;
 
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
 			switch (i) {
 			case 0:
@@ -1274,7 +1274,7 @@ static int32_t max_rtra_fault_clear(struct diag_node_info_s * node)
 	bus = (int32_t) node->diag_info.t.reg.reg_bus;
 	dev = (int32_t)node->diag_info.t.reg.reg_dev;
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
 			switch (i) {
 			case 3: {
@@ -1300,7 +1300,7 @@ static int32_t test_max_rtra_fault_inject(struct diag_node_info_s * node, int32_
 	dev = (int32_t)node->diag_info.t.reg.reg_dev;
 
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
 			switch (i) {
 			case 3: {
@@ -1365,7 +1365,7 @@ static int32_t vid_pxl_crc_fault_clear(struct diag_node_info_s * node)
 	bus = (int32_t)node->diag_info.t.reg.reg_bus;
 	dev = (int32_t)node->diag_info.t.reg.reg_dev;
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
 			switch (i) {
 			case 0: {
@@ -1390,7 +1390,7 @@ static int32_t test_vid_pxl_crc_fault_inject(struct diag_node_info_s * node, int
 	uint8_t i;
 	sensor_info_t *sen;
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
 			switch (i) {
 			case 0:
@@ -1441,7 +1441,7 @@ static int32_t lcrc_fault_clear(struct diag_node_info_s * node)
 	bus = (int32_t)node->diag_info.t.reg.reg_bus;
 	dev = (int32_t)node->diag_info.t.reg.reg_dev;
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
 			switch (i) {
 			case 3: {
@@ -1466,7 +1466,7 @@ static int32_t test_lcrc_fault_inject(struct diag_node_info_s * node, int32_t in
 	sensor_info_t *sen;
 	deserial_info_t *des_info = (deserial_info_t*)node->cb_data;
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
 			switch (i) {
 			case 3:
@@ -1566,8 +1566,8 @@ static int32_t test_video_lock_inject(struct diag_node_info_s * node, int32_t in
 	uint16_t value, event_id, index, enable_pipe;
 	sensor_info_t *sen = NULL;
 	int32_t intf_type;
-	// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
-	// coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
+	// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	// coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
 	event_id = (uint16_t)DIAG_DEVINDEX(node->diag_id);
 	index = event_id & 0x0fu;
 	if (index == 0u)
@@ -1647,7 +1647,7 @@ static int32_t max9296_diag_enable(deserial_info_t *max9296_info)
 #ifdef CAMERA_FRAMEWORK_HBN
 #include "poc_diag.h"
 #endif
-// coverity[HIS_metric_violation:SUPPRESS]
+// coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_05
 static int32_t deserializer_diag_nodes_init(deserial_info_t *max9296_info)
 {
 	int32_t entry_num;
@@ -1678,9 +1678,9 @@ static int32_t deserializer_diag_nodes_init(deserial_info_t *max9296_info)
 	if (gpio_index > 0) {
 		parent_node = cam_diag_get_nodes(1);
 		if (parent_node) {
-                        // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+			// coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
+			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 			parent_node->diag_id = \
 			CAM_DES_DIAG_ID(entry_num, LINK_ALL_FLAG, (uint32_t)DES_ERRB, (uint32_t)MAX9296_ERRB);
 			parent_node->port_mask = vin_port_mask_of_des(max9296_info, LINK_MASK_ALL);
@@ -1709,9 +1709,9 @@ static int32_t deserializer_diag_nodes_init(deserial_info_t *max9296_info)
 	if (gpio_index > 0) {
 		parent_node1 = cam_diag_get_nodes(1);
 		if (parent_node1) {
-                        // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+			// coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
+			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 			parent_node1->diag_id = \
 			CAM_DES_DIAG_ID(entry_num, LINK_ALL_FLAG, DES_UNLOCK, MAX9296_LOCK);
 			parent_node1->port_mask = vin_port_mask_of_des(max9296_info, LINK_MASK_ALL);
@@ -1745,8 +1745,8 @@ static int32_t deserializer_diag_nodes_init(deserial_info_t *max9296_info)
 }
 #endif  //  #ifdef CAM_DIAG
 
-// coverity[misra_c_2012_rule_2_2_violation:SUPPRESS]
-// coverity[misra_c_2012_rule_8_4_violation:SUPPRESS]
+// coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+// coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 DESERIAL_MAX_MODULE(max9296, max9296_link_enable, NULL, max9296_mfp_cfg, max9296_get_pipe_info);
 deserial_module_t max9296 = {
 	.module = DESERIAL_MNAME(max9296),

@@ -24,6 +24,9 @@
 
 #include "common_camera.h"
 #include "hobot_sensor_uapi.h"
+#if defined __QNX__
+#include "camsys.h"
+#endif
 
 #ifdef CONFIG_HOBOT_SENSOR_NUM
 #define CAMERA_TOTAL_NUMBER  	CONFIG_HOBOT_SENSOR_NUM

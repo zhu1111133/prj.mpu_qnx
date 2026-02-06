@@ -508,6 +508,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -586,11 +593,11 @@
 <ul class="simple">
 <li><p>符合AUTOSAR4.4.0规范。</p></li>
 <li><p>该软件目前是根据基本场景设计的，可扩展，但不能完全覆盖所有产品需求。</p></li>
-<li><p>Adc可测试电压范围：100mv - 1700mv。</p></li>
+<li><p>ADC可测试电压范围：100mV - 1700mV。</p></li>
 <li><p>硬件触发、inject模式下只允许有一个组。</p></li>
-<li><p>Adc在温度变化超过20°时，要进行校准操作。</p></li>
-<li><p>Adc用户接口的使用需要确保上电自检结束后进行。</p></li>
-<li><p>Adc one-shot支持中断触发采集或软件轮询采集，在特定使用场合二者只能二选一，可通过EB工具配置选择。</p></li>
+<li><p>ADC在温度变化超过20°C时，要进行校准操作。</p></li>
+<li><p>ADC用户接口的使用需要确保上电自检结束后进行。</p></li>
+<li><p>ADC one-shot支持中断触发采集或软件轮询采集，在特定使用场合二者只能二选一，可通过EB工具配置选择。</p></li>
 </ul>
 </section>
 <section id="id3">
@@ -607,7 +614,7 @@
 <section id="id4">
 <h2 id="id4"><span class="section-number">3.1.2.3. </span>文件结构<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Adc Files:</p>
+<li><p>ADC Files:</p>
 <ul>
 <li><p>McalCdd/Adc/inc/Adc.h</p></li>
 <li><p>McalCdd/Adc/inc/Adc_Lld.h</p></li>
@@ -619,7 +626,7 @@
 <li><p>Platform/Schm/SchM_Adc.h</p></li>
 </ul>
 </li>
-<li><p>Adc Generated Files:</p>
+<li><p>ADC Generated Files:</p>
 <ul>
 <li><p>Config/McalCdd/gen_xxx/Adc/inc/Adc_PBcfg.h</p></li>
 <li><p>Config/McalCdd/gen_xxx/Adc/inc/Adc_Cfg.h</p></li>
@@ -629,16 +636,16 @@
 </ul>
 <section id="id5">
 <h3 id="id5"><span class="section-number">3.1.2.3.1. </span>文件关系图<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/FileDiagram3.png" class="align-center" src="../../../_images/FileDiagram3.png"/>
+<img alt="../../../_images/FileDiagram.png" class="align-center" src="../../../_images/FileDiagram.png"/>
 </section>
 </section>
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.1.2.4. </span>描述<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<p>Adc模块属于标准AUTOSAR MCAL中的I/O驱动之一，它抽象了Adc硬件的差异，向上层提供统一的Adc Api接口。</p>
-<p>Adc模块是指控制器内部的模拟数字转换单元。它分别提供了启动和停止转换的服务，以启用和禁用转换的触发器源。此外，它还提供了启用和禁用通知机制和例程的服务，以查询转换的状态和结果。</p>
-<p>Adc模块工作在Adc通道组上，这些通道组由Adc通道构建。Adc通道组将模拟输入引脚(Adc通道)、所需的Adc电路本身和转换结果寄存器组合成一个entity，可以通过Adc模块单独控制和访问。</p>
-<p>如下图所示，Adc为上层提供接口，并隐藏底层硬件:</p>
-<img alt="../../../_images/overview4.png" class="align-center" src="../../../_images/overview4.png"/>
+<p>ADC模块属于标准AUTOSAR MCAL中的I/O驱动之一，它抽象了ADC硬件的差异，向上层提供统一的ADC Api接口。</p>
+<p>ADC模块是指控制器内部的模拟数字转换单元。它分别提供了启动和停止转换的服务，以启用和禁用转换的触发器源。此外，它还提供了启用和禁用通知机制和例程的服务，以查询转换的状态和结果。</p>
+<p>ADC模块工作在ADC通道组上，这些通道组由ADC通道构建。ADC通道组将模拟输入引脚(ADC通道)、所需的ADC电路本身和转换结果寄存器组合成一个entity，可以通过ADC模块单独控制和访问。</p>
+<p>如下图所示，ADC为上层提供接口，并隐藏底层硬件:</p>
+<img alt="../../../_images/overview1.png" class="align-center" src="../../../_images/overview1.png"/>
 </section>
 </section>
 

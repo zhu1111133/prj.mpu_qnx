@@ -198,7 +198,6 @@
 			"${SRC_CORE_SCRIPTS_DIR}/paral_build.py",
 			"${SRC_CORE_SCRIPTS_DIR}/parse_env.py",
 			"${SRC_OTA_TOOLS_DIR}/mk_otapackage.py",
-			"${SRC_OTA_TOOLS_DIR}/ota_bosch_pack_tool",
 			"${SRC_OTA_TOOLS_DIR}/ota_pack_tool.sh",
 			"${SRC_OTA_TOOLS_DIR}/zstd.py",
 			"${PART_CRYPT_KEY_PATH}/ota/private_key.pem",

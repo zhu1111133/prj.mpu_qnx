@@ -140,7 +140,6 @@ static void hobot_j6i2c_configure_fifo(const hobot_j6i2c_t *dev)
 int32_t hobot_j6i2c_init_master(hobot_j6i2c_t *dev)
 {
 	uint32_t reg;
-	mtx_lock(&dev->lock);
 
 	reg = hobot_j6i2c_readl(dev, DW_IC_COMP_TYPE);
 	if (reg == DW_IC_COMP_TYPE_VALUE) {	/* PRQA S 3469 */
@@ -152,7 +151,6 @@ int32_t hobot_j6i2c_init_master(hobot_j6i2c_t *dev)
 	} else {
 		if (reg != DW_IC_COMP_TYPE_VALUE) {			/* PRQA S 2004 */
 			dev_err(dev, "Unknown Synopsys component type: 0x%08x\n", reg);
-			mtx_unlock(&dev->lock);
 			return -ENODEV;
 		}
 	}
@@ -177,7 +175,6 @@ int32_t hobot_j6i2c_init_master(hobot_j6i2c_t *dev)
 
 	hobot_j6i2c_configure_fifo(dev);
 
-	mtx_unlock(&dev->lock);
 	return 0;
 }
 
@@ -447,9 +444,17 @@ static void hobot_j6i2c_read(hobot_j6i2c_t *dev)
 	}
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t hobot_j6i2c_xfer(hobot_j6i2c_t *dev, struct i2c_msg *msg, int num)
 {
 	int32_t ret = 0;
+
+	mtx_lock(&dev->lock);
+	if (dev->is_suspend == true) {
+		dev_warn(dev, "hobot j6i2c in suspend mode, exit %s", __func__);
+		mtx_unlock(&dev->lock);
+		return 0;
+	}
 
 	dev->msgs_num = num;
 	dev->msgs = msg;
@@ -462,8 +467,6 @@ int32_t hobot_j6i2c_xfer(hobot_j6i2c_t *dev, struct i2c_msg *msg, int num)
 	dev->rx_outstanding = 0;
 	dev->to = HOBOT_J6I2C_TIMEOUT;
 
-	/* no need use lock in qnx ioctl*/
-	//mtx_lock(&dev->lock);
 	pthread_setschedprio(pthread_self(), OSAL_THREAD_PRI_IRQ);
 
 	ret = hobot_j6i2c_wait_bus_not_busy(dev);
@@ -533,9 +536,8 @@ done:
     hobot_j6i2c_msgs_fifo_in(dev);
 #endif
 
-	/* no need use lock */
-	//mtx_unlock(&dev->lock);
 	dev->status |= (uint32_t)I2C_STATUS_DONE;
+	mtx_unlock(&dev->lock);
 	return ret;
 }
 

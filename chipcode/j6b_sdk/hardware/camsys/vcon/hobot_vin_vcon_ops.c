@@ -568,6 +568,7 @@ static int32_t vcon_sensor_attach(struct vcon_device_s *vcon, struct vcon_inter_
 	ctx_mask = (((uint32_t)0x1U) << (uint32_t)pinattr->ctx_id);
 
 	osal_mutex_lock(&p_user->ops_mutex);
+	osal_mutex_lock(&ctx->start_mutex);
 	if (pinattr->attach != 0) {
 		/* to attach */
 		if (ctx->sensor_attached != 0U) {
@@ -581,14 +582,17 @@ static int32_t vcon_sensor_attach(struct vcon_device_s *vcon, struct vcon_inter_
 				vcon_info(dev, "vcon%d has attached 0x%x by vflow%d.ctx%d\n",
 					vcon->index, grp->group_mask,
 					ctx->flow_id, ctx->ctx_id);
+			osal_mutex_unlock(&ctx->start_mutex);
 			osal_mutex_unlock(&p_user->ops_mutex);
 			return ret;
 		}
+
 		/* attach to sensor */
 		ret = vcon_snr_op(attach, pinattr->sensor_index, pinattr->flow_id, pinattr->ctx_id);
 		if (ret < 0) {
 			vcon_err(dev, "flow%d.ctx%d attach sensor%d error %d\n",
 				pinattr->flow_id, pinattr->ctx_id, pinattr->sensor_index, ret);
+			osal_mutex_unlock(&ctx->start_mutex);
 			osal_mutex_unlock(&p_user->ops_mutex);
 			return ret;
 		}
@@ -609,6 +613,7 @@ static int32_t vcon_sensor_attach(struct vcon_device_s *vcon, struct vcon_inter_
 		/* to dettach */
 		if (ctx->sensor_attached == 0U) {
 			/* has detached ? */
+			osal_mutex_unlock(&ctx->start_mutex);
 			osal_mutex_unlock(&p_user->ops_mutex);
 			return ret;
 		}
@@ -622,6 +627,7 @@ static int32_t vcon_sensor_attach(struct vcon_device_s *vcon, struct vcon_inter_
 		if (ret < 0) {
 			vcon_err(dev, "flow%d.ctx%d detach sensor%d error %d\n",
 				pinattr->flow_id, pinattr->ctx_id, pinattr->sensor_index, ret);
+			osal_mutex_unlock(&ctx->start_mutex);
 			osal_mutex_unlock(&p_user->ops_mutex);
 			return ret;
 		}
@@ -633,6 +639,7 @@ static int32_t vcon_sensor_attach(struct vcon_device_s *vcon, struct vcon_inter_
 		vcon_info(dev, "flow%d.ctx%d detach sensor%d done\n",
 			pinattr->flow_id, pinattr->ctx_id, pinattr->sensor_index);
 	}
+	osal_mutex_unlock(&ctx->start_mutex);
 	osal_mutex_unlock(&p_user->ops_mutex);
 
 	return ret;
@@ -672,10 +679,10 @@ static int32_t vcon_sensor_start(struct vcon_device_s *vcon, uint32_t ctx_id)
 	p_user = &vcon->vuser;
 	dev = &vcon->osdev;
 
-	osal_mutex_lock(&p_user->ops_mutex);
+	osal_mutex_lock(&ctx->start_mutex);
 	if (ctx->sensor_attached == 0U) {
 		/* sensor must attach before start */
-		osal_mutex_unlock(&p_user->ops_mutex);
+		osal_mutex_unlock(&ctx->start_mutex);
 		return -EPERM;
 	}
 	if (ctx->sensor_start_cnt == 0U) {
@@ -683,7 +690,7 @@ static int32_t vcon_sensor_start(struct vcon_device_s *vcon, uint32_t ctx_id)
 		if  (ret < 0) {
 			vcon_err(dev, "sensor%d start error %d\n",
 				ctx->sensor_index, ret);
-			osal_mutex_unlock(&p_user->ops_mutex);
+			osal_mutex_unlock(&ctx->start_mutex);
 			return ret;
 		}
 		vcon_info(dev, "sensor%d start real done\n",
@@ -697,7 +704,7 @@ static int32_t vcon_sensor_start(struct vcon_device_s *vcon, uint32_t ctx_id)
 			ctx->sensor_index, ctx->sensor_start_cnt);
 	}
 	ctx->sensor_start_cnt++;
-	osal_mutex_unlock(&p_user->ops_mutex);
+	osal_mutex_unlock(&ctx->start_mutex);
 
 	return ret;
 }
@@ -736,10 +743,10 @@ static int32_t vcon_sensor_stop(struct vcon_device_s *vcon, uint32_t ctx_id)
 	p_user = &vcon->vuser;
 	dev = &vcon->osdev;
 
-	osal_mutex_lock(&p_user->ops_mutex);
+	osal_mutex_lock(&ctx->start_mutex);
 	if (ctx->sensor_attached == 0U) {
 		/* sensor must attach before stop */
-		osal_mutex_unlock(&p_user->ops_mutex);
+		osal_mutex_unlock(&ctx->start_mutex);
 		return -EPERM;
 	}
 	if (ctx->sensor_start_cnt == 1U) {
@@ -747,7 +754,7 @@ static int32_t vcon_sensor_stop(struct vcon_device_s *vcon, uint32_t ctx_id)
 		if  (ret < 0) {
 			vcon_info(dev, "sensor%d stop ret %d\n",
 				ctx->sensor_index, ret);
-			osal_mutex_unlock(&p_user->ops_mutex);
+			osal_mutex_unlock(&ctx->start_mutex);
 			return ret;
 		}
 		vcon_info(dev, "sensor%d stop real done\n",
@@ -762,7 +769,7 @@ static int32_t vcon_sensor_stop(struct vcon_device_s *vcon, uint32_t ctx_id)
 	}
 	if (ctx->sensor_start_cnt > 0U)
 		ctx->sensor_start_cnt--;
-	osal_mutex_unlock(&p_user->ops_mutex);
+	osal_mutex_unlock(&ctx->start_mutex);
 
 	return ret;
 }
@@ -1303,6 +1310,7 @@ static int32_t vcon_open(struct vio_video_ctx *vctx)
 	struct vcon_device_s *vcon = vcon_get_by_vctx(vctx);
 	struct vcon_user_s *p_user;
 	struct os_dev *dev;
+	uint32_t i;
 
 	if (vcon == NULL)
 		return -ENODEV;
@@ -1316,6 +1324,8 @@ static int32_t vcon_open(struct vio_video_ctx *vctx)
 		p_user->init_cnt = 0U;
 		memset(&vcon->grp, 0, sizeof(vcon->grp));
 		memset(&vcon->ctx, 0, sizeof(vcon->ctx));
+		for (i = 0; i < VCON_CTX_MAX_NUM; i++)
+			osal_mutex_init(&(vcon->ctx[i].start_mutex));
 		vcon_config_set(vcon, NULL);
 		vcon_info(dev, "vcon%d open %d: flow%d ctx%d real\n",
 			vcon->index, p_user->open_cnt, vctx->flow_id, vctx->ctx_id);
@@ -2190,7 +2200,6 @@ int32_t vcon_device_init_get(int32_t index, struct vcon_device_s **pvcon)
 
 	osal_mutex_init(&vcon->vuser.open_mutex);
 	osal_mutex_init(&vcon->vuser.ops_mutex);
-
 	g_vcon.vcon_num++;
 	g_vcon.vcon_mask |= ((uint32_t)0x1U << (uint32_t)vcon->index);
 

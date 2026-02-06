@@ -104,9 +104,9 @@ function ufs_lun_config() {
 }
 
 tool_check
-if [ "$1" == "wb" ] && [ -n "$2" ]; then
+if [[ "$1" == "wb" ]] && [ -n "$2" ]; then
     ufs_wb_config "$2"
-elif [ "$1" == "lun" ]; then
+elif [[ "$1" == "lun" ]]; then
     ufs_lun_config
 else
     help

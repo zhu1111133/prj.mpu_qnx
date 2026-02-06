@@ -1,23 +1,35 @@
-# DDR Traffic Monitor Tool
-## Introduction
-The ddr_perf_monitor utilizes the AXI protocol to monitor DDR traffic across different subsystems such as CpuSys, McuSys, and CamSys.
-## Tool Components
-1. Kernel Driver: `ddr_perf_monitor.ko`.
-   - Periodically samples data based on the configured monitoring range and duration.
-   - Stores the data in a buffer, awaiting retrieval by the user-space tool.
-2. User-Space Tool: `hrut_ddr`.  
-   - Reads user input and configures sampling periods and ranges.  
-   - Writes configurations to DDR traffic monitor registers.  
-   - Outputs data in plain text to the console or in CSV format for further analysis using Excel or Python.
-3. Post-Processing:  
-   - Data can be processed further using Excel or Python.
+# DDR Traffic Monitoring Tool
+
+## Overview
+
+`ddr_perf_monitor` leverages the AXI protocol to monitor DDR traffic from different subsystems, such as `CpuSys`, `McuSys`, and `CamSys`.
+
+## Components
+
+
+1. **Driver**: `ddr_monitor`.
+    It periodically samples the configured monitoring ranges for a specified duration, stores the data into an internal buffer, and waits for user‑space tools to fetch it.
+
+
+1. **User‑space tool**: `hrut_ddr`
+   - Reads user input (sampling period, monitoring ranges, etc.).
+   - Programs the DDR perf monitor registers accordingly.
+   - Outputs results in plain text on the console or as CSV files, which can be further processed with Excel or Python.
+2. **Post‑processing**
+   - Use Excel or Python for offline analysis and visualization.
+
 ## Basic Usage
-```bash
+
+```text
+hrut_ddr -t cpu   # Monitor CPU traffic; total bandwidth shown under "bandwidth"
 ```
-```bash
+
+### Help and Options
+
+```text
 hrut_ddr -h
 Usage: hrut_ddr [OPTION]...
-Show and calculate memory throughput through AIX bus in each period.
+Show and calculate memory throughput through AXI bus in each period.
 
 Mandatory arguments to long options are mandatory for short options too.
    -t, --type     The type of monitoring range.    Supported
@@ -28,15 +40,15 @@ Mandatory arguments to long options are mandatory for short options too.
                        For accuracy, set as less types as possible
                   e.g. In the first period the mcu data is read, second period the cpu data is read.
                   The elapsed time get averaged, and each type result in one round put into one table
-                   vdo  cam  cpe0  cpelite ide vdsp peri noc bpu mcu cpu hsm
+                     vdo  vdsp  peri  noc  bpu  cpu  hsm
                   cpu        only monitor the throughput of CPU master range
                   bpu        only monitor the throughput of BPU master range
-                  cam        only monitor the throughput of Camera master range
+                  J6B Note: vision(contains cam and video) and mcu are measured by default by fixed port\n
                   rr_all     RoundRobin between all range types
    -p, --period   The sample period for monitored range. (unit: us, default: 1000, range:[1000, 2000000])
    -d, --device   The char device of DDR Perf Monitor.
-                  J6B: [0~5]
-                    all (default).
+                  J6B: [0~1]
+                    all (default). DDR sys is in interleaving mode by default,                    the DDR bandwidth is evenly distributed across each DDR performance device.
    -n, --number   The sampling period times for monitored range before copying to userspace. (0~400] default: 100
                   !!!When in roundrobin mode, this is forcely set to 1
    -N, --over_all Over_all read times. i.e. Approximately how much tables you get in commands line
@@ -45,32 +57,42 @@ Mandatory arguments to long options are mandatory for short options too.
    -c, --csv      Output csv format data
    -D, --dissh    Disable shell output
 
-
-J6B SOC, of 2 DDR systems, 3 monitors each SYS, 1 ports each monitor
 Example:
 hrut_ddr -t cpu -p 1000 -d 0
 hrut_ddr -t cpu -p 1000 -r
 hrut_ddr -t cpu -p 1000
-hrut_ddr -t "cpu mcu" -p 1000 -f "mon0.csv"
-hrut_ddr -d "0 1" -p 1000
+hrut_ddr -t bpu -p 1000 -c -f "mon0.csv"
+hrut_ddr -d "0" -p 1000
 
 
-## Results Analysis
-### Text Results Analysis
+```
 
-```bash
-hrut_ddr -t "cam mcu cpu"
+## Result Analysis
+
+### Text Output Analysis
+
+```text
+hrut_ddr -t "cpu"
 ```
 
 ![avatar](./media_en/cam_mcu_cpu.png)
-### CSV Format Analysis
-* Preview: CSV files can be opened using Excel or the "Excel Viewer" plugin in VS Code.
-* Structure:  General monitoring information appears first, followed by detailed data for each port.
-![avatar](./media_en/csv1.png)
-![avatar](./media_en/csv2.png)
-### Explanation of Important CSV Columns
-* raddr_tx_num: DDR read bandwidth specified by `-t`, in MB/s.
-* rdata_tx_num: Total DDR read bandwidth, in MB/s.
-* waddr_tx_num: DDR write bandwidth specified by `-t`, in MB/s.
-* wdata_tx_num: Total DDR write bandwidth, in MB/s.
 
+### CSV Output Analysis
+
+- **Preview**:
+   You can open CSV files with Excel or with VS Code using the “Excel Viewer” extension.
+- **Format**:
+   The CSV is structured so that overall monitor information comes first, followed by per‑port information.
+
+![avatar](./media_en/csv1.png)
+
+
+
+ ![avatar](./media_en/csv2_j6b.jpg)
+
+### Meaning of Important CSV Columns
+
+- **`raddr_tx_num`**: Read bandwidth for the DDR range specified by `-t`, in MB/s.
+- **`rdata_tx_num`**: Total DDR read bandwidth, in MB/s.
+- **`waddr_tx_num`**: Write bandwidth for the DDR range specified by `-t`, in MB/s.
+- **`wdata_tx_num`**: Total DDR write bandwidth, in MB/s.

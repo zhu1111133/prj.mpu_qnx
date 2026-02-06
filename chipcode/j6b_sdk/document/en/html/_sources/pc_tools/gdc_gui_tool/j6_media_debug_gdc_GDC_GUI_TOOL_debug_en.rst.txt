@@ -3,6 +3,11 @@ GDC GUI TOOL
 
 GDC GUI Tool is a tool that can simulate processing effects on a PC. Users can prepare images in JPG format and load them into the GDC tool for offline correction. After correction, you can directly save config.bin files for hardware correction, or save layout.json files to generate config.bin for hardware correction.
 
+Tool acquisition
+------------------------------
+
+Please contact the Horizon sales service staff to obtain the toolkit.
+
 GDC Tool Startup
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -135,7 +140,7 @@ Debugging effect of rotation, with a value range of (-180, 180), as shown in the
 
 |image7|
 
-Equisold (Cylinder)
+Equisolid (Cylinder)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 [Function Description]
@@ -731,49 +736,49 @@ The content of the configuration file is as follows:
 .. code:: bash
 
    {
-       "inputRes": [
-           1920,
-           1080
-       ],
-       "param": {
-           "fov": 160,
-           "diameter": 1080,
-           "offsetX": 0,
-           "offsetY": 0
-       },
-       "outputRes": [
-           1920,
-           1080
-       ],
-       "transformations": [
-           {
-               "transformation": "Stereographic",
-               "position": [
-                   0,
-                   0,
-                   1920,
-                   1080
-               ],
-               "param": {
-                   "strength": 1,
-                   "rotation": 0
-               },
-               "ptz": [
-                   0,
-                   0,
-                   1
-               ],
-               "roi": {
-                   "x": 0,
-                   "y": 0,
-                   "w": 1920,
-                   "h": 1080
-               }
-           }
-       ],
-       "mode": "semiplanar420",
-       "eccMode": "eccDisabled",
-       "colourspace": "yuv"
+        "inputRes": [
+            1342,
+            1342
+        ],
+        "param": {
+            "fov": 180,
+            "diameter": 1342,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "outputRes": [
+            1920,
+            1080
+        ],
+        "transformations": [
+            {
+                "transformation": "Stereographic",
+                "position": [
+                    0,
+                    0,
+                    1920,
+                    1080
+                ],
+                "param": {
+                    "strength": 1,
+                    "rotation": 0
+                },
+                "ptz": [
+                    0,
+                    0,
+                    1
+                ],
+                "roi": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 1342,
+                    "h": 1342
+                }
+            }
+        ],
+        "mode": "semiplanar420",
+        "eccMode": "eccDisabled",
+        "colourspace": "yuv"
    }
 
 The input image with the transformation grid is as follows:

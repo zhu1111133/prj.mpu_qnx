@@ -17,6 +17,7 @@
 	.global	fixup_gdt_reloc
 	.global hb_ddr_get_module_addr
 	.global dcache_invalidate_range
+	.global ddr_inited
 
 	/* -----------------------------------------------------
 	 * ddr_entrypoint() is the cold boot entrypoint,
@@ -35,6 +36,16 @@ ddr_entrypoint:
 	 */
 
 	push	{r1-r4, r6, r7, lr}
+
+	adr	r0, ddr_inited		// r0 = &ddr_inited
+	ldr	r1, [r0]		// r1 = ddr_inited
+
+	cmp	r1, #0			// compare r1 if is 0
+	bne	skip_global_init	// if not 0, jump
+
+	mov	r1, #1
+	str	r1, [r0]		// ddr_inited = 1
+
 	ldr	r0, =ddr_entrypoint
 	ldr	r1, =PAGE_START_MASK
 	and	r0, r0, r1
@@ -51,6 +62,7 @@ ddr_entrypoint:
 	sub	r1, r1, r0
 	bl	arch_zero_block
 
+skip_global_init:
 	bl	hb_ddr_get_module_addr
 	pop	{r1-r4, r6, r7, lr}
 	bx	lr
@@ -192,3 +204,5 @@ invalid_dcache:
 	pop	{lr}
 	bx	lr
 	.cfi_endproc
+
+	ddr_inited: .word 0

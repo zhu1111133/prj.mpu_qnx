@@ -1,11 +1,11 @@
 ETH的配置
 *****************
-Note: Acore ETH支持RGMII模式
+Note: Acore ETH支持RGMII模式。
 
 PINCTRL
 ==============
 
-dts路径在hbbin/qnxdts/hobot-pinctrl-j6b.dtsi，配置如下：
+DTS路径在hbbin/qnxdts/hobot-pinctrl-j6b.dtsi，配置如下：
 
 
 .. code:: shell
@@ -44,11 +44,11 @@ bias-disable：代表pin脚既不拉高也不拉低。
 
 PHY
 ==============
-dts如下：
+DTS如下：
 
 确保在PHY使用前完成了复位，并处于解复位状态。
 
-boot dts路径在uboot/arch/arm/dts/hobot-j6b-evm.dts，配置如下：
+boot DTS路径在uboot/arch/arm/dts/hobot-j6b-evm.dts，配置如下：
 
 .. code:: shell
 
@@ -86,7 +86,7 @@ compatible: PHY的匹配类型，支持C22/C45；
 
 reg：表示PHY的mdio地址。
 
-kernel dts在hbbin/qnxdts/hobot-j6b-soc.dtsi，配置如下：
+kernel DTS在hbbin/qnxdts/hobot-j6b-soc.dtsi，配置如下：
 
 .. code:: shell
 

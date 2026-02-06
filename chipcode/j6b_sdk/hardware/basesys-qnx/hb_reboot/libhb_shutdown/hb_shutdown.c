@@ -27,6 +27,7 @@
 #include <hb_shutdown.h>
 #include "psci.h"
 #include "./hb_shutdown_int.h"
+#include "hb_powman.h"
 
  /**
  * @def SHUTDOWN_PRE_SCRIPT
@@ -40,6 +41,16 @@
  * @NO{S15E06C01}
  */
 #define SHUTDOWN_POST_SCRIPT "/etc/init.d/post_shutdown.sh"
+ /**
+ * @def SECURE_SHUTDOWN_PRE_SCRIPT
+ * @brief secure pre shutdown script path
+ * @NO{S15E06C01}
+ */
+#define SECURE_SHUTDOWN_PRE_SCRIPT "/etc/init.d/secure_pre_shutdown.sh"
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define REBOOT_ACTION_SCRIPT "/userdata/reboot-action.sh"
+#endif
 
 int32_t hb_reboot_mode_probe(struct platform_device *pdev);
 int32_t hb_reboot_reason_probe(struct platform_device *pdev);
@@ -50,6 +61,7 @@ struct pid_info_st {
 	bool not_kill;
 };
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static struct ham_service_name ham_service_name_list[HAM_PID_MAX];
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
@@ -63,7 +75,9 @@ static const char *white_list[] = {
 	"pipe",
 	"devb-ufs",
 	"devc-ser8250-dw",
-	"tee-supplicant-emu-rpmb"
+	"hb_st_server",
+	"tee-supplicant-emu-rpmb",
+	"tee-supplicant"
 };
 
 void board_shutdown(int type);
@@ -321,10 +335,46 @@ static void hb_print_app_list(void)
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(pid_info_list);
 }
-
-static void hb_stop_process_all(void)
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+static int32_t hb_main_shutdown_check(uint32_t shut_mode)
 {
-	int ret = 0;
+	int32_t ret;
+	uint32_t mode = 0U;
+
+	ret = shutdown_mode_get(&mode);
+	if (ret != 0) {
+		osal_pr_err("shutdown_mode_get failed with %d\n", ret);
+	}
+	osal_pr_info("shutdown_mode_get: %d %d\n", shut_mode, mode);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (SHUTDOWN_MODE_OS_OFF != shut_mode &&
+		SHUTDOWN_MODE_OS_OFF != mode) {
+		return 0;
+	}
+
+	return 1;
+}
+
+static int32_t hb_notify_system(void)
+{
+	int32_t ret;
+
+	osal_pr_info("main reboot/shutdown process...\n");
+
+	ret = hb_shutdown_notify_system();
+	if (ret != 0) {
+		osal_pr_err("hb_shutdown_notify_system failed with %d\n", ret);
+	} else {
+		osal_pr_info("hb_shutdown_notify_system success\n");
+	}
+
+	return ret;
+}
+#endif
+
+static void hb_stop_process_all(uint32_t shut_mode)
+{
+	int32_t ret = 0;
 
 	osal_pr_info("Stop app process...\n");
 
@@ -417,6 +467,11 @@ static int32_t shutdown_write_file(const char *path, char *cmd)
 		return -EINVAL;
 	}
 
+	if (access(path, F_OK) != 0) {
+		osal_pr_info("%s: %s not exist, skip\n", __func__, path);
+		return -EEXIST;
+	}
+
 	fd = open(path, O_WRONLY);
 	if (fd == -1) {
 		osal_pr_err("%s:open %s error: %s\n", __func__, path, strerror(errno));
@@ -434,6 +489,21 @@ static int32_t shutdown_write_file(const char *path, char *cmd)
 	return 0;
 }
 
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+static void shutdown_run_usr_script(void)
+{
+	int32_t ret = 0;
+
+	if (access(REBOOT_ACTION_SCRIPT, F_OK) != 0)
+		return;
+
+	ret = system("timeout 10 "REBOOT_ACTION_SCRIPT);
+	if (ret == -1) {
+		osal_pr_err("%s could not be run\n", REBOOT_ACTION_SCRIPT);
+	}
+}
+#endif
+
 static int32_t shutdown_run_pre_script(void)
 {
 	int rc = 0;
@@ -441,10 +511,31 @@ static int32_t shutdown_run_pre_script(void)
 	shutdown_write_file("/dev/service_ctl", "close");
 	shutdown_write_file("/sys/kernel/debug/AM_heart/AM_heart_shutdown", "1");
 
-	rc = system("timeout 2 "SHUTDOWN_PRE_SCRIPT);
-	if (rc == -1) {
-		osal_pr_err("%s could not be run\n", SHUTDOWN_PRE_SCRIPT);
-		return -EFAULT;
+	if (access(SHUTDOWN_PRE_SCRIPT, F_OK) != 0) {
+		osal_pr_info("%s: %s not exist, skip\n", __func__, SHUTDOWN_PRE_SCRIPT);
+	} else {
+		rc = system("timeout 2 "SHUTDOWN_PRE_SCRIPT);
+		if (rc == -1) {
+			osal_pr_err("%s could not be run\n", SHUTDOWN_PRE_SCRIPT);
+			return -EFAULT;
+		}
+	}
+
+	return 0;
+}
+
+static int32_t secure_shutdown_run_pre_script(void)
+{
+	int rc = 0;
+
+	if (access(SECURE_SHUTDOWN_PRE_SCRIPT, F_OK) != 0) {
+		osal_pr_info("%s: %s not exist, skip\n", __func__, SECURE_SHUTDOWN_PRE_SCRIPT);
+	} else {
+		rc = system("timeout 2 "SECURE_SHUTDOWN_PRE_SCRIPT);
+		if (rc == -1) {
+			osal_pr_err("%s could not be run\n", SECURE_SHUTDOWN_PRE_SCRIPT);
+			return -EFAULT;
+		}
 	}
 
 	return 0;
@@ -470,26 +561,51 @@ static int32_t shutdown_run_pre_script(void)
  */
 /* coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02 */
 /* coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02 */
-int board_pre_shutdown(int type)
+int board_pre_shutdown(int32_t type, uint32_t shut_mode)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	int32_t is_mainoff, ret;
+
+	shutdown_run_usr_script();
+#endif
+
 	/* Start a shutdown thread for timeout. */
 	shutdown_thread_init(type);
 
 	shutdown_run_pre_script();
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	is_mainoff = hb_main_shutdown_check(shut_mode);
+	if (is_mainoff != 0) {
+		ret = hb_notify_system();
+		if (ret != 0) {
+			osal_pr_err("hb_notify_system failed, shutdown directly\n");
+		} else {
+			osal_pr_info("hb_notify_system success, wait for system shutdown\n");
+		}
+	}
+#endif
 
-	hb_stop_process_all();
+	hb_stop_process_all(shut_mode);
+
+	secure_shutdown_run_pre_script();
 
 	hb_umount_all();
 
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	if (is_mainoff != 0 && ret == 0) {
+		psci_system_suspend();
+		osal_pr_err("system suspend failed, shutdown directly\n");
+	}
+#endif
 	/* Direct shutdown for coredump and hang in QNX shutdown.a */
 	board_shutdown(type);
 
 	return EXIT_SUCCESS;
 }
 
-void hb_shutdown_system(int type)
+void hb_shutdown_system(int type, uint32_t shut_mode)
 {
-	board_pre_shutdown(type);
+	board_pre_shutdown(type, shut_mode);
 }
 
 #if 0

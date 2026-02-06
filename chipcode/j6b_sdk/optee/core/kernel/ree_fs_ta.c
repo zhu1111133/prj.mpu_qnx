@@ -364,19 +364,26 @@ static TEE_Result check_update_version(struct shdr_bootstrap_ta *hdr)
 		goto out;
 
 	if (res == TEE_ERROR_ITEM_NOT_FOUND) {
-		res = ops->create(&pobj, false, NULL, 0, NULL, 0, NULL, 0, &fh);
-		if (res != TEE_SUCCESS)
-			goto out;
-
-		res = ops->write(fh, 0, &db_hdr, sizeof(db_hdr));
+		/* Database does not exist: create and initialize header */
+		res = ops->create(&pobj, false, NULL, 0, NULL, 0, &db_hdr,
+				   sizeof(db_hdr), &fh);
 		if (res != TEE_SUCCESS)
 			goto out;
 	} else {
 		len = sizeof(db_hdr);
 
 		res = ops->read(fh, 0, &db_hdr, &len);
-		if (res != TEE_SUCCESS) {
+		if (res != TEE_SUCCESS)
 			goto out;
+		/*
+		 * If a power loss occurred during database creation, the
+		 * header may not have been written. Write the header to
+		 * complete initialization.
+		 */
+		if (len == 0) {
+			res = ops->write(fh, 0, &db_hdr, sizeof(db_hdr));
+			if (res != TEE_SUCCESS)
+				goto out;
 		} else if (len != sizeof(db_hdr)) {
 			res = TEE_ERROR_BAD_STATE;
 			goto out;

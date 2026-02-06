@@ -40,6 +40,9 @@
 #include <linux/scmi_protocol.h>
 #endif
 #endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#include "hb_powman.h"
+#endif
 
 #define DONE_FC_ID_DEPTH	(8)
 #define MISC_RANGE_SIZE		(0x10000u)
@@ -166,6 +169,12 @@ typedef enum {
  *
  * @var bpu_core::node
  * node for bpu framework record list
+ * @var bpu::devt
+ * bpu core device no
+ * @var bpu::c_dev
+ * bpu core device cdev
+ * @var bpu::name
+ * bpu core device name
  * @var bpu_core::dev
  * for store bpu core linux device
  * @var bpu_core::host
@@ -180,8 +189,6 @@ typedef enum {
  * the bpu core hypervisor device
  * @var bpu_core::hyper_idx
  * the bpu core hypervisor device index
- * @var bpu_core::miscdev
- * for misc device node
  * @var bpu_core::open_counter
  * record bpu core dev file open numberfor misc device node
  * @var bpu_core::hw_id_counter
@@ -241,6 +248,11 @@ typedef enum {
  */
 struct bpu_core {
 	osal_list_head_t list;
+#ifdef __linux__
+	dev_t devt;
+	struct cdev c_dev;
+	char *name;
+#endif
 	struct device *dev;
 #ifdef __QNX__
 	struct qnx_osdev osdev;
@@ -256,7 +268,6 @@ struct bpu_core {
 	uint64_t reserved[8];
 
 	osal_spinlock_t hw_io_spin_lock;
-	struct miscdevice miscdev;
 	osal_atomic_t open_counter;
 
 	osal_atomic_t hw_id_counter[MAX_HW_FIFO_NUM];
@@ -293,6 +304,9 @@ struct bpu_core {
 	struct bpu_core_dvfs *dvfs;
 #else
 	void *dvfs;
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	struct hb_powman *powman;
 #endif
 	struct proc_dir_entry *log_msg_proc;
 	struct proc_dir_entry *spu_log_msg_proc;

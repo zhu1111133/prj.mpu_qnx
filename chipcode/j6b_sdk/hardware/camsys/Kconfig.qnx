@@ -14,6 +14,7 @@ config HB_PKG_CAMSYS
 	select HB_PKG_LIBPWM
 	select HB_PKG_LIBMISCFS
 	select HB_PKG_PINCTRL
+	select HB_PKG_LIBHB_POWMAN
 	bool "Build HOBOT Camsys drivers"
 	default y
 

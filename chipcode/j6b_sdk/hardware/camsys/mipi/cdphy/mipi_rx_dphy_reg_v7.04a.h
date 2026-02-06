@@ -8,9 +8,14 @@
 
 #ifndef __MIPI_RX_DPHY_REG_H__
 #define __MIPI_RX_DPHY_REG_H__
-
+#ifdef __linux__
+#include <linux/minmax.h>
+#endif
 #include "mipi_common.h"
+
+#ifndef MAX
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
+#endif
 
 enum mipi_rx_dphy_reg_name {
 	MIPI_RX_R_DPHY4RXTESTER_DIG_TESTCODE_X_REG,

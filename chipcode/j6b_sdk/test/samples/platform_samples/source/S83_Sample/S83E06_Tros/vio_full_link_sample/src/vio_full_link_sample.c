@@ -423,6 +423,7 @@ void *vio_worker_thread(void *arg)
 	pipe_id = *(int32_t *)arg;
 	vio_print_dbg("pipe(%u) pym feedback worker_thread Ready !\n", pipe_id);
 
+	memset(&s_parm, 0, sizeof(s_parm));
 	s_parm.sched_priority = 60;
 	pthread_setschedparam(pthread_self(), SCHED_FIFO, &s_parm);
 

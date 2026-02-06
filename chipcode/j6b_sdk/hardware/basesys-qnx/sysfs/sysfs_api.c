@@ -568,6 +568,7 @@ exit:
 	return (_RESMGR_NPARTS(nparts));
 }
 
+//coverity[HIS_CCM:SUPPRESS],  ## violation reason SYSSW_V_HIS_LEVEL_01
 static int32_t os_sysfs_write(resmgr_context_t *ctp, io_write_t *msg,
 							  iofunc_ocb_t *ocb)
 {
@@ -577,6 +578,7 @@ static int32_t os_sysfs_write(resmgr_context_t *ctp, io_write_t *msg,
 	char *buf;
 	size_t nbytes;
 	int32_t ret;
+	ssize_t msg_len;
 
 	// printf("%s: path:%s:%s\n", __func__, son->sys->path, ctp->msg->connect.path);
 
@@ -602,7 +604,11 @@ static int32_t os_sysfs_write(resmgr_context_t *ctp, io_write_t *msg,
 	if (buf == NULL) {
 		return -ENOMEM;
 	}
-	resmgr_msgread(ctp, buf, nbytes, sizeof(msg->i));
+	msg_len = resmgr_msgread(ctp, buf, nbytes, sizeof(msg->i));
+	if (msg_len < 0) {
+		return -errno;
+	}
+
 	buf[nbytes] = '\0';
 
 	_IO_SET_WRITE_NBYTES(ctp, (long)nbytes);

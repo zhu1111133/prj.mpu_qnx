@@ -18,7 +18,6 @@
  */
 
 #define osdev_name	"TX"
-
 /* mipi-csi-tx in ide */
 #include "hb_mipi_csi_device_ops.h"
 
@@ -271,6 +270,7 @@ static int32_t hobot_mipi_dev_ops_init(struct mipi_mdev_s *mdev, struct mipi_dev
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_mipi_dev_ops_start(struct mipi_mdev_s *mdev)
 {
 	struct mipi_ddev_s *ddev;
@@ -316,6 +316,7 @@ static int32_t hobot_mipi_dev_ops_start(struct mipi_mdev_s *mdev)
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_mipi_dev_ops_stop(struct mipi_mdev_s *mdev)
 {
 	struct mipi_ddev_s *ddev;
@@ -361,6 +362,7 @@ static int32_t hobot_mipi_dev_ops_stop(struct mipi_mdev_s *mdev)
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_mipi_dev_ops_deinit(struct mipi_mdev_s *mdev)
 {
 	struct mipi_ddev_s *ddev;
@@ -499,7 +501,9 @@ DECLARE_VIO_CALLBACK_OPS(mipi_dev_csi_cops, MDEV_CSI_OPS_END_MAGIC, &mipi_dev_cs
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-static int32_t __init hobot_mipi_dev_module_init(void)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t __init hobot_mipi_dev_module_init(void)
 {
 	int32_t ret;
 
@@ -532,7 +536,9 @@ static int32_t __init hobot_mipi_dev_module_init(void)
  * @callergraph
  * @senign
  */
-static void __exit hobot_mipi_dev_module_exit(void)
+ //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+void __exit hobot_mipi_dev_module_exit(void)
 {
 	vio_unregister_callback_ops(MDEV_COP_MODULE, MDEV_COPT_CSI);
 
@@ -542,7 +548,7 @@ static void __exit hobot_mipi_dev_module_exit(void)
 
 	return;
 }
-
+#ifdef __linux__
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 late_initcall_sync(hobot_mipi_dev_module_init); /* PRQA S 0605 */ /* late_initcall_sync macro */
@@ -553,3 +559,4 @@ module_exit(hobot_mipi_dev_module_exit); /* PRQA S 0605 */ /* module_exit macro 
 MODULE_LICENSE("GPL"); /* PRQA S ALL */ /* linux macro */
 MODULE_AUTHOR("Lan Mingang <mingang.lan@horizon.ai>"); /* PRQA S ALL */ /* linux macro */
 MODULE_DESCRIPTION("HOBOT MIPI DEV Driver"); /* PRQA S ALL */ /* linux macro */
+#endif

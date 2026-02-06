@@ -418,6 +418,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -446,6 +467,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -554,7 +582,7 @@
 </section>
 <section id="id1">
 <h2 id="id1"><span class="section-number">5.2.2. </span>U-Boot功能概述<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<p>在启动流程图中，BL33即U-Boot部分，具有故障恢复、下载软件、加载验证内核的功能。</p>
+<p>在启动流程图中，U-Boot具有故障恢复、下载软件、加载验证内核的功能。</p>
 <section id="verified-boot">
 <h3 id="verified-boot"><span class="section-number">5.2.2.1. </span>Verified Boot<a class="headerlink" href="#verified-boot" title="Link to this heading">¶</a></h3>
 <p>在J6X BOOT软件系统中，验证启动功能使用Android平台成熟的AVB2.0方案，该方案完善、成熟、高效、支持AB分区，并且具有完整的工具可供使用。</p>
@@ -714,11 +742,11 @@ peri_emac:<span class="w"> </span>peri_emac_func<span class="w"> </span><span cl
 <h3 id="debug-log"><span class="section-number">5.2.4.1. </span>debug log<a class="headerlink" href="#debug-log" title="Link to this heading">¶</a></h3>
 <p>boot console可用于输出error和trace log，但默认情况下U-Boot使用的debug()、pr_debug()等宏都不会输出任何内容。</p>
 <p>如果希望只在某个.c文件中开启这些debug输出，我们需要定义DEBUG宏并且改变CONFIG_LOGLEVEL宏，在#include之前添加下面三条宏定义，或者修改这个.c文件的Makefile，如下图所示：</p>
-<p><img alt="image7" src="../../_images/image82.png"/></p>
-<p><img alt="image8" src="../../_images/image92.png"/></p>
+<p><img alt="image7" src="../../_images/image84.png"/></p>
+<p><img alt="image8" src="../../_images/image94.png"/></p>
 <p>如果希望将U-Boot的所有源代码都开启debug输出，那么首先要往$HR_TOP_DIR/uboot/configs/*defconfig添加一个CONFIG_LOGLEVEL=8选项，然后在top Makefile中添加KBUILD_CFLAGS += -DDEBUG=1 选项，如下图所示：</p>
-<p><img alt="image9" src="../../_images/image101.png"/></p>
-<p><img alt="image10" src="../../_images/image112.png"/></p>
+<p><img alt="image9" src="../../_images/image104.png"/></p>
+<p><img alt="image10" src="../../_images/image117.png"/></p>
 </section>
 <section id="id7">
 <h3 id="id7"><span class="section-number">5.2.4.2. </span>常用命令<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
@@ -741,7 +769,6 @@ setenv<span class="w"> </span>console<span class="w"> </span><span class="s2">"t
 setenv<span class="w"> </span>console<span class="w"> </span><span class="s2">"uart8250,mmio32,0x43B90000"</span>
 <span class="c1">#其他</span>
 fastboot<span class="w"> </span>udp<span class="w"> </span><span class="c1">#fastboot 通过网络烧写镜像</span>
-fastboot<span class="w"> </span><span class="m">0</span><span class="w">   </span><span class="c1">#fastboot 通过USB dfu工具烧写镜像</span>
 </pre></div>
 </div>
 </section>

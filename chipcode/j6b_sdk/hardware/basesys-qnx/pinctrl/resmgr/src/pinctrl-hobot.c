@@ -628,6 +628,7 @@ int32_t hobot_pinctrl_init(struct platform_device *pdev,
 
 	ret = hobot_pinctrl_get_resource(pdev, pctrl);
 	if (ret != 0)
+	//coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
 		return ret;
 
 	pctrl->desc.owner = THIS_MODULE,

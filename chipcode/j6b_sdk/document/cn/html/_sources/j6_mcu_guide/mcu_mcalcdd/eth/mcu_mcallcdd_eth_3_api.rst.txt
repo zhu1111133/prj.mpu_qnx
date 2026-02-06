@@ -10,10 +10,10 @@
 | **Module**       | **Header File**    | **Imported Type**            |
 +------------------+--------------------+------------------------------+
 | Std_Types        |                    | Std_ReturnType               |
-|                  | StandardTypes.h    |                              |
+|                  | Std_Types.h        |                              |
 +------------------+--------------------+------------------------------+
 | Std_Types        |                    | Std_VersionInfoType          |
-|                  | StandardTypes.h    |                              |
+|                  | Std_Types.h        |                              |
 +------------------+--------------------+------------------------------+
 |                  |                    | BufReq_ReturnType            |
 | ComStack_Types   | ComStackTypes.h    |                              |
@@ -271,7 +271,7 @@ Eth_FilterActionType
 |                    | Eth_FilterActionType                                            |
 |                    | describes the                                                   |
 |                    | action to be                                                    |
-|                    | taklen for                                                      |
+|                    | taken for                                                       |
 |                    | the MAC                                                         |
 |                    | address given                                                   |
 |                    | in                                                              |
@@ -695,7 +695,7 @@ Eth_RxStatsType
 +--------------------+--------------------+-----------------------------+----------------------------------+-----+
 |                    | uint32             |                             | The total number of packets      |     |
 |                    |                    | RxStatsCrcAlignErrors       | received that had a length of    |     |
-|                    |                    |                             | bertween 64 and 1518 octets that |     |
+|                    |                    |                             | between 64 and 1518 octets that  |     |
 |                    |                    |                             | had either a bad Frame Check     |     |
 |                    |                    |                             | Sequence (FCS) with an integral  |     |
 |                    |                    |                             | number of octets (FCS Error) or  |     |
@@ -1604,7 +1604,7 @@ Eth_GetRxStats
 | **Sync/Async**  |                                   |                             |
 +-----------------+-----------------------------------+-----------------------------+
 |                 | Non Reentrant                     |                             |
-| *Reentrancy**   |                                   |                             |
+| **Reentrancy**  |                                   |                             |
 +-----------------+-----------------------------------+-----------------------------+
 | **Parameters    | CtrlIdx                           | Index of the controller     |
 | (in)**          |                                   | within the context of the   |
@@ -1772,7 +1772,7 @@ Eth_GetTxErrorCounterValues
 |                 | Counters out of IETF                                       |
 |                 | RFC1213 and                                                |
 |                 | RFC1643 defined with                                       |
-|                 | Eth_TxE                                                    |
+|                 | Eth_TxE\                                                   |
 |                 | rrorCounterValuesType,                                     |
 |                 | where the maximal                                          |
 |                 | possible value shall                                       |
@@ -1833,7 +1833,7 @@ Eth_GetCurrentTime
 |                 | the capability of the                                 |
 |                 | HW.                                                   |
 |                 |                                                       |
-|                 | Is the HW resolution                                  |
+|                 | If the HW resolution                                  |
 |                 | is lower than the                                     |
 |                 | Eth_TimeStampType                                     |
 |                 | resolution resp.                                      |
@@ -1893,8 +1893,6 @@ Eth_EnableEgressTimeStamp
 +-----------------+---------------------------------+---------------------------+
 | **Parameters    | None                            |                           |
 | (out)**         |                                 |                           |
-+-----------------+---------------------------------+---------------------------+
-|                 |                                 |                           |
 +-----------------+---------------------------------+---------------------------+
 | **Return        | None                            |                           |
 | value**         |                                 |                           |
@@ -2168,8 +2166,6 @@ Eth_Transmit
 +-----------------+------------------------+--------------------------+
 | **Parameters    | None                   |                          |
 | (out)**         |                        |                          |
-+-----------------+------------------------+--------------------------+
-|                 |                        |                          |
 +-----------------+------------------------+--------------------------+
 | **Return        | Std_ReturnType         | E_OK: success            |
 | value**         |                        |                          |
@@ -2598,7 +2594,7 @@ Eth_TxIrqCallback
 |                 | and lost frames. Used        |
 |                 | for polling state            |
 |                 | changes. Calls               |
-|                 | Et                           |
+|                 | Et\                          |
 |                 | hIf_CtrlModeIndication       |
 |                 | when the controller          |
 |                 | mode changed.                |
@@ -2607,43 +2603,6 @@ Eth_TxIrqCallback
 | via**           |                        |     |
 +-----------------+------------------------+-----+
 
-中断处理
----------------------------------------------------------------------
-当中断打开时，以太网驱动程序使用以下isr:
-
-+---------------+---------------------------+
-| ISR Name      | Hardware Interrupt Vector |
-+---------------+---------------------------+
-| Gmac_TxCh0Isr | 153                       |
-+---------------+---------------------------+
-| Gmac_TxCh1Isr | 154                       |
-+---------------+---------------------------+
-| Gmac_TxCh2Isr | 155                       |
-+---------------+---------------------------+
-| Gmac_TxCh3Isr | 156                       |
-+---------------+---------------------------+
-| Gmac_TxCh4Isr | 157                       |
-+---------------+---------------------------+
-| Gmac_TxCh5Isr | 158                       |
-+---------------+---------------------------+
-| Gmac_RxCh0Isr | 159                       |
-+---------------+---------------------------+
-| Gmac_RxCh1Isr | 160                       |
-+---------------+---------------------------+
-| Gmac_RxCh2Isr | 161                       |
-+---------------+---------------------------+
-| Gmac_RxCh3Isr | 162                       |
-+---------------+---------------------------+
-| Gmac_RxCh4Isr | 163                       |
-+---------------+---------------------------+
-| Gmac_RxCh5Isr | 164                       |
-+---------------+---------------------------+
-| Gmac_SbdIsr   | 165                       |
-+---------------+---------------------------+
-| Gmac_PmtIsr   | 166                       |
-+---------------+---------------------------+
-| Gmac_LpiIsr   | 167                       |
-+---------------+---------------------------+
 
 临界区
 ---------------------------------------------------------------------

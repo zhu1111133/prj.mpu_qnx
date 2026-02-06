@@ -94,7 +94,7 @@ struct driver_context {
 #define RPMSG_IO_SET_CRC_CHECK		_IO(RPMSG_CHRDEV_IOC_MAGIC, 1)
 #define RPMSG_IO_NR_VER_CHECK		_IOWR(RPMSG_CHRDEV_IOC_MAGIC, 2, struct rpmsg_ver_check_info)
 #define RPMSG_VER_MAJOR			(1)
-#define RPMSG_VER_MINOR			(1)
+#define RPMSG_VER_MINOR			(2)
 
 #define INVALID_ARG			(1)
 #define INVALID_SERVER			(2)
@@ -145,6 +145,7 @@ struct rpmsg_info_s {
 	int32_t len;/** data length*/
 	int32_t timeout;/** timeout in block transfer mode in milliseconds*/
 	uint32_t use_def_timeout;/** !0: use default timeout, 0: use new timeout*/
+	uint64_t valid_size;/**< recv valid data size*/
 };
 #endif
 
@@ -609,13 +610,9 @@ static int32_t rpmsg_chrdev_open(struct inode *inode, struct file *file) /* PRQA
 	file->private_data = (void *)port;
 	down_read(&port->valid_rwsem);
 	if (port->valid == 0) {
-		rpmsg_err("[%s] no ready device\n", port->server_name);
+		rpmsg_warn("[%s] no ready device\n", port->server_name);
 		up_read(&port->valid_rwsem);
-#ifdef __QNX__
-		return ENODEV;
-#else
 		return -ENODEV;
-#endif
 	}
 
 	osal_mutex_lock(&port->fifo_mutex);
@@ -690,8 +687,12 @@ int32_t rpmsg_chrdev_flush(struct file *file, fl_owner_t id)
 
 	up_read(&port->valid_rwsem);
 #if defined __QNX__
-	// wake up to push reader return
-	osal_wake_up(&port->readqueue);
+	if (file->private_flags == 1) {
+		// wake up to push reader return
+		osal_wake_up(&port->readqueue);
+		file->private_flags = 0;
+		rpmsg_dbg("[%s] wakeup by file peer_pid[%d]\n", port->server_name, file->peer_pid);
+	}
 #endif
 
 	return 0;
@@ -1028,6 +1029,7 @@ static ssize_t rpmsg_chrdev_read(struct file *file, char __user *buf, /* PRQA S 
 	char *port_name = port->server_name;
 	struct rpmsg_info_s param_info;
 	int32_t to;
+	int32_t ret = 0;
 
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	if (copy_from_user(&param_info, (const uint8_t __user *)buf, size)) {
@@ -1044,7 +1046,18 @@ static ssize_t rpmsg_chrdev_read(struct file *file, char __user *buf, /* PRQA S 
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
-	return rpmsg_read_buffer(file, param_info.len, (char __user *)param_info.buf, NULL, true, to);
+	ret = rpmsg_read_buffer(file, param_info.len, (char __user *)param_info.buf, NULL, true, to);
+	if (ret >= 0) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		if (copy_to_user((void __user *)param_info.valid_size, &ret, sizeof(ret))) {
+			rpmsg_err("[%s]copy_from_user valid_size failed\n", port_name);
+			ret = -EFAULT;
+		} else {
+			ret = (int32_t)size;
+		}
+	}
+
+	return ret;
 #endif
 }
 #if defined(__QNX__)
@@ -1231,30 +1244,29 @@ static ssize_t rpmsg_write_buffer(struct file *file, size_t count,
 	if (0 <= g_enable_timestamp) {
 		osal_time_get_real(&write_start_time);
 	}
-	down_read(valid_rwsem);
-	ret = check_param_for_write(port, count);
-	if (ret < 0) {
-		rpmsg_err("[%s]check_param_for_write failed, ret = %d\n", port_name, ret);
-		up_read(valid_rwsem);
-		return ret;
-	}
-
 #if defined(__QNX__)
 	if (pthread_mutex_lock(&port->write_mutex) != 0) {
 #else
 	if (mutex_lock_interruptible(&port->write_mutex) != 0) {
 #endif
 		// interrupted by signal
-		rpmsg_err("[%s]mutex_lock_interruptible interrupted by signal\n", port_name);
-		up_read(valid_rwsem);
+		rpmsg_warn("[%s]mutex_lock_interruptible interrupted by signal\n", port_name);
 		return -ERESTART;
+	}
+	down_read(valid_rwsem);
+	ret = check_param_for_write(port, count);
+	if (ret < 0) {
+		rpmsg_err("[%s]check_param_for_write failed, ret = %d\n", port_name, ret);
+		up_read(valid_rwsem);
+		osal_mutex_unlock(write_mutex);
+		return ret;
 	}
 
 	ret = get_crc_and_write_buf(port, count, us_buf, knl_buf, us_flag);
 	if (ret < 0) {
 		rpmsg_err("[%s]get_crc_and_write_buf failed, ret = %d\n", port_name, ret);
-		osal_mutex_unlock(write_mutex);
 		up_read(valid_rwsem);
+		osal_mutex_unlock(write_mutex);
 		return ret;
 	}
 
@@ -1269,15 +1281,15 @@ static ssize_t rpmsg_write_buffer(struct file *file, size_t count,
 	}
 	if (ret < 0) {
 		rpmsg_err("[%s]trysend_noblock/block failed, ret = %d\n", port_name, ret);
-		osal_mutex_unlock(write_mutex);
 		up_read(valid_rwsem);
+		osal_mutex_unlock(write_mutex);
 		return ret;
 	}
 
 	++port->statistics.send_frame_count;
 	ret = (int32_t)count;
-	osal_mutex_unlock(write_mutex);
 	up_read(valid_rwsem);
+	osal_mutex_unlock(write_mutex);
 	if (0 <= g_enable_timestamp) {
 		osal_time_get_real(&write_end_time);
 		rpmsg_info("[%s][rpmsg write] [sta][%09lld.%09lld] [end][%09lld.%09lld]\n",
@@ -1301,6 +1313,7 @@ size_t count, loff_t *ppos) /* PRQA S 3206 */
 	char *port_name = port->server_name;
 	struct rpmsg_info_s param_info;
 	int32_t to;
+	int32_t ret = 0;
 
 	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 	if (copy_from_user(&param_info, (const uint8_t __user *)buf, count)) {
@@ -1318,7 +1331,8 @@ size_t count, loff_t *ppos) /* PRQA S 3206 */
 	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
-	return rpmsg_write_buffer(file, param_info.len, (const char __user *)param_info.buf, NULL, true, to);
+	ret = rpmsg_write_buffer(file, param_info.len, (const char __user *)param_info.buf, NULL, true, to);
+	return (ret < 0) ? (ssize_t)ret : (ssize_t)count;
 #endif
 }
 #if defined(__QNX__)
@@ -1412,6 +1426,11 @@ static long rpmsg_chrdev_ioctl(struct file *file, unsigned int cmd, /* PRQA S 36
 	case RPMSG_IO_NR_VER_CHECK:
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 		ret = ioctl_check_version((struct rpmsg_ver_check_info __user*)arg);
+#if defined(__QNX__)
+		if (ret == 0) {
+			file->private_flags = 1;
+		}
+#endif
 		break;
 	default:
 		dev_err(&(port->rpdev->dev), "invalid ioctl cmd\n");
@@ -1870,6 +1889,9 @@ int32_t hb_rpmsg_connect_server(const char *server_name, int32_t flags, int32_t 
 
 	phandle_local->magic = SERVER_MASK;
 	*handle = phandle_local;
+#if defined(__QNX__)
+	fp->private_flags = 1;
+#endif
 
 	return 0;
 }
@@ -2279,6 +2301,6 @@ subsys_initcall(hobot_rpmsg_char_init); /* PRQA S 0605 */
 
 MODULE_DESCRIPTION("Hobot virtio remote processor messaging character device driver"); /* PRQA S 0633, 3213 */
 MODULE_LICENSE("GPL v2"); /* PRQA S 0633, 3213 */
-MODULE_VERSION("1.1.0");
+MODULE_VERSION("1.2.0");
 MODULE_AUTHOR("Horizon Robotics, Inc"); /* PRQA S 0633, 3213 */
 #endif

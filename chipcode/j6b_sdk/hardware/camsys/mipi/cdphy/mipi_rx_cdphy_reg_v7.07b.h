@@ -9,7 +9,13 @@
 #ifndef __MIPI_RX_REG_H__
 #define __MIPI_RX_REG_H__
 
+#ifdef __linux__
+#include <linux/minmax.h>
+#endif
+
+#ifndef MAX
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
+#endif
 
 enum mipi_rx_cdphy_reg_name {
 	MIPI_RX_R_PPI_STARTUP_RW_COMMON_DPHY_0,

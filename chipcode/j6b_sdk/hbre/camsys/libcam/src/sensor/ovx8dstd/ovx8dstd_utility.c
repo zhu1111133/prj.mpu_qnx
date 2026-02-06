@@ -32,19 +32,10 @@
 #define BUF_LEN                 128
 /* #define FPS_HTS */
 
-#define ARRAYSIZE(x) (sizeof(x) / sizeof((x)[0]))
-// set the init list without any write delays -> HR does not support or require write delays in their API
-#define IMAGER_OMNIVISION_OX08D10_INIT_SETTING_I2C_NO_DELAY_DEFINED
-#include "viper_imager_omnivision_ox08d10/init_settings/ox08d_r1d_r3840x2160_30fps_hdr4_pwl12_mipi1100_25mhz_embdon_mirroroff_flipon_ispoff/init_setting.h"
-
-static const viper_imager_omnivision_ox08d10_CImagerRegisterI2C initSettingBosch[] =
-    VIPER_IMAGER_OMNIVISION_OX08D10_OX08D_R1D_R3840X2160_30FPS_HDR4_PWL12_MIPI1100_25MHZ_EMBDON_MIRROROFF_FLIPON_ISPOFF_INIT_SETTING_RAW12_METADATA_RAW12_BIMODAL_ONE_VIRTUAL_CHANNEL;
-
-static const size_t initSettingBoschSize = ARRAYSIZE(initSettingBosch);
-
 #define CONFIG_INDEX_ALL ( \
 		AE_DISABLE | \
 		AWB_DISABLE | \
+		TEST_PATTERN | \
 		FLIP | \
 		MIRROR | \
 		EMBEDDED_MODE | \
@@ -109,13 +100,6 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
-	[FCHR1D_M24F30D12_S1R0T8E5] = {
-		.serial_addr = 0x40,		// serial i2c addr
-		.sensor_addr = 0x21,		// sensor i2c addr
-		.eeprom_addr = 0x50,		// eeprom i2c addr
-		.serial_rclk_out = 0,		// 0: serial rclk disable, 1: serial_rclk enable
-		.rclk_mfp = 4,              // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	},
 };
 
 static emb_pos_attr_t ovx8d_emb_pos_fcnt_mode = {
@@ -144,7 +128,7 @@ static emb_pos_attr_t ovx8d_emb_pos_fcnt_mode = {
 	}
 };
 
-static emb_pos_attr_t ovx8d_emb_pos_fcnt_data_default = {
+static emb_pos_attr_t ovx8d_emb_pos_fcnt_data = {
 	.fcnt_pos = {
 		{
 				.mask = 0xff,
@@ -170,42 +154,15 @@ static emb_pos_attr_t ovx8d_emb_pos_fcnt_data_default = {
 	}
 };
 
-static emb_pos_attr_t ovx8d_emb_pos_fcnt_data_viper_imager_omnivision_ox08d = {
-	.fcnt_pos = {
-		{
-				.mask = 0xff,
-				.src_offset = 92,
-				.dst_offset = 24
-		},
-		{
-				.mask = 0xff,
-				.src_offset = 95,
-				.dst_offset = 16
-		},
-		{
-				.mask = 0xff,
-				.src_offset = 98,
-				.dst_offset = 8
-		},
-		{
-				.mask = 0xff,
-				.src_offset = 101,
-				.dst_offset = 0
-		},
-		{0}, {0}, {0}, {0}
-	}
-};
-
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(OMNIVISION_M24F120D12_S1R0T8E5, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[OMNIVISION_M24F120D12_S1R0T8E5]),
 	SENSOR_EMADD(SUNNY_M24F120D12_S1R0T4E6, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[SUNNY_M24F120D12_S1R0T4E6]),
-	SENSOR_EMADD(LCE_M24F121D12_S1R0T8E6, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[LCE_M24F121D12_S1R0T8E6]),
+	SENSOR_EMADD(LCE_M24F121D12_S1R0T8E6, "0.0.1", "lib_CO_OX8DGB_A120_055_M.so", "0.24.01.24", &emode_data[LCE_M24F121D12_S1R0T8E6]),
 	SENSOR_EMADD(BRANDY_M24F120D12_S1R0T8E5, "0.0.1", "lib_CB_OX8DGB_A120_065_L.so", "0.25.01.17", &emode_data[BRANDY_M24F120D12_S1R0T8E5]),
 	SENSOR_EMADD(BRANDY_M24F30D12_S1R0T8E5, "0.0.1", "lib_CB_OX8DGB_A030_017_L.so", "0.25.01.10", &emode_data[BRANDY_M24F30D12_S1R0T8E5]),
-	SENSOR_EMADD(OFILM_M24F120D12, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[OFILM_M24F120D12]),
+	SENSOR_EMADD(OFILM_M24F120D12, "0.0.1", "lib_CO_OX8DGB_A120_055_M.so", "0.24.01.24", &emode_data[OFILM_M24F120D12]),
 	SENSOR_EMADD(BSR1B_M25F120D12B3_S1R0T1E7, "0.0.1", "lib_CB_OX8DGB_A120_065_L.so", "0.25.01.17", &emode_data[BSR1B_M25F120D12B3_S1R0T1E7]),
 	SENSOR_EMADD(BS_M25F120D12B3_S1R0T1E7, "0.0.1", "lib_CB_OX8DGB_A120_065_L.so", "0.25.01.17", &emode_data[BS_M25F120D12B3_S1R0T1E7]),
-	SENSOR_EMADD(FCHR1D_M24F30D12_S1R0T8E5, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[FCHR1D_M24F30D12_S1R0T8E5]),
 	SENSOR_EMEND(),
 };
 
@@ -243,6 +200,8 @@ static uint32_t ae_reg_array[CAM_MAX_NUM][BUF_LEN];
 static uint32_t ae_odd_reg_array[CAM_MAX_NUM][BUF_LEN] = {0};
 static uint32_t ae_even_reg_array[CAM_MAX_NUM][BUF_LEN] = {0};
 static uint32_t bak_ae_reg_array[CAM_MAX_NUM][BUF_LEN] = {0};
+static uint32_t bak_ae_odd_reg_array[CAM_MAX_NUM][BUF_LEN] = {0};
+static uint32_t bak_ae_even_reg_array[CAM_MAX_NUM][BUF_LEN] = {0};
 static uint32_t awb_reg_array[CAM_MAX_NUM][BUF_LEN];
 static uint32_t bak_awb_reg_array[CAM_MAX_NUM][BUF_LEN] = {0};
 static uint32_t diag_mask[CAM_MAX_NUM];
@@ -642,12 +601,6 @@ static int32_t sensor_config_index_embedded_data(sensor_info_t *sensor_info)
 	setting_size = sizeof(x8d_emb_data_rows_setting)/sizeof(uint32_t)/2;
 	vin_info("%s emb_datatype: %s, emb_row: %d, statistics_row: %d, setting_size: %d !\n",
 			__func__, emb_mode ? "0x12" : "0x2c", emb_row, statistics_row, setting_size);
-	vin_info("%s extra_mode: %d, sensor_addr: 0x%02x n", __func__, sensor_info->extra_mode, sensor_info->sensor_addr);
-	if (sensor_info->extra_mode == FCHR1D_M24F30D12_S1R0T8E5)
-	{
-		return RET_OK;
-	}
-
 	ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
 			      setting_size, x8d_emb_data_rows_setting);
 	if (ret < 0) {
@@ -791,11 +744,10 @@ static int32_t ovx8d_config_crop_feature(sensor_info_t *sensor_info)
 		start = (2176u / 2u) - (height / 2u);
 		ovx8d_crop_setting[15] = height >> 8u;  // height_h;
 		ovx8d_crop_setting[17] = height & 0xffu;  // height_l;
+		ovx8d_crop_setting[7] = start >> 8u;
 		if (sensor_info->config_index & FLIP) {
-			ovx8d_crop_setting[7] = 0;
-			ovx8d_crop_setting[9] = 4;
+			ovx8d_crop_setting[9] = (start & 0xffu) / 2;
 		} else {
-			ovx8d_crop_setting[7] = start >> 8u;
 			ovx8d_crop_setting[9] = start & 0xffu;
 		}
 	} else if (crop_offset_x > 0 && crop_offset_y > 0) {
@@ -842,20 +794,6 @@ static int32_t ovx8d_config_crop_feature(sensor_info_t *sensor_info)
 	}
 	vin_info("prot:%d ovx8d image size %d x %d crop config success\n", sensor_info->port, width, height);
 	return ret;
-}
-
-static int32_t convert_CImagerRegisterI2C_to_array(const viper_imager_omnivision_ox08d10_CImagerRegisterI2C *a_array,
-		const size_t a_array_size, uint32_t *b_array)
-{
-    if (!a_array || !b_array) {
-        return -RET_ERROR;
-    }
-
-    for (size_t i = 0; i < a_array_size; i++) {
-        b_array[i * 2] = a_array[i].m_address;   // Address
-        b_array[i * 2 + 1] = a_array[i].m_value; // Value
-    }
-	return RET_OK;
 }
 
 static int32_t ovx8d_init(sensor_info_t *sensor_info)
@@ -945,27 +883,6 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 				vin_err("ovx8d_hdr_4exp_30fps_init_setting_r1b_bs_25m error\n");
 				return ret;
 			}
-		} else if ((sensor_info->extra_mode == FCHR1D_M24F30D12_S1R0T8E5)) {
-			vin_info("using init setting from viper_imager_omnivision_ox08d10 version: %s\n", VIPER_IMAGER_OMNIVISION_OX08D10_VERSION);
-			uint32_t ovx8d_init_setting_r1d_bosch[initSettingBoschSize * 2];
-			ret = convert_CImagerRegisterI2C_to_array(initSettingBosch, initSettingBoschSize, ovx8d_init_setting_r1d_bosch);
-			if (ret < 0) {
-				vin_err("convert_CImagerRegisterI2C_to_array error!\n");
-				return ret;
-			}
-
-			vin_info("port[%d] write ovx8d_init_setting_r1d_bosch setting_size = %d\n",
-				sensor_info->port, initSettingBoschSize);
-			ret = vin_write_array(bus, sensor_addr, REG16_VAL8, initSettingBoschSize,
-							ovx8d_init_setting_r1d_bosch);
-
-			if (ret < 0) {
-				vin_err("ovx8d_init_setting_r1d_bosch error\n");
-				return ret;
-			}
-			else {
-				vin_info("ovx8d_init_setting_r1d_bosch applied correctly!\n");
-			}
 		} else {
 			vin_err("sensor%d %s extra_mode %d not support\n", sensor_info->port,
 				sensor_info->sensor_name, sensor_info->extra_mode);
@@ -989,6 +906,9 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 				}
 				vin_info("sensor%d %s link%d set vc %d\n", sensor_info->port, sensor_info->sensor_name, sensor_info->deserial_port, vc);
 			}
+			//fix the frame number to zero for tunnel report seq fatal
+			ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr,
+				OVX8D_MIPI_CTRL4C, 0x1);
 		}
 	}
 
@@ -1041,13 +961,10 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 	}
 	vin_info("port:%02d config_index = %d\n", sensor_info->port, sensor_info->config_index);
 
-	if (sensor_info->extra_mode != FCHR1D_M24F30D12_S1R0T8E5)
-	{
-		ret = ovx8d_config_crop_feature(sensor_info);
-		if (ret < 0) {
-			vin_err("%s sensor special timing error\n", sensor_info->sensor_name);
-			return ret;
-		}
+	ret = ovx8d_config_crop_feature(sensor_info);
+	if (ret < 0) {
+		vin_err("%s sensor special timing error\n", sensor_info->sensor_name);
+		return ret;
 	}
 
 	ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
@@ -1189,10 +1106,8 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 	emb_flag = (sensor_info->config_index & BIT(B_EMBEDDED_MODE)) ? 1 : 0;
 	if (emb_flag == 1)
 		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_mode, sizeof(emb_pos_attr_t));
-	else if (sensor_info->extra_mode == FCHR1D_M24F30D12_S1R0T8E5) {
-		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_data_viper_imager_omnivision_ox08d, sizeof(emb_pos_attr_t));
-	} else
-		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_data_default, sizeof(emb_pos_attr_t));
+	else
+		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_data, sizeof(emb_pos_attr_t));
 	return ret;
 }
 static int32_t sensor_stream_control_set(sensor_turning_data_t *turning_data)
@@ -1531,11 +1446,6 @@ static int32_t get_intrinsic_params(sensor_info_t *si,
 	if (!sip || !si) {
 		vin_err("input intrinsic or sensor info is null!\n");
 		return -RET_ERROR;
-	}
-	if (si->extra_mode == FCHR1D_M24F30D12_S1R0T8E5)
-	{
-		vin_info("Dummy function only! Actual values read by Viper SW through I2C directly!");
-		return RET_OK;
 	}
 	i2c_num = si->bus_num;
 	if (si->eeprom_addr) {
@@ -1954,29 +1864,53 @@ static int write_ae_reg_group(hal_control_info_t *info)
 
 	/* write ae reg */
 	setting_size = sizeof(ae_reg_array_base_x8d) / sizeof(ae_reg_array_base_x8d[0]) / 2;
-	//write group0
 	setting_size_group = sizeof(group0_hold_start_setting) / sizeof(uint32_t) / 2;
 
+	if (ae_reg_state[info->port] == 0) {
+		memset(valid_reg_array, -1, sizeof(valid_reg_array));
+	} else {
+		for (i = 0; i < setting_size; i++) {
+			valid_reg_array[i] =
+				!!((bak_ae_odd_reg_array[info->port][2 * i + 1] - \
+				ae_odd_reg_array[info->port][2 * i + 1])) || 
+				!!((bak_ae_even_reg_array[info->port][2 * i + 1] - \
+				ae_even_reg_array[info->port][2 * i + 1]));
+			if (valid_reg_array[i] != 0) {
+				vin_dbg("sensor%d odd ae %d: %d - %d delta %d", info->port, i,
+					bak_ae_odd_reg_array[info->port][2 * i + 1],
+					ae_odd_reg_array[info->port][2 * i + 1], valid_reg_array[i]);
+				vin_dbg("sensor%d even ae %d: %d - %d delta %d", info->port, i,
+					bak_ae_even_reg_array[info->port][2 * i + 1],
+					ae_even_reg_array[info->port][2 * i + 1], valid_reg_array[i]);
+			}
+		}
+	}
+	ae_reg_state[info->port] = 1;
+
+	//write group0
 	ret = vin_write_array(info->bus_num, info->sensor_addr, SENSOR_REG_WIDTH, setting_size_group,
 			      group0_hold_start_setting);
 	if (ret < 0) {
 		vin_err("%s port [%d] group hold start failed!\n", __func__, port);
 		return ret;
 	}
-	ret = vin_write_array(info->bus_num, info->sensor_addr, SENSOR_REG_WIDTH, setting_size,
-			      ae_odd_reg_array[info->port]);
-	// ret = ov_write_awb_ae_block_with_valid(info, valid_reg_array,
-	// 				       ae_odd_reg_array[info->port], setting_size);
+
+	ret = ov_write_awb_ae_block_with_valid(info, valid_reg_array,
+					       ae_odd_reg_array[info->port], setting_size);
 	if (ret < 0) {
-		vin_err("%s info->port [%d] ae reg array write failed!\n", __func__, info->port);
+		vin_err("%s info->port [%d] ae odd reg array write failed!\n", __func__, info->port);
 		return ret;
 	}
+
 	ret = vin_write_array(info->bus_num, info->sensor_addr, SENSOR_REG_WIDTH, setting_size_group,
 			      group0_hold_end_setting);
 	if (ret < 0) {
 		vin_err("%s port [%d] group hold start failed!\n", __func__, port);
 		return ret;
 	}
+
+	memcpy(bak_ae_odd_reg_array[info->port], ae_odd_reg_array[info->port],
+	       sizeof(ae_odd_reg_array[info->port]));
 
 	// write group1
 	ret = vin_write_array(info->bus_num, info->sensor_addr, SENSOR_REG_WIDTH, setting_size_group,
@@ -1985,23 +1919,24 @@ static int write_ae_reg_group(hal_control_info_t *info)
 		vin_err("%s port [%d] group hold start failed!\n", __func__, port);
 		return ret;
 	}
-	// ret = ov_write_awb_ae_block_with_valid(info, valid_reg_array_even,
-	// 				       ae_even_reg_array[info->port],
-	// setting_size);
-	ret = vin_write_array(info->bus_num, info->sensor_addr, SENSOR_REG_WIDTH, setting_size,
-			      ae_even_reg_array[info->port]);
+
+	ret = ov_write_awb_ae_block_with_valid(info, valid_reg_array,
+					       ae_even_reg_array[info->port], setting_size);
 	if (ret < 0) {
-		vin_err("%s info->port [%d] ae reg array write failed!\n", __func__, info->port);
+		vin_err("%s info->port [%d] ae even reg array write failed!\n", __func__, info->port);
 		return ret;
 	}
+
 	ret = vin_write_array(info->bus_num, info->sensor_addr, SENSOR_REG_WIDTH, setting_size_group,
 			      group1_hold_end_setting);
 	if (ret < 0) {
 		vin_err("%s port [%d] group hold start failed!\n", __func__, port);
 		return ret;
 	}
-	// memcpy(bak_ae_reg_array[info->port], ae_reg_array[info->port],
-	//        sizeof(ae_reg_array[info->port]));
+
+	memcpy(bak_ae_even_reg_array[info->port], ae_even_reg_array[info->port],
+	       sizeof(ae_even_reg_array[info->port]));
+
 	return 0;
 }
 
@@ -2940,7 +2875,7 @@ static int32_t sensor_parse_embed_data(sensor_info_t *sensor_info, char* raw_dat
 		embed_data->grgain[0], embed_data->grgain[1], embed_data->grgain[2], embed_data->grgain[3], embed_data->gbgain[0], embed_data->gbgain[1], embed_data->gbgain[2], embed_data->gbgain[3]);
 #endif
 
-	vin_info("emb_info: AE Exposure: [  %d,   %d,  %d,   %d ] \n", exposures[0], exposures[1], exposures[2], exposures[3]);
+	vin_info("emb_info: fnt %d AE Exposure: [  %d,   %d,  %d,   %d ] \n", embed_data->frame_count, exposures[0], exposures[1], exposures[2], exposures[3]);
 	vin_info("emb_info: check_state: 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x -> %d\n", raw_data[BYTE(78,i)], raw_data[BYTE(79,i)], raw_data[BYTE(80,i)], raw_data[BYTE(81,i)],
 		raw_data[BYTE(82,i)], raw_data[BYTE(83,i)], raw_data[BYTE(84,i)], raw_data[BYTE(85,i)], embed_data->check_state);
 

@@ -235,6 +235,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -427,13 +434,14 @@
 <h2 id="cpu"><span class="section-number">1.1. </span>CPU侧开发<a class="headerlink" href="#cpu" title="Link to this heading">¶</a></h2>
 <section id="id2">
 <h3 id="id2"><span class="section-number">1.1.1. </span>镜像加载卸载<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
-<p>J6X系统在启动时默认不启动VDSP
+<p>J6X VDSP Core0和VDSP Core1共用一个Firmware，默认名字为vdsp0。
+J6X系统在启动时默认不启动VDSP
 FW（Firmware），需要用户通过命令的形式手动加载和卸载FW，命令如下所示：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span>firmware路径<span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span>&lt;firmware路径&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
 
 <span class="c1">#J6X VDSP0</span>
 <span class="c1"># 设置VDSP0 FW名称：</span>
-<span class="nb">echo</span><span class="w"> </span>firmware名称<span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/firmware
+<span class="nb">echo</span><span class="w"> </span>&lt;firmware名称&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/firmware
 <span class="c1">#VDSP0的FW加载：</span>
 <span class="nb">echo</span><span class="w"> </span>start<span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state
 <span class="c1">#VDSP0的FW卸载：</span>
@@ -441,19 +449,19 @@ FW（Firmware），需要用户通过命令的形式手动加载和卸载FW，�
 </pre></div>
 </div>
 <p>用户可通过以下命令修改FW路径（必须是绝对路径）：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span>firmware路径<span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span>&lt;firmware路径&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
 </pre></div>
 </div>
 <p>用户可根据自己命名的FW名称在加载之前进行调整：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#J6X VDSP0</span>
-<span class="nb">echo</span><span class="w"> </span>firmware名称<span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/firmware
+<span class="nb">echo</span><span class="w"> </span>&lt;firmware名称&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/firmware
 </pre></div>
 </div>
 <p>用户需要修改原始镜像，配置init.rc，kernel启动后由init进程自动加载VDSP镜像。</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#首先将编译出的FW镜像（如vdsp0）拷贝到/userdata 下</span>
-<span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span>firmware路径<span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
+<span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span>&lt;firmware路径&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
 <span class="c1">#J6X VDSP0</span>
-<span class="nb">echo</span><span class="w"> </span>firmware名称<span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/firmware
+<span class="nb">echo</span><span class="w"> </span>&lt;firmware名称&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/firmware
 <span class="nb">echo</span><span class="w"> </span>start<span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state
 </pre></div>
 </div>
@@ -555,19 +563,8 @@ cat<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state<span class="w
 <td><p>hb_vdsp_mgr.h</p></td>
 <td><p>libvdsp.so</p></td>
 </tr>
-<tr class="row-odd"><td><p>hb_vdsp_mmu_map</p></td>
-<td><p>smmu映射</p></td>
-<td><p>hb_vdsp_mgr.h</p></td>
-<td><p>libvdsp.so</p></td>
-</tr>
-<tr class="row-even"><td><p>hb_vdsp_mmu_unmap</p></td>
-<td><p>smmu解映射</p></td>
-<td><p>hb_vdsp_mgr.h</p></td>
-<td><p>libvdsp.so</p></td>
-</tr>
 </tbody>
 </table>
-<p>其中，hb_vdsp_get_status接口不支持多进程、多线程并发使用。</p>
 </section>
 <section id="id3">
 <h3 id="id3"><span class="section-number">1.1.3. </span>消息连接和发送<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
@@ -689,16 +686,21 @@ cat<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state<span class="w
 <section id="id5">
 <h3 id="id5"><span class="section-number">1.2.1. </span>vdsp开发环境搭建和编译<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <p>代码获取步骤如下：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>（1）首先获取到发布包，解压后确认有vdsp源码
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>（1）首先获取到发布包，解压后确认有vdsp源码
 （2）在vdsp路径下可以获取到vdsp源码
 </pre></div>
 </div>
-<p>Xtensa
-Xplorer是由cadence提供的VDSP集成开发环境，用户可使用该IDE实现代码开发、编译、调试、软件分析、性能分析等功能。Xtensa
-Xplorer支持Window和linux的开发环境，用户可根据需求选择。环境搭建步骤可参考 <a class="reference internal" href="../pc_tools/vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#xplorer-guide"><span class="std std-ref">Xplorer安装</span></a> ，对外API文档可参考 <a class="reference internal" href="../api/basic_api/api_basic_VDSP.html"><span class="doc">VDSP接口说明</span></a> 。</p>
+<p>DSP工具包获取方式如下：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>（1）客户向地平线客户代表申请DSP工具包。
+（2）地平线客户代表内部申请通过后释放DSP工具包给到客户。
+（3）本文档里提及的DSP工具和手册均通过工具包释放。
+</pre></div>
+</div>
+<p>Xtensa Xplorer是由cadence提供的VDSP集成开发环境，用户可使用该IDE实现代码开发、编译、调试、软件分析、性能分析等功能。
+Xtensa Xplorer支持Window和linux的开发环境，用户可根据需求选择。环境搭建步骤可参考 <a class="reference internal" href="../pc_tools/vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#xplorer-guide"><span class="std std-ref">Xplorer安装</span></a> ，对外API文档可参考 <a class="reference internal" href="../api/basic_api/api_basic_VDSP.html"><span class="doc">VDSP接口说明</span></a> 。</p>
 <p>同样支持在linux环境下开发，获取代码后编译步骤如下：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>（1）cd<span class="w"> </span>vdsp_fw
-（2）bash<span class="w"> </span>make.sh
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>（1）cd vdsp_fw
+（2）bash make.sh
 </pre></div>
 </div>
 <p>静态库生成在library目录</p>

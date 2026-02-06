@@ -681,8 +681,17 @@ static int32_t bpu_core_hw_io_disable(struct bpu_core *core)
 
 	if (core->hw_io->ops.disable != NULL) {
 		ret = core->hw_io->ops.disable(&core->inst);
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
-		osal_mdelay((uint64_t)core->power_delay);
+#ifdef __linux__
+		if (in_atomic() == true) {
+#endif
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+			osal_mdelay((uint64_t)core->power_delay);
+#ifdef __linux__
+		} else {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+			osal_msleep((uint64_t)core->power_delay);
+		}
+#endif
 	} else {
 		ret = bpu_core_clk_off(core);
 		ret += bpu_core_power_off(core);
@@ -1554,12 +1563,20 @@ static int bpu_core_set_freq(struct device *dev, unsigned long *freq, u32 flags)
  */
 static int bpu_core_get_freq(struct device *dev, unsigned long *freq)
 {
+	int32_t ret;
 	struct bpu_core *core = (struct bpu_core *)dev_get_drvdata(dev);
 
 	if (core != NULL) {
 		if (core->dvfs != NULL) {
+			ret = pm_runtime_resume_and_get(dev);
+			if (ret < 0) {
+				//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_02
+				bpu_dev_err(core, "pm runtime resume and get sync failed\n");
+				return ret;
+			}
 			core->dvfs->rate = bpu_core_get_clk(core);
 			*freq = core->dvfs->rate;
+			pm_runtime_put_sync(dev);
 		}
 	}
 

@@ -17,6 +17,8 @@
 #include "osal.h"
 #include "pinctrl-client.h"
 
+extern atomic_int g_gpio_suspend;
+
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 static gpio_res_t *from_num_to_res(uint32_t gpio_num, uint32_t *gpio)
 {
@@ -77,6 +79,10 @@ static int32_t gpio_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T
 	uint32_t 		ngpio;
 	gpio_ops_t		*gpio_ops = NULL;
 
+	if (atomic_load(&g_gpio_suspend) != 0) {
+		osal_pr_err("can not set gpio when suspend\n");
+		return -ENODEV;
+	}
 	if (ocb == NULL) {
 		GPIO_ALOGE("ocb NULL pointer\n");
 		status = -EFAULT;

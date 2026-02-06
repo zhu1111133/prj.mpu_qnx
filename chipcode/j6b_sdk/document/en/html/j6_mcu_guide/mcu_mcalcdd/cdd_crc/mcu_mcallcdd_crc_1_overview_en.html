@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.22. </span>CRC User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -418,7 +418,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#assumptions-and-limitations" class="md-nav__link">3.22.2.1. Assumptions and Limitations</a>
         </li>
-        <li class="md-nav__item"><a href="#dependencies" class="md-nav__link">3.22.2.2. Dependencies</a>
+        <li class="md-nav__item"><a href="#description" class="md-nav__link">3.22.2.2. Description</a>
         </li>
         <li class="md-nav__item"><a href="#file-structure" class="md-nav__link">3.22.2.3. File Structure</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -477,7 +477,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -491,7 +491,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -503,6 +503,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -566,7 +573,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#assumptions-and-limitations" class="md-nav__link">3.22.2.1. Assumptions and Limitations</a>
         </li>
-        <li class="md-nav__item"><a href="#dependencies" class="md-nav__link">3.22.2.2. Dependencies</a>
+        <li class="md-nav__item"><a href="#description" class="md-nav__link">3.22.2.2. Description</a>
         </li>
         <li class="md-nav__item"><a href="#file-structure" class="md-nav__link">3.22.2.3. File Structure</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -610,8 +617,8 @@
 - <strong>Multi-core CRC</strong></p></li>
 </ul>
 </section>
-<section id="dependencies">
-<h2 id="dependencies"><span class="section-number">3.22.2.2. </span>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading">¶</a></h2>
+<section id="description">
+<h2 id="description"><span class="section-number">3.22.2.2. </span>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>DET: Enables development error detection. The API function <strong>Det_ReportError()</strong> is used. The activation/deactivation of development error detection can be configured using the <strong>Development Error Detection</strong> parameter.</p></li>
 <li><p>Common: Includes all general files/definitions required by MCAL modules.</p></li>
@@ -625,13 +632,13 @@
 <section id="file-list">
 <h3 id="file-list"><span class="section-number">3.22.2.3.1. </span>File List<a class="headerlink" href="#file-list" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>Mcalcdd/Common/Register/Crc_Register.h # Register related content</p></li>
+<li><p>McalCdd/Common/Register/Crc_Register.h # Register related content</p></li>
 <li><p>McalCdd/Crc/src/Crc_Hw.c   # Driver file</p></li>
 <li><p>McalCdd/Crc/src/Crc_Lld.c  # Low-level driver file</p></li>
 <li><p>McalCdd/Crc/inc/Crc_Hw.h   # Driver header file</p></li>
 <li><p>McalCdd/Crc/inc/Crc_Lld.h  # Low-level driver header file</p></li>
-<li><p>Config/McalCdd/gen_matrix_A/Crc/src/Crc_PBcfg.c  # PB configuration file, gen_matrix_A is a sample, determine the directory according to the specific module type</p></li>
-<li><p>Config/McalCdd/gen_matrix_A/Crc/inc/Crc_PBcfg.h  # PB configuration header file</p></li>
+<li><p>Config/McalCdd/gen_xxxxxx/Crc/src/Crc_PBcfg.c  # PB configuration file, determine the directory according to the specific module type</p></li>
+<li><p>Config/McalCdd/gen_xxxxxx/Crc/inc/Crc_PBcfg.h  # PB configuration header file</p></li>
 </ul>
 </section>
 </section>
@@ -641,16 +648,16 @@
 </section>
 <section id="descriptions">
 <h2 id="descriptions"><span class="section-number">3.22.2.5. </span>Descriptions<a class="headerlink" href="#descriptions" title="Link to this heading">¶</a></h2>
-<p>Cyclic Redundancy Check (CRC) is a commonly used error-detection method in digital networks and storage devices to detect accidental changes in raw data.</p>
+<p>Cyclic Redundancy Check (CRC) is a commonly used error-detection technique in digital networks and storage devices for detecting accidental changes to raw data.</p>
 <p>The CRC module utilizes specific CRC hardware to support CRC computation. Its primary functions include:</p>
 <ul class="simple">
 <li><p>Software computation.</p></li>
 <li><p>Lookup table computation.</p></li>
 <li><p>A set of hardware computation APIs.</p></li>
 </ul>
-<p>Hardware computation APIs primarily serve upper-level software, enabling tasks such as configuring CRC and starting CRC computations.</p>
+<p>Hardware computation APIs mainly serve upper-layer software and can be used to perform tasks such as CRC configuration and CRC computation initiation.</p>
 <figure class="align-default">
-<img alt="" src="../../../_images/overview4.png"/>
+<img alt="" src="../../../_images/overview5.png"/>
 </figure>
 </section>
 </section>
@@ -702,7 +709,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

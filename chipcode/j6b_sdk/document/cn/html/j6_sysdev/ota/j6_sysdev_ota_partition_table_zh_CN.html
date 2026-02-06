@@ -379,6 +379,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -407,6 +428,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -471,34 +499,60 @@
 <h1 id="j6-sysdev-ota-j6-sysdev-ota-partition-table-zh-cn--page-root"><span class="section-number">6.2. </span>系统分区<a class="headerlink" href="#j6-sysdev-ota-j6-sysdev-ota-partition-table-zh-cn--page-root" title="Link to this heading">¶</a></h1>
 <p>J6X中，Flash使用FPT，EMMC/UFS使用GPT来组织分区和管理数据。
 OTA时，将以分区为单位对目标分区进行更新。J6X将这些分区按照不同的类型做如下区分：</p>
-<table>
-<tbody>
-<tr class="row-odd"><td><p>分区类型</p></td>
-<td><p>属性</p></td>
-<td><p>升级方式</p></td>
-<td><p>举例</p></td>
+<table id="id2">
+<caption><span class="caption-text">分区类型与升级方式</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 20.0%"/>
+<col style="width: 40.0%"/>
+<col style="width: 25.0%"/>
+<col style="width: 15.0%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>分区类型</p></th>
+<th class="head"><p>属性</p></th>
+<th class="head"><p>升级方式</p></th>
+<th class="head"><p>举例</p></th>
 </tr>
+</thead>
+<tbody>
 <tr class="row-even"><td><p>单分区</p></td>
-<td><p>持久化分区：一般存储系统运行时需要加载的一些配置文件和参数等数据。如分区表中的ubootenv、veeprom等。</p>
-<p>用户分区：指与系统启动无关的分区。一般在系统启动后才会被挂载，如userdata分区。</p>
+<td><ul class="simple">
+<li><p><strong>持久化分区</strong>：一般存储系统运行时需要加载的一些配置文件和参数等数据。如分区表中的 <code class="docutils literal notranslate"><span class="pre">ubootenv</span></code>、<code class="docutils literal notranslate"><span class="pre">veeprom</span></code> 等。</p></li>
+<li><p><strong>用户分区</strong>：指与系统启动无关的分区。一般在系统启动后才会被挂载，如 <code class="docutils literal notranslate"><span class="pre">userdata</span></code> 分区。</p></li>
+</ul>
 </td>
-<td><p>单分区一般没有镜像，
-分区数据需要长期保存，
-不支持OTA升级。</p></td>
-<td><p>ubootenv, veeprom,
-misc, userdata,
-backhaul, map</p></td>
+<td><ul class="simple">
+<li><p>单分区一般没有镜像，</p></li>
+<li><p>分区数据需要长期保存，</p></li>
+<li><p>不支持 OTA 升级。</p></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ubootenv</span></code>, <code class="docutils literal notranslate"><span class="pre">veeprom</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">misc</span></code>, <code class="docutils literal notranslate"><span class="pre">userdata</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">backhaul</span></code>, <code class="docutils literal notranslate"><span class="pre">map</span></code></p></li>
+</ul>
+</td>
 </tr>
 <tr class="row-odd"><td><p>AB 分区</p></td>
-<td><p>前缀同名且尾缀带_a和_b的分区称做AB分区。</p></td>
-<td><p>AB分区交替升级。</p></td>
-<td><p>boot_a, boot_b</p></td>
+<td><p>前缀同名且尾缀带 <code class="docutils literal notranslate"><span class="pre">_a</span></code> 和 <code class="docutils literal notranslate"><span class="pre">_b</span></code> 的分区称做 AB 分区。</p></td>
+<td><p>AB 分区交替升级。</p></td>
+<td><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">boot_a</span></code>, <code class="docutils literal notranslate"><span class="pre">boot_b</span></code></p></li>
+</ul>
+</td>
 </tr>
 <tr class="row-even"><td><p>BACK 分区</p></td>
-<td><p>前缀同名且尾缀带_bak的分区称作back分区，在J6X系统中主要指HSM分区，
-主要构成为1个主分区和若干个备份分区。</p></td>
-<td><p>back分区只升级主分区，主分区升级并验证成功后，将主分区内容同步到备份分区。</p></td>
-<td><p>HSM_FW, HSM_FW_bak</p></td>
+<td><ul class="simple">
+<li><p>前缀同名且尾缀带 <code class="docutils literal notranslate"><span class="pre">_bak</span></code> 的分区称作 back 分区，在 J6X 系统中主要指 HSM 分区，</p></li>
+<li><p>主要构成为 1 个主分区和若干个备份分区。</p></li>
+</ul>
+</td>
+<td><p>back 分区只升级主分区，主分区升级并验证成功后，将主分区内容同步到备份分区。</p></td>
+<td><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">HSM_FW</span></code>, <code class="docutils literal notranslate"><span class="pre">HSM_FW_bak</span></code></p></li>
+</ul>
+</td>
 </tr>
 </tbody>
 </table>

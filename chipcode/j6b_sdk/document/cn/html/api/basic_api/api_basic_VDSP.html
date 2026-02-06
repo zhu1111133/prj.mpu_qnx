@@ -46,7 +46,7 @@
   
   
   
-    <title>1.3. VDSP</title>
+    <title>1.3. VDSP API</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 1.3. VDSP </span>
+          <span class="md-header-nav__topic"> 1.3. VDSP API </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -254,15 +254,15 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.3. VDSP </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.3. VDSP API </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">1.3. VDSP</a>
+      <a href="#" class="md-nav__link md-nav__link--active">1.3. VDSP API</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-vdsp--page-root" class="md-nav__link">1.3. VDSP</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-vdsp--page-root" class="md-nav__link">1.3. VDSP API</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#rpmsg" class="md-nav__link">1.3.1. 核间通信RPMSG接口</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -374,11 +374,11 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.3.4. VDSP启停控制接口</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.3.4. VDSP启停控制接口</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.3.4.1. VDSP启停控制 头文件和链接库</a>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.3.4.1. VDSP启停控制 头文件和链接库</a>
         </li>
-        <li class="md-nav__item"><a href="#vdsp-api" class="md-nav__link">1.3.4.2. VDSP启停控制 API 返回值</a>
+        <li class="md-nav__item"><a href="#vdspboot-api-return" class="md-nav__link">1.3.4.2. VDSP启停控制 API 返回值</a>
         </li>
         <li class="md-nav__item"><a href="#id15" class="md-nav__link">1.3.4.3. VDSP启停控制 API</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -415,6 +415,44 @@
             </nav>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id20" class="md-nav__link">1.3.5. VDSP消息转发接口</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id21" class="md-nav__link">1.3.5.1. 消息转发头文件和链接库</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.3.5.2. 消息转发 API 返回值</a>
+        </li>
+        <li class="md-nav__item"><a href="#id22" class="md-nav__link">1.3.5.3. 消息转发(VDSP侧) API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hb-vdsp-msg-callback-register" class="md-nav__link">1.3.5.3.1. hb_vdsp_msg_callback_register</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-event-callback-register" class="md-nav__link">1.3.5.3.2. hb_vdsp_event_callback_register</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-msg-reply" class="md-nav__link">1.3.5.3.3. hb_vdsp_msg_reply</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#acore-api" class="md-nav__link">1.3.5.4. 消息转发(Acore侧) API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hb-vdsp-start-with-msg-mode" class="md-nav__link">1.3.5.4.1. hb_vdsp_start_with_msg_mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-strerror" class="md-nav__link">1.3.5.4.2. hb_vdsp_strerror</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-msg-connection-create" class="md-nav__link">1.3.5.4.3. hb_vdsp_msg_connection_create</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-msg-connection-destroy" class="md-nav__link">1.3.5.4.4. hb_vdsp_msg_connection_destroy</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-get-msg-status" class="md-nav__link">1.3.5.4.5. hb_vdsp_get_msg_status</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-msg-send" class="md-nav__link">1.3.5.4.6. hb_vdsp_msg_send</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-msg-recv" class="md-nav__link">1.3.5.4.7. hb_vdsp_msg_recv</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id25" class="md-nav__link">1.3.6. 注意</a>
         </li></ul>
             </nav>
         </li>
@@ -445,7 +483,21 @@
     <li class="md-nav__item">
     
     
-      <a href="#id13" class="md-nav__link">1.3.4. VDSP启停控制接口</a>
+      <a href="#vdsp" class="md-nav__link">1.3.4. VDSP启停控制接口</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id20" class="md-nav__link">1.3.5. VDSP消息转发接口</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id25" class="md-nav__link">1.3.6. 注意</a>
       
     
     </li></ul>
@@ -489,14 +541,14 @@
     <li class="md-nav__item">
     
     
-      <a href="api_basic_timesynchal.html" class="md-nav__link">1.9. TimesyncHal</a>
+      <a href="api_basic_timesynchal.html" class="md-nav__link">1.9. TimesyncHal API</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="api_basic_ipcf/index.html" class="md-nav__link">1.10. IPC API 介绍</a>
+      <a href="api_basic_ipcf/index.html" class="md-nav__link">1.10. IPC API</a>
       
     
     </li>
@@ -516,6 +568,13 @@
       
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
     
     </li>
     <li class="md-nav__item">
@@ -567,7 +626,7 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-vdsp--page-root" class="md-nav__link">1.3. VDSP</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-vdsp--page-root" class="md-nav__link">1.3. VDSP API</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#rpmsg" class="md-nav__link">1.3.1. 核间通信RPMSG接口</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -679,11 +738,11 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.3.4. VDSP启停控制接口</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.3.4. VDSP启停控制接口</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.3.4.1. VDSP启停控制 头文件和链接库</a>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.3.4.1. VDSP启停控制 头文件和链接库</a>
         </li>
-        <li class="md-nav__item"><a href="#vdsp-api" class="md-nav__link">1.3.4.2. VDSP启停控制 API 返回值</a>
+        <li class="md-nav__item"><a href="#vdspboot-api-return" class="md-nav__link">1.3.4.2. VDSP启停控制 API 返回值</a>
         </li>
         <li class="md-nav__item"><a href="#id15" class="md-nav__link">1.3.4.3. VDSP启停控制 API</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -720,6 +779,44 @@
             </nav>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id20" class="md-nav__link">1.3.5. VDSP消息转发接口</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id21" class="md-nav__link">1.3.5.1. 消息转发头文件和链接库</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.3.5.2. 消息转发 API 返回值</a>
+        </li>
+        <li class="md-nav__item"><a href="#id22" class="md-nav__link">1.3.5.3. 消息转发(VDSP侧) API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hb-vdsp-msg-callback-register" class="md-nav__link">1.3.5.3.1. hb_vdsp_msg_callback_register</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-event-callback-register" class="md-nav__link">1.3.5.3.2. hb_vdsp_event_callback_register</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-msg-reply" class="md-nav__link">1.3.5.3.3. hb_vdsp_msg_reply</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#acore-api" class="md-nav__link">1.3.5.4. 消息转发(Acore侧) API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hb-vdsp-start-with-msg-mode" class="md-nav__link">1.3.5.4.1. hb_vdsp_start_with_msg_mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-strerror" class="md-nav__link">1.3.5.4.2. hb_vdsp_strerror</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-msg-connection-create" class="md-nav__link">1.3.5.4.3. hb_vdsp_msg_connection_create</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-msg-connection-destroy" class="md-nav__link">1.3.5.4.4. hb_vdsp_msg_connection_destroy</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-get-msg-status" class="md-nav__link">1.3.5.4.5. hb_vdsp_get_msg_status</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-msg-send" class="md-nav__link">1.3.5.4.6. hb_vdsp_msg_send</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-vdsp-msg-recv" class="md-nav__link">1.3.5.4.7. hb_vdsp_msg_recv</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id25" class="md-nav__link">1.3.6. 注意</a>
         </li></ul>
             </nav>
         </li>
@@ -732,8 +829,8 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="vdsp">
-<h1 id="api-basic-api-api-basic-vdsp--page-root"><span class="section-number">1.3. </span>VDSP<a class="headerlink" href="#api-basic-api-api-basic-vdsp--page-root" title="Link to this heading">¶</a></h1>
+  <section id="vdsp-api">
+<h1 id="api-basic-api-api-basic-vdsp--page-root"><span class="section-number">1.3. </span>VDSP API<a class="headerlink" href="#api-basic-api-api-basic-vdsp--page-root" title="Link to this heading">¶</a></h1>
 <section id="rpmsg">
 <h2 id="rpmsg"><span class="section-number">1.3.1. </span>核间通信RPMSG接口<a class="headerlink" href="#rpmsg" title="Link to this heading">¶</a></h2>
 <section id="id1">
@@ -821,8 +918,8 @@ flags, rl_ept_rx_cb_t</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>开启rpmsg通信服务</p>
@@ -896,8 +993,8 @@ flags, rl_ept_rx_cb_t</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>停止rpmsg通信服务</p>
@@ -917,8 +1014,8 @@ uint32_t len);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：实际发送的字节数</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
+<li><p>成功: 实际发送的字节数</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>发送通信服务帧数据</p>
@@ -938,8 +1035,8 @@ len);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：实际接收的字节数</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
+<li><p>成功: 实际接收的字节数</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>接收通信服务帧数据</p>
@@ -960,8 +1057,8 @@ uint32_t len, uint32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：实际发送的字节数</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
+<li><p>成功: 实际发送的字节数</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>发送通信服务帧数据，带有timeout参数</p>
@@ -1039,8 +1136,8 @@ len, uint32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：实际接收的字节数</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
+<li><p>成功: 实际接收的字节数</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>接收通信服务帧数据，带有timeout参数</p>
@@ -1071,8 +1168,8 @@ timeout, rpmsg_handle **handle);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>连接通讯服务</p>
@@ -1162,8 +1259,8 @@ timeout, rpmsg_handle **handle);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>断开通信服务</p>
@@ -1183,8 +1280,8 @@ int32_t len);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：实际发送的字节数</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
+<li><p>成功: 实际发送的字节数</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>发送特定通信服务帧数据</p>
@@ -1204,8 +1301,8 @@ len);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：实际接收的字节数</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
+<li><p>成功: 实际接收的字节数</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>接收通信服务帧数据</p>
@@ -1224,8 +1321,8 @@ int32_t len, int32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：实际发送的字节数</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
+<li><p>成功: 实际发送的字节数</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>发送通信服务帧数据，带有timeout参数</p>
@@ -1309,8 +1406,8 @@ len, int32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：实际接收的字节数</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
+<li><p>成功: 实际接收的字节数</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>接收通信服务帧数据，带有timeout参数</p>
@@ -1329,8 +1426,8 @@ len, int32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdsp-api-return"><span class="std std-ref">核间通信RPMSG API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>获取rpmsg动态库版本号</p>
@@ -1347,8 +1444,8 @@ len, int32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：错误描述字符串</p></li>
-<li><p>失败：NULL</p></li>
+<li><p>成功: 错误描述字符串</p></li>
+<li><p>失败: NULL</p></li>
 </ul>
 <p>【功能描述】</p>
 <p>将错误码转为错误描述字符串</p>
@@ -1405,7 +1502,7 @@ len, int32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功: =0</p></li>
+<li><p>成功: 0</p></li>
 <li><p>失败: &lt;0，参考 <a class="reference internal" href="#vdsp-ipchal-api-return"><span class="std std-ref">核间通信IPCFHAL API返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1557,7 +1654,7 @@ len, int32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功: =0</p></li>
+<li><p>成功: 0</p></li>
 <li><p>失败: &lt;0，参考 <a class="reference internal" href="#vdsp-ipchal-api-return"><span class="std std-ref">核间通信IPCFHAL API返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1576,7 +1673,7 @@ len, int32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功: =0</p></li>
+<li><p>成功: 0</p></li>
 <li><p>失败: &lt;0，参考 <a class="reference internal" href="#vdsp-ipchal-api-return"><span class="std std-ref">核间通信IPCFHAL API返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1596,7 +1693,7 @@ len, int32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功: =0</p></li>
+<li><p>成功: 0</p></li>
 <li><p>失败: &lt;0，参考 <a class="reference internal" href="#vdsp-ipchal-api-return"><span class="std std-ref">核间通信IPCFHAL API返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1614,7 +1711,7 @@ len, int32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功: =0</p></li>
+<li><p>成功: 0</p></li>
 <li><p>失败: &lt;0，参考 <a class="reference internal" href="#vdsp-ipchal-api-return"><span class="std std-ref">核间通信IPCFHAL API返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1753,7 +1850,7 @@ len, int32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功: =0</p></li>
+<li><p>成功: 0</p></li>
 <li><p>失败: &lt;0，参考 <a class="reference internal" href="#vdsp-ipchal-api-return"><span class="std std-ref">核间通信IPCFHAL API返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1773,8 +1870,8 @@ len, int32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功: =0</p></li>
-<li><p>失败: !0，参考 <a class="reference internal" href="#vdsp-ipchal-api-return"><span class="std std-ref">核间通信IPCFHAL API返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: !=0，参考 <a class="reference internal" href="#vdsp-ipchal-api-return"><span class="std std-ref">核间通信IPCFHAL API返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>IPCFHAL注册回调函数，VDSP侧接收方式配置为回调方式；参数为NULL时，注销回调函数，VDSP侧接收方式配置为recv方式；同一实例多通道使用callback时会阻塞执行，不同实例通道间callback会并发执行。</p>
@@ -1857,7 +1954,7 @@ len, int32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功: =0</p></li>
+<li><p>成功: 0</p></li>
 <li><p>失败: &lt;0，参考 <a class="reference internal" href="#vdsp-heap-api-return"><span class="std std-ref">HEAP分配 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1891,7 +1988,7 @@ len, int32_t timeout);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功: =0</p></li>
+<li><p>成功: 0</p></li>
 <li><p>失败: &lt;0，参考 <a class="reference internal" href="#vdsp-heap-api-return"><span class="std std-ref">HEAP分配 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1929,7 +2026,7 @@ uint32_t align, void ** vaddr);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功: =0</p></li>
+<li><p>成功: 0</p></li>
 <li><p>失败: &lt;0，参考 <a class="reference internal" href="#vdsp-heap-api-return"><span class="std std-ref">HEAP分配 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1975,7 +2072,7 @@ uint32_t align, void ** vaddr);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功: =0</p></li>
+<li><p>成功: 0</p></li>
 <li><p>失败: &lt;0，参考 <a class="reference internal" href="#vdsp-heap-api-return"><span class="std std-ref">HEAP分配 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
@@ -2026,7 +2123,7 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功: =0</p></li>
+<li><p>成功: 0</p></li>
 <li><p>失败: &lt;0，参考 <a class="reference internal" href="#vdsp-heap-api-return"><span class="std std-ref">HEAP分配 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
@@ -2059,10 +2156,10 @@ hb_mem_heap_status_t *heap_status);</p>
 </section>
 </section>
 </section>
+<section id="vdsp">
+<h2 id="vdsp"><span class="section-number">1.3.4. </span>VDSP启停控制接口<a class="headerlink" href="#vdsp" title="Link to this heading">¶</a></h2>
 <section id="id13">
-<h2 id="id13"><span class="section-number">1.3.4. </span>VDSP启停控制接口<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h2>
-<section id="id14">
-<h3 id="id14"><span class="section-number">1.3.4.1. </span>VDSP启停控制 头文件和链接库<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<h3 id="id13"><span class="section-number">1.3.4.1. </span>VDSP启停控制 头文件和链接库<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p>Acore侧</p>
 <p>头文件：hb_vdsp_mgr.h</p>
@@ -2070,8 +2167,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </li>
 </ul>
 </section>
-<section id="vdsp-api">
-<span id="vdspboot-api-return"></span><h3 id="vdsp-api"><span class="section-number">1.3.4.2. </span>VDSP启停控制 API 返回值<a class="headerlink" href="#vdsp-api" title="Link to this heading">¶</a></h3>
+<section id="vdspboot-api-return">
+<span id="id14"></span><h3 id="vdspboot-api-return"><span class="section-number">1.3.4.2. </span>VDSP启停控制 API 返回值<a class="headerlink" href="#vdspboot-api-return" title="Link to this heading">¶</a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define HB_VDSP_OK                                              (0)</span>
 <span class="cp">#define HB_VDSP_OPEN_DEV_ERR                                    (-1)</span>
 <span class="cp">#define HB_VDSP_START_IOCTL_ERR                                 (-2)</span>
@@ -2118,8 +2215,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>获取VDSP启停控制库的版本号</p>
@@ -2154,8 +2251,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>初始化VDSP启停控制库</p>
@@ -2193,8 +2290,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>释放VDSP启停控制库</p>
@@ -2213,8 +2310,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>启动 VDSP</p>
@@ -2267,8 +2364,8 @@ hb_mem_heap_status_t *heap_status);</p>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="p">}</span>
 
-<span class="n">boot_lib_sync_test</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample"</span><span class="p">);</span>
-<span class="n">boot_lib_sync_test</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample"</span><span class="p">);</span>
+<span class="n">boot_lib_sync_test</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0"</span><span class="p">);</span>
+<span class="n">boot_lib_sync_test</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0"</span><span class="p">);</span>
 </pre></div>
 </div>
 <p id="hb-vdsp-start-async">【异步启动VDSP示例代码】</p>
@@ -2345,8 +2442,8 @@ hb_mem_heap_status_t *heap_status);</p>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="p">}</span>
 
-<span class="n">boot_lib_async_test</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample"</span><span class="p">);</span>
-<span class="n">boot_lib_async_test</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample"</span><span class="p">);</span>
+<span class="n">boot_lib_async_test</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0"</span><span class="p">);</span>
+<span class="n">boot_lib_async_test</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0"</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
@@ -2360,8 +2457,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>停止 VDSP</p>
@@ -2379,8 +2476,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>获取 VDSP 运行状态</p>
@@ -2397,8 +2494,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>复位 VDSP</p>
@@ -2459,8 +2556,8 @@ hb_mem_heap_status_t *heap_status);</p>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="p">}</span>
 
-<span class="n">boot_lib_reset_test</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample"</span><span class="p">);</span>
-<span class="n">boot_lib_reset_test</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample"</span><span class="p">);</span>
+<span class="n">boot_lib_reset_test</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0"</span><span class="p">);</span>
+<span class="n">boot_lib_reset_test</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0"</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
@@ -2475,8 +2572,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>设置 VDSP 镜像路径</p>
@@ -2543,8 +2640,8 @@ hb_mem_heap_status_t *heap_status);</p>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="p">}</span>
 
-<span class="n">boot_lib_set_pathname_test</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/testcase/S05_VDSP/testsuite"</span><span class="p">,</span><span class="w"> </span><span class="s">"q8sample"</span><span class="p">);</span>
-<span class="n">boot_lib_set_pathname_test</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/testcase/S05_VDSP/testsuite"</span><span class="p">,</span><span class="w"> </span><span class="s">"q8sample"</span><span class="p">);</span>
+<span class="n">boot_lib_set_pathname_test</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/testcase/S05_VDSP/testsuite"</span><span class="p">,</span><span class="w"> </span><span class="s">"vdsp0"</span><span class="p">);</span>
+<span class="n">boot_lib_set_pathname_test</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"/app/testcase/S05_VDSP/testsuite"</span><span class="p">,</span><span class="w"> </span><span class="s">"vdsp0"</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
@@ -2559,8 +2656,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>设置 VDSP 镜像名字</p>
@@ -2578,8 +2675,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>打开并返回 VDSP 设备fd句柄</p>
@@ -2596,8 +2693,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>关闭 VDSP 设备</p>
@@ -2618,8 +2715,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>通过libvdsp申请内存并映射成vdsp可访问的设备地址</p>
@@ -2676,8 +2773,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>通过libvdsp解映射vdsp设备地址并释放内存</p>
@@ -2697,8 +2794,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>通过libvdsp映射虚拟地址为vdsp可访问的设备地址；map支持对同一个地址进行多次映射，map、unmap需要成对使用，输入参数va、size指定的区间需要确保不超过buffer分配的实际大小</p>
@@ -2803,8 +2900,8 @@ hb_mem_heap_status_t *heap_status);</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#vdspboot-api-return"><span class="std std-ref">VDSP启停控制 API 返回值</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
 <p>通过libvdsp解映射vdsp设备地址</p>
@@ -2812,6 +2909,395 @@ hb_mem_heap_status_t *heap_status);</p>
 <p>参考 <a class="reference internal" href="#id19"><span class="std std-ref">映射内存为设备地址</span></a></p>
 </section>
 </section>
+</section>
+<section id="id20">
+<h2 id="id20"><span class="section-number">1.3.5. </span>VDSP消息转发接口<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h2>
+<section id="id21">
+<h3 id="id21"><span class="section-number">1.3.5.1. </span>消息转发头文件和链接库<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p>VDSP侧</p>
+<p>头文件：hb_msg_interface.h</p>
+<p>链接库：无</p>
+</li>
+<li><p>Acore侧</p>
+<p>头文件：hb_vdsp_mgr.h</p>
+<p>链接库：libvdsp.so</p>
+</li>
+</ul>
+</section>
+<section id="api">
+<span id="msg-api-return"></span><h3 id="api"><span class="section-number">1.3.5.2. </span>消息转发 API 返回值<a class="headerlink" href="#api" title="Link to this heading">¶</a></h3>
+<p>VDSP侧</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define HB_MSG_ERR_MODE_OFF                 (-1)</span>
+<span class="cp">#define HB_MSG_ERR_INVALID_PARAMS           (-2)</span>
+<span class="cp">#define HB_MSG_ERR_IPCF_SEND_FAIL           (-3)</span>
+</pre></div>
+</div>
+<p>Acore侧</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define HB_VDSP_OPEN_DEV_ERR                (-1)</span>
+<span class="cp">#define HB_VDSP_START_IOCTL_ERR             (-2)</span>
+<span class="cp">#define HB_VDSP_STOP_IOCTL_ERR              (-4)</span>
+<span class="cp">#define HB_VDSP_GET_STATUS_IOCTL_ERR        (-5)</span>
+<span class="cp">#define HB_VDSP_RESET_IOCTL_ERR             (-6)</span>
+<span class="cp">#define HB_VDSP_PARAM_INVALID               (-7)</span>
+<span class="cp">#define HB_VDSP_SET_PATH_ERR                (-8)</span>
+<span class="cp">#define HB_VDSP_SET_NAME_ERR                (-9)</span>
+<span class="cp">#define HB_VDSP_CLOSE_DEV_ERR               (-10)</span>
+<span class="cp">#define HB_VDSP_ERR_IOC_GET_VERSION_INFO    (-11)</span>
+<span class="cp">#define HB_VDSP_ERR_INIT                    (-16)</span>
+<span class="cp">#define HB_VDSP_ERR_DEINIT                  (-17)</span>
+<span class="cp">#define HB_VDSP_ERR_NOT_INITED              (-18)</span>
+<span class="cp">#define HB_VDSP_ERR_ALLOC_COM_BUF           (-19)</span>
+<span class="cp">#define HB_VDSP_ERR_FREE_MEMBUF             (-20)</span>
+<span class="cp">#define HB_VDSP_ERR_GET_COM_BUF_WITH_VADDR  (-21)</span>
+<span class="cp">#define HB_VDSP_ERR_CHECK_VERSION           (-24)</span>
+<span class="cp">#define HB_VDSP_ERR_INSUFFICIENT_MEM        (-25)</span>
+<span class="cp">#define HB_VDSP_ERR_MISMATCH_INTERFACE      (-26)</span>
+<span class="cp">#define HB_VDSP_ERR_RBTREE_CREATE_NODE      (-27)</span>
+<span class="cp">#define HB_VDSP_ERR_RBTREE_INSERT_NODE      (-28)</span>
+<span class="cp">#define HB_VDSP_ERR_RBTREE_SEARCH_NODE      (-29)</span>
+<span class="cp">#define HB_VDSP_ERR_MSG_NOT_ENABLE          (-30)</span>
+<span class="cp">#define HB_VDSP_ERR_MSG_TIMEOUT             (-31)</span>
+<span class="cp">#define HB_VDSP_ERR_MSG_INVALID             (-32)</span>
+<span class="cp">#define HB_VDSP_ERR_MSG_ABORT               (-33)</span>
+<span class="cp">#define HB_VDSP_ERR_MSG_IPCF_SEND_FAIL      (-34)</span>
+<span class="cp">#define HB_VDSP_ERR_MSG_IPCF_RECV_FAIL      (-35)</span>
+<span class="cp">#define HB_VDSP_ERR_MSG_IPCF_RECV_OVERFLOW  (-36)</span>
+</pre></div>
+</div>
+</section>
+<section id="id22">
+<h3 id="id22"><span class="section-number">1.3.5.3. </span>消息转发(VDSP侧) API<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h3>
+<section id="hb-vdsp-msg-callback-register">
+<h4 id="hb-vdsp-msg-callback-register"><span class="section-number">1.3.5.3.1. </span>hb_vdsp_msg_callback_register<a class="headerlink" href="#hb-vdsp-msg-callback-register" title="Link to this heading">¶</a></h4>
+<p>【函数声明】</p>
+<p>int32_t hb_vdsp_msg_callback_register(hb_vdsp_msg_callback cb, void *user_data);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] cb: msg recv handler</p></li>
+<li><p>[IN] user_data: handler private uesr data</p></li>
+</ul>
+<p>【说明】</p>
+<p>cb参数的使用:</p>
+<ul class="simple">
+<li><p>空指针 注销回调函数</p></li>
+<li><p>非空指针 注册回调函数</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#msg-api-return"><span class="std std-ref">消息转发 API 返回值</span></a></p></li>
+</ul>
+<p>【功能描述】</p>
+<p>register or unregister user msg recv callback.</p>
+<p id="id23">【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtensa/xtutil.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtensa/xos.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hb_vdsp_log.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hb_msg_interface.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_auto_test.h"</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">hb_vdsp_msg_callback_test_worker</span><span class="p">(</span>
+<span class="w">    </span><span class="n">unit64_t</span><span class="w"> </span><span class="n">vch_id</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">msg_data</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">msg_size</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">userdata</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">QueuePush</span><span class="p">(</span><span class="o">&amp;</span><span class="n">g_task_worker_thread_ctx</span><span class="o">-&gt;</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">vch_id</span><span class="p">,</span><span class="w"> </span><span class="n">msg_data</span><span class="p">,</span><span class="w"> </span><span class="n">msg_size</span><span class="p">,</span><span class="w"> </span><span class="n">E_REQTYPE_NORMAL</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">hb_vdsp_event_callback_test</span><span class="p">(</span>
+<span class="w">    </span><span class="n">unit64_t</span><span class="w"> </span><span class="n">vch_id</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">hb_vdsp_event</span><span class="w"> </span><span class="o">*</span><span class="n">event</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">userdata</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">task_worker_thread_ctx_s</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userdata</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Queue</span><span class="w"> </span><span class="o">*</span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">q</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">cid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get_cid_by_vch_id</span><span class="p">(</span><span class="n">vch_id</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">DSP_INFO</span><span class="p">(</span><span class="s">"cid:%d pid:%d event type:%d begin</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">cid</span><span class="p">,</span><span class="w"> </span><span class="n">event</span><span class="o">-&gt;</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">event</span><span class="o">-&gt;</span><span class="n">type</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">xos_mutex_lock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+<span class="w">    </span><span class="n">QueueNode</span><span class="w"> </span><span class="o">*</span><span class="n">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">front</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">current</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">struct</span><span class="w"> </span><span class="nc">TestTaskMsgRequestWorker</span><span class="w"> </span><span class="o">*</span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">TestTaskMsgRequestWorker</span><span class="o">*</span><span class="p">)</span><span class="n">current</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">;</span>
+<span class="w">        </span><span class="n">DSP_INFO</span><span class="p">(</span><span class="s">"cid:%d </span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">cid</span><span class="p">);</span>
+<span class="w">        </span><span class="n">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">xos_mutex_unlock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">hb_vdsp_user_msg</span><span class="w"> </span><span class="n">user_msg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">event</span><span class="o">-&gt;</span><span class="n">pid</span><span class="p">,</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="n">QueuePush</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">vch_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">user_msg</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">user_msg</span><span class="p">),</span><span class="w"> </span><span class="n">E_REQTYPE_INVALID_TASK</span><span class="p">);</span>
+<span class="w">    </span><span class="n">xos_sem_get</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">invalidDoneSem</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">DSP_INFO</span><span class="p">(</span><span class="s">"cid:%d pid:%d event type:%d end</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">cid</span><span class="p">,</span><span class="w"> </span><span class="n">event</span><span class="o">-&gt;</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">event</span><span class="o">-&gt;</span><span class="n">type</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">hb_vdsp_msg_work_thread_start</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">start_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">start_flag</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">start_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">task_worker_thread_ctx_s</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">ctx</span><span class="p">));</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">thread_cxt_s</span><span class="w"> </span><span class="o">*</span><span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">base</span><span class="p">;</span>
+<span class="w">    </span><span class="n">base</span><span class="o">-&gt;</span><span class="n">th_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"task_worker"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">base</span><span class="o">-&gt;</span><span class="n">th_func</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">task_worker_thread_func</span><span class="p">;</span>
+<span class="w">    </span><span class="n">base</span><span class="o">-&gt;</span><span class="n">prio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">xos_sem_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">invalidDoneSem</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">QueueInit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">q</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xos_thread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">base</span><span class="o">-&gt;</span><span class="n">th</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">base</span><span class="o">-&gt;</span><span class="n">th_func</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="n">base</span><span class="o">-&gt;</span><span class="n">th_name</span><span class="p">,</span>
+<span class="w">        </span><span class="n">base</span><span class="o">-&gt;</span><span class="n">stack</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">base</span><span class="o">-&gt;</span><span class="n">stack</span><span class="p">),</span><span class="w"> </span><span class="n">base</span><span class="o">-&gt;</span><span class="n">prio</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">g_task_worker_thread_ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">vdsp_msg_test</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="n">hb_vdsp_msg_work_thread_start</span><span class="p">();</span>
+<span class="w">            </span><span class="n">ret</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">hb_vdsp_msg_callback_register</span><span class="p">(</span><span class="n">hb_vdsp_msg_callback_test_worker</span><span class="p">,</span><span class="w"> </span><span class="n">g_task_worker_thread_ctx</span><span class="p">);</span>
+<span class="w">            </span><span class="n">ret</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">hb_vdsp_event_callback_register</span><span class="p">(</span><span class="n">hb_vdsp_event_callback_test</span><span class="p">,</span><span class="w"> </span><span class="n">g_task_worker_thread_ctx</span><span class="p">);</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="hb-vdsp-event-callback-register">
+<h4 id="hb-vdsp-event-callback-register"><span class="section-number">1.3.5.3.2. </span>hb_vdsp_event_callback_register<a class="headerlink" href="#hb-vdsp-event-callback-register" title="Link to this heading">¶</a></h4>
+<p>【函数声明】</p>
+<p>int32_t hb_vdsp_event_callback_register(hb_vdsp_event_callback cb, void *user_data);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] cb: event recv handler</p></li>
+<li><p>[IN] user_data: handler private uesr data</p></li>
+</ul>
+<p>【说明】</p>
+<p>cb参数的使用:</p>
+<ul class="simple">
+<li><p>空指针 注销回调函数</p></li>
+<li><p>非空指针 注册回调函数</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#msg-api-return"><span class="std std-ref">消息转发 API 返回值</span></a></p></li>
+</ul>
+<p>【功能描述】</p>
+<p>register or unregister user event recv callback.</p>
+<p>【示例代码】</p>
+<p>参考 <a class="reference internal" href="#id23"><span class="std std-ref">hb_vdsp_msg_callback_register</span></a></p>
+</section>
+<section id="hb-vdsp-msg-reply">
+<h4 id="hb-vdsp-msg-reply"><span class="section-number">1.3.5.3.3. </span>hb_vdsp_msg_reply<a class="headerlink" href="#hb-vdsp-msg-reply" title="Link to this heading">¶</a></h4>
+<p>【函数声明】</p>
+<p>int32_t hb_vdsp_msg_reply(uint64_t vch_id, const uint8_t *msg_data, uint32_t msg_size);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] vch_id: msg connection unique identifier, obtain it from the input parameters of msg callback or event callback</p></li>
+<li><p>[IN] msg_data: msg</p></li>
+<li><p>[IN] msg_size: msg size</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功: 实际回复的字节数</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#msg-api-return"><span class="std std-ref">消息转发 API 返回值</span></a></p></li>
+</ul>
+<p>【功能描述】</p>
+<p>msg reply</p>
+<p>【示例代码】</p>
+<p>参考 <a class="reference internal" href="#id23"><span class="std std-ref">hb_vdsp_msg_callback_register</span></a></p>
+</section>
+</section>
+<section id="acore-api">
+<h3 id="acore-api"><span class="section-number">1.3.5.4. </span>消息转发(Acore侧) API<a class="headerlink" href="#acore-api" title="Link to this heading">¶</a></h3>
+<section id="hb-vdsp-start-with-msg-mode">
+<h4 id="hb-vdsp-start-with-msg-mode"><span class="section-number">1.3.5.4.1. </span>hb_vdsp_start_with_msg_mode<a class="headerlink" href="#hb-vdsp-start-with-msg-mode" title="Link to this heading">¶</a></h4>
+<p>【函数声明】</p>
+<p>int32_t hb_vdsp_start_with_msg_mode(int32_t dsp_id, int32_t timeout, const char* pathname);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] dsp_id: dsp id, range:[0,1]</p></li>
+<li><p>[IN] timeout: timeout</p></li>
+<li><p>[IN] pathname: vdsp image path(length&lt;256) &amp; name(length&lt;256)，  NULL: use default path &amp; name</p></li>
+</ul>
+<p>【说明】</p>
+<p>timeout参数的使用:</p>
+<ul class="simple">
+<li><p>=0:asynchronous start</p></li>
+<li><p>&lt;0:synchronous start, unlimited waiting</p></li>
+<li><p>&gt;0:synchronous start, wait time(ms)</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#msg-api-return"><span class="std std-ref">消息转发 API 返回值</span></a></p></li>
+</ul>
+<p>【功能描述】</p>
+<p>start vdsp with enable msg mode</p>
+<p id="id24">【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;gtest/gtest.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vdsp_mgr.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">hb_vdsp_user_msg</span><span class="w"> </span><span class="n">user_msg</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="n">RPMSG_SIZE</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">ASSERT_EQ</span><span class="p">(</span><span class="n">hb_vdsp_init</span><span class="p">(</span><span class="n">g_i_vdsp_id</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">HB_VDSP_OK</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">hb_vdsp_start_with_msg_mode</span><span class="p">(</span><span class="n">g_i_vdsp_id</span><span class="p">,</span><span class="w"> </span><span class="n">VDSP_BOOT_MODE_SYNC</span><span class="p">,</span><span class="w"> </span><span class="n">g_str_vdsp_pathname</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">HB_VDSP_OK</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">snprintf</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">buf</span><span class="p">),</span><span class="w"> </span><span class="s">"vdsp_msg#%d"</span><span class="p">,</span><span class="w"> </span><span class="n">TC_MSG_LOOPBACK</span><span class="p">);</span>
+<span class="w">    </span><span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">rpmsg_test</span><span class="p">(</span><span class="n">buf</span><span class="p">),</span><span class="w"> </span><span class="n">HB_VDSP_OK</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_vdsp_msg_connection_create</span><span class="p">(</span><span class="n">g_i_vdsp_id</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">hb_vdsp_strerror</span><span class="p">(</span><span class="n">ret</span><span class="p">));</span>
+
+<span class="w">    </span><span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">hb_vdsp_msg_send</span><span class="p">(</span><span class="n">g_i_vdsp_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">user_msg</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">user_msg</span><span class="p">)),</span><span class="w"> </span><span class="n">HB_VDSP_OK</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">//after send</span>
+<span class="w">    </span><span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">hb_vdsp_get_msg_status</span><span class="p">(</span><span class="n">g_i_vdsp_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">status</span><span class="p">),</span><span class="w"> </span><span class="n">HB_VDSP_OK</span><span class="p">);</span>
+<span class="w">    </span><span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">HB_VDSP_MSG_BUSY</span><span class="p">);</span>
+<span class="w">    </span><span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">hb_vdsp_msg_recv</span><span class="p">(</span><span class="n">g_i_vdsp_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">user_msg</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">user_msg</span><span class="p">),</span><span class="w"> </span><span class="mi">500</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="k">sizeof</span><span class="p">(</span><span class="n">user_msg</span><span class="p">));</span>
+<span class="w">    </span><span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">hb_vdsp_msg_connection_destroy</span><span class="p">(</span><span class="n">g_i_vdsp_id</span><span class="p">),</span><span class="w"> </span><span class="n">HB_VDSP_OK</span><span class="p">);</span>
+<span class="w">    </span><span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">hb_vdsp_stop</span><span class="p">(</span><span class="n">g_i_vdsp_id</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">HB_VDSP_OK</span><span class="p">);</span>
+<span class="w">    </span><span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">hb_vdsp_deinit</span><span class="p">(</span><span class="n">g_i_vdsp_id</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">HB_VDSP_OK</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="hb-vdsp-strerror">
+<h4 id="hb-vdsp-strerror"><span class="section-number">1.3.5.4.2. </span>hb_vdsp_strerror<a class="headerlink" href="#hb-vdsp-strerror" title="Link to this heading">¶</a></h4>
+<p>【函数声明】</p>
+<p>const char* hb_vdsp_strerror(int32_t errcode);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] errcode: error code</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>error string</p></li>
+</ul>
+<p>【功能描述】</p>
+<p>query string by errcode</p>
+<p>【示例代码】</p>
+<p>参考 <a class="reference internal" href="#id24"><span class="std std-ref">hb_vdsp_start_with_msg_mode</span></a></p>
+</section>
+<section id="hb-vdsp-msg-connection-create">
+<h4 id="hb-vdsp-msg-connection-create"><span class="section-number">1.3.5.4.3. </span>hb_vdsp_msg_connection_create<a class="headerlink" href="#hb-vdsp-msg-connection-create" title="Link to this heading">¶</a></h4>
+<p>【函数声明】</p>
+<p>int32_t hb_vdsp_msg_connection_create(int32_t dsp_id);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] dsp_id: dsp id, range:[0,1]</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#msg-api-return"><span class="std std-ref">消息转发 API 返回值</span></a></p></li>
+</ul>
+<p>【功能描述】</p>
+<p>create msg connection</p>
+<p>【示例代码】</p>
+<p>参考 <a class="reference internal" href="#id24"><span class="std std-ref">hb_vdsp_start_with_msg_mode</span></a></p>
+</section>
+<section id="hb-vdsp-msg-connection-destroy">
+<h4 id="hb-vdsp-msg-connection-destroy"><span class="section-number">1.3.5.4.4. </span>hb_vdsp_msg_connection_destroy<a class="headerlink" href="#hb-vdsp-msg-connection-destroy" title="Link to this heading">¶</a></h4>
+<p>【函数声明】</p>
+<p>int32_t hb_vdsp_msg_connection_destroy(int32_t dsp_id);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] dsp_id: dsp id, range:[0,1]</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#msg-api-return"><span class="std std-ref">消息转发 API 返回值</span></a></p></li>
+</ul>
+<p>【功能描述】</p>
+<p>destroy msg connection</p>
+</section>
+<section id="hb-vdsp-get-msg-status">
+<h4 id="hb-vdsp-get-msg-status"><span class="section-number">1.3.5.4.5. </span>hb_vdsp_get_msg_status<a class="headerlink" href="#hb-vdsp-get-msg-status" title="Link to this heading">¶</a></h4>
+<p>【函数声明】</p>
+<p>int32_t hb_vdsp_get_msg_status(int32_t dsp_id, int32_t *msg_status);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] dsp_id: dsp id, range:[0,1]</p></li>
+<li><p>[OUT] msg_status: msg status</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#msg-api-return"><span class="std std-ref">消息转发 API 返回值</span></a></p></li>
+</ul>
+<p>【功能描述】</p>
+<p>check whether have user msg is running</p>
+<p>【示例代码】</p>
+<p>参考 <a class="reference internal" href="#id24"><span class="std std-ref">hb_vdsp_start_with_msg_mode</span></a></p>
+</section>
+<section id="hb-vdsp-msg-send">
+<h4 id="hb-vdsp-msg-send"><span class="section-number">1.3.5.4.6. </span>hb_vdsp_msg_send<a class="headerlink" href="#hb-vdsp-msg-send" title="Link to this heading">¶</a></h4>
+<p>【函数声明】</p>
+<p>int32_t hb_vdsp_msg_send(int32_t dsp_id, const struct hb_vdsp_user_msg *user_msg, size_t msg_size);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] dsp_id: dsp id, range:[0,1]</p></li>
+<li><p>[IN] user_msg: need to send msg @hb_vdsp_user_msg</p></li>
+<li><p>[IN] msg_size: msg size to send</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功: 0</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#msg-api-return"><span class="std std-ref">消息转发 API 返回值</span></a></p></li>
+</ul>
+<p>【功能描述】</p>
+<p>send msg to vdsp core</p>
+<p>【示例代码】</p>
+<p>参考 <a class="reference internal" href="#id24"><span class="std std-ref">hb_vdsp_start_with_msg_mode</span></a></p>
+</section>
+<section id="hb-vdsp-msg-recv">
+<h4 id="hb-vdsp-msg-recv"><span class="section-number">1.3.5.4.7. </span>hb_vdsp_msg_recv<a class="headerlink" href="#hb-vdsp-msg-recv" title="Link to this heading">¶</a></h4>
+<p>【函数声明】</p>
+<p>int32_t hb_vdsp_msg_recv(int32_t dsp_id, struct hb_vdsp_user_msg *user_msg, size_t msg_size, int32_t timeout);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] dsp_id: dsp id, range:[0,1]</p></li>
+<li><p>[IN] user_msg: store msg reply @hb_vdsp_user_msg</p></li>
+<li><p>[IN] timeout: &lt;0 infinite timeout, 0 return immediately, &gt;0 maximum wait ms</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功: 接收的消息字节</p></li>
+<li><p>失败: 异常为负值错误码，参考 <a class="reference internal" href="#msg-api-return"><span class="std std-ref">消息转发 API 返回值</span></a></p></li>
+</ul>
+<p>【功能描述】</p>
+<p>recv msg reply from vdsp core</p>
+<p>【示例代码】</p>
+<p>参考 <a class="reference internal" href="#id24"><span class="std std-ref">hb_vdsp_start_with_msg_mode</span></a></p>
+</section>
+</section>
+</section>
+<section id="id25">
+<h2 id="id25"><span class="section-number">1.3.6. </span>注意<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>VDSP消息转发接口与IPCFHAL接口是互斥的，只能使用其中一套接口。</p></li>
+<li><p>使用hb_vdsp_start_with_msg_mode接口会使能消息转发功能，只能使用消息转发接口，不能使用IPCFHAL接口。</p></li>
+<li><p>使用hb_vdsp_start接口或者命令行启动vdsp_fw，则根据启动参数选择模式。</p></li>
+<li><p>使用启动参数配置消息模式的方法为：echo “vdsp0.msgmode=1 vdsp1.msgmode=1” &gt; /sys/module/hobot_remoteproc/parameters/bootargs</p></li>
+<li><p>部分型号没有VDSP1，使用时需要确认。命令：ls /log/ | grep dsp</p></li>
+</ul>
 </section>
 </section>
 

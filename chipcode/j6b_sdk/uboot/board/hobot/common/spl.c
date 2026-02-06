@@ -16,6 +16,8 @@
 #include <linux/sizes.h>
 #include "include/RunImage_Lld_Ddr.h"
 #include <blk.h>
+#include <console.h>
+#include <last_log.h>
 #ifdef CONFIG_HB_SEC_ENHANCE
 #include <hb_sec_boot.h>
 #endif
@@ -138,6 +140,13 @@ void board_init_f(ulong dummy)
 
 	icache_enable();
 	spl_sram_backup();
+
+#if defined(CONFIG_HOBOT_CONSOLE_RECORD)
+#if defined(CONFIG_HOBOT_LAST_LOG)
+	spl_uboot_last_log_save();
+#endif
+	console_record_init();
+#endif
 }
 
 static void hb_spl_set_dram_firewall(void)
