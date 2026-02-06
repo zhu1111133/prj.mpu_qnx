@@ -22,18 +22,18 @@
 #define RBVINFO_BUILD_USER           { 'A', 'z', 'D', 'e', 'v', 'O' }
 #define RBVINFO_BUILD_TIME            __TIME__
 #define RBVINFO_BUILD_DATE            __DATE__
-#define RBVINFO_BUILD_ID             { 'd', 'a', '4', '2', '1', 'a', '4', '0', 'e', 'a', '7', 'd', 'f', 'b', 'd', '5', 'b', 'f', '3', '2', '7', '0', 'f', '2', '9', 'd', '9', '2', '7', '2', '6', '9' }
+#define RBVINFO_BUILD_ID             { '7', '1', 'd', 'a', 'c', 'b', '9', 'c', '1', '7', '6', 'a', 'c', '2', '0', '7', '4', '6', '4', '9', '1', '7', '5', 'd', 'b', '1', '3', 'c', '7', 'f', '0', '5' }
 #define RBVINFO_GIT_REPO             { 'h', 't', 't', 'p', 's', ':', '/', '/', 'g', 'i', 't', 'h', 'u', 'b', '.', 'b', 'o', 's', 'c', 'h', 'd', 'e', 'v', 'c', 'l', 'o', 'u', 'd', '.', 'c', 'o', 'm', '/', 'm', 'p', 'c', '4', '/', 'p', 'r', 'j', '.', 'm', 'c', 'u', '_', 'b', 's', 'w' }
-#define RBVINFO_BUILD_GIT_COMMIT_ID  { '0', 'f', 'a', '8', 'f', 'e', '9', '1', '7', '2', '2', '0' }
+#define RBVINFO_BUILD_GIT_COMMIT_ID  { 'b', 'e', '3', '6', '7', '5', 'b', '7', '7', '3', 'a', 'b' }
 #define RBVINFO_STATUS_SW            0x00
 #define RBVINFO_STATUS_TOOLS         0x00
 #define RBVINFO_BUILD_TYPE           0x55
 #define RBVINFO_RESERVED             0xFF
-#define RBVINFO_TAG_CU8              { 'B', 'Y', 'D', '_', 'M', 'P', 'C', '4', '_', 'B', 'L', '0', '1', '_', 'V', '1' }
+#define RBVINFO_TAG_CU8              { 'B', 'Y', 'D', '_', 'M', 'P', 'C', '4', '_', 'B', 'L', '0', '1', '_', 'V', '2' }
 #define RBVINFO_VARIANT_CU8          { 'u', 'n', 'k', 'n', 'o', 'w', 'n' }
-#define RBVINFO_HOST_CU8             { 'a', 'e', 'd', 'f', '3', 'c', '8', 'd', 'c', '9' }
+#define RBVINFO_HOST_CU8             { '7', '8', '9', '5', 'b', '8', '0', 'f', 'd', '8' }
 #define RBVINFO_SEPARATOR_CU8        0x2E
-#define RBVINFO_CUSTSWID_CU8         { 'F', 'V', 'G', '4', '_', '2', '6', '0', '2', '.', '4', '.', '0', '.', '0' }
+#define RBVINFO_CUSTSWID_CU8         { 'F', 'V', 'G', '4', '_', '2', '6', '0', '2', '.', '5', '.', '0', '.', '0' }
 #define RBVINFO_ANTENNA_CU8          { 'u' }
 
 #endif
