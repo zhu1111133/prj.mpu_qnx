@@ -518,52 +518,43 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
         return SignatureVerifyResult::E_ECDSA_FILE_READ_FAIL;
     }
     
-    // Validate minimum required size
-    if (ecdsa_hex.size() < CONTAINER_SIGNATURE_OFFSET + 1) {
-        Log_Debug(m_paraRef.log)  << "ECDSA data too small (" << ecdsa_hex.size() << " bytes). Minimum required: " << CONTAINER_SIGNATURE_OFFSET + 1 << " bytes\n";
-        return SignatureVerifyResult::E_ECDSA_DATA_TOO_SMALL;
+    
+    if (ecdsa_hex.size() != ECDSA_TOTAL_SIZE) {
+        Log_Debug(m_paraRef.log)  << "ECDSA data size mismatch (" << ecdsa_hex.size() 
+                  << " bytes). Required: " << ECDSA_TOTAL_SIZE << " bytes\n";
+        return SignatureVerifyResult::E_ECDSA_DATA_MISMATCH;
     }
     
     // Step 1: Extract certificate signature (bytes 223-286) 64 bytes
     std::vector<uint8_t> cert_signature_buffer;
-    if (ecdsa_hex.size() >= CERT_SIGNATURE_OFFSET + CERT_SIGNATURE_SIZE) {
-        cert_signature_buffer.assign(ecdsa_hex.begin() + CERT_SIGNATURE_OFFSET, 
-                                   ecdsa_hex.begin() + CERT_SIGNATURE_OFFSET + CERT_SIGNATURE_SIZE);
-        
-        // Print the extracted certificate signature
-        Log_Debug(m_paraRef.log) << "Extracted certificate signature (" << cert_signature_buffer.size() << " bytes): ";
-        for (size_t i = 0; i < cert_signature_buffer.size(); ++i) {
-            Log_Debug(m_paraRef.log) << "0x" << std::setfill('0') << std::setw(2) << std::hex 
-                      << static_cast<int>(cert_signature_buffer[i]);
-            if (i < cert_signature_buffer.size() - 1) {
-                Log_Debug(m_paraRef.log) << " ";
-            }
+    cert_signature_buffer.assign(ecdsa_hex.begin() + CERT_SIGNATURE_OFFSET, 
+                               ecdsa_hex.begin() + CERT_SIGNATURE_OFFSET + CERT_SIGNATURE_SIZE);
+    
+    // Print the extracted certificate signature
+    Log_Debug(m_paraRef.log) << "Extracted certificate signature (" << cert_signature_buffer.size() << " bytes): ";
+    for (size_t i = 0; i < cert_signature_buffer.size(); ++i) {
+        Log_Debug(m_paraRef.log) << "0x" << std::setfill('0') << std::setw(2) << std::hex 
+                  << static_cast<int>(cert_signature_buffer[i]);
+        if (i < cert_signature_buffer.size() - 1) {
+            Log_Debug(m_paraRef.log) << " ";
         }
-        Log_Debug(m_paraRef.log) << std::dec << std::endl;
-    } else {
-        Log_Debug(m_paraRef.log)  << "ECDSA data too small for certificate signature extraction\n";
-        return SignatureVerifyResult::E_CERT_SIGNATURE_EXTRACTION_FAIL;
     }
+    Log_Debug(m_paraRef.log) << std::dec << std::endl;
     
     // Step 2: Extract user certificate without signature (bytes 5-220)
     std::vector<uint8_t> user_cert_buffer;
-    if (ecdsa_hex.size() >= CERT_CONTENT_END_OFFSET + 1) {
-        user_cert_buffer.assign(ecdsa_hex.begin() + 5, ecdsa_hex.end() - CERT_SIGNATURE_SIZE - 3 - CERT_SIGNATURE_SIZE);
-        
-        // Print the extracted user certificate buffer
-        Log_Debug(m_paraRef.log) << "Extracted user certificate buffer (" << user_cert_buffer.size() << " bytes): ";
-        for (size_t i = 0; i < user_cert_buffer.size(); ++i) {
-            Log_Debug(m_paraRef.log) << "0x" << std::setfill('0') << std::setw(2) << std::hex 
-                      << static_cast<int>(user_cert_buffer[i]);
-            if (i < user_cert_buffer.size() - 1) {
-                Log_Debug(m_paraRef.log) << " ";
-            }
+    user_cert_buffer.assign(ecdsa_hex.begin() + 5, ecdsa_hex.end() - CERT_SIGNATURE_SIZE - 3 - CERT_SIGNATURE_SIZE);
+    
+    // Print the extracted user certificate buffer
+    Log_Debug(m_paraRef.log) << "Extracted user certificate buffer (" << user_cert_buffer.size() << " bytes): ";
+    for (size_t i = 0; i < user_cert_buffer.size(); ++i) {
+        Log_Debug(m_paraRef.log) << "0x" << std::setfill('0') << std::setw(2) << std::hex 
+                  << static_cast<int>(user_cert_buffer[i]);
+        if (i < user_cert_buffer.size() - 1) {
+            Log_Debug(m_paraRef.log) << " ";
         }
-        Log_Debug(m_paraRef.log) << std::dec << std::endl;
-    } else {
-        Log_Debug(m_paraRef.log)  << "ECDSA data too small for content extraction\n";
-        return SignatureVerifyResult::E_CONTENT_EXTRACTION_FAIL;
     }
+    Log_Debug(m_paraRef.log) << std::dec << std::endl;
 
     // Step 3: Calculate hash of user certificate without signature
     std::vector<uint8_t> user_cert_hash;
@@ -599,15 +590,10 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
     if (verify_result == EcdsaVerifyResult::E_SUCCESS) {
         Log_Debug(m_paraRef.log)  << "Certificate signature verification successful, extracting public key\n";
         
-        // Extract public key with bounds checking
+        // Extract public key
         std::vector<uint8_t> public_key_buffer;
-        if (ecdsa_hex.size() >= PUBLIC_KEY_OFFSET + PUBLIC_KEY_SIZE) {
-            public_key_buffer.assign(ecdsa_hex.begin() + PUBLIC_KEY_OFFSET, 
-                                    ecdsa_hex.begin() + PUBLIC_KEY_OFFSET + PUBLIC_KEY_SIZE);
-        } else {
-            Log_Debug(m_paraRef.log)  << "ECDSA data too small for public key extraction\n";
-            return SignatureVerifyResult::E_PUBLIC_KEY_EXTRACTION_FAIL;
-        }
+        public_key_buffer.assign(ecdsa_hex.begin() + PUBLIC_KEY_OFFSET, 
+                                ecdsa_hex.begin() + PUBLIC_KEY_OFFSET + PUBLIC_KEY_SIZE);
                 
         Log_Debug(m_paraRef.log)  << "Public key extracted successfully, size: " << public_key_buffer.size() << " bytes\n";
         
@@ -648,14 +634,9 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
         }
         Log_Debug(m_paraRef.log) << std::dec << std::endl;
         
-        // Step 7: Extract container signature with bounds checking
+        // Step 7: Extract container signature
         std::vector<uint8_t> container_signature_buffer;
-        if (ecdsa_hex.size() > CONTAINER_SIGNATURE_OFFSET) {
-            container_signature_buffer.assign(ecdsa_hex.begin() + CONTAINER_SIGNATURE_OFFSET, ecdsa_hex.end());
-        } else {
-            Log_Debug(m_paraRef.log)  << "ECDSA data too small for container signature extraction\n";
-            return SignatureVerifyResult::E_CONTAINER_SIGNATURE_EXTRACTION_FAIL;
-        }
+        container_signature_buffer.assign(ecdsa_hex.begin() + CONTAINER_SIGNATURE_OFFSET, ecdsa_hex.end());
         
         // Print the extracted container signature
         Log_Debug(m_paraRef.log) << "Extracted container signature (" << container_signature_buffer.size() << " bytes): ";
