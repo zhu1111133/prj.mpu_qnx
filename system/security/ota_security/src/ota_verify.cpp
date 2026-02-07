@@ -140,46 +140,96 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(bosch::bsw::otaclient::ComponentPa
     return pem_vector;
 }
 
-std::vector<uint8_t> get_ecdsa_hex( bosch::bsw::otaclient::ComponentParameterRef &m_paraRef ,const std::string &ecdsa_filePath) {
-    std::vector<uint8_t> ecdsa_hex{};
-    std::ifstream file(ecdsa_filePath);
+// std::vector<uint8_t> get_ecdsa_hex( bosch::bsw::otaclient::ComponentParameterRef &m_paraRef ,const std::string &ecdsa_filePath) {
+//     std::vector<uint8_t> ecdsa_hex{};
+//     std::ifstream file(ecdsa_filePath);
 
-    if (file.is_open()) {
-        std::string line;
-        while (std::getline(file, line, ',')) {
-            // Trim whitespace
-            size_t start = line.find_first_not_of(" \t\n\r");
-            size_t end = line.find_last_not_of(" \t\n\r");
-            std::string token = (start == std::string::npos) ? "" : line.substr(start, end - start + 1);
+//     if (file.is_open()) {
+//         std::string line;
+//         while (std::getline(file, line, ',')) {
+//             // Trim whitespace
+//             size_t start = line.find_first_not_of(" \t\n\r");
+//             size_t end = line.find_last_not_of(" \t\n\r");
+//             std::string token = (start == std::string::npos) ? "" : line.substr(start, end - start + 1);
 
-            // Remove 0x or 0X prefix if present
-            if (token.size() > 2 && (token[0] == '0') && (token[1] == 'x' || token[1] == 'X')) {
-                token = token.substr(2);
-            }
+//             // Remove 0x or 0X prefix if present
+//             if (token.size() > 2 && (token[0] == '0') && (token[1] == 'x' || token[1] == 'X')) {
+//                 token = token.substr(2);
+//             }
 
-            uint32_t value;
-            std::stringstream ss(token);
-            ss >> std::hex >> value;
+//             uint32_t value;
+//             std::stringstream ss(token);
+//             ss >> std::hex >> value;
 
-            // Check for parsing errors and value range
-            if (ss.fail() || value > 0xFF) {
-                Log_Debug(m_paraRef.log)  << "Invalid hex value in signature file: " << line << std::endl;
-                file.close();
-                return {};  // Return empty vector on error
-            }
+//             // Check for parsing errors and value range
+//             if (ss.fail() || value > 0xFF) {
+//                 Log_Debug(m_paraRef.log)  << "Invalid hex value in signature file: " << line << std::endl;
+//                 file.close();
+//                 return {};  // Return empty vector on error
+//             }
 
-            ecdsa_hex.push_back(static_cast<uint8_t>(value));
-        }
+//             ecdsa_hex.push_back(static_cast<uint8_t>(value));
+//         }
 
-        file.close();
-        if (ecdsa_hex.empty()) {
-            Log_Debug(m_paraRef.log)  << "No valid data found in signature file" << std::endl;
-        }
-    } else {
-        Log_Debug(m_paraRef.log)  << "cannot open the signature file: " << ecdsa_filePath
-                  << std::endl;
+//         file.close();
+//         if (ecdsa_hex.empty()) {
+//             Log_Debug(m_paraRef.log)  << "No valid data found in signature file" << std::endl;
+//         }
+//     } else {
+//         Log_Debug(m_paraRef.log)  << "cannot open the signature file: " << ecdsa_filePath
+//                   << std::endl;
+//     }
+//     return ecdsa_hex;
+// }
+
+static std::vector<uint8_t> read_file_data(bosch::bsw::otaclient::ComponentParameterRef &m_paraRef, const std::string &file_path)
+{
+    std::vector<uint8_t> buffer;
+
+    FILE *fp = fopen(file_path.c_str(), "rb");
+    if (fp == NULL) {
+        Log_Debug(m_paraRef.log) << "Cannot open file: " << file_path << " (check if file exists and is readable)" << std::endl;
+        return buffer;
     }
-    return ecdsa_hex;
+
+    // Get file size with error checking
+    if (fseek(fp, 0, SEEK_END) != 0) {
+        Log_Debug(m_paraRef.log) << "Failed to seek to end of file: " << file_path << std::endl;
+        fclose(fp);
+        return buffer;
+    }
+    
+    long file_size = ftell(fp);
+    if (file_size < 0) {
+        Log_Debug(m_paraRef.log) << "Failed to get file size: " << file_path << std::endl;
+        fclose(fp);
+        return buffer;
+    }
+    
+    // Handle zero-size files explicitly
+    if (file_size == 0) {
+        Log_Debug(m_paraRef.log) << "File is empty: " << file_path << std::endl;
+        fclose(fp);
+        return buffer; // Return empty vector for empty files
+    }
+    
+    if (fseek(fp, 0, SEEK_SET) != 0) {
+        Log_Debug(m_paraRef.log) << "Failed to seek to start of file: " << file_path << std::endl;
+        fclose(fp);
+        return buffer;
+    }
+
+    buffer.resize(static_cast<size_t>(file_size));
+    size_t bytes_read = fread(buffer.data(), 1, static_cast<size_t>(file_size), fp);
+    
+    if (bytes_read != static_cast<size_t>(file_size)) {
+        Log_Debug(m_paraRef.log) << "Warning: Expected " << file_size << " bytes, read " << bytes_read << " bytes from " << file_path << std::endl;
+        // Could also check for ferror(fp) here to distinguish between EOF and read error
+    }
+    
+    buffer.resize(bytes_read); // Resize to actual bytes read
+    fclose(fp);
+    return buffer;
 }
 
 EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, const unsigned char *sig, size_t siglen,
@@ -460,7 +510,7 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
         return SignatureVerifyResult::E_INVALID_FILE_PATHS;
     }
     
-    const std::vector<uint8_t> ecdsa_hex = get_ecdsa_hex(m_paraRef,ecdsa_file_path);
+    const std::vector<uint8_t> ecdsa_hex = read_file_data(m_paraRef, ecdsa_file_path);
     
     // Check if file reading failed
     if (ecdsa_hex.empty()) {
