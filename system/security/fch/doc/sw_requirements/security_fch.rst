@@ -56,7 +56,7 @@ The authentication process is divided into phases:
    3. Monitor frame counter and trigger SSK update before ssk_fc limit
    4. Handle authentication failures appropriately
 
-FUNCTION: SA_FCH_SensorCertVerify
+Sensor Certificate Verification
 ----------------------------------------------------------------------------------------
 After power up or reset, host CPU (MPC4 ECU) shall read and verify the sensor certificate (imager certificate).
 
@@ -81,11 +81,10 @@ Security Assurance:
    :da_verification_criteria: 
    :da_cfr_index: Low
 
-   SA_FCH_SensorCertVerify shall verify the sensor certificate.
+   The security manager shall verify the sensor certificate.
 
-FUNCTION: SA_FCH_StoreSecurityKeys
+Secure Key Storage
 ----------------------------------------------------------------------------------------
-Secure Key Storage:
     After successful certificate verification, the host shall securely store security keys in RPMB (Replay Protected Memory Block).
 
     **Keys to be stored in RPMB:**
@@ -114,49 +113,72 @@ Secure Key Storage:
    :da_verification_criteria: 
    :da_cfr_index: Low
 
-   SA_FCH_StoreSecurityKeys shall securely store sensor certificate and UID in RPMB memory.
+   The security manager shall securely store sensor certificate and UID in RPMB memory.
 
-FUNCTION: SA_FCH_PerformECDHHandshake
+ECDH Key Pair Generation
 ----------------------------------------------------------------------------------------
-Perform Secure ECDH Handshake Preparation:
-    This function performs the complete ECDH handshake preparation in a single atomic operation:
-    
-    1. **Verify Sensor ECDH Public Key**: 
-       The host shall verify the sensor's ECDH public key signature using the sensor's public key 
-       from the authenticated certificate to ensure the ECDH public key has not been tampered with during transmission.
-    
-    2. **Generate Host ECDH Key Pair**: 
-       Only after successful verification, the host shall generate a **256-bit SECP256R1 ECDH key pair** 
-       (public and private keys) for SSK generation. The private key must be kept secret, 
-       while the public key is returned to the caller.
-
-    **Security Assurance:**
-    
-    * The host ECDH public key is returned only if all security checks pass
-    * Partial execution is not exposed to prevent security vulnerabilities
-    * The sensor's ECDH public key is signed by the sensor's private key stored in **secure OTP region**
+    The host/sensor shall generate a **256-bit SECP256R1 ECDH key pair** (public and private keys) for SSK generation.
+    The private key must be kept secret, while the public key can be shared with the sensor/host.
+    Generated ECDH public key from host/sensor side is **signed by host/sensor private key** and sent to
+    sensor/host together with its corresponding signature.
 
     .. note::
-       The sensor's private key is stored in the sensor's **secure OTP region**, which cannot be accessed after production.
-       This combined function ensures atomic execution of verification and key generation.
+       The ECDH key pair is generated fresh for each power cycle to ensure forward secrecy.
+       Implementation may use HSM or OP-TEE for secure key generation.
 
-.. req-sw:: Perform secure ECDH handshake preparation.
+.. req-sw:: Generate ECDH key pair.
    :id: REQ_SW_SECMANAGER_SECURITY_FCH_03
    :da_safety_integrity: QM
    :derives:
    :da_test_platform: Review
-   :da_general_comment: Reviewed with DBE6KOR
+   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_verification_criteria: 
    :da_cfr_index: Low
 
-   SA_FCH_PerformECDHHandshake shall verify sensor ECDH public key signature and generate host ECDH key pair only after successful verification.
+   The security manager shall generate ECDH key pair for secure communication.
 
-FUNCTION: SA_FCH_GenerateNonceAndIV
+Sensor ECDH Public Key Verification
 ----------------------------------------------------------------------------------------
-Generate Random Parameters (Generate NONCE and IV using TRNG):
+    The host shall verify the sensor's ECDH public key signature using the sensor's public key 
+    from the authenticated certificate to ensure the ECDH public key has not been tampered with during transmission.
+
+    **Verification Process:**
+
+    1. Retrieve sensor's certificate public key (stored in RPMB as per REQ_SW_SECMANAGER_SECURITY_FCH_02)
+    2. Read sensor's ECDH public key and its signature from sensor
+    3. Verify the signature using the certificate public key
+    4. Validate the ECDH public key is a valid point on SECP256R1 curve
+
+    **Security Assurance:**
+
+    * The sensor's ECDH public key is signed by the sensor's private key stored in **secure OTP region**
+    * Signature verification ensures the ECDH public key has not been modified during transmission
+    * Only verified ECDH public keys are used for SSK computation
+
+    .. note::
+       The sensor's private key is stored in the sensor's **secure OTP region**, which cannot be accessed after production.
+       This ensures the sensor's identity cannot be cloned or transferred.
+
+.. req-sw:: Verify sensor ECDH public key signature.
+   :id: REQ_SW_SECMANAGER_SECURITY_FCH_04
+   :da_safety_integrity: QM
+   :derives:
+   :da_test_platform: Review
+   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
+   :da_safety_relevance: No
+   :da_security_relevance: Yes
+   :da_status: Submitted
+   :da_verification_criteria: 
+   :da_cfr_index: Low
+
+   The security manager shall verify sensor ECDH public key signature using sensor certificate public key.
+
+Random Parameters Generation
+----------------------------------------------------------------------------------------
+Generate NONCE and IV using TRNG:
     Before SSK generation, the host shall generate cryptographic random values using TRNG (True Random Number Generator).
 
     **Parameters to generate:**
@@ -175,21 +197,20 @@ Generate Random Parameters (Generate NONCE and IV using TRNG):
    :da_safety_integrity: QM
    :derives:
    :da_test_platform: Review
-   :da_general_comment: Reviewed with DBE6KOR
+   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_verification_criteria: 
    :da_cfr_index: Low
 
-   SA_FCH_GenerateNonceAndIV shall generate 128-bit NONCE and 96-bit IV using TRNG.
+   The security manager shall generate 128-bit NONCE and 96-bit IV using TRNG.
 
-FUNCTION: SA_FCH_CalculateSharedSSK
+Shared Secret Computation
 ----------------------------------------------------------------------------------------
-Compute Shared Secret:
    Using the ECDH key exchange mechanism, both the host and sensor shall compute a shared secret using their private key and the other's public key.
     The shared SSK (Secret Session Key) is calculated as follows:
-        1. Host and sensor generate their own ECDH key pair (private and public keys) using SA_FCH_PerformECDHHandshake().
+        1. Host and sensor generate their own ECDH key pair (private and public keys) as per REQ_SW_SECMANAGER_SECURITY_FCH_03.
         2. The host and sensor exchange their ECDH public keys securely.
         3. The host computes the shared secret using its private key and the sensor's public key; the sensor computes the shared secret using its private key and the host's public key.
         4. The resulting shared secret is then passed through a Key Derivation Function (KDF) to derive the final SSK used for symmetric encryption(GMAC Authentication).
@@ -203,18 +224,17 @@ Compute Shared Secret:
    :da_safety_integrity: QM
    :derives:
    :da_test_platform: Review
-   :da_general_comment: Reviewed with DBE6KOR
+   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: draft
    :da_verification_criteria: 
    :da_cfr_index: Low
 
-   SA_FCH_CalculateSharedSSK shall compute Shared Secret Key (SSK) for secure communication.
+   The security manager shall compute Shared Secret Key (SSK) for secure communication.
 
-FUNCTION: SA_FCH_AuthenticateFrame (Frame Authentication with GMAC)
+Frame Authentication with GMAC
 ----------------------------------------------------------------------------------------
-Frame Authentication:
     During video streaming, the host shall authenticate each frame using GMAC (Galois Message Authentication Code).
     The sensor embeds a 128-bit GMAC tag in the column ID row of each frame.
 
@@ -262,14 +282,14 @@ Frame Authentication:
    :da_safety_integrity: QM
    :derives:
    :da_test_platform: Review
-   :da_general_comment: Reviewed with DBE6KOR
+   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: draft
    :da_verification_criteria: 
    :da_cfr_index: Low
 
-   SA_FCH_AuthenticateFrame shall authenticate each video frame by calculating and verifying 128-bit GMAC tag.
+   The security manager shall authenticate each video frame by calculating and verifying 128-bit GMAC tag.
 
 
 Glossary
