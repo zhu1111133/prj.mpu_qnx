@@ -56,6 +56,15 @@ main_build()
         else #keep old minset
             t_variant=""
         fi
+
+    elif [ "$customer" = "cpj_jetour" ]; then
+        if [ "$project_variant" = "b1" ]; then
+            t_variant="1b_b1"
+        elif [ "$project_variant" = "b2" ]; then
+            t_variant="1b_b2"
+        else #keep old minset
+            t_variant=""
+        fi
     fi # empty for ppj
 
     platform_build $action $modulename $t_variant
