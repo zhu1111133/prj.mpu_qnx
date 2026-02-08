@@ -133,13 +133,14 @@ void VehicleDataRequester::start()
 }
 
 void VehicleDataRequester::ReadIPCdataPerEachcycle(void){
+    std::this_thread::sleep_for(std::chrono::milliseconds(2000));
 
     while(!m_endflag){
     std::this_thread::sleep_for(std::chrono::milliseconds(200));
     //auto return_value = ipc_request_response(McuUDSpayload);
         //if(return_value >=0){
              McuDecodeUDSMsg(1);
-             Log_Debug(m_paraRef.log) << "ReadIPCdataPerEachcycle";
+            // Log_Debug(m_paraRef.log) << "ReadIPCdataPerEachcycle";
 
         //} 
     }
