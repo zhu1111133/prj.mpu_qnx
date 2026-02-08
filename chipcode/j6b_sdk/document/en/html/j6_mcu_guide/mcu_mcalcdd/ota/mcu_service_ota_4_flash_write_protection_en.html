@@ -64,7 +64,7 @@
     <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="&lt;no title&gt;" href="../log/index.html" />
+    <link rel="next" title="3.27. MCU Log User Manual" href="../log/index.html" />
     <link rel="prev" title="3.26.4. OTA Custom Feature Addition" href="mcu_service_ota_3_user_function_en.html" />
   
    
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.26. </span>OTA User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -414,7 +414,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -440,7 +440,7 @@
     <li class="md-nav__item">
     
     
-      <a href="mcu_service_ota_2_integration_en.html" class="md-nav__link">3.26.3. Integrated Guidance</a>
+      <a href="mcu_service_ota_2_integration_en.html" class="md-nav__link">3.26.3. Integration Guide</a>
       
     
     </li>
@@ -487,7 +487,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -499,6 +499,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -585,7 +592,7 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-4-flash-write-protection-en--page-root"><span class="section-number">3.26.5. </span>Custom Flash write protection function added<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-4-flash-write-protection-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="description-of-the-callback-function">
 <h2 id="description-of-the-callback-function"><span class="section-number">3.26.5.1. </span>Description of the callback Function<a class="headerlink" href="#description-of-the-callback-function" title="Link to this heading">¶</a></h2>
-<p>When users configure the OTA-related area of flash as a write-protected area, during ota, the protection of flash needs to be removed before erasing and writing, and the write protection of flash needs to be reconfigured after the erasing and writing are completed. Users need to implement the related operations of unwriting protection and setting write protection in the functions VirtXspi_Fls_BpLock_callback and VirtXspi_Fls_BpUnLock_callback.</p>
+<p>When users configure the OTA-related area of flash as a write-protected area, during OTA, the protection of flash needs to be removed before erasing and writing, and the write protection of flash needs to be reconfigured after the erasing and writing are completed. Users need to implement the related operations of unwriting protection and setting write protection in the functions VirtXspi_Fls_BpLock_callback and VirtXspi_Fls_BpUnLock_callback.</p>
 <section id="virtxspi-fls-bplock-callback">
 <h3 id="virtxspi-fls-bplock-callback"><span class="section-number">3.26.5.1.1. </span>VirtXspi_Fls_BpLock_callback<a class="headerlink" href="#virtxspi-fls-bplock-callback" title="Link to this heading">¶</a></h3>
 <table>
@@ -655,7 +662,7 @@ Name</strong></p></td>
 </section>
 <section id="write-protection-custom-functionality-added">
 <h2 id="write-protection-custom-functionality-added"><span class="section-number">3.26.5.2. </span>Write protection custom functionality added<a class="headerlink" href="#write-protection-custom-functionality-added" title="Link to this heading">¶</a></h2>
-<p>The custom function of write protection only needs to be enabled when the user configses the OTA-related area of flash as a write-protected area. Horizon does not enable the flash write protection function, so the default implementation of the callback function is empty. After the user enables the write protection function, the final implementation needs to be improved by the user themselves.
+<p>The custom function of write protection only needs to be enabled when the user configures the OTA-related area of flash as a write-protected area. Horizon does not enable the flash write protection function, so the default implementation of the callback function is empty. After the user enables the write protection function, the final implementation needs to be improved by the user themselves.
 Users write protect the function of the custom only need to do in the callback function of the realization of the function of the corresponding to the corresponding code file is located in the Service/HouseKeeping/OtaFlash/SRC/OtaFlash_UserFun.c file.</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">VirtXspi_Fls_BpLock_callback</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
@@ -700,12 +707,12 @@ Users write protect the function of the custom only need to do in the callback f
             </a>
           
           
-            <a href="../log/index.html" title="&lt;no title&gt;"
+            <a href="../log/index.html" title="3.27. MCU Log User Manual"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> &lt;no title&gt; </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.27. </span>MCU Log User Manual </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -723,7 +730,7 @@ Users write protect the function of the custom only need to do in the callback f
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

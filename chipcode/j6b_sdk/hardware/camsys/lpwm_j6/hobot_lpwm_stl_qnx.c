@@ -2,7 +2,7 @@
 #include "hobot_lpwm_stl.h"
 #include "hobot_lpwm_hw_reg.h"
 static uint32_t g_reg_mask = 0U;
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason 8_9_01
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason SYSSW_V_8.9_01
 static struct platform_device *g_pdevs;
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t lpwm_fusa_reg_init()
@@ -11,26 +11,26 @@ int32_t lpwm_fusa_reg_init()
 	lpwm_stl_info(NULL, "lpwm fusa reg init \n");
 
 	/* Unlock password */
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 	ret |= regmap_write(g_fusa[0].map, cam_sub_sys_regs[PASSWORD].sfr_offset, 0x95F2D303);
 	for (i = 0; (uint32_t)i < LPWM_INUM; i++) {
 		/*open irq mask*/
-		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		ret |= regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS].sfr_offset, BIT(core_id), BIT(core_id));
 
-		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		ret |= regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_MASK].sfr_offset, BIT(core_id), 0);
 		g_reg_mask |=  BIT(core_id);
 
-		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		ret |= regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_STATUS].sfr_offset, BIT(apb_id), BIT(apb_id));
 
-		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		ret |= regmap_write_bits(g_fusa[0].map, cam_sub_sys_regs[MISSIONINT_MASK].sfr_offset, BIT(apb_id), 0);
 		g_reg_mask |=  BIT(apb_id);
 
@@ -63,8 +63,8 @@ int32_t lpwm_fusa_periodic_check_cb(void *data, struct diag_cb_info *cb_info)
 	return 0;
 }
 
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],	## violation reason 8_4_02
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason 8_7_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],	## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason SYSSW_V_8.7_01
 int32_t hobot_lpwm_stl_init(void)
 {
 	g_pdevs = qnx_drv_register_device(NULL, "hobot,lpwm-stl", lpwm_stl_probe);
@@ -74,8 +74,8 @@ int32_t hobot_lpwm_stl_init(void)
 	}
 	return 0;
 }
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],	## violation reason 8_4_02
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason 8_7_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],	## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason SYSSW_V_8.7_01
 int32_t hobot_lpwm_stl_exit(void)
 {
 	int32_t ret;

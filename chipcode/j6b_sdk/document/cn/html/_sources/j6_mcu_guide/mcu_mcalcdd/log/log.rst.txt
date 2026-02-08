@@ -1,7 +1,7 @@
 MCU Log系统
 =====================================================================
 
-Log 配置
+Log 使用说明
 ---------------------------------------------------------------------
 1. LogSync用于同步打印优先级较低的log。
 
@@ -71,13 +71,13 @@ Log Acore转存
 .. image:: media/Log_Acore.png
     :align: center
 
-MCU的Log转存功能通过将MCU sram的部分连续区域作为共享内存实现。
+MCU的Log转存功能通过将MCU SRAM的部分连续区域作为共享内存实现。
 
 上图中，
 
-1. MCU_LOG_ADDR为该段共享sram的起始地址宏。
+1. MCU_LOG_ADDR为该段共享SRAM的起始地址宏。
 
-2. MCU_LOG_SIZE为可写内存大小宏。目前地平线的MCU日志sram设置为6k Bytes。
+2. MCU_LOG_SIZE为可写内存大小宏。目前地平线的MCU日志SRAM设置为6k Bytes。
 
 3. MCU_LOG_WRITE_INDEX_REG为一个地址宏，存放写入总数，每次写入增加，总数通过对共享内存的大小取余，来确定地址偏移量，同时也被Acore侧读取来确定写位置索引write_index。
 
@@ -89,7 +89,7 @@ MCU侧Log写入
 
 MCU侧逻辑位于Service/Log/Common/src/Log_Acore.c中。
 
-Log_Send_To_Acore会持续更新MCU_Log_WRITE_INDEX_REG，记录当前在MCU sram中Log的偏移位置，写满6K后回到偏移为0的位置重新开始：
+Log_Send_To_Acore会持续更新MCU_Log_WRITE_INDEX_REG，记录当前在MCU SRAM中Log的偏移位置，写满6K后回到偏移为0的位置重新开始：
 
 .. code:: c
 
@@ -326,3 +326,5 @@ Acore通过调用hobot_log_show函数刷新MCU侧的Log到sysfs节点：
 			}
 		}
 	}
+
+

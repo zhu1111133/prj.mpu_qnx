@@ -95,15 +95,6 @@ The OP-TEE OS version number can be obtained in the following ways:
 
    I/TC: OP-TEE version: 8850482
 
--  Using the dmesg command:
-
-.. code:: shell
-
-   root@hobot:~# dmesg | grep optee
-   [    1.955067] optee: probing for conduit method.
-   [    1.955081] optee: revision 3.19 (8850482b)
-   [    1.955633] optee: initialized driver
-
 -  cat /proc/version_optee
 
 .. code:: shell
@@ -223,7 +214,7 @@ After obtaining hobot_tee_devkit.7z and extracting it, switch to the ``hobot_tee
 
 -  If you need to clean the build and start over, you can switch to the hobot_tee_devkit directory and use the following command: ``./build.sh clean``\.
 
--  Place the compiled TA program in the ``/lib/optee_armtz``\ or ``/usr/hobot/lib/optee_armtz``\ directory on the board. The TA can be invoked in the CA using its UUID.
+-  Place the compiled TA program in the ``/system/lib/optee_armtz``\ directory on the board. The TA can be invoked in the CA using its UUID.
 
 
 
@@ -344,6 +335,11 @@ Hobot TA
 
 In the \ ``{sdk_dir}/optee/ta/``\ directory, Horizon has developed multiple TAs related to HSM encryption/decryption and secure storage. Users can refer to these TAs to develop their own TAs or directly call Horizon's TAs within their own TAs implement secure storage and use HSM for encryption/decryption.
 
+.. attention::
+   If users needs to use cryptographic algorithms based on HSM implementation, it is recommended to directly use the TA provided by Horizon.
+
+   If users require self-developed TA for HSM-based encryption and decryption, the GP interface must be used in accordance with the rules defined by Horizon. Please refer to the implementation method of the TA provided by Horizon (see Hobot TA) for usage examples.
+
 Hobot TA:
 
 +-------------------+--------------------------------------------------------------------------------------------------+
@@ -372,3 +368,16 @@ When compiling OP-TEE, the above TAs are compiled simultaneously, and the compil
     If a service needs to access OP-TEE, such as using encryption/decryption or secure storage, it must be started after tee-supplicant.
 
     For details, refer to th hobot-log-hsm.service , and add After=tee-supplicant.service. The file path is: hbre/hb-init-scripts/lib/systemd/system/hobot-log-hsm.service.
+
+Pkcs11 TA
+-----------------
+
+There are two implementation methods for the TEE underlying encryption and decryption algorithm: one is based on HSM, such as the cryptographic algorithm used in Hobot TA; the other is based on the Optee OS internal algorithm library, namely the cryptographic algorithm used in Pkcs11 TA introduced in this section.
+
+- TEE is a TA implementation based on the Optee OS algorithm library, and supports the following algorithm types: AES/RSA/ECDSA/SHA224/SHA256/SAH384/SHA512/HMAC.
+
+- TEE is a TA implemented based on the Optee OS algorithm library, and the GP interface is used in accordance with the GP standard.
+
+- Users who use Pkcs11 TA need to develop (or port) their own upper-layer user library on the REE side; Horizon Robotics does not provide support for upper-layer libraries.
+
+- The open-source pkcs11_tool tool has been ported as a debugging sample for Pkcs11 TA. Customers can use this tool for functional debugging, and its usage follows open-source standards. An example of its use is as follows: \ ``/app/sample/S83_Sample/S83E08_Crypto/optee_pkcs11_sample/bin/pkcs11-tool --module /system/lib/libckteec.so --slot-index 0 --init-token --label softtoken0 --so-pin 123456 --init-pin --pin 654321``\

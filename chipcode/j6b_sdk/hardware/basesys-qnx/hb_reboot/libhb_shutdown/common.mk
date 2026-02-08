@@ -8,10 +8,10 @@ include $(MKFILES_ROOT)/qmacros.mk
 
 PUBLIC_INCVPATH += $(PROJECT_ROOT)/include
 
-LIBS+=of
+LIBS+=of hb_powman
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=lib
-CCFLAGS = -g
+CCFLAGS += -g
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

@@ -8,7 +8,7 @@
 #include "hobot_lpwm_ops.h"
 
 /* LPWM global pwm device struct */
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason 8_9_violation
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason SYSSW_V_8.9_01
 static struct pwm_device *gpwm_dev[LPWM_ID_MAX];
 
 /**
@@ -35,36 +35,37 @@ static void lpwm_single_channel_stream(struct hobot_lpwm_ins *lpwm, uint32_t c_i
 
 	osal_mutex_lock(&lpwm->con_lock);
 	trmode = lpwm->lpwm_attr[0].trigger_mode;
-	osal_mutex_unlock(&lpwm->con_lock);
 
 	if (enable) {
 		if (osal_atomic_read(&lpwm->enable_cnt[c_id]) == 0) {
 			lpwm_channel_enable_single(lpwm->base, c_id, 1);
 
 			if (trmode == 0u && osal_timer_active(&lpwm->swtrigger_timer) == 0) {
-				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_01
-				//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason 20_7_01
+				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
+				//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_01
 				osal_timer_start(&lpwm->swtrigger_timer, ms_to_ktime(1)); //, HRTIMER_MODE_REL);
 			}
 		}
 		osal_atomic_inc(&lpwm->enable_cnt[c_id]);
-		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		vio_dbg("[lpwm%d]%s Channel-%d enable, remaining count %d\n",
 			   lpwm->dev_idx, __func__, c_id, osal_atomic_read(&lpwm->enable_cnt[c_id]));
 	} else {
 		if (osal_atomic_read(&lpwm->enable_cnt[c_id]) < 1) {
 			vio_err("[lpwm%d]%s Channel-%d has not been enable\n", lpwm->dev_idx, __func__, c_id);
+			osal_mutex_unlock(&lpwm->con_lock);
 			return ;
 		}
 		if (osal_atomic_dec_return(&lpwm->enable_cnt[c_id]) == 0) {
 			lpwm_channel_enable_single(lpwm->base, c_id, 0);
 		}
-		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		vio_dbg("[lpwm%d]%s Channel-%d disable, remaining count %d\n",
 			   lpwm->dev_idx, __func__, c_id, osal_atomic_read(&lpwm->enable_cnt[c_id]));
 	}
+	osal_mutex_unlock(&lpwm->con_lock);
 
 	return ;
 }
@@ -125,19 +126,19 @@ static int32_t lpwm_channel_request(struct hobot_lpwm_ins *lpwm, uint32_t c_id, 
 	osal_atomic_inc(&lpwm->rcount[c_id]);
 
 	if (type == BACKLIGHT) {
-		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS],	## violation reason 8_6_violation
-		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS],	## violation reason SYSSW_V_8.6_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		vio_dbg("[lpwm%d]%s Requested by backlight, current cnt: %d.\n", lpwm->dev_idx, __func__,
 			   osal_atomic_read(&lpwm->rcount[c_id]));
 	} else if (type == CAMSYS) {
-		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS],	## violation reason 8_6_violation
-		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS],	## violation reason SYSSW_V_8.6_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		vio_dbg("[lpwm%d]%s Requested by camsys, current cnt: %d.\n", lpwm->dev_idx, __func__, 
 			   osal_atomic_read(&lpwm->rcount[c_id]));
 	} else  {
-		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS],	## violation reason 8_6_violation
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS],	## violation reason SYSSW_V_8.6_01
 		vio_dbg("[lpwm%d]%s Channel-%d type is INIT_STATE !\n", lpwm->dev_idx, __func__, c_id);
 	}
 
@@ -170,14 +171,14 @@ static int32_t lpwm_channel_free(struct hobot_lpwm_ins *lpwm, uint32_t c_id, chi
 
 	if (osal_atomic_read(&lpwm->rcount[c_id]) == 0) {
 		vio_err("[lpwm%d]%s Channel-%d has not been requested!\n", lpwm->dev_idx, __func__, c_id);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 		goto err_out;
 	}
 
 	osal_atomic_dec(&lpwm->rcount[c_id]);
-	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS],	## violation reason 8_6_violation
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS],	## violation reason SYSSW_V_8.6_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 	vio_dbg("[lpwm%d]%s Channel free, remaining cnt: %d.\n", lpwm->dev_idx, __func__,
 		   osal_atomic_read(&lpwm->rcount[c_id]));
 
@@ -340,6 +341,7 @@ static int32_t lpwm_single_channel_config(struct hobot_lpwm_ins *lpwm, uint32_t 
 	 * 1. Cfg static ctrl regs
 	 * 2. Cfg dynamic ctrl regs
 	 */
+	osal_mutex_lock(&lpwm->con_lock);
 	lpwm_cfg2_config_single(lpwm->base, c_id, config->threshold, config->adjust_step);
 	lpwm_trigger_mode_config(lpwm->base, config->trigger_mode);
 	lpwm_trigger_source_config(lpwm->base, config->trigger_source);
@@ -347,7 +349,6 @@ static int32_t lpwm_single_channel_config(struct hobot_lpwm_ins *lpwm, uint32_t 
 	lpwm_offset_config_single(lpwm->base, c_id, config->offset);
 	lpwm_cfg1_config_single(lpwm->base, c_id, config->period, config->duty_time);
 
-	osal_mutex_lock(&lpwm->con_lock);
 	for (i = 0; i < LPWM_CNUM; i++) {
 		lpwm->lpwm_attr[i].trigger_mode = config->trigger_mode > 0u ? 1u : 0u;
 		lpwm->lpwm_attr[i].trigger_source = config->trigger_source;
@@ -413,7 +414,7 @@ int32_t lpwm_close(struct vio_video_ctx *vctx)
 		return -EINVAL;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	lpwm_channel_id = *(uint32_t *)vctx->file;
 	i_id = INS_ID(lpwm_channel_id);
 	c_id = COR_ID(lpwm_channel_id);
@@ -463,7 +464,7 @@ int32_t lpwm_init(struct vio_video_ctx *vctx, void *attr)
 		return -EINVAL;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	lpwm_channel_id = *(uint32_t *)vctx->file;
 	i_id = INS_ID(lpwm_channel_id);
 	c_id = COR_ID(lpwm_channel_id);
@@ -479,8 +480,8 @@ int32_t lpwm_init(struct vio_video_ctx *vctx, void *attr)
 		return -EINVAL;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
-	config = &(((lpwm_attr_t *)attr)->lpwm_chn_attr[c_id]);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
+	config = (lpwm_chn_attr_t*) attr;
 
 	ret = lpwm_channel_request(lpwm, c_id, CAMSYS);
 	if (ret < 0)
@@ -488,7 +489,7 @@ int32_t lpwm_init(struct vio_video_ctx *vctx, void *attr)
 
 	ret = lpwm_single_channel_config(lpwm, c_id, config);
 	if (ret < 0)
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 		goto err;
 
 	lpwm_single_channel_stream(lpwm, c_id, LPWM_STREAM_ON);
@@ -529,7 +530,7 @@ int32_t lpwm_get_attr(struct vio_video_ctx *vctx, void *attr)
 		return -EINVAL;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	lpwm_channel_id = *(uint32_t *)vctx->file;
 	i_id = INS_ID(lpwm_channel_id);
 	c_id = COR_ID(lpwm_channel_id);
@@ -540,7 +541,7 @@ int32_t lpwm_get_attr(struct vio_video_ctx *vctx, void *attr)
 		return -EINVAL;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	config = &(((lpwm_attr_t *)attr)->lpwm_chn_attr[c_id]);
 	osal_mutex_lock(&lpwm->con_lock);
 	memcpy(config, &lpwm->lpwm_attr[c_id], sizeof(lpwm_chn_attr_t));
@@ -582,7 +583,7 @@ int32_t lpwm_change_attr(struct vio_video_ctx *vctx, void *attr)
 	}
 
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	dynamic_attr = &((vin_attr_ex_t *)attr)->dynamic_fps_attr;
 	lpwm_channel_id = dynamic_attr->lpwn_chn;
 	i_id = INS_ID(lpwm_channel_id);
@@ -712,7 +713,7 @@ int32_t lpwm_reset(struct vio_video_ctx *vctx)
 		return -EINVAL;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	lpwm_channel_id = *(uint32_t *)vctx->file;
 	i_id = INS_ID(lpwm_channel_id);
 	c_id = COR_ID(lpwm_channel_id);
@@ -1004,7 +1005,7 @@ long lpwm_chip_ioctl(struct file *pfile, unsigned int cmd, unsigned long args)
 		vio_err("%s Ioctl get struct failed\n", __func__);
 		return -EFAULT;
 	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	get_timestamp_func = ((struct cim_interface_ops *)
 			(lpwm->cim_cops->cops))->cim_get_lpwm_timestamps;
 
@@ -1019,8 +1020,9 @@ long lpwm_chip_ioctl(struct file *pfile, unsigned int cmd, unsigned long args)
 			return -EFAULT;
 		}
 
+		c_id = COR_ID(cdev_config.channel_id);
 		vctx.file = (void *)&cdev_config.channel_id;
-		ret = lpwm_init(&vctx, (void *)&cdev_config.config);
+		ret = lpwm_init(&vctx, (void *)&cdev_config.config.lpwm_chn_attr[c_id]);
 		if (ret < 0) {
 			vio_err("[lpwm%d]%s Init enable failed\n", lpwm->dev_idx, __func__);
 			return -EINVAL;
@@ -1123,7 +1125,7 @@ long lpwm_chip_ioctl(struct file *pfile, unsigned int cmd, unsigned long args)
 		}
 
 		snprintf(pwm_info, sizeof(pwm_info), "lpwm_test_%d", channel_id);
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		test_device = pwm_request(channel_id, pwm_info);
 		if (IS_ERR(test_device)) {
 			vio_err("[lpwm%d]%s PWM request fail\n", lpwm->dev_idx, __func__);
@@ -1174,7 +1176,7 @@ long lpwm_chip_ioctl(struct file *pfile, unsigned int cmd, unsigned long args)
 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			state.enabled = false;
 
-		//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
+		//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01 SYSSW_V_4.14_01
 		if (NULL == gpwm_dev[cdev_config.channel_id]) {
 			vio_err("[lpwm%d]%s gpwm_dev null\n", lpwm->dev_idx, __func__);
 			return -EINVAL;

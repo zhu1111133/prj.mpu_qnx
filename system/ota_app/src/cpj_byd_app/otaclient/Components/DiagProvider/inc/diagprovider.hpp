@@ -62,7 +62,7 @@ public:
     using DoPromiseType = Variant<
         Promise<DID_F0F2_InstallProgressObtainingReadAck>,
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
-        Promise<RID_DD03_VersionInstallationStartAck>,
+        Promise<RID_FF12_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
         Promise<void>>;  /// using ara::core::Variant
 
@@ -90,7 +90,9 @@ public:
     UDS_36_TransmittingDataAck handlerDiagTransmittingData(const Vector<UInt8>& payload);
     UDS_37_RequestingtoExitDownloadingModeAck handlerDiagRequestingtoExitDownloadingMode(UInt64 size) const;
 
-    Future<RID_DD03_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
+    Future<RID_FF12_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
+    Future<RID_FF13_SoftwareInstallProgressCheckStartAck> diagSoftwareInstallProgressCheck();
+    Future<RID_FF14_SoftwareInstallStatusCheckStartAck> diagSoftwareInstallStatusCheck();
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
 
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();

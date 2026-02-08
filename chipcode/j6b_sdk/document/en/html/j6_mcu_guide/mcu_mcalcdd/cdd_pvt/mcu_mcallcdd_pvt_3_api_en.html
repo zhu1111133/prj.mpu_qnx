@@ -161,8 +161,8 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.17. </span>pvt</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.17. </span>PVT User Manual</a></li>
       </ul>
     </div>
   </nav>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="index.html" class="md-nav__link">3.17. PVT User Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -431,7 +431,7 @@
         </li>
         <li class="md-nav__item"><a href="#interrupt-handling" class="md-nav__link">3.17.4.5. Interrupt Handling</a>
         </li>
-        <li class="md-nav__item"><a href="#excusive-zone" class="md-nav__link">3.17.4.6. Excusive Zone</a>
+        <li class="md-nav__item"><a href="#exclusive-zone" class="md-nav__link">3.17.4.6. Exclusive Zone</a>
         </li>
         <li class="md-nav__item"><a href="#error-classification" class="md-nav__link">3.17.4.7. Error Classification</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -509,7 +509,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -523,7 +523,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -535,6 +535,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -632,7 +639,7 @@
         </li>
         <li class="md-nav__item"><a href="#interrupt-handling" class="md-nav__link">3.17.4.5. Interrupt Handling</a>
         </li>
-        <li class="md-nav__item"><a href="#excusive-zone" class="md-nav__link">3.17.4.6. Excusive Zone</a>
+        <li class="md-nav__item"><a href="#exclusive-zone" class="md-nav__link">3.17.4.6. Exclusive Zone</a>
         </li>
         <li class="md-nav__item"><a href="#error-classification" class="md-nav__link">3.17.4.7. Error Classification</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -667,11 +674,11 @@ File</strong></p></td>
 <td><p><strong>Imported Type</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 </tbody>
@@ -694,7 +701,7 @@ File</strong></p></td>
 <td><p>Pvt Sensor ID</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via:</strong></p></td>
-<td><p>Pvt_Lld_J6e.h</p></td>
+<td><p>Pvt_Lld_J6.h</p></td>
 </tr>
 </tbody>
 </table>
@@ -751,7 +758,7 @@ File</strong></p></td>
 <td><p>type of sensor</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via:</strong></p></td>
-<td><p>Pvt_Lld_J6e.h</p></td>
+<td><p>Pvt_Types.h</p></td>
 </tr>
 </tbody>
 </table>
@@ -764,10 +771,10 @@ File</strong></p></td>
 <td><p>Structure</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Range:</strong></p></td>
-<td><p>Pvt init info</p></td>
+<td><p>Implementation specific</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description:</strong></p></td>
-<td><p>Implementation specific</p></td>
+<td><p>Pvt init info</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via:</strong></p></td>
 <td><p>Pvt.h</p></td>
@@ -1055,8 +1062,8 @@ Name</strong></p></td>
 Pvt_SetAlarmThreshold
 (Pvt_Lld_SensorType
 SensorId,
-Pvt_AlarmThresholdType*
-Threshold)</p></td>
+Pvt_AlarmThresholdType
+*Threshold)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service
@@ -1131,8 +1138,8 @@ Name</strong></p></td>
 Pvt_GetAlarmThreshold
 (Pvt_Lld_SensorType
 SensorId,
-Pvt_AlarmThresholdType*
-Threshold)</p></td>
+Pvt_AlarmThresholdType
+*Threshold)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service
@@ -1347,8 +1354,9 @@ Id[hex]</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td><p>Check ts and vm
-periodically</p></td>
+<td><p>Software monitor
+temperature and
+voltage periodically</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available
@@ -1363,9 +1371,9 @@ via</strong></p></td>
 <h2 id="interrupt-handling"><span class="section-number">3.17.4.5. </span>Interrupt Handling<a class="headerlink" href="#interrupt-handling" title="Link to this heading">¶</a></h2>
 <p>The PVT driver does not handle any interrupts. Hardware alarm errors are reported via the FCHM.</p>
 </section>
-<section id="excusive-zone">
-<h2 id="excusive-zone"><span class="section-number">3.17.4.6. </span>Excusive Zone<a class="headerlink" href="#excusive-zone" title="Link to this heading">¶</a></h2>
-<p>The PVT driver does not handle any excusive zones.</p>
+<section id="exclusive-zone">
+<h2 id="exclusive-zone"><span class="section-number">3.17.4.6. </span>Exclusive Zone<a class="headerlink" href="#exclusive-zone" title="Link to this heading">¶</a></h2>
+<p>The PVT driver does not handle any exclusive zones.</p>
 </section>
 <section id="error-classification">
 <h2 id="error-classification"><span class="section-number">3.17.4.7. </span>Error Classification<a class="headerlink" href="#error-classification" title="Link to this heading">¶</a></h2>
@@ -1375,7 +1383,7 @@ via</strong></p></td>
 <thead>
 <tr class="row-odd"><th class="head"><p>Type or error</p></th>
 <th class="head"><p>Related error code</p></th>
-<th class="head"><p>Rele vance</p></th>
+<th class="head"><p>Relevance</p></th>
 <th class="head"><p>Value[hex]</p></th>
 </tr>
 </thead>
@@ -1462,7 +1470,7 @@ via</strong></p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

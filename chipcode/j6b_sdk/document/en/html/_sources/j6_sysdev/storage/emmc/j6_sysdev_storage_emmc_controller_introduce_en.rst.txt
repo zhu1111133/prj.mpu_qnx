@@ -1,7 +1,7 @@
-Controller
+Controller Introduction
 ==========================
 
-The MMC host controller is a hardware module used to manage data transfer and communication between MMC memory (embedded multimedia card) and the host device, and contains an MMC host controller on the j6x.
+The MMC host controller is a hardware module used to manage data transfer and communication between MMC memory (embedded multimedia card) and the host device, and the J6X chip contains an MMC host controller.
 
 Specification
 ---------------------
@@ -45,8 +45,10 @@ PHY
    * DLL control
    * Complete training process implementation (input delay/output delay)
 
-ASF Function safety
+ASF Functional Safety
 ---------------------------
+
+The controller has a built-in ASF functional safety module, which can capture some hardware errors that occur inside the controller.
 
 ::
 

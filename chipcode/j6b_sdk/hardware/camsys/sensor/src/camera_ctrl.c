@@ -346,7 +346,7 @@ static long camera_ctrl_fop_ioctl(struct file *pfile, unsigned int cmd,
 				ret = sensor_ctrl_completion_wait(sen);
 				if (ret == 0) {
 					//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-					//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason
+					//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 					if (osal_test_bit((int32_t)CTRL_BUF_SELECT_FLAG, &update_flag[chn]) == CTRL_BUF_PING) {
 						//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 						if (osal_copy_to_app((void __user *)arg, (void *)(&sensor_info[chn]),

@@ -63,7 +63,9 @@ TEST_F(GPIOTest, gpio_rerequest_test)
 {
 	ASSERT_EQ(0, gpio_request(GPIO_IO_NUM));
     ASSERT_EQ(-16, gpio_request(GPIO_IO_NUM));
-    ASSERT_EQ(0, gpio_free(GPIO_IO_NUM));
+    ASSERT_EQ(-19, gpio_free(GPIO_IO_NUM));
+	ASSERT_EQ(0, gpio_free(GPIO_IO_NUM));
+
 }
 
 TEST_F(GPIOTest, gpio_direction_test)

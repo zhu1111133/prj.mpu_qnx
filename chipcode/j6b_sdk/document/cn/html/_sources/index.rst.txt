@@ -15,6 +15,7 @@
     j6_media_debug/index
     j6_mcu_guide/index
     api/index
+    j6_safety/index
     j6_security/index
     vdsp/index
     pc_tools/index

@@ -304,6 +304,7 @@ static void dump_mac_regs(device_t dev)
 static void dwceqos_txfinish_locked(struct dwceqos_softc *sc);
 static void dwceqos_rxfinish_locked(struct dwceqos_softc *sc);
 static void dwceqos_setup_rxfilter(struct dwceqos_softc *sc);
+static int dwceqos_parse_and_config_mac_filters(struct dwceqos_softc *sc);
 
 static inline uint32_t
 next_rxidx(uint32_t curidx)
@@ -930,6 +931,10 @@ dwceqos_init_locked(struct dwceqos_softc *sc)
 
 	ifp->if_drv_flags |= IFF_DRV_RUNNING;
 
+	if (dwceqos_parse_and_config_mac_filters(sc) < 0) {
+		device_printf(sc->dev, "Config src mac filters failed\n");
+	}
+
 	dwceqos_setup_rxfilter(sc);
 
 	reg = READ4(sc, MAC_CFG);
@@ -1179,15 +1184,86 @@ dwceqos_hash_maddr(void *arg, struct sockaddr_dl *sdl, u_int cnt)
 typedef u_int iflladdr_cb_t(void *, struct sockaddr_dl *, u_int);
 
 static void
-dwceqos_set_mac_addr(struct dwceqos_softc *sc, unsigned char *addr, unsigned int i)
+dwceqos_set_mac_addr(struct dwceqos_softc *sc, unsigned char *addr, unsigned int i, bool src_filter)
 {
 	uint32_t data;
 
 	data = (addr[5] << 8) | addr[4];
-	WRITE4(sc, MAC_ADDRi_HIGH(i), data | ADDRi_HIGH_AE);
+	if (src_filter) {
+		WRITE4(sc, MAC_ADDRi_HIGH(i), data | ADDRi_HIGH_AE |  ADDRi_HIGH_SA);
+	} else {
+		WRITE4(sc, MAC_ADDRi_HIGH(i), data | ADDRi_HIGH_AE);
+	}
 
 	data = (addr[3] << 24) | (addr[2] << 16) | (addr[1] << 8) | addr[0];
 	WRITE4(sc, MAC_ADDRi_LOW(i), data);
+}
+
+static int
+dwceqos_parse_and_config_mac_filters(struct dwceqos_softc *sc)
+{
+	phandle_t node;
+	void *prop_data = NULL;
+	ssize_t prop_len;
+	int num_macs;
+	uint32_t cfg;
+
+	node = ofw_bus_get_node(sc->dev);
+	if (node == -1) {
+		device_printf(sc->dev, "Failed to get FDT node for MAC filters\n");
+		return (-1);
+	}
+
+	prop_len = OF_getproplen(node, "src-mac-filters");
+
+	if (prop_len <= 0) {
+		device_printf(sc->dev, "No valid src-mac-filters in FDT (or empty, skip config)\n");
+		return (0);
+	}
+
+	if (prop_len % ETHER_ADDR_LEN != 0) {
+		device_printf(sc->dev, "Invalid src-mac-filters length: %zd (not multiple of 6)\n", prop_len);
+		return (-1);
+	}
+
+	prop_data = malloc(prop_len, M_DEVBUF, M_WAITOK | M_ZERO);
+	if (prop_data == NULL) {
+		device_printf(sc->dev, "Failed to allocate buffer for mac filter prop_data\n");
+		return (-1);
+	}
+
+	if (prop_len != OF_getprop(node, "src-mac-filters", prop_data, prop_len)) {
+		device_printf(sc->dev, "Failed to read src-mac-filters\n");
+		free(prop_data, M_DEVBUF);
+		return (-1);
+	}
+
+	num_macs = prop_len / ETHER_ADDR_LEN;
+	device_printf(sc->dev, "Found %d source MAC addresses in FDT\n", num_macs);
+
+	cfg = READ4(sc, MAC_PACKET_FILTER);
+	cfg |= SAFE;
+	WRITE4(sc, MAC_PACKET_FILTER, cfg);
+
+	for (int i = 0; i < num_macs; i++) {
+		if (i >= MAX_SRC_MAC_FILTERS) {
+			device_printf(sc->dev, "Skip MAC %d (exceed hardware max: %d)\n", i, MAX_SRC_MAC_FILTERS);
+			break;
+		}
+
+		uint8_t *single_mac = (uint8_t *)prop_data + (i * ETHER_ADDR_LEN);
+
+		dwceqos_set_mac_addr(sc, single_mac, i + 1, true);
+		device_printf(sc->dev, "Configured src MAC %d: %02x:%02x:%02x:%02x:%02x:%02x\n",
+			i,
+			single_mac[0], single_mac[1], single_mac[2],
+			single_mac[3], single_mac[4], single_mac[5]);
+	}
+
+	free(prop_data, M_DEVBUF);
+	prop_data = NULL;
+
+	return (0);
 }
 
 static void
@@ -1235,7 +1311,7 @@ dwceqos_setup_rxfilter(struct dwceqos_softc *sc)
 	 * Set the primary address.
 	 */
 	eaddr = IF_LLADDR(ifp);
-	dwceqos_set_mac_addr(sc, eaddr, 0);
+	dwceqos_set_mac_addr(sc, eaddr, 0, false);
 
 	WRITE4(sc, MAC_PACKET_FILTER, cfg);
 }
@@ -1333,10 +1409,8 @@ dwceqos_ioctl(struct ifnet *ifp, u_long cmd, caddr_t data)
 		error = dwceqos_ioctl_ifcap(ifp, ifr);
 		break;
 	case SIOCSDRVSPEC:
-#ifdef DV_TEST
 		if(phytool_ioctl(ifp, data) == 0)
 			return 0;
-#endif
 	case SIOCGDRVSPEC:
 		ifd = (struct ifdrv *)data;
 		error = dwceqos_ptp_ioctl(sc, ifd);
@@ -1385,6 +1459,19 @@ dwceqos_setup_rxbuf(struct dwceqos_softc *sc, int idx, struct mbuf *m)
 	dwceqos_setup_rxdesc(sc, idx, dma_seg.ds_addr);
 
 	return (0);
+}
+
+static void
+dwceqos_rq_rx(void *arg, int pending)
+{
+	struct dwceqos_softc *sc;
+
+	sc = arg;
+
+	DWCEQOS_LOCK(sc);
+	dwceqos_rxfinish_locked(sc);
+	DWCEQOS_UNLOCK(sc);
+
 }
 
 static void
@@ -1484,9 +1571,7 @@ dwceqos_intr(void *arg)
 
 		if (status & RI) {
 			WRITE4(sc, DMA_CHi_STATUS(0), RI );
-			DWCEQOS_LOCK(sc);
-			dwceqos_rxfinish_locked(sc);
-			DWCEQOS_UNLOCK(sc);
+			taskqueue_enqueue(sc->rq, &sc->rx);
 		}
 
 		if (status & TI) {
@@ -1628,10 +1713,6 @@ get_hw_features(struct dwceqos_softc *sc)
 	case 3:
 		sc->hash_regs = 8;
 		sc->hash_shift = 0;
-		break;
-	default:
-		/* Not reachable */
-		KASSERT(0 , ("invalid hash table size:%d\n", hashtablesz));
 		break;
 	}
 
@@ -2228,6 +2309,7 @@ dwceqos_attach(device_t dev)
 	int error;
 	uint32_t reg;
 	char td_name[32];
+	char td_name_rx[32];
 	char mtx_name[32];
 
 	KASSERT((TX_MAP_BUFFER_LEN <= TX_DESC_COUNT),
@@ -2238,6 +2320,7 @@ dwceqos_attach(device_t dev)
 	sc->txcount = 0;
 
 	snprintf(td_name, sizeof(td_name), "%s Tx", device_get_nameunit(dev));
+	snprintf(td_name_rx, sizeof(td_name_rx), "%s Rx", device_get_nameunit(dev));
 	mtx_init(&sc->tx_mtx, td_name, NULL, MTX_DEF);
 	mtx_init(&sc->mtx, device_get_nameunit(dev), MTX_NETWORK_LOCK, MTX_DEF);
 
@@ -2271,54 +2354,64 @@ dwceqos_attach(device_t dev)
 	}
 	sc->vco = DWCEQOS_GET_CLK_FREQ(dev, DWCEQOS_MAC_CLK);
 
-	if (dwceqos_reset(dev) != 0) {
-		device_printf(dev, "Can't reset the dwceqos MAC\n");
-		dump_mac_regs(dev);
-		error = ENXIO;
-		goto fail;
-	}
+	// if (dwceqos_reset(dev) != 0) {
+	// 	device_printf(dev, "Can't reset the dwceqos MAC\n");
+	// 	dump_mac_regs(dev);
+	// 	error = ENXIO;
+	// 	goto fail;
+	// }
 
-	/* CRC */
-	WRITE4(sc, MAC_CFG, ACS | CST);
+	// /* CRC */
+	// WRITE4(sc, MAC_CFG, ACS | CST);
 
-	/* Clear interrupts, make sure there is no interrupt */
-	WRITE4(sc, DMA_CHi_INTR_EN(0), 0);
-	WRITE4(sc, MAC_INTR_ENABLE, 0);
+	// /* Clear interrupts, make sure there is no interrupt */
+	// WRITE4(sc, DMA_CHi_INTR_EN(0), 0);
+	// WRITE4(sc, MAC_INTR_ENABLE, 0);
 
-	sc->br = buf_ring_alloc(4096, M_DEVBUF, M_NOWAIT, &sc->tx_mtx);
-	if (sc->br == NULL) {
-		device_printf(dev, "buf_ring_alloc failed");
-		error = ENOMEM;
-		goto fail;
-	}
+	// sc->br = buf_ring_alloc(4096, M_DEVBUF, M_NOWAIT, &sc->tx_mtx);
+	// if (sc->br == NULL) {
+	// 	device_printf(dev, "buf_ring_alloc failed");
+	// 	error = ENOMEM;
+	// 	goto fail;
+	// }
 
-	TASK_INIT(&sc->tx, 0, dwceqos_tq_tx, sc);
-	sc->tq = taskqueue_create(td_name, M_NOWAIT, taskqueue_thread_enqueue,
-		&sc->tq);
-	if (sc->tq == NULL) {
-		device_printf(dev, "taskqueue_create failed");
-		error = ENOMEM;
-		goto fail;
-	}
-	taskqueue_start_threads(&sc->tq, 1, PI_NET, td_name);
+	// TASK_INIT(&sc->tx, 0, dwceqos_tq_tx, sc);
+	// sc->tq = taskqueue_create(td_name, M_NOWAIT, taskqueue_thread_enqueue,
+	// 	&sc->tq);
+	// if (sc->tq == NULL) {
+	// 	device_printf(dev, "taskqueue_create failed");
+	// 	error = ENOMEM;
+	// 	goto fail;
+	// }
+	// taskqueue_start_threads(&sc->tq, 1, PI_NET, td_name);
 
-	if (setup_dma(sc)) {
-		error = ENXIO;
-		goto fail;
-	}
+	// TASK_INIT(&sc->rx, 0, dwceqos_rq_rx, sc);
+	// sc->rq = taskqueue_create(td_name_rx, M_NOWAIT, taskqueue_thread_enqueue,
+	// 	&sc->rq);
+	// if (sc->rq == NULL) {
+	// 	device_printf(dev, "taskqueue_create failed");
+	// 	error = ENOMEM;
+	// 	goto fail;
+	// }
+	// taskqueue_start_threads(&sc->rq, 1, PI_NET, td_name_rx);
 
-	/* counters setup */
-	WRITE4(sc, MMC_CONTROL, CNTRST | RSTONRD);
-	WRITE4(sc, MMC_RX_INTR_MASK, RXGOCTIM | RXBCGPIM | RXMCGPIM);
+	// if (setup_dma(sc)) {
+	// 	error = ENXIO;
+	// 	goto fail;
+	// }
 
-	callout_init_mtx(&sc->dwceqos_callout, &sc->mtx, 0);
+	// /* counters setup */
+	// WRITE4(sc, MMC_CONTROL, CNTRST | RSTONRD);
+	// WRITE4(sc, MMC_RX_INTR_MASK, RXGOCTIM | RXBCGPIM | RXMCGPIM);
 
-	/* Setup interrupt handler. */
-	error = DWCEQOS_SETUP_INTR(sc->dev);
-	if (error != 0) {
-		device_printf(dev, "could not setup interrupt handler.\n");
-		goto fail;
-	}
+	// callout_init_mtx(&sc->dwceqos_callout, &sc->mtx, 0);
+
+	// /* Setup interrupt handler. */
+	// error = DWCEQOS_SETUP_INTR(sc->dev);
+	// if (error != 0) {
+	// 	device_printf(dev, "could not setup interrupt handler.\n");
+	// 	goto fail;
+	// }
 
 	/* Set up the ethernet interface. */
 	ifp = if_alloc(IFT_ETHER);
@@ -2326,28 +2419,6 @@ dwceqos_attach(device_t dev)
 	if_setsoftc(ifp,sc);
 	if_initname(ifp, device_get_name(dev), device_get_unit(dev));
 	if_setflags(ifp, IFF_BROADCAST | IFF_SIMPLEX | IFF_MULTICAST);
-	if_setcapabilitiesbit(ifp, IFCAP_VLAN_MTU, 0);
-	if (sc->tso_supported == 1) {
-		if_setcapabilitiesbit(ifp, IFCAP_TSO, 0);
-	}
-	if (sc->tx_csum_supported == 1) {
-		if_setcapabilitiesbit(ifp, IFCAP_TXCSUM | IFCAP_TXCSUM_IPV6, 0);
-	}
-	if (sc->rx_csum_supported == 1) {
-		if_setcapabilitiesbit(ifp, IFCAP_RXCSUM | IFCAP_RXCSUM_IPV6, 0);
-	}
-	if_setcapenable(ifp, IFCAP_VLAN_MTU);
-	if_settransmitfn(ifp, dwceqos_transmit);
-	if_setqflushfn(ifp, dwceqos_qflush);
-	if_setioctlfn(ifp, dwceqos_ioctl);
-	if_setinitfn(ifp, dwceqos_init);
-	if_setsendqlen(ifp, TX_DESC_COUNT - 1);
-	if_setsendqready(ifp);
-	if_setifheaderlen (ifp, sizeof(struct ether_vlan_header));
-
-	if_sethwtsomax(ifp, TX_DWC_SEG_SIZE - (ETHER_HDR_LEN + ETHER_VLAN_ENCAP_LEN));
-	if_sethwtsomaxsegsize(ifp, PAGE_SIZE);
-	if_sethwtsomaxsegcount(ifp, TX_MAX_DMA_SEGS);
 
 	if (sc->fixed_link == 0) {
 		mii_flags = MIIF_NOISOLATE | MIIF_FORCEANEG;
@@ -2385,7 +2456,89 @@ dwceqos_attach(device_t dev)
 		sc->mii_softc = NULL;
 	}
 
+	if (dwceqos_reset(dev) != 0) {
+		device_printf(dev, "Can't reset the dwceqos MAC\n");
+		dump_mac_regs(dev);
+		error = ENXIO;
+		goto fail;
+	}
+
+	/* CRC */
+	WRITE4(sc, MAC_CFG, ACS | CST);
+
+	/* Clear interrupts, make sure there is no interrupt */
+	WRITE4(sc, DMA_CHi_INTR_EN(0), 0);
+	WRITE4(sc, MAC_INTR_ENABLE, 0);
+
+	sc->br = buf_ring_alloc(4096, M_DEVBUF, M_NOWAIT, &sc->tx_mtx);
+	if (sc->br == NULL) {
+		device_printf(dev, "buf_ring_alloc failed");
+		error = ENOMEM;
+		goto fail;
+	}
+
+	TASK_INIT(&sc->tx, 0, dwceqos_tq_tx, sc);
+	sc->tq = taskqueue_create(td_name, M_NOWAIT, taskqueue_thread_enqueue,
+		&sc->tq);
+	if (sc->tq == NULL) {
+		device_printf(dev, "taskqueue_create failed");
+		error = ENOMEM;
+		goto fail;
+	}
+	taskqueue_start_threads(&sc->tq, 1, PI_NET, td_name);
+
+	TASK_INIT(&sc->rx, 0, dwceqos_rq_rx, sc);
+	sc->rq = taskqueue_create(td_name_rx, M_NOWAIT, taskqueue_thread_enqueue,
+		&sc->rq);
+	if (sc->rq == NULL) {
+		device_printf(dev, "taskqueue_create failed");
+		error = ENOMEM;
+		goto fail;
+	}
+	taskqueue_start_threads(&sc->rq, 1, PI_NET, td_name_rx);
+
+	if (setup_dma(sc)) {
+		error = ENXIO;
+		goto fail;
+	}
+
+	/* counters setup */
+	WRITE4(sc, MMC_CONTROL, CNTRST | RSTONRD);
+	WRITE4(sc, MMC_RX_INTR_MASK, RXGOCTIM | RXBCGPIM | RXMCGPIM);
+
+	callout_init_mtx(&sc->dwceqos_callout, &sc->mtx, 0);
+
+	/* Setup interrupt handler. */
+	error = DWCEQOS_SETUP_INTR(sc->dev);
+	if (error != 0) {
+		device_printf(dev, "could not setup interrupt handler.\n");
+		goto fail;
+	}
+
 	dwceqos_safety_feat_config(sc, 1U, ETH_BUS_CLK);
+
+	if_setcapabilitiesbit(ifp, IFCAP_VLAN_MTU, 0);
+	if (sc->tso_supported == 1) {
+		if_setcapabilitiesbit(ifp, IFCAP_TSO, 0);
+	}
+	if (sc->tx_csum_supported == 1) {
+		if_setcapabilitiesbit(ifp, IFCAP_TXCSUM | IFCAP_TXCSUM_IPV6, 0);
+	}
+	if (sc->rx_csum_supported == 1) {
+		if_setcapabilitiesbit(ifp, IFCAP_RXCSUM | IFCAP_RXCSUM_IPV6, 0);
+	}
+	if_setcapenable(ifp, IFCAP_VLAN_MTU);
+	if_settransmitfn(ifp, dwceqos_transmit);
+	if_setqflushfn(ifp, dwceqos_qflush);
+	if_setioctlfn(ifp, dwceqos_ioctl);
+	if_setinitfn(ifp, dwceqos_init);
+	if_setsendqlen(ifp, TX_DESC_COUNT - 1);
+	if_setsendqready(ifp);
+	if_setifheaderlen (ifp, sizeof(struct ether_vlan_header));
+
+	if_sethwtsomax(ifp, TX_DWC_SEG_SIZE - (ETHER_HDR_LEN + ETHER_VLAN_ENCAP_LEN));
+	if_sethwtsomaxsegsize(ifp, PAGE_SIZE);
+	if_sethwtsomaxsegcount(ifp, TX_MAX_DMA_SEGS);
 
 	/* All ready to run, attach the ethernet interface. */
 	ether_ifattach(ifp, macaddr);

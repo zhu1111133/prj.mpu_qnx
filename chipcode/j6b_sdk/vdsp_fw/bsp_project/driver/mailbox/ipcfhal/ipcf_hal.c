@@ -963,6 +963,86 @@ int32_t ipcfhal_send(int32_t instance, int32_t channel_id, const uint8_t *buffer
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	return size;
 }
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+int32_t ipcfhal_sendv(int32_t instance, int32_t channel_id, struct ipcf_bufv *bufv, uint32_t bufv_num)
+{
+	int32_t ret = 0;
+	uint8_t *tx_buf = NULL;
+	int32_t ins, ch;
+	struct ipc_shm_data_t *ipcfhal_ins = NULL;
+	uint32_t bufv_idx;
+	uint32_t size = 0;
+
+	/* param check */
+	if (instance >= INS_ENABLE_NUM ||
+		channel_id >= IPCF_CHAN_NUM_MAX) {
+		IPCF_HAL_LOGERR("[%d][%d] %s instance out of [0, %d] or channel out of [0, %d].\n",
+			instance, channel_id, __func__, INS_ENABLE_NUM, IPCF_CHAN_NUM_MAX);
+		return -EINVAL;
+	}
+	ins = instance;
+	ch = channel_id;
+	ipcfhal_ins = &g_ipc_shm_data[instance];
+	if (ipcfhal_ins == NULL) {
+		IPCF_HAL_LOGERR("[%d][%d] %s get ipcfhal_ins failed\n", instance, channel_id, __func__);
+		return -EINVAL;
+	}
+	if (ch >= ipcfhal_ins->num_chans) {
+		IPCF_HAL_LOGERR("[%d][%d] %s out of [0, %d].\n",
+			ins, ch, __func__, ipcfhal_ins->num_chans);
+		return -EINVAL;
+	}
+
+	/* get buf total size */
+	for (bufv_idx = 0; bufv_idx < bufv_num; bufv_idx++) {
+		size += bufv[bufv_idx].size;
+	}
+
+	/* write buf, need lock TX Buffer */
+	xos_mutex_lock(&ipcfhal_ins->channel[ch].txbuf_lock);
+	if (ipcfhal_ins->channel[ch].state == 0) {
+		IPCF_HAL_LOGERR("[%d][%d] %s channel is not enable.\n", ins, ch, __func__);
+		xos_mutex_unlock(&ipcfhal_ins->channel[ch].txbuf_lock);
+		return -EAGAIN;
+	}
+
+	ret = hb_ipc_acquire_buf(ins, ch, size, &tx_buf);
+	if (NULL == tx_buf || ret < 0) {
+		ipcfhal_ins->channel[ch].datalink_tx.err_acq++;
+		IPCF_HAL_LOGERR("[%d][%d] can't obtain buf size %u from channel cnt %u.\n",
+				ins, ch, size, ipcfhal_ins->channel[ch].datalink_tx.err_acq);
+		xos_mutex_unlock(&ipcfhal_ins->channel[ch].txbuf_lock);
+		return -EAGAIN;
+	}
+
+	size = 0;
+	for (bufv_idx = 0; bufv_idx < bufv_num; bufv_idx++) {
+		//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+		memcpy(&tx_buf[size], bufv[bufv_idx].base, bufv[bufv_idx].size);
+		size += bufv[bufv_idx].size;
+	}
+
+	ret = hb_ipc_send(ins, ch, tx_buf, size);
+	if (ret < 0) {
+		ipcfhal_ins->channel[ch].datalink_tx.err_shm_tx++;
+		IPCF_HAL_LOGERR("[%d][%d] tx size %u failed, ret %d cnt %u.\n",
+				ins, ch, size, ret, ipcfhal_ins->channel[ch].datalink_tx.err_shm_tx);
+		xos_mutex_unlock(&ipcfhal_ins->channel[ch].txbuf_lock);
+		return -EBADE;
+	}
+
+	ipcfhal_ins->channel[ch].datalink_tx.packages++;
+	ipcfhal_ins->channel[ch].datalink_tx.datalen += size;
+
+	xos_mutex_unlock(&ipcfhal_ins->channel[ch].txbuf_lock);
+	IPCF_HAL_LOGDEBUG("[%d][%d] tx size %u success, ret %d.\n", ins, ch, size, ret);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	return size;
+}
+
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t ipcfhal_recv(int32_t instance, int32_t channel_id, uint8_t *buffer, uint32_t size, int32_t timeout)

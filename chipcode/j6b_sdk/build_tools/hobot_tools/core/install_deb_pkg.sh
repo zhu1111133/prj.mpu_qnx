@@ -195,9 +195,9 @@ function handle_local_pkg()
 	if [ -n "${g_pkg_name}" ]; then
 		_pkg_ver="HB_PKG_$(echo "${g_pkg_name//-/_}" | awk '{print toupper($0)}')_VERSION"
 		pkg_ver=$(eval echo "\$${_pkg_ver}")
-        if [[ $g_pkg_name == *"runtime"* ]]; then
+        if [[ $g_pkg_name == *"-runtime"* ]]; then
             update_local_rt_pkg "${g_pkg_name}" "${deb_rt_dl_dir}" "${pkg_ver}" "${local_pkg_dir}"
-        elif [[ $g_pkg_name == *"dev"* ]]; then
+        elif [[ $g_pkg_name == *"-dev"* ]]; then
             install_local_dev_pkg "${g_pkg_name}" "${deb_dev_dl_dir}" "${pkg_ver}" "${rootfs_dev_dir}" "${local_pkg_dir}"
         else
             update_local_rt_pkg "${g_pkg_name}-runtime" "${deb_rt_dl_dir}" "${pkg_ver}" "${local_pkg_dir}"

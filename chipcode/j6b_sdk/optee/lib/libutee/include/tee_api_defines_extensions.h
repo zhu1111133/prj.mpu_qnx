@@ -116,7 +116,7 @@
 #define TEE_ALG_ECIES_P521  					0x60000550               
 
 /* Algorithm Identifiers FOR HSM START */
-#define TEE_ALG_HSM_TAG                             (0x0E000000)
+#define TEE_ALG_HSM_TAG                             (0x0E000000U)
 #define TEE_ALG_AES_ECB_NOPAD_HSM                   (TEE_ALG_AES_ECB_NOPAD|TEE_ALG_HSM_TAG) //1
 #define TEE_ALG_AES_CBC_NOPAD_HSM                   (TEE_ALG_AES_CBC_NOPAD|TEE_ALG_HSM_TAG)
 #define TEE_ALG_AES_CFB_HSM                         (TEE_ALG_AES_CFB|TEE_ALG_HSM_TAG)

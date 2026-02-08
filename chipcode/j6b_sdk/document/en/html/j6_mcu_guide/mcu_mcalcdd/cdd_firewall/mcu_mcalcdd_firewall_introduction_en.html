@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.16. </span>Firewall User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -412,7 +412,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -468,7 +468,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -482,7 +482,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -494,6 +494,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -657,12 +664,7 @@ Some Firewall modules have configurable region registers</p></td>
 <li><p>Locate from the figure that the AON region is directly protected by MCU_APB0_APB0_FW.</p></li>
 <li><p>The access from the main domain must first pass through MCU_APB0_AXI3_FW.</p></li>
 </ol>
-<p>Therefore, in order for the main domain to access the AON region, <strong>each of the mentioned Firewalls must use a region to control the AON address space and configure it to allow access from the main domain</strong>. If any permission is not granted, access from the main domain will be denied.</p>
-<div class="admonition attention">
-<p class="admonition-title">Attention</p>
-<p>By default, the MCU has permission to access the entire MCU address space. The main domain does <strong>not</strong> have permission to access the MCU address space.</p>
-<p>In Horizon’s software version, the MCU SRAM is typically divided by Firewall into read-only and read-write areas for the main domain. The read-only area is usually used only by the MCU (as defined in the linker script); the read-write area is typically for data exchange with the main domain (as defined in the linker script).</p>
-</div>
+<p>Therefore, in order for the main domain to access the AON region, each of the mentioned Firewalls must use a region to control the AON address space and configure it to allow access from the main domain. If any permission is not granted, access from the main domain will be denied.</p>
 </section>
 </section>
 <section id="file-structure">
@@ -721,7 +723,7 @@ Some Firewall modules have configurable region registers</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

@@ -88,6 +88,18 @@ struct config_info_t{
 	uint32_t fifo_size;/**< channel fifo size*/
 	uint32_t fifo_type;/**< fifo type*/
 };
+
+/**
+ * @struct ipcf_bufv
+ * @brief Define the descriptor of ipcf vdsp msg buf
+ * @NO{S17E09C01}
+ */
+struct ipcf_bufv {
+	const void *base;/**< msg base */
+	uint32_t size;/**< msg size */
+};
+
 int32_t ipcf_get_channel_info(const char *name, ipcfhal_chan_t *channel);
+int32_t ipcfhal_channel_sendv(struct ipcf_bufv *bufv, uint32_t bufv_num, ipcfhal_chan_t *channel);
 
 #endif /* IPCF_HAL_DATA_H */

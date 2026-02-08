@@ -51,8 +51,8 @@ static TEE_Result hobot_hsm_fw_init(uint32_t types,
 	uint8_t *nouce_addr;
 	uint32_t nouce_size;
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_VALUE_INPUT,
 				     TEE_PARAM_TYPE_MEMREF_INPUT,
 				     TEE_PARAM_TYPE_MEMREF_INPUT,
@@ -62,19 +62,19 @@ static TEE_Result hobot_hsm_fw_init(uint32_t types,
 		return TEE_ERROR_BAD_PARAMETERS;
 	}
 	fw_type = params[0].value.a;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	cert_addr = params[1].memref.buffer;
 	cert_size = params[1].memref.size;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	hsm_fw_addr = params[2].memref.buffer;
 	hsm_fw_size = params[2].memref.size;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	nouce_addr = params[3].memref.buffer;
 	nouce_size = params[3].memref.size;
 
 	res = hsm_ipc_fw_update_init(fw_type, cert_addr, cert_size, hsm_fw_addr,
 				     hsm_fw_size, nouce_addr, &nouce_size);
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEE_SUCCESS) {
 		EMSG("%s %d:ERROR\n", __func__, __LINE__);
 		return res;
@@ -90,8 +90,8 @@ static TEE_Result hobot_hsm_fw_auth(uint32_t types,
 	uint8_t *signature;
 	uint32_t sig_size;
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_VALUE_INPUT,
 				     TEE_PARAM_TYPE_MEMREF_INPUT, TEE_PARAM_TYPE_NONE,
 				     TEE_PARAM_TYPE_NONE)) {
@@ -100,12 +100,12 @@ static TEE_Result hobot_hsm_fw_auth(uint32_t types,
 		return TEE_ERROR_BAD_PARAMETERS;
 	}
 	fw_type =  params[0].value.a;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	signature = params[1].memref.buffer;
 	sig_size = params[1].memref.size;
 
 	res = hsm_ipc_fw_update_auth(fw_type, signature, sig_size);
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEE_SUCCESS) {
 		EMSG("%s %d:ERROR\n", __func__, __LINE__);
 		return res;
@@ -123,8 +123,8 @@ static TEE_Result hobot_hsm_fw_recrypt(uint32_t types,
 	uint8_t *fw_buf;
 	uint32_t fw_size;
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_VALUE_INPUT,
 				     TEE_PARAM_TYPE_MEMREF_INOUT, TEE_PARAM_TYPE_NONE,
 				     TEE_PARAM_TYPE_NONE)) {
@@ -134,12 +134,12 @@ static TEE_Result hobot_hsm_fw_recrypt(uint32_t types,
 	}
 
 	fw_type = params[0].value.a;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	fw_buf = params[1].memref.buffer;
 	fw_size = params[1].memref.size;
 
 	res = hsm_ipc_fw_update_recrypt(fw_type, fw_buf, fw_size);
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEE_SUCCESS) {
 		EMSG("%s %d:ERROR\n", __func__, __LINE__);
 		return res;
@@ -154,8 +154,8 @@ static TEE_Result hobot_hsm_fw_load_rca2hsm(uint32_t types,
 	uint8_t *header;
 	uint32_t length;
 
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_NONE,
 					TEE_PARAM_TYPE_MEMREF_INPUT,
 					TEE_PARAM_TYPE_NONE,
@@ -164,12 +164,12 @@ static TEE_Result hobot_hsm_fw_load_rca2hsm(uint32_t types,
 		return TEE_ERROR_BAD_PARAMETERS;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	header = params[1].memref.buffer;
 	length = params[1].memref.size;
 
 	res = hsm_ipc_fw_update_load_rca2hsm(header, length);
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if(res != TEE_SUCCESS) {
 		EMSG("%s %d:ERROR\n", __func__, __LINE__);
 	}

@@ -562,6 +562,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -677,7 +684,7 @@
 <td><p>Implementation specific</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description:</strong></p></td>
-<td><p>Type of slot register on aonsram</p></td>
+<td><p>Type of slot register on AonSram</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via:</strong></p></td>
 <td><p>Boot_Types.h</p></td>
@@ -699,7 +706,7 @@
 <td><p>Implementation specific</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description:</strong></p></td>
-<td><p>Call Boot interface source, SBL or Autosar</p></td>
+<td><p>Call Boot interface source, SBL or AUTOSAR</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via:</strong></p></td>
 <td><p>Boot_Types.h</p></td>
@@ -822,7 +829,7 @@
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name:</strong></p></td>
-<td><p>Firewall_AddressType</p></td>
+<td><p>Boot_SlotType</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Type:</strong></p></td>
 <td><p>Enum</p></td>
@@ -891,7 +898,7 @@
 <td><p>LoadImage_SlotIdType</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Type:</strong></p></td>
-<td><p>Sint32</p></td>
+<td><p>sint32</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Range:</strong></p></td>
 <td><p>Implementation specific</p></td>
@@ -913,42 +920,42 @@
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
-Name</strong></p></td>
+Name:</strong></p></td>
 <td><p>LoadImage_BootGetSlot</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
+<tr class="row-even"><td><p><strong>Syntax:</strong></p></td>
 <td><p>void LoadImage_BootGetSlot
 (LoadImage_SlotIdType*
 SlotIdx);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
-(in)</strong></p></td>
+(in):</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters
-(inout)</strong></p></td>
+(inout):</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
-(out)</strong></p></td>
+(out):</strong></p></td>
 <td><p>SlotIdx</p></td>
 <td><p>current boot slot</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Return
-value</strong></p></td>
+value:</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<tr class="row-odd"><td><p><strong>Description:</strong></p></td>
 <td><p>get current slot type</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available
-via</strong></p></td>
+via:</strong></p></td>
 <td><p>LoadImage.h</p></td>
 <td></td>
 </tr>
@@ -960,46 +967,46 @@ via</strong></p></td>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
-Name</strong></p></td>
+Name:</strong></p></td>
 <td><p>LoadImage_BootSetSlot</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
+<tr class="row-even"><td><p><strong>Syntax:</strong></p></td>
 <td><p>Std_ReturnType
 LoadImage_BootSetSlot
 (uint32 NewSlot);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
-(in)</strong></p></td>
+(in):</strong></p></td>
 <td><p>NewSlot</p></td>
 <td><p>which slot partition type
 to be set in next reset</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters
-(inout)</strong></p></td>
+(inout):</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
-(out)</strong></p></td>
+(out):</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Return
-value</strong></p></td>
+value:</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: setslot OK</p>
 <p>E_NOT_OK: setslot failed</p>
 </td>
 </tr>
-<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<tr class="row-odd"><td><p><strong>Description:</strong></p></td>
 <td><p>set a new slot partition in
 next reset</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available
-via</strong></p></td>
+via:</strong></p></td>
 <td><p>LoadImage.h</p></td>
 <td></td>
 </tr>
@@ -1011,47 +1018,47 @@ via</strong></p></td>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
-Name</strong></p></td>
+Name:</strong></p></td>
 <td><p>Common_GetUID</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
+<tr class="row-even"><td><p><strong>Syntax:</strong></p></td>
 <td><p>Std_ReturnType
 Common_GetUID
 (uint32* UIDData);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
-(in)</strong></p></td>
+(in):</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters
-(inout)</strong></p></td>
+(inout):</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
-(out)</strong></p></td>
+(out):</strong></p></td>
 <td><p>UIDData</p></td>
 <td><p>Pointer to a uint32
 array of length 4</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Return
-value</strong></p></td>
+value:</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: getuid OK</p>
 <p>E_NOT_OK: getuid failed</p>
 </td>
 </tr>
-<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<tr class="row-odd"><td><p><strong>Description:</strong></p></td>
 <td><p>Get UID api, the parameter
 <cite>UIDData</cite> must point to a
 uint32 array of 4 elements</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available
-via</strong></p></td>
+via:</strong></p></td>
 <td><p>CommonApi.h</p></td>
 <td></td>
 </tr>
@@ -1063,11 +1070,11 @@ via</strong></p></td>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
-Name</strong></p></td>
+Name:</strong></p></td>
 <td><p>LoadImage_UpdateIVF</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
+<tr class="row-even"><td><p><strong>Syntax:</strong></p></td>
 <td><p>Std_ReturnType
 LoadImage_UpdateIVF
 (const Boot_IvfInfoType*
@@ -1077,33 +1084,33 @@ IvfSelect);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
-(in)</strong></p></td>
+(in):</strong></p></td>
 <td><p>NewIvfInfo</p></td>
 <td><p>Pointer to new IVF data</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters
-(in)</strong></p></td>
+(in):</strong></p></td>
 <td><p>IvfSelect</p></td>
 <td><p>IVF partition to update</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
-(inout)</strong></p></td>
+(inout):</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters
-(out)</strong></p></td>
+(out):</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Return
-value</strong></p></td>
+value:</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: Update succeeded</p>
 <p>E_NOT_OK: Update failed</p>
 </td>
 </tr>
-<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<tr class="row-even"><td><p><strong>Description:</strong></p></td>
 <td><p>Update IVF data in the
 specified partition (This API
 uses Flash driver interfaces,
@@ -1112,7 +1119,7 @@ be avoided)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
-via</strong></p></td>
+via:</strong></p></td>
 <td><p>LoadImage.h</p></td>
 <td></td>
 </tr>

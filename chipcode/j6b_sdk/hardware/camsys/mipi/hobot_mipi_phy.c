@@ -324,12 +324,12 @@ static int32_t hobot_mipi_phy_remove(struct platform_device *pdev)
 	struct mipi_dphy_s *dphy = &p_pdev->dphy;
 
 	if (dphy->iomem != NULL) {
-		osal_iounmap(dphy->iomem);
+		devm_iounmap(&pdev->dev, dphy->iomem);
 		dphy->iomem = NULL;
 	}
 #if MIPI_DPHY_CLK_24M_OUT_J5
 	if (dphy->outclk.iomem != NULL) {
-		osal_iounmap(dphy->outclk.iomem);
+		devm_iounmap(&pdev->dev, dphy->outclk.iomem);
 		dphy->outclk.iomem = NULL;
 	}
 #endif
@@ -394,8 +394,8 @@ int32_t hobot_mipi_phy_probe(struct platform_device *pdev)
 	int32_t ret;
 	struct mipi_pdev_s *p_pdev;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 	p_pdev = (struct mipi_pdev_s *)osal_kmalloc(sizeof(struct mipi_pdev_s), OSAL_KMALLOC_KERNEL);
 	if (p_pdev == NULL) {
 		mipi_err(NULL, "[%s] devm_kmalloc failed\n", __func__);

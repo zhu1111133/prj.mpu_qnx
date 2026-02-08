@@ -9,10 +9,9 @@ General 页面
 
 1. Config Variant & Post Build Variant Used
 
-* 指示配置文件生成的时机是预编译生成、链接时生成还是编译后生成。有效配置项：
+* 指示配置文件在预编译阶段、链接时或编译后生成。不支持配置：
 
-- Post Build Variant Used;
-- VariantLinkTime;
+- Config Variant
 
 * 如下图示例:
 
@@ -24,12 +23,16 @@ General 页面
 .. image:: media/EB_02.png
     :align: center
 
-* Provide I2c VersionInfo Api：是否提供I2c Version Api；
+* Provide I2c VersionInfo API：是否提供I2c Version API；
 * I2c Development Error Detection：错误检测支持；
 * I2c Enable User Mode Support：使能用户模式（预留宏）；
 * I2c Multicore Support：多核支持；
-* I2c Dma Support：DMA支持；
+* I2c DMA Support：DMA支持；
 * I2c Deadlock Inside Recovery Support：总线死锁后自动恢复支持；
+
+.. attention::
+
+	若要使用总线解死锁功能，需要将I2c对应引脚Port属性配置中的"PortPin Direction Changeable"与"PortPin Mode Changeable"都配置为"on"，具体可以参考 :ref:`Port用户手册 <section-port_integration>`。
 
 3. I2cGlobalConfig
 
@@ -143,7 +146,7 @@ Memmap
 
 I2c模块支持多核配置，可通过“I2cEcucPartionRef”配置引脚可映射的Ecuc分区。当启用多核时：
 
-- 在模块内部，将使用API I2c_GetCoreID()返回的CoreId来返回运行核Id；
+- 在模块内部，使用API I2c_GetCoreID()返回运行核的CoreID；
 - 若启用了DET错误上报，模块将检查当前资源是否在核上可用；
 
 启用多核时，需要注意:

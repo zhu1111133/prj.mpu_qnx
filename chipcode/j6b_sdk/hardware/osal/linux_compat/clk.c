@@ -85,11 +85,16 @@ struct clk *of_clk_get(struct device_node *device_node,const char *id)
 struct clk *devm_clk_get(struct device *dev, const char *id)
 {
 	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
+	struct device_node *node = NULL;
 
-	struct device_node *node = dev->of_node;
+	if (dev == NULL) {
+		osal_pr_err("%s, dev is NULL\n", __func__);
+		return NULL;
+	}
 
-	if ((dev == NULL) || (node == NULL)) {
-		osal_pr_err("%s, dev info invalid\n", __func__);
+	node = dev->of_node;
+	if (node == NULL) {
+		osal_pr_err("%s, node is NULL\n", __func__);
 		return NULL;
 	}
 

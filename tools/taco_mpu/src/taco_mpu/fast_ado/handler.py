@@ -32,10 +32,11 @@ class FAST_Payload:
 class FAST_ADO_Handler(taco.JobHandlerABC):
     """FASTHandler class."""
 
-    def set_parameters(self, ci_params: dict[str, str], ct_conf_paths: str, branch: str) -> None:
+    def set_parameters(self, ci_params: dict[str, str], ct_conf_paths: str, fast_pool_name: str, branch: str) -> None:
         """Set the parameters for the handler."""
         self.ci_params = ci_params
         self.ct_conf_paths = ct_conf_paths
+        self.fast_pool_name =  fast_pool_name
         self.branch = branch
 
     async def _trigger_job(self, job: taco.JobHandle) -> taco.JobHandle:
@@ -80,6 +81,7 @@ class FAST_ADO_Handler(taco.JobHandlerABC):
         await self.run(" ".join(cmd))
 
         _logger.info("Triggering pipeline..")
+        _logger.info(self.branch)
         cmd = ["az", "pipelines", "run"]
         cmd += ["--organization", "https://dev.azure.com/bosch-sofa-mpc4"]
         cmd += ["--project", "mpc4-bsw"]
@@ -88,6 +90,7 @@ class FAST_ADO_Handler(taco.JobHandlerABC):
         cmd += ["--parameters"]
         cmd += [
             f"ctConfPaths={self.ct_conf_paths}",
+            f"fastPoolName={self.fast_pool_name}",
             f"ciParams='{ "\n".join([f"{key}: {value}" for key, value in self.ci_params.items()]) }'",
             f"taco_input='{json.dumps(taco_input)}'",
         ]
@@ -170,7 +173,10 @@ class FAST_ADO_Handler(taco.JobHandlerABC):
             needs_dict[need.id] = need
 
         run_id = job.handle
-        await self._wait_for_finish(run_id)
+        pipeline_result = await self._wait_for_finish(run_id)
+        # Set handle to false if downstream pipeline failed
+        if pipeline_result is False:
+            job.handle = False
 
         _logger.info("")
         _logger.info("Fetching results...")
@@ -246,9 +252,10 @@ class FAST_ADO_Handler(taco.JobHandlerABC):
         if fast_tests:
             results.extend(set_not_executed(fast_tests, needs_dict=needs_dict))
         job.results = results
+
         return job
 
-    async def _wait_for_finish(self, run_id: int) -> int:
+    async def _wait_for_finish(self, run_id: int) -> bool:
         """Wait for the job to finish."""
         cmd = ["az", "pipelines", "runs", "show"]
         cmd += ["--organization", "https://dev.azure.com/bosch-sofa-mpc4"]
@@ -261,6 +268,9 @@ class FAST_ADO_Handler(taco.JobHandlerABC):
             output = await self.run(" ".join(cmd))
             pipeline_status = json.loads(output)
             if pipeline_status["status"] == "completed":
+                if pipeline_status["result"] == "failed":
+                    _logger.info("Downstream pipeline failed.")
+                    return False
                 break
             await asyncio.sleep(poll_interval)
             exec_time += poll_interval

@@ -15,6 +15,7 @@
 #define MIPI_PHY_WRAP_MISSION_MASK			(0x1)
 #define MIPI_PHY_WRAP_FUSA_FAULT_INJECT			(0x2)
 #define CLEAR						(0x0)
+#define ENABLE						(0x1)
 
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS] ## violation reason SYSSW_V_5.7_01
 enum mipi_phy_wrap_reg_name {

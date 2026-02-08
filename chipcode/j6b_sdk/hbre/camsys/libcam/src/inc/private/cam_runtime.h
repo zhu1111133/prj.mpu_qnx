@@ -199,6 +199,7 @@ extern int32_t camera_detach_from_deserial(camera_handle_st *hcam);
 extern int32_t camera_attach_txser_to_vin(txser_handle_st *htxs, camera_txs_csi_t csi, vpf_handle_t vin_fd);
 extern int32_t camera_detach_txser_from_vin(txser_handle_st *htxs, camera_txs_csi_t csi);
 extern void camera_runtime_init_done(void);
+extern int32_t camera_run_state_clear(int32_t camera_index);
 
 #ifdef __cplusplus
 }

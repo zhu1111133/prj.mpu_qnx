@@ -140,7 +140,7 @@ uint32_t hb_lifecycle_read(uint32_t *state)
 	return res;
 }
 
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 uint32_t hb_debugctrl_read(uint32_t *state)
 {
 	TEEC_Operation	 op;

@@ -136,6 +136,8 @@ extern "C" {
 	int32_t mem_osal_scatter_alloc_com_buf_with_label(int32_t fd, uint64_t* sizes,
 			int64_t* flags, uint32_t num, const char* label, bool shared,
 			hb_mem_common_buf_t *buf, mem_osal_alloc_handle_t *handle);
+	int32_t mem_osal_get_buffer_process_cons_info(
+	int32_t fd, int32_t share_id, int32_t *hb_pid, int32_t *cnt, int32_t num, int32_t *ret_num);
 
 #ifdef __cplusplus
 }

@@ -51,14 +51,14 @@ extern ssize_t read_with_timeout(int fd, void *buf, size_t nbyte, int timeout)
 	if (epoll_ctl(epoll_fd, EPOLL_CTL_ADD, fd, &fevent))
 	{
 		ret = -1;
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_free_fd;
 	}
 
 	count = epoll_wait(epoll_fd, &event, 1, timeout);
 	if (count == 0) {
 		ret = -ETIMEDOUT;
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_free_fd;
 	}
 

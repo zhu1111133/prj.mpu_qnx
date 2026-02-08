@@ -1,4 +1,4 @@
-TimesyncHal
+TimesyncHal API
 ============================================================
 
 Header File: hobot_clock_hal.h
@@ -13,12 +13,16 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 
 Basic Features:
 
-- Supported clocks include: network card PHC clock, RTC clock, and OS system time. Note that the PCIe clock is considered a lower-priority feature and is currently disabled.
+- Supported clocks include: network card PHC clock, RTC clock, and OS system time.
 - Supported hardware capabilities include: setting the PPS source, capturing PPS timestamps, retrieving the current time, retrieving snapshot time, frequency adjustment, and phase adjustment.
 - Hardware capabilities vary across different clocks. For example, the network card PHC supports all the listed capabilities, while the RTC only supports reading snapshot time and current time. The supported capabilities of each clock can be queried via the API.
 - Provides a unified interface for all clock hardware resources, abstracting away underlying hardware differences and allowing users to focus on time synchronization logic.
 - Provides a unified interface for PPS operations.
 
+Note: Due to the presence of multiple PPS signals, to prevent confusion, the PPS signal for the current time synchronization
+software is uniformly sourced from the MCU-side PHC or RTC. Therefore, the function to configure the Acore network card to output PPS
+in Timesynchal is temporarily disabled. Users may refer to the PPS documentation section to configure network card PPS output for functions
+such as exposure synchronization.
 
 TimesyncHal Userspace API Introduction
 ------------------------------------------------------------------------------------------------
@@ -98,7 +102,6 @@ int32_t timesyncGetCurrentTime(const timesyncClock \*hb_clock, struct timespec \
 - Success: 0.
 
 - Failure: Negative error code, refer to :ref:`TimesyncHal Userspace API Error Code <timesync_Error_code>`.
-
 
 [Feature Description]
 
@@ -269,7 +272,6 @@ int32_t timesyncGetMaxClockFreq(const timesyncClock \*hb_clock);
 
 - [IN] hb_clock: Pointer object obtained from timesyncOpenClock.
 
-
 [Return Value]
 
 - Success: Returns the maximum clock frequency of the specified clock.
@@ -344,7 +346,6 @@ int32_t timesyncGetClockSnapshotTime(const timesyncClock \*hb_clock, struct time
 
 - Failure: Negative error code, refer to :ref:`TimesyncHal Userspace API Error Code <timesync_Error_code>`.
 
-
 [Feature Description]
 
 Retrieve the snapshot time of the specified clock type.
@@ -361,7 +362,7 @@ Retrieve the snapshot time of the specified clock type.
       printf("get snapshot time failed\n");
    }
 
-timesyncClockGeneratePPS
+timesyncClockGeneratePPS(Not enabled for now)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 [Function Declaration]
@@ -382,7 +383,7 @@ int32_t timesyncClockGeneratePPS(const timesyncClock \*hb_clock, int32_t enable)
 
 [Feature Description]
 
-Actively trigger the PPS pulse signal.
+Actively trigger the PPS pulse signal.Note: The NIC already provides the ethtool tool for fine-grained PPS configuration. This interface is temporarily disabled to prevent conflicts.
 
 [Sample Code]
 
@@ -583,7 +584,7 @@ Data Structure
       bool get_clock_freq;
       bool get_max_clock_freq;
       bool set_clock_snapshot_source;
-      bool hb_get_snapshort_time;
+      bool hb_get_snapshot_time;
       bool timesyncClockGeneratePPS;
    } timesynCapability;
 
@@ -600,7 +601,7 @@ TimesyncHal Userspace API Error Code
 
 .. code:: c
 
-   #define HB_TSYNC_ERR_OPEN_DEV        -1     /* open device faile */
+   #define HB_TSYNC_ERR_OPEN_DEV        -1     /* open device failed */
    #define HB_TSYNC_ERR_GET_CAP         -2     /* get support feature failed */
    #define HB_TSYNC_ERR_GET_PARAM       -3     /* get parameter failed */
    #define HB_TSYNC_ERR_SET_PARAM       -4     /* set parameter failed */

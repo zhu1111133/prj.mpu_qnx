@@ -1,5 +1,6 @@
 {
     "SYNC_BUILD_LOG_FILE": "build/ppj_fvg4/compile_commands_combined.json",
+    "COMPILE_COMMANDS": "build/ppj_fvg4/compile_commands_combined.json",
     "ppj_fvg4_C_full": {
         "QAC_PROJECT_PATH": "build/ppj_fvg4_C_full/qac"
     },

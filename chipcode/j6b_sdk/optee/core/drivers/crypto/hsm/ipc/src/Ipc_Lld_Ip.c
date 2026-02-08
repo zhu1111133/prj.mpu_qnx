@@ -130,7 +130,7 @@ LOCAL_INLINE void Ipc_Lld_IpSetSource(Ipc_RegMap *RegMapPtr, uint8 MailboxId, ui
     //TODO:需要回读确保写入
     Ipc_MailboxRegMap *Ipc_MailboxReg = (Ipc_MailboxRegMap *)&(RegMapPtr->Ipc_MailboxReg[MailboxId]);
     dsb();
-	// coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason share memory
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
     Ipc_MailboxReg->Source |= (uint32)(1u << SourceChannel);
     dsb();
 }
@@ -156,7 +156,7 @@ LOCAL_INLINE void Ipc_Lld_IpClearSource(Ipc_RegMap *RegMapPtr, uint8 MailboxId, 
 {
     Ipc_MailboxRegMap *Ipc_MailboxReg = (Ipc_MailboxRegMap *)&(RegMapPtr->Ipc_MailboxReg[MailboxId]);
     dsb();
-	// coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason share memory
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
     Ipc_MailboxReg->Source &= (uint32)(~(1u << SourceChannel));
     dsb();
 }
@@ -183,7 +183,7 @@ LOCAL_INLINE void Ipc_Lld_IpSetDest(Ipc_RegMap *RegMapPtr, uint8 MailboxId, uint
     volatile uint32 Dstatus;
     Dstatus = Ipc_MailboxReg->Dstatus;
     dsb();
-	// coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason share memory
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
     Ipc_MailboxReg->Dest = (Dstatus | (uint32)(1u << DestChannel));
     dsb();
 }
@@ -214,12 +214,12 @@ LOCAL_INLINE void Ipc_Lld_IpEnableIrq(Ipc_RegMap *RegMapPtr, uint8 MailboxId, ui
     dsb();
     if(Enabled == IRQ_ENABLED)
     {
-		// coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason share memory
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
         Ipc_MailboxReg->Mset = (Mstatus | (uint32)(1u << IrqId));
     }
     else
     {
-		// coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason share memory
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
         Ipc_MailboxReg->Mclear = (Mstatus & (uint32)(~(1u << IrqId)));
     }
     dsb();
@@ -426,7 +426,7 @@ void Ipc_Lld_HwFree(Ipc_HwInfoType *HwInfo)
     uint8 RecvMailboxId = 0;
     uint8 LocalIrq = 0;
     Ipc_RegMap *RegMapPtr;
-	// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason register
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
     RegMapPtr = (Ipc_RegMap *)(unsigned long)RegBaseAddressArray[HwInfo->Ipc_HwId];
     SendMailboxId = HwInfo->SendMboxId;
     RecvMailboxId = HwInfo->RecvMboxId;
@@ -461,7 +461,7 @@ void Ipc_Lld_HwIrqDisable(Ipc_HwInfoType *HwInfo)
     MailboxId = HwInfo->SendMboxId;
     LocalIrq = HwInfo->LocalIrq;
     RemoteIrq = HwInfo->RemoteIrq;
-	// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason register
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
     RegMapPtr = (Ipc_RegMap *)(unsigned long)RegBaseAddressArray[HwInfo->Ipc_HwId];
     Ipc_Lld_IpEnableIrq(RegMapPtr, MailboxId, LocalIrq, IRQ_DISABLED);
     Ipc_Lld_IpEnableIrq(RegMapPtr, MailboxId, RemoteIrq, IRQ_DISABLED);
@@ -486,9 +486,9 @@ void Ipc_Lld_HwIrqDisable(Ipc_HwInfoType *HwInfo)
 void Ipc_Lld_HwIrqNotify(Ipc_HwInfoType *HwInfo)
 {
     uint8 MailboxId = HwInfo->SendMboxId;
-	// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason register
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
     Ipc_Lld_IpSetMboxIdToDataReg((Ipc_RegMap *)(unsigned long)RegBaseAddressArray[HwInfo->Ipc_HwId], MailboxId);
-	// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason register
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
     Ipc_Lld_IpGenerateDestIrq((Ipc_RegMap *)(unsigned long)RegBaseAddressArray[HwInfo->Ipc_HwId], MailboxId);
 }
 /** 
@@ -512,7 +512,7 @@ boolean Ipc_Lld_HwMboxIsRight(Ipc_HwInfoType *HwInfo)
     uint8 MailboxId = HwInfo->RecvMboxId;
     uint8 RemoteMbox = 0;
     boolean MboxIsOk = TRUE;
-	// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason register
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
     Ipc_Lld_IpGetMboxIdFromDataReg((Ipc_RegMap *)(unsigned long)RegBaseAddressArray[HwInfo->Ipc_HwId], MailboxId, &RemoteMbox);
     MboxIsOk = (RemoteMbox == MailboxId ? TRUE : FALSE);
     return MboxIsOk;
@@ -536,7 +536,7 @@ boolean Ipc_Lld_HwMboxIsRight(Ipc_HwInfoType *HwInfo)
 void Ipc_Lld_HwSendAck(Ipc_HwInfoType *HwInfo)
 {
     volatile uint8 MailboxId = HwInfo->RecvMboxId;
-	// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason register
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
     volatile Ipc_RegMap *RegMapPtr = (Ipc_RegMap *)(unsigned long)RegBaseAddressArray[HwInfo->Ipc_HwId];
     volatile Ipc_MailboxRegMap *Ipc_MailboxReg = (volatile Ipc_MailboxRegMap *)&(RegMapPtr->Ipc_MailboxReg[MailboxId]);
     dsb();
@@ -563,7 +563,7 @@ void Ipc_Lld_HwOpenMailbox(Ipc_HwInfoType *HwInfo)
 {
     if(HwInfo != NULL_PTR)
     {
-		// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason register
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
         Ipc_Lld_IpMailboxInit(
             (Ipc_RegMap *)(unsigned long)RegBaseAddressArray[HwInfo->Ipc_HwId],
             HwInfo->SendMboxId,
@@ -590,7 +590,7 @@ void Ipc_Lld_HwOpenMailbox(Ipc_HwInfoType *HwInfo)
  */
 void Ipc_Lld_HwCloseMailbox(Ipc_HwInfoType *HwInfo)
 {
-	// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason register
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
     Ipc_Lld_IpClearSource(
         (Ipc_RegMap *)(unsigned long)RegBaseAddressArray[HwInfo->Ipc_HwId],
         HwInfo->SendMboxId,
@@ -614,7 +614,7 @@ void Ipc_Lld_HwCloseMailbox(Ipc_HwInfoType *HwInfo)
  */
 void Ipc_Lld_HwGetIrqMailbox(const uint32 BaseAddress, uint8 IrqId, uint32 *IrqMbox)
 {
-	// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason register
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
     Ipc_Lld_IpGetIrqMbox((Ipc_RegMap *)(unsigned long)BaseAddress, IrqId, IrqMbox);
 }
 
@@ -636,6 +636,6 @@ void Ipc_Lld_HwGetIrqMailbox(const uint32 BaseAddress, uint8 IrqId, uint32 *IrqM
  */
 void Ipc_Lld_HwClearMboxIrq(const uint32 BaseAddress, uint8 IrqMbox)
 {
-	// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason register
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
     Ipc_Lld_IpCleaIrq((Ipc_RegMap *)(unsigned long)BaseAddress, IrqMbox);
 }

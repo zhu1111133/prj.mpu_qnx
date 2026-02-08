@@ -10,7 +10,7 @@ PYM_EXD := hobot_mcu_pym.o
 VPF_EXD := vio_mem_qnx.o
 STITCH_EXD := hobot_dev_stitch.o
 YNR_EXD := hobot_dev_ynr.o
-MIPI_EXD := hobot_mipi_dev.o hobot_mipi_dev_ops.o \
+MIPI_EXD :=  \
         hobot_mipi_csi_stl.o hobot_mipi_host_stl.o hobot_mipi_host_stl_qnx.o
 
 LPWM_EXD := hobot_lpwm_stl.o hobot_lpwm_stl_qnx.o

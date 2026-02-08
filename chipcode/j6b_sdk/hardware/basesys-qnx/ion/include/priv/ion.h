@@ -207,6 +207,9 @@ struct ion_device {
 	struct cache_ctrl cinfo;	/**< for ion dev cache ctrl */
 	struct ion_share_fd dev_share_fd;	/**< 记录最新的share fd值 */
 	uint32_t def_perm_flags;
+	osal_list_head_t share_labels;		/**< list of ion share label*/
+	osal_mutex_t share_label_lock;	/**< share handle mutex lock */
+	osal_mutex_t share_label_insert_lock;
 };
 
 /**
@@ -321,6 +324,7 @@ struct ion_buffer {
 	char task_comm[TASK_COMM_LEN];	/**< taskcomm of last client to reference this buffer in a handle, used for debugging */
 	pid_t hb_pid;					/**< pid of last client to reference this buffer in a handle, used for debugging*/
 	void *priv_buffer;			/**< the next buffer address for sram scatterlist.*/
+	char hb_label[ION_LABEL_LEN];
 #ifdef __QNX__
 	int32_t shm_fd;
 	shm_handle_t shm_hd;

@@ -92,7 +92,7 @@ void vio_test_utils_log_warpper(vio_test_log_level_e level, const char *format, 
 void normal_buf_info_print(const hb_vio_buffer_t *buf)
 {
 	if (buf != NULL) {
-		vio_dbg("normal pipe(%d)type(%d)frame(%d)time_stamp(%dms)plane(%d)buf_idx(%d)"
+		vio_dbg("normal pipe(%d)type(%d)frame(%d)time_stamp(%lums)plane(%d)buf_idx(%d)"
 		"water_mark_line %d w x h(%dx%d) add0 %p size %u add1 %p size %u\n",
 		buf->img_info.pipeline_id,
 		buf->img_info.data_type,

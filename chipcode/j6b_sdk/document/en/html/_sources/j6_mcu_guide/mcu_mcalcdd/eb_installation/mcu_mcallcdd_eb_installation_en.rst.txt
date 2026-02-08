@@ -183,7 +183,7 @@ Confirm the configuration in the `.gitconfig` file under your user account.
 Verifying Installation Success
 =====================================================================
 
-(1) Open the Software
+Open the Software
 ---------------------------------------------------------------------
 Double-click the EB Tresos Studio 29.3 shortcut.
 - If no errors occur, the installation was successful.
@@ -205,7 +205,7 @@ In this case, follow the activation steps again:
 
 Limit **Return** operations to three or fewer.
 
-(2) Import a Project 
+Import a Project
 ---------------------------------------------------------------------
 1. Copy the plugin package from the repository into the `plugin` directory of the installed EB path. You can import existing projects to verify whether the configuration, compilation, and other functionalities are working correctly.
 

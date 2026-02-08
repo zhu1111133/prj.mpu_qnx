@@ -686,7 +686,6 @@ int32_t vpu_prio_register_instance(hb_vpu_dev_t *dev, int32_t inst, int32_t prio
 	task_ctx->vpq = (void *)vpq;
 	INIT_WORK(&task_ctx->sched_work, vpu_prio_schedule_work);
 	task_ctx->event = TASK_EVENT_NONE;
-	osal_waitqueue_init(&task_ctx->event_wq);
 
 	osal_list_head_init(&task_ctx->cmd_pool);
 	osal_list_head_init(&task_ctx->report_cmds_list);
@@ -1017,6 +1016,7 @@ int32_t vpu_prio_init(hb_vpu_dev_t *dev)
 	for (i = 0; i < (int32_t)MAX_NUM_VPU_INSTANCE; i++) {
 		vpq->task_ctx[i].inst_idx = INVALID_INSTANCE_ID;
 		osal_spin_init(&vpq->task_ctx[i].task_lock);
+		osal_waitqueue_init(&vpq->task_ctx[i].event_wq);
 	}
 
 	osal_list_head_init(&vpq->process_cmds_list);

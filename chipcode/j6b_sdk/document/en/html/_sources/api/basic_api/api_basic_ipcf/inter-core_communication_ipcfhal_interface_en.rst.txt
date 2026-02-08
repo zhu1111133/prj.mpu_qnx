@@ -59,9 +59,9 @@ hb_ipcfhal_init
 
 [Return Value]
 
-- Success: 0.
+- success: =0.
 
-- Failure: !0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
+- Failure: !=0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
 
 ..
 
@@ -507,9 +507,9 @@ hb_ipcfhal_deinit
 
 [Return Value]
 
-- Success: 0.
+- success: =0.
 
-- Failure: !0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
+- Failure: !=0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
 
 ..
 
@@ -542,9 +542,9 @@ hb_ipcfhal_trans_err
 
 [Return Value]
 
-- Success: 0.
+- success: =0.
 
-- Failure: !0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
+- Failure: !=0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
 
 ..
 
@@ -579,9 +579,9 @@ hb_ipcfhal_get_version
 
 [Return Value]
 
-- Success: 0.
+- success: =0.
 
-- Failure: !0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
+- Failure: !=0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
 
 ..
 
@@ -611,9 +611,9 @@ HorizonHal_IPCF_Init
 
 [Return Value]
 
-- Success: 0.
+- success: =0.
 
-- Failure: !0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
+- Failure: !=0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
 
 ..
 
@@ -1048,9 +1048,9 @@ HorizonHal_IPCF_Deinit
 
 [Return Value]
 
-- Success: 0.
+- success: =0.
 
-- Failure: !0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
+- Failure: !=0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
 
 ..
 

@@ -7,7 +7,7 @@
     },
     "port_0": {
         "sensor_name": "dummy",
-        "calib_lname": "lib_CL_OX8GB_L121_067_L.so",
+        "calib_lname": "disable",
         "mipi": "disable",
         "sensor_addr": "0xFF",
         "sensor_mode": 5,

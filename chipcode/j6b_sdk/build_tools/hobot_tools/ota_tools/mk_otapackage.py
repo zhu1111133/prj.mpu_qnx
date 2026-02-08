@@ -485,7 +485,10 @@ class hb_ota_build(paral):
                         * (2*1024))
             if part["multi_img"]:  # for part like MCU
                 imgname = part["base_name"]
-                imgname += "_${board_name}_signed.img"
+                if part["multi_key"]:
+                    imgname += "_${board_name}%s_signed.img"
+                else:
+                    imgname += "_${board_name}_signed.img"
             elif part["multi_key"] or part["life_img"]:
                 imgname = part["base_name"]
                 imgname += "%s_signed.img"
@@ -506,7 +509,10 @@ class hb_ota_build(paral):
                 if part["nose_support"]:
                     imgname += "_${board_name}_nose.img"
                 else:
-                    imgname += "_${board_name}.img"
+                    if part["multi_key"]:
+                        imgname += "_${board_name}%s.img"
+                    else:
+                        imgname += "_${board_name}.img"
             elif part["multi_key"] or part["life_img"]:
                 imgname = part["base_name"]
                 imgname += "%s.img"

@@ -10,16 +10,16 @@ Configuration Classes
 +------------------+------------------------------------------------+
 |       Item       |                  Description                   |
 +==================+================================================+
-| Pre-compile time | All code and data is decided before the        |
+| Pre-compile time | All code and data are decided before the       |
 |                  | compiler runs                                  |
 +------------------+------------------------------------------------+
-| Link time        | No data is added when compiling a code, the    |
+| Link time        | No data is added when compiling code. The      |
 |                  | data is added from other modules by the linker |
 |                  | during the linking phase                       |
 +------------------+------------------------------------------------+
 | Post-build time  | The data used in the code is not added to the  |
-|                  | code after the compilation and linking is      |
-|                  | completed, but the code point to a flash       |
+|                  | code after the compilation and linking are     |
+|                  | completed, but the code points to a flash      |
 |                  | address by means of a pointer, and the data is |
 |                  | usually provide during the manufacture process |
 |                  | or at a later stage.                           |
@@ -69,15 +69,14 @@ EB Tresos Configurations
 ---------------------------------------------------------------------
 
 +-----------------------------------+-----------------------------------+
-| **Module Name**                   | *Pwm*                             |
+| **Module Name**                   | Pwm                               |
 +-----------------------------------+-----------------------------------+
 | **Module Description**            | Configuration of Pwm (Pulse Width |
 |                                   | Modulation) module.               |
 +-----------------------------------+-----------------------------------+
 | **Post-Build Variant Support**    | true                              |
 +-----------------------------------+-----------------------------------+
-| **Supported Config Variants**     | VARIANT-POST-BUILD,               |
-|                                   | VARIANT-PRE-COMPILE               |
+| **Supported Config Variants**     | VARIANT-POST-BUILD                |
 +-----------------------------------+-----------------------------------+
 
 1. **Container: wmChannelConfigSet**
@@ -105,11 +104,11 @@ EB Tresos Configurations
 |                         |                  |                                      |
 +-------------------------+------------------+--------------------------------------+
 | PwmChannel              | 1                | This container contains the          |
-|                         |                  | parameters for configuration the     |
+|                         |                  | parameters for configuring the       |
 |                         |                  | PwmChannel feature.                  |
 +-------------------------+------------------+--------------------------------------+
 | PwmModule               | 1                | This container contains the          |
-|                         |                  | parameters for configuration the     |
+|                         |                  | parameters for configuring the       |
 |                         |                  | Pwm running module.                  |
 +-------------------------+------------------+--------------------------------------+
 
@@ -126,7 +125,7 @@ EB Tresos Configurations
 | **Description** | Channel Id of the PWM channel.                      |
 |                 |                                                     |
 |                 | This value will be assigned to the symbolic name    |
-|                 | derived of the PwmChannel container short name.     |
+|                 | derived from the PwmChannel container short name.   |
 |                 |                                                     |
 +-----------------+-----------------+-----------------+-----------------+
 | **Multiplicit** | 1               |                 |                 |
@@ -192,7 +191,7 @@ EB Tresos Configurations
 | **Parent        | PwmChannel      |                 |                 |
 | Container**     |                 |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
-| **Description** | Path of configuring pwm parameters.                 |
+| **Description** | Configuration path for PWM parameters.              |
 +-----------------+-----------------+-----------------+-----------------+
 |**Multiplicity** | 0..\*           |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
@@ -234,7 +233,7 @@ EB Tresos Configurations
 | **Dependency**   | None                       |         |           |
 +------------------+----------------------------+---------+-----------+
  
-1.2.2 **参数： PwmCoreId**
+1.2.2 **Parameter: PwmCoreId**
 
 +------------------+----------------------------+---------+-----------+
 | **Name**         | PwmCoreId                  |         |           |
@@ -324,7 +323,7 @@ EB Tresos Configurations
 +------------------+----------------------------+---------+-----------+
 | **Type**         | EcucIntegerParamDef        |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Range**        | [0 .. 15]                  |         |           |
+| **Range**        | [0 .. 255]                 |         |           |
 +------------------+----------------------------+---------+-----------+
 | **Default        | 0                          |         |           |
 | value**          |                            |         |           |
@@ -349,7 +348,7 @@ EB Tresos Configurations
 +------------------+----------------------------+---------+-----------+
 | **Type**         | EcucBooleanParamDef        |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Range**        | ture or false              |         |           |
+| **Range**        | true or false              |         |           |
 +------------------+----------------------------+---------+-----------+
 | **Default        | false                      |         |           |
 | value**          |                            |         |           |
@@ -452,9 +451,9 @@ EB Tresos Configurations
 +------------------+----------------------------+---------+-----------+
 | **Type**         | EcucBooleanParamDef        |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Range**        | ture or false              |         |           |
+| **Range**        | true or false              |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Default        | ture                       |         |           |
+| **Default        | true                       |         |           |
 | value**          |                            |         |           |
 +------------------+----------------------------+---------+-----------+
 | **Scope**        | local                      |         |           |
@@ -503,9 +502,9 @@ EB Tresos Configurations
 +------------------+----------------------------+---------+-----------+
 | **Type**         | EcucBooleanParamDef        |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Range**        | ture or false              |         |           |
+| **Range**        | true or false              |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Default        | ture                       |         |           |
+| **Default        | true                       |         |           |
 | value**          |                            |         |           |
 +------------------+----------------------------+---------+-----------+
 | **Scope**        | local                      |         |           |
@@ -552,7 +551,7 @@ EB Tresos Configurations
 +------------------+------------------------------+---------+-----------+
 | **Type**         | EcucBooleanParamDef          |         |           |
 +------------------+------------------------------+---------+-----------+
-| **Range**        | ture or false                |         |           |
+| **Range**        | true or false                |         |           |
 +------------------+------------------------------+---------+-----------+
 | **Default        | false                        |         |           |
 | value**          |                              |         |           |
@@ -650,7 +649,7 @@ EB Tresos Configurations
 +------------------+----------------------------+---------+-----------+
 | **Type**         | EcucBooleanParamDef        |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Range**        | ture or false              |         |           |
+| **Range**        | true or false              |         |           |
 +------------------+----------------------------+---------+-----------+
 | **Default        | false                      |         |           |
 | value**          |                            |         |           |
@@ -668,7 +667,7 @@ EB Tresos Configurations
 | **Parent         | PwmGeneral                 |         |           |
 | Container**      |                            |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Description**  | No used, set as default ture.                    |
+| **Description**  | No used, set as default true.                    |
 +------------------+----------------------------+---------+-----------+
 | **Multiplicity** | 1                          |         |           |
 +------------------+----------------------------+---------+-----------+
@@ -676,7 +675,7 @@ EB Tresos Configurations
 +------------------+----------------------------+---------+-----------+
 | **Range**        | --                         |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Default        | ture                       |         |           |
+| **Default        | true                       |         |           |
 | value**          |                            |         |           |
 +------------------+----------------------------+---------+-----------+
 | **Scope**        | local                      |         |           |
@@ -795,7 +794,7 @@ EB Tresos Configurations
 +------------------+----------------------------+---------+-----------+
 | **Type**         | EcucBooleanParamDef        |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Range**        | ture or false              |         |           |
+| **Range**        | true or false              |         |           |
 +------------------+----------------------------+---------+-----------+
 | **Default        | false                      |         |           |
 | value**          |                            |         |           |
@@ -869,9 +868,9 @@ EB Tresos Configurations
 +------------------+----------------------------+---------+-----------+
 | **Type**         | EcucBooleanParamDef        |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Range**        | ture or false              |         |           |
+| **Range**        | true or false              |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Default        | false, but recommend ture  |         |           |
+| **Default        | false, but recommend true  |         |           |
 | value**          |                            |         |           |
 +------------------+----------------------------+---------+-----------+
 | **Scope**        | local                      |         |           |
@@ -896,7 +895,7 @@ EB Tresos Configurations
 +-----------------+-----------------+-----------------+-----------------+
 | **Range**       | true or false   |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
-| **Default       | false, but recommend ture         |                 |
+| **Default       | false, but recommend true         |                 |
 | value**         |                                   |                 |
 +-----------------+-----------------+-----------------+-----------------+
 | **Scope**       | local           |                 |                 |
@@ -920,7 +919,7 @@ EB Tresos Configurations
 +----------------+--------------------------+--------+----------------+
 | **Range**      | true or false            |        |                |
 +----------------+--------------------------+--------+----------------+
-| **Default      | false, but recommend ture         |                |
+| **Default      | false, but recommend true         |                |
 | value**        |                                   |                |
 +----------------+--------------------------+--------+----------------+
 | **Scope**      | local                    |        |                |

@@ -39,21 +39,22 @@ File Relationship Diagram
 Description
 ---------------------------------------------------------------------
 
-This architecture design specifies the functionality, API and the configuration of the AUTOSAR basic software module PORT driver.
-This driver specification is applicable for on-chip ports and port pins.
-This module should provide services for initializing the entire port structure of the microcontroller. Many ports and port pins can be assigned to various functions.
+This architecture design specifies the function, API and configuration of AUTOSAR MCAL PORT module driver.
 
-For example: DIO, SPI, PWM, CAN, LIN, etc.
+This driver specification applies to on-chip ports and port pins, and should provide services for initializing the entire port structure of the microcontroller.
+Assign various functions to ports and port pins.
 
-Therefore, the overall configuration and initialization of this port structure should be performed. The configuration and mode of these port pins depend on the microcontroller and ECU.
+For example: DIO, SPI, PWM, CAN, UART, etc.
 
-Port initialization data should be written to each port as efficiently as possible.
+The specific requirements are as follows:
 
-The port driver module should complete the overall configuration and initialization of the port structure used in the DIO driver module. Therefore, the DIO driver works on pins and ports configured by the PORT driver.
+1. PORT shall conduct overall configuration and initialization of the port structure according to the requirements of the microcontroller and ECU, and configure the mode and characteristics of the pins.
 
-The following diagram shows the functionality of the PORT driver in the MCAL software layer and the structure of the PORT driver and DIO driver.
+2. PORT driver should write initialization data into each port register as efficiently as possible.
 
-The structural diagram below is from the AUTOSAR_SWS_PortDriver.pdf.
+3. PORT needs to complete the overall configuration and initialization of the port structure used in the DIO driver module. The work of the DIO driver will depend on the pins and ports configured by the PORT driver.
+
+The following figure shows the functions of the PORT driver and the structure of the PORT driver and DIO driver. It comes from the AUTOSAR_SWS_PortDriver document.
 
 .. image:: media_en/image1.png
     :align: center

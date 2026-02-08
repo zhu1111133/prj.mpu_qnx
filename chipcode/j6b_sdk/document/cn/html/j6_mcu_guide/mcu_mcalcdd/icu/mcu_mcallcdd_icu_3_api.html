@@ -522,6 +522,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -621,11 +628,11 @@ File</strong></p></td>
 <td><p><strong>Imported Type</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 </tbody>
@@ -767,8 +774,7 @@ edge has been
 detected since
 the last call
 of
-Icu_
-GetInputState
+Icu_GetInputState
 or Icu_Init  .</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description:</strong></p></td>
@@ -843,8 +849,7 @@ ICU input
 signal.</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p>I
-CU_FALLING_EDGE</p></td>
+<td><p>ICU_FALLING_EDGE</p></td>
 <td><p>–</p></td>
 <td><p>An appropriate
 action shall be
@@ -1332,10 +1337,7 @@ driver.</p></td>
 <td><p>Icu_DeInit</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax:</strong></p></td>
-<td><p>void Icu_DeInit(</p>
-<p>void</p>
-<p>)</p>
-</td>
+<td><p>void Icu_DeInit(void)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service ID[hex]:</strong></p></td>
 <td><p>0x01</p></td>
@@ -1517,7 +1519,7 @@ according to ICU050)</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters (in):</strong></p></td>
 <td><p>WakeupSource</p></td>
-<td><p>Informatin on wakeup
+<td><p>Information on wakeup
 source to be checked.
 The associated ICU
 channel can be
@@ -1538,7 +1540,7 @@ configuration data.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description:</strong></p></td>
-<td><p>Checks if awakeup
+<td><p>Checks if wakeup
 capable ICU channel
 is the source for a
 wakeup event and
@@ -1762,6 +1764,7 @@ via:</strong></p></td>
 <td><p>Icu_InputStateType
 Icu_GetInputState(
 Icu_ChannelType
+Channel
 )</p></td>
 <td></td>
 </tr>
@@ -1774,8 +1777,8 @@ Icu_ChannelType
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Reentrancy:</strong></p></td>
-<td><p><em>Reentrant (limited
-according to ICU050)</em></p></td>
+<td><p>Reentrant (limited
+according to ICU050)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters (in):</strong></p></td>
@@ -1973,9 +1976,8 @@ given channel.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax:</strong></p></td>
 <td><p>Icu_IndexType
-I
-cu_GetTimestampIndex(
-Icu_ChannelType
+Icu_GetTimestampIndex
+(Icu_ChannelType
 Channel
 )</p></td>
 <td></td>
@@ -2756,7 +2758,7 @@ is called</p>
 parameter
 NotifyInterval
 is invalid
-(e.g.”0”,
+(e.g.’0’,
 NotifyInterval
 &lt; 1)</p>
 </td>

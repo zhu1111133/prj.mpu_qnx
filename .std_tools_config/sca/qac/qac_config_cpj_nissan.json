@@ -1,5 +1,6 @@
 {
     "SYNC_BUILD_LOG_FILE": "build/cpj_nissan/compile_commands_combined.json",
+    "COMPILE_COMMANDS": "build/cpj_nissan/compile_commands_combined.json",
     "cpj_nissan_C_full": {
         "QAC_PROJECT_PATH": "build/cpj_nissan_C_full/qac"
     },

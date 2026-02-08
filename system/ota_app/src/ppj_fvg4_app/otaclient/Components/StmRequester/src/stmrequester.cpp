@@ -221,7 +221,17 @@ void StmRequester::funcSystemModeChangeReq(Message& msg)
     //     }
     // }
 
-    Log_Info(m_paraRef.log) << "request stm to change system mode";
+    if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kSWUpdate) {
+        Log_Info(m_paraRef.log) << "request stm to change system mode to update";
+        OtaPersistence::setSystemMode(m_paraRef.persistence, 0);        
+    }
+    else if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kNormal) {
+        Log_Info(m_paraRef.log) << "request stm to change system mode to nomal";
+        OtaPersistence::setSystemMode(m_paraRef.persistence, 1);        
+    }
+    else {
+        Log_Error(m_paraRef.log) << "request stm to change to unknown system mode ";
+    }
     // bool isError{false};
     // ara::sm::SysModeType mode = ara::sm::SysModeType::kSysModeNormal;
     // if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kSWUpdate) {
@@ -423,7 +433,8 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     // std::ignore = m_ecu_resetProxy->CustomResetRequest.Set(set_SysMode);
     
     // ECU reset temp solution for SW install post steps
-    Log_Info(m_paraRef.log) << "Request reset.";
+    Log_Info(m_paraRef.log) << "Sleep 1s and request reset.";
+    std::this_thread::sleep_for(std::chrono::seconds(1));
     system("reboot");
 }
 

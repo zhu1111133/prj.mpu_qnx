@@ -2,16 +2,15 @@
 
 Pinctrl User Guide
 ========================================================
+The J6B chip contains 2 sys modules with software-controllable pins. According to user requirements, these pins can be configured for function multiplexing, attribute settings, and voltage domain configuration.
 
-The J6B chip contains software-controllable pins in two systems. Based on user needs, these pins can be configured for function multiplexing, attribute settings, and voltage domain settings.
+**Pinmux Function**
 
-**Pinmux Functionality**
+Pins in the SoC can be set to different functions. Through pinmux configuration, each pin can be assigned the required function as needed. Each pin supports four selectable multiplexing functions.
 
-The pins in the SoC can be configured for different functions. Through pinmux settings, each pin can be assigned a specific function as needed by the user. Each pin supports four multiplexed function options.
+**Pinconf Function**
 
-**Pinconf Functionality**
-
-The pins in the SoC can be configured with various states. The supported attributes are:
+Pins in the SoC can be set to different states, supporting the following attributes:
 
 +-------------------+
 | Attribute Name    |
@@ -29,15 +28,14 @@ The pins in the SoC can be configured with various states. The supported attribu
 | Slew Rate         |
 +-------------------+
 
-**IO-domain Functionality**
+**IO-Domain Function**
 
-There are two voltage domains in J6X Acore: 1.8V and 3.3V. Different pins must operate under the appropriate voltage domain. The hardware manual groups pins into power groups, and each group controls a set of pins.
-
+In the J6X Acore, there are two voltage domains: 1.8V and 3.3V. Different pins must operate in the appropriate voltage domain. The datasheet groups pins into power groups, where each power group controls a set of pins.
 
 Source Code Description
------------------------------------------------------------------
+-----------------------------
 
-The `pinctrl-hobot.c` file contains the main logic code for all J6X series pinctrl modules. It registers the J6X pinctrl device with the pinctrl core and provides the registration logic for J6X pinctrl devices.
+The file pinctrl-hobot.c contains the main logic code for all J6X series pinctrl, registers the J6X pinctrl device with the pinctrl subsystem, and provides registration for the J6X pinctrl device.
 
 .. code:: shell
 
@@ -46,21 +44,21 @@ The `pinctrl-hobot.c` file contains the main logic code for all J6X series pinct
     hardware/basesys-qnx/pinctrl/resmgr/include/pinctrl-hobot.h     #Pinctrl driver header file.
 
 
-The `pinctrl-hobot-j6b.c` file contains all the pins, pin groups, and pin function information for J6B.
+The file pinctrl-hobot-j6b.c contains all pin, pin group, and pin function information for J6B.
 
 .. code:: shell
 
     /* Path */
-    hardware/basesys-qnx/pinctrl/resmgr/src/pinctrl-hobot-j6b.c     # J6B driver data.
+    hardware/basesys-qnx/pinctrl/resmgr/src/pinctrl-hobot-j6b.c     # J6B driver data code
 
 
-Pinctrl Driver Description
------------------------------------------------------------------------
+pinctrl Driver Usage Instructions
+----------------------------------------
 
-Pinmux and Pinconf Settings
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Pinmux and Pinconf Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The pinmux and pinconf settings are typically configured in the Device Tree (DTS) as shown below:
+Pinmux and pinconf settings are typically configured in the device DTS, as shown below:
 
 .. code:: c
 
@@ -107,7 +105,7 @@ The pinmux and pinconf settings are typically configured in the Device Tree (DTS
         };
     };
 
-**Pinconf Supported Attributes and Corresponding DTS Keywords**
+**Pinconf supported attributes and corresponding keywords in the device tree**
 
 ===================== ====================================
 Keyword               Attribute
@@ -124,27 +122,25 @@ input-schmitt-enable  Schmitt trigger enabled.
 input-schmitt-disable Schmitt trigger disabled.
 ===================== ====================================
 
-Voltage Domain Settings
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Voltage Domain Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+The configuration of pin IO-domain directly affects the normal operation of modules. Incorrect voltage domain settings may damage components and render the circuit board inoperable.
 
-The io-domain configuration for pins directly affects the proper operation of the module. Incorrect voltage domain settings may even damage components and render the circuit board non-functional.
+Based on previous bring-up experience, the following practical guidelines are provided to ensure consistency between hardware voltage values and software IO-domain settings:
 
-Based on previous bring-up support experience, the following practical steps are recommended to ensure consistency between hardware voltage values and software io-domain settings:
+1. First, responsible personnel for hardware and software of each module should coordinate to confirm the applicable IO-domain range for relevant pins in the module, ensuring requirement consistency, and provide reference values in the "Pin IO-Domain Configuration Manual"; (document name for reference only)
 
-1. Hardware and software owners of each module should align to confirm the applicable io-domain range for the relevant pins in the module, ensuring consistent requirements. The reference values should then be documented in the Pin I/O Domain Configuration Manual (document name for reference only).
+2. Then, based on the information confirmed in step one, perform corresponding IO-domain settings in the device tree;
 
-2. Based on the confirmed information from step 1, configure the corresponding io-domain settings in the Device Tree (DTS).
+3. After completing step two, capture the IO-domain values of all pins on the prototype board, fill these measured values into the actual value section of the "Pin IO-Domain Configuration Manual", and identify any discrepancies (gaps);
 
-3. After configuration, collect the actual io-domain values of all pins on a sample board and fill these values into the `actual value` section of the Pin I/O Domain Configuration Manual to identify any gaps.
-
-4. Since in J6X, a group power setting controls a group of pins, the configuration of one pin may affect other pins in the same group. Therefore, conduct alignment meetings to review and resolve the gaps identified in step 3 until all inconsistencies are addressed.
-
+4. Since in J6X, one group power controls a set of pins, the setting of one pin may affect other pins in the same group. Therefore, hold alignment meetings to discuss and fix the gaps identified in step three until all gaps are eliminated.
 
 Pinctrl Node Reference Configuration
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-The Device Tree (DTS) file for the pinctrl of J6B Acore is located at: hbbin/qnxdts/hobot-pinctrl-j6b.dtsi.
-In the `pinctrl` node, a group of pins is organized together. Each node contains multiple sub-nodes. The first sub-node, `pinmux`, includes pin multiplexing information—where `function` indicates the function assigned to the multiplexed pins, and `pins` lists the pins required for that function. The second sub-node, `pinconf`, includes pin configuration details (this sub-node can be omitted if using default values). In the `pinconf` node, `"pins"` specifies the pins to be configured, and each `pinconf\_\*` entry defines the configuration parameters, such as drive strength, pull-up/pull-down settings, voltage mode, etc.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The pinctrl device tree file path for J6B Acore is hbbin/qnxdts/hobot-pinctrl-j6b.dtsi.
+In the pinctrl node, a group of pins is combined together. Each node's configuration contains multiple sub-nodes. The first sub-node "pinmux" includes pin multiplexing information, where "function" indicates the function of the multiplexed pin, and "pins" indicates the pins required under this multiplexing function. The second sub-node "pinconf" includes pin configuration information (the pinconf node can be omitted if using default values). "pins" indicates the pins to be configured, and "pinconf_*" represents the configuration content, mainly including drive strength, pull-up/down, voltage mode, etc.
 
 .. code:: c
 
@@ -184,7 +180,7 @@ In the `pinctrl` node, a group of pins is organized together. Each node contains
 
 **Node Reference**
 
-Before using the `pinctrl` interface in the driver, the corresponding `pinctrl` node must be configured in the Device Tree (DTS). When the driver calls the `probe` function, the `default` pinctrl group will be applied to the registers. Other pinctrl groups must be explicitly called in the code to switch and use them.
+Before a driver uses pinctrl interfaces, corresponding pinctrl nodes must be configured in the DTS. When the driver calls the probe function, the pinctrl configuration corresponding to "default" will be programmed into the registers. Other configuration groups need to be explicitly called and switched in code.
 
 .. code:: c
 
@@ -208,15 +204,13 @@ To explicitly switch `pinctrl` states, use the `devm_pinctrl_set` API.
     */
    int32_t devm_pinctrl_set(int32_t index, const char *state)
 
+Pinctrl Debugfs Usage Instructions
+-------------------------------------
 
+**Pin Information Query**
 
-Pinctrl Debugfs Description
----------------------------------------------------------------------------
-
-**Query Pin Information**
-
-**/sys/kernel/debug//pinctrl-devices**
-View all pinctrl devices and check if `pinmux` and `pinconf` are used.
+**/sys/kernel/debug/pinctrl-devices**
+View which pinctrl devices exist in the system and whether the pinmux and pinconf modules are used.
 
 .. code:: shell
 
@@ -227,7 +221,7 @@ View all pinctrl devices and check if `pinmux` and `pinconf` are used.
 
 **/sys/kernel/debug/pinctrl/pinctrl-handles**
 
-View the mapping of already requested pin configurations.
+View pin configuration mappings that have been requested.
 
 .. code:: shell
 
@@ -247,9 +241,9 @@ View the mapping of already requested pin configurations.
 
     ...
 
-**/sys/kernel/debug//pinctrl/pinctrl-maps**
+**/sys/kernel/debug/pinctrl/pinctrl-maps**
 
-View used pin maps, including the controller, device, current pinctrl state, pin group, and functional assignment.
+View used pin maps, including the controller each used pin belongs to, which devices are using it, its pinctrl state, pin group, and its multiplexed function.
 
 .. code:: shell
 
@@ -286,9 +280,9 @@ View used pin maps, including the controller, device, current pinctrl state, pin
 
     ...
 
-**/sys/kernel/debug//<pinctrl_dev>/pinconf-pins**
+**/sys/kernel/debug/<pinctrl_dev>/pinconf-pins**
 
-View each pin’s register address/value for both `pinmux` and `pinconf`, and its voltage conversion capability and level.
+View information for each pin, including register address and value for pinmux, register address and value for pinconf, whether voltage conversion is supported, and voltage value.
 
 .. code:: shell
 
@@ -351,9 +345,9 @@ View each pin’s register address/value for both `pinmux` and `pinconf`, and it
     pin 53 (PERI_RSTO): type 3, pwr 0, funs:(51,53,53,1,), mux(25009134: 3), cfg(250080e4: 52), pwr(25009040: 0)
     pin 54 (GNSS_INT): type 3, pwr 0, funs:(52,53,53,1,), mux(25009138: 3), cfg(250080e8: 32), pwr(25009040: 0)
 
-**/sys/kernel/debug//<pinctrl_dev>/pinconf-groups**
+**/sys/kernel/debug/<pinctrl_dev>/pinconf-groups**
 
-View each pin's electrical attributes: pull-up/down, input enable, Schmitt trigger, slew rate, etc.
+View electrical attribute configurations for each pin group, such as pull-up/down, input enable, Schmitt trigger, slew rate, etc.
 
 .. code:: shell
 
@@ -416,9 +410,9 @@ View each pin's electrical attributes: pull-up/down, input enable, Schmitt trigg
     53 (peri_peri_rsto): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
     54 (peri_gnss_int): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
 
-**/sys/kernel/debug//<pinctrl_dev>/pingroups**
+**/sys/kernel/debug/<pinctrl_dev>/pingroups**
 
-View configurations within each pin group (each pin in J6X is a group).
+View pin configurations within each pin group. In J6X, each pin forms its own group.
 
 .. code:: shell
 
@@ -653,7 +647,7 @@ Group pins by function.
 
 **/sys/kernel/debug//<pinctrl_dev>/pinmux-pins**
 
-Check which pins are occupied, whether by MUX or GPIO.
+View which pins are occupied, whether occupied by MUX or GPIO.
 
     cat /sys/kernel/debug/pinctrl@25009000-peri/pinmux-pins
     Pinmux settings per pin
@@ -714,10 +708,9 @@ Check which pins are occupied, whether by MUX or GPIO.
     pin 53 (PERI_RSTO): (MUX UNCLAIMED) (GPIO UNCLAIMED)
     pin 54 (GNSS_INT): (MUX UNCLAIMED) (GPIO UNCLAIMED)
 
-**/sys/kernel/debug//<pinctrl_dev>/pinmux-select**
+**/sys/kernel/debug/<pinctrl_dev>/pinmux-select**
 
-You can use the `pinmux-functions` node to query each pin's group and function.  
-Use the `pinmux-select` node to set `pinmux` via group name and function name.
+Query the group and function of each pin via the pinmux-functions node, and set pinmux through the pinmux-select node using parameters group name and func name.
 
 .. code:: shell
 
@@ -727,7 +720,7 @@ Use the `pinmux-select` node to set `pinmux` via group name and function name.
 
 **/sys/kernel/debug//<pinctrl_dev>/pins**
 
-View each pin’s name and its corresponding GPIO pin number.
+View information for each pin, including pin name and corresponding GPIO pin.
 
 .. code:: shell
 

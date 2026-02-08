@@ -349,7 +349,7 @@ static BOOL allocateFrameBuffer(ComponentImpl * com)
 	if (AllocateDecFrameBuffer(ctx->handle,
 		&ctx->videoDecConfig, compressedNum, linearNum,
 		ctx->pFrame, ctx->pFbMem, &ctx->framebufStride) == FALSE) {
-		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to AllocateDecFrameBuffer()\n",
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to AllocateDecFrameBuffer()\n",
 			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
@@ -392,7 +392,7 @@ static BOOL allocateIntResChangedFrameBuffer(ComponentImpl* com,
 	if (AllocateDecFrameBuffer(ctx->handle, &ctx->videoDecConfig,
 		(fbcIndex >= 0 ? 1U : 0U), (linearIndex >= 0 ? 1U : 0U), intResChangedFbs,
 		intResChangedMem, &intResChangedStride) == FALSE) {
-		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to AllocateDecFrameBuffer().\n",
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to AllocateDecFrameBuffer().\n",
 			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
@@ -987,7 +987,7 @@ static BOOL VideoDecCheckBufValidRenderer(ComponentImpl * com, PortContainer * d
 		return TRUE;
 	}
 
-	VLOG(INFO, "%s[core%02d]%02d Invalid output buffer information: Buffer type=%d, "
+	VLOG(TRACE, "%s[core%02d]%02d Invalid output buffer information: Buffer type=%d, "
 		"Virtual addr=%p, Physical addr=0x%llx, Size=%u.\nThe right buffer information "
 		"should be Buffer type=%d, Virtual addr=%p, Physical addr=0x%llx, Size=%u.\n",
 		FILE_TAG, com->coreIdx, com->instIdx, buffer->type, buffer->vframe_buf.vir_ptr[0],

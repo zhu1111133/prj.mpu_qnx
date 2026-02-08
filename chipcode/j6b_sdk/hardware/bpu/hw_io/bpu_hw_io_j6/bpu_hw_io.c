@@ -233,7 +233,7 @@ static int32_t bpu_ipc_init(bpu_core_hw_inst_t *core)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
 	if (IS_ERR(tx)) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
-		bpu_dev_err(core->host, "no bpu ipc channel find %d\n", PTR_ERR(tx));
+		bpu_dev_err(core->host, "no bpu ipc channel find %ld\n", PTR_ERR(tx));
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
 		return PTR_ERR(tx);
@@ -943,7 +943,7 @@ static int32_t bpu_core_monitor_enable(bpu_core_hw_inst_t *core)
 			if (ret < 0) {
 				bpu_core_hp_iommu_unmap(host_core, tmp_monitor->id_info_map_base, tmp_monitor->id_info_size);
 				osal_free(tmp_monitor);
-				bpu_dev_err(host_core, "bpu core hw io create mem heap failed[0x%llx]\n", core->mem_heap_size);
+				bpu_dev_err(host_core, "bpu core hw io create mem heap failed[0x%x]\n", core->mem_heap_size);
 				return ret;
 			}
 		}
@@ -1766,7 +1766,7 @@ static int32_t bpu_core_hw_cancel_task(const bpu_core_hw_inst_t *core,
 	osal_complete_reinit(&tmp_monitor->cancel_comp);
 	ret = bpu_core_message_ctrl_send(core, (uint32_t)BPU_FW_CANCEL_TASK, task_info->id);
 	if (ret < 0) {
-		bpu_dev_err(host_core, "bpu core cancel task hw id(%d) failed\n", task_info->id);
+		bpu_dev_err(host_core, "bpu core cancel task hw id(%lu) failed\n", task_info->id);
 		return ret;
 	}
 	(void)osal_complete_wait_uninterruptible_timeout(&tmp_monitor->cancel_comp, HZ / 100);
@@ -1810,7 +1810,7 @@ static int32_t bpu_core_hw_triger_task_debug(const bpu_core_hw_inst_t *core,
 	osal_complete_reinit(&tmp_monitor->task_debug_comp);
 	ret = bpu_core_message_ctrl_send(core, (uint32_t)BPU_FW_DEBUG_TASK, task_info->id);
 	if (ret < 0) {
-		bpu_dev_err(host_core, "bpu core trigger task debug hw id(%d) failed\n", task_info->id);
+		bpu_dev_err(host_core, "bpu core trigger task debug hw id(%lu) failed\n", task_info->id);
 		return ret;
 	}
 	(void)osal_complete_wait_uninterruptible_timeout(&tmp_monitor->task_debug_comp, HZ / 100);
@@ -1908,7 +1908,7 @@ static int32_t bpu_core_message_send(const bpu_core_hw_inst_t *core,
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
 	ret = hb_ipc_acquire_buf(ipc_instance_num, J6_BPU_IPC_CHAN, len, (uint8_t **)&ipc_buf);
 	if (ret != 0) {
-		bpu_dev_err(host_core,"Remote ipc is not ready retry %d time \n");
+		bpu_dev_err(host_core,"Remote ipc is not ready\n");
 		bpu_dev_err(host_core, "bpu core hw io alloc ipc buff failed\n");
 		return (-1);
 	}
@@ -2300,7 +2300,7 @@ static int32_t bpu_core_hw_cmd(bpu_core_hw_inst_t *core, uint32_t cmd, uint64_t 
 					if (tmp_task->user_id == user_id) {
 						ret = bpu_core_hw_cancel_task(core, tmp_task);
 						if (ret < 0) {
-							bpu_dev_err(host_core, "To Cancel bpu task[%d] failed when user exit]\n", tmp_task->user_id);
+							bpu_dev_err(host_core, "To Cancel bpu task[%lu] failed when user exit]\n", tmp_task->user_id);
 						}
 					}
 				}

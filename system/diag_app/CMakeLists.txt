@@ -102,7 +102,8 @@ if(QNX)
         ${HR_SDK_BUILT_INCLUDES_DIR} 
         $ENV{QNX_TARGET}/aarch64le/usr/include
         ${J6B_SDK_PATH}/install/usr/include 
-      )
+    )
+
 endif(QNX)
 
 TARGET_LINK_DIRECTORIES(
@@ -119,7 +120,8 @@ if(QNX)
     TARGET_LINK_DIRECTORIES(${PROJECT_NAME} PUBLIC
         ${HR_SDK_BUILT_LIBS_DIR}
         ${J6B_SDK_PATH}/install/aarch64le/lib 
-      )
+    )
+
 endif(QNX)
 
 add_library(acl INTERFACE)

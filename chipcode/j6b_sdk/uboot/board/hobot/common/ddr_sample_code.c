@@ -23,6 +23,7 @@ typedef enum {
     DDR_SRC_ID,
     SCP_SRC_ID,
     SBL_SRC_ID,
+    HSM_SRC_ID,
     OS_SRC_ID = 0xf,
     MAX_SRC_ID,
 } ResetSrcIdType;
@@ -42,6 +43,7 @@ typedef enum {
 #define RESET_REASON_SRC_OS          RESET_REASON_SRC(OS_SRC_ID)
 #define RESET_REASON_SRC_SCP         RESET_REASON_SRC(SCP_SRC_ID)
 #define RESET_REASON_SRC_SBL         RESET_REASON_SRC(SBL_SRC_ID)
+#define RESET_REASON_SRC_HSM         RESET_REASON_SRC(HSM_SRC_ID)
 
 
 /**
@@ -78,8 +80,44 @@ static uint32_t ddr_could_reset_micron_pstore_reboot_reason[] = {
 	(RESET_REASON_SRC_FIRMWARE | RESET_REASON_REBOOT), 	/* freboot */
 	(RESET_REASON_SRC_OPTEE | RESET_REASON_REBOOT), 	/* oreboot */
 	(RESET_REASON_SRC_UBOOT | RESET_REASON_REBOOT), 	/* ureboot */
-	(RESET_REASON_SRC_UBOOT | RESET_REASON_PANIC), 		/* upanic */
 	(RESET_REASON_SRC_OS | RESET_REASON_REBOOT), 		/* kreboot */
+};
+
+static uint32_t known_reset_reason[] = {
+	(RESET_REASON_SRC_HW | RESET_REASON_POR),		/* poweroff */
+	(RESET_REASON_SRC_HW | RESET_REASON_HWRESET),		/* hwreset */
+	(RESET_REASON_SRC_DDR | RESET_REASON_TRAINFAIL),	/* ddrtrainfail */
+	(RESET_REASON_SRC_HW | RESET_REASON_WDT),		/* pmicwdt */
+	(RESET_REASON_SRC_MCU | RESET_REASON_REBOOT),		/* mreboot */
+	(RESET_REASON_SRC_MCU | RESET_REASON_PANIC),		/* mpanic */
+	(RESET_REASON_SRC_MCU | RESET_REASON_WDT),		/* mwdt */
+	(RESET_REASON_SRC_MCU | RESET_REASON_HEART_LOST),	/* mhlost */
+	(RESET_REASON_SRC_MCU | RESET_REASON_FCHM),		/* mfchm */
+	(RESET_REASON_SRC_SCP | RESET_REASON_DEEPSLEEP),	/* deepsleep */
+	(RESET_REASON_SRC_SCP | RESET_REASON_LIGHTSLEEP),	/* lightsleep */
+	(RESET_REASON_SRC_SCP | RESET_REASON_REBOOT),		/* scpreboot */
+	(RESET_REASON_SRC_SPL | RESET_REASON_REBOOT),		/* splreboot */
+	(RESET_REASON_SRC_SPL | RESET_REASON_PANIC),		/* splpanic */
+	(RESET_REASON_SRC_FIRMWARE | RESET_REASON_REBOOT),	/* freboot */
+	(RESET_REASON_SRC_FIRMWARE | RESET_REASON_PANIC),	/* fpanic */
+	(RESET_REASON_SRC_OPTEE | RESET_REASON_REBOOT),		/* oreboot */
+	(RESET_REASON_SRC_OPTEE | RESET_REASON_PANIC),		/* opanic */
+	(RESET_REASON_SRC_UBOOT | RESET_REASON_REBOOT),		/* ureboot */
+	(RESET_REASON_SRC_UBOOT | RESET_REASON_PANIC),		/* upanic */
+	(RESET_REASON_SRC_OS | RESET_REASON_REBOOT),		/* kreboot */
+	(RESET_REASON_SRC_OS | RESET_REASON_PANIC),		/* kpanic */
+	(RESET_REASON_SRC_SCP | RESET_REASON_BIST),		/* lmbistfail */
+	(RESET_REASON_SRC_FIRMWARE | RESET_REASON_BIST),	/* lmbistfail */
+	(RESET_REASON_SRC_SBL | RESET_REASON_PANIC),		/* sblpanic */
+	(RESET_REASON_SRC_SBL | RESET_REASON_IMAGEERR),		/* sblimageerr */
+	(RESET_REASON_SRC_SBL | RESET_REASON_REBOOT),		/* sblreboot */
+	(RESET_REASON_SRC_HW | RESET_REASON_FCHM_HARD),		/* fchmhard */
+	(RESET_REASON_SRC_MCU | RESET_REASON_BDISO),		/* mbdiso */
+	(RESET_REASON_SRC_SCP | RESET_REASON_OFFSLEEP),		/* offsleep */
+	(RESET_REASON_SRC_SCP | RESET_REASON_MAINREBOOT),	/* mainreboot */
+	(RESET_REASON_SRC_SCP | RESET_REASON_INVALIDTEMP),	/* invalidtemp */
+	(RESET_REASON_SRC_HSM | RESET_REASON_PANIC),		/* hsmpanic */
+	(RESET_REASON_SRC_HSM | RESET_REASON_FCHM),		/* hsmfchm */
 };
 
 typedef struct {
@@ -90,6 +128,18 @@ typedef struct {
     volatile uint32_t Res[2];
 } ResetReasonDetailsType;
 
+static uint32_t reset_reason_is_unknown(uint32_t reason_raw)
+{
+	uint32_t i;
+	for (i = 0; i < ARRAY_SIZE(known_reset_reason); i++) {
+		if (reason_raw == known_reset_reason[i]) {
+			return 0U;
+		}
+	}
+
+	return 1U;
+}
+
 static uint32_t ddr_should_maintain_pstore(void)
 {
 #define RESETREASON_SAVE_ADDR (0x232175a0)
@@ -99,8 +149,11 @@ static uint32_t ddr_should_maintain_pstore(void)
 	uint32_t reset_reason_src = ResetReasonDetails->ResetRaw;
 	uint32_t reason_raw = reset_reason_src | ResetReason;
 
-
 	if (reason_raw == 0) {
+		return 0;
+	}
+
+	if (reset_reason_is_unknown(reason_raw)) {
 		return 0;
 	}
 

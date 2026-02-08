@@ -8,18 +8,12 @@ J6X Adc 有一个Adc硬件，包含0-8共9个通道
 Adc 页面
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Config Variant & Post Build Variant Used
+Config Variant
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-* 指示配置文件生成的时机是预编译生成、链接时生成还是编译后生成。有效配置项：
-
-- VariantLinkTime
-- Post Build Variant Used
-
-* 如下图示例:
-
 .. image:: media/EB_01.png
     :align: center
+
+* Config Variant：指示配置文件生成的时机，不支持配置
 
 AdcGeneral
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -54,10 +48,10 @@ AUTOSARExt
 * Adc Enable Watchdog Api ：是否打开Adc的watchdog功能
 * Adc Enable Raw Data Read Api：是否打开Adc的读raw数据的功能
 * Adc Get Injected Conversions Status API：是否打开Adc的获取Injected 转换状态的功能
-* Adc Timeout Method*：Adc Timeout所用的计时方式
+* Adc Timeout Method：Adc Timeout所用的计时方式
 * Adc Timeout Value (0 -> 4294967295)：Adc Timeout时间
 * Adc Set HW Unit Power Mode API：是否打开Adc的设置power mode功能（暂不支持）
-* Adc Enable Configure Threshold API：是否打开Adc的watchdog配置水位的功能
+* Adc Enable Configure Threshold API：是否打开Adc的watchdog配置阈值的功能
 * Adc Enable Calibration API：是否打开Adc的Calibration的功能
 * Adc Enable Self Test API：是否打开Adc的Self Test的功能
 * Adc Channel Indexes Symbolic Names：Adc 组名字独立设置（暂不支持）
@@ -118,7 +112,7 @@ General
 * Adc Group Streaming Number Samples：Adc streaming采样数
 * Adc Group Streaming Results Reorder：Adc streaming 结果记录
 * Adc Group Notification：Adc组采样完成通知回调函数
-* Adc Group Conversion Mode：Adc组转换模式：oneshot or continuous
+* Adc Group Conversion Mode：Adc组转换模式：oneshot（continuous目前不支持）
 * Adc Group Enable/Disable channels：Adc组enable or disable 通道
 * Adc Group Priority：Adc组优先级（目前不支持）
 * Adc Group Hardware Trigger Signal：Adc硬件触发边沿配置（不支持配置）
@@ -150,9 +144,9 @@ AdcChannel
 * Adc Physical Channel Name：Adc 物理通道名字（eg：ADC_CH_00_ChanNum0）
 * Adc Logical Channel ID：Adc 逻辑通道id
 * Adc Physical Channel ID：Adc 物理通道id （与Adc Physical Channel Name对应）
-* Adc Enable Threshold：Adc通道是否使能水位配置
+* Adc Enable Threshold：Adc通道是否使能阈值配置
 * Adc Channel Watchdog Notification：Adc通道watchdog回调函数
-* Adc Threshold Control Register：Adc水位配置参数选择
+* Adc Threshold Control Register：Adc阈值配置参数选择
 * Adc Channel Low Limit：Adc limit检查的低位值
 * Adc Channel High Limit ：Adc limit检查的高位值
 * Adc Channel Range Select：Adc组通道检查范围选择
@@ -169,10 +163,10 @@ AdcThresholdControl
 .. image:: media/EB_14.png
     :align: center
 
-* Adc Low Threshold value：Adc watchdog低水位值
-* Adc High Threshold value：Adc watchdog高水位值
-* Adc Threshold Config：Adc水位范围配置：低于低水位、高于高水位、高水位与低水位之间、低于低水位或高于高水位
-* Adc Channel Threshold Config：Adc水位配置的通道
+* Adc Low Threshold value：Adc watchdog下限阈值
+* Adc High Threshold value：Adc watchdog上限阈值
+* Adc Threshold Config：Adc阈值范围配置：低于下限阈值、高于上限阈值、上限阈值与下限阈值之间、低于下限阈值或高于上限阈值
+* Adc Channel Threshold Config：Adc阈值配置的通道
 
 AdcHwUnitEcucPartitionRef
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -191,7 +185,9 @@ AdcHwTrigger
 .. image:: media/EB_17.png
     :align: center
 
-* Adc Group Hardware Trigger Source：硬件触发时选择硬件触发源（PWM0-11、Timer0-Timer5）
+* Adc Group Hardware Trigger Source：硬件触发时选择硬件触发源（PWM1-2、Timer0-Timer3）
+
+有部分Timer硬件资源被系统模块占用，具体参考 :ref:`描述 <描述>`
 
 AdcEcucPartitionRef
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -315,8 +311,4 @@ ADC运行于轮询模式时，一个可参考的接口调用流程如下图所�
 
 .. image:: media/Adc_polling2.png
     :align: center
-
-
-其它
----------------------------------------------------------------------
 

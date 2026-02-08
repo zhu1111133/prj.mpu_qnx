@@ -579,7 +579,7 @@ EB Tresos配置
 参数: EthCtrlEnableOffloadChecksumIPv4
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 +------------------+----------------------------------+-----+--------------+
-|     **Name**     | EthCtrlEnableoffloadChecksumIPv4 |     |              |
+|     **Name**     | EthCtrlEnableOffloadChecksumIPv4 |     |              |
 |                  |                                  |     |              |
 +==================+==================================+=====+==============+
 | **Description**  | Enable/Disable checksum                               |
@@ -615,7 +615,7 @@ EB Tresos配置
 参数: EthCtrlEnableOffloadChecksumTCP
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 +------------------+---------------------------------+-----+--------------+
-|     **Name**     | EthCtrlEnableoffloadChecksumTCP |     |              |
+|     **Name**     | EthCtrlEnableOffloadChecksumTCP |     |              |
 |                  |                                 |     |              |
 +==================+=================================+=====+==============+
 | **Description**  | Enable/Disable checksum                              |
@@ -1090,7 +1090,7 @@ EB Tresos配置
 +------------------+--------------------------+-----+---------------------+
 | **Type**         | EcuEnumerationParamDef   |     |                     |
 +------------------+--------------------------+-----+---------------------+
-| **Range**        | ETH_MAC_LAYER_TYPE_XMII/ |     |                     |
+| **Range**        | ETH_MAC_LAYER_TYPE_XMII/\|     |                     |
 |                  | ETH_MAC_LAYER_TYPE_XGMII |     |                     |
 +------------------+--------------------------+-----+---------------------+
 | **Default        | ETH_MAC_LAYER_TYPE_XMII  |     |                     |
@@ -1249,7 +1249,7 @@ Reference: EthCtrlEcucPartitionRef
 | **Dependency**   | None                    |     |              |
 +------------------+-------------------------+-----+--------------+
 
-容器: EthCtrlCEthCtrlVendorSpecificonfig
+容器: EthCtrlVendorSpecific
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +--------------------+-------------------------------------------------+
 | **Container Name** |              EthCtrlVendorSpecific              |
@@ -2317,10 +2317,10 @@ Reference: EthCtrlEcucPartitionRef
 |                         |                  |                                       |
 |                         |                  |                                       |
 +-------------------------+------------------+---------------------------------------+
-| EthC                    | 1                | Controller Configuration Egress:      |
+| EthC\                   | 1                | Controller Configuration Egress:      |
 | trlConfigEgressFifo     |                  | Represents a FIFO at the egress side. |
 +-------------------------+------------------+---------------------------------------+
-| Eth                     | 1                | Controller Configuration Scheduler:   |
+| Eth\                    | 1                | Controller Configuration Scheduler:   |
 | CtrlConfigScheduler     |                  | Represents a Scheduler on the Egress  |
 |                         |                  | side.                                 |
 +-------------------------+------------------+---------------------------------------+
@@ -2807,9 +2807,9 @@ Reference: EthCtrlConfigSchedulerPredecessorRef
 +------------------+--------------------------------+-----+--------------+
 | **Type**         | EcuEnumerationParamDef         |     |              |
 +------------------+--------------------------------+-----+--------------+
-| **Range**        | STRICT_PRIORITY                |     |              |
-|                  | /WEIGHTED_ROUND_ROBIN/         |     |              |
-|                  | WEIGHTED_FAIR_QUEUING/         |     |              |
+| **Range**        | STRICT_PRIORITY\               |     |              |
+|                  | /WEIGHTED_ROUND_ROBIN/\        |     |              |
+|                  | WEIGHTED_FAIR_QUEUING/\        |     |              |
 |                  | DEFICIT_WEIGHTED_ROUND_ROBIN   |     |              |
 +------------------+--------------------------------+-----+--------------+
 | **Default        | STRICT_PRIORITY                |     |              |
@@ -3301,7 +3301,7 @@ Reference: EthCtrlConfigShaperPredecessorFifoRef
 +------------------+--------------------------------+-----+--------------+
 |                  | Link time                      | --  |              |
 +------------------+--------------------------------+-----+--------------+
-|                  | Post-build time                | --  |              |
+|                  | Post-Build time                | --  |              |
 +------------------+--------------------------------+-----+--------------+
 | **Scope**        | Local                          |     |              |
 +------------------+--------------------------------+-----+--------------+

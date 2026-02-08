@@ -31,7 +31,7 @@ Eth驱动依据AUTOSAR标准实现，适用于地平线J6X芯片。
 +----------------+-----------------------------------------------------+
 | EthTrcv        | Ethernet Transceiver                                |
 +----------------+-----------------------------------------------------+
-| MII            | Media Independent Interface (standardized Interface |
+| MII            | Media Independent Interface (standardized interface |
 |                | provided by                                         |
 |                |                                                     |
 |                | Ethernet controllers to access Ethernet             |

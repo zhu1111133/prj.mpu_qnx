@@ -354,7 +354,7 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-filesystem-support-zh-cn--page-root" class="md-nav__link">15.2.4. 文件系统支持</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">15.2.4.1. Uboot</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#u-boot" class="md-nav__link">15.2.4.1. U-Boot</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#ext4" class="md-nav__link">15.2.4.1.1. ext4</a>
         </li></ul>
@@ -425,6 +425,27 @@
       <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -453,6 +474,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -507,7 +535,7 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-filesystem-support-zh-cn--page-root" class="md-nav__link">15.2.4. 文件系统支持</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">15.2.4.1. Uboot</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#u-boot" class="md-nav__link">15.2.4.1. U-Boot</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#ext4" class="md-nav__link">15.2.4.1.1. ext4</a>
         </li></ul>
@@ -532,11 +560,11 @@
             
   <section id="id1">
 <h1 id="j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-filesystem-support-zh-cn--page-root"><span class="section-number">15.2.4. </span>文件系统支持<a class="headerlink" href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-filesystem-support-zh-cn--page-root" title="Link to this heading">¶</a></h1>
-<section id="uboot">
-<h2 id="uboot"><span class="section-number">15.2.4.1. </span>Uboot<a class="headerlink" href="#uboot" title="Link to this heading">¶</a></h2>
+<section id="u-boot">
+<h2 id="u-boot"><span class="section-number">15.2.4.1. </span>U-Boot<a class="headerlink" href="#u-boot" title="Link to this heading">¶</a></h2>
 <section id="ext4">
 <h3 id="ext4"><span class="section-number">15.2.4.1.1. </span>ext4<a class="headerlink" href="#ext4" title="Link to this heading">¶</a></h3>
-<p>uboot下支持常用的ext4 ls/load/write命令：</p>
+<p>U-Boot下支持常用的ext4 ls/load/write命令：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Hobot$<span class="w"> </span>ext4load
 ext4load<span class="w"> </span>-<span class="w"> </span>load<span class="w"> </span>binary<span class="w"> </span>file<span class="w"> </span>from<span class="w"> </span>a<span class="w"> </span>Ext4<span class="w"> </span>filesystem
 Usage:
@@ -574,8 +602,8 @@ ext4write<span class="w"> </span>&lt;interface&gt;<span class="w"> </span>&lt;de
 <h2 id="qnx"><span class="section-number">15.2.4.2. </span>QNX<a class="headerlink" href="#qnx" title="Link to this heading">¶</a></h2>
 <section id="qnx6fs">
 <h3 id="qnx6fs"><span class="section-number">15.2.4.2.1. </span>qnx6fs<a class="headerlink" href="#qnx6fs" title="Link to this heading">¶</a></h3>
-<p>QNX下emmc支持使用qnx6fs文件系统，以下是常见的用法：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">##假设qnx下emmc目标分区设备为/dev/mmc0.ms.32</span>
+<p>QNX下eMMC支持使用qnx6fs文件系统，以下是常见的用法：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">##假设qnx下eMMC目标分区设备为/dev/mmc0.ms.32</span>
 格式化：mkqnx6fs<span class="w"> </span>-q<span class="w"> </span>/dev/mmc0.ms.32<span class="w"> </span>-v<span class="w"> </span>userdata
 文件系统检查：chkqnx6fs<span class="w"> </span>-vf<span class="w"> </span>/dev/mmc0.ms.32
 挂载：mount<span class="w"> </span>-t<span class="w"> </span>qnx6<span class="w"> </span>-o<span class="w"> </span>noatime<span class="w"> </span>/dev/mmc0.ms.32<span class="w"> </span>/userdata

@@ -803,6 +803,8 @@ static int32_t recov_link_down(int32_t port, struct timespec *queue_tv)
 	if (0 != recov_idle_is((uint32_t)port, pool)) {
 		vin_info("port %d link %dms down\n", port,
 		recov_time_cost_ms(&rnode->up_tv, &rnode->down_tv));
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		(void)camera_run_state_clear(rnode->port);
 		rnode->link_status = CAM_RECOV_LINK_DOWN;
 	} else {
 		/* ignore link down when wait recov operation */

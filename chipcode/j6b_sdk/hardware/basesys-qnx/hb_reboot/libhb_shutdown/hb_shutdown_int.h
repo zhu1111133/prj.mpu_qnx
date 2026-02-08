@@ -22,5 +22,6 @@ struct ham_service_name {
 };
 
 int ham_get_service_list(struct ham_service_name *service_name, uint64_t num_max);
+int32_t hb_shutdown_notify_system(void);
 
 #endif /* _LIBHB_SHUTDOWN_HB_SHUTDOWN_INT_H */

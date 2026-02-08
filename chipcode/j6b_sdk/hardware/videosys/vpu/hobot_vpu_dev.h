@@ -48,5 +48,10 @@ int32_t vpu_init_system_mem(struct platform_device *pdev,
 						hb_vpu_dev_t *dev);
 int32_t vpu_init_system_device(const struct platform_device *pdev,
 						hb_vpu_dev_t *dev, struct file_operations *fops);
+#if CONFIG_PM_SLEEP
+int32_t vpu_suspend(struct device *pdev);
+int32_t vpu_resume(struct device *pdev);
+#endif
+
 
 #endif /* HOBOT_VPU_DEV_H */

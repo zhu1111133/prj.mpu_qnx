@@ -863,7 +863,7 @@ s32 vio_iommu_map(void *iommu_dev, struct vio_buffer *vbuf)
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_02
 			ret = ion_iommu_map_ion_handle(iommu_dev, &ion_priv->ion_data[i][j],
 								iclient, ion_priv->ion_hdl[i][j],
-								//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],  ## kernel define
+								//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],  ## violation reason SYSSW_V_10.1_01
 								IOMMU_READ | IOMMU_WRITE);
 			if (ret < 0) {
 				vio_err("[F%d] %s: Failed to map ion handle.", vgroup_info->index, __func__);

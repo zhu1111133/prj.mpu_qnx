@@ -176,6 +176,9 @@ ICU相关中断绑核说明
 .. image:: media/Icu_muticore1.png
     :align: center
 
+
+.. _ICU多核配置说明:
+
 ICU多核EB配置方法
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

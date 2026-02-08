@@ -37,7 +37,10 @@ static constexpr UInt8 SID_RID_31_ACK = 0x71;
 // RoutineControl
 static constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
 static constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
-static constexpr UInt16 RID_VERSION_INSTALLATION = 0xDD03;
+static constexpr UInt16 RID_VERSION_INSTALLATION = 0xFF12;
+static constexpr UInt16 RID_SOFTWARE_INSTALL_PROGRESS_CHECK = 0xFF13;
+static constexpr UInt16 RID_SOFTWARE_INSTALL_STATUS_CHECK = 0xFF14;
+
 
 // RoutineControl
 
@@ -81,10 +84,10 @@ protected:
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
 
-class RID_DD03_VersionInstallationStart : public RID_MessageBaseStart
+class RID_FF12_VersionInstallationStart : public RID_MessageBaseStart
 {
 public:
-    RID_DD03_VersionInstallationStart()
+    RID_FF12_VersionInstallationStart()
         : RID_MessageBaseStart{RID_VERSION_INSTALLATION}
     {
     }
@@ -97,7 +100,7 @@ public:
     }
 };
 
-class RID_DD03_VersionInstallationStartAck : public RID_MessageBaseStartAck
+class RID_FF12_VersionInstallationStartAck : public RID_MessageBaseStartAck
 {
 public:
     enum class IndicatesType : UInt8
@@ -105,7 +108,7 @@ public:
         Successful = 0x00,
         Failure = 0x01,
     };
-    explicit RID_DD03_VersionInstallationStartAck(IndicatesType indicates)
+    explicit RID_FF12_VersionInstallationStartAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION}
         , m_indicates{indicates}
     {
@@ -123,6 +126,69 @@ public:
 
 private:
     IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_FF13_SoftwareInstallProgressCheckStart : public RID_MessageBaseStart
+{
+public:
+    RID_FF13_SoftwareInstallProgressCheckStart()
+        : RID_MessageBaseStart{RID_SOFTWARE_INSTALL_PROGRESS_CHECK}
+    {
+    }
+};
+class RID_FF13_SoftwareInstallProgressCheckStartAck : public RID_MessageBaseStartAck
+{
+public:
+    explicit RID_FF13_SoftwareInstallProgressCheckStartAck()
+        : RID_MessageBaseStartAck{RID_SOFTWARE_INSTALL_PROGRESS_CHECK}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(installProgress);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(installProgress);
+        return UDSMessage::getPayload();
+    }
+    UInt8 installProgress{0x00};
+};
+
+class RID_FF14_SoftwareInstallStatusCheckStart : public RID_MessageBaseStart
+{
+public:
+    RID_FF14_SoftwareInstallStatusCheckStart()
+        : RID_MessageBaseStart{RID_SOFTWARE_INSTALL_STATUS_CHECK}
+    {
+    }
+};
+class RID_FF14_SoftwareInstallStatusCheckStartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        InProgress = 0x01,
+        BackupSyncSuccessful = 0x02,
+        Failure = 0x03,
+    };
+    explicit RID_FF14_SoftwareInstallStatusCheckStartAck()
+        : RID_MessageBaseStartAck{RID_SOFTWARE_INSTALL_STATUS_CHECK}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(installStatus);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(installStatus);
+        return UDSMessage::getPayload();
+    }
+    IndicatesType installStatus{IndicatesType::Successful};
 };
 
 class RID_DD02_SecuritySignatureVerifyStart : public RID_MessageBaseStart

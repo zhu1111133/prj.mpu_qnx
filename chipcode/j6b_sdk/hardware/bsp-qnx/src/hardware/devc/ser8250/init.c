@@ -127,7 +127,7 @@ ser_attach_intr(DEV_8250 *dev)
 	return (EOK);
 }
 
-static void
+void
 ser_detach_intr(DEV_8250 *dev)
 {
 	struct dev_list		*curr_list, *prev_list;
@@ -213,6 +213,8 @@ hobot_8250_parse_devicetree(DEV_8250 *dev)
             slogf(_SLOG_SETCODE(_SLOGC_CHAR, 0), _SLOG_ERROR, "of_address_to_resource error: %d", ret);
             return -1;
         }
+
+
         if (res.start == dev->phy_port) {
             slogf(_SLOG_SETCODE(_SLOGC_CHAR, 0), _SLOG_DEBUG1, "find uart-0x%x dts node", res.start);
             ret = of_property_read_u32(dev_node, "module-id", &dev->module_id);
@@ -226,6 +228,9 @@ hobot_8250_parse_devicetree(DEV_8250 *dev)
                 return -1;
             }
             slogf(_SLOG_SETCODE(_SLOGC_CHAR, 0), _SLOG_DEBUG1, "set uart-0x%x pinctrl successed", res.start);
+
+            if (of_find_property(dev_node, "hobot,disable_baud_set", NULL))
+                dev->disable_baud_set = true;
             return 0;
         }
     }

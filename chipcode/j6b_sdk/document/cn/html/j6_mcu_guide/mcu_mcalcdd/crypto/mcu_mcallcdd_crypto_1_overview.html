@@ -510,6 +510,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -590,7 +597,7 @@
 <ul class="simple">
 <li><p>该软件目前是根据基本场景设计的，可扩展，但不能完全覆盖所有产品需求。</p></li>
 <li><p>符合AUTOSAR4.4.0规范。</p></li>
-<li><p>用户传入crypto接口的地址需要保证是非cache属性、非栈空间的地址，否则可能发生错误。</p></li>
+<li><p>用户传入crypto接口的地址需要保证是MCU SRAM（0x3FE00000~0x3FFFFFFF）和MCU DRAM（0x40000000~0x7FFFFFFF）中非cache属性、非栈空间的地址，否则可能发生错误。</p></li>
 <li><p>aes/sm4/gcm/ccm: 输入输出地址按4字节对齐，gcm/ccm的aad输入地址按4字节对齐。</p></li>
 <li><p>hash/hmac/cmac/gmac: 输入地址按4字节对齐。</p></li>
 <li><p>Crypto模块内结构体需要按默认pack方式进行编译。</p></li>
@@ -634,6 +641,15 @@
 </ul>
 </div></blockquote>
 <ul class="simple">
+<li><p>Provision Files</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p>Service/Provision/inc/Provision.h</p></li>
+<li><p>Service/Provision/src/Provision.c</p></li>
+</ul>
+</div></blockquote>
+<ul class="simple">
 <li><p>Crypto Generated Files （以j6b_onebox_evm为例，根据具体板块类型确定目录）</p></li>
 </ul>
 <blockquote>
@@ -653,13 +669,17 @@
 <li><p>HSM log关系图</p></li>
 </ul>
 <img alt="../../../_images/hsmlog_file_struct.png" class="align-center" src="../../../_images/hsmlog_file_struct.png"/>
+<ul class="simple">
+<li><p>Provision关系图</p></li>
+</ul>
+<img alt="../../../_images/Provision_file_struct.png" class="align-center" src="../../../_images/Provision_file_struct.png"/>
 </section>
 </section>
 <section id="id7">
 <h2 id="id7"><span class="section-number">3.3.2.4. </span>描述<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
-<p>Crypto子系统包含的模块是标准AutoSar的MCAL类型。</p>
+<p>Crypto子系统包含的模块是标准AUTOSAR的MCAL类型。</p>
 <p>Crypto子系统的总体架构如下图所示:</p>
-<img alt="../../../_images/overview8.png" class="align-center" src="../../../_images/overview8.png"/>
+<img alt="../../../_images/overview7.png" class="align-center" src="../../../_images/overview7.png"/>
 </section>
 </section>
 

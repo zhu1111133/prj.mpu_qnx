@@ -46,7 +46,7 @@
   
   
   
-    <title>3.17. pvt</title>
+    <title>3.17. PVT User Manual</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 3.17. pvt </span>
+          <span class="md-header-nav__topic"> 3.17. PVT User Manual </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
       </ul>
     </div>
   </nav>
@@ -240,7 +240,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,9 +358,9 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.17. pvt </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.17. PVT User Manual </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">3.17. pvt</a>
+      <a href="#" class="md-nav__link md-nav__link--active">3.17. PVT User Manual</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -457,7 +457,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -471,7 +471,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -483,6 +483,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -550,8 +557,8 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="pvt">
-<h1 id="j6-mcu-guide-mcu-mcalcdd-cdd-pvt-index--page-root"><span class="section-number">3.17. </span>pvt<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-cdd-pvt-index--page-root" title="Link to this heading">¶</a></h1>
+  <section id="pvt-user-manual">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-cdd-pvt-index--page-root"><span class="section-number">3.17. </span>PVT User Manual<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-cdd-pvt-index--page-root" title="Link to this heading">¶</a></h1>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
@@ -563,13 +570,13 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="mcu_mcallcdd_pvt_1_overview_en.html">3.17.2. Overview</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_pvt_1_overview_en.html#assumptions-and-limitations">3.17.2.1. Assumptions and Limitations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_pvt_1_overview_en.html#denpendencies">3.17.2.2. Denpendencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_pvt_1_overview_en.html#dependencies">3.17.2.2. Dependencies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_pvt_1_overview_en.html#file-structure">3.17.2.3. File Structure</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_1_overview_en.html#file-list">3.17.2.3.1. File List</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_pvt_1_overview_en.html#descriptions">3.17.2.4. Descriptions</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_1_overview_en.html#sensor">3.17.2.4.1. Sensor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_1_overview_en.html#sensor-illustration">3.17.2.4.1. Sensor illustration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_1_overview_en.html#sensor-reading">3.17.2.4.2. Sensor Reading</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_1_overview_en.html#hardware-alarm">3.17.2.4.3. Hardware Alarm</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_1_overview_en.html#software-alarm">3.17.2.4.4. Software Alarm</a></li>
@@ -614,15 +621,15 @@
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#id8">3.17.3.3.3.9. Parameter: LowSoft</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#container-commonpublishedinfomation">3.17.3.3.4. Container: CommonPublishedInfomation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-ar-release-major-version">3.17.3.3.4.1. Parameter: Ar Release Major Version</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-ar-release-minor-version">3.17.3.3.4.2. Parameter: Ar Release Minor Version</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-ar-release-revision-version">3.17.3.3.4.3. Parameter: Ar Release Revision Version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#container-commonpublishedinformation">3.17.3.3.4. Container: CommonPublishedInformation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-autosar-release-major-version">3.17.3.3.4.1. Parameter: Autosar Release Major Version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-autosar-release-minor-version">3.17.3.3.4.2. Parameter: Autosar Release Minor Version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-autosar-release-revision-version">3.17.3.3.4.3. Parameter: Autosar Release Revision Version</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-vendor-id">3.17.3.3.4.4. Parameter: Vendor Id</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-module-id">3.17.3.3.4.5. Parameter: Module Id</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-sw-major-version">3.17.3.3.4.6. Parameter: Sw Major Version</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-sw-minor-version">3.17.3.3.4.7. Parameter: Sw Minor Version</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-sw-patch-version">3.17.3.3.4.8. Parameter: Sw Patch Version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-software-major-version">3.17.3.3.4.6. Parameter: Software Major Version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-software-minor-version">3.17.3.3.4.7. Parameter: Software Minor Version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_pvt_2_configuration_en.html#parameter-software-patch-version">3.17.3.3.4.8. Parameter: Software Patch Version</a></li>
 </ul>
 </li>
 </ul>
@@ -651,7 +658,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_pvt_3_api_en.html#scheduled-functions">3.17.4.4. Scheduled Functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_pvt_3_api_en.html#interrupt-handling">3.17.4.5. Interrupt Handling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_pvt_3_api_en.html#excusive-zone">3.17.4.6. Excusive Zone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_pvt_3_api_en.html#exclusive-zone">3.17.4.6. Exclusive Zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_pvt_3_api_en.html#error-classification">3.17.4.7. Error Classification</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_3_api_en.html#det-error">3.17.4.7.1. DET Error</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_3_api_en.html#dem-error">3.17.4.7.2. DEM Error</a></li>
@@ -661,9 +668,9 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="mcu_mcallcdd_pvt_4_integration_en.html">3.17.5. Integration Guide</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_pvt_4_integration_en.html#configurations">3.17.5.1. Configurations</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_4_integration_en.html#example-general">3.17.5.1.1. Example: General</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_4_integration_en.html#example-tsmapconfig">3.17.5.1.2. Example: TsMapConfig</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_4_integration_en.html#example-vmmapconfig">3.17.5.1.3. Example: VmMapConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_4_integration_en.html#general">3.17.5.1.1. General</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_4_integration_en.html#tsmapconfig">3.17.5.1.2. TsMapConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_pvt_4_integration_en.html#vmmapconfig">3.17.5.1.3. VmMapConfig</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_pvt_4_integration_en.html#initialization">3.17.5.2. Initialization</a></li>
@@ -723,7 +730,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

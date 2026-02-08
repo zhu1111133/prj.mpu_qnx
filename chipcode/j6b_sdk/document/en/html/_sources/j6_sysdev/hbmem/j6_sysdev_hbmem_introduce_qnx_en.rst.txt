@@ -1,6 +1,7 @@
 Feature Description
 ==============================
 
+The Hbmem module mainly provides the perception module with the function of allocating and managing large blocks of continuous memory.
 The Hbmem module primarily implements functions such as **memory allocation**, **memory sharing**, **memory queue management**, **memory pool**, **shared memory pool**, and **memory access control**, specifically for managing **system reserved memory**.
 
 .. image:: ./media_en/image1_qnx.png

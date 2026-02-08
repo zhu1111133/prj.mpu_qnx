@@ -204,6 +204,9 @@ static RetCode InitializeVPU(Uint32 coreIdx, const Uint16* code,
 {
     RetCode     ret;
 
+    if (coreIdx >= MAX_NUM_VPU_CORE)
+        return RETCODE_FAILURE;
+
     if (vdi_init(coreIdx) < 0)
         return RETCODE_FAILURE;
 
@@ -228,7 +231,6 @@ static RetCode InitializeVPU(Uint32 coreIdx, const Uint16* code,
             VLOG(INFO, "%s Try to reset vpu(ret=%d).\n", FILE_TAG, ret);
         }
     }
-    //coverity[OVERRUN_violation:SUPPRESS], ## violation reason
     osal_memset(&g_VpuCoreAttributes[coreIdx], 0x00, sizeof(g_VpuCoreAttributes[coreIdx]));
     ret = VPU_LoadFirmware(coreIdx, code, size, fwPath);
     if (ret != RETCODE_SUCCESS) {

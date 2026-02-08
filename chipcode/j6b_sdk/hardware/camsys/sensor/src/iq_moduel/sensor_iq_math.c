@@ -45,7 +45,7 @@ uint64_t calc_saturated_division(uint64_t numerator, uint64_t denominator, uint3
     const uint32_t data_bits = bit_width - 1u;
     const uint64_t max_magnitude = (1ULL << data_bits) - 1u;
     const uint64_t saturated = (quotient > max_magnitude) ? max_magnitude : quotient;
-    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason SYSSW_V_10.1_01
     const uint64_t sign_bit = (uint64_t)is_negative ? (1ULL << (uint64_t)data_bits) : (uint64_t)0;
     return (saturated | sign_bit) & ((1ULL << bit_width) - 1u);
 }

@@ -305,10 +305,12 @@
         <li class="md-nav__item"><a href="#id27" class="md-nav__link">3.7.4. OTA 包输出</a>
         </li>
         <li class="md-nav__item"><a href="#id28" class="md-nav__link">3.7.5. 远端加密签名移植</a>
+        </li>
+        <li class="md-nav__item"><a href="#hpack" class="md-nav__link">3.7.6. hpack工具使用</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id29" class="md-nav__link">3.8. Build 常见问题</a>
+        <li class="md-nav__item"><a href="#id30" class="md-nav__link">3.8. Build 常见问题</a>
         </li>
   </ul>
 </nav>
@@ -522,13 +524,20 @@
       <a href="#id28" class="md-nav__link">3.7.5. 远端加密签名移植</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#hpack" class="md-nav__link">3.7.6. hpack工具使用</a>
+      
+    
     </li></ul>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id29" class="md-nav__link">3.8. Build 常见问题</a>
+      <a href="#id30" class="md-nav__link">3.8. Build 常见问题</a>
       
     
     </li></ul>
@@ -638,6 +647,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -666,6 +696,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -789,10 +826,12 @@
         <li class="md-nav__item"><a href="#id27" class="md-nav__link">3.7.4. OTA 包输出</a>
         </li>
         <li class="md-nav__item"><a href="#id28" class="md-nav__link">3.7.5. 远端加密签名移植</a>
+        </li>
+        <li class="md-nav__item"><a href="#hpack" class="md-nav__link">3.7.6. hpack工具使用</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id29" class="md-nav__link">3.8. Build 常见问题</a>
+        <li class="md-nav__item"><a href="#id30" class="md-nav__link">3.8. Build 常见问题</a>
         </li>
   </ul>
 </nav>
@@ -884,10 +923,10 @@ Shortcut<span class="w"> </span>commands:
 <li><p>除了 <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lunch</span></code>，也可以使用 <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code> 来手动修改配置生成所需环境变量。</p></li>
 </ol>
 <img alt="" class="align-center" src="../../_images/make_menuconfig.png"/>
-<ol class="arabic simple">
+<ol class="arabic simple" start="4">
 <li><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lunch</span></code> 时使用的 j6b_release_defconfig；是由 <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code> 修改相应配置生成的 “.config” 文件拷贝而成。</p></li>
 <li><p>使用export直接修改的环境变量无法在docker中生效，如果需要特殊设置可以通过 <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code> 修改或直接生成的 “.config” 文件。</p></li>
-<li><p>修改 “.config” 文件后，请重新执行 <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lunch</span></code> 与 <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">envsetup.sh</span></code>。</p></li>
+<li><p>修改”.config”文件后，如果再做 <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lunch</span></code> ， <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">envsetup.sh</span></code> 动作，”.config”文件修改内容会失效。</p></li>
 </ol>
 </div>
 </section>
@@ -1697,15 +1736,15 @@ config<span class="w"> </span>HB_COMP_HBRE
 </tr>
 <tr class="row-even"><td><p>23</p></td>
 <td><p>log</p></td>
-<td><p>515M</p></td>
+<td><p>512M</p></td>
 <td><p>none</p></td>
 <td><p>存储日志文件</p></td>
 </tr>
 <tr class="row-odd"><td><p>24</p></td>
 <td><p>userdata</p></td>
-<td><p>515M</p></td>
+<td><p>128M</p></td>
 <td><p>none</p></td>
-<td><p>用户数据存放</p></td>
+<td><p>用户数据存放，具体大小根据emmc实际颗粒大小有uboot做gpt extend</p></td>
 </tr>
 </tbody>
 </table>
@@ -1753,7 +1792,7 @@ app 功能不可用。</p></li>
 </pre></div>
 </div>
 </div></blockquote>
-<p>需要注意的是，如果只有_a后缀的镜像配置或者_b后缀的镜像配置将编译失败；另外如果mcu文件后缀没有_a或者_b，编译出来的flash镜像mcu的a和b分区中的内容一致，上面添加的不带_a和_b后缀的镜像是为ota使用，不然ota打包将无法匹配到J6E_Galaxy_V1.1的mcu镜像。</p>
+<p>需要注意的是，如果只有_a后缀的镜像配置或者_b后缀的镜像配置将编译失败；另外如果mcu文件后缀没有_a或者_b，编译出来的flash镜像mcu的a和b分区中的内容一致，上面添加的不带_a和_b后缀的镜像是为ota使用，不然ota打包将无法匹配到mcu镜像。</p>
 </section>
 <section id="recovery">
 <span id="id17"></span><h2 id="recovery"><span class="section-number">3.5.5. </span>recovery分区配置<a class="headerlink" href="#recovery" title="Link to this heading">¶</a></h2>
@@ -2066,6 +2105,7 @@ key做区分，否则会有密钥泄露的风险</p></td>
 <p>执行完整编命令后（需要打开recovery功能），可以通过执行下面命令将这些需要在远端服务器上执行的程序收集起来：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">PART_RECOVERY_ENABLE</span><span class="o">=</span>y
 user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/.*PART_RECOVERY_ENABLE.*/export PART_RECOVERY_ENABLE=y/'</span><span class="w"> </span>.config
+user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span>bdall
 user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span>hb_sec_pack.sh
 /home/user.name/work/dev-j6
 pack<span class="w"> </span>/home/user.name/work/dev-j6/out/debug-gcc_12.2.0-64/target/product/sec_pack.tar.gz<span class="w"> </span><span class="k">done</span>
@@ -2111,9 +2151,182 @@ def<span class="w"> </span>sign<span class="o">(</span>self,<span class="w"> </s
 </div>
 <p>2、部分flash已经加过头的，比如fpt、HSM_FW、HSM_RCA、misc、keyimage，需要增加判断，避免重复加头。</p>
 </section>
+<section id="hpack">
+<span id="id29"></span><h2 id="hpack"><span class="section-number">3.7.6. </span>hpack工具使用<a class="headerlink" href="#hpack" title="Link to this heading">¶</a></h2>
+<p>镜像打包过程中使用到hpack的地方有 <a class="reference internal" href="../../j6_security/ivt_xspicp/j6_ivt_xspicp_qnx.html"><span class="doc">IVT和HSCP打包工具使用步骤</span></a> 。</p>
+<p><strong>1. hpack环境准备</strong></p>
+<p>hpack工具脚本用python3编写，需要安装以下python3库：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip3<span class="w"> </span>install<span class="w"> </span><span class="nv">fastecdsa</span><span class="o">==</span><span class="m">2</span>.3.2<span class="w"> </span><span class="nv">cryptography</span><span class="o">==</span><span class="m">44</span>.0.2<span class="w"> </span><span class="nv">bitstruct</span><span class="o">==</span><span class="m">8</span>.21.0
+</pre></div>
+</div>
+<p><strong>2. hpack工具介绍</strong></p>
+<p>hpack工具分为脚本和配置文件，配置文件使用json文件格式，工具支持密钥派生、加密、签名、镜像打包等功能。</p>
+<p>以fpt为例，目录结构如下：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hbbin/fpt/hpack/
+├── configs
+│   ├── common.json
+│   └── fpt_gd25.json
+├── mk_pkg.sh
+└── scripts
+    └── hb_pack.py
+
+2 directories, 3 files
+</pre></div>
+</div>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>文件名</strong></p></th>
+<th class="head"><p><strong>说明</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>common.json</p></td>
+<td><p>公共配置文件，里面包含密钥派生参数、原始派生key信息、以及镜像结构信息</p></td>
+</tr>
+<tr class="row-odd"><td><p>fpt_gd25.json</p></td>
+<td><p>镜像打包信息，包括：加密算法、加密key名、输出镜像名、输出目录、镜像结构中非0成员数据</p></td>
+</tr>
+<tr class="row-even"><td><p>mk_pkg.sh</p></td>
+<td><p>封装的打包脚本，调用hb_pack.py脚本进行打包</p></td>
+</tr>
+<tr class="row-odd"><td><p>hb_pack.py</p></td>
+<td><p>打包脚本，根据传入的参数做密钥派生后用fpt_gd25.json中信息打包镜像</p></td>
+</tr>
+</tbody>
+</table>
+<p>common.json中客户需要关心的是keys属性，下面是个示例：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"testkey"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"keydata"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"fips"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"hck4"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a1990c1d57ad8377a0b9b188dc0bdd1b"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"hck6"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dbbca4af781269a19fd764bd1d63fcaf"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"efusekey"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"keyfile"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"fips"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"hrk"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${HPACK_KEY_PATH}/keys/efusekey/efuse_hrk.key"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"hck"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${HPACK_KEY_PATH}/keys/efusekey/efuse_hck.key"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">keys</span></code> 只支持两个子成员 <code class="docutils literal notranslate"><span class="pre">testkey</span></code> 和 <code class="docutils literal notranslate"><span class="pre">efusekey</span></code>  。这两个成员又各自支持三个子成员 <code class="docutils literal notranslate"><span class="pre">type</span></code> 、 <code class="docutils literal notranslate"><span class="pre">fips</span></code> 和 <code class="docutils literal notranslate"><span class="pre">oscca</span></code> ，说明如下：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>属性</strong></p></th>
+<th class="head"><p><strong>说明</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>type</p></td>
+<td><p>描述fips和oscca中包含的是key，还是key文件名，“keydata”表示它们包含的是key；“keyfile”表示他们包含的是key二进制文件。值为“keydata”时，hpack
+将不会派生同级fips和oscca中的key</p></td>
+</tr>
+<tr class="row-odd"><td><p>fips</p></td>
+<td><p>使用AES算法派生密钥和加密数据的key，type为”keyfile”时，其中存放的是原始key名和key的二进制文件，比如”hck”和它的文件路径；type为”keydata”时
+，其中存放的是派生key的名字和派生key的key值，key的名字由原始key名加派生key序号组成，序号是密钥派生时传入的参数，不是随意值</p></td>
+</tr>
+<tr class="row-even"><td><p>oscca</p></td>
+<td><p>使用SM4-GCM算法派生密钥和加密数据的key，存放的格式参考fips，存放的数据格式与同级fips保持一致</p></td>
+</tr>
+</tbody>
+</table>
+<p>fpt_gd25.json文件包含的是镜像打包的信息，以ivt镜像为例，摘取关键信息如下:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"ivt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"enc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gcm_enc"</span><span class="p">,</span><span class="w">                </span><span class="c1">// 安全接口类型，支持cmac、gcm_enc、sign</span>
+<span class="w">        </span><span class="nt">"iv"</span><span class="p">:</span><span class="w"> </span><span class="s2">"common"</span><span class="p">,</span><span class="w">                  </span><span class="c1">// iv类型，无用</span>
+<span class="w">        </span><span class="nt">"raw_img"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">                 </span><span class="c1">// raw镜像，一般是代码编译好的二进制文件</span>
+<span class="w">        </span><span class="nt">"base_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ivt"</span><span class="p">,</span><span class="w">              </span><span class="c1">// 输出镜像的base名字</span>
+<span class="w">        </span><span class="nt">"out_dir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${TARGET_DEPLOY_DIR}/fpt"</span><span class="w"> </span><span class="c1">// 镜像输出路径，TARGET_DEPLOY_DIR环境变量需要自行设置，acore代码编译时会设置</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"nose"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nose"</span><span class="p">,</span><span class="w">               </span><span class="c1">// 加密key名，nose表示不加密或签名</span>
+<span class="w">            </span><span class="nt">"dir_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">            </span><span class="c1">// 镜像输出路径的后缀</span>
+<span class="w">            </span><span class="nt">"img_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_nose.pkg"</span><span class="err">。</span><span class="w">  </span><span class="c1">// 输出镜像名的后缀</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="err">...</span>
+<span class="w">        </span><span class="nt">"L2"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hck4"</span><span class="p">,</span><span class="w">               </span><span class="c1">// 加密key名，这里使用的是派生密钥hck4</span>
+<span class="w">            </span><span class="nt">"dir_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"img_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_se.pkg"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ivt"</span><span class="p">,</span><span class="w">                     </span><span class="c1">// 镜像的结构名，可以在common.json的layout字典中找到全0的结构信息</span>
+<span class="w">    </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                            </span><span class="c1">// 镜像的结构成员数据，这里只需要填写非0值的成员，</span>
+<span class="w">        </span><span class="nt">"tag"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TAG_IVT"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="err">...</span>
+<span class="w">        </span><span class="nt">"fpt_magic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x1fab"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"fpt_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x0001"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">info</span></code> 中包含的是镜像不同加密key的公共信息， <code class="docutils literal notranslate"><span class="pre">keys</span></code> 中存放的是镜像加密key的独有信息。</p>
+<p>hb_pack.py是打包脚本入口，可以敲如下命令，来显示帮助信息：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py
+USAGE:
+<span class="w">    </span><span class="m">1</span>:<span class="w"> </span>hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span><span class="o">{</span>imgs<span class="o">}</span><span class="w"> </span><span class="o">{</span>config_file<span class="o">}</span><span class="w"> </span><span class="o">[</span>key_flags<span class="o">]</span><span class="w"> </span><span class="o">[</span>key_type<span class="o">]</span>
+<span class="w">    </span>imgs:<span class="w"> </span><span class="s1">'ivt'</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>img_lists<span class="w"> </span><span class="k">in</span><span class="w"> </span>conf_file,<span class="w"> </span>or<span class="w"> </span><span class="s1">'all'</span><span class="w"> </span>to<span class="w"> </span>pkg<span class="w"> </span>all<span class="w"> </span>img
+<span class="w">    </span>config_file:<span class="w"> </span>pkg<span class="w"> </span>file
+<span class="w">    </span>key_flags:<span class="w"> </span><span class="o">[</span>efusekey<span class="p">|</span>testkey<span class="o">]</span><span class="w"> </span>default<span class="w"> </span>is<span class="w"> </span>efusekey
+<span class="w">    </span>key_type:<span class="w"> </span><span class="o">[</span>fips<span class="p">|</span>oscca<span class="o">]</span><span class="w"> </span>default<span class="w"> </span>is<span class="w"> </span>fips
+USAGE:
+<span class="w">    </span><span class="m">2</span>:<span class="w"> </span>hb_pack.py<span class="w"> </span>add_mac:L0:fpt<span class="w"> </span><span class="o">{</span>img_path<span class="o">}</span><span class="w"> </span><span class="o">{</span>config_file<span class="o">}</span><span class="w">  </span><span class="c1"># 用于lifecycle 0的fpt加mac到末尾</span>
+USAGE:
+<span class="w">    </span><span class="m">3</span>:<span class="w"> </span>hb_pack.py<span class="w"> </span>add_mac:L2:fpt<span class="w"> </span><span class="o">{</span>img_path<span class="o">}</span><span class="w"> </span><span class="o">{</span>config_file<span class="o">}</span><span class="w">  </span><span class="c1"># 用于lifecycle 2的fpt加mac到末尾</span>
+</pre></div>
+</div>
+<p><strong>3. hpack工具使用</strong></p>
+<p>一般使用封装好的mk_pkg.sh脚本即可，比如fpt的hpack目录下执行下面的命令，将生成对应的ivt和hscp镜像文件</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>./mk_pkg.sh<span class="w"> </span>gd25<span class="w"> </span><span class="c1"># 只是示例，以实际为准</span>
+dict_keys<span class="o">([</span><span class="s1">'ivt'</span>,<span class="w"> </span><span class="s1">'hscp'</span><span class="o">])</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg<span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+<p>直接调用hb_pack.py脚本的用法示例如下，以实际为准</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">HPACK_KEY_PATH</span><span class="o">=</span><span class="si">${</span><span class="nv">PART_CRYPT_KEY_PATH</span><span class="si">}</span>/hpack/
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span>all<span class="w"> </span>configs/fpt_gd25.json<span class="w">    </span><span class="c1"># 默认efusekey fips的密钥加密或签名</span>
+dict_keys<span class="o">([</span><span class="s1">'ivt'</span>,<span class="w"> </span><span class="s1">'hscp'</span><span class="o">])</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg<span class="w"> </span><span class="k">done</span>
+
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span>all<span class="w"> </span>configs/fpt_gd25.json<span class="w"> </span>testkey<span class="w"> </span>oscca<span class="w"> </span><span class="c1"># testkey oscca的密钥加密或签名</span>
+dict_keys<span class="o">([</span><span class="s1">'ivt'</span>,<span class="w"> </span><span class="s1">'hscp'</span><span class="o">])</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg<span class="w"> </span><span class="k">done</span>
+
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span>ivt<span class="w"> </span>configs/fpt_gd25.json<span class="w">  </span><span class="c1"># 单独打包ivt</span>
+<span class="o">[</span><span class="s1">'ivt'</span><span class="o">]</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg<span class="w"> </span><span class="k">done</span>
+
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span>hscp<span class="w"> </span>configs/fpt_gd25.json<span class="w"> </span><span class="c1"># 单独打包hscp</span>
+<span class="o">[</span><span class="s1">'hscp'</span><span class="o">]</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se_L0.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg<span class="w"> </span><span class="k">done</span>
+
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>add_mac:L2:fpt<span class="w"> </span><span class="si">${</span><span class="nv">TARGET_DEPLOY_DIR</span><span class="si">}</span>/fpt/fpt.bin<span class="w"> </span>configs/fpt_gd25.json<span class="w"> </span><span class="c1"># fpt加mac</span>
+$
+</pre></div>
+</div>
 </section>
-<section id="id29">
-<h1 id="id29"><span class="section-number">3.8. </span>Build 常见问题<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h1>
+</section>
+<section id="id30">
+<h1 id="id30"><span class="section-number">3.8. </span>Build 常见问题<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h1>
 <p><strong>docker 权限问题</strong></p>
 <p>当执行docker编译时用ctrl-c停止或编译出错可能会导致文件权限问题，可使用docker环境执行任何命令恢复权限：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>sys<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span><span class="m">11135925</span><span class="w"> </span>xxxxxx

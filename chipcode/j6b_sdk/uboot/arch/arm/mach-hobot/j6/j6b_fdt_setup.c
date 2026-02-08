@@ -35,6 +35,7 @@
 #include <linux/sizes.h>
 #include <hb_info.h>
 #include <regmap.h>
+#include <mach/hb_regmap.h>
 
 #define ION_CMA_NAME "ion_cma"
 #define ION_RESERVED_NAME "ion_reserved"
@@ -149,7 +150,7 @@ static int hb_set_adc_code(int offset)
 	regmap_read(hobot_sci_regmap(SCI_BOOT_FLAGS), HOBOT_SCI_BOARDID_CH0, &boardid_ch0);
 	regmap_read(hobot_sci_regmap(SCI_BOOT_FLAGS), HOBOT_SCI_BOARDID_CH1, &boardid_ch1);
 #endif
-	snprintf(buf, sizeof(buf), "0x%X", (boardid_ch0 << 4) | boardid_ch1);
+	snprintf(buf, sizeof(buf), "0x%X", boardid_ch0);
 	ret = hb_dtb_property_string_config(offset, prop0, buf);
 	if (ret < 0) {
 		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
@@ -221,17 +222,18 @@ static void hb_get_ddr_info(void)
 	{
 		int i;
 		phys_size_t size = 0;
+		struct sci_boot_flags *boot_flags_p = (struct sci_boot_flags *)SCI_BOOT_FLAGS_BASE;
 
-		for (i = 0; i < CONFIG_NR_DRAM_BANKS; ++i) {
-			if (gd->bd->bi_dram[i].size) {
-				size += gd->bd->bi_dram[i].size;
-			}
+		for (i = 0; i < J6X_CFG_MAX_DDR_BANK; i++) {
+			if (boot_flags_p->ddr_bank[i].size == 0)
+				break;
+
+			size += boot_flags_p->ddr_bank[i].size;
 		}
 
 		ddr_size = size / SZ_1M;
 	}
 #endif
-
 }
 
 static int hb_set_ddr_property(int offset)
@@ -525,7 +527,7 @@ int ft_board_setup(void *blob, struct bd_info *bd)
 	console_tables.start = (u64)(gd->console_out.start);
 	console_tables.end = (u64)(gd->console_out.start) + CONFIG_CONSOLE_RECORD_OUT_SIZE - 1;
 	fdtdec_add_reserved_memory(blob, "bootloader-recoder", &console_tables, NULL, 0, NULL, 0);
-	membuff_setup(blob);	
+	membuff_setup(blob);
 #endif
 	bonding_setup(blob);
 	hb_fdt_setup_board_info(blob);
