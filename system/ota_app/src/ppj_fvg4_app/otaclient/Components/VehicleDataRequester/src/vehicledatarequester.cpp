@@ -42,6 +42,7 @@
 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
+#include "udsmessage.hpp"
 
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/
@@ -121,9 +122,6 @@ VehicleDataRequester::VehicleDataRequester(ComponentParameterRef& paraRef, Event
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create VehicleDataRequester";
-  //  registerEventCallback(MsgId::kFuncGetVehicleStatus, std::bind(&VehicleDataRequester::funcGetVehicleStatusReq, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kFuncMcuDiagRequest, std::bind(&VehicleDataRequester::prepareMcuUDSmsg, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kFuncStopQueryVehicleStatus, std::bind(&VehicleDataRequester::stopQueryReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncMcuDiagRequest, std::bind(&VehicleDataRequester::McuSendUDSMsg, this, std::placeholders::_1));
 }
 void VehicleDataRequester::start()
@@ -131,35 +129,33 @@ void VehicleDataRequester::start()
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
     init();
-    ReadIPCdataPerEachcycle();
+    m_queryThread = Thread(&VehicleDataRequester::ReadIPCdataPerEachcycle, this);
 }
 
 void VehicleDataRequester::ReadIPCdataPerEachcycle(void){
 
-    while(1){
-        std::this_thread::sleep_for(std::chrono::milliseconds(200));
-        auto return_value =reqMcuHandshake();
-        if(return_value >=0){
-            McuDecodeUDSMsg();
+    while(!m_endflag){
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    //auto return_value = ipc_request_response(McuUDSpayload);
+        //if(return_value >=0){
+             McuDecodeUDSMsg(1);
+             Log_Debug(m_paraRef.log) << "ReadIPCdataPerEachcycle";
 
-        }
-    } 
+        //} 
+    }
 }
 
-void VehicleDataRequester::prepareMcuUDSmsg(Message& msg){
-
-}
 void VehicleDataRequester::stop()
 {
     EventService::stop();
     Log_Debug(m_paraRef.log) << "stop";
-    stopQueryThread();
     cleanup_ipc();
+    m_endflag = true;
+    stopQueryThread();
 }
 
 void VehicleDataRequester::stopQueryThread()
 {
-    m_stopQuery = true;
     if (m_queryThread.joinable()) {
         Log_Info(m_paraRef.log) << "stop m_queryThread";
         m_queryThread.join();
@@ -183,222 +179,92 @@ void VehicleDataRequester::init()
     }
     Log_Info(m_paraRef.log) << "End Init().";
 }
-
-void VehicleDataRequester::processVehicleData(const Vector<UInt8>& data)
-{
-//    if (data.size() < sizeof(st_McuVehicle_type)) {
-//        Log_Error(m_paraRef.log) << "invalid data size " << data.size();
-//        return;
-//    }
-//
-//    // little endian
-//    const ActualGearEnum actualGear = static_cast<ActualGearEnum>(data[0]);
-//    const ActualGearValidEnum actualGearValid = static_cast<ActualGearValidEnum>((data[2] << 8) | data[1]);
-//    const UInt16 vehicleSpeedVSOSig = static_cast<UInt16>((data[4] << 8) | data[3]);
-//    const VehicleSpeedVSOSigValidEnum vehicleSpeedVSOSigValid = static_cast<VehicleSpeedVSOSigValidEnum>((data[6] << 8) | data[5]);
-//
-//    VectorVehicleData out{};
-//
-//    if (vehicleSpeedVSOSigValid == VehicleSpeedVSOSigValidEnum::Vaild) {
-//        if (isPrintCycle()) {
-//            Log_Info(m_paraRef.log) << "origin speed " << vehicleSpeedVSOSig << ", real speed " << static_cast<Double>(vehicleSpeedVSOSig) * 0.0625;
-//        }
-//        out.push_back({"Speed", std::to_string(static_cast<Double>(vehicleSpeedVSOSig) * 0.0625)});
-//    }
-//    else {
-//        if (isPrintCycle()) {
-//            Log_Warn(m_paraRef.log) << "invalid speed";
-//        }
-//    }
-//    if (actualGearValid == ActualGearValidEnum::Vaild) {
-//        /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-//        static Map<ActualGearEnum, String> sActualGearMap{
-//            {ActualGearEnum::GearP, "P"},
-//            {ActualGearEnum::GearR, "R"},
-//            {ActualGearEnum::GearN, "N"},
-//            {ActualGearEnum::GearD, "D"},
-//        };
-//        if (isPrintCycle()) {
-//            Log_Info(m_paraRef.log) << "Gear " << static_cast<uint16_t>(actualGear);
-//        }
-//        if (sActualGearMap.count(actualGear) != 0) {
-//            if (isPrintCycle()) {
-//                Log_Info(m_paraRef.log) << "Gear " << sActualGearMap.at(actualGear);
-//            }
-//            out.push_back({"Gear", sActualGearMap.at(actualGear)});
-//        }
-//    }
-//    else {
-//        if (isPrintCycle()) {
-//            Log_Warn(m_paraRef.log) << "invalid gear";
-//        }
-//    }
-//
-//    // if the data is requested by otaclient msg
-//    if (m_promiseMap.count(m_outsideReqID.load()) > 0 && m_reqByOutside.load()) {
-//        auto pr = safeMapAt(m_outsideReqID.load());
-//        Promise<VectorVehicleData>* const p = pr.get<Promise<VectorVehicleData>>();
-//        if (nullptr != p) {
-//            p->set_value(out);
-//            safeMapErase(m_outsideReqID.load());
-//        }
-//        m_reqByOutside.store(false);
-//    }
-//    else if (m_promiseMap.count(m_reqID.load()) > 0) {  // requested by inside thread query
-//        auto pr = safeMapAt(m_reqID.load());
-//        Promise<VectorVehicleData>* const p = pr.get<Promise<VectorVehicleData>>();
-//        if (nullptr != p) {
-//            p->set_value(out);
-//            safeMapErase(m_reqID.load());
-//        }
-//    }
-//    else {
-//        // if the id is not in the map, it means this message is not otaclient requests.
-//        Log_Info(m_paraRef.log) << "there is event from MCU that not requested by otaclient ";
-//    }
-//
-}
-
-void VehicleDataRequester::stopQueryReq(const Message& msg)
-{
-    std::ignore = msg;
-    Log_Info(m_paraRef.log) << "received stop query vehicle data thread msg";
-    stopQueryThread();
-}
-
-void VehicleDataRequester::startQueryReq(const Message& msg)
-{
-    std::ignore = msg;
-    Log_Info(m_paraRef.log) << "received start query vehicle data thread msg";
-    m_queryThread = Thread(&VehicleDataRequester::queryMcuVehicleData, this);
-    m_stopQuery = false;
-}
-
-void VehicleDataRequester::queryMcuVehicleData()
-{
-    #if 0
-    Log_Info(m_paraRef.log) << "start queryMcuVehicleData thead";
-    bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("queryVeData");
-    // call the EventService::stop() will set the flag to true
-    while (!m_endflag && !m_stopQuery) {
-        if (!g_ipc_is_ready) {
-            Log_Warn(m_paraRef.log) << __func__ << " ipc not ready";
-            std::this_thread::sleep_for(std::chrono::seconds(2));
-            continue;
-        }
-        m_reqID++;
-        VectorVehicleData vectorVehicleData{};
-
-        const UInt32 vehicleSpeed = reqVehicleSpeed();
-        //Log_Debug(m_paraRef.log) << "[resp] Vehicle Speed Raw = " << vehicleSpeed << ", Phy = " << static_cast<Double>((vehicleSpeed) * g_vehicleSpeed_factor_f32);
-        vectorVehicleData.push_back({"Speed", std::to_string(static_cast<Double>(vehicleSpeed) * g_vehicleSpeed_factor_f32)});
-        
-        const ActualGearEnum actualGear = static_cast<ActualGearEnum>(reqPowerMode());
-        //Log_Debug(m_paraRef.log) << "[resp] Power Mode: " << std::hex << static_cast<int>(actualGear) << std::dec;
-        static Map<ActualGearEnum, String> sActualGearMap{
-            {ActualGearEnum::GearP, "P"},
-            {ActualGearEnum::GearR, "R"},
-            {ActualGearEnum::GearN, "N"},
-            {ActualGearEnum::GearD, "D"},
-        };
-        if (sActualGearMap.count(actualGear) != 0) {
-            vectorVehicleData.push_back({"Gear", sActualGearMap.at(actualGear)});
-        }
-        
-        // Fill Vehicle Data into map
-        for (const auto& item : vectorVehicleData) {
-            m_paraRef.dataMgr->updateVehicleStatus(item.key, item.value);
-        }
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
-    }
-    Log_Info(m_paraRef.log) << "exit queryMcuVehicleData thread";
-   #endif
-}
-
-int VehicleDataRequester::reqMcuHandshake()
-{
-    //Log_Debug(m_paraRef.log) << "[req] Software Version from MCU";
-    Vector<UInt8> request_msg;
-    request_msg.push_back(static_cast<UInt8>(IPCRequesID::Handshake));
-    Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
-
-    Int32 result = ipc_request_response(response_msg);
-
-    if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::Handshake)) {
-        UInt8 resp_length = response_msg[1];
-        if(resp_length == 15) {
-            //Log_Debug(m_paraRef.log) << "[resp] MCU SW Version = "<< std::string(response_msg.begin()+2, response_msg.end());
-        } else {
-           // Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
-        }
-    } else {
-        //Log_Warn(m_paraRef.log) << "[resp] wrong Resp_ID" << static_cast<UInt8>(response_msg[0]) << "received from MCU";
-    }
-}
-
-void VehicleDataRequester::McuDecodeUDSMsg(void){
+bool Data_sent = false;
+class ipc_conversion{
+    public:
+    uint8_t blocknumber;
+    uint8_t data[256];
+};
+class Conversion {
+    public:
+    uint8_t SID;
+    UDS_36_TransmittingData  UDS_36_TransmittingData_test; 
+    ipc_conversion ipcBlock[15]; 
+    uint16_t lenght;
+    uint32_t totallength =0;
+    void updataTotalIpcData(void);
+    void setTheLengthofDatarecived(uint16_t);
+    void settheIPCData(uint8_t *ptr);
+    bool verifyTheBlockNumber();
+    void reset(void);
+};
+class Conversion Data_36_test;
+void VehicleDataRequester::McuDecodeUDSMsg(int16_t length){
 
     auto msgPtr = std::make_unique<McuDiagReq>();
     msgPtr->m_ptrpayload = McuUDSpayload;
-    const SeqId id = getEvent().setMsgId(*msgPtr.get());
-    getEvent().sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
+    ///===== Testing Purpose.
+   if (Data_sent == false){
+        McuUDSpayload[0] = 0x34;
+        McuUDSpayload[1] = 0x10;
+        McuUDSpayload[2] = 0x10;
+        Data_sent = true;
+        
+        msgPtr->length =2;
+        const SeqId id = getEvent().setMsgId(*msgPtr.get());
+        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+		Log_Debug(m_paraRef.log) << " before event 0x34";
+        getEvent().sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
+        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+		Log_Debug(m_paraRef.log) << "after event 0x34";
+   }
+        //std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    else if(Data_sent == false &&  McuUDSpayload[0] == 0x34){
+        McuUDSpayload[0] = 0x36;
+        memset(Data_36_test.ipcBlock, 1, sizeof(Data_36_test.ipcBlock));
+        Data_sent = true;
+        msgPtr->length =sizeof(Data_36_test.ipcBlock) +1;
+        for(int i =0; i<15; i++){
+            Data_36_test.ipcBlock[i].blocknumber =i;
+        }
+        memcpy(&McuUDSpayload[1],Data_36_test.ipcBlock, sizeof(Data_36_test.ipcBlock));
+        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+		Log_Debug(m_paraRef.log) << "before 0x36 event";
+        const SeqId id = getEvent().setMsgId(*msgPtr.get());
+        getEvent().sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
+        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+		Log_Debug(m_paraRef.log) << "after 0x36 event";
+
+   }
+   else if(Data_sent == false &&  McuUDSpayload[0] == 0x36){
+        McuUDSpayload[0] = 0x37;
+        McuUDSpayload[1] = 0x10;
+        Data_sent = true;
+         msgPtr->length =2;
+        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+		Log_Debug(m_paraRef.log) << "before 0x37 event";
+        const SeqId id = getEvent().setMsgId(*msgPtr.get());
+        getEvent().sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
+        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+		Log_Debug(m_paraRef.log) << "after 0x37 event";
+   }
 
 }
 //Message& msg
-void VehicleDataRequester::McuSendUDSMsg(Message& msg){
+void VehicleDataRequester::McuSendUDSMsg(Message &msg){
 
     const McuDiagRes* const rmsg = dynamic_cast<McuDiagRes*>(&msg);
    // msgPtr->m_ptrpayload = McuUDSpayload;
     McuUdsResponse[0] =rmsg->m_ptrpayload[0];
     McuUdsResponse[1] =rmsg->m_ptrpayload[1];
-    //   Int32 ipc_Mcu_response(const std::vector<UInt8>& request_msg);
-    //std::vector<UInt8> request_msg;
+    std::this_thread::sleep_for(std::chrono::milliseconds(400));
+	Log_Debug(m_paraRef.log) << "McuSendUDSMsg"<<rmsg->m_ptrpayload[0];
 
     ipc_Mcu_response(rmsg->m_ptrpayload);
+     Data_sent = false;
 
 }
 
-
-void VehicleDataRequester::reqMcuSoftwareVersion()
-{
-    #if 0
-    //Log_Debug(m_paraRef.log) << "[req] Software Version from MCU";
-    Vector<UInt8> request_msg;
-    request_msg.push_back(static_cast<UInt8>(IPCRequesID::McuSoftwareVersion));
-    Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
-
-    Int32 result = ipc_request_response(request_msg, response_msg);
-
-    if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::McuSoftwareVersion)) {
-        UInt8 resp_length = response_msg[1];
-        if(resp_length == 15) {
-            Log_Debug(m_paraRef.log) << "[resp] MCU SW Version = " 
-                         << std::string(response_msg.begin()+2, response_msg.end());
-        } else {
-            Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
-        }
-    } else {
-        Log_Warn(m_paraRef.log) << "[resp] wrong Resp_ID" << static_cast<UInt8>(response_msg[0]) << "received from MCU";
-    }
- #endif
-}
-
-void VehicleDataRequester::funcGetVehicleStatusReq(Message& msg)
-{
-    //VectorVehicleData vectorVehicleData{};
-    ///* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    //const FuncGetVehicleStatusReq* const reqMsg = dynamic_cast<FuncGetVehicleStatusReq*>(&msg);
-    //if (nullptr != reqMsg) {
-    //    if (!g_ipc_is_ready) {
-    //        Log_Warn(m_paraRef.log) << __func__ << " ipc not ready";
-    //    }
-    //    else {
-    //        reqVehicleSpeed();
-    //        reqPowerMode();
-    //    }
-    //}
-    //getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncGetVehicleStatusRes>(vectorVehicleData));
-}
 
 Bool VehicleDataRequester::initialize_ipc()
 {
@@ -494,12 +360,12 @@ void VehicleDataRequester::cleanup_ipc()
     }
 }
 
-Int32 VehicleDataRequester::ipc_request_response(std::vector<UInt8>& response_msg) {
+Int32 VehicleDataRequester::ipc_request_response(uint8_t data[]) {
     
     // 1. Send the request to MCU
     // 2. Wait for the response from MCU
     Int32 timeout_ms = RES_TIMEOUT_VAL;
-    Int32 recv_ret = hb_ipcfhal_recv(response_msg.data(), response_msg.size(), timeout_ms, &ipcf_generic_ch);
+    Int32 recv_ret = hb_ipcfhal_recv(data, 4096, timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
     {
@@ -509,10 +375,6 @@ Int32 VehicleDataRequester::ipc_request_response(std::vector<UInt8>& response_ms
     {
         Log_Debug(m_paraRef.log) << "Recv timeout: ret= " << recv_ret;
 
-    }
-    else 
-    {
-        response_msg.resize(recv_ret); 
     }
 
     return recv_ret; // Return the result 

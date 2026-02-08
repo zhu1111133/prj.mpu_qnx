@@ -99,36 +99,23 @@ public:
 
 private:
     void init();
-
-    void queryMcuVehicleData();
-    UInt32 reqVehicleSpeed();
-    UInt8 reqPowerMode();
-    void reqMcuSoftwareVersion();
-    void processVehicleData(const Vector<UInt8>& data);
-
     // Initialize IPC channel
     Bool initialize_ipc();
     // De-initializes the global IPC channels(Rx and Tx) before the application exits.
     void cleanup_ipc();
-    Int32 ipc_request_response( Vector<UInt8>& response_msg);
+    Int32 ipc_request_response(uint8_t data[]);
     void write_int32(UInt8 * s, int num);
     Int32 ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "VehicleReq"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
-    void funcGetVehicleStatusReq(Message& msg);
-    void stopQueryReq(const Message& msg);
-    void startQueryReq(const Message& msg);
-    void startQueryThread();
-    void stopQueryThread();
     void ReadIPCdataPerEachcycle(void);
-    int reqMcuHandshake(void);
-    void prepareMcuUDSmsg(Message& msg);
-    void McuDecodeUDSMsg(void);
+    void McuDecodeUDSMsg(int16_t length);
     uint8_t McuUDSpayload[4096];
     void McuSendUDSMsg(Message& msg);
     uint8_t McuUdsResponse[10];
     Int32 ipc_Mcu_response(const std::vector<UInt8>& request_msg);
+    void stopQueryThread();
   
 private:
     using Lock = std::lock_guard<std::mutex>;

@@ -308,6 +308,7 @@ public:
     }
     ~McuDiagReq() override = default;
      UInt8*  m_ptrpayload;
+     uint16_t length;
 };
 
 class McuDiagRes : public MessageFunc

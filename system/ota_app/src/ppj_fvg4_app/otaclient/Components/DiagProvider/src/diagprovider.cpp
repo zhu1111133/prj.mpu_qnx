@@ -628,58 +628,89 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
         Log_Error(m_paraRef.log) << "msg error";
     }
 } 
-UDS_34_RequestingtoDownload UDS_34_RequestingtoDownload_test;
-UDS_36_TransmittingData  UDS_36_TransmittingData_test; 
-uint8_t TranmissionBlockNum=0;
+
+bool Conversion :: verifyTheBlockNumber(void){
+    for (int i =0; i<15; i++){
+       if(ipcBlock[i].blocknumber ==  (ipcBlock[0].blocknumber) +i){
+        return true;
+       }
+       else{
+         return false;
+       }
+    }
+}
+void Conversion :: updataTotalIpcData(void){
+    totallength += lenght;
+}
+
+void Conversion :: setTheLengthofDatarecived(uint16_t inputlenth){
+    lenght = inputlenth;
+}
+void Conversion :: settheIPCData(uint8_t *ptr){
+    std::copy(ptr, (ptr +lenght), std::back_inserter(UDS_36_TransmittingData_test.data));
+    UDS_36_TransmittingData_test.blockSequenceCounter++;
+
+}
+void Conversion :: reset(void){
+    SID =0;
+    memset(&UDS_36_TransmittingData_test,0, sizeof(UDS_36_TransmittingData_test)); 
+    memset(ipcBlock,0,sizeof(ipcBlock));
+    lenght =0;
+    totallength =0;
+}
 
 void DiagProvider::McuUDSRequestProcess(Message& msg){
     
+    std::this_thread::sleep_for(std::chrono::milliseconds(400));
+	Log_Debug(m_paraRef.log) << "ReadIPCdataPerEachcycle";
     Log_Warn(m_paraRef.log) << "entertest_diag ";
     const McuDiagReq* const rmsg = dynamic_cast<McuDiagReq*>(&msg);
  
     if(rmsg->m_ptrpayload[0] == 0x34){
         UDS_34_RequestingtoDownload_test.fileSize = rmsg->m_ptrpayload[1];
         m_McudiagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
+        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+	    Log_Debug(m_paraRef.log) << "Enter Service 34";
+    
         UDS_34_RequestingtoDownloadAck return_value = m_McudiagHandler->transferReq(UDS_34_RequestingtoDownload_test).get();
         auto msgPtr = std::make_unique<McuDiagRes>();
         ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
         return_value.getUdsNrcError(m_udsNrcErrc);
         Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc"<< int32_t(m_udsNrcErrc);
-        msgPtr->m_ptrpayload[0] =0x74;
-        msgPtr->m_ptrpayload[1] =uint8_t(m_udsNrcErrc);;
+        msgPtr->m_ptrpayload.push_back(0x76);
+        msgPtr->m_ptrpayload.push_back(uint8_t(m_udsNrcErrc));
         getEvent().sendEvent(EventId::EventVehicleDataRequester, std::move(msgPtr));
         
     }
     else if (rmsg->m_ptrpayload[0] == 0x36){
-        for (int i =0; i<15; i++){  
-            if(TranmissionBlockNum++ >255) {
-                TranmissionBlockNum =0;
-            }
-            if(TranmissionBlockNum == rmsg->m_ptrpayload[(i*257) +1]){
-                UDS_36_TransmittingData_test.blockSequenceCounter++;
-                std::copy(&(rmsg->m_ptrpayload[(i*257) +2]), &(rmsg->m_ptrpayload[(i*257) +2+257]), std::back_inserter(UDS_36_TransmittingData_test.data));
-                UDS_36_TransmittingDataAck return_value =m_McudiagHandler->transferData(UDS_36_TransmittingData_test).get();
-                ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
-                return_value.getUdsNrcError(m_udsNrcErrc); 
-                auto msgPtr = std::make_unique<McuDiagRes>();
-                msgPtr->m_ptrpayload[0] =0x76;
-                msgPtr->m_ptrpayload[1] =uint8_t(m_udsNrcErrc);;
-                getEvent().sendEvent(EventId::EventVehicleDataRequester, std::move(msgPtr));       
-                Log_Warn(m_paraRef.log) << "return_value.blockSequenceCounter"<< return_value.blockSequenceCounter;
-                Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc"<< int32_t(m_udsNrcErrc);
-            }
-            
-        }
-     }
+        UDS_36_TransmittingData_MCU.setTheLengthofDatarecived(rmsg->length);
+        UDS_36_TransmittingData_MCU.settheIPCData(&(rmsg->m_ptrpayload[1]));
+        UDS_36_TransmittingData_MCU.updataTotalIpcData();
+        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+	    Log_Debug(m_paraRef.log) << "Enter Service 36";
+        UDS_36_TransmittingDataAck return_value =m_McudiagHandler->transferData(UDS_36_TransmittingData_MCU.UDS_36_TransmittingData_test).get();
+        ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
+        return_value.getUdsNrcError(m_udsNrcErrc); 
+        auto msgPtr = std::make_unique<McuDiagRes>();
+        msgPtr->m_ptrpayload.push_back(0x76);
+        msgPtr->m_ptrpayload.push_back(uint8_t(m_udsNrcErrc));
+        getEvent().sendEvent(EventId::EventVehicleDataRequester, std::move(msgPtr));       
+        Log_Warn(m_paraRef.log) << "return_value.blockSequenceCounter"<< return_value.blockSequenceCounter;
+        Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc"<< int32_t(m_udsNrcErrc);
+        
+    }
     else if (rmsg->m_ptrpayload[0] == 0x37){
+       std::this_thread::sleep_for(std::chrono::milliseconds(400));
+	   Log_Debug(m_paraRef.log) << "Enter Service 37";
        auto return_value =m_McudiagHandler->transferExit(0).get();
        ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
        return_value.getUdsNrcError(m_udsNrcErrc);
        auto msgPtr = std::make_unique<McuDiagRes>();
-       msgPtr->m_ptrpayload[0] =0x77;
-       msgPtr->m_ptrpayload[1] =uint8_t(m_udsNrcErrc);;
+       msgPtr->m_ptrpayload.push_back(0x76);
+       msgPtr->m_ptrpayload.push_back(uint8_t(m_udsNrcErrc));
        getEvent().sendEvent(EventId::EventVehicleDataRequester, std::move(msgPtr));  
        Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc"<< int32_t(m_udsNrcErrc);
+       UDS_36_TransmittingData_MCU.reset();
     }
     Log_Warn(m_paraRef.log) << "exit test_diag ";
 }
