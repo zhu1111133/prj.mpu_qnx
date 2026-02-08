@@ -199,12 +199,13 @@ class Conversion {
     void reset(void);
 };
 class Conversion Data_36_test;
+uint8_t NoCycleCompleted =0;
 void VehicleDataRequester::McuDecodeUDSMsg(int16_t length){
 
     auto msgPtr = std::make_unique<McuDiagReq>();
     msgPtr->m_ptrpayload = McuUDSpayload;
     ///===== Testing Purpose.
-   if (Data_sent == false){
+   if (Data_sent == false&& NoCycleCompleted ==0){
         McuUDSpayload[0] = 0x34;
         McuUDSpayload[1] = 0x10;
         McuUDSpayload[2] = 0x10;
@@ -219,7 +220,7 @@ void VehicleDataRequester::McuDecodeUDSMsg(int16_t length){
 		Log_Debug(m_paraRef.log) << "after event 0x34";
    }
         //std::this_thread::sleep_for(std::chrono::milliseconds(200));
-    else if(Data_sent == false &&  McuUDSpayload[0] == 0x34){
+    else if(Data_sent == false &&  McuUDSpayload[0] == 0x34 && NoCycleCompleted ==1){
         McuUDSpayload[0] = 0x36;
         memset(Data_36_test.ipcBlock, 1, sizeof(Data_36_test.ipcBlock));
         Data_sent = true;
@@ -236,7 +237,7 @@ void VehicleDataRequester::McuDecodeUDSMsg(int16_t length){
 		Log_Debug(m_paraRef.log) << "after 0x36 event";
 
    }
-   else if(Data_sent == false &&  McuUDSpayload[0] == 0x36){
+   else if(Data_sent == false &&  McuUDSpayload[0] == 0x36 && NoCycleCompleted ==2 ){
         McuUDSpayload[0] = 0x37;
         McuUDSpayload[1] = 0x10;
         Data_sent = true;
@@ -260,8 +261,9 @@ void VehicleDataRequester::McuSendUDSMsg(Message &msg){
     std::this_thread::sleep_for(std::chrono::milliseconds(400));
 	Log_Debug(m_paraRef.log) << "McuSendUDSMsg"<<rmsg->m_ptrpayload[0];
 
-    ipc_Mcu_response(rmsg->m_ptrpayload);
+    //ipc_Mcu_response(rmsg->m_ptrpayload);
      Data_sent = false;
+     NoCycleCompleted ++;
 
 }
 
