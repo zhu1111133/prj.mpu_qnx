@@ -189,6 +189,7 @@ void DiagDownloadHandler::diagRequestingtoDownloadRes(const Message& msg)
 {
     STUB;
     UDS_34_RequestingtoDownloadAck udsRequestingtoDownloadAck{};
+    Log_Debug(m_paraRef.log) << "reached :diagRequestingtoDownloadRes";
 
     auto pr = safeMapAt(msg.getSeqId());
 
