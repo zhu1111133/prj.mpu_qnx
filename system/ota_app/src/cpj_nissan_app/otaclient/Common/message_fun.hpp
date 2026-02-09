@@ -307,6 +307,17 @@ public:
     ~FuncStopQueryVehicleStatusReq() override = default;
 };
 
+class FuncStopQueryVehicleStatusReq : public MessageFunc
+{
+public:
+    FuncStopQueryVehicleStatusReq()
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncStopQueryVehicleStatus)}
+    {
+    }
+    ~FuncStopQueryVehicleStatusReq() override = default;
+};
+
+
 class FuncStopQueryVehicleStatusRes : public MessageFunc
 {
 public:

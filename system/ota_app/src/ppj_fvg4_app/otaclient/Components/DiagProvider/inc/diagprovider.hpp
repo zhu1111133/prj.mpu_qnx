@@ -54,6 +54,26 @@ constexpr UInt8 UDS_36CMD_MAX_SEQUENCE_ID = 0xFF;
 constexpr UInt16 UDS_36CMD_MAX_RESET_COUNTERS = 642;
 constexpr UInt8 UDS_36CMD_MAX_RETRY_COUNTERS = 2;  // 2 reties + first 1 send/receive, total 3 times
 
+
+class ipc_conversion{
+    public:
+    uint8_t blocknumber;
+    uint8_t data[256];
+};
+class Conversion {
+    public:
+    uint8_t SID;
+    UDS_36_TransmittingData  UDS_36_TransmittingData_test; 
+    ipc_conversion ipcBlock[15]; 
+    uint16_t lenght;
+    uint32_t totallength =0;
+    void updataTotalIpcData(void);
+    void setTheLengthofDatarecived(uint16_t);
+    void settheIPCData(uint8_t *ptr);
+    bool verifyTheBlockNumber();
+    void reset(void);
+};
+
 class DiagProvider : public EventService, public std::enable_shared_from_this<DiagProvider>
 {
 public:
@@ -104,6 +124,9 @@ public:
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
     void diagGetVehicleStatusRes(Message& msg);
+    void McuUDSRequestProcess(Message& msg);
+    bosch::bsw::otaclient::Conversion UDS_36_TransmittingData_MCU;
+    UDS_34_RequestingtoDownload UDS_34_RequestingtoDownload_test;
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
@@ -134,9 +157,12 @@ private:
 
     DiagGetResultInd::DiagGetResultDef m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     UInt8 m_installProgress{0};
+   
+
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};
+    std::shared_ptr<DiagHandlerBase> m_McudiagHandler{nullptr};
 };
 
 }  // namespace otaclient

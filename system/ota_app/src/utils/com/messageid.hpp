@@ -90,6 +90,7 @@ enum class MsgId : UInt16
     kFuncStartQueryVehicleStatus = 0x002f,
     kFuncStartReverting = 0x0030,
     kFuncStartRollbacking = 0x0031,
+    kFuncMcuDiagRequest =0x0032,
 
     // UCMM Requester Message id
     kUcmmVehiclePackageTransfer = 0x0040,
@@ -315,6 +316,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kFuncChangeBootChain, "kFuncChangeBootChain"},
             {MsgId::kFuncStopQueryVehicleStatus, "kFuncStopQueryVehicleStatus"},
             {MsgId::kFuncStartQueryVehicleStatus, "kFuncStartQueryVehicleStatus"},
+            {MsgId::kFuncMcuDiagRequest, "kFuncMcuDiagRequest"},
             {MsgId::kFuncStartReverting, "kFuncStartReverting"},
             {MsgId::kFuncStartRollbacking, "kFuncStartRollbacking"},
             {MsgId::kUcmmVehiclePackageTransfer, "kUcmmVehiclePackageTransfer"},

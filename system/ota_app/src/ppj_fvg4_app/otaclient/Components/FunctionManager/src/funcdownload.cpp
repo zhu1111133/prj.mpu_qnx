@@ -472,7 +472,7 @@ FuncId FuncDownload::diagTransferData(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagTransferDataReq* const diagTransferDataReq = dynamic_cast<DiagTransferDataReq*>(&msg);
     if (diagTransferDataReq == nullptr) {
-        Log_Error(m_paraRef.log) << "not DiagTransferDataReq message";
+        Log_Warn(m_paraRef.log) << "not DiagTransferDataReq message";
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferData), ErrorCode::WrongMessageType));
         return changeSts(StsId::kIdle);
     }
@@ -484,6 +484,7 @@ FuncId FuncDownload::diagTransferData(Message& msg)
             std::ignore = m_fs->write(reinterpret_cast<const char*>(diagTransferDataReq->data().data()), static_cast<std::streamsize>(diagTransferDataReq->data().size()));  // PRQA S 3080 #RB_DEVIATION_PJ-W3_qacpp_3080
             m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagTransferDataRes>(diagTransferDataReq->blockCounter()));
             incExpectedTransferDataSeq();
+            Log_Warn(m_paraRef.log) << "incExpectedTransferDataSeq";
         }
         else {
             Log_Error(m_paraRef.log) << "file is not open";
@@ -493,13 +494,14 @@ FuncId FuncDownload::diagTransferData(Message& msg)
     }
     else if (seqResult == BlockSeqCheckedResult::kDuplicated) {
         // it is OK to receive duplicate sequence, just skip the data.
-        Log_Info(m_paraRef.log) << "duplicated sequence " << static_cast<UInt16>(diagTransferDataReq->blockCounter());
+        Log_Warn(m_paraRef.log) << "duplicated sequence " << static_cast<UInt16>(diagTransferDataReq->blockCounter());
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagTransferDataRes>(diagTransferDataReq->blockCounter()));
     }
     else {
-        Log_Error(m_paraRef.log) << "block sequence error";
+        Log_Warn(m_paraRef.log) << "block sequence error";
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferData), ErrorCode::IncorrectBlock));
         return changeSts(StsId::kIdle);
+
     }
 
     return changeSts(StsId::kDataTransfer);
