@@ -338,7 +338,7 @@ parameters:
         splunk_oem: "GWM"
         artifactory_upload: false
 
-    - name: cpj_jetour_b2
+    - name: cpj_jetour
       build:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
