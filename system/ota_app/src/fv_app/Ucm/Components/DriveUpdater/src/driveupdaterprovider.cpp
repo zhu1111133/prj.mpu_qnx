@@ -53,7 +53,7 @@ DriveUpdaterProvider::DriveUpdaterProvider(ComponentParameterRef& paraRef, Event
     , m_driveUpdate{paraRef}
     , m_endPercent{false}
 {
-    Log_Debug(m_paraRef.log) << "create DriveUpdaterProvider";
+    Log_Debug(m_paraRef.log) << "create DriveUpdaterProvider" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     registerEventCallback(MsgId::kFuncStartUpdating, std::bind(&DriveUpdaterProvider::fmProcessSwPackage, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStartActivating, std::bind(&DriveUpdaterProvider::fmStartActivating, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStartFinishing, std::bind(&DriveUpdaterProvider::fmStartFinishing, this, std::placeholders::_1));
@@ -66,7 +66,7 @@ DriveUpdaterProvider::DriveUpdaterProvider(ComponentParameterRef& paraRef, Event
 void DriveUpdaterProvider::start()
 {
     EventService::start();
-    Log_Debug(m_paraRef.log) << "start";
+    Log_Debug(m_paraRef.log) << "start" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 }
 
 void DriveUpdaterProvider::stop()
@@ -74,15 +74,15 @@ void DriveUpdaterProvider::stop()
     stopUpgradeThread();
     EventService::stop();
     m_endPercent = true;
-    Log_Debug(m_paraRef.log) << "stop";
+    Log_Debug(m_paraRef.log) << "stop" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 }
 
 void DriveUpdaterProvider::stopUpgradeThread()
 {
     if (m_upgrading.joinable()) {
-        Log_Info(m_paraRef.log) << "stop m_upgrading";
+        Log_Info(m_paraRef.log) << "stop m_upgrading" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         m_upgrading.join();
-        Log_Info(m_paraRef.log) << "stop m_upgrading done";
+        Log_Info(m_paraRef.log) << "stop m_upgrading done" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 }
 
@@ -91,11 +91,11 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
     const FuncStartUpdatingReq* const rmsg = dynamic_cast<FuncStartUpdatingReq*>(&msg);
 
     if (rmsg) {
-        ArtifactType artifactType = rmsg->getArtifact().artifactType;
-        String zipPath = rmsg->getParaZipPath();  // use the m_paraZipPath to pass soc zip path
+        const ArtifactType artifactType = rmsg->getArtifact().artifactType;
+        const String zipPath = rmsg->getParaZipPath();  // use the m_paraZipPath to pass soc zip path
         // loop to notify install progress every 10 seconds
         m_endPercent = false;
-        Thread([&]() {
+        Thread([&]() -> void {
             bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("DUProcess");
             UInt8 lastPercent = 0;
             UInt8 currentPercent = 0;
@@ -111,8 +111,8 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
             }
         }).detach();
         stopUpgradeThread();
-        auto seqId = rmsg->getSeqId();
-        m_upgrading = std::thread([this, artifactType, zipPath, seqId]() {
+        const auto seqId = rmsg->getSeqId();
+        m_upgrading = std::thread([this, artifactType, zipPath, seqId]() -> void {
             Bool ret = true;
             swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
             bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("deploy");
@@ -127,7 +127,7 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
                 removeInactiveBootChainUnavailableFileIfExists();
                 ret = m_driveUpdate.deploy(zipPath);
                 if (ret) {
-                    Log_Info(m_paraRef.log) << "deploy succeed";
+                    Log_Info(m_paraRef.log) << "deploy succeed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                     // for test easily
                     if (OtaPersistence::getSetNextBootChainFailedForTestFlag(m_paraRef.persistence, 0)) {
                         Log_Warn(m_paraRef.log) << "return setNextBootChain false for revert test ...";
@@ -137,17 +137,17 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
                     else {
                         ret = m_driveUpdate.setNextBootChain(DriveUpdate::BootChainType::kSetInactive);
                         if (ret) {
-                            Log_Info(m_paraRef.log) << "set next boot chain succeed";
+                            Log_Info(m_paraRef.log) << "set next boot chain succeed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                             m_driveUpdate.storeDeployChain();
                         }
                         else {
-                            Log_Error(m_paraRef.log) << "set next boot chain failed";
+                            Log_Error(m_paraRef.log) << "set next boot chain failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                             resCode = swupdate::com::ErrorCode::SetNextBootChainFailed;
                         }
                     }
                 }
                 else {
-                    Log_Error(m_paraRef.log) << "deploy failed";
+                    Log_Error(m_paraRef.log) << "deploy failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                     resCode = swupdate::com::ErrorCode::DeployFailed;
                     // create flag file when deploy failed
                     createInactiveBootChainUnavailableFile();
@@ -160,7 +160,7 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
         });
     }
     else {
-        Log_Error(m_paraRef.log) << "FuncStartUpdatingReq is null";
+        Log_Error(m_paraRef.log) << "FuncStartUpdatingReq is null" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 }
 
@@ -198,7 +198,7 @@ void DriveUpdaterProvider::fmStartActivating(Message& msg)
     STUB;
     const FuncStartActivatingReq* const rmsg = dynamic_cast<FuncStartActivatingReq*>(&msg);
     if (!rmsg) {
-        Log_Error(m_paraRef.log) << "FuncStartActivatingReq is null";
+        Log_Error(m_paraRef.log) << "FuncStartActivatingReq is null" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return;
     }
 
@@ -212,7 +212,7 @@ void DriveUpdaterProvider::fmStartActivating(Message& msg)
     else {
         ret = m_driveUpdate.checkDeploy();
         if (ret) {
-            Log_Info(m_paraRef.log) << "last deploy succeed";
+            Log_Info(m_paraRef.log) << "last deploy succeed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             // for test easily
             if (OtaPersistence::getSetDefaultBootChainFailedForTestFlag(m_paraRef.persistence, 0)) {
                 Log_Warn(m_paraRef.log) << "return setDefaultBootChain false for rollback test ...";
@@ -228,7 +228,7 @@ void DriveUpdaterProvider::fmStartActivating(Message& msg)
             }
         }
         else {
-            Log_Error(m_paraRef.log) << "boot chain error";
+            Log_Error(m_paraRef.log) << "boot chain error" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             resCode = swupdate::com::ErrorCode::ExchangeBootChainFailed;
         }
     }
@@ -242,24 +242,24 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
     STUB;
     const FuncStartFinishingReq* const rmsg = dynamic_cast<FuncStartFinishingReq*>(&msg);
     if (!rmsg) {
-        Log_Error(m_paraRef.log) << "FuncStartFinishingReq is null";
+        Log_Error(m_paraRef.log) << "FuncStartFinishingReq is null" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return;
     }
-    ArtifactType artifactType = rmsg->getArtifact().artifactType;
+    const ArtifactType artifactType = rmsg->getArtifact().artifactType;
     // for test easily
     if (OtaPersistence::getCloneFailedForTestFlag(m_paraRef.persistence, 0)) {
         Log_Warn(m_paraRef.log) << "return clone failed for rollback test ...";
         createInactiveBootChainUnavailableFile();
-        SeqId seqId = rmsg->getSeqId();
+        const SeqId seqId = rmsg->getSeqId();
         this->getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<FuncStartFinishingRes>(artifactType, false));
         return;
     }
     Bool isClone = isCloneRequired();
-    Log_Debug(m_paraRef.log) << "isClone: " << isClone;
+    Log_Debug(m_paraRef.log) << "isClone: " << isClone /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
     stopUpgradeThread();
-    SeqId seqId = rmsg->getSeqId();
-    m_upgrading = std::thread([this, seqId, artifactType, isClone]() {
+    const SeqId seqId = rmsg->getSeqId();
+    m_upgrading = std::thread([this, seqId, artifactType, isClone]() -> void {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
         bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("clone");
         // should not have flag file, just in case.
@@ -272,7 +272,7 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
         // For J6B, confirmed with Horizon, no need perform back up for back partitions
         // if (ret) {
         //     // we need to update norflash bak
-        //     Log_Info(m_paraRef.log) << "updating nor flash back partitions";
+        //     Log_Info(m_paraRef.log) << "updating nor flash back partitions" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         //     ret = this->m_driveUpdate.updateNorFlashBak();
         // }
 
@@ -293,11 +293,11 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
     STUB;
     const FuncCancelAsRevertReq* const rmsg = dynamic_cast<FuncCancelAsRevertReq*>(&msg);
     if (!rmsg) {
-        Log_Error(m_paraRef.log) << "FuncCancelAsRevertReq is null";
+        Log_Error(m_paraRef.log) << "FuncCancelAsRevertReq is null" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return;
     }
 
-    Log_Info(m_paraRef.log) << "revert next boot chain to current active bootchain";
+    Log_Info(m_paraRef.log) << "revert next boot chain to current active bootchain" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     bool ret = m_driveUpdate.setNextBootChain(DriveUpdate::BootChainType::kSetActive);
 
     // for test easily
@@ -310,23 +310,23 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
     ArtifactType artifactType = rmsg->getArtifact().artifactType;
     if (ret) {
         if (isRollbackEnable()) {
-            Log_Info(m_paraRef.log) << "revert software by cloning current image ...";
-            SeqId seqId = rmsg->getSeqId();
-            Thread([this, seqId, artifactType]() {
+            Log_Info(m_paraRef.log) << "revert software by cloning current image ..." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            const SeqId seqId = rmsg->getSeqId();
+            Thread([this, seqId, artifactType]() -> void {
                 bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("revert");
                 // add this delay for slog2 finish logging
                 std::this_thread::sleep_for(std::chrono::seconds(2));
-                Log_Info(m_paraRef.log) << "wait 2s, start revert";
+                Log_Info(m_paraRef.log) << "wait 2s, start revert" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                 removeInactiveBootChainUnavailableFileIfExists();
-                Bool rs = m_driveUpdate.revert();
+                const Bool rs = m_driveUpdate.revert();
                 if (!rs) {
-                    Log_Error(m_paraRef.log) << "revert failed " << static_cast<Int32>(FuncCancelAsRevertRes::RevertResultType::kCloneError);
+                    Log_Error(m_paraRef.log) << "revert failed " << static_cast<Int32>(FuncCancelAsRevertRes::RevertResultType::kCloneError) /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                     // create flag file when revert failed
                     createInactiveBootChainUnavailableFile();
                     this->getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<FuncCancelAsRevertRes>(artifactType, FuncCancelAsRevertRes::RevertResultType::kCloneError));
                 }
                 else {
-                    Log_Info(m_paraRef.log) << "revert succeed";
+                    Log_Info(m_paraRef.log) << "revert succeed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                     this->getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<FuncCancelAsRevertRes>(artifactType, FuncCancelAsRevertRes::RevertResultType::kSucceed));
                 }
             }).detach();
@@ -346,7 +346,7 @@ void DriveUpdaterProvider::fmRollback(Message& msg)
     STUB;
     const FuncCancelAsRollbackReq* const rmsg = dynamic_cast<FuncCancelAsRollbackReq*>(&msg);
     if (!rmsg) {
-        Log_Error(m_paraRef.log) << "FuncCancelAsRollbackReq is null";
+        Log_Error(m_paraRef.log) << "FuncCancelAsRollbackReq is null" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return;
     }
     FuncCancelAsRollbackRes::RollbackResultType rollbackRs{FuncCancelAsRollbackRes::RollbackResultType::kSucceed};
@@ -363,17 +363,17 @@ void DriveUpdaterProvider::fmRollback(Message& msg)
         // (1) set next boot chain to non installed chain
         // (2) copy back to main for nor flash partitions
         // though m_driveUpdate.revert() also copy back to main, that is OK for copying twice, for the case that we activate succeed, but Lion triggers Rollback, we need to copy back to main before we starts up from old chain.
-        OtaPersistence::UCM_State state = rmsg->getLastUcmState();
-        DriveUpdate::BootChainType bootChainType = (state == OtaPersistence::UCM_State::kActivateSucceed) ? DriveUpdate::BootChainType::kSetInactive : DriveUpdate::BootChainType::kSetActive;
+        const OtaPersistence::UCM_State state = rmsg->getLastUcmState();
+        const DriveUpdate::BootChainType bootChainType = (state == OtaPersistence::UCM_State::kActivateSucceed) ? DriveUpdate::BootChainType::kSetInactive : DriveUpdate::BootChainType::kSetActive;
         Bool ret = m_driveUpdate.setNextBootChain(bootChainType);
         if (ret) {
-            Log_Info(m_paraRef.log) << "rollback boot chain succeed";
+            Log_Info(m_paraRef.log) << "rollback boot chain succeed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             ret = m_driveUpdate.updateNorFlashMain();
             if (ret) {
-                Log_Info(m_paraRef.log) << "rollback nor flash main partitions succeed";
+                Log_Info(m_paraRef.log) << "rollback nor flash main partitions succeed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             }
             else {
-                Log_Info(m_paraRef.log) << "rollback nor flash main partitions failed";
+                Log_Info(m_paraRef.log) << "rollback nor flash main partitions failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                 rollbackRs = FuncCancelAsRollbackRes::RollbackResultType::kRollbackNorFlashError;
             }
         }
@@ -390,7 +390,7 @@ void DriveUpdaterProvider::fmRollback(Message& msg)
 //     STUB;
 //     const VmStateInitReq* const rmsg = dynamic_cast<VmStateInitReq*>(&msg);
 //     if (!rmsg) {
-//         Log_Error(m_paraRef.log) << "not VmStateInitReq message";
+//         Log_Error(m_paraRef.log) << "not VmStateInitReq message" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 //         return;
 //     }
 //     m_driveUpdate.initConn();
@@ -403,7 +403,7 @@ void DriveUpdaterProvider::fmRollback(Message& msg)
 //     STUB;
 //     const VmStateDeinitReq* const rmsg = dynamic_cast<VmStateDeinitReq*>(&msg);
 //     if (!rmsg) {
-//         Log_Error(m_paraRef.log) << "not VmStateDeinitReq message";
+//         Log_Error(m_paraRef.log) << "not VmStateDeinitReq message" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 //         return;
 //     }
 //     m_driveUpdate.cleanUpConn();
@@ -420,7 +420,7 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
     if (m_driveUpdate.getActivateBootChain(active)) {
         inactiveBootChain = (active == 0x00 ? "B" : "A");
     }
-    Log_Error(m_paraRef.log) << "bootchain " << inactiveBootChain << " is damaged! Create bootchain unavailable file: " << flagFile;
+    Log_Error(m_paraRef.log) << "bootchain " << inactiveBootChain << " is damaged! Create bootchain unavailable file: " << flagFile /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     if (!swupdate::utl::createPath(flagFile.c_str())) {
         Log_Warn(m_paraRef.log) << "failed to create path for " << flagFile;
         return;
@@ -434,7 +434,7 @@ void DriveUpdaterProvider::removeInactiveBootChainUnavailableFileIfExists() cons
 {
     String flagFile = ota_paths::INACTIVE_BOOTCHAIN_UNAVAILABLE_FLAG_FILE;
     if (swupdate::utl::fileExists(flagFile)) {
-        Log_Debug(m_paraRef.log) << "Remove bootchain unavailable file: " << flagFile;
+        Log_Debug(m_paraRef.log) << "Remove bootchain unavailable file: " << flagFile /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         swupdate::utl::deleteFile(flagFile);
     }
 }
@@ -442,3 +442,4 @@ void DriveUpdaterProvider::removeInactiveBootChainUnavailableFileIfExists() cons
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
+

@@ -51,7 +51,7 @@ public:
         : FunctionBase{paraRef, FuncId::kIdle, event}
         , m_pkgMgr{pkgMgr}
     {
-        Log_Debug(m_paraRef.log) << "create FuncIdle";
+        Log_Debug(m_paraRef.log) << "create FuncIdle" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
     /// Copy Semantics
     FuncIdle(const FuncIdle&) = delete;

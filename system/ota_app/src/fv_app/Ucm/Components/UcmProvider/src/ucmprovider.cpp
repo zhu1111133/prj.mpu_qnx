@@ -43,7 +43,7 @@ UCMProvider::UCMProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, co
     , m_name{name}
     , m_id{instance}
 {
-    Log_Debug(m_paraRef.log) << "create UCMProvider";
+    Log_Debug(m_paraRef.log) << "create UCMProvider" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     registerEventCallback(MsgId::kPmTransferStart,
                           std::bind(&UCMProvider::transferStartRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kPmTransferData,
@@ -66,7 +66,7 @@ UCMProvider::UCMProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, co
                           std::bind(&UCMProvider::revertProcessedSwPackagesRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kPmRollback,
                           std::bind(&UCMProvider::rollbackRes, this, std::placeholders::_1));
-    Log_Info(m_paraRef.log) << "m_id: " << m_id.ToString();
+    Log_Info(m_paraRef.log) << "m_id: " << m_id.ToString() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 }
 
 UCMProvider::~UCMProvider()
@@ -85,28 +85,28 @@ UCMProvider::~UCMProvider()
 void UCMProvider::logCnt()
 {
     STUB;
-    Log_Debug(m_paraRef.log) << "called TransferData cnt: " << m_reqCounter.transferDataCnt;
-    Log_Debug(m_paraRef.log) << "called GetSwProcessProgress cnt: " << m_reqCounter.swProcessProgressCnt;
+    Log_Debug(m_paraRef.log) << "called TransferData cnt: " << m_reqCounter.transferDataCnt /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Debug(m_paraRef.log) << "called GetSwProcessProgress cnt: " << m_reqCounter.swProcessProgressCnt /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 }
 
 void UCMProvider::start()
 {
     EventService::start();
-    Log_Debug(m_paraRef.log) << "start";
+    Log_Debug(m_paraRef.log) << "start" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     std::ignore = CurrentStatus.Update(PackageManagerStatusType::kIdle);
-    Log_Info(m_paraRef.log) << "OfferService";
+    Log_Info(m_paraRef.log) << "OfferService" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     std::ignore = OfferService();
 }
 void UCMProvider::stop()
 {
     EventService::stop();
-    Log_Debug(m_paraRef.log) << "stop EventService";
+    Log_Debug(m_paraRef.log) << "stop EventService" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     StopOfferService();
-    Log_Debug(m_paraRef.log) << "stop OfferService";
+    Log_Debug(m_paraRef.log) << "stop OfferService" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 }
 Future<OutputGetId> UCMProvider::GetId(void)
 {
-    Log_Info(m_paraRef.log) << "GetId() " << m_name;
+    Log_Info(m_paraRef.log) << "GetId() " << m_name /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     ara::core::Promise<OutputGetId> promise;
     const OutputGetId id{m_name.c_str()};
     promise.set_value(id);
@@ -160,7 +160,7 @@ Future<OutputFinish> UCMProvider::Finish(void)
 Future<OutputTransferStart> UCMProvider::TransferStart(const uint64_t input0)
 {
     STUB;
-    Log_Info(m_paraRef.log) << "input0: " << input0;
+    Log_Info(m_paraRef.log) << "input0: " << input0 /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
     Promise<OutputTransferStart> p;
     Future<OutputTransferStart> f = p.get_future();
@@ -178,7 +178,7 @@ Future<OutputTransferData> UCMProvider::TransferData(const TransferIdType input0
     //STUB;
     incTransferDataCnt();
     std::ignore = input0;
-    // Log_Info(m_paraRef.log) << "input0: " << input0;
+    // Log_Info(m_paraRef.log) << "input0: " << input0 /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
     Promise<OutputTransferData> p;
     Future<OutputTransferData> f = p.get_future();
@@ -200,7 +200,7 @@ Future<OutputTransferExit> UCMProvider::TransferExit(const TransferIdType input0
 {
     STUB;
     std::ignore = input0;
-    Log_Info(m_paraRef.log) << "input0: " << static_cast<Int32>(input0[0]);
+    Log_Info(m_paraRef.log) << "input0: " << static_cast<Int32>(input0[0]) /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
     Promise<OutputTransferExit> p;
     Future<OutputTransferExit> f = p.get_future();
@@ -282,12 +282,12 @@ Future<OutputGetSwClusterDescription> UCMProvider::GetSwClusterDescription(void)
 
 Future<OutputGetHistory> UCMProvider::GetHistory(const uint64_t input0, const uint64_t input1)
 {
-    Log_Info(m_paraRef.log) << "calling GetHistory";
+    Log_Info(m_paraRef.log) << "calling GetHistory" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     std::ignore = input0;
     std::ignore = input1;
     ara::core::Promise<OutputGetHistory> p;
     GetHistoryType history{};
-    Log_Info(m_paraRef.log) << "history error code: " << m_errorCode;
+    Log_Info(m_paraRef.log) << "history error code: " << m_errorCode /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     history.FailureError = static_cast<UInt16>(m_errorCode);
     OutputGetHistory historyOut{};
     historyOut.history.push_back(history);
@@ -315,8 +315,8 @@ void UCMProvider::transferStartRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<OutputTransferStart>* const p = pr.get<Promise<OutputTransferStart>>();
     
-    auto* p = &ara::core::get<ara::core::Promise<OutputTransferStart, ara::core::ErrorCode>>(pr);       
-    
+    auto* const p = &ara::core::get<ara::core::Promise<OutputTransferStart, ara::core::ErrorCode>>(pr);       
+
     if (nullptr != p) {
         if (result) {
             OutputTransferStart out{};
@@ -339,7 +339,7 @@ void UCMProvider::transferStartRes(Message& msg)
         safeMapErase(msg.getSeqId());
     }
     else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
+        Log_Error(m_paraRef.log) << "This error will block the Response" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 }
 
@@ -354,7 +354,7 @@ void UCMProvider::transferDataRes(Message& msg)
         if (ucmTransferDataRes != nullptr) {
             result = ucmTransferDataRes->getResult();
             if (!result) {
-                Log_Error(m_paraRef.log) << __func__ << " error: " << msg.getErrCode();
+                Log_Error(m_paraRef.log) << __func__ << " error: " << msg.getErrCode() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                 /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
                 out.error_code = static_cast<ApplicationErrorsType>(msg.getErrCode());
             }
@@ -367,19 +367,19 @@ void UCMProvider::transferDataRes(Message& msg)
         //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
         // workaround: set error code to the Output, ucmm checks the Value is ApplicationErrorsType::Ok or not
         //p->SetError(msg.getErrCode());
-        Log_Error(m_paraRef.log) << __func__ << " error: " << msg.getErrCode();
+        Log_Error(m_paraRef.log) << __func__ << " error: " << msg.getErrCode() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         out.error_code = static_cast<ApplicationErrorsType>(msg.getErrCode());
     }
 
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<OutputTransferData>* const p = pr.get<Promise<OutputTransferData>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputTransferData, ara::core::ErrorCode>>(pr);       
+    auto* const p = &ara::core::get<ara::core::Promise<OutputTransferData, ara::core::ErrorCode>>(pr);       
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
     }
     else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
+        Log_Error(m_paraRef.log) << "This error will block the Response" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 }
 
@@ -395,19 +395,19 @@ void UCMProvider::transferExitRes(const Message& msg)
         //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
         // workaround: set error code to the Output, ucmm checks the Value is ApplicationErrorsType::Ok or not
         //p->SetError(msg.getErrCode());
-        Log_Error(m_paraRef.log) << __func__ << " error: " << msg.getErrCode();
+        Log_Error(m_paraRef.log) << __func__ << " error: " << msg.getErrCode() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         out.error_code = static_cast<ApplicationErrorsType>(msg.getErrCode());
     }
 
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<OutputTransferExit>* const p = pr.get<Promise<OutputTransferExit>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputTransferExit, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<OutputTransferExit, ara::core::ErrorCode>>(pr);   
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
     }
     else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
+        Log_Error(m_paraRef.log) << "This error will block the Response" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 }
 
@@ -422,9 +422,9 @@ void UCMProvider::processSwPackageRes(Message& msg)
         const UcmProcessSwPackageRes* const ucmProcessSwPackageRes = dynamic_cast<UcmProcessSwPackageRes*>(&msg);
         if (ucmProcessSwPackageRes != nullptr) {
             result = ucmProcessSwPackageRes->getResult();
-            Log_Info(m_paraRef.log) << "process package result: " << std::boolalpha << result;
+            Log_Info(m_paraRef.log) << "process package result: " << std::boolalpha << result /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             if (!result) {
-                Log_Error(m_paraRef.log) << __func__ << " process package error";
+                Log_Error(m_paraRef.log) << __func__ << " process package error" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                 out.error_code = static_cast<ApplicationErrorsType>(swupdate::com::ErrorCode::ProcessedSoftwarePackageInconsistent);
             }
         }
@@ -436,20 +436,20 @@ void UCMProvider::processSwPackageRes(Message& msg)
         //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
         // workaround: set error code to the Output, ucmm checks the Value is ApplicationErrorsType::Ok or not
         //p->SetError(msg.getErrCode());
-        Log_Error(m_paraRef.log) << __func__ << " error: " << msg.getErrCode();
+        Log_Error(m_paraRef.log) << __func__ << " error: " << msg.getErrCode() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         out.error_code = static_cast<ApplicationErrorsType>(msg.getErrCode());
     }
 
     auto pr = safeMapAt(msg.getSeqId());
-    Log_Info(m_paraRef.log) << "msg seqid: " << msg.getSeqId();
+    Log_Info(m_paraRef.log) << "msg seqid: " << msg.getSeqId() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     //Promise<OutputProcessSwPackage>* const p = pr.get<Promise<OutputProcessSwPackage>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputProcessSwPackage, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<OutputProcessSwPackage, ara::core::ErrorCode>>(pr);   
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
     }
     else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
+        Log_Error(m_paraRef.log) << "This error will block the Response" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 }
 
@@ -473,7 +473,7 @@ void UCMProvider::notifyUpgradeResult(Message& msg)
         }
     }
     else {
-        Log_Error(m_paraRef.log) << "message error";
+        Log_Error(m_paraRef.log) << "message error" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 }
 
@@ -485,7 +485,7 @@ void UCMProvider::activateRes(Message& msg)
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const UcmActivateRes* const rmsg = dynamic_cast<UcmActivateRes*>(&msg);
         if (rmsg != nullptr) {
-            Log_Info(m_paraRef.log) << "activate result: " << std::boolalpha << rmsg->getResult();
+            Log_Info(m_paraRef.log) << "activate result: " << std::boolalpha << rmsg->getResult() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             if (!rmsg->getResult()) {
                 out.error_code = static_cast<ApplicationErrorsType>(swupdate::com::ErrorCode::ActivationFailed);
             }
@@ -503,13 +503,13 @@ void UCMProvider::activateRes(Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<OutputActivate>* const p = pr.get<Promise<OutputActivate>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputActivate, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<OutputActivate, ara::core::ErrorCode>>(pr);   
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
     }
     else {
-        Log_Error(m_paraRef.log) << "This error will block the Response, [ UCM ] activateRes : NULL value";
+        Log_Error(m_paraRef.log) << "This error will block the Response, [ UCM ] activateRes : NULL value" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 }
 
@@ -521,7 +521,7 @@ void UCMProvider::finishRes(Message& msg)
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const UcmFinishRes* const rmsg = dynamic_cast<UcmFinishRes*>(&msg);
         if (rmsg != nullptr) {
-            Log_Info(m_paraRef.log) << "finish result: " << std::boolalpha << rmsg->getResult();
+            Log_Info(m_paraRef.log) << "finish result: " << std::boolalpha << rmsg->getResult() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             if (!rmsg->getResult()) {
                 out.error_code = static_cast<ApplicationErrorsType>(swupdate::com::ErrorCode::CloneFailed);
             }
@@ -539,13 +539,13 @@ void UCMProvider::finishRes(Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<OutputFinish>* const p = pr.get<Promise<OutputFinish>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputFinish, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<OutputFinish, ara::core::ErrorCode>>(pr);   
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
     }
     else {
-        Log_Error(m_paraRef.log) << "This error will block the Response, [ UCM ] finishRes : NULL value";
+        Log_Error(m_paraRef.log) << "This error will block the Response, [ UCM ] finishRes : NULL value" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 }
 
@@ -557,7 +557,7 @@ void UCMProvider::revertProcessedSwPackagesRes(Message& msg)
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const UcmRevertProcessedSwPackagesRes* const rmsg = dynamic_cast<UcmRevertProcessedSwPackagesRes*>(&msg);
         if (rmsg != nullptr) {
-            Log_Info(m_paraRef.log) << "revert result: " << std::boolalpha << rmsg->getResult();
+            Log_Info(m_paraRef.log) << "revert result: " << std::boolalpha << rmsg->getResult() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             if (!rmsg->getResult()) {
                 out.error_code = ApplicationErrorsType::NotAbleToRevertPackages;
             }
@@ -575,13 +575,13 @@ void UCMProvider::revertProcessedSwPackagesRes(Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<OutputRevertProcessedSwPackages>* const p = pr.get<Promise<OutputRevertProcessedSwPackages>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputRevertProcessedSwPackages, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<OutputRevertProcessedSwPackages, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
     }
     else {
-        Log_Error(m_paraRef.log) << "This error will block the Response, [ UCM ] revertProcessedSwPackagesRes : NULL value";
+        Log_Error(m_paraRef.log) << "This error will block the Response, [ UCM ] revertProcessedSwPackagesRes : NULL value" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 }
 
@@ -593,7 +593,7 @@ void UCMProvider::rollbackRes(Message& msg)
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const UcmRollbackRes* const rmsg = dynamic_cast<UcmRollbackRes*>(&msg);
         if (rmsg != nullptr) {
-            Log_Info(m_paraRef.log) << "rollback result: " << std::boolalpha << rmsg->getResult();
+            Log_Info(m_paraRef.log) << "rollback result: " << std::boolalpha << rmsg->getResult() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             if (!rmsg->getResult()) {
                 out.error_code = ApplicationErrorsType::NotAbleToRollback;
             }
@@ -611,13 +611,13 @@ void UCMProvider::rollbackRes(Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<OutputRollback>* const p = pr.get<Promise<OutputRollback>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputRollback, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<OutputRollback, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
     }
     else {
-        Log_Error(m_paraRef.log) << "This error will block the Response, [ UCM ] rollbackRes : NULL value";
+        Log_Error(m_paraRef.log) << "This error will block the Response, [ UCM ] rollbackRes : NULL value" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 }
 
@@ -644,3 +644,4 @@ void UCMProvider::safeMapErase(SeqId seqId)
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
+

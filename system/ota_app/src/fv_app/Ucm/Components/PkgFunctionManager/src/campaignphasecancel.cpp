@@ -41,7 +41,7 @@ CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& 
 PhaseId CampaignPhaseCancel::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
-    Log_Debug(m_paraRef.log) << "proc : " << msgId << " " << m_stsId;
+    Log_Debug(m_paraRef.log) << "proc : " << msgId << " " << m_stsId /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
         return funcMap[msgId](msg);
@@ -73,14 +73,14 @@ PhaseId CampaignPhaseCancel::updateFinish(Message& msg)
     const FuncUpdateResultInd* const rmsg = dynamic_cast<FuncUpdateResultInd*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "funcUpdateResultInd is null";
+        Log_Error(m_paraRef.log) << "funcUpdateResultInd is null" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         constexpr StsId stsId{StsId::kDone};
         return changeSts(stsId);
     }
 
     Log_Error(m_paraRef.log) << "[Error] Result: " << static_cast<Int32>(rmsg->getResult())
                              << ", Info: " << rmsg->getInfo()
-                             << ", Code: " << rmsg->getCode();
+                             << ", Code: " << rmsg->getCode() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
     m_paraRef.dataMgr->setUpgradeResult(rmsg->getResult());
     m_paraRef.dataMgr->setErrorCode(rmsg->getCode());
@@ -97,3 +97,4 @@ PhaseId CampaignPhaseCancel::updateFinish(Message& msg)
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
+

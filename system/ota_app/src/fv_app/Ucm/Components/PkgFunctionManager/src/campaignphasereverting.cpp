@@ -42,7 +42,7 @@ CampaignPhaseReverting::CampaignPhaseReverting(ComponentParameterRef& paraRef, E
 PhaseId CampaignPhaseReverting::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
-    Log_Debug(m_paraRef.log) << "proc : " << msgId << " " << m_stsId;
+    Log_Debug(m_paraRef.log) << "proc : " << msgId << " " << m_stsId /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
         return funcMap[msgId](msg);
@@ -74,7 +74,7 @@ PhaseId CampaignPhaseReverting::revert(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const UcmRevertProcessedSwPackagesReq* const rmsg = dynamic_cast<UcmRevertProcessedSwPackagesReq*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not UcmRevertProcessedSwPackagesReq message";
+        Log_Error(m_paraRef.log) << "not UcmRevertProcessedSwPackagesReq message" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return getPhaseId();
     }
 
@@ -106,24 +106,24 @@ PhaseId CampaignPhaseReverting::revert(Message& msg)
     }
 
     if (stsId == StsId::kWorking) {
-        Log_Debug(m_paraRef.log) << "begin to revert..";
+        Log_Debug(m_paraRef.log) << "begin to revert.." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         if (hasSoc) {
-            Log_Debug(m_paraRef.log) << "revert soc";
+            Log_Debug(m_paraRef.log) << "revert soc" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             m_event.sendEvent(msg.getSeqId(), EventId::EventDriveUpdaterProvider, std::make_unique<FuncCancelAsRevertReq>(socArtifact));
             constexpr ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
             m_processEcus[socArtifact.artifactType] = ecu;
         }
         else {
-            Log_Debug(m_paraRef.log) << "can't find soc firmware, ignore revert.";
+            Log_Debug(m_paraRef.log) << "can't find soc firmware, ignore revert." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         }
         if (hasParameter) {
-            Log_Debug(m_paraRef.log) << "revert parameter";
+            Log_Debug(m_paraRef.log) << "revert parameter" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             m_event.sendEvent(msg.getSeqId(), EventId::EventParameterUpdaterProvider, std::make_unique<FuncCancelAsRevertReq>(parameterArtifact));
             constexpr ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
             m_processEcus[parameterArtifact.artifactType] = ecu;
         }
         else {
-            Log_Debug(m_paraRef.log) << "can't find parameter firmware, ignore revert.";
+            Log_Debug(m_paraRef.log) << "can't find parameter firmware, ignore revert." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         }
     }
     return changeSts(StsId::kWorking);
@@ -135,7 +135,7 @@ PhaseId CampaignPhaseReverting::rollback(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const UcmRollbackReq* const rmsg = dynamic_cast<UcmRollbackReq*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not UcmRollbackReq message";
+        Log_Error(m_paraRef.log) << "not UcmRollbackReq message" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return getPhaseId();
     }
 
@@ -149,22 +149,22 @@ PhaseId CampaignPhaseReverting::rollback(Message& msg)
     const Bool hasSoc = getSocArtifact(socArtifact);
     const Bool hasParameter = getParameterArtifact(parameterArtifact);
     if (hasSoc) {
-        Log_Debug(m_paraRef.log) << "rollback soc";
+        Log_Debug(m_paraRef.log) << "rollback soc" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         m_event.sendEvent(msg.getSeqId(), EventId::EventDriveUpdaterProvider, std::make_unique<FuncCancelAsRollbackReq>(socArtifact, m_lastUcmState));
         constexpr ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
         m_processEcus[socArtifact.artifactType] = ecu;
     }
     else {
-        Log_Debug(m_paraRef.log) << "can't find soc firmware, ignore rollback.";
+        Log_Debug(m_paraRef.log) << "can't find soc firmware, ignore rollback." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
     if (hasParameter) {
-        Log_Debug(m_paraRef.log) << "rollback parameter";
+        Log_Debug(m_paraRef.log) << "rollback parameter" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         m_event.sendEvent(msg.getSeqId(), EventId::EventParameterUpdaterProvider, std::make_unique<FuncCancelAsRollbackReq>(parameterArtifact, m_lastUcmState));
         constexpr ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
         m_processEcus[parameterArtifact.artifactType] = ecu;
     }
     else {
-        Log_Debug(m_paraRef.log) << "can't find parameter firmware, ignore rollback.";
+        Log_Debug(m_paraRef.log) << "can't find parameter firmware, ignore rollback." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 
     return changeSts(StsId::kWorking);
@@ -178,7 +178,7 @@ PhaseId CampaignPhaseReverting::updateResult(Message& msg)
     const FuncUpdateResultInd* const rmsg = dynamic_cast<FuncUpdateResultInd*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncUpdateResultInd message";
+        Log_Error(m_paraRef.log) << "not FuncUpdateResultInd message" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return changeSts(stsId);
     }
 
@@ -202,7 +202,7 @@ PhaseId CampaignPhaseReverting::revertRes(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncCancelAsRevertRes* const rmsg = dynamic_cast<FuncCancelAsRevertRes*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncCancelAsRevertRes message";
+        Log_Error(m_paraRef.log) << "not FuncCancelAsRevertRes message" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return getPhaseId();
     }
 
@@ -212,7 +212,7 @@ PhaseId CampaignPhaseReverting::revertRes(Message& msg)
     // notify ucmm revert result
     m_processEcus[rmsg->getArtifactType()].processResult = (rmsg->getResult() == FuncCancelAsRevertRes::RevertResultType::kSucceed ? ProcessResult::kSucceed : ProcessResult::kFailed);
     m_processEcus[rmsg->getArtifactType()].resCode = rmsg->getErrCode();
-    Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " revert, result " << rmsg->getResult();
+    Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " revert, result " << rmsg->getResult() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     logEcusProcess();
     if (areAllEcusProcessFinish()) {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
@@ -220,10 +220,10 @@ PhaseId CampaignPhaseReverting::revertRes(Message& msg)
         const OtaPersistence::UCM_State state = (hasError ? OtaPersistence::UCM_State::kRevertFailed : OtaPersistence::UCM_State::kRevertSucceed);
         m_paraRef.dataMgr->setUpgradeResult(state);
         if (!hasError) {
-            Log_Info(m_paraRef.log) << "all ecus revert succeed";
+            Log_Info(m_paraRef.log) << "all ecus revert succeed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         }
         else {
-            Log_Error(m_paraRef.log) << "ecus revert failed";
+            Log_Error(m_paraRef.log) << "ecus revert failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             m_paraRef.dataMgr->setErrorCode(swupdate::com::ErrorCode::RevertFailed);
         }
         // need notify to update ucmprovider errorcode before sending UcmRevertProcessedSwPackagesRes
@@ -242,14 +242,14 @@ PhaseId CampaignPhaseReverting::rollbackRes(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncCancelAsRollbackRes* const rmsg = dynamic_cast<FuncCancelAsRollbackRes*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncCancelAsRollbackRes message";
+        Log_Error(m_paraRef.log) << "not FuncCancelAsRollbackRes message" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return getPhaseId();
     }
 
     // notify ucmm revert result
     m_processEcus[rmsg->getArtifactType()].processResult = (rmsg->getResult() == FuncCancelAsRollbackRes::RollbackResultType::kSucceed ? ProcessResult::kSucceed : ProcessResult::kFailed);
     m_processEcus[rmsg->getArtifactType()].resCode = rmsg->getErrCode();
-    Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " rollback, result " << static_cast<UInt32>(rmsg->getResult());
+    Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " rollback, result " << static_cast<UInt32>(rmsg->getResult()) /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
     if (areAllEcusProcessFinish()) {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
@@ -257,10 +257,10 @@ PhaseId CampaignPhaseReverting::rollbackRes(Message& msg)
         const OtaPersistence::UCM_State state = (hasError ? OtaPersistence::UCM_State::kRollbackFailed : OtaPersistence::UCM_State::kRollbackSucceed);
         m_paraRef.dataMgr->setUpgradeResult(state);
         if (!hasError) {
-            Log_Info(m_paraRef.log) << "all ecus rollback succeed";
+            Log_Info(m_paraRef.log) << "all ecus rollback succeed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         }
         else {
-            Log_Error(m_paraRef.log) << "ecus rollback failed";
+            Log_Error(m_paraRef.log) << "ecus rollback failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             m_paraRef.dataMgr->setErrorCode(swupdate::com::ErrorCode::RollbackFailed);
         }
         m_event.sendEvent(rmsg->getSeqId(), EventId::EventUcmProvider, std::make_unique<UcmRollbackRes>(!hasError));
@@ -274,3 +274,4 @@ PhaseId CampaignPhaseReverting::rollbackRes(Message& msg)
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
+

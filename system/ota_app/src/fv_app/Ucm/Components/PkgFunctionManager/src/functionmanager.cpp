@@ -40,12 +40,12 @@ FunctionManager::FunctionManager(ComponentParameterRef& paraRef, Event::Ptr even
     , m_paraRef{paraRef}
     , m_pkgMgr{std::make_unique<PkgMgr>(paraRef)}
 {
-    Log_Debug(m_paraRef.log) << "create FunctionManager";
+    Log_Debug(m_paraRef.log) << "create FunctionManager" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 }
 
 void FunctionManager::start()
 {
-    Log_Debug(m_paraRef.log) << "start";
+    Log_Debug(m_paraRef.log) << "start" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     const Bool autoDeploy = OtaPersistence::getAutoDeployTestFlag(m_paraRef.persistence, false);
     if (autoDeploy) {
         std::ignore = changeFunc(FuncId::kCampaign);
@@ -58,12 +58,12 @@ void FunctionManager::start()
 void FunctionManager::stop()
 {
     EventService::stop();
-    Log_Debug(m_paraRef.log) << "stop";
+    Log_Debug(m_paraRef.log) << "stop" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 }
 void FunctionManager::Recv()
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("FuncManager");
-    Log_Info(m_paraRef.log) << "Start Recv Thread";
+    Log_Info(m_paraRef.log) << "Start Recv Thread" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     while (!m_endflag) {
         const auto msg = m_event.recv();
         const auto p = msg.get();
@@ -105,3 +105,4 @@ bool FunctionManager::changeFunc(FuncId funcId)
 
 }  // namespace bsw
 }  // namespace bosch
+

@@ -34,6 +34,7 @@ namespace api
 #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
 #pragma GCC diagnostic ignored "-Wwrite-strings"
 #pragma GCC diagnostic ignored "-Wsign-compare"
+#pragma GCC diagnostic ignored "-Wrange-loop-construct"
 Bool updateHsmBak(ComponentParameterRef& paraRef)
 {
     Int32 ret = 0;
@@ -41,38 +42,38 @@ Bool updateHsmBak(ComponentParameterRef& paraRef)
     update_part_t update_part = {0};
 
     if (get_file_lock(OTA_LOCK_FILE) != 0) {
-        Log_Error(paraRef.log) << "get flock failed";
+        Log_Error(paraRef.log) << "get flock failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return false;
     }
 
     ret = ota_get_part_array(&update_part);
     if (ret < 0) {
-        Log_Error(paraRef.log) << "Failed to get updated partition";
+        Log_Error(paraRef.log) << "Failed to get updated partition" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return false;
     }
-    Log_Info(paraRef.log) << "sync part num" << update_part.num;
+    Log_Info(paraRef.log) << "sync part num" << update_part.num /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     for (UInt32 i = 0; i < update_part.num; i++) {
         if ((update_part.type[i] == BAK) &&
             (update_part.medium[i] == OTA_NOR)) {
-            Log_Info(paraRef.log) << "found hsm bak";
+            Log_Info(paraRef.log) << "found hsm bak" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             flash_bak_update = 1;
         }
     }
 
     if (flash_bak_update == 1) {
-        Log_Info(paraRef.log) << "syncing hsm bak";
+        Log_Info(paraRef.log) << "syncing hsm bak" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         ret = ota_sync_back_part(HSM_M2B_CMD);
         if (ret < 0) {
-            Log_Error(paraRef.log) << "BAK part sync failed";
+            Log_Error(paraRef.log) << "BAK part sync failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             return false;
         }
     }
     else {
-        Log_Info(paraRef.log) << "not find hsm bak, no need to sync";
+        Log_Info(paraRef.log) << "not find hsm bak, no need to sync" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 
     if (put_file_lock(OTA_LOCK_FILE) != 0) {
-        Log_Error(paraRef.log) << "release flock failed";
+        Log_Error(paraRef.log) << "release flock failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
     return true;
 }

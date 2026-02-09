@@ -115,7 +115,7 @@ Bool CampaignPhaseBase::areAllEcusProcessFinish() const
 void CampaignPhaseBase::logEcusProcess() const
 {
     for (const auto& it : m_processEcus) {
-        Log_Info(m_paraRef.log) << "artifact: " << it.first << ", status: " << it.second.processResult << ", error code: " << it.second.resCode;
+        Log_Info(m_paraRef.log) << "artifact: " << it.first << ", status: " << it.second.processResult << ", error code: " << it.second.resCode /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 }
 
@@ -136,21 +136,21 @@ Bool CampaignPhaseBase::hasEcuProcessError(swupdate::com::ErrorCode& errorCode) 
 Bool CampaignPhaseBase::cleanDir() const
 {
     // clean work dir
-    Log_Info(m_paraRef.log) << "cleaning work dir...";
+    Log_Info(m_paraRef.log) << "cleaning work dir..." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
     String ucmDir = ota_paths::UCM_DIR;
     if (swupdate::utl::dirExists(ucmDir)) {
-        Log_Info(m_paraRef.log) << "remove [" << ucmDir << "] start";
+        Log_Info(m_paraRef.log) << "remove [" << ucmDir << "] start" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         swupdate::utl::deleteAllFiles(ucmDir);
-        Log_Info(m_paraRef.log) << "remove [" << ucmDir << "] done";
+        Log_Info(m_paraRef.log) << "remove [" << ucmDir << "] done" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 
     // clean ota horizon dir
     String socDir = ota_paths::UCM_SOC_UNZIP_DIR;
     if (swupdate::utl::dirExists(socDir)) {
-        Log_Info(m_paraRef.log) << "remove [" << socDir << "] start";
+        Log_Info(m_paraRef.log) << "remove [" << socDir << "] start" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         swupdate::utl::deleteAllFiles(socDir);
-        Log_Info(m_paraRef.log) << "remove [" << socDir << "] done";
+        Log_Info(m_paraRef.log) << "remove [" << socDir << "] done" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 
     return true;
@@ -159,3 +159,4 @@ Bool CampaignPhaseBase::cleanDir() const
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
+

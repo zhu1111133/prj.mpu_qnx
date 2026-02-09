@@ -39,7 +39,7 @@ void DriveUpdate::printRemoteLogThroughLogMain()
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("OTALog");
     m_readingLog.store(true);
 
-    Log_Info(m_paraRef.log) << "------------- START OF OTA LOG -------------";
+    Log_Info(m_paraRef.log) << "------------- START OF OTA LOG -------------" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
     // Define the logger_entry structure inside the function
     struct logger_entry
@@ -56,7 +56,7 @@ void DriveUpdate::printRemoteLogThroughLogMain()
     int fd = open(log_device, O_RDONLY | O_NONBLOCK);
 
     if (fd < 0) {
-        Log_Error(m_paraRef.log) << "Failed to open " << log_device << ": " << strerror(errno);
+        Log_Error(m_paraRef.log) << "Failed to open " << log_device << ": " << strerror(errno) /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return;
     }
 
@@ -71,13 +71,13 @@ void DriveUpdate::printRemoteLogThroughLogMain()
                 continue;
             }
             else {
-                Log_Error(m_paraRef.log) << "Error reading from " << log_device << ": " << strerror(errno);
+                Log_Error(m_paraRef.log) << "Error reading from " << log_device << ": " << strerror(errno) /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                 break;
             }
         }
         else if (bytesRead == 0) {
             // log_main should never have EOF
-            Log_Error(m_paraRef.log) << "Error reading from " << log_device << ": Unexpected EOF!";
+            Log_Error(m_paraRef.log) << "Error reading from " << log_device << ": Unexpected EOF!" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             break;
         }
         else {
@@ -85,7 +85,7 @@ void DriveUpdate::printRemoteLogThroughLogMain()
             logger_entry* entry = reinterpret_cast<logger_entry*>(buffer);
             // Ensure that we only print valid entries
             if (static_cast<UInt64>(bytesRead) < sizeof(logger_entry) || static_cast<UInt64>(bytesRead) < entry->len + sizeof(logger_entry)) {
-                Log_Error(m_paraRef.log) << "Invalid log entry received! " << log_device;
+                Log_Error(m_paraRef.log) << "Invalid log entry received! " << log_device /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                 break;
             }
             // Convert the message to a string for checking
@@ -93,25 +93,25 @@ void DriveUpdate::printRemoteLogThroughLogMain()
             // Check if the message contains "[OTA_", for example "[OTA_INFO]" "[OTA_DEBUG]" etc.
             if (message.find("[OTA_") != std::string::npos) {
                 // Remove all non-printable characters
-                message.erase(std::remove_if(message.begin(), message.end(), [](unsigned char c) { return !std::isprint(c); }),
+                message.erase(std::remove_if(message.begin(), message.end(), [](unsigned char c) -> bool { return !std::isprint(c); }),
                               message.end());
                 // Remove trailing newline characters
                 if (!message.empty() && (message.back() == '\n' || message.back() == '\r')) {
                     message.erase(message.size() - 1);  // Remove '\n' or '\r'
                 }
-                Log_Info(m_paraRef.log) << message;
+                Log_Info(m_paraRef.log) << message /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             }
         }
     }
     close(fd);
-    Log_Info(m_paraRef.log) << "------------- END OF OTA LOG -------------";
+    Log_Info(m_paraRef.log) << "------------- END OF OTA LOG -------------" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 }
 
 #else
 // qnx part
 void DriveUpdate::printRemoteLogThroughSlogger2()
 {
-    Log_Info(m_paraRef.log) << "------------- START OF OTA LOG -------------";
+    Log_Info(m_paraRef.log) << "------------- START OF OTA LOG -------------" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     if (m_remoteLogFile.empty()) {
         Log_Warn(m_paraRef.log) << "cannot find remote log file for " << m_remoteLogProcess;
         return;
@@ -125,13 +125,13 @@ void DriveUpdate::printRemoteLogThroughSlogger2()
     /* Open a log file */
     my_log = slog2_open_log(m_remoteLogFile.c_str());
     if (my_log == 0) {
-        Log_Error(m_paraRef.log) << "Couldn't open " << m_remoteLogFile;
+        Log_Error(m_paraRef.log) << "Couldn't open " << m_remoteLogFile /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return;
     }
 
     /* Get log information */
     if (slog2_get_log_info(my_log, &log_info) == -1) {
-        Log_Error(m_paraRef.log) << "Couldn't get information about the log.";
+        Log_Error(m_paraRef.log) << "Couldn't get information about the log." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         slog2_close_log(my_log);
         return;
     }
@@ -139,17 +139,17 @@ void DriveUpdate::printRemoteLogThroughSlogger2()
     /* Parse the log file */
     for (UInt32 buffer_index = 0; buffer_index < log_info.num_buffers; buffer_index++) {
         if (slog2_get_buffer_info(my_log, buffer_index, &buffer_info) == -1) {
-            Log_Error(m_paraRef.log) << "Couldn't get info about buffer " << buffer_index;
+            Log_Error(m_paraRef.log) << "Couldn't get info about buffer " << buffer_index /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             slog2_close_log(my_log);
             return;
         }
-        //Log_Info(m_paraRef.log) << "  Buffer " << buffer_index << ": size: " << buffer_info.buffer_size << "  Name: " << buffer_info.buffer_name;
+        //Log_Info(m_paraRef.log) << "  Buffer " << buffer_index << ": size: " << buffer_info.buffer_size << "  Name: " << buffer_info.buffer_name /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
         // auto callback = [this](slog2_packet_info_t* info, void* payload) {
         //     return this->printSlogger2LogCallback(info, payload);
         // };
         if (slog2_parse_static_buffer(my_log, buffer_index, &packet_info, &printSlogger2LogCallback, this) == -1) {
-            Log_Error(m_paraRef.log) << "slog2_parse_static_buffer() failed.";
+            Log_Error(m_paraRef.log) << "slog2_parse_static_buffer() failed." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             slog2_close_log(my_log);
             return;
         }
@@ -158,13 +158,13 @@ void DriveUpdate::printRemoteLogThroughSlogger2()
     /* Close the log file */
     slog2_close_log(my_log);
 
-    Log_Info(m_paraRef.log) << "------------- END OF OTA LOG -------------";
+    Log_Info(m_paraRef.log) << "------------- END OF OTA LOG -------------" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 }
 
 int DriveUpdate::printSlogger2LogCallback(slog2_packet_info_t* info, void* payload, void* param)
 {
     std::ignore = info;
-    DriveUpdate* myself = static_cast<DriveUpdate*>(param);
+    DriveUpdate* const myself = static_cast<DriveUpdate*>(param);
     if (myself != nullptr && payload != nullptr) {
         // Remove trailing newline characters
         std::string message = static_cast<char*>(payload);
@@ -178,7 +178,7 @@ int DriveUpdate::printSlogger2LogCallback(slog2_packet_info_t* info, void* paylo
 
 void DriveUpdate::printPayload(const std::string& message)
 {
-    Log_Info(m_paraRef.log) << message;
+    Log_Info(m_paraRef.log) << message /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 }
 
 void DriveUpdate::findRemoteLogFile()
@@ -197,13 +197,14 @@ void DriveUpdate::findRemoteLogFile()
 
     while (m_readingLog.load()) {
         std::ifstream file(logPath);
-        if (!file.is_open()) {
-            Log_Error(m_paraRef.log) << "Unable to open " << logPath;
+        const std::ifstream& cfile = file;
+        if (!cfile.is_open()) {
+            Log_Error(m_paraRef.log) << "Unable to open " << logPath /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             return;
         }
 
         std::string line;
-        while (std::getline(file, line)) {
+        while (std::getline(const_cast<std::ifstream&>(cfile), line)) {
             // Check if the line starts with "ota_process" or "Exe_PkgManager"
             if (line.find(m_remoteLogProcess) == 0) {
                 // Split the line at ':'
@@ -211,7 +212,7 @@ void DriveUpdate::findRemoteLogFile()
                 std::string processName;
                 std::getline(iss, processName, ':');
 
-                Log_Info(m_paraRef.log) << "Found remote log Process Name: " << processName;
+                Log_Info(m_paraRef.log) << "Found remote log Process Name: " << processName /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                 m_remoteLogFile = std::string("/dev/shmem/slogger2/") + processName;
                 return;
             }
@@ -225,3 +226,4 @@ void DriveUpdate::findRemoteLogFile()
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
+

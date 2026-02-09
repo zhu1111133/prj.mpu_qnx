@@ -157,29 +157,29 @@ int main(int argc, char* argv[])
             logger->setLevel(level);
 
             // use error log for printing out these info in mpfileChannel
-            Log_Error(logger) << "***********************************************************************";
-            Log_Error(logger) << bosch::bsw::ucm::project_buildid();
-            Log_Error(logger) << "CommitID :" << bosch::bsw::ucm::commitid_string();
-            Log_Error(logger) << "Instance id: " << cmdLinePtr->getInstanceId().c_str();
-            Log_Error(logger) << "Cycle: " << LifeCycleCounter::Instance().readLifeCycleCounter();
-            Log_Error(logger) << "***********************************************************************";
+            Log_Error(logger) << "***********************************************************************" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Error(logger) << bosch::bsw::ucm::project_buildid() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Error(logger) << "CommitID :" << bosch::bsw::ucm::commitid_string() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Error(logger) << "Instance id: " << cmdLinePtr->getInstanceId().c_str() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Error(logger) << "Cycle: " << LifeCycleCounter::Instance().readLifeCycleCounter() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Error(logger) << "***********************************************************************" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
-            Log_Info(logger) << "increase the life cycle counter";
+            Log_Info(logger) << "increase the life cycle counter" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             std::ignore = LifeCycleCounter::Instance().increaseLifeCycleCounter();
 
             std::stringstream buildinfo;
             bosch::bsw::swupdate::utl::printFile(buildinfo, "/opt/buildinfo.txt");
-            Log_Info(logger) << "buildinfo:";
-            Log_Info(logger) << buildinfo.str();
+            Log_Info(logger) << "buildinfo:" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Info(logger) << buildinfo.str() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
             std::ostringstream ss;
             araPersistence->save(ss);
-            Log_Info(logger) << "configuration: ";
-            Log_Info(logger) << ss.str();
+            Log_Info(logger) << "configuration: " /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Info(logger) << ss.str() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
             const std::unique_ptr<ComponentsManager> componentsManager = std::make_unique<ComponentsManager>(std::make_unique<::ara::exec::ExecutionClient>(), parameterRef);
 
-            Log_Info(logger) << "start components ...";
+            Log_Info(logger) << "start components ..." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             componentsManager->start(
                 std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
                 std::make_unique<UCMProvider>(parameterRef, std::make_unique<Event>(EventId::EventUcmProvider), ara::com::InstanceIdentifier(cmdLinePtr->getInstanceId()), cmdLinePtr->getName(), ara::com::MethodCallProcessingMode::kEvent),
@@ -189,20 +189,20 @@ int main(int argc, char* argv[])
 
             std::ignore = sleep(3);
 
-            Log_Info(logger) << "[pkg_manager_test]: Finish.";
+            Log_Info(logger) << "[pkg_manager_test]: Finish." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
             // Wait for someone to stop the executable via a SIGINT (ctrl+C)
             while (Executable::stopMain.load() == false) {
                 std::this_thread::sleep_for(std::chrono::milliseconds(500));
             }
 
-            Log_Info(logger) << "Main: Stopped!";
+            Log_Info(logger) << "Main: Stopped!" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
 
             std::cout << "Main: Stopped!" << std::endl;
             componentsManager->stop();
         }
 
-        Log_Info(logger) << "Main: Return";
+        Log_Info(logger) << "Main: Return" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         logger->fini();
         // make sure logWriter is destroyed before logger
         logWriter.reset();
@@ -218,3 +218,4 @@ int main(int argc, char* argv[])
     }
     return (0);
 }
+

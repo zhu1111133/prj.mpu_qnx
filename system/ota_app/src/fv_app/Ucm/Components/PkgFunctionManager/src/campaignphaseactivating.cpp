@@ -48,13 +48,13 @@ CampaignPhaseActivating::CampaignPhaseActivating(ComponentParameterRef& paraRef,
     // startup.sh shall read the restore flag, and do restore esme json action .
     // if (!bosch::bsw::swupdate::utl::fileExists(ota_paths::RESTORE_ESME_DIR.c_str())) {
     //     if (not bosch::bsw::swupdate::utl::createPath(ota_paths::RESTORE_ESME_DIR.c_str())) {
-    //         Log_Error(m_paraRef.log) << "[Error] : can't create persist" << ota_paths::RESTORE_ESME_DIR.c_str();
+    //         Log_Error(m_paraRef.log) << "[Error] : can't create persist" << ota_paths::RESTORE_ESME_DIR.c_str() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     //     }
 
     //     std::ofstream ofs;
     //     ofs.open(ota_paths::RESTORE_ESME_DIR.c_str(), std::ofstream::out);
     //     if (ofs.good()) {
-    //         Log_Info(m_paraRef.log) << "[FIXME] Touch a flag file for startup.sh, next power cycle not start esme" << ota_paths::RESTORE_ESME_DIR.c_str();
+    //         Log_Info(m_paraRef.log) << "[FIXME] Touch a flag file for startup.sh, next power cycle not start esme" << ota_paths::RESTORE_ESME_DIR.c_str() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     //     }
     //     ofs.close();
     //     system("sync"); /*PRQA S 5031 EOF*/
@@ -64,7 +64,7 @@ PhaseId CampaignPhaseActivating::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
     auto funcMap = m_stsMap[m_stsId];
-    Log_Debug(m_paraRef.log) << "CampaignPhaseActivating::proc : " << msgId << " " << m_stsId;
+    Log_Debug(m_paraRef.log) << "CampaignPhaseActivating::proc : " << msgId << " " << m_stsId /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     if (funcMap.count(msgId) != 0UL) {
         return funcMap[msgId](msg);
     }
@@ -125,27 +125,27 @@ PhaseId CampaignPhaseActivating::ucmActivate(const Message& msg)
     }
 
     if (stsId == StsId::kActivating) {
-        Log_Debug(m_paraRef.log) << "begin to activate..";
+        Log_Debug(m_paraRef.log) << "begin to activate.." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         if (hasSoc) {
             // notify ucm activating start
-            Log_Debug(m_paraRef.log) << "activate soc";
+            Log_Debug(m_paraRef.log) << "activate soc" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             m_event.sendEvent(msg.getSeqId(), EventId::EventDriveUpdaterProvider, std::make_unique<FuncStartActivatingReq>(socArtifact));
             constexpr ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
             m_processEcus[socArtifact.artifactType] = ecu;
         }
         else {
-            Log_Debug(m_paraRef.log) << "can't find soc firmware, ignore activate.";
+            Log_Debug(m_paraRef.log) << "can't find soc firmware, ignore activate." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         }
 
         if (hasParameter) {
             // notify parameter activating start
-            Log_Debug(m_paraRef.log) << "activate parameter";
+            Log_Debug(m_paraRef.log) << "activate parameter" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             m_event.sendEvent(msg.getSeqId(), EventId::EventParameterUpdaterProvider, std::make_unique<FuncStartActivatingReq>(parameterArtifact));
             constexpr ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
             m_processEcus[parameterArtifact.artifactType] = ecu;
         }
         else {
-            Log_Debug(m_paraRef.log) << "can't find parameter firmware, ignore activate.";
+            Log_Debug(m_paraRef.log) << "can't find parameter firmware, ignore activate." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         }
     }
 
@@ -170,7 +170,7 @@ PhaseId CampaignPhaseActivating::ucmFinish(const Message& msg)
         m_processEcus[socArtifact.artifactType] = ecu;
     }
     else {
-        Log_Debug(m_paraRef.log) << "can't find soc firmware, ignore finish.";
+        Log_Debug(m_paraRef.log) << "can't find soc firmware, ignore finish." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
     if (hasParameter) {
         m_event.sendEvent(msg.getSeqId(), EventId::EventParameterUpdaterProvider, std::make_unique<FuncStartFinishingReq>(parameterArtifact));
@@ -178,7 +178,7 @@ PhaseId CampaignPhaseActivating::ucmFinish(const Message& msg)
         m_processEcus[parameterArtifact.artifactType] = ecu;
     }
     else {
-        Log_Debug(m_paraRef.log) << "can't find parameter firmware, ignore finish.";
+        Log_Debug(m_paraRef.log) << "can't find parameter firmware, ignore finish." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     }
 
     constexpr StsId stsId{StsId::kFinishing};
@@ -195,10 +195,10 @@ PhaseId CampaignPhaseActivating::rollback(Message& msg)
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const UcmRollbackReq* const rmsg = dynamic_cast<UcmRollbackReq*>(&msg);
         if (nullptr == rmsg) {
-            Log_Error(m_paraRef.log) << "not UcmRollbackReq message";
+            Log_Error(m_paraRef.log) << "not UcmRollbackReq message" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             return getPhaseId();
         }
-        Log_Info(m_paraRef.log) << "forward rollback msg to CampaignPhaseReverting";
+        Log_Info(m_paraRef.log) << "forward rollback msg to CampaignPhaseReverting" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         std::unique_ptr<UcmRollbackReq> msgPtr = std::make_unique<UcmRollbackReq>(*rmsg);
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(msgPtr));
     }
@@ -213,23 +213,23 @@ PhaseId CampaignPhaseActivating::fmStartActivatingRes(Message& msg)
     const FuncStartActivatingRes* const rmsg = dynamic_cast<FuncStartActivatingRes*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncStartActivatingRes message";
+        Log_Error(m_paraRef.log) << "not FuncStartActivatingRes message" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return getPhaseId();
     }
 
     m_processEcus[rmsg->getArtifactType()].processResult = (rmsg->getResult() ? ProcessResult::kSucceed : ProcessResult::kFailed);
     m_processEcus[rmsg->getArtifactType()].resCode = rmsg->getErrCode();
-    Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " activated, result " << std::boolalpha << rmsg->getResult();
+    Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " activated, result " << std::boolalpha << rmsg->getResult() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     if (areAllEcusProcessFinish()) {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
         const bool hasError = hasEcuProcessError(resCode);
         m_event.sendEvent(msg.getSeqId(), EventId::EventUcmProvider, std::make_unique<UcmActivateRes>(!hasError));
         if (!hasError) {
-            Log_Info(m_paraRef.log) << "all ecus activated succeed";
+            Log_Info(m_paraRef.log) << "all ecus activated succeed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateSucceed);
         }
         else {
-            Log_Error(m_paraRef.log) << "ecus activated failed";
+            Log_Error(m_paraRef.log) << "ecus activated failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kActivateFailed, static_cast<UInt8>(swupdate::com::InstallPercent::kAllDone), "activate failed", resCode));
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateFailed);
             if (m_pkgMgr->getEnableRollback()) {
@@ -253,7 +253,7 @@ PhaseId CampaignPhaseActivating::fmStartFinishingRes(Message& msg)
     const FuncStartFinishingRes* const rmsg = dynamic_cast<FuncStartFinishingRes*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncStartFinishingRes message";
+        Log_Error(m_paraRef.log) << "not FuncStartFinishingRes message" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return getPhaseId();
     }
 
@@ -262,18 +262,18 @@ PhaseId CampaignPhaseActivating::fmStartFinishingRes(Message& msg)
 
     m_processEcus[rmsg->getArtifactType()].processResult = (rmsg->getResult() ? ProcessResult::kSucceed : ProcessResult::kFailed);
     m_processEcus[rmsg->getArtifactType()].resCode = rmsg->getErrCode();
-    Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " finished, result " << std::boolalpha << rmsg->getResult();
+    Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " finished, result " << std::boolalpha << rmsg->getResult() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     logEcusProcess();
     if (areAllEcusProcessFinish()) {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
         const bool hasError = hasEcuProcessError(resCode);
         m_event.sendEvent(msg.getSeqId(), EventId::EventUcmProvider, std::make_unique<UcmFinishRes>(!hasError));
         if (!hasError) {
-            Log_Info(m_paraRef.log) << "all ecus finished succeed";
+            Log_Info(m_paraRef.log) << "all ecus finished succeed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneSucceed);
         }
         else {
-            Log_Error(m_paraRef.log) << "ecus finished failed";
+            Log_Error(m_paraRef.log) << "ecus finished failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             // return swupdate::com::ErrorCode::CloneFailed when fmStartFinishingRes failed, not support rollback for clone failed case
             m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kCloneFailed, static_cast<UInt8>(swupdate::com::InstallPercent::kAllDone), "clone failed", swupdate::com::ErrorCode::CloneFailed /*rmsg->getErrCode()*/));
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneFailed);
@@ -291,3 +291,4 @@ PhaseId CampaignPhaseActivating::fmStartFinishingRes(Message& msg)
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
+

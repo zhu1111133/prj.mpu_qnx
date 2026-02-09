@@ -63,7 +63,7 @@ PhaseId CampaignPhaseCheck::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
     auto funcMap = m_stsMap[m_stsId];
-    Log_Debug(m_paraRef.log) << "CampaignPhaseCheck::proc : " << msgId << " " << m_stsId;
+    Log_Debug(m_paraRef.log) << "CampaignPhaseCheck::proc : " << msgId << " " << m_stsId /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     if (funcMap.count(msgId) != 0UL) {
         return funcMap[msgId](msg);
     }
@@ -111,3 +111,4 @@ PhaseId CampaignPhaseCheck::ucmRollback(const Message& msg)
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
+
