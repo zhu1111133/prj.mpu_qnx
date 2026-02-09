@@ -114,4 +114,3 @@ void DataMgr::reset()
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
-

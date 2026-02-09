@@ -50,15 +50,15 @@ Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
         return true;
     }
     // check root package exists
-    Log_Info(m_paraRef.log) << "Checking package exists..." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "Checking package exists..."; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     if (!packageExists()) {
-        Log_Error(m_paraRef.log) << getPackagePath() << " not exist" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << getPackagePath() << " not exist"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         errorCode = swupdate::com::ErrorCode::PackageNotExist;
         return false;
     }
 
     // parse App manifest
-    Log_Info(m_paraRef.log) << "parsing manifest " /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "parsing manifest"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     std::ignore = parseAppManifest();
     logManifest();
     storeConfig();
@@ -69,23 +69,23 @@ Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
     }
 
     // extract root package
-    Log_Info(m_paraRef.log) << "Extracting package..." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "Extracting package..."; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     if (!extractPackage()) {
-        Log_Error(m_paraRef.log) << "can not extract package" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "can not extract package"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         errorCode = swupdate::com::ErrorCode::ExtractPackageFailed;
         return false;
     }
 
     // parse parameter manifest
     if (!parseParaManifest()) {
-        Log_Error(m_paraRef.log) << "failed to parse parameter manifest" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "failed to parse parameter manifest"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         errorCode = swupdate::com::ErrorCode::InvalidPackageManifest;
         return false;
     }
 
     // parse soc manifest
     if (!parseSocManifest()) {
-        Log_Error(m_paraRef.log) << "failed to parse soc manifest" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "failed to parse soc manifest"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         errorCode = swupdate::com::ErrorCode::InvalidPackageManifest;
         return false;
     }
@@ -127,10 +127,10 @@ Bool PkgMgr::extractPackage() const
 {
     swupdate::zip::DecompressHandler handler(getPackagePath(), getPackageWorkPath());
     if (handler.decompress()) {
-        Log_Info(m_paraRef.log) << "extracted files to " << handler.getInfo() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "extracted files to " << handler.getInfo(); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     }
     else {
-        Log_Error(m_paraRef.log) << "extracted files error: " << handler.getInfo() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "extracted files error: " << handler.getInfo(); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
     return true;
@@ -142,10 +142,10 @@ Bool PkgMgr::extractManifest() const
 {
     swupdate::zip::DecompressHandler handler(getPackagePath(), getPackageWorkPath());
     if (handler.decompress(ota_paths::UCM_MANIFEST_NAME)) {
-        Log_Info(m_paraRef.log) << "extracted manifest to " << handler.getInfo() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "extracted manifest to " << handler.getInfo(); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     }
     else {
-        Log_Error(m_paraRef.log) << "extracted manifest error: " << handler.getInfo() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "extracted manifest error: " << handler.getInfo(); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
 
@@ -167,14 +167,14 @@ Bool PkgMgr::parseAppManifest()
     }
 
     if (!manifestExists()) {
-        Log_Info(m_paraRef.log) << "manifest not exist" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "manifest not exist"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
     std::ifstream in;
     /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     in.open(getManifestPath().c_str());
     if (!in.is_open()) {
-        Log_Error(m_paraRef.log) << "can not open manifest " << getManifestPath();
+        Log_Error(m_paraRef.log) << "can not open manifest " << getManifestPath(); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
     Poco::JSON::Object::Ptr objectPtr = swupdate::util::json::extract(swupdate::util::json::parse(in));
@@ -202,17 +202,17 @@ Bool PkgMgr::parseAppManifest()
                 }
             }
             if (m_appConfig.artifactNum != m_appConfig.artifacts.size()) {
-                Log_Error(m_paraRef.log) << "artifact number not equal to artifacts size, num: " << m_appConfig.artifactNum << ", size: " << m_appConfig.artifacts.size() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+                Log_Error(m_paraRef.log) << "artifact number not equal to artifacts size, num: " << m_appConfig.artifactNum << ", size: " << m_appConfig.artifacts.size(); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
                 return false;
             }
         }
         else {
-            Log_Error(m_paraRef.log) << "updateManifestPtr null" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Error(m_paraRef.log) << "updateManifestPtr null"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             return false;
         }
     }
     else {
-        Log_Error(m_paraRef.log) << "manifest format error" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "manifest format error"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
     return true;
@@ -238,14 +238,14 @@ Bool PkgMgr::parseParaManifest()
     }
 
     if (!swupdate::utl::fileExists(paraManifestPath)) {
-        Log_Info(m_paraRef.log) << paraManifestPath << " manifest not exist" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << paraManifestPath << " manifest not exist"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
     std::ifstream in;
     /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     in.open(paraManifestPath.c_str());
     if (!in.is_open()) {
-        Log_Error(m_paraRef.log) << "can not open manifest " << paraManifestPath;
+        Log_Error(m_paraRef.log) << "can not open manifest " << paraManifestPath; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
     Poco::JSON::Object::Ptr objectPtr = swupdate::util::json::extract(swupdate::util::json::parse(in));
@@ -283,14 +283,14 @@ Bool PkgMgr::parseSocManifest()
     }
 
     if (!swupdate::utl::fileExists(socManifestPath)) {
-        Log_Info(m_paraRef.log) << socManifestPath << " manifest not exist" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << socManifestPath << " manifest not exist"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
     std::ifstream in;
     /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     in.open(socManifestPath.c_str());
     if (!in.is_open()) {
-        Log_Error(m_paraRef.log) << "can not open manifest " << socManifestPath;
+        Log_Error(m_paraRef.log) << "can not open manifest " << socManifestPath; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
     Poco::JSON::Object::Ptr objectPtr = swupdate::util::json::extract(swupdate::util::json::parse(in));
@@ -309,7 +309,7 @@ Bool PkgMgr::parseSocManifest()
             }
         }
         else {
-            Log_Error(m_paraRef.log) << "empty array packages" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Error(m_paraRef.log) << "empty array packages"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             return false;
         }
     }
@@ -327,8 +327,8 @@ void PkgMgr::logManifest() const
     if (manifestExists()) {
         std::stringstream manifestInfo;
         swupdate::utl::printFile(manifestInfo, getManifestPath());
-        Log_Info(m_paraRef.log) << "manifest:" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
-        Log_Info(m_paraRef.log) << manifestInfo.str() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "manifest:"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
+        Log_Info(m_paraRef.log) << manifestInfo.str(); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     }
 }
 
@@ -336,22 +336,22 @@ void PkgMgr::logManifest() const
 //
 void PkgMgr::logConfig() const
 {
-    Log_Info(m_paraRef.log) << "manifest totalsize: " << m_appConfig.needSpace /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
-    Log_Info(m_paraRef.log) << "manifest enablerollback: " << m_appConfig.enableRollback /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
-    Log_Info(m_paraRef.log) << "manifest enableclone: " << m_appConfig.enableClone /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "manifest totalsize: " << m_appConfig.needSpace; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
+    Log_Info(m_paraRef.log) << "manifest enablerollback: " << m_appConfig.enableRollback; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
+    Log_Info(m_paraRef.log) << "manifest enableclone: " << m_appConfig.enableClone; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     Log_Info(m_paraRef.log) << "manifest artifactnumber: " << m_appConfig.artifactNum /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
     UInt16 i = 0;
     for (const auto& it : m_appConfig.artifacts) {
-        Log_Info(m_paraRef.log) << "artifact " << i << ": " /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
-        Log_Info(m_paraRef.log) << "artifact type: " << it.artifactType /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
-        Log_Info(m_paraRef.log) << "artifact path: " << it.artifactPath /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "artifact " << i << ": "; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
+        Log_Info(m_paraRef.log) << "artifact type: " << it.artifactType; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
+        Log_Info(m_paraRef.log) << "artifact path: " << it.artifactPath; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         i++;
     }
-    Log_Info(m_paraRef.log) << "parameter name: " << m_paraConfig.paraPkg.name /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
-    Log_Info(m_paraRef.log) << "parameter filePath: " << m_paraConfig.paraPkg.filePath /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
-    Log_Info(m_paraRef.log) << "parameter fileSize: " << m_paraConfig.paraPkg.fileSize /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
-    Log_Info(m_paraRef.log) << "parameter hash: " << m_paraConfig.paraPkg.hash /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
-    Log_Info(m_paraRef.log) << "parameter hashAlgorithm: " << m_paraConfig.paraPkg.hashAlgorithm /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "parameter name: " << m_paraConfig.paraPkg.name; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
+    Log_Info(m_paraRef.log) << "parameter filePath: " << m_paraConfig.paraPkg.filePath; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
+    Log_Info(m_paraRef.log) << "parameter fileSize: " << m_paraConfig.paraPkg.fileSize; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
+    Log_Info(m_paraRef.log) << "parameter hash: " << m_paraConfig.paraPkg.hash; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
+    Log_Info(m_paraRef.log) << "parameter hashAlgorithm: " << m_paraConfig.paraPkg.hashAlgorithm; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
 }
 
 //
@@ -367,7 +367,7 @@ void PkgMgr::storeConfig() const
 Bool PkgMgr::checkSpace() const
 {
     if (m_appConfig.needSpace == 0) {
-        Log_Info(m_paraRef.log) << "getting need space from manifest failed, skip checking space" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "getting need space from manifest failed, skip checking space"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     }
     else {
         UInt64 diskSpace = bosch::bsw::swupdate::utl::getDiskSpace(getPackageWorkPath());  // bytes
@@ -375,7 +375,7 @@ Bool PkgMgr::checkSpace() const
         UInt32 counter = 0;
         // WORKAROUND: UCM might check space before OTAClient deletes app_1, app_2, app_3 and update.zip, try 3 times, OTAClient should have delete them
         while (diskSpace <= needSpace && counter < 3) {
-            Log_Error(m_paraRef.log) << "try " << counter << ", not enough space, left " << diskSpace / (1024 * 1024) << " MB, need " << needSpace / (1024 * 1024) << " MB" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Error(m_paraRef.log) << "try " << counter << ", not enough space, left " << diskSpace / (1024 * 1024) << " MB, need " << needSpace / (1024 * 1024) << " MB"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             std::ignore = sleep(3);
             sync();
             diskSpace = bosch::bsw::swupdate::utl::getDiskSpace(getPackageWorkPath());  // bytes
@@ -408,11 +408,11 @@ Bool PkgMgr::getEnableRollback() const
 Bool PkgMgr::artifactValid(const Artifact& artifact) const
 {
     if (artifact.artifactType == ArtifactType::kUnknown) {
-        Log_Error(m_paraRef.log) << "invalid artifact type " << static_cast<UInt32>(artifact.artifactType) /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "invalid artifact type " << static_cast<UInt32>(artifact.artifactType); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
     if (artifact.artifactPath.empty() || artifact.artifactPath == getPackageWorkPath() + "/") {
-        Log_Error(m_paraRef.log) << "invalid artifact path " << artifact.artifactPath /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "invalid artifact path " << artifact.artifactPath; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
     return true;

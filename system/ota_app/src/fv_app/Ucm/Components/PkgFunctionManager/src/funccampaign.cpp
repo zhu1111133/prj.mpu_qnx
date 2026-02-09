@@ -107,4 +107,3 @@ CampaignPhaseBase::Ptr FuncCampaign::buildPhase(const PhaseId phaseId)
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
-

@@ -56,7 +56,7 @@ PhaseId CampaignPhaseSwp::proc(Message& msg)
     if (msgId == MsgId::kPmTransferData) {
     }
     else {
-        Log_Debug(m_paraRef.log) << "proc : " << msgId << " " << m_stsId /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Debug(m_paraRef.log) << "proc : " << msgId << " " << m_stsId; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     }
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
@@ -90,7 +90,7 @@ PhaseId CampaignPhaseSwp::ucmTransferStart(Message& msg)
     const UcmTransferStartReq* const ucmTransferStartReq = dynamic_cast<UcmTransferStartReq*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == ucmTransferStartReq) {
-        Log_Error(m_paraRef.log) << "ucmTransferStartReq is null" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "ucmTransferStartReq is null"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return getPhaseId();
     }
 
@@ -98,7 +98,7 @@ PhaseId CampaignPhaseSwp::ucmTransferStart(Message& msg)
 
     // prepare dir
     if (!prepareDir()) {
-        Log_Error(m_paraRef.log) << "prepareDir failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "prepareDir failed"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         std::unique_ptr<FuncUpdateResultInd> updateResult = std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed,
                                                                                                   static_cast<UInt8>(swupdate::com::InstallPercent::kIdle),
                                                                                                   "create work dir failed",
@@ -120,7 +120,7 @@ PhaseId CampaignPhaseSwp::ucmTransferStart(Message& msg)
             notifyProgress();
         }
         else {
-            Log_Error(m_paraRef.log) << "open file failed, path: " << m_pkgMgr->getPackagePath() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Error(m_paraRef.log) << "open file failed, path: " << m_pkgMgr->getPackagePath(); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             std::unique_ptr<FuncUpdateResultInd> updateResult = std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed,
                                                                                                       static_cast<UInt8>(swupdate::com::InstallPercent::kIdle),
                                                                                                       "open file failed",
@@ -141,7 +141,7 @@ PhaseId CampaignPhaseSwp::ucmTransferData(Message& msg)
     const UcmTransferDataReq* const ucmTransferDataReq = dynamic_cast<UcmTransferDataReq*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == ucmTransferDataReq) {
-        Log_Error(m_paraRef.log) << "ucmTransferDataReq is null" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "ucmTransferDataReq is null"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return getPhaseId();
     }
 
@@ -157,17 +157,17 @@ PhaseId CampaignPhaseSwp::ucmTransferData(Message& msg)
         /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
         std::ignore = m_stream.write(reinterpret_cast<const char*>(vec.data()), static_cast<std::streamsize>(vec.size()));
         if (!m_stream.good()) {
-            Log_Error(m_paraRef.log) << "ucmTransferData stream not good" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Error(m_paraRef.log) << "ucmTransferData stream not good"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             resCode = swupdate::com::ErrorCode::TransferFailed;
             stsId = StsId::kCancelling;
         }
     }
     else if (counterResult == BlockCounterCheckedResult::kDuplicated) {
         // it is OK to receive duplicate blockCounter, just skip the data.
-        Log_Info(m_paraRef.log) << "duplicated blockCounter " << blockCounter /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "duplicated blockCounter " << blockCounter; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     }
     else {
-        Log_Error(m_paraRef.log) << "block counter error " << blockCounter /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "block counter error " << blockCounter; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         resCode = swupdate::com::ErrorCode::TransferFailed;
         stsId = StsId::kCancelling;
     }
@@ -194,7 +194,7 @@ PhaseId CampaignPhaseSwp::ucmTransferExit(Message& msg)
     const UcmTransferExitReq* const ucmTransferExitReq = dynamic_cast<UcmTransferExitReq*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == ucmTransferExitReq) {
-        Log_Error(m_paraRef.log) << "ucmTransferExitReq is null" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "ucmTransferExitReq is null"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return getPhaseId();
     }
 
@@ -219,28 +219,28 @@ PhaseId CampaignPhaseSwp::ucmGetUpgradeResult(const Message& msg) const
 Bool CampaignPhaseSwp::prepareDir() const
 {
     // Create work dir, clean up first
-    Log_Info(m_paraRef.log) << "Creating work dir..." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "Creating work dir..."; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
 
     String baseDir = ota_paths::BASE_DIR;
     String ucmDir = ota_paths::UCM_DIR;
     String workDir = ota_paths::UCM_WORK_DIRECTORY;
     if (!swupdate::utl::dirExists(baseDir)) {
-        Log_Info(m_paraRef.log) << "Creating base dir " << baseDir /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "Creating base dir " << baseDir; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         if (!swupdate::utl::createDir(baseDir)) {
-            Log_Error(m_paraRef.log) << "Failed to create base dir " << baseDir /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Error(m_paraRef.log) << "Failed to create base dir " << baseDir; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             return false;
         }
     }
     if (swupdate::utl::dirExists(ucmDir)) {
-        Log_Info(m_paraRef.log) << ucmDir << " exists, remove it" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << ucmDir << " exists, remove it"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         swupdate::utl::deleteAllFiles(ucmDir);
     }
     if (!swupdate::utl::createDir(ucmDir)) {
-        Log_Error(m_paraRef.log) << "can not create dir " << ucmDir /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "can not create dir " << ucmDir; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
     if (!swupdate::utl::createDir(workDir)) {
-        Log_Error(m_paraRef.log) << "can not create dir " << workDir /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "can not create dir " << workDir; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
     return true;
@@ -268,4 +268,3 @@ CampaignPhaseSwp::BlockCounterCheckedResult CampaignPhaseSwp::judgeBlockCounter(
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
-

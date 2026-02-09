@@ -47,7 +47,11 @@ public:
         : FunctionBase{paraRef, FuncId::kCampaign, event}
         , m_pkgMgr{pkgMgr}
     {
+<<<<<<< HEAD
         Log_Debug(m_paraRef.log) << "create FuncCampaign" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+=======
+        Log_Debug(m_paraRef.log) << "create FuncCampaign"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
+>>>>>>> fe4bec5112 (MPCGIV-15188-qacpp-warnings-fixed-ucm-module)
         Init();
     }
 

@@ -79,4 +79,3 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
-

@@ -78,11 +78,7 @@ PhaseId CampaignPhaseUpdating::proc(Message& msg)
     const auto msgId = msg.getMsgId();
     Log_Debug(m_paraRef.log) << "proc : " << msgId << " " << m_stsId; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     auto funcMap = m_stsMap[m_stsId];
-    if (funcMap.count(msgId) != 0UL) {
         return funcMap[msgId](msg);
-    }
-    else {
-        return funcMap[MsgId::kError](msg);
     }
 }
 PhaseId CampaignPhaseUpdating::changeSts(const CampaignPhaseUpdating::StsId stsId)
@@ -312,4 +308,3 @@ PhaseId CampaignPhaseUpdating::ucmGetUpgradeResult(const Message& msg) const
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
-
