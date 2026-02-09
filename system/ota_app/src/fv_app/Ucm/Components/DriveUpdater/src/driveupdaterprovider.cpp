@@ -425,7 +425,13 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
         Log_Warn(m_paraRef.log) << "failed to create path for " << flagFile;
         return;
     }
-    std::ofstream fs(flagFile.c_str(), std::ofstream::out | std::ofstream::trunc);
+    std::ofstream fs;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    fs.open(flagFile.c_str(), std::ofstream::out | std::ofstream::trunc);
+    if(!fs.is_open()){
+        Log_Error(m_paraRef.log) << "Failed to open flag file";
+        return;
+    }
     fs << inactiveBootChain;
     fs.close();
 }

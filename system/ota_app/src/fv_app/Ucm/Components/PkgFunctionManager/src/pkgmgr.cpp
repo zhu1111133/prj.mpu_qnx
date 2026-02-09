@@ -170,9 +170,11 @@ Bool PkgMgr::parseAppManifest()
         Log_Info(m_paraRef.log) << "manifest not exist" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return false;
     }
-    std::ifstream in(getManifestPath().c_str());
-    if (!in.good()) {
-        Log_Error(m_paraRef.log) << "can not open manifest " << getManifestPath() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    std::ifstream in;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    in.open(getManifestPath().c_str());
+    if (!in.is_open()) {
+        Log_Error(m_paraRef.log) << "can not open manifest " << getManifestPath();
         return false;
     }
     Poco::JSON::Object::Ptr objectPtr = swupdate::util::json::extract(swupdate::util::json::parse(in));
@@ -239,9 +241,11 @@ Bool PkgMgr::parseParaManifest()
         Log_Info(m_paraRef.log) << paraManifestPath << " manifest not exist" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return false;
     }
-    std::ifstream in(paraManifestPath.c_str());
-    if (!in.good()) {
-        Log_Error(m_paraRef.log) << "can not open manifest " << paraManifestPath /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    std::ifstream in;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    in.open(paraManifestPath.c_str());
+    if (!in.is_open()) {
+        Log_Error(m_paraRef.log) << "can not open manifest " << paraManifestPath;
         return false;
     }
     Poco::JSON::Object::Ptr objectPtr = swupdate::util::json::extract(swupdate::util::json::parse(in));
@@ -282,9 +286,11 @@ Bool PkgMgr::parseSocManifest()
         Log_Info(m_paraRef.log) << socManifestPath << " manifest not exist" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return false;
     }
-    std::ifstream in(socManifestPath.c_str());
-    if (!in.good()) {
-        Log_Error(m_paraRef.log) << "can not open manifest " << socManifestPath /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    std::ifstream in;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    in.open(socManifestPath.c_str());
+    if (!in.is_open()) {
+        Log_Error(m_paraRef.log) << "can not open manifest " << socManifestPath;
         return false;
     }
     Poco::JSON::Object::Ptr objectPtr = swupdate::util::json::extract(swupdate::util::json::parse(in));
