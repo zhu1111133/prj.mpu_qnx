@@ -895,76 +895,56 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
     Log_Debug(m_paraRef.log) << "diagRid02A0FotaStatusStart()";
     Log_Debug(m_paraRef.log) << "payload: " << toString(payload);
 
-    /*
-    kNissanBackToIdle = 0x0091,
-    kNissanCancelRequest = 0x0092,
-    kNissanInstallationComplete = 0x0093,   ?
-    kNissanActivationComplete = 0x0094,
-    kNissanChangeToCopyingInProgress = 0x0095,
-    kNissanSwitchRequest = 0x0096,
-    kNissanRebootRequest = 0x0097,
-    kNissanDiagReprogrammingRequest = 0x0098,
-    kNissanRollbackRequest = 0x0099,
-    kNissanGetState = 0x009a,
-    */
     std::unique_ptr<Message> msgPtr;
-    RID_02A0_FotaStatus_StartAck::FotaStatusType state = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(payload[0]);
-    switch (state) {
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle: {
-            Log_Info(m_paraRef.log) << "Trigger NissanBackToIdleReq";
-            msgPtr = std::make_unique<NissanBackToIdleReq>();
-            break;
-        }
-        // case RID_02A0_FotaStatus_StartAck::FotaStatusType::CancelInProgress: {
-        //     Log_Info(m_paraRef.log) << "Trigger NissanCancelRequestReq";
-        //     auto msgPtr = std::make_unique<NissanCancelRequestReq>();
-        //     m_event.sendEvent(EventId::EventNissanStateManager, std::move(msgPtr));
-        //     break;
-        // }
-        // kInstallationComplete is turned directly to kCopyingInProgress
-        // case RID_02A0_FotaStatus_StartAck::FotaStatusType::InstallationComplete: {
-        //     Log_Info(m_paraRef.log) << "Trigger NissanInstallationCompleteReq";
-        //     auto msgPtr = std::make_unique<NissanInstallationCompleteReq>();
-        //     m_event.sendEvent(EventId::EventNissanStateManager, std::move(msgPtr));
-        //     break;
-        // }
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ActivationComplete: {
-            Log_Info(m_paraRef.log) << "Trigger NissanActivationCompleteReq";
-            msgPtr = std::make_unique<NissanActivationCompleteReq>();
-            break;
-        }
+    RID_02A0_FotaStatus_StartAck::FotaStatusType status = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(payload[0]);
+
+    switch (status) {
         case RID_02A0_FotaStatus_StartAck::FotaStatusType::CopyingInProgress: {
-            Log_Info(m_paraRef.log) << "Trigger NissanChangeToCopyingInProgressReq";
-            msgPtr = std::make_unique<NissanChangeToCopyingInProgressReq>();
+            m_DiagProviderFOTAStatus = static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(status);
+            Log_Info(m_paraRef.log) << "Trigger DiagUpgradeStartReq";
+            msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
             break;
         }
-        // below state is changed by RID 02A2
-        // case RID_02A0_FotaStatus_StartAck::FotaStatusType::SwitchInProgress: {
-        //     Log_Info(m_paraRef.log) << "Trigger NissanSwitchRequestReq";
-        //     auto msgPtr = std::make_unique<NissanSwitchRequestReq>();
-        //     m_event.sendEvent(EventId::EventNissanStateManager, std::move(msgPtr));
-        //     break;
-        // }
-        // below state is changed by $11
-        // case RID_02A0_FotaStatus_StartAck::FotaStatusType::RebootInProgress: {
-        //     Log_Info(m_paraRef.log) << "Trigger NissanRebootRequestReq";
-        //     auto msgPtr = std::make_unique<NissanRebootRequestReq>();
-        //     m_event.sendEvent(EventId::EventNissanStateManager, std::move(msgPtr));
-        //     break;
-        // }
-        // not supported now
-        // case RID_02A0_FotaStatus_StartAck::FotaStatusType::RollBackInProgress: {
-        //     Log_Info(m_paraRef.log) << "Trigger NissanRollbackRequestReq";
-        //     auto msgPtr = std::make_unique<NissanRollbackRequestReq>();
-        //     m_event.sendEvent(EventId::EventNissanStateManager, std::move(msgPtr));
-        //     break;
-        // }
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ActivationComplete: {
+            m_DiagProviderFOTAStatus = static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(status);
+            Log_Info(m_paraRef.log) << "Trigger ....";
+            // msgPtr =  std::make_unique<....>();
+
+            // dummy set_value 
+            // will be replaced when real msgPtr later 
+            Promise<RID_02A0_FotaStatus_StartAck> p;
+            Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+            p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
+                                                     static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
+            return f;
+        }
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle:
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::InstallationInProgress:
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::VehicleConditionCheckInProgress:
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ReadyForActivation:
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::SwitchInProgress:
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::RebootInProgress:
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ComponentVersionCheckInpPogress:
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ConfigurationInstallInProgress:
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ErrorDetected:
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::CancelInProgress:
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::UpdateErrorDetected:
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::RollBackInProgress:
+        case RID_02A0_FotaStatus_StartAck::FotaStatusType::RollbackComplete:{
+            m_DiagProviderFOTAStatus = static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(status);
+            Log_Warn(m_paraRef.log) << "No specified logic for this status";
+            Promise<RID_02A0_FotaStatus_StartAck> p;
+            Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+            p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
+                                                     static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
+            return f;
+        }
         default: {
-            Log_Warn(m_paraRef.log) << "Unknown state: " << static_cast<int>(state);
+            Log_Warn(m_paraRef.log) << "Unknown status";
             Promise<RID_02A0_FotaStatus_StartAck> p;
             Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
             p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Failure,
-                                                     RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle});
+                                                     static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
             return f;
         }
     }
