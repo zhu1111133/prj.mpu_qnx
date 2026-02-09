@@ -65,6 +65,13 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_max_vpu_ins
 ## SECURITY patches
 
 ## ota patches
+ota patches were provided in this PR:<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/335
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/xxx
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/02_patch_ota_pkg_generation_script.patch
+```
 
 
 MPU SW compilation
