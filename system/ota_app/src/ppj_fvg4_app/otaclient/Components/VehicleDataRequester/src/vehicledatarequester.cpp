@@ -133,7 +133,7 @@ void VehicleDataRequester::start()
 }
 
 void VehicleDataRequester::ReadIPCdataPerEachcycle(void){
-    std::this_thread::sleep_for(std::chrono::milliseconds(2000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(10000));
 
     while(!m_endflag){
     std::this_thread::sleep_for(std::chrono::milliseconds(200));
@@ -214,10 +214,10 @@ void VehicleDataRequester::McuDecodeUDSMsg(int16_t length){
         
         msgPtr->length =2;
         const SeqId id = getEvent().setMsgId(*msgPtr.get());
-        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+        //std::this_thread::sleep_for(std::chrono::milliseconds(400));
 		Log_Debug(m_paraRef.log) << " before event 0x34";
         getEvent().sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
-        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+       // std::this_thread::sleep_for(std::chrono::milliseconds(400));
 		Log_Debug(m_paraRef.log) << "after event 0x34";
    }
         //std::this_thread::sleep_for(std::chrono::milliseconds(200));
@@ -230,11 +230,11 @@ void VehicleDataRequester::McuDecodeUDSMsg(int16_t length){
             Data_36_test.ipcBlock[i].blocknumber =i;
         }
         memcpy(&McuUDSpayload[1],Data_36_test.ipcBlock, sizeof(Data_36_test.ipcBlock));
-        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+       // std::this_thread::sleep_for(std::chrono::milliseconds(400));
 		Log_Debug(m_paraRef.log) << "before 0x36 event";
         const SeqId id = getEvent().setMsgId(*msgPtr.get());
         getEvent().sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
-        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+      //  std::this_thread::sleep_for(std::chrono::milliseconds(400));
 		Log_Debug(m_paraRef.log) << "after 0x36 event";
 
    }
@@ -243,11 +243,11 @@ void VehicleDataRequester::McuDecodeUDSMsg(int16_t length){
         McuUDSpayload[1] = 0x10;
         Data_sent = true;
         msgPtr->length =2;
-        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+        //std::this_thread::sleep_for(std::chrono::milliseconds(400));
 		Log_Debug(m_paraRef.log) << "before 0x37 event";
         const SeqId id = getEvent().setMsgId(*msgPtr.get());
         getEvent().sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
-        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+       // std::this_thread::sleep_for(std::chrono::milliseconds(400));
 		Log_Debug(m_paraRef.log) << "after 0x37 event";
    }
 
@@ -259,7 +259,7 @@ void VehicleDataRequester::McuSendUDSMsg(Message &msg){
    // msgPtr->m_ptrpayload = McuUDSpayload;
     McuUdsResponse[0] =rmsg->m_ptrpayload[0];
     McuUdsResponse[1] =rmsg->m_ptrpayload[1];
-    std::this_thread::sleep_for(std::chrono::milliseconds(400));
+   // std::this_thread::sleep_for(std::chrono::milliseconds(400));
 	Log_Debug(m_paraRef.log) << "McuSendUDSMsg"<<rmsg->m_ptrpayload[0];
 
     //ipc_Mcu_response(rmsg->m_ptrpayload);

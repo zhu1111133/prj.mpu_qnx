@@ -661,7 +661,7 @@ void Conversion :: reset(void){
 
 void DiagProvider::McuUDSRequestProcess(Message& msg){
     
-    std::this_thread::sleep_for(std::chrono::milliseconds(400));
+    //std::this_thread::sleep_for(std::chrono::milliseconds(400));
 	Log_Debug(m_paraRef.log) << "ReadIPCdataPerEachcycle";
     Log_Warn(m_paraRef.log) << "entertest_diag ";
     const McuDiagReq* const rmsg = dynamic_cast<McuDiagReq*>(&msg);
@@ -669,14 +669,14 @@ void DiagProvider::McuUDSRequestProcess(Message& msg){
     if(rmsg->m_ptrpayload[0] == 0x34){
         UDS_34_RequestingtoDownload_test.fileSize = rmsg->m_ptrpayload[1];
         m_McudiagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
-        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+        //std::this_thread::sleep_for(std::chrono::milliseconds(400));
 	    Log_Debug(m_paraRef.log) << "Enter Service 34";
     
         UDS_34_RequestingtoDownloadAck return_value = m_McudiagHandler->transferReq(UDS_34_RequestingtoDownload_test).get();
         auto msgPtr = std::make_unique<McuDiagRes>();
         ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
         return_value.getUdsNrcError(m_udsNrcErrc);
-        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+        //std::this_thread::sleep_for(std::chrono::milliseconds(400));
         Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc";
         msgPtr->m_ptrpayload.push_back(0x74);
         msgPtr->m_ptrpayload.push_back(uint8_t(m_udsNrcErrc));
@@ -687,7 +687,7 @@ void DiagProvider::McuUDSRequestProcess(Message& msg){
         UDS_36_TransmittingData_MCU.setTheLengthofDatarecived(rmsg->length);
         UDS_36_TransmittingData_MCU.settheIPCData(&(rmsg->m_ptrpayload[1]));
         UDS_36_TransmittingData_MCU.updataTotalIpcData();
-        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+        //std::this_thread::sleep_for(std::chrono::milliseconds(400));
 	    Log_Debug(m_paraRef.log) << "Enter Service 36";
         UDS_36_TransmittingDataAck return_value =m_McudiagHandler->transferData(UDS_36_TransmittingData_MCU.UDS_36_TransmittingData_test).get();
         ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
@@ -701,7 +701,7 @@ void DiagProvider::McuUDSRequestProcess(Message& msg){
         
     }
     else if (rmsg->m_ptrpayload[0] == 0x37){
-       std::this_thread::sleep_for(std::chrono::milliseconds(400));
+      // std::this_thread::sleep_for(std::chrono::milliseconds(400));
 	   Log_Debug(m_paraRef.log) << "Enter Service 37";
        auto return_value =m_McudiagHandler->transferExit(0).get();
        ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
