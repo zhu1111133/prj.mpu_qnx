@@ -142,10 +142,10 @@ private:
     UInt16 getTransferDataTotalResetCounter() const;
     void incTransferDataTotalResetCounter();
     Bool judgeDiagTransmittingDataSequence(UInt8 seq);
+    void safeMapEmplace(SeqId seqId, DiagProvider::DoPromiseType&& pr);
+    DoPromiseType&& safeMapAt(SeqId seqId);
+    void safeMapErase(SeqId seqId);
    
- 
-
-
 private:
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
     std::mutex m_promiseMapMutex{};            /// protects m_promiseMap

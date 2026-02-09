@@ -87,7 +87,7 @@ enum class MsgId : UInt16
     kFuncGetActiveBootChain = 0x002c,
     kFuncChangeBootChain = 0x002d,
     kFuncStopQueryVehicleStatus = 0x002e,
-    kFuncMcuDiagRequest = 0x002f,
+    kFuncStartQueryVehicleStatus = 0x002f,
     kFuncStartReverting = 0x0030,
     kFuncStartRollbacking = 0x0031,
     kFuncMcuDiagRequest =0x0032,

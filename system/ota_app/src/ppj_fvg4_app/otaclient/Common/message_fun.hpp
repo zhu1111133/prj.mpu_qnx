@@ -322,7 +322,7 @@ public:
     ~McuDiagRes() override = default;
     std::vector<uint8_t> m_ptrpayload;
 };
-
+#if 0
 class McuDiagReq : public MessageFunc
 {
 public:
@@ -346,7 +346,7 @@ public:
     std::vector<uint8_t> m_ptrpayload;
 
 };
-
+#endif
 class FuncStopQueryVehicleStatusReq : public MessageFunc
 {
 public:
