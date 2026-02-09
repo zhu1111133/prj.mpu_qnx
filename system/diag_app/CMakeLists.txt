@@ -54,8 +54,9 @@ add_custom_target(generate_sources ALL
 add_executable(${PROJECT_NAME} 
     ${EXE_APP_NAME}.cpp
     diag_app_read.cpp
-    diag_app_secure_access.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
+
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x27/diag_app_secure_access.cpp
 )
 
 add_dependencies(${PROJECT_NAME} generate_sources)
@@ -66,6 +67,7 @@ target_include_directories(${PROJECT_NAME}
     $ENV{HR_TOP_DIR}/external/liblog/include/
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/0x27
         ${CMAKE_BINARY_DIR}/gen
         ${dia_diagnostic_manager_INCLUDE_DIRS}
 )

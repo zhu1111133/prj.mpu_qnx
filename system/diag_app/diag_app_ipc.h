@@ -30,17 +30,11 @@
  //Maximum Response buffer size
  constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
 
- //Array index 0
- constexpr size_t ARRAY_INDEX_0 = 0U;
-
-  //Array index 1
- constexpr size_t ARRAY_INDEX_1 = 1U;
-
-   //Array index 2
- constexpr size_t ARRAY_INDEX_2 = 2U;
-
- //Array index 3
- constexpr size_t ARRAY_INDEX_3 = 3U;
+ //Array index 0 - 3
+ constexpr uint8_t ARRAY_INDEX_0 = 0x00U;
+ constexpr uint8_t ARRAY_INDEX_1 = 0x01U;
+ constexpr uint8_t ARRAY_INDEX_2 = 0x02U;
+ constexpr uint8_t ARRAY_INDEX_3 = 0x03U;
 
  //Security access service SID
  constexpr uint8_t SID_SECURITY_ACCESS = 0x27;
