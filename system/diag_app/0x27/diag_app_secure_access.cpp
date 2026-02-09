@@ -42,11 +42,14 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
 
    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
    int result = ipc_request_response(request_msg, response_msg);
+
+   m_OEMSeed = {response_msg[2], response_msg[3]}; 
+
+   ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
    
    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS)
    {
-      std::array<uint8_t, 2> output = {response_msg[ARRAY_INDEX_2], response_msg[ARRAY_INDEX_3]};
-      promise.set_value(output);
+      promise.set_value(getSeed_output);
    } 
    else 
    {
@@ -84,9 +87,9 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
 
       int result = ipc_request_response(request_msg, response_msg);
 
-      if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS)
+      if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS && response_msg[ARRAY_INDEX_1] == subfunc_to_request)
       {
-         promise.set_value(static_cast<KeyCompareResultType>(response_msg[ARRAY_INDEX_1]));
+         promise.set_value( KeyCompareResultType::kKeyValid );
       } 
       else 
       {
