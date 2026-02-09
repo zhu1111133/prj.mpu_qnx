@@ -36,14 +36,14 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
 
    const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_01;
    std::vector<uint8_t> request_msg;
-   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-
+   
    request_msg.push_back(SID_SECURITY_ACCESS);
    request_msg.push_back(static_cast<uint8_t>(subfunc_to_request));
 
+   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
    int result = ipc_request_response(request_msg, response_msg);
-
-   if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS) 
+   
+   if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS)
    {
       std::array<uint8_t, 2> output = {response_msg[ARRAY_INDEX_2], response_msg[ARRAY_INDEX_3]};
       promise.set_value(output);
