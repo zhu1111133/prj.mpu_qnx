@@ -776,12 +776,21 @@ stages:
   - template: /.pipelines/lib/custom/stages/coverage/coverage_full.yml
     parameters:
       VARIANT: ${{ variant }}
+<<<<<<< HEAD
 
   - ${{ if eq(variant.taco.enabled, 'true') }}:
     - template: /.pipelines/lib/custom/stages/taco/taco.yml
       parameters:
         VARIANT: ${{ variant }}
 
+=======
+  - template: /.pipelines/lib/custom/stages/taco/taco.yml
+    parameters:
+      VARIANT: ${{ variant }}
+  # - template: /.pipelines/lib/custom/stages/utils/trigger_fast_pipeline.yml
+  #   parameters:
+  #     VARIANT: ${{ variant }}
+>>>>>>> 3c954ca6dc (MPCGIV-14629 Implement dafuq in MPU)
   - template: /.pipelines/lib/custom/stages/doxygen/doxygen.yml
     parameters:
       VARIANT: ${{ variant }}
