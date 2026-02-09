@@ -39,19 +39,22 @@ steps:
       ls -larth $(Build.Repository.LocalPath)/build/
     displayName: Run dafuq tool for ${{ parameters.VARIANT.name }}
 
-  # - task: CopyFiles@2
-  #   displayName: Copy dafuq artifacts for ${{ parameters.VARIANT.name }}
-  #   inputs:
-  #     SourceFolder: $(Build.Repository.LocalPath)/build/
-  #     Contents: |
-  #       metrics_mpc4_base_b1_rel_app/**
-  #       coco_gcc/test_output/**
-  #       coco_ghsarm_ppj_mpc4_base_b1_rel_app/test_output/**
-  #     TargetFolder: $(Build.ArtifactStagingDirectory)/dafuq_${{parameters.VARIANT.name}}
-  #     preserveTimestamp: true
+  - task: CopyFiles@2
+    displayName: Copy dafuq artifacts for ${{ parameters.VARIANT.name }}
+    inputs:
+      SourceFolder: $(Build.Repository.LocalPath)/
+      Contents: |
+        mpc4_base_b1_rel_app/**
+        build/ppj_fvg4/**
+        build/ut_gcc/**
+        build/ut_gcc_ppj_fvg4/**
+        build/coco_gcc/**
+        build/coco_gcc_ppj_fvg4/test_output/**
+      TargetFolder: $(Build.ArtifactStagingDirectory)/dafuq_${{parameters.VARIANT.name}}
+      preserveTimestamp: true
 
-  # - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
-  #   parameters:
-  #     artifact_name: dafuq_${{parameters.VARIANT.name}}
-  #     path: $(Build.ArtifactStagingDirectory)/dafuq_${{parameters.VARIANT.name}}
-  #     publish_on_fail: true
+  - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
+    parameters:
+      artifact_name: dafuq_${{parameters.VARIANT.name}}
+      path: $(Build.ArtifactStagingDirectory)/dafuq_${{parameters.VARIANT.name}}
+      publish_on_fail: true

@@ -15,7 +15,9 @@ production_builds:
   ppj_fvg4:
     build_commands:
       - ./build.sh -P ppj_fvg4 -d true
-      - ./tools/dafuq_tool/generate_flist.sh
+      - ./tools/dafuq_tool/combine_compile_commands.sh
+      - ./tools/dafuq_tool/generate_flist.sh ./build/ppj_fvg4/compile_commands_combined.json ./build/ppj_fvg4/flist.txt
+      - ./tools/dafuq_tool/flist_to_bom.sh ./build/ppj_fvg4/flist.txt ./build/ppj_fvg4/bom.txt
 
 test_builds:
   coco_gcc:
@@ -23,8 +25,9 @@ test_builds:
       - conan install . -pr:h tools/conan/profiles/coco_gcc_ppj_fvg4 --build=missing
       - ./tools/cx-scripts/setup_and_configure.sh . coco_gcc_ppj_fvg4 coco_gcc_ppj_fvg4
       - ./tools/cx-scripts/build-cmake.sh . coco_gcc_ppj_fvg4 coco_gcc_ppj_fvg4
-      - ./tools/dafuq_tool/generate_flist.sh
-      - ./tools/dafuq_tool/flist_to_bom.sh ./_build/coco_gcc_ppj_fvg4/conan/bom.txt
+      - ./tools/dafuq_tool/combine_compile_commands.sh
+      - ./tools/dafuq_tool/generate_flist.sh ./build/ppj_fvg4/compile_commands_combined.json ./build/ppj_fvg4/flist.txt
+      - ./tools/dafuq_tool/flist_to_bom.sh ./build/ppj_fvg4/flist.txt ./build/ppj_fvg4/bom.txt
 
     ctests:
       - ctest --preset=coco_gcc_ppj_fvg4  -R .*test.*
@@ -34,8 +37,9 @@ test_builds:
       - conan install . -pr:h tools/conan/profiles/ut_gcc_ppj_fvg4 --build=missing
       - ./tools/cx-scripts/setup_and_configure.sh . ut_gcc_ppj_fvg4 ut_gcc_ppj_fvg4
       - ./tools/cx-scripts/build-cmake.sh . ut_gcc_ppj_fvg4 ut_gcc_ppj_fvg4
-      - ./tools/dafuq_tool/generate_flist.sh
-      - ./tools/dafuq_tool/flist_to_bom.sh ./_build/ut_gcc_ppj_fvg4/bom.txt
+      - ./tools/dafuq_tool/combine_compile_commands.sh
+      - ./tools/dafuq_tool/generate_flist.sh ./build/ppj_fvg4/compile_commands_combined.json ./build/ppj_fvg4/flist.txt
+      - ./tools/dafuq_tool/flist_to_bom.sh ./build/ppj_fvg4/flist.txt ./build/ppj_fvg4/bom.txt
 
     ctests:
       - ctest --preset=ut_gcc_ppj_fvg4  -R .*test.*
