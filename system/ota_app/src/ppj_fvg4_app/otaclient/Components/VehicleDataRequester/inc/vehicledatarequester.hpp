@@ -116,6 +116,9 @@ private:
     uint8_t McuUdsResponse[10];
     Int32 ipc_Mcu_response(const std::vector<UInt8>& request_msg);
     void stopQueryThread();
+    void funcGetVehicleStatusReq(Message& msg);
+void stopQueryReq(const Message& msg);
+void startQueryReq(const Message& msg);
   
 private:
     using Lock = std::lock_guard<std::mutex>;

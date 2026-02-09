@@ -323,6 +323,30 @@ public:
     std::vector<uint8_t> m_ptrpayload;
 };
 
+class McuDiagReq : public MessageFunc
+{
+public:
+    McuDiagReq()
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncMcuDiagRequest)}
+    {
+    }
+    ~McuDiagReq() override = default;
+    UInt8*  m_ptrpayload;
+    uint16_t length;
+};
+
+class McuDiagRes : public MessageFunc
+{
+public:
+    McuDiagRes()
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncMcuDiagRequest)}
+    {
+    }
+    ~McuDiagRes() override = default;
+    std::vector<uint8_t> m_ptrpayload;
+
+};
+
 class FuncStopQueryVehicleStatusReq : public MessageFunc
 {
 public:

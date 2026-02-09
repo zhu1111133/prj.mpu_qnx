@@ -24,6 +24,7 @@
 #include "message_diag.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
+#include "message_fun.hpp"
 
 namespace
 {

@@ -126,12 +126,7 @@ public:
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
     void diagGetVehicleStatusRes(Message& msg);
-    void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
-    DoPromiseType&& safeMapAt(SeqId seqId);
-    void safeMapErase(SeqId seqId);
     void McuUDSRequestProcess(Message& msg);
-    void test_diag_transfer(void);
-    void test_diag_transfer_exit(void);
     bosch::bsw::otaclient::Conversion UDS_36_TransmittingData_MCU;
     UDS_34_RequestingtoDownload UDS_34_RequestingtoDownload_test;
 

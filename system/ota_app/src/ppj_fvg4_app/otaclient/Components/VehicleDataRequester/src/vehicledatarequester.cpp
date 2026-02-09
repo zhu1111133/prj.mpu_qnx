@@ -39,6 +39,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "udsmessage.hpp"
 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
@@ -123,6 +124,9 @@ VehicleDataRequester::VehicleDataRequester(ComponentParameterRef& paraRef, Event
 {
     Log_Debug(m_paraRef.log) << "create VehicleDataRequester";
     registerEventCallback(MsgId::kFuncMcuDiagRequest, std::bind(&VehicleDataRequester::McuSendUDSMsg, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kFuncGetVehicleStatus, std::bind(&VehicleDataRequester::funcGetVehicleStatusReq, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kFuncStartQueryVehicleStatus, std::bind(&VehicleDataRequester::startQueryReq, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kFuncStopQueryVehicleStatus, std::bind(&VehicleDataRequester::stopQueryReq, this, std::placeholders::_1));
 }
 void VehicleDataRequester::start()
 {
@@ -145,6 +149,10 @@ void VehicleDataRequester::ReadIPCdataPerEachcycle(void){
         //} 
     }
 }
+
+void VehicleDataRequester::funcGetVehicleStatusReq(Message& msg){}
+void VehicleDataRequester::stopQueryReq(const Message& msg){}
+void VehicleDataRequester::startQueryReq(const Message& msg){}
 
 void VehicleDataRequester::stop()
 {
