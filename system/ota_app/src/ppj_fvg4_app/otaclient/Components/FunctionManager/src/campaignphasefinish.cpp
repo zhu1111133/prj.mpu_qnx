@@ -44,7 +44,7 @@ CampaignPhaseFinish::CampaignPhaseFinish(ComponentParameterRef& paraRef, Event& 
     m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloning);
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
-    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(70));
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(50));
     notifyProgress();
 }
 
@@ -143,15 +143,12 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
     if (rmsg->getFinishResult() == FuncFinishRes::FinishResult::kSucceed) {
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneSucceed);
         m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
+        notifyProgress();
         std::ignore = finishResult(true, false, rmsg->getSeqId());
 
         // request enter normal mode
         Log_Info(m_paraRef.log) << "CampaignPhaseFinish request system mode change --> normal";
         m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kNormal));
-
-        Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode.";
-        //install finished, change 
-        OtaPersistence::setSystemMode(m_paraRef.persistence, 1);        
 
         // For DoIP, need request one more reboot after activation, and report final succeed after reboot
         // For J6E, OTA case: Finish is triggered by Lion's lionOtaUpdateAndReboot, not automatically, should also reboot system
@@ -159,9 +156,8 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
         if (shouldReboot) {
             OtaPersistence::setReportFinalSucceedFlag(m_paraRef.persistence, true);
             // sleep for notify has enough time before reboot, if only switch update, it should have enough time to connect tester.
-            //Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode and reboot system for Doip";
-            //std::this_thread::sleep_for(std::chrono::seconds(60));
-            //m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+            Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode and reboot system for Doip";
+            m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
         }
         else if (m_rebootByDa) {
             Log_Info(m_paraRef.log) << "reboot system for OTA";

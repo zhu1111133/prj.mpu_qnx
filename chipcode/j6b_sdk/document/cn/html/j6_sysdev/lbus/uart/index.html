@@ -46,7 +46,7 @@
   
   
   
-    <title>8.3. UART</title>
+    <title>8.2. UART</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
@@ -65,8 +65,8 @@
     <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
-    <link rel="next" title="8.3.1. UART使用说明" href="j6_sysdev_lbus_uart_zh_CN_qnx.html" />
-    <link rel="prev" title="8.2.4. SPI 验证及调试" href="../spi/j6_sysdev_lbus_spi_debug_zh_CN.html" />
+    <link rel="next" title="8.2.1. UART使用说明" href="j6_sysdev_lbus_uart_zh_CN_qnx.html" />
+    <link rel="prev" title="8.1.1. I2C使用说明" href="../i2c/j6_sysdev_lbus_i2c_qnx.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 8.3. UART </span>
+          <span class="md-header-nav__topic"> 8.2. UART </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -267,17 +267,10 @@
     <li class="md-nav__item">
     
     
-      <a href="../spi/index.html" class="md-nav__link">8.2. SPI</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.3. UART </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.2. UART </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">8.3. UART</a>
+      <a href="#" class="md-nav__link md-nav__link--active">8.2. UART</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -288,7 +281,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_lbus_uart_zh_CN_qnx.html" class="md-nav__link">8.3.1. UART使用说明</a>
+      <a href="j6_sysdev_lbus_uart_zh_CN_qnx.html" class="md-nav__link">8.2.1. UART使用说明</a>
       
     
     </li></ul>
@@ -365,6 +358,27 @@
       <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -393,6 +407,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -454,19 +475,19 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="uart">
-<h1 id="j6-sysdev-lbus-uart-index--page-root"><span class="section-number">8.3. </span>UART<a class="headerlink" href="#j6-sysdev-lbus-uart-index--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-lbus-uart-index--page-root"><span class="section-number">8.2. </span>UART<a class="headerlink" href="#j6-sysdev-lbus-uart-index--page-root" title="Link to this heading">¶</a></h1>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html">8.3.1. UART使用说明</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html#id1">8.3.1.1. 代码路径</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html#id2">8.3.1.2. UART设备配置</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html#id3">8.3.1.3. 使用示例</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html#id4">8.3.1.3.1. 检查uart节点</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html#id5">8.3.1.3.2. 串口相关操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html">8.2.1. UART使用说明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html#id1">8.2.1.1. 代码路径</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html#id2">8.2.1.2. UART设备配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html#id3">8.2.1.3. 使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html#id4">8.2.1.3.1. 检查uart节点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html#id5">8.2.1.3.2. 串口相关操作</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html#id6">8.3.1.4. 注意事项</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_lbus_uart_zh_CN_qnx.html#id6">8.2.1.4. 注意事项</a></li>
 </ul>
 </li>
 </ul>
@@ -483,7 +504,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../spi/j6_sysdev_lbus_spi_debug_zh_CN.html" title="8.2.4. SPI 验证及调试"
+            <a href="../i2c/j6_sysdev_lbus_i2c_qnx.html" title="8.1.1. I2C使用说明"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -492,17 +513,17 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.2.4. </span>SPI 验证及调试 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.1.1. </span>I2C使用说明 </span>
               </div>
             </a>
           
           
-            <a href="j6_sysdev_lbus_uart_zh_CN_qnx.html" title="8.3.1. UART使用说明"
+            <a href="j6_sysdev_lbus_uart_zh_CN_qnx.html" title="8.2.1. UART使用说明"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">8.3.1. </span>UART使用说明 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">8.2.1. </span>UART使用说明 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

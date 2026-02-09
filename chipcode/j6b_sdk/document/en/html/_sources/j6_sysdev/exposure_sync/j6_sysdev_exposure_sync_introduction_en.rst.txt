@@ -24,5 +24,5 @@ Exposure Synchronization Implementation
 
 
 J6B provides 1 LPWM, LPWM is a signal source, which is used to trigger the sensor in camsys system. the LPWM itself needs external trigger, after receiving the trigger signal.
-After receiving the trigger signal, LPWM will output a square wave with 1~500KHz, effective level 0~4,095us, and default precision 1us to the sensor according to the configured period, duty_time, offset and other parameters to achieve exposure synchronization.
+After receiving the trigger signal, LPWM will output a square wave with 1~500KHz, the range of duty_time is 0~4,095us, and default precision 1us to the sensor according to the configured period, duty_time, offset and other parameters to achieve exposure synchronization.
 

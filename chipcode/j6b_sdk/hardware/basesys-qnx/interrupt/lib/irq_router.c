@@ -30,6 +30,7 @@ hobot_irq_router_trig_sw_interrupt(enum hobot_irq_router_subsys_enum sys,
     ret = ioctl(irq_router_fd, IRQROUTER_IOC_TRIG_SW_INT, &config);
     if (ret) {
         pr_err("Trig interrupt failed\n");
+        close(irq_router_fd);
         return -EINVAL;
     }
 
@@ -59,6 +60,7 @@ hobot_irq_router_clear_sw_interrupt(enum hobot_irq_router_subsys_enum sys,
     ret = ioctl(irq_router_fd, IRQROUTER_IOC_CLEAR_SW_INT, &config);
     if (ret) {
         pr_err("Clear interrupt failed\n");
+        close(irq_router_fd);
         return -EINVAL;
     }
 
@@ -88,6 +90,7 @@ hobot_irq_router_check_sw_interrupt_status(enum hobot_irq_router_subsys_enum sys
     ret = ioctl(irq_router_fd, IRQROUTER_IOC_CHECK_SW_INT, &config);
     if (ret < 0) {
         pr_err("Check interrupt status failed\n");
+        close(irq_router_fd);
         return -EINVAL;
     }
 

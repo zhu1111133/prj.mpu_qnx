@@ -25,7 +25,9 @@
 #include "mbox_os.h"
 #include "mbox_common.h"
 
+#ifndef MIN
 #define MIN(x,y) ((x)<(y)?(x):(y))
+#endif
 #define NODE_NAME_MAX_LEN (50)
 
 /*mailbox mode information*/
@@ -509,7 +511,7 @@ static int32_t pl320_flush(struct mbox_chan *chan, unsigned long timeout)
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		if (time_after(jiffies, expire)) {
 			err = -ETIME;
-			mbox_err("wait ack timeout %ld\n", timeout);
+			mbox_warn("wait ack timeout %ld\n", timeout);
 			break;
 		}
 	}

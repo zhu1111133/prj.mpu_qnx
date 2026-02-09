@@ -49,6 +49,25 @@ static inline int32_t osal_complete_init(osal_complete_t *cmpl)
 }
 
 /**
+ * @brief destroy a complete
+ *
+ * @param[in] cmpl complete instance to be destroyed
+ *
+ * @return 0 on success, an error code on failure.
+ */
+static inline int32_t osal_complete_destroy(osal_complete_t *cmpl)
+{
+	int32_t ret = 0;
+
+	ret = pthread_mutex_destroy(&cmpl->mutex);
+	if (ret != EOK) {
+		osal_pr_err("osal_complete_destroy failed, ret: %d\n", ret);
+	}
+
+	return -ret;
+}
+
+/**
  * @brief reinitialise a complete, so it can be reused after interrupted or timeout
  *
  * @param[in] cmpl complete instance to be initialized

@@ -58,6 +58,9 @@ void print_sci_boot_flags(void)
 	struct sci_boot_flags *boot_flags_p = (struct sci_boot_flags *)SCI_BOOT_FLAGS_BASE;
 	debug("boot_flags.scmi_shm_base 0x%x\n", boot_flags_p->scmi_shm_base);
 	debug("boot_flags.scmi_shm_size 0x%x\n", boot_flags_p->scmi_shm_size);
+	debug("boot_flags.bl31_last_log_magic 0x%x\n", boot_flags_p->bl31_last_log_magic);
+	debug("boot_flags.bl31_last_log_base 0x%x\n", boot_flags_p->bl31_last_log_base);
+	debug("boot_flags.bl31_last_log_size 0x%x\n", boot_flags_p->bl31_last_log_size);
 	debug("boot_flags.strap_pin 0x%x\n", boot_flags_p->strap_pin);
 	debug("boot_flags.debug_mask 0x%x\n", boot_flags_p->debug_mask);
 	debug("boot_flags.boardid_adc_ch0 0x%x\n", boot_flags_p->boardid_adc_ch0);
@@ -155,6 +158,9 @@ void hb_spl_set_sci_boot_flags(void)
 	boot_flags_p->bl32_entry_alt = 0;
 	boot_flags_p->scmi_shm_base = U32_VAL(SPL_INFO_SHM_BASE);
 	boot_flags_p->scmi_shm_size = U32_VAL(SPL_INFO_SHM_SIZE);
+	boot_flags_p->bl31_last_log_magic = BL31_LAST_LOG_MAGIC;
+	boot_flags_p->bl31_last_log_base = BL31_LAST_LOG_BASE;
+	boot_flags_p->bl31_last_log_size = BL31_LAST_LOG_SIZE;
 	boot_flags_p->strap_pin = U32_VAL(BOOTSTRAP_REG);
 	boot_flags_p->debug_mask = U32_VAL(SECURE_DEBUG_MASK);
 	boot_flags_p->soc_version =0;

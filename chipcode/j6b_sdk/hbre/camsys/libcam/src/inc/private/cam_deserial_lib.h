@@ -68,6 +68,7 @@ extern int32_t camera_deserial_get_csi_attr(deserial_info_t *des_if, csi_attr_t 
 extern int32_t camera_deserial_get_version(deserial_info_t *des_if, char *name, char *version);
 extern int32_t camera_deserial_dump(deserial_info_t *des_if, int32_t link_mask);
 extern int32_t camera_deserial_debug_add(deserial_info_t *des_if, uint8_t dev_addr);
+extern int32_t camera_deserial_state_clear(deserial_info_t *des_if, uint32_t link_index);
 
 #ifdef __cplusplus
 }

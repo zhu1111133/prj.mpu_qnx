@@ -567,10 +567,10 @@ static void setEncPicParam(ComponentImpl * com, PortContainerYuv * in,
 	encParam->customMapOpt.customLambdaMapEnable =
 		(Int32)videoEncConfig->lambda_map_enable;
 	encParam->customMapOpt.customModeMapEnable =
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		(Int32)(videoEncConfig->mode_map_flag & 0x1U);
 	encParam->customMapOpt.customCoefDropEnable =
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		(Int32)((videoEncConfig->mode_map_flag & 0x2U) >> 1U);
 	switch (videoEncConfig->rc_params.mode) {
 	case MC_AV_RC_MODE_H264CBR:
@@ -1296,7 +1296,7 @@ static VideoEncIntStatus handlingInterruptFlag(ComponentImpl * com)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	VideoEncEncoderCtx *ctx = (VideoEncEncoderCtx *) com->context;
 	EncHandle handle = ctx->handle;
-	Uint32 interruptFlag = 0;
+	Uint32 i, interruptFlag = 0;
 	Uint32 interruptWaitTime = VPU_WAIT_TIME_OUT_CQ;
 	Uint32 interruptTimeout = VPU_ENC_TIMEOUT;
 	VideoEncIntStatus status = VIDEO_ENC_INT_STATUS_NONE;
@@ -1335,6 +1335,19 @@ static VideoEncIntStatus handlingInterruptFlag(ComponentImpl * com)
 						taskCtx->status.total_output_buf_cnt);
 				}
 				//MCErrorSet(MC_ERROR_HANGUP);
+				QueueStatusInfo qStatus;
+				osal_memset(&qStatus, 0x00, sizeof(QueueStatusInfo));
+				VPU_EncGiveCommand(ctx->handle, ENC_GET_QUEUE_STATUS, (void *)&qStatus);
+				VLOG(ERR, "%s[core%02d]%02d Reset VPU InstanceQueue: cmd=%d, report=%d.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, qStatus.instanceQueueCount, qStatus.reportQueueCount);
+				for (i = 0; i < qStatus.instanceQueueCount; i++) {
+					EncOutputInfo outputInfo;
+					VPU_EncGetOutputInfo(ctx->handle, &outputInfo);
+					VPU_EncGiveCommand(ctx->handle, ENC_GET_QUEUE_STATUS, (void *)&qStatus);
+					VLOG(WARN, "%s[core%02d]%02d Clear VPU InstanceQueue: cmd=%d, report=%d.\n",
+						FILE_TAG, com->coreIdx, com->instIdx, qStatus.instanceQueueCount, qStatus.reportQueueCount);
+				}
+				ctx->startTimeout = 0ULL;
 				status = VIDEO_ENC_INT_STATUS_TIMEOUT;
 				break;
 			}
@@ -3305,7 +3318,7 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 	retCode = VPU_InitWithBitcode((Uint32)coreIdx, firmware, firmwareSize,
 				componentParam->fwPath);
 	if ((retCode != RETCODE_SUCCESS) && (retCode != RETCODE_CALLED_BEFORE)) {
-		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to VPU_InitWidthBitCode, ret(%08x)\n",
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to VPU_InitWidthBitCode, ret(%08x)\n",
 			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, retCode);
 		osal_free(ctx);
 		return NULL;
@@ -3318,7 +3331,7 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 	}
 	if (retCode == RETCODE_VPU_RESPONSE_TIMEOUT) {
 		//MCErrorSet(MC_ERROR_HANGUP);
-		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to PrintVpuProductInfo()\n",
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to PrintVpuProductInfo()\n",
 			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		HandleEncoderError(ctx->handle, 0, NULL);
 		VideoEncDestroyEncoder(com);
@@ -3529,7 +3542,7 @@ static BOOL VideoEncSetComStatusEncoder(ComponentImpl *com, PortContainer *data,
 	if (intervalTime >= ONE_SEC_TO_US) {
 		tmp = ((uint64_t)ctx->numEncoded - (uint64_t)ctx->lastNumEncoded) *
 			(uint64_t)ONE_SEC_TO_US / (uint64_t)intervalTime;
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		ctx->lastFps = (int32_t)(tmp & 0xffffffffU);
 		ctx->lastFpsUpdateTime = curTime;
 		ctx->lastNumEncoded = ctx->numEncoded;

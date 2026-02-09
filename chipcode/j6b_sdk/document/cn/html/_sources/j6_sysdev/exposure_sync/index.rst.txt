@@ -7,4 +7,4 @@
    :caption: Contents:
 
    ./j6_sysdev_exposure_sync_introduction_zh_CN.rst
-   ./j6_sysdev_exposure_sync_usage_zh_CN_qnx.rst
+   ./j6_sysdev_exposure_sync_usage_zh_CN.rst

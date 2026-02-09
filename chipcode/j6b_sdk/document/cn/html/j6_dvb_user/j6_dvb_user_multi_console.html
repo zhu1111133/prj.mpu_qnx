@@ -328,6 +328,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -407,7 +414,7 @@
 <h1 id="j6-dvb-user-j6-dvb-user-multi-console--page-root"><span class="section-number">4. </span>多路控制台支持<a class="headerlink" href="#j6-dvb-user-j6-dvb-user-multi-console--page-root" title="Link to this heading">¶</a></h1>
 <section id="id2">
 <h2 id="id2"><span class="section-number">4.1. </span>串口控制台使用<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<p>J6X芯片支持串口，软件缺省登录串口控制台，在PC端可以用SecureCRT，minicom，picocom等软件登录
+<p>J6X芯片支持串口登录，在PC端可以用SecureCRT，minicom、picocom等软件登录
 （注：目前镜像仅支持串口控制台波特率为921600，如配置其他的波特率需要修改镜像）。</p>
 <section id="id3">
 <h3 id="id3"><span class="section-number">4.1.1. </span>配置方法<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
@@ -416,21 +423,21 @@
 <ol class="arabic simple">
 <li><p>windows上需要安装虚拟COM端口（VCP）驱动程序，驱动下载地址：<a class="reference external" href="http://www.ftdichip.cn/Drivers/VCP.htm">http://www.ftdichip.cn/Drivers/VCP.htm</a>；</p></li>
 <li><p>在protocol下拉菜单中选择serial；</p></li>
-<li><p>选择port口为板子连接到电脑上的com口，可在设备管理器中查看，波特率选择921600；板子连接到电脑上会有4个COM口，acore串口是第三个，mcu串口是第四个；</p></li>
+<li><p>选择port口为板子连接到电脑上的com口，可在设备管理器中查看，波特率选择921600；板子连接到电脑后通常识别为4个COM口，acore串口对应第三个，mcu串口对应第四个；</p></li>
 <li><p>连接登录。</p></li>
 </ol>
 </section>
 <section id="minicom">
 <h4 id="minicom"><span class="section-number">4.1.1.2. </span>Minicom<a class="headerlink" href="#minicom" title="Link to this heading">¶</a></h4>
 <p>连接串口命令参考如下：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>minicom<span class="w"> </span>–b<span class="w"> </span><span class="m">921600</span><span class="w"> </span>–D<span class="w"> </span>/dev/tty*
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>minicom<span class="w"> </span>-b<span class="w"> </span><span class="m">921600</span><span class="w"> </span>–D<span class="w"> </span>/dev/tty*
 </pre></div>
 </div>
 </section>
 <section id="picocom">
 <h4 id="picocom"><span class="section-number">4.1.1.3. </span>Picocom<a class="headerlink" href="#picocom" title="Link to this heading">¶</a></h4>
 <p>连接串口命令参考如下：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>picocom<span class="w"> </span>–b<span class="w"> </span><span class="m">921600</span><span class="w"> </span>/dev/tty*
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>picocom<span class="w"> </span>-b<span class="w"> </span><span class="m">921600</span><span class="w"> </span>/dev/tty*
 </pre></div>
 </div>
 </section>

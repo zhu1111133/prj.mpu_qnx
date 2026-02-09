@@ -1,4 +1,4 @@
-Boot strap check
+Boot Strap Check
 *************************
 
 The corresponding functions of the J6B's strap pin are defined below:

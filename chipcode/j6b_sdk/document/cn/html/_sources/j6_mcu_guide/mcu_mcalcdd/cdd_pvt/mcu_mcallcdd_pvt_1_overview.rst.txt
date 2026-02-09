@@ -35,7 +35,7 @@
 
 描述
 ---------------------------------------------------------------------
-PVT子系统属于 CDD 模块，获取SoC内不同点位的温度和电压等基本物理指标，地平线当前的PVT子系统提供：
+PVT子系统属于 CDD 模块，可以获取SoC内不同点位的温度和电压等基本物理指标，地平线当前的PVT子系统提供：
 
 1. Temperature Sensor和Voltage Sensor的数据获取。
 
@@ -163,7 +163,14 @@ MCU侧会在一个周期Task检查温度与电压，详见集成指导章节。
 
 电压阈值配置
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Base代表监测节点的电压理论值，电压阈值是偏移百分比。其中：
+
+- Base           (监测节点的电压理论值)
+- HighAlarm      (硬件最大电压告警偏移百分数)
+- HighHyst       (硬件最大电压告警防抖百分数)
+- LowAlarm       (硬件最小电压告警偏移百分数)
+- LowHyst        (硬件最小电压告警防抖百分数)
+- HighSoft       (软件最大电压告警偏移百分数)
+- LowSoft        (软件最小电压告警偏移百分数)
 
 1. HighAlarm一般是芯片正常工作可承受的最大电压上偏，HighHyst代表最大上偏防抖线；LowAlarm与LowHyst对应的下偏同理。
 
@@ -173,16 +180,16 @@ Base代表监测节点的电压理论值，电压阈值是偏移百分比。其�
 
     通常 HighSoft 低于 HighAlarm 3%~4%，LowSoft 高于 LowAlarm 3%~4%，实现提前示警（和防抖线接近）。
 
-- Base
-- HighAlarm
-- HighHyst
-- LowAlarm
-- LowHyst
-- HighSoft
-- LowSoft
-
 温度阈值配置
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- HighAlarm      (硬件最大温度告警值)
+- HighHyst       (硬件最大温度告警防抖值)
+- LowAlarm       (硬件最小温度告警值)
+- LowHyst        (硬件最小温度告警防抖值)
+- HighSoft       (软件最大温度告警值)
+- LowSoft        (软件最小温度告警值)
+
 1. HighAlarm一般是芯片正常工作可承受的温度上限，HighHyst代表温度上限告警防抖线。LowAlarm与LowHyst对应的低温同理。
 
     通常 HighHyst 低于 HighAlarm 5~10 摄氏度，LowHyst 高于 LowAlarm 5~10 摄氏度，实现硬件防抖。
@@ -190,10 +197,3 @@ Base代表监测节点的电压理论值，电压阈值是偏移百分比。其�
 2. HighSoft和LowSoft为软件Alarm上下限，实际触发只有打印告警。
 
     通常 HighSoft 低于 HighAlarm 5~10 摄氏度，LowSoft 高于 LowAlarm 5~10 摄氏度，实现提前示警（和防抖线接近）。
-
-- HighAlarm
-- HighHyst
-- LowAlarm
-- LowHyst
-- HighSoft
-- LowSoft

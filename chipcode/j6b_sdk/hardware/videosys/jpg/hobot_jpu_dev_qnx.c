@@ -12,7 +12,9 @@
 #include "qnx/osal_misc.h"
 #include "qnx/osal_waitqueue.h"
 #include "hobot_jpu_dev.h"
+#include "hb_powman.h"
 
+static struct hb_powman *jpu_powman;
 #define JPU_CDEV_POOL_ATTR_MAX	192U	/* max instance * thread num */
 
 #if defined(ENABLE_QNX_SMMU)
@@ -241,6 +243,12 @@ void jpu_deinit_system_mem(hb_jpu_dev_t *dev)
 	}
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
+static struct hb_powman_pm_ops jpu_pm_ops  = {
+   .suspend = jpu_suspend,
+   .resume = jpu_resume,
+};
+
 //coverity[HIS_metric_violation:SUPPRESS]
 int32_t jpu_init_system_device(const struct platform_device *pdev,
 					hb_jpu_dev_t *dev, struct file_operations *fops)
@@ -248,9 +256,11 @@ int32_t jpu_init_system_device(const struct platform_device *pdev,
 	int32_t err;
 
 	snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", JPU_DEV_NAME);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	if (dev->hw_idx > 0) {
 		snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", JPU_DEV_NAME, dev->hw_idx);
 	}
+#endif
 	dev->jpu_cdev.io_size = 2048;
 	dev->jpu_cdev.pool_attr.maximum = JPU_CDEV_POOL_ATTR_MAX;
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -265,11 +275,24 @@ int32_t jpu_init_system_device(const struct platform_device *pdev,
 		return err;
 	}
 	dev->cdev_allocted = 1U;
+
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	jpu_powman = hb_powman_register((struct device *)&pdev->dev, "jpu", 100 + (int32_t)HB_PM_PRIORITY_DEVICE_DRIVER_LOWEST, &jpu_pm_ops);
+	if (jpu_powman == NULL) {
+		JPU_ERR("%s: hb_powman_register fail\n", __func__);
+	}
+
 	return err;
 }
 
 void jpu_deinit_system_device(hb_jpu_dev_t *dev)
 {
+	if (jpu_powman != NULL) {
+		hb_powman_unregister(jpu_powman);
+		jpu_powman = NULL;
+	}
+
 	if (dev->cdev_allocted != 0U) {
 		qnx_drv_unregister(&dev->jpu_cdev);
 		dev->cdev_allocted = 0;

@@ -85,7 +85,7 @@ Parameter: ResourceSubderivative
 +------------------+-------------------------+-----+-----+
 | **Type**         | EcucEnumerationParamDef |     |     |
 +------------------+-------------------------+-----+-----+
-| **Range**        | J6E, J6M, J6P, J6H, J6B |     |     |
+| **Range**        | J6B                     |     |     |
 |                  |                         |     |     |
 +------------------+-------------------------+-----+-----+
 | **Default        | Follow target selected  |     |     |

@@ -11,10 +11,10 @@ Imported Types
 |            | File**          |                     |
 +------------+-----------------+---------------------+
 | Std_Types  |                 | Std_ReturnType      |
-|            | StandardTypes.h |                     |
+|            | Std_Types.h     |                     |
 +------------+-----------------+---------------------+
 | Std_Types  |                 | Std_VersionInfoType |
-|            | StandardTypes.h |                     |
+|            | Std_Types.h     |                     |
 +------------+-----------------+---------------------+
 | Dem        |                 | Dem_EventIdType     |
 |            | Rte_Dem_Type.h  |                     |
@@ -35,16 +35,16 @@ Wdg_ApiIdType
 +------------------+-----------------------------+---------------------------------+----------------------------+
 | **Type:**        | Enumeration                 |                                 |                            |
 +------------------+-----------------------------+---------------------------------+----------------------------+
-|                  |                             |                                 | Api Id of Wdg_Init         |
+|                  |                             |                                 | API Id of Wdg_Init         |
 | **Element:**     | 0x00                        | WDG_INIT_API_ID                 |                            |
 +------------------+-----------------------------+---------------------------------+----------------------------+
-|                  |                             |                                 | Api Id of Wdg_SetMode      |
+|                  |                             |                                 | API Id of Wdg_SetMode      |
 |                  | 0x01                        | WDG_SETMODE_API_ID              |                            |
 +------------------+-----------------------------+---------------------------------+----------------------------+
-|                  |                             |                                 | Api Id of                  |
+|                  |                             |                                 | API Id of                  |
 |                  | 0x02                        | WDG_SETTRIGGERCONDITION_API_ID  | Wdg_SetTriggerCondition    |
 +------------------+-----------------------------+---------------------------------+----------------------------+
-|                  |                             |                                 | Api Id of                  |
+|                  |                             |                                 | API Id of                  |
 |                  | 0x03                        | WDG_GETVERSION_API_ID           | Wdg_GetVersionInfo         |
 +------------------+-----------------------------+---------------------------------+----------------------------+
 |                  |                             |                                 |                            |
@@ -65,22 +65,22 @@ Wdg_ErrIdType
 +------------------+-----------------------------+------------------------+----------------------------+
 | **Type:**        | Enumeration                 |                        |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Err Id of wrong driver     |
+|                  |                             |                        | Error ID of wrong driver   |
 | **Element:**     | 0x10                        | WDG_E_DRIVER_STATE     | state                      |
 +------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Err Id of wrong mode       |
+|                  |                             |                        | Error ID of wrong mode     |
 |                  | 0x11                        | WDG_E_PARAM_MODE       |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Err Id of wrong config     |
+|                  |                             |                        | Error ID of wrong config   |
 |                  | 0x12                        | WDG_E_PARAM_CONFIG     |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Err Id of wrong timeout    |
+|                  |                             |                        | Error ID of wrong timeout  |
 |                  | 0x13                        | WDG_E_PARAM_TIMEOUT    |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Err Id of wrong pointer    |
+|                  |                             |                        | Error ID of wrong pointer  |
 |                  | 0x14                        | WDG_E_PARAM_POINTER    |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Err Id of init failed      |
+|                  |                             |                        | Error ID of init failed    |
 |                  | 0x15                        | WDG_E_INIT_FAILED      |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
 |                  |                             |                        |                            |
@@ -122,27 +122,27 @@ Wdg_StateType
 
 Wdg_ModeType
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+------------------+-----------------------------+------------------------+----------------------------+
-| **Name:**        |                             |                        |                            |
-|                  | Wdg_ModeType                |                        |                            |
-+------------------+-----------------------------+------------------------+----------------------------+
-| **Type:**        | Structure                   |                        |                            |
-+------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Timeout period of Gpt used |
-| **Element:**     | uint32                      | Wdg_GptPeriod          | by WDG                     |
-+------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Pointer to WDG Lld Config  |
-|                  | const Wdg_Lld_ConfigType \* | Wdg_Lld_ConfigPtr      |                            |
-+------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        |                            |
-| **Description:** |                             |                        |                            |
-|                  |                             |                        |                            |
-|                  | WDG Mode Structure          |                        |                            |
-+------------------+-----------------------------+------------------------+----------------------------+
-|                  | Wdg_Prv.h                   |                        |                            |
-| **Available      |                             |                        |                            |
-| via**            |                             |                        |                            |
-+------------------+-----------------------------+------------------------+----------------------------+
++------------------+-----------------------------+------------------------+-----------------------------------------+
+| **Name:**        |                             |                        |                                         |
+|                  | Wdg_ModeType                |                        |                                         |
++------------------+-----------------------------+------------------------+-----------------------------------------+
+| **Type:**        | Structure                   |                        |                                         |
++------------------+-----------------------------+------------------------+-----------------------------------------+
+|                  |                             |                        | Timeout period of GPT used              |
+| **Element:**     | uint32                      | Wdg_GptPeriod          | by WDG                                  |
++------------------+-----------------------------+------------------------+-----------------------------------------+
+|                  |                             |                        | Pointer to WDG Low-Level Driver Config  |
+|                  | const Wdg_Lld_ConfigType \* | Wdg_Lld_ConfigPtr      |                                         |
++------------------+-----------------------------+------------------------+-----------------------------------------+
+|                  |                             |                        |                                         |
+| **Description:** |                             |                        |                                         |
+|                  |                             |                        |                                         |
+|                  | WDG Mode Structure          |                        |                                         |
++------------------+-----------------------------+------------------------+-----------------------------------------+
+|                  | Wdg_Prv.h                   |                        |                                         |
+| **Available      |                             |                        |                                         |
+| via**            |                             |                        |                                         |
++------------------+-----------------------------+------------------------+-----------------------------------------+
 
 Wdg_ConfigType
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -163,10 +163,10 @@ Wdg_ConfigType
 |                  | Wdg_ModeType                |                        |                            |
 |                  | \*const                     |                        |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Channel of Gpt used by WDG |
+|                  |                             |                        | Channel of GPT used by WDG |
 |                  | Gpt_ChannelType             | Wdg_GptChannel         |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
-|                  | uint32                      | Wdg_GptFreq            | Frequency of Gpt used by   |
+|                  | uint32                      | Wdg_GptFreq            | Frequency of GPT used by   |
 |                  |                             |                        | WDG                        |
 +------------------+-----------------------------+------------------------+----------------------------+
 |                  |                             |                        |                            |
@@ -368,7 +368,7 @@ Scheduling Functions
 ---------------------------------------------------------------------
 This chapter lists all the functions provided by the WDG module that are directly called by the Basic Software Module Scheduler. The WDG module does not have any functions that need to be scheduled.
 
-Interrupt Handlings
+Interrupt Handling
 ---------------------------------------------------------------------
 
 
@@ -386,57 +386,57 @@ Interrupt Handlings
 +----------------+---------------------------+
 
 
-Exclusive Zones
+Exclusive Area
 ---------------------------------------------------------------------
-The functions SchM_Enter_Wdg_ExclusiveZone_XX and SchM_Exit_Wdg_ExclusiveZone_XX are used to define the operations for entering and exiting exclusive zones. The WDG driver requires users to handle the exclusive zone based on the actual application deployment, with the functions already called in the driver. The specific handling can be defined by the user.
+The functions SchM_Enter_Wdg_ExclusiveZone_XX and SchM_Exit_Wdg_ExclusiveZone_XX are used to define the operations for entering and exiting exclusive zones. The WDG driver requires users to handle the exclusive zone based on the actual application deployment, with the functions already called in the driver.
 **SchM_Enter_Wdg_ExclusiveZone_00**
 
 **SchM_Exit_Wdg_ExclusiveZone_00**
 
-Protects Wdg_LastMode
+Protects Wdg_LastMode.
 
 **SchM_Enter_Wdg_ExclusiveZone_01**
 
 **SchM_Exit_Wdg_ExclusiveZone_01**
 
-Protects Wdg_CurrMode
+Protects Wdg_CurrMode.
 
 **SchM_Enter_Wdg_ExclusiveZone_02**
 
 **SchM_Exit_Wdg_ExclusiveZone_02**
 
-Protects Wdg_State
+Protects Wdg_State.
 
 **SchM_Enter_Wdg_ExclusiveZone_03**
 
 **SchM_Exit_Wdg_ExclusiveZone_03**
 
-Protects Wdg_GptPeriod
+Protects Wdg_GptPeriod.
 
 **SchM_Enter_Wdg_ExclusiveZone_04**
 
 **SchM_Exit_Wdg_ExclusiveZone_04**
 
-Protects Wdg_Timeout
+Protects Wdg_Timeout.
 
 **SchM_Enter_Wdg_ExclusiveZone_05**
 
 **SchM_Exit_Wdg_ExclusiveZone_05**
 
-Protects Wdg_PausePtr
+Protects Wdg_PausePtr.
 
 **SchM_Enter_Wdg_ExclusiveZone_06**
 
 **SchM_Exit_Wdg_ExclusiveZone_06**
 
-Protects Wdg_Lld_Rst
+Protects Wdg_Lld_Rst.
 
 Error Classification
 ---------------------------------------------------------------------
 Error Classification for DETs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +-------------------------+---------------------+---------------+----------------+
-| **Type or error**       | **Related error     | **Relevance** |                |
+| **Type of error**       | **Related error     | **Relevance** |                |
 |                         | code**              |               | **Value[hex]** |
 |                         |                     |               |                |
 +-------------------------+---------------------+---------------+----------------+
@@ -465,11 +465,11 @@ Error Classification for DETs
 Error Classification for DEMs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +-----------------------+-------------------------+---------------+----------------+
-| **Type or error**     | **Related error code**  | **Relevance** | **Value[hex]** |
+| **Type of error**     | **Related error code**  | **Relevance** | **Value[hex]** |
 |                       |                         |               |                |
 |                       |                         |               |                |
 +-----------------------+-------------------------+---------------+----------------+
-| Setting watchdog mdoe | WDG_E_MODE_FAILED       |               | --             |
+| Setting watchdog mode | WDG_E_MODE_FAILED       |               | --             |
 | failed                |                         | Diagnostic    |                |
 +-----------------------+-------------------------+---------------+----------------+
 | Disabling watchdog    | WDG_E_DISABLE_REJECTED  |               | --             |

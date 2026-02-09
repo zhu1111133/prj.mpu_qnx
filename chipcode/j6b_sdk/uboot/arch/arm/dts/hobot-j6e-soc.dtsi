@@ -234,11 +234,19 @@
 					<0x0 0x39000000 0x0 0x1000>;    // ufs clk top
 			ref-clk-freq = <26000000>;
 			lanes-per-direction = <2>;
+			pinctrl-refclk-cfg-spl = <0x39ff6010 0x34>;	//reg and value
 			pinctrl-names = "default";
 			pinctrl-0 = <&peri_ufs>;
 			ufstrim_flag_reg_pa = <0xCDF704C>;
 			ufstrim_reg_pa = <0xCDF7014>;
-			tx_eq_main_pre_post_default = <29 0 6>;
+			tx_eq_main_pre_post_default = <35 0 0>;	//use this when no match in tx_eq_main_pre_post_array
+			//                          <boardid, main, pre, post>
+			tx_eq_main_pre_post_array = <0x62 29 0 6>,  // sip1.1
+			                            <0x63 29 0 6>,  // sip1.1
+			                            <0x64 29 0 6>,  // sip2.0
+			                            <0x65 29 0 6>,  // sip2.0
+			                            <0x6A 29 0 6>,  // sip2.0
+			                            <0x6B 29 0 6>;  // sip2.0
 			u-boot,dm-spl;
 		};
 

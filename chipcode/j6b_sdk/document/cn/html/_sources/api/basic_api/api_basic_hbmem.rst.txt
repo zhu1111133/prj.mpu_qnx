@@ -4599,6 +4599,120 @@ int32_t hb_mem_scatter_alloc_com_buf_with_label(uint64_t* sizes, int64_t* flags,
     }
 
 
+hb_mem_get_buffer_process_cons_info_with_share_id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_mem_get_buffer_process_cons_info_with_share_id(int32_t share_id, int32_t * hb_pid, int32_t * cnt, int32_t num, int32_t * ret_num);
+
+【参数描述】
+
+- [IN] share_id: buffer的share id，取值范围(0, )
+
+- [OUT] hb_pid: 持有指定buffer consume cnt的进程ID
+
+- [OUT] cnt: 持有指定buffer consume cnt的值
+
+- [IN] num: 期望获取的进程数量，取值范围[1:16]
+
+- [OUT] ret_num: 实际持有consume cnt的进程数量
+
+..
+
+【返回值】
+
+- 0：成功
+
+- HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
+
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+
+..
+
+【功能描述】
+
+根据输入buffer的share id，获取持有该buffer的consume cnt的进程信息与对应count值
+
+.. _hb_mem_get_buffer_process_cons_info_with_share_id:
+
+【示例代码】
+
+.. code:: c
+
+    int main(int argc, char *argv[])
+    {
+        uint64_t size = 64 * 1024;
+        int64_t flags = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
+        hb_mem_common_buf_t com_buf = {0, };
+        hb_mem_common_buf_t out_buf = {0, };
+        int32_t hb_pid[16] = {0};
+        int32_t cnt[16] = {0};
+        int32_t ret_num = -1;
+
+        ret = hb_mem_module_open();
+        if (ret != 0) {
+            printf("hb_mem_module_open failed\n");
+            return ret;
+        }
+
+        ret = hb_mem_alloc_com_buf(size, flags, &com_buf);
+        if (ret != 0) {
+            printf("hb_mem_alloc_com_buf failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_import_com_buf(&com_buf, &out_buf);
+        if (ret != 0) {
+            printf("hb_mem_import_com_buf failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_inc_com_buf_consume_cnt(&com_buf);
+        if (ret != 0) {
+            printf("hb_mem_inc_com_buf_consume_cnt failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_get_buffer_process_cons_info_with_share_id(com_buf.share_id, hb_pid, cnt, 16, &ret_num);
+        if (ret != 0) {
+            printf("hb_mem_get_buffer_process_cons_info_with_share_id failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_dec_consume_cnt(com_buf.fd);
+        if (ret != 0) {
+            printf("hb_mem_dec_consume_cnt failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_free_buf(out_buf.fd);
+        if (ret != 0) {
+            printf("hb_mem_free_buf import buffer failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_free_buf(com_buf.fd);
+        if (ret != 0) {
+            printf("hb_mem_free_buf alloca buffer failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_module_close();
+        if (ret != 0) {
+            printf("hb_mem_module_close failed\n");
+            return ret;
+        }
+    }
+
+
 
 Hbmem返回值
 --------------

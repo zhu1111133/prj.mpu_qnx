@@ -357,6 +357,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -385,6 +406,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -452,34 +480,61 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="ddr/index.html">15.1. DDR</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html">15.1.1. DDR特性概览</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id1">15.1.2. DDR识别</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id1">15.1.2. DDR识别</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#adc-mr5-mr8rank">15.1.2.1. 不使用ADC，利用MR5-MR8自动探测RANK信息</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id2">15.1.3. DDR镜像</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id3">15.1.3.1. DDR镜像日志输出</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#ddrc">15.1.3.1. DDRC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#ddrp">15.1.3.2. DDRP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#ddrcddrp">15.1.3.3. DDRC和DDRP组合</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id3">15.1.3.4. DDR镜像日志输出</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id4">15.1.4. DDR系统地址与交织</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id5">15.1.5. DDR组合方案</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id6">15.1.6. DDR功能安全</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#ddr-inline-ecc">15.1.6.1. DDR Inline ECC</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#inline-ecc">15.1.6.1.1. Inline ECC的配置</a></li>
-<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id7">15.1.6.1.2. 开启方法</a></li>
-<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id8">15.1.6.1.3. 开启Inline ECC对系统地址的影响</a></li>
-<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id9">15.1.6.1.4. Inline ECC区域的初始化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#ddr-quickboot">15.1.4. DDR快速启动（Quickboot）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id4">15.1.4.1. 流程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id5">15.1.4.2. 配置</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#ddr-link-ecc">15.1.6.2. DDR Link ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id6">15.1.5. DDR系统地址与交织</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id7">15.1.6. DDR组合方案</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id8">15.1.7. DDR功能安全</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#ddr-inline-ecc">15.1.7.1. DDR Inline ECC</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#inline-ecc">15.1.7.1.1. Inline ECC的配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id9">15.1.7.1.2. 开启方法</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id11">15.1.7.1.3. 开启Inline ECC对系统地址的影响</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id12">15.1.7.1.4. Inline ECC区域的初始化</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id10">15.1.7. DDR 展频</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#support">15.1.8. 颗粒support</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html">15.1.9. DDR流量检测工具</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#id1">15.1.9.1. 简介</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#id2">15.1.9.2. 工具组成</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#id3">15.1.9.3. 基本使用</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#id4">15.1.9.4. 结果分析</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#id5">15.1.9.4.1. 文本结果分析</a></li>
-<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#csv">15.1.9.4.2. csv格式分析</a></li>
-<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#id6">15.1.9.4.3. csv格式重要列含义解析</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#ddr-link-ecc">15.1.7.2. DDR Link ECC</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#ddr-debug">15.1.8. DDR Debug</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#ddr-training">15.1.8.1. 输出DDR Training详细信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id13">15.1.8.2. DDR诊断</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id14">15.1.8.2.1. 写访问测试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id15">15.1.8.2.2. 读访问测试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id16">15.1.8.2.3. 写读访问测试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id17">15.1.8.2.4. 写方向眼图测试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id18">15.1.8.2.5. 读方向眼图测试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#mr">15.1.8.2.6. 写MR寄存器测试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id19">15.1.8.2.7. 读MR寄存器测试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id20">15.1.8.2.8. 配置文件修改示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id21">15.1.8.2.9. 注意点说明</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#id22">15.1.9. DDR 展频</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_feature_j6b.html#support">15.1.10. 颗粒support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html">15.1.11. DDR流量检测工具</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#id1">15.1.11.1. 简介</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#id2">15.1.11.2. 工具组成</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#id3">15.1.11.3. 基本使用</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#id4">15.1.11.4. 结果分析</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#id5">15.1.11.4.1. 文本结果分析</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#csv">15.1.11.4.2. csv格式分析</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ddr/j6_sysdev_storage_ddr_ddr_perf_monitor_zh_CN.html#id6">15.1.11.4.3. csv格式重要列含义解析</a></li>
 </ul>
 </li>
 </ul>
@@ -498,7 +553,7 @@
 <li class="toctree-l2"><a class="reference internal" href="emmc/j6_sysdev_storage_emmc_implementation_j6_soc_zh_CN.html">15.2.2. J6X SoC实现</a></li>
 <li class="toctree-l2"><a class="reference internal" href="emmc/j6_sysdev_storage_emmc_qnx_driver_zh_CN.html">15.2.3. QNX使用eMMC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="emmc/j6_sysdev_storage_emmc_filesystem_support_zh_CN.html">15.2.4. 文件系统支持</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="emmc/j6_sysdev_storage_emmc_filesystem_support_zh_CN.html#uboot">15.2.4.1. Uboot</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="emmc/j6_sysdev_storage_emmc_filesystem_support_zh_CN.html#u-boot">15.2.4.1. U-Boot</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="emmc/j6_sysdev_storage_emmc_filesystem_support_zh_CN.html#ext4">15.2.4.1.1. ext4</a></li>
 </ul>
 </li>

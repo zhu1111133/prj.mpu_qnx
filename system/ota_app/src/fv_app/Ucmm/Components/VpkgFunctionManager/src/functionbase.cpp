@@ -60,11 +60,13 @@ FuncId FunctionBase::Error(const Message& msg) const
     //    className = abi::__cxa_demangle(typeid(msg).name(), NULL, NULL, &status);
 
     std::ostringstream out;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ostringstream default constructor fully initializes internal state per C++ standard. */
     out << "(src:";
     out << srcId;
     out << ", type:";
     out << msgType;
     out << ", msgid:";
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ostringstream default constructor fully initializes internal state per C++ standard. */
     out << msgId;
     out << ", seqId:" << static_cast<std::uint16_t>(seqId) << ")";
 

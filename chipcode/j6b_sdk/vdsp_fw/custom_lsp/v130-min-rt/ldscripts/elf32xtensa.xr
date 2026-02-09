@@ -5,6 +5,12 @@
 SECTIONS
 {
 
+  .rodata 0 :
+  {
+    *(.rodata)
+    *(.rodata.*)
+  }
+
   .text 0 :
   {
     *(.init.literal)
@@ -16,9 +22,8 @@ SECTIONS
 
   .data 0 :
   {
-    *(.rodata)
-    *(.rodata.*)
     *(.data)
+    *(.data.*)
   }
 
   .bss 0 :

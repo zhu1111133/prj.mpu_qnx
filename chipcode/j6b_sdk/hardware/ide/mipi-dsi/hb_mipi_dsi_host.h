@@ -176,6 +176,7 @@ struct mipi_dsi_host_priv_s {
 	struct dentry		   	*debugfs;
 	struct mipi_dsi_host_debug_pri_t debug;
 	struct mipi_dsi_host_fusa_ops	fusa_ops;
+	struct clk			*gp_lanebyte_clk;
 };
 
 int32_t mipi_dsi_host_fchm_register(struct mipi_dsi_host_pdev_pri_t *dpri);

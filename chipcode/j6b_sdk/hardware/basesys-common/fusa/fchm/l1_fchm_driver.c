@@ -193,7 +193,7 @@ void l1_fchm_dynamics_enable(uint16_t fchm_id)
     val_t = (uint32_t)((uint32_t)L1_FCHM_EN_FIELD << (uint32_t)ret_fchm_id);
     val |= val_t;
     __raw_writel(val,&enable_base[index]);
-    osal_pr_info("l1_fchm dynamics config successfully, magic1_id = %d\n", fchm_id);
+//    osal_pr_info("l1_fchm dynamics config successfully, magic1_id = %d\n", fchm_id);
 }
 
 /**
@@ -309,17 +309,20 @@ static irqreturn_t l1_fchm_ncf_irq_handler(int irq, void* devid)
     int32_t ret = 0;
     ktime_t ns;
     int64_t ms;
+    uint64_t flags;
 
     ns = ktime_get_boottime();
     ms = ktime_to_ms(ns);
     fchm_id = l1_fchm_get_errcode();
-    if (fchm_id != 0U) {
+    osal_raw_spin_lock_irqsave(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
+    if (fchm_id != 0U && l2fchm_hw_config[fchm_id].pm_status == 1U) {
         /* Obtain l2_fchm error code */
         fchm_err_code = l2_fchm_get_ncf_errcode(fchm_id);
         if (fchm_err_code != 0U) {
             /* Check if fusa interruption storm has occurred */
             check_fusa_interrupt_storm(fchm_id, fchm_err_code, ms);
             if (diag_get_partion_id_by_errcode(fchm_id, fchm_err_code) != g_os_vm_id) {
+                osal_raw_spin_unlock_irqrestore(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
                 diag_debug_info("[%s, %d] magic1_id:%d, magic2_id:%d dosn't belong to this domain\n", __func__, __LINE__, fchm_id, fchm_err_code);
                 return IRQ_HANDLED;
             }
@@ -336,20 +339,20 @@ static irqreturn_t l1_fchm_ncf_irq_handler(int irq, void* devid)
             (void)fchm_code_detect_switch(fchm_id, fchm_err_code, (int8_t)FCHM_INT_OFF);
             /* Begin to call the fusa handler */
             ret = diag_begin_fchm_callback(fchm_id, fchm_err_code, fchm_fault_sequence);
-            if ((CLEAR_INCOMPLETE != ret) && (0 != ret))
+            if (ret)
+                //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+                //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+                diag_debug_info("[%s, %d]Callback problem, magic1_id = %d, magic2_id = %d\n",__func__, __LINE__, fchm_id, fchm_err_code);
+        } else {
             //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
             //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-            diag_debug_info("[%s, %d]Callback problem, magic1_id = %d, magic2_id = %d\n", __func__, __LINE__, fchm_id, fchm_err_code);
-        } else {
+            diag_debug_info("[%s, %d]Unexpected problem happened l2_fchm, magic2_id = %d, magic1_id = %d\n", __func__, __LINE__, fchm_err_code, fchm_id);
+        }
+    } else {
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-        diag_debug_info("[%s, %d]Unexpected problem happened l2_fchm, magic2_id = %d, magic1_id = %d\n", __func__, __LINE__, fchm_err_code, fchm_id);
+        diag_debug_info("[%s, %d]Unexpected problem happened about l1_fchm, magic1_id = %d\n", __func__, __LINE__, fchm_id);
     }
-} else {
-    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-    diag_debug_info("[%s, %d]Unexpected problem happened about l1_fchm, magic1_id = %d\n", __func__, __LINE__, fchm_id);
-}
     /* Clear ncf l2fchm error code */
     l2_fchm_clear_errcode(fchm_id);
     /* Clear l1fchm error code */
@@ -360,6 +363,7 @@ static irqreturn_t l1_fchm_ncf_irq_handler(int irq, void* devid)
     l2_fchm_ctrl_enable(fchm_id);
     /* Enable l1_fchm collect */
     l1_fchm_ctrl_enable();
+    osal_raw_spin_unlock_irqrestore(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
     return IRQ_HANDLED;
 }

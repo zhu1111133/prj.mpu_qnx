@@ -49,7 +49,7 @@ Build系统建立一个board支持
 	    kernel /ifs-hobot-j6b.bin
 	    fdt /hobot/hobot-j6b-evm-onebox.dtb
 
-    其中extqnx文件头中的CHIP和BASE分别由device/horizon/j6/defconfig/目录下的deconfig配置文件中的HR_TARGET_PROJECT和HR_BASE_BOARD_TYPE决定，也可以增加HR_SUB_BOARD_TYPE来修饰BASE
+    其中extqnx文件头中的CHIP和BASE分别由device/horizon/j6/defconfig/目录下的defconfig配置文件中的HR_TARGET_PROJECT和HR_BASE_BOARD_TYPE决定，也可以增加HR_SUB_BOARD_TYPE来修饰BASE
 
 
 3.device/horizon/j6/kconfigs/目录下存放的是Kconfig信息，是make menuconfig时读取的信息，和kernel的kconfig类似，动态配置用，相对应的device/horizon/j6/defconfig/中的是静态的默认配置。如下：
@@ -71,6 +71,6 @@ Build系统建立一个board支持
 
 
 
-4.修改设备对应的\*gpt.json，位于$TOPDIR/device/horizon/j6/partition_config_files/目录下，并在json内通过key去查找在sub_config下的具体配置，决定分区表分配，参考 :ref:`分区表的修改`
+4.修改设备对应的\*gpt.json，位于$TOPDIR/device/horizon/j6/partition_config_files/目录下，并在json内通过key去查找在sub_config下的具体配置，决定分区表分配，参考 :ref:`分区表的修改`。
 
 5.修改hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh，增加或删除需要变化的分区。

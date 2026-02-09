@@ -28,15 +28,6 @@
 #include "isp.h"
 #include "osal.h"
 
-#ifdef __linux__
-static const struct of_device_id isp_dt_match[] = {
-	{ .compatible = "hobot,isp" },
-	{}
-};
-
-MODULE_DEVICE_TABLE(of, isp_dt_match);
-
-
 int32_t isp_suspend(struct device *dev)
 {
 	isp_hw_ctx_t *p_hw_ctx = HB_NULL;
@@ -57,6 +48,15 @@ static int32_t isp_resume(struct device *dev)
 {
 	return HB_SUCCESS;
 }
+
+#ifdef __linux__
+static const struct of_device_id isp_dt_match[] = {
+	{ .compatible = "hobot,isp" },
+	{}
+};
+
+MODULE_DEVICE_TABLE(of, isp_dt_match);
+
 
 static int32_t isp_runtime_suspend(struct device *dev)
 {
@@ -146,6 +146,8 @@ void *isp_thread(void *arg)
         }
         isp_entity->func_driver_remove = fw_module_remove;
         isp_entity->pdev[index]= pdev;
+	isp_entity->func_driver_suspend = isp_suspend;
+	isp_entity->func_driver_resume = isp_resume;
         return ((void *)0);
 }
 #endif

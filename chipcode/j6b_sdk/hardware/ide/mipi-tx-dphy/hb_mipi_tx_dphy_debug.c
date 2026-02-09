@@ -253,9 +253,14 @@ struct dentry *mipi_tx_dphy_create_debugfs(struct mipi_dphy_debug_pri_s *debug)
 	snprintf(devname, sizeof(devname), "%s", "mipi_tx_dphy");
 	debugfs = debugfs_create_dir(devname, NULL);
 	if (NULL == debugfs) {
-		osal_pr_err("great debugfs err");
+		osal_pr_err("creat debugfs err");
 		return NULL;
 	}
+	if (NULL == debug) {
+		osal_pr_err("dphy debug is NULL\n");
+		return NULL;
+	}
+	memset((void *)(debug), 0, sizeof(struct mipi_dphy_debug_pri_s));
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	debugfs_create_file("trace_log", 0644, debugfs, debug, &trace_log_enable);
 	debugfs_create_file("config", 0644, debugfs, debug, &mipi_dphy_debug_config_fops);
@@ -266,6 +271,7 @@ struct dentry *mipi_tx_dphy_create_debugfs(struct mipi_dphy_debug_pri_s *debug)
 	debugfs_create_file("datazero", 0644, debugfs, debug, &datazero_enable);
 	debugfs_create_file("clkprepare", 0644, debugfs, debug, &clkprepare_enable);
 	debugfs_create_file("clkzero", 0644, debugfs, debug, &clkzero_enable);
+
 	g_dphy_debug = debug;
 
 	return debugfs;

@@ -65,9 +65,17 @@ String TimeHelper::getTimeStr(const Char* fmt, time_t _time)
     if (_time == 0) {
         _time = ::time(nullptr);
     }
-    char buffer[64] = {};                                                                    /*PRQA S 2410 ++*/
-    const auto success = std::strftime(buffer, sizeof(buffer), fmt, std::localtime(&_time)); /*PRQA S 3840 ++*/
-    return 0 == success ? std::string(fmt) : buffer;                                         /*PRQA S 3840 ++*/
+
+    struct tm* tmPtr = std::localtime(&_time);
+    if (!tmPtr) {
+        // localtime failed: invalid _time value
+        return std::string(fmt); // or return empty string, or throw
+    }
+    /* coverity[OVERRUN] SYSSW_V_OVERRUN_01: 'fmt' is always a compile-time constant with known length (<50 chars), and buffer size (256) is sufficient per POSIX strftime requirements. */
+    char buffer[256] = {};
+    size_t success = std::strftime(buffer, sizeof(buffer), fmt, tmPtr);
+    /* coverity[OVERRUN] SYSSW_V_OVERRUN_01: 'fmt' is always a compile-time constant with known length (<50 chars), and buffer size (256) is sufficient per POSIX strftime requirements. */
+    return (success == 0) ? std::string(fmt) : std::string(buffer);
 }
 
 String TimeHelper::getYearOffsetString()

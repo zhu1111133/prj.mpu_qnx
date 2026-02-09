@@ -19,12 +19,12 @@
 #include <unistd.h>
 #include <stdint.h>
 #include <signal.h>
+#include <regex.h>
 #include <sys/ioctl.h>
 #include "diag_lib.h"
 #include "diaglib.h"
 #include "diag_lib_internal.h"
 #include "diag_lib_osal.h"
-
 
 #include "stl_service_config.h"
 #include "stl_service.h"
@@ -32,6 +32,63 @@
 #include <string.h>
 
 #define IOCS_SET_INJECT_FLAG                    _IOWR(FUSA_STL_MAGIC, 0x83, int)
+
+typedef struct {
+    int moduleid;
+    int eventid;
+    char event_level[32];
+    char event_status[32];
+    int fchmid;
+    int fchm_err_code;
+} diag_info_t;
+
+static int parse_log(const char *log, diag_info_t *info) {
+    const char *pattern = "([0-9]+)-([0-9]+)-([A-Za-z]+)-([A-Za-z]+) *\\(([0-9]+), *([0-9]+)";
+    regex_t regex;
+    regmatch_t matches[7];
+
+    if (regcomp(&regex, pattern, REG_EXTENDED) != 0) {
+        fprintf(stderr, "Failed to compile regex.\n");
+        return -1;
+    }
+
+    int status = regexec(&regex, log, 7, matches, 0);
+    if (status == 0) {
+        char buf[64];
+        printf("\n");
+        printf("## ======================================================================================== ##\n");
+        printf("##                                   *** Log Info ***                                       ##\n");
+        printf("## ======================================================================================== ##\n");
+
+        // moduleid
+        snprintf(buf, matches[1].rm_eo - matches[1].rm_so + 1, "%s", log + matches[1].rm_so);
+        info->moduleid = atoi(buf);
+
+        // eventid
+        snprintf(buf, matches[2].rm_eo - matches[2].rm_so + 1, "%s", log + matches[2].rm_so);
+        info->eventid = atoi(buf);
+
+        // event_level
+        snprintf(info->event_level, matches[3].rm_eo - matches[3].rm_so + 1, "%s", log + matches[3].rm_so);
+
+        // event_status
+        snprintf(info->event_status, matches[4].rm_eo - matches[4].rm_so + 1, "%s", log + matches[4].rm_so);
+
+        // fchmid
+        snprintf(buf, matches[5].rm_eo - matches[5].rm_so + 1, "%s", log + matches[5].rm_so);
+        info->fchmid = atoi(buf);
+
+        // fchm_err_code
+        snprintf(buf, matches[6].rm_eo - matches[6].rm_so + 1, "%s", log + matches[6].rm_so);
+        info->fchm_err_code = atoi(buf);
+
+        regfree(&regex);
+        return 0;
+    } else {
+        regfree(&regex);
+        return -1;
+    }
+}
 
 #ifdef __QNX__
 #define USER_STL_ALL 23
@@ -189,19 +246,26 @@ static int32_t diag_transfer_diag_driver_msg(uint16_t module_id, uint16_t event_
     return 0;
 }
 
-static int32_t driver_inject_error_set_flag(void)
+struct inject_fusa_fg {
+    uint16_t module_id;
+    int8_t get_inject_flag;
+};
+static int32_t driver_inject_error_set_flag(uint16_t module_id, int8_t get_inject_flag)
 {
     int32_t fd;
     int32_t ret;
+    struct inject_fusa_fg get_flag = {0};
 
     /* kernel space stl inject */
     if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("open diag dev error\n");
         return -2;
     }
+    get_flag.module_id = module_id;
+    get_flag.get_inject_flag = get_inject_flag;
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-    ret = osal_ioctl(fd, IOCS_SET_INJECT_FLAG, NULL, 0);
+    ret = osal_ioctl(fd, IOCS_SET_INJECT_FLAG, &get_flag, sizeof(struct inject_fusa_fg));
     if (ret < 0) {
         pr_err("ioctl diag dev IOCS_SET_INJECT_FLAG error, ret:%d\n", ret);
         close(fd);
@@ -285,13 +349,13 @@ static int32_t diag_print_switch(int32_t print_switch)
     return 0;
 }
 
-static int32_t stl_service_inject_error(uint16_t module_id, uint16_t source_id, uint16_t fchm_id, uint16_t fchm_err_code, uint16_t err_bit)
+static int32_t stl_service_inject_error(uint16_t module_id, uint16_t source_id, uint16_t fchm_id, uint16_t fchm_err_code, uint16_t err_bit, int8_t get_inject_flag)
 {
     struct user_stl_func stl_info = { 0 };
     uint8_t stl_loc;
     int32_t ret;
 
-    (void)driver_inject_error_set_flag();
+    (void)driver_inject_error_set_flag(module_id, get_inject_flag);
     stl_loc = stl_location_module_id(module_id);
     /* user space stl inject */
     if (stl_loc == USER_SPACE_LOC) {
@@ -531,6 +595,23 @@ int main(int argc, char **argv)
              return 0;
          }
     }
+    if (argc < 3 || strcmp(argv[1], "-log") == 0) {
+        diag_info_t info;
+        if (parse_log(argv[2], &info) == 0) {
+               printf("## %-15s  -Val    -%-20s   %42s\n", "-Ctg", "Description", "##");
+               printf("##  %-15s :%-5d   %-20s   %42s\n", "Module", info.moduleid, module_name[info.moduleid], "##");
+               printf("##  %-15s :%-5d   %-20s   %42s\n", "Event", info.eventid, event_name[info.eventid], "##");
+               printf("##  %-15s :%-5s   NCF: Non-Critical-Fault; CF: Critical-Fault   %19s\n", "Event Level", info.event_level, "##");
+               printf("##  %-15s :%-5s   Occur: error has occurred; Fixed: error has been fixed  %9s\n", "Event Status", info.event_status, "##");
+               printf("##  %-15s :%-5d   %-20s   %42s\n", "FCHM ID", info.fchmid, fchmid_name[info.fchmid],"##");
+               printf("##  %-15s :%-5d %67s\n",  "FCHM ERR CODE", info.fchm_err_code, "##");
+               printf("## ======================================================================================== ##\n");
+               printf("\n");
+           } else {
+               printf("Failed to parse log.\n");
+           }
+           return 0;
+    }
 
     char *optstring = (char *)"m:e:l:t:f:c:s:L:F:o:b:n:y:C:T:";
     while ((opt = getopt(argc, argv, optstring)) != -1) {
@@ -651,6 +732,7 @@ int main(int argc, char **argv)
     switch (func_arg) {
     // [INJECT HW]
     case 1:
+        int8_t get_inject_flag;
         if (module_id == 0 || module_id >= ModuleId_Max) {
             pr_err("[INJECT HW]Please input correct moduleid!\n");
             break;
@@ -665,12 +747,16 @@ int main(int argc, char **argv)
         }
         for (i = 0; i <= num; i++) {
             pr_info("[INJECT HW]module_id:%d, magic1_id:%d, magic2_id:%d inject hardware code!\n", module_id, fchm_id, fchm_err_code);
-            ret = stl_service_inject_error(module_id, source_id, fchm_id, fchm_err_code, err_bit);
+            if (event_id != 0 && event_level != 0)
+                get_inject_flag = 1;
+            else
+                get_inject_flag = 0;
+            ret = stl_service_inject_error(module_id, source_id, fchm_id, fchm_err_code, err_bit, get_inject_flag);
             if (ret) {
                 pr_err("[INJECT HW]inject_fchm_error failed, ret = %d\n", ret);
                 break;
             }
-            if (event_id != 0 && event_level != 0) {
+            if (get_inject_flag) {
                 usleep(20000);
                 ret = 1;
                 ret = stl_get_inject_result(module_id, event_id, EventStaFail, event_level, fchm_id, fchm_err_code);

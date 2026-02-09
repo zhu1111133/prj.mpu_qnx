@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.3. </span>Crypto User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -413,7 +413,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -469,7 +469,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -483,7 +483,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -495,6 +495,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -575,19 +582,22 @@
             
   <section id="introduction">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-crypto-mcu-mcallcdd-crypto-0-introduction-en--page-root"><span class="section-number">3.3.1. </span>Introduction<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-crypto-mcu-mcallcdd-crypto-0-introduction-en--page-root" title="Link to this heading">¶</a></h1>
-<p>This user manual aims to provide information about the Crypto driver, including its features, configuration parameters, APIs, and integration guidelines. It also covers HSM log-related functionality, APIs, usage instructions, and more.</p>
+<p>This user manual aims to provide information about the Crypto driver, including its features, configuration parameters, APIs, and integration guidelines. It also covers HSM log, provision-related functionality, APIs, usage instructions.</p>
 <p>The Crypto driver is implemented based on AUTOSAR standards and is tailored for the Horizon J6X chip.</p>
 <section id="scope">
 <h2 id="scope"><span class="section-number">3.3.1.1. </span>Scope<a class="headerlink" href="#scope" title="Link to this heading">¶</a></h2>
-<p>This document primarily covers the following content related to Crypto and HSM log implementation:
-- File structure of the Crypto driver.
-- Configuration of Crypto driver parameters.
-- API documentation for the Crypto driver.
-- Integration guidelines for the Crypto driver.</p>
+<p>This document primarily elaborates on the following content related to Crypto implementation:</p>
 <ul class="simple">
+<li><p>File structure of the Crypto driver.</p></li>
+<li><p>Configuration of Crypto driver parameters.</p></li>
+<li><p>API documentation for the Crypto driver.</p></li>
+<li><p>Integration guidelines for the Crypto driver.</p></li>
 <li><p>File structure of the HSM log functionality.</p></li>
 <li><p>API documentation for the HSM log functionality.</p></li>
 <li><p>Integration guidelines for the HSM log functionality.</p></li>
+<li><p>File structure of the provision functionality.</p></li>
+<li><p>API documentation for the provision functionality.</p></li>
+<li><p>Integration guidelines for the provision functionality.</p></li>
 </ul>
 </section>
 <section id="abbreviations">
@@ -700,7 +710,7 @@ AUTOSAR_TR_BSWModuleList.pdf</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

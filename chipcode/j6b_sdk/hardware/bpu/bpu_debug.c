@@ -1240,7 +1240,7 @@ void bpu_core_resume_debug(struct bpu_core *core)
 	ops = &core->hw_io->ops;
 	if (debug->fw_aon_debug == 1 && ops->debug != NULL) {
 		/* ensure hbfw init done */
-		osal_mdelay(20);
+		osal_mdelay(100);
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS] ## violation reason SYSSW_V_18.4_01
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
@@ -2042,9 +2042,9 @@ static ssize_t bpu_group_show(struct kobject *kobj, struct kobj_attribute *attr,
 		tmp_group = (struct bpu_task_group *)osal_list_entry(pos, struct bpu_task_group, list);
 		if (tmp_group != NULL) {
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS] ## violation reason SYSSW_V_18.4_02
-			ret += sprintf(buf + ret, "%d(%d)\t\t%d\t%d\n",
+			ret += sprintf(buf + ret, "%d(%lld)\t\t%d\t%d\n",
 				bpu_group_id(tmp_group->id),
-				bpu_group_user(tmp_group->id),
+				tmp_group->user_id & USER_MASK,
 				tmp_group->proportion,
 				bpu_task_group_ratio(tmp_group));
 		}
@@ -2796,6 +2796,10 @@ static uint32_t bpu_msg_read(char __user *buf, size_t count, void *msg_base)
 
 to_out:
 	if (to_out_base != NULL) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS] ## violation reason SYSSW_V_8.6_01
 		to_out_len = min((tmp_tail - tmp_head), (u32)count);
 		ret = (int32_t)osal_copy_to_app(buf, to_out_base, to_out_len);
 		if (ret != 0) {

@@ -10,20 +10,20 @@ The J6 Secure Boot, as a subsystem of the J6 security mechanism, enables Secure 
 The abbreviations used in this document is as follows:
 
 ============ =============================
-Abbreviation Full Name                      
+Abbreviation Full Name
 ============ =============================
-SoC          System on Chip               
-BL[x]        Boot Loader Stage [x]        
-SPL          Secondary Program Loader      
-LBA          Logical Block Address         
-AES          Advanced Encryption Standard  
-SHA          Secure Hash Algorithm         
-TEE          Trusted Execution Environment 
-REE          Rich Execution Environment    
-RSA          Rivest-Shamir-Adleman         
-BPU          Brain Process Unit           
-AVB          Android Verified Boot         
-HSM          Hardware Security Module      
+SoC          System on Chip
+BL[x]        Boot Loader Stage [x]
+SPL          Secondary Program Loader
+LBA          Logical Block Address
+AES          Advanced Encryption Standard
+SHA          Secure Hash Algorithm
+TEE          Trusted Execution Environment
+REE          Rich Execution Environment
+RSA          Rivest-Shamir-Adleman
+BPU          Brain Process Unit
+AVB          Android Verified Boot
+HSM          Hardware Security Module
 ============ =============================
 
 Introduction to HSM Secure Boot
@@ -142,6 +142,8 @@ After Provision, during the second stage of boot, the HSM decrypts the keyimage 
 The user needs to modify the KTK key in the build system to ensure it matches the KTK burned into eFuse. The path to the KTK key in the build system is: ``{sdk_dir}/build_tools/hobot_tools/keys/header_keyimage_aes128_ohp.key``.
 
 During the third stage of boot, the key used to decrypt the SBL is retrieved from the keyimage, which is the same as the process before Provision.
+
+.. _Introduction to SBL Secure Boot:
 
 Introduction to SBL Secure Boot
 ===========================================================================

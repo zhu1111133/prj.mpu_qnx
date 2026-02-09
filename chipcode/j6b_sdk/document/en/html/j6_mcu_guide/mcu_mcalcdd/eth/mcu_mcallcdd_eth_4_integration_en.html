@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.5. </span>ETH User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -453,7 +453,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -509,7 +509,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -523,7 +523,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -535,6 +535,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -665,17 +672,17 @@
 <section id="example-ethgeneral">
 <h3 id="example-ethgeneral"><span class="section-number">3.5.5.1.1. </span>Example: EthGeneral<a class="headerlink" href="#example-ethgeneral" title="Link to this heading">¶</a></h3>
 <p>The EthGeneral configuration set is a general configuration of the Eth module that is not specific to the controller. The following is a reference configuration:</p>
-<img alt="../../../_images/image226.png" class="align-center" src="../../../_images/image226.png"/>
+<img alt="../../../_images/image237.png" class="align-center" src="../../../_images/image237.png"/>
 <ul class="simple">
 <li><p>The ETH module index number EthIndex and the maximum number of controllers supported EthMaxCtrlsSupported are non-configurable parameters.</p></li>
-<li><p>The ETH main function period EthMainFunctionPeriod should match the actual scheduling. This configuration does not takes effect in the code.</p></li>
+<li><p>The ETH main function period EthMainFunctionPeriod should match the actual scheduling. This configuration does not take effect in the code.</p></li>
 <li><p>DET development error reporting, driver version retrieval API, TX/RX statistics retrieval API, and global time support API can be enabled or disabled via the checkbox.</p></li>
 <li><p>By default, the Tx Buffer application order needs to be the same as the sending order. If you want to send out of order, you need to check the EthSupportOutOfOrderSend option.</p></li>
 </ul>
 <img alt="../../../_images/image324.png" class="align-center" src="../../../_images/image324.png"/>
 <ul class="simple">
 <li><p>IPv4/ICMP/UDP/TCP checksum offload features are required to be enabled/disabled simultaneously.</p></li>
-<li><p>If multi-core usage is nessesary, EthMulticoreSupport is required to be enabled.</p></li>
+<li><p>If multi-core usage is necessary, EthMulticoreSupport is required to be enabled.</p></li>
 <li><p>User mode and DEM event detect are reserved and not supported in this version.</p></li>
 <li><p>The MAC address filter API can be enabled or disabled via the EthUpdatePhysAddrFilterApi checkbox.</p></li>
 </ul>
@@ -696,11 +703,11 @@
 <section id="example-ethctrlconfigegressfifo">
 <h3 id="example-ethctrlconfigegressfifo"><span class="section-number">3.5.5.1.3. </span>Example: EthCtrlConfigEgressFifo<a class="headerlink" href="#example-ethctrlconfigegressfifo" title="Link to this heading">¶</a></h3>
 <p>The EthCtrlConfigEgressFifo configuration set is the configuration of the FIFO at the controller egress. The following is a reference configuration:</p>
-<img alt="../../../_images/image518.png" class="align-center" src="../../../_images/image518.png"/>
+<img alt="../../../_images/image523.png" class="align-center" src="../../../_images/image523.png"/>
 <ul class="simple">
-<li><p>There are 4 FIFOs at the egress, and the buffer of each FIFO can be configured independently. The length of each buffer ranges from 64 to 1536 (Bytes). The recommended value is 1536 (Bytes). The buffer must be an integer multiple of 8 bytes. The number of buffers ranges from 4 to 2048. The total size of the Buffer should be less than the space allocated by the SRAM for the ETH module. The index of the FIFO at the egress ranges from 0 to 3. The TX callback function for each FIFO is Eth_TxIrqCallback.</p></li>
+<li><p>There are 4 FIFOs at the egress, and the buffer of each FIFO can be configured independently. The length of each buffer ranges from 64 to 1536 bytes. The recommended value is 1536 bytes. The buffer must be an integer multiple of 8 bytes. The number of buffers ranges from 4 to 2048. The total size of the Buffer should be less than the space allocated by the SRAM for the ETH module. The index of the FIFO at the egress ranges from 0 to 3. The TX callback function for each FIFO is Eth_TxIrqCallback.</p></li>
 </ul>
-<img alt="../../../_images/image615.png" class="align-center" src="../../../_images/image615.png"/>
+<img alt="../../../_images/image618.png" class="align-center" src="../../../_images/image618.png"/>
 <ul class="simple">
 <li><p>The priority of FIFO ranges from 0 to 7. The priority is not necessary. If the priority is not set for the FIFO, the default priority for all FIFOs will be 0.</p></li>
 <li><p>For example, if two FIFOs are configured, the priority of FIFO_0 could be set to 0 for the module with a higher priority, and the priority of FIFO_1 could be set to 1 for the module with a lower priority.</p></li>
@@ -709,24 +716,24 @@
 <section id="example-ethctrlvendorspecific">
 <h3 id="example-ethctrlvendorspecific"><span class="section-number">3.5.5.1.4. </span>Example: EthCtrlVendorSpecific<a class="headerlink" href="#example-ethctrlvendorspecific" title="Link to this heading">¶</a></h3>
 <p>EthCtrlVendorSpecific is a set of parameters that contains vendor specific features. The following is a reference configuration:</p>
-<img alt="../../../_images/image714.png" class="align-center" src="../../../_images/image714.png"/>
+<img alt="../../../_images/image716.png" class="align-center" src="../../../_images/image716.png"/>
 <ul class="simple">
 <li><p>The working mode can be selected as full-duplex or half-duplex using the EthDuplexMode configuration parameter. Full duplex is recommended.</p></li>
 <li><p>If EthGlobalTimeSupport is enabled, the timestamp accuracy is required to be defined in nanoseconds.</p></li>
 </ul>
-<img alt="../../../_images/image812.png" class="align-center" src="../../../_images/image812.png"/>
+<img alt="../../../_images/image816.png" class="align-center" src="../../../_images/image816.png"/>
 <ul class="simple">
 <li><p>These configurations are MAC feature enablement items. The gray box indicates that the configuration items are non-configurable, such as CRC stripping enablement. For details, see Chapter 3.</p></li>
 </ul>
-<img alt="../../../_images/image914.png" class="align-center" src="../../../_images/image914.png"/>
+<img alt="../../../_images/image918.png" class="align-center" src="../../../_images/image918.png"/>
 <ul class="simple">
 <li><p>These configurations are MAC filter enablement items. The gray box indicates that the configuration items are non-configurable. For details, see Chapter 3.</p></li>
 </ul>
-<img alt="../../../_images/image1011.png" class="align-center" src="../../../_images/image1011.png"/>
+<img alt="../../../_images/image1014.png" class="align-center" src="../../../_images/image1014.png"/>
 <ul class="simple">
 <li><p>This is a reference to an egress scheduler, and only one scheduler is supported by a controller.</p></li>
 </ul>
-<img alt="../../../_images/image1118.png" class="align-center" src="../../../_images/image1118.png"/>
+<img alt="../../../_images/image1120.png" class="align-center" src="../../../_images/image1120.png"/>
 <ul class="simple">
 <li><p>Scheduler is a necessary configuration item. MAC support multiple Qos scheduling algorithms. SP strict priority scheduling is recommended.</p></li>
 <li><p>EthTotalPacketsPerCycle can be configured only when the scheduling algorithm is WEIGHTED_ROUND_ROBIN, and EthTotalQuantumPerCycle can be configured only when the scheduling algorithm is DEFICIT_WEIGHTED_ROUND_ROBIN. For details, see Chapter 3.</p></li>
@@ -739,7 +746,7 @@
 <section id="example-ethctrlconfigshaper">
 <h3 id="example-ethctrlconfigshaper"><span class="section-number">3.5.5.1.5. </span>Example: EthCtrlConfigShaper<a class="headerlink" href="#example-ethctrlconfigshaper" title="Link to this heading">¶</a></h3>
 <p>EthCtrlConfigShaper is a set of configuration parameters that support CBS traffic shaping. This is an optional configuration. The following is a reference configuration:</p>
-<img alt="../../../_images/image1310.png" class="align-center" src="../../../_images/image1310.png"/>
+<img alt="../../../_images/image1313.png" class="align-center" src="../../../_images/image1313.png"/>
 <ul class="simple">
 <li><p>Each shaper is required to reference a FIFO, but FIFO_0 cannot be referenced (FIFO_0 has the highest default priority and is not restricted).</p></li>
 <li><p>The unit of the idle slope of the shaper is bits/s. The send slope is the port rate minus the idle slope.</p></li>
@@ -749,17 +756,17 @@
 <section id="example-ethctrlconfigtimeawareshaper">
 <h3 id="example-ethctrlconfigtimeawareshaper"><span class="section-number">3.5.5.1.6. </span>Example: EthCtrlConfigTimeAwareShaper<a class="headerlink" href="#example-ethctrlconfigtimeawareshaper" title="Link to this heading">¶</a></h3>
 <p>EthCtrlConfigTimeAwareShaper is a set of configuration parameters that support EST traffic scheduling enhancement function. This is an optional configuration. The following is a reference configuration:</p>
-<img alt="../../../_images/image147.png" class="align-center" src="../../../_images/image147.png"/>
+<img alt="../../../_images/image1411.png" class="align-center" src="../../../_images/image1411.png"/>
 <ul class="simple">
 <li><p>The base time of gate control list is specified in seconds and nanoseconds, respectively, as EthGateConfigBaseTimeInSecond and EthGateConfigBaseTimeInNanoSecond.</p></li>
 <li><p>The execution period of the gate control list is EthGateConfigCycleTime and the extension time is EthGateConfigExtendTime (unit: nanosecond).</p></li>
 <li><p>If frame preemption is disabled, EthReleaseAdvanceTime and EthHoldAdvanceTime do not take effect. For details, see Chapter 3. If frame preemption is enabled, the preemption type (preemptable/express) needs to be defined for each configured FIFO at the EthPreemptionClassification.</p></li>
 </ul>
-<img alt="../../../_images/image156.png" class="align-center" src="../../../_images/image156.png"/>
+<img alt="../../../_images/image1510.png" class="align-center" src="../../../_images/image1510.png"/>
 <ul class="simple">
 <li><p>The interval for each gate control list could be set separately as EthCtrlConfigInterval.</p></li>
 </ul>
-<img alt="../../../_images/image166.png" class="align-center" src="../../../_images/image166.png"/>
+<img alt="../../../_images/image168.png" class="align-center" src="../../../_images/image168.png"/>
 <ul class="simple">
 <li><p>In each gate control list, the state of each FIFO can be configured with the OPEN/CLOSE state.</p></li>
 </ul>
@@ -779,23 +786,23 @@ EthIf_MainFunctionTx() and EthIf_MainFunctionRx_xxx()</p>
 <p>The following sequence diagram is from AUTOSAR_SWS_EthernetInterface.pdf.</p>
 <section id="communication-initialization">
 <h3 id="communication-initialization"><span class="section-number">3.5.5.3.1. </span>Communication Initialization<a class="headerlink" href="#communication-initialization" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image175.png" class="align-center" src="../../../_images/image175.png"/>
+<img alt="../../../_images/image177.png" class="align-center" src="../../../_images/image177.png"/>
 </section>
 <section id="data-transmission-in-polling-mode">
 <h3 id="data-transmission-in-polling-mode"><span class="section-number">3.5.5.3.2. </span>Data Transmission in Polling Mode<a class="headerlink" href="#data-transmission-in-polling-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image187.png" class="align-center" src="../../../_images/image187.png"/>
+<img alt="../../../_images/image189.png" class="align-center" src="../../../_images/image189.png"/>
 </section>
 <section id="data-transmission-in-interrupt-mode">
 <h3 id="data-transmission-in-interrupt-mode"><span class="section-number">3.5.5.3.3. </span>Data Transmission in Interrupt Mode<a class="headerlink" href="#data-transmission-in-interrupt-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image195.png" class="align-center" src="../../../_images/image195.png"/>
+<img alt="../../../_images/image196.png" class="align-center" src="../../../_images/image196.png"/>
 </section>
 <section id="data-reception-in-polling-mode">
 <h3 id="data-reception-in-polling-mode"><span class="section-number">3.5.5.3.4. </span>Data Reception in Polling Mode<a class="headerlink" href="#data-reception-in-polling-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image208.png" class="align-center" src="../../../_images/image208.png"/>
+<img alt="../../../_images/image209.png" class="align-center" src="../../../_images/image209.png"/>
 </section>
 <section id="data-reception-in-interrupt-mode">
 <h3 id="data-reception-in-interrupt-mode"><span class="section-number">3.5.5.3.5. </span>Data Reception in Interrupt Mode<a class="headerlink" href="#data-reception-in-interrupt-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image2114.png" class="align-center" src="../../../_images/image2114.png"/>
+<img alt="../../../_images/image2115.png" class="align-center" src="../../../_images/image2115.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -927,18 +934,18 @@ every reset.</p></td>
 <section id="id1">
 <h3 id="id1"><span class="section-number">3.5.5.6.1. </span>Example: EthGeneral<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <p>To enable the multicore support function for ETH, check the Eth Multicore Support option in EthGeneral, as shown in the figure below.</p>
-<img alt="../../../_images/image227.png" class="align-center" src="../../../_images/image227.png"/>
+<img alt="../../../_images/image2210.png" class="align-center" src="../../../_images/image2210.png"/>
 </section>
 <section id="example-ethecucpartionref">
 <h3 id="example-ethecucpartionref"><span class="section-number">3.5.5.6.2. </span>Example: EthEcucPartionRef<a class="headerlink" href="#example-ethecucpartionref" title="Link to this heading">¶</a></h3>
 <p>To bind the ETH driver to another core, you need to further associate it with the partition configuration in EthEcucPartionRef.
 It is worth noting that if the associated configuration is not used, the tool will report an error. The figure below shows the ETH driver bound to EcuC Partition 1 (mapped to core1).</p>
-<img alt="../../../_images/image235.png" class="align-center" src="../../../_images/image235.png"/>
+<img alt="../../../_images/image238.png" class="align-center" src="../../../_images/image238.png"/>
 </section>
 <section id="id2">
 <h3 id="id2"><span class="section-number">3.5.5.6.3. </span>Example: EthCtrlConfig<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <p>In the EthCtrlConfig configuration, enable the EthCtrlEcucPartitionRef option and select the associated partition configuration to bind the ETH controller driver to EcuC Partition 1 (i.e., core1), as shown in the figure below.</p>
-<img alt="../../../_images/image245.png" class="align-center" src="../../../_images/image245.png"/>
+<img alt="../../../_images/image246.png" class="align-center" src="../../../_images/image246.png"/>
 </section>
 </section>
 </section>
@@ -990,7 +997,7 @@ It is worth noting that if the associated configuration is not used, the tool wi
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

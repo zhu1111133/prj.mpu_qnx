@@ -22,7 +22,7 @@ Dependencies
 
 File Structure
 ---------------------------------------------------------------------
-* Adc Files:
+* ADC Files:
 
   - McalCdd/Adc/inc/Adc.h
   - McalCdd/Adc/inc/Adc_Lld.h
@@ -33,7 +33,7 @@ File Structure
   - McalCdd/Common/Register/inc/Adc_Register.h
   - Platform/Schm/SchM_Adc.h
 
-* Adc Generated Files:
+* ADC Generated Files:
 
   - Config/McalCdd/gen_xxx/Adc/inc/Adc_PBcfg.h
   - Config/McalCdd/gen_xxx/Adc/inc/Adc_Cfg.h
@@ -47,13 +47,13 @@ File Diagram
 
 Descriptions
 ---------------------------------------------------------------------
-The Adc module is one of the I/O drivers in the standard AUTOSAR MCAL, abstracting the differences in Adc hardware and providing a unified Adc API interface to the upper layers.
+The ADC module is one of the I/O drivers in the standard AUTOSAR MCAL, abstracting the differences in ADC hardware and providing a unified ADC API interface to the upper layers.
 
 The ADC module refers to the analog-to-digital converter unit within the controller. It provides services to start and stop conversions separately, enabling and disabling trigger sources for conversions. Additionally, it offers services to enable/disable notification mechanisms and routines for querying the status and results of conversions.
 
-The Adc module operates on Adc channel groups, which are composed of Adc channels. An Adc channel group combines analog input pins (Adc channels), the required Adc circuitry, and conversion result registers into a single entity, which can be individually controlled and accessed through the Adc module.
+The ADC module operates on ADC channel groups, which are composed of ADC channels. An ADC channel group combines analog input pins (ADC channels), the required ADC circuitry, and conversion result registers into a single entity, which can be individually controlled and accessed through the ADC module.
 
-As shown in the figure below, the Adc provides interfaces to the upper layer while hiding the underlying hardware.
+As shown in the figure below, the ADC provides interfaces to the upper layer while hiding the underlying hardware.
 
 .. image:: media_en/overview.png
     :align: center

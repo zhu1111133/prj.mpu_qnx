@@ -7,18 +7,12 @@ EB Configurations
 General Page
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Config Variant & Post Build Variant Used
+Config Variant
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-* It specifies the stage of generating configuration files: pre-compilation, link-time, or post-compilation. Valid configuration items:
-
-- Post Build Variant Used
-- VariantLinkTime
-
-* The following figure shows an example:
-
 .. image:: media_en/EB_01.png
     :align: center
+
+* Config Variant: Indicates when the configuration file is generated; configuration is not supported.
 
 GeneralConfiguration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -28,14 +22,14 @@ GeneralConfiguration
 * CRC User Mode Support: Enables user mode (reserved macro).
 * CRC Multicore Enable: Multicore support.
 * CRC Development Error Detection: Enables error detection support.
-* CRC Version lnfo Api: Indicates if a CRC version API is provided.
+* CRC Version Info API: Indicates if a CRC version API is provided.
 
 CrcEcucPartitionRef Page
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .. image:: media_en/EB_03.png
     :align: center
 
-* CrcEcucPartitionRef: Partition-related, currently not a focus.
+* CrcEcucPartitionRef: Partition-related; not relevant for now.
 
 CrcChannel Page
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -60,24 +54,24 @@ PublishedInformation Page
 
 Initialization and Scheduling
 ---------------------------------------------------------------------
-General I/O pin initialization is outside the scope of the CRC driver and should be completed by the PORT driver before using the CRC driver. The CRC driver initialization function is **Crc_Init(...)**.
+General I/O pin initialization is outside the scope of the CRC driver; the PORT driver must initialize the I/O first before the CRC driver is used. The CRC driver initialization function is **Crc_Init(...)**.
 
 Timing Diagram
 ---------------------------------------------------------------------
-The CRC API provides verification support for other modules. Currently, there are two supported methods:
+The CRC API offers checksum support to other modules; two approaches are currently available:
 
 * Directly call **Crc_Calculate*** APIs for predefined, common CRC computations.
 
 * Configure the channel for CRC computation content, start the CRC calculation, and get the calculation result.
 
-The figure below illustrates the CRC task sequence:
+The figure below shows the CRC task timing:
 
 CRC Task Sequence
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .. image:: media_en/EB_06.png
     :align: center
 
-Task Timing Calculation
+Calculation Task Timing
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .. image:: media_en/EB_07.png
     :align: center
@@ -131,8 +125,4 @@ Memmap
 
 Multicore Support
 ---------------------------------------------------------------------
-CRC supports multi-core operation, but currently, there is only one hardware CRC IP. Therefore, when running CRC in a multi-core environment, you need to ensure proper synchronization.
-
-Others
----------------------------------------------------------------------
-None.
+CRC supports multi-core operation; however, with only one hardware CRC IP available, customers must ensure proper synchronization when using CRC across multiple cores.

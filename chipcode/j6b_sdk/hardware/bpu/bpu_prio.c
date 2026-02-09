@@ -68,6 +68,10 @@ static void prio_sched_from_fifo(struct bpu_core *core,
 	if (tmp_prio_node->left_slice_num < 0) {
 		tmp_prio_node->left_slice_num = 0;
 	}
+
+	if (ret > 0) {
+		bpu_prio_trig_out(prio);
+	}
 }
 
 /**

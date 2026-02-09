@@ -42,6 +42,8 @@ extern "C" {
 #define DDR_NOFOUND_MR           10	/**<  Not found valid mr para */
 #define DDR_PIE_RELOC_FAILED     11	/**<  Pie setup failed */
 
+#define DDR_USER_CONFIG_MISC_CFG_REWRITE_MICRON_DRAM_MEM_SPACE_BIT (1 << 0)
+
 /*********************************************************************
  ***************************** Structures  ***************************
  *********************************************************************/

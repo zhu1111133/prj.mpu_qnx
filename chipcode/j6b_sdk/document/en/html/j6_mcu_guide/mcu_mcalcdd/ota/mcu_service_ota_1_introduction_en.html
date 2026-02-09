@@ -64,7 +64,7 @@
     <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="3.26.3. Integrated Guidance" href="mcu_service_ota_2_integration_en.html" />
+    <link rel="next" title="3.26.3. Integration Guide" href="mcu_service_ota_2_integration_en.html" />
     <link rel="prev" title="3.26.1. Introduction" href="mcu_service_ota_0_overview_en.html" />
   
    
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.26. </span>OTA User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -414,7 +414,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -462,7 +462,7 @@
     <li class="md-nav__item">
     
     
-      <a href="mcu_service_ota_2_integration_en.html" class="md-nav__link">3.26.3. Integrated Guidance</a>
+      <a href="mcu_service_ota_2_integration_en.html" class="md-nav__link">3.26.3. Integration Guide</a>
       
     
     </li>
@@ -485,7 +485,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -497,6 +497,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -583,7 +590,7 @@
 <section id="partition-table-retrieval-operation">
 <h2 id="partition-table-retrieval-operation"><span class="section-number">3.26.2.1. </span>Partition Table Retrieval Operation<a class="headerlink" href="#partition-table-retrieval-operation" title="Link to this heading">¶</a></h2>
 <p>Obtain the partition table command. The process is shown in the following figure. The MCU determines whether to re-read partition information from the flash according to whether the partition needs to be reloaded.</p>
-<img alt="../../../_images/image110.png" class="align-center" src="../../../_images/image110.png"/>
+<img alt="../../../_images/image111.png" class="align-center" src="../../../_images/image111.png"/>
 <ul class="simple">
 <li><ol class="arabic simple">
 <li><p>The Acore sends a command to obtain the partition table to the MCU via IPC.</p></li>
@@ -606,26 +613,30 @@
 <section id="partition-writing-operation">
 <h2 id="partition-writing-operation"><span class="section-number">3.26.2.2. </span>Partition Writing Operation<a class="headerlink" href="#partition-writing-operation" title="Link to this heading">¶</a></h2>
 <p>The image writing operation varies depending on whether signature verification is required and the type of board. The process is shown in the figure below.</p>
-<img alt="../../../_images/image25.png" class="align-center" src="../../../_images/image25.png"/>
+<img alt="../../../_images/image26.png" class="align-center" src="../../../_images/image26.png"/>
 <ul class="simple">
 <li><ol class="arabic simple">
-<li><p>When the MCU receives a write image command from the Acore, it determines whether signature verification is necessary based on the current flag.</p></li>
+<li><p>The A-core sends an image write command to the MCU via IPC.</p></li>
 </ol>
 </li>
 <li><ol class="arabic simple" start="2">
-<li><p>If the flag indicates no verification is needed, the board type is checked. For secure-type boards, it further determines whether re-encryption is required based on the offset. Only only hsmfw, hsmrca, and keyimage images require re-encryption.</p></li>
+<li><p>Upon receiving the image write command from the A-core, the MCU determines whether a signature verification is required based on the current Flag signature type.</p></li>
 </ol>
 </li>
 <li><ol class="arabic simple" start="3">
-<li><p>If verification is required, 2 KB of signature data is located at the end of the image package. The recorded image size excludes the 2 KB signature data, and the offset of the signature data is recorded. When the board’s lifecycle is greater than or equal to OHP, signature verification is performed using the 2 KB signature data. If verification fails, the process returns immediately.</p></li>
+<li><p>If the Flag indicates that verification is not required, the board type is checked. If it is a secure board, re-encryption may be needed depending on the image type determined by the offset.</p></li>
 </ol>
 </li>
 <li><ol class="arabic simple" start="4">
-<li><p>If verification succeeds, it determines whether re-encryption is required based on the image type. Upon successful re-encryption, it begins erasing the corresponding flash offset region of the image.</p></li>
+<li><p>If signature verification is required, the corresponding image package contains 2 KB of signature data at the end. In this case, the recorded image size should exclude the 2 KB signature data, and the offset of the signature data should be recorded. When the board’s lifecycle is greater than or equal to OHP, the 2 KB signature data must be used for verification; if verification fails, the operation returns immediately.</p></li>
 </ol>
 </li>
 <li><ol class="arabic simple" start="5">
-<li><p>After a successful erase operation, the corresponding image content is written. Once the operation is successful, the status is returned to the Acore, completing the image writing process.</p></li>
+<li><p>If signature verification succeeds, the system determines whether re-encryption is required based on the image type. After successful re-encryption, the erase operation begins on the corresponding flash region at the specified offset.</p></li>
+</ol>
+</li>
+<li><ol class="arabic simple" start="6">
+<li><p>After successful erasure, the image data is written to the designated area. Upon completion, the status is sent back to the A-core, finalizing the image write operation.</p></li>
 </ol>
 </li>
 </ul>
@@ -636,19 +647,23 @@
 <img alt="../../../_images/image33.png" class="align-center" src="../../../_images/image33.png"/>
 <ul class="simple">
 <li><ol class="arabic simple">
-<li><p>When the MCU receives a write command from the Acore, it determines whether signature verification is necessary based on the current flag.</p></li>
+<li><p>The A-core sends a write command to the MCU via IPC.</p></li>
 </ol>
 </li>
 <li><ol class="arabic simple" start="2">
-<li><p>If verification is required, only the transmitted command portion is verified. The command portion contains 2 KB of signature data at the end and its offset is recorded. When the board’s lifecycle is greater than or equal to OHP, signature verification is performed using the 2 KB signature data. If verification fails, the process returns immediately.</p></li>
+<li><p>Upon receiving the write command from the A-core, the MCU determines whether signature verification is required based on the current Flag’s signature type.</p></li>
 </ol>
 </li>
 <li><ol class="arabic simple" start="3">
-<li><p>After successful verification, operations such as partition synchronization, misc partition writing, or Aon register writing are executed based on the command type.</p></li>
+<li><p>If signature verification is required, it is performed only on the command portion of the transmitted data. The command portion ends with 2 KB of signature data. The offset of this signature data is recorded. When the board’s lifecycle is greater than or equal to OHP, the 2 KB signature data is used for verification; if verification fails, the operation returns immediately.</p></li>
 </ol>
 </li>
 <li><ol class="arabic simple" start="4">
-<li><p>After the operation is completed, the status is returned to the Acore and the write command operation is finished.</p></li>
+<li><p>After successful verification, the MCU executes corresponding operations based on the command type specified in the write command, such as partition synchronization, writing to the misc partition, or writing to the AON registers.</p></li>
+</ol>
+</li>
+<li><ol class="arabic simple" start="5">
+<li><p>Upon completion of the operations, the status is sent back to the A-core, finalizing the write command process.</p></li>
 </ol>
 </li>
 </ul>
@@ -659,11 +674,15 @@
 <img alt="../../../_images/image41.png" class="align-center" src="../../../_images/image41.png"/>
 <ul class="simple">
 <li><ol class="arabic simple">
-<li><p>When the MCU receives an image read command from the Acore, it performs the flash read operation based on the offset and length specified in the command.</p></li>
+<li><p>The A-core sends a read image command to the MCU via IPC.</p></li>
 </ol>
 </li>
 <li><ol class="arabic simple" start="2">
-<li><p>After the flash read operation is completed, the content read from the flash is sent to the Acore via IPC and the image reading operation is finished.</p></li>
+<li><p>Upon receiving the read image command from the A-core, the MCU performs a Flash read operation based on the offset and length specified in the command.</p></li>
+</ol>
+</li>
+<li><ol class="arabic simple" start="3">
+<li><p>After the Flash read operation completes, the image data read from Flash is sent back to the A-core via IPC, completing the read image operation.</p></li>
 </ol>
 </li>
 </ul>
@@ -694,12 +713,12 @@
             </a>
           
           
-            <a href="mcu_service_ota_2_integration_en.html" title="3.26.3. Integrated Guidance"
+            <a href="mcu_service_ota_2_integration_en.html" title="3.26.3. Integration Guide"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.26.3. </span>Integrated Guidance </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.26.3. </span>Integration Guide </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -717,7 +736,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

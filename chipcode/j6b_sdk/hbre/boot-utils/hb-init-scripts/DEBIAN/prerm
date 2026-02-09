@@ -46,6 +46,10 @@ systemctl disable hobot-stackdump.service
 systemctl stop hobot-hbst.service
 systemctl disable hobot-hbst.service
 
+#hobot-optee-reefs-reinit
+systemctl stop hobot-optee-reefs-reinit.service
+systemctl disable hobot-optee-reefs-reinit.service
+
 #crypttab
 systemctl stop hobot-crypttab.service
 systemctl disable hobot-crypttab.service

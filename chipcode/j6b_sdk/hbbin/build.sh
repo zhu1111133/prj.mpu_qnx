@@ -20,17 +20,11 @@ function mk_clean_mcubin
 function mk_fpt
 {
 	mkdir -p ${TARGET_DEPLOY_DIR}/fpt
+	mkdir -p ${TARGET_DEPLOY_DIR}/ivf
 	cp ${SRC_HBBIN_DIR}/fpt/flash_key.pkg ${TARGET_DEPLOY_DIR}/fpt/
 	cd fpt/hpack
 	./mk_pkg.sh ${FLASH_MODEL}
 	cd -
-	cp -r ${SRC_HBBIN_DIR}/fpt/${PART_MISC_ENC_MODE}/* ${TARGET_DEPLOY_DIR}/fpt/
-	cp ${TARGET_DEPLOY_DIR}/fpt/${FLASH_MODEL}/hscp_nose_a.pkg ${TARGET_DEPLOY_DIR}/fpt/hscp_nose.pkg
-	cp ${TARGET_DEPLOY_DIR}/fpt/${FLASH_MODEL}/hscp_se_a.pkg ${TARGET_DEPLOY_DIR}/fpt/hscp_se.pkg
-	mkdir -p ${TARGET_DEPLOY_DIR}/ivf
-	cp ${TARGET_DEPLOY_DIR}/fpt/ivf_se.pkg  ${TARGET_DEPLOY_DIR}/ivf/
-	cp ${TARGET_DEPLOY_DIR}/fpt/ivf_se_L0.pkg  ${TARGET_DEPLOY_DIR}/ivf/
-	cp ${TARGET_DEPLOY_DIR}/fpt/ivf_nose.pkg ${TARGET_DEPLOY_DIR}/ivf/
 
 	cd fpt
 	./gen_fpt.py -f ./fips/fpt_nose.json
@@ -39,12 +33,9 @@ function mk_fpt
 	cd -
 
 	cd ${SRC_HBBIN_DIR}/fpt/hpack/
-	./hpack -f ./xml/j6b/j6b_file_info.xml -a 0 -s 1 -p 0 -k 0 -n -g ${TARGET_DEPLOY_DIR}/fpt/fpt.bin
-	KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/keys/
-	mv $KEY_PATH/efusekey/efuse_hck.key $KEY_PATH/efusekey/efuse_hck.key.old
-	dd if=/dev/zero of=$KEY_PATH/efusekey/efuse_hck.key bs=1 count=16 2>&1
-	./hpack -f ./xml/j6b/j6b_file_info.xml -a 0 -s 1 -p 0 -k 0 -n -g ${TARGET_DEPLOY_DIR}/fpt/fpt_L0.bin
-	mv $KEY_PATH/efusekey/efuse_hck.key.old $KEY_PATH/efusekey/efuse_hck.key
+	export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
+	python3 scripts/hb_pack.py add_mac:L2:fpt ${TARGET_DEPLOY_DIR}/fpt/fpt.bin configs/fpt_gd25.json
+	python3 scripts/hb_pack.py add_mac:L0:fpt ${TARGET_DEPLOY_DIR}/fpt/fpt_L0.bin configs/fpt_gd25.json
 	cd -
 }
 
@@ -75,31 +66,11 @@ function mk_acore_cfg
 
 function mk_hsm
 {
-	KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/keys/
 	mkdir -p ${TARGET_DEPLOY_DIR}/hsm/
-	# zero key
-	cd ${SRC_HBBIN_DIR}/hsm/j6b/hsm_j6b_keymgt_v2/
-	cp ${KEY_PATH}/efusekey/efuse_hck.key ${KEY_PATH}/efusekey/efuse_hck.key.tmp
-	dd if=/dev/zero of=${KEY_PATH}/efusekey/efuse_hck.key bs=1 count=16 2>&1
-	cp ./images/in/${HR_TARGET_MODE}/* ./images/in/
-	./mk_pkg_input_key.sh
-	cp -r ./output/secure/efusekey/fips_lc_less_hip/hsmfw_se.pkg ${TARGET_DEPLOY_DIR}/hsm/hsmfw_se_L0.pkg
-	cp -r ./output/secure/efusekey/fips_lc_less_hip/cmd_load_hsmfw ${TARGET_DEPLOY_DIR}/hsm/cmd_load_hsmfw_L0
-	cp -r ./output/secure/efusekey/fips_lc_less_hip/cmd_exit_hsmfw ${TARGET_DEPLOY_DIR}/hsm/cmd_exit_hsmfw_L0
-	rm -rf ./output
-	mv ${KEY_PATH}/efusekey/efuse_hck.key.tmp ${KEY_PATH}/efusekey/efuse_hck.key
-	cd -
-
-	# hck or hrk images
 	mkdir -p ${TARGET_DEPLOY_DIR}/hsm_ohp/
 	mkdir -p ${TARGET_DEPLOY_DIR}/hsm_testkey/
-	cd ${SRC_HBBIN_DIR}/hsm/j6b/hsm_j6b_keymgt_v2/
-	./mk_pkg_input_key.sh
-	cp -r ./output/secure/efusekey/fips_lc_less_hip/* ${TARGET_DEPLOY_DIR}/hsm/
-	cp -r ./output/secure/efusekey/fips_lc_more_hip/* ${TARGET_DEPLOY_DIR}/hsm_ohp/
-	cp -r ./output/secure/testkey/oscca_lc_less_hip/* ${TARGET_DEPLOY_DIR}/hsm_testkey/
-	rm -rf ./output
-	rm ./images/in/hsmfw
+	cd ${SRC_HBBIN_DIR}/hsm/
+	./mk_pkg.sh
 	cd -
 }
 
@@ -111,8 +82,8 @@ function mk_keyimage
 
 function mk_ddr
 {
-	TARGET="board_j6e_a78"
-	OUT_BIN="ddrc_init_a78.bin"
+        TARGET="board_j6b_r52"
+        OUT_BIN="ddrc_init_r52.bin"
 	OUT_DIR="${TARGET_DEPLOY_DIR}/ddr/"
 
 	echo "out dir is ${OUT_DIR}"
@@ -120,6 +91,10 @@ function mk_ddr
 	./build.py $TARGET --re_build -o=${OUT_DIR}
 	cp ${OUT_DIR}/${TARGET}/${OUT_BIN} ${OUT_DIR}
 	popd
+        # python3 ${SRC_HBBIN_DIR}/mcubin/merge_bin.py \
+        #         ${TARGET_DEPLOY_DIR}/sbl/J6B_BootLoader_DEBUG_NoDDR.bin \
+        #         ${OUT_DIR}/${OUT_BIN} \
+        #         ${TARGET_DEPLOY_DIR}/sbl/J6_BootLoader_DEBUG.bin
 }
 
 function mk_scp

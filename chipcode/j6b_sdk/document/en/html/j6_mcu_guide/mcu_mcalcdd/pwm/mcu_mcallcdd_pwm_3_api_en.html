@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.6. </span>Pwm User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -447,7 +447,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -503,7 +503,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -517,7 +517,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -529,6 +529,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -655,11 +662,11 @@ File</strong></p></td>
 <td><p><strong>Imported Type</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 </tbody>
@@ -695,10 +702,9 @@ in order to
 have the most
 efficient
 implementation
-on a specific</p>
-<p>microcontroller
-platform.</p>
-</td>
+on a specific
+microcontroller
+platform.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description:</strong></p></td>
 <td><p>Numeric
@@ -709,7 +715,7 @@ PWM channel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
 via:</strong></p></td>
-<td><p>Pwm.h</p></td>
+<td><p>Pwm_Types.h</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -738,10 +744,9 @@ chosen in order
 to have the
 most efficient
 implementation
-on a specific</p>
-<p>microcontroller
-platform.</p>
-</td>
+on a specific
+microcontroller
+platform.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description:</strong></p></td>
 <td><p>Definition of
@@ -752,7 +757,7 @@ PWM channel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
 via:</strong></p></td>
-<td><p>Pwm.h</p></td>
+<td><p>Pwm_Types.h</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -762,8 +767,7 @@ via:</strong></p></td>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name:</strong></p></td>
-<td><p>Pwm_
-OutputStateType</p></td>
+<td><p>Pwm_OutputStateType</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -787,14 +791,14 @@ is in low
 state.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description:</strong></p></td>
-<td><p>Output state of
-a PWM channel.</p></td>
+<td><p>Output state of a
+PWM channel.</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available
 via:</strong></p></td>
-<td><p>Pwm.h</p></td>
+<td><p>Pwm_Types.h</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -858,7 +862,7 @@ notification of a PWM channel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
 via:</strong></p></td>
-<td><p>Pwm.h</p></td>
+<td><p>Pwm_Types.h</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -878,9 +882,7 @@ via:</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Range:</strong></p></td>
 <td><p>PWM VARIABLE
-PERIOD</p>
-<p>_ _</p>
-</td>
+PERIOD</p></td>
 <td><p>–</p></td>
 <td><p>The PWM channel
 has a variable
@@ -891,9 +893,7 @@ be changed.</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>PWM FIXED
-PERIOD</p>
-<p>_ _</p>
-</td>
+PERIOD</p></td>
 <td><p>–</p></td>
 <td><p>The PWM channel
 has a fixed
@@ -923,7 +923,7 @@ channel</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
 via:</strong></p></td>
-<td><p>Pwm.h</p></td>
+<td><p>Pwm_Types.h</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1044,7 +1044,7 @@ void )</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Async</strong></p></td>
-<td><p>ASynchronous</p></td>
+<td><p>Asynchronous</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Reentrancy</strong></p></td>
@@ -1641,7 +1641,7 @@ before.</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

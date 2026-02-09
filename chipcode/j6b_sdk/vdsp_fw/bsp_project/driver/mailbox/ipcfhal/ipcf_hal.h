@@ -13,6 +13,7 @@
 
 #include "hb_mbox.h"
 #include "hb_ipcfhal_interface.h"
+#include "ipcf_hal_data.h"
 
 #define	DEVICE_NAME			"ipc-shm-hal"
 #define	IPCF_IOC_MAGIC			'i'
@@ -54,6 +55,7 @@ struct ipc_statistic_t {
 int32_t ipcf_channel_config(ipcfhal_chan_t *channel);
 int32_t ipcf_channel_deconfig(ipcfhal_chan_t *channel);
 int32_t ipcfhal_send(int32_t instance, int32_t channel_id, const uint8_t *buffer, uint32_t size);
+int32_t ipcfhal_sendv(int32_t instance, int32_t channel_id, struct ipcf_bufv *bufv, uint32_t bufv_num);
 int32_t ipcfhal_recv(int32_t instance, int32_t channel_id, uint8_t *buffer, uint32_t size, int32_t timeout);
 int32_t ipcfhal_init(void);
 int32_t ipcfhal_deinit(void);

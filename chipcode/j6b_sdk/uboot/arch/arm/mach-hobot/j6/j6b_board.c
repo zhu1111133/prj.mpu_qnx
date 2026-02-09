@@ -38,6 +38,9 @@ static char *bootdev_str[] = {"0", "0", "0", "0"};
 
 void acore_boot_monitor_wdt_reset(void)
 {
+	writel(0x1, 0x21030004);
+	udelay(1);
+	writel(0x0, 0x21030004);
 	return;
 }
 

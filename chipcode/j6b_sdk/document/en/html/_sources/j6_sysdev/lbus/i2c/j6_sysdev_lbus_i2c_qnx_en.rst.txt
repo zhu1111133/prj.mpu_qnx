@@ -1,4 +1,4 @@
-I2C Uer Guide
+I2C User Guide
 =============================================
 
 The J6X chip developed by Horizon Robotics provides a standard I2C bus. The I2C bus controller transfers information between devices connected to the bus via the serial data line (SDA) and serial clock line (SCL). Each device has a unique address (whether it's a microcontroller—MCU, LCD controller, memory, or keyboard interface) and can act as a transmitter or a receiver (depending on the device function).
@@ -13,9 +13,9 @@ The I2C controller supports the following features:
 
    fast mode plus(400-1000Kb/s)
 
-- Master mode configurations are supported:
+- Master mode configurations are supported
 
-7-bit addressing mode is supported:
+- 7-bit addressing mode is supported
 
 **Code Path**
 

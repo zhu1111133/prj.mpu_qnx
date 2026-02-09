@@ -22,7 +22,7 @@ typedef struct ddr_monitor_sample {
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	#define DDR_MONITOR_CNT (16)
-	#define J6P_RW_DATA_BL (1U)
+	#define RW_DATA_BL (1U)
 	typedef enum port {
 		TYPE_SLC,
 		TYPE_VDO,
@@ -90,8 +90,8 @@ typedef struct ddr_monitor_sample {
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	#define DDR_MONITOR_CNT (2)
+	#define RW_DATA_BL (1)
 	typedef enum port {
-		TYPE_VDO,
 		TYPE_VDSP,
 		TYPE_PERI,
 		TYPE_NOC,
@@ -104,18 +104,32 @@ typedef struct ddr_monitor_sample {
 	} port_t;
 
 	const unsigned int g_port_id_range[TYPE_CNT] = {
-		0x1310, 0x6D68, 0x7571, 0xA1A0,
+		0x6D68, 0x7571, 0xA1A0,
 		0xB1B0, 0xFFF0, 0x0304
 	};
 
+	const float g_bl[TYPE_CNT][2] = {
+		{2,2},
+		{2,2},
+		{2,2},
+		{4,4},
+		{2,2},
+		{2,2},
+	};
+
 	const char g_ports_name[TYPE_CNT+1][TYPE_NAME] = {
-		"vdo", "vdsp", "peri", "noc",
+		"vdsp", "peri", "noc",
 		"bpu", "cpu",  "hsm", "rr_all"
 	};
 
 	const char g_fixed_ports_name[PORTS_FIXED_CNT][TYPE_NAME] = {
-		"cam", "mcu"
+		"vision", "mcu"
 	};
+
+	typedef enum bl_type{
+		BL_READ,
+		BL_WRITE,
+	} bl_type_t;
 #endif
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE

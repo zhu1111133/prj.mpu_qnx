@@ -1,7 +1,7 @@
 BPU Working Status Check
 ------------------------------------------------------------------------------
 
-Use the following command to check the BPU operating status and the version of the currently running BPU firmware:
+Use the following command to check the BPU working status and the version of the currently running BPU firmware:
 
 Checking BPU Working Status:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

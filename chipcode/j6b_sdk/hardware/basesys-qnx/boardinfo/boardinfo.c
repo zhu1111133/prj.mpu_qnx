@@ -31,6 +31,7 @@ static const char* bootdevice_name;
 static const char* soc_uid;
 static const char* ddr_type; // need transfer
 static const char* ddr_size;
+//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2.01
 static const char* pcie_mode; // need transfer
 static const char* version;
 static const char* cmdline;

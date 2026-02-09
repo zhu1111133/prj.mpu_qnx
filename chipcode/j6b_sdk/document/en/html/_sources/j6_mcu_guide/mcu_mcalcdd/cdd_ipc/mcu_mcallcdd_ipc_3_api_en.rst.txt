@@ -9,9 +9,9 @@ Imported Types
 +-------------+------------------+-----------------------------+
 | Module      | Header File      |       Imported Type         |
 +-------------+------------------+-----------------------------+
-| Std_Types   | StandardTypes.h  |       Std_ReturnType        |
+| Std_Types   | Std_Types.h      |       Std_ReturnType        |
 +-------------+------------------+-----------------------------+
-| Std_Types   | StandardTypes.h  |       Std_VersionInfoType   |
+| Std_Types   | Std_Types.h      |       Std_VersionInfoType   |
 +-------------+------------------+-----------------------------+
 
 Type Definitions
@@ -23,7 +23,7 @@ Ipc_InstanceConfigType
 +---------------+-------------------------------------------------------------------------------------------------------+
 | Type:         | Structure                                                                                             |
 +---------------+--------------------------+------------------------+---------------------------------------------------+
-| Element:      | boolean                  | ReInit                 | Driver Private param, User Do not need to care    |
+| Element:      | boolean                  | ReInit                 | Driver's private parameters. User need not care.  |
 +---------------+--------------------------+------------------------+---------------------------------------------------+
 |               | boolean                  | Async                  | whether the instance is Async                     |
 +---------------+--------------------------+------------------------+---------------------------------------------------+
@@ -366,7 +366,7 @@ Ipc_PollMsg
 +-----------------------+----------------------+-----------------------------+
 |                       |                      | IPC_E_NO_DATA_TO_RECEIVE_ER |
 |                       |                      | ROR:                        |
-|                       |                      | No data to be recvived      |
+|                       |                      | No data to be received      |
 +-----------------------+----------------------+-----------------------------+
 | **Description**       | poll message If the Instance does not              |
 |                       | receive data using interrupts                      |
@@ -476,7 +476,7 @@ Ipc_GetFreeBuffs
 | **Reentrancy**        | Reentrant                                          |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(in)**    | InstanceId           | Instance id                 |
-|                       | ChanId               | Chanel Id                   |
+|                       | ChanId               | Channel Id                  |
 |                       | Size                 | buf size                    |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(inout)** | None                 |                             |
@@ -522,7 +522,7 @@ Ipc_FreeRemoteBuffs
 | **Reentrancy**        | Reentrant                                          |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(in)**    | InstanceId           | Instance id                 |
-|                       | ChanId               | Chanel Id                   |
+|                       | ChanId               | Channel id                  |
 |                       | const void* Buf      | buf addr                    |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(inout)** | None                 |                             |
@@ -599,7 +599,7 @@ Error Classification
 DET Error
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +-----------------------------------------+--------------------------------+-------------+--------------+
-|              Type or error              |       Related error code       | Rele vance  | Value\[hex\] |
+|              Type or error              |       Related error code       | Relevance   | Value\[hex\] |
 +=========================================+================================+=============+==============+
 | Driver Not initialized                  | IPC_E_DRIVER_NOT_INIT          | Development | 0x02         |
 +-----------------------------------------+--------------------------------+-------------+--------------+

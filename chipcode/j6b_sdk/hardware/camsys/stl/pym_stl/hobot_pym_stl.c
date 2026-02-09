@@ -19,6 +19,8 @@
 #include "hobot_pym_stl.h"
 #include "hobot_dev_pym.h"
 #include "hobot_pym_ops.h"
+#include "pym_hw_api.h"
+#include "hobot_pym_hw_reg.h"
 
 /**
  * Purpose: pym fusa register attribute
@@ -46,6 +48,19 @@ static const struct vio_reg_def pym_cmn_stl_regs[NUM_OF_PYM_CMN_STL_REG] = {
 	{"ECC_TYPE_1_ST",        	0x034C, FUSA_W1C},
 };
 
+/**
+ * Purpose: pym shadow fusa register attribute
+ * Value: fixed register name, address offset and WR/RD type
+ * Range: hobot_pym_stl.c
+ * Attention: NA
+ */
+static const struct vio_reg_def pym_shd_stl_regs[NUM_OF_PYM_SHD_STL_REG] = {
+	{"SHD_FUSA_PWD",            0x01C0, FUSA_RW},
+	{"SHD_FUSA_CTRL",           0x01C4, FUSA_RW},
+	{"SHD_MISSION_INT_MASK",    0x01C8, FUSA_RW},
+	{"SHD_MISSION_INT_SET",     0x01CC, FUSA_RW},
+	{"SHD_MISSION_INT_ST",      0x01D0, FUSA_RW},
+};
 /**
  * Purpose: pym fusa register bit field
  * Value: fixed bit attributes
@@ -209,6 +224,18 @@ static u16 pym_stl_get_module_id(u32 hw_id)
 	return (u16)module_id;
 }
 
+static u32 pym_max_shadow_num(u32 hw_id)
+{
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if(hw_id == 0u)
+		return SHADOW_MAX_NUM_HW1;
+	else
+		return SHADOW_MAX_NUM_HW4;
+#else
+	return SHADOW_MAX_NUM;
+#endif
+}
+
 /**
  * @NO{S09E02C04}
  * @ASIL{B}
@@ -226,8 +253,15 @@ static u16 pym_stl_get_module_id(u32 hw_id)
  */
 static void pym_stl_config_parity_decoder(const struct j6_pym_dev *pym, u32 enable)
 {
+	u32 i;
+
 	vio_hw_set_field(pym->base_reg,
 		&pym_cmn_stl_regs[FUSA_CTRL], &pym_stl_fields[PARITY_DECODER_EN], enable);
+
+	for (i = 0; i < pym_max_shadow_num(pym->hw_id); i++)
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+		vio_hw_set_reg(pym->base_reg + SHD_OFFSET(i),
+				&pym_shd_stl_regs[SHD_FUSA_CTRL], enable);
 }
 
 
@@ -299,11 +333,21 @@ static void pym_stl_config_fusadcls_cmp(const struct j6_pym_dev *pym, u32 enable
  */
 static void pym_stl_enable_pwd(const struct j6_pym_dev *pym, u32 enable)
 {
+	u32 i = 0;
+	u32 passwd;
+
 	if (enable == 1u)
-		vio_hw_set_reg(pym->base_reg, &pym_cmn_stl_regs[FUSA_PWD], PASSWD_KEY);
+		passwd = PASSWD_KEY;
 	else
-		vio_hw_set_reg(pym->base_reg, &pym_cmn_stl_regs[FUSA_PWD], DEFAULT_PASSWD_KEY);
+		passwd = DEFAULT_PASSWD_KEY;
+
+	vio_hw_set_reg(pym->base_reg, &pym_cmn_stl_regs[FUSA_PWD], passwd);
+	for (i = 0; i < pym_max_shadow_num(pym->hw_id); i++)
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+		vio_hw_set_reg(pym->base_reg + SHD_OFFSET(i),
+				&pym_shd_stl_regs[SHD_FUSA_PWD], passwd);
 }
+
 
 /**
  * @NO{S09E02C04}
@@ -322,31 +366,33 @@ static void pym_stl_enable_pwd(const struct j6_pym_dev *pym, u32 enable)
  */
 static void pym_stl_enable_irq(const struct j6_pym_dev *pym, u32 enable)
 {
-	u32 mask = 0;
+	u32 i;
+	u32 mask;
 
-	if (enable == 0u) {
-		vio_hw_set_reg(pym->base_reg,
-			&pym_cmn_stl_regs[LATENT_INT_0_MASK], LATENT_INT_MASK0);
-		vio_hw_set_reg(pym->base_reg,
-			&pym_cmn_stl_regs[MISSION_INT_0_MASK], MISSION_INT_MASK0);
-		vio_hw_set_reg(pym->base_reg,
-			&pym_cmn_stl_regs[MISSION_INT_1_MASK], MISSION_INT_MASK1);
-	} else {
-		vio_hw_set_reg(pym->base_reg,
-			&pym_cmn_stl_regs[LATENT_INT_0_MASK], 0);
-		vio_hw_set_reg(pym->base_reg,
-			&pym_cmn_stl_regs[MISSION_INT_0_MASK], 0);
-		vio_hw_set_reg(pym->base_reg,
-			&pym_cmn_stl_regs[MISSION_INT_1_MASK], 0);
+	if (enable == 1u)
+		mask = 0u;
+	else
+		mask = 0xffffffffu;
 
-		if (osal_test_bit((u32)PYM_HW_RUN, &pym->state)) {
-			mask |= DATA_PARITY_MASK;
-			if (!osal_test_bit((u32)PYM_CRC_CHECK, &pym->state))
-				mask |= CRC_IN_MASK;
+	for (i = 0; i < pym_max_shadow_num(pym->hw_id); i++)
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+		vio_hw_set_reg(pym->base_reg + SHD_OFFSET(i),
+				&pym_shd_stl_regs[SHD_MISSION_INT_MASK], mask);
 
-			vio_hw_set_reg(pym->base_reg,
-				&pym_cmn_stl_regs[MISSION_INT_0_MASK], mask);
-		}
+	vio_hw_set_reg(pym->base_reg,
+		&pym_cmn_stl_regs[LATENT_INT_0_MASK], mask);
+	vio_hw_set_reg(pym->base_reg,
+		&pym_cmn_stl_regs[MISSION_INT_0_MASK], mask);
+	vio_hw_set_reg(pym->base_reg,
+		&pym_cmn_stl_regs[MISSION_INT_1_MASK], mask);
+
+	if (osal_test_bit((u32)PYM_HW_RUN, &pym->state)) {
+		mask |= DATA_PARITY_MASK;
+		if (!osal_test_bit((u32)PYM_CRC_CHECK, &pym->state))
+			mask |= CRC_IN_MASK;
+
+		vio_hw_set_reg(pym->base_reg,
+			&pym_cmn_stl_regs[MISSION_INT_0_MASK], mask);
 	}
 }
 
@@ -643,7 +689,7 @@ static s32 pym_stl_handler_cb(void *dev, struct diag_cb_info* cb_info)
 	if (ret < 0) {
 		vio_err("%s: send event fail\n", __func__);
 	}
-
+	//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 	ret = diag_send_event_hardware(pym_stl_get_module_id(pym->hw_id),
 		event_id, (u8)NCF_LEVEL, (u8)EventStaSuccess, &info);
 

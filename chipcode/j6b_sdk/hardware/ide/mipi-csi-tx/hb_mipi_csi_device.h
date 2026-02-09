@@ -17,9 +17,9 @@
 #include "hb_mipi_common.h"
 
 #ifdef CONFIG_HOBOT_MIPI_DEV_MAX_NUM
-#define MIPI_DEV_MAX_NUM CONFIG_HOBOT_MIPI_DEV_MAX_NUM
+#define MIPITX_DEV_MAX_NUM CONFIG_HOBOT_MIPI_DEV_MAX_NUM
 #else
-#define MIPI_DEV_MAX_NUM (2)
+#define MIPITX_DEV_MAX_NUM (2)
 #endif
 
 #define MIPI_CSI_DEV_CHANNEL_NUM  (4)
@@ -157,6 +157,7 @@ struct mipi_csi_dev_priv_s {
 	struct dentry		   *debugfs;
 	struct mipi_csi_dev_debug_pri_t debug;
 	struct mipi_csi_tx_fusa_ops fusa_ops;
+	struct clk		       *gp_lanebyte_clk;
 };
 
 #endif //HB_MIPI_CSI_DEVICE_H

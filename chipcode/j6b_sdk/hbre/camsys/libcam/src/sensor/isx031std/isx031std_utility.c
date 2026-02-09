@@ -716,6 +716,9 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 			usleep(100 * 1000);
 			vin_info("sensor%d %s link%d set vc %d\n", sensor_info->port, sensor_info->sensor_name, sensor_info->deserial_port, vc);
 		}
+		//fix the frame number to zero for tunnel report seq fatal
+		ret = hb_vin_i2c_write_reg16_data16(sensor_info->bus_num, sensor_info->sensor_addr,
+			SONY_MIPI_FRMNUM_MAX, 0x0);
 	}
 
 	// sensor fps set

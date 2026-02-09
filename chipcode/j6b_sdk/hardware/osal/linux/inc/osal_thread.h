@@ -121,7 +121,7 @@ static inline int32_t osal_thread_init(osal_thread_t *thread,
 static inline int32_t osal_thread_start(osal_thread_t *p)
 {
 	if (p == NULL || p->ptask == NULL) {
-		pr_err("osal_thread start failed\n");
+		pr_err("osal_thread_start invalid param\n");
 		return -EINVAL;
 	}
 
@@ -168,7 +168,7 @@ static inline int32_t osal_thread_destory(osal_thread_t *p)
 	int32_t ret;
 
 	if (p == NULL || p->ptask == NULL) {
-		pr_err("osal_thread destory failed\n");
+		pr_err("osal_thread destory invalid param\n");
 		return -EINVAL;
 	}
 

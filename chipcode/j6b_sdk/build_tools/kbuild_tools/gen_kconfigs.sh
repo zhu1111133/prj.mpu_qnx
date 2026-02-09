@@ -43,6 +43,9 @@ function handle_vendor()
 		if [ -e "${HR_TOP_DIR}/test/qualitytest/QualificationTest_Kconfig" ]; then
 			append_line "source \"test/qualitytest/QualificationTest_Kconfig\"\n" "${project_kconfig_f}"
 		fi
+		if [ -e "${HR_TOP_DIR}/debian/kconfig/debian_Kconfig" ]; then
+			append_line "source \"debian/kconfig/debian_Kconfig\"\n" "${project_kconfig_f}"
+		fi
 	done  <<< $(ls -d ${vendor_dir}/${CHIP_DIR}/)
 	append_line "endmenu\n" "${vendor_kconfig_f}"
 }

@@ -1,0 +1,14 @@
+特性
+========
+
+窗口看门狗(window watchdog)是功能安全产品常用的特殊看门狗。
+
+-  窗口指的是，如果使能了窗口模式，那么原有的一次timeout就上报reset信号的机制会发生变更。
+
+-  第一次timeout之前，是禁止区域，不允许喂狗操作，否则会上报reset信号。
+
+-  第一次与第二次timeout之间，是允许区域，允许喂狗操作，超时不喂狗会上报reset信号。
+
+.. image:: ./media/image1.png
+   :align: center
+   :alt:

@@ -1104,7 +1104,7 @@ int32_t camera_tuning_update_param(struct sensor_device_s *sen, unsigned long ar
 		common_exit((uint8_t)sen->port);
 		p_user->data_init = 0U;
 	}
-	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason
+	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 	ret = camera_sys_tuning_set(sen->port, &tuning_data);
 	if (ret < 0) {
 		sen_err(dev, "%s set error %d\n", __func__, ret);

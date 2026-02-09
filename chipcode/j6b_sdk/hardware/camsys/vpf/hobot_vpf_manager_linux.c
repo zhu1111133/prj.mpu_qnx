@@ -213,10 +213,9 @@ static u32 hobot_vpf_manager_poll(struct file *devfile, struct poll_table_struct
 	if (vctx->event == VIO_FRAME_PREINT)
 		ret = POLLIN;
 
-	if (osal_list_empty(done_list) == 0 || vctx->event == VIO_FRAME_DONE) {
-		vctx->event = VIO_FRAME_NONE;
+	if (osal_list_empty(done_list) == 0 || vctx->event == VIO_FRAME_DONE)
 		ret = POLLIN;
-	}
+
 	vio_x_barrier_irqr(framemgr, flags);
 
 	if (vctx->event == VIO_FRAME_NDONE) {

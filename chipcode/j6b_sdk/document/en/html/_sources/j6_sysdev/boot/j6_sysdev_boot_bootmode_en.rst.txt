@@ -1,27 +1,28 @@
 J6X Boot Mode
-==============================
+===============
 
 Boot Sequence
---------------------------------
+----------------
 
 .. image:: ./media_en/boot.drawio_qnx.png
 
-The diagram above shows the J6X boot sequence.
+The above figure shows the J6X boot sequence.
 
-As shown in the diagram, when J6X performs a cold boot, it starts with BootROM and proceeds step-by-step to boot each image.
+As shown in the figure above, during cold boot, J6X goes through BootROM and then sequentially boots each image.
 
 Supported Boot Modes
----------------------------------
-J6X supports two boot modes: Flash boot and UART boot. The boot mode can be controlled by strap pins.
+-------------------------
+
+J6X supports two boot modes: Flash boot and Uart boot. The boot mode can be selected via Strap Pins.
 
 
 .. _boot_mode_table:
 
-Boot Mode Mapping Table
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Boot Mode Configuration Table
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-Based on the configuration table below, adjust Bootstrap[1:0] to control the boot mode.
+Please refer to the configuration information in the table below and adjust Bootstrap[1:0] to control the boot mode.
 
 .. table::
 
@@ -30,18 +31,19 @@ Based on the configuration table below, adjust Bootstrap[1:0] to control the boo
     +--------------------+------------+
     | 00                 | Flash      |
     +--------------------+------------+
-    | 01                 |  UART      |
+    | 01                 |  Uart      |
     +--------------------+------------+
 
-Since Bootstrap doesn't have hardware dialing, you can adjust Bootstrap by controlling the connection of the strap flying line below. Unplugging is 00 Flash; connecting to 01 UART:
+
+Since there is no DIP switch for Bootstrap, you can change the boot mode by connecting or disconnecting the strap jumper wires below. Disconnecting results in 00 (Flash); connecting results in 01 (Uart):
 
 .. image:: ./media_en/j6b_qnx_bootmode_line.jpg
 
 
 Nor Flash Boot
-----------------------------------
+-----------------
 
-Nor flash is the primary boot mode. After writing the image to Nor flash and configuring the appropriate strap pins, the board can boot after a power cycle.
+Nor Flash boot is the primary boot mode. After writing the image into Nor Flash and properly configuring the corresponding Strap Pins, the system can boot upon power-up.
 
 .. .. code:: bash
 
@@ -62,31 +64,30 @@ Nor flash is the primary boot mode. After writing the image to Nor flash and con
 
 ..     mcore boot
 
-UART Boot
-----------------------------
+Uart Boot
+-----------
 
-UART Boot Log
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Uart Boot Information
+~~~~~~~~~~~~~~~~~~~~~~~
 
-The following serial output indicates the device is booting from UART:
+The following serial output indicates that the device is booting via Uart, as shown below:
 
 .. code:: bash
 
     uart>>>
     CCCCCCCCCCCCCCC
 
-Entry Method
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+Entering Method
+~~~~~~~~~~~~~~~~
 
-Enter UART Download Mode by Switching Strap Pins
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Entering Uart download mode by switching Strap Pins
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Switch the strap pin status to make J6X enter UART boot mode directly.
+By toggling the Strap Pin state, J6X will directly enter Uart boot mode.
 
 .. .. attention::
 
-..     Using the x-modem-download tool (Linux platform, see Environment Setup section for tool location) will automatically reset the J6X chip and simplify this process.
-
+..     Using the x-modem-download tool (available on Linux platforms; refer to the environment setup section for tool location) automatically resets the J6X chip, greatly simplifying this operation.
 
 .. @TODO
 
@@ -97,51 +98,49 @@ Switch the strap pin status to make J6X enter UART boot mode directly.
     CCCCCCCCCCCCCCC
 
 Environment Setup
-~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
 
-PC Environment Setup
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PC Environment Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This section assumes the user has basic knowledge, such as installing Python dependencies and setting UART permissions. If not, please acquire these skills before continuing.
+This section assumes the user has basic knowledge such as how to install Python dependencies and configure Uart permissions. If the reader lacks these skills, please learn the relevant knowledge before proceeding with this document.
 
-After entering UART boot mode, the following tools can be used to download images to the board:
+After entering Uart boot mode, use the following tools to download the image onto the board for execution.
 
 **Reference Tool Source Code**
 
-Reference tool code is located in the following path in the release package:
+Reference tool code is available in the release package at the following location:
 
 .. code:: text
 
     xmodem_tools/
 
-UART Boot Description
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Using Uart Boot
+^^^^^^^^^^^^^^^^^^
 
-For boot commands, refer to :doc:`Image Burning Tools <../../j6_dvb_user/j6_dvb_user_image_burning/index>`.
+Refer to the :doc:`Image Burning Tool Usage <../../j6_dvb_user/j6_dvb_user_image_burning/index>` for boot command references.
 
 .. .. table::
 
-..     +----------------------------+------------------+------------------------------------------------------------------------------------------+
-..     | Option Name                | Example Parameter| Parameter Description                                                                    |
-..     +============================+==================+==========================================================================================+
-..     | -d                         | /dev/ttyUSB2     | Serial device path.                                                                      |
-..     +----------------------------+------------------+------------------------------------------------------------------------------------------+
-..     | -b                         | 921600           | Serial baud rate; selectable between 115200 and 921600 based on strap pin.               |
-..     +----------------------------+------------------+------------------------------------------------------------------------------------------+
-..     | -i                         | 192.168.1.10     | Network IP address; adjust automatically based on network topology.                      |
-..     +----------------------------+------------------+------------------------------------------------------------------------------------------+
-..     | -p                         | ~/temp/packages/ | Path to release image package/post-build package folder.                                 |
-..     +----------------------------+------------------+------------------------------------------------------------------------------------------+
-..     | --autoreset/--no-autoreset | --no-autoreset   | Whether to automatically reset the J6X via FT4232 GPIO.                                  |
-..     +----------------------------+------------------+------------------------------------------------------------------------------------------+
-..     | \                          | \                | DVB hardware design supports reboot control of the J6X via FT4232 GPIO.                  |
-..     +----------------------------+------------------+------------------------------------------------------------------------------------------+
-..     | \                          | \                | If not using a DVB board, please specify --no-autoreset to disable this feature.         |
-..     +----------------------------+------------------+------------------------------------------------------------------------------------------+
-..     | Follow-up Command          | flash            | Load image via UART and execute fastboot command to complete flashing.                   |
-..     +----------------------------+------------------+------------------------------------------------------------------------------------------+
-
-.. Reference log example: 
+..     +----------------------------+------------------+--------------------------------------------------------+
+..     | Option Name                | Example Value    | Parameter Description                                  |
+..     +============================+==================+========================================================+
+..     | -d                         | /dev/ttyUSB2     | Serial device path                                     |
+..     +----------------------------+------------------+--------------------------------------------------------+
+..     | -b                         | 921600           | Serial baud rate; selectable as 115200 or 921600 based on Strap Pin |
+..     +----------------------------+------------------+--------------------------------------------------------+
+..     | -i                         | 192.168.1.10     | Network IP, adjust according to network topology       |
+..     +----------------------------+------------------+--------------------------------------------------------+
+..     | -p                         | ~/temp/packages/ | Path to the image package or compiled packages folder  |
+..     +----------------------------+------------------+--------------------------------------------------------+
+..     | --autoreset/--no-autoreset | --no-autoreset   | Whether to automatically control J6X reset via FT4232's GPIO |
+..     +----------------------------+------------------+--------------------------------------------------------+
+..     | \                          | \                | The DVB hardware design supports resetting J6X via FT4232's GPIO; |
+..     +----------------------------+------------------+--------------------------------------------------------+
+..     | \                          | \                | if not using a DVB board, specify --no-autoreset to disable this feature |
+..     +----------------------------+------------------+--------------------------------------------------------+
+..     | Subsequent Command         | Flash            | Load image via Uart and directly invoke fastboot command to complete flashing |
+..     +----------------------------+------------------+--------------------------------------------------------+.. Reference log is as follows:
 
 .. .. code:: bash
 

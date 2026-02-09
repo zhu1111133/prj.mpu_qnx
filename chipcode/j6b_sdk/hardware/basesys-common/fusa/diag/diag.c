@@ -21,6 +21,7 @@
 #include <linux/platform_device.h>
 #include <linux/sched/debug.h>
 #include <linux/pid.h>
+#include <linux/of_platform.h>
 #include <linux/remoteproc.h>
 #include <linux/hobot_diag.h>
 #include <linux/delay.h>
@@ -431,38 +432,14 @@ static int32_t diag_driver_handle_cb(uint16_t module_id, uint16_t fchm_id, uint1
                 fchm_fault_sequence);
             ret = diag_module_t->clear_cb(diag_module_t->data, &error);
             if (ret == 0) {
-#if defined __linux__
-                //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
-                uint32_t ncf_count = 0u;
-                uint8_t payload[MAX_PAYLOAD_SIZE] = {0};
-                struct fchm_info fchm_err = {0};
-                ncf_count = diag_get_ncf_errcode_count(fchm_id, fchm_err_code);
-                if (ncf_count <= SELFCHECK_FUSA_INTR_MAX) {
-                    (void)fchm_code_detect_switch(fchm_id, fchm_err_code, (int8_t)FCHM_INT_ON);
-                } else {
-                    fchm_err.fchm_id = fchm_id;
-                    fchm_err.fchm_err_code = fchm_err_code;
-                    fchm_err.fchm_fault_sequence = (uint32_t)0;
-                    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-                    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-                    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-                    //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-                    *(uint16_t*)&payload[0] = fchm_id;
-                    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-                    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-                    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-                    //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-                    *(uint16_t*)&payload[2] = fchm_err_code;
-                    (void)diag_send_event_hardware_payload((uint16_t)ModuleId_MaskFault0, (uint16_t)EventId_StopErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, &fchm_err, payload);
-                    osal_pr_warn("[%s, %d](warn) module_id:%d, The fchm code(%d, %d) appears more than 20 times in selfcheck stage!\n",
-                        __func__, __LINE__, module_id, fchm_id, fchm_err_code);
-                }
-#endif
+#ifdef __linux__
+                (void)diag_fchm_detect_storm_judge(fchm_id, fchm_err_code, (int8_t)FCHM_INT_ON);
             } else if (ret == CLEAR_INCOMPLETE) {
                 //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
                 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
                 diag_debug_info("[%s, %d]module_id (%hu) jump out interrupt clear error \n", __func__, __LINE__,
                     module_id);
+#endif
             } else {
                 //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
                 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
@@ -722,7 +699,6 @@ static int32_t diag_ncf_handler_thread(void *arg)
     pr_info("[%s,%d]thread starts running\n", __func__, __LINE__);
     param.sched_priority = DIAG_THREAD_SCHED_PRIORITY;
     (void)sched_setscheduler(current, SCHED_FIFO, &param);
-    set_freezable();
 
     while(!kthread_should_stop()) {
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -730,19 +706,17 @@ static int32_t diag_ncf_handler_thread(void *arg)
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
         //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
         ret = swait_event_interruptible_exclusive(g_diag_info->ncf_swait_queue,
-            atomic_read(&g_diag_info->ncf_handle_cnt) > 0 || freezing(current));
-        if (ret != 0) {
-            pr_err("[%s:%d]swait_event_interruptible_exclusive failed!\n",
-                __func__, __LINE__);
-            return -512;
-        }
+            atomic_read(&g_diag_info->ncf_handle_cnt) > 0 ||
+            kthread_should_stop());
+        if (ret == -ERESTARTSYS)
+            continue;
+
+        if (kthread_should_stop())
+            break;
+
         if (atomic_read(&g_diag_info->ncf_handle_cnt) > 0) {
             diag_ncf_thread_handle_and_move();
         }
-        if (freezing(current))
-            break;
-        if (atomic_read(&g_diag_info->ncf_handle_cnt) < 0)
-            break;
     }
     g_diag_info->ncf_event_handle_thread = NULL;
     pr_info("[%s:%d]ncf_event_handle_thread exit!\n",
@@ -758,26 +732,23 @@ static int32_t diag_cf_handler_thread(void *arg)
     pr_info("[%s,%d]thread starts running\n", __func__, __LINE__);
     param.sched_priority = DIAG_THREAD_SCHED_PRIORITY;
     (void)sched_setscheduler(current, SCHED_FIFO, &param);
-    set_freezable();
     while(!kthread_should_stop()) {
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
         //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
         ret = swait_event_interruptible_exclusive(g_diag_info->cf_swait_queue,
-            atomic_read(&g_diag_info->cf_handle_cnt) > 0 || freezing(current));
-        if (ret != 0) {
-            pr_err("[%s:%d]swait_event_interruptible_exclusive failed!\n",
-                __func__, __LINE__);
-            return -512;
-        }
+            atomic_read(&g_diag_info->cf_handle_cnt) > 0 ||
+            kthread_should_stop());
+        if (ret == -ERESTARTSYS)
+            continue;
+
+        if (kthread_should_stop())
+            break;
+
         if (atomic_read(&g_diag_info->cf_handle_cnt) > 0) {
             diag_cf_thread_handler();
         }
-        if (freezing(current))
-            break;
-        if (atomic_read(&g_diag_info->cf_handle_cnt) < 0)
-            break;
     }
     g_diag_info->cf_event_handle_thread = NULL;
     pr_info("[%s:%d]cf_event_handle_thread exit!\n",
@@ -795,26 +766,23 @@ static int32_t eventfd_handler_thread(void *arg)
     pr_info("[%s,%d]thread starts running\n", __func__, __LINE__);
     param.sched_priority = DIAG_THREAD_SCHED_PRIORITY;
     (void)sched_setscheduler(current, SCHED_FIFO, &param);
-    set_freezable();
     while(!kthread_should_stop()) {
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
         //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
         ret = swait_event_interruptible_exclusive(g_diag_info->eventfd_swait_queue,
-            atomic_read(&g_diag_info->eventfd_handle_cnt) > 0 || freezing(current));
-        if (ret != 0) {
-            pr_err("[%s:%d]swait_event_interruptible_exclusive failed!\n",
-                __func__, __LINE__);
-            return -512;
-        }
+            atomic_read(&g_diag_info->eventfd_handle_cnt) > 0 ||
+            kthread_should_stop());
+        if (ret == -ERESTARTSYS)
+            continue;
+
+        if (kthread_should_stop())
+            break;
+
         if (atomic_read(&g_diag_info->eventfd_handle_cnt) > 0) {
             diag_thread_handle_eventfd();
         }
-        if (freezing(current))
-            break;
-        if (atomic_read(&g_diag_info->eventfd_handle_cnt) < 0)
-            break;
     }
     g_diag_info->eventfd_handle_thread = NULL;
     pr_info("[%s:%d]eventfd_handler_thread exit!\n",
@@ -1158,6 +1126,27 @@ static int32_t diag_send_arg_check(struct diag_event_info *event)
     return 0;
 }
 
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+int32_t diag_fchm_detect_storm_judge(uint16_t fchm_id, uint16_t fchm_err_code,
+    int8_t on_off_flag)
+{
+    uint8_t fusa_mask = (uint8_t)0;
+    int32_t ret = 0;
+
+    if (fchm_id > (uint16_t)0 && fchm_id < (uint16_t)g_acore_fchmid_max) {
+        fusa_mask = diag_get_mask_by_errcode(fchm_id, fchm_err_code);
+        if (fusa_mask == (uint8_t)MASK_FUSA) {
+            diag_warn(print_switch, "[%s, %d]stop to collect the fchm (%d, %d)\n", __func__, __LINE__, fchm_id,
+                fchm_err_code);
+        } else {
+            ret = fchm_code_detect_switch(fchm_id, fchm_err_code, on_off_flag);
+        }
+    }
+    return ret;
+}
+
+/* Before enabling the fchm, check the interrupt storm status. 
+ * If irq-storm is detected, do not enable the fchm. */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 static void diag_errcode_detect_judge(struct diag_event_info *event)
 {
@@ -1732,15 +1721,6 @@ static void diag_traverse_module_error_result(uint16_t module_id, uint32_t *self
             payload[1] = (uint8_t)(module_id & 0xFF);
             (void)diag_send_event_hardware_payload(ModuleId_AcoreDiag0, (uint8_t)EventId_SelfcheckFail, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, &info, payload);
         }
-#if defined __QNX__
-        else {
-        /* In Linux, clear cb is used to open interrupts after synchronous calls
-         * while in QNX it is used for IPC communication.
-         * There may be situations where clear is opened before it is completed
-         * So interrupts are opened here */
-            (void)fchm_code_detect_switch(module_error->fchm_id, module_error->fchm_err_code, (int8_t)FCHM_INT_ON);
-        }
-#endif
     }
 }
 
@@ -2416,6 +2396,38 @@ void diag_driver_res_deinit(void)
     diag_resource_deinit();
 }
 
+#ifdef __linux__
+/* Increase dependency on IPC device nodes to prevent diagnostic drivers from */
+/* relying on IPC during suspend and resume phases */
+static int32_t diag_setup_device_link(const struct platform_device *pdev, char* attr_name)
+{
+    struct device_node *ipc_node;
+    struct platform_device *ipc_pdev;
+    struct device_link *ipc_link;
+
+    ipc_node = of_parse_phandle(pdev->dev.of_node, attr_name, 0);
+    if (ipc_node == NULL) {
+        return -ENODEV;
+    }
+    ipc_pdev = of_find_device_by_node(ipc_node);
+    of_node_put(ipc_node);
+    if (ipc_pdev == NULL) {
+        osal_pr_err("[%s,%d]ipc platform device not found\n", __func__, __LINE__);
+        return -EPROBE_DEFER;
+    }
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+    ipc_link = device_link_add((struct device *)&pdev->dev, &ipc_pdev->dev,
+            (u32)DL_FLAG_PM_RUNTIME | (u32)DL_FLAG_AUTOREMOVE_CONSUMER);
+    put_device(&ipc_pdev->dev);
+    if (ipc_link == NULL) {
+        osal_pr_err("[%s,%d]failed to setup device link with ipc\n", __func__, __LINE__);
+        return -ENOMEM;
+    }
+
+    return 0;
+}
+#endif
+
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int32_t diag_probe(struct platform_device *pdev)
@@ -2439,6 +2451,10 @@ int32_t diag_probe(struct platform_device *pdev)
         osal_pr_err("[%s,%d]diag_driver_res_init fail! ret=%d\n", __func__, __LINE__, ret);
         return ret;
     }
+#ifdef __linux__
+    (void)diag_setup_device_link(pdev, "ipc-cf-attr");
+    (void)diag_setup_device_link(pdev, "ipc-ncf-attr");
+#endif
     (void)diag_report_probe_sta((uint16_t)ModuleId_AcoreDiag0, MODULE_STATE_END);
     osal_pr_info("[%s,%d]diag driver init successfully!\n", __func__, __LINE__);
     return 0;

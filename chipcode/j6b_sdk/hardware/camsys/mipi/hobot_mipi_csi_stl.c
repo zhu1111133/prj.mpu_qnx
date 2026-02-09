@@ -16,6 +16,7 @@
 #include "hobot_mipi_host_ops.h"
 #include "hobot_mipi_phy_ops.h"
 
+#if 0 /* not used */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
@@ -45,6 +46,7 @@ static int32_t mipi_csi_stli_diagsend_ignore(struct mipi_csi_stl_priv *stl, int3
 
 	return 0;
 }
+#endif
 
 /**
  * @NO{S10E03C03U}
@@ -182,9 +184,11 @@ void mipi_csi_stli_diagsend(struct mipi_csi_stl_priv *stl, int32_t event_index,
 	if (stl == NULL) {
 		return;
 	}
+#if 0 /* not used */
 	if (mipi_csi_stli_diagsend_ignore(stl, event_index, errcode, payload) != 0) {
 		return;
 	}
+#endif
 	derr = mipi_csi_stli_error_desp(stl, errcode);
 	if (derr != NULL) {
 		prio = derr->prio;
