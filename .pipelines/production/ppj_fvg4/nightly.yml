@@ -798,6 +798,12 @@ stages:
     parameters:
       VARIANT: ${{ variant }}
 
+<<<<<<< HEAD
 - template: /.pipelines/lib/custom/stages/utils/trigger_fast_system_test_pipeline.yml
   parameters:
     VARIANT: ${{ parameters.VARIANTS }}
+=======
+# - template: ../lib/custom/stages/utils/trigger_fast_system_test_pipeline.yml
+#   parameters:
+#     VARIANT: ${{ parameters.VARIANTS }}
+>>>>>>> 8485c95602 (MPCGIV-14629 Implement dafuq in MPU)
