@@ -53,16 +53,23 @@ void EventService::stop()
     m_event.end();
     m_worker.join();
 }
-
+uint8_t counter =0;
 void EventService::Recv()
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName(m_threadName);
+    if ("DiagProvider" == m_threadName && counter++ >100 ){
+        WarnL << "m_threadName: "<<m_threadName;
+        counter =0;
+
+    }
+
     while (!m_endflag) {
         const auto msg = m_event.recv();
         const auto p = msg.get();
         if (p != nullptr) {
-            // WarnL << "msg id: " << (UInt32)msg->getMsgId() << ", msg src id: " << (UInt32)msg->getSrcId()
-            //       << ", msg type: " << (UInt32)msg->getMsgType() << ", seq id: " << (UInt32)msg->getSeqId();
+             
+             WarnL << "msg id: " << (UInt32)msg->getMsgId() << ", msg src id: " << (UInt32)msg->getSrcId()
+                   << ", msg type: " << (UInt32)msg->getMsgType() << ", seq id: " << (UInt32)msg->getSeqId();
             if (m_funcMap.count(msg->getMsgId()) != 0U) {
                 m_funcMap[msg->getMsgId()](*msg.get());
             }

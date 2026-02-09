@@ -440,7 +440,7 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     Log_Debug(m_paraRef.log) << "changeSts: kDataTransfer";
     Log_Debug(m_paraRef.log) << "msg.getSeqId()" <<msg.getSeqId();
     Log_Debug(m_paraRef.log) << "msg.getSrcId()" <<msg.getSrcId();
-    m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagRequestDownloadRes>());
+    m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile)));
     Log_Trace(m_paraRef.log) << "changeSts: kDataTransfer";
     return changeSts(StsId::kDataTransfer);
 }

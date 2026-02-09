@@ -66,7 +66,9 @@ void Event::sendEvent(const DstEventId id, std::unique_ptr<Message>&& msg)
 void Event::sendEvent(const SeqId seqid, const DstEventId dstId, std::unique_ptr<Message>&& msg) const
 {
     msg->setSrcId(m_eventInfo.getSrcId());
+
     EventManager::sendEvent(seqid, dstId, std::move(msg));
+    //Log_Debug(m_paraRef.log) << "msg.getSrcId()" <<msg.getSrcId();
 }
 
 void Event::sendEvent(std::unique_ptr<Message>&& msg)
