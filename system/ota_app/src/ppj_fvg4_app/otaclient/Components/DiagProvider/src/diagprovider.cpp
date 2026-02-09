@@ -677,9 +677,9 @@ void DiagProvider::McuUDSRequestProcess(Message& msg){
        // ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
       //  return_value.getUdsNrcError(m_udsNrcErrc);
         std::this_thread::sleep_for(std::chrono::milliseconds(400));
-        Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc"<< ;
+        Log_Warn(m_paraRef.log) << "return_value.m_udsNrcErrc";
         msgPtr->m_ptrpayload.push_back(0x74);
-        msgPtr->m_ptrpayload.push_back(uint8_t(m_udsNrcErrc));
+       // msgPtr->m_ptrpayload.push_back(uint8_t(m_udsNrcErrc));
         getEvent().sendEvent(EventId::EventVehicleDataRequester, std::move(msgPtr));
         
     }

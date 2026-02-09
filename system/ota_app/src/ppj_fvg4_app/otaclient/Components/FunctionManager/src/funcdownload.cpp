@@ -437,6 +437,9 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     }
 
     m_expectedTransferDataSeq = UDS_36CMD_INIT_SEQUENCE_ID;
+    Log_Debug(m_paraRef.log) << "changeSts: kDataTransfer";
+    Log_Debug(m_paraRef.log) << "msg.getSeqId()" <<msg.getSeqId();
+    Log_Debug(m_paraRef.log) << "msg.getSrcId()" <<msg.getSrcId();
     m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagRequestDownloadRes>());
     Log_Trace(m_paraRef.log) << "changeSts: kDataTransfer";
     return changeSts(StsId::kDataTransfer);
