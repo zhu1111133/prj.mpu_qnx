@@ -27,6 +27,10 @@
 #include "upgradehistory.hpp"
 #include "aratypes.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -74,17 +78,17 @@ void CampaignPhaseActivate::setSeqIdCnt(SeqId seqid)
     m_seqIdCntMap[seqid] = static_cast<int16_t>(m_seqIdCntMap[seqid] + 1); /* PRQA S 3010 EOF #RB_DEVIATION_PJ-W3_qacpp_3010 */
 }
 
-#if 0
-int16_t CampaignPhaseActivate::getSeqIdCnt(SeqId seqid)
-{
-    m_seqIdCntMap[seqid] = static_cast<int16_t>(m_seqIdCntMap[seqid] - 1);
-    auto size = m_seqIdCntMap[seqid];
-    if (size <= 0) {
-        std::ignore = m_seqIdCntMap.erase(seqid);
-    }
-    return size;
-}
-#endif
+//#if 0
+//int16_t CampaignPhaseActivate::getSeqIdCnt(SeqId seqid)
+//{
+//    m_seqIdCntMap[seqid] = static_cast<int16_t>(m_seqIdCntMap[seqid] - 1);
+//    auto size = m_seqIdCntMap[seqid];
+//    if (size <= 0) {
+//        std::ignore = m_seqIdCntMap.erase(seqid);
+//    }
+//    return size;
+//}
+//#endif
 
 void CampaignPhaseActivate::setInactive(const UCMIdentifierType& ucmid)
 {
@@ -268,39 +272,39 @@ PhaseId CampaignPhaseActivate::pmCurrentStatusIdle(Message& msg)
     return changeSts(m_stsId);
 }
 
-#if 0
-PhaseId CampaignPhaseActivate::pmCurrentStatus(Message& msg)
-{
-    STUB;
-    // we start the activate process by otaclient now, no need to trigger activateDone in UCMM based on UCM's status
-    // just set the m_subMgr state here
-    // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
-    StsId stsId{m_stsId};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-   const    UcmCurrentStatusInd*  const  rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
-        return changeSts(stsId);
-    }
+//#if 0
+//PhaseId CampaignPhaseActivate::pmCurrentStatus(Message& msg)
+//{
+//    STUB;
+//    // we start the activate process by otaclient now, no need to trigger activateDone in UCMM based on UCM's status
+//    // just set the m_subMgr state here
+//    // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
+//    StsId stsId{m_stsId};
+//    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+//   const    UcmCurrentStatusInd*  const  rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+//    if (rmsg == nullptr) {
+//        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
+//        return changeSts(stsId);
+//    }
+//
+//    auto status = rmsg->getCurrentStatus();
+//    auto ucmid = rmsg->getUcmId();
+//    m_subMgr.setState(ucmid, status);
+//    /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
+//    Log_Info(m_paraRef.log) << ucmid << " " << static_cast<swupdate::com::UpgradeResultType>(status);
+//    // if (status == PackageManagerStatusType::kActivated) {
+//    //     if (getInactive(ucmid) == 0UL) {
+//    //         m_event.sendEvent(rmsg.getSeqId(),
+//    //                              EventId::EventFunctionManager,
+//    //                              static_cast<std::unique_ptr<Message>>(std::make_unique<ActivateDoneInd>()));
+//    //         stsId = StsId::kDone;
+//    //     }
+//    // }
+//    return changeSts(stsId);
+//}
+//#endif
 
-    auto status = rmsg->getCurrentStatus();
-    auto ucmid = rmsg->getUcmId();
-    m_subMgr.setState(ucmid, status);
-    /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
-    Log_Info(m_paraRef.log) << ucmid << " " << static_cast<swupdate::com::UpgradeResultType>(status);
-    // if (status == PackageManagerStatusType::kActivated) {
-    //     if (getInactive(ucmid) == 0UL) {
-    //         m_event.sendEvent(rmsg.getSeqId(),
-    //                              EventId::EventFunctionManager,
-    //                              static_cast<std::unique_ptr<Message>>(std::make_unique<ActivateDoneInd>()));
-    //         stsId = StsId::kDone;
-    //     }
-    // }
-    return changeSts(stsId);
-}
-#endif
-
-static String ToString(SafetyStatesVectorType const& states)
+static String ToString(SafetyStatesVectorType const& states)// PRQA S 2314 # Static function for internal use only.
 {
     Map<SafetyStatesType, String> SafetyStateStrMap = {
         {SafetyStatesType::Safe, "Safe"},
@@ -411,12 +415,12 @@ void CampaignPhaseActivate::campaignStateReq(bool suspended) const
     }
 }
 
-#if 0
-void CampaignPhaseActivate::cleanupLastUpdateStatus()
-{
-    OtaPersistence::setCancelType(m_paraRef.persistence, OtaPersistence::CancelType::kInvalid);
-}
-#endif
+//#if 0
+//void CampaignPhaseActivate::cleanupLastUpdateStatus()
+//{
+//    OtaPersistence::setCancelType(m_paraRef.persistence, OtaPersistence::CancelType::kInvalid);
+//}
+//#endif
 
 }  // namespace ucmm
 }  // namespace bsw
