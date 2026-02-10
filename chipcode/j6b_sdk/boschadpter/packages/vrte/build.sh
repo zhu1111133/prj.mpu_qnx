@@ -29,7 +29,8 @@ function install_package()
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/nm-network-manager ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/prp-os-addons ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-aptpd2 ${RB_INSTALL_PATH}/opt/vrte/.
-    rm -f "$OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-com/etc/ecu-cfg/someip_publisher_process__prp_class1_SWCL_flatcfg.bin"
+    # commenting below line since the file is not generated
+    # rm "$OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-com/etc/ecu-cfg/someip_publisher_process__prp_class1_SWCL_flatcfg.bin"
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-com ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/saf-aap-platform-health-management ${RB_INSTALL_PATH}/opt/vrte/.
     mkdir -p ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin
