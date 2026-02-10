@@ -123,7 +123,7 @@ public:
     void diag_RID_C002_Res(const Message& msg);
 
     Future<RID_02A0_FotaStatus_StartAck> diagRid02A0FotaStatusStart(const Vector<UInt8>& payload);
-    void diagRid02A0FotaStatusRes(const Message& msg);
+    void diagRid02A0FotaStatus02Res(const Message& msg);
 
     Future<RID_02A2_SwitchAbBank_StartAck> diagRid02A2SwitchAbBankStart(const Vector<UInt8>& payload);
     void diagRid02A2SwitchAbBankRes(const Message& msg);
@@ -132,6 +132,10 @@ public:
     void diagRidFF06SelfCheckRes(const Message& msg);
 
     UInt8 getInstallProgress() const;
+
+    void kDiagUpgradeStartCallback(const Message& msg);
+    enum class SrcReqType : UInt8 {RID_DD03, RID_C001, RID_02A0_02};
+    std::map<SeqId, SrcReqType> seqidToSrcReqMap{};
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
