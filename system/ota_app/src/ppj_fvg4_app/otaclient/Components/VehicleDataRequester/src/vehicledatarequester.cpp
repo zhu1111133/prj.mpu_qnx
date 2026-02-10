@@ -143,17 +143,18 @@ void VehicleDataRequester::start()
 
 void VehicleDataRequester::ReadIPCdataPerEachcycle(void){
     std::this_thread::sleep_for(std::chrono::milliseconds(10000));
-
+    mpu_testingData();
     while(!m_endflag){
     std::this_thread::sleep_for(std::chrono::milliseconds(200));
     //auto return_value = ipc_request_response(McuUDSpayload);
-        //if(return_value >=0){
-             McuDecodeUDSMsg(1);
-            // Log_Debug(m_paraRef.log) << "ReadIPCdataPerEachcycle";
+    //    if(return_value >=0){
 
-        //} 
+             McuDecodeUDSMsg(5);
+    //        Log_Debug(m_paraRef.log) << "ReadIPCdataPerEachcycle";
+
+        } 
     }
-}
+
 
 void VehicleDataRequester::funcGetVehicleStatusReq(Message& msg){}
 void VehicleDataRequester::stopQueryReq(const Message& msg){}
@@ -196,46 +197,32 @@ void VehicleDataRequester::init()
 bool Data_sent = false;
 
 
-bool Conversion :: verifyTheBlockNumber(void){
-    for (int i =0; i<15; i++){
-       if(ipcBlock[i].blocknumber ==  (ipcBlock[0].blocknumber) +i){
-        return true;
-       }
-       else{
-         return false;
-       }
-    }
-}
-void Conversion :: updataTotalIpcData(void){
-    totallength += lenght;
-}
 
-void Conversion :: setTheLengthofDatarecived(uint16_t inputlenth){
-    lenght = inputlenth;
-}
-void Conversion :: settheIPCData(uint8_t *ptr){
-    std::copy(ptr, (ptr +lenght), std::back_inserter(UDS_36_TransmittingData_test.data));
-    UDS_36_TransmittingData_test.blockSequenceCounter++;
-
-}
-void Conversion :: reset(void){
-    SID =0;
-    memset(&UDS_36_TransmittingData_test,0, sizeof(UDS_36_TransmittingData_test)); 
-    memset(ipcBlock,0,sizeof(ipcBlock));
-    lenght =0;
-    totallength =0;
-}
-
-
-class Conversion Data_36_test;
 uint8_t NoCycleCompleted =0;
+
+void VehicleDataRequester::mpu_testingData(){
+
+   
+    McuUDSpayload[0] = 0x34;
+    uint32_t fileSize = 0x1000;
+    memcpy(&McuUDSpayload[1], &fileSize ,sizeof(fileSize));
+
+
+}
+
+
 void VehicleDataRequester::McuDecodeUDSMsg(int16_t length){
 
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
     ///===== Testing Purpose.
+
    if (Data_sent == false&& NoCycleCompleted ==0 &&McuUDSpayload[0] == 0x34){
+        Service34_req Service34_req_data;
+        memcpy(&Service34_req_data, &McuUDSpayload[0],length);
         Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
         msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+        uint32_t fileSize = Service34_req_data.FileSize;
+        memcpy(&fileSize ,&McuUDSpayload[0],sizeof(fileSize) );
         msgPtr->setFileSize(0x1000);  
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));  
         Data_sent = true;     // std::this_thread::sleep_for(std::chrono::milliseconds(400));
@@ -243,14 +230,17 @@ void VehicleDataRequester::McuDecodeUDSMsg(int16_t length){
         m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqTrasferFile;
    }
    else if (McuUDSpayload[0] == 0x36 && Data_sent == false){
-        UDS_36_TransmittingData_MCU.setTheLengthofDatarecived(length);
-        UDS_36_TransmittingData_MCU.settheIPCData(&(McuUDSpayload[1]));
-        UDS_36_TransmittingData_MCU.updataTotalIpcData();        
+        Service36_req Service36_req_data;
+        memcpy(&Service36_req_data, &McuUDSpayload[0],length);    
+
         //std::this_thread::sleep_for(std::chrono::milliseconds(400));
 	    Log_Debug(m_paraRef.log) << "Enter Service 36";
         UDS_36_TransmittingDataAck ack{};
         Log_Debug(m_paraRef.log) << "transferData";
-        auto transmittingData = UDS_36_TransmittingData_MCU.UDS_36_TransmittingData_test;
+        UDS_36_TransmittingData transmittingData;
+        transmittingData.blockSequenceCounter = Service36_req_data.blockSize;
+        std::copy(&Service36_req_data.data[0], &Service36_req_data.data[length-3], std::back_inserter(transmittingData.data));
+        
         if (transmittingData.getPayload().size() < SID_36_MINIUM_DATA_LENGTH_DOWNLOAD) {
             ack.setError(UDSMessage::UDSErrorDef::UDSNG);
             ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
@@ -277,6 +267,7 @@ void VehicleDataRequester::McuDecodeUDSMsg(int16_t length){
     }
     else if (McuUDSpayload[0] == 0x37){
       // std::this_thread::sleep_for(std::chrono::milliseconds(400));
+        
         UDS_37_RequestingtoExitDownloadingModeAck ack{};
         Log_Debug(m_paraRef.log) << "UDSRequestingtoExitDownloadingMode";
 
@@ -300,7 +291,7 @@ void VehicleDataRequester::McuDecodeUDSMsg(int16_t length){
             Log_Error(m_paraRef.log) << "UDSRequestingtoExitDownloadingMode 37 sid sequence is not correct!";
         }
 
-	   UDS_36_TransmittingData_MCU.reset();
+	  
     }
     Log_Warn(m_paraRef.log) << "exit test_diag ";
    
@@ -378,7 +369,7 @@ Bool VehicleDataRequester::initialize_ipc()
     // --- Initialize RX channel ---
     if (!flag_initialized)
     {
-        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch0", &ipcf_generic_ch, json_path);
+        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch4", &ipcf_generic_ch, json_path);
         if (ret < 0)
         {
             Log_Debug(m_paraRef.log) << "[ERROR] RX channel getchan failed!";
@@ -411,7 +402,7 @@ Bool VehicleDataRequester::initialize_ipc()
     // --- Initialize TX channel ---
     if (!flag_initialized_tx && is_ok) // Only proceed if everything is still ok.
     {
-        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch1", &ipcf_generic_ch_tx, json_path);
+        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch5", &ipcf_generic_ch_tx, json_path);
         if (ret < 0)
         {
             Log_Debug(m_paraRef.log) << "[ERROR] TX channel getchan failed!";

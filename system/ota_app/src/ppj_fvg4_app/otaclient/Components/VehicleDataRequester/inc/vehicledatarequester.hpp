@@ -83,24 +83,43 @@ enum class McuDiagHanderRequestSequence : UInt8
     kStateUnkown = 0x04,
 };
 
-class ipc_conversion{
+class Service34_req{
     public:
-    uint8_t blocknumber;
-    uint8_t data[256];
+	uint8_t sid;
+    uint32_t FileSize;    
 };
-class Conversion {
+
+class Service36_req{
     public:
-    uint8_t SID;
-    UDS_36_TransmittingData  UDS_36_TransmittingData_test; 
-    ipc_conversion ipcBlock[15]; 
-    uint16_t lenght;
-    uint32_t totallength =0;
-    void updataTotalIpcData(void);
-    void setTheLengthofDatarecived(uint16_t);
-    void settheIPCData(uint8_t *ptr);
-    bool verifyTheBlockNumber();
-    void reset(void);
+	uint8_t sid;
+	uint8_t blockSize;
+    uint8_t data[4093];    
 };
+
+class Service37_req{
+    public:
+	uint8_t sid;    
+};
+
+
+class Service34_res{
+    public:
+	uint8_t sidRes;
+    uint8_t Response;     
+};
+
+class Service36_res{
+    public:
+	uint8_t sidRes;
+    uint32_t BlockNum;    
+};
+
+class Service37_res{
+    public:
+	uint8_t sid;
+	uint8_t Response;    
+};
+
 class VehicleDataRequester : public EventService, public std::enable_shared_from_this<VehicleDataRequester>
 {
 public:
@@ -149,9 +168,9 @@ private:
     void McudiagRequestingtoDownloadRes(const Message& msg);
     void McudiagTransmittingDataRes(const Message& msg);
     void McudiagRequestingtoExitDownloadingModeRes(const Message& msg);
+    void mpu_testingData();
 
     McuDiagHanderRequestSequence m_diagRequestSeq{McuDiagHanderRequestSequence::kStateInit};
-    bosch::bsw::otaclient::Conversion UDS_36_TransmittingData_MCU;
 
   
 private:
