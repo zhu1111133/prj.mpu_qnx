@@ -20,3 +20,4 @@ Software Requirements Summary
 
     diagnostics_generic.rst
     diagnostics_mpu_mcu_ipc.rst
+    diagnostic-ecu-reset-service.rst
