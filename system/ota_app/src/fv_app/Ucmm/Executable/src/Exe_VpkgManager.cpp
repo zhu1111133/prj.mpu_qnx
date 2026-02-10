@@ -24,8 +24,8 @@
 /* PRQA S 1034 EOF #RB_DEVIATION_PJ-W3_qacpp_1034 */
 /* PRQA S 5187 EOF #RB_DEVIATION_PJ-W3_ascm_5187 */
 // PRQA S 2442, 5003 EOF 
-// 2442 # Warning originates from certified third-party Bosch BSW library, safe to suppress
-// 5003 # This is vendor-defined API, not project-defined, changing would break compatibility with other components, safe to suppress
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 #include <csignal>
 #include <unistd.h>
 

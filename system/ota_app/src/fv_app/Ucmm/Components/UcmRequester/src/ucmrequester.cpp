@@ -24,8 +24,8 @@
 #include "event.hpp"
 
 // PRQA S 2442, 5003 EOF 
-// 2442 # Warning originates from certified third-party Bosch BSW library, safe to suppress
-// 5003 # This is vendor-defined API, not project-defined, changing would break compatibility with other components, safe to suppress
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
