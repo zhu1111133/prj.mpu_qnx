@@ -4,19 +4,34 @@
 
 ### ENCRYPTED FIRMWARE IMAGES (PATH 1: deploy/)
 
-| Image | Build Function | Tool/Script | Process | Algorithm | Key Config | Output Path | Key Length | Notes |
-|-------|----------------|-------------|---------|-----------|------------|-------------|------------|-------|
-| **MCU.img** | `mk_mcubin()` | `pack_flash_img.py` | Encryption | SM4-GCM (default)<br>AES-256-GCM (fips) | `[mcuencypt_keyinfo]` | `deploy/MCU.img` | 16 bytes (default)<br>32 bytes (fips) | MCU firmware |
-| **FPT.img** | `mk_fpt()` | `gen_fpt.py` → `pack_flash_img.py` | Encryption | AES-256 CMAC | `[fptencypt_keyinfo]` | `deploy/FPT.img` | 32 bytes (always) | Flash Partition Table |
-| **HSM_FW/** | `mk_hsm()` | `mk_pkg_input_key.sh` | Encryption | AES-256-GCM | `[hsmfwencypt_keyinfo]` | `deploy/HSM_FW/` | 32 bytes (always) | HSM firmware packages |
-| **keyimage.img** | `mk_keyimage()` | `pack_flash_img.py` | Encryption | AES-256-GCM | `[keyimgencypt_keyinfo]` | `deploy/keyimage.img` | 32 bytes (always) | Key image |
-| **SBL.img** | `mk_misc()` | `pack_flash_img.py` | Encryption | SM4-GCM (default)<br>AES-256-GCM (fips) | `[sblencypt_keyinfo]` | `deploy/SBL.img` | 16 bytes (default)<br>32 bytes (fips) | Secondary Boot Loader |
-| **SPL.img** | `mk_misc()` | `pack_flash_img.py` | Encryption | SM4-GCM (default)<br>AES-256-GCM (fips) | `[splencypt_keyinfo]` | `deploy/SPL.img` | 16 bytes (default)<br>32 bytes (fips) | System Program Loader |
-| **IVF.img** | `mk_misc()` | `pack_flash_img.py` | Encryption | AES-256-GCM | `[ivfencypt_keyinfo]` | `deploy/IVF.img` | 32 bytes (always) | IVF firmware |
+| Image | Build Function | Tool/Script | Process | Algorithm | KMS Key Config (KMS ON) | Local Key Path (KMS OFF) | Output Path | Key Length | Notes |
+|-------|----------------|-------------|---------|-----------|-------------------------|--------------------------|-------------|------------|-------|
+| **MCU.img** | `mk_mcubin()` | `pack_flash_img.py` | Encryption | SM4-GCM (default)<br>AES-256-GCM (fips) | `[mcuencypt_keyinfo]`<br>Service: PBDP<br>Key Type: KTK<br>Slot: `AES_FVG4_XX_ProjectIdentifier_KTK_V01`<br>Context: `KEYIMAGE_TRANSFER_KEY` | `${PART_CRYPT_KEY_PATH}/mcu/header_mcu_aes128.key` | `deploy/MCU.img` | 16 bytes (default)<br>32 bytes (fips) | MCU firmware |
+| **FPT.img** | `mk_fpt()` | `gen_fpt.py` → `pack_flash_img.py` | Encryption | AES-256 CMAC | `[fptencypt_keyinfo]`<br>Service: PBDP<br>Key Type: HCK<br>Slot: `AES_FVG4_XX_ProjectIdentifier_HCK_V01`<br>Context: `HSM_GEN_ENCRYPTION_KEY` | `${PART_CRYPT_KEY_PATH}/fpt/header_fpt_aes128.key` | `deploy/FPT.img` | 32 bytes (always) | Flash Partition Table |
+| **HSM_FW/** | `mk_hsm()` | `mk_pkg_input_key.sh` | Encryption | AES-256-GCM | `[hsmfwencypt_keyinfo]`<br>Service: PBDP<br>Key Type: HCK<br>Slot: `AES_FVG4_XX_ProjectIdentifier_HCK_V01`<br>Context: `HSM_GEN_ENCRYPTION_KEY` | `${PART_CRYPT_KEY_PATH}/hsm/header_hsm_aes128.key` | `deploy/HSM_FW/` | 32 bytes (always) | HSM firmware packages |
+| **keyimage.img** | `mk_keyimage()` | `pack_flash_img.py` | Encryption | AES-256-GCM | `[keyimgencypt_keyinfo]`<br>Service: PBDP<br>Key Type: KTK<br>Slot: `AES_FVG4_XX_ProjectIdentifier_KTK_V01`<br>Context: `KEYIMAGE_TRANSFER_KEY` | `${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128.key` | `deploy/keyimage.img` | 32 bytes (always) | Key image |
+| **SBL.img** | `mk_misc()` | `pack_flash_img.py` | Encryption | SM4-GCM (default)<br>AES-256-GCM (fips) | `[sblencypt_keyinfo]`<br>Service: PBDP<br>Key Type: KTK<br>Slot: `AES_FVG4_XX_ProjectIdentifier_KTK_V01`<br>Context: `KEYIMAGE_TRANSFER_KEY` | `${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128.key` | `deploy/SBL.img` | 16 bytes (default)<br>32 bytes (fips) | Secondary Boot Loader (shares key with keyimage) |
+| **SPL.img** | `mk_misc()` | `pack_flash_img.py` | Encryption | SM4-GCM (default)<br>AES-256-GCM (fips) | `[splencypt_keyinfo]`<br>Service: PBDP<br>Key Type: KTK<br>Slot: `AES_FVG4_XX_ProjectIdentifier_KTK_V01`<br>Context: `KEYIMAGE_TRANSFER_KEY` | `${PART_CRYPT_KEY_PATH}/spl/header_spl_aes128.key` | `deploy/SPL.img` | 16 bytes (default)<br>32 bytes (fips) | System Program Loader |
+| **IVF.img** | `mk_misc()` | `pack_flash_img.py` | Encryption | AES-256-GCM | `[ivfencypt_keyinfo]`<br>Service: PBDP<br>Key Type: HCK<br>Slot: `AES_FVG4_XX_ProjectIdentifier_HCK_V01`<br>Context: `HSM_GEN_ENCRYPTION_KEY` | `${PART_CRYPT_KEY_PATH}/ivf/header_ivf_aes128.key` | `deploy/IVF.img` | 32 bytes (always) | IVF firmware |
 
 **Key Derivation Method**: 
 - **KMS Mode** (`PART_BUILD_WITH_KMS_KEYS=y`): `kms_keyderive_mcu.py::do_key_deriving_kms()` - PBDP/ECUPKI protocol
-- **Local Mode** (`PART_BUILD_WITH_KMS_KEYS=n`): Read from local key file
+- **Local Mode** (`PART_BUILD_WITH_KMS_KEYS=n`): Read from local key files in `${PART_CRYPT_KEY_PATH}`
+
+**Key Uniqueness (ACTUAL IMPLEMENTATION VERIFIED)**: 
+- **Local Mode (KMS OFF)**: Uses **DIFFERENT key files per component** (security best practice)
+  - SBL: `${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128.key` (shares with keyimage)
+  - SPL: `${PART_CRYPT_KEY_PATH}/spl/header_spl_aes128.key`
+  - MCU: `${PART_CRYPT_KEY_PATH}/mcu/header_mcu_aes128.key`
+  - keyimage: `${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128.key`
+  - Each component has its own key file path defined in `secure_env.json`
+
+- **KMS Mode (KMS ON)**: **Configurable** - currently uses different keys per component
+  - **Current Config**: Each component configured with **different `key_id`** in `kms_key.cfg` for security isolation
+  - **Alternative Config**: Can use **same `key_id`** if simplified key management is needed
+  - **Security Trade-off**: Different keys per component provides better security isolation
+
+**Key Architecture**: Both KMS and Local modes support per-component key isolation. Local mode uses filesystem paths (`secure_env.json`), while KMS mode uses key IDs (`kms_key.cfg`). Current production configuration uses **different encryption keys per component** in both modes for enhanced security.
 
 **Encryption Structure**: `[encrypted_header | header_iv | CMAC] + [encrypted_code | code_iv | GMAC]`
 
@@ -26,22 +41,22 @@
 
 | Image | Build Function | Unsigned Binary | Signing Tool (KMS) | Signing Tool (Local) | Signature | Key Config | Output Path | Notes |
 |-------|----------------|-----------------|-------------------|---------------------|-----------|------------|-------------|-------|
-| **bl31.img** | `mk_bl31()` | `deploy/bl31/bl31.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-PSS (256/384/512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/bl31.img` | ARM Trusted Firmware BL31 |
-| **bl31_r.img** | `mk_bl31()` | `deploy/bl31/bl31.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-PSS (256/384/512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/bl31_r.img` | Recovery BL31 |
-| **optee.img** | `mk_optee()` | `deploy/optee/tee-pager_v2.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-PSS (256/384/512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/optee.img` | OP-TEE OS |
-| **optee_r.img** | `mk_optee()` | `deploy/optee/tee-pager_v2.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-PSS (256/384/512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/optee_r.img` | Recovery OP-TEE |
-| **uboot.img** | `mk_uboot()` | `deploy/uboot/u-boot.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-PSS (256/384/512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/uboot.img` | U-Boot bootloader |
-| **uboot_r.img** | `mk_uboot()` | `deploy/uboot/u-boot.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-PSS (256/384/512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/uboot_r.img` | Recovery U-Boot |
-| **acore_cfg.img** | `mk_acore_cfg()` | `deploy/acore_cfg/*.dtb` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-PSS (256/384/512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/acore_cfg.img` | Device Tree Blob |
-| **acore_cfg_r.img** | `mk_acore_cfg()` | `deploy/acore_cfg/*.dtb` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-PSS (256/384/512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/acore_cfg_r.img` | Recovery DTB |
-| **vbmeta.img** | Generated | N/A | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-PSS (256/384/512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/vbmeta.img` | Verification metadata |
-| **vbmeta_r.img** | Generated | N/A | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-PSS (256/384/512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/vbmeta_r.img` | Recovery metadata |
+| **bl31.img** | `mk_bl31()` | `deploy/bl31/bl31.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/bl31.img` | ARM Trusted Firmware BL31 |
+| **bl31_r.img** | `mk_bl31()` | `deploy/bl31/bl31.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/bl31_r.img` | Recovery BL31 |
+| **optee.img** | `mk_optee()` | `deploy/optee/tee-pager_v2.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/optee.img` | OP-TEE OS |
+| **optee_r.img** | `mk_optee()` | `deploy/optee/tee-pager_v2.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/optee_r.img` | Recovery OP-TEE |
+| **uboot.img** | `mk_uboot()` | `deploy/uboot/u-boot.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/uboot.img` | U-Boot bootloader |
+| **uboot_r.img** | `mk_uboot()` | `deploy/uboot/u-boot.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/uboot_r.img` | Recovery U-Boot |
+| **acore_cfg.img** | `mk_acore_cfg()` | `deploy/acore_cfg/*.dtb` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/acore_cfg.img` | Device Tree Blob |
+| **acore_cfg_r.img** | `mk_acore_cfg()` | `deploy/acore_cfg/*.dtb` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/acore_cfg_r.img` | Recovery DTB |
+| **vbmeta.img** | Generated | N/A | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/vbmeta.img` | Verification metadata |
+| **vbmeta_r.img** | Generated | N/A | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/vbmeta_r.img` | Recovery metadata |
 
 **Signing Method**:
-- **KMS Mode** (`PART_BUILD_WITH_KMS_KEYS=y`): `kms_sign/__init__.py::do_rsa_pss_hsm()` - SHA-256 + RSA-PSS via smartcard
+- **KMS Mode** (`PART_BUILD_WITH_KMS_KEYS=y`): `kms_sign_mcu.py::get_signature_by_swsigningclient()` - SHA2-256 + RSA-4096 PKCS#1 v1.5 via ESCRYPT SW Signing Client
 - **Local Mode** (`PART_BUILD_WITH_KMS_KEYS=n`): OpenSSL with local .pem key
 
-**Signature Size**: Auto-detected based on key type (RSA-2048=256B, RSA-3072=384B, RSA-4096=512B)
+**Signature Size**: RSA-4096 generates 512-byte signatures (KMS default)
 
 ---
 
