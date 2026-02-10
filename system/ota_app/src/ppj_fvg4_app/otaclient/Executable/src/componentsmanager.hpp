@@ -77,12 +77,13 @@ public:
         UCMMRequester::Ptr ucmmRequester,
         //VariantRequester::Ptr variantRequester,
         VehicleDataRequester::Ptr vehicleDataRequester,
-         McuCanFlash::Ptr McuCanFlash,
+        
         VdaRequester::Ptr vdaRequester,
         VsmRequester::Ptr vsmRequester,
         //DiagRequester::Ptr diagRequester,
         //SecurityRequester::Ptr securityRequester,
-        BootChainProvider::Ptr bootChainProvider
+        BootChainProvider::Ptr bootChainProvider,
+         McuCanFlash::Ptr McuCanFlash
         );
 
     void stop() const;

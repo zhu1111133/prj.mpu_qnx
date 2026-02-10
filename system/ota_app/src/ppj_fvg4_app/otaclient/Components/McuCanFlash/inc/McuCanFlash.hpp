@@ -140,7 +140,7 @@ private:
     void stopQueryReq(const Message& msg);
     void startQueryReq(const Message& msg);
     void McudiagRequestingtoDownloadRes(const Message& msg);
-    void McudiagTransmittingDataRes(const Message& msg);
+    void McudiagTransmittingDataRes(Message& msg);
     void McudiagRequestingtoExitDownloadingModeRes(const Message& msg);
     void mpu_testingData();
 
