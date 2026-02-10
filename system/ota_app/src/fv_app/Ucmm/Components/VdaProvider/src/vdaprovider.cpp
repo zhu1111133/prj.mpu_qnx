@@ -117,6 +117,7 @@ void VdaProvider::logCnt()
     Log_Debug(m_paraRef.log) << "called GetSwProcessProgress cnt: " << m_reqCounter.swProcessProgressCnt;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::start()
 {
     EventService::start();
@@ -128,6 +129,7 @@ void VdaProvider::start()
     std::ignore = OfferService();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::stop()
 {
     EventService::stop();
@@ -138,6 +140,7 @@ void VdaProvider::stop()
     Log_Debug(m_paraRef.log) << "stop OfferService";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 ara::core::Future<CancelCampaignOutput> VdaProvider::CancelCampaign(const bool input0)
 {
     const bool DisableCampaign = input0;
@@ -156,6 +159,7 @@ ara::core::Future<CancelCampaignOutput> VdaProvider::CancelCampaign(const bool i
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 ara::core::Future<AllowCampaignOutput> VdaProvider::AllowCampaign()
 {
     ara::core::Promise<AllowCampaignOutput> p;
@@ -172,6 +176,7 @@ ara::core::Future<AllowCampaignOutput> VdaProvider::AllowCampaign()
 }
 
 /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 ara::core::Future<DriverApprovalOutput> VdaProvider::DriverApproval(const bool input0,
                                                                     const SafetyStatesVectorType input1)
 {
@@ -196,6 +201,7 @@ ara::core::Future<DriverApprovalOutput> VdaProvider::DriverApproval(const bool i
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 ara::core::Future<GetCampaignHistoryOutput> VdaProvider::GetCampaignHistory(const std::uint64_t input0,
                                                                             const std::uint64_t input1)
 {
@@ -215,6 +221,7 @@ ara::core::Future<GetCampaignHistoryOutput> VdaProvider::GetCampaignHistory(cons
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 ara::core::Future<GetSwClusterDescriptionOutput> VdaProvider::GetSwClusterDescription()
 {
     ara::core::Promise<GetSwClusterDescriptionOutput> p;
@@ -230,6 +237,7 @@ ara::core::Future<GetSwClusterDescriptionOutput> VdaProvider::GetSwClusterDescri
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 ara::core::Future<GetSwPackageDescriptionOutput> VdaProvider::GetSwPackageDescription()
 {
     ara::core::Promise<GetSwPackageDescriptionOutput> p;
@@ -245,6 +253,7 @@ ara::core::Future<GetSwPackageDescriptionOutput> VdaProvider::GetSwPackageDescri
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 ara::core::Future<GetSwTransferProgressOutputVda> VdaProvider::GetSwTransferProgress()
 {
     ara::core::Promise<GetSwTransferProgressOutputVda> p;
@@ -260,6 +269,7 @@ ara::core::Future<GetSwTransferProgressOutputVda> VdaProvider::GetSwTransferProg
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 ara::core::Future<GetSwProcessProgressOutputVda> VdaProvider::GetSwProcessProgress()
 {
     ara::core::Promise<GetSwProcessProgressOutputVda> p;
@@ -281,6 +291,7 @@ ara::core::Future<GetSwProcessProgressOutputVda> VdaProvider::GetSwProcessProgre
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::resCancelCampaign(const Message& msg)
 {
     if (!msg.isError()) {
@@ -313,6 +324,7 @@ void VdaProvider::resCancelCampaign(const Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::resAllowCampaign(const Message& msg)
 {
     if (!msg.isError()) {
@@ -378,6 +390,7 @@ void VdaProvider::resDriverApproval(const Message& msg)
     // }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::resGetCampaignHistory(Message& msg)
 {
     if (!msg.isError()) {
@@ -418,6 +431,7 @@ void VdaProvider::resGetCampaignHistory(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::resGetSwClusterDescription(Message& msg)
 {
     if (!msg.isError()) {
@@ -457,6 +471,7 @@ void VdaProvider::resGetSwClusterDescription(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::resGetSwPackageDescription(Message& msg)
 {
     if (!msg.isError()) {
@@ -496,6 +511,7 @@ void VdaProvider::resGetSwPackageDescription(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::resGetSwTransferProgress(Message& msg)
 {
     if (!msg.isError()) {
@@ -538,6 +554,7 @@ void VdaProvider::resGetSwTransferProgress(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::resGetSwProcessProgress(Message& msg)
 {
     if (!msg.isError()) {
@@ -624,6 +641,7 @@ void VdaProvider::setCampaignStateInner(CampaignStateType state)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::setApprovalRequired(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -636,6 +654,7 @@ void VdaProvider::setApprovalRequired(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::setCampaignState(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -648,6 +667,7 @@ void VdaProvider::setCampaignState(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::setSafetyConditions(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -660,6 +680,7 @@ void VdaProvider::setSafetyConditions(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::setSafety(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */

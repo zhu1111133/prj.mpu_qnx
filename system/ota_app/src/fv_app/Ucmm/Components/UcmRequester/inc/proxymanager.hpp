@@ -98,6 +98,7 @@ public:
                 else {
                     Log_Warn(m_paraRef.log) << " find service no value" << id;
                     std::ignore = sleep(1);
+                    /* coverity[useless_continue] SYSSW_V_NO_EFFECT_01: This does not affect functional correctness or runtime behavior.*/
                     continue;
                 }
             }

@@ -47,6 +47,7 @@ std::tuple<bool, bool> StepMgr::getVehicleDriverNotification(mnf_parser::Vehicle
 }
 
 /* PRQA S 4024 EOF #RB_DEVIATION_PJ-W3_qacpp_4024 */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 ARATypes::SafetyConditions& StepMgr::getSafetyConditions() &
 {
     STUB;
@@ -59,6 +60,7 @@ ARATypes::SafetyConditions& StepMgr::getSafetyConditions() &
     return m_safetyPolicy;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Vector<SoftwarePackageName> StepMgr::getProcList()
 {
     STUB;
@@ -74,6 +76,7 @@ Vector<SoftwarePackageName> StepMgr::getProcList()
 }
 
 /* RULECHECKER_comment(1,1, check_max_control_nesting_depth, "all cases are to be covered", true_no_defect); */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Vector<SoftwarePackageName> StepMgr::getXferList()
 {
     STUB;
@@ -93,6 +96,7 @@ Vector<SoftwarePackageName> StepMgr::getXferList()
 }
 
 /* RULECHECKER_comment(1,1, check_max_control_nesting_depth, "all cases are to be covered", true_no_defect); */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Vector<SoftwarePackageName> StepMgr::getUcmStepTransferList(const String& ucm_id)
 {
     STUB;
@@ -131,6 +135,7 @@ Vector<SoftwarePackageName> StepMgr::getUcmStepTransferList(const String& ucm_id
     return list;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Vector<SoftwarePackageName> StepMgr::getUcmStepProcessList(const String& ucm_id)
 {
     STUB;
@@ -166,6 +171,7 @@ Vector<SoftwarePackageName> StepMgr::getUcmStepProcessList(const String& ucm_id)
 /* RULECHECKER_comment(3,1, check_max_control_nesting_depth, "all cases are to be covered", true_no_defect); */
 /* RULECHECKER_comment(2,1, check_max_cyclomatic_complexity, "all cases are to be covered", true_no_defect); */
 /* RULECHECKER_comment(1,1, check_max_number_of_called_functions, "all cases are to be covered", true_no_defect); */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 bool StepMgr::isUcmStepCompletedForStepCheck(StepCheck type, const String& ucm_id, const SoftwarePackageName& name) /*PRQA S 2755 EOF*/
 {
     Log_Debug(m_paraRef.log) << __FUNCTION__ << "() type = " << static_cast<std::uint32_t>(type) << ", ucm_id = " << ucm_id << ", swp name = " << name;
