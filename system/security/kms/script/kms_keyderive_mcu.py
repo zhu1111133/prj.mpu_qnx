@@ -136,7 +136,7 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
             sys.exit("key Cfg file error")
         sbl_encrypt_type=os.getenv('PART_MISC_ENC_MODE')
         if sbl_encrypt_type == "fips":
-            derivedkey_len=32
+            derivedkey_len=32 # FIPS mode uses AES-256, which has a 32-byte key length
         else:
             derivedkey_len=16 #sm4 key length is 16bytes
 
@@ -178,7 +178,7 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
         
         spl_encrypt_type = os.getenv('PART_MISC_ENC_MODE')
         if spl_encrypt_type == "fips":
-            derivedkey_len = 32
+            derivedkey_len = 32 # FIPS mode uses AES-256, which has a 32-byte key length
         else:
             derivedkey_len = 16  # sm4 key length is 16bytes
 
@@ -228,7 +228,7 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
         # MCU uses SM4-GCM (16 bytes) or AES-256 (32 bytes)
         mcu_encrypt_type = os.getenv('PART_MISC_ENC_MODE')
         if mcu_encrypt_type == "fips":
-            derivedkey_len = 32
+            derivedkey_len = 32 # FIPS mode uses AES-256, which has a 32-byte key length
         else:
             derivedkey_len = 16  # SM4-GCM default
 
@@ -415,7 +415,7 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
             sys.exit("key Cfg file error")
         sbl_encrypt_type=os.getenv('PART_MISC_ENC_MODE')
         if sbl_encrypt_type == "fips":
-            derivedkey_len=32
+            derivedkey_len=32 # FIPS mode uses AES-256, which has a 32-byte key length
         else:
             derivedkey_len=16 #sm4 key length is 16bytes
 

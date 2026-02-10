@@ -18,7 +18,7 @@
 - **KMS Mode** (`PART_BUILD_WITH_KMS_KEYS=y`): `kms_keyderive_mcu.py::do_key_deriving_kms()` - PBDP/ECUPKI protocol
 - **Local Mode** (`PART_BUILD_WITH_KMS_KEYS=n`): Read from local key files in `${PART_CRYPT_KEY_PATH}`
 
-**Key Uniqueness (ACTUAL IMPLEMENTATION VERIFIED)**: 
+**Key Uniqueness **: 
 - **Local Mode (KMS OFF)**: Uses **DIFFERENT key files per component** (security best practice)
   - SBL: `${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128.key` (shares with keyimage)
   - SPL: `${PART_CRYPT_KEY_PATH}/spl/header_spl_aes128.key`

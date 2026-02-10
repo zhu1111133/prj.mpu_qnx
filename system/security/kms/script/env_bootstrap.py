@@ -178,8 +178,9 @@ def ensure_customer_base_dir_interactive() -> str:
     for key, (name, _) in CUSTOMER_OPTIONS.items():
         print(f"  {key}. {name}")
 
+    max_choice = len(CUSTOMER_OPTIONS)
     while True:
-        choice = input("\nEnter choice [1-4]: ").strip()
+        choice = input(f"\nEnter choice [1-{max_choice}]: ").strip()
         if choice not in CUSTOMER_OPTIONS:
             print("Invalid choice")
             continue

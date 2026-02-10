@@ -40,10 +40,11 @@ KEY INTEGRATION POINTS & CHANGES:
    → Fallback: Local key files if KMS unavailable
    → Algorithm selection: Controlled by key_type parameter (SM4-GCM default, AES256 for some images)
 
-3. **HSM Firmware Signing** (chipcode/j6b_sdk/hbbin/hsm/j6b/hsm_j6b_keymgt_v2/mk_pkg_input_key.sh)
-   → KMS Mode: Calls sign_kms.py for HSM firmware signing
-   → Local Mode: Calls sign.py with local keys
-   → Encryption: Uses hsm_fw_encrypt key from kms_key.cfg
+3. **HSM Firmware Encryption** (chipcode/j6b_sdk/hbbin/hsm/mk_pkg.sh)
+   → KMS Mode: Calls system/security/kms/script/create_encrypted_images.py
+   → Local Mode: Uses hb_pack.py with local filesystem keys
+   → Encryption: Uses hsmfwencypt_keyinfo key from kms_key.cfg
+   → Algorithm: AES-256-GCM (always 32 bytes)
 
 4. **Partition Creation** (build/core/build.sh::build_img())
    → Wrapper: chipcode/j6b_sdk/build_tools/hobot_tools/partition_tools/partitions_kms_wrapper.py
