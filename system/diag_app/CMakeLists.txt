@@ -15,28 +15,30 @@ project(${PROJECT_NAME} LANGUAGES CXX)
 
 set(HB_IPCFHAL_JSON_CONFIG ${CMAKE_CURRENT_SOURCE_DIR}/EvM_ipcfhal_config.json)
 
-# --- SDK Path and Platform Configuration ---
+
 set(DIAG_APP_BASE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+
+
 set(J6B_SDK_PATH "${DIAG_APP_BASE_DIR}/../../chipcode/j6b_sdk")
-get_filename_component(J6B_SDK_PATH "${J6B_SDK_PATH}" ABSOLUTE)
+get_filename_component(J6B_SDK_PATH "${J6B_SDK_PATH}" ABSOLUTE) 
 
-# Confirmed location for HR-specific and common libraries after SDK compilation
 set(HR_SDK_BUILT_LIBS_DIR "${J6B_SDK_PATH}/install/aarch64le/lib")
-set(HR_SDK_BUILT_INCLUDES_DIR "${J6B_SDK_PATH}/install/usr/include")
+set(HR_SDK_BUILT_INCLUDES_DIR "${J6B_SDK_PATH}/install/usr/include") 
 
 
-# DRIVE_UPDATE_LIB_DIRS 
-set(CUR_PREBUILD_LIB_DIR "qnx_aarch64")
-set(DRIVE_UPDATE_LIB_DIRS "${DIAG_APP_BASE_DIR}/prebuild/lib/${CUR_PREBUILD_LIB_DIR}/libHBre/")
-get_filename_component(DRIVE_UPDATE_LIB_DIRS "${DRIVE_UPDATE_LIB_DIRS}" ABSOLUTE)
+set(QNX_STANDARD_LIBS_DIR "$ENV{QNX_TARGET}/aarch64le/usr/lib")
+
+
 
 
 # Detect QNX environment for conditional compilation and linking
 if (CMAKE_SYSTEM_NAME MATCHES "QNX" OR EXISTS "$ENV{QNX_TARGET}")
     set(QNX TRUE)
     add_definitions(-DQNX_AARCH64)
+    
 else()
     set(QNX FALSE)
+
 endif()
 # --- End SDK Configuration ---
 
@@ -48,24 +50,16 @@ find_package(exm-executionclient-lib CONFIG REQUIRED)
 # ARA::DIA
 find_package(dia-diagnostic-manager CONFIG REQUIRED)
 
-#find_package(ara-core REQUIRED)
-#find_package(ara-log REQUIRED)
 
 include(vrteb_fs_cli)
 set(ARXML_FILES
     # Component Specific
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/DiagApp.arxml
-    #${RB_CFG_PATH}/j6e_single_machine/executable/DiagApp/Components/DEXT_DiagnosticDescription.arxml
-    # someip interfaces
-    #${ROOT_PROJECT_PATH}/com/vrte/interfaces/DiagApp_interface.arxml
 )
 
 file(COPY ${ARXML_FILES} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml)
 
 ### generate C++ src files from ARXML files
-message("${Green}-- pMyPort ReadDataByIdentifier  Generation -- ")
-message("Command: ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen  -o ${CMAKE_BINARY_DIR}/gen ${ColourReset}")
-
 execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen)
 
 add_custom_target(generate_sources ALL
@@ -85,14 +79,17 @@ add_dependencies(${PROJECT_NAME} generate_sources)
 
 target_include_directories(${PROJECT_NAME}
     PUBLIC
+    
     $ENV{HR_TOP_DIR}/hbre/libipc/libipcfhal/include/
     $ENV{HR_TOP_DIR}/external/liblog/include/
 
+  
     ${J6B_SDK_PATH}/hbre/libipc/libipcfhal/include/
     ${J6B_SDK_PATH}/out/debug-qnx-64/hbrootfs/include/
     ${J6B_SDK_PATH}/out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/
     ${J6B_SDK_PATH}/out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/aarch64-linux-gnu/
-   
+ 
+
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
         ${CMAKE_BINARY_DIR}/gen
@@ -103,9 +100,9 @@ target_include_directories(${PROJECT_NAME}
 if(QNX)
     target_include_directories(${PROJECT_NAME} PUBLIC
         ${HR_SDK_BUILT_INCLUDES_DIR} 
-        $ENV{QNX_TARGET}/aarch64le/usr/include
+        $ENV{QNX_TARGET}/aarch64le/usr/include 
         ${J6B_SDK_PATH}/install/usr/include 
-        ${DRIVE_UPDATE_LIB_DIRS}/../include 
+        
     )
 endif(QNX)
 
@@ -115,15 +112,16 @@ TARGET_LINK_DIRECTORIES(
         $ENV{OUTPUT_HBROOTFS_DIR}/usr/lib
         $ENV{SRC_INSTALL_DIR}/lib
         $ENV{QNX_TARGET}/aarch64le/lib
-        $ENV{QNX_TARGET}/aarch64le/usr/lib
+        $ENV{QNX_TARGET}/aarch64le/usr/lib 
 )
 
 # Conditional QNX specific linker search paths
 if(QNX)
     TARGET_LINK_DIRECTORIES(${PROJECT_NAME} PUBLIC
-        ${HR_SDK_BUILT_LIBS_DIR}
+        ${HR_SDK_BUILT_LIBS_DIR} 
+        ${QNX_STANDARD_LIBS_DIR} 
         ${J6B_SDK_PATH}/install/aarch64le/lib 
-        ${DRIVE_UPDATE_LIB_DIRS}
+        
     )
 endif(QNX)
 
@@ -147,16 +145,22 @@ target_link_libraries(${PROJECT_NAME}
 # Conditional QNX specific direct library links
 if(QNX)
     target_link_libraries(${PROJECT_NAME} PRIVATE
-        # Core HR-specific libraries explicitly requested
+       
         "${HR_SDK_BUILT_LIBS_DIR}/libjsoncpp.so"
         "${HR_SDK_BUILT_LIBS_DIR}/libalog.so"
         "${HR_SDK_BUILT_LIBS_DIR}/libhbipcfhal.so"
+        
+        
+        "${QNX_STANDARD_LIBS_DIR}/libc++.so.2" 
+        
+        
     )
-else() 
+else() # For non-QNX builds
     target_link_libraries(${PROJECT_NAME} PRIVATE
         alog
         jsoncpp
         hbipcfhal
+      
     )
 endif()
 
