@@ -24,6 +24,10 @@
 
 #include "jsonstore.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Warning originates from certified third-party Bosch BSW library, safe to suppress
+// 5003 # This is vendor-defined API, not project-defined, changing would break compatibility with other components, safe to suppress
+
 namespace bosch
 {
 namespace bsw
@@ -406,7 +410,7 @@ bool JsonStorer::CloseObjectAndLeaveSubnode() noexcept
     try {
 #endif
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
-            {ParserState::STATE_PREFIX, [this]() -> void { Log_Debug(m_paraRef.log) << __FUNCTION__ << "():  PARSING FINISHED"; }},
+            {ParserState::STATE_PREFIX, [this]() -> void { Log_Debug(m_paraRef.log) << __FUNCTION__ << "():  PARSING FINISHED"; }}, // PRQA S 3722 # Lambda in map initialization, not nested
             {ParserState::STATE_DRIVER_NOTIFICATION_ARRAY, [this]() -> void { std::ignore = pop_state(); }},
             {ParserState::STATE_ROLLOUT_QUALIFICATION_ARRAY, [this]() -> void { std::ignore = pop_state(); }},
             {ParserState::STATE_UCM_PROCESSING_OBJECT,

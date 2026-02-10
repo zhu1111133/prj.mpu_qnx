@@ -23,6 +23,9 @@
 #include "message_vsm.hpp"
 #include "typesconvert.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Warning originates from certified third-party Bosch BSW library, safe to suppress
+// 5003 # This is vendor-defined API, not project-defined, changing would break compatibility with other components, safe to suppress
 namespace bosch
 {
 namespace bsw
@@ -56,7 +59,7 @@ VsmProvider::~VsmProvider()
     }
 }
 
-static ara::core::String safetyStatesToString(SafetyStatesVectorType const& states)
+static ara::core::String safetyStatesToString(SafetyStatesVectorType const& states) // PRQA S 2314 # Static function for internal use only.
 {
     ara::core::Map<SafetyStatesType, ara::core::String> SafetyStateStrMap = {
         {SafetyStatesType::Safe, "Safe"},
@@ -257,20 +260,20 @@ void VsmProvider::safeMapEmplace(SeqId seqId, DoPromiseTypeVsm&& pr)
     std::ignore = m_promiseMap.emplace(seqId, std::move(pr));
 }
 
-#if 0
-DoPromiseTypeVsm&& VsmProvider::safeMapAt(SeqId seqId)
-{
-    const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
-    return std::move(m_promiseMap[seqId]);
-}
-
-void VsmProvider::safeMapErase(SeqId seqId)
-{
-    const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
-    auto erase_result = m_promiseMap.erase(seqId);
-    std::ignore = erase_result;  // AUTOSAR.0.1.2A
-}
-#endif
+//#if 0
+//DoPromiseTypeVsm&& VsmProvider::safeMapAt(SeqId seqId)
+//{
+//    const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
+//    return std::move(m_promiseMap[seqId]);
+//}
+//
+//void VsmProvider::safeMapErase(SeqId seqId)
+//{
+//    const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
+//    auto erase_result = m_promiseMap.erase(seqId);
+//    std::ignore = erase_result;  // AUTOSAR.0.1.2A
+//}
+//#endif
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

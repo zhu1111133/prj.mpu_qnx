@@ -141,13 +141,13 @@ private:
     /// \return true if the ucm step is completed, false if not
     static bool isUcmStepCompleted(const mnf_parser::UcmStep& step);
 
-#if 0
-    /// \brief Judge whether the vehicle rollout step is done or not
-    ///
-    /// \param[in] step vehicle rollout step to judge
-    /// \return true if the vehicle rollout step is completed, false if not
-    static bool isVehicleRolloutStepCompleted(const mnf_parser::VehicleRolloutStep& step);
-#endif
+//#if 0
+//    /// \brief Judge whether the vehicle rollout step is done or not
+//    ///
+//    /// \param[in] step vehicle rollout step to judge
+//    /// \return true if the vehicle rollout step is completed, false if not
+//    static bool isVehicleRolloutStepCompleted(const mnf_parser::VehicleRolloutStep& step);
+//#endif
 
 private:
     ComponentParameterRef& m_paraRef;

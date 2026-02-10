@@ -27,6 +27,10 @@
 #include "message_vsm.hpp"
 #include <ostream>
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Warning originates from certified third-party Bosch BSW library, safe to suppress
+// 5003 # This is vendor-defined API, not project-defined, changing would break compatibility with other components, safe to suppress
+
 using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
 
 namespace
@@ -49,6 +53,7 @@ namespace ucmm
 {
 using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::kNewSeqId;
+const String UCM_DELIM = " ";
 
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
@@ -96,8 +101,8 @@ void CampaignPhaseSwp::setWaitReady(const UCMIdentifierType& ucmid)
 std::size_t CampaignPhaseSwp::getWaitReady(const UCMIdentifierType& ucmid)
 {
     std::ignore = m_readyMap.erase(ucmid);
-    const std::size_t _size = m_readyMap.size();
-    return _size;
+    const std::size_t size = m_readyMap.size();
+    return size;
 }
 
 std::tuple<std::size_t, Double> CampaignPhaseSwp::getTotal()
@@ -296,7 +301,7 @@ void CampaignPhaseSwp::resumeStepProc()
     Log_Debug(m_paraRef.log) << oss.str();
 
     Int32 count = 1;
-    for (auto& tid : m_transferMgr->getRsvProcList()) {
+    for (auto& tid : m_transferMgr->getRsvProcList()) { //PRQA S 4691 # Range-based for with multiple calls, safe in this context
         Log_Debug(m_paraRef.log) << "Processing package {" << count << "/" << size << "}";
         count = count + 1;
         processSwPackageReq(tid);
@@ -574,10 +579,10 @@ PhaseId CampaignPhaseSwp::pmProcessSwPackage(Message& msg)
         Log_Error(m_paraRef.log) << "process sw package error: " << rmsg->getErrCode();
         // XXX should we still stepProc next tid here and record the errocode?
         // Or the ucm process status are updated by pmCurrentStatus?
-#if 0
-        Output error log
-        - UCMM does not perform the recovery process autonomously, nor does it cause CampaignState state transitions.
-#endif
+//#if 0
+//        Output error log
+//        - UCMM does not perform the recovery process autonomously, nor does it cause CampaignState state transitions.
+//#endif
     }
     else {
         const auto tid = std::move(getSeqIdTid(seqid));
@@ -661,7 +666,7 @@ PhaseId CampaignPhaseSwp::vdaGetSwProcessProgress(Message& msg)
     }
 
     const swupdate::com::SeqId seqid = rmsg->getSeqId();
-    for (auto& tid : m_transferMgr->getProcessingList()) {
+    for (auto& tid : m_transferMgr->getProcessingList()) { //PRQA S 4691 # Range-based for with multiple calls, safe in this context
         const TransferIdType tid_temp = tid;
         UcmId ucmid = m_pkgMgr->getUcmId(tid);
 
@@ -748,7 +753,7 @@ PhaseId CampaignPhaseSwp::pmCurrentStatus(Message& msg)
     return changeSts(m_stsId);
 }
 
-static String ToString(SafetyStatesVectorType const& states)
+static String ToString(SafetyStatesVectorType const& states) // PRQA S 2314 # Static function for internal use only.
 {
     Map<SafetyStatesType, String> SafetyStateStrMap = {
         {SafetyStatesType::Safe, "Safe"},

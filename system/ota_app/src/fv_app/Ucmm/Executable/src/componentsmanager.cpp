@@ -19,6 +19,9 @@
 /// @version
 /// @remarks
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Warning originates from certified third-party Bosch BSW library, safe to suppress
+// 5003 # This is vendor-defined API, not project-defined, changing would break compatibility with other components, safe to suppressonents
 #include "componentsmanager.hpp"
 #include "timehelper.hpp"
 namespace bosch

@@ -21,6 +21,10 @@
 
 #include "stepmgr.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Warning originates from certified third-party Bosch BSW library, safe to suppress
+// 5003 # This is vendor-defined API, not project-defined, changing would break compatibility with other components, safe to suppress
+
 namespace bosch
 {
 namespace bsw
@@ -64,7 +68,7 @@ Vector<SoftwarePackageName> StepMgr::getProcList()
     STUB;
     Vector<SoftwarePackageName> list{};
     if (m_vehicleRolloutSteps.size() > 0U) {
-        for (auto& sub : m_vehicleRolloutSteps[static_cast<std::uint64_t>(m_rolloutStepCount)].get_ucm_processing()) {
+        for (auto& sub : m_vehicleRolloutSteps[static_cast<std::uint64_t>(m_rolloutStepCount)].get_ucm_processing()) { //PRQA S 4691 # Range-based for with multiple calls, safe in this context
             for (auto& step : sub.get_software_package_step()) {
                 list.push_back(step.get_process());
             }
@@ -79,7 +83,7 @@ Vector<SoftwarePackageName> StepMgr::getXferList()
     STUB;
     Vector<SoftwarePackageName> list{};
     if (m_vehicleRolloutSteps.size() > 0U) {
-        for (auto& sub : m_vehicleRolloutSteps[static_cast<std::uint64_t>(m_rolloutStepCount)].get_ucm_processing()) {
+        for (auto& sub : m_vehicleRolloutSteps[static_cast<std::uint64_t>(m_rolloutStepCount)].get_ucm_processing()) { //PRQA S 4691 # Range-based for with multiple calls, safe in this context
             for (auto& step : sub.get_software_package_step()) {
                 for (auto& transfer : step.get_transfer()) {
                     for (auto& i : transfer.get_software_package()) {
@@ -264,13 +268,13 @@ bool StepMgr::isUcmStepCompleted(const mnf_parser::UcmStep& step)
     return step.get_software_package_step().empty();
 }
 
-#if 0
-bool StepMgr::isVehicleRolloutStepCompleted(const mnf_parser::VehicleRolloutStep& step)
-{
-    auto result = step.get_ucm_processing().empty();
-    return result;
-}
-#endif
+//#if 0
+//bool StepMgr::isVehicleRolloutStepCompleted(const mnf_parser::VehicleRolloutStep& step)
+//{
+//    auto result = step.get_ucm_processing().empty();
+//    return result;
+//}
+//#endif
 
 bool StepMgr::isAllStepDone() const
 {

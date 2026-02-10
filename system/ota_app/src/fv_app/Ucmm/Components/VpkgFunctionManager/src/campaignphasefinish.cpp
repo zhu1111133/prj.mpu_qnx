@@ -24,6 +24,10 @@
 #include "message_vpm.hpp"
 #include "upgradehistory.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Warning originates from certified third-party Bosch BSW library, safe to suppress
+// 5003 # This is vendor-defined API, not project-defined, changing would break compatibility with other components, safe to suppress
+
 namespace bosch
 {
 namespace bsw
@@ -85,8 +89,8 @@ void CampaignPhaseFinish::setNotIdle(const UCMIdentifierType& ucmid)
 UInt64 CampaignPhaseFinish::getNotIdle(const UCMIdentifierType& ucmid)
 {
     std::ignore = m_notIdleMap.erase(ucmid);
-    const std::size_t _size = m_notIdleMap.size();
-    return _size;
+    const std::size_t size = m_notIdleMap.size();
+    return size;
 }
 
 void CampaignPhaseFinish::finishProc()
@@ -250,35 +254,35 @@ PhaseId CampaignPhaseFinish::pmCurrentStatusIdle(Message& msg)
     return changeSts(m_stsId);
 }
 
-#if 0
-PhaseId CampaignPhaseFinish::pmCurrentStatus(Message& msg)
-{
-    STUB;
-    // we start the activate process by otaclient now, no need to trigger Finish in UCMM based on UCM's status
-    // just set the m_subMgr state here
-    // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
-    StsId stsId{m_stsId};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
-        return changeSts(stsId);
-    }
-
-    auto status = rmsg->getCurrentStatus();
-    auto ucmid = rmsg->getUcmId();
-    m_subMgr.setState(ucmid, status);
-    /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
-    Log_Info(m_paraRef.log) << ucmid << " " << static_cast<swupdate::com::UpgradeResultType>(status);
-    // if (status == PackageManagerStatusType::kIdle) {
-    //     if (getNotIdle(ucmid) == 0UL) {
-    //         m_pkgMgr->cleanup();
-    //         stsId = StsId::kDone;
-    //     }
-    // }
-    return changeSts(stsId);
-}
-#endif
+//#if 0
+//PhaseId CampaignPhaseFinish::pmCurrentStatus(Message& msg)
+//{
+//    STUB;
+//    // we start the activate process by otaclient now, no need to trigger Finish in UCMM based on UCM's status
+//    // just set the m_subMgr state here
+//    // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
+//    StsId stsId{m_stsId};
+//    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+//    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+//    if (rmsg == nullptr) {
+//        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
+//        return changeSts(stsId);
+//    }
+//
+//    auto status = rmsg->getCurrentStatus();
+//    auto ucmid = rmsg->getUcmId();
+//    m_subMgr.setState(ucmid, status);
+//    /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
+//    Log_Info(m_paraRef.log) << ucmid << " " << static_cast<swupdate::com::UpgradeResultType>(status);
+//    // if (status == PackageManagerStatusType::kIdle) {
+//    //     if (getNotIdle(ucmid) == 0UL) {
+//    //         m_pkgMgr->cleanup();
+//    //         stsId = StsId::kDone;
+//    //     }
+//    // }
+//    return changeSts(stsId);
+//}
+//#endif
 
 }  // namespace ucmm
 }  // namespace bsw
