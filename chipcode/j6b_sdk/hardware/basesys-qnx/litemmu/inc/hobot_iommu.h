@@ -11,6 +11,7 @@
 #endif
 #include "iommu.h"
 #include "osal.h"
+#include "hb_powman.h"
 
 #define HOBOT_MAX_CFG_REG_NUM  (16U)
 #define HOBOT_CFG_REG_SIZE     (4U)
@@ -69,6 +70,7 @@ struct hobot_iommu {
 
 	struct hobot_iommu_stl *hb_iommu_stl;
 	uint32_t hw_id;
+	struct hb_powman *powman;
 };
 
 struct hobot_iommu_domain {

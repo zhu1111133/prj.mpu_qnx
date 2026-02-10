@@ -65,16 +65,16 @@ total=0
 for ((i=0; i<${#process_names[@]}; i++)); do
 	process_info=$(echo "$allinfo" | grep ${process_names[$i]})
 
-	memsize_cim=$(echo "$process_info" | grep "cim" | awk '{sum += $4} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
-	memsize_isp=$(echo "$process_info" | grep "isp" | awk '{sum += $4} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
-	memsize_pym=$(echo "$process_info" | grep "pym" | awk '{sum += $4} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
-	memsize_gdc=$(echo "$process_info" | grep "gdc" | awk '{sum += $4} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
-	memsize_codec=$(echo "$process_info" | grep -E "vpu|jpu" | awk '{sum += $4} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
-	memsize_stitch=$(echo "$process_info" | grep "stitch" | awk '{sum += $4} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
-	memsize_idu=$(echo "$process_info" | grep "idu" | awk '{sum += $4} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
-	memsize_bpu=$(echo "$process_info" | grep "bpu" | awk '{sum += $4} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
-	memsize_other=$(echo "$process_info" | grep -v -E "cim|isp|pym|gdc|vpu|jpu|stitch|idu|bpu" | awk '{sum += $4} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
-	memsize_total=$(echo "$process_info" | awk '{sum += $4} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
+	memsize_cim=$(echo "$process_info" | grep "cim" | awk '{sum += $5} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
+	memsize_isp=$(echo "$process_info" | grep "isp" | awk '{sum += $5} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
+	memsize_pym=$(echo "$process_info" | grep "pym" | awk '{sum += $5} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
+	memsize_gdc=$(echo "$process_info" | grep "gdc" | awk '{sum += $5} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
+	memsize_codec=$(echo "$process_info" | grep -E "vpu|jpu" | awk '{sum += $5} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
+	memsize_stitch=$(echo "$process_info" | grep "stitch" | awk '{sum += $5} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
+	memsize_idu=$(echo "$process_info" | grep "idu" | awk '{sum += $5} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
+	memsize_bpu=$(echo "$process_info" | grep "bpu" | awk '{sum += $5} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
+	memsize_other=$(echo "$process_info" | grep -v -E "cim|isp|pym|gdc|vpu|jpu|stitch|idu|bpu" | awk '{sum += $5} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
+	memsize_total=$(echo "$process_info" | awk '{sum += $5} END {printf "%.0f", sum ? sum : 0}' | tr -cd '[:digit:]')
 
 	total_cim=$(expr $total_cim + $memsize_cim)
 	total_isp=$(expr $total_isp + $memsize_isp)
@@ -138,3 +138,4 @@ printf "%20s %10s %10s %10s %10s %10s %10s %10s %10s %10s %10s\n" "cma_reserved"
 printf "%20s %10s %10s %10s %10s %10s %10s %10s %10s %10s %10s\n" "ion_cma" "$ion_cma_total" "$ion_cma_used" "$ion_cma_free"
 echo "-------------------- ---------- ---------- ----------"
 printf "%20s %10s %10s %10s %10s %10s %10s %10s %10s %10s %10s\n" "-" "$total_total" "$total_used" "$total_free"
+

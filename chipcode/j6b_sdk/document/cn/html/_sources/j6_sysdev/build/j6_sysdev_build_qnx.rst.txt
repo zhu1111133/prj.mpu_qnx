@@ -95,12 +95,11 @@ docker编译
         :align: center
         :alt:
 
-    1. ``make lunch`` 时使用的 j6b_release_defconfig；是由 ``make menuconfig`` 修改相应配置生成的 ".config" 文件拷贝而成。
+    4. ``make lunch`` 时使用的 j6b_release_defconfig；是由 ``make menuconfig`` 修改相应配置生成的 ".config" 文件拷贝而成。
 
-    2. 使用export直接修改的环境变量无法在docker中生效，如果需要特殊设置可以通过 ``make menuconfig`` 修改或直接生成的 ".config" 文件。
+    5. 使用export直接修改的环境变量无法在docker中生效，如果需要特殊设置可以通过 ``make menuconfig`` 修改或直接生成的 ".config" 文件。
 
-    3. 修改 ".config" 文件后，请重新执行 ``make lunch`` 与 ``source envsetup.sh``。
-
+    6. 修改".config"文件后，如果再做 ``make lunch`` ， ``source envsetup.sh`` 动作，".config"文件修改内容会失效。
 
 .. _Build 命令支持:
 
@@ -655,8 +654,8 @@ Kbuild工具的Kconfig文件在源码根目录 ``./device/horizon/j6/kconfigs`` 
 20          app_a              2048M        QNX6FS         app
 21          app_b              2048M        QNX6FS
 22          ota                1536M        none           存储ota升级缓存包
-23          log                515M         none           存储日志文件
-24          userdata           515M         none           用户数据存放
+23          log                512M         none           存储日志文件
+24          userdata           128M         none           用户数据存放，具体大小根据emmc实际颗粒大小有uboot做gpt extend
 ========== ================== ============ ============== =========================================================
 
 
@@ -709,7 +708,7 @@ J6X支持变更分区emmc&ufs上的分区，只需添加或删除或修改分区
         }
 
 
-需要注意的是，如果只有_a后缀的镜像配置或者_b后缀的镜像配置将编译失败；另外如果mcu文件后缀没有_a或者_b，编译出来的flash镜像mcu的a和b分区中的内容一致，上面添加的不带_a和_b后缀的镜像是为ota使用，不然ota打包将无法匹配到J6E_Galaxy_V1.1的mcu镜像。
+需要注意的是，如果只有_a后缀的镜像配置或者_b后缀的镜像配置将编译失败；另外如果mcu文件后缀没有_a或者_b，编译出来的flash镜像mcu的a和b分区中的内容一致，上面添加的不带_a和_b后缀的镜像是为ota使用，不然ota打包将无法匹配到mcu镜像。
 
 .. _recovery分区配置:
 
@@ -1004,6 +1003,7 @@ all_in_one_full_signed.zip            包含 mcu nor flash 加密OTA镜像+a核�
 
     user.name@HZ-CICD-1:~/work/dev-j6$ export PART_RECOVERY_ENABLE=y
     user.name@HZ-CICD-1:~/work/dev-j6$ sed -i 's/.*PART_RECOVERY_ENABLE.*/export PART_RECOVERY_ENABLE=y/' .config
+    user.name@HZ-CICD-1:~/work/dev-j6$ bdall
     user.name@HZ-CICD-1:~/work/dev-j6$ hb_sec_pack.sh
     /home/user.name/work/dev-j6
     pack /home/user.name/work/dev-j6/out/debug-gcc_12.2.0-64/target/product/sec_pack.tar.gz done
@@ -1063,6 +1063,182 @@ all_in_one_full_signed.zip            包含 mcu nor flash 加密OTA镜像+a核�
     }
 
 2、部分flash已经加过头的，比如fpt、HSM_FW、HSM_RCA、misc、keyimage，需要增加判断，避免重复加头。
+
+.. _hpack工具使用:
+
+hpack工具使用
+-------------------
+
+镜像打包过程中使用到hpack的地方有 :doc:`IVT和HSCP打包工具使用步骤 <../../j6_security/ivt_xspicp/j6_ivt_xspicp_qnx>` 。
+
+**1. hpack环境准备**
+
+hpack工具脚本用python3编写，需要安装以下python3库：
+
+.. code:: bash
+
+    pip3 install fastecdsa==2.3.2 cryptography==44.0.2 bitstruct==8.21.0
+
+**2. hpack工具介绍**
+
+hpack工具分为脚本和配置文件，配置文件使用json文件格式，工具支持密钥派生、加密、签名、镜像打包等功能。
+
+以fpt为例，目录结构如下：
+
+.. code:: text
+
+    hbbin/fpt/hpack/
+    ├── configs
+    │   ├── common.json
+    │   └── fpt_gd25.json
+    ├── mk_pkg.sh
+    └── scripts
+        └── hb_pack.py
+
+    2 directories, 3 files
+
+================= ======================================================================================
+**文件名**                            **说明**
+================= ======================================================================================
+common.json        公共配置文件，里面包含密钥派生参数、原始派生key信息、以及镜像结构信息
+fpt_gd25.json      镜像打包信息，包括：加密算法、加密key名、输出镜像名、输出目录、镜像结构中非0成员数据
+mk_pkg.sh          封装的打包脚本，调用hb_pack.py脚本进行打包
+hb_pack.py         打包脚本，根据传入的参数做密钥派生后用fpt_gd25.json中信息打包镜像
+================= ======================================================================================
+
+common.json中客户需要关心的是keys属性，下面是个示例：
+
+.. code:: json
+
+    "keys": {
+        "testkey": {
+            "type": "keydata",
+            "fips": {
+                "hck4": "a1990c1d57ad8377a0b9b188dc0bdd1b",
+                "hck6": "dbbca4af781269a19fd764bd1d63fcaf"
+            }
+        },
+        "efusekey": {
+            "type": "keyfile",
+            "fips": {
+                "hrk": "${HPACK_KEY_PATH}/keys/efusekey/efuse_hrk.key",
+                "hck": "${HPACK_KEY_PATH}/keys/efusekey/efuse_hck.key"
+            }
+        }
+    },
+
+``keys`` 只支持两个子成员 ``testkey`` 和 ``efusekey``  。这两个成员又各自支持三个子成员 ``type`` 、 ``fips`` 和 ``oscca`` ，说明如下：
+
++-----------+------------------------------------------------------------------------------------------------------------------------------------------+
+| **属性**  | **说明**                                                                                                                                 |
++===========+==========================================================================================================================================+
+| type      | 描述fips和oscca中包含的是key，还是key文件名，“keydata”表示它们包含的是key；“keyfile”表示他们包含的是key二进制文件。值为“keydata”时，hpack|
+|           | 将不会派生同级fips和oscca中的key                                                                                                         |
++-----------+------------------------------------------------------------------------------------------------------------------------------------------+
+| fips      | 使用AES算法派生密钥和加密数据的key，type为"keyfile"时，其中存放的是原始key名和key的二进制文件，比如"hck"和它的文件路径；type为"keydata"时|
+|           | ，其中存放的是派生key的名字和派生key的key值，key的名字由原始key名加派生key序号组成，序号是密钥派生时传入的参数，不是随意值               |
++-----------+------------------------------------------------------------------------------------------------------------------------------------------+
+| oscca     | 使用SM4-GCM算法派生密钥和加密数据的key，存放的格式参考fips，存放的数据格式与同级fips保持一致                                             |
++-----------+------------------------------------------------------------------------------------------------------------------------------------------+
+
+fpt_gd25.json文件包含的是镜像打包的信息，以ivt镜像为例，摘取关键信息如下:
+
+.. code:: json
+
+   "ivt": {
+       "info": {
+           "enc": "gcm_enc",                // 安全接口类型，支持cmac、gcm_enc、sign
+           "iv": "common",                  // iv类型，无用
+           "raw_img": null,                 // raw镜像，一般是代码编译好的二进制文件
+           "base_name": "ivt",              // 输出镜像的base名字
+           "out_dir": "${TARGET_DEPLOY_DIR}/fpt" // 镜像输出路径，TARGET_DEPLOY_DIR环境变量需要自行设置，acore代码编译时会设置
+       },
+       "keys": {
+           "nose": {
+               "key": "nose",               // 加密key名，nose表示不加密或签名
+               "dir_suffix": "",            // 镜像输出路径的后缀
+               "img_suffix": "_nose.pkg"。  // 输出镜像名的后缀
+           },
+           ...
+           "L2": {
+               "key": "hck4",               // 加密key名，这里使用的是派生密钥hck4
+               "dir_suffix": "",
+               "img_suffix": "_se.pkg"
+           }
+       },
+       "layout": "ivt",                     // 镜像的结构名，可以在common.json的layout字典中找到全0的结构信息
+       "data": {                            // 镜像的结构成员数据，这里只需要填写非0值的成员，
+           "tag": "TAG_IVT",
+           "version": 1,
+           ...
+           "fpt_magic": "0x1fab",
+           "fpt_version": "0x0001"
+       }
+   },
+
+``info`` 中包含的是镜像不同加密key的公共信息， ``keys`` 中存放的是镜像加密key的独有信息。
+
+hb_pack.py是打包脚本入口，可以敲如下命令，来显示帮助信息：
+
+.. code:: bash
+
+   $ python3 scripts/hb_pack.py
+   USAGE:
+       1: hb_pack.py pkgs {imgs} {config_file} [key_flags] [key_type]
+       imgs: 'ivt' in img_lists in conf_file, or 'all' to pkg all img
+       config_file: pkg file
+       key_flags: [efusekey|testkey] default is efusekey
+       key_type: [fips|oscca] default is fips
+   USAGE:
+       2: hb_pack.py add_mac:L0:fpt {img_path} {config_file}  # 用于lifecycle 0的fpt加mac到末尾
+   USAGE:
+       3: hb_pack.py add_mac:L2:fpt {img_path} {config_file}  # 用于lifecycle 2的fpt加mac到末尾
+
+**3. hpack工具使用**
+
+一般使用封装好的mk_pkg.sh脚本即可，比如fpt的hpack目录下执行下面的命令，将生成对应的ivt和hscp镜像文件
+
+.. code:: bash
+
+   $ ./mk_pkg.sh gd25 # 只是示例，以实际为准
+   dict_keys(['ivt', 'hscp'])
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg done
+
+直接调用hb_pack.py脚本的用法示例如下，以实际为准
+
+.. code:: bash
+
+   $ export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
+   $ python3 scripts/hb_pack.py pkgs all configs/fpt_gd25.json    # 默认efusekey fips的密钥加密或签名
+   dict_keys(['ivt', 'hscp'])
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg done
+
+   $ python3 scripts/hb_pack.py pkgs all configs/fpt_gd25.json testkey oscca # testkey oscca的密钥加密或签名
+   dict_keys(['ivt', 'hscp'])
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg done
+
+   $ python3 scripts/hb_pack.py pkgs ivt configs/fpt_gd25.json  # 单独打包ivt
+   ['ivt']
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg done
+
+   $ python3 scripts/hb_pack.py pkgs hscp configs/fpt_gd25.json # 单独打包hscp
+   ['hscp']
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se_L0.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg done
+
+   $ python3 scripts/hb_pack.py add_mac:L2:fpt ${TARGET_DEPLOY_DIR}/fpt/fpt.bin configs/fpt_gd25.json # fpt加mac
+   $
 
 
 Build 常见问题

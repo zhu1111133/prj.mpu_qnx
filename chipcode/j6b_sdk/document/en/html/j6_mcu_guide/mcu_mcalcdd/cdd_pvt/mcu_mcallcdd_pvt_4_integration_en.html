@@ -161,8 +161,8 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.17. </span>pvt</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.17. </span>PVT User Manual</a></li>
       </ul>
     </div>
   </nav>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="index.html" class="md-nav__link">3.17. PVT User Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -404,11 +404,11 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#configurations" class="md-nav__link">3.17.5.1. Configurations</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#example-general" class="md-nav__link">3.17.5.1.1. Example: General</a>
+        <li class="md-nav__item"><a href="#general" class="md-nav__link">3.17.5.1.1. General</a>
         </li>
-        <li class="md-nav__item"><a href="#example-tsmapconfig" class="md-nav__link">3.17.5.1.2. Example: TsMapConfig</a>
+        <li class="md-nav__item"><a href="#tsmapconfig" class="md-nav__link">3.17.5.1.2. TsMapConfig</a>
         </li>
-        <li class="md-nav__item"><a href="#example-vmmapconfig" class="md-nav__link">3.17.5.1.3. Example: VmMapConfig</a>
+        <li class="md-nav__item"><a href="#vmmapconfig" class="md-nav__link">3.17.5.1.3. VmMapConfig</a>
         </li></ul>
             </nav>
         </li>
@@ -481,7 +481,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -495,7 +495,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -507,6 +507,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -570,11 +577,11 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#configurations" class="md-nav__link">3.17.5.1. Configurations</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#example-general" class="md-nav__link">3.17.5.1.1. Example: General</a>
+        <li class="md-nav__item"><a href="#general" class="md-nav__link">3.17.5.1.1. General</a>
         </li>
-        <li class="md-nav__item"><a href="#example-tsmapconfig" class="md-nav__link">3.17.5.1.2. Example: TsMapConfig</a>
+        <li class="md-nav__item"><a href="#tsmapconfig" class="md-nav__link">3.17.5.1.2. TsMapConfig</a>
         </li>
-        <li class="md-nav__item"><a href="#example-vmmapconfig" class="md-nav__link">3.17.5.1.3. Example: VmMapConfig</a>
+        <li class="md-nav__item"><a href="#vmmapconfig" class="md-nav__link">3.17.5.1.3. VmMapConfig</a>
         </li></ul>
             </nav>
         </li>
@@ -601,22 +608,22 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-cdd-pvt-mcu-mcallcdd-pvt-4-integration-en--page-root"><span class="section-number">3.17.5. </span>Integration Guide<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-cdd-pvt-mcu-mcallcdd-pvt-4-integration-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="configurations">
 <h2 id="configurations"><span class="section-number">3.17.5.1. </span>Configurations<a class="headerlink" href="#configurations" title="Link to this heading">¶</a></h2>
-<section id="example-general">
-<h3 id="example-general"><span class="section-number">3.17.5.1.1. </span>Example: General<a class="headerlink" href="#example-general" title="Link to this heading">¶</a></h3>
+<section id="general">
+<h3 id="general"><span class="section-number">3.17.5.1.1. </span>General<a class="headerlink" href="#general" title="Link to this heading">¶</a></h3>
 <p>By enabling the <strong>PvtDevErrorDetect</strong> option, you can determine whether to enable error detection.</p>
-<img alt="../../../_images/image318.png" class="align-center" src="../../../_images/image318.png"/>
+<img alt="../../../_images/image311.png" class="align-center" src="../../../_images/image311.png"/>
 </section>
-<section id="example-tsmapconfig">
-<h3 id="example-tsmapconfig"><span class="section-number">3.17.5.1.2. </span>Example: TsMapConfig<a class="headerlink" href="#example-tsmapconfig" title="Link to this heading">¶</a></h3>
-<p>All temperature sensors need to be integrated, with individual sensor monitoring controlled via the Enable option for each line.
-Temperature threshold values can be manually configured based on specific application requirements.</p>
-<img alt="../../../_images/image414.png" class="align-center" src="../../../_images/image414.png"/>
+<section id="tsmapconfig">
+<h3 id="tsmapconfig"><span class="section-number">3.17.5.1.2. </span>TsMapConfig<a class="headerlink" href="#tsmapconfig" title="Link to this heading">¶</a></h3>
+<p>To integrate all temperature sensors, the Enable option for each line needs to be used to control whether each sensor participates in monitoring.</p>
+<p>Temperature threshold values can be manually configured based on specific application requirements.</p>
+<img alt="../../../_images/image49.png" class="align-center" src="../../../_images/image49.png"/>
 </section>
-<section id="example-vmmapconfig">
-<h3 id="example-vmmapconfig"><span class="section-number">3.17.5.1.3. </span>Example: VmMapConfig<a class="headerlink" href="#example-vmmapconfig" title="Link to this heading">¶</a></h3>
-<p>All voltage sensors need to be integrated, with individual sensor monitoring controlled via the Enable option for each line.
-Due to the stability and functional safety requirements of the chip operation, the base values and threshold values for voltage monitoring nodes are fixed and cannot be manually configured.</p>
-<img alt="../../../_images/image512.png" class="align-center" src="../../../_images/image512.png"/>
+<section id="vmmapconfig">
+<h3 id="vmmapconfig"><span class="section-number">3.17.5.1.3. </span>VmMapConfig<a class="headerlink" href="#vmmapconfig" title="Link to this heading">¶</a></h3>
+<p>To integrate all voltage sensors, the Enable option for each line needs to be used to control whether each sensor participates in monitoring.</p>
+<p>Due to the stability and functional safety requirements of the chip operation, the base values and threshold values for voltage monitoring nodes are fixed and cannot be manually configured.</p>
+<img alt="../../../_images/image59.png" class="align-center" src="../../../_images/image59.png"/>
 </section>
 </section>
 <section id="initialization">
@@ -632,16 +639,21 @@ Due to the stability and functional safety requirements of the chip operation, t
 <h2 id="hardware-monitoring-solution"><span class="section-number">3.17.5.3. </span>Hardware Monitoring Solution<a class="headerlink" href="#hardware-monitoring-solution" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Horizon’s default temperature hardware alarm will trigger FCHM to report and restart the entire machine.</p></li>
-<li><p>Horizon’s default voltage hardware alarm only retains FCHM trigger and report, and users can create their own processing solutions in the corresponding ‘CustomerHandler’ provided by SafetyLib.</p></li>
+<li><p>Horizon’s default voltage hardware alarm only triggers FCHM trigger and report, and users can create their own processing solutions in the corresponding <cite>CustomHandle</cite> provided by SafetyLib.</p></li>
 <li><p>The temperature hardware alarm threshold can be configured in the EB tool, while the voltage hardware alarm threshold and base value horizon are not configurable by default</p></li>
 </ul>
 </section>
 <section id="software-monitoring-solution">
-<h2 id="software-monitoring-solution"><span class="section-number">3.17.5.4. </span>Software Monitoring Solution<a class="headerlink" href="#software-monitoring-solution" title="Link to this heading">¶</a></h2>
+<span id="id1"></span><h2 id="software-monitoring-solution"><span class="section-number">3.17.5.4. </span>Software Monitoring Solution<a class="headerlink" href="#software-monitoring-solution" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Temperature software alarm thresholds can be configured via the EB tool, while the voltage software alarm thresholds and base values are not allowed.</p></li>
 </ul>
-<p id="example-over-temperature-protection-otp">Temperature monitoring and protection can be implemented by Software Monitoring Solution, calling the <cite>Task_SoftAlarm()</cite> function in <cite>./Service/PvtMonitor/src/PvtM.c</cite>.</p>
+<p>Temperature monitoring and protection can be implemented by Software Monitoring Solution, calling the <cite>Task_SoftAlarm()</cite> function in <cite>./Service/PvtMonitor/src/PvtM.c</cite>.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>When the temperature exceeds the limit, Horizon’s software monitoring solution only prints an alarm and does not perform any additional processing.</p>
+<p>If users need to prevent further overheating and triggering of hardware alarms, they can manually implement measures such as undervolting, frequency reduction, or disabling redundant applications in the upper-level software.</p>
+</div>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">Os_Entry_Core0_Task_50ms</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="c1">//...</span>
@@ -660,6 +672,8 @@ Due to the stability and functional safety requirements of the chip operation, t
 <p>The latest PVT subsystem functionality of Horizon requires Task_SoftAlarm () software monitoring to be integrated into the system.</p>
 <p>In addition, when the MCU enables SafetyLib, the hardware monitoring scheme itself is running over temperature protection. Combining software and hardware to achieve dual insurance.</p>
 </div>
+<p>Additionally, if users need to obtain temperature data elsewhere for other purposes, they can refer to this sample for polling the temperature sensor; over-temperature protection has also been added.</p>
+<p>See the <a class="reference internal" href="../../../sample_doc/platform_samples/sample_doc_platform_samples_high_temperature_sample_en.html"><span class="doc">PVT high temperature sample</span></a>.</p>
 </section>
 <section id="system-integration-notes-for-software-monitoring">
 <h2 id="system-integration-notes-for-software-monitoring"><span class="section-number">3.17.5.5. </span>System Integration Notes for Software Monitoring<a class="headerlink" href="#system-integration-notes-for-software-monitoring" title="Link to this heading">¶</a></h2>
@@ -719,7 +733,7 @@ Due to the stability and functional safety requirements of the chip operation, t
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

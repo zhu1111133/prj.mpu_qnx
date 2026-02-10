@@ -44,7 +44,7 @@ CampaignPhaseFinish::CampaignPhaseFinish(ComponentParameterRef& paraRef, Event& 
     m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloning);
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
-    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(70));
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(50));
     notifyProgress();
 }
 
@@ -143,6 +143,7 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
     if (rmsg->getFinishResult() == FuncFinishRes::FinishResult::kSucceed) {
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneSucceed);
         m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
+        notifyProgress();
         std::ignore = finishResult(true, false, rmsg->getSeqId());
 
         // request enter normal mode
@@ -154,9 +155,8 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
         const Bool shouldReboot = OtaPersistence::getRebootAfterActivateFlag(m_paraRef.persistence, false);
         if (shouldReboot) {
             OtaPersistence::setReportFinalSucceedFlag(m_paraRef.persistence, true);
-            Log_Info(m_paraRef.log) << "reboot system for Doip";
             // sleep for notify has enough time before reboot, if only switch update, it should have enough time to connect tester.
-            std::this_thread::sleep_for(std::chrono::seconds(60));
+            Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode and reboot system for Doip";
             m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
         }
         else if (m_rebootByDa) {

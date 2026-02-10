@@ -65,7 +65,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="7.1. GPIO &amp; PinCtrl" href="gpio/index.html" />
-    <link rel="prev" title="6.6. J6X OTA Upgrade Client Introduction" href="../ota/j6_sysdev_ota_upgrade_part_en.html" />
+    <link rel="prev" title="6.6. J6X OTA Upgrade Endpoint Introduction" href="../ota/j6_sysdev_ota_upgrade_part_en.html" />
   
    
 
@@ -263,6 +263,13 @@
       <a href="gpio/index.html" class="md-nav__link">7.1. GPIO & PinCtrl</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="watchdog/index.html" class="md-nav__link">7.2. watchdog</a>
+      
+    
     </li></ul>
     
     </li>
@@ -304,7 +311,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -342,6 +349,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -370,6 +398,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -443,22 +478,22 @@
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="gpio/index.html">7.1. GPIO &amp; PinCtrl</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html">7.1.1. GPIO User Guide</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#driver-layer-description">7.1.1.1. Driver Layer Description</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html">7.1.1. GPIO Usage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#driver-layer-usage">7.1.1.1. Driver Layer Usage</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#gpio-driver-api">7.1.1.1.1. GPIO Driver API</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#get-and-free-gpio-from-device-tree">7.1.1.1.1.1. Get and Free GPIO from Device Tree</a></li>
-<li class="toctree-l5"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#gpio-interrupt">7.1.1.1.1.2. GPIO Interrupt</a></li>
-<li class="toctree-l5"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#direction">7.1.1.1.1.3. Direction</a></li>
-<li class="toctree-l5"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#value">7.1.1.1.1.4. Value</a></li>
-<li class="toctree-l5"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#mode">7.1.1.1.1.5. Mode</a></li>
+<li class="toctree-l5"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#obtain-and-release-gpio-from-device-tree">7.1.1.1.1.1. Obtain and release GPIO from device tree</a></li>
+<li class="toctree-l5"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#gpio-interrupt-related">7.1.1.1.1.2. GPIO Interrupt Related</a></li>
+<li class="toctree-l5"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#direction">7.1.1.1.1.3. direction</a></li>
+<li class="toctree-l5"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#value">7.1.1.1.1.4. value</a></li>
+<li class="toctree-l5"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#mode">7.1.1.1.1.5. mode</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#user-space-layer-description">7.1.1.2. User-space Layer Description</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#gpio-testing-tool">7.1.1.2.1. GPIO Testing Tool</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#user-layer-usage">7.1.1.2. User Layer Usage</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#gpio-test-tool">7.1.1.2.1. GPIO Test Tool</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#usage-instructions">7.1.1.2.1.1. Usage Instructions</a></li>
-<li class="toctree-l5"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#gpio-print">7.1.1.2.1.2. GPIO Print</a></li>
+<li class="toctree-l5"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html#print-gpio-properties">7.1.1.2.1.2. Print GPIO Properties</a></li>
 </ul>
 </li>
 </ul>
@@ -467,16 +502,36 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html">7.1.2. Pinctrl User Guide</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html#source-code-description">7.1.2.1. Source Code Description</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html#pinctrl-driver-description">7.1.2.2. Pinctrl Driver Description</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html#pinmux-and-pinconf-settings">7.1.2.2.1. Pinmux and Pinconf Settings</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html#voltage-domain-settings">7.1.2.2.2. Voltage Domain Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html#pinctrl-driver-usage-instructions">7.1.2.2. pinctrl Driver Usage Instructions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html#pinmux-and-pinconf-configuration">7.1.2.2.1. Pinmux and Pinconf Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html#voltage-domain-configuration">7.1.2.2.2. Voltage Domain Configuration</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html#pinctrl-node-reference-configuration">7.1.2.2.3. Pinctrl Node Reference Configuration</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html#pinctrl-debugfs-description">7.1.2.3. Pinctrl Debugfs Description</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html#pinctrl-debugfs-usage-instructions">7.1.2.3. Pinctrl Debugfs Usage Instructions</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="gpio/j6_sysdev_soc_gpio_debug_gpio_pinctrl_FAQ_qnx_en.html">7.1.3. FAQ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="watchdog/index.html">7.2. watchdog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="watchdog/j6_sysdev_soc_watchdog_summary_qnx_en.html">7.2.1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="watchdog/j6_sysdev_soc_watchdog_feature_en.html">7.2.2. Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="watchdog/j6_sysdev_soc_watchdog_development_instructions_en.html">7.2.3. Development Guide</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="watchdog/j6_sysdev_soc_watchdog_development_instructions_en.html#user-development">7.2.3.1. User Development</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="watchdog/j6_sysdev_soc_watchdog_development_instructions_en.html#hb-wdt-start">7.2.3.1.1. HB_WDT_START</a></li>
+<li class="toctree-l4"><a class="reference internal" href="watchdog/j6_sysdev_soc_watchdog_development_instructions_en.html#hb-wdt-restart">7.2.3.1.2. HB_WDT_RESTART</a></li>
+<li class="toctree-l4"><a class="reference internal" href="watchdog/j6_sysdev_soc_watchdog_development_instructions_en.html#hb-wdt-pause">7.2.3.1.3. HB_WDT_PAUSE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="watchdog/j6_sysdev_soc_watchdog_development_instructions_en.html#hb-wdt-proceed">7.2.3.1.4. HB_WDT_PROCEED</a></li>
+<li class="toctree-l4"><a class="reference internal" href="watchdog/j6_sysdev_soc_watchdog_development_instructions_en.html#hb-wdt-settimeout">7.2.3.1.5. HB_WDT_SETTIMEOUT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="watchdog/j6_sysdev_soc_watchdog_development_instructions_en.html#hb-wdt-gettimeout">7.2.3.1.6. HB_WDT_GETTIMEOUT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="watchdog/j6_sysdev_soc_watchdog_development_instructions_en.html#hb-wdt-gettimeleft">7.2.3.1.7. HB_WDT_GETTIMELEFT</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="watchdog/j6_sysdev_soc_watchdog_note_en.html">7.2.4. Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="watchdog/j6_sysdev_soc_watchdog_monitor_qnx_en.html">7.2.5. Watchdog monitoring solution</a></li>
 </ul>
 </li>
 </ul>
@@ -493,7 +548,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../ota/j6_sysdev_ota_upgrade_part_en.html" title="6.6. J6X OTA Upgrade Client Introduction"
+            <a href="../ota/j6_sysdev_ota_upgrade_part_en.html" title="6.6. J6X OTA Upgrade Endpoint Introduction"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -502,7 +557,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">6.6. </span>J6X OTA Upgrade Client Introduction </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">6.6. </span>J6X OTA Upgrade Endpoint Introduction </span>
               </div>
             </a>
           
@@ -530,7 +585,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

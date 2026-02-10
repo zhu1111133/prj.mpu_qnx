@@ -31,7 +31,7 @@ Complex drivers are drivers that are not standardized by AUTOSAR, such as IPC dr
 
 *  Safety Service
 
-The cluster0 Core0 of the MCU, as the safety core of the entire J6X SoC, is responsible for monitoring tasks related to fusa safety for the entire J6X chip and handling critical faults. The MCU integrates safety-related tasks, enabling the invocation of various fusa-related driver modules to achieve fusa safety monitoring for both the MCU domain and the entire J6X system. The Safety Service provides CF/NCF fault handling processes, supports fault information reporting, offers a fault injection and power-on self-test framework, and monitors the status of key FCHM registers.
+The cluster0 Core0 of the MCU, as the safety core of the entire J6X SoC, is responsible for monitoring tasks related to Fusa Safety for the entire J6X chip and handling critical faults. The MCU integrates safety-related tasks, enabling the invocation of various fusa-related driver modules to achieve Fusa Safety monitoring for both the MCU domain and the entire J6X system. The Safety Service provides CF/NCF fault handling processes, supports fault information reporting, offers a fault injection and power-on self-test framework, and monitors the status of key FCHM registers.
 
 * HouseKeeping Services:
 
@@ -46,23 +46,23 @@ OTA Component: During the OTA upgrade, relevant data needs to be written to the 
 
 * Bootloader Services
 
-The MCU Boot is mainly responsible for loading and starting the MCU image through the SBL, as well as loading the SPL image by the MCU image to boot Acore. It supports both serial boot and flash boot. Serial boot is used for debugging purposes, while flash boot is used in production scenarios.
+The MCU Boot is mainly responsible for loading and starting the MCU image through the SBL, as well as loading the SPL image by the MCU image to boot Acore. It supports both Serial Boot and Flash Boot. Serial Boot is used for debugging purposes, while Flash Boot is used in production scenarios.
 
 * Power Services
 
 It provides power management services, mainly consisting of the following four modules:
 
-scmi service: A high-priority task within the MCU domain that provides SCMI services to the main domain. When the main domain initiates an SCMI request, this service handles the protocol parsing and processing.
+Scmi Service: A high-priority task within the MCU domain that provides SCMI services to the Acore. When the Acore initiates an SCMI request, this service handles the protocol parsing and processing.
 
-pwr_state: A low-priority task within the MCU domain that manages the transitions of various power state machine processes.
+Pwr_State: A low-priority task within the MCU domain that manages the transitions of various power state machine processes.
 
-pmic drv: The MCU domain's PMIC driver, responsible for controlling the power supply to the chip and peripherals.
+Pmic Drv: The MCU domain's PMIC driver, responsible for controlling the power supply to the chip and peripherals.
 
-ipc: The inter-core communication module that enables communication between the MCU and main domains through IPC.
+Ipc: The inter-core communication module that enables communication between the MCU and Acore through IPC.
 
 * MCAL Configuration Tool
 
-The EB tresos configuration tool enables users to configure MCAL and CDD drivers by importing configuration plugins through the EB tresos tool.
+The EB Tresos configuration tool enables users to configure MCAL and CDD drivers by importing configuration plugins through the EB Tresos tool.
 
 
 

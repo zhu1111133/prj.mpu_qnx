@@ -15,6 +15,7 @@
 #include <tee_client_api.h>
 
 #include "hb_secure_save_ta.h"
+#include "hb_km_pta.h"
 #include "hb_secure_save.h"
 #include "hb_key_manager.h"
 
@@ -414,6 +415,62 @@ TEEC_Result hb_km_key_update(void *payload, size_t plen)
 err_exit:
 	return res;
 }
+
+static TEEC_Result hb_keymanager_prepare_tee_session(struct optee_ctx *ctx)
+{
+	TEEC_UUID uuid = HB_KM_PTA_UUID;
+	uint32_t origin;
+	TEEC_Result res;
+
+	if (ctx->inited == 1) {
+		res = TEEC_SUCCESS;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	res = TEEC_InitializeContext(NULL, &ctx->ctx);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (res != TEEC_SUCCESS) {
+		ALOGE("TEEC_InitializeContext failed with code 0x %x", res);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	res = TEEC_OpenSession(&ctx->ctx, &ctx->sess, &uuid,
+			TEEC_LOGIN_PUBLIC, NULL, NULL, &origin);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (TEEC_SUCCESS != res) {
+		ALOGE("TEEC_Opensession failed with code 0x%x origin 0x%x",
+			res, origin);
+		TEEC_FinalizeContext(&ctx->ctx);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	ctx->inited = 1;
+
+err_exit:
+	return res;
+}
+
+static TEEC_Result hb_keymanager_terminate_tee_session(struct optee_ctx *ctx)
+{
+	TEEC_Result res = TEEC_SUCCESS;
+	if (ctx->inited != 1) {
+		res = TEEC_ERROR_ITEM_NOT_FOUND;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	TEEC_CloseSession(&ctx->sess);
+	TEEC_FinalizeContext(&ctx->ctx);
+
+	ctx->inited = 0;
+
+err_exit:
+	return res;
+}
+
 /**
  * @NO{S06E02C01I}
  * @brief derive a key.
@@ -438,7 +495,7 @@ key_serial_t hb_km_key_derive(void *payload, size_t plen, void *data_addr, size_
 	key_serial_t ret;
 	struct optee_ctx ctx = {0};
 
-	res = hb_secsav_prepare_tee_session(&ctx);
+	res = hb_keymanager_prepare_tee_session(&ctx);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEEC_SUCCESS) {
 		ALOGE("init failed\n");
@@ -457,7 +514,7 @@ key_serial_t hb_km_key_derive(void *payload, size_t plen, void *data_addr, size_
 	op.params[2].tmpref.buffer = data_addr;
 	op.params[2].tmpref.size = data_len;
 
-	res = TEEC_InvokeCommand(&ctx.sess, HOBOT_KM_CMD_DERIVE_KEY,
+	res = TEEC_InvokeCommand(&ctx.sess, HB_KM_PTA_CMD_DERIVE_KEY,
 				 &op, &origin);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEEC_SUCCESS) {
@@ -466,7 +523,7 @@ key_serial_t hb_km_key_derive(void *payload, size_t plen, void *data_addr, size_
 	else {
 		ret = (key_serial_t)op.params[0].value.a;
 	}
-	hb_secsav_terminate_tee_session(&ctx);
+	hb_keymanager_terminate_tee_session(&ctx);
 
 err_exit:
 	return ret;

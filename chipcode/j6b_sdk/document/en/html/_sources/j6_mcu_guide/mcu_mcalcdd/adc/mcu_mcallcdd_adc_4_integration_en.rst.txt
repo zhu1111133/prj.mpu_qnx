@@ -8,18 +8,12 @@ The J6X ADC has one ADC hardware unit, which includes 9 channels (0-8).
 ADC Page
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Config Variant & Post Build Variant Used
+Config Variant
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-* It indicates whether the configuration file is generated during pre-compilation, linking, or post-compilation. Available configuration options:
-
-- VariantLinkTime
-- Post Build Variant Used
-
-* As an example of the following figure:
-
 .. image:: media_en/EB_01.png
     :align: center
+
+* Config Variant: Indicates when the configuration file is generated; configuration is not supported.
 
 AdcGeneral
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -32,10 +26,10 @@ AdcGeneral
 * Adc Development Error Detection: Enables or disables ADC error detection.
 * Adc_VersionInfo API: Enables or disables ADC version information retrieval.
 * Adc Enable Limit Check: Enables or disables upper limit comparison for ADC sampling results.
-* Adc_DeInit API: Enables or disables the ADC de-initialization functionality.
+* Adc_DeInit API: Enables or disables the ADC reinitialization functionality.
 * Adc Low Power States Support: Enables or disables ADC low power mode (currently not supported).
 * Adc Result Alignment: Aligns ADC sampling results.
-* Adc Priority Mechanism: Sets ADC priority; currently supports only Inject preempting Normal (ADC_PRIORITY_NONE).
+* Adc Priority Mechanism: Sets ADC priority; currently supports only inject preempting Normal (ADC_PRIORITY_NONE).
 * Adc Max Queue Depth: Defines ADC queue depth (currently not supported, default value used).
 * Adc Notification Capability: Enables or disables ADC notifications.
 * AdcKernelEcucPartitionRef: Related to ADC ECUC Partition (not currently considered).
@@ -61,7 +55,7 @@ AUTOSARExt
 * Adc Enable Calibration API: Enables or disables ADC calibration functionality.
 * Adc Enable Self Test API: Enables or disables ADC self-test functionality.
 * Adc Channel Indexes Symbolic Names: Allows independent naming of ADC groups (not supported).
-* Adc Multicore Support: Enables or disables ADC multicore support (not supported).
+* Adc Multicore Support: The J6X ADC module has only one IP and does not support simultaneous ADC operation on multiple cores.
 * Adc Set Channel API: Sets ADC channel API (not currently used).
 * Adc Sar Dev Error Detect: Not in use.
 
@@ -90,7 +84,7 @@ General
 
 * Adc Hardware Unit: Defines the ADC hardware unit.
 * Adc Logical Unit ID: Specifies the ADC logical ID.
-* Adc Core operating Id: MCU Core ID where the ADC is running.
+* Adc Core operating ID: MCU Core ID where the ADC is running.
 * Adc Transfer Type: Defines ADC transfer type (Interrupt or DMA; currently only Interrupt is supported).
 * Adc Source Clock: Specifies the ADC clock source.
 * Adc Result Overwrite Enable: Enables or disables ADC result overwriting.
@@ -107,18 +101,18 @@ General
 .. image:: media_en/EB_08.png
     :align: center
 
-* Adc Group Id: Defines the ADC group ID.
+* Adc Group ID: Defines the ADC group ID.
 * Adc Group Conversion Type: Specifies the ADC group conversion type (Normal or Injected).
 * Adc Group Trigger Source: Defines the ADC group trigger source (Software or Hardware).
 * Adc Group Hardware Trigger Source: Specifies the hardware trigger source for hardware-triggered ADC (PWM0-11, Timer0-Timer5).
 * Adc Group Access Mode: Defines the storage mode of ADC sampling result (Single or Streaming; currently only Single is supported).
 * Adc Group Streaming Buffer Mode: Specifies the buffer type for streaming mode (Linear or Circular).
 * Adc Group Without Interrupts: Defines whether ADC operates without interrupts.
-* Adc Group Without Dma: Defines whether ADC operates without DMA (currently DMA is not supported).
+* Adc Group Without DMA: Defines whether ADC operates without DMA (currently, DMA is not supported).
 * Adc Group Streaming Number Samples: Defines the number of samples in ADC streaming mode.
 * Adc Group Streaming Results Reorder: Records ADC streaming results.
 * Adc Group Notification: Defines the ADC group sampling completion notification callback function.
-* Adc Group Conversion Mode: Specifies ADC group conversion mode (Oneshot or Continuous).
+* Adc Group Conversion Mode: Specifies ADC group conversion mode (Only Oneshot, currently continuous is not supported).
 * Adc Group Enable/Disable channels: Enables or disables ADC group channels.
 * Adc Group Priority: Defines ADC group priority (not supported).
 * Adc Group Hardware Trigger Signal: Configures ADC hardware trigger edge settings (not configurable).
@@ -191,7 +185,9 @@ AdcHwTrigger
 .. image:: media_en/EB_17.png
     :align: center
 
-* Adc Group Hardware Trigger Source: Selects hardware trigger source (PWM0-11, Timer0-Timer5) for hardware trigger.
+* Adc Group Hardware Trigger Source: Selects hardware trigger source (PWM1-2, Timer0-Timer3) for hardware trigger.
+
+Some Timer hardware resources are occupied by system modules, see :ref:`Description <Description>`.
 
 AdcEcucPartitionRef
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -311,12 +307,8 @@ A reference configuration is shown in the figure above.
 Interface Call Flow Description
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When ADC operates in polling mode, a reference API call flow is illustrated below:
+When the ADC is running in polling mode, a sample interface call flow is shown in the diagram below. If the user enables "Adc Development Error Detection", note that the Adc_SetupResultBuffer interface should be called after the Adc_Init interface.
 
 .. image:: media_en/Adc_polling2.png
     :align: center
-
-
-Others
----------------------------------------------------------------------
 

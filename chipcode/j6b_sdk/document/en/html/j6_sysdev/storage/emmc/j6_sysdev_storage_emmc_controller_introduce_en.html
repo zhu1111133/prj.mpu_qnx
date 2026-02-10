@@ -46,7 +46,7 @@
   
   
   
-    <title>15.2.1. Controller</title>
+    <title>15.2.1. Controller Introduction</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 15.2.1. Controller </span>
+          <span class="md-header-nav__topic"> 15.2.1. Controller Introduction </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -290,7 +290,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -322,15 +322,15 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 15.2.1. Controller </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 15.2.1. Controller Introduction </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">15.2.1. Controller</a>
+      <a href="#" class="md-nav__link md-nav__link--active">15.2.1. Controller Introduction</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-controller-introduce-en--page-root" class="md-nav__link">15.2.1. Controller</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-controller-introduce-en--page-root" class="md-nav__link">15.2.1. Controller Introduction</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#specification" class="md-nav__link">15.2.1.1. Specification</a>
         </li>
@@ -340,7 +340,7 @@
         </li>
         <li class="md-nav__item"><a href="#phy" class="md-nav__link">15.2.1.4. PHY</a>
         </li>
-        <li class="md-nav__item"><a href="#asf-function-safety" class="md-nav__link">15.2.1.5. ASF Function safety</a>
+        <li class="md-nav__item"><a href="#asf-functional-safety" class="md-nav__link">15.2.1.5. ASF Functional Safety</a>
         </li></ul>
             </nav>
         </li>
@@ -422,6 +422,27 @@
       <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -450,6 +471,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -509,7 +537,7 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-controller-introduce-en--page-root" class="md-nav__link">15.2.1. Controller</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-controller-introduce-en--page-root" class="md-nav__link">15.2.1. Controller Introduction</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#specification" class="md-nav__link">15.2.1.1. Specification</a>
         </li>
@@ -519,7 +547,7 @@
         </li>
         <li class="md-nav__item"><a href="#phy" class="md-nav__link">15.2.1.4. PHY</a>
         </li>
-        <li class="md-nav__item"><a href="#asf-function-safety" class="md-nav__link">15.2.1.5. ASF Function safety</a>
+        <li class="md-nav__item"><a href="#asf-functional-safety" class="md-nav__link">15.2.1.5. ASF Functional Safety</a>
         </li></ul>
             </nav>
         </li>
@@ -532,9 +560,9 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="controller">
-<h1 id="j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-controller-introduce-en--page-root"><span class="section-number">15.2.1. </span>Controller<a class="headerlink" href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-controller-introduce-en--page-root" title="Link to this heading">¶</a></h1>
-<p>The MMC host controller is a hardware module used to manage data transfer and communication between MMC memory (embedded multimedia card) and the host device, and contains an MMC host controller on the j6x.</p>
+  <section id="controller-introduction">
+<h1 id="j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-controller-introduce-en--page-root"><span class="section-number">15.2.1. </span>Controller Introduction<a class="headerlink" href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-controller-introduce-en--page-root" title="Link to this heading">¶</a></h1>
+<p>The MMC host controller is a hardware module used to manage data transfer and communication between MMC memory (embedded multimedia card) and the host device, and the J6X chip contains an MMC host controller.</p>
 <section id="specification">
 <h2 id="specification"><span class="section-number">15.2.1.1. </span>Specification<a class="headerlink" href="#specification" title="Link to this heading">¶</a></h2>
 <ul>
@@ -574,8 +602,9 @@
 </pre></div>
 </div>
 </section>
-<section id="asf-function-safety">
-<h2 id="asf-function-safety"><span class="section-number">15.2.1.5. </span>ASF Function safety<a class="headerlink" href="#asf-function-safety" title="Link to this heading">¶</a></h2>
+<section id="asf-functional-safety">
+<h2 id="asf-functional-safety"><span class="section-number">15.2.1.5. </span>ASF Functional Safety<a class="headerlink" href="#asf-functional-safety" title="Link to this heading">¶</a></h2>
+<p>The controller has a built-in ASF functional safety module, which can capture some hardware errors that occur inside the controller.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">*</span> <span class="n">Transaction</span> <span class="n">Timeout</span> <span class="n">Monitoring</span>
 <span class="o">*</span> <span class="n">SD</span><span class="o">/</span><span class="n">eMMC</span> <span class="n">Protocol</span> <span class="n">Checking</span>
 <span class="o">*</span> <span class="n">Integrity</span> <span class="n">Checking</span>
@@ -634,7 +663,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

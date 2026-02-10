@@ -576,6 +576,12 @@ int64_t GenkeyExport(hb_st_key_type_test key_type_test)
 	if (key_type_test >= HB_ST_RSA2048_TEST) {
 		buflen = PAY_LOAD;
 		ret = hb_st_pubkey_read(key_ser, read_buf, buflen);
+		if (ret < 0 || ret > (int64_t)buflen) {
+			ret = -1;
+			ALOGE("%s %d\n\r", __func__, __LINE__);
+			goto __exit2;
+		}
+
 		buflen = ret;
 
 		key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + buflen);
@@ -855,6 +861,7 @@ int64_t DscriptionDirectImportTest()
 	if (ret <= 0) {
 		ALOGE("%s %d\n\r", __func__, __LINE__);
 		ret = -1;
+		goto __exit2;
 	}
 	ret = 0;
 

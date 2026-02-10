@@ -24,6 +24,12 @@ copy_rpu_bin () {
     if [ -z "$project_variant" ]; then # for ppj project"
         SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"
         SOURCE_RPU_APP_BIN_2B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
+        if [ "$CUSTOMER" = "ppj_fvg4" ]; then
+            SOURCE_RPU_APP_BIN_1BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1bb_b2.bin"
+            SOURCE_RPU_APP_BIN_2BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b2.bin"
+        elif [ "$CUSTOMER" = "cpj_jetour" ]; then
+            SOURCE_RPU_APP_BIN_1BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1bb_b2.bin"
+        fi
     elif [ "$hw_variant" = "1b" ]; then # customer hardware 1 box
         SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_${project_variant}.bin"
         SOURCE_RPU_APP_BIN_2B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
@@ -35,11 +41,11 @@ copy_rpu_bin () {
     SOURCE_RPU_APP_RECOVERY_BIN="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_recovery.bin"
     SOURCE_RPU_SBL_BIN="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_sbl.bin"
     SOURCE_RPU_SBL_PKG="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/sbl.pkg"
-    SOURCE_RPU_SBL_BIN_4GB="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_sbl_4GB.bin"
-    SOURCE_RPU_SBL_PKG_4GB="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/sbl_4GB.pkg"
 
     TARGET_RPU_APP_BIN_1B=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_1B_B0_V1.0.bin
     TARGET_RPU_APP_BIN_2B=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2B_B0_V1.0.bin
+    TARGET_RPU_APP_BIN_1BB2=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_1BB_B2_V1.0.bin
+    TARGET_RPU_APP_BIN_2BB2=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2BB_B2_V1.0.bin
     TARGET_RPU_APP_RECOVERY_BIN=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6E_Midtrim_A_recovery.bin
     TARGET_RPU_SBL_BIN=${PF_SDK_ROOT}/hbbin/mcubin/sbl/${BUILD_TYPE}/J6_BootLoader_DEBUG.bin
     TARGET_RPU_SBL_PKG=${PF_SDK_ROOT}/hbbin/mcubin/sbl/${BUILD_TYPE}/sbl.pkg
@@ -58,23 +64,22 @@ copy_rpu_bin () {
     #copy 2 box app bin
     copy_bin ${SOURCE_RPU_APP_BIN_2B} ${TARGET_RPU_APP_BIN_2B}
     copy_bin ${SOURCE_RPU_APP_BIN_2B} ${TARGET_CUST_APP_BIN_2B}
+
+    if [ "$CUSTOMER" = "ppj_fvg4" ]; then
+        copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
+        copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
+    elif [ "$CUSTOMER" = "cpj_jetour" ]; then
+        copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
+    fi
     
     copy_bin ${SOURCE_RPU_APP_RECOVERY_BIN} ${TARGET_RPU_APP_RECOVERY_BIN}
     copy_bin ${SOURCE_RPU_APP_RECOVERY_BIN} ${TARGET_CUST_APP_RECOVERY_BIN}
     
     #copy sbl bin and pkg file which supports both 1box amd 2 box
-    if [ "$SBL_VARIANT" = "2GB" ]; then
-        copy_bin ${SOURCE_RPU_SBL_BIN} ${TARGET_RPU_SBL_BIN}
-        copy_bin ${SOURCE_RPU_SBL_BIN} ${TARGET_CUST_SBL_BIN}
-        copy_bin ${SOURCE_RPU_SBL_PKG} ${TARGET_RPU_SBL_PKG}
-    elif [ "$SBL_VARIANT" = "4GB" ]; then
-        copy_bin ${SOURCE_RPU_SBL_BIN_4GB} ${TARGET_RPU_SBL_BIN}
-        copy_bin ${SOURCE_RPU_SBL_BIN_4GB} ${TARGET_CUST_SBL_BIN}
-        copy_bin ${SOURCE_RPU_SBL_PKG_4GB} ${TARGET_RPU_SBL_PKG}
-    else
-        echo "SBL VARIANT parameter value is invalid"
-        echo "SBL_VARIANT: $SBL_VARIANT"
-    fi
+    copy_bin ${SOURCE_RPU_SBL_BIN} ${TARGET_RPU_SBL_BIN}
+    copy_bin ${SOURCE_RPU_SBL_BIN} ${TARGET_CUST_SBL_BIN}
+    copy_bin ${SOURCE_RPU_SBL_PKG} ${TARGET_RPU_SBL_PKG}
+
 }
 copy_bin() {
     local source="$1"

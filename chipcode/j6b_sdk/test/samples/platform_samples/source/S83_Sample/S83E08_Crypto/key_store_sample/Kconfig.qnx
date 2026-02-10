@@ -1,4 +1,4 @@
-menu "key_store_sample"
+menu "key-store-sample"
 
 config HB_PKG_KEY_STORE_SAMPLE
     depends on HB_COMP_SAMPLE

@@ -43,9 +43,13 @@
 #include <variant.h>
 #include <hw/dma.h>
 #include "externs.h"
+
 #define dma_addr_t _dma_addr_t
 #include "osal.h"
 #undef dma_addr_t
+
+
+extern struct hb_powman_pm_ops uart_pm_ops;
 
 #ifndef DEV_8250				/* Can be defined in variant.h to override default */
 typedef struct dev_8250 {
@@ -114,5 +118,7 @@ void set_port(uintptr_t port, unsigned mask, unsigned data);
 int interrupt_event_handler(message_context_t * msgctp, int code, unsigned flags, void *handle);
 
 unsigned options(const int argc, char *argv[]);
+
+void ser_detach_intr(DEV_8250 *dev);
 
 #endif /* PROTO_H_ */

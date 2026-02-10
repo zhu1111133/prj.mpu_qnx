@@ -1,6 +1,6 @@
-U-Boot DTS Definition and Adaptation
+Uboot DTS Definition And Adaptation
 **************************************************
-The `$TOPDIR/uboot/arch/arm/dts/hobot-j6b-evm.dts` is our reference configuration for the J6 series chip U-Boot DTS. You may modify it according to the actual hardware board to generate a dedicated DTS file.
+The `$TOPDIR/uboot/arch/arm/dts/hobot-j6b-evm.dts` is our reference configuration for the J6 series chip Uboot DTS. You may modify it according to the actual hardware board to generate a dedicated DTS file.
 The reference DTS is as follows:
 
 .. code:: bash

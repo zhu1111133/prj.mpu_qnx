@@ -45,20 +45,20 @@ steps:
       VARIANT: ${{ parameters.VARIANT }}
 
 - ${{ if and(not(parameters.ARTIFACTORY_UPLOAD), eq(parameters.USE_BUILD_ARTIFACTS, true)) }}:
-  - template: ../../utils/download_and_prepare_build_artifacts.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
       ITEM_PATTERN: "compile_commands_combined.json"
 
-  - template: ../../utils/download_and_prepare_build_artifacts.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
       ITEM_PATTERN: "out.zip"
 
 - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
-  - template: ../../utils/download_and_prepare_release_artifacts.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_release_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
@@ -75,8 +75,13 @@ steps:
     source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
     echo Helix QAC full report for ${{parameters.QAC_VARIANT}}
     source /opt/python/sofa-cli/bin/activate
+    # Replace placeholder for .conan2 folder for whitelisting
+    sed -i "s|AGENT_HOME_DIR|$HOME|g" $(Build.Repository.LocalPath)/.std_tools_config/sca/qac/qac_config_common.json
     $(cli_command) qac full ${{parameters.QAC_VARIANT}} --cli-config-path $(cli_config_path) --no-use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
   displayName: QAC full check ${{parameters.QAC_VARIANT}}
+  env:
+    TERM: xterm-256color
+    TERMINFO: /etc/terminfo
 
 - script: |
     set -exo pipefail
@@ -93,9 +98,9 @@ steps:
   displayName: 'Teams Mapping for QAC summary report'
 
 - ${{ if and(parameters.VARIANT.qac.splunk_upload, not(parameters.ARTIFACTORY_UPLOAD)) }}:
-  - template: ../../utils/splunk_hec_uploader.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/splunk_hec_uploader.yml
     parameters:
-      condition: "or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))"
+      condition: "and(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule')))"
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       csv_paths: "$(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}/qacli-view-analysis.csv"
       index: "mpc4_hw_bsw_qac"
@@ -106,14 +111,14 @@ steps:
       custom_fields: >
         {\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}
 
-- template: ../../utils/publish_artifacts.yml
+- template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
   parameters:
     artifact_name: qac_full_${{parameters.QAC_VARIANT}}
     path: $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
     publish_on_fail: true
 
 - ${{ if eq(parameters.VARIANT.qac.artifactory_upload, true) }}:
-  - template: ../../utils/publish_artifacts_to_artifactory.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts_to_artifactory.yml
     parameters:
       source_file_pattern: "${{ parameters.QAC_VARIANT }}/**"
       target_repo_path: $(artifactory_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/qac/

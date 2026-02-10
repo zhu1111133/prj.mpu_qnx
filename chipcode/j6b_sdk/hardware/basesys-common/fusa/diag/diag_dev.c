@@ -65,7 +65,8 @@ extern uint16_t g_stl_run[ModuleDiag_KernelMax];
 static osal_list_head_t reject_result_list;
 static osal_list_head_t reject_empty_list;
 static osal_spinlock_t reject_spinlock;
-static int8_t inject_record_flag = (int8_t)0;
+static int8_t inject_record_flag[ModuleId_Max];
+
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
@@ -119,6 +120,7 @@ static inline struct file *__fcheck_files(struct files_struct *files, unsigned i
 {
     //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
     //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+    //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
     struct fdtable *fdt = rcu_dereference_raw(files->fdt);
     //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
     if (fd < fdt->max_fds) {
@@ -211,6 +213,9 @@ static int32_t diag_dev_open(struct inode *inode_t, struct file *file_t)
 }
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern int32_t fchm_code_detect_switch(uint16_t fchm_id, uint16_t fchm_err_code, int8_t on_off_flag);
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+extern int32_t fchm_code_get_enable(uint16_t fchm_id, uint16_t fchm_err_code);
+
 #ifdef __linux__
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern int32_t hobot_uio_unlock(uint16_t module_id);
@@ -268,6 +273,9 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
     int8_t location;
     uint32_t i = 0;
     struct diag_user_msg user_event;
+    struct inject_fusa_fg inj_fusa_fg;
+    uint64_t flags;
+    int32_t code_enable;
 
 #ifdef __QNX__
     if (cmd == (uint32_t)IOCS_SET_PERIOD_PERMIT) {
@@ -417,7 +425,21 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
         
     case IOCS_SET_INJECT_FLAG:
         //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-        inject_record_flag = (int8_t)1;
+        if (osal_copy_from_app(&inj_fusa_fg, (void __user *)arg, sizeof(struct inject_fusa_fg))) {
+            osal_pr_err("[INCJET_FALG] IOCS_SET_INJECT_FLAG copy from user error\n");
+            ret = -EINVAL;
+            break;
+        }
+        if (inj_fusa_fg.module_id >= (uint16_t)ModuleId_Max) {
+            osal_pr_err("[INCJET_FALG] wrong moduleid:%d\n", inj_fusa_fg.module_id);
+            break;
+        }
+        osal_spin_lock_irqsave(&reject_spinlock, &flags);
+        inject_record_flag[inj_fusa_fg.module_id] = inj_fusa_fg.get_inject_flag;
+        osal_spin_unlock_irqrestore(&reject_spinlock, &flags);
+        osal_pr_info("[INCJET_FALG] set moduleid:%d inject-flag to %d\n",
+            inj_fusa_fg.module_id,
+            inj_fusa_fg.get_inject_flag);
         break;
 
     case IOCS_NCF_COUNT_INFO:
@@ -527,7 +549,6 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
         }
 #endif
         break;
-
     case IOCS_ERRCODE_SWITCH:
         //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
         if (osal_copy_from_app(&stl_switch, (void __user *)arg, sizeof(struct switch_fchm_info))) {
@@ -537,6 +558,16 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
         }
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
         (void)fchm_code_detect_switch(stl_switch.fchm_id, stl_switch.fchm_err_code, (int8_t)stl_switch.switch_flag);
+        break;
+    case IOCS_CLEAR_ERRCODE_SWITCH:
+        //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+        if (osal_copy_from_app(&stl_switch, (void __user *)arg, sizeof(struct switch_fchm_info))) {
+            osal_pr_err("diag dev: IOCS_ERRCODE_SWITCH copy from user error\n");
+            ret = -EINVAL;
+            break;
+        }
+        //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+        ret = diag_fchm_detect_storm_judge(stl_switch.fchm_id, stl_switch.fchm_err_code, (int8_t)stl_switch.switch_flag);
         break;
 
     case IOCS_ERRCODE_ANS_CORE:
@@ -643,8 +674,7 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
         }
         record_info = diag_get_record_stl();
         if (record_info->stl_status[module_id].error_cnt == (uint8_t)0) {
-            osal_pr_err("diag dev: IOCS_GET_MODULE_ERR_INFO, please check! module_id(%d) dosn't config fchm code\n",
-                module_id);
+            osal_pr_err("diag dev: IOCS_GET_MODULE_ERR_INFO, please check! module_id(%d) dosn't config fchm code\n", module_id);
             break;
         }
         location = diag_get_stl_location(module_id);
@@ -652,10 +682,10 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
                 "# Module_id: %d\n"
                 "# Fchm_err_total_num: %d\n"
                 "# Stl_location: %s\n"
-                "%3s %6s %10s %10s %8s %13s %12s\n",
+                "%3s %6s %10s %10s %8s %13s %12s %15s %10s\n",
                 module_id, record_info->stl_status[module_id].error_cnt,
                 ((location == (int8_t)USER_SPACE_STL) ? "User space stl" : "Kernel space stl"),
-                "NO.", "FchmId", "FchmErrCode", "IntNum", "VM", "Level", "Selfcheck");
+                "NO.", "FchmId", "FchmErrCode", "IntNum", "VM", "Level", "Selfcheck" , "fusa-irq-storm" , "enable");
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
         //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
         //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
@@ -666,9 +696,11 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
             if_selfcheck_t = diag_get_selfcheck_by_errcode(module_error->fchm_id, module_error->fchm_err_code);
             partion_name = diag_dev_get_partion_name(partion_id);
             err_info = diag_get_info_by_errcode(module_error->fchm_id, module_error->fchm_err_code);
+            code_enable = fchm_code_get_enable(module_error->fchm_id, module_error->fchm_err_code);
             //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-            osal_pr_info("%3d %6d %8d %10u %12s %10s %12s %10d\n", i, module_error->fchm_id, module_error->fchm_err_code,
-                ncf_cnt, partion_name, ((level == (uint32_t)NCF_LEVEL) ? "NCF" : "CF"), ((if_selfcheck_t == (uint32_t)N) ? "N" : "Y"), (err_info->fusa_mask_cnt - 1));
+            osal_pr_info("%3d %6d %8d %10u %12s %10s %12s %15d %10d\n", i, module_error->fchm_id, module_error->fchm_err_code,
+                ncf_cnt, partion_name, ((level == (uint32_t)NCF_LEVEL) ? "NCF" : "CF"), ((if_selfcheck_t == (uint32_t)N) ? "N" : "Y"),
+                (err_info->fusa_mask_cnt - 1), code_enable);
             i++;
         }
         break;
@@ -717,7 +749,7 @@ void diag_inject_result_init(void)
     osal_list_head_init(&reject_result_list);
     osal_list_head_init(&reject_empty_list);
     osal_spin_init(&reject_spinlock);
-#define REJECT_RESULT_ALL    3000
+#define REJECT_RESULT_ALL    5000
     // For NCF
     //coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
@@ -739,10 +771,18 @@ int32_t diag_add_inject_result(uint16_t module_id, uint16_t event_id, uint8_t ev
     //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
     uint64_t flags;
 
-    if (inject_record_flag == (int8_t)0)
+    diag_debug_info("[%s, %d] add inject result, %d-%d-%d-%d (%d, %d)\n", __func__, __LINE__,
+        module_id, event_id, event_level, event_status, fchm_id, fchm_err_code);
+    if (module_id >= (uint16_t)ModuleId_Max)
         return 0;
     osal_spin_lock_irqsave(&reject_spinlock, &flags);
-        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    if (inject_record_flag[module_id] == (int8_t)0 || event_level == (uint8_t)CF_LEVEL) {
+        osal_spin_unlock_irqrestore(&reject_spinlock, &flags);
+        return 0;
+    }
+    if (event_status == (uint8_t)EventStaSuccess)
+        inject_record_flag[module_id] = (int8_t)0;
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     if (!osal_list_empty(&reject_empty_list)) {
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
         //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
@@ -792,13 +832,15 @@ int8_t diag_get_inject_result(uint16_t module_id, uint16_t event_id, uint8_t eve
                 osal_list_del(&result_record->list);
                 osal_list_add_tail(&result_record->list, &reject_empty_list);
                 osal_spin_unlock_irqrestore(&reject_spinlock, &flags);
+                diag_debug_info("[%s, %d]get ncf inject succ, %d-%d-%d-%d (%d, %d)\n", __func__, __LINE__,
+                    module_id, event_id, event_level, event_status, fchm_id, fchm_err_code);
                 return 0;
             }
         }
         osal_spin_unlock_irqrestore(&reject_spinlock, &flags);
-        diag_debug_info("[%s, %d]get ncf inject, %d-%d-%d-%d (%d, %d)\n", __func__, __LINE__,
+        diag_debug_info("[%s, %d]get ncf inject failed, %d-%d-%d-%d (%d, %d)\n", __func__, __LINE__,
             module_id, event_id, event_level, event_status, fchm_id, fchm_err_code);
-    } else { // CF check cf_time_1
+    } else if (event_level == (uint8_t)CF_LEVEL) { // CF check cf_time_1
         ret = regmap_read(inject_map, 0x0, (unsigned int *)&cf_info_1);
         if (cf_info_1.FchmId != fchm_id || cf_info_1.ErrCode != fchm_err_code) {
             diag_debug_info("[%s, %d]get cf fchm_code, get (%d, %d), true (%d, %d)\n", __func__, __LINE__,
@@ -809,14 +851,24 @@ int8_t diag_get_inject_result(uint16_t module_id, uint16_t event_id, uint8_t eve
         ret = regmap_read(inject_map, 0x10, (unsigned int *)&cf_info_2);
         if (cf_info_1.FchmId != fchm_id || cf_info_1.ErrCode != fchm_err_code ||
                 cf_info_1.ModuleId != module_id || cf_info_2.EventId != event_id) {
-            diag_debug_info("[%s, %d]get cf module/event, get (%d, %d), true (%d, %d), get moduleid:%d,true moduleid:%d, get eventid；%d, true eventid:%d\n", __func__, __LINE__,
-                cf_info_1.FchmId, cf_info_1.ErrCode, fchm_id, fchm_err_code, cf_info_1.ModuleId, module_id, cf_info_2.EventId, event_id);
+            diag_debug_info("[%s, %d]get cf module/event, get (%d, %d), true (%d, %d), get moduleid:%d,true moduleid:%d, get eventid；%d, true eventid:%d, event_status:%d\n", __func__, __LINE__,
+                cf_info_1.FchmId, cf_info_1.ErrCode, fchm_id, fchm_err_code, cf_info_1.ModuleId, module_id, cf_info_2.EventId, event_id, event_status);
             return -3;
         }
+        /* After the read operation is completed, clear the SRAM values
+         * to prevent retrieving the values injected by the previous command.
+        */
+        if (event_status == (uint8_t)EventStaSuccess) {
+            regmap_write(inject_map, 0xc, 0);
+            regmap_write(inject_map, 0x10, 0);
+        }
         return 0;
+    } else {
+        osal_pr_err("[%s, %d] illegal event_status %d", __func__, __LINE__, event_status);
     }
     return -1;
 }
+
 
 #ifdef __linux__
 static int32_t diag_dev_res_init(void)

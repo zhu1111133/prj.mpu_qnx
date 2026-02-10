@@ -116,12 +116,10 @@ struct ddr_sys_para {
 				uint8_t *cs_num, uint8_t *swap_type, uint8_t *board_ddr_num);
 	uint8_t (*sys_get_inline_ecc)(uint32_t input_inline_ecc);
 	int8_t (*sys_get_ssmod)(union ddr_ssmod_cfg *ssmod_cfg_para);
-	int32_t (*sys_get_ddr_check_config)(uint32_t* max_fail_cnt,
-					    uint32_t* check_range_num,
-					    uint32_t** offset_array,
-					    uint32_t* array_size);
-	int32_t (*sys_ddr_check_max_fail_callback)(uint32_t fail_cnt);
-	int8_t reserved1[32 - 28];
+	int8_t (*sys_get_misc_config)(uint32_t *p_misc_flag);
+#if defined(CONFIG_SIGIB)
+	int32_t (*sys_get_asild_region_size)(uint64_t *size);
+#endif
 };
 
 struct ddr_config_para {

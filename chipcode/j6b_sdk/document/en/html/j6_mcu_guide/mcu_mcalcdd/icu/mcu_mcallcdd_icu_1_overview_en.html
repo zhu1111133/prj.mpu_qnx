@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.9. </span>Icu User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -419,7 +419,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -475,7 +475,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -489,7 +489,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -501,6 +501,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -593,7 +600,7 @@
 <li><p>The J6 MCU ICU module depends on several other modules: MCU, PORT, and EcuC.</p></li>
 <li><p>The ICU driver depends on the system clock, pre-divider, and PLL. Therefore, the length of the ICU timer scale depends on the clock settings in the MCU module.</p></li>
 <li><p>The ICU driver is not responsible for setting the global clock, global pre-divider, and PLL registers during initialization. This must be done by the MCU module. The ICU driver only configures local (ICU peripheral-specific) clocks, pre-dividers, etc.</p></li>
-<li><p>The ICU driver uses interrupts, so it depends on the OS for configuring the interrupt source. The OS will only provide callback function.</p></li>
+<li><p>The ICU driver uses interrupts, so it depends on the OS for configuring the interrupt source. The ICU driver will only provide callback function.</p></li>
 <li><p>The ICU driver will not be responsible for setting the registers associated with interrupts in its Init function. The overall allocation and activation of the interrupt system are managed by the operating system.</p></li>
 <li><dl class="simple">
 <dt>Module PORT:</dt><dd><ul>
@@ -602,8 +609,7 @@
 </dd>
 </dl>
 </li>
-<li><p>The ICU driver will report wake-up interrupts to the EcuM.</p></li>
-<li><p>ICU supports multi-core operation and can be configured using the EB tool.</p></li>
+<li><p>ICU supports multi-core operation and can be configured using the EB tool  <a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#icu-multicore-cfg"><span class="std std-ref">ICU Multicore Cfg</span></a>.</p></li>
 </ul>
 </section>
 <section id="file-structure">
@@ -643,31 +649,29 @@
 </section>
 <section id="description">
 <h2 id="description"><span class="section-number">3.9.2.3. </span>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
-<p>The ICU module described in this document is a software submodule based on the J6X chip solution, which belongs to the basic service software in the entire system. In the overall design of J6X, the ICU software mainly abstracts and manages the hardware with input capture properties in the system, and the hardware layer IP involves PWM and GPIO hardware. So the entire ICU software is divided into four components: ICU SWS driver, ICU Lowlevel driver, PWM icu driver and GPIO icu driver.</p>
+<p>The ICU module described in this document is a software submodule based on the J6X chip solution, which belongs to the basic service software in the entire system. In the overall design of J6X, the ICU software mainly abstracts and manages the hardware with input capture properties in the system, and the hardware layer IP involves PWM and GPIO hardware. So the entire ICU software is divided into four components: ICU SWS driver, ICU Lowlevel driver, PWM ICU driver and GPIO ICU driver.</p>
 <ul class="simple">
 <li><p>ICU SWS driver: AUTOSAR ICU MCAL layer code, providing ICU API to business layer</p></li>
 <li><p>ICU Lowlevel driver: ICU intermediate layer code, unified management of PWM GPIO PPS hardware code</p></li>
-<li><p>PWM icu driver: Encapsulate PWM input capture mode</p></li>
-<li><p>GPIO icu driver: Encapsulate GPIO input interrupt mode</p></li>
+<li><p>PWM ICU driver: Encapsulate PWM input capture mode</p></li>
+<li><p>GPIO ICU driver: Encapsulate GPIO input interrupt mode</p></li>
 </ul>
 <p>The hardware involves two IPs: PWM and GPIO.</p>
-<ul class="simple">
-<li><p>Pwm IP:</p></li>
-</ul>
+<p>Pwm IP:</p>
 <p>J6B has one PWM, each PWM IP has two channels. The PWM hardware channels can be configured in input capture mode via software.</p>
 <p>When the PWM channel is used as the input capture mode, the hardware has the following main features:</p>
 <ul class="simple">
-<li><p>1.When the target edge or pulse type is captured, it will trigger an irq requset or dma req</p></li>
-<li><p>2.Support target edge capture, rising edge, falling edge, and dual edge</p></li>
-<li><p>3.Support target pulse capture, high-level pulse, and low-level pulse</p></li>
-<li><p>4.Support timestamp capture</p></li>
-<li><p>5.Support edge counting</p></li>
-<li><p>6.Support generating an irq req or dma req at a specified number of edge occurrences</p></li>
-<li><p>7.Support hardware trigger pulse output</p></li>
-<li><p>8.Each channel has its own independent clock division register</p></li>
-<li><p>9.All channels share one interrupt</p></li>
-<li><p>GPIO IP:</p></li>
+<li><p>When the target edge or pulse type is captured, it will trigger an IRQ request or DMA request</p></li>
+<li><p>Support target edge capture, rising edge, falling edge, and dual edge</p></li>
+<li><p>Support target pulse capture, high-level pulse, and low-level pulse</p></li>
+<li><p>Support timestamp capture</p></li>
+<li><p>Support edge counting</p></li>
+<li><p>Support generating an irq req or dma req at a specified number of edge occurrences</p></li>
+<li><p>Support hardware trigger pulse output</p></li>
+<li><p>Each channel has its own independent clock division register</p></li>
+<li><p>All channels share one interrupt</p></li>
 </ul>
+<p>GPIO IP:</p>
 <p>Each channel supports capturing rising and falling edges, both edges, and triggering an interrupt.</p>
 </section>
 </section>
@@ -719,7 +723,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

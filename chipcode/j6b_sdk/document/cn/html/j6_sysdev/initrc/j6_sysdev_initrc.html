@@ -401,6 +401,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -429,6 +450,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -519,7 +547,7 @@
 <section id="id2">
 <h1 id="id2"><span class="section-number">17.2. </span>启动命令<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h1>
 <p>-f指定解析的init_qnx.rc路径。
--m指令是否打开secpol的typeid配置，0不打开1打开。需要注意的是，如果需要将secpol彻底关闭，hobot-j6e.build中的secpolgenerate注释，并且将init_qnx.rc中的secpolpush关闭。
+-m指令是否打开secpol的typeid配置，0不打开1打开。需要注意的是，如果需要将secpol彻底关闭，hobot-j6x.build中的secpolgenerate注释，并且将init_qnx.rc中的secpolpush关闭。
 -s指定内存监控类型。
 -s 0对系统free mem进行监控，低于阈值报警，目前阈值设置为500MB，默认开启。
 -s 1在mode 0的基础上对free mem，每隔1s进行log记录，log位于/log/mem/sys/mem.log。
@@ -556,14 +584,14 @@ echo "stop all 1" &gt; /dev/service_ctl # 停止所有模块的运行,停止前�
 <section id="id5">
 <h1 id="id5"><span class="section-number">17.5. </span>脚本内后台进程监控<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h1>
 <p>限制：脚本内的进程必须后台运行，同时只支持脚本内拉起一个进程；进程属性的配置不支持配置在脚本内监控进程的场景，例如affinity和sched属性，不应该添加在这种场景。</p>
-<p>使用说明：在自己原有的脚本基础上，将$!写入到/tmp/initrc.pid</p>
+<p>使用说明：在自己原有的脚本基础上，将$!写入到/tmp/initrc/$$.pid</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#!/bin/bash
 
 echo "Enter demo.sh"
 demo &amp;
 
 pid=$!
-echo "$pid" &gt; /tmp/initrc.pid
+echo "$pid" &gt; /tmp/initrc/$$.pid
 </pre></div>
 </div>
 <p>init_qnx.rc中根据上述进程必须后台运行的原则，这里脚本本身需要添加oneshot属性。initrc会将后台进程调整为非oneshot</p>
@@ -588,7 +616,7 @@ echo "$pid" &gt; /tmp/initrc.pid
 像regmap，interrupt等基础功能，Kill后将影响系统地正常运行。
 例如涉及到集成了诊断的进程，不建议对其进行Kill操作，否则将重新进行开机自检。
 具体地，以下服务可以Kill掉做测试：
-wdtkick，hb_a78_sbist，dumper，videosys，bpu，log相关，ddr_monitor，screen_service，rtc，pps，global_time。</p>
+wdtkick，dumper，videosys，bpu，log相关，ddr_monitor，screen_service，rtc，pps，global_time。</p>
 </section>
 
 

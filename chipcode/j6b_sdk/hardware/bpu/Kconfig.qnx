@@ -13,6 +13,7 @@ config HB_PKG_BPU
     select HB_PKG_LIBOF
     select HB_PKG_LIBFUSA
     select HB_PKG_ION_CLIENT
+    select HB_PKG_LIBHB_POWMAN
     bool "Build bpu Driver"
     default y
 

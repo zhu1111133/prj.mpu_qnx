@@ -71,15 +71,9 @@ Suppose we want the main domain to access the AON region:
 1. Locate from the figure that the AON region is directly protected by MCU_APB0_APB0_FW. 
 2. The access from the main domain must first pass through MCU_APB0_AXI3_FW.
 
-Therefore, in order for the main domain to access the AON region, **each of the mentioned Firewalls must use a region to control the AON address space and configure it to allow access from the main domain**. If any permission is not granted, access from the main domain will be denied.
+Therefore, in order for the main domain to access the AON region, each of the mentioned Firewalls must use a region to control the AON address space and configure it to allow access from the main domain. If any permission is not granted, access from the main domain will be denied.
 
 
-
-.. attention::
-
-    By default, the MCU has permission to access the entire MCU address space. The main domain does **not** have permission to access the MCU address space.
-
-    In Horizon's software version, the MCU SRAM is typically divided by Firewall into read-only and read-write areas for the main domain. The read-only area is usually used only by the MCU (as defined in the linker script); the read-write area is typically for data exchange with the main domain (as defined in the linker script).
 
 
 File Structure

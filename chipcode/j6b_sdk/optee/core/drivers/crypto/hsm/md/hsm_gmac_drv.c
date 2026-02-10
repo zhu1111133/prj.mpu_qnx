@@ -24,6 +24,7 @@
 #include <hsm_crypto_ipc.h>
 
 #include <hb_km_secure_key.h>
+#include "hsm_ipc_service.h"
 
 static TEE_Result hsm_gmac_ipc_request(Hsm_MsgSrvType *gmac_msg, Hsm_OneShot *Req, uint8_t *msg, uint32_t msg_len, uint8_t *mac, uint32_t *mac_len)
 {
@@ -31,10 +32,21 @@ static TEE_Result hsm_gmac_ipc_request(Hsm_MsgSrvType *gmac_msg, Hsm_OneShot *Re
 	Hsm_CryptoReply *reply_msg = NULL;
 	paddr_t data_phys = 0;
 	paddr_t digest_phys = 0;
+#ifdef DDR_CACHE_COHERENCY
+	uint8_t mac_tmp[64] __attribute__((aligned(64))) = {0};
+#else
+	void *mac_tmp = NULL;
+#endif /* DDR_CACHE_COHERENCY */
+
+#ifdef DDR_CACHE_COHERENCY
+	memcpy(mac_tmp, mac, *mac_len);
+#else
+	mac_tmp = mac;
+#endif /* DDR_CACHE_COHERENCY */
 
 	data_phys = virt_to_phys((void *)msg);
 
-	digest_phys = virt_to_phys((void *)mac);
+	digest_phys = virt_to_phys((void *)mac_tmp);
 
 	Req->SrcPhyaddr = data_phys;
 	Req->SrcLength = msg_len;
@@ -45,7 +57,7 @@ static TEE_Result hsm_gmac_ipc_request(Hsm_MsgSrvType *gmac_msg, Hsm_OneShot *Re
 	Req->KeyId = (uint32_t)hobot_km_trans_opteekeyid2hsmkeyid(Req->KeyId);
 
 	cache_operation(TEE_CACHECLEAN, msg, msg_len);
-	cache_operation(TEE_CACHEFLUSH, mac, *mac_len);
+	cache_operation(TEE_CACHEFLUSH, mac_tmp, *mac_len);
 
 	ret = hsm_crypto_ipc(gmac_msg, &reply_msg);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -55,9 +67,13 @@ static TEE_Result hsm_gmac_ipc_request(Hsm_MsgSrvType *gmac_msg, Hsm_OneShot *Re
 		goto out;
 	}
 
-	cache_operation(TEE_CACHEINVALIDATE, mac, *mac_len);
+	cache_operation(TEE_CACHEINVALIDATE, mac_tmp, *mac_len);
 
 	*mac_len = reply_msg->OutLen;
+
+#ifdef DDR_CACHE_COHERENCY
+	memcpy(mac, mac_tmp, *mac_len);
+#endif /* DDR_CACHE_COHERENCY */
 
 out:
 	return ret;

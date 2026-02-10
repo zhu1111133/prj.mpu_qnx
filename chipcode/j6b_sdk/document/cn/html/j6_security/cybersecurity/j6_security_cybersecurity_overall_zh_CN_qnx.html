@@ -236,6 +236,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../index.html" class="md-nav__link">J6X信息安全指导手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -865,7 +872,7 @@
 <section id="id5">
 <h2 id="id5"><span class="section-number">1.2.1. </span>系统架构<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>从安全角度，J6的系统架构如下图所示：</p>
-<img alt="" class="align-center" src="../../_images/image312.png"/>
+<img alt="" class="align-center" src="../../_images/image34.png"/>
 <p>其中，J6分为3个Security等级，从高到低分别定义如下：</p>
 <img alt="" class="align-center" src="../../_images/secure_level.png"/>
 <p>详解如下：</p>
@@ -884,10 +891,10 @@
 <td><p>HSM是一个独立的安全子系统，HSM和HSM Firmware是J6的可信根。HSM无法被外部访问，仅通过IPC接受外部安全服务申请。</p></td>
 </tr>
 <tr class="row-odd"><td><p>Secure Domain</p></td>
-<td><p>Secure Domain是HSM外部的secure world。包括处于secure态的A78处理器，MCU的R52+处理器，其他配置为Secure的Master，slave，安全firmware和OS等。</p></td>
+<td><p>Secure Domain是HSM外部的secure world。包括处于secure态的Acore处理器，MCU的R52+处理器，其他配置为Secure的Master，slave，安全firmware和OS等。</p></td>
 </tr>
 <tr class="row-even"><td><p>Non-Secure Domain</p></td>
-<td><p>Non-Secure Domain是HSM外部的Normal world。包括处于Non-Secure态的A78处理器，其他配置为Non-Secure的Master，slave，非安全的firmware和OS等。</p></td>
+<td><p>Non-Secure Domain是HSM外部的Normal world。包括处于Non-Secure态的Acore处理器，其他配置为Non-Secure的Master，slave，非安全的firmware和OS等。</p></td>
 </tr>
 </tbody>
 </table>
@@ -1019,7 +1026,7 @@
 <h2 id="id10"><span class="section-number">1.3.2. </span>启动模式<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
 <section id="bootmode1">
 <h3 id="bootmode1"><span class="section-number">1.3.2.1. </span>BootMode1<a class="headerlink" href="#bootmode1" title="Link to this heading">¶</a></h3>
-<img alt="" class="align-center" src="../../_images/image75.png"/>
+<img alt="" class="align-center" src="../../_images/image72.png"/>
 <p>BootMode1是标准的启动方式：</p>
 <p>1.HSM Boot ROM引导HSM Firmware。</p>
 <p>2.HSM Firmware引导Host SBL。</p>
@@ -1027,7 +1034,7 @@
 </section>
 <section id="bootmode3">
 <h3 id="bootmode3"><span class="section-number">1.3.2.2. </span>BootMode3<a class="headerlink" href="#bootmode3" title="Link to this heading">¶</a></h3>
-<img alt="" class="align-center" src="../../_images/image85.png"/>
+<img alt="" class="align-center" src="../../_images/image82.png"/>
 <p>BootMode3是一种旁路HSM Firmware的启动方式：</p>
 <p>1.HSM Boot ROM引导Host SBL。</p>
 <p>结合上述启动介质章节内容，BootMode3可细分为BootMode3.F和BootMode3.S。需要注意的是，由于HSM Firmware被旁路，因此引导Host SBL一定是Non-Secure Mode。</p>
@@ -1037,7 +1044,7 @@
 <h2 id="id11"><span class="section-number">1.3.3. </span>各级校验<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
 <img alt="" class="align-center" src="../../_images/j6b_secureboot.png"/>
 <ol class="arabic simple">
-<li><p>bootrom 加载IVT和HSCP，并使用hck对其进行认证；bootrom加载hsmfw，并使用HRK对其进行解密和验证。</p></li>
+<li><p>bootrom 加载IVF、IVT和HSCP，并使用hck对其进行认证。bootrom加载hsmfw，并使用HRK对其进行解密和验证。</p></li>
 <li><p>hsmfw加载FPT，并使用hck对其进行认证；hsmfw加载keyimage，并使用HUK对其进行解密认证。</p></li>
 <li><p>hsmfw加载sbl，并使用huk对其进行解密认证。</p></li>
 <li><p>sbl加载mcu fw，并使用huk对其进行解密认证。</p></li>
@@ -1204,7 +1211,7 @@
 <li><p>Freeze Service：main reset、power down等。</p></li>
 <li><p>Fusa：上报ncf、错误注入等。</p></li>
 <li><p>A/B/R Slot：A 、B、 Recovery slot管理切换。</p></li>
-<li><p>secure boot：KeyImage加载，引导sbl启动，支持usb、uart 启动。</p></li>
+<li><p>secure boot：KeyImage加载，引导sbl启动，支持can、uart 启动。</p></li>
 <li><p>secure debug：hsm和host侧鉴权打开。</p></li>
 <li><p>provision：产线工具，包括：客户eFuse灌装、HsmFw/KeyImage等固件升级。</p></li>
 </ol>

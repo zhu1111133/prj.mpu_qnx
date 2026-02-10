@@ -298,10 +298,14 @@
         <li class="md-nav__item"><a href="#acoreboot-related-functions" class="md-nav__link">1.6.2.8. Acoreboot Related Functions:</a>
         </li>
         <li class="md-nav__item"><a href="#housekeeping" class="md-nav__link">1.6.2.9. HouseKeeping服务：</a>
+        </li></ul>
+            </nav>
         </li>
-        <li class="md-nav__item"><a href="#add-files-to-the-compilation-path" class="md-nav__link">1.6.2.10. Add files to the compilation path</a>
+        <li class="md-nav__item"><a href="#adding-new-functionality" class="md-nav__link">1.6.3. Adding New Functionality</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#add-files-to-the-compilation-path" class="md-nav__link">1.6.3.1. Add files to the compilation path</a>
         </li>
-        <li class="md-nav__item"><a href="#add-other-functions" class="md-nav__link">1.6.2.11. Add other functions</a>
+        <li class="md-nav__item"><a href="#add-other-functions" class="md-nav__link">1.6.3.2. Add other functions</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -321,6 +325,13 @@
     
     
       <a href="#existing-function-description" class="md-nav__link">1.6.2. Existing Function Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#adding-new-functionality" class="md-nav__link">1.6.3. Adding New Functionality</a>
       
     
     </li></ul>
@@ -350,7 +361,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_mcu_8_flash_usage_en.html" class="md-nav__link">1.10. Summary of J6X Flash Usage</a>
+      <a href="j6_sysdev_mcu_8_flash_usage_en.html" class="md-nav__link">1.10. J6X Flash Usage Summary</a>
       
     
     </li>
@@ -373,7 +384,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       
     
     </li></ul>
@@ -383,6 +394,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -465,10 +483,14 @@
         <li class="md-nav__item"><a href="#acoreboot-related-functions" class="md-nav__link">1.6.2.8. Acoreboot Related Functions:</a>
         </li>
         <li class="md-nav__item"><a href="#housekeeping" class="md-nav__link">1.6.2.9. HouseKeeping服务：</a>
+        </li></ul>
+            </nav>
         </li>
-        <li class="md-nav__item"><a href="#add-files-to-the-compilation-path" class="md-nav__link">1.6.2.10. Add files to the compilation path</a>
+        <li class="md-nav__item"><a href="#adding-new-functionality" class="md-nav__link">1.6.3. Adding New Functionality</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#add-files-to-the-compilation-path" class="md-nav__link">1.6.3.1. Add files to the compilation path</a>
         </li>
-        <li class="md-nav__item"><a href="#add-other-functions" class="md-nav__link">1.6.2.11. Add other functions</a>
+        <li class="md-nav__item"><a href="#add-other-functions" class="md-nav__link">1.6.3.2. Add other functions</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -494,7 +516,7 @@
 </div>
 <section id="compilation-description">
 <h2 id="compilation-description"><span class="section-number">1.6.1. </span>Compilation Description<a class="headerlink" href="#compilation-description" title="Link to this heading">¶</a></h2>
-<p>Refer to <a class="reference internal" href="j6_sysdev_mcu_0_build_en.html#section-build"><span class="std std-ref">MCU complile environment installation illustratation</span></a>.</p>
+<p>Refer to <a class="reference internal" href="j6_sysdev_mcu_0_build_en.html"><span class="doc">MCU Code Compilation Guide</span></a>.</p>
 </section>
 <section id="existing-function-description">
 <h2 id="existing-function-description"><span class="section-number">1.6.2. </span>Existing Function Description<a class="headerlink" href="#existing-function-description" title="Link to this heading">¶</a></h2>
@@ -620,12 +642,16 @@
 </div>
 <p>This service is critical; its absence will cause issues with Acore’s startup.</p>
 </section>
+</section>
+<section id="adding-new-functionality">
+<h2 id="adding-new-functionality"><span class="section-number">1.6.3. </span>Adding New Functionality<a class="headerlink" href="#adding-new-functionality" title="Link to this heading">¶</a></h2>
+<p>To add specific functionalities based on a Lite image, you first need to include the relevant function files in the compilation path of the corresponding configuration file, and then invoke the related functional functions.</p>
 <section id="add-files-to-the-compilation-path">
-<h3 id="add-files-to-the-compilation-path"><span class="section-number">1.6.2.10. </span>Add files to the compilation path<a class="headerlink" href="#add-files-to-the-compilation-path" title="Link to this heading">¶</a></h3>
+<h3 id="add-files-to-the-compilation-path"><span class="section-number">1.6.3.1. </span>Add files to the compilation path<a class="headerlink" href="#add-files-to-the-compilation-path" title="Link to this heading">¶</a></h3>
 <p>You need to add the required compilation paths to the corresponding YAML file. Please refer to the following for guidance: <a class="reference internal" href="j6_sysdev_mcu_0_build_en.html#section-change-build"><span class="std std-ref">Adding/Modifying MCU Image Compilation</span></a> chapter.</p>
 </section>
 <section id="add-other-functions">
-<h3 id="add-other-functions"><span class="section-number">1.6.2.11. </span>Add other functions<a class="headerlink" href="#add-other-functions" title="Link to this heading">¶</a></h3>
+<h3 id="add-other-functions"><span class="section-number">1.6.3.2. </span>Add other functions<a class="headerlink" href="#add-other-functions" title="Link to this heading">¶</a></h3>
 <p>After the required code path has been added to the compilation path, you can call the corresponding functions—including both Horizon-provided driver functions and your own custom functions—by simply declaring or including the appropriate .h file.</p>
 </section>
 </section>
@@ -678,7 +704,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

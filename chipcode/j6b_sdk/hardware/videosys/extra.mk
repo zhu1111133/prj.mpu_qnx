@@ -23,6 +23,7 @@ EXTRA_SRCVPATH += $(PROJECT_ROOT)/../osal/linux_compat
 # EXTRA_SRCVPATH += $(PROJECT_ROOT)/../osal/linux_compat/regmap/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-common/include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/libof/include
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/libhb_powman/include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/helper
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/sysfs
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/ion_client/inc

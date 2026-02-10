@@ -47,7 +47,7 @@ stages:
     - unittests_${{ parameters.VARIANT.name }}
   condition: succeeded()
   variables:
-    - template: ../../../../vars/global_variables.yml
+    - template: /.pipelines/vars/global_variables.yml
 
   jobs:
 
@@ -61,7 +61,7 @@ stages:
       condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
       steps:
       - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-      - template: ../../jobs/coverage/coverage.yml
+      - template: /.pipelines/lib/custom/jobs/coverage/coverage.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           COVERAGE_VARIANT: ${{ coverage_variant }}
@@ -80,7 +80,7 @@ stages:
     container: default_image
     condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
     steps:
-    - template: ../../jobs/coverage/generate_summary_ut_and_coverage.yml
+    - template: /.pipelines/lib/custom/jobs/coverage/generate_summary_ut_and_coverage.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
         ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverage.artifactory_upload }}
@@ -98,7 +98,7 @@ stages:
                 or(eq(variables['Build.Reason'], 'Manual'),
                    eq(variables['Build.Reason'], 'Schedule')))"
     steps:
-    - template: ../../jobs/utils/generate_splunk_reports.yml
+    - template: /.pipelines/lib/custom/jobs/utils/generate_splunk_reports.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
         ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverage.artifactory_upload }}
@@ -117,6 +117,7 @@ stages:
         succeeded('generate_ut_and_coverage_splunk_reports'),
         eq(${{ parameters.VARIANT.coverage.splunk_upload }}, true),
         eq(${{ parameters.VARIANT.coverage.artifactory_upload }}, false),
+        eq(variables['Build.SourceBranch'], 'refs/heads/develop'),
         or(
           eq(variables['Build.Reason'], 'Manual'),
           eq(variables['Build.Reason'], 'Schedule')
@@ -130,7 +131,7 @@ stages:
           path: $(Build.Repository.LocalPath)/build/splunk_reports
         displayName: Download UT and coverage artifacts
 
-      - template: ../../../sofa/jobs/utils/splunk_hec_uploader.yml
+      - template: /.pipelines/lib/sofa/jobs/utils/splunk_hec_uploader.yml
         parameters:
           USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
           csv_paths: "$(Build.Repository.LocalPath)/build/splunk_reports/unittest/gtest_splunk.csv"
@@ -142,7 +143,7 @@ stages:
           custom_fields: >
             {\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}
 
-      - template: ../../../sofa/jobs/utils/splunk_hec_uploader.yml
+      - template: /.pipelines/lib/sofa/jobs/utils/splunk_hec_uploader.yml
         parameters:
           USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
           csv_paths: "$(Build.Repository.LocalPath)/build/splunk_reports/coverage/c1/coco_c1.csv,$(Build.Repository.LocalPath)/build/splunk_reports/coverage/mcdc/coco_mcdc.csv,$(Build.Repository.LocalPath)/build/splunk_reports/coverage/c0/coco_c0.csv"

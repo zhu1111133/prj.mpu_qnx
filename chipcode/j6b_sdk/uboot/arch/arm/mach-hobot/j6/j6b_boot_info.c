@@ -81,7 +81,9 @@ void print_sci_boot_flags(void)
 	debug("boot_flags.fdt_feat %s\n", boot_flags_p->fdt_feat);
 	debug("boot_flags.pxe_label %s\n", boot_flags_p->pxe_label);
 
-	for (i = 0; i < 2; i++) {
+	for (i = 0; i < J6X_CFG_MAX_DDR_BANK; i++) {
+		if (boot_flags_p->ddr_bank[i].size == 0)
+			break;
 		debug("ddr_bank[%d].start = %llx\n", i, boot_flags_p->ddr_bank[i].start);
 		debug("ddr_bank[%d].size = %llx\n", i, boot_flags_p->ddr_bank[i].size);
 		debug("ddr_bank[%d].info = %x\n", i, boot_flags_p->ddr_bank[i].info);

@@ -27,8 +27,8 @@ pr: none
 
 variables:
   - group: technical-user-credentials
-  - template: ../vars/global_variables.yml
-  - template: ../vars/containers.yml
+  - template: /.pipelines/vars/global_variables.yml
+  - template: /.pipelines/vars/containers.yml
   - name: artifactory_path_base
     value: "mcubin/test/$(Build.BuildNumber)"
 
@@ -177,7 +177,7 @@ stages:
             displayName: 'Copy MCU binaries and stage for Artifactory upload'
 
           # Upload to Artifactory using the template
-          - template: ../lib/sofa/jobs/utils/publish_artifacts_to_artifactory.yml
+          - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts_to_artifactory.yml
             parameters:
               source_file_pattern: "$(artifactory_path_base)/*"
               target_repo_path: "mpc4-conan-temp-local/"

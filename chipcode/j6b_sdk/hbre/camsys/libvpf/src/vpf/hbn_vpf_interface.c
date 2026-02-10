@@ -3586,9 +3586,9 @@ hobot_status hbn_vflow_create(hbn_vflow_handle_t *vflow_fd)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto err2;
 	}
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	vflow->magic_id = (hbn_vflow_handle_t)FLOW_FD_TRANS_MAGIC((vflow->flow_id));
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	*vflow_fd = (hbn_vflow_handle_t)FLOW_FD_TRANS_MAGIC((vflow->flow_id));
 
 	vpf_log("flowid %d done\n", vflow->flow_id);
@@ -3625,7 +3625,7 @@ err:
 hobot_status hbn_vflow_create_pipeline(hbn_vflow_handle_t *vflow_fd, uint32_t id)
 {
 	int32_t ret;
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	*vflow_fd = (hbn_vflow_handle_t)(PIPELINE_MAGIC_NUM << 8 | id);
 	ret = hbn_vflow_create(vflow_fd);
 	if (ret < 0) {

@@ -269,11 +269,12 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
             // clone() update A/B bootChain
             ret = this->m_driveUpdate.clone();
         }
-        if (ret) {
-            // we need to update norflash bak
-            Log_Info(m_paraRef.log) << "updating nor flash back partitions";
-            ret = this->m_driveUpdate.updateNorFlashBak();
-        }
+        // For J6B, confirmed with Horizon, no need perform back up for back partitions
+        // if (ret) {
+        //     // we need to update norflash bak
+        //     Log_Info(m_paraRef.log) << "updating nor flash back partitions";
+        //     ret = this->m_driveUpdate.updateNorFlashBak();
+        // }
 
         if (!ret) {
             resCode = swupdate::com::ErrorCode::CloneFailed;
@@ -313,6 +314,9 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
             SeqId seqId = rmsg->getSeqId();
             Thread([this, seqId, artifactType]() {
                 bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("revert");
+                // add this delay for slog2 finish logging
+                std::this_thread::sleep_for(std::chrono::seconds(2));
+                Log_Info(m_paraRef.log) << "wait 2s, start revert";
                 removeInactiveBootChainUnavailableFileIfExists();
                 Bool rs = m_driveUpdate.revert();
                 if (!rs) {
@@ -421,7 +425,13 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
         Log_Warn(m_paraRef.log) << "failed to create path for " << flagFile;
         return;
     }
-    std::ofstream fs(flagFile.c_str(), std::ofstream::out | std::ofstream::trunc);
+    std::ofstream fs;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    fs.open(flagFile.c_str(), std::ofstream::out | std::ofstream::trunc);
+    if(!fs.is_open()){
+        Log_Error(m_paraRef.log) << "Failed to open flag file";
+        return;
+    }
     fs << inactiveBootChain;
     fs.close();
 }

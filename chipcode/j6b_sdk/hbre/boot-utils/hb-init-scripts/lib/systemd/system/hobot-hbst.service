@@ -2,8 +2,8 @@
 
 [Unit]
 Description=Hobot secure storage server
-After=tee-supplicant.service hobot-mount.service
-Wants=tee-supplicant.service hobot-mount.service
+After=tee-supplicant.service hobot-mount.service hobot-crypttab.service hobot-optee-reefs-reinit.service
+Wants=tee-supplicant.service hobot-mount.service hobot-crypttab.service hobot-optee-reefs-reinit.service
 
 [Service]
 Type=simple

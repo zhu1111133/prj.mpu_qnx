@@ -227,7 +227,8 @@ static struct mbox_uio_info mbox1_info = {
 	.status1_bit = (uint32_t)REG_BIT_1,
 };
 #endif
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t lockstep_uio_init(struct mbox_uio_info *uio_info)
 {
 	int32_t ret = 0;
@@ -291,7 +292,8 @@ static int32_t lockstep_uio_deinit(struct mbox_uio_info *uio_info)
 
 	return 0;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t lockstep_uio_selfcheck(struct mbox_uio_info *uio_info)
 {
 	int32_t ret = 0;
@@ -330,7 +332,8 @@ static int32_t lockstep_uio_selfcheck(struct mbox_uio_info *uio_info)
 
 	return 0;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t lockstep_uio_clear(struct mbox_uio_info *uio_info)
 {
 	int32_t ret = 0;
@@ -369,7 +372,8 @@ static int32_t lockstep_uio_clear(struct mbox_uio_info *uio_info)
 
 	return 0;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t lockstep_uio_inject(struct mbox_uio_info *uio_info)
 {
 	int32_t ret = 0;
@@ -521,7 +525,7 @@ static int32_t mbox_uio_selfcheck(struct mbox_uio_info *uio_info)
 
 	return ret;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 static int32_t mbox_uio_clear(struct mbox_uio_info *uio_info)
 {
 	int32_t ret = 0;
@@ -600,6 +604,7 @@ static int32_t mbox_uio_handle(struct mbox_uio_info *uio_info)
 	return ret;
 }
 #endif /*MBOX_STL_DEBUG*/
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t mailbox_stl_init(struct user_stl_func *stl_info)
 {
@@ -630,6 +635,7 @@ int32_t mailbox_stl_init(struct user_stl_func *stl_info)
 
 	return ret;
 }
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t mailbox_stl_deinit(struct user_stl_func *stl_info)
 {
@@ -659,6 +665,7 @@ int32_t mailbox_stl_deinit(struct user_stl_func *stl_info)
 
 	return ret;
 }
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t mailbox_stl_selfcheck(struct user_stl_func *stl_info)
 {
@@ -687,6 +694,7 @@ int32_t mailbox_stl_selfcheck(struct user_stl_func *stl_info)
 
 	return ret;
 }
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t mailbox_stl_clear(struct user_stl_func *stl_info)
 {
@@ -721,6 +729,7 @@ int32_t mailbox_stl_clear(struct user_stl_func *stl_info)
 
 	return ret;
 }
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t mailbox_stl_inject(struct user_stl_func *stl_info)
 {

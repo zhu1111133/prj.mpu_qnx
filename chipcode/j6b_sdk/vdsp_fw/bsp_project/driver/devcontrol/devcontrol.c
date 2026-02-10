@@ -18,6 +18,7 @@
 #include "hb_hardware_cfg.h"
 #include "hb_hwspinlock.h"
 #include "hb_time_sync.h"
+#include "hb_vdsp_msg.h"
 #include "ns16550.h"
 #include "coredump.h"
 #include "hb_mbox.h"
@@ -47,7 +48,11 @@
 #define VDSP_BOOTDATA_MAGIC (0xCCDDEEFFU)
 
 struct vdsp_boot_data {
-	uint32_t magic_code;
+	/*
+	 * Modifications to global variables within the __memmap_init function will be optimized by the compiler
+	 * and volatile must be used.
+	 */
+	volatile uint32_t magic_code;
 	uint32_t version;
 	uint8_t boot_args[VDSP_BOOTARGS_SIZE];
 	timesync_event ts;
@@ -139,6 +144,16 @@ int32_t hb_platform_init(void)
 		DSP_ERR("ipcfhal_init fail.\n");
 		return VDSP_ERR_FAULT;
 	}
+
+	if (vdsp_get_msg_state() == MSG_MODE_ON) {
+		ret = vdsp_msg_ctx_init();
+		if (ret < 0) {
+			DSP_ERR("vdsp_msg_ctx_init fail with ret:%d\n", ret);
+			return VDSP_ERR_FAULT;
+		}
+	}
+
+	DSP_INFO("msg_mode: %d\n", vdsp_get_msg_state());
 
 	ret = hb_vdsp_reg_interrupt_for_waiti();
 	if(ret != 0) {
@@ -334,6 +349,9 @@ static int32_t dsp_sleep(char *recvbuf)
 	// hb_wdt_off();
 
 	DSP_INFO("vdsp will enter sleep\n");
+	if (vdsp_get_msg_state() == MSG_MODE_ON) {
+		vdsp_msg_ctx_deinit();
+	}
 	ipcfhal_deinit();
 	rpmsg_lib_deinit();
 
@@ -581,9 +599,10 @@ static int32_t dsp_shell_heartbeat_enable_set(struct devcontrol_cxt *cxt, const 
 		} else {
 			DSP_WARN("heartbeat enable fail due to running\n");
 		}
+		ret = hb_rpmsg_send(cxt->handle, (char*)&ret, sizeof(ret));
 	}
 
-	return hb_rpmsg_send(cxt->handle, (char*)&ret, sizeof(ret));
+	return ret;
 }
 
 static int32_t dsp_shell_heartbeat_interval_get(struct devcontrol_cxt *cxt, const char *cmd)
@@ -658,6 +677,13 @@ static int32_t dsp_shell_status_get(struct devcontrol_cxt *cxt, const char *cmd)
 	return hb_rpmsg_send(cxt->handle, buf, sizeof(buf));
 }
 
+static int32_t dsp_shell_msg_state_get(struct devcontrol_cxt *cxt, const char *cmd)
+{
+	char buf[4] = {};
+	(void)snprintf(buf, sizeof(buf), "%d", vdsp_get_msg_state());
+	return hb_rpmsg_send(cxt->handle, buf, sizeof(buf));
+}
+
 static int32_t dsp_shell_trace_enable_set(struct devcontrol_cxt *cxt, const char *cmd)
 {
 	int32_t ret = 0;
@@ -689,6 +715,7 @@ static int32_t dsp_shell(struct devcontrol_cxt *cxt)
 		int32_t (*cmd_func)(struct devcontrol_cxt *cxt, const char *cmd);
 	}cmd_table[] = {
 		{"status_get", dsp_shell_status_get},
+		{"msg_mode_get", dsp_shell_msg_state_get},
 		{"loading", dsp_shell_loading},
 		{"heartbeat_enable_get", dsp_shell_heartbeat_enable_get},
 		{"heartbeat_enable_set", dsp_shell_heartbeat_enable_set},
@@ -801,7 +828,7 @@ int32_t dev_thread_func(void * arg, int32_t unused)
 		}
 		struct devcontrol_cxt cxt = { handle, buffer_rev, };
 		result = exec_devcontrol(&cxt);
-		DSP_INFO("dev_ctrl:'%s' -> %d\n", buffer_rev, result);
+		DSP_DBG("dev_ctrl:'%s' -> %d\n", buffer_rev, result);
 	}
 
 	return VDSP_ERR_FAULT;
@@ -938,3 +965,19 @@ static void clk_setup(char *str)
 	xos_set_clock_freq(freq);
 }
 __setup("clk=", clk_setup)
+
+static void dsp0_msgmode_setup(char *str)
+{
+	if (xthal_get_prid() == NUM_VDSP0) {
+		vdsp_set_msg_state(dsp_stoi(str));
+	}
+}
+__setup("vdsp0.msgmode=", dsp0_msgmode_setup)
+
+static void dsp1_msgmode_setup(char *str)
+{
+	if (xthal_get_prid() == NUM_VDSP1) {
+		vdsp_set_msg_state(dsp_stoi(str));
+	}
+}
+__setup("vdsp1.msgmode=", dsp1_msgmode_setup)

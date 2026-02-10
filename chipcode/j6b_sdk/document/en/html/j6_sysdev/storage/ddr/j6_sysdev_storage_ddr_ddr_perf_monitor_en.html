@@ -46,7 +46,7 @@
   
   
   
-    <title>15.1.8. DDR Traffic Monitor Tool</title>
+    <title>15.1.11. DDR Traffic Monitoring Tool</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 15.1.8. DDR Traffic Monitor Tool </span>
+          <span class="md-header-nav__topic"> 15.1.11. DDR Traffic Monitoring Tool </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -290,7 +290,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -335,28 +335,49 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-system-address-and-interleaving" class="md-nav__link">15.1.4. DDR System Address and Interleaving</a>
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-quickboot" class="md-nav__link">15.1.4. DDR Quickboot</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-combination-solutions" class="md-nav__link">15.1.5. DDR Combination Solutions</a>
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-system-address-map-and-interleaving" class="md-nav__link">15.1.5. DDR System Address Map and Interleaving</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-function-safety" class="md-nav__link">15.1.6. DDR Function Safety</a>
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-configuration" class="md-nav__link">15.1.6. DDR Configuration</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#chip-support" class="md-nav__link">15.1.7. Chip Support</a>
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-functional-safety" class="md-nav__link">15.1.7. DDR Functional Safety</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-debug" class="md-nav__link">15.1.8. DDR Debug</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-spread-spectrum" class="md-nav__link">15.1.9. DDR Spread Spectrum</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-device-support" class="md-nav__link">15.1.10. DDR Device Support</a>
       
     
     </li>
@@ -364,25 +385,33 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 15.1.8. DDR Traffic Monitor Tool </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 15.1.11. DDR Traffic Monitoring Tool </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">15.1.8. DDR Traffic Monitor Tool</a>
+      <a href="#" class="md-nav__link md-nav__link--active">15.1.11. DDR Traffic Monitoring Tool</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-storage-ddr-j6-sysdev-storage-ddr-ddr-perf-monitor-en--page-root" class="md-nav__link">15.1.8. DDR Traffic Monitor Tool</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-storage-ddr-j6-sysdev-storage-ddr-ddr-perf-monitor-en--page-root" class="md-nav__link">15.1.11. DDR Traffic Monitoring Tool</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#introduction" class="md-nav__link">15.1.8.1. Introduction</a>
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">15.1.11.1. Overview</a>
         </li>
-        <li class="md-nav__item"><a href="#tool-components" class="md-nav__link">15.1.8.2. Tool Components</a>
+        <li class="md-nav__item"><a href="#components" class="md-nav__link">15.1.11.2. Components</a>
         </li>
-        <li class="md-nav__item"><a href="#basic-usage" class="md-nav__link">15.1.8.3. Basic Usage</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#basic-usage" class="md-nav__link">15.1.11.3. Basic Usage</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#csv-format-analysis" class="md-nav__link">15.1.8.3.1. CSV Format Analysis</a>
+        <li class="md-nav__item"><a href="#help-and-options" class="md-nav__link">15.1.11.3.1. Help and Options</a>
+        </li></ul>
+            </nav>
         </li>
-        <li class="md-nav__item"><a href="#explanation-of-important-csv-columns" class="md-nav__link">15.1.8.3.2. Explanation of Important CSV Columns</a>
+        <li class="md-nav__item"><a href="#result-analysis" class="md-nav__link">15.1.11.4. Result Analysis</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#text-output-analysis" class="md-nav__link">15.1.11.4.1. Text Output Analysis</a>
+        </li>
+        <li class="md-nav__item"><a href="#csv-output-analysis" class="md-nav__link">15.1.11.4.2. CSV Output Analysis</a>
+        </li>
+        <li class="md-nav__item"><a href="#meaning-of-important-csv-columns" class="md-nav__link">15.1.11.4.3. Meaning of Important CSV Columns</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -431,6 +460,27 @@
       <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -459,6 +509,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -518,17 +575,25 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-storage-ddr-j6-sysdev-storage-ddr-ddr-perf-monitor-en--page-root" class="md-nav__link">15.1.8. DDR Traffic Monitor Tool</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-storage-ddr-j6-sysdev-storage-ddr-ddr-perf-monitor-en--page-root" class="md-nav__link">15.1.11. DDR Traffic Monitoring Tool</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#introduction" class="md-nav__link">15.1.8.1. Introduction</a>
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">15.1.11.1. Overview</a>
         </li>
-        <li class="md-nav__item"><a href="#tool-components" class="md-nav__link">15.1.8.2. Tool Components</a>
+        <li class="md-nav__item"><a href="#components" class="md-nav__link">15.1.11.2. Components</a>
         </li>
-        <li class="md-nav__item"><a href="#basic-usage" class="md-nav__link">15.1.8.3. Basic Usage</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#basic-usage" class="md-nav__link">15.1.11.3. Basic Usage</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#csv-format-analysis" class="md-nav__link">15.1.8.3.1. CSV Format Analysis</a>
+        <li class="md-nav__item"><a href="#help-and-options" class="md-nav__link">15.1.11.3.1. Help and Options</a>
+        </li></ul>
+            </nav>
         </li>
-        <li class="md-nav__item"><a href="#explanation-of-important-csv-columns" class="md-nav__link">15.1.8.3.2. Explanation of Important CSV Columns</a>
+        <li class="md-nav__item"><a href="#result-analysis" class="md-nav__link">15.1.11.4. Result Analysis</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#text-output-analysis" class="md-nav__link">15.1.11.4.1. Text Output Analysis</a>
+        </li>
+        <li class="md-nav__item"><a href="#csv-output-analysis" class="md-nav__link">15.1.11.4.2. CSV Output Analysis</a>
+        </li>
+        <li class="md-nav__item"><a href="#meaning-of-important-csv-columns" class="md-nav__link">15.1.11.4.3. Meaning of Important CSV Columns</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -543,104 +608,105 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="ddr-traffic-monitor-tool">
-<h1 id="j6-sysdev-storage-ddr-j6-sysdev-storage-ddr-ddr-perf-monitor-en--page-root"><span class="section-number">15.1.8. </span>DDR Traffic Monitor Tool<a class="headerlink" href="#j6-sysdev-storage-ddr-j6-sysdev-storage-ddr-ddr-perf-monitor-en--page-root" title="Link to this heading">¶</a></h1>
-<section id="introduction">
-<h2 id="introduction"><span class="section-number">15.1.8.1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
-<p>The ddr_perf_monitor utilizes the AXI protocol to monitor DDR traffic across different subsystems such as CpuSys, McuSys, and CamSys.</p>
+  <section id="ddr-traffic-monitoring-tool">
+<h1 id="j6-sysdev-storage-ddr-j6-sysdev-storage-ddr-ddr-perf-monitor-en--page-root"><span class="section-number">15.1.11. </span>DDR Traffic Monitoring Tool<a class="headerlink" href="#j6-sysdev-storage-ddr-j6-sysdev-storage-ddr-ddr-perf-monitor-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2 id="overview"><span class="section-number">15.1.11.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ddr_perf_monitor</span></code> leverages the AXI protocol to monitor DDR traffic from different subsystems, such as <code class="docutils literal notranslate"><span class="pre">CpuSys</span></code>, <code class="docutils literal notranslate"><span class="pre">McuSys</span></code>, and <code class="docutils literal notranslate"><span class="pre">CamSys</span></code>.</p>
 </section>
-<section id="tool-components">
-<h2 id="tool-components"><span class="section-number">15.1.8.2. </span>Tool Components<a class="headerlink" href="#tool-components" title="Link to this heading">¶</a></h2>
+<section id="components">
+<h2 id="components"><span class="section-number">15.1.11.2. </span>Components<a class="headerlink" href="#components" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>Kernel Driver: <code class="docutils literal notranslate"><span class="pre">ddr_perf_monitor.ko</span></code>.</p>
+<li><p><strong>Driver</strong>: <code class="docutils literal notranslate"><span class="pre">ddr_monitor</span></code>.
+It periodically samples the configured monitoring ranges for a specified duration, stores the data into an internal buffer, and waits for user‑space tools to fetch it.</p></li>
+<li><p><strong>User‑space tool</strong>: <code class="docutils literal notranslate"><span class="pre">hrut_ddr</span></code></p>
 <ul class="simple">
-<li><p>Periodically samples data based on the configured monitoring range and duration.</p></li>
-<li><p>Stores the data in a buffer, awaiting retrieval by the user-space tool.</p></li>
+<li><p>Reads user input (sampling period, monitoring ranges, etc.).</p></li>
+<li><p>Programs the DDR perf monitor registers accordingly.</p></li>
+<li><p>Outputs results in plain text on the console or as CSV files, which can be further processed with Excel or Python.</p></li>
 </ul>
 </li>
-<li><p>User-Space Tool: <code class="docutils literal notranslate"><span class="pre">hrut_ddr</span></code>.</p>
+<li><p><strong>Post‑processing</strong></p>
 <ul class="simple">
-<li><p>Reads user input and configures sampling periods and ranges.</p></li>
-<li><p>Writes configurations to DDR traffic monitor registers.</p></li>
-<li><p>Outputs data in plain text to the console or in CSV format for further analysis using Excel or Python.</p></li>
-</ul>
-</li>
-<li><p>Post-Processing:</p>
-<ul class="simple">
-<li><p>Data can be processed further using Excel or Python.</p></li>
+<li><p>Use Excel or Python for offline analysis and visualization.</p></li>
 </ul>
 </li>
 </ol>
 </section>
 <section id="basic-usage">
-<h2 id="basic-usage"><span class="section-number">15.1.8.3. </span>Basic Usage<a class="headerlink" href="#basic-usage" title="Link to this heading">¶</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>
+<h2 id="basic-usage"><span class="section-number">15.1.11.3. </span>Basic Usage<a class="headerlink" href="#basic-usage" title="Link to this heading">¶</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hrut_ddr -t cpu   # Monitor CPU traffic; total bandwidth shown under "bandwidth"
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hrut_ddr<span class="w"> </span>-h
-Usage:<span class="w"> </span>hrut_ddr<span class="w"> </span><span class="o">[</span>OPTION<span class="o">]</span>...
-Show<span class="w"> </span>and<span class="w"> </span>calculate<span class="w"> </span>memory<span class="w"> </span>throughput<span class="w"> </span>through<span class="w"> </span>AIX<span class="w"> </span>bus<span class="w"> </span><span class="k">in</span><span class="w"> </span>each<span class="w"> </span>period.
+<section id="help-and-options">
+<h3 id="help-and-options"><span class="section-number">15.1.11.3.1. </span>Help and Options<a class="headerlink" href="#help-and-options" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hrut_ddr -h
+Usage: hrut_ddr [OPTION]...
+Show and calculate memory throughput through AXI bus in each period.
 
-Mandatory<span class="w"> </span>arguments<span class="w"> </span>to<span class="w"> </span>long<span class="w"> </span>options<span class="w"> </span>are<span class="w"> </span>mandatory<span class="w"> </span><span class="k">for</span><span class="w"> </span>short<span class="w"> </span>options<span class="w"> </span>too.
-<span class="w">   </span>-t,<span class="w"> </span>--type<span class="w">     </span>The<span class="w"> </span><span class="nb">type</span><span class="w"> </span>of<span class="w"> </span>monitoring<span class="w"> </span>range.<span class="w">    </span>Supported
-<span class="w">                  </span>values<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nb">type</span><span class="w"> </span>are<span class="o">(</span><span class="k">case</span>-insensitive<span class="o">)</span>
-<span class="w">                  </span>when<span class="w"> </span>multiple<span class="w"> </span><span class="nb">type</span><span class="w"> </span>specified,<span class="w"> </span>Enclose<span class="w"> </span><span class="k">in</span><span class="w"> </span>quotation<span class="w"> </span>marks
-<span class="w">                  </span>e.g.<span class="w"> </span>-t<span class="w"> </span><span class="s2">"mcu cpu"</span>
-<span class="w">                  </span>If<span class="w"> </span>the<span class="w"> </span>types<span class="w"> </span>exceeds<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>a<span class="w"> </span>RoundRobin<span class="w"> </span>method<span class="w"> </span>is<span class="w"> </span>used.
-<span class="w">                       </span>For<span class="w"> </span>accuracy,<span class="w"> </span><span class="nb">set</span><span class="w"> </span>as<span class="w"> </span>less<span class="w"> </span>types<span class="w"> </span>as<span class="w"> </span>possible
-<span class="w">                  </span>e.g.<span class="w"> </span>In<span class="w"> </span>the<span class="w"> </span>first<span class="w"> </span>period<span class="w"> </span>the<span class="w"> </span>mcu<span class="w"> </span>data<span class="w"> </span>is<span class="w"> </span>read,<span class="w"> </span>second<span class="w"> </span>period<span class="w"> </span>the<span class="w"> </span>cpu<span class="w"> </span>data<span class="w"> </span>is<span class="w"> </span>read.
-<span class="w">                  </span>The<span class="w"> </span>elapsed<span class="w"> </span><span class="nb">time</span><span class="w"> </span>get<span class="w"> </span>averaged,<span class="w"> </span>and<span class="w"> </span>each<span class="w"> </span><span class="nb">type</span><span class="w"> </span>result<span class="w"> </span><span class="k">in</span><span class="w"> </span>one<span class="w"> </span>round<span class="w"> </span>put<span class="w"> </span>into<span class="w"> </span>one<span class="w"> </span>table
-<span class="w">                   </span>vdo<span class="w">  </span>cam<span class="w">  </span>cpe0<span class="w">  </span>cpelite<span class="w"> </span>ide<span class="w"> </span>vdsp<span class="w"> </span>peri<span class="w"> </span>noc<span class="w"> </span>bpu<span class="w"> </span>mcu<span class="w"> </span>cpu<span class="w"> </span>hsm
-<span class="w">                  </span>cpu<span class="w">        </span>only<span class="w"> </span>monitor<span class="w"> </span>the<span class="w"> </span>throughput<span class="w"> </span>of<span class="w"> </span>CPU<span class="w"> </span>master<span class="w"> </span>range
-<span class="w">                  </span>bpu<span class="w">        </span>only<span class="w"> </span>monitor<span class="w"> </span>the<span class="w"> </span>throughput<span class="w"> </span>of<span class="w"> </span>BPU<span class="w"> </span>master<span class="w"> </span>range
-<span class="w">                  </span>cam<span class="w">        </span>only<span class="w"> </span>monitor<span class="w"> </span>the<span class="w"> </span>throughput<span class="w"> </span>of<span class="w"> </span>Camera<span class="w"> </span>master<span class="w"> </span>range
-<span class="w">                  </span>rr_all<span class="w">     </span>RoundRobin<span class="w"> </span>between<span class="w"> </span>all<span class="w"> </span>range<span class="w"> </span>types
-<span class="w">   </span>-p,<span class="w"> </span>--period<span class="w">   </span>The<span class="w"> </span>sample<span class="w"> </span>period<span class="w"> </span><span class="k">for</span><span class="w"> </span>monitored<span class="w"> </span>range.<span class="w"> </span><span class="o">(</span>unit:<span class="w"> </span>us,<span class="w"> </span>default:<span class="w"> </span><span class="m">1000</span>,<span class="w"> </span>range:<span class="o">[</span><span class="m">1000</span>,<span class="w"> </span><span class="m">2000000</span><span class="o">])</span>
-<span class="w">   </span>-d,<span class="w"> </span>--device<span class="w">   </span>The<span class="w"> </span>char<span class="w"> </span>device<span class="w"> </span>of<span class="w"> </span>DDR<span class="w"> </span>Perf<span class="w"> </span>Monitor.
-<span class="w">                  </span>J6B:<span class="w"> </span><span class="o">[</span><span class="m">0</span>~5<span class="o">]</span>
-<span class="w">                    </span>all<span class="w"> </span><span class="o">(</span>default<span class="o">)</span>.
-<span class="w">   </span>-n,<span class="w"> </span>--number<span class="w">   </span>The<span class="w"> </span>sampling<span class="w"> </span>period<span class="w"> </span><span class="nb">times</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>monitored<span class="w"> </span>range<span class="w"> </span>before<span class="w"> </span>copying<span class="w"> </span>to<span class="w"> </span>userspace.<span class="w"> </span><span class="o">(</span><span class="m">0</span>~400<span class="o">]</span><span class="w"> </span>default:<span class="w"> </span><span class="m">100</span>
-<span class="w">                  </span>!!!When<span class="w"> </span><span class="k">in</span><span class="w"> </span>roundrobin<span class="w"> </span>mode,<span class="w"> </span>this<span class="w"> </span>is<span class="w"> </span>forcely<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span><span class="m">1</span>
-<span class="w">   </span>-N,<span class="w"> </span>--over_all<span class="w"> </span>Over_all<span class="w"> </span><span class="nb">read</span><span class="w"> </span>times.<span class="w"> </span>i.e.<span class="w"> </span>Approximately<span class="w"> </span>how<span class="w"> </span>much<span class="w"> </span>tables<span class="w"> </span>you<span class="w"> </span>get<span class="w"> </span><span class="k">in</span><span class="w"> </span>commands<span class="w"> </span>line
-<span class="w">   </span>-f,<span class="w"> </span>--filename<span class="w"> </span>the<span class="w"> </span>csv<span class="w"> </span>output<span class="w"> </span>filename
-<span class="w">   </span>-r,<span class="w"> </span>--raw<span class="w">      </span>Output<span class="w"> </span>raw<span class="w"> </span>data,<span class="w"> </span>hexadecimal<span class="w"> </span>format,<span class="w"> </span>without<span class="w"> </span>conversion.<span class="w"> </span>Decimal<span class="w"> </span>by<span class="w"> </span>default
-<span class="w">   </span>-c,<span class="w"> </span>--csv<span class="w">      </span>Output<span class="w"> </span>csv<span class="w"> </span>format<span class="w"> </span>data
-<span class="w">   </span>-D,<span class="w"> </span>--dissh<span class="w">    </span>Disable<span class="w"> </span>shell<span class="w"> </span>output
+Mandatory arguments to long options are mandatory for short options too.
+   -t, --type     The type of monitoring range.    Supported
+                  values for type are(case-insensitive)
+                  when multiple type specified, Enclose in quotation marks
+                  e.g. -t "mcu cpu"
+                  If the types exceeds 1, a RoundRobin method is used.
+                       For accuracy, set as less types as possible
+                  e.g. In the first period the mcu data is read, second period the cpu data is read.
+                  The elapsed time get averaged, and each type result in one round put into one table
+                     vdo  vdsp  peri  noc  bpu  cpu  hsm
+                  cpu        only monitor the throughput of CPU master range
+                  bpu        only monitor the throughput of BPU master range
+                  J6B Note: vision(contains cam and video) and mcu are measured by default by fixed port\n
+                  rr_all     RoundRobin between all range types
+   -p, --period   The sample period for monitored range. (unit: us, default: 1000, range:[1000, 2000000])
+   -d, --device   The char device of DDR Perf Monitor.
+                  J6B: [0~1]
+                    all (default). DDR sys is in interleaving mode by default,                    the DDR bandwidth is evenly distributed across each DDR performance device.
+   -n, --number   The sampling period times for monitored range before copying to userspace. (0~400] default: 100
+                  !!!When in roundrobin mode, this is forcely set to 1
+   -N, --over_all Over_all read times. i.e. Approximately how much tables you get in commands line
+   -f, --filename the csv output filename
+   -r, --raw      Output raw data, hexadecimal format, without conversion. Decimal by default
+   -c, --csv      Output csv format data
+   -D, --dissh    Disable shell output
 
-
-J6B<span class="w"> </span>SOC,<span class="w"> </span>of<span class="w"> </span><span class="m">2</span><span class="w"> </span>DDR<span class="w"> </span>systems,<span class="w"> </span><span class="m">3</span><span class="w"> </span>monitors<span class="w"> </span>each<span class="w"> </span>SYS,<span class="w"> </span><span class="m">1</span><span class="w"> </span>ports<span class="w"> </span>each<span class="w"> </span>monitor
 Example:
-hrut_ddr<span class="w"> </span>-t<span class="w"> </span>cpu<span class="w"> </span>-p<span class="w"> </span><span class="m">1000</span><span class="w"> </span>-d<span class="w"> </span><span class="m">0</span>
-hrut_ddr<span class="w"> </span>-t<span class="w"> </span>cpu<span class="w"> </span>-p<span class="w"> </span><span class="m">1000</span><span class="w"> </span>-r
-hrut_ddr<span class="w"> </span>-t<span class="w"> </span>cpu<span class="w"> </span>-p<span class="w"> </span><span class="m">1000</span>
-hrut_ddr<span class="w"> </span>-t<span class="w"> </span><span class="s2">"cpu mcu"</span><span class="w"> </span>-p<span class="w"> </span><span class="m">1000</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"mon0.csv"</span>
-hrut_ddr<span class="w"> </span>-d<span class="w"> </span><span class="s2">"0 1"</span><span class="w"> </span>-p<span class="w"> </span><span class="m">1000</span>
-
-
-<span class="c1">## Results Analysis</span>
-<span class="c1">### Text Results Analysis</span>
-
-<span class="sb">```</span>bash
-hrut_ddr<span class="w"> </span>-t<span class="w"> </span><span class="s2">"cam mcu cpu"</span>
+hrut_ddr -t cpu -p 1000 -d 0
+hrut_ddr -t cpu -p 1000 -r
+hrut_ddr -t cpu -p 1000
+hrut_ddr -t bpu -p 1000 -c -f "mon0.csv"
+hrut_ddr -d "0" -p 1000
+</pre></div>
+</div>
+</section>
+</section>
+<section id="result-analysis">
+<h2 id="result-analysis"><span class="section-number">15.1.11.4. </span>Result Analysis<a class="headerlink" href="#result-analysis" title="Link to this heading">¶</a></h2>
+<section id="text-output-analysis">
+<h3 id="text-output-analysis"><span class="section-number">15.1.11.4.1. </span>Text Output Analysis<a class="headerlink" href="#text-output-analysis" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hrut_ddr -t "cpu"
 </pre></div>
 </div>
 <p><img alt="avatar" src="../../../_images/cam_mcu_cpu.png"/></p>
-<section id="csv-format-analysis">
-<h3 id="csv-format-analysis"><span class="section-number">15.1.8.3.1. </span>CSV Format Analysis<a class="headerlink" href="#csv-format-analysis" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>Preview: CSV files can be opened using Excel or the “Excel Viewer” plugin in VS Code.</p></li>
-<li><p>Structure:  General monitoring information appears first, followed by detailed data for each port.
-<img alt="avatar" src="../../../_images/csv1.png"/>
-<img alt="avatar" src="../../../_images/csv2.png"/></p></li>
-</ul>
 </section>
-<section id="explanation-of-important-csv-columns">
-<h3 id="explanation-of-important-csv-columns"><span class="section-number">15.1.8.3.2. </span>Explanation of Important CSV Columns<a class="headerlink" href="#explanation-of-important-csv-columns" title="Link to this heading">¶</a></h3>
+<section id="csv-output-analysis">
+<h3 id="csv-output-analysis"><span class="section-number">15.1.11.4.2. </span>CSV Output Analysis<a class="headerlink" href="#csv-output-analysis" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>raddr_tx_num: DDR read bandwidth specified by <code class="docutils literal notranslate"><span class="pre">-t</span></code>, in MB/s.</p></li>
-<li><p>rdata_tx_num: Total DDR read bandwidth, in MB/s.</p></li>
-<li><p>waddr_tx_num: DDR write bandwidth specified by <code class="docutils literal notranslate"><span class="pre">-t</span></code>, in MB/s.</p></li>
-<li><p>wdata_tx_num: Total DDR write bandwidth, in MB/s.</p></li>
+<li><p><strong>Preview</strong>:
+You can open CSV files with Excel or with VS Code using the “Excel Viewer” extension.</p></li>
+<li><p><strong>Format</strong>:
+The CSV is structured so that overall monitor information comes first, followed by per‑port information.</p></li>
+</ul>
+<p><img alt="avatar" src="../../../_images/csv1.png"/></p>
+<p><img alt="avatar" src="../../../_images/csv2_j6b.jpg"/></p>
+</section>
+<section id="meaning-of-important-csv-columns">
+<h3 id="meaning-of-important-csv-columns"><span class="section-number">15.1.11.4.3. </span>Meaning of Important CSV Columns<a class="headerlink" href="#meaning-of-important-csv-columns" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">raddr_tx_num</span></code></strong>: Read bandwidth for the DDR range specified by <code class="docutils literal notranslate"><span class="pre">-t</span></code>, in MB/s.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rdata_tx_num</span></code></strong>: Total DDR read bandwidth, in MB/s.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">waddr_tx_num</span></code></strong>: Write bandwidth for the DDR range specified by <code class="docutils literal notranslate"><span class="pre">-t</span></code>, in MB/s.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">wdata_tx_num</span></code></strong>: Total DDR write bandwidth, in MB/s.</p></li>
 </ul>
 </section>
 </section>
@@ -693,7 +759,7 @@ hrut_ddr<span class="w"> </span>-t<span class="w"> </span><span class="s2">"cam 
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

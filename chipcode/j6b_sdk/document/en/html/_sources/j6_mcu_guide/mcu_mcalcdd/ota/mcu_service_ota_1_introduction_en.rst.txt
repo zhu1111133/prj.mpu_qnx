@@ -25,11 +25,12 @@ The image writing operation varies depending on whether signature verification i
 .. image:: media_en/image2.png
     :align: center
 
-- 1. When the MCU receives a write image command from the Acore, it determines whether signature verification is necessary based on the current flag.
-- 2. If the flag indicates no verification is needed, the board type is checked. For secure-type boards, it further determines whether re-encryption is required based on the offset. Only only hsmfw, hsmrca, and keyimage images require re-encryption.
-- 3. If verification is required, 2 KB of signature data is located at the end of the image package. The recorded image size excludes the 2 KB signature data, and the offset of the signature data is recorded. When the board's lifecycle is greater than or equal to OHP, signature verification is performed using the 2 KB signature data. If verification fails, the process returns immediately.
-- 4. If verification succeeds, it determines whether re-encryption is required based on the image type. Upon successful re-encryption, it begins erasing the corresponding flash offset region of the image.
-- 5. After a successful erase operation, the corresponding image content is written. Once the operation is successful, the status is returned to the Acore, completing the image writing process.
+- 1. The A-core sends an image write command to the MCU via IPC.
+- 2. Upon receiving the image write command from the A-core, the MCU determines whether a signature verification is required based on the current Flag signature type.
+- 3. If the Flag indicates that verification is not required, the board type is checked. If it is a secure board, re-encryption may be needed depending on the image type determined by the offset.
+- 4. If signature verification is required, the corresponding image package contains 2 KB of signature data at the end. In this case, the recorded image size should exclude the 2 KB signature data, and the offset of the signature data should be recorded. When the board's lifecycle is greater than or equal to OHP, the 2 KB signature data must be used for verification; if verification fails, the operation returns immediately.
+- 5. If signature verification succeeds, the system determines whether re-encryption is required based on the image type. After successful re-encryption, the erase operation begins on the corresponding flash region at the specified offset.
+- 6. After successful erasure, the image data is written to the designated area. Upon completion, the status is sent back to the A-core, finalizing the image write operation.
 
 
 
@@ -41,10 +42,11 @@ In addition to writing images, the Acore can also issue write commands, which in
 .. image:: media_en/image3.png
     :align: center
 
-- 1. When the MCU receives a write command from the Acore, it determines whether signature verification is necessary based on the current flag.
-- 2. If verification is required, only the transmitted command portion is verified. The command portion contains 2 KB of signature data at the end and its offset is recorded. When the board's lifecycle is greater than or equal to OHP, signature verification is performed using the 2 KB signature data. If verification fails, the process returns immediately.
-- 3. After successful verification, operations such as partition synchronization, misc partition writing, or Aon register writing are executed based on the command type.
-- 4. After the operation is completed, the status is returned to the Acore and the write command operation is finished.
+- 1. The A-core sends a write command to the MCU via IPC.
+- 2. Upon receiving the write command from the A-core, the MCU determines whether signature verification is required based on the current Flag's signature type.
+- 3. If signature verification is required, it is performed only on the command portion of the transmitted data. The command portion ends with 2 KB of signature data. The offset of this signature data is recorded. When the board's lifecycle is greater than or equal to OHP, the 2 KB signature data is used for verification; if verification fails, the operation returns immediately.
+- 4. After successful verification, the MCU executes corresponding operations based on the command type specified in the write command, such as partition synchronization, writing to the misc partition, or writing to the AON registers.
+- 5. Upon completion of the operations, the status is sent back to the A-core, finalizing the write command process.
 
 
 Partition Reading Operation
@@ -55,5 +57,6 @@ The MCU's image reading operation mainly reads the image from the specified part
 .. image:: media_en/image4.png
     :align: center
 
-- 1. When the MCU receives an image read command from the Acore, it performs the flash read operation based on the offset and length specified in the command.
-- 2. After the flash read operation is completed, the content read from the flash is sent to the Acore via IPC and the image reading operation is finished.
+- 1. The A-core sends a read image command to the MCU via IPC.
+- 2. Upon receiving the read image command from the A-core, the MCU performs a Flash read operation based on the offset and length specified in the command.
+- 3. After the Flash read operation completes, the image data read from Flash is sent back to the A-core via IPC, completing the read image operation.

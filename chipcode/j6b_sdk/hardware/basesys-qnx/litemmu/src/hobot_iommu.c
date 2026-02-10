@@ -58,6 +58,8 @@
 #define HOBOT_LITEMMU_CFG_LOCK_OFFSET	0x400U
 #define HOBOT_LITEMMU_CFG_LOCK_VALUE	0xA5A5A5A5U
 
+#define HOBOT_IOMMU_NAME_LEN		(32U)
+
  /*
   * Support mapping any size that fits in one page table:
   *   2B to 256 MiB
@@ -318,10 +320,26 @@ static int32_t hobot_iommu_init_resource(struct platform_device *pdev,
 	return 0;
 }
 
+static void hobot_iommu_reg_set(struct hobot_iommu *iommu)
+{
+	int32_t i = 0;
+
+	for (i = 0; (uint32_t)i < HOBOT_MAX_CFG_REG_NUM; i++) {
+		//unlock cfg register
+		hobot_iommu_write_cfg(iommu, iommu->reg, HOBOT_LITEMMU_CFG_LOCK_OFFSET,
+					HOBOT_LITEMMU_CFG_LOCK_VALUE);
+		//write cfg register value
+		hobot_iommu_write_cfg(iommu, iommu->reg_cfg[i], 0U, iommu->reg_val[i]);
+	}
+
+	//enable litemmu
+	hobot_iommu_write_cfg(iommu, iommu->reg_en, 0U, HOBOT_REG_ENABLE);
+}
+
 static int32_t hobot_iommu_reg_init(struct platform_device *pdev,
 				struct hobot_iommu *iommu) {
 	struct device *dev = &pdev->dev;
-	int32_t index = 0, i = 0;
+	int32_t index = 0;
 	struct property *prop = NULL;
 	const __be32 *cur_ptr = NULL;
 	struct device_node *np = NULL;
@@ -343,20 +361,58 @@ static int32_t hobot_iommu_reg_init(struct platform_device *pdev,
 		dev_err(dev, "register value is less than %d, register initail failed\n", HOBOT_MAX_CFG_REG_NUM);
 		return -EINVAL;
 	}
-
-	for (i = 0; (uint32_t)i < HOBOT_MAX_CFG_REG_NUM; i++) {
-		//unlock cfg register
-		hobot_iommu_write_cfg(iommu, iommu->reg, HOBOT_LITEMMU_CFG_LOCK_OFFSET,
-					HOBOT_LITEMMU_CFG_LOCK_VALUE);
-		//write cfg register value
-		hobot_iommu_write_cfg(iommu, iommu->reg_cfg[i], 0U, iommu->reg_val[i]);
-	}
-
-	//enable litemmu
-	hobot_iommu_write_cfg(iommu, iommu->reg_en, 0U, HOBOT_REG_ENABLE);
+	hobot_iommu_reg_set(iommu);
 
 	return 0;
 }
+
+static void hobot_iommu_reg_deinit(struct platform_device *pdev,
+				struct hobot_iommu *iommu)
+{
+	hobot_iommu_write_cfg(iommu, iommu->reg_en, 0U, HOBOT_REG_DISABLE);
+}
+
+
+#ifdef __QNX__
+static int32_t hobot_iommu_suspend(struct device *dev)
+{
+	int32_t ret = 0;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct hobot_iommu *iommu = (struct hobot_iommu *)dev_get_drvdata(dev);
+
+	osal_pr_info("suspend for %s %d\n", dev->name, getpid());
+
+	ret = hobot_iommu_stl_deinit_with_id(iommu->hw_id);
+	if (ret < 0) {
+		osal_pr_err("suspend for %s failed, ret:%d\n", dev->name, ret);
+	}
+
+	return ret;
+}
+
+static int32_t hobot_iommu_resume(struct device *dev)
+{
+	int32_t ret = 0;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct hobot_iommu *iommu = (struct hobot_iommu *)dev_get_drvdata(dev);
+
+	osal_pr_info("resume for %s %d\n", dev->name, getpid());
+
+	ret = hobot_iommu_stl_init_with_id(iommu->hw_id);
+	if (ret < 0) {
+		osal_pr_err("resume for %s failed, ret:%d\n", dev->name, ret);
+	}
+	hobot_iommu_reg_set(iommu);
+
+	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+static struct hb_powman_pm_ops pm_ops = {
+	.suspend = hobot_iommu_suspend,
+	.resume = hobot_iommu_resume,
+};
+#endif
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_iommu_probe(struct platform_device *pdev)
@@ -364,6 +420,8 @@ static int32_t hobot_iommu_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct hobot_iommu *iommu;
 	int32_t ret;
+	struct hb_powman *powman;
+	char name[HOBOT_IOMMU_NAME_LEN];
 
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
@@ -374,6 +432,7 @@ static int32_t hobot_iommu_probe(struct platform_device *pdev)
 	iommu->reg_num = HOBOT_MAX_CFG_REG_NUM;
 	ret = hobot_iommu_init_resource(pdev, iommu);
 	if (ret != 0) {
+		osal_kfree(iommu);
 		return ret;
 	}
 	dev_info(dev, "%s: hobot_iommu_init_resource done.\n", __func__);
@@ -403,7 +462,7 @@ static int32_t hobot_iommu_probe(struct platform_device *pdev)
 			pm_runtime_disable(&pdev->dev);
 		}
 #endif
-
+		osal_kfree(iommu);
 		return ret;
 	}
 	dev_info(dev, "%s: hobot_iommu_reg_init done.\n", __func__);
@@ -412,6 +471,9 @@ static int32_t hobot_iommu_probe(struct platform_device *pdev)
 	if (iommu->rpm_on == HOBOT_LITEMMU_RPM_ON) {
 		ret = pm_runtime_put_sync(iommu->dev);
 		if (ret < 0) {
+			hobot_iommu_reg_deinit(pdev, iommu);
+			pm_runtime_disable(&pdev->dev);
+			osal_kfree(iommu);
 			dev_err(iommu->dev, "%s: PM runtime put sync failed.\n", __func__);
 			return ret;
 		}
@@ -421,6 +483,11 @@ static int32_t hobot_iommu_probe(struct platform_device *pdev)
 #ifndef __QNX__
 	ret = iommu_device_sysfs_add(&iommu->iommu, dev, NULL, dev_name(dev));
 	if (ret != 0) {
+		hobot_iommu_reg_deinit(pdev, iommu);
+		if (iommu->rpm_on == HOBOT_LITEMMU_RPM_ON) {
+			pm_runtime_disable(&pdev->dev);
+		}
+		osal_kfree(iommu);
 		dev_err(dev, "%s: Failed to add iommu sysfs.\n", __func__);
 		return ret;
 	}
@@ -434,7 +501,12 @@ static int32_t hobot_iommu_probe(struct platform_device *pdev)
 		if (iommu->mmu_dbg_fs == NULL) {
 #ifndef __QNX__
 			iommu_device_sysfs_remove(&iommu->iommu);
+			if (iommu->rpm_on == HOBOT_LITEMMU_RPM_ON) {
+				pm_runtime_disable(&pdev->dev);
+			}
 #endif
+			hobot_iommu_reg_deinit(pdev, iommu);
+			osal_kfree(iommu);
 			dev_err(dev, "%s: Failed to create debug fs.\n", __func__);
 			return ret;
 		}
@@ -447,9 +519,29 @@ static int32_t hobot_iommu_probe(struct platform_device *pdev)
 		dev_err(dev, "%s(%d): Failed to register iommu\n", __func__, __LINE__);
 		debugfs_remove(iommu->mmu_dbg_fs);
 		iommu_device_sysfs_remove(&iommu->iommu);
+		if (iommu->rpm_on == HOBOT_LITEMMU_RPM_ON) {
+			pm_runtime_disable(&pdev->dev);
+		}
+		hobot_iommu_reg_deinit(pdev, iommu);
+		osal_kfree(iommu);
 		return ret;
 	}
 	dev_info(dev, "%s: iommu_device_register done.\n", __func__);
+#endif
+	platform_set_drvdata(pdev, iommu);
+
+#ifdef __QNX__
+	snprintf(name, NAME_MAX_LEN, "hbp_litemmu%d", iommu->hw_id);
+	powman = hb_powman_register(dev, name, (int32_t)HB_PM_PRIORITY_DEVICE_DRIVER_LOWEST + 90, &pm_ops);
+	if (IS_ERR_OR_NULL(powman)) {
+		dev_err(dev, "%s(%d): Failed to register hobot power manangement\n", __func__, __LINE__);
+		debugfs_remove(iommu->mmu_dbg_fs);
+		hobot_iommu_reg_deinit(pdev, iommu);
+		osal_kfree(iommu);
+
+		return (int32_t)PTR_ERR(powman);
+	}
+	iommu->powman = powman;
 #endif
 
 	g_hb_iommu_dev[iommu->hw_id] = iommu;
@@ -466,13 +558,17 @@ static int32_t hobot_iommu_remove(struct platform_device *pdev)
 		if (iommu->rpm_on == HOBOT_LITEMMU_RPM_ON) {
 			pm_runtime_disable(&pdev->dev);
 		}
+#else
+		hb_powman_unregister(iommu->powman);
 #endif
-		g_hb_iommu_dev[iommu->hw_id] = NULL;
 		debugfs_remove(iommu->mmu_dbg_fs);
 #ifndef __QNX__
 		iommu_device_unregister(&iommu->iommu);
 		iommu_device_sysfs_remove(&iommu->iommu);
 #endif
+		hobot_iommu_reg_deinit(pdev, iommu);
+		g_hb_iommu_dev[iommu->hw_id] = NULL;
+		osal_kfree(iommu);
 	}
 
 	return 0;

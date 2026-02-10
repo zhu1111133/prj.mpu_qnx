@@ -596,7 +596,11 @@ int ft_board_setup(void *blob, struct bd_info *bd)
 	 */
 #ifdef CONFIG_CONSOLE_RECORD
 	membuff_setup(blob);
+#if defined(CONFIG_HOBOT_CONSOLE_RECORD) && (CONFIG_CONSOLE_RECORD_OUT_ADDR > 0)
+	debug("Kernel dts to reserve this region\n");
+#else
 	fdt_add_mem_rsv(blob, (uintptr_t) gd->console_out.start, (uint64_t)CONFIG_CONSOLE_RECORD_OUT_SIZE);
+#endif
 #endif
 	bonding_setup(blob);
 #ifdef CONFIG_CMD_SEND_ID

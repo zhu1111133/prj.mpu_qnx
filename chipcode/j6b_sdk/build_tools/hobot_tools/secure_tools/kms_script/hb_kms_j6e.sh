@@ -62,8 +62,6 @@ function mk_fpt()
 	./mk_pkg.sh ${FLASH_MODEL}
 	cd -
 	cp -r ./${PART_MISC_ENC_MODE}/* out/fpt/
-	cp out/fpt/${FLASH_MODEL}/xspicp_nose_a.pkg out/fpt/xspicp_nose.pkg
-	cp out/fpt/${FLASH_MODEL}/xspicp_se_a.pkg out/fpt/xspicp_se.pkg
 	cp flash_key.pkg out/fpt
 	./gen_fpt.py -f ${PART_MISC_ENC_MODE}/${fpt_conf}
 	echo "outbin: out/fpt/fpt.bin"

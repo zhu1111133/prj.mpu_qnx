@@ -2,7 +2,7 @@ Configuration Descriptions
 =====================================================================
 This chapter describes all configuration parameters related to the PVT module, including those required by the AUTOSAR PVT module standard and additional configuration options provided by J6X chip features.
 
-`Pvtcfg.h` contains macro switches for all functionalities and defined symbolic names.
+`Pvt_PBcfg.h` contains macro switches for all functionalities and defined symbolic names.
 
 Configuration Concept
 ---------------------------------------------------------------------
@@ -50,9 +50,9 @@ Version Parameters
 +-----------------------------------+-------+------+-----------------------------------------------+
 |               Item                | File  | Value|                     Description               |
 +===================================+=======+======+===============================================+
-| PVT_VENDOR_ID                     | Pvt.c | 196  | Vendor Id according to AUTOSAR vendor list    |
+| PVT_VENDOR_ID_C                   | Pvt.c | 196  | Vendor Id according to AUTOSAR vendor list    |
 +-----------------------------------+-------+------+-----------------------------------------------+
-| PVT_MODULE_ID                     | Pvt.c | 269  | Module Id according to AUTOSAR module list    |
+| PVT_MODULE_ID_C                   | Pvt.c | 269  | Module Id according to AUTOSAR module list    |
 +-----------------------------------+-------+------+-----------------------------------------------+
 | PVT_SW_MAJOR_VERSION_C            | Pvt.c | 1    | Major version number of this driver           |
 +-----------------------------------+-------+------+-----------------------------------------------+
@@ -414,7 +414,7 @@ Parameter: HighSoft
 +------------------+--------------------------+-----+--------------+
 | **Range**        | 0 ~ 130                  |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Default        | 110                      |     |              |
+| **Default        | 115                      |     |              |
 | Value**          |                          |     |              |
 +------------------+--------------------------+-----+--------------+
 | **Post-Build     | false                    |     |              |
@@ -453,7 +453,7 @@ Parameter: LowSoft
 +------------------+--------------------------+-----+--------------+
 | **Range**        | -50 ~ 0                  |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Default        | -25                      |     |              |
+| **Default        | -35                      |     |              |
 | Value**          |                          |     |              |
 +------------------+--------------------------+-----+--------------+
 | **Post-Build     | false                    |     |              |
@@ -571,7 +571,7 @@ Parameter: Base
 +------------------+--------------------------+-----+--------------+
 | **Name**         | Base                     |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Description**  | Base volatge             |     |              |
+| **Description**  | Base voltage             |     |              |
 |                  |                          |     |              |
 +------------------+--------------------------+-----+--------------+
 | **Source**       | Specification            |     |              |
@@ -837,13 +837,13 @@ Parameter: LowSoft
 
 
 
-Container: CommonPublishedInfomation
+Container: CommonPublishedInformation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Parameter: Ar Release Major Version
+Parameter: Autosar Release Major Version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 +-------------------+--------------------------------------------------------------------------------+
-| **Name**          | Ar Release Major Version                                                       |
+| **Name**          | Autosar Release Major Version                                                  |
 +-------------------+--------------------------------------------------------------------------------+
 | **Description**   | Major version number of AUTOSAR specification on which the driver is based on. |
 +-------------------+--------------------------------------------------------------------------------+
@@ -860,10 +860,10 @@ Parameter: Ar Release Major Version
 | **Dependency**    | None                                                                           |
 +-------------------+--------------------------------------------------------------------------------+
 
-Parameter: Ar Release Minor Version
+Parameter: Autosar Release Minor Version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 +-------------------+--------------------------------------------------------------------------------+
-| **Name**          | Ar Release Minor Version                                                       |
+| **Name**          | Autosar Release Minor Version                                                  |
 +-------------------+--------------------------------------------------------------------------------+
 | **Description**   | Minor version number of AUTOSAR specification on which the driver is based on. |
 +-------------------+--------------------------------------------------------------------------------+
@@ -880,10 +880,10 @@ Parameter: Ar Release Minor Version
 | **Dependency**    | None                                                                           |
 +-------------------+--------------------------------------------------------------------------------+
 
-Parameter: Ar Release Revision Version
+Parameter: Autosar Release Revision Version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 +-------------------+-----------------------------------------------------------------------------------+
-| **Name**          | Ar Release Revision Version                                                       |
+| **Name**          | Autosar Release Revision Version                                                  |
 +-------------------+-----------------------------------------------------------------------------------+
 | **Description**   | Revision version number of AUTOSAR specification on which the driver is based on. |
 +-------------------+-----------------------------------------------------------------------------------+
@@ -911,8 +911,6 @@ Parameter: Vendor Id
 +-------------------+--------------------------------------------+
 | **File**          | Pvt_PBcfg.h                                |
 +-------------------+--------------------------------------------+
-| **Range**         | 0 - 255                                    |
-+-------------------+--------------------------------------------+
 | **Default Value** | 196                                        |
 +-------------------+--------------------------------------------+
 | **Scope**         | Local                                      |
@@ -931,19 +929,17 @@ Parameter: Module Id
 +-------------------+--------------------------------------------+
 | **File**          | Pvt_PBcfg.h                                |
 +-------------------+--------------------------------------------+
-| **Range**         | 0 - 255                                    |
-+-------------------+--------------------------------------------+
-| **Default Value** | 255                                        |
+| **Default Value** | 269                                        |
 +-------------------+--------------------------------------------+
 | **Scope**         | Local                                      |
 +-------------------+--------------------------------------------+
 | **Dependency**    | None                                       |
 +-------------------+--------------------------------------------+
 
-Parameter: Sw Major Version
+Parameter: Software Major Version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 +-------------------+-------------------------------------+
-| **Name**          | Sw Major Version                    |
+| **Name**          | Software Major Version              |
 +-------------------+-------------------------------------+
 | **Description**   | Major version number of this driver |
 +-------------------+-------------------------------------+
@@ -960,10 +956,10 @@ Parameter: Sw Major Version
 | **Dependency**    | None                                |
 +-------------------+-------------------------------------+
 
-Parameter: Sw Minor Version
+Parameter: Software Minor Version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 +-------------------+-------------------------------------+
-| **Name**          | Sw Minor Version                    |
+| **Name**          | Software Minor Version              |
 +-------------------+-------------------------------------+
 | **Description**   | Minor version number of this driver |
 +-------------------+-------------------------------------+
@@ -980,10 +976,10 @@ Parameter: Sw Minor Version
 | **Dependency**    | None                                |
 +-------------------+-------------------------------------+
 
-Parameter: Sw Patch Version
+Parameter: Software Patch Version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 +-------------------+-------------------------------------+
-| **Name**          | Sw Patch Version                    |
+| **Name**          | Software Patch Version              |
 +-------------------+-------------------------------------+
 | **Description**   | Patch version number of this driver |
 +-------------------+-------------------------------------+

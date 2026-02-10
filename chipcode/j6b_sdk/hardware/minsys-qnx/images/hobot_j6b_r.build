@@ -57,6 +57,10 @@
 	slogger2 &
 	waitfor /dev/shmem/slogger2
 
+	# Close acore monitor watchdog, do not delete devmem, otherwise will trigger watchdog reset in recovery mode
+	devmem 0x21030004 0xf
+	devmem 0x21030004 0x0
+
 	pipe &
 	waitfor /dev/pipe
 
@@ -326,6 +330,7 @@ fi
 [uid=0 gid=0 perms=0755] /usr/sbin/sshd=sshd
 
 [uid=0 gid=0 perms=0755] /usr/libexec/sftp-server=${QNX_TARGET}/${PROCESSOR}/usr/libexec/sftp-server
+[uid=0 gid=0 perms=0755] /usr/libexec/sshd-session=${QNX_TARGET}/${PROCESSOR}/usr/libexec/sshd-session
 
 [uid=0 gid=0 perms=0755] /usr/bin/scp=scp
 [uid=0 gid=0 perms=0755] /usr/bin/ssh=ssh
@@ -504,11 +509,13 @@ libiconv.so.1
 [uid=0 gid=0 perms=755] /usr/sbin/hb_reboot=hb_reboot
 [uid=0 gid=0 perms=755] /usr/sbin/reboot_ipc=reboot_ipc
 [uid=0 gid=0 perms=644] /lib/libhb_shutdown.so=libhb_shutdown.so
+[uid=0 gid=0 perms=644] /lib/libhb_powman.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhb_powman.so.1
+[uid=0 gid=0 perms=755] /sbin/hb_powman=${DEPLOY_ROOTFS_DIR}/sbin/hb_powman
 
 [type=link] /usr/sbin/reboot=/usr/sbin/hb_reboot
 [type=link] /usr/sbin/poweroff=/usr/sbin/hb_reboot
 [type=link] /usr/sbin/shutdown=/usr/sbin/hb_reboot
-
+[type=link] /lib/libhb_powman.so=libhb_powman.so.1
 
 [uid=0 gid=0 perms=755] /sbin/pinctrl=../../../install/aarch64le/sbin/pinctrl
 [uid=0 gid=0 perms=644] /lib/libpinctrl_client.so.1=../../../install/aarch64le/lib/libpinctrl_client.so.1

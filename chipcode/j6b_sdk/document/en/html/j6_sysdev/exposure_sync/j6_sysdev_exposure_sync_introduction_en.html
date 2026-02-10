@@ -64,8 +64,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="13.2. LPWM usage" href="j6_sysdev_exposure_sync_usage_qnx_en.html" />
-    <link rel="prev" title="13. exposure_sync" href="index.html" />
+    <link rel="next" title="13.2. LPWM Usage" href="j6_sysdev_exposure_sync_usage_en.html" />
+    <link rel="prev" title="13. Exposure Sync" href="index.html" />
   
    
 
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">13. </span>exposure_sync</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">13. </span>Exposure Sync</a></li>
       </ul>
     </div>
   </nav>
@@ -289,7 +289,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="index.html" class="md-nav__link">13. Exposure Sync</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -333,7 +333,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_exposure_sync_usage_qnx_en.html" class="md-nav__link">13.2. LPWM usage</a>
+      <a href="j6_sysdev_exposure_sync_usage_en.html" class="md-nav__link">13.2. LPWM Usage</a>
       
     
     </li></ul>
@@ -373,6 +373,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -401,6 +422,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -524,7 +552,7 @@
 <section id="exposure-synchronization-implementation">
 <h2 id="exposure-synchronization-implementation"><span class="section-number">13.1.2. </span>Exposure Synchronization Implementation<a class="headerlink" href="#exposure-synchronization-implementation" title="Link to this heading">¶</a></h2>
 <p>J6B provides 1 LPWM, LPWM is a signal source, which is used to trigger the sensor in camsys system. the LPWM itself needs external trigger, after receiving the trigger signal.
-After receiving the trigger signal, LPWM will output a square wave with 1~500KHz, effective level 0~4,095us, and default precision 1us to the sensor according to the configured period, duty_time, offset and other parameters to achieve exposure synchronization.</p>
+After receiving the trigger signal, LPWM will output a square wave with 1~500KHz, the range of duty_time is 0~4,095us, and default precision 1us to the sensor according to the configured period, duty_time, offset and other parameters to achieve exposure synchronization.</p>
 </section>
 </section>
 
@@ -538,7 +566,7 @@ After receiving the trigger signal, LPWM will output a square wave with 1~500KHz
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="13. exposure_sync"
+            <a href="index.html" title="13. Exposure Sync"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -547,17 +575,17 @@ After receiving the trigger signal, LPWM will output a square wave with 1~500KHz
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">13. </span>exposure_sync </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">13. </span>Exposure Sync </span>
               </div>
             </a>
           
           
-            <a href="j6_sysdev_exposure_sync_usage_qnx_en.html" title="13.2. LPWM usage"
+            <a href="j6_sysdev_exposure_sync_usage_en.html" title="13.2. LPWM Usage"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">13.2. </span>LPWM usage </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">13.2. </span>LPWM Usage </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -575,7 +603,7 @@ After receiving the trigger signal, LPWM will output a square wave with 1~500KHz
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

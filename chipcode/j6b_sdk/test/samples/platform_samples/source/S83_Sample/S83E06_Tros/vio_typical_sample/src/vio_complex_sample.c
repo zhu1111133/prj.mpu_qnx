@@ -973,8 +973,13 @@ int32_t disp_init(void) {
       ret = pthread_create(&g_camera_param->param[i].thread_id, NULL,
                            idu_feedback_loopback_work_func,
                            (void *)(&g_camera_param->param[i]));
+#ifdef __linux__
       vio_print_dbg("disp init thread id =%ld\n",
                     g_camera_param->param[i].thread_id);
+#elif defined(__QNX__)
+      vio_print_dbg("disp init thread id =%d\n",
+                    g_camera_param->param[i].thread_id);
+#endif
       if (ret < 0)
         return ret;
     }
@@ -1365,7 +1370,7 @@ int32_t init_gdc(uint32_t pipeline_id, char *filename) {
                               fileStat.st_size);
   ret = hb_vio_start_pipeline(pipeline_id);
   if (ret < 0) {
-    hb_mem_free_buf(gdc_config_buf[pipeline_id].fd);
+    (void)hb_mem_free_buf(gdc_config_buf[pipeline_id].fd);
     printf("vpm start %d err!, ret = %d\n", pipeline_id, ret);
     return -1;
   }
@@ -1374,7 +1379,7 @@ int32_t init_gdc(uint32_t pipeline_id, char *filename) {
                            fileStat.st_size);
   if (ret < 0) {
     hb_vio_stop_pipeline(pipeline_id);
-    hb_mem_free_buf(gdc_config_buf[pipeline_id].fd);
+    (void)hb_mem_free_buf(gdc_config_buf[pipeline_id].fd);
     printf("gdc_cfg_bin_update err\n");
     return -1;
   }
@@ -1577,6 +1582,10 @@ int main(int argc, char *argv[]) {
 	g_stitch_res.running = 1;
     ret = pthread_create(&thid[id], NULL, vio_worker_thread,
                          (void *)(&pipe_id[id]));
+    if (ret != 0) {
+      vio_print_err("vio_worker_thread thread create failed\n");
+      return ret;
+    }
 
     vio_print_dbg("pipe(%d)Test vio work thread---running.\n", id);
   }
@@ -1584,8 +1593,17 @@ int main(int argc, char *argv[]) {
   ret = pthread_create(&stitch_worker_thid, NULL,
                        stitch_inner_process_worker_thread,
                        (void *)(&g_stitch_res));
+  if (ret != 0) {
+    vio_print_err("stitch_inner_process_worker_thread thread create failed\n");
+    return ret;
+  }
+#ifdef __linux__
   printf("Test stitch_inner_process wosrk thread %lu---running.\n",
          stitch_worker_thid);
+#elif defined(__QNX__)
+  printf("Test stitch_inner_process wosrk thread %d---running.\n",
+         stitch_worker_thid);
+#endif
   pthread_join(stitch_worker_thid, NULL);
 
   for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {

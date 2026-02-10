@@ -422,15 +422,13 @@
         </li>
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.5.4.4. 调度函数</a>
         </li>
-        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.5.4.5. 中断处理</a>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.5.4.5. 临界区</a>
         </li>
-        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.5.4.6. 临界区</a>
-        </li>
-        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.5.4.7. 错误分类</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.5.4.6. 错误分类</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#det" class="md-nav__link">3.5.4.7.1. DET错误</a>
+        <li class="md-nav__item"><a href="#det" class="md-nav__link">3.5.4.6.1. DET错误</a>
         </li>
-        <li class="md-nav__item"><a href="#dem" class="md-nav__link">3.5.4.7.2. DEM错误</a>
+        <li class="md-nav__item"><a href="#dem" class="md-nav__link">3.5.4.6.2. DEM错误</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -618,6 +616,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -776,15 +781,13 @@
         </li>
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.5.4.4. 调度函数</a>
         </li>
-        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.5.4.5. 中断处理</a>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.5.4.5. 临界区</a>
         </li>
-        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.5.4.6. 临界区</a>
-        </li>
-        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.5.4.7. 错误分类</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.5.4.6. 错误分类</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#det" class="md-nav__link">3.5.4.7.1. DET错误</a>
+        <li class="md-nav__item"><a href="#det" class="md-nav__link">3.5.4.6.1. DET错误</a>
         </li>
-        <li class="md-nav__item"><a href="#dem" class="md-nav__link">3.5.4.7.2. DEM错误</a>
+        <li class="md-nav__item"><a href="#dem" class="md-nav__link">3.5.4.6.2. DEM错误</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -812,11 +815,11 @@
 <td><p><strong>Imported Type</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 <tr class="row-even"><td><p>ComStack_Types</p></td>
@@ -1189,7 +1192,7 @@ Type
 Eth_FilterActionType
 describes the
 action to be
-taklen for
+taken for
 the MAC
 address given
 in
@@ -1802,7 +1805,7 @@ etherStatsMulticastPkts.</p></td>
 <td><p>RxStatsCrcAlignErrors</p></td>
 <td><p>The total number of packets
 received that had a length of
-bertween 64 and 1518 octets that
+between 64 and 1518 octets that
 had either a bad Frame Check
 Sequence (FCS) with an integral
 number of octets (FCS Error) or
@@ -3117,7 +3120,7 @@ Id[hex]</strong></p></td>
 <td><p>Synchronous</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><em>Reentrancy*</em></p></td>
+<tr class="row-even"><td><p><strong>Reentrancy</strong></p></td>
 <td><p>Non Reentrant</p></td>
 <td></td>
 </tr>
@@ -3336,8 +3339,7 @@ Transmission Error
 Counters out of IETF
 RFC1213 and
 RFC1643 defined with
-Eth_TxE
-rrorCounterValuesType,
+Eth_TxErrorCounterValuesType,
 where the maximal
 possible value shall
 denote an invalid
@@ -3425,7 +3427,7 @@ out of the HW
 registers according to
 the capability of the
 HW.</p>
-<p>Is the HW resolution
+<p>If the HW resolution
 is lower than the
 Eth_TimeStampType
 resolution resp.
@@ -3505,16 +3507,12 @@ stamping</p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Return
+<tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Activates egress time
 stamping on a
 dedicated message
@@ -3531,7 +3529,7 @@ message type is always
 “time stamped” by
 network design.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Available
+<tr class="row-odd"><td><p><strong>Available
 via</strong></p></td>
 <td><p>Eth.h</p></td>
 <td></td>
@@ -3894,11 +3892,7 @@ byte order</p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Return
+<tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: success</p>
@@ -3906,12 +3900,12 @@ value</strong></p></td>
 failed</p>
 </td>
 </tr>
-<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Triggers transmission
 of a previously filled
 transmit buffer</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Available
+<tr class="row-odd"><td><p><strong>Available
 via</strong></p></td>
 <td><p>Eth.h</p></td>
 <td></td>
@@ -4538,8 +4532,7 @@ for controller errors
 and lost frames. Used
 for polling state
 changes. Calls
-Et
-hIf_CtrlModeIndication
+EthIf_CtrlModeIndication
 when the controller
 mode changed.</p></td>
 </tr>
@@ -4552,73 +4545,17 @@ via</strong></p></td>
 </table>
 </section>
 <section id="id7">
-<h2 id="id7"><span class="section-number">3.5.4.5. </span>中断处理<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
-<p>当中断打开时，以太网驱动程序使用以下isr:</p>
-<table>
-<tbody>
-<tr class="row-odd"><td><p>ISR Name</p></td>
-<td><p>Hardware Interrupt Vector</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_TxCh0Isr</p></td>
-<td><p>153</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_TxCh1Isr</p></td>
-<td><p>154</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_TxCh2Isr</p></td>
-<td><p>155</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_TxCh3Isr</p></td>
-<td><p>156</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_TxCh4Isr</p></td>
-<td><p>157</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_TxCh5Isr</p></td>
-<td><p>158</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_RxCh0Isr</p></td>
-<td><p>159</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_RxCh1Isr</p></td>
-<td><p>160</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_RxCh2Isr</p></td>
-<td><p>161</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_RxCh3Isr</p></td>
-<td><p>162</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_RxCh4Isr</p></td>
-<td><p>163</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_RxCh5Isr</p></td>
-<td><p>164</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_SbdIsr</p></td>
-<td><p>165</p></td>
-</tr>
-<tr class="row-odd"><td><p>Gmac_PmtIsr</p></td>
-<td><p>166</p></td>
-</tr>
-<tr class="row-even"><td><p>Gmac_LpiIsr</p></td>
-<td><p>167</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id8">
-<h2 id="id8"><span class="section-number">3.5.4.6. </span>临界区<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<h2 id="id7"><span class="section-number">3.5.4.5. </span>临界区<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
 <p>ETH 驱动程序处理临界区域如下：</p>
 <p>SchM_Enter_Eth_ExclusiveZone_00
 SchM_Exit_Eth_ExclusiveZone_00</p>
 <p>Used in the function Eth_ProvideTxBuffer/Eth_Transmit to protect the tx
 buffer of driver.</p>
 </section>
-<section id="id9">
-<h2 id="id9"><span class="section-number">3.5.4.7. </span>错误分类<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
+<section id="id8">
+<h2 id="id8"><span class="section-number">3.5.4.6. </span>错误分类<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
 <section id="det">
-<h3 id="det"><span class="section-number">3.5.4.7.1. </span>DET错误<a class="headerlink" href="#det" title="Link to this heading">¶</a></h3>
+<h3 id="det"><span class="section-number">3.5.4.6.1. </span>DET错误<a class="headerlink" href="#det" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Type or error</strong></p></td>
@@ -4661,7 +4598,7 @@ Mode</p></td>
 </table>
 </section>
 <section id="dem">
-<h3 id="dem"><span class="section-number">3.5.4.7.2. </span>DEM错误<a class="headerlink" href="#dem" title="Link to this heading">¶</a></h3>
+<h3 id="dem"><span class="section-number">3.5.4.6.2. </span>DEM错误<a class="headerlink" href="#dem" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Type or error</strong></p></td>

@@ -14,6 +14,7 @@
 #if defined __QNX__
 #include <ipc_os.h>
 #include <hb_ipc_interface.h>
+#include "diag_qnx.h"
 #else
 #include <linux/sysfs.h>
 #include <linux/fs.h>
@@ -34,7 +35,9 @@
 int32_t g_diag_cf_instance;
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 int32_t g_diag_ncf_instance;
-
+#if defined __QNX__
+extern void memcpy_toio(volatile void __iomem *to, const void *from, long count);
+#endif
 #if 0
 #define MINOR_VERSION   1
 #define J6_AJOR_VERSION 2
@@ -79,6 +82,51 @@ static uint32_t diag_checksum(const struct diag_msg_data *data, uint8_t env)
         }
     }
     return sum;
+}
+#endif
+
+#if defined(__linux__)
+static inline void diag_memcpy_toio(volatile void __iomem *to, const void *from, size_t count)
+{
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    const uint8_t *f = from;
+    size_t i = 0;
+    for (i = 0; i < count; i++) {
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+        memcpy_toio(to + i, (const void *)(f + i), sizeof(uint8_t));
+    }
+}
+
+static inline void diag_memcpy_fromio(void *to, const volatile void __iomem *from, size_t count)
+{
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    uint8_t *t = to;
+    size_t i = 0;
+    for (i = 0; i < count; i++) {
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+        memcpy_fromio((void *)(t + i), from + i, sizeof(uint8_t));
+    }
+}
+#elif defined(__QNX__)
+static inline void diag_memcpy_toio(volatile void __iomem *to, const void *from, size_t count)
+{
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    const uint8_t *f = from;
+    size_t i = 0;
+    for (i = 0; i < count; i++) {
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+        iowrite8(*(f + i), to + i);
+    }
+}
+static inline void diag_memcpy_fromio(void *to, const volatile void __iomem *from, size_t count)
+{
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    uint8_t *t = to;
+    size_t i = 0;
+    for (i = 0; i < count; i++) {
+        //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+    *(t + i) = ioread8(from + i);
+    }
 }
 #endif
 
@@ -143,7 +191,7 @@ static void event_ncf_cb_show(uint8_t *arg, int32_t instance, int32_t chan_id, u
         diag_warn(print_switch, "[%s:%d]size(%llu) is wrong\n", __func__, __LINE__, size);
         return;
     }
-    memcpy((void *)&dmsg, (const void *)buf, sizeof(struct diag_event_ipcmsg));
+    diag_memcpy_fromio((void *)&dmsg, (const void *)buf, sizeof(struct diag_event_ipcmsg));
     rcore_event_log_show(&dmsg);
     ret = hb_ipc_release_buf(instance, chan_id, buf);
     if(ret != 0) {
@@ -167,7 +215,7 @@ static void event_cf_cb_show(uint8_t *arg, int32_t instance, int32_t chan_id,
         diag_err(print_switch, "[%s:%d]size(%llu) is wrong\n", __func__, __LINE__, size);
         return;
     }
-    memcpy((void *)&dmsg, (const void *)buf, sizeof(struct diag_event_ipcmsg));
+    diag_memcpy_fromio((void *)&dmsg, (const void *)buf, sizeof(struct diag_event_ipcmsg));
     rcore_event_log_show(&dmsg);
     ret = hb_ipc_release_buf(instance, chan_id, buf);
     if(ret != 0) {
@@ -273,7 +321,7 @@ int32_t diag_cf_event_ipc_send(struct diag_module_event *d_event)
     diag_event_to_msg(&dmsg.diag_event, d_event);
     dmsg.diag_event.checksum = diag_ipc_checksum((uint8_t*)&dmsg.diag_event,
         (uint32_t)sizeof(struct diag_event_ipcmsg));
-    memcpy((void *)cf_buf, (const void *)&dmsg, sizeof(union fusa_ipcmsg));
+    diag_memcpy_toio((void *)cf_buf, (const void *)&dmsg, sizeof(union fusa_ipcmsg));
     ret = hb_ipc_send(g_diag_cf_instance, CF_EVENT_CHAN_ID, cf_buf, sizeof(union fusa_ipcmsg));
     if (ret < 0) {
         diag_err(print_switch, "[%s:%d]hb_ipc_send(ins[%d], ch[%d]) problem: %d\n", __func__,
@@ -320,7 +368,7 @@ int32_t diag_ncf_event_ipc_send(struct diag_module_event *d_event)
     diag_event_to_msg(&dmsg.diag_event, d_event);
     dmsg.diag_event.checksum = diag_ipc_checksum((uint8_t*)&dmsg.diag_event,
         (uint32_t)sizeof(struct diag_event_ipcmsg));
-    memcpy((void *)ncf_buf, (const void *)&dmsg, sizeof(union fusa_ipcmsg));
+    diag_memcpy_toio((void *)ncf_buf, (const void *)&dmsg, sizeof(union fusa_ipcmsg));
     ret = hb_ipc_send(g_diag_ncf_instance, NCF_EVENT_CHAN_ID, ncf_buf, sizeof(union fusa_ipcmsg));
     if (ret != 0) {
         diag_err(print_switch, "[%s:%d]hb_ipc_send(ins[%d], ch[%d]) problem: %d\n",
@@ -356,7 +404,7 @@ int32_t diag_start_ipc_send(void)
     dmsg.diag_start.msg_type = FUSA_DIAG_START;
     dmsg.diag_start.checksum = diag_ipc_checksum((uint8_t*)&dmsg.diag_start,
         (uint32_t)sizeof(struct diag_start_ipcmsg));
-    memcpy((void *)buf, (void *)&dmsg, sizeof(union fusa_ipcmsg));
+    diag_memcpy_toio((void *)buf, (void *)&dmsg, sizeof(union fusa_ipcmsg));
     ret = hb_ipc_send(g_diag_ncf_instance, NCF_EVENT_CHAN_ID, buf, sizeof(union fusa_ipcmsg));
     if (ret < 0) {
         osal_pr_err("[%s:%d]hb_ipc_send(ins[%d], ch[%d]) problem: %d\n", __func__, __LINE__,
@@ -391,7 +439,7 @@ int32_t diag_bistend_ipc_send(void)
     }
     dmsg.bist_end.msg_type = FUSA_BIST_END;
     dmsg.bist_end.checksum = diag_ipc_checksum((uint8_t*)&dmsg, (uint32_t)sizeof(struct bist_end_ipcmsg));
-    memcpy((void *)buf, (void *)&dmsg, sizeof(union fusa_ipcmsg));
+    diag_memcpy_toio((void *)buf, (void *)&dmsg, sizeof(union fusa_ipcmsg));
     ret = hb_ipc_send(g_diag_ncf_instance, NCF_EVENT_CHAN_ID, buf, sizeof(union fusa_ipcmsg));
     if (ret < 0) {
         osal_pr_err("[%s:%d]hb_ipc_send(ins[%d], ch[%d]) problem: %d\n", __func__, __LINE__,

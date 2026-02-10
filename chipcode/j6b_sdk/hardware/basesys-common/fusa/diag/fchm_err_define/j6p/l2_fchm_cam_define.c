@@ -21,6 +21,7 @@ struct errcode_struct l2_fchm_errcode_info_cam[] = {
     {  11U,  11U,        (uint16_t)ModuleId_Idu0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_reg, reg_mission_int*/
     {  15U,  15U,  (uint16_t)ModuleId_Mipitxcsi1, (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, mipi_tx1_csi2_diag_interrupt
 */
+    {  16U,  16U,    (uint16_t)ModuleId_Mipidsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, mipi_tx1_dsi_diag_interrupt*/
     {  17U,  17U,  (uint16_t)ModuleId_Mipitxcsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, mipi_tx1_diag_faults[0]*/
     {  18U,  18U,  (uint16_t)ModuleId_Mipitxcsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, mipi_tx1_diag_faults[1]*/
     {  19U,  19U,  (uint16_t)ModuleId_Mipitxcsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, mipi_tx1_diag_faults[2]*/
@@ -31,6 +32,7 @@ struct errcode_struct l2_fchm_errcode_info_cam[] = {
     {  24U,  24U,  (uint16_t)ModuleId_Mipitxcsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, mipi_tx1_diag_faults[7]*/
     {  33U,  33U,  (uint16_t)ModuleId_Mipitxcsi0, (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, mipi_tx0_csi2_diag_interrupt
 */
+    {  34U,  34U,    (uint16_t)ModuleId_Mipidsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, mipi_tx0_dsi_diag_interrupt*/
     {  35U,  35U,  (uint16_t)ModuleId_Mipitxcsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, mipi_tx0_diag_faults[0]*/
     {  36U,  36U,  (uint16_t)ModuleId_Mipitxcsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, mipi_tx0_diag_faults[1]*/
     {  37U,  37U,  (uint16_t)ModuleId_Mipitxcsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, mipi_tx0_diag_faults[2]*/
@@ -47,16 +49,30 @@ struct errcode_struct l2_fchm_errcode_info_cam[] = {
     {  56U,  56U,        (uint16_t)ModuleId_Idu0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_reg, reg_mipi_tx0_dpi_lockstep_err*/
     {  57U,  57U,  (uint16_t)ModuleId_Mipitxcsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_reg, reg_mipi_tx0_idi_lockstep_err*/
     {  58U,  58U,        (uint16_t)ModuleId_Idu0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_reg, reg_mipi_tx0_rgb2yuv_lockstep_err*/
+    {  59U,  59U,    (uint16_t)ModuleId_Mipidsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, reg_mipi_tx1_dpiwaddrparity*/
+    {  60U,  60U,    (uint16_t)ModuleId_Mipidsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, reg_mipi_tx1_dpiraddrparity*/
+    {  61U,  61U,    (uint16_t)ModuleId_Mipidsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, reg_mipi_tx1_genreadwaddrparity*/
+    {  62U,  62U,    (uint16_t)ModuleId_Mipidsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, reg_mipi_tx1_genreadraddrparity*/
+    {  63U,  63U,    (uint16_t)ModuleId_Mipidsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, reg_mipi_tx1_genpldwaddrparity*/
+    {  64U,  64U,    (uint16_t)ModuleId_Mipidsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, reg_mipi_tx1_genpldraddrparity*/
     {  65U,  65U,  (uint16_t)ModuleId_Mipitxcsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, reg_mipi_tx1_idi_mem_raddr_parity*/
     {  66U,  66U,  (uint16_t)ModuleId_Mipitxcsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, reg_mipi_tx1_ipi_mem_raddr_parity*/
     {  67U,  67U,  (uint16_t)ModuleId_Mipitxcsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, reg_mipi_tx1_idi_mem_waddr_parity*/
     {  68U,  68U,  (uint16_t)ModuleId_Mipitxcsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, reg_mipi_tx1_ipi_mem_waddr_parity*/
     {  69U,  69U,  (uint16_t)ModuleId_Mipitxcsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, reg_mipi_tx1_csi2_apb_out_parity*/
+    {  70U,  70U,    (uint16_t)ModuleId_Mipidsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_1, reg_mipi_tx1_dsi_apb_out_parity*/
+    {  75U,  75U,    (uint16_t)ModuleId_Mipidsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, reg_mipi_tx0_dpiwaddrparity*/
+    {  76U,  76U,    (uint16_t)ModuleId_Mipidsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, reg_mipi_tx0_dpiraddrparity*/
+    {  77U,  77U,    (uint16_t)ModuleId_Mipidsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, reg_mipi_tx0_genreadwaddrparity*/
+    {  78U,  78U,    (uint16_t)ModuleId_Mipidsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, reg_mipi_tx0_genreadraddrparity*/
+    {  79U,  79U,    (uint16_t)ModuleId_Mipidsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, reg_mipi_tx0_genpldwaddrparity*/
+    {  80U,  80U,    (uint16_t)ModuleId_Mipidsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, reg_mipi_tx0_genpldraddrparity*/
     {  81U,  81U,  (uint16_t)ModuleId_Mipitxcsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, reg_mipi_tx0_idi_mem_raddr_parity*/
     {  82U,  82U,  (uint16_t)ModuleId_Mipitxcsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, reg_mipi_tx0_ipi_mem_raddr_parity*/
     {  83U,  83U,  (uint16_t)ModuleId_Mipitxcsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, reg_mipi_tx0_idi_mem_waddr_parity*/
     {  84U,  84U,  (uint16_t)ModuleId_Mipitxcsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, reg_mipi_tx0_ipi_mem_waddr_parity*/
     {  85U,  85U,  (uint16_t)ModuleId_Mipitxcsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, reg_mipi_tx0_csi2_apb_out_parity*/
+    {  86U,  86U,    (uint16_t)ModuleId_Mipidsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mipi_tx_wrap_0, reg_mipi_tx0_dsi_apb_out_parity*/
     { 108U, 108U,  (uint16_t)ModuleId_Mipitxcsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_reg, reg_mipi_tx0_frm_id_int_ap_regparity_err*/
     { 109U, 109U,  (uint16_t)ModuleId_Mipitxcsi0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_reg, reg_mipi_tx0_vc_filter_regparity_err*/
     { 110U, 110U,  (uint16_t)ModuleId_Mipitxcsi1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_reg, reg_mipi_tx1_frm_id_int_ap_regparity_err*/
@@ -112,7 +128,7 @@ struct errcode_struct l2_fchm_errcode_info_cam[] = {
     { 208U, 208U,  (uint16_t)ModuleId_AcoreDiag0, (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)N, 4,},  /*TBD*/
 };
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-uint16_t l2_fchm_cam_index = 91U;
+uint16_t l2_fchm_cam_index = 107U;
 
 
 /* Autogen:Define_Fault_Index  */

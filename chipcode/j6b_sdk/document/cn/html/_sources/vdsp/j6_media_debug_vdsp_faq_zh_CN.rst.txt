@@ -96,8 +96,8 @@ VDSP在运行过程中出现卡住问题
 
 
 
-使用sim软仿时出现seg段溢出问题
----------------------------------
+使用sim软仿时出现seg段溢出问题（以VQ8为例）
+--------------------------------------------------
 
 需要更改sim的xmm文件，路径：xtensa/xtensa/XtDevTools/install/builds/RI-2023.11-win32/Vision_Q8/xtensa-elf/lib/sim/memmap.xmm，
 将相应的溢出段的值改大，在xplorer下打开cmd：

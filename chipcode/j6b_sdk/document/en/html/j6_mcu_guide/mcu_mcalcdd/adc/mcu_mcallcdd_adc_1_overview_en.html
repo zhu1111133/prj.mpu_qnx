@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.1. </span>ADC User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -419,7 +419,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -475,7 +475,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -489,7 +489,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -501,6 +501,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -613,7 +620,7 @@
 <section id="file-structure">
 <h2 id="file-structure"><span class="section-number">3.1.2.3. </span>File Structure<a class="headerlink" href="#file-structure" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Adc Files:</p>
+<li><p>ADC Files:</p>
 <ul>
 <li><p>McalCdd/Adc/inc/Adc.h</p></li>
 <li><p>McalCdd/Adc/inc/Adc_Lld.h</p></li>
@@ -625,7 +632,7 @@
 <li><p>Platform/Schm/SchM_Adc.h</p></li>
 </ul>
 </li>
-<li><p>Adc Generated Files:</p>
+<li><p>ADC Generated Files:</p>
 <ul>
 <li><p>Config/McalCdd/gen_xxx/Adc/inc/Adc_PBcfg.h</p></li>
 <li><p>Config/McalCdd/gen_xxx/Adc/inc/Adc_Cfg.h</p></li>
@@ -640,10 +647,10 @@
 </section>
 <section id="descriptions">
 <h2 id="descriptions"><span class="section-number">3.1.2.4. </span>Descriptions<a class="headerlink" href="#descriptions" title="Link to this heading">¶</a></h2>
-<p>The Adc module is one of the I/O drivers in the standard AUTOSAR MCAL, abstracting the differences in Adc hardware and providing a unified Adc API interface to the upper layers.</p>
+<p>The ADC module is one of the I/O drivers in the standard AUTOSAR MCAL, abstracting the differences in ADC hardware and providing a unified ADC API interface to the upper layers.</p>
 <p>The ADC module refers to the analog-to-digital converter unit within the controller. It provides services to start and stop conversions separately, enabling and disabling trigger sources for conversions. Additionally, it offers services to enable/disable notification mechanisms and routines for querying the status and results of conversions.</p>
-<p>The Adc module operates on Adc channel groups, which are composed of Adc channels. An Adc channel group combines analog input pins (Adc channels), the required Adc circuitry, and conversion result registers into a single entity, which can be individually controlled and accessed through the Adc module.</p>
-<p>As shown in the figure below, the Adc provides interfaces to the upper layer while hiding the underlying hardware.</p>
+<p>The ADC module operates on ADC channel groups, which are composed of ADC channels. An ADC channel group combines analog input pins (ADC channels), the required ADC circuitry, and conversion result registers into a single entity, which can be individually controlled and accessed through the ADC module.</p>
+<p>As shown in the figure below, the ADC provides interfaces to the upper layer while hiding the underlying hardware.</p>
 <img alt="../../../_images/overview.png" class="align-center" src="../../../_images/overview.png"/>
 </section>
 </section>
@@ -695,7 +702,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

@@ -21,9 +21,8 @@ static int32_t cdev_common_open(resmgr_context_t *ctp, io_open_t *msg,
 {
 	int32_t rc;
 	struct driver_context *drv_ctx = NULL;
-
-	struct qnx_cdev *cdev = (struct qnx_cdev *)container_of(handle, struct qnx_cdev, iofunc_attr);
 	iofunc_ocb_t *ocb;
+	struct qnx_cdev *cdev = (struct qnx_cdev *)container_of(handle, struct qnx_cdev, iofunc_attr);
 
 	drv_ctx = (struct driver_context *)calloc(1, sizeof(struct driver_context));
 	if (drv_ctx == NULL) {
@@ -35,7 +34,6 @@ static int32_t cdev_common_open(resmgr_context_t *ctp, io_open_t *msg,
 	drv_ctx->cfile.peer_pid = ctp->info.pid;
 	drv_ctx->open_ret = -1;
 	ocb = &drv_ctx->ocb;
-	cdev->pid = ctp->info.pid;
 
 	iofunc_attr_lock(&cdev->iofunc_attr);
 	if ((rc = iofunc_open(ctp, msg, &cdev->iofunc_attr, 0, 0)) != EOK) {
@@ -51,7 +49,7 @@ static int32_t cdev_common_open(resmgr_context_t *ctp, io_open_t *msg,
 	}
 	ocb->reserved = drv_ctx;
 
-	if (cdev != NULL && cdev->ops != NULL && cdev->ops->open != NULL) {
+	if (cdev->ops != NULL && cdev->ops->open != NULL) {
 		drv_ctx->open_ret = cdev->ops->open(&cdev->inode, &drv_ctx->cfile);
 		if (drv_ctx->open_ret < 0) {
 			rc = -drv_ctx->open_ret;
@@ -124,13 +122,11 @@ static int32_t cdev_common_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMG
 			} else {
 				arg = stack_buf;
 			}
-
 			memcpy(arg, (void *)_DEVCTL_DATA(msg->i), msg->i.nbytes);
 			iofunc_attr_unlock(&cdev->iofunc_attr);
 			rc = CALL_PRIVATE_IOCTL(cdev->ops->unlocked_ioctl, cdev->ops->compat_ioctl,
 									&drv_ctx->cfile, msg->i.dcmd, (unsigned long)arg);
 			iofunc_attr_lock(&cdev->iofunc_attr);
-
 			memcpy((void *)_DEVCTL_DATA(msg->i), arg, msg->i.nbytes);
 			if (arg != stack_buf)
 				free(arg);
@@ -152,9 +148,12 @@ static int32_t cdev_common_msg(resmgr_context_t *ctp, io_msg_t *msg, RESMGR_OCB_
 	int32_t ret = 0;
 	ssize_t rc = 0;
 	cdev_msg_t *io_msg;
-
 	struct driver_context *drv_ctx = ocb->reserved;
 	struct qnx_cdev *cdev = drv_ctx->cdev;
+
+	if (cdev == NULL) {
+		return ENODEV;
+	}
 
 	io_msg = malloc(ctp->size);
 	if ( io_msg == NULL) {
@@ -169,7 +168,7 @@ static int32_t cdev_common_msg(resmgr_context_t *ctp, io_msg_t *msg, RESMGR_OCB_
 		iofunc_attr_unlock(&cdev->iofunc_attr);
 	}
 
-	if (cdev != NULL && cdev->ops != NULL) {
+	if (cdev->ops != NULL) {
 		rc = CALL_PRIVATE_IOCTL(cdev->ops->unlocked_ioctl, cdev->ops->compat_ioctl,
 								&drv_ctx->cfile, io_msg->dcmd, (unsigned long)io_msg->data);
 	}
@@ -241,8 +240,6 @@ static int32_t cdev_common_write(resmgr_context_t *ctp, io_write_t *msg, RESMGR_
 		// return -1 with errno(-rc)
 		return -rc;
 	}
-
-	return 0;
 }
 
 static int32_t cdev_common_read(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb)
@@ -273,10 +270,8 @@ static int32_t cdev_common_read(resmgr_context_t *ctp, io_read_t *msg, iofunc_oc
 		_IO_SET_READ_NBYTES(ctp, rc);
 		return _RESMGR_PTR(ctp, buf, rc);
 	} else {
-		// return -1 with errno(-rc)
 		return -rc;
 	}
-	//return EIO;
 }
 
 static int32_t cdev_common_poll(resmgr_context_t *ctp, io_notify_t *msg, RESMGR_OCB_T *ocb)
@@ -644,7 +639,8 @@ int32_t qnx_drv_start_irqthread(uint32_t irq, const char *name, irq_handler_t dr
 		osal_pr_err("failed to init pthread attr, ret %d\n", ret);
 		return ret;
 	}
-	
+	pthread_attr_setstacksize(&pattr, 32 * 1024);
+
 	ret = pthread_create(&p->tid, &pattr, common_irq_thread, p);
 	if (ret < 0) {
 		osal_pr_err("Failed to create irq thread, ret:%d \n", ret);
@@ -654,6 +650,8 @@ int32_t qnx_drv_start_irqthread(uint32_t irq, const char *name, irq_handler_t dr
 	osal_mutex_lock(&g_irq_lock);
 	osal_list_add(&p->list, &g_irqhead);
 	osal_mutex_unlock(&g_irq_lock);
+
+	memset(&parm, 0, sizeof(parm));
 	parm.sched_priority = DEFAULT_IRQ_PRIORITY;
 	pthread_setschedparam(p->tid, SCHED_FIFO, &parm);
 
@@ -667,6 +665,7 @@ void qnx_drv_set_irq_priority(uint32_t irq, uint32_t priority)
 
 	if (p == NULL)
 		return;
+	memset(&parm, 0, sizeof(parm));
 	parm.sched_priority = priority;
 	pthread_setschedparam(p->tid, SCHED_FIFO, &parm);
 }

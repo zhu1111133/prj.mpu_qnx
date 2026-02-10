@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.21. </span>I2C User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -493,7 +493,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -507,7 +507,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -519,6 +519,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -631,58 +638,61 @@
 <li><p>Config Variant &amp; Post Build Variant Used</p></li>
 </ol>
 <ul class="simple">
-<li><p>It specifies the stage of generating configuration files: pre-compilation, link-time, or post-compilation. Valid configuration items:</p></li>
+<li><p>It specifies the stage of generating configuration files: pre-compilation, link-time, or post-compilation. Invalid configuration items:</p></li>
 </ul>
 <ul class="simple">
-<li><p>Post Build Variant Used</p></li>
-<li><p>VariantLinkTime</p></li>
+<li><p>Config Variant</p></li>
 </ul>
 <ul class="simple">
 <li><p>The following figure shows an example:</p></li>
 </ul>
-<img alt="../../../_images/EB_01.png" class="align-center" src="../../../_images/EB_01.png"/>
+<img alt="../../../_images/EB_012.png" class="align-center" src="../../../_images/EB_012.png"/>
 <ol class="arabic simple" start="2">
 <li><p>GeneralConfiguration</p></li>
 </ol>
-<img alt="../../../_images/EB_02.png" class="align-center" src="../../../_images/EB_02.png"/>
+<img alt="../../../_images/EB_022.png" class="align-center" src="../../../_images/EB_022.png"/>
 <ul class="simple">
-<li><p>Provide I2c VersionInfo Api: Specifies whether to provide the I2c version API.</p></li>
+<li><p>Provide I2c VersionInfo API: Specifies whether to provide the I2c version API.</p></li>
 <li><p>I2c Development Error Detection: Error detection support.</p></li>
-<li><p>I2c Enable User Mode Suppor: Enables user mode (reserved macro).</p></li>
+<li><p>I2c Enable User Mode Support: Enables user mode (reserved macro).</p></li>
 <li><p>I2c Multicore Support: Support for multicore environments.</p></li>
-<li><p>I2c Dma Support：Support for DMA.</p></li>
+<li><p>I2c DMA Support：Support for DMA.</p></li>
 <li><p>I2c Deadlock Inside Recovery Support：Automatic recovery support in case of bus deadlock.</p></li>
 </ul>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>If you want to use the bus deadlock recovery feature, you need to configure both “PortPin Direction Changeable” and “PortPin Mode Changeable” to “on” in the Port properties of the corresponding I2c pins. For more details, please refer to <a class="reference internal" href="../port/mcu_mcallcdd_port_4_integration_en.html#section-port-integration"><span class="std std-ref">Port User Manual</span></a>.</p>
+</div>
 <ol class="arabic simple" start="3">
 <li><p>I2cGlobalConfig</p></li>
 </ol>
 <ul class="simple">
 <li><p>Use the default configurations. The following figure shows an example:</p></li>
 </ul>
-<img alt="../../../_images/EB_03.png" class="align-center" src="../../../_images/EB_03.png"/>
+<img alt="../../../_images/EB_032.png" class="align-center" src="../../../_images/EB_032.png"/>
 </section>
 <section id="i2cecucpartitionref-page">
 <h3 id="i2cecucpartitionref-page"><span class="section-number">3.21.5.1.2. </span>I2cEcucPartitionRef Page<a class="headerlink" href="#i2cecucpartitionref-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_04.png" class="align-center" src="../../../_images/EB_04.png"/>
+<img alt="../../../_images/EB_042.png" class="align-center" src="../../../_images/EB_042.png"/>
 <ul class="simple">
 <li><p>I2cEcucPartitionRef: Related to multi-core configuration, refer to <a class="reference internal" href="#section-i2c-multicore"><span class="std std-ref">I2c Multicore set</span></a>.</p></li>
 </ul>
 </section>
 <section id="i2cchannel-page">
 <h3 id="i2cchannel-page"><span class="section-number">3.21.5.1.3. </span>I2cChannel Page<a class="headerlink" href="#i2cchannel-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_05.png" class="align-center" src="../../../_images/EB_05.png"/>
+<img alt="../../../_images/EB_052.png" class="align-center" src="../../../_images/EB_052.png"/>
 <ul class="simple">
 <li><p>I2c Channel ID: Identification ID.</p></li>
 <li><p>I2c Hardware channel: Physical channel corresponding to each specific I2c instance.</p></li>
 <li><p>I2c Master/Slave configuration: Selection between Master or Slave mode.</p></li>
 <li><p>I2c Address Mode: Selection of I2c address mode, either 7-bit or 10-bit addressing.</p></li>
-<li><p>I2c Speed Mode: Selection among four speed modes.</p></li>
+<li><p>I2C Speed Mode: Three speed modes are available for selection (the current driver does not support the HIGH SPEED mode).</p></li>
 <li><p>I2c Slave Address: In Slave mode, a Slave address must be configured for communication with other Masters.</p></li>
 </ul>
 </section>
 <section id="publishedinformation-page">
 <h3 id="publishedinformation-page"><span class="section-number">3.21.5.1.4. </span>PublishedInformation Page<a class="headerlink" href="#publishedinformation-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_06.png" class="align-center" src="../../../_images/EB_06.png"/>
+<img alt="../../../_images/EB_062.png" class="align-center" src="../../../_images/EB_062.png"/>
 <ul class="simple">
 <li><p>I2c version information descriptions.</p></li>
 </ul>
@@ -697,11 +707,11 @@
 <p>The figures below illustrate the timing for I2c tasks, synchronous transfers, and asynchronous transfers.</p>
 <section id="task-timing">
 <h3 id="task-timing"><span class="section-number">3.21.5.3.1. </span>Task Timing<a class="headerlink" href="#task-timing" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_07.png" class="align-center" src="../../../_images/EB_07.png"/>
+<img alt="../../../_images/EB_072.png" class="align-center" src="../../../_images/EB_072.png"/>
 </section>
 <section id="synchronous-transfer-task-timing">
 <h3 id="synchronous-transfer-task-timing"><span class="section-number">3.21.5.3.2. </span>Synchronous Transfer Task Timing<a class="headerlink" href="#synchronous-transfer-task-timing" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_08.png" class="align-center" src="../../../_images/EB_08.png"/>
+<img alt="../../../_images/EB_081.png" class="align-center" src="../../../_images/EB_081.png"/>
 </section>
 <section id="asynchronous-transfer-task-timing">
 <h3 id="asynchronous-transfer-task-timing"><span class="section-number">3.21.5.3.3. </span>Asynchronous Transfer Task Timing<a class="headerlink" href="#asynchronous-transfer-task-timing" title="Link to this heading">¶</a></h3>
@@ -782,23 +792,19 @@ every reset.</p></td>
 <p>This feature relies on the EcuC module, please refer to <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_0_introduction_en.html#section-resource-ecuc"><span class="std std-ref">Resource and EcuC User Manual</span></a> to configure the module first.</p>
 <p>The I2c module supports multi-core configuration and allows pin mapping to an Ecuc partition through the <cite>I2cEcucPartionRef</cite> configuration. When multi-core is enabled:</p>
 <ul class="simple">
-<li><p>Internally, the module will use the CoreId returned by API <cite>I2c_GetCoreID()</cite> to return the running core ID.</p></li>
+<li><p>Within the module, the API function I2c_GetCoreID() is used to return the CoreID of the running core.</p></li>
 <li><p>If DET error reporting is enabled, the module will check whether the current resource is available on the core.</p></li>
 </ul>
 <p>When enabling multi-core, you need to:
 - Enable the macro <cite>I2C_MULTICORE_SUPPORT</cite>.
 - Reference at least one Ecuc partition in the <cite>I2cEcucPartitionRef</cite> list.</p>
-<p>To configure the Ecuc partition:
-1. Add a Partition in the Ecuc module.
-2. Add the corresponding Partition in the <cite>I2cEcucPartionRef</cite> of the I2c module. The example below includes Partition 0 and Partition 1, meaning that the I2c initialization function can be executed on either Core 0 or Core 1.</p>
+<p>To configure the Ecuc Partition, first, a Partition needs to be added in the Ecuc module.</p>
+<p>Then, in the I2c module’s I2cEcucPartionRef, add the corresponding Partition. The following figure shows an example where Partition 0 and Partition 1 are added, meaning that the initialization function of I2c can be executed on core 0 or core 1.</p>
 <img alt="../../../_images/i2c_multicore_0.png" class="align-center" src="../../../_images/i2c_multicore_0.png"/>
-<ol class="arabic simple" start="3">
-<li><p>Add the corresponding Partition in the <cite>I2cChannelEcucPartionRef</cite> of the I2c module. The example below adds Partition 0, meaning that the communication interface of this I2c bus can only be called on Core 0.</p></li>
-</ol>
+<p>Finally, add the corresponding Partition in the I2cChannelEcucPartionRef section of the I2c module. The example in the figure adds Partition 0, meaning that the communication interface of this I2c bus can only be accessed on core 0.</p>
 <img alt="../../../_images/i2c_multicore_1.png" class="align-center" src="../../../_images/i2c_multicore_1.png"/>
-<p>If an asynchronous interface of a certain bus needs to be assigned to another core, its interrupt must also be assigned to the core using it.</p>
-<p>The MCU has four I2c channels, each with a dedicated interrupt. The interrupt numbers are 64, 65, 66, and 67. For example, if I2c 7 needs to be used on Core 1, interrupt number 65 must be assigned to Core 1 in the OS tool.</p>
-<p>Additionally, the I2c asynchronous interface is recommended to be used on only one core.</p>
+<p>If the asynchronous interface of a certain bus is to be used on other cores, the interrupt of that bus also needs to be assigned to the core that uses it.
+The I2C asynchronous interface is only recommended to be used on one core.</p>
 </section>
 <section id="others">
 <h2 id="others"><span class="section-number">3.21.5.6. </span>Others<a class="headerlink" href="#others" title="Link to this heading">¶</a></h2>
@@ -853,7 +859,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

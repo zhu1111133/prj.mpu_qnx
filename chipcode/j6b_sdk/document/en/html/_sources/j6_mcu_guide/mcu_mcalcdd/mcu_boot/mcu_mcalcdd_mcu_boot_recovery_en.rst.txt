@@ -35,7 +35,7 @@ In addition to entering the Recovery partition due to image abnormalities, you c
 
 Enter ``reboot recovery`` in the Kernel, which will automatically restart and enter the Recovery partition.
 
-.. attention::
+... note::
 
 	If the Recovery partition image is not flashed, performing a power-off restart will restore the system to the normal boot partition.
 

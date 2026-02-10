@@ -225,6 +225,8 @@ struct ipcfhal_read_data_t {
 	uint32_t pkg_num;
 #ifdef __QNX__
 	char data[0];
+#else
+	uint64_t valid_size;
 #endif
 };
 
@@ -251,10 +253,99 @@ module_param(dumplen, uint, 0644);
 static int32_t tsdump = DEV_DUMP_DISABLE;
 module_param(tsdump, int, 0644);
 
+#define IPCF_VDSP_INS_NUM (DSP0_INS_MAX - DSP0_INS_MIN + 1u)
+#define IPCF_VDSP_CHAN_NUM_PER_INS (8u)
+#define IPCF_VDSP_CHAN_FIFO_SIZE (DATA_FIFO_SIZE)
+#define IPCF_VDSP_CHAN_FIFO_TYPE (0)
+#define IPCF_VDSP_CLOSE_MSG_TIMEOUT (100)  /**< recv close reply timeout, unit: ms */
+#define IPCF_VDSP_CONN_INFO_MAX (64u)      /**< connection info max number */
+#define IPCF_VDSP_FIFO_LEN_ITEM_SIZE (sizeof(uint64_t))
+
+struct ipcf_vdsp_msg_conn_info {
+	uint32_t dsp_id;                   /**< dsp id */
+	uint32_t cid;                      /**< connection id */
+	enum {
+		E_VDSP_MSG_CONN_INVALID = 0,
+		E_VDSP_MSG_CONN_CONNECTED = 1,
+	}conn_state;                       /**< connection state */
+	osal_mutex_t conn_info_lock;       /**< connection info lock */
+
+	osal_sem_t msg_read_sem;           /**< msg receive waiting sem, wakeup once data coming */
+	osal_fifo_t msg_rx_len_fifo;       /**< msg receive len fifo */
+	osal_fifo_t msg_rx_data_fifo;      /**< msg receive data fifo */
+};
+
+struct ipcf_vdsp_msg_ctx {
+	uint32_t dsp_id;                   /**< dsp id */
+	uint32_t instance_min;             /**< min of ipcf instance */
+	uint32_t instance_max;             /**< max of ipcf instance */
+
+	osal_mutex_t msg_ctx_lock;         /**< msg context lock */
+
+	uint32_t msg_mode_flag;            /**< ipcf msg mode flag */
+	osal_atomic_t writable_chan_idx;   /**< to get writable channel index */
+	struct {                           /**< channel info array */
+		uint32_t state;                /**< channel state */
+		struct ipcfhal_file_chan_t *chan;  /**< ipcfhal file chan struct */
+	} chans_info[IPCF_VDSP_INS_NUM * IPCF_VDSP_CHAN_NUM_PER_INS];
+
+	struct ipcf_vdsp_msg_conn_info conn_infos[IPCF_VDSP_CONN_INFO_MAX]; /**< connection info array */
+};
+
+static struct ipcf_vdsp_msg_ctx g_ipcf_vdsp_msg_ctx[VDSP_NUM] = {
+	{
+		.dsp_id = 0u,
+		.instance_min = DSP0_INS_MIN,
+		.instance_max = DSP0_INS_MAX,
+	},
+	{
+		.dsp_id = 1u,
+		.instance_min = DSP1_INS_MIN,
+		.instance_max = DSP1_INS_MAX,
+	},
+};
+
+static int32_t ipcf_vdsp_msg_readable_notify(
+	struct ipc_shm_data_t *ipcfhal_ins, int32_t instance, int32_t chan_id, uint8_t *buf, uint64_t size);
+
 static void data_callback(uint8_t *userdata, int32_t instance, int32_t chan_id,
 			uint8_t *buf, uint64_t size);
 static int32_t hal_channel_manage_free(struct ipc_shm_data_t *ipcfhal_ins,
 					uint32_t channel_id);
+static int32_t get_vdsp_id_by_inst(int32_t instance);
+
+static struct ipcf_vdsp_msg_ctx* get_ipcf_vdsp_msg_ctx(uint32_t dsp_id)
+{
+	if (dsp_id < (uint32_t)VDSP_NUM) {
+		return &g_ipcf_vdsp_msg_ctx[dsp_id];
+	} else {
+		shm_dbg("ipcf cannot get vdsp msg_ctx struct with invalid dsp_id:%d, \n", dsp_id);
+		return NULL;
+	}
+}
+
+static int32_t ipcf_msg_try_handle(struct ipc_shm_data_t *ipcfhal_ins,
+	int32_t instance, int32_t chan_id, uint8_t *buf, uint64_t size)
+{
+	int32_t ret = -EINVAL;
+	struct ipcf_vdsp_msg_ctx *msg_ctx;
+	int32_t dsp_id = get_vdsp_id_by_inst(instance);
+
+	if (dsp_id < 0) {
+		return -EINVAL;
+	}
+
+	msg_ctx = get_ipcf_vdsp_msg_ctx((uint32_t)dsp_id);
+
+	osal_mutex_lock(&msg_ctx->msg_ctx_lock);
+	if (0u != msg_ctx->msg_mode_flag) {
+		(void)ipcf_vdsp_msg_readable_notify(ipcfhal_ins, instance, chan_id, buf, size);
+		ret = 0;
+	}
+	osal_mutex_unlock(&msg_ctx->msg_ctx_lock);
+
+	return ret;
+}
 
 static int32_t dev_debug_open(struct inode *inodep, struct file *filp)
 {
@@ -1006,6 +1097,10 @@ static int32_t put_data_tofifo(struct ipc_shm_data_t *ipcfhal_ins, int32_t insta
 	bool save_sta = false;
 	uint32_t avail = 0;
 
+	if (0 == ipcf_msg_try_handle(ipcfhal_ins, instance, chan_id, buf, size)) {
+		return 0;
+	}
+
 	/* Judge whether fifo has free space before fifo in */
 	osal_spin_lock_irqsave(&channel->rxfifo_lock, &spinlock_flags);
 	if (osal_atomic_read(&channel->state) == 0) {
@@ -1121,21 +1216,9 @@ err_release_buf:
 	}
 }
 
-#ifdef __QNX__
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-static int32_t check_write_param(struct ipcfhal_write_data_t *data, struct ipcfhal_file_chan_t *hal_file_chan,
-				 const char __user * buf, size_t count)
-#else
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-static int32_t check_write_param(struct ipcfhal_write_data_t *data, struct file *filp,
-				 const char __user * buf, size_t count)
-#endif
+static int32_t get_ipcfhal_write_data_from_user_buf(
+	struct ipcfhal_write_data_t *data, const char __user * buf, size_t count)
 {
-	uint32_t ins, ch;
-	struct ipc_shm_data_t *ipcfhal_ins = NULL;
-#ifdef __linux__
-	struct ipcfhal_file_chan_t *hal_file_chan = NULL;
-#endif
 	const char *cur_comm = current->comm;
 	int32_t cur_pid = task_pid_nr(current);
 
@@ -1156,6 +1239,40 @@ static int32_t check_write_param(struct ipcfhal_write_data_t *data, struct file 
 	}
 #endif
 
+	return 0;
+}
+
+static int32_t get_ipcfhal_write_data_from_buf(
+	struct ipcfhal_write_data_t *data, const char __user * buf, size_t count)
+{
+	int32_t ret = 0;
+
+	if (0 == access_ok(buf, sizeof(struct ipcfhal_read_data_t))) {
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+		*data = *((struct ipcfhal_write_data_t *)buf);
+	} else {
+		ret = get_ipcfhal_write_data_from_user_buf(data, buf, count);
+	}
+
+	return ret;
+}
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t check_write_param(struct ipcfhal_write_data_t *data, struct ipcfhal_file_chan_t *hal_file_chan,
+				 const char __user * buf, size_t count)
+{
+	int32_t ret;
+	uint32_t ins, ch;
+	struct ipc_shm_data_t *ipcfhal_ins = NULL;
+	const char *cur_comm = current->comm;
+	int32_t cur_pid = task_pid_nr(current);
+
+	ret = get_ipcfhal_write_data_from_buf(data, buf, count);
+	if (ret != 0) {
+		shm_err("%s(%d) get struct ipcfhal_read_data_t failed with ret:%d\n", cur_comm, cur_pid, ret);
+		return ret;
+	}
+
 	ins = data->instance;
 	ch = data->channel_id;
 	/* param check */
@@ -1168,19 +1285,11 @@ static int32_t check_write_param(struct ipcfhal_write_data_t *data, struct file 
 		return -EINVAL;
 	}
 
-#ifdef __QNX__
 	if (hal_file_chan == NULL) {
 		shm_err("[x][x] ipcfhal file no opend, please open it\n");
 		return -EFAULT;
 	}
-#else
-	if (filp->private_data == NULL) {
-		shm_err("[x][x] ipcfhal file no opend, please open it\n");
-		return -EFAULT;
-	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-	hal_file_chan = (struct ipcfhal_file_chan_t *)filp->private_data;
-#endif
+
 	if (hal_file_chan->instance != ins ||
 	    hal_file_chan->channel_id != ch) {
 		shm_err("[%u][%u] ipcfhal chan info[ins %u ch %u] not match with file info[ins %u ch %u]\n",
@@ -1207,6 +1316,38 @@ static int32_t check_write_param(struct ipcfhal_write_data_t *data, struct file 
 
 	return 0;
 }
+
+static int32_t copy_data_to_txbuf(
+	struct ipcfhal_write_data_t *data, uint8_t *tx_buf, uint32_t len)
+{
+	uint32_t ins, ch;
+	const char *cur_comm = current->comm;
+	int32_t cur_pid = task_pid_nr(current);
+	bool is_user_buf = true;
+
+	ins = data->instance;
+	ch = data->channel_id;
+
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+	if (0 == access_ok((const void *)data->buffer, len)) {
+		is_user_buf = false;
+	}
+
+	if (is_user_buf) {
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		if (copy_from_user(tx_buf, (const uint8_t __user *)data->buffer, len)) {
+			shm_err("[%u][%u] %s(%d) copy_from_user failed, buffer fail.\n",
+					ins, ch, cur_comm, cur_pid);
+			return -EPERM;
+		}
+	} else {
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		memcpy(tx_buf, (uint8_t*)data->buffer, len);
+	}
+
+	return 0;
+}
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t write_data_tobuf(struct ipcfhal_write_data_t *data, struct ipc_shm_data_t *ipcfhal_ins)
 {
@@ -1240,17 +1381,12 @@ static int32_t write_data_tobuf(struct ipcfhal_write_data_t *data, struct ipc_sh
 				channel->datalink_tx.err_acq);
 		return -EAGAIN;
 	}
-#ifdef __QNX__
-	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
-	memcpy(tx_buf, (uint8_t*)data->buffer, len);
-#else
-	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
-	if (copy_from_user(tx_buf, (const uint8_t __user *)data->buffer, len)) {
-		shm_err("[%u][%u] %s(%d) copy_from_user failed, buffer fail.\n",
-				ins, ch, cur_comm, cur_pid);
-		return -EPERM;
+
+	retval = copy_data_to_txbuf(data, tx_buf, len);
+	if (retval < 0) {
+		return retval;
 	}
-#endif
+
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	retval = hb_ipc_send((int32_t)ins, ch, tx_buf, len);
 	if (retval < 0) {
@@ -1278,20 +1414,13 @@ static int32_t write_data_tobuf(struct ipcfhal_write_data_t *data, struct ipc_sh
 	return retval;
 }
 
-#ifdef __QNX__
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static ssize_t _hal_ipc_shm_write(struct ipcfhal_file_chan_t *hal_file_chan, const char __user * buf,
 				size_t count, loff_t *ppos)
-#else
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-static ssize_t hal_ipc_shm_write(struct file *filp, const char __user * buf,
-				size_t count, loff_t *ppos)
-#endif
 {
 	int32_t retval = 0;
 #ifdef __linux__
 	struct ipcfhal_write_data_t data = {0,0,0,0};
-	struct ipcfhal_file_chan_t *hal_file_chan = NULL;
 #endif
 	struct ipcfhal_write_data_t *pdata = NULL;
 	uint32_t ins, ch, len;
@@ -1303,11 +1432,10 @@ static ssize_t hal_ipc_shm_write(struct file *filp, const char __user * buf,
 #ifdef __QNX__
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 	pdata = (struct ipcfhal_write_data_t *)buf;
-	retval = check_write_param(pdata, hal_file_chan, buf, count);
 #else
 	pdata = &data;
-	retval = check_write_param(pdata, filp, buf, count);
 #endif
+	retval = check_write_param(pdata, hal_file_chan, buf, count);
 	if (retval < 0) {
 		shm_err("[x][x] %s(%d) check_write_param failed\n",
 			cur_comm, cur_pid);
@@ -1317,10 +1445,6 @@ static ssize_t hal_ipc_shm_write(struct file *filp, const char __user * buf,
 	ins = pdata->instance;
 	ch = pdata->channel_id;
 	len = pdata->len;
-#ifdef __linux__
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-	hal_file_chan = (struct ipcfhal_file_chan_t *)filp->private_data;
-#endif
 	ipcfhal_ins = hal_file_chan->ipcfhal_ins;
 	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 	channel = &ipcfhal_ins->channel[ch];
@@ -1350,21 +1474,28 @@ static ssize_t hal_ipc_shm_write(struct file *filp, const char __user * buf,
 	return len;
 }
 
-#ifdef __QNX__
+#if defined __linux__
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static ssize_t hal_ipc_shm_write(struct file *filp, const char __user * buf,
+				size_t count, loff_t *ppos)
+{
+	struct ipcfhal_file_chan_t *hal_file_chan;
+	int32_t ret = 0;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	hal_file_chan = (struct ipcfhal_file_chan_t *)filp->private_data;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	ret = _hal_ipc_shm_write(hal_file_chan, buf, count, ppos);
+	return (ret < 0) ? (ssize_t)ret : (ssize_t)count;
+}
+#endif
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t check_read_param(struct ipcfhal_read_data_t *data, struct ipcfhal_file_chan_t *hal_file_chan,
 				char __user *buf, size_t count)
-#else
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-static int32_t check_read_param(struct ipcfhal_read_data_t *data, struct file *filp,
-				char __user *buf, size_t count)
-#endif
 {
 	uint32_t ins, ch;
 	struct ipc_shm_data_t *ipcfhal_ins = NULL;
-#ifdef __linux__
-	struct ipcfhal_file_chan_t *hal_file_chan = NULL;
-#endif
 	const char *cur_comm = current->comm;
 	int32_t cur_pid = task_pid_nr(current);
 
@@ -1402,19 +1533,10 @@ static int32_t check_read_param(struct ipcfhal_read_data_t *data, struct file *f
 		return -EINVAL;
 	}
 
-#ifdef __QNX__
 	if (hal_file_chan == NULL) {
 		shm_err("[x][x] ipcfhal file no opend, please open it\n");
 		return -EFAULT;
 	}
-#else
-	if (filp->private_data == NULL) {
-		shm_err("[x][x] ipcfhal file no opend, please open it\n");
-		return -EFAULT;
-	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-	hal_file_chan = (struct ipcfhal_file_chan_t *)filp->private_data;
-#endif
 	if (hal_file_chan->instance != ins ||
 	    hal_file_chan->channel_id != ch) {
 		shm_err("[%u][%u] ipcfhal chan info[ins %u ch %u] not match with file info[ins %u ch %u]\n",
@@ -1493,23 +1615,15 @@ static int32_t read_data_tobuf(struct ipcfhal_read_data_t *data, struct ipc_shm_
 	return (retval < 0) ? retval : (int32_t)copied;
 }
 
-#ifdef __QNX__
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static ssize_t _hal_ipc_shm_read(struct ipcfhal_file_chan_t *hal_file_chan, char __user *buf,
 				size_t count, loff_t *ppos)
-#else
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
-static ssize_t hal_ipc_shm_read(struct file *filp, char __user *buf,
-				size_t count, loff_t *ppos)
-#endif
 {
 	int32_t retval = 0;
 #ifdef __linux__
 	struct ipcfhal_read_data_t data = {0,0,0,0,0,0};
-	struct ipcfhal_file_chan_t *hal_file_chan = NULL;
 #endif
 	struct ipcfhal_read_data_t *pdata = NULL;
 	uint32_t ins, ch;
@@ -1523,11 +1637,10 @@ static ssize_t hal_ipc_shm_read(struct file *filp, char __user *buf,
 #ifdef __QNX__
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	pdata = (struct ipcfhal_read_data_t *)buf;
-	retval = check_read_param(pdata, hal_file_chan, buf, count);
 #else
 	pdata = &data;
-	retval = check_read_param(pdata, filp, buf, count);
 #endif
+	retval = check_read_param(pdata, hal_file_chan, buf, count);
 	if (retval < 0) {
 		shm_err("[x][x] %s(%d) check_read_param failed\n",
 			cur_comm, cur_pid);
@@ -1536,10 +1649,7 @@ static ssize_t hal_ipc_shm_read(struct file *filp, char __user *buf,
 
 	ins = pdata->instance;
 	ch = pdata->channel_id;
-#ifdef __linux__
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-	hal_file_chan = (struct ipcfhal_file_chan_t *)filp->private_data;
-#endif
+
 	ipcfhal_ins = hal_file_chan->ipcfhal_ins;
 	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 	channel = &ipcfhal_ins->channel[ch];
@@ -1608,6 +1718,18 @@ static ssize_t hal_ipc_shm_read(struct file *filp, char __user *buf,
 		osal_mutex_unlock( &channel->channel_lock);
 		return retval;
 	}
+#ifdef __linux__
+	if (retval >= 0) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		if (copy_to_user((void __user *)pdata->valid_size, &retval, sizeof(retval))) {
+			shm_err("[%u][%u] %s(%d) copy_to_user valid_size failed\n",
+				ins, ch, cur_comm, cur_pid);
+			retval = -EFAULT;
+		} else {
+			retval = (int32_t)count;
+		}
+	}
+#endif
 	osal_mutex_unlock(&channel->channel_lock);
 	if (ipcfhal_ins->tsdump == (int32_t)ch) {
 		dev_print_timestamp("rx rd end", ins, ch);
@@ -1632,6 +1754,19 @@ static ssize_t hal_ipc_shm_read(struct file *filp, char __user *buf,
 
 	return retval;
 }
+
+#if defined __linux__
+static ssize_t hal_ipc_shm_read(struct file *filp, char __user *buf,
+				size_t count, loff_t *ppos)
+{
+	struct ipcfhal_file_chan_t *hal_file_chan;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	hal_file_chan = (struct ipcfhal_file_chan_t *)filp->private_data;
+
+	return _hal_ipc_shm_read(hal_file_chan, buf, count, ppos);
+}
+#endif
 
 static int32_t ioctl_check_version(struct ipcf_ver_check_info __user* pver)
 {
@@ -1660,13 +1795,26 @@ static int32_t ioctl_enable_channel(unsigned long arg, struct ipcfhal_file_chan_
 	int32_t	retval = 0;
 	struct ipc_shm_data_t * ipcfhal_ins = NULL;
 	struct ioc_chan_cfg_en chn_cfg;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	bool is_user_buf = true;
+
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-	//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
-	if (copy_from_user(&chn_cfg, (void __user *)arg, sizeof(chn_cfg))) {
-		shm_err("[%u][x] %s(%d) ioctl enable ipcf message invalid\n",
-			hal_file_chan->instance, current->comm, task_pid_nr(current));
-		return -EFAULT;
+	if (0 == access_ok((const void *)arg, sizeof(chn_cfg))) {
+		is_user_buf = false;
+	}
+
+	if (is_user_buf) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+		//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+		if (copy_from_user(&chn_cfg, (void __user *)arg, sizeof(chn_cfg))) {
+			shm_err("[%u][x] %s(%d) ioctl enable ipcf message invalid\n",
+				hal_file_chan->instance, current->comm, task_pid_nr(current));
+			return -EFAULT;
+		}
+	} else {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+		//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+		memcpy(&chn_cfg, (void *)arg, sizeof(chn_cfg));
 	}
 
 	/* param check */
@@ -1701,13 +1849,26 @@ static int32_t ioctl_disable_channel(unsigned long arg, struct ipcfhal_file_chan
 	int32_t	retval = 0;
 	struct ipc_shm_data_t * ipcfhal_ins = NULL;
 	struct ioc_chan_cfg_dis chn_cfg;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	bool is_user_buf = true;
+
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-	//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
-	if (copy_from_user(&chn_cfg, (void __user *)arg, sizeof(chn_cfg))) {
-		shm_err("[%u][x] %s(%d) ioctl disable ipcf message invalid\n",
-			hal_file_chan->instance, current->comm, task_pid_nr(current));
-		return -EFAULT;
+	if (0 == access_ok((const void *)arg, sizeof(chn_cfg))) {
+		is_user_buf = false;
+	}
+
+	if (is_user_buf) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+		//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+		if (copy_from_user(&chn_cfg, (void __user *)arg, sizeof(chn_cfg))) {
+			shm_err("[%u][x] %s(%d) ioctl disable ipcf message invalid\n",
+				hal_file_chan->instance, current->comm, task_pid_nr(current));
+			return -EFAULT;
+		}
+	} else {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+		//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+		memcpy(&chn_cfg, (void *)arg, sizeof(chn_cfg));
 	}
 
 	/* param check */
@@ -1739,6 +1900,7 @@ static int32_t ioctl_disable_channel(unsigned long arg, struct ipcfhal_file_chan
 
 	return retval;
 }
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t get_unused_chan_id_or_num(struct ipcfhal_file_chan_t *hal_file_chan,
 	uint32_t ins, uint32_t *pch, uint32_t *pnum)
@@ -1877,6 +2039,843 @@ static int32_t ioctl_request_chan_tovdsp(unsigned long arg, struct ipcfhal_file_
 	return 0;
 }
 
+static uint32_t get_inst_min_by_vdsp_id(uint32_t dsp_id)
+{
+	uint32_t inst_min = DSP0_INS_MIN;
+	for (uint32_t num = 0; num < (uint32_t)ARRAY_SIZE(g_ipcf_vdsp_msg_ctx); num++) {
+		if (dsp_id == g_ipcf_vdsp_msg_ctx[num].dsp_id) {
+			inst_min = g_ipcf_vdsp_msg_ctx[num].instance_min;
+			break;
+		}
+	}
+
+	return inst_min;
+}
+
+static int32_t get_vdsp_id_by_inst(int32_t instance)
+{
+	int32_t dsp_id = -1;
+
+	for (uint32_t num = 0; num < (uint32_t)ARRAY_SIZE(g_ipcf_vdsp_msg_ctx); num++) {
+		if ((g_ipcf_vdsp_msg_ctx[num].instance_min <= (uint32_t)instance)
+			&& ((uint32_t)instance <= g_ipcf_vdsp_msg_ctx[num].instance_max)) {
+			dsp_id = (int32_t)num;
+			break;
+		}
+	}
+
+	if (dsp_id == -1) {
+		shm_dbg("get dsp_id with invalid instance:%d\n", instance);
+	}
+
+	return dsp_id;
+}
+
+static int32_t ipcf_vdsp_msg_ctx_init(void)
+{
+	struct ipcf_vdsp_msg_conn_info *conn_info;
+
+	for (uint32_t idx = 0; idx < (uint32_t)ARRAY_SIZE(g_ipcf_vdsp_msg_ctx); idx++) {
+		struct ipcf_vdsp_msg_ctx *msg_ctx = get_ipcf_vdsp_msg_ctx(idx);
+
+		osal_atomic_set(&msg_ctx->writable_chan_idx, 0);
+		osal_mutex_init(&msg_ctx->msg_ctx_lock);
+
+		memset(&msg_ctx->chans_info, 0, sizeof(msg_ctx->chans_info));
+
+		for (uint32_t conn_info_idx = 0; conn_info_idx < IPCF_VDSP_CONN_INFO_MAX; conn_info_idx++) {
+			conn_info = &msg_ctx->conn_infos[conn_info_idx];
+			conn_info->conn_state = E_VDSP_MSG_CONN_INVALID;
+			osal_mutex_init(&conn_info->conn_info_lock);
+			osal_sema_init(&conn_info->msg_read_sem, 0);
+		}
+	}
+
+	return 0;
+}
+
+static int32_t ipcf_vdsp_msg_ctx_deinit(void)
+{
+	return 0;
+}
+
+static uint32_t ipcf_vdsp_msg_get_msg_size(struct vdsp_msg_hdr *msg)
+{
+	return (uint32_t)(sizeof(*msg) + msg->payload_size);
+}
+
+static int32_t ipcf_vdsp_msg_conn_get_count(uint32_t dsp_id)
+{
+	int32_t ret = 0;
+	struct ipcf_vdsp_msg_conn_info *conn_info;
+
+	struct ipcf_vdsp_msg_ctx* msg_ctx = get_ipcf_vdsp_msg_ctx(dsp_id);
+	osal_mutex_lock(&msg_ctx->msg_ctx_lock);
+	for (uint32_t conn_info_idx = 0; conn_info_idx < IPCF_VDSP_CONN_INFO_MAX; conn_info_idx++) {
+		conn_info = &msg_ctx->conn_infos[conn_info_idx];
+		if (E_VDSP_MSG_CONN_CONNECTED == conn_info->conn_state) {
+			ret++;
+		}
+	}
+	osal_mutex_unlock(&msg_ctx->msg_ctx_lock);
+
+	return ret;
+}
+
+static int32_t ipcf_vdsp_msg_conn_fifo_in(
+	struct ipcf_vdsp_msg_conn_info *conn_info, uint8_t *buf, uint64_t size)
+{
+	int32_t ret = 0;
+	uint32_t data_avail = 0;
+	uint32_t dsp_id = conn_info->dsp_id;
+	osal_fifo_t *msg_rx_len_fifo = &conn_info->msg_rx_len_fifo;
+	osal_fifo_t *msg_rx_data_fifo = &conn_info->msg_rx_data_fifo;
+
+	data_avail = osal_fifo_avail(msg_rx_data_fifo);
+	if (size > data_avail) {
+		shm_log_ratelimited(KERN_ERR, "dsp_id:%d cid:%d data fifo overflow\n", dsp_id, conn_info->cid);
+		ret = -EINVAL;
+	} else {
+		shm_dbg("dsp_id:%d cid:%d fifo in size:%lld, before fifo(len:%d,data:%d),\n",
+			dsp_id, conn_info->cid, size, osal_fifo_len(msg_rx_len_fifo), osal_fifo_len(msg_rx_data_fifo));
+		osal_fifo_in(msg_rx_data_fifo, buf, (uint32_t)size);
+		osal_fifo_in(msg_rx_len_fifo, &size, (uint32_t)sizeof(size));
+	}
+
+	return ret;
+}
+
+static void ipcf_vdsp_msg_recv_data_tofifo(
+	struct ipc_shm_data_t *ipcfhal_ins, int32_t chan_id,
+	struct ipcf_vdsp_msg_conn_info *conn_info, uint8_t *buf, uint64_t size)
+{
+	int32_t ret = 0;
+	uint64_t spinlock_flags = 0;
+	struct ipc_shm_channel_t *channel = &ipcfhal_ins->channel[chan_id];
+
+	osal_spin_lock_irqsave(&channel->rxfifo_lock, &spinlock_flags);
+	ret = ipcf_vdsp_msg_conn_fifo_in(conn_info, (uint8_t *)buf, size);
+	if (0 != ret) {
+		channel->datalink_rx.err_cb++;
+	} else {
+		channel->datalink_rx.packages++;
+		channel->datalink_rx.datalen += size;
+	}
+	osal_spin_unlock_irqrestore(&channel->rxfifo_lock, &spinlock_flags);
+}
+
+static struct ipcf_vdsp_msg_conn_info *ipcf_vdsp_msg_conn_info_get_by_id(
+	uint32_t dsp_id, uint32_t cid)
+{
+	struct ipcf_vdsp_msg_conn_info *conn_info = NULL;
+	struct ipcf_vdsp_msg_ctx* msg_ctx;
+
+	if (cid >= IPCF_VDSP_CONN_INFO_MAX) {
+		shm_info("dsp_id:%d create cid:%d is not invalid(>=%d)\n", dsp_id, cid, IPCF_VDSP_CONN_INFO_MAX);
+		return NULL;
+	} else {
+		msg_ctx = get_ipcf_vdsp_msg_ctx(dsp_id);
+		conn_info = &msg_ctx->conn_infos[cid];
+	}
+
+	return conn_info;
+}
+
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+static int32_t ipcf_vdsp_msg_conn_create(struct ipcf_vdsp_ctrl *ctrl)
+{
+	int32_t ret = 0;
+	uint32_t dsp_id = ctrl->dsp_id;
+	uint32_t cid = ctrl->cid;
+	struct ipcf_vdsp_msg_conn_info *conn_info = NULL;
+	struct ipcf_vdsp_msg_ctx* msg_ctx;
+	uint64_t datafifo_size = DATA_FIFO_SIZE;
+	uint64_t lenfifo_size = IPCF_VDSP_FIFO_LEN_ITEM_SIZE * LEN_FIFO_SIZE;
+
+	shm_info("dsp_id:%d cid:%d pid:%d conn create begin, cnt:%d\n",
+		dsp_id, cid, ctrl->pid, ipcf_vdsp_msg_conn_get_count(dsp_id));
+
+	msg_ctx = get_ipcf_vdsp_msg_ctx(dsp_id);
+	if (msg_ctx == NULL) {
+		return -EINVAL;
+	}
+
+	conn_info = ipcf_vdsp_msg_conn_info_get_by_id(dsp_id, cid);
+	if (NULL != conn_info) {
+		osal_mutex_lock(&conn_info->conn_info_lock);
+		if (conn_info->conn_state != E_VDSP_MSG_CONN_CONNECTED) {
+			conn_info->conn_state = E_VDSP_MSG_CONN_CONNECTED;
+			conn_info->dsp_id = dsp_id;
+			conn_info->cid = cid;
+			ret = osal_fifo_alloc(&conn_info->msg_rx_len_fifo, (uint32_t)lenfifo_size, OSAL_KMALLOC_KERNEL);
+			if (ret != 0) {
+				shm_err("dsp_id:%d cid:%d msg_rx_len_fifo alloc failed\n", dsp_id, cid);
+				osal_mutex_unlock(&conn_info->conn_info_lock);
+				return ret;
+			}
+			ret = osal_fifo_alloc(&conn_info->msg_rx_data_fifo, (uint32_t)datafifo_size, OSAL_KMALLOC_KERNEL);
+			if (ret != 0) {
+				shm_err("dsp_id:%d cid:%d msg_rx_data_fifo alloc failed\n", dsp_id, cid);
+				osal_fifo_free(&conn_info->msg_rx_len_fifo);
+				osal_mutex_unlock(&conn_info->conn_info_lock);
+				return ret;
+			}
+		} else {
+			shm_err("dsp_id:%d cid:%d conn already created\n", dsp_id, cid);
+			ret = -EFAULT;
+		}
+		osal_mutex_unlock(&conn_info->conn_info_lock);
+	} else {
+		shm_warn("dsp_id:%d cid:%d is not exist\n", dsp_id, cid);
+		ret = -EFAULT;
+	}
+
+	shm_info("dsp_id:%d cid:%d pid:%d conn create end, cnt:%d\n",
+		dsp_id, cid, ctrl->pid, ipcf_vdsp_msg_conn_get_count(ctrl->dsp_id));
+
+	return ret;
+}
+
+static int32_t ipcf_vdsp_msg_get_chans_info_offset(
+	uint32_t dsp_id, uint32_t instance, uint32_t channel_id)
+{
+	int32_t offset = -1;
+	for (uint32_t idx = 0; idx < (uint32_t)ARRAY_SIZE(g_ipcf_vdsp_msg_ctx); idx++) {
+		if (g_ipcf_vdsp_msg_ctx[idx].dsp_id != dsp_id) {
+			continue;
+		}
+		if ((g_ipcf_vdsp_msg_ctx[idx].instance_min <= (uint32_t)instance) && ((uint32_t)instance <= g_ipcf_vdsp_msg_ctx[idx].instance_max
+			&& channel_id < IPCF_VDSP_CHAN_NUM_PER_INS)) {
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+			offset = (int32_t)((instance - g_ipcf_vdsp_msg_ctx[idx].instance_min) * IPCF_VDSP_CHAN_NUM_PER_INS);
+			offset += (int32_t)channel_id;
+			break;
+		}
+	}
+
+	if (offset == -1) {
+		shm_err("vdsp msg get chans_info failed with (%d/%d/%d)\n", dsp_id, instance, channel_id);
+	}
+
+	return offset;
+}
+
+static void ipcf_vdsp_msg_set_file_chans(
+	uint32_t dsp_id, uint32_t instance, uint32_t channel_id, struct ipcfhal_file_chan_t *hal_file_chan)
+{
+	int32_t offset = ipcf_vdsp_msg_get_chans_info_offset(dsp_id, instance, channel_id);
+	if (offset >= 0) {
+		get_ipcf_vdsp_msg_ctx(dsp_id)->chans_info[offset].chan = hal_file_chan;
+	}
+}
+
+static struct ipcfhal_file_chan_t *
+ipcf_vdsp_msg_get_file_chans(uint32_t dsp_id, uint32_t instance, uint32_t channel_id)
+{
+	struct ipcfhal_file_chan_t *file_chan = NULL;
+	int32_t offset;
+
+	offset = ipcf_vdsp_msg_get_chans_info_offset(dsp_id, instance, channel_id);
+	if (offset >= 0) {
+		file_chan = get_ipcf_vdsp_msg_ctx(dsp_id)->chans_info[offset].chan;
+	}
+
+	return file_chan;
+}
+
+static int32_t ipcf_vdsp_msg_hdr_dup(struct vdsp_msg_hdr *msg_cache, struct vdsp_msg_hdr *msg)
+{
+	if (0 == access_ok((const void *)msg, sizeof(*msg))) {
+		memcpy(msg_cache, msg, sizeof(*msg));
+	} else if (copy_from_user(msg_cache, msg, sizeof(*msg_cache))) {
+		shm_err("vdsp%d %s copy_from_user failed\n", msg_cache->dsp_id, __func__);
+		return -EFAULT;
+	} else {
+		//
+	}
+
+	return 0;
+}
+
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+static int32_t ipcf_vdsp_msg_recv(struct vdsp_msg_hdr *msg, int32_t is_user_buf)
+{
+	int32_t ret = -EFAULT;
+	int32_t rc;
+	uint32_t cid;
+	uint32_t dsp_id;
+	uint32_t copied = 0;
+	struct vdsp_msg_hdr msg_cache;
+	struct ipcf_vdsp_msg_conn_info *conn_info;
+	uint64_t size = 0, size_msg = 0, len = 0;
+
+	rc = ipcf_vdsp_msg_hdr_dup(&msg_cache, msg);
+	if (rc < 0) {
+		return rc;
+	}
+
+	cid = msg_cache.cid;
+	dsp_id = msg_cache.dsp_id;
+
+	conn_info = ipcf_vdsp_msg_conn_info_get_by_id(dsp_id, cid);
+	if (NULL != conn_info) {
+		if (osal_sema_down_timeout(&conn_info->msg_read_sem, (uint32_t)msg_cache.timeout)) {
+			shm_err("vdsp%d cid:%d get chan timeout:%d\n", dsp_id, cid, msg_cache.timeout);
+			ret = -ETIMEDOUT;
+		} else {
+			osal_mutex_lock(&conn_info->conn_info_lock);
+			if (conn_info->conn_state == E_VDSP_MSG_CONN_CONNECTED) {
+				size_msg = ipcf_vdsp_msg_get_msg_size(&msg_cache);
+				len = osal_fifo_out(&conn_info->msg_rx_len_fifo, &size, (uint32_t)sizeof(size));
+				if (size <= size_msg) {
+					ret = (int32_t)size;
+					if (is_user_buf) {
+						rc = osal_fifo_copy_to_user(&conn_info->msg_rx_data_fifo, (char __user *)msg, (uint32_t)size, &copied);
+						if (rc) {
+							shm_err("vdsp%d cid:%d fifo copy failed, copied:%d\n", dsp_id, cid, copied);
+							ret = -EFAULT;
+						}
+					} else {
+						osal_fifo_out(&conn_info->msg_rx_data_fifo, (char __user *)msg, (uint32_t)size);
+					}
+				} else {
+					osal_fifo_skip_n(&conn_info->msg_rx_data_fifo, (uint32_t)size);
+					shm_warn("vdsp%d cid:%d size(%lld)>size_msg(%lld) len:%lld\n", dsp_id, cid, size, size_msg, len);
+					ret = -EOVERFLOW;
+				}
+			} else {
+				shm_err("vdsp%d cid:%d recv conn_state:%d\n", dsp_id, cid, conn_info->conn_state);
+				ret = -EINVAL;
+			}
+			osal_mutex_unlock(&conn_info->conn_info_lock);
+		}
+	} else {
+		shm_err("vdsp%d cid:%d recv can not find conn_info\n", dsp_id, cid);
+	}
+
+	return ret;
+}
+
+static long ipcf_vdsp_msg_write_data(
+	struct ipcfhal_file_chan_t *hal_file_chan, const uint8_t *buf, uint32_t nbytes)
+{
+	int32_t ret = 0;
+
+#if defined __QNX__
+	struct ipcfhal_write_data_t *write_data;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	write_data = osal_kzalloc(sizeof(*write_data) + nbytes, OSAL_KMALLOC_KERNEL);
+	if (NULL == write_data) {
+		return -EFAULT;
+	}
+	write_data->instance = hal_file_chan->instance;
+	write_data->channel_id = hal_file_chan->channel_id;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	write_data->buffer = (uint64_t)buf;
+	write_data->len = nbytes;
+	//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	memcpy(write_data->data, buf, nbytes);
+	ret = (int32_t)_hal_ipc_shm_write(hal_file_chan, write_data, sizeof(*write_data), NULL);
+	osal_kfree(write_data);
+#else
+	struct ipcfhal_write_data_t write_data;
+	write_data.instance = hal_file_chan->instance;
+	write_data.channel_id = hal_file_chan->channel_id;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	write_data.buffer = (uint64_t)buf;
+	write_data.len = nbytes;
+	ret = (int32_t)_hal_ipc_shm_write(hal_file_chan, (const char *)&write_data, sizeof(write_data), NULL);
+#endif
+
+return ret;
+}
+
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+static int32_t ipcf_vdsp_msg_invalid_conn_data(
+	struct ipcf_vdsp_ctrl *ctrl, struct ipcf_vdsp_msg_conn_info *conn_info)
+{
+	int32_t ret = 0;
+	uint32_t dsp_id = ctrl->dsp_id;
+	uint32_t crs_cnt = 1, ccs_cnt = 0, crr_cnt = 0, ccr_cnt = 0;
+	uint32_t cid = conn_info->cid;
+	struct ipcf_vdsp_msg_ctx *msg_ctx = get_ipcf_vdsp_msg_ctx(dsp_id);
+
+	struct vdsp_close_msg {
+		struct vdsp_msg_hdr msg_hdr;
+		//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+		uint32_t pid;
+	};
+
+	// 1. boardcast close confirm msg to all instance/chan
+	for (uint32_t idx = 0; idx < (uint32_t)ARRAY_SIZE(msg_ctx->chans_info); idx++) {
+		struct vdsp_close_msg close_msg = {
+			.msg_hdr = { .cid = cid, .close_confirm = 1, },
+			.pid = ctrl->pid,
+		};
+
+		struct ipcfhal_file_chan_t *chan = msg_ctx->chans_info[idx].chan;
+		if (NULL == chan) {
+			shm_warn("dsp:%d cid:%d chan[%d] not init\n", dsp_id, cid, idx);
+			continue;
+		}
+		close_msg.msg_hdr.seq = idx;
+		ret = (int32_t)ipcf_vdsp_msg_write_data(chan, (const uint8_t *)&close_msg, (uint32_t)sizeof(close_msg));
+		if (ret < 0) {
+			shm_err("dsp:%d cid:%d send close confirm msg to chan(%d) fail with ret:%d\n", dsp_id, cid, idx, ret);
+		} else {
+			ccs_cnt++;
+		}
+	}
+	shm_info("dsp:%d cid:%d send conn close confirm msg cnt:%d\n", dsp_id, cid, ccs_cnt);
+
+	// 2. wait vdsp fw close confirm response
+	for (uint32_t recv_cnt = 0; recv_cnt < ccs_cnt;) {
+		struct vdsp_msg_hdr msg_hdr = {
+			.dsp_id = ctrl->dsp_id,
+			.cid = conn_info->cid,
+			.timeout = IPCF_VDSP_CLOSE_MSG_TIMEOUT,
+		};
+		ret = ipcf_vdsp_msg_recv(&msg_hdr, 0);
+		if (-EOVERFLOW == ret) {
+			continue;
+		}
+		if (ret < 0) {
+			shm_err("dsp:%d cid:%d recv close confirm reply fail with ret:%d, recv_cnt:%d\n", dsp_id, cid, ret, recv_cnt);
+			break;
+		}
+		shm_dbg("dsp:%d cid:%d flag:%d seq:%d size:%d\n",
+			dsp_id, msg_hdr.cid, msg_hdr.flags, msg_hdr.seq, msg_hdr.payload_size);
+
+		if (msg_hdr.close_confirm) {
+			recv_cnt++;
+			ccr_cnt++;
+		}
+		if (msg_hdr.recv_abort) {
+			shm_warn("dsp:%d cid:%d recv abort msg\n", dsp_id, cid);
+		}
+	}
+	if (ccr_cnt != ccs_cnt) {
+		shm_err("dsp:%d cid:%d wait close confirm result: confirm:%d/%d\n", dsp_id, cid, ccr_cnt, ccs_cnt);
+	}
+
+	// 3. send close request msg
+	for (uint32_t idx = 0; idx < crs_cnt; idx++) {
+		struct vdsp_close_msg close_msg = {
+			.msg_hdr = { .cid = cid, .close_request = 1, },
+			.pid = ctrl->pid,
+		};
+
+		struct ipcfhal_file_chan_t *chan = msg_ctx->chans_info[idx].chan;
+		if (NULL == chan) {
+			shm_warn("dsp:%d cid:%d chan[%d] not init\n", dsp_id, cid, idx);
+			continue;
+		}
+		close_msg.msg_hdr.seq = idx;
+		ret = (int32_t)ipcf_vdsp_msg_write_data(chan, (const uint8_t *)&close_msg, (uint32_t)sizeof(close_msg));
+		if (ret < 0) {
+			shm_err("dsp:%d cid:%d send close request msg to chan(%d) fail with ret:%d\n", dsp_id, cid, idx, ret);
+		}
+	}
+	shm_info("dsp:%d cid:%d send conn close request msg cnt:%d\n", dsp_id, cid, crs_cnt);
+
+	// 4. wait vdsp fw close request response
+	for (uint32_t recv_cnt = 0; recv_cnt < crs_cnt;) {
+		struct vdsp_msg_hdr msg_hdr = {
+			.dsp_id = ctrl->dsp_id,
+			.cid = conn_info->cid,
+			.timeout = IPCF_VDSP_CLOSE_MSG_TIMEOUT,
+		};
+		ret = ipcf_vdsp_msg_recv(&msg_hdr, 0);
+		if (-EOVERFLOW == ret) {
+			continue;
+		}
+		if (ret < 0) {
+			shm_err("dsp:%d cid:%d recv close request reply fail with ret:%d, recv_cnt:%d\n", dsp_id, cid, ret, recv_cnt);
+			break;
+		}
+		shm_dbg("dsp:%d cid:%d flag:%d seq:%d size:%d\n",
+			dsp_id, msg_hdr.cid, msg_hdr.flags, msg_hdr.seq, msg_hdr.payload_size);
+
+		if (msg_hdr.close_request) {
+			recv_cnt++;
+			crr_cnt++;
+		}
+		if (msg_hdr.recv_abort) {
+			shm_warn("dsp:%d cid:%d abort msg be received\n", dsp_id, cid);
+		}
+	}
+	if (crr_cnt != crs_cnt) {
+		shm_err("dsp:%d cid:%d wait close request result:%d/%d\n", dsp_id, cid, crr_cnt, crs_cnt);
+	}
+
+	shm_info("dsp:%d cid:%d wait vdsp fw close msg response done\n", dsp_id, cid);
+
+	return ret;
+}
+
+static void ipcf_vdsp_msg_conn_drop_all(struct ipcf_vdsp_msg_conn_info *conn_info)
+{
+	uint32_t need_drop_cnt;
+	uint32_t drop_sem_timeout = 10;
+	uint32_t dsp_id = conn_info->dsp_id;
+
+	need_drop_cnt = (uint32_t)(osal_fifo_len(&conn_info->msg_rx_len_fifo) / IPCF_VDSP_FIFO_LEN_ITEM_SIZE);
+	for (uint32_t i = 0; i < need_drop_cnt; i++) {
+		if (osal_sema_down_timeout(&conn_info->msg_read_sem, drop_sem_timeout)) {
+			shm_err("dsp_id:%d drop sem timeout(%d)\n", dsp_id, drop_sem_timeout);
+			break;
+		} else {
+			shm_dbg("dsp_id:%d drop sem\n", dsp_id);
+		}
+	}
+}
+
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+static int32_t ipcf_vdsp_msg_conn_destroy(struct ipcf_vdsp_ctrl *ctrl)
+{
+	int32_t ret = 0;
+	uint32_t dsp_id = ctrl->dsp_id;
+	uint32_t cid = ctrl->cid;
+	struct ipcf_vdsp_msg_conn_info *conn_info = NULL;
+	struct ipcf_vdsp_msg_ctx* msg_ctx;
+
+	shm_info("dsp_id:%d cid:%d pid:%d conn destroy begin, cnt:%d\n",
+		dsp_id, cid, ctrl->pid, ipcf_vdsp_msg_conn_get_count(dsp_id));
+
+	msg_ctx = get_ipcf_vdsp_msg_ctx(dsp_id);
+	if (NULL == msg_ctx) {
+		return -EINVAL;
+	}
+
+	conn_info = ipcf_vdsp_msg_conn_info_get_by_id(dsp_id, cid);
+	if (NULL != conn_info) {
+		osal_mutex_lock(&conn_info->conn_info_lock);
+		if (conn_info->conn_state == E_VDSP_MSG_CONN_CONNECTED) {
+			if (ctrl->cleanup) {
+				osal_mutex_unlock(&conn_info->conn_info_lock);
+				ipcf_vdsp_msg_invalid_conn_data(ctrl, conn_info);
+				osal_mutex_lock(&conn_info->conn_info_lock);
+			}
+			ipcf_vdsp_msg_conn_drop_all(conn_info);
+			osal_fifo_free(&conn_info->msg_rx_len_fifo);
+			osal_fifo_free(&conn_info->msg_rx_data_fifo);
+			conn_info->conn_state = E_VDSP_MSG_CONN_INVALID;
+		} else {
+			shm_err("dsp_id:%d cid:%d conn already destroy\n", dsp_id, cid);
+			ret = -EFAULT;
+		}
+		osal_mutex_unlock(&conn_info->conn_info_lock);
+	} else {
+		shm_warn("dsp_id:%d cid:%d is not exist\n", dsp_id, cid);
+		ret = -EFAULT;
+	}
+
+	shm_info("dsp_id:%d cid:%d pid:%d conn destroy end, cnt:%d\n",
+		dsp_id, cid, ctrl->pid, ipcf_vdsp_msg_conn_get_count(dsp_id));
+
+	return ret;
+}
+
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+static int32_t ipcf_vdsp_msg_readable_notify(
+	struct ipc_shm_data_t *ipcfhal_ins, int32_t instance, int32_t chan_id, uint8_t *buf, uint64_t size)
+{
+	int32_t ret = 0;
+	uint32_t dsp_id;
+	struct ipcf_vdsp_msg_ctx* msg_ctx;
+
+	// dsp_id checked by caller
+	dsp_id = (uint32_t)get_vdsp_id_by_inst(instance);
+	msg_ctx = get_ipcf_vdsp_msg_ctx(dsp_id);
+	if (0u == msg_ctx->msg_mode_flag) {
+		shm_err("vdsp%d msg mode disable will drop recv data\n", dsp_id);
+		return 0;
+	}
+
+	struct ipcf_vdsp_msg_conn_info *conn_info;
+	struct vdsp_msg_hdr *msg_hdr = (struct vdsp_msg_hdr *)buf;
+	uint32_t cid = msg_hdr->cid;
+
+	shm_dbg("vdsp%d cid:%d flag:%d seq:%d inst:%d chan:%d payload_size:%d\n",
+		dsp_id, cid, msg_hdr->flags, msg_hdr->seq, instance, chan_id, msg_hdr->payload_size);
+	conn_info = ipcf_vdsp_msg_conn_info_get_by_id(dsp_id, cid);
+	if (NULL != conn_info) {
+		osal_mutex_lock(&conn_info->conn_info_lock);
+		if (conn_info->conn_state == E_VDSP_MSG_CONN_CONNECTED) {
+			ipcf_vdsp_msg_recv_data_tofifo(ipcfhal_ins, chan_id, conn_info, buf, size);
+			osal_sema_up(&conn_info->msg_read_sem);
+		} else {
+			shm_err("vdsp%d cid:%d read notfiy failed due to conn_state:%d\n", dsp_id, cid, conn_info->conn_state);
+		}
+		osal_mutex_unlock(&conn_info->conn_info_lock);
+	} else {
+		shm_err("vdsp%d cid:%d can not find conn_info\n", dsp_id, cid);
+		ret = -EFAULT;
+	}
+
+	return ret;
+}
+
+static int32_t ipcf_vdsp_msg_chan_enable(
+	uint32_t dsp_id, uint32_t instance, uint32_t channel_id, struct ipcfhal_file_chan_t *file_chan)
+{
+	int32_t rc = 0;
+	int32_t ret = 0;
+	struct ipcfhal_file_chan_t *hal_file_chan;
+
+	struct ioc_chan_cfg_en chn_cfg = {
+		.instance = instance,
+		.channel_id = channel_id,
+		.fifo_size = IPCF_VDSP_CHAN_FIFO_SIZE,
+		.fifo_type = IPCF_VDSP_CHAN_FIFO_TYPE,
+	};
+
+	shm_dbg("vdsp%d chan:%d/%d\n", dsp_id, instance, channel_id);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	hal_file_chan = (struct ipcfhal_file_chan_t *)osal_kzalloc(sizeof(*hal_file_chan), OSAL_KMALLOC_KERNEL);
+	if (NULL == hal_file_chan) {
+		shm_err("vdsp%d fail to alloc ipcfhal_file_chan_t\n", dsp_id);
+		ret = -EFAULT;
+	} else {
+		hal_file_chan->instance = instance;
+		hal_file_chan->channel_id = channel_id;
+		hal_file_chan->ipcfhal_dev = file_chan->ipcfhal_dev;
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		rc = ioctl_enable_channel((unsigned long)&chn_cfg, hal_file_chan);
+		if (rc < 0) {
+			shm_err("vdsp%d fail to enable chan(%d/%d)\n", dsp_id, instance, channel_id);
+			osal_kfree(hal_file_chan);
+			ret = -EFAULT;
+		} else {
+			ipcf_vdsp_msg_set_file_chans(dsp_id, instance, channel_id, hal_file_chan);
+		}
+	}
+
+	return ret;
+}
+
+static int32_t ipcf_vdsp_msg_chan_disable(
+	uint32_t dsp_id, uint32_t instance, uint32_t channel_id)
+{
+	int32_t rc = 0;
+	int32_t ret = 0;
+	struct ipcfhal_file_chan_t *hal_file_chan;
+	struct ioc_chan_cfg_dis chn_cfg = {
+		.instance = instance,
+		.channel_id = channel_id,
+	};
+
+	hal_file_chan = ipcf_vdsp_msg_get_file_chans(dsp_id, instance, channel_id);
+	if (NULL != hal_file_chan) {
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		rc = ioctl_disable_channel((unsigned long)&chn_cfg, hal_file_chan);
+		if (rc < 0) {
+			shm_err("vdsp%d fail to disable chan(%d/%d)\n", dsp_id, instance, channel_id);
+			ret = -EFAULT;
+		} else {
+			ipcf_vdsp_msg_set_file_chans(dsp_id, instance, channel_id, NULL);
+			osal_kfree(hal_file_chan);
+		}
+	} else {
+		shm_err("vdsp%d can not get file chans with chan(%d/%d)\n",
+			dsp_id, instance, channel_id);
+		ret = -EFAULT;
+	}
+
+	return ret;
+}
+
+static void ipcf_vdsp_msg_drop_all(uint32_t dsp_id)
+{
+	struct ipcf_vdsp_msg_ctx* msg_ctx;
+	struct ipcf_vdsp_msg_conn_info *conn_info;
+
+	msg_ctx = get_ipcf_vdsp_msg_ctx(dsp_id);
+
+	for (uint32_t idx = 0; idx < IPCF_VDSP_CONN_INFO_MAX; idx++) {
+		conn_info = &msg_ctx->conn_infos[idx];
+		if (conn_info->conn_state != E_VDSP_MSG_CONN_CONNECTED) {
+			continue;
+		}
+		shm_warn("vdsp%d drop connection cid(%d)\n", dsp_id, conn_info->cid);
+		ipcf_vdsp_msg_conn_drop_all(conn_info);
+	}
+}
+
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+static int32_t ipcf_vdsp_msg_state_switch(
+	struct ipcf_vdsp_ctrl *ctrl, struct ipcfhal_file_chan_t *file_chan)
+{
+	int32_t rc = 0, ret = 0;
+	uint32_t instance, channel_id;
+	uint32_t inst_min;
+	uint32_t dsp_id = ctrl->dsp_id;
+	uint32_t enable_flag = ctrl->enable_flag;
+	struct ipcfhal_file_chan_t *tmp_chan;
+	struct ipcf_vdsp_msg_ctx* msg_ctx;
+	bool error_occur = false;
+
+	inst_min = get_inst_min_by_vdsp_id(dsp_id);
+	msg_ctx = get_ipcf_vdsp_msg_ctx(dsp_id);
+
+	if (enable_flag == msg_ctx->msg_mode_flag) {
+		shm_warn("vdsp%d ipcf msg mode already switch to %d\n", dsp_id, enable_flag);
+		return -EFAULT;
+	}
+
+	shm_dbg("vdsp%d ipcf msg mode switch to %d begin\n", dsp_id, enable_flag);
+
+	osal_mutex_lock(&msg_ctx->msg_ctx_lock);
+
+	for (instance = inst_min; instance < inst_min + IPCF_VDSP_INS_NUM; instance++) {
+		for (channel_id = 0; channel_id < IPCF_VDSP_CHAN_NUM_PER_INS; channel_id++) {
+			if (0u != enable_flag) {
+				rc = ipcf_vdsp_msg_chan_enable(dsp_id, instance, channel_id, file_chan);
+			} else {
+				rc = ipcf_vdsp_msg_chan_disable(dsp_id, instance, channel_id);
+			}
+			if (0 != rc) {
+				shm_err("vdsp%d %s chan(%d/%d) failed\n",
+					dsp_id, (0u != enable_flag) ? "enable" : "disable", instance, channel_id);
+				error_occur = true;
+				break;
+			}
+		}
+		if (error_occur) {
+			break;
+		}
+	}
+
+	if (error_occur) {
+		// do rollback
+		for (uint32_t tmp_instance = inst_min; tmp_instance < instance; tmp_instance++) {
+			for (channel_id = 0; channel_id < IPCF_VDSP_CHAN_NUM_PER_INS; channel_id++) {
+				tmp_chan = ipcf_vdsp_msg_get_file_chans(dsp_id, tmp_instance, channel_id);
+				if (0u != enable_flag) {
+					rc = ipcf_vdsp_msg_chan_disable(dsp_id, tmp_instance, channel_id);
+				} else {
+					rc = ipcf_vdsp_msg_chan_enable(dsp_id, tmp_instance, channel_id, file_chan);
+				}
+				shm_err("vdsp%d %s rollback chan(%d/%d) failed, rc:%d\n",
+					dsp_id, (0u != enable_flag) ? "enable" : "disable", tmp_instance, channel_id, rc);
+			}
+		}
+		for (uint32_t tmp_channel_id = 0; tmp_channel_id < channel_id; tmp_channel_id++) {
+			tmp_chan = ipcf_vdsp_msg_get_file_chans(dsp_id, instance, tmp_channel_id);
+			if (0u != enable_flag) {
+				rc = ipcf_vdsp_msg_chan_disable(dsp_id, instance, tmp_channel_id);
+			} else {
+				rc = ipcf_vdsp_msg_chan_enable(dsp_id, instance, tmp_channel_id, file_chan);
+			}
+			shm_err("vdsp%d %s rollback chan(%d/%d) failed, rc:%d\n",
+				dsp_id, (0u != enable_flag) ? "enable" : "disable", instance, tmp_channel_id, rc);
+		}
+	} else {
+		msg_ctx->msg_mode_flag = (uint32_t)enable_flag;
+	}
+
+	ipcf_vdsp_msg_drop_all(dsp_id);
+
+	osal_mutex_unlock(&msg_ctx->msg_ctx_lock);
+
+	ret = error_occur ? -EFAULT : 0;
+
+	shm_info("vdsp%d ipcf msg mode switch to %d end, ret:%d\n", dsp_id, enable_flag, ret);
+
+	return ret;
+}
+
+static struct ipcfhal_file_chan_t *ipcf_vdsp_msg_get_writable_chan(uint32_t dsp_id)
+{
+	struct ipcfhal_file_chan_t *file_chan;
+	struct ipcf_vdsp_msg_ctx *msg_ctx = get_ipcf_vdsp_msg_ctx(dsp_id);
+
+	// get next writable pair<instance, chan>
+	uint32_t writable_pair = (uint32_t)osal_atomic_inc_return(&msg_ctx->writable_chan_idx)
+		% (IPCF_VDSP_INS_NUM * IPCF_VDSP_CHAN_NUM_PER_INS);
+	uint32_t instance = writable_pair & 1u;
+	uint32_t channel_id = writable_pair >> 1u;
+
+	instance += (uint32_t)get_inst_min_by_vdsp_id(dsp_id);
+	file_chan = ipcf_vdsp_msg_get_file_chans(dsp_id, instance, channel_id);
+	if (NULL == file_chan) {
+		shm_err("vdsp%d chan(%d/%d) not init\n", dsp_id, instance, channel_id);
+	}
+
+	return file_chan;
+}
+
+static void ipcf_vdsp_msg_put_writable_chan(struct ipcfhal_file_chan_t *chan)
+{
+	;
+}
+
+static int32_t ipcf_vdsp_msg_send(struct vdsp_msg_hdr *msg)
+{
+	int32_t ret = 0;
+	struct ipcfhal_file_chan_t *chan;
+	struct vdsp_msg_hdr msg_cache;
+
+	if (copy_from_user(&msg_cache, msg, sizeof(msg_cache))) {
+		shm_err("%s copy_from_user failed\n", __func__);
+		return -EFAULT;
+	}
+
+	chan = ipcf_vdsp_msg_get_writable_chan(msg_cache.dsp_id);
+	if (NULL == chan) {
+		return -EINVAL;
+	}
+
+	ret = (int32_t)ipcf_vdsp_msg_write_data(chan, (const uint8_t *)msg, ipcf_vdsp_msg_get_msg_size(&msg_cache));
+	shm_dbg("dsp_id:%d cid:%d flag:%d seq:%d inst:%d chan:%d ret:%d\n",
+		msg_cache.dsp_id, msg_cache.cid, msg_cache.flags, msg_cache.seq, chan->instance, chan->channel_id, ret);
+	ipcf_vdsp_msg_put_writable_chan(chan);
+
+	return ret;
+}
+
+static int32_t ipcf_vdsp_msg_abort(struct ipcf_vdsp_ctrl *ctrl)
+{
+	int32_t ret = 0;
+	struct ipcf_vdsp_msg_conn_info *conn_info;
+
+	conn_info = ipcf_vdsp_msg_conn_info_get_by_id(ctrl->dsp_id, ctrl->cid);
+	if (NULL != conn_info) {
+		struct vdsp_msg_hdr msg_hdr = {
+			.recv_abort = 1,
+		};
+
+		osal_mutex_lock(&conn_info->conn_info_lock);
+		if (conn_info->conn_state == E_VDSP_MSG_CONN_CONNECTED) {
+			ipcf_vdsp_msg_conn_fifo_in(conn_info, (uint8_t *)&msg_hdr, sizeof(msg_hdr));
+			osal_sema_up(&conn_info->msg_read_sem);
+		} else {
+			shm_err("vdsp%d cid:%d abort failed due to conn_state:%d\n", ctrl->dsp_id, ctrl->cid, conn_info->conn_state);
+		}
+		osal_mutex_unlock(&conn_info->conn_info_lock);
+	} else {
+		ret = -EINVAL;
+	}
+
+	return ret;
+}
+
+static bool ipcf_vdsp_msg_hdr_is_abort(struct vdsp_msg_hdr *msg)
+{
+	struct vdsp_msg_hdr msg_cache;
+
+	if (copy_from_user(&msg_cache, msg, sizeof(msg_cache))) {
+		shm_err("%s copy_from_user failed\n", __func__);
+		return false;
+	}
+
+	if (0u != msg_cache.recv_abort) {
+		return true;
+	}
+
+	return false;
+}
+
 #ifdef __QNX__
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static long _hal_ipc_shm_ioctl(struct ipcfhal_file_chan_t *hal_file_chan, uint32_t cmd, unsigned long arg)
@@ -1975,6 +2974,38 @@ static long hal_ipc_shm_ioctl(struct file *filp, uint32_t cmd, unsigned long arg
 	}
 
 #endif
+
+	case IPCF_VDSP_MSG_CTRL:
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		retval = ipcf_vdsp_msg_state_switch((struct ipcf_vdsp_ctrl *)arg, hal_file_chan);
+		break;
+	case IPCF_VDSP_MSG_CONN_CREATE:
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		retval = ipcf_vdsp_msg_conn_create((struct ipcf_vdsp_ctrl *)arg);
+		break;
+	case IPCF_VDSP_MSG_CONN_DESTROY:
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		retval = ipcf_vdsp_msg_conn_destroy((struct ipcf_vdsp_ctrl *)arg);
+		break;
+	case IPCF_VDSP_MSG_RECV_ABORT: {
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		retval = ipcf_vdsp_msg_abort((struct ipcf_vdsp_ctrl*)arg);
+		break;
+	}
+	case IPCF_VDSP_MSG_SEND: {
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		retval = ipcf_vdsp_msg_send((struct vdsp_msg_hdr*)arg);
+		break;
+	}
+	case IPCF_VDSP_MSG_RECV: {
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		struct vdsp_msg_hdr *msg= (struct vdsp_msg_hdr*)arg;
+		retval = ipcf_vdsp_msg_recv(msg, 1);
+		if (ipcf_vdsp_msg_hdr_is_abort(msg)) {
+			retval = -EIO;
+		}
+		break;
+	}
 	default:
 		shm_err("[%u][x] %s(%d) invalide ioctl %u\n",
 			hal_file_chan->instance, current->comm, task_pid_nr(current), cmd);
@@ -2181,7 +3212,7 @@ static int32_t hal_ipc_common_unblock(resmgr_context_t *ctp, io_pulse_t *msg, RE
 
 	return EOK;
 }
-
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t init_ipcfhal_chrdev(struct ipcfhal_res_t *ipcfhal_dev)
 {
@@ -2189,6 +3220,7 @@ static int32_t init_ipcfhal_chrdev(struct ipcfhal_res_t *ipcfhal_dev)
 	char dev_path[OS_DEV_NAME_LEN + 8];
 	thread_pool_attr_t pool_attr;
 	thread_pool_t *tpp;
+	static pthread_attr_t pthread_default_attr;
 
 	if (-1 == ThreadCtl(_NTO_TCTL_IO, NULL)) {
 		(void)osal_pr_err("[%s]: ThreadCtl failed\n", __func__);
@@ -2248,6 +3280,8 @@ static int32_t init_ipcfhal_chrdev(struct ipcfhal_res_t *ipcfhal_dev)
 	pool_attr.hi_water = 10;
 	pool_attr.increment = 1;
 	pool_attr.maximum = 50;
+	pool_attr.attr = &pthread_default_attr;
+	init_default_attr(pool_attr.attr);
 
 	/* allocate a thread pool handle */
 	if((tpp = thread_pool_create(&pool_attr,
@@ -2624,9 +3658,14 @@ static int32_t hb_ipcfhal_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	(void)ipcf_vdsp_msg_ctx_init();
+	/* There will be an infinite loop in thread_pool_start on QNX, so it will not return from init_ipcfhal_chrdev.
+	 * Please do not add code after init_ipcfhal_chrdev on QNX.
+	 */
 	ret = init_ipcfhal_chrdev(ipcfhal_dev);
 	if (ret < 0) {
 		shm_err("[x][x] ipcfhal init_ipcfhal_chrdev failed\n");
+		ipcf_vdsp_msg_ctx_deinit();
 		(void)free_ipcfhal_dev_resource(ipcfhal_dev);
 		return ret;
 	}
@@ -2647,6 +3686,7 @@ static int32_t hb_ipcfhal_remove(struct platform_device *pdev)
 	cdev_del(&ipcfhal_dev->hal_cdev);
 	unregister_chrdev_region(ipcfhal_dev->dev_num, 1);
 #endif
+	ipcf_vdsp_msg_ctx_deinit();
 
 	return free_ipcfhal_dev_resource(ipcfhal_dev);
 }
@@ -2683,7 +3723,7 @@ module_init(hal_ipc_shm_drv_init);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 module_exit(hal_ipc_shm_drv_exit);
 
-MODULE_VERSION("1.0.0");
+MODULE_VERSION("1.1.0");
 MODULE_DESCRIPTION("User mode Dummy IPCF Hal device interface");
 MODULE_LICENSE("GPL v2");
 #endif

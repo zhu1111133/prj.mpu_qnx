@@ -27,7 +27,11 @@
 
 #ifndef RPMB_H
 #define RPMB_H
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define RPMB_EMMC_SUPPORT
+#else
 #define RPMB_UFS_SUPPORT
+#endif
 
 #include <stdint.h>
 #include <stddef.h>
@@ -39,6 +43,10 @@
 #include <qnx_rpmb_ufs.h>
 #endif
 #endif /* RPMB_UFS_SUPPORT */
+
+#if defined(RPMB_EMMC_SUPPORT) && defined(__QNX__)
+#include <qnx_rpmb_emmc.h>
+#endif /* RPMB_EMMC_SUPPORT */
 
 uint32_t rpmb_process_request(void *req, size_t req_size, void *rsp,
 			      size_t rsp_size);

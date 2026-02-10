@@ -9,8 +9,10 @@
 	},
 	"MCU": {
 		"fips": "aes128",
+		"ohp": "aes128-ohp",
 		"keys": {
-			"aes128": "${PART_CRYPT_KEY_PATH}/mcu/header_mcu_aes128.key"
+			"aes128": "${PART_CRYPT_KEY_PATH}/mcu/header_mcu_aes128.key",
+			"aes128-ohp": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128_ohp.key"
 		}
 	},
 	"MCU_r": {
@@ -21,8 +23,10 @@
 	},
 	"spl": {
 		"fips": "aes128",
+		"ohp": "aes128-ohp",
 		"keys": {
-			"aes128": "${PART_CRYPT_KEY_PATH}/spl/header_spl_aes128.key"
+			"aes128": "${PART_CRYPT_KEY_PATH}/spl/header_spl_aes128.key",
+			"aes128-ohp": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128_ohp.key"
 		}
 	},
 	"spl_r": {

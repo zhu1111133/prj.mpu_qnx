@@ -25,6 +25,7 @@
 
 #define HSM_ED25519_KEY_SIZE UL(256)
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 TEE_Result crypto_acipher_gen_ed25519_key_hsm(struct montgomery_keypair *key __unused,
 					  size_t key_size __unused)
 {
@@ -43,6 +44,7 @@ TEE_Result crypto_acipher_gen_ed25519_key_hsm(struct montgomery_keypair *key __u
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
 TEE_Result crypto_acipher_alloc_ed25519_keypair_hsm(struct montgomery_keypair *key,
 						size_t key_size_bits)
 {
@@ -81,6 +83,7 @@ TEE_Result crypto_acipher_alloc_ed25519_keypair_hsm(struct montgomery_keypair *k
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
 TEE_Result crypto_acipher_alloc_ed25519_public_key_hsm(struct montgomery_public_key *key,
 						size_t key_size_bits)
 {
@@ -257,6 +260,7 @@ static TEE_Result hsm_acipher_ed25519_verify(Hsm_EddsaMode mode,
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
 TEE_Result crypto_acipher_ed25519ctx_verify_hsm(struct montgomery_public_key *key,
 					    const uint8_t *msg, size_t msg_len,
 					    const uint8_t *sig, size_t sig_len,

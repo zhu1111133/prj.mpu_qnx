@@ -1,0 +1,49 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+- name: RELEASE_VERSION
+  type: string
+  default: 'none'
+
+steps:
+  - download: release_pipeline
+    artifact: VersionInfo
+    displayName: 'Fetch release version from upstream pipeline artifact'
+    condition: eq('${{ parameters.RELEASE_VERSION }}', 'none')
+
+  - script: |
+      echo "⬇️ Downloaded files:"
+      ls -R $(Pipeline.Workspace)
+      cat $(Pipeline.Workspace)/release_pipeline/VersionInfo/version.txt
+    displayName: 'Verify downloaded version.txt'
+    condition: eq('${{ parameters.RELEASE_VERSION }}', 'none')
+
+  - bash: |
+      set -e
+      echo "📝 Determining RELEASE_VERSION..."
+
+      MANUAL_VERSION="${{ parameters.RELEASE_VERSION }}"
+
+      if [ "$MANUAL_VERSION" != "none" ]; then
+          echo "🔹 Manual RELEASE_VERSION provided: $MANUAL_VERSION"
+          FINAL_VERSION="$MANUAL_VERSION"
+      else
+          echo "🔹 No manual version provided. Reading from downloaded artifact..."
+          FILE_PATH="$(Pipeline.Workspace)/release_pipeline/VersionInfo/version.txt"
+
+          if [ -f "$FILE_PATH" ]; then
+              FINAL_VERSION=$(cat "$FILE_PATH")
+          else
+              echo "##vso[task.logissue type=error]❌ ERROR: version.txt not found and no manual version provided."
+              exit 1
+          fi
+      fi
+
+      echo "✅ Setting Pipeline Variable RELEASE_VERSION = $FINAL_VERSION"
+      echo "##vso[task.setvariable variable=RELEASE_VERSION]$FINAL_VERSION"
+    displayName: 'Set RELEASE_VERSION for Artifactory operations'

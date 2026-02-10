@@ -252,7 +252,7 @@ Int32 vdi_init(Int32 core_idx)
 	osal_memset(vdi->vpu_buffer_pool, 0x00, sizeof(vpudrv_buffer_pool_t) * (uint32_t)MAX_VPU_BUFFER_POOL);
 
 	if (vdi_get_instance_pool(core_idx) == NULL) {
-		VLOG(INFO, "%s[core%02d] Fail to create shared info for saving context.\n", FILE_TAG, core_idx);
+		VLOG(ERR, "%s[core%02d] Fail to create shared info for saving context.\n", FILE_TAG, core_idx);
 		pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 		(void)vdi_release(core_idx);
 		return -1;
