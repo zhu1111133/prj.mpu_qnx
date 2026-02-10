@@ -29,6 +29,7 @@
 #include "message_fun.hpp"
 #include "requesterbase.hpp"
 #include "hb_ipcf_hal.h"
+#include "udsmessage.hpp"
 namespace bosch
 {
 namespace bsw
@@ -73,7 +74,33 @@ const UInt8 g_signal_ErrorValue_u8 = 0xFE;
 #pragma pack(push)
 #pragma pack(1)
 #pragma pack(pop)
+enum class McuDiagHanderRequestSequence : UInt8
+{
+    kStateInit = 0x00,             // initial state
+    kStateReqTrasferFile = 0x01,   // sid38
+    kStateTransferData = 0x02,     // sid36
+    kStateReqExitDownload = 0x03,  // sid37
+    kStateUnkown = 0x04,
+};
 
+class ipc_conversion{
+    public:
+    uint8_t blocknumber;
+    uint8_t data[256];
+};
+class Conversion {
+    public:
+    uint8_t SID;
+    UDS_36_TransmittingData  UDS_36_TransmittingData_test; 
+    ipc_conversion ipcBlock[15]; 
+    uint16_t lenght;
+    uint32_t totallength =0;
+    void updataTotalIpcData(void);
+    void setTheLengthofDatarecived(uint16_t);
+    void settheIPCData(uint8_t *ptr);
+    bool verifyTheBlockNumber();
+    void reset(void);
+};
 class VehicleDataRequester : public EventService, public std::enable_shared_from_this<VehicleDataRequester>
 {
 public:
@@ -117,8 +144,15 @@ private:
     Int32 ipc_Mcu_response(const std::vector<UInt8>& request_msg);
     void stopQueryThread();
     void funcGetVehicleStatusReq(Message& msg);
-void stopQueryReq(const Message& msg);
-void startQueryReq(const Message& msg);
+    void stopQueryReq(const Message& msg);
+    void startQueryReq(const Message& msg);
+    void McudiagRequestingtoDownloadRes(const Message& msg);
+    void McudiagTransmittingDataRes(const Message& msg);
+    void McudiagRequestingtoExitDownloadingModeRes(const Message& msg);
+
+    McuDiagHanderRequestSequence m_diagRequestSeq{McuDiagHanderRequestSequence::kStateInit};
+    bosch::bsw::otaclient::Conversion UDS_36_TransmittingData_MCU;
+
   
 private:
     using Lock = std::lock_guard<std::mutex>;

@@ -40,10 +40,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include "udsmessage.hpp"
+#include "message_diag.hpp"
+#include "otaclientpath.hpp"
 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
-#include "udsmessage.hpp"
+
 
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/
@@ -123,11 +125,14 @@ VehicleDataRequester::VehicleDataRequester(ComponentParameterRef& paraRef, Event
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create VehicleDataRequester";
-    registerEventCallback(MsgId::kFuncMcuDiagRequest, std::bind(&VehicleDataRequester::McuSendUDSMsg, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncGetVehicleStatus, std::bind(&VehicleDataRequester::funcGetVehicleStatusReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStartQueryVehicleStatus, std::bind(&VehicleDataRequester::startQueryReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStopQueryVehicleStatus, std::bind(&VehicleDataRequester::stopQueryReq, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagRequestDownload,std::bind(&VehicleDataRequester::McudiagRequestingtoDownloadRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagTransferData,std::bind(&VehicleDataRequester::McudiagTransmittingDataRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagTransferExit,std::bind(&VehicleDataRequester::McudiagRequestingtoExitDownloadingModeRes, this, std::placeholders::_1));
 }
+
 void VehicleDataRequester::start()
 {
     EventService::start();
@@ -189,77 +194,118 @@ void VehicleDataRequester::init()
     Log_Info(m_paraRef.log) << "End Init().";
 }
 bool Data_sent = false;
-class ipc_conversion{
-    public:
-    uint8_t blocknumber;
-    uint8_t data[256];
-};
-class Conversion {
-    public:
-    uint8_t SID;
-    UDS_36_TransmittingData  UDS_36_TransmittingData_test; 
-    ipc_conversion ipcBlock[15]; 
-    uint16_t lenght;
-    uint32_t totallength =0;
-    void updataTotalIpcData(void);
-    void setTheLengthofDatarecived(uint16_t);
-    void settheIPCData(uint8_t *ptr);
-    bool verifyTheBlockNumber();
-    void reset(void);
-};
+
+
+bool Conversion :: verifyTheBlockNumber(void){
+    for (int i =0; i<15; i++){
+       if(ipcBlock[i].blocknumber ==  (ipcBlock[0].blocknumber) +i){
+        return true;
+       }
+       else{
+         return false;
+       }
+    }
+}
+void Conversion :: updataTotalIpcData(void){
+    totallength += lenght;
+}
+
+void Conversion :: setTheLengthofDatarecived(uint16_t inputlenth){
+    lenght = inputlenth;
+}
+void Conversion :: settheIPCData(uint8_t *ptr){
+    std::copy(ptr, (ptr +lenght), std::back_inserter(UDS_36_TransmittingData_test.data));
+    UDS_36_TransmittingData_test.blockSequenceCounter++;
+
+}
+void Conversion :: reset(void){
+    SID =0;
+    memset(&UDS_36_TransmittingData_test,0, sizeof(UDS_36_TransmittingData_test)); 
+    memset(ipcBlock,0,sizeof(ipcBlock));
+    lenght =0;
+    totallength =0;
+}
+
+
 class Conversion Data_36_test;
 uint8_t NoCycleCompleted =0;
 void VehicleDataRequester::McuDecodeUDSMsg(int16_t length){
 
-    auto msgPtr = std::make_unique<McuDiagReq>();
-    msgPtr->m_ptrpayload = McuUDSpayload;
+    auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
     ///===== Testing Purpose.
-   if (Data_sent == false&& NoCycleCompleted ==0){
-        McuUDSpayload[0] = 0x34;
-        McuUDSpayload[1] = 0x10;
-        McuUDSpayload[2] = 0x10;
-        Data_sent = true;
-        
-        msgPtr->length =2;
-        const SeqId id = getEvent().setMsgId(*msgPtr.get());
-        //std::this_thread::sleep_for(std::chrono::milliseconds(400));
-		Log_Debug(m_paraRef.log) << " before event 0x34";
-        getEvent().sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
-       // std::this_thread::sleep_for(std::chrono::milliseconds(400));
+   if (Data_sent == false&& NoCycleCompleted ==0 &&McuUDSpayload[0] == 0x34){
+        Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
+        msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+        msgPtr->setFileSize(0x1000);  
+        getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));  
+        Data_sent = true;     // std::this_thread::sleep_for(std::chrono::milliseconds(400));
 		Log_Debug(m_paraRef.log) << "after event 0x34";
+        m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqTrasferFile;
    }
-        //std::this_thread::sleep_for(std::chrono::milliseconds(200));
-    else if(Data_sent == false &&  McuUDSpayload[0] == 0x34 && NoCycleCompleted ==1){
-        McuUDSpayload[0] = 0x36;
-        memset(Data_36_test.ipcBlock, 1, sizeof(Data_36_test.ipcBlock));
-        Data_sent = true;
-        msgPtr->length =sizeof(Data_36_test.ipcBlock) +1;
-        for(int i =0; i<15; i++){
-            Data_36_test.ipcBlock[i].blocknumber =i;
-        }
-        memcpy(&McuUDSpayload[1],Data_36_test.ipcBlock, sizeof(Data_36_test.ipcBlock));
-       // std::this_thread::sleep_for(std::chrono::milliseconds(400));
-		Log_Debug(m_paraRef.log) << "before 0x36 event";
-        const SeqId id = getEvent().setMsgId(*msgPtr.get());
-        getEvent().sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
-      //  std::this_thread::sleep_for(std::chrono::milliseconds(400));
-		Log_Debug(m_paraRef.log) << "after 0x36 event";
-
-   }
-   else if(Data_sent == false &&  McuUDSpayload[0] == 0x36 && NoCycleCompleted ==2 ){
-        McuUDSpayload[0] = 0x37;
-        McuUDSpayload[1] = 0x10;
-        Data_sent = true;
-        msgPtr->length =2;
+   else if (McuUDSpayload[0] == 0x36 && Data_sent == false){
+        UDS_36_TransmittingData_MCU.setTheLengthofDatarecived(length);
+        UDS_36_TransmittingData_MCU.settheIPCData(&(McuUDSpayload[1]));
+        UDS_36_TransmittingData_MCU.updataTotalIpcData();        
         //std::this_thread::sleep_for(std::chrono::milliseconds(400));
-		Log_Debug(m_paraRef.log) << "before 0x37 event";
-        const SeqId id = getEvent().setMsgId(*msgPtr.get());
-        getEvent().sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
-       // std::this_thread::sleep_for(std::chrono::milliseconds(400));
-		Log_Debug(m_paraRef.log) << "after 0x37 event";
+	    Log_Debug(m_paraRef.log) << "Enter Service 36";
+        UDS_36_TransmittingDataAck ack{};
+        Log_Debug(m_paraRef.log) << "transferData";
+        auto transmittingData = UDS_36_TransmittingData_MCU.UDS_36_TransmittingData_test;
+        if (transmittingData.getPayload().size() < SID_36_MINIUM_DATA_LENGTH_DOWNLOAD) {
+            ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+            ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
+            Log_Debug(m_paraRef.log) << "SID_36_MINIUM_DATA_LENGTH_DOWNLOAD";
+        }
+        else {
+            if (m_diagRequestSeq == McuDiagHanderRequestSequence::kStateReqTrasferFile || m_diagRequestSeq == McuDiagHanderRequestSequence::kStateTransferData) {
+                auto msgPtr = std::make_unique<DiagTransferDataReq>();
+                msgPtr->setBlockCounter(transmittingData.blockSequenceCounter);
+                const Vector<UInt8> data{transmittingData.data.begin(), transmittingData.data.end()};
+                msgPtr->setData(data);
+                getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+                m_diagRequestSeq = McuDiagHanderRequestSequence::kStateTransferData;
+                Log_Debug(m_paraRef.log) << "transferData ::Correct sequence";
+            }
+            else {
+                ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+                ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
+                Log_Debug(m_paraRef.log) << "transferData ::kRequestSequenceError";
+                m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
+             }
+        }
+
+    }
+    else if (McuUDSpayload[0] == 0x37){
+      // std::this_thread::sleep_for(std::chrono::milliseconds(400));
+        UDS_37_RequestingtoExitDownloadingModeAck ack{};
+        Log_Debug(m_paraRef.log) << "UDSRequestingtoExitDownloadingMode";
+
+        if (m_diagRequestSeq == McuDiagHanderRequestSequence::kStateReqTrasferFile || m_diagRequestSeq == McuDiagHanderRequestSequence::kStateTransferData) {
+        // sid nrc priority 24 > 13, first judge sequence, second judge length = 0(sid37 cmd only have sid, do not have data parameters)
+            if (length != 0) {
+                ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+                ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
+                Log_Error(m_paraRef.log) << "UDSRequestingtoExitDownloadingMode 37 sid length is not zero!";
+             }
+            else {
+                auto msgPtr = std::make_unique<DiagTransferExitReq>();
+                getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+                m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqExitDownload;
+            }
+        }
+        else {
+            ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+            ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
+            // m_diagRequestSeq = DiagHanderRequestSequence::kStateInit;
+            Log_Error(m_paraRef.log) << "UDSRequestingtoExitDownloadingMode 37 sid sequence is not correct!";
+        }
+
+	   UDS_36_TransmittingData_MCU.reset();
+    }
+    Log_Warn(m_paraRef.log) << "exit test_diag ";
+   
    }
 
-}
 //Message& msg
 void VehicleDataRequester::McuSendUDSMsg(Message &msg){
 
@@ -268,13 +314,59 @@ void VehicleDataRequester::McuSendUDSMsg(Message &msg){
     McuUdsResponse[0] =rmsg->m_ptrpayload[0];
     McuUdsResponse[1] =rmsg->m_ptrpayload[1];
    // std::this_thread::sleep_for(std::chrono::milliseconds(400));
-	Log_Debug(m_paraRef.log) << "McuSendUDSMsg"<<rmsg->m_ptrpayload[0];
+	Log_Debug(m_paraRef.log) << "McuSendUDSMsg";
+   // ipcfhal_send(ipcf_generic_ch_tx, &McuUdsResponse, 2);
 
     //ipc_Mcu_response(rmsg->m_ptrpayload);
      Data_sent = false;
      NoCycleCompleted ++;
-
+    
 }
+
+void VehicleDataRequester::McudiagRequestingtoDownloadRes(const Message& msg){
+   // msgPtr->m_ptrpayload = McuUDSpayload;
+   // McuUdsResponse[0] =rmsg->m_ptrpayload[0];
+   // McuUdsResponse[1] =rmsg->m_ptrpayload[1];
+   // std::this_thread::sleep_for(std::chrono::milliseconds(400));
+	//Log_Debug(m_paraRef.log) << "McuSendUDSMsg"<<rmsg->m_ptrpayload[0];
+    std::vector<UInt8> request_msg;
+    request_msg.push_back( 0x74);
+    request_msg.push_back( 0);
+    ipc_Mcu_response( request_msg);
+
+    //ipc_Mcu_response(rmsg->m_ptrpayload);
+     Data_sent = false;
+     NoCycleCompleted ++;
+}
+void VehicleDataRequester::McudiagTransmittingDataRes(const Message& msg){
+    McuUdsResponse[0] =0x76;
+    McuUdsResponse[1] =0;
+   // std::this_thread::sleep_for(std::chrono::milliseconds(400));
+
+    std::vector<UInt8> request_msg;
+    request_msg.push_back( McuUdsResponse[0]);
+    request_msg.push_back( McuUdsResponse[1]);
+    ipc_Mcu_response( request_msg);
+
+    //ipc_Mcu_response(rmsg->m_ptrpayload);
+     Data_sent = false;
+     NoCycleCompleted ++;
+}
+void VehicleDataRequester::McudiagRequestingtoExitDownloadingModeRes(const Message& msg){
+   
+   // msgPtr->m_ptrpayload = McuUDSpayload;
+    McuUdsResponse[0] =0x77;
+    McuUdsResponse[1] =0;
+   // std::this_thread::sleep_for(std::chrono::milliseconds(400));
+	Log_Debug(m_paraRef.log) << "McuSendUDSMsg";
+    std::vector<UInt8> request_msg;
+    request_msg.push_back( McuUdsResponse[0]);
+    request_msg.push_back( McuUdsResponse[1]);
+    ipc_Mcu_response( request_msg);
+     Data_sent = false;
+     NoCycleCompleted ++;
+}
+
 
 
 Bool VehicleDataRequester::initialize_ipc()

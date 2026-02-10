@@ -139,8 +139,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVehicleStatusCheck,
                           std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kFuncMcuDiagRequest,
-                          std::bind(&DiagProvider::McuUDSRequestProcess, this, std::placeholders::_1));
+  //  registerEventCallback(MsgId::kFuncMcuDiagRequest,
+  //                        std::bind(&DiagProvider::McuUDSRequestProcess, this, std::placeholders::_1));
 
 }
 void DiagProvider::startServer()
@@ -630,38 +630,9 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
     }
 } 
 
-bool Conversion :: verifyTheBlockNumber(void){
-    for (int i =0; i<15; i++){
-       if(ipcBlock[i].blocknumber ==  (ipcBlock[0].blocknumber) +i){
-        return true;
-       }
-       else{
-         return false;
-       }
-    }
-}
-void Conversion :: updataTotalIpcData(void){
-    totallength += lenght;
-}
-
-void Conversion :: setTheLengthofDatarecived(uint16_t inputlenth){
-    lenght = inputlenth;
-}
-void Conversion :: settheIPCData(uint8_t *ptr){
-    std::copy(ptr, (ptr +lenght), std::back_inserter(UDS_36_TransmittingData_test.data));
-    UDS_36_TransmittingData_test.blockSequenceCounter++;
-
-}
-void Conversion :: reset(void){
-    SID =0;
-    memset(&UDS_36_TransmittingData_test,0, sizeof(UDS_36_TransmittingData_test)); 
-    memset(ipcBlock,0,sizeof(ipcBlock));
-    lenght =0;
-    totallength =0;
-}
 
 void DiagProvider::McuUDSRequestProcess(Message& msg){
-    
+    #if 0
     //std::this_thread::sleep_for(std::chrono::milliseconds(400));
 	Log_Debug(m_paraRef.log) << "ReadIPCdataPerEachcycle";
     Log_Warn(m_paraRef.log) << "entertest_diag ";
@@ -682,6 +653,7 @@ void DiagProvider::McuUDSRequestProcess(Message& msg){
         msgPtr->m_ptrpayload.push_back(0x74);
         msgPtr->m_ptrpayload.push_back(uint8_t(m_udsNrcErrc));
         getEvent().sendEvent(EventId::EventVehicleDataRequester, std::move(msgPtr));
+        //m_diagRequestSeq = DiagHanderRequestSequence::kStateReqTrasferFile;
         
     }
     else if (rmsg->m_ptrpayload[0] == 0x36){
@@ -715,6 +687,7 @@ void DiagProvider::McuUDSRequestProcess(Message& msg){
        UDS_36_TransmittingData_MCU.reset();
     }
     Log_Warn(m_paraRef.log) << "exit test_diag ";
+#endif
 }
 
 
