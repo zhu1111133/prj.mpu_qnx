@@ -31,7 +31,7 @@ ComponentsManager::ComponentsManager(std::unique_ptr<ara::exec::ExecutionClient>
     : m_executionClient{std::move(executionClient)}
     , m_paraRef{paraRef}
 {
-    Log_Debug(m_paraRef.log) << "create ComponentsManager" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Debug(m_paraRef.log) << "create ComponentsManager"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
 }
 
 bool ComponentsManager::reportExecutionState(ara::exec::ExecutionState state) const
@@ -53,19 +53,19 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
                               DriveUpdaterProvider::Ptr driveUpdaterProvider)
                             //   StmRequester::Ptr stmRequester)
 {
-    Log_Info(m_paraRef.log) << "ComponentsManager::start" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "ComponentsManager::start"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     m_functionManager = std::move(functionManager);
     m_ucmProvider = std::move(ucmProvider);
     m_driveUpdaterProvider = std::move(driveUpdaterProvider);
     // m_stmRequester = std::move(stmRequester);
 
-    Log_Info(m_paraRef.log) << "Reporting ExecutionState::kRunning state ..." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "Reporting ExecutionState::kRunning state ..."; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     // Notify this application started
     if (!reportExecutionState(::ara::exec::ExecutionState::kRunning)) {
         Log_Warn(m_paraRef.log) << "Reporting ExecutionState::kRunning failed";
     }
     else {
-        Log_Info(m_paraRef.log) << "Reporting ExecutionState::kRunning successful" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "Reporting ExecutionState::kRunning successful"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     }
 
     // vmstate should be the first, wait for vm state enters operation mode

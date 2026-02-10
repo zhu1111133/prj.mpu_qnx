@@ -85,8 +85,8 @@ UCMProvider::~UCMProvider()
 void UCMProvider::logCnt()
 {
     STUB;
-    Log_Debug(m_paraRef.log) << "called TransferData cnt: " << m_reqCounter.transferDataCnt /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
-    Log_Debug(m_paraRef.log) << "called GetSwProcessProgress cnt: " << m_reqCounter.swProcessProgressCnt /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Debug(m_paraRef.log) << "called TransferData cnt: " << m_reqCounter.transferDataCnt; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
+    Log_Debug(m_paraRef.log) << "called GetSwProcessProgress cnt: " << m_reqCounter.swProcessProgressCnt; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
 }
 
 void UCMProvider::start()
@@ -106,7 +106,7 @@ void UCMProvider::stop()
 }
 Future<OutputGetId> UCMProvider::GetId(void)
 {
-    Log_Info(m_paraRef.log) << "GetId() " << m_name /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "GetId() " << m_name; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     ara::core::Promise<OutputGetId> promise;
     const OutputGetId id{m_name.c_str()};
     promise.set_value(id);
@@ -160,7 +160,7 @@ Future<OutputFinish> UCMProvider::Finish(void)
 Future<OutputTransferStart> UCMProvider::TransferStart(const uint64_t input0)
 {
     STUB;
-    Log_Info(m_paraRef.log) << "input0: " << input0 /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "input0: " << input0; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
 
     Promise<OutputTransferStart> p;
     Future<OutputTransferStart> f = p.get_future();
@@ -287,7 +287,7 @@ Future<OutputGetHistory> UCMProvider::GetHistory(const uint64_t input0, const ui
     std::ignore = input1;
     ara::core::Promise<OutputGetHistory> p;
     GetHistoryType history{};
-    Log_Info(m_paraRef.log) << "history error code: " << m_errorCode /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "history error code: " << m_errorCode; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     history.FailureError = static_cast<UInt16>(m_errorCode);
     OutputGetHistory historyOut{};
     historyOut.history.push_back(history);
@@ -422,7 +422,7 @@ void UCMProvider::processSwPackageRes(Message& msg)
         const UcmProcessSwPackageRes* const ucmProcessSwPackageRes = dynamic_cast<UcmProcessSwPackageRes*>(&msg);
         if (ucmProcessSwPackageRes != nullptr) {
             result = ucmProcessSwPackageRes->getResult();
-            Log_Info(m_paraRef.log) << "process package result: " << std::boolalpha << result /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Info(m_paraRef.log) << "process package result: " << std::boolalpha << result; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             if (!result) {
                 Log_Error(m_paraRef.log) << __func__ << " process package error" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
                 out.error_code = static_cast<ApplicationErrorsType>(swupdate::com::ErrorCode::ProcessedSoftwarePackageInconsistent);

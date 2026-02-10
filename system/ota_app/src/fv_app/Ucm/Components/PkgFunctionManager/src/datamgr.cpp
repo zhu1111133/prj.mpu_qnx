@@ -45,7 +45,7 @@ void DataMgr::setUpgradeResult(swupdate::com::UpgradeResultType result)
 {
     m_upgradeResult = result;
     OtaPersistence::setUcmState(m_persist, static_cast<OtaPersistence::UCM_State>(result));
-    Log_Debug(m_logger) << "upgrade result: " << m_upgradeResult /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Debug(m_logger) << "upgrade result: " << m_upgradeResult; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
 }
 
 swupdate::com::ErrorCode DataMgr::getErrorCode() const
@@ -56,7 +56,7 @@ swupdate::com::ErrorCode DataMgr::getErrorCode() const
 void DataMgr::setErrorCode(swupdate::com::ErrorCode errorCode)
 {
     m_errorCode = errorCode;
-    Log_Debug(m_logger) << "upgrade error code: " << m_errorCode /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Debug(m_logger) << "upgrade error code: " << m_errorCode; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
 }
 
 Percent DataMgr::getProgress()

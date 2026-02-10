@@ -49,7 +49,7 @@ CampaignPhaseUpdating::CampaignPhaseUpdating(ComponentParameterRef& paraRef, Eve
     notifyProgress();
     const Bool autoDeploy = OtaPersistence::getAutoDeployTestFlag(m_paraRef.persistence, false);
     if (autoDeploy) {
-        Log_Info(m_paraRef.log) << "george send ucmProcessSwPackageReq" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "george send ucmProcessSwPackageReq"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         auto msgPtr = std::make_unique<UcmProcessSwPackageReq>();
         m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
     }
@@ -60,9 +60,9 @@ CampaignPhaseUpdating::~CampaignPhaseUpdating()
     try {
         m_endPercent = true;
         if (m_percentThread.joinable()) {
-            Log_Info(m_paraRef.log) << "stop extract percent thread" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Info(m_paraRef.log) << "stop extract percent thread"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             m_percentThread.join();
-            Log_Info(m_paraRef.log) << "stop extract percent thread done" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Info(m_paraRef.log) << "stop extract percent thread done"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         }
     }
     catch (const std::exception& e) {
@@ -76,7 +76,7 @@ CampaignPhaseUpdating::~CampaignPhaseUpdating()
 PhaseId CampaignPhaseUpdating::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
-    Log_Debug(m_paraRef.log) << "proc : " << msgId << " " << m_stsId /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Debug(m_paraRef.log) << "proc : " << msgId << " " << m_stsId; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
         return funcMap[msgId](msg);
@@ -104,12 +104,12 @@ PhaseId CampaignPhaseUpdating::changeSts(const CampaignPhaseUpdating::StsId stsI
 
 PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
 {
-    Log_Debug(m_paraRef.log) << "ucmProcessSwPackage" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Debug(m_paraRef.log) << "ucmProcessSwPackage"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const UcmProcessSwPackageReq* const ucmProcessSwPackageReq = dynamic_cast<UcmProcessSwPackageReq*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == ucmProcessSwPackageReq) {
-        Log_Error(m_paraRef.log) << "ucmProcessSwPackageReq is null" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "ucmProcessSwPackageReq is null"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return getPhaseId();
     }
 
@@ -119,7 +119,7 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
     m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kPreInstalling);
     notifyProgress();
 
-    Log_Debug(m_paraRef.log) << "ucmProcessSwPackage unzipping.." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Debug(m_paraRef.log) << "ucmProcessSwPackage unzipping.."; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
 
     StsId stsId{StsId::kUpdating};
 
@@ -161,7 +161,7 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
         hasParameter = getParameterArtifact(parameterArtifact);
         if (hasSoc) {
             if (!m_pkgMgr->getSocZipFile(socZipPath)) {
-                Log_Error(m_paraRef.log) << "can not get soc zip path " << socZipPath /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+                Log_Error(m_paraRef.log) << "can not get soc zip path " << socZipPath; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
                 resCode = swupdate::com::ErrorCode::InvalidPackageManifest;
                 std::unique_ptr<FuncUpdateResultInd> updateResult = std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, m_paraRef.dataMgr->getProgress(), "get soz zip file failed", resCode);
                 m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(updateResult));
@@ -170,7 +170,7 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
         }
         if (hasParameter) {
             if (!m_pkgMgr->getParaZipFile(paraZipPath) || !m_pkgMgr->getParaManifestFile(paraManifestPath)) {
-                Log_Error(m_paraRef.log) << "can not get para zip path or manifest path " << paraZipPath << " " << paraManifestPath /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+                Log_Error(m_paraRef.log) << "can not get para zip path or manifest path " << paraZipPath << " " << paraManifestPath; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
                 resCode = swupdate::com::ErrorCode::InvalidPackageManifest;
                 std::unique_ptr<FuncUpdateResultInd> updateResult = std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, m_paraRef.dataMgr->getProgress(), "get para zip file or manifest file failed", resCode);
                 m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(updateResult));
@@ -190,10 +190,10 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
     notifyProgress();
 
     if (stsId == StsId::kUpdating) {
-        Log_Debug(m_paraRef.log) << "ucmProcessSwPackage unzipping done, begin to update.." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Debug(m_paraRef.log) << "ucmProcessSwPackage unzipping done, begin to update.."; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         if (hasSoc) {
             // notify ucm updating start
-            Log_Debug(m_paraRef.log) << "get artifact for soc, do upgrade" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Debug(m_paraRef.log) << "get artifact for soc, do upgrade"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstalling);
             notifyProgress();
             std::unique_ptr<FuncStartUpdatingReq> msgPtr = std::make_unique<FuncStartUpdatingReq>(msg.getSeqId(), socArtifact, socZipPath);
@@ -202,12 +202,12 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
             m_processEcus[socArtifact.artifactType] = ecu;
         }
         else {
-            Log_Debug(m_paraRef.log) << "can't find soc firmware, ignore." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Debug(m_paraRef.log) << "can't find soc firmware, ignore."; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         }
 
         if (hasParameter) {
             // notify parameter updating start
-            Log_Debug(m_paraRef.log) << "get artifact for parameter, do upgrade" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Debug(m_paraRef.log) << "get artifact for parameter, do upgrade"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstalling);
             notifyProgress();
             std::unique_ptr<FuncStartUpdatingReq> msgPtr = std::make_unique<FuncStartUpdatingReq>(msg.getSeqId(), parameterArtifact, paraZipPath, paraManifestPath);
@@ -216,7 +216,7 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
             m_processEcus[parameterArtifact.artifactType] = ecu;
         }
         else {
-            Log_Debug(m_paraRef.log) << "can't find parameter firmware, ignore." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Debug(m_paraRef.log) << "can't find parameter firmware, ignore."; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         }
 
         // tell lcm kStmRequestUpdateSession, so lcm would not startup ASW during clone though system in normal mode.
@@ -240,13 +240,13 @@ PhaseId CampaignPhaseUpdating::dupProcessSwPackageRes(Message& msg)
     const FuncStartUpdatingRes* const rmsg = dynamic_cast<FuncStartUpdatingRes*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "FuncStartUpdatingRes is null" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "FuncStartUpdatingRes is null"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return getPhaseId();
     }
 
     m_processEcus[rmsg->getArtifactType()].processResult = (rmsg->getResult() ? ProcessResult::kSucceed : ProcessResult::kFailed);
     m_processEcus[rmsg->getArtifactType()].resCode = rmsg->getErrCode();
-    Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " updated, result " << std::boolalpha << rmsg->getResult() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " updated, result " << std::boolalpha << rmsg->getResult(); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     logEcusProcess();
     if (areAllEcusProcessFinish()) {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
@@ -254,19 +254,19 @@ PhaseId CampaignPhaseUpdating::dupProcessSwPackageRes(Message& msg)
         if (!hasError) {
             m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmInstall, 100);
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstallSucceed);
-            Log_Info(m_paraRef.log) << "all ecus updated succeed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Info(m_paraRef.log) << "all ecus updated succeed"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             resCode = swupdate::com::ErrorCode::Ok;
             stsId = StsId::kDone;
             // FIXME
             // if (!bosch::bsw::swupdate::utl::fileExists(ota_paths::FORBID_ESME_DIR.c_str())) {
             //     if (not bosch::bsw::swupdate::utl::createPath(ota_paths::FORBID_ESME_DIR.c_str())) {
-            //         Log_Error(m_paraRef.log) << "[Error] : can't create persist" << ota_paths::FORBID_ESME_DIR.c_str() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            //         Log_Error(m_paraRef.log) << "[Error] : can't create persist" << ota_paths::FORBID_ESME_DIR.c_str(); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             //     }
 
             //     std::ofstream ofs;
             //     ofs.open(ota_paths::FORBID_ESME_DIR.c_str(), std::ofstream::out);
             //     if (ofs.good()) {
-            //         Log_Info(m_paraRef.log) << "[FIXME] Touch a flag file for startup.sh, next power cycle not start esme" << ota_paths::FORBID_ESME_DIR.c_str() /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            //         Log_Info(m_paraRef.log) << "[FIXME] Touch a flag file for startup.sh, next power cycle not start esme" << ota_paths::FORBID_ESME_DIR.c_str(); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             //     }
             //     ofs.close();
             //     system("sync"); /*PRQA S 5031 EOF*/
@@ -276,7 +276,7 @@ PhaseId CampaignPhaseUpdating::dupProcessSwPackageRes(Message& msg)
             // do not set progress to 100, keep the real progress for failed case
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstallFailed);
             m_paraRef.dataMgr->setErrorCode(resCode);
-            Log_Error(m_paraRef.log) << "ecus updated failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Error(m_paraRef.log) << "ecus updated failed"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             std::unique_ptr<FuncUpdateResultInd> updateResult = std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kInstallFailed,
                                                                                                       /*static_cast<UInt8>(swupdate::com::InstallPercent::kInstallDone),*/
                                                                                                       m_paraRef.dataMgr->getProgress(),

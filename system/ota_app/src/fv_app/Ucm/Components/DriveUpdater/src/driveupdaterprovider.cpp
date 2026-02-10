@@ -255,7 +255,7 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
         return;
     }
     Bool isClone = isCloneRequired();
-    Log_Debug(m_paraRef.log) << "isClone: " << isClone /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Debug(m_paraRef.log) << "isClone: " << isClone; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
 
     stopUpgradeThread();
     const SeqId seqId = rmsg->getSeqId();
@@ -420,7 +420,7 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
     if (m_driveUpdate.getActivateBootChain(active)) {
         inactiveBootChain = (active == 0x00 ? "B" : "A");
     }
-    Log_Error(m_paraRef.log) << "bootchain " << inactiveBootChain << " is damaged! Create bootchain unavailable file: " << flagFile /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Error(m_paraRef.log) << "bootchain " << inactiveBootChain << " is damaged! Create bootchain unavailable file: " << flagFile; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     if (!swupdate::utl::createPath(flagFile.c_str())) {
         Log_Warn(m_paraRef.log) << "failed to create path for " << flagFile;
         return;
@@ -434,7 +434,7 @@ void DriveUpdaterProvider::removeInactiveBootChainUnavailableFileIfExists() cons
 {
     String flagFile = ota_paths::INACTIVE_BOOTCHAIN_UNAVAILABLE_FLAG_FILE;
     if (swupdate::utl::fileExists(flagFile)) {
-        Log_Debug(m_paraRef.log) << "Remove bootchain unavailable file: " << flagFile /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Debug(m_paraRef.log) << "Remove bootchain unavailable file: " << flagFile; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         swupdate::utl::deleteFile(flagFile);
     }
 }

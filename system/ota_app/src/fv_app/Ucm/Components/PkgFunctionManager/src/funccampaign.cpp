@@ -62,7 +62,7 @@ FuncId FuncCampaign::changePhase(const PhaseId phaseId)
 {
     const bool changed = (phaseId != PhaseId::kError && m_phaseId != phaseId);
     if (changed) {
-        Log_Info(m_paraRef.log) << "FuncCampaign::changePhase=>" << phaseId /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "FuncCampaign::changePhase=>" << phaseId; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         m_phase.reset();
         m_phase = buildPhase(phaseId);
         m_phaseId = phaseId;

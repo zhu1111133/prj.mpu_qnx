@@ -51,7 +51,7 @@ Bool updateHsmBak(ComponentParameterRef& paraRef)
         Log_Error(paraRef.log) << "Failed to get updated partition" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
         return false;
     }
-    Log_Info(paraRef.log) << "sync part num" << update_part.num /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(paraRef.log) << "sync part num" << update_part.num; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     for (UInt32 i = 0; i < update_part.num; i++) {
         if ((update_part.type[i] == BAK) &&
             (update_part.medium[i] == OTA_NOR)) {

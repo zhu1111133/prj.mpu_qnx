@@ -60,11 +60,11 @@ Bool DriveUpdate::initOTALib() noexcept
 {
     Int32 ret = otaInitLib();
     if (ret < 0) {
-        Log_Error(m_paraRef.log) << "otaInitLib failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "otaInitLib failed"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         m_inited = false;
     }
     else {
-        Log_Info(m_paraRef.log) << "otaInitLib succeed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "otaInitLib succeed"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         m_inited = true;
     }
     return m_inited;
@@ -74,10 +74,10 @@ void DriveUpdate::deinitOTALib() noexcept
 {
     Int32 ret = otaDeinitLib();
     if (ret < 0) {
-        Log_Error(m_paraRef.log) << "otaDeinitLib failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "otaDeinitLib failed"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     }
     else {
-        Log_Info(m_paraRef.log) << "otaDeinitLib succeed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "otaDeinitLib succeed"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     }
     m_inited = false;
 }
@@ -149,7 +149,7 @@ Bool DriveUpdate::monitorUpdate() noexcept
             switch (result) {
             case UPGRADE_NOT_START:
                 Log_Debug(m_paraRef.log) << "Current state:"
-                                         << otaUpdateResult2Str(state) /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+                                         << otaUpdateResult2Str(state); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
                 break;
             case UPGRADE_IN_PROGRESS:
                 progressUpdated = (m_progress < progress);
@@ -158,7 +158,7 @@ Bool DriveUpdate::monitorUpdate() noexcept
                     Log_Debug(m_paraRef.log) << "Current state: "
                                              << otaUpdateResult2Str(state) << " progress: "
                                              << progress << "%"
-                                             << " updating " << part_name /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+                                             << " updating " << part_name; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
                     if (progressUpdated) {
                         m_progress = progress;
                         previousUpdateTime = std::chrono::steady_clock::now();
@@ -172,35 +172,35 @@ Bool DriveUpdate::monitorUpdate() noexcept
                 otaGetUpdatingImageName(part_name, sizeof(part_name));
                 Log_Debug(m_paraRef.log) << "Current state:"
                                          << otaUpdateResult2Str(state) << " image: "
-                                         << part_name << " exit" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+                                         << part_name << " exit"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
                 return false;
             case UPGRADE_SUCCESS:
                 Log_Debug(m_paraRef.log) << "Current state:"
                                          << otaUpdateResult2Str(state)
-                                         << " exit" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+                                         << " exit"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
                 // in case that progress is not 100 though update finished
                 m_progress = 100;
                 return true;
             default:
-                Log_Error(m_paraRef.log) << "Invalid state: " << otaUpdateResult2Str(state) /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+                Log_Error(m_paraRef.log) << "Invalid state: " << otaUpdateResult2Str(state); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
                 return false;
             }
         }
         else {
             // looks like the first cycle otaGetResult() always return invalid value
             if (cycle != 1) {
-                Log_Error(m_paraRef.log) << "otaGetResult failed " << result /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+                Log_Error(m_paraRef.log) << "otaGetResult failed " << result; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             }
             // we got valid result before, now we get invalid result, probably horizon ota_process crash
             if (gotValidResult) {
-                Log_Error(m_paraRef.log) << "got valid result before, return" << result /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+                Log_Error(m_paraRef.log) << "got valid result before, return" << result; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
                 return false;
             }
             else {
                 // horizon ota_process might never run, let's break out
                 invalidResultCount++;
                 if (invalidResultCount >= maxInvalidCount) {
-                    Log_Error(m_paraRef.log) << "Never get valid result, exceeded maximum invalid result count, exiting." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+                    Log_Error(m_paraRef.log) << "Never get valid result, exceeded maximum invalid result count, exiting."; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
                     return false;
                 }
             }
@@ -210,21 +210,21 @@ Bool DriveUpdate::monitorUpdate() noexcept
         const std::chrono::steady_clock::time_point now = std::chrono::steady_clock::now();
         if (now - previousUpdateTime > updateThreshold) {
             m_progress = std::min(m_progress + 5, 99U);
-            Log_Debug(m_paraRef.log) << "Progress updated to " << m_progress << "% due to no updates for 30 seconds." /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+            Log_Debug(m_paraRef.log) << "Progress updated to " << m_progress << "% due to no updates for 30 seconds."; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
             previousUpdateTime = now;
         }
 
         std::this_thread::sleep_for(std::chrono::seconds(sleepSec));
     }
 
-    Log_Error(m_paraRef.log) << "monitorUpdate NOT REACHABLE" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Error(m_paraRef.log) << "monitorUpdate NOT REACHABLE"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     return false;
 }
 
 void DriveUpdate::startRemoteLogThread()
 {
     if (m_readingLog.load()) {
-        Log_Info(m_paraRef.log) << "reading log thread is running" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "reading log thread is running"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return;
     }
 #ifdef LINUX_AARCH64
@@ -236,12 +236,12 @@ void DriveUpdate::startRemoteLogThread()
 
 void DriveUpdate::stopRemoteLogThread()
 {
-    Log_Info(m_paraRef.log) << "Stopping OTA LOG thread" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "Stopping OTA LOG thread"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     m_readingLog.store(false);
     if (m_remoteLogThread.joinable()) {
         m_remoteLogThread.join();
     }
-    Log_Info(m_paraRef.log) << "Stop OTA LOG thread done" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "Stop OTA LOG thread done"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
 }
 
 void DriveUpdate::printRemoteLog()
@@ -272,7 +272,7 @@ Bool DriveUpdate::checkClonePackage()
 Bool DriveUpdate::partitionsync()
 {
     STUB;
-    Log_Info(m_paraRef.log) << "start sync partitions" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "start sync partitions"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     if (!checkInit()) {
         return false;
     }
@@ -284,14 +284,14 @@ Bool DriveUpdate::partitionsync()
 	}
     startRemoteLogThread();
     if (otaPartitionSync() < 0) {
-        Log_Error(m_paraRef.log) << "failed to sync partitions" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "failed to sync partitions"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         stopRemoteLogThread();
         printRemoteLog();
         return false;
     }
     stopRemoteLogThread();
     printRemoteLog();
-    Log_Info(m_paraRef.log) << "end sync partitions" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "end sync partitions"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     return true;
 }
 
@@ -324,19 +324,19 @@ Bool DriveUpdate::updateNorFlashBak()
     if (!checkInit()) {
         return false;
     }
-    Log_Info(m_paraRef.log) << "start update nor flash back partitions" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "start update nor flash back partitions"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     // For QNX, flashing log is in /dev/shmem/slogger2/Exe_PkgManager.<pid>
     m_remoteLogProcess = "Exe_PkgManager";
     startRemoteLogThread();
     if (otaCloneBackPart(HSM_M2B_CMD) < 0) {
-        Log_Error(m_paraRef.log) << "failed to update nor flash bak partitions" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "failed to update nor flash bak partitions"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         stopRemoteLogThread();
         printRemoteLog();
         return false;
     }
     stopRemoteLogThread();
     printRemoteLog();
-    Log_Info(m_paraRef.log) << "end update nor flash back partitions" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "end update nor flash back partitions"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     return true;
 }
 
@@ -345,19 +345,19 @@ Bool DriveUpdate::updateNorFlashMain()
     if (!checkInit()) {
         return false;
     }
-    Log_Info(m_paraRef.log) << "start update nor flash main partitions" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "start update nor flash main partitions"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     // For QNX, flashing log is in /dev/shmem/slogger2/Exe_PkgManager.<pid>
     m_remoteLogProcess = "Exe_PkgManager";
     startRemoteLogThread();
     if (otaCloneBackPart(HSM_B2M_CMD) < 0) {
-        Log_Error(m_paraRef.log) << "failed to update nor flash main partitions" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "failed to update nor flash main partitions"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         stopRemoteLogThread();
         printRemoteLog();
         return false;
     }
     stopRemoteLogThread();
     printRemoteLog();
-    Log_Info(m_paraRef.log) << "end update nor flash main partitions" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "end update nor flash main partitions"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     return true;
 }
 
@@ -365,7 +365,7 @@ Bool DriveUpdate::processUpdate(const Char* pPkgPath) noexcept
 {
     m_progress = 1;
     Int32 ret = 0;
-    Log_Debug(m_paraRef.log) << "Pkg path: " << pPkgPath /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Debug(m_paraRef.log) << "Pkg path: " << pPkgPath; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
 
     if (!checkInit()) {
         return false;
@@ -378,7 +378,7 @@ Bool DriveUpdate::processUpdate(const Char* pPkgPath) noexcept
     if (ret < 0) {
         stopRemoteLogThread();
         printRemoteLog();
-        Log_Error(m_paraRef.log) << "otaRequestStart failed" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "otaRequestStart failed"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
 
@@ -390,7 +390,7 @@ Bool DriveUpdate::processUpdate(const Char* pPkgPath) noexcept
     stopRemoteLogThread();
     printRemoteLog();
 
-    Log_Info(m_paraRef.log) << "[Result]Deploy OK!" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "[Result]Deploy OK!"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     return true;
 }
 
@@ -408,7 +408,7 @@ Bool DriveUpdate::setNextBootChain(BootChainType bootChain)
     }
 
     if (active != 0 && active != 1) {
-        Log_Error(m_paraRef.log) << " beyond the available value, active: " << static_cast<UInt32>(active) /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << " beyond the available value, active: " << static_cast<UInt32>(active); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
 
@@ -419,13 +419,13 @@ Bool DriveUpdate::setNextBootChain(BootChainType bootChain)
         toSetValue = (active == 0 ? BootChain_B : BootChain_A);
     }
     else {
-        Log_Error(m_paraRef.log) << " invalid NextBootChain type" << static_cast<UInt32>(bootChain) /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << " invalid NextBootChain type" << static_cast<UInt32>(bootChain); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return false;
     }
 
     // J6E does not distinguish default/next bootchain, when revert, we would fail to call otaSetPartition, so just return.
     if (toSetValue == active) {
-        Log_Info(m_paraRef.log) << "no need to set next bootchain as current bootchain is the correct one" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "no need to set next bootchain as current bootchain is the correct one"; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         return true;
     }
 
@@ -435,10 +435,10 @@ Bool DriveUpdate::setNextBootChain(BootChainType bootChain)
         if (ret) {
             break;
         }
-        Log_Error(m_paraRef.log) << "otaSetPartition Failed:" << ret_i /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "otaSetPartition Failed:" << ret_i; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         std::this_thread::sleep_for(std::chrono::seconds(1));
     }
-    Log_Info(m_paraRef.log) << "set next ret: " << ret << ", " << static_cast<UInt32>(toSetValue) << " " << (toSetValue == BootChain_A ? "A" : "B") /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "set next ret: " << ret << ", " << static_cast<UInt32>(toSetValue) << " " << (toSetValue == BootChain_A ? "A" : "B"); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
 
     return ret;
 }
@@ -455,16 +455,16 @@ Bool DriveUpdate::getActivateBootChain(UInt8& bootChain) const
         if (ret) {
             break;
         }
-        Log_Error(m_paraRef.log) << "otaGetPartition Failed:" << ret_i /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Error(m_paraRef.log) << "otaGetPartition Failed:" << ret_i; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         std::this_thread::sleep_for(std::chrono::seconds(1));
     }
 
-    Log_Info(m_paraRef.log) << "get active ret: " << std::boolalpha << ret /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "get active ret: " << std::boolalpha << ret; /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
 
     if (!ret)
         return ret;
     bootChain = active;
-    Log_Info(m_paraRef.log) << "active bootChain(" << static_cast<UInt32>(active) << ") " << (active == BootChain_A ? "A" : "B") /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+    Log_Info(m_paraRef.log) << "active bootChain(" << static_cast<UInt32>(active) << ") " << (active == BootChain_A ? "A" : "B"); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
     return ret;
 }
 
@@ -477,7 +477,7 @@ void DriveUpdate::storeDeployChain()
     ret = getActivateBootChain(active);
     if (ret) {
         toSetValue = (active == BootChain_A ? BootChain_B : BootChain_A);
-        Log_Info(m_paraRef.log) << "store deploychain(" << static_cast<UInt32>(toSetValue) << ") " << (toSetValue == BootChain_A ? "A" : "B") /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+        Log_Info(m_paraRef.log) << "store deploychain(" << static_cast<UInt32>(toSetValue) << ") " << (toSetValue == BootChain_A ? "A" : "B"); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         OtaPersistence::setDeployChain(m_paraRef.persistence, static_cast<UInt16>(toSetValue));
     }
 }
@@ -505,7 +505,7 @@ Bool DriveUpdate::checkDeployImpl()
     if (ret) {
         UInt8 deployChain = static_cast<UInt8>(OtaPersistence::getDeployChain(m_paraRef.persistence, BootChain_INVALID_ID));
         Log_Info(m_paraRef.log) << "active bootChain(" << static_cast<UInt32>(active) << ") " << (active == BootChain_A ? "A" : "B")
-                                << " deployed bootChain(" << static_cast<UInt32>(deployChain) << ") " << (deployChain == BootChain_A ? "A" : "B") /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
+                                << " deployed bootChain(" << static_cast<UInt32>(deployChain) << ") " << (deployChain == BootChain_A ? "A" : "B"); /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */
         if (active != deployChain) {
             Log_Error(m_paraRef.log) << "exchange boot chain error" /* PRQA S 2442 EOF #RB_DEVIATION_PJ-W3_qacpp_2442 */;
             return false;
