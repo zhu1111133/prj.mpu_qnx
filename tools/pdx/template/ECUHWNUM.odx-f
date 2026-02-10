@@ -97,7 +97,7 @@
               <SIZE-LENGTH>32</SIZE-LENGTH>
               <ADDRESS-LENGTH>32</ADDRESS-LENGTH>
               <DATAFORMAT SELECTION="ZIP" />
-              <DATAFILE LATEBOUND-DATAFILE="false">all_in_one_full.zip</DATAFILE>
+              <DATAFILE LATEBOUND-DATAFILE="false">update.zip</DATAFILE>
             </FLASHDATA>
           </FLASHDATAS>
         </MEM>

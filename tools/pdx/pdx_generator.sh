@@ -9,12 +9,13 @@ currentWorkingDirectory=$(pwd)
 
 # Require a variant
 if [ -z "$projectVariant" ]; then
-  echo "Usage: $0 <projectVariant> (e.g., L42P)" >&2
+  echo "Usage: $0 <projectVariant> (e.g., L42P, PK2C)" >&2
   exit 2
 fi
 
 case "$projectVariant" in
   "L42P") configValuePathFile="cfg/config_values_L42P.txt" ;;
+  "PK2C") configValuePathFile="cfg/config_values_PK2C.txt" ;;
 esac
 
 # extract OTA_PACKAGE_PATH, OTA_PACKAGE_NAME, OTA_PACKAGE_FULL_PATH and DID_F012_OperationalReference from the config values file
