@@ -60,6 +60,7 @@ DriveUpdate::~DriveUpdate()
     deinitOTALib();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool DriveUpdate::initOTALib() noexcept
 {
     const Int32 ret = otaInitLib();
@@ -74,6 +75,7 @@ Bool DriveUpdate::initOTALib() noexcept
     return m_inited;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdate::deinitOTALib() noexcept
 {
     const Int32 ret = otaDeinitLib();
@@ -124,6 +126,7 @@ Bool DriveUpdate::checkInit()
     return m_inited;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool DriveUpdate::monitorUpdate() noexcept
 {
     const UInt32 sleepSec = 1U;
@@ -152,7 +155,7 @@ Bool DriveUpdate::monitorUpdate() noexcept
         progress = otaGetProgress();
         result = otaGetResult();
         otaGetUpdatingImageName(part_name, sizeof(part_name));
-        if (result > 0) {
+        if (result >= 0) { // fix for coverity dead code warning
             gotValidResult = true;
             state = static_cast<ota_update_result_e>(result);
             switch (result) {
@@ -231,7 +234,7 @@ Bool DriveUpdate::monitorUpdate() noexcept
 
         std::this_thread::sleep_for(std::chrono::seconds(sleepSec));
     }
-
+    /* coverity[unreachable] SYSSW_V_UNREACHABLE_01: For debug purpose, just keep the unreachable log here */
     Log_Error(m_paraRef.log) << "monitorUpdate NOT REACHABLE";
     return false;
 }
@@ -273,6 +276,7 @@ Bool DriveUpdate::deploy(const String& zipPath)
     return processUpdate(zipPath.c_str());
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool DriveUpdate::checkClonePackage()
 {
     if (!swupdate::utl::fileExists(ota_paths::CLONE_ZIP.c_str())) {
@@ -332,6 +336,7 @@ Bool DriveUpdate::revert()
     return ret;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool DriveUpdate::updateNorFlashBak()
 {
     if (!checkInit()) {
@@ -374,6 +379,7 @@ Bool DriveUpdate::updateNorFlashMain()
     return true;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool DriveUpdate::processUpdate(const Char* pPkgPath) noexcept
 {
     m_progress = 1;

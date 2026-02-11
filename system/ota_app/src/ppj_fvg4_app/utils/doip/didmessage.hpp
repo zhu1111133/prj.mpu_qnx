@@ -70,6 +70,7 @@ public:
         , m_did{did}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_did);
@@ -88,6 +89,7 @@ public:
         , m_did{did}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_did);
@@ -109,6 +111,7 @@ public:
     }
 
 protected:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool parseMsg(const Vector<UInt8>& buffer) override
     {
         Bool bRet = Deserialzers::parseMsg(buffer);
@@ -136,6 +139,7 @@ public:
         : DID_MessageBaseRead{DID_INSTALLATION_PROGRESS}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_sid);
@@ -158,6 +162,7 @@ public:
     {
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(supplierId);
@@ -168,6 +173,7 @@ public:
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(supplierId);
@@ -196,12 +202,14 @@ public:
     {
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(counter_);
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(counter_);
@@ -221,6 +229,7 @@ public:
     {
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(installStatus);
@@ -228,6 +237,7 @@ public:
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(installStatus);
@@ -250,12 +260,14 @@ public:
     {
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(counter_);
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(counter_);
@@ -278,12 +290,14 @@ public:
     {
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(data);
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(data);

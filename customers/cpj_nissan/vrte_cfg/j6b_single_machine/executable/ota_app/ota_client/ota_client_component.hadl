@@ -31,6 +31,16 @@ package ota_app {
 			provide PP_DID_F194 for Update_Diag_DID
 			/*Port for DID F195*/
 			provide PP_DID_F195 for Update_Diag_DID
+			/*Port for DID F012*/
+			provide PP_DID_F012 for Update_Diag_DID
+			/*Port for DID F0A0*/
+			provide PP_DID_F0A0 for Update_Diag_DID
+			/*Port for DID F0A1*/
+			provide PP_DID_F0A1 for Update_Diag_DID
+			/*Port for DID F0A2*/
+			provide PP_DID_F0A2 for Update_Diag_DID
+			/*Port for DID FD01*/
+			provide PP_DID_FD01 for Update_Diag_DID
 
 			/*Port for Programming dependency check rid ff01*/
 			provide PP_Program_Dependency_Check for Update_Diag_RID
@@ -44,6 +54,12 @@ package ota_app {
 			provide PP_RID_C001 for Update_Diag_RID
 			/*Port for RID C002*/
 			provide PP_RID_C002 for Update_Diag_RID
+			/*Port for RID 02A0*/
+			provide PP_RID_02A0 for Update_Diag_RID
+			/*Port for RID 02A2*/
+			provide PP_RID_02A2 for Update_Diag_RID
+			/*Port for RID FF06*/
+			provide PP_RID_FF06 for Update_Diag_RID
 
 			}
     

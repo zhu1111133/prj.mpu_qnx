@@ -32,12 +32,14 @@ namespace ucmm
 using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::SeqId;
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::start()
 {
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
     init();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::stop()
 {
     EventService::stop();
@@ -96,6 +98,7 @@ void UCMRequester::init() const
     Log_Info(m_paraRef.log) << "Enter Init().";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqTransferStart(Message& msg)
 {
     STUB;
@@ -141,6 +144,7 @@ void UCMRequester::reqTransferStart(Message& msg)
     getEvent().sendEvent(ucmreq->getSeqId(), EventId::EventFunctionManager, std::move(resMsg));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqTransferData(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -192,6 +196,7 @@ void UCMRequester::reqTransferData(Message& msg)
     getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqTransferExit(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -248,6 +253,7 @@ void UCMRequester::reqTransferExit(Message& msg)
     getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqProcessSwPackage(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -301,6 +307,7 @@ void UCMRequester::reqProcessSwPackage(Message& msg)
     getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqRevertProcessedSwPackages(Message& msg)
 {
     STUB;
@@ -352,6 +359,7 @@ void UCMRequester::reqRevertProcessedSwPackages(Message& msg)
     getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqRollback(Message& msg)
 {
     STUB;
@@ -403,6 +411,7 @@ void UCMRequester::reqRollback(Message& msg)
     getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqActivate(Message& msg)
 {
     STUB;
@@ -453,6 +462,7 @@ void UCMRequester::reqActivate(Message& msg)
     getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqFinish(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */

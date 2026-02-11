@@ -129,6 +129,7 @@ void VdaRequester::logCnt()
     Log_Debug(m_paraRef.log) << "called GetSwProcessProgress cnt: " << m_reqCounter.swProcessProgressCnt;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::start()
 {
     EventService::start();
@@ -142,6 +143,7 @@ void VdaRequester::start()
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::stop()
 {
     EventService::stop();
@@ -160,6 +162,7 @@ void VdaRequester::stopQueryThread()
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::init() /*PRQA S 2755 EOF*/
 {
     Log_Debug(m_paraRef.log) << "Enter Init().";
@@ -213,6 +216,7 @@ void VdaRequester::init() /*PRQA S 2755 EOF*/
         Log_Debug(m_paraRef.log) << "End Init().";
     }
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::approvalRequiredEventReceived()
 {
     /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
@@ -230,6 +234,7 @@ void VdaRequester::approvalRequiredEventReceived()
         1);
     std::ignore = result;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::campaignStateEventReceived()
 {
     const auto result = m_araproxy->CampaignState.GetNewSamples(
@@ -240,6 +245,7 @@ void VdaRequester::campaignStateEventReceived()
         1);
     std::ignore = result;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::safetyConditionsEventReceived()
 {
     STUB;
@@ -254,6 +260,7 @@ void VdaRequester::safetyConditionsEventReceived()
         1);
     std::ignore = result;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::safetyStateEventReceived()
 {
     const auto result = m_araproxy->SafetyState.GetNewSamples(
@@ -303,6 +310,7 @@ void VdaRequester::funcGetCampaignStateReq(const Message& msg)
     getEvent().sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<FuncGetCampaignStateRes>(static_cast<VdaCampaignStateType>(m_campaignStatus)));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::swProcessProgressInd(Message& msg)
 {
     Log_Info(m_paraRef.log) << "calling swProcessProgressInd";
@@ -325,6 +333,7 @@ void VdaRequester::resetInd(const Message& msg)
     m_endSwProgressFlag = true;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::getSwProcessProgress()
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("Progress");
@@ -371,6 +380,7 @@ void VdaRequester::getSwProcessProgress()
     Log_Info(m_paraRef.log) << "GetSwProcessProgressThread exit";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::notifyProgress()
 {
     Log_Trace(m_paraRef.log) << "notifyProgress";

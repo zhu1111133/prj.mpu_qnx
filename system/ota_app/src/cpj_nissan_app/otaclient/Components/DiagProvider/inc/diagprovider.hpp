@@ -67,6 +67,9 @@ public:
         Promise<RID_C000_StartAck>,
         Promise<RID_C001_StartAck>,
         Promise<RID_C002_StartAck>,
+        Promise<RID_02A0_FotaStatus_StartAck>,
+        Promise<RID_02A2_SwitchAbBank_StartAck>,
+        Promise<RID_FF06_SelfCheck_StartAck>,
         Promise<void>>;  /// using ara::core::Variant
 
     /// Explicit parameterized constructor
@@ -113,6 +116,15 @@ public:
 
     Future<RID_C002_StartAck> diag_RID_C002_Start(const Vector<UInt8>& payload);
     void diag_RID_C002_Res(const Message& msg);
+
+    Future<RID_02A0_FotaStatus_StartAck> diagRid02A0FotaStatusStart(const Vector<UInt8>& payload);
+    void diagRid02A0FotaStatusRes(const Message& msg);
+
+    Future<RID_02A2_SwitchAbBank_StartAck> diagRid02A2SwitchAbBankStart(const Vector<UInt8>& payload);
+    void diagRid02A2SwitchAbBankRes(const Message& msg);
+
+    Future<RID_FF06_SelfCheck_StartAck> diagRidFF06SelfCheckStart(const Vector<UInt8>& payload);
+    void diagRidFF06SelfCheckRes(const Message& msg);
 
     UInt8 getInstallProgress() const;
 

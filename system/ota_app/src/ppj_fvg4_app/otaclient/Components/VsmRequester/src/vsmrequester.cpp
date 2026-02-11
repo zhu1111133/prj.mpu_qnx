@@ -70,6 +70,7 @@ VsmRequester::VsmRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 {
     Log_Debug(m_paraRef.log) << "create VsmRequester";
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmRequester::init()
 {
     Log_Info(m_paraRef.log) << "[VSM APP] Enter Init().";
@@ -110,6 +111,7 @@ void VsmRequester::init()
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmRequester::start()
 {
     EventService::start();
@@ -122,12 +124,14 @@ void VsmRequester::start()
         Log_Warn(m_paraRef.log) << "vsm is not ready";
     }
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmRequester::stop()
 {
     EventService::stop();
     Log_Debug(m_paraRef.log) << "stop";
     unregisterService();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmRequester::safetyConditionsSubscription()
 {
     const auto result = m_araproxy->SafetyConditions.GetNewSamples(

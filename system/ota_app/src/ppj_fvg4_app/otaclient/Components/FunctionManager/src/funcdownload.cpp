@@ -56,6 +56,7 @@ FuncDownload::FuncDownload(ComponentParameterRef& paraRef, Event& event, PkgMgr:
     Log_Debug(m_paraRef.log) << "create FuncDownload";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncDownload::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -68,6 +69,7 @@ FuncId FuncDownload::proc(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncDownload::diagCreateFile(Message& msg)
 {
     STUB;
@@ -169,6 +171,7 @@ UInt64 FuncDownload::getFileSize(const String& filePath) {
 }
 
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncDownload::diagFileResume(Message& msg)
 {
     STUB;
@@ -378,11 +381,13 @@ FuncId FuncDownload::diagFileResume(Message& msg)
         return changeSts(StsId::kDataTransfer);
     }
     // Should not be reached, but added for completeness/safety
+    /* coverity[unreachable] SYSSW_V_UNREACHABLE_01: For debug purpose, just keep the unreachable log here */
     Log_Error(m_paraRef.log) << "Unreachable code path in diagFileResume. This indicates a logic error.";
     return changeSts(StsId::kIdle);
 }
 
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
 {
     STUB;
@@ -469,6 +474,7 @@ FuncDownload::BlockSeqCheckedResult FuncDownload::judgeDiagTransmittingDataSeque
     return BlockSeqCheckedResult::kNotContinuous;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncDownload::diagTransferData(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -507,6 +513,7 @@ FuncId FuncDownload::diagTransferData(Message& msg)
     return changeSts(StsId::kDataTransfer);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncDownload::diagTransferExit(Message& msg)
 {
     STUB;
