@@ -28,6 +28,10 @@
 
 #include "impl_type_applicationerrortype.h"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -315,8 +319,8 @@ void UCMProvider::transferStartRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<OutputTransferStart>* const p = pr.get<Promise<OutputTransferStart>>();
     
-    auto* p = &ara::core::get<ara::core::Promise<OutputTransferStart, ara::core::ErrorCode>>(pr);       
-    
+    auto* const p = &ara::core::get<ara::core::Promise<OutputTransferStart, ara::core::ErrorCode>>(pr);       
+
     if (nullptr != p) {
         if (result) {
             OutputTransferStart out{};
@@ -373,7 +377,7 @@ void UCMProvider::transferDataRes(Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<OutputTransferData>* const p = pr.get<Promise<OutputTransferData>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputTransferData, ara::core::ErrorCode>>(pr);       
+    auto* const p = &ara::core::get<ara::core::Promise<OutputTransferData, ara::core::ErrorCode>>(pr);       
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -401,7 +405,7 @@ void UCMProvider::transferExitRes(const Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<OutputTransferExit>* const p = pr.get<Promise<OutputTransferExit>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputTransferExit, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<OutputTransferExit, ara::core::ErrorCode>>(pr);   
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -443,7 +447,7 @@ void UCMProvider::processSwPackageRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     Log_Info(m_paraRef.log) << "msg seqid: " << msg.getSeqId();
     //Promise<OutputProcessSwPackage>* const p = pr.get<Promise<OutputProcessSwPackage>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputProcessSwPackage, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<OutputProcessSwPackage, ara::core::ErrorCode>>(pr);   
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -503,7 +507,7 @@ void UCMProvider::activateRes(Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<OutputActivate>* const p = pr.get<Promise<OutputActivate>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputActivate, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<OutputActivate, ara::core::ErrorCode>>(pr);   
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -539,7 +543,7 @@ void UCMProvider::finishRes(Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<OutputFinish>* const p = pr.get<Promise<OutputFinish>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputFinish, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<OutputFinish, ara::core::ErrorCode>>(pr);   
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -575,7 +579,7 @@ void UCMProvider::revertProcessedSwPackagesRes(Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<OutputRevertProcessedSwPackages>* const p = pr.get<Promise<OutputRevertProcessedSwPackages>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputRevertProcessedSwPackages, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<OutputRevertProcessedSwPackages, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -611,7 +615,7 @@ void UCMProvider::rollbackRes(Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<OutputRollback>* const p = pr.get<Promise<OutputRollback>>();
-    auto* p = &ara::core::get<ara::core::Promise<OutputRollback, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<OutputRollback, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());

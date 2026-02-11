@@ -19,6 +19,10 @@
 
 #include "api_drive.h"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 using bosch::bsw::Char;
 inline const Char* logComponentName() { return "api_drive"; }
 
@@ -34,6 +38,7 @@ namespace api
 #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
 #pragma GCC diagnostic ignored "-Wwrite-strings"
 #pragma GCC diagnostic ignored "-Wsign-compare"
+
 Bool updateHsmBak(ComponentParameterRef& paraRef)
 {
     Int32 ret = 0;
