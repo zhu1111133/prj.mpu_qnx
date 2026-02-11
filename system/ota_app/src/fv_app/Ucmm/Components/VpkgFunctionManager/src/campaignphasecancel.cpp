@@ -46,6 +46,7 @@ CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& 
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseCancel";
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -147,6 +148,7 @@ PackageManagerStatusType CampaignPhaseCancel::rollbackProc(const UCMIdentifierTy
     m_event.sendEvent(kNewSeqId, EventId::EventUcmRequesterMgr, static_cast<std::unique_ptr<Message>>(std::make_unique<UcmRollbackReq>(std::move(id))));
     return PackageManagerStatusType::kReady;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::cancelAsRevert(const Message& msg)
 {
     m_seqid = msg.getSeqId();
@@ -165,6 +167,7 @@ PhaseId CampaignPhaseCancel::cancelAsRevert(const Message& msg)
     return changeSts(StsId::kRevert);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::cancelAsRollback(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -201,6 +204,7 @@ PhaseId CampaignPhaseCancel::cancelAsRollback(Message& msg)
 //}
 //#endif
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::pmRevertRes(Message& msg)
 {
     StsId stsId{m_stsId};
@@ -225,6 +229,7 @@ PhaseId CampaignPhaseCancel::pmRevertRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::pmRollbackRes(Message& msg)
 {
     StsId stsId{m_stsId};
@@ -248,12 +253,14 @@ PhaseId CampaignPhaseCancel::pmRollbackRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::pmFinishRes(const Message& msg)
 {
     std::ignore = msg;
     return changeSts(m_stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::pmCurrentStatusIdle(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */

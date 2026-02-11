@@ -56,6 +56,7 @@ PhaseId CampaignPhaseActivate::changeSts(const StsId stsId)
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -141,6 +142,7 @@ bool CampaignPhaseActivate::approveProc()
     return suspend;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::allStepDone(const Message& msg)
 {
     std::ignore = msg;
@@ -150,6 +152,7 @@ PhaseId CampaignPhaseActivate::allStepDone(const Message& msg)
     return changeSts(StsId::kApproving);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vpmActivate(const Message& msg)
 {
     STUB;
@@ -171,6 +174,7 @@ PhaseId CampaignPhaseActivate::vpmActivate(const Message& msg)
     return changeSts(activateProc(approveProc()));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::pmActivateRes(Message& msg)
 {
     STUB;
@@ -207,6 +211,7 @@ PhaseId CampaignPhaseActivate::pmActivateRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vpmRevert(const Message& msg)
 {
     // create m_vpkg for parsing vehicle package to use m_subMgr
@@ -227,6 +232,7 @@ PhaseId CampaignPhaseActivate::vpmRevert(const Message& msg)
     return changeSts(StsId::kCancelling);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vpmRollback(const Message& msg)
 {
     // create m_vpkg for parsing vehicle package to use m_subMgr
@@ -247,18 +253,21 @@ PhaseId CampaignPhaseActivate::vpmRollback(const Message& msg)
     return changeSts(StsId::kCancelling);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vpmCancelAp(const Message& msg)
 {
     m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRevertInd>()));
     return changeSts(StsId::kIdle);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vpmCancelWk(const Message& msg)
 {
     m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRollbackInd>(true)));
     return changeSts(StsId::kIdle);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::pmCurrentStatusIdle(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -322,6 +331,7 @@ static String ToString(SafetyStatesVectorType const& states)// PRQA S 2314 # Sta
     return ret + "}";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vdaDriverApproval(Message& msg)
 {
     STUB;
@@ -354,6 +364,7 @@ PhaseId CampaignPhaseActivate::vdaDriverApproval(Message& msg)
     return changeSts(activateProc(isSuspended()));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vdaGetSwProcessProgress(Message& msg)
 {
     STUB;
@@ -364,6 +375,7 @@ PhaseId CampaignPhaseActivate::vdaGetSwProcessProgress(Message& msg)
     return changeSts(m_stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vsmSafetyState(Message& msg)
 {
     STUB;

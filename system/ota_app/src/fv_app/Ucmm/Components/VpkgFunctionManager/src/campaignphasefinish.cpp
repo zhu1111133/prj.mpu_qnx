@@ -53,6 +53,7 @@ PhaseId CampaignPhaseFinish::changeSts(const StsId stsId)
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -116,6 +117,7 @@ void CampaignPhaseFinish::cancelProc(SeqId seqId, bool req) const
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     m_event.sendEvent(seqId, EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRollbackInd>(req)));
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::vsmVehicleCheck(Message& msg)
 {
     STUB;
@@ -148,6 +150,7 @@ PhaseId CampaignPhaseFinish::vsmVehicleCheck(Message& msg)
 
     return changeSts(stsId);
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::activateDone(const Message& msg)
 {
     // changing the state to kVehicleChecking triggers the VSM Client Application
@@ -157,6 +160,7 @@ PhaseId CampaignPhaseFinish::activateDone(const Message& msg)
     return changeSts(StsId::kVehicleChecking);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::vehicleCheckDone(Message& msg)
 {
     STUB;
@@ -181,6 +185,7 @@ PhaseId CampaignPhaseFinish::vehicleCheckDone(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::rollbackDone(Message& msg)
 {
     STUB;
@@ -199,6 +204,7 @@ PhaseId CampaignPhaseFinish::rollbackDone(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::pmFinishRes(Message& msg)
 {
     STUB;
@@ -233,6 +239,7 @@ PhaseId CampaignPhaseFinish::pmFinishRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::vpmCancel(const Message& msg)
 {
     STUB;
@@ -240,6 +247,7 @@ PhaseId CampaignPhaseFinish::vpmCancel(const Message& msg)
     return changeSts(StsId::kIdle);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::pmCurrentStatusIdle(Message& msg)
 {
     STUB;

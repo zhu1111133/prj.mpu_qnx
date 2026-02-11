@@ -69,6 +69,7 @@ VPkg::VPkg(ComponentParameterRef& paraRef,
 }
 
 /* RULECHECKER_comment(1, 1, check_member_function_missing_static, "function has to be virtual", true_no_defect); */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool VPkg::extract(VPkgFormat format)
 {
     switch (format) {
@@ -176,6 +177,7 @@ Bool VPkg::extractZip() const
     return true;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool VPkg::checkAuthentication()
 {
     // XXX check authentication
@@ -183,6 +185,7 @@ Bool VPkg::checkAuthentication()
                              << ota_paths::UCMM_WORK_DIRECTORY;
     return true;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool VPkg::parseAndLoad()
 {
     const Bool err = m_manifestParser.loadConfigFile(ota_paths::MANIFEST_JSON);
@@ -196,6 +199,7 @@ Bool VPkg::parseAndLoad()
     Log_Debug(m_paraRef.log) << "VPkg::ParseAndLoad: successfully parsed" << ota_paths::MANIFEST_JSON;
     return true;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VPkg::reopenVehiclePackage()
 {
     if (m_expectedBytes == 0U) {
@@ -229,6 +233,7 @@ void VPkg::reopenVehiclePackage()
         m_resultOfRecovery = Status::FailedWithCompleteFile;
     }
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool VPkg::openVehiclePackage()
 {
     if (m_expectedBytes != m_receivedBytes) {

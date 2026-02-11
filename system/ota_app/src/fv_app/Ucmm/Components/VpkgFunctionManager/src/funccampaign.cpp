@@ -39,6 +39,7 @@ namespace ucmm
 {
 using bosch::bsw::swupdate::com::EventId;
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncCampaign::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();

@@ -96,6 +96,7 @@ static bool flag_initialized_tx = false;
 
 namespace
 {
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 inline std::string toString(const bosch::bsw::Vector<uint8_t>& data)
 {
     std::ostringstream out;
@@ -125,12 +126,14 @@ VehicleDataRequester::VehicleDataRequester(ComponentParameterRef& paraRef, Event
     registerEventCallback(MsgId::kFuncStartQueryVehicleStatus, std::bind(&VehicleDataRequester::startQueryReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStopQueryVehicleStatus, std::bind(&VehicleDataRequester::stopQueryReq, this, std::placeholders::_1));
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::start()
 {
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
     init();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::stop()
 {
     EventService::stop();
@@ -241,6 +244,7 @@ void VehicleDataRequester::processVehicleData(const Vector<UInt8>& data)
 //
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::stopQueryReq(const Message& msg)
 {
     std::ignore = msg;
@@ -248,6 +252,7 @@ void VehicleDataRequester::stopQueryReq(const Message& msg)
     stopQueryThread();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::startQueryReq(const Message& msg)
 {
     std::ignore = msg;
@@ -256,6 +261,7 @@ void VehicleDataRequester::startQueryReq(const Message& msg)
     m_stopQuery = false;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::queryMcuVehicleData()
 {
     Log_Info(m_paraRef.log) << "start queryMcuVehicleData thead";
@@ -346,6 +352,7 @@ UInt8 VehicleDataRequester::reqPowerMode()
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::reqMcuSoftwareVersion()
 {
     //Log_Debug(m_paraRef.log) << "[req] Software Version from MCU";

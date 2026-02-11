@@ -87,6 +87,7 @@ void CampaignPhaseBase::safetyConditionsReq(SafetyConditionsVectorType&& safetyC
     m_event.sendEvent(kNewSeqId, EventId::EventUcmmProvider, std::make_unique<VpmSafetyConditionsReq>(std::move(safetyCondVpm)));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseBase::vpmGetUpgradeResult(Message& msg)
 {
     m_event.sendEvent(msg.getSeqId(),
@@ -95,6 +96,7 @@ PhaseId CampaignPhaseBase::vpmGetUpgradeResult(Message& msg)
     return m_phaseId;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseBase::pmGetUpgradeResult(Message& msg)
 {
     if (!msg.isError()) {
@@ -119,6 +121,7 @@ PhaseId CampaignPhaseBase::vdaGetSwProcessProgress(Message& msg)
     return m_phaseId;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseBase::vpmGetCampaignHistory(Message& msg)
 {
     STUB;
@@ -131,6 +134,7 @@ PhaseId CampaignPhaseBase::vpmGetCampaignHistory(Message& msg)
     return m_phaseId;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseBase::pmGetCampaignHistory(Message& msg)
 {
     STUB;

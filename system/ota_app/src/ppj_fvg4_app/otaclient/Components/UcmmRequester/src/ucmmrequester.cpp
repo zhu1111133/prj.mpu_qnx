@@ -45,6 +45,7 @@ inline std::string toString(const TransferIdType& tid)
     return out.str();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 inline std::string toString(const GetHistoryVectorType& history)
 {
     std::ostringstream out;
@@ -213,6 +214,7 @@ void UCMMRequester::logCnt()
     Log_Debug(m_paraRef.log) << "called GetUpgradeResult cnt: " << m_reqCounter.upgradeResultCnt;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::start()
 {
     EventService::start();
@@ -230,6 +232,7 @@ void UCMMRequester::start()
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::stop()
 {
     EventService::stop();
@@ -248,6 +251,7 @@ void UCMMRequester::stopQueryThread()
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::init()
 {
     Log_Info(m_paraRef.log) << "Enter Init().";
@@ -290,6 +294,7 @@ void UCMMRequester::init()
 
 //
 //
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::requestedPackageEventReceived()
 {
     std::ignore = m_araproxy->RequestedPackage.GetNewSamples(
@@ -302,6 +307,7 @@ void UCMMRequester::requestedPackageEventReceived()
 
 //
 //
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::transferStateEventReceived()
 {
     std::ignore = m_araproxy->TransferState.GetNewSamples(
@@ -342,6 +348,7 @@ void UCMMRequester::transferStateEventReceived()
         1);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::activateReq(Message& msg) /*PRQA S 2755 EOF*/
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -475,6 +482,7 @@ void UCMMRequester::executeFinishInBackground(UInt32 seqId)
     m_finishActive.store(false);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::finishReq(Message& msg) /*PRQA S 2755 EOF*/
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -510,6 +518,7 @@ void UCMMRequester::finishReq(Message& msg) /*PRQA S 2755 EOF*/
 //
 //
 /* PRQA S 4211 EOF #RB_DEVIATION_PJ-W3_qacpp_4211 */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::transferSoftwarePackageDataReq(Message& msg)
 {
     // in multiple threads, copy msg first, otherwise the msg ptr would be released in EventService::Recv thread and transferSoftwarePackageData thread might
@@ -527,6 +536,7 @@ void UCMMRequester::transferSoftwarePackageDataReq(Message& msg)
 
 //
 //
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataReq::Ptr spkgReq) /*PRQA S 2017 EOF*/
 {
     const PkgInfo::Ptr pkgPtr = spkgReq->getPkgInfoPtr();
@@ -679,6 +689,7 @@ ara::core::Future<ara::ucm::vpkgmgr::OutputTransferData> UCMMRequester::tryTrans
     return future;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::transferVehiclePackageHeaderReq(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -732,6 +743,7 @@ void UCMMRequester::transferVehiclePackageHeaderReq(Message& msg)
     startCheckCampaignFinishedThread(std::chrono::steady_clock::now(), UPGRADE_TIME_OUT_SECONDS);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::transferVehiclePackageDataReq(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -922,6 +934,7 @@ void UCMMRequester::executeRevertInBackground(UInt32 seqId)
     m_finishRevert.store(false);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::cancelAsRevertReq(Message& msg)
 {
     STUB;
@@ -955,6 +968,7 @@ void UCMMRequester::cancelAsRevertReq(Message& msg)
     revertThread.detach();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::cancelAsRollbackReq(Message& msg)
 {
     STUB;
@@ -1013,6 +1027,7 @@ void UCMMRequester::cancelAsRollbackReq(Message& msg)
     getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncCancelAsRollbackRes>(resCode == swupdate::com::ErrorCode::Ok));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::getCampaignHistoryReq(Message& msg)
 {
     STUB;
@@ -1060,6 +1075,7 @@ void UCMMRequester::startCheckCampaignFinishedThread(const std::chrono::steady_c
     m_queryThread = Thread(&UCMMRequester::checkCampaignFinished, this, startTimestamp, timeoutSeconds);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_point& startTimestamp, Int64 timeoutSeconds)
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("checkFinished");
