@@ -1,0 +1,14 @@
+menu "stil-routine"
+
+config HB_PKG_STIL_ROUTINE
+    depends on HB_COMP_SAMPLE
+#    select HB_PKG_X
+    bool "Build stil routine"
+    default y
+
+config HB_PKG_STIL_ROUTINE_PATH
+    depends on HB_PKG_STIL_ROUTINE
+    string "Path to stil lvds routine"
+    default "rb/stil/routine/"
+
+endmenu

@@ -2,7 +2,7 @@
     "version": "2.0.0",
     "tasks": [
         {   // stil_ipcfhal_sample
-            "label": "Copy stil_ipcfhal_sample_config.json to target",
+            "label": "stil_ipcfhal_sample_task",
             "type": "shell",
             "command": "scp",
             "args": [
@@ -16,12 +16,29 @@
                 "clear": true
             }
         },
-        {   //stil main_service
-            "label": "Copy ipcfhal_config.json to target",
+        {   //stil_main_service
+            "label": "stil_main_service_task",
             "type": "shell",
             "command": "scp",
             "args": [
                 "chipcode/j6b_sdk/rb/stil/main_service/src/ipcfhal_config.json",
+                "root@10.43.0.28:/tmp/"
+            ],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared",
+                "focus": false,
+                "clear": true
+            }
+        },
+        {   //stil_routine
+            "label": "stil_routine_task",
+            "type": "shell",
+            "command": "scp",
+            "args": [
+                "-R",
+                "chipcode/j6b_sdk/rb/stil/routine/src/stil_vpm_config.json",
+                "chipcode/j6b_sdk/rb/stil/routine/src/stil_hb_j6dev_1box_0x8d.json",
                 "root@10.43.0.28:/tmp/"
             ],
             "presentation": {

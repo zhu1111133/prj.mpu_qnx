@@ -2,7 +2,7 @@ menu "stil-main-service"
 
 config HB_PKG_STIL_MAIN_SERVICE
     depends on HB_COMP_SAMPLE
-    select HB_PKG_LIBIPCFHAL
+#    select HB_PKG_LIBIPCFHAL
     bool "Build stil main service"
     default y
 

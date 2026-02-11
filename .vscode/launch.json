@@ -4,28 +4,41 @@
     {
       "type": "qnx-gdb",
       "request": "launch",
-      "name": "chipcode/j6b_sdk/rb/stil/ipcfhal_sample/aarch64/le/stil_ipcfhal_sample",
+      "name": "stil_ipcfhal_sample",
       "gdb": "gdb",
       "program": "chipcode/j6b_sdk/rb/stil/ipcfhal_sample/aarch64/le/stil_ipcfhal_sample",
       "remotePath": "stil_ipcfhal_sample",
       "qnxtarget": "default",
       "upload": true,
       "stopAtEntry": true,
-      "preLaunchTask": "Copy stil_ipcfhal_sample_config.json to target",
+      "preLaunchTask": "stil_ipcfhal_sample_task",
       "args": ["-R"], // Example argument to pass to the program
     },
     {
       "type": "qnx-gdb",
       "request": "launch",
-      "name": "chipcode/j6b_sdk/rb/stil/main_service/aarch64/le/stil_main_service",
+      "name": "stil_main_service",
       "gdb": "gdb",
       "program": "chipcode/j6b_sdk/rb/stil/main_service/aarch64/le/stil_main_service",
       "remotePath": "stil_main_service",
       "qnxtarget": "default",
       "upload": true,
       "stopAtEntry": true,
-      "preLaunchTask": "Copy ipcfhal_config.json to target",
-      "args": ["-h"], // Example argument to pass to the program
+      //"preLaunchTask": "stil_main_service_task",
+      //"args": ["-r", "01", "-l", "1"], // Example argument to pass to the program
+    },
+    {
+      "type": "qnx-gdb",
+      "request": "launch",
+      "name": "stil_routine",
+      "gdb": "gdb",
+      "program": "chipcode/j6b_sdk/rb/stil/routine/aarch64/le/stil_routine",
+      "remotePath": "stil_routine",
+      "qnxtarget": "default",
+      "upload": true,
+      "stopAtEntry": true,
+      //"preLaunchTask": "stil_routine_task",
+      //"args": ["-l", "16"], // Example argument to pass to the program
     }
   ]
 }

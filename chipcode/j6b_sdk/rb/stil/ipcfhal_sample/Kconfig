@@ -2,7 +2,7 @@ menu "stil-ipcfhal-sample"
 
 config HB_PKG_STIL_IPCFHAL_SAMPLE
     depends on HB_COMP_SAMPLE
-    select HB_PKG_LIBIPCFHAL
+#    select HB_PKG_LIBIPCFHAL
     bool "Build stil ipcfhal sample"
     default y
 

@@ -38,6 +38,11 @@
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
 
+#include "shared_memory.hpp"
+
+#define DEFAULT_SHM_REQ_BUFFER_NAME "/stil_req_buffer"
+#define DEFAULT_SHM_RES_BUFFER_NAME "/stil_res_buffer"
+#define DEFAULT_SHM_BUFFER_SIZE (size_t)1024*5  // 5kB
 
 // start message struct
 typedef struct __attribute__((packed))

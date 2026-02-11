@@ -318,7 +318,6 @@ std::future<std::string> execute_from_filesystem_async(const std::string& app_pa
 }
 
 
-/*
 char* binaryToHex(const uint8_t* binaryData, size_t dataLength, char* hexString, size_t bufferSize) 
 {
     if (bufferSize < (dataLength * 2 + 1)) {
@@ -385,6 +384,8 @@ int hexToBinary(const char* hexString, uint8_t* binaryData, size_t bufferSize)
     
     return dataLength;
 }
+
+/*
 
 static void *tx_pthread(void *argv)
 {
@@ -481,75 +482,45 @@ static void print_usage(void)
 	pr_raw("  -T 	timeout for receiving data [s] (default: 60s)\n");
 	pr_raw("  -h 	this help\n");
 }
+*/
+
+// test buffers
+uint8_t* request;
+uint32_t requestLen = 0;
+uint8_t requestBuf[1024] = {0};
+
+uint8_t* response = NULL;
+uint32_t responseLen = 1024;
+uint8_t responseBuf[1024] = {0};
 
 // parse options
 static void parse_opts(int32_t argc, char *argv[])
-{
+{  
 	int32_t cmd_ret;
 	const char short_options[] =
-		"Sd:l:"
-		"R"
-		"T:"
-		"h";
-	
+		"r:";    //  request data in hex string
+    
 	while (1) {
 		cmd_ret = getopt_long(argc, argv, short_options, NULL, NULL);
 		if (cmd_ret == -1)
 			break;
 
 		switch (cmd_ret) {
-			case 'S':
-			mode_send = true;
-			break;
-		case 'd':
-			if (strlen(optarg) == 0 || optarg[0] == '#')
-			{
-				pr_info("Provide hex data after -d!\n");
-				exit(0);
-			}
-			else
-			{
-				data2send = optarg;
-				pr_info("Data = %s\n", data2send);
-			}
-			break;
-		case 'l':
-			if (strlen(optarg) == 0 || optarg[0] == '#')
-			{
-				pr_info("Provide number of loops after -l!\n");
-				exit(0);
-			}
-			else
-			{
-				loop_send = strtol(optarg, NULL, 0);
-				pr_info("Number of loops = %d\n", loop_send);
-			}
-			break;	
-		case 'R':
-			mode_rec = true;
-			break;
-		case 'T':
-			timeout = strtol(optarg, NULL, 0);
-			pr_info("Timeout = %ds\n", timeout);
-			break;
-		case 'h':
-			print_usage();
-			exit(0);
-			break;
-		default:
-			print_usage();
-			break;
+			case 'r':
+                requestLen = hexToBinary(optarg, request, sizeof(requestBuf));
+			    break;
+		    default:
+                exit(0);
 		}
 	}
 }
 
-*/
 
 volatile bool keep_running = true;
 
 // Signal handler for graceful shutdown
 void signal_handler(int signum) {
-    std::cout << "Interupt signal (" << signum << ") arrived. Shutting down..." << std::endl;
+    std::cout << "interupt signal (" << signum << ") arrived. Continue..." << std::endl;
     keep_running = false;
 }
 
@@ -557,47 +528,69 @@ void signal_handler(int signum) {
 /// Main function
 int main(int argc, char *argv[])
 {
+    char hexStr[2048] = {0};
+
     // Signal handlers registration
     signal(SIGINT, signal_handler);
     signal(SIGTERM, signal_handler);
 
     pr_info("stil_main_service started.\n");
 
-    // Initialize IPCF channel
-    ipcfhal_chan_t ch;
-    if (!init_ipcf_channel(SMP_CFG_FILE, "cpu2mcu", &ch)) {
-        pr_err("Failed to initialize IPCF channel.\n");
+    request = requestBuf + 4; // reserve first 4 bytes for length
+    parse_opts(argc, argv);
+
+    //set request length in the first 4 bytes of requestBuf
+    memcpy(requestBuf, &requestLen, sizeof(requestLen));
+
+    const char* req_buff = DEFAULT_SHM_REQ_BUFFER_NAME;
+    const char* res_buff = DEFAULT_SHM_RES_BUFFER_NAME;
+
+    SharedMemory shm_req(req_buff, DEFAULT_SHM_BUFFER_SIZE);
+    SharedMemory shm_res(res_buff, DEFAULT_SHM_BUFFER_SIZE);
+
+    // open shared memory
+    if (!shm_req.open()) {
+        pr_info("unable to open shm_req!\n");
         return -1;
     }
 
+    // write to shared memory
+    if (!shm_req.write(requestBuf, requestLen+4)) {
+        pr_info("unable to write shm_req!\n");
+        shm_req.close();
+        return -1;
+    }
+    
+    pr_info("data written to shm_req: %s (%d bytes)\n", binaryToHex(requestBuf, requestLen + 4, hexStr, sizeof(hexStr)), (int)requestLen + 4);
+    pr_info("request: %s (%d)\n", binaryToHex(request, requestLen, hexStr, sizeof(hexStr)), (int)requestLen);
+    // wait for stil_routine to process the request
+    pr_info("waiting for stil_routine to process the request...(press ctrl+c to continue)\n");
     while (keep_running) 
-    {
-        pr_info("Waiting to receive message...\n");
-        // Call the new message receiving function 
-        auto payload = receive_message(ch);
+    {   
+        sleep(1); // Small delay to prevent busy looping 
+    }
 
-        if (payload) {
-            pr_info("Successfully received payload of size %zu bytes.\n", payload->size());
-            // Here you can process the payload, for example, print it as a hex string
-            std::stringstream ss;
-            for(size_t i = 0; i < payload->size(); ++i) {
-                ss << std::hex << std::setw(2) << std::setfill('0') << (int)(*payload)[i];
-            }
-            pr_info("Payload content: %s\n", ss.str().c_str());
+    // open shared memory
+    if (!shm_res.open()) {
+        pr_info("unable to open shm_res!\n"); 
+    }
+    else{  
+        // Read data from shared memory 
+        if (shm_res.read(responseBuf, responseLen)) {
+            // get actual response length from the first 4 bytes of responseBuf
+            responseLen = *(uint32_t*)responseBuf;
+            response = responseBuf + 4;
+            pr_info("read data from shm_res successfully: %s (%d bytes))\n", binaryToHex(responseBuf, responseLen + 4, hexStr, sizeof(hexStr)), (int)responseLen + 4);
+            pr_info("response: %s (%d)\n", binaryToHex(response, responseLen, hexStr, sizeof(hexStr)), (int)responseLen);
             
-        } 
-        else {
-            pr_info("No valid payload received.\n");
+        } else {
+            pr_info("failed to read date from shm_res!\n"); 
         }
-
-        sleep(0.01); // Small delay to prevent busy looping
     }
-
-    pr_info("Shutting down stil_main_service...\n");
-    // Deinitialize IPCF channel
-    if(hb_ipcfhal_deinit(&ch) != IPCF_HAL_E_OK) {
-        pr_err("IPCF channel deinit failed!\n");
-        return -1;
-    }
+    
+    // Close and unlink shared memorys
+    shm_req.close();
+    shm_res.close();
+    
     return 0;
 }
