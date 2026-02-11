@@ -34,7 +34,7 @@ else
 	ifconfig dwceqos0 $board_ip_addrss netmask $board_netmask
 fi
 ifconfig dwceqos0 up
-ifconfig dwceqos0 tso
+# ifconfig dwceqos0 tso
 
 DEBUG_ETH_NODE="/dev/io-sock/devs-dwceqos.so/dwceqos1"
 
@@ -60,7 +60,7 @@ if [ -e "$DEBUG_ETH_NODE" ]; then
 		ifconfig dwceqos1 $debug_ip_addrss netmask $debug_netmask
 	fi
 	ifconfig dwceqos1 up
-	ifconfig dwceqos1 tso
+	# ifconfig dwceqos1 tso
 fi
 
 exit 0
