@@ -93,7 +93,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
       } 
       else 
       {
-         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+         promise.set_value( KeyCompareResultType::kKeyInvalid );
       }
 
       m_getSeedCalled = 0U;
