@@ -81,7 +81,16 @@ String TimeHelper::getTimeStr(const Char* fmt, time_t _time)
 String TimeHelper::getYearOffsetString()
 {
     const std::time_t currentTime = std::time(nullptr);
+    if (currentTime == static_cast<std::time_t>(-1)) {
+        // time() failed
+        return "0";
+    }
+
     const std::tm* const localTime = std::localtime(&currentTime);
+    if (localTime == nullptr) {
+        // localtime failed (e.g., invalid time, system error)
+        return "0";
+    }
     const Int32 currentYear = localTime->tm_year + 1900;
     // Calculate the offset
     const Int32 offset = currentYear - 2000;

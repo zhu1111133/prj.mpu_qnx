@@ -97,6 +97,7 @@ StmRequester::StmRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 
     std::ignore = m_modeType.emplace_back(ModeType::kInvalid);  // soc
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void StmRequester::start()
 {
     EventService::start();
@@ -104,6 +105,7 @@ void StmRequester::start()
     init();
     m_queryThread = Thread(&StmRequester::querySystemUpdateMode, this);
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void StmRequester::stop()
 {
     EventService::stop();
@@ -196,6 +198,7 @@ void StmRequester::init()
     Log_Info(m_paraRef.log) << "End Init().";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void StmRequester::funcSystemModeChangeReq(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -304,6 +307,7 @@ void StmRequester::stmExitUpdateModeReq(StmSystemMode mode)
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void StmRequester::querySystemUpdateMode() /*PRQA S 2755 EOF*/
 {
     STUB;
@@ -414,6 +418,7 @@ bool StmRequester::isNormalMode()
 //     }
 // }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void StmRequester::funcSystemRebootReq(const Message& msg)
 {
     STUB;

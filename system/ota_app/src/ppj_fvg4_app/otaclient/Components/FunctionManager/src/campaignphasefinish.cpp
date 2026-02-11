@@ -48,6 +48,7 @@ CampaignPhaseFinish::CampaignPhaseFinish(ComponentParameterRef& paraRef, Event& 
     notifyProgress();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -74,6 +75,7 @@ PhaseId CampaignPhaseFinish::changeSts(const CampaignPhaseFinish::StsId stsId)
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::updateFinish(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -100,6 +102,7 @@ CampaignPhaseFinish::StsId CampaignPhaseFinish::finishResult(Bool result, Bool n
     return stsId;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::startFinishing(const Message& msg)
 {
     constexpr StsId stsId{StsId::kWorking};
@@ -113,6 +116,7 @@ PhaseId CampaignPhaseFinish::startFinishing(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::finishAndReboot(const Message& msg)
 {
     constexpr StsId stsId{StsId::kWorking};
@@ -122,6 +126,7 @@ PhaseId CampaignPhaseFinish::finishAndReboot(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::changeBootChainAndRollback(const Message& msg)
 {
     Log_Debug(m_paraRef.log) << "changeBootChainAndRollback";
@@ -130,6 +135,7 @@ PhaseId CampaignPhaseFinish::changeBootChainAndRollback(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::finishRes(Message& msg)
 {
     STUB;

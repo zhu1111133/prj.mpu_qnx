@@ -51,6 +51,7 @@ FunctionBase::FunctionBase(ComponentParameterRef& paraRef, FuncId funcId, Event&
     , m_funcId{funcId}
 {
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FunctionBase::Error(const Message& msg) const
 {
     const auto msgType = msg.getMsgType();

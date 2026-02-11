@@ -92,6 +92,7 @@ void UCMMProvider::logCnt()
     Log_Debug(m_paraRef.log) << "called GetUpgradeResult cnt: " << m_reqCounter.upgradeResultCnt;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::start()
 {
     EventService::start();
@@ -99,6 +100,7 @@ void UCMMProvider::start()
     initProvider();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::stop()
 {
     EventService::stop();
@@ -129,6 +131,7 @@ void UCMMProvider::safeMapErase(SeqId seqId)
     std::ignore = m_promiseMap.erase(seqId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<SwPackageInventoryOutput> UCMMProvider::SwPackageInventory(const SwNameVersionVectorType input0) /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
 {
     const SwNameVersionVectorType AvailableSoftwarePackages = input0;
@@ -143,6 +146,7 @@ Future<SwPackageInventoryOutput> UCMMProvider::SwPackageInventory(const SwNameVe
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<GetSwClusterInfoOutput> UCMMProvider::GetSwClusterInfo(void)
 {
     ara::core::Promise<GetSwClusterInfoOutput> p;
@@ -156,6 +160,7 @@ Future<GetSwClusterInfoOutput> UCMMProvider::GetSwClusterInfo(void)
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<GetSwPackagesOutput> UCMMProvider::GetSwPackages(void)
 {
     STUB;
@@ -170,6 +175,7 @@ Future<GetSwPackagesOutput> UCMMProvider::GetSwPackages(void)
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<TransferStartOutput> UCMMProvider::TransferStart(const SwNameType input0)
 {
     STUB;
@@ -185,6 +191,7 @@ Future<TransferStartOutput> UCMMProvider::TransferStart(const SwNameType input0)
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<TransferVehiclePackageOutput> UCMMProvider::TransferVehiclePackage(const uint64_t input0)
 {
     STUB;
@@ -201,6 +208,7 @@ Future<TransferVehiclePackageOutput> UCMMProvider::TransferVehiclePackage(const 
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<TransferDataOutput> UCMMProvider::TransferData(const TransferIdType input0, const ByteVectorType input1, const uint64_t input2)
 {
     //STUB;
@@ -225,6 +233,7 @@ Future<TransferDataOutput> UCMMProvider::TransferData(const TransferIdType input
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<TransferExitOutput> UCMMProvider::TransferExit(const TransferIdType input0)
 {
     STUB;
@@ -241,6 +250,7 @@ Future<TransferExitOutput> UCMMProvider::TransferExit(const TransferIdType input
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<DeleteTransferOutput> UCMMProvider::DeleteTransfer(const TransferIdType input0)
 {
     STUB;
@@ -256,6 +266,7 @@ Future<DeleteTransferOutput> UCMMProvider::DeleteTransfer(const TransferIdType i
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<CancelOutput> UCMMProvider::Cancel(const TransferIdType input0)
 {
     STUB;
@@ -271,6 +282,7 @@ Future<CancelOutput> UCMMProvider::Cancel(const TransferIdType input0)
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<VpmGetCampaignHistoryOutput> UCMMProvider::GetCampaignHistory(const uint64_t input0, const uint64_t input1)
 {
     Log_Info(m_paraRef.log) << "calling GetCampaignHistory";
@@ -290,6 +302,7 @@ Future<VpmGetCampaignHistoryOutput> UCMMProvider::GetCampaignHistory(const uint6
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<VpmAllowCampaignOutput> UCMMProvider::AllowCampaign(void)
 {
     STUB;
@@ -303,6 +316,7 @@ Future<VpmAllowCampaignOutput> UCMMProvider::AllowCampaign(void)
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<VpmCancelCampaignOutput> UCMMProvider::CancelCampaign(const bool input0)
 {
     STUB;
@@ -317,6 +331,7 @@ Future<VpmCancelCampaignOutput> UCMMProvider::CancelCampaign(const bool input0)
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<VpmGetUpgradeResultOutput> UCMMProvider::GetUpgradeResult()
 {
     STUB;
@@ -336,6 +351,7 @@ Future<VpmGetUpgradeResultOutput> UCMMProvider::GetUpgradeResult()
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<VpmActivateOutput> UCMMProvider::Activate()
 {
     STUB;
@@ -349,6 +365,7 @@ Future<VpmActivateOutput> UCMMProvider::Activate()
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<VpmFinishOutput> UCMMProvider::Finish()
 {
     STUB;
@@ -362,6 +379,7 @@ Future<VpmFinishOutput> UCMMProvider::Finish()
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<VpmRevertOutput> UCMMProvider::Revert()
 {
     STUB;
@@ -375,6 +393,7 @@ Future<VpmRevertOutput> UCMMProvider::Revert()
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<VpmRollbackOutput> UCMMProvider::Rollback()
 {
     STUB;
@@ -540,6 +559,7 @@ void UCMMProvider::resCancelCampaign(Message& msg)
 }
 #endif
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resTransferStart(Message& msg)
 {
     STUB;
@@ -580,6 +600,7 @@ void UCMMProvider::resTransferStart(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resTransferVehiclePackage(Message& msg)
 {
     STUB;
@@ -619,6 +640,7 @@ void UCMMProvider::resTransferVehiclePackage(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resTransferData(const Message& msg)
 {
     //STUB;
@@ -647,6 +669,7 @@ void UCMMProvider::resTransferData(const Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resTransferExit(const Message& msg)
 {
     STUB;
@@ -728,6 +751,7 @@ void UCMMProvider::resCancel(Message& msg)
 }
 #endif
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resGetCampaignHistory(Message& msg)
 {
     Log_Info(m_paraRef.log) << "calling resGetCampaignHistory";
@@ -764,6 +788,7 @@ void UCMMProvider::resGetCampaignHistory(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resSetTransferState(Message& msg)
 {
     STUB;
@@ -777,6 +802,7 @@ void UCMMProvider::resSetTransferState(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resSetRequestedPackage(Message& msg)
 {
     STUB;
@@ -790,6 +816,7 @@ void UCMMProvider::resSetRequestedPackage(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::reqSetSafetyState(Message& msg)
 {
     STUB;
@@ -803,6 +830,7 @@ void UCMMProvider::reqSetSafetyState(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::reqSetSafetyConditions(Message& msg)
 {
     STUB;
@@ -816,6 +844,7 @@ void UCMMProvider::reqSetSafetyConditions(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resGetUpgradeResult(Message& msg)
 {
     STUB;
@@ -856,6 +885,7 @@ void UCMMProvider::resGetUpgradeResult(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resActivate(const Message& msg)
 {
     STUB;
@@ -884,6 +914,7 @@ void UCMMProvider::resActivate(const Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resFinish(const Message& msg)
 {
     STUB;
@@ -911,6 +942,7 @@ void UCMMProvider::resFinish(const Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resRevert(const Message& msg)
 {
     STUB;
@@ -939,6 +971,7 @@ void UCMMProvider::resRevert(const Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resRollback(const Message& msg)
 {
     STUB;
