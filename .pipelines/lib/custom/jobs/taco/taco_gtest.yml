@@ -1,4 +1,4 @@
-# Copyright (C) 2025 Robert Bosch GmbH.
+# Copyright (C) 2025-2026 Robert Bosch GmbH.
 # The reproduction, distribution and utilization of this file as well
 # as the communication of its contents to others without express
 # authorization is prohibited. Offenders will be held liable for the
@@ -6,46 +6,34 @@
 # a patent, utility model or design.
 
 parameters:
-  #  @param config - Object of the configuration to run gTest with
-  #  Example:
-  #    enabled: true
-  #    docker_image: default_image
-  #    pool: default_pool
-  #    variant: mpc4_base
-  #    needs_upload: true
-  #    test_selection: test/test_management/test_selections/example/example.tl.yaml
-  #    filter: {}
-  #    gtest:
-  #      enabled: true
-  #      preset: ut_gcc_ppj_mpc4_base_b1_rel_app
-  #    fast:
-  #      enabled: true
-  #      ctConfPaths: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:686fcefbd7b77e89e3553eef:local:latest
-  #      ciParams:
-  #        COMPONENT: TOL
-  #        STATUS: nightly
-  #        HW_VERSION: EV5.0
-  #        SW_VERSION: nightly_develop
-  #        ARTIFACTORY_PATH: "https://artprodweu2.artifacts.visualstudio.com/Aa065c68a-8a54-4bef-bc50-f0449f4c54d1/b8964c44-ff27-4e05-94b9-fe6c4267bddc/_apis/artifact/cGlwZWxpbmVhcnRpZmFjdDovL2ZvcmQtZGF0My9wcm9qZWN0SWQvYjg5NjRjNDQtZmYyNy00ZTA1LTk0YjktZmU2YzQyNjdiZGRjL2J1aWxkSWQvOTE0ODUvYXJ0aWZhY3ROYW1lL19hbGw1/content?format=zip&sub=123"  # gitleaks:allow
-  #        COMMIT_HASH: 1234
-  - name: config
-    type: object
   - name: VARIANT
     type: object
 
 steps:
-  - ${{ if ne(parameters.config.gtest.setup_env, 'none') }}:
-      - template: ${{ parameters.config.gtest.setup_env }}
+  # Setup environment for Kafka
+  - template: /.pipelines/lib/custom/jobs/taco/setup_env_kafka.yml
+    parameters:
+      origin: taco
+      pool_name: ${{ parameters.VARIANT.taco.pool }}
+
+  # Build the docs, may be separated
+  - template: /.pipelines/lib/custom/jobs/docs/build.yml
+    parameters:
+      config: ${{ parameters.VARIANT.taco }}
+
+  # Prepare gTest
+  - ${{ if ne(parameters.VARIANT.taco.gtest.setup_env, 'none') }}:
+      - template: ${{ parameters.VARIANT.taco.gtest.setup_env }}
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
 
   - bash: |
       set -exo pipefail
-      conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.config.gtest.preset }} --build=missing
-      cmake --preset ${{parameters.config.gtest.preset}}
-      cmake --build --preset ${{ parameters.config.gtest.preset }} --target ${{ parameters.config.gtest.target }}
-    displayName: Build and run unittest for ${{ parameters.config.gtest.preset }}
-    target: ${{ parameters.config.docker_image }}
+      conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.VARIANT.taco.gtest.preset }} --build=missing
+      cmake --preset ${{parameters.VARIANT.taco.gtest.preset}}
+      cmake --build --preset ${{ parameters.VARIANT.taco.gtest.preset }} --target ${{ parameters.VARIANT.taco.gtest.target }}
+    displayName: Build and run unittest for ${{ parameters.VARIANT.taco.gtest.preset }}
+    target: ${{ parameters.VARIANT.taco.docker_image }}
 
   - bash: |
       set -exo pipefail
@@ -60,10 +48,11 @@ steps:
 
       # Run taco
       tools/taco_mpu/src/taco_mpu/scripts/taco.sh gtest \
-        --test-selection ${{ coalesce(replace(parameters.config.test_selection, '\', '/'), '""') }} \
-        --preset ${{ parameters.config.gtest.preset }}
-    displayName: Run Taco gTest for ${{ parameters.config.variant }}
-    target: ${{ parameters.config.docker_image }}
+        --test-selection ${{ coalesce(replace(parameters.VARIANT.taco.test_selection, '\', '/'), '""') }} \
+        --test-suite ${{ coalesce(replace(parameters.VARIANT.taco.test_suite, '\', '/'), '""') }} \
+        --preset ${{ parameters.VARIANT.taco.gtest.preset }}
+    displayName: Run Taco gTest for ${{ parameters.VARIANT.taco.variant }}
+    target: ${{ parameters.VARIANT.taco.docker_image }}
     env:
       TACO_GIT_BRANCH: $(source_branch)
       TACO_GIT_COMMIT: $(source_commit)

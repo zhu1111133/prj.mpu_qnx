@@ -1,5 +1,5 @@
 """
-Copyright (C) 2025 Robert Bosch GmbH.
+Copyright (C) 2025-2026 Robert Bosch GmbH.
 The reproduction, distribution and utilization of this file as well
 as the communication of its contents to others without express
 authorization is prohibited. Offenders will be held liable for the
@@ -11,6 +11,8 @@ from taco_mpu.fast_jenkins.handler import FAST_Jenkins_Handler
 from taco_mpu.fast_jenkins.runner import FAST_Jenkins_Runner
 from taco_mpu.fast_ado.handler import FAST_ADO_Handler, FAST_Payload
 from taco_mpu.fast_ado.runner import FAST_ADO_Runner
+from taco_mpu.fast_distributed.handler import FAST_Distributed_Handler
+from taco_mpu.fast_distributed.runner import FAST_Distributed_Runner
 from taco_mpu.gtest.handler import GTestHandler, GTestPayload
 from taco_mpu.gtest.runner import GTestRunner
 from taco_mpu.manual.runner import ManualRunnerABC
@@ -29,7 +31,9 @@ __all__ = [
     "FAST_Jenkins_Runner",
     "FAST_ADO_Handler",
     "FAST_ADO_Runner",
-    "FAST_Payload",
+    "FAST_ADO_Payload",
+    "FAST_Distributed_Handler",
+    "FAST_Distributed_Runner",
     "GTestHandler",
     "GTestPayload",
     "GTestRunner",
@@ -50,6 +54,8 @@ _dynamic_imports: "dict[str, tuple[str, str]]" = {
     "FAST_Payload": (__package__, ".fast_ado.handler"),
     "FAST_ADO_HANDLER": (__package__, ".fast_ado.handler"),
     "FAST_ADO_Runner": (__package__, ".fast_ado.fast_ado_runner"),
+    "FAST_Distributed_Handler": (__package__, ".fast_distributed.handler"),
+    "FAST_Distributed_Runner": (__package__, ".fast_distributed.runner"),
     "FAST_Jenkins_Handler": (__package__, ".fast_jenkins.handler"),
     "FAST_Jenkins_Runner": (__package__, ".fast_jenkins.fast_runner"),
     # gTest

@@ -1,0 +1,18 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+---
+test_suite_id: TEST_SUITE_FAST_Smoke_Test
+test_cases:
+  - id: TEST_CASE_PF_INT_MPC4_Public_CAN_Rx_Tx_Message_Verification_001
+  - id: TEST_CASE_PF_INT_MPC4_Diagnostic_Session_Transition_Verification_005
+  - id: TEST_CASE_PF_INT_MPC4_Read_Clear_DTC_Customer_Failure_Memory_006
+  - id: TEST_CASE_PF_INT_MPC4_RBEOL_Secure_Access_Verification_007
+  - id: TEST_CASE_PF_INT_MPC4_Read_Clear_DTC_Bosch_Failure_Memory_008
+  - id: TEST_CASE_PF_INT_MPC4_Diagnostic_Commit_ID_Verification_009
+  - id: TEST_CASE_PF_INT_MPC4_Startup_Time_Measurement_010
+  - id: TEST_CASE_PF_INT_MPC4_Diagnostic_Release_ID_Verification_011
