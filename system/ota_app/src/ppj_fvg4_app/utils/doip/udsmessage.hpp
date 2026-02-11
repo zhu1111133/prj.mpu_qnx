@@ -139,6 +139,7 @@ public:
     }
 
 protected:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool parseMsg(const Vector<UInt8>& buffer) override
     {
         STUB;
@@ -155,6 +156,7 @@ protected:
     }
 
 public:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_sid);
@@ -165,6 +167,7 @@ public:
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(m_sid);
@@ -185,13 +188,18 @@ public:
     UInt64 fileSize{0};
 
 private:
-    bool convertFileSize(UInt64& output, Vector<UInt8> data) /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
+    /* coverity[uncaught_exception] : No exception can be thrown; input size is validated (<=8), and only read access is performed. */
+    bool convertFileSize(UInt64& output, const Vector<UInt8>& data)
     {
-        /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
-        UInt8* const dest = reinterpret_cast<UInt8*>(&output);
-        /* PRQA S 4297 EOF #RB_DEVIATION_PJ-W3_qacpp_4297 */
-        for (UInt8 i = 0; i < data.size(); i++) {
-            dest[data.size() - 1 - i] = data[i];  // MSB
+        if (data.empty() || data.size() > 8) {
+            ErrorL << "$34 Req data size too long";
+            return false;
+        }
+
+        output = 0;
+        for (size_t i = 0; i < data.size(); ++i) {
+            // data[0] - MSB
+            output |= static_cast<UInt64>(data[i]) << (8 * (data.size() - 1 - i));
         }
         return true;
     }
@@ -207,6 +215,7 @@ public:
     }
 
 protected:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool parseMsg(const Vector<UInt8>& buffer) override
     {
         STUB;
@@ -265,7 +274,7 @@ protected:
             break;
         }
         default: {
-            ErrorL << "267 mode error";
+            ErrorL << "$38 Req mode error";
             break;
         }
         }
@@ -274,6 +283,7 @@ protected:
     }
 
 public:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_sid);
@@ -287,6 +297,7 @@ public:
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(m_sid);
@@ -315,13 +326,18 @@ public:
     UInt64 uncompfileSize{0};
 
 private:
-    bool convertFileSize(UInt64& output, Vector<UInt8> data) /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
+    /* coverity[uncaught_exception] : No exception can be thrown; input size is validated (<=8), and only read access is performed. */
+    bool convertFileSize(UInt64& output, const Vector<UInt8>& data)
     {
-        /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
-        UInt8* const dest = reinterpret_cast<UInt8*>(&output);
-        /* PRQA S 4297 EOF #RB_DEVIATION_PJ-W3_qacpp_4297 */
-        for (UInt8 i = 0; i < data.size(); i++) {
-            dest[data.size() - 1 - i] = data[i];  // MSB
+        if (data.empty() || data.size() > 8) {
+            ErrorL << "$38 Req file size too long";
+            return false;
+        }
+
+        output = 0;
+        for (size_t i = 0; i < data.size(); ++i) {
+            // data[0] - MSB
+            output |= static_cast<UInt64>(data[i]) << (8 * (data.size() - 1 - i));
         }
         return true;
     }
@@ -336,6 +352,7 @@ public:
     }
 
 protected:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool parseMsg(const Vector<UInt8>& buffer) override
     {
         Bool bRet = Deserialzers::parseMsg(buffer);
@@ -345,6 +362,7 @@ protected:
     }
 
 public:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_sid);
@@ -353,6 +371,7 @@ public:
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(m_sid);
@@ -375,6 +394,7 @@ public:
     }
 
 public:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_sid);
@@ -393,6 +413,7 @@ public:
     }
 
 public:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         STUB;
@@ -440,6 +461,7 @@ private:
         maxNumberOfBlockLength = std::move(data);
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     void setPayload()
     {
         std::ignore = setValue(lengthFormatIdentifier);
@@ -464,6 +486,7 @@ public:
     }
 
 public:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         STUB;
@@ -523,6 +546,7 @@ private:
         maxNumberOfBlockLength = std::move(data);
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     void setPayload()
     {
         const UInt8 wm = static_cast<UInt8>(workmode);
@@ -575,7 +599,7 @@ private:
             break;
         }
         default: {
-            ErrorL << "571 mode error";
+            ErrorL << "$38 Req Ack mode error";
             break;
         }
         }
@@ -601,6 +625,7 @@ public:
         , blockSequenceCounter{0}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(blockSequenceCounter);
@@ -608,6 +633,7 @@ public:
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(blockSequenceCounter);

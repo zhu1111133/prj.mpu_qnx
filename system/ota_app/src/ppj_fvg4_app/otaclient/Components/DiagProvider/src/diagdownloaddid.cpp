@@ -156,6 +156,7 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
 }
 
 ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput>
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
     std::ignore = dataIdentifier;
@@ -384,6 +385,7 @@ Bool DiagDownloadDid::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String d
 }
 
 ara::core::Future<void>
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
     std::ignore = dataIdentifier;

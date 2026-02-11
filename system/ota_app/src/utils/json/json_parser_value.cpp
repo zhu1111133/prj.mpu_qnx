@@ -92,7 +92,10 @@ JsonError JsonParserValueItem::parse(JsonInputInterface& input) noexcept
             return JSON_OUT_OF_MEMORY;
         }
         if (item->is_whitespace()) {
-            item->parse(input);
+            JsonError wsErr = item->parse(input);  
+            if (wsErr != JSON_NO_ERROR) {
+                return wsErr;
+            }
             if (!item->destroy()) {
                 return JSON_MEMORY_ERROR;
             }
@@ -129,7 +132,10 @@ JsonError JsonParserValueItem::parse(JsonInputInterface& input) noexcept
             return JSON_OUT_OF_MEMORY;
         }
         if (item->is_whitespace()) {
-            item->parse(input);
+            JsonError wsErr = item->parse(input);  
+            if (wsErr != JSON_NO_ERROR) {
+                return wsErr;
+            }
             if (!item->destroy()) {
                 return JSON_MEMORY_ERROR;
             }

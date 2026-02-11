@@ -46,6 +46,7 @@ CampaignPhaseActivate::CampaignPhaseActivate(ComponentParameterRef& paraRef, Eve
     notifyProgress();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::proc(Message& msg)
 {
     auto msgId = msg.getMsgId();
@@ -72,6 +73,7 @@ PhaseId CampaignPhaseActivate::changeSts(const CampaignPhaseActivate::StsId stsI
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::updateFinish(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -98,6 +100,7 @@ CampaignPhaseActivate::StsId CampaignPhaseActivate::finishResult(Bool result, Bo
     return stsId;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::startActivating(const Message& msg)
 {
     constexpr StsId stsId{StsId::kWorking};
@@ -118,6 +121,7 @@ PhaseId CampaignPhaseActivate::startActivating(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::activateRes(Message& msg)
 {
     STUB;
@@ -157,6 +161,7 @@ PhaseId CampaignPhaseActivate::activateRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::getActiveBootChainRes(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */

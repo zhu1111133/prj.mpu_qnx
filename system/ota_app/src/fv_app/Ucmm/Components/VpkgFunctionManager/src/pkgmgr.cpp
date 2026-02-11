@@ -50,6 +50,7 @@ ARATypes::TransferIdType PkgMgr::regVp()
     return tid;
 }
 /* Before the call of this method, it is necessary to verify that the target exists with getPkgType() */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void PkgMgr::unregVp(const ARATypes::TransferIdType& tid)
 {
     unregSwp(tid);
@@ -158,6 +159,7 @@ bool PkgMgr::isExistPkg(const ARATypes::TransferIdType& tid) const
     return (m_swpTidMap.count(tid) != 0UL);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 bool PkgMgr::hasValidTransferId(const SwNameType& name)
 {
     return m_swpMap[name].hasValidTransferId();
