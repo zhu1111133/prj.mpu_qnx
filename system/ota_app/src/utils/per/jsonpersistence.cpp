@@ -72,8 +72,9 @@ void JsonPersistence::loadFile()
 
             try {
                 std::ofstream ofs;
+                /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
                 ofs.open(json_path.c_str(), std::ofstream::out);
-                if (ofs.good()) {
+                if (ofs.is_open()) {
                     ofs << "{}";
                 }
                 ofs.close();
@@ -190,16 +191,29 @@ Bool JsonPersistence::GetValue(const String& key, Bool default_value)
         return false;
     }
 }
+Bool JsonPersistence::saveConfigToFile() const
+    {
+        if (!m_config || json_path.empty()) {
+            return false;
+        }
+
+        std::ofstream config;
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+        config.open(json_path.c_str(), std::ios::out | std::ios::trunc);
+        if (!config.is_open()) {
+            return false;
+        }
+
+        m_config->save(config);
+        return !config.fail();
+    }
 
 Bool JsonPersistence::StoreValue(const String& key, const String& value)
 {
     try {
         if (checkInit()) {
             m_config->setString(key.c_str(), value.c_str());
-            std::ofstream config{json_path.c_str(), std::ofstream::out};
-            m_config->save(config);
-            config.close();
-            return true;
+            return saveConfigToFile();
         }
         else {
             return false;
@@ -215,10 +229,7 @@ Bool JsonPersistence::StoreValue(const String& key, UInt8 value)
     try {
         if (checkInit()) {
             m_config->setUInt(key.c_str(), value);
-            std::ofstream config{json_path.c_str(), std::ofstream::out};
-            m_config->save(config);
-            config.close();
-            return true;
+            return saveConfigToFile();
         }
         else {
             return false;
@@ -234,10 +245,7 @@ Bool JsonPersistence::StoreValue(const String& key, UInt16 value)
     try {
         if (checkInit()) {
             m_config->setUInt(key.c_str(), value);
-            std::ofstream config{json_path.c_str(), std::ofstream::out};
-            m_config->save(config);
-            config.close();
-            return true;
+            return saveConfigToFile();
         }
         else {
             return false;
@@ -253,10 +261,7 @@ Bool JsonPersistence::StoreValue(const String& key, UInt32 value)
     try {
         if (checkInit()) {
             m_config->setUInt(key.c_str(), value);
-            std::ofstream config{json_path.c_str(), std::ofstream::out};
-            m_config->save(config);
-            config.close();
-            return true;
+            return saveConfigToFile();
         }
         else {
             return false;
@@ -272,10 +277,7 @@ Bool JsonPersistence::StoreValue(const String& key, UInt64 value)
     try {
         if (checkInit()) {
             m_config->setUInt64(key.c_str(), value);
-            std::ofstream config{json_path.c_str(), std::ofstream::out};
-            m_config->save(config);
-            config.close();
-            return true;
+            return saveConfigToFile();
         }
         else {
             return false;
@@ -291,10 +293,7 @@ Bool JsonPersistence::StoreValue(const String& key, Bool value)
     try {
         if (checkInit()) {
             m_config->setBool(key.c_str(), value);
-            std::ofstream config{json_path.c_str(), std::ofstream::out};
-            m_config->save(config);
-            config.close();
-            return true;
+            return saveConfigToFile();
         }
         else {
             return false;

@@ -1,0 +1,12 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+---
+test_selection_id: TEST_SELECTION_NIGHTLY_Smoke_Test
+test_suites:
+  - id: TEST_SUITE_FAST_Smoke_Test
+  # - id: TEST_SUITE_GTEST_Smoke_Test
