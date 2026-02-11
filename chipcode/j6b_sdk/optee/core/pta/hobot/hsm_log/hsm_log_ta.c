@@ -16,13 +16,13 @@
 
 #include "hsm_log_ta.h"
 
+#define HSM_LOG_TAG			(0x3133c1b7U)	//"hsmlog" crc32
 #define HSM_INIT_CMD_LOG_INITED      (uint32)1U
 #define HSM_INIT_CMD_LOG_TOSRAM      (uint32)2U
 #define HSM_INIT_CMD_LOG_TODDR       (uint32)3U
 #define BUF_SIZE				0x100U
 #define AES_KEY_SIZE 16  // AES-128
 #define AES_BLOCK_SIZE 16
-#define ALIGN(x, align) (((x) + (align)-1U) & ~((align)-1U))
 
 struct hobot_log_handle {
     volatile uint32_t rp;
@@ -71,8 +71,17 @@ static TEE_Result hsm_log_buf_init(struct hsm_log_dev *dev)
 	dev->map_flags = map_flags;
 	dev->buf_len = buf_size;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-	dev->handle = (struct hobot_log_handle *)core_mmu_add_mapping(map_flags, buf_base, (size_t)buf_size);
+	dev->handle = (struct hobot_log_handle *)phys_to_virt(buf_base, map_flags, (size_t)buf_size);
 	dev->log_buf_len = buf_size - (uint32_t)sizeof(struct hobot_log_handle);
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	if (*(uint32_t *)(void *)(dev->handle->log_buf + dev->log_buf_len - sizeof(uint32_t)) == HSM_LOG_TAG) {
+		dev->log_buf_len = dev->log_buf_len - (uint32_t)sizeof(uint32_t);
+	} else {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+		dev->handle = (struct hobot_log_handle *)phys_to_virt(HSM_LOG_V1_BUF_BASE, map_flags, (size_t)HSM_LOG_V1_BUF_SIZE);
+		dev->log_buf_len = HSM_LOG_V1_BUF_SIZE - (uint32_t)sizeof(struct hobot_log_handle);
+	}
 
 	return TEE_SUCCESS;
 }
@@ -257,7 +266,6 @@ static TEE_Result TA_hsmlog_read(void __unused *session, uint32_t param_types, T
 	}
 
 	g_hsm_log_dev.data[read_size] = (uint8_t)('\0');
-	read_size = ALIGN(read_size, 16U);
 	memcpy(out, (const void *)g_hsm_log_dev.data, read_size);
 	params[0].memref.size = read_size;
 

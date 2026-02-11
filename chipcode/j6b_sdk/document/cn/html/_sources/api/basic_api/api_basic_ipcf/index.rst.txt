@@ -1,7 +1,7 @@
 .. generated toc file
 
-IPC API 介绍
-=============
+IPC API
+========
 
 .. toctree::
    :caption: Contents:

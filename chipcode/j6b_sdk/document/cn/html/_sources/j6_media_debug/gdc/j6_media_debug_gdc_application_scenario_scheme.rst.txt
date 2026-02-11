@@ -1,0 +1,14 @@
+应用场景
+===============
+
+4V典型场景
+--------------------
+.. image:: ./media/gdc_scenario_4v.png
+   :align: center
+   :alt: 
+
+
+
+回灌场景
+----------
+回灌场景请参考 :doc:`gdc_sample <../../sample_doc/platform_samples/sample_doc_platform_samples_gdc_sample>` 。

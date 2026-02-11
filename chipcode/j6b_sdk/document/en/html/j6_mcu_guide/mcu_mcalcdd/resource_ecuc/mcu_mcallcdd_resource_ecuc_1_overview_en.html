@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.15. </span>Resource/EcuC/Os User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -423,7 +423,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -479,7 +479,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -493,7 +493,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -505,6 +505,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -598,7 +605,8 @@
 <section id="assumptions-and-limitations">
 <h2 id="assumptions-and-limitations"><span class="section-number">3.15.2.1. </span>Assumptions and Limitations<a class="headerlink" href="#assumptions-and-limitations" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Assuming the user has a multicore configuration requirement. If there is no multi-core requirement for each driver configuration, the EcuC module can be omitted.</p></li>
+<li><p>Multicore configuration requirement.</p></li>
+<li><p>If there is no multi-core requirement for each driver configuration, the EcuC module can be omitted.</p></li>
 </ul>
 </section>
 <section id="dependencies">
@@ -613,7 +621,7 @@
 <h2 id="description"><span class="section-number">3.15.2.4. </span>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <section id="resource">
 <h3 id="resource"><span class="section-number">3.15.2.4.1. </span>Resource<a class="headerlink" href="#resource" title="Link to this heading">¶</a></h3>
-<p>There are different models of chips in the same series, such as Horizon’s J6E, J6H, J6B etc.</p>
+<p>There are different models of chips in the same series, such as Horizon’s J6B.</p>
 <p>However, although the peripheral IP of different models of chips is unique, their peripheral resources may be different, such as the number of channels.</p>
 <p>Due to the unique IP, the EB tool framework and driver code for each peripheral module are the same set.</p>
 <p>In order to adapt to the differences in the number of resources of different models, a Resource module is created.</p>
@@ -683,7 +691,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

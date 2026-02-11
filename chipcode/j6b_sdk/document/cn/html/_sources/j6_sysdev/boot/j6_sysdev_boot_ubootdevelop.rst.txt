@@ -11,7 +11,7 @@ J6X系统软件启动流程包括如下几部分，如下图所示：
 U-Boot功能概述
 -----------------
 
-在启动流程图中，BL33即U-Boot部分，具有故障恢复、下载软件、加载验证内核的功能。
+在启动流程图中，U-Boot具有故障恢复、下载软件、加载验证内核的功能。
 
 Verified Boot
 ~~~~~~~~~~~~~~~~
@@ -233,7 +233,6 @@ boot console可用于输出error和trace log，但默认情况下U-Boot使用的
     setenv console "uart8250,mmio32,0x43B90000"
     #其他
     fastboot udp #fastboot 通过网络烧写镜像
-    fastboot 0   #fastboot 通过USB dfu工具烧写镜像
 
 .. |image1| image:: ./media/boot.drawio_qnx.png
    

@@ -76,8 +76,26 @@ function mount_part
 			fi
 		else
 			echo "qtd mount $mount_part_name dev_name=$dev_name"
-			mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name
-			mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
+			attempt=1
+			max_retries=3
+			while [ $attempt -le $max_retries ]; do
+				mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name
+				[ $? -eq 0 ] && break || ((attempt++))
+			done
+			if [ $attempt -gt $max_retries ]; then
+				echo "qtd mount step1 failed, reboot"
+				reboot
+			fi
+			attempt=1
+			max_retries=3
+			while [ $attempt -le $max_retries ]; do
+				mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
+				[ $? -eq 0 ] && break || ((attempt++))
+			done
+			if [ $attempt -gt $max_retries ]; then
+				echo "qtd mount step2 failed, reboot"
+				reboot
+			fi
 		fi
 	fi
 }
@@ -147,6 +165,7 @@ function mount_all
 	mkqnx6fs -q /dev/ram0
 	mount -t qnx6 /dev/ram0 /userdata/tmp
 	mkdir -p /log/coredump/
+	mkdir -p /ota/coredump/
 	rm -rf /tmp/initrc.pid
 	touch /tmp/initrc.pid
 }

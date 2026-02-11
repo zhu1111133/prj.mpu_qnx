@@ -10,7 +10,6 @@
 			"width": 3840,
 			"height": 2160,
 			"extra_mode": 5,
-			"calib_lname": "lib_CW_OX8DGB_AST1_065_L.so",
 			"config_index": 16384,
 			"mipi":{
 					"host":{

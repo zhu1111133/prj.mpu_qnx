@@ -25,3 +25,6 @@ J6X System Software Development Manual
    ./log/index.rst
    ./initrc/index.rst
    ./board_id/index.rst
+   ./power/index.rst
+   ./recovery_mode/index.rst
+   ./kdump/index.rst

@@ -73,6 +73,9 @@ struct sci_boot_flags {
 			struct j6_ddr_info ddr_bank[J6X_CFG_MAX_DDR_BANK];
 			uint32_t scmi_shm_base;
 			uint32_t scmi_shm_size;
+			uint32_t bl31_last_log_magic;
+			uint32_t bl31_last_log_base;
+			uint32_t bl31_last_log_size;
 		};
 		uint32_t reserved1[0x200 / 4];
 	};
@@ -124,6 +127,10 @@ struct sci_boot_flags {
 #define HOBOT_SCI_DRAM_INFO            HB_SCI_BOOTFLAG_MEM(ddr_bank[0].info)
 #define HOBOT_SCI_SCMI_SHM_BASE        HB_SCI_BOOTFLAG_MEM(scmi_shm_base)
 #define HOBOT_SCI_SCMI_SHM_SIZE        HB_SCI_BOOTFLAG_MEM(scmi_shm_size)
+#define HOBOT_SCI_BL31_LAST_LOG_MAGIC  HB_SCI_BOOTFLAG_MEM(bl31_last_log_magic)
+#define HOBOT_SCI_BL31_LAST_LOG_BASE   HB_SCI_BOOTFLAG_MEM(bl31_last_log_base)
+#define HOBOT_SCI_BL31_LAST_LOG_SIZE   HB_SCI_BOOTFLAG_MEM(bl31_last_log_size)
+
 #define HOBOT_SCI_STRIP_PIN            HB_SCI_BOOTFLAG_MEM(strap_pin)
 #define HOBOT_SCI_DEBUG_MASK           HB_SCI_BOOTFLAG_MEM(debug_mask)
 #define HOBOT_SCI_SOC_VER              HB_SCI_BOOTFLAG_MEM(soc_version)
@@ -163,6 +170,9 @@ check_member(sci_boot_flags, magic, 0x0);
 check_member(sci_boot_flags, ddr_bank[0].start, 0x38);
 check_member(sci_boot_flags, ddr_bank[1].start, 0x50);
 check_member(sci_boot_flags, ddr_bank[2].start, 0x68);
+check_member(sci_boot_flags, bl31_last_log_magic, 0x1C0);
+check_member(sci_boot_flags, bl31_last_log_base, 0x1C4);
+check_member(sci_boot_flags, bl31_last_log_size, 0x1C8);
 
 check_member(sci_boot_flags, strap_pin, 0x200);
 check_member(sci_boot_flags, debug_mask, 0x204);

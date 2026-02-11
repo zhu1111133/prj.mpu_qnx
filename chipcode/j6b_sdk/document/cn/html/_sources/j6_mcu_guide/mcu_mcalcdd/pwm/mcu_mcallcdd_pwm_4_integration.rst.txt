@@ -94,9 +94,9 @@ PwmModule
 包含多个参数:
 
 
-   Channel ID (0 -> 1)
+Channel ID (0 -> 1)
 
-Pwm的逻辑通道(0 -> 1)
+   Pwm的逻辑通道(0 -> 1)
 
 
 PwmHwChannels
@@ -111,7 +111,7 @@ PwmHwChannels
 
 配置Pwm 硬件Ip的列表
 
-   包含2个子容器
+包含2个子容器
 
 Pwm Module Id
 
@@ -137,7 +137,7 @@ Pwm Hardware Channel Id
 
    硬件pwm通道索引
 
-Channel Clock Div Ratio (0 -> 15)
+Channel Clock Div Ratio (0 -> 255)
 
    通道时钟分频系数
 
@@ -150,7 +150,7 @@ Channel Period
    Pwm 周期
    
 
-   此配置项的值等于200M(PWM硬件的时钟频率)除以期望的pwm频率。假设需要设置的pwm频率为500Hz，则此配置项的值为200000000/500=400000
+   该配置项的值等于该Channel的时钟频率除以期望的PWM频率。在J6X平台上，Channel的时钟频率等于200 MHz（PWM IP时钟）除以Channel Clock Div Ratio 加1的值。假设需要设置的pwm频率为500Hz，该channel的Channel Clock Div Ratio配置项的值为1，则此配置项的值为200000000/(1+1)/500=200000
 
 
 Channel Edge Mode
@@ -163,7 +163,7 @@ Channel Duty Cycle
 
    此配置项的值等于Channel Period的值乘以期望的占空比。假设需要设置的pwm占空比为50%，则此配置项的值为Channel Period的值乘以50%
 
-   因此，假设想要得到频率为500Hz、占空比为50%的PWM，此配置项的值等于200000000/500 * 50% = 200000
+   因此，假设想要得到频率为500Hz、占空比为50%的PWM，该channel的Channel Clock Div Ratio配置项的值为1，此配置项的值等于200000000/(1+1)/500 * 50% = 100000
 
 
 Channel Align Mode
@@ -292,9 +292,6 @@ Memmap
 
 PWM仅有一个IP，因此不支持同时使用多核，但可实现单核换核运行，在EB配置时，“Pwm Core operating Id”参数选择指定运行的核心，并需要在对应的核上调用初始化等驱动接口。在非指定核上调用驱动接口时，接口不生效。
 
-其它
----------------------------------------------------------------------
-无
 
 
 .. |image1| image:: media/image1.png

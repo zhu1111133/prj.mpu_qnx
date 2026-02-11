@@ -195,7 +195,7 @@ static void Ipc_MemSet(const uint64 Start, uint8 DefaultVal, uint32 Size)
     uint32 Idx = 0;
     for(Idx = 0; Idx < Size; Idx++)
     {
-        // coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason share memory
+        //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
         // coverity[misra_c_2012_rule_18_4_violation:SUPPRESS] ## violation reason SYSSW_V_18.4_01
         *((uint8 *)(unsigned long)Start + Idx) = (uint8)DefaultVal;
     }
@@ -359,8 +359,8 @@ Std_ReturnType Ipc_Lld_GetFreeBuffs
     if(Instance != IPC_INVALID_INSTANCE
         && Ipc_Lld_DeviceIDStatus[Instance] == IPC_DEVICE_READY)
     {
-	    // coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason share memory
-		// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason share memory
+	    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
         *Buf = (uint8 *)(unsigned long)Ipc_Lld_ShmGetFreeBuf(Instance, ChanId, Size);
         if (*Buf == NULL_PTR)
         {

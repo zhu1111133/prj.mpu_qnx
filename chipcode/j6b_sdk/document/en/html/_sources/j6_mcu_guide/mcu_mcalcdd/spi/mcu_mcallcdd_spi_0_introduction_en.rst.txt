@@ -9,7 +9,7 @@ This document focuses on the following SPI implementations:
 
 - J6X chip peripherals related to SPI
 - The file structure of the SPI driver
-- Configure SPI driver parameters
+- Configuration of SPI driver parameters
 - Description of the SPI driven API
 - Integration guidance
 
@@ -33,7 +33,7 @@ Abbreviations
 | EB            | Externally buffered channels. Buffers containing      |
 |               | data to transfer are outside the SPI Handler/Driver.  |
 +---------------+-------------------------------------------------------+
-| IB            | IB Internally buffered channels. Buffers containing   |
+| IB            | Internally buffered channels. Buffers containing      |
 |               | data to transfer are inside the SPI Handler/Driver.   |
 +---------------+-------------------------------------------------------+
 | ID            | Identification Number of an                           |

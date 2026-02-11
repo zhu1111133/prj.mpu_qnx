@@ -1205,7 +1205,7 @@ static struct mipi_csi_tx_error_desp_s mipi_csi_tx1_error_table[] = {
 static uint32_t mipi_csi_stl_read_mipi_reg(void *regbase, enum mipi_csi_dev_reg_name reg)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	return mipi_read_reg(regbase, mipi_csi_dev_regs[reg].offset);
+	return mipitx_read_reg(regbase, mipi_csi_dev_regs[reg].offset);
 }
 
 static void mipi_csi_stl_write_mipi_reg(uint32_t id, struct mipi_csi_tx_stl_priv_s *stl, enum mipi_csi_dev_reg_name reg, uint32_t value)
@@ -1218,13 +1218,13 @@ static void mipi_csi_stl_write_mipi_reg(uint32_t id, struct mipi_csi_tx_stl_priv
 
 	if (0 == g_reg_writecheck) {
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		mipi_write_reg(stl->iomem, mipi_csi_dev_regs[reg].offset, value);
+		mipitx_write_reg(stl->iomem, mipi_csi_dev_regs[reg].offset, value);
 	} else {
 		for (i = 0; i < (uint32_t)REG_WRITE_CHECK_TIME; i++) {
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-			mipi_write_reg(stl->iomem, mipi_csi_dev_regs[reg].offset, value);
+			mipitx_write_reg(stl->iomem, mipi_csi_dev_regs[reg].offset, value);
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-			readback_val = mipi_read_reg(stl->iomem, mipi_csi_dev_regs[reg].offset);
+			readback_val = mipitx_read_reg(stl->iomem, mipi_csi_dev_regs[reg].offset);
 
 			if (readback_val == value) {
 				/* update reg value record */
@@ -1501,7 +1501,13 @@ static int32_t diag_int_fault_parse_cb(void *data,
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ret = diag_send_event_hardware(stl->module_id, EventId_IPStatusMismatchErr, NCF_LEVEL, EventStaFail, fchm_err);
 		if (ret) {
-			MIPI_ERR("[P%d]Send EventId_IPStatusMismatchErr failed[%d]\n", stl->port, ret);
+			MIPI_ERR("[P%d]Send EventId_IPStatusMismatchErr EventStaSuccess failed[%d]\n", stl->port, ret);
+		}
+
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		ret = diag_send_event_hardware(stl->module_id, EventId_IPStatusMismatchErr, NCF_LEVEL, EventStaSuccess, fchm_err);
+		if (ret) {
+			MIPI_ERR("[P%d]Send EventId_IPStatusMismatchErr EventStaSuccess failed[%d]\n", stl->port, ret);
 		}
 	}
 
@@ -1574,13 +1580,7 @@ static int32_t diag_int_fault_clear_cb(void *data,
 		for (j = 0; j < src->item_cnt; j++) {
 			item = &src->items[j];
 			if ((fault_status & item->mask)) {
-				MIPI_INFO("[P%d]Send %s clear failed[%d]\n", stl->port, desp->name, ret);
-				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-				ret = diag_send_event_hardware(stl->module_id, EventId_ClearErr, NCF_LEVEL, EventStaFail, fchm_err);
-				if (ret) {
-					MIPI_ERR("[P%d]Send source[%s] item[%s] EventId_ClearErr failed[%d]\n",
-						stl->port, src->name, item->name, ret);
-				}
+				MIPI_INFO("[P%d]Send %s clear failed[%d]\n", stl->port, desp->name, fault_status);
 				is_fault = 1;
 			}
 		}
@@ -1595,14 +1595,15 @@ static int32_t diag_int_fault_clear_cb(void *data,
 		desp->inject_selfcheck = 0;
 		return 0;
 	}
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
-	if (item != NULL)
+
+	if (item != NULL) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ret = diag_send_event_hardware(stl->module_id, item->event_id, desp->err_type, EventStaSuccess, fchm_err);
-#else
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	ret = diag_send_event_hardware(stl->module_id, EventId_ClearErr, desp->err_type, EventStaSuccess, fchm_err);
-#endif
+	} else {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		ret = diag_send_event_hardware(stl->module_id, EventId_ClearErr, desp->err_type, EventStaSuccess, fchm_err);
+	}
+
 
 	if (0 == ret) {
 		MIPI_DBG("[P%d]Send %s clear success[%d]\n", stl->port, desp->name, ret);
@@ -1629,6 +1630,7 @@ static int32_t diag_int_fault_clear_cb(void *data,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t tx_wrapper_csi_fault_parse_cb(void *data,
 		 struct mipi_csi_tx_error_desp_s *desp,
 		 struct fchm_info *fchm_err)
@@ -1663,7 +1665,13 @@ static int32_t tx_wrapper_csi_fault_parse_cb(void *data,
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ret = diag_send_event_hardware(stl->module_id, EventId_IPStatusMismatchErr, NCF_LEVEL, EventStaFail, fchm_err);
 		if (ret) {
-			MIPI_ERR("[P%d]Send EventId_IPStatusMismatchErr failed[%d]\n", stl->port, ret);
+			MIPI_ERR("[P%d]Send EventId_IPStatusMismatchErr EventStaFail failed[%d]\n", stl->port, ret);
+		}
+
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		ret = diag_send_event_hardware(stl->module_id, EventId_IPStatusMismatchErr, NCF_LEVEL, EventStaSuccess, fchm_err);
+		if (ret) {
+			MIPI_ERR("[P%d]Send EventId_IPStatusMismatchErr EventStaSuccess failed[%d]\n", stl->port, ret);
 		}
 	}
 
@@ -1739,14 +1747,8 @@ static int32_t tx_wrapper_csi_fault_clear_cb(void *data,
 			MIPI_ERR("[P%d]Send %s clear success[%d]\n", stl->port, desp->name, ret);
 		}
 	} else {
-		MIPI_ERR("[P%d]Clear fault status failed[%d]\n",stl->port, ret);
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		ret = diag_send_event_hardware(stl->module_id, EventId_ClearErr, NCF_LEVEL, EventStaFail, fchm_err);
-		if (ret) {
-			MIPI_ERR("[P%d]Send EventId_ClearErr failed[%d]\n", stl->port, ret);
-		}
-
-		return -EFAULT;
+		MIPI_ERR("[P%d]Clear %s status failed[%d]\n",stl->port, desp->name, fault_status);
+		ret = -EFAULT;
 	}
 
 	return ret;
@@ -1776,7 +1778,6 @@ static int32_t hobot_mipi_csi_tx_stl_callback(void *dev, struct diag_cb_info* cb
 	struct fchm_info fchm_err;
 	struct mipi_csi_tx_error_desp_s *desp;
 	struct mipi_csi_tx_stl_priv_s *stl;
-	int32_t ret;
 
 	if (dev == NULL || cb_info == NULL) {
 		MIPI_ERR("parameters is NULL\n");
@@ -1806,11 +1807,7 @@ static int32_t hobot_mipi_csi_tx_stl_callback(void *dev, struct diag_cb_info* cb
 	} else {
 		MIPI_ERR("[P%d]No match error code, fchm_id=%d, err_code=%d\n",stl->port,
 				fchm_err.fchm_id, fchm_err.fchm_err_code);
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		ret = diag_send_event_hardware(stl->module_id, EventId_CheckErr, NCF_LEVEL, EventStaFail, &fchm_err);
-		if (ret) {
-			MIPI_ERR("[P%d]Send EventId_CheckErr failed[%d]\n", stl->port, ret);
-		}
+		return -EFAULT;
 	}
 
 	return 0;
@@ -1895,10 +1892,6 @@ static int32_t hobot_mipi_csi_tx_stl_selfcheck(void *dev, struct diag_cb_info* c
 		}
 	}
 
-	mipi_csi_stl_write_ide_field(IDE_R_FUSA_CTRL0_F_REG_MIPI_TX0_DIAG_INT_MASK, 0x0U);
-#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
-	mipi_csi_stl_write_ide_field(IDE_R_FUSA_CTRL0_F_REG_MIPI_TX1_DIAG_INT_MASK, 0x0U);
-#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	(void)hobot_mipi_csi_tx_disable_fusa(stl->port);
 
@@ -1929,7 +1922,7 @@ static int32_t hobot_mipi_csi_tx_stl_selfcheck(void *dev, struct diag_cb_info* c
  */
 static int32_t hobot_mipi_csi_tx_stl_fault_clear(void *dev, struct diag_cb_info* cb_info)
 {
-	int32_t ret;
+	int32_t ret = 0;
 	struct mipi_csi_tx_error_desp_s *desp;
 	struct mipi_csi_tx_stl_priv_s *stl;
 
@@ -1951,17 +1944,13 @@ static int32_t hobot_mipi_csi_tx_stl_fault_clear(void *dev, struct diag_cb_info*
 	} else {
 		MIPI_ERR("[P%d]Unexpect error clear, fchm_id=%d, err_code=%d\n",stl->port,
 				cb_info->fchm_err.fchm_id, cb_info->fchm_err.fchm_err_code);
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		ret = diag_send_event_hardware(stl->module_id, EventId_ClearErr, NCF_LEVEL, EventStaFail, &cb_info->fchm_err);
-		if (ret) {
-			MIPI_ERR("[P%d]Send EventId_ClearErr failed[%d]\n", stl->port, ret);
-		}
+		ret = -EFAULT;
 	}
 
 	if (osal_test_bit((uint32_t)MIPI_CSI_DEV_SELFCHECK, &stl->fusa_status))
 		osal_sema_up(&stl->fusa_sem);
 
-	return 0;
+	return ret;
 }
 
 /**
@@ -1991,6 +1980,13 @@ static int32_t hobot_mipi_csi_tx_stl_fault_injection(void *dev, struct diag_cb_i
 	int32_t ret = 0;
 	struct mipi_csi_tx_stl_priv_s *stl;
 	struct mipi_csi_tx_error_desp_s *desp;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	uint32_t diag_main_mask[MAX_MIPI_TX] = {IDE_R_FUSA_CTRL0_F_REG_MIPI_TX0_DIAG_INT_MASK, IDE_R_FUSA_CTRL0_F_REG_MIPI_TX1_DIAG_INT_MASK};
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	uint32_t diag_main_mask[MAX_MIPI_TX] = {IDE_R_FUSA_CTRL0_F_REG_MIPI_TX0_DIAG_INT_MASK};
+#endif
 
 	if(dev == NULL || cb_info == NULL) {
 		MIPI_ERR("parameters is NULL\n");
@@ -2009,15 +2005,11 @@ static int32_t hobot_mipi_csi_tx_stl_fault_injection(void *dev, struct diag_cb_i
 			(void)hobot_mipi_csi_tx_clear_fusa(stl->port);
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			(void)hobot_mipi_csi_tx_enable_fusa(stl->port, 1U);
+			mipi_csi_stl_write_ide_field(diag_main_mask[stl->port], 0x1);
 
 			ret = desp->fault_inject_cb(stl, desp, cb_info);
 			if(ret) {
 				MIPI_ERR("[P%d][%s]fault inject failed\n", stl->port, desp->name);
-				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-				ret = diag_send_event_hardware(stl->module_id, EventId_InjectErr, NCF_LEVEL, EventStaFail, &cb_info->fchm_err);
-				if (ret) {
-					MIPI_ERR("[P%d]Send EventId_InjectErr failed[%d]\n", stl->port, ret);
-				}
 				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 				(void)hobot_mipi_csi_tx_disable_fusa(stl->port);
 				osal_clear_bit(MIPI_CSI_DEV_INJECT_FAULT, &stl->fusa_status);
@@ -2036,11 +2028,7 @@ static int32_t hobot_mipi_csi_tx_stl_fault_injection(void *dev, struct diag_cb_i
 	} else {
 		MIPI_ERR("[P%d]Unexpect error inject, fchm_id=%d, err_code=%d\n",stl->port,
 				cb_info->fchm_err.fchm_id, cb_info->fchm_err.fchm_err_code);
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		ret = diag_send_event_hardware(stl->module_id, EventId_InjectErr, NCF_LEVEL, EventStaFail, &cb_info->fchm_err);
-		if (ret) {
-			MIPI_ERR("[P%d]Send EventId_InjectErr failed[%d]\n", stl->port, ret);
-		}
+		ret = -EFAULT;
 	}
 
 	return ret;
@@ -2254,6 +2242,11 @@ static int32_t hobot_mipi_csi_tx_disable_fusa(int32_t port)
 	struct mipi_csi_tx_error_desp_s *err = NULL;
 	const struct mipi_csi_tx_error_source_s *src = NULL;
 	struct mipi_csi_tx_error_item_s *item = NULL;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	enum ide_reg_name reg_ctrl[MAX_MIPI_TX] = {IDE_R_FUSA_CTRL0, IDE_R_FUSA_CTRL1};
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	enum ide_reg_name reg_ctrl[MAX_MIPI_TX] = {IDE_R_FUSA_CTRL0};
+#endif
 
 	if (port < 0 || port >= MAX_MIPI_TX) {
 		MIPI_ERR("Invalid port number.\n");
@@ -2292,6 +2285,9 @@ static int32_t hobot_mipi_csi_tx_disable_fusa(int32_t port)
 			mipi_csi_stl_write_ide_fusa_mask(stl, src->reg_mask, 0U, item->mask);
 		}
 	}
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	mipi_csi_stl_write_ide_fusa_mask(stl, reg_ctrl[port], 0, IDE_MIPI_CSI_FUSA_CTRL_MASK);
 
 	return 0;
 }

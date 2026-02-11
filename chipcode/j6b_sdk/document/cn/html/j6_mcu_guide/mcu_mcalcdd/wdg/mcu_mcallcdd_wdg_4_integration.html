@@ -532,6 +532,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -646,8 +653,8 @@
 <p>3.Published Information:</p>
 <img alt="../../../_images/Wdg_PublishInfo.png" class="align-center" src="../../../_images/Wdg_PublishInfo.png"/>
 <ul class="simple">
-<li><p>多核场景下，用户将需要用到的WDG instance模块添加到工程中，对每个instance的配置开启绑核选项。</p></li>
-<li><p>绑核开启之后，不同instance配置CoreId需要参考： <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration.html"><span class="doc">Resource/EcuC/Os用户手册</span></a>。</p></li>
+<li><p>多核场景下，用户将需要使用的WDG instance模块添加到工程中，用户需为每个instance的配置开启绑核选项。</p></li>
+<li><p>绑核开启之后，不同instance配置CoreId需要参考： <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration.html"><span class="doc">集成指导</span></a>。</p></li>
 </ul>
 <img alt="../../../_images/Wdg_Multicore.png" class="align-center" src="../../../_images/Wdg_Multicore.png"/>
 </section>
@@ -655,20 +662,20 @@
 <section id="id4">
 <h2 id="id4"><span class="section-number">3.13.5.2. </span>初始化和调度<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p>WDG使用初始化函数进行初始化，不涉及调度。
-Wdgx_Init函数即为Wdg_Init标准接口在不同instance上的表现形式。</p>
+Wdgx_Init函数是Wdg_Init标准接口在不同instance上的表现形式。</p>
 <p>如下序列图来自AUTOSAR_SWS_WatchdogDriver.pdf。</p>
-<img alt="../../../_images/image49.png" class="align-center" src="../../../_images/image49.png"/>
+<img alt="../../../_images/image46.png" class="align-center" src="../../../_images/image46.png"/>
 </section>
 <section id="id5">
 <h2 id="id5"><span class="section-number">3.13.5.3. </span>时序图<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>如下序列图来自AUTOSAR_SWS_WatchdogDriver.pdf。</p>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.13.5.3.1. </span>看门狗刷新触发条件和切换模式<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image59.png" class="align-center" src="../../../_images/image59.png"/>
+<img alt="../../../_images/image56.png" class="align-center" src="../../../_images/image56.png"/>
 </section>
 <section id="id7">
 <h3 id="id7"><span class="section-number">3.13.5.3.2. </span>看门狗驱动和硬件的交互<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image65.png" class="align-center" src="../../../_images/image65.png"/>
+<img alt="../../../_images/image64.png" class="align-center" src="../../../_images/image64.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -766,12 +773,12 @@ every reset.</p></td>
 <h4 id="ebwdgenableflushbyself"><span class="section-number">3.13.5.6.2.1. </span>EB配置WdgEnableFlushByself开启<a class="headerlink" href="#ebwdgenableflushbyself" title="Link to this heading">¶</a></h4>
 <p>WDG Api仅运行WDG本身的硬件功能。</p>
 <ol class="arabic simple">
-<li><p>WDG的硬件timeout实际的设置值不是连续的，可选值如下3、6、13、26、52、104、209、419、838、1677、3355、6710、13421、26843、53687和107375。</p></li>
-<li><p>Wdgx_SetTriggerCondition可设置0~65535中的任意值，实际生效的时间为第一个大于等于设置值的可选值。如：</p></li>
+<li><p>WDG的硬件timeout实际的设置值不是连续的，可选值如下：3、6、13、26、52、104、209、419、838、1677、3355、6710、13421、26843、53687和107375 （以ms为单位）。</p></li>
+<li><p>Wdgx_SetTriggerCondition可设置0~65535中的任意值，实际生效的超时值为第一个大于等于设置值的可选值。如：</p></li>
 </ol>
 <blockquote>
 <div><ul class="simple">
-<li><p>Wdgx_SetTriggerCondition(50)，则实际设置的超时时间为52ms。</p></li>
+<li><p>Wdgx_SetTriggerCondition(50)则实际设置的超时时间为52ms。</p></li>
 <li><p>Wdgx_SetTriggerCondition(0)的语义为不触发硬件喂狗, Wdgx_SetTriggerCondition(50)的语义为设置WDG的硬件timeout为52ms，并且触发一次硬件喂狗。</p></li>
 </ul>
 </div></blockquote>

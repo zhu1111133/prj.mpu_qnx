@@ -91,6 +91,7 @@ int sample_queue_producer_consumer()
 	ret = hb_mem_module_open();
 	if (ret != 0) {
 		printf("hb_mem_module_open failed\n");
+		free(ctx);
 		return ret;
 	}
 
@@ -99,6 +100,7 @@ int sample_queue_producer_consumer()
 		if (ret != 0) {
 			printf("hb_mem_alloc_com_buf failed\n");
 			(void)hb_mem_module_close();
+			free(ctx);
 			return ret;
 		}
 	}
@@ -108,6 +110,7 @@ int sample_queue_producer_consumer()
 	if (ret != 0) {
 		printf("hb_mem_create_buf_queue failed\n");
 		(void)hb_mem_module_close();
+		free(ctx);
 		return ret;
 	}
 
@@ -118,12 +121,14 @@ int sample_queue_producer_consumer()
 		if (ret != 0) {
 			printf("hb_mem_dequeue_buf failed\n");
 			(void)hb_mem_module_close();
+			free(ctx);
 			return ret;
 		}
 		ret = hb_mem_queue_buf(&ctx->share_queue, slot, &com_buf[slot]);
 		if (ret != 0) {
 			printf("hb_mem_queue_buf failed\n");
 			(void)hb_mem_module_close();
+			free(ctx);
 			return ret;
 		}
 		usleep(10000); // 100ms
@@ -136,6 +141,7 @@ int sample_queue_producer_consumer()
 		if (ret != 0) {
 			printf("hb_mem_free_buf failed\n");
 			(void)hb_mem_module_close();
+			free(ctx);
 			return ret;
 		}
 	}
@@ -143,6 +149,7 @@ int sample_queue_producer_consumer()
 	ret = hb_mem_module_close();
 	if (ret != 0) {
 		printf("hb_mem_module_close failed\n");
+		free(ctx);
 		return ret;
 	}
 

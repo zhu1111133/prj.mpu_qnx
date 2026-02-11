@@ -12,7 +12,9 @@
 #include "qnx/osal_misc.h"
 #include "qnx/osal_waitqueue.h"
 #include "hobot_vpu_dev.h"
+#include "hb_powman.h"
 
+static struct hb_powman *vpu_powman;
 #define VPU_CDEV_POOL_ATTR_MAX	192U	/* max instance * thread num */
 
 #define vb_flags_to_mem_type(flags) ( ((flags) >> MEM_TYPE_OFFSET) & MEM_TYPE_MASK )
@@ -601,6 +603,12 @@ void vpu_deinit_system_mem(hb_vpu_dev_t *dev)
 	}
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
+static struct hb_powman_pm_ops vpu_pm_ops  = {
+   .suspend = vpu_suspend,
+   .resume = vpu_resume,
+};
+
 //coverity[HIS_metric_violation:SUPPRESS]
 int32_t vpu_init_system_device(const struct platform_device *pdev,
 						hb_vpu_dev_t *dev, struct file_operations *fops)
@@ -608,9 +616,11 @@ int32_t vpu_init_system_device(const struct platform_device *pdev,
 	int32_t err;
 
 	snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", VPU_DEV_NAME);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	if (dev->hw_idx > 0) {
 		snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", VPU_DEV_NAME, dev->hw_idx);
 	}
+#endif
 
 	dev->vpu_cdev.io_size = 4096;
 	dev->vpu_cdev.pool_attr.maximum = VPU_CDEV_POOL_ATTR_MAX;
@@ -626,6 +636,14 @@ int32_t vpu_init_system_device(const struct platform_device *pdev,
 		return err;
 	}
 	dev->cdev_allocted = 1U;
+
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	vpu_powman = hb_powman_register((struct device *)&pdev->dev, "vpu", 100 + (int32_t)HB_PM_PRIORITY_DEVICE_DRIVER_LOWEST, &vpu_pm_ops);
+	if (vpu_powman == NULL) {
+		VPU_ERR("%s: hb_powman_register fail\n", __func__);
+	}
+
 	VPU_INFO("%s done.\n", __func__);
 
 	return err;
@@ -633,6 +651,11 @@ int32_t vpu_init_system_device(const struct platform_device *pdev,
 
 void vpu_deinit_system_device(hb_vpu_dev_t *dev)
 {
+	if (vpu_powman != NULL) {
+		hb_powman_unregister(vpu_powman);
+		vpu_powman = NULL;
+	}
+
 	if (dev->cdev_allocted != 0U) {
 		qnx_drv_unregister(&dev->vpu_cdev);
 		dev->cdev_allocted = 0;

@@ -365,7 +365,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -403,6 +403,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -431,6 +452,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -511,6 +539,8 @@
             
   <section id="hardware-information">
 <h1 id="j6-sysdev-hbmem-j6-sysdev-hbmem-hardware-qnx-en--page-root"><span class="section-number">10.2. </span>Hardware Information<a class="headerlink" href="#j6-sysdev-hbmem-j6-sysdev-hbmem-hardware-qnx-en--page-root" title="Link to this heading">¶</a></h1>
+<p>You can change the configuration of all the heap sizes of Hbmem in dts, but you need to reserve enough memory for the system.</p>
+<p>When modifying the Hbmem reserved memory in the J6B-Plus EVM suite, please contact Horizon Robotics staff for assistance.</p>
 <section id="memory-size-and-modes-supported-by-j6b">
 <h2 id="memory-size-and-modes-supported-by-j6b"><span class="section-number">10.2.1. </span>Memory Size and Modes Supported by J6B<a class="headerlink" href="#memory-size-and-modes-supported-by-j6b" title="Link to this heading">¶</a></h2>
 <p>Currently, J6B supports 2GB memory size. The address space is shown as follows:</p>
@@ -521,6 +551,17 @@
 </tr>
 <tr class="row-even"><td><p>2G</p></td>
 <td><p>0x80000000~0xFFFFFFFF</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>model</p></td>
+<td><p>Address Space</p></td>
+</tr>
+<tr class="row-even"><td><p>4G</p></td>
+<td><p>0x80000000~0xFFFFFFFF
+0x280000000~0x2FFFFFFFF</p></td>
 </tr>
 </tbody>
 </table>
@@ -542,6 +583,23 @@
 0x0000000DFFFFFFF(256M)</p></td>
 <td><p>0x0000000E0000000..
 0x0000000EFFFFFFF(256M)</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>model</p></td>
+<td><p>ION_HEAP_TYPE_CMA_RESERVED(cma_reserved)</p></td>
+<td><p>ION_HEAP_TYPE_CARVEOUT(carveout)</p></td>
+<td><p>ION_HEAP_TYPE_DMA(cma)</p></td>
+</tr>
+<tr class="row-even"><td><p>4G</p></td>
+<td><p>0x000000280000000..
+0x00000029FFFFFFF(512M)</p></td>
+<td><p>0x0000002A0000000..
+0x0000002AFFFFFFF(256M)</p></td>
+<td><p>0x0000002C0000000..
+0x0000002CFFFFFFF(256M)</p></td>
 </tr>
 </tbody>
 </table>
@@ -601,7 +659,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

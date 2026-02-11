@@ -7,7 +7,7 @@ Assumptions and Limitations
 
 - Support two working modes: general operation mode (PWM pulse output), input capture mode.
 - The alignment of each PWM channel is optional, optional mode: center alignment mode or edge alignment mode.
-- The period and duty cycle of each PWM channel can be configured. The following restrictions mast be satisfied:
+- The period and duty cycle of each PWM channel can be configured. The following restrictions must be satisfied:
     - The cycle configuration granularity is clk_PWM, that is, the PWM peripheral clock, and the maximum clock count value is 4294967295.
 - When the alignment mode is set to the center alignment mode, the duty cycle must meet the following requirements:
     - The minimum setting value: 1.
@@ -16,7 +16,8 @@ Assumptions and Limitations
     - The minimum setting value: 0.
     - The maximum setting value: period, in this case, the duty cycle is 100%.
 - Note: When using DMA to update the period and duty cycle of a PWM channel, the configuration in the EB tool must meet the following requirements:
-
+    - The PWM_HIGH polarity mode uses rising edge triggering.
+    - The PWM_LOW polarity mode uses falling edge triggering.
 
 Dependencies
 ---------------------------------------------------------------------

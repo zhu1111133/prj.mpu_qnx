@@ -8,13 +8,13 @@ CURDIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 probe_vdsp_build_env
 
-gen_buildinfo
-
 J=${J:-`nproc`}
 
 if [ "clean" == "$1" ]; then
     make _clean
 else
     make _clean
+    gen_buildinfo
     make _all -j$J
+    del_buildinfo
 fi

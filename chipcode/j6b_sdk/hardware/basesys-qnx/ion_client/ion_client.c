@@ -969,7 +969,7 @@ int64_t ion_flag_to_hbmem_flag(uint32_t ion_flag, uint32_t heap_id_mask, int64_t
 		MEMLOG(TRACE, "%s <%s:%d> Use uninitialized default\n", CDTAG, __FUNCTION__, __LINE__);
 	}
 		//get module type
-	type = (ion_flag >> ION_MEM_TYPE_BIT_SHIFT) & (uint32_t)ION_MEM_TYPE_MASK;
+	type = (ion_flag >> ION_MEM_TYPE_BIT_SHIFT) & (uint32_t)0xFFFFU;
 	switch(type) {
 		case (uint32_t)ION_MEM_TYPE_CIM:
 		{
@@ -1047,8 +1047,10 @@ int64_t ion_flag_to_hbmem_flag(uint32_t ion_flag, uint32_t heap_id_mask, int64_t
 			break;
 		}
 		default:
-			//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-			MEMLOG(TRACE, "%s <%s:%d> default use other\n", CDTAG, __FUNCTION__, __LINE__);
+			if ((ion_flag >> ION_MODULE_TYPE_BIT_SHIFT) != 0U) {
+				//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+				flags = flags | (uint64_t)((uint64_t)(ion_flag >> ION_MEM_TYPE_BIT_SHIFT) << PRIVATE_USER_MODULE_MEM_BIT_SHIFT);
+			}
 			break;
 	}
 	//heap_id_mask
@@ -2949,6 +2951,6 @@ __attribute__((constructor))
 static void ion_client_init(void)
 {
 	MEMLOG(INFO, "%s <%s:%d> ready to init ion client so\n", CDTAG, __FUNCTION__, __LINE__);
-	libfdt_init_once();
+	(void)libfdt_init_once();
     (void)hobot_heaps_prepare();
 }

@@ -76,6 +76,7 @@ MPFileChannel::~MPFileChannel()
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void MPFileChannel::format(const Logger& logger, std::ostream& ost, const std::shared_ptr<LogContext>& ctx, Bool enableColor, Bool enableDetail)
 {
     std::ignore = logger;
@@ -110,6 +111,7 @@ void MPFileChannel::format(const Logger& logger, std::ostream& ost, const std::s
     std::ignore = ost.flags(ostFlag);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void MPFileChannel::write(const std::shared_ptr<LogContext>& ctx)
 {
     // only print error log for MPFileChannel

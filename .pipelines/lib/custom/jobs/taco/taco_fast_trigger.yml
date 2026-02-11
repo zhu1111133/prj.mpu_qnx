@@ -1,0 +1,59 @@
+# Copyright (C) 2025-2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+  - name: VARIANT
+    type: object
+
+steps:
+  # Build the docs, may be separated
+  - template: /.pipelines/lib/custom/jobs/docs/build.yml
+    parameters:
+      config: ${{ parameters.VARIANT.taco }}
+
+  - script: |
+      echo "Extracting artifact download link..."
+      set -x
+      ARTIFACT_NAME="build_${{ parameters.VARIANT.name }}"
+      BUILD_ID=$(Build.BuildId)
+      ORG_URL=$(System.CollectionUri)
+      PROJECT=$(System.TeamProject)
+      TOKEN=$(System.AccessToken)
+      URL="${ORG_URL}${PROJECT}/_apis/build/builds/${BUILD_ID}/artifacts?artifactName=${ARTIFACT_NAME}&api-version=6.0"
+      DOWNLOAD_URL=$(curl -s -u :$TOKEN "$URL" | jq -r '.resource.downloadUrl')
+      echo "Download URL: $DOWNLOAD_URL"
+      echo "##vso[task.setvariable variable=artifactory_path;isOutput=true]$DOWNLOAD_URL"
+    displayName: 'Extract Artifact Download Link'
+    name: fast_artifactory_path
+    env:
+      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+
+  - bash: |
+      set -exo pipefail
+      PYTHONUNBUFFERED=1
+
+      # In case of testing a new taco release, adapt this part accordingly
+      # sudo chmod 777 -R /opt/python/py312/lib/python3.12/site-packages
+      # uv pip install taco==2.XX.X --extra-index-url https://${LOGIN_USER}@bosch.com:${ARTIFACTORY02_BDC_TOKEN}@artifactory-02.boschdevcloud.com/artifactory/api/pypi/docs-as-code-pypi-remote/simple
+
+      # Run taco
+      tools/taco_mpu/src/taco_mpu/scripts/taco.sh fast-trigger \
+        --test-selection ${{ coalesce(replace(parameters.VARIANT.taco.test_selection, '\', '/'), '""') }} \
+        --test-suite ${{ coalesce(replace(parameters.VARIANT.taco.test_suite, '\', '/'), '""') }}
+
+      echo "##vso[task.setvariable variable=taco_input;isOutput=true]$(cat taco_input)"
+      echo $(cat taco_input)
+      rm taco_input
+    name: taco_trigger
+    displayName: Run Taco FAST for ${{ parameters.VARIANT.taco.variant }}
+    target: ${{ parameters.VARIANT.taco.docker_image }}
+    env:
+      TACO_GIT_BRANCH: $(source_branch)
+      TACO_GIT_COMMIT: $(source_commit)
+      TACO_RELEASE_CONTEXT: $(source_branch)
+      LOGIN_USER: $(technical-user-name)
+      ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)

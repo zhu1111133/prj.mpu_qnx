@@ -227,8 +227,8 @@ hbn_vnode_handle_t gdc_vnode_init(void *gdc)
 		alloc_attr.flags = (int64_t)((uint64_t)HB_MEM_USAGE_CPU_READ_OFTEN |
 				(uint64_t)HB_MEM_USAGE_CPU_WRITE_OFTEN | (uint64_t)HB_MEM_USAGE_MAP_INITIALIZED);
 		if (gdc_cfg->out_buf_noncached == 0u) {
-			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1.01
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
 			alloc_attr.flags |= (uint64_t)HB_MEM_USAGE_CACHED;
 		}
 		ret = hbn_vnode_set_ochn_buf_attr(vnode_magic_id, 0, &alloc_attr);

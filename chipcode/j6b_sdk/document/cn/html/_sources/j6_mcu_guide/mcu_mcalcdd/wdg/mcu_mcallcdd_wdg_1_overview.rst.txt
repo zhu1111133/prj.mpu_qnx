@@ -11,9 +11,9 @@
 - COMMON：COMMON模块包含所有MCAL模块所需的通用文件或者定义。
 - DET：DET 模块用于启用开发错误检测。使用的 API 函数是 Det_ReportError()。开发错误检测的激活或者停用可使用Wdg Dev Error Detection配置参数进行配置。
 - RESOURCE：RESOURCE模块用于选择微控制器衍生产品。
-- Os：Os模块用于操作系统配置。RTD模块需要Os来检索应用信息。
-- MCU：MCU 驱动程序为其他 RTD 软件模块所需的基本微控制器初始化、关断功能、复位和微控制器特定功能提供服务。在使用 WDG 驱动程序之前，需要初始化时钟
-- GPT: GPT驱动程序可以为其他RTD软件模块提供定时器功能。当使用外部定时器喂狗的模式时，需要调用GPT模块的相关接口。
+- Os：Os模块用于操作系统配置。驱动模块需要Os来检索应用信息。
+- MCU：MCU 驱动程序为其他驱动软件模块所需的基本微控制器初始化、关断功能、复位和微控制器特定功能提供服务。在使用 WDG 驱动程序之前，需要初始化时钟
+- GPT: GPT驱动程序可以为其他驱动软件模块提供定时器功能。当使用外部定时器喂狗的模式时，需要调用GPT模块的相关接口。
 
 文件结构
 ---------------------------------------------------------------------
@@ -28,7 +28,7 @@ Lowlevel接口
 
 - McalCdd\\Wdg\\inc\\Wdg_Lld.h
 - McalCdd\\Wdg\\src\\Wdg_Lld.c
-- McalCdd\\Wdg\\src\\Wdg_Prv.h
+- McalCdd\\Wdg\\inc\\Wdg_Prv.h
 - McalCdd\\Wdg\\src\\Wdg_Common.c
 
 Highlevel接口
@@ -42,29 +42,29 @@ Highlevel接口
 - McalCdd\\Wdg\\src\\Wdg3.c
 - McalCdd\\Wdg\\src\\Wdg4.c
 - McalCdd\\Wdg\\inc\\Wdg0.h
-- McalCdd\\Wdg\\src\\Wdg1.h
-- McalCdd\\Wdg\\src\\Wdg2.h
-- McalCdd\\Wdg\\src\\Wdg3.h
-- McalCdd\\Wdg\\src\\Wdg4.h
+- McalCdd\\Wdg\\inc\\Wdg1.h
+- McalCdd\\Wdg\\inc\\Wdg2.h
+- McalCdd\\Wdg\\inc\\Wdg3.h
+- McalCdd\\Wdg\\inc\\Wdg4.h
 
 EB配置项生成的文件
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 以下文件由配置工具自动生成，用于定义各个宏的开关等配置信息：
 
-- Config\\McalCdd\\gen\\inc\\Wdg_Cfg_Defines.h
-- Config\\McalCdd\\gen\\inc\\Wdg_Cfg.h
-- Config\\McalCdd\\gen\\inc\\Wdg0_PBCfg.h
-- Config\\McalCdd\\gen\\inc\\Wdg1_PBCfg.h
-- Config\\McalCdd\\gen\\inc\\Wdg2_PBCfg.h
-- Config\\McalCdd\\gen\\inc\\Wdg3_PBCfg.h
-- Config\\McalCdd\\gen\\inc\\Wdg4_PBCfg.h
-- Config\\McalCdd\\gen\\src\\Wdg_Cfg.c
-- Config\\McalCdd\\gen\\src\\Wdg0_PBcfg.c
-- Config\\McalCdd\\gen\\src\\Wdg1_PBcfg.c
-- Config\\McalCdd\\gen\\src\\Wdg2_PBcfg.c
-- Config\\McalCdd\\gen\\src\\Wdg3_PBcfg.c
-- Config\\McalCdd\\gen\\src\\Wdg4_PBcfg.c
+- Config\\McalCdd\\gen\\Wdg\\inc\\Wdg_Cfg_Defines.h
+- Config\\McalCdd\\gen\\Wdg\\inc\\Wdg_Cfg.h
+- Config\\McalCdd\\gen\\Wdg\\inc\\Wdg0_PBCfg.h
+- Config\\McalCdd\\gen\\Wdg\\inc\\Wdg1_PBCfg.h
+- Config\\McalCdd\\gen\\Wdg\\inc\\Wdg2_PBCfg.h
+- Config\\McalCdd\\gen\\Wdg\\inc\\Wdg3_PBCfg.h
+- Config\\McalCdd\\gen\\Wdg\\inc\\Wdg4_PBCfg.h
+- Config\\McalCdd\\gen\\Wdg\\src\\Wdg_Cfg.c
+- Config\\McalCdd\\gen\\Wdg\\src\\Wdg0_PBcfg.c
+- Config\\McalCdd\\gen\\Wdg\\src\\Wdg1_PBcfg.c
+- Config\\McalCdd\\gen\\Wdg\\src\\Wdg2_PBcfg.c
+- Config\\McalCdd\\gen\\Wdg\\src\\Wdg3_PBcfg.c
+- Config\\McalCdd\\gen\\Wdg\\src\\Wdg4_PBcfg.c
 
 gen目录名称会根据实际调整
 

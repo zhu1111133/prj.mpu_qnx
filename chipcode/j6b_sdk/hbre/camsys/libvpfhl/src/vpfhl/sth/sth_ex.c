@@ -93,7 +93,7 @@ static int32_t hb_sth_init_cfg(hbn_vnode_handle_t handle, sthAttr *sth_Attr)
 	return ret;
 }
 
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t sth_init_process(hbn_vnode_handle_t handle, sthAttr *sth_Attr)
@@ -117,7 +117,7 @@ int32_t sth_init_process(hbn_vnode_handle_t handle, sthAttr *sth_Attr)
 	return ret;
 }
 
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t sth_userbuff_to_vnode_image(hbn_vnode_image_t *dst_img, void *vir_y, void *vir_uv, int32_t uv_en)
@@ -329,7 +329,7 @@ int32_t sth_buffer_process(hbn_vnode_handle_t handle, void *inputBufferY[HB_STH_
 	return ret;
 }
 
-// coverity[misra_c_2012_rule_8_4_violation:SUPPRESS]
+// coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 double sthGetProcessTime(hbn_vnode_handle_t handle, sthAttr *sth_Attr)
 {

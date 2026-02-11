@@ -149,13 +149,16 @@ IRQ
 |  Icu_Lld_Pwm0Isr      |   78      |    Pwm Mode       |
 +-----------------------+-----------+-------------------+
 
+
+.. _ICU Multicore Cfg:
+
 Multicore Support
 ---------------------------------------------------------------------
 
 Limitations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* For J6B, there are three GPIO groups: GPIO0, GPIO1, and GPIO_AON. The IO pins within the same GPIO group can only be assigned to a single core and cannot be shared across cores.
+* For J6B, there are three GPIO banks: GPIO0, GPIO1, and GPIO_AON. I/O pins within the same GPIO bank can only be assigned to a single core and cannot be shared across cores.
 
 * PWM channels corresponding to the same PWM IP can only be bound to a single core and cannot be shared across cores.
 

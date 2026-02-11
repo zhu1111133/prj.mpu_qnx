@@ -32,6 +32,62 @@ DECLARE_VIO_CALLBACK_OPS(cim_interface, 0, &cim_cops);
 /**
  * @NO{S10E04C01}
  * @ASIL{B}
+ * @brief cim sleep processing function
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[in] *dev: device abstraction
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 j6_cim_suspend(struct device *dev)
+{
+	s32 ret = 0;
+	struct j6_cim_dev *cim;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	cim = (struct j6_cim_dev *)dev_get_drvdata(dev);
+	if (osal_atomic_read(&cim->open_cnt) > 0) {
+		dev_err(dev, "%s open cnt %d\n", __func__, osal_atomic_read(&cim->open_cnt));
+		ret = -EBUSY;
+	}
+
+	dev_info(dev, "%s\n", __func__);
+
+	return ret;
+}
+
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Wake-up function of cim
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[in] *dev: device abstraction
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 j6_cim_resume(struct device *dev)
+{
+	s32 ret = 0;
+
+	dev_info(dev, "%s\n", __func__);
+
+	return ret;
+}
+
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
  * @brief: cimdriver detection registration function
  * @retval 0: success
  * @retval <0: fail
@@ -277,6 +333,8 @@ void *cim_thread(void *arg)
 	}
 	cim_entity->func_driver_remove = j6_cim_remove;
 	cim_entity->pdev[index]= pdev;
+	cim_entity->func_driver_resume = j6_cim_resume;
+	cim_entity->func_driver_suspend = j6_cim_suspend;
 	return NULL;
 }
 

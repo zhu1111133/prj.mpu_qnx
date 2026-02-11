@@ -2318,7 +2318,7 @@ static int32_t isp_streamon_crossbar_cfg(struct vio_video_ctx *vctx, isp_hw_ctx_
 		}
 		//channel switch
 		acamera_isp_ctx_ptr_t acamera_ctx;
-		acamera_ctx = (acamera_isp_ctx_ptr_t)get_ctx_ptr(p_hw_ctx->hw_id, 1);
+		acamera_ctx = (acamera_isp_ctx_ptr_t)get_ctx_ptr(p_hw_ctx->hw_id, slot_id);
 		acamera_isp_pipeline_channel1_select_write(acamera_ctx->settings.isp_base, (uint8_t)slot_id);
 		acamera_isp_pipeline_bypass_channel_switch_write(acamera_ctx->settings.isp_base, (uint8_t)0);
 		if (osal_atomic_read(&p_hw_ctx->isp_open_cnt) == 2) {
@@ -3606,6 +3606,7 @@ static int32_t isp_vpf_close(struct vio_video_ctx *vctx)
 		p_hw_ctx->isp_tpg_inited = HB_FALSE;
 
 		osal_timer_stop(&p_hw_ctx->timer);
+		osal_timer_destroy(&p_hw_ctx->timer);
 
 		(void)isp_fw_deinit_func(p_hw_ctx->hw_id);
 		// system_isp_write_32(phy_addr_isp(hw_id) + 0xe160, 0); //skip tpg
@@ -4043,6 +4044,8 @@ void isp_passthru_recovery(struct vio_node *vnode)
 	uint16_t available, ack_value;
 	uint32_t cnt;
 	isp_hw_ctx_t *p_hw_ctx = HB_NULL;
+	void *virt_base;
+	acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr;
 
 	hw_id = vnode->hw_id;
 	p_hw_ctx = isp_drv_get_hw_ctx(hw_id);
@@ -4079,13 +4082,17 @@ void isp_passthru_recovery(struct vio_node *vnode)
 		cnt--;
 	}
 
+	//reset iridix stat
+	acamera_isp_ctx_ptr = (acamera_isp_ctx_ptr_t)get_ctx_ptr(hw_id, 0u);
+	virt_base = (void *)acamera_isp_ctx_ptr->settings.virt_isp_base;
+	memcpy(virt_base, (void*)acamera_isp_ctx_ptr->settings.cmda_iridix, 0x2000u);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (p_hw_ctx->dual_passthru_flag != 0u) {
+		acamera_isp_ctx_ptr = (acamera_isp_ctx_ptr_t)get_ctx_ptr(hw_id, 1u);
+		virt_base = (void *)acamera_isp_ctx_ptr->settings.virt_isp_base;
+		memcpy(virt_base, (void*)acamera_isp_ctx_ptr->settings.cmda_iridix, 0x2000u);
+	}
 	isp_reset(hw_id, cnt, p_hw_ctx);
-#else
-	isp_reset(hw_id, cnt);
-#endif
-
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	if (p_hw_ctx->dual_passthru_flag != 0u) {
 		camsys_set_wt_reset(hw_id, 0x3u);
 		switch_crossbar(hw_id, acamera_frontend_mcfe_current_slot_read(phy_addr_isp(hw_id)));
@@ -4093,6 +4100,7 @@ void isp_passthru_recovery(struct vio_node *vnode)
 		camsys_set_wt_reset(hw_id, 0x1u);
 	}
 #else
+	isp_reset(hw_id, cnt);
 	camsys_set_wt_reset(hw_id, 0x1u);
 #endif
 	vio_recovery_done(vnode);

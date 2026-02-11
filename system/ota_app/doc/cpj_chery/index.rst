@@ -9,3 +9,4 @@ Complete cpj_chery documentation of the OTA component.
     :maxdepth: 2
     :caption: Content
 
+    sw_requirements/ota_chery_sw_req.rst

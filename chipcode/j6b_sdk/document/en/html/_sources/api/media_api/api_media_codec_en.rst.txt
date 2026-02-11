@@ -1,13 +1,15 @@
 Encoding and Decoding
 ===================================================
 
-Mediacodec Interface Description
+MediaCodec Interface Description
 ---------------------------------------------------------------
 
 
-The MediaCodec module is mainly used for the encoding and decoding of audio, video. It provides a set of interfaces that allow users to input data to be processed and retrieve the processed data. This module supports multiple instances of encoding or decoding working simultaneously. The encoding and decoding of video is implemented by hardware, and users need to call libmultimedia.so. The audio encoding and decoding are implemented by software based on FFMPEG's interface, and users need to call libffmedia.so. The table below shows the video encoding and decoding specifications and audio encoding and decoding specifications supported by J6X. It should be noted that AAC encoding and decoding requires a license authorization, so users need to obtain authorization before enabling the relevant code.
+The MediaCodec module is mainly used for the encoding and decoding of audio, video. It provides a set of interfaces that allow users to input data to be processed and retrieve the processed data. This module supports multiple instances of encoding or decoding working simultaneously. The encoding and decoding of video is implemented by hardware, and users need to call libmultimedia.so. The audio encoding and decoding are implemented by software based on FFMPEG's interface, and users need to call libffmedia.so. The following shows the video encoding and decoding specifications and audio encoding and decoding specifications supported by J6X. It should be noted that AAC encoding and decoding requires a license authorization, so users need to obtain authorization before enabling the relevant code.
 
-H265 profile supports up to Main profile, Level supports up to L5.1, and Tier supports Main-tier. H264 profile supports up to High profile and Level supports up to L5.2. Audio supports G.711 A-law/Mu-law, G.729 ADPCM, ADPCM IMA WAV, FLAC, AAC LC, AAC Main, AAC SSR, AAC LTP, AAC LD, AAC HE, and AAC HEv2 (AAC requires license authorization).
+.. code:: shell
+    
+    H265 profile supports up to Main profile, Level supports up to L5.1, and Tier supports Main-tier. H264 profile supports up to High profile, Level supports up to L5.2. Audio supports G.711 A-law/Mu-law, G.729 ADPCM, ADPCM IMA WAV, FLAC, AAC LC, AAC Main, AAC SSR, AAC LTP, AAC LD, AAC HE, and AAC HEv2 (AAC requires license authorization).
 
 In addition, the data sources for video and image include two types: VIO input images and user-input YUV data. User-input YUV data can be loaded from files or obtained through network transmission. As for audio, the data sources include two types: audio input from MIC and user-input PCM data. The audio input from MIC is a digital signal captured by the Audio Codec, while the user-input PCM data can be obtained from files or through network transmission.
 
@@ -87,7 +89,7 @@ Bitrate Control
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-MediaCodec supports bitrate control for H264, H265. For H264 and H265 encoding channels, five bitrate control modes are supported: CBR, VBR, AVBR, FixQp, and QpMap. CBR ensures stable overall encoding bitrate, VBR ensures stable quality of the encoded images, and AVBR balances both bitrate and image quality to produce a relatively stable bitstream. FixQp fixes the QP value for each I-frame and P-frame, while QPMAP specifies the QP value for each block in a frame. The block size for H265 is 32x32 and H264 is 16x16.
+MediaCodec supports bitrate control for H264, H265. For H264 and H265 encoding channels, five bitrate control modes are supported: CBR, VBR, AVBR, FixQp, and QpMap. CBR ensures stable overall encoding bitrate, VBR ensures stable quality of the encoded images, and AVBR balances both bitrate and image quality to produce a relatively stable bitstream. FixQp fixes the QP value for each I-frame and P-frame, while QpMap specifies the QP value for each block in a frame. The block size for H265 is 32x32 and H264 is 16x16.
 
 
 For CBR and AVBR, the encoder internally finds a suitable QP value for each frame to maintain a constant bitrate. The encoder supports three levels of bitrate control: frame-level, CTU/MB-level, and subCTU/subMB-level. Frame-level control generates a QP value for each frame based on the target bitrate to ensure constant bitrate. CTU/MB-level control generates a QP value for each block based on the target bitrate of each 64x64 CTU or 16x16 MB, providing better bitrate control. However, frequent QP value adjustments can lead to unstable image quality. subCTU/subMB-level control generates a QP value for each 32x32 subCTU or 8x8 subMB. Complex blocks receive higher QP values, while static blocks receive lower QP values because the human eye is more sensitive to static regions compared to complex regions. The detection of complex and static regions relies on internal hardware modules. This level of control aims to improve subjective image quality while ensuring constant bitrate. Under this mode, SSIM score is higher, but PSNR score may decrease.
@@ -2646,7 +2648,7 @@ Get the user data from the decoding stream, applicable to H264/H265.
                 }
                 for (Uint32 i=0; i<ctx->context->video_enc_params.frame_buf_count; i++) {
                     ctx->exFb[i].buf.size = ctx->context->video_enc_params.width
-                    * ctx->context->video_enc_params.height * 3/2; // only for yuv420;
+                    * ctx->context->video_enc_params.height * 3/2; // only for YUV420;
                     ret = allocate_ion_mem(ctx->ionFd, &ctx->exFb[i].buf);
                     EXPECT_EQ(ret, 0);
                     if (ret != 0) {
@@ -4648,7 +4650,7 @@ hb_s32 hb_mm_mc_get_roi_avg_qp(media_codec_context_t \* context, hb_u32
 
 [Feature Description]
 
-Get the average QP value for the ROI. 0: represents that the value is determined by the user-set QPMAP, applicable to H264/H265.
+Get the average QP value for the ROI. 0: represents that the value is determined by the user-set QpMap, applicable to H264/H265.
 
 [Sample Code]
 
@@ -4881,7 +4883,7 @@ mc_h264_fix_qp_params_t
 
 [Description]
 
-Define the adjustable parameter set for H264 under the FixQP control mode.
+Define the adjustable parameter set for H264 under the FixQp control mode.
 
 [Definition]
 
@@ -4900,7 +4902,7 @@ mc_h264_qp_map_params_t
 
 [Description]
 
-Define the adjustable parameter set for H264 under the QPMAP control mode.
+Define the adjustable parameter set for H264 under the QpMap control mode.
 
 [Definition]
 
@@ -4999,7 +5001,7 @@ mc_h265_fix_qp_params_t
 
 [Description]
 
-Define the adjustable parameter set for H265 under the FixQP control mode.
+Define the adjustable parameter set for H265 under the FixQp control mode.
 
 [Definition]
 
@@ -5018,7 +5020,7 @@ mc_h265_qp_map_params_t
 
 [Description]
 
-Define the adjustable parameter set for H265 under the QPMAP control mode.
+Define the adjustable parameter set for H265 under the QpMap control mode.
 
 [Definition]
 
@@ -5036,7 +5038,7 @@ mc_mjpeg_fix_qp_params_t
 
 [Description]
 
-Define the adjustable parameter set for MJPEG under the FixQP control mode.
+Define the adjustable parameter set for MJPEG under the FixQp control mode.
 
 [Definition]
 

@@ -92,6 +92,7 @@ The IPC module has no functions that require scheduling.
 Sequence Diagrams
 ---------------------------------------------------------------------
 The following diagrams show the sequence for sending and receiving data using IPC.
+
 Sending Data with Poll Receive
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -122,7 +123,7 @@ Memory Mapping
 +---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
 | Ipc_STOP_SEC_VAR_CLEARED_UNSPECIFIED  | Variable           | End of above section.                                                                                          |     |
 +---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
-| Ipc_START_SEC_VAR_CONST_UNSPECIFIED   | Constant           | Start of Memory Sectionfor Constant Data                                                                       |     |
+| Ipc_START_SEC_VAR_CONST_UNSPECIFIED   | Constant           | Start of Memory Section for Constant Data                                                                      |     |
 +---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
 | Ipc_STOP_SEC_VAR_CONST_UNSPECIFIED    | Constant           | End of Memory Section for Constant Data                                                                        |     |
 +---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+

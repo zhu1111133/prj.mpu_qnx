@@ -121,6 +121,61 @@ static irqreturn_t gdc_isr(s32 irq, void *data)
 }
 
 /**
+ * @NO{S09E03C01}
+ * @ASIL{B}
+ * @brief GDC suspend function of PM;
+ * @param[in] *dev: point to struct device instance;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 gdc_suspend(struct device *dev)
+{
+	s32 ret = 0;
+	struct hobot_gdc_dev *gdc;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_02
+	gdc = (struct hobot_gdc_dev *)dev_get_drvdata(dev);
+	if (osal_atomic_read(&gdc->open_cnt) > 0) {
+		dev_err(dev, "%s: open cnt %d > 0, failed to suspend\n", __func__, osal_atomic_read(&gdc->open_cnt));
+		ret = -EBUSY;
+	}
+	dev_info(dev, "%s\n", __func__);
+
+	return ret;
+}
+
+/**
+ * @NO{S09E03C01}
+ * @ASIL{B}
+ * @brief GDC resume function of PM;
+ * @param[in] *dev: point to struct device instance;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 gdc_resume(struct device *dev)
+{
+	s32 ret = 0;
+
+	dev_info(dev, "%s\n", __func__);
+
+	return ret;
+}
+
+/**
 * @NO{S09E03C01}
 * @ASIL{B}
 * @brief GDC platform driver probe interface
@@ -300,5 +355,8 @@ void *gdc_thread(void *arg)
 
 	gdc_entity->func_driver_remove = hobot_gdc_remove;
 	gdc_entity->pdev[index] = pdev;
+	gdc_entity->func_driver_suspend = gdc_suspend;
+	gdc_entity->func_driver_resume = gdc_resume;
+
 	return NULL;
 }

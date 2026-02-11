@@ -1,0 +1,72 @@
+{
+  "comment": "Bosch MPC4 2-Box camera configuration w/bimodal frame scheme enabled",
+  "deserial_0": {
+    "deserial_name": "max96716",
+    "deserial_addr": "0x6a",
+    "lane_speed": 1200,
+    "deserial_gpio": {
+      "camerr_pin": [
+        0,
+        6
+      ],
+      "trig_pin": [
+        7
+      ]
+    },
+    "poc": {
+      "poc_addr": "0xff",
+      "poc_map": "0x01"
+    }
+  },
+  "port_0": {
+    "sensor_name": "ovx8dstd",
+    "serial_addr": "0x40",
+    "sensor_addr": "0x10",
+    "eeprom_addr": "0x50",
+    "sensor_mode": 5,
+    "fps": 30,
+    "width": 3840,
+    "height": 2160,
+		"calib_lname": "disable",
+		"extra_mode": 7,
+    "config_index": 14400,
+    "deserial_index": 0,
+    "deserial_port": 0
+  },
+  "port_1": {
+    "sensor_name": "dummystd",
+    "calib_lname": "/ota/isp_calibration/lib_CB_OX8DCG_A120_065_L_N.so",
+    "serial_addr": "0xff",
+    "sensor_addr": "0xff",
+    "eeprom_addr": "0xff",
+    "sensor_mode": 1,
+    "fps": 30,
+    "width": 3840,
+    "height": 2160,
+    "extra_mode": 3,
+    "config_index": 0,
+    "sensor_param": {
+      "tuning_data": {
+        "enable": 1,
+        "VMAX": 1211,
+        "HMAX": 2229,
+        "gain_max": 8388608,
+        "analog_gain_max": 8388608,
+        "digital_gain_max": 8388608,
+        "exposure_time_min": 2,
+        "exposure_time_max": 1198,
+        "exposure_time_long_max": 1198,
+        "turning_type": 6,
+        "conversion": 1,
+        "exposure_max_bit_width": 24,
+        "data_width": 12,
+        "bayer_pattern": 0,
+        "bayer_start": 1,
+        "lines_per_second": 36339
+      }
+    },
+    "deserial_index": 0,
+    "deserial_port": 3
+  }
+}
+ 

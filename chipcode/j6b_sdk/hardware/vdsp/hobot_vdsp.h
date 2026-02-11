@@ -24,6 +24,7 @@
 #include <hobot_diag.h>
 #include <hobot_diag_id.h>
 #endif
+#include "hb_powman.h"
 #else
 #include <linux/init.h>
 #include <linux/module.h>
@@ -43,7 +44,14 @@
 #include <linux/hobot_diag_id.h>
 #endif
 #include <osal.h>
+#include <ipc_hal.h>
 #include "hobot_vdsp_ioctl.h"
+
+#if defined __QNX__
+#define ipcf_handle int32_t
+#else
+#define ipcf_handle struct file*
+#endif
 
 #define VDSP_DRIVER_API_VERSION_MAJOR			(1)
 #define VDSP_DRIVER_API_VERSION_MINOR			(0)
@@ -66,6 +74,8 @@
 #define VDSP_DEV_NAME					"vdsp"
 #define VDSP0_DEV_NAME					"vdsp0"
 #define VDSP1_DEV_NAME					"vdsp1"
+
+#define VDSP_NAME_LEN				16
 
 #define VDSP0_IDX					(0)
 #define VDSP1_IDX					(1)
@@ -101,6 +111,10 @@
 #define TRACE_CMD_SZIE (64)
 #define VDSP_SYSFS_BUF_SIZE (0x10000)
 
+#define VDSP_MSG_INVALID_CID (-1)
+
+#define VDSP_MSG_CID_MAX_NUM	(64u)
+
 /**
  * @struct hobot_vdsp_state
  * Define the descriptor of vdsp state.
@@ -112,6 +126,21 @@ struct hobot_vdsp_state
 	uint32_t loglevel;				/* log level*/
 	uint32_t is_trace_on;				/* thread trace state*/
 	uint32_t uart_switch;				/* switch uart*/
+};
+
+struct hobot_vdsp_msg_ctx {
+	osal_mutex_t msg_ctx_lock;          /**< msg context lock */
+
+	uint64_t cid_bitmap;                /**< cid allocator bitmap */
+
+	int32_t ipcf_ctrl_msg_mode;         /**< use for ipcf msg mode config */
+	ipcf_handle ipcf_hndl;              /**< ipcf handle */
+
+	osal_atomic_t send_cnt_total;       /**< send total cnt of driver */
+	osal_atomic_t recv_cnt_total;       /**< recv total cnt of driver */
+	// cnt_cur will reset to 0 when connection cnt become 0
+	osal_atomic_t send_cnt_cur;         /**< send cnt for current */
+	osal_atomic_t recv_cnt_cur;         /**< recv cnt for current */
 };
 
 /**
@@ -187,6 +216,11 @@ struct hobot_vdsp_dev_data
 	uint32_t unmap_delay;				/**< unmap mapped buffer delay time(unit:ms) */
 	struct list_head unmap_delay_list;		/**< list to save vdsp_filp_info need to delay unmap */
 	trace_cxt_t vdsp_trace_cxt;			/**< vdsp trace context*/
+	// send/recv msg feature
+	struct hobot_vdsp_msg_ctx msg_ctx;
+#ifdef __QNX__
+	struct hb_powman *powman;
+#endif
 };
 
 /**
@@ -218,6 +252,10 @@ struct vdsp_smmu_info {
 };
 
 int32_t vdsp_get_status_from_core(struct hobot_vdsp_dev_data *pdata, uint32_t *status);
+int32_t vdsp_get_fw_msg_mode_from_core(struct hobot_vdsp_dev_data *pdata, uint32_t *msg_mode);
+
 void vdsp_send_trace_shm(struct hobot_vdsp_dev_data *pdata);
+
+int32_t vdsp_msg_recv_abort(int32_t vdsp_id, uint32_t cid);
 
 #endif /*HOBOT_VDSP_H*/

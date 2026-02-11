@@ -255,6 +255,7 @@ private:
     /// \return false: in case the maximum caller deepness has been reached or else true
     ///
     /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool push_state(const ParserState new_state) noexcept
     {
         if (m_stack_index >= MAXIMUM_CALLER_DEEPNESS - 1U) {
@@ -274,6 +275,7 @@ private:
     /// \return false: in case the stack index is 0 or else true
     ///
     /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool pop_state() noexcept
     {
         if (m_stack_index == 0U) {

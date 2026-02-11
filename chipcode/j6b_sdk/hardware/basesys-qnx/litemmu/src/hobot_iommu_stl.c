@@ -596,11 +596,19 @@ static int32_t hobot_iommu_stl_register(uint32_t hw_id)
 	struct diag_fusa_register diag_info;
 	struct hobot_iommu *iommu;
 	struct hobot_iommu_stl *hb_iommu_stl;
+	int32_t moduel_id;
 
 	iommu = hobot_iommu_get_drvdata(hw_id);
 	if (iommu == NULL) {
 		osal_pr_debug("[P%d] %s: iommu is NULL\n", hw_id, __func__);
 		return 0;
+	}
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	moduel_id = hobot_iommu_stl_get_module_id(hw_id);
+	if (moduel_id < 0) {
+		osal_pr_err("[P%d] %s: invalid hw_id\n", hw_id, __func__);
+		return moduel_id;
 	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
@@ -613,7 +621,7 @@ static int32_t hobot_iommu_stl_register(uint32_t hw_id)
 	iommu->hb_iommu_stl = hb_iommu_stl;
 
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	diag_info.module_id = hobot_iommu_stl_get_module_id(hw_id);
+	diag_info.module_id = moduel_id;
 	diag_info.fusa_handler_cb = hb_iommu_stl_handler_cb;
 	diag_info.inject_cb = hb_iommu_stl_inject_cb;
 	diag_info.selfcheck_cb = hb_iommu_stl_selfcheck_cb;
@@ -640,13 +648,18 @@ static int32_t hobot_iommu_stl_register(uint32_t hw_id)
 static void hobot_iommu_stl_unregister(uint32_t hw_id)
 {
 	struct hobot_iommu *iommu;
+	int32_t moduel_id;
 
 	iommu = hobot_iommu_get_drvdata(hw_id);
 	if (iommu != NULL) {
 		iommu->hb_iommu_stl->stl_ops.stl_disable(iommu);
 		hobot_iommu_stl_ops_deinit(iommu->hb_iommu_stl);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		diag_fusa_func_unregister(hobot_iommu_stl_get_module_id(hw_id));
+		moduel_id = hobot_iommu_stl_get_module_id(hw_id);
+		if (moduel_id >= 0) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			diag_fusa_func_unregister(hobot_iommu_stl_get_module_id(hw_id));
+		}
 		osal_kfree((void *)iommu->hb_iommu_stl);
 		iommu->hb_iommu_stl = NULL;
 		osal_pr_info("%s: litemmu%d done\n", __func__, hw_id);
@@ -686,6 +699,24 @@ int32_t hobot_iommu_stl_init(void)
 	return ret;
 }
 
+int32_t hobot_iommu_stl_init_with_id(uint32_t hw_id)
+{
+	s32 ret = 0;
+
+	if (hw_id >= LITEMMU_MAX_HW_ID) {
+		osal_pr_err("%s: invalid hw_id:%d\n", __func__, hw_id);
+
+		return -EINVAL;
+	}
+
+	ret = hobot_iommu_stl_register(hw_id);
+	if (ret < 0) {
+		osal_pr_err("%s: stl init failed\n", __func__);
+	}
+
+	return ret;
+}
+
 /**
  * @NO{S17E10C02I}
  * @ASIL{B}
@@ -708,6 +739,19 @@ void hobot_iommu_stl_exit(void)
 		hobot_iommu_stl_unregister(i);
 
 	osal_pr_info("%s: done\n", __func__);
+}
+
+int32_t hobot_iommu_stl_deinit_with_id(uint32_t hw_id)
+{
+	if (hw_id >= LITEMMU_MAX_HW_ID) {
+		osal_pr_err("%s: invalid hw_id:%d\n", __func__, hw_id);
+
+		return -EINVAL;
+	}
+
+	hobot_iommu_stl_unregister(hw_id);
+
+	return 0;
 }
 
 /* late_initcall(hobot_iommu_stl_init);

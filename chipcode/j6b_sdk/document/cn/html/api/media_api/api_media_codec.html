@@ -264,7 +264,7 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#api-media-api-api-media-codec--page-root" class="md-nav__link">2.2. 编解码</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#mediacodec" class="md-nav__link">2.2.1. Mediacodec接口说明</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#mediacodec" class="md-nav__link">2.2.1. MediaCodec接口说明</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#gop" class="md-nav__link">2.2.1.1. GOP</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -284,7 +284,7 @@
         </li>
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">2.2.1.7. 帧率控制</a>
         </li>
-        <li class="md-nav__item"><a href="#skip" class="md-nav__link">2.2.1.8. 帧Skip设置</a>
+        <li class="md-nav__item"><a href="#skip" class="md-nav__link">2.2.1.8. 帧skip设置</a>
         </li></ul>
             </nav>
         </li>
@@ -566,7 +566,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#mediacodec" class="md-nav__link">2.2.1. Mediacodec接口说明</a>
+      <a href="#mediacodec" class="md-nav__link">2.2.1. MediaCodec接口说明</a>
       
     
     </li>
@@ -649,6 +649,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -697,7 +704,7 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#api-media-api-api-media-codec--page-root" class="md-nav__link">2.2. 编解码</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#mediacodec" class="md-nav__link">2.2.1. Mediacodec接口说明</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#mediacodec" class="md-nav__link">2.2.1. MediaCodec接口说明</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#gop" class="md-nav__link">2.2.1.1. GOP</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -717,7 +724,7 @@
         </li>
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">2.2.1.7. 帧率控制</a>
         </li>
-        <li class="md-nav__item"><a href="#skip" class="md-nav__link">2.2.1.8. 帧Skip设置</a>
+        <li class="md-nav__item"><a href="#skip" class="md-nav__link">2.2.1.8. 帧skip设置</a>
         </li></ul>
             </nav>
         </li>
@@ -1005,9 +1012,11 @@
   <section id="id1">
 <h1 id="api-media-api-api-media-codec--page-root"><span class="section-number">2.2. </span>编解码<a class="headerlink" href="#api-media-api-api-media-codec--page-root" title="Link to this heading">¶</a></h1>
 <section id="mediacodec">
-<h2 id="mediacodec"><span class="section-number">2.2.1. </span>Mediacodec接口说明<a class="headerlink" href="#mediacodec" title="Link to this heading">¶</a></h2>
-<p>MediaCodec模块主要用于音视频的编解码。本模块将会提供一系列的接口便于用户输入待处理的数据和获取处理完的数据。本模块支持多路编码或解码实例同时工作，视频编解码由硬件实现，用户需要调用libmultimedia.so，音频则基于FFMPEG的接口由软件实现，用户需要调用libffmedia.so，如下表所示为J6X所支持的视频编解码规范和音频编解码规范，需要注意的是AAC的编解码需要license授权，因此用户需要获得授权后才能使能相关代码。</p>
-<p>H265 profile最高支持Main profile，Level最高支持L5.1，Tier支持Main-tier。H264 profile最高支持High profile，Level最高支持L5.2。音频支持：G.711 A-law/Mu-law，G.729 ADPCM，ADPCM IMA WAV，FLAC，AAC LC，AAC Main，AAC SSR，AAC LTP，AAC LD，AAC HE，AAC HEv2（AAC需要license授权）。</p>
+<h2 id="mediacodec"><span class="section-number">2.2.1. </span>MediaCodec接口说明<a class="headerlink" href="#mediacodec" title="Link to this heading">¶</a></h2>
+<p>MediaCodec模块主要用于音视频的编解码。本模块将会提供一系列的接口便于用户输入待处理的数据和获取处理完的数据。本模块支持多路编码或解码实例同时工作，视频编解码由硬件实现，用户需要调用libmultimedia.so，音频则基于FFMPEG的接口由软件实现，用户需要调用libffmedia.so，如下所示为J6X所支持的视频编解码规范和音频编解码规范，需要注意的是AAC的编解码需要license授权，因此用户需要获得授权后才能使能相关代码。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>H265<span class="w"> </span>profile最高支持Main<span class="w"> </span>profile，Level最高支持L5.1，Tier支持Main-tier。H264<span class="w"> </span>profile最高支持High<span class="w"> </span>profile，Level最高支持L5.2。音频支持G.711<span class="w"> </span>A-law/Mu-law，G.729<span class="w"> </span>ADPCM，ADPCM<span class="w"> </span>IMA<span class="w"> </span>WAV，FLAC，AAC<span class="w"> </span>LC，AAC<span class="w"> </span>Main，AAC<span class="w"> </span>SSR，AAC<span class="w"> </span>LTP，AAC<span class="w"> </span>LD，AAC<span class="w"> </span>HE，AAC<span class="w"> </span>HEv2（AAC需要license授权）。
+</pre></div>
+</div>
 <p>此外视频的数据源包括VIO输入的图像和用户输入的YUV数据两类，用户输入的YUV数据则可能是从文件中加载或者通过网络传输获得；音频的数据源包括MIC输入的音频和用户输入的PCM数据两类，MIC输入的音频是由Audio Codec采集的数字信号，用户输入的PCM数据则可能是从文件或网络传输获得。</p>
 <section id="gop">
 <h3 id="gop"><span class="section-number">2.2.1.1. </span>GOP<a class="headerlink" href="#gop" title="Link to this heading">¶</a></h3>
@@ -1095,12 +1104,12 @@ Refresh模式通过在非I帧内部周期性的插入帧内编码的MB/CTU来提
 </section>
 <section id="id4">
 <h3 id="id4"><span class="section-number">2.2.1.4. </span>码率控制<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
-<p>MediaCodec支持对H264、H265的码率控制，分别支持H264、H265编码通道的CBR、VBR、AVBR、FixQp和QpMap五种码率控制方式。CBR能够保证整体的编码码率稳定；VBR则是保证编码图像的质量稳定；而AVBR会兼顾码率和图像质量，产生码率和图像质量相对稳定的码流；FixQp则是固定每一个I帧、P帧的QP值；QPMAP则是为一帧图像中的每一个块指定QP值，其中H265块大小为32x32，H264块大小为16x16。</p>
+<p>MediaCodec支持对H264、H265的码率控制，分别支持H264、H265编码通道的CBR、VBR、AVBR、FixQp和QpMap五种码率控制方式。CBR能够保证整体的编码码率稳定；VBR则是保证编码图像的质量稳定；而AVBR会兼顾码率和图像质量，产生码率和图像质量相对稳定的码流；FixQp则是固定每一个I帧、P帧的QP值；QpMap则是为一帧图像中的每一个块指定QP值，其中H265块大小为32x32，H264块大小为16x16。</p>
 <p>对于CBR和AVBR来说，编码器内部会为每一帧图片找到合适的QP值，从而保证恒定码率。编码器内部支持三种级别的码率控制，分别为帧级别、CTU/MB级别和subCTU/subMB级别。其中帧级别的控制主要会根据目标码率为每一帧图片产生一个QP值，从而保证码率恒定；CTU/MB级别的控制则根据每一个64x64的CTU或16x16的MB的目标码率为每个block产生一个QP值，能够得到更好的码率控制，但是频繁的QP值调整会造成图像质量不稳定的问题；subCTU/subMB级别的控制则为每一个32x32的subCTU或8x8的subMB产生一个QP值，其中复杂的块会得到较高的QP值，静态的块则会得到较低的QP值，因为相比于复杂的区域人眼对于静态的区域更敏感，复杂和静态区域的检测主要依赖于内部硬件模块，这个级别控制主要是为了提高主观图像质量同时保证码率恒定，该模式控制下SSIM得分较高，但是PSNR得分会降低。</p>
 </section>
 <section id="roi">
 <h3 id="roi"><span class="section-number">2.2.1.5. </span>ROI<a class="headerlink" href="#roi" title="Link to this heading">¶</a></h3>
-<p>ROI编码的实现依赖于和QPMAP类似，需要用户按照光栅扫描的方向为每一个块设定QP值，如下图：</p>
+<p>ROI编码的实现依赖于和QpMap类似，需要用户按照光栅扫描的方向为每一个块设定QP值，如下图：</p>
 <p><img alt="roi_map" src="../../_images/roi_map.png"/></p>
 <p>对于H264编码来说，每一个块的大小为16x16，而H265中则为32x32。在ROI map表中，每一个QP值占用一个字节，大小为0~51。ROI编码可以和CBR和AVBR一起工作，当不使能CBR或AVBR时，每个块区域的实际QP值就为ROI map中指定的值，当使能CBR或AVBR时，则每个块区域的实际值由以下公式得到：</p>
 <p>QP(i) =  MQP(i)+ RQP(i) - ROIAvgQP</p>
@@ -1116,7 +1125,7 @@ Refresh模式通过在非I帧内部周期性的插入帧内编码的MB/CTU来提
 <p>MediaCodec内部目前不支持帧率控制，当用户不使用hb_mm_mc_set_camera接口使能VIO和MediaCodec的直接交互时，用户可自行控制buffer的输入帧率；当用户使能VIO和MediaCodec的交互后，用户不需要控制输入buffer，只需要操作输出buffer，此时MediaCodec内部也不会对输入buffer进行帧率控制，当编码出现卡顿或者输入buffer队列满等情况时，MediaCodec会等待队列控线后再次操作。</p>
 </section>
 <section id="skip">
-<h3 id="skip"><span class="section-number">2.2.1.8. </span>帧Skip设置<a class="headerlink" href="#skip" title="Link to this heading">¶</a></h3>
+<h3 id="skip"><span class="section-number">2.2.1.8. </span>帧skip设置<a class="headerlink" href="#skip" title="Link to this heading">¶</a></h3>
 <p>用户可调用hb_mm_mc_skip_pic设置下一次queue操作输入的图像的编码模式为skip模式，该模式只对非I帧编码有效；skip模式下编码器内部会忽略输入帧，而是利用上一帧的重构帧生成该次输入的的重构帧，输入帧则被编码成P帧。</p>
 </section>
 </section>
@@ -1938,7 +1947,9 @@ mc_video_longterm_ref_mode_t *params)</p>
 <span class="w">    </span><span class="n">ENC_CONFIG_3DNR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">22</span><span class="p">),</span>
 <span class="w">    </span><span class="n">ENC_CONFIG_REQUEST_IDR_HEADER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">23</span><span class="p">),</span>
 <span class="w">    </span><span class="n">ENC_CONFIG_ENABLE_IDR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">24</span><span class="p">),</span>
-<span class="w">    </span><span class="n">ENC_CONFIG_TOTAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">25</span><span class="p">),</span>
+<span class="w">    </span><span class="n">ENC_CONFIG_ENABLE_EXP_HEADER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">25</span><span class="p">),</span>
+<span class="w">    </span><span class="n">ENC_CONFIG_ROI_AVG_QP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">26</span><span class="p">),</span>
+<span class="w">    </span><span class="n">ENC_CONFIG_TOTAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">27</span><span class="p">),</span>
 <span class="p">}</span><span class="w"> </span><span class="n">ENC_CONFIG_MESSAGE</span><span class="p">;</span>
 
 <span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">MediaCodecTestContext</span><span class="w"> </span><span class="p">{</span>
@@ -1962,6 +1973,8 @@ mc_video_longterm_ref_mode_t *params)</p>
 <span class="w">    </span><span class="n">mc_video_transform_params_t</span><span class="w"> </span><span class="n">transform</span><span class="p">;</span>
 <span class="w">    </span><span class="n">mc_video_roi_params_t</span><span class="w"> </span><span class="n">roi</span><span class="p">;</span>
 <span class="w">    </span><span class="n">mc_video_mode_decision_params_t</span><span class="w"> </span><span class="n">mode_decision</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hb_s32</span><span class="w"> </span><span class="n">enable_explicit_header</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">roi_avg_qp</span><span class="p">;</span>
 <span class="p">}</span><span class="w"> </span><span class="n">MediaCodecTestContext</span><span class="p">;</span>
 
 <span class="n">Uint64</span><span class="w"> </span><span class="nf">osal_gettime</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
@@ -2242,6 +2255,14 @@ mc_video_longterm_ref_mode_t *params)</p>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">message</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">ENC_CONFIG_REQUEST_IDR_HEADER</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_request_idr_header</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">force_idr_header</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">message</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">ENC_CONFIG_ENABLE_EXP_HEADER</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_set_explicit_header_config</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">enable_explicit_header</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">message</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">ENC_CONFIG_ROI_AVG_QP</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_set_roi_avg_qp</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">roi_avg_qp</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
 <span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">do_sync_encoding</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -2428,6 +2449,19 @@ mc_video_longterm_ref_mode_t *params)</p>
 <span class="w">    </span><span class="n">ctx</span><span class="p">.</span><span class="n">inputFileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inputFileName</span><span class="p">;</span>
 <span class="w">    </span><span class="n">ctx</span><span class="p">.</span><span class="n">outputFileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">outputFileName</span><span class="p">;</span>
 <span class="w">    </span><span class="n">ctx</span><span class="p">.</span><span class="n">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_get_explicit_header_config</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ctx</span><span class="p">.</span><span class="n">enable_explicit_header</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">ctx</span><span class="p">.</span><span class="n">enable_explicit_header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_get_roi_avg_qp</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ctx</span><span class="p">.</span><span class="n">roi_avg_qp</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">ctx</span><span class="p">.</span><span class="n">roi_avg_qp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ctx</span><span class="p">.</span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ENC_CONFIG_ENABLE_EXP_HEADER</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">ENC_CONFIG_ROI_AVG_QP</span><span class="p">;</span>
+
 <span class="w">    </span><span class="n">do_sync_encoding</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ctx</span><span class="p">);</span>
 <span class="p">}</span>
 </pre></div>
@@ -3139,7 +3173,7 @@ mc_user_data_buffer_t *params , hb_s32 timeout)</p>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Uint32</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">context</span><span class="o">-&gt;</span><span class="n">video_enc_params</span><span class="p">.</span><span class="n">frame_buf_count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">exFb</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">buf</span><span class="p">.</span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">context</span><span class="o">-&gt;</span><span class="n">video_enc_params</span><span class="p">.</span><span class="n">width</span>
-<span class="w">                </span><span class="o">*</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">context</span><span class="o">-&gt;</span><span class="n">video_enc_params</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3</span><span class="o">/</span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="c1">// only for yuv420;</span>
+<span class="w">                </span><span class="o">*</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">context</span><span class="o">-&gt;</span><span class="n">video_enc_params</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3</span><span class="o">/</span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="c1">// only for YUV420;</span>
 <span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">allocate_ion_mem</span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">ionFd</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">exFb</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">buf</span><span class="p">);</span>
 <span class="w">                </span><span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">ret</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -4949,7 +4983,7 @@ mc_audio_decode_param_t *decoder)</p>
 <li><p>HB_MEDIA_ERR_INVALID_PARAMS：无效参数</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>获取ROI 平均QP值，0：代表该值由用户设定得QPMAP决定，适用于H264/H265。</p>
+<p>获取ROI 平均QP值，0：代表该值由用户设定得QpMap决定，适用于H264/H265。</p>
 <p>【示例代码】</p>
 <p>参考 <a class="reference internal" href="#id8"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a></p>
 </section>
@@ -5151,7 +5185,7 @@ Map中所有值得平均值，该值在RC模式为CBR或者AVBR时才能使编�
 <section id="mc-h264-fix-qp-params-t">
 <h3 id="mc-h264-fix-qp-params-t"><span class="section-number">2.2.3.7. </span>mc_h264_fix_qp_params_t<a class="headerlink" href="#mc-h264-fix-qp-params-t" title="Link to this heading">¶</a></h3>
 <p>【描述】</p>
-<p>定义H264的FixQP控制方式下的可调节的参数集。</p>
+<p>定义H264的FixQp控制方式下的可调节的参数集。</p>
 <p>【定义】</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_mc_h264_fix_qp_params</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">intra_period</span><span class="p">;</span>
@@ -5166,7 +5200,7 @@ Map中所有值得平均值，该值在RC模式为CBR或者AVBR时才能使编�
 <section id="mc-h264-qp-map-params-t">
 <h3 id="mc-h264-qp-map-params-t"><span class="section-number">2.2.3.8. </span>mc_h264_qp_map_params_t<a class="headerlink" href="#mc-h264-qp-map-params-t" title="Link to this heading">¶</a></h3>
 <p>【描述】</p>
-<p>定义H264的QPMAP控制方式下的可调节的参数集。</p>
+<p>定义H264的QpMap控制方式下的可调节的参数集。</p>
 <p>【定义】</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_mc_h264_qp_map_params</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">intra_period</span><span class="p">;</span>
@@ -5248,7 +5282,7 @@ Map中所有值得平均值，该值在RC模式为CBR或者AVBR时才能使编�
 <section id="mc-h265-fix-qp-params-t">
 <h3 id="mc-h265-fix-qp-params-t"><span class="section-number">2.2.3.12. </span>mc_h265_fix_qp_params_t<a class="headerlink" href="#mc-h265-fix-qp-params-t" title="Link to this heading">¶</a></h3>
 <p>【描述】</p>
-<p>定义H265的FixQP控制方式下的可调节的参数集。</p>
+<p>定义H265的FixQp控制方式下的可调节的参数集。</p>
 <p>【定义】</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_mc_h265_fix_qp_params</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">intra_period</span><span class="p">;</span>
@@ -5263,7 +5297,7 @@ Map中所有值得平均值，该值在RC模式为CBR或者AVBR时才能使编�
 <section id="mc-h265-qp-map-params-t">
 <h3 id="mc-h265-qp-map-params-t"><span class="section-number">2.2.3.13. </span>mc_h265_qp_map_params_t<a class="headerlink" href="#mc-h265-qp-map-params-t" title="Link to this heading">¶</a></h3>
 <p>【描述】</p>
-<p>定义H265的QPMAP控制方式下的可调节的参数集。</p>
+<p>定义H265的QpMap控制方式下的可调节的参数集。</p>
 <p>【定义】</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_mc_h265_qp_map_params</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">intra_period</span><span class="p">;</span>
@@ -5277,7 +5311,7 @@ Map中所有值得平均值，该值在RC模式为CBR或者AVBR时才能使编�
 <section id="mc-mjpeg-fix-qp-params-t">
 <h3 id="mc-mjpeg-fix-qp-params-t"><span class="section-number">2.2.3.14. </span>mc_mjpeg_fix_qp_params_t<a class="headerlink" href="#mc-mjpeg-fix-qp-params-t" title="Link to this heading">¶</a></h3>
 <p>【描述】</p>
-<p>定义MJPEG的FixQP控制方式下的可调节的参数集。</p>
+<p>定义MJPEG的FixQp控制方式下的可调节的参数集。</p>
 <p>【定义】</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_mc_mjpeg_fix_qp_params</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">frame_rate</span><span class="p">;</span>
@@ -6095,8 +6129,8 @@ output_file_name)</p>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">mr_ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mr_set_camera</span><span class="p">(</span><span class="n">recorderCtx</span><span class="p">,</span><span class="w"> </span><span class="n">mr_ctx</span><span class="o">-&gt;</span><span class="n">pipeline</span><span class="p">,</span>
-<span class="w">                </span><span class="n">mr_ctx</span><span class="o">-&gt;</span><span class="n">channel_id</span><span class="p">);</span>
+<span class="w">    </span><span class="n">mr_ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mr_set_camera_pym</span><span class="p">(</span><span class="n">recorderCtx</span><span class="p">,</span><span class="w"> </span><span class="n">mr_ctx</span><span class="o">-&gt;</span><span class="n">pipeline</span><span class="p">,</span>
+<span class="w">                </span><span class="n">mr_ctx</span><span class="o">-&gt;</span><span class="n">channel_id</span><span class="p">,</span><span class="w"> </span><span class="n">PYM_SRC_DATA</span><span class="p">);</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mr_ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">hb_mm_mr_release</span><span class="p">(</span><span class="n">recorderCtx</span><span class="p">);</span>
 <span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s Failed to set camera.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">TAG</span><span class="p">);</span>
@@ -6456,7 +6490,7 @@ pipeline, hb_s32 channel_port_id)</p>
 <p>【功能描述】</p>
 <p>设置Camera输入源的编码参数。</p>
 <p>【示例代码】</p>
-<p>参考 <a class="reference internal" href="#id18"><span class="std std-ref">hb_mm_mr_get_default_context</span></a></p>
+<p>参考 <a class="reference internal" href="#id19"><span class="std std-ref">hb_mm_mr_get_mr_video_source_ex</span></a></p>
 </section>
 <section id="hb-mm-mr-set-camera-pym">
 <h3 id="hb-mm-mr-set-camera-pym"><span class="section-number">2.2.8.7. </span>hb_mm_mr_set_camera_pym<a class="headerlink" href="#hb-mm-mr-set-camera-pym" title="Link to this heading">¶</a></h3>

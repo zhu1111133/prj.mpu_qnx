@@ -28,11 +28,11 @@ VDSP FW的日志默认不输出到串口中，用户可以通过命令行配置�
 
 .. code:: shell
 
+   #hrut_remoteproc_log --help 可以查看参数含义和使用说明
    #J6X VDSP0 默认开机执行的启动命令，日志保存路径：/log/dsp0/message
    hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc1/log -f /log/dsp0/message -r 2048 -n 200
 
-VDSP FW的日志会写入Share
-memory中，由CPU侧log服务进程存入文件系统中。因此用户可查看以下路径下的文件查看日志，但是需要注意的是这里的日志并不是实时的。
+VDSP FW的日志会写入共享内存中，由CPU侧log服务进程存入文件系统中。因此用户可查看以下路径下的文件查看日志，但是需要注意的是这里的日志并不是实时的。
 
 .. code:: shell
 
@@ -95,22 +95,21 @@ coredump查看
 	#define EXCCAUSE_CP_DISABLED            UINT32_C(8)
 	/*  Reserved 9-15  */
 
-不应在 VQ8 上为异常原因 4（调试异常）/5（SYSCALL 异常）/8（协处理器异常）注册异常处理程序，为系统预留使用。
+不应在 V130 上为异常原因 4（调试异常）/5（SYSCALL 异常）/8（协处理器异常）注册异常处理程序，为系统预留使用。
 需要注意的是：9-15 为预留类型，也需要略过不注册。
 
 离线调试方法如下：
-VDSP发生coredump时，Acore会把VDSP所有可能使用的memory空间(iram/dram0/dram1/reserved
-ddr)全部写入指定的文件系统中，路径如下：
+VDSP发生coredump时，Acore会把VDSP所有可能使用的memory空间(dram0/dram1/reserved
+ddr)全部写入指定的文件系统中，路径如下：（V130 没有iram， 可以忽略）
 
 .. code:: shell
 
    #vdsp0
    /log/coredump/
-   #vdsp1
-   /log/coredump/
 
 
-新建restore.script.sh脚本，4个memory
+
+新建restore.script.sh脚本，将memory
 dump文件的路径根据实际项目的存放路径设置，把获得到的CPU寄存器复制到该脚本对应处，如下所示：
 
 .. code:: shell
@@ -123,9 +122,8 @@ dump文件的路径根据实际项目的存放路径设置，把获得到的CPU�
 	run
 
 	restore vdsp0_ddr_1970-01-07-00-31-06.hex binary 0xB2400000
-	restore vdsp0_dram0_1970-01-07-00-31-06.hex binary 0x23080000
+	restore vdsp0_dram0_1970-01-07-00-31-06.hex binary 0x23000000
 	restore vdsp0_dram1_1970-01-07-00-31-06.hex binary 0x23080000
-	restore vdsp0_iram_1970-01-07-00-31-06.hex binary 0x23000000
 
 	set $ar0 = 0xb2432d4e
 	set $ar1 = 0xb246e9a0
@@ -173,7 +171,6 @@ dump文件的路径根据实际项目的存放路径设置，把获得到的CPU�
 
    xt-gdb vdsp0 (可执行文件的目标文件)
    (xt-gdb) >> source restore.script.sh
-   (xt-gdb) >> run
    ctrl+c //取消运行
    (xt-gdb) >> stepi
    (xt-gdb) >> info threads  

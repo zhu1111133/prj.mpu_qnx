@@ -97,28 +97,28 @@ static const struct mipi_csi_stl_reg mipi_host_fusa_regs[] = {
 	{REG_MIPI_HOST_N_LANES,				0x00000007},
 	{REG_MIPI_HOST_IPI_VCID,			0x0000001f},
 	{REG_MIPI_HOST_IPI_DATA_TYPE,		0x000001ff},
-	{REG_MIPI_HOST_IPI_MODE,			0x01010101},
+	{REG_MIPI_HOST_IPI_MODE,			0x00010101},
 	{REG_MIPI_HOST_IPI_HSA_TIME,		0x00000fff},
 	{REG_MIPI_HOST_IPI_HBP_TIME,		0x00000fff},
 	{REG_MIPI_HOST_IPI_HSD_TIME,		0x00000fff},
 	{REG_MIPI_HOST_IPI_ADV_FEATURES,	0x013f3f01},
 	{REG_MIPI_HOST_IPI2_VCID,			0x0000001f},
 	{REG_MIPI_HOST_IPI2_DATA_TYPE,		0x000001ff},
-	{REG_MIPI_HOST_IPI2_MODE,			0x01010101},
+	{REG_MIPI_HOST_IPI2_MODE,			0x00010101},
 	{REG_MIPI_HOST_IPI2_HSA_TIME,		0x00000fff},
 	{REG_MIPI_HOST_IPI2_HBP_TIME,		0x00000fff},
 	{REG_MIPI_HOST_IPI2_HSD_TIME,		0x00000fff},
 	{REG_MIPI_HOST_IPI2_ADV_FEATURES,	0x013f3f01},
 	{REG_MIPI_HOST_IPI3_VCID,			0x0000001f},
 	{REG_MIPI_HOST_IPI3_DATA_TYPE,		0x000001ff},
-	{REG_MIPI_HOST_IPI3_MODE,			0x01010101},
+	{REG_MIPI_HOST_IPI3_MODE,			0x00010101},
 	{REG_MIPI_HOST_IPI3_HSA_TIME,		0x00000fff},
 	{REG_MIPI_HOST_IPI3_HBP_TIME,		0x00000fff},
 	{REG_MIPI_HOST_IPI3_HSD_TIME,		0x00000fff},
 	{REG_MIPI_HOST_IPI3_ADV_FEATURES,	0x013f3f01},
 	{REG_MIPI_HOST_IPI4_VCID,			0x0000001f},
 	{REG_MIPI_HOST_IPI4_DATA_TYPE,		0x000001ff},
-	{REG_MIPI_HOST_IPI4_MODE,			0x01010101},
+	{REG_MIPI_HOST_IPI4_MODE,			0x00010101},
 	{REG_MIPI_HOST_IPI4_HSA_TIME,		0x00000fff},
 	{REG_MIPI_HOST_IPI4_HBP_TIME,		0x00000fff},
 	{REG_MIPI_HOST_IPI4_HSD_TIME,		0x00000fff},
@@ -1212,6 +1212,7 @@ static int32_t mipi_host_fusa_check_cb(void *stl_p, struct diag_cb_info *cb_info
 	uint32_t status, fatal, i;
 	int32_t isinvalid;
 	uint16_t errcode;
+	uint8_t payload[MIPI_CSI_DIAG_PAYLOAD_NUM] = {0};
 
 	if ((stl_p == NULL) || (cb_info == NULL))
 		return -EINVAL;
@@ -1248,9 +1249,11 @@ static int32_t mipi_host_fusa_check_cb(void *stl_p, struct diag_cb_info *cb_info
 			ieap->st_main, status);
 #ifdef __QNX__
 		if (status == 0U) {
-			mstl_info(stl, "not detect error, open %d, %d interrupt\n",
+			mstl_info(stl, "interrupt status is 0, enable %d, %d fusa\n",
 					stl->fchm_id, errcode);
-			fchm_code_detect_switch(stl->fchm_id, errcode, 1);
+			mipi_csi_stli_failsend(stl, ESTL_MipiHostIntFatalErr, errcode,
+						payload, (uint32_t)sizeof(payload));
+			mipi_csi_stli_succsend(stl, ESTL_MipiHostIntFatalErr, errcode);
 			return 0;
 		}
 #endif
@@ -1277,6 +1280,8 @@ static int32_t mipi_host_fusa_check_cb(void *stl_p, struct diag_cb_info *cb_info
 					stl->iname[ireg->icnt_n], ireg->reg_st, fatal,
 					env->start_invalid, env->count_invalid);
 				/* invalid clear */
+				mipi_csi_stli_failsend(stl, ESTL_MipiHostIntFatalErr, errcode,
+						payload, (uint32_t)sizeof(payload));
 				mipi_csi_stli_succsend(stl, ESTL_MipiHostIntFatalErr, errcode);
 			}
 			status &= ~ireg->st_mask;
@@ -1310,6 +1315,8 @@ static int32_t mipi_host_fusa_check_cb(void *stl_p, struct diag_cb_info *cb_info
 				mstl_dbg(stl, "   fault: 0x%x invalid %u/%u and drop\n",
 					fatal, env->start_invalid, env->count_invalid);
 				/* invalid clear */
+				mipi_csi_stli_failsend(stl, ESTL_MipiHostIntFatalErr, errcode,
+						payload, (uint32_t)sizeof(payload));
 				mipi_csi_stli_succsend(stl, ESTL_MipiHostIntFatalErr, errcode);
 			}
 		}

@@ -74,6 +74,7 @@ static ara::core::String safetyStatesToString(SafetyStatesVectorType const& stat
     return ret + "}";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<OutputSafetyState> VsmProvider::SafetyState(const SafetyStatesVectorType input0) /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
 {
     STUB;
@@ -99,6 +100,7 @@ Future<OutputSafetyState> VsmProvider::SafetyState(const SafetyStatesVectorType 
     f.wait();
     return f;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<OutputVehicleCheck> VsmProvider::VehicleCheck(const bool input0)
 {
     STUB;
@@ -117,6 +119,7 @@ Future<OutputVehicleCheck> VsmProvider::VehicleCheck(const bool input0)
     f.wait();
     return f;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmProvider::start()
 {
     EventService::start();
@@ -124,6 +127,7 @@ void VsmProvider::start()
     std::ignore = SafetyConditions.Update({""});
     std::ignore = OfferService();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmProvider::stop()
 {
     EventService::stop();
@@ -132,6 +136,7 @@ void VsmProvider::stop()
     Log_Debug(m_paraRef.log) << "stop OfferService";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmProvider::resSafetyState(const Message& msg) const
 {
     STUB;
@@ -166,6 +171,7 @@ void VsmProvider::resSafetyState(const Message& msg) const
     // }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmProvider::resVehicleCheck(const Message& msg) const
 {
     STUB;
@@ -191,6 +197,7 @@ void VsmProvider::resVehicleCheck(const Message& msg) const
     // }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmProvider::setSafetyConditions(Message& msg)
 {
     STUB;

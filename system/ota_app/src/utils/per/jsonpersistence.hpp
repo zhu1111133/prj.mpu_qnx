@@ -72,6 +72,11 @@ private:
     std::shared_ptr<JSONConfiguration> m_config{nullptr};
     String m_name;
     JsonType m_type;
+
+private:
+    Bool saveConfigToFile() const;
+
+    
 };
 
 }  // namespace per

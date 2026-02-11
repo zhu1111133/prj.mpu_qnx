@@ -193,6 +193,14 @@ SECTIONS
     _dram0_data_end = ABSOLUTE(.);
   } >dram0_0_seg :dram0_0_phdr
 
+  .stl.data : ALIGN(4)
+  {
+    _stl_data_start = ABSOLUTE(.);
+    *(.stl.data)
+    . = ALIGN (4);
+    _stl_data_end = ABSOLUTE(.);
+  } >dram0_0_seg :dram0_0_phdr
+
   .dram0.bss (NOLOAD) : ALIGN(8)
   {
     . = ALIGN (8);
@@ -548,6 +556,22 @@ SECTIONS
     _sram_text_end = ABSOLUTE(.);
   } >sram22_seg :sram22_phdr
 
+  .stl.text : ALIGN(4)
+  {
+    _stl_text_start = ABSOLUTE(.);
+    *(.stl.literal .stl.text)
+    . = ALIGN (4);
+    _stl_text_end = ABSOLUTE(.);
+  } >sram22_seg :sram22_phdr
+
+  .stl.poc.text : ALIGN(4)
+  {
+    _stl_poc_text_start = ABSOLUTE(.);
+    *(.stl.poc.literal .stl.poc.text)
+    . = ALIGN (4);
+    _stl_poc_text_end = ABSOLUTE(.);
+  } >sram22_seg :sram22_phdr
+
   .text : ALIGN(4)
   {
     _stext = .;
@@ -769,6 +793,14 @@ SECTIONS
     *(.noncached.literal .noncached.text)
     . = ALIGN (4);
     _noncached_text_end = ABSOLUTE(.);
+  } >noncached_2_seg :noncached_2_phdr
+
+  .stl.noncached.text : ALIGN(4)
+  {
+    _stl_noncached_text_start = ABSOLUTE(.);
+    *(.stl.noncached.literal .stl.noncached.text)
+    . = ALIGN (4);
+    _stl_noncached_text_end = ABSOLUTE(.);
   } >noncached_2_seg :noncached_2_phdr
 
   .noncached.data : ALIGN(4)

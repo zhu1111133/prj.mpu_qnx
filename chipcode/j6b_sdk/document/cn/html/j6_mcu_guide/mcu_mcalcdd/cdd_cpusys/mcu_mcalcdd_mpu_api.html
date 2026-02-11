@@ -530,6 +530,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -850,7 +857,7 @@ Instance);</p></td>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>Instance</p></td>
-<td><p>represensts Which MPU
+<td><p>represents Which MPU
 controller to
 be configured</p></td>
 </tr>
@@ -867,7 +874,9 @@ be configured</p></td>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td></td>
+<td><p>E_OK: MPU init OK</p>
+<p>E_NOT_OK: MPU init failed</p>
+</td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>just check MPU constroller
@@ -912,7 +921,7 @@ Instance);</p></td>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>Instance</p></td>
-<td><p>represensts Which MPU
+<td><p>represents Which MPU
 controller to
 be deinit</p></td>
 </tr>
@@ -929,7 +938,9 @@ be deinit</p></td>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td></td>
+<td><p>E_OK: MPU deinit OK</p>
+<p>E_NOT_OK: MPU deinit failed</p>
+</td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>just check MPU constroller
@@ -974,7 +985,7 @@ Instance);</p></td>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>Instance</p></td>
-<td><p>represensts Which MPU
+<td><p>represents Which MPU
 controller to
 be enable</p></td>
 </tr>
@@ -991,10 +1002,12 @@ be enable</p></td>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td></td>
+<td><p>E_OK: MPU controller enable OK</p>
+<p>E_NOT_OK: MPU controller enable failed</p>
+</td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>this will enalbe MPU Controller</p></td>
+<td colspan="2"><p>this will enable MPU Controller</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
 via</strong></p></td>
@@ -1035,7 +1048,7 @@ Instance);</p></td>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>Instance</p></td>
-<td><p>represensts Which MPU
+<td><p>represents Which MPU
 controller to
 be enable</p></td>
 </tr>
@@ -1052,7 +1065,9 @@ be enable</p></td>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td></td>
+<td><p>E_OK: MPU controller disable OK</p>
+<p>E_NOT_OK: MPU controller disable failed</p>
+</td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>this will disable MPU Controller</p></td>
@@ -1097,7 +1112,7 @@ uint8 RegionIndex);</p></td>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>Instance</p></td>
-<td><p>represensts Which MPU
+<td><p>represents Which MPU
 controller to
 be configured</p></td>
 </tr>
@@ -1121,7 +1136,9 @@ be configured</p></td>
 <tr class="row-even"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td></td>
+<td><p>E_OK: MPU region enable OK</p>
+<p>E_NOT_OK: MPU region enable failed</p>
+</td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>this will enable the MPU Controller’s
@@ -1167,7 +1184,7 @@ uint8 RegionIndex);</p></td>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>Instance</p></td>
-<td><p>represensts Which MPU
+<td><p>represents Which MPU
 controller to
 be configured</p></td>
 </tr>
@@ -1191,7 +1208,9 @@ be configured</p></td>
 <tr class="row-even"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td></td>
+<td><p>E_OK: MPU region disable OK</p>
+<p>E_NOT_OK: MPU region disable failed</p>
+</td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>this will disable the MPU Controller’s
@@ -1216,7 +1235,7 @@ Name</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td><p>Std_ReturnType
-MPU_DisableRegion(
+MPU_SetRegionAddr(
 MPU_Controller
 Instance,
 uint8 RegionIndex,
@@ -1239,7 +1258,7 @@ uint32 EndAddr );</p></td>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>Instance</p></td>
-<td><p>represensts Which MPU
+<td><p>represents Which MPU
 controller to
 be configured</p></td>
 </tr>
@@ -1275,7 +1294,9 @@ region</p></td>
 <tr class="row-even"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td></td>
+<td><p>E_OK: set region addr OK</p>
+<p>E_NOT_OK: set region addr failed</p>
+</td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>this will set the range of the MPU Controller’s
@@ -1321,7 +1342,7 @@ MPU_Access_Permission AP);</p></td>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>Instance</p></td>
-<td><p>represensts Which MPU
+<td><p>represents Which MPU
 controller to
 be configured</p></td>
 </tr>
@@ -1351,7 +1372,9 @@ the region</p></td>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td></td>
+<td><p>E_OK: set region access permission OK</p>
+<p>E_NOT_OK: set region access permission failed</p>
+</td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>this will set the access permission of
@@ -1397,7 +1420,7 @@ AttrIndex AttrNum);</p></td>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>Instance</p></td>
-<td><p>represensts Which MPU
+<td><p>represents Which MPU
 controller to
 be configured</p></td>
 </tr>
@@ -1427,7 +1450,9 @@ use</p></td>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td></td>
+<td><p>E_OK: select attr for region  OK</p>
+<p>E_NOT_OK: select attr for region failed</p>
+</td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>this will set the attribute index for
@@ -1473,7 +1498,7 @@ MPU_Shareability SH);</p></td>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>Instance</p></td>
-<td><p>represensts Which MPU
+<td><p>represents Which MPU
 controller to
 be configured</p></td>
 </tr>
@@ -1503,7 +1528,9 @@ for the region</p></td>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td></td>
+<td><p>E_OK: set region shareability OK</p>
+<p>E_NOT_OK: set region shareability failed</p>
+</td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>this will set the shareability attribute for
@@ -1549,7 +1576,7 @@ MPU_Execute EX);</p></td>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>Instance</p></td>
-<td><p>represensts Which MPU
+<td><p>represents Which MPU
 controller to
 be configured</p></td>
 </tr>
@@ -1579,7 +1606,9 @@ for the region</p></td>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td></td>
+<td><p>E_OK: set region executable OK</p>
+<p>E_NOT_OK: set region executable OK failed</p>
+</td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>this will set the executable attribute for
@@ -1625,7 +1654,7 @@ DumpData *OutData);</p></td>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>Instance</p></td>
-<td><p>represensts Which MPU
+<td><p>represents Which MPU
 controller to
 be configured</p></td>
 </tr>
@@ -1643,7 +1672,9 @@ dump</p></td>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td></td>
+<td><p>E_OK: dump OK</p>
+<p>E_NOT_OK: dump failed failed</p>
+</td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>this will dump the data from MPU

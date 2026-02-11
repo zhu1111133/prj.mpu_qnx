@@ -11,7 +11,7 @@ The directory tree based on the software SDK is defined as follows.
     :widths: 5, 10, 10, 10, 10, 15
 
     "efuse", "efuse", "efuse", "Key saved at: EfuseDir/efuse_keyregion.json", "Replace the key content specified in efuse_keyregion.json", "provision_tool upgrade, can only be upgraded once"
-    "keyimage", "flash", "keyimage partition", "KmDir/keyimage_tools/key_image.json", "Replace the key files specified in key_image.json", "OTA upgrade, unlimited times"
+    "keyimage", "flash", "keyimage partition", "KimgDir/keyimage_tools/key_image.json", "Replace the key files specified in key_image.json", "OTA upgrade, unlimited times"
     "flash_key", "flash", "fpt partition", "BdDir/ota_p256_public.pem", "Replace ota_p256_public.pem", "fastboot upgrade, unlimited times"
     "code key", "emmc", "uboot, optee source code", "uboot/;optee/", "Directly modify the defined key content in the source code", "OTA upgrade, unlimited times"
     "build system", "NA", "NA", "BdDir/", "Replace key files under the keys/ directory", "NA"
@@ -21,28 +21,19 @@ The directory tree based on the software SDK is defined as follows.
 
 	# efuse key save path: EfuseDir
 	EfuseDir=tools/misc_tools/provision_tool/efusemap_parse_tool/
+	# keyimage code save path: KimgDir
+	KimgDir=build_tools/hobot_tools/keyimage_tools/
 	# keyimage key save path: KmDir
-	KmDir=build_tools/hobot_tools/keyimage_tools/
+	KmDir=device/horizon/j6/secure_keys_files/keyimage/
 	# build system key save path: BdDir
 	BdDir=build_tools/hobot_tools/keys
+	# provision efuse map: EfuseMapDir
+	EfuseMapDir=tools/misc_tools/provision_tool/efusemap_parse_tool
 
 It is worth noting that derived keys are a special kind of key automatically derived and stored in SRAM by the HSM each time it boots. More details will be introduced later.
 
 All Key List
 ==============================================================================================================
-
-The directory tree based on the software SDK is defined as follows.
-
-.. code:: shell
-
-	# efuse key save path: EfuseDir
-	EfuseDir=tools/misc_tools/provision_tool/efusemap_parse_tool/
-	# keyimage key save path: KmDir
-	KmDir=build_tools/hobot_tools/keyimage_tools/
-	# build system key save path: BdDir
-	BdDir=build_tools/hobot_tools/keys
-	# provision efuse map: EfuseMapDir
-	EfuseMapDir=tools/misc_tools/provision_tool/efusemap_parse_tool
 
 General Key List
 ---------------------------------------------------------------
@@ -65,31 +56,31 @@ The same symmetric key may correspond to different usage scenarios, thus belongi
     :header: "No.", "Name and Meaning", "Key Category", "Key Location", "Usage Scenario", "Replacement Method", "Associated Key Location"
     :widths: 5, 15, 10, 10, 10, 10, 10
 
-    "1", "1.aes128: indicates the first AES128-type key, uniquely stored in the build system", "efuse", "EfuseDir/efuse_keyregion.json: part of HUK keys (128-bit)", "HSM boot: derives huk2/huk3 based on the HUK key", "Replace using the provisioning tool", "NA"
-    "2", "2.aes128.repeat: indicates the second AES128-type key, stored redundantly in different locations within the build system", "efuse", "EfuseDir/efuse_keyregion.json: part of the KTK keys (128-bit)", "OTA: decrypts Keyimage", "Replace using the provisioning tool", "BdDir/header_keyimage_aes128_ohp.key"
-    "3", "3.aes128: indicates the third AES128-type key, uniquely stored in the build system", "efuse", "EfuseDir/efuse_keyregion.json: secure_csight_auth_passwd(128bit)", "Secure debug: debug permission authentication", "Replace using the provisioning tool", "NA"
+    "1", "1.aes128: indicates the first AES128-type key, part of HUK keys (128-bit), uniquely stored in the build system", "efuse", "EfuseDir/efuse_keyregion.json", "HSM boot: derives huk2/huk3 based on the HUK key", "Replace using the provisioning tool", "NA"
+    "2", "2.aes128.repeat: indicates the second AES128-type key, part of the KTK keys (128-bit), stored redundantly in different locations within the build system", "efuse", "EfuseDir/efuse_keyregion.json", "OTA: decrypts Keyimage", "Replace using the provisioning tool", "BdDir/header_keyimage_aes128_ohp.key"
+    "3", "3.aes128: indicates the third AES128-type key, secure_csight_auth_passwd(128bit), uniquely stored in the build system", "efuse", "EfuseDir/efuse_keyregion.json", "Secure debug: debug permission authentication", "Replace using the provisioning tool", "NA"
     "4", "1.aes256.repeat: indicates the first AES256-type key, redundantly stored in different locations within the build system", "keyimage", "KmDir/sym/AES_256_for_sbl_in_keyimage.txt", "Secure boot: HSM uses this key to decrypt the SBL image", "Replace target key file", "BdDir/header_sbl_aes256.key"
     "5", "5.aes256.na: indicates the fifth AES256-type key, uniquely stored in the build system", "keyimage", "KmDir/sym/AES_256_for_kimg_in_kimgheader.txt", "NA: currently unused, can be deleted", "NA", "NA"
     "6", "6.aes256.na: indicates the sixth AES256-type key, uniquely stored in the build system", "keyimage", "KmDir/sym/AES_256_for_bpu_in_keyimage.txt", "NA: currently unused, can be deleted", "NA", "NA"
     "7", "1.ecc.x509: indicates the first ECC-type X.509 certificate", "keyimage", "KmDir/ca/CERT_EC_P256_ROOT_for_host.der", "Secure debug: debug permission authentication", "Replace target key file", "Customer server"
     "8", "1.eccp256.priv: indicates the first ECCP256-type public-private key pair", "keyimage", "KmDir/ecc/EC_P256_for_host_secureboot_verity.pem", "Secure boot: SBL uses this public key to verify the signature of the next-level image", "Replace target key file", "BdDir/ia_p256_private.pem"
-    "9", "3.eccp256.na: indicates the third ECCP256-type key", "keyimage", "KmDir/ecc/EC_P256_for_hsm_keyimage_verity.txt", "NA: currently unused, can be deleted", "NA", "NA"
+    "9", "3.eccp256.na: indicates the third ECCP256-type key", "keyimage", "KmDir/ecc/EC_P256_for_hsm_keyimage_verity.pem", "NA: currently unused, can be deleted", "NA", "NA"
     "10", "1.rsa4096.priv: indicates the first RSA4096-type private key", "keyimage", "KmDir/rsa/RSA_4096_priv_for_securestorageTest.pem", "Acore Secure storage: decrypts secondary KEK", "Replace target key file", "Customer server: encrypts secondary KEK"
     "11", "1.rsa2048.priv: indicates the first RSA2048-type private key, which is also stored in the OP-TEE code", "keyimage", "KmDir/rsa/RSA_2048_priv_for_ta_verify.pem", "Load TA: verifies TA signature", "Replace target key file", "optee/keys/default_ta.pem"
-    "12", "2.aes256.repeat: indicates the second AES256-type key, stored redundantly in different locations in the build system", "keyimage", "KmDir/sym/AES_256_for_loadta_in_keyimage.txt", "Load TA: decrypts TA", "Replace target key file", "optee/ta/arch/arm/link.mk:TA_ENC_KEY"
+    "12", "2.aes256.repeat: indicates the second AES256-type key, stored redundantly in different locations in the build system", "keyimage", "KmDir/sym/AES_256_for_loadta_in_keyimage.txt", "Load TA: decrypts TA", "Replace target key file", "optee/ta/arch/arm/link.mk"
     "13", "3.aes256.repeat: indicates the third AES256-type key, stored redundantly in different locations in the build system", "keyimage", "KmDir/sym/AES_256_for_efusemap_in_keyimage.txt", "Provision: decrypts efuse_map.bin", "Replace target key file", "EfuseMapDir/efusemap_pack.py"
     "14", "4.aes256: indicates the fourth AES256-type key, uniquely stored in the build system", "keyimage", "KmDir/sym/AES_256_for_keystore_in_keyimage.txt", "Mcu key storage: protects keys injected on the MCU side", "Replace target key file", "NA"
-    "15", "3.aes256.repeat: indicates the third AES256-type key, stored redundantly in different locations in the build system", "code key", "EfuseMapDir/efusemap_pack.py:main", "build: encrypts efuse_map.bin", "Replace target key", "KmDir/sym/AES_256_for_efusemap_in_keyimage.txt"
-    "16", "2.rsa2048.pub: indicates the second RSA2048-type public key", "code key", "optee/ta/hb_secure_save/hb_customer_key.c: root_pub_key", "Acore Secure storage: securely stores the secondary signature verification public key", "Replace target key", "Customer server: signs the secondary public key"
-    "17", "2.aes256.repeat: indicates the second AES256-type key, stored redundantly in different locations in the build system", "code key", "optee/ta/arch/arm/link.mk:TA_ENC_KEY", "Load TA: TA encryption", "Replace target key", "KmDir/sym/AES_256_for_loadta_in_keyimage.txt"
+    "15", "3.aes256.repeat: indicates the third AES256-type key, stored redundantly in different locations in the build system", "code key", "EfuseMapDir/efusemap_pack.py", "build: encrypts efuse_map.bin", "Replace target key", "KmDir/sym/AES_256_for_efusemap_in_keyimage.txt"
+    "16", "2.rsa2048.pub: indicates the second RSA2048-type public key", "code key", "optee/ta/hb_secure_save/hb_customer_key.c", "Acore Secure storage: securely stores the secondary signature verification public key", "Replace target key", "Customer server: signs the secondary public key"
+    "17", "2.aes256.repeat: indicates the second AES256-type key, stored redundantly in different locations in the build system", "code key", "optee/ta/arch/arm/link.mk", "Load TA: TA encryption", "Replace target key", "KmDir/sym/AES_256_for_loadta_in_keyimage.txt"
     "18", "1.rsa2048.priv: indicates the first RSA2048-type private key, which is also stored in the build system", "code key", "optee/keys/default_ta.pem", "Load TA: TA signing", "Replace target key", "KmDir/rsa/RSA_2048_priv_for_ta_verify.pem"
-    "19", "2.rsa4096.pub: indicates the second RSA4096-type public key, with the private key stored at a different location in the build system", "code key", "uboot/common/spl/hb_sec_boot.c: avb_root_pub", "Secure boot: SPL verifies the signature of the next-level image", "Replace target key", "BdDir/spl_rsa_common_img_priv.pem"
-    "20", "2.aes128.repeat: indicates the second AES128-type key, stored redundantly in different locations in the build system", "build system", "BdDir/header_keyimage_aes128_ohp.key", "Encrypts keyimage in OTA package (lc>=ohp)", "NA (cannot be replaced)", "EfuseDir/efuse_keyregion.json: KTK partial key"
+    "19", "2.rsa4096.pub: indicates the second RSA4096-type public key, with the private key stored at a different location in the build system", "code key", "uboot/common/spl/hb_sec_boot.c", "Secure boot: SPL verifies the signature of the next-level image", "Replace target key", "BdDir/spl_rsa_common_img_priv.pem"
+    "20", "2.aes128.repeat: indicates the second AES128-type key, stored redundantly in different locations in the build system", "build system", "BdDir/header_keyimage_aes128_ohp.key", "Encrypts keyimage in OTA package (lc>=ohp)", "NA (cannot be replaced)", "EfuseDir/efuse_keyregion.json"
     "21", "4.aes128.0: indicates the fourth AES128-type all-zero key", "build system", "BdDir/header_keyimage_aes128.key", "build: encrypts keyimage in OTA package (lc<ohp) (all zeros)", "NA (cannot be replaced)", "NA"
     "22", "5.aes128.0: indicates the fifth AES128-type all-zero key", "build system", "BdDir/header_keyimage_r_aes128.key", "build: encrypts keyimage in recovery software (all zeros)", "Replace target key file", "The key contained in the keyimage of recovery must be distinguished from the keys in the primary and backup partitions to avoid key leakage risk"
     "23", "1.aes256.repeat: indicates the first AES256-type key, stored redundantly in different locations in the build system", "build system", "BdDir/header_sbl_aes256.key", "build: encrypts the SBL image", "Replace target key file", "KmDir/sym/AES_256_for_sbl_in_keyimage.txt"
     "24", "1.eccp256.priv: indicates the first ECCP256-type private key", "build system", "BdDir/ia_p256_private.pem", "build: signs autosar/spl", "Replace target key file", "KmDir/ecc/EC_P256_for_host_secureboot_verity.pem"
-    "25", "2.rsa4096.priv: indicates the second RSA4096-type private key, with the public key stored in different locations in the build system", "build system", "BdDir/spl_rsa_common_img_priv.pem", "build: signs uboot/optee, etc.", "Replace target key file", "uboot/common/spl/hb_sec_boot.c: avb_root_pub"
+    "25", "2.rsa4096.priv: indicates the second RSA4096-type private key, with the public key stored in different locations in the build system", "build system", "BdDir/spl_rsa_common_img_priv.pem", "build: signs uboot/optee, etc.", "Replace target key file", "uboot/common/spl/hb_sec_boot.c"
     "26", "2.eccp256.priv: indicates the second ECCP256-type private key", "build system", "BdDir/ota_p256_private.pem", "build: signs OTA package", "Replace target key file", "BdDir/ota_p256_public.pem"
     "27", "2.eccp256.pub: indicates the second ECCP256-type public key", "flash key", "BdDir/ota_p256_public.pem", "Ota: verifies OTA package signature", "Replace target key file", "BdDir/ota_p256_private.pem"
 
@@ -248,7 +239,7 @@ KeyOwner indicates the core to which the key belongs.
 
     "HSM", "1", "Key belonging to HSM"
     "MCU", "2", "Key belonging to MCU"
-    "A78", "4", "Key belonging to Main A78"
+    "Acore", "4", "Key belonging to Main Acore"
 
 Key Slot Usage Overview
 ======================================================================================================================
@@ -288,7 +279,7 @@ FlashKey Replacement Procedure
 .. code:: shell
 
     cd j6/build_tools/hobot_tools/flashkey_tools
-    ./flashkeypack.py j6e_image_layout_flash_key.xml
+    ./flashkeypack.py j6_image_layout_flash_key.xml
 
 
 The ``flash_key.pkg`` file will be generated under the ``j6/build_tools/hobot_tools`` directory.
@@ -306,7 +297,7 @@ The Secure Boot process involves numerous images, each corresponding to encrypti
 
 IVT
 -----
-The IVT uses a derived key from HCK—HCK4. The storage path for the HCK used to encrypt the IVT is ``{sdk_dir}/device/horizon/j6/secure_keys_files/hpack/keys/efusekey/efuse_hck.key``. For decrypting the IVT, the derived HCK key from the eFuse is used, which corresponds to the ``HCK Region`` field in the eFuse. For specific details, refer to :doc:`Introduction to the Provision Tool <../provision/j6_security_provision-tool_qnx>`.
+The IVT uses a derived key from HCK—HCK4. The storage path for the HCK used to encrypt the IVT is ``{sdk_dir}/device/horizon/j6/secure_keys_files/hpack/keys/efusekey/efuse_hck.key``. For decrypting the IVT, the derived HCK key from the eFuse is used, which corresponds to the ``HCK Region`` field in the eFuse. For specific details, refer to :doc:`Introduction to the Provision Tool <../provision/j6_security_provision-tool_qnx_en>`.
 ``{sdk_dir}/device/horizon/j6/secure_keys_files/hpack/keys/efusekey/efuse_hck.key`` The replacement method is as follows:
 
 .. code:: shell
@@ -314,7 +305,7 @@ The IVT uses a derived key from HCK—HCK4. The storage path for the HCK used to
     cd device/horizon/j6
     echo "e41d e384 0bd9 f973 244f 0b7b 535d 01c7" | xxd -r -p > secure_keys_files/hpack/keys/efusekey/efuse_hck.key
 
-efuse map file is ``{sdk_dir}/device/horizon/j6/secure_keys_files/efuse/j6p_efuse_keyregion.json`` , replace ``HCKRegion`` as follows: 
+efuse map file is ``{sdk_dir}/device/horizon/j6/secure_keys_files/efuse/efuse_keyregion.json`` , replace ``HCKRegion`` as follows: 
 
 .. code:: shell
 

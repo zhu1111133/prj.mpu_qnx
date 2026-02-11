@@ -516,6 +516,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -610,9 +617,9 @@
 <li><p>COMMON：COMMON模块包含所有MCAL模块所需的通用文件或者定义。</p></li>
 <li><p>DET：DET 模块用于启用开发错误检测。使用的 API 函数是 Det_ReportError()。开发错误检测的激活或者停用可使用Wdg Dev Error Detection配置参数进行配置。</p></li>
 <li><p>RESOURCE：RESOURCE模块用于选择微控制器衍生产品。</p></li>
-<li><p>Os：Os模块用于操作系统配置。RTD模块需要Os来检索应用信息。</p></li>
-<li><p>MCU：MCU 驱动程序为其他 RTD 软件模块所需的基本微控制器初始化、关断功能、复位和微控制器特定功能提供服务。在使用 WDG 驱动程序之前，需要初始化时钟</p></li>
-<li><p>GPT: GPT驱动程序可以为其他RTD软件模块提供定时器功能。当使用外部定时器喂狗的模式时，需要调用GPT模块的相关接口。</p></li>
+<li><p>Os：Os模块用于操作系统配置。驱动模块需要Os来检索应用信息。</p></li>
+<li><p>MCU：MCU 驱动程序为其他驱动软件模块所需的基本微控制器初始化、关断功能、复位和微控制器特定功能提供服务。在使用 WDG 驱动程序之前，需要初始化时钟</p></li>
+<li><p>GPT: GPT驱动程序可以为其他驱动软件模块提供定时器功能。当使用外部定时器喂狗的模式时，需要调用GPT模块的相关接口。</p></li>
 </ul>
 </section>
 <section id="id4">
@@ -625,7 +632,7 @@
 <ul class="simple">
 <li><p>McalCdd\Wdg\inc\Wdg_Lld.h</p></li>
 <li><p>McalCdd\Wdg\src\Wdg_Lld.c</p></li>
-<li><p>McalCdd\Wdg\src\Wdg_Prv.h</p></li>
+<li><p>McalCdd\Wdg\inc\Wdg_Prv.h</p></li>
 <li><p>McalCdd\Wdg\src\Wdg_Common.c</p></li>
 </ul>
 </section>
@@ -639,29 +646,29 @@
 <li><p>McalCdd\Wdg\src\Wdg3.c</p></li>
 <li><p>McalCdd\Wdg\src\Wdg4.c</p></li>
 <li><p>McalCdd\Wdg\inc\Wdg0.h</p></li>
-<li><p>McalCdd\Wdg\src\Wdg1.h</p></li>
-<li><p>McalCdd\Wdg\src\Wdg2.h</p></li>
-<li><p>McalCdd\Wdg\src\Wdg3.h</p></li>
-<li><p>McalCdd\Wdg\src\Wdg4.h</p></li>
+<li><p>McalCdd\Wdg\inc\Wdg1.h</p></li>
+<li><p>McalCdd\Wdg\inc\Wdg2.h</p></li>
+<li><p>McalCdd\Wdg\inc\Wdg3.h</p></li>
+<li><p>McalCdd\Wdg\inc\Wdg4.h</p></li>
 </ul>
 </section>
 <section id="eb">
 <h4 id="eb"><span class="section-number">3.13.2.3.1.3. </span>EB配置项生成的文件<a class="headerlink" href="#eb" title="Link to this heading">¶</a></h4>
 <p>以下文件由配置工具自动生成，用于定义各个宏的开关等配置信息：</p>
 <ul class="simple">
-<li><p>Config\McalCdd\gen\inc\Wdg_Cfg_Defines.h</p></li>
-<li><p>Config\McalCdd\gen\inc\Wdg_Cfg.h</p></li>
-<li><p>Config\McalCdd\gen\inc\Wdg0_PBCfg.h</p></li>
-<li><p>Config\McalCdd\gen\inc\Wdg1_PBCfg.h</p></li>
-<li><p>Config\McalCdd\gen\inc\Wdg2_PBCfg.h</p></li>
-<li><p>Config\McalCdd\gen\inc\Wdg3_PBCfg.h</p></li>
-<li><p>Config\McalCdd\gen\inc\Wdg4_PBCfg.h</p></li>
-<li><p>Config\McalCdd\gen\src\Wdg_Cfg.c</p></li>
-<li><p>Config\McalCdd\gen\src\Wdg0_PBcfg.c</p></li>
-<li><p>Config\McalCdd\gen\src\Wdg1_PBcfg.c</p></li>
-<li><p>Config\McalCdd\gen\src\Wdg2_PBcfg.c</p></li>
-<li><p>Config\McalCdd\gen\src\Wdg3_PBcfg.c</p></li>
-<li><p>Config\McalCdd\gen\src\Wdg4_PBcfg.c</p></li>
+<li><p>Config\McalCdd\gen\Wdg\inc\Wdg_Cfg_Defines.h</p></li>
+<li><p>Config\McalCdd\gen\Wdg\inc\Wdg_Cfg.h</p></li>
+<li><p>Config\McalCdd\gen\Wdg\inc\Wdg0_PBCfg.h</p></li>
+<li><p>Config\McalCdd\gen\Wdg\inc\Wdg1_PBCfg.h</p></li>
+<li><p>Config\McalCdd\gen\Wdg\inc\Wdg2_PBCfg.h</p></li>
+<li><p>Config\McalCdd\gen\Wdg\inc\Wdg3_PBCfg.h</p></li>
+<li><p>Config\McalCdd\gen\Wdg\inc\Wdg4_PBCfg.h</p></li>
+<li><p>Config\McalCdd\gen\Wdg\src\Wdg_Cfg.c</p></li>
+<li><p>Config\McalCdd\gen\Wdg\src\Wdg0_PBcfg.c</p></li>
+<li><p>Config\McalCdd\gen\Wdg\src\Wdg1_PBcfg.c</p></li>
+<li><p>Config\McalCdd\gen\Wdg\src\Wdg2_PBcfg.c</p></li>
+<li><p>Config\McalCdd\gen\Wdg\src\Wdg3_PBcfg.c</p></li>
+<li><p>Config\McalCdd\gen\Wdg\src\Wdg4_PBcfg.c</p></li>
 </ul>
 <p>gen目录名称会根据实际调整</p>
 </section>
@@ -670,7 +677,7 @@
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.13.2.4. </span>描述<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <p>WDG驱动提供符合AUTOSAR标准的API接口和配置数据类型，同时，也会调用lowlevel driver提供的接口实现对WDG的操作。WDG STL服务于功能安全需求，为Safetylib提供Fusa接口。</p>
-<img alt="../../../_images/image158.png" class="align-center" src="../../../_images/image158.png"/>
+<img alt="../../../_images/image150.png" class="align-center" src="../../../_images/image150.png"/>
 </section>
 </section>
 

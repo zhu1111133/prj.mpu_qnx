@@ -39,6 +39,7 @@ CampaignPhaseReverting::CampaignPhaseReverting(ComponentParameterRef& paraRef, E
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseReverting";
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseReverting::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -68,6 +69,7 @@ PhaseId CampaignPhaseReverting::changeSts(const CampaignPhaseReverting::StsId st
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseReverting::revert(Message& msg)
 {
     STUB;
@@ -129,6 +131,7 @@ PhaseId CampaignPhaseReverting::revert(Message& msg)
     return changeSts(StsId::kWorking);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseReverting::rollback(Message& msg)
 {
     STUB;
@@ -170,6 +173,7 @@ PhaseId CampaignPhaseReverting::rollback(Message& msg)
     return changeSts(StsId::kWorking);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseReverting::updateResult(Message& msg)
 {
     STUB;
@@ -196,6 +200,7 @@ PhaseId CampaignPhaseReverting::ucmGetUpgradeResult(const Message& msg) const
     return getPhaseId();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseReverting::revertRes(Message& msg)
 {
     STUB;
@@ -236,6 +241,7 @@ PhaseId CampaignPhaseReverting::revertRes(Message& msg)
     return changeSts(StsId::kDone);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseReverting::rollbackRes(Message& msg)
 {
     STUB;

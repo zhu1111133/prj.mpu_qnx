@@ -38,28 +38,28 @@
 }
 #endif
 /* reg macro */
-static inline uint32_t DP_VMASK(uint32_t mask, int32_t offs) {
+static inline uint32_t TX_DP_VMASK(uint32_t mask, int32_t offs) {
 	return ((mask) << (uint32_t)(offs));
 }
-static inline int32_t DP_REG2V(uint32_t regv, uint32_t mask, int32_t offs) {
+static inline int32_t TX_DP_REG2V(uint32_t regv, uint32_t mask, int32_t offs) {
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	return (int32_t)(((regv) >> (uint32_t)(offs)) & (mask)); /* PRQA S 4394 */
 }
-static inline uint32_t DP_V2REG(int32_t val, uint32_t mask, int32_t offs) {
+static inline uint32_t TX_DP_V2REG(int32_t val, uint32_t mask, int32_t offs) {
 	return (((uint32_t)(val) & (mask)) << (uint32_t)(offs));
 }
-static inline uint32_t mipi_getreg(const volatile void __iomem *iomem, uint32_t offs) {
+static inline uint32_t mipi_tx_getreg(const volatile void __iomem *iomem, uint32_t offs) {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	return (readl((const volatile void __iomem *)(&(((const volatile uint8_t __iomem *)iomem)[offs])))); /* PRQA S ALL */ /* linux macro */
 }
-static inline void mipi_putreg(const volatile void __iomem *iomem, uint32_t offs, uint32_t val) {
+static inline void mipi_tx_putreg(const volatile void __iomem *iomem, uint32_t offs, uint32_t val) {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11_8_02
 	writel(val, (volatile void __iomem *)(&(((const volatile uint8_t __iomem *)iomem)[offs]))); /* PRQA S ALL */ /* linux macro */
 }
 /* version judge */
-static inline int32_t MIPI_VERSION_GE(const volatile void __iomem *iomem, uint32_t v) {
-	return (mipi_getreg(iomem, 0U) >= v) ? 1 : 0;
+static inline int32_t MIPI_TX_VERSION_GE(const volatile void __iomem *iomem, uint32_t v) {
+	return (mipi_tx_getreg(iomem, 0U) >= v) ? 1 : 0;
 }
 enum {
 	MIPI_CSI_TX_TYPE = 0,

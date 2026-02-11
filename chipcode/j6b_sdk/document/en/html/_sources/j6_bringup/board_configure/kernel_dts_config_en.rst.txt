@@ -1,15 +1,15 @@
-Definition and adaptation of System dts
+Definition And Adaptation Of System DTS
 **************************************************
 
-$TOPDIR/hbbin/qnxdts/hobot-j6b-soc.dtsi is our basic configuration for the J6B chip, which can be quoted and then modified for the required parts, and you can refer to the existing single board as follows:
+$TOPDIR/hbbin/qnxdts/hobot-j6b-soc.dtsi is our basic configuration for the J6B SoC, which can be included and then customized for specific requirements, and you can refer to the existing single board as follows:
 
 .. code:: bash
 
-	/dts-v1/;
+    /dts-v1/;
 
-	#include "hobot-j6b-soc.dtsi"
+    #include "hobot-j6b-soc.dtsi"
 
-	...
+    ...
     &video_port0{
         status = "okay";
         io-ext-reset-hog {

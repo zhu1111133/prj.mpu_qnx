@@ -37,7 +37,9 @@ EXAMPLES:
     bash ota_bosch_pack.sh -O mcu_signed  # Generate HR OTA packages as (mcu_signed.zip), then renamed with (all_in_one_signed.zip) and pack as Bosch OTA package (Update.zip)
 
 Trouble shooting:
-    1. ImportError: No module named 'xxxx' -> Try to install the missing module by command like 'pip install xxxx'
+    1. ImportError: No module named 'zstandard' -> Try to install the missing module by command like 'pip install zstandard'
+    2. ImportError: No module named 'progressbar' -> Try to install the missing module by command like 'pip install progressbar'
+    3. ImportError: No module named 'fastecdsa' -> Try to install the missing module by command like 'pip install fastecdsa'
     
 EOF
     exit 1

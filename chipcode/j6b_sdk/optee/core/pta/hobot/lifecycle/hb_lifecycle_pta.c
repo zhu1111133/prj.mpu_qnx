@@ -71,7 +71,7 @@ static TEE_Result hobot_debugctrl_read(uint32_t types,
 		EMSG("%s %d:entry type error!! types %d\n", __func__, __LINE__, types);
 		return TEE_ERROR_BAD_PARAMETERS;
 	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	debugctrl_vaddr = core_mmu_add_mapping(MEM_AREA_IO_SEC, APB_REG_DEBUG_CTRL, 4);
 	params[0].value.a = *debugctrl_vaddr;
 	return res;

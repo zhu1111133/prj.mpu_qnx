@@ -1,0 +1,21 @@
+MIPI TX Verification
+**********************
+
+
+The system currently supports loopback for deserializer scenarios using MAX96717, which can be used directly. For details, refer to: :ref:`display sample Run <display sample run>`.
+
+MAX96717
+===========
+
+IDU0->TX0->MAX96717->MAX96724->RX4:
+
+.. code:: bash
+
+	# IDU0->TX0->MAX96717->MAX96724->RX4 Loopback 1080P@30 case:
+	/app/sample/S83_Sample/S83E04_Module/display_sample/script/display_sample.sh evm_plus_loopback_sample_tx0
+
+
++--------------------------------------------------------------------------+
+| For any new deserializer support, refer to the existing cases above, add |
+| corresponding TX verification cases, and then invoke the test.           |
++--------------------------------------------------------------------------+

@@ -6,7 +6,7 @@
 #include "vpf_ioctl.h"
 #include "vpf_log.h"
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-static hbn_version_t g_vin_node_version = { 1, 5 };
+static hbn_version_t g_vin_node_version = { 1, 6 };
 
 /**
  * @NO{S10E01C03U}

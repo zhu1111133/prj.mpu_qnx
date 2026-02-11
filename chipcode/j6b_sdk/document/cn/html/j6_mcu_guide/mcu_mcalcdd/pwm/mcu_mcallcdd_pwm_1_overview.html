@@ -510,6 +510,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -663,23 +670,23 @@
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.6.2.3.2. </span>文件关系图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/File.png" class="align-center" src="../../../_images/File.png"/>
+<img alt="../../../_images/File1.png" class="align-center" src="../../../_images/File1.png"/>
 </section>
 </section>
 <section id="id7">
 <h2 id="id7"><span class="section-number">3.6.2.4. </span>描述<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
 <p>为PWM用户提供通用API接口定义，底层实现硬件操作API，驱动程序提供了初始化和控制微控制器内部PWM(脉宽调制)的功能。
 PWM模块产生可变脉冲宽度的脉冲，它允许选择占空比和信号周期时间。</p>
-<img alt="../../../_images/overview5.png" class="align-center" src="../../../_images/overview5.png"/>
+<img alt="../../../_images/overview8.png" class="align-center" src="../../../_images/overview8.png"/>
 <p><strong>硬件</strong></p>
 <p>PWM 通道通过软件配置为PWM generation mode时，具有以下的主要feature：</p>
 <p>J6X 有1个PWM，每个PWM IP 有2个通道。</p>
 <ul class="simple">
-<li><p>每个通道都是独立的，支持irq requset和dma requset</p></li>
+<li><p>每个通道都是独立的，支持IRQ request和DMA request</p></li>
 <li><p>可以支持硬件触发脉冲输出</p></li>
 <li><p>每个通道有自己独立的时钟分频寄存器</p></li>
 <li><p>每个IP所有通道共享一个中断</p></li>
-<li><p>当目标边沿或者脉冲类型到来的时候，会触发中断或者dma req</p></li>
+<li><p>当目标边沿或者脉冲类型到来的时候，会触发中断或者DMA request</p></li>
 <li><p>支持DMA更新 period和duty</p></li>
 <li><p>支持周期边沿对齐方式设置，可以设置为边沿对齐或者中心对齐</p></li>
 </ul>

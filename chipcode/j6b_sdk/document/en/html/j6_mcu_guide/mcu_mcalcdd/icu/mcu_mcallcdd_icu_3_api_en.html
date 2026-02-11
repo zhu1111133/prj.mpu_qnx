@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.9. </span>Icu User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -433,7 +433,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -489,7 +489,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -503,7 +503,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -515,6 +515,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -627,11 +634,11 @@ File</strong></p></td>
 <td><p><strong>Imported Type</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 </tbody>
@@ -773,8 +780,7 @@ edge has been
 detected since
 the last call
 of
-Icu_
-GetInputState
+Icu_GetInputState
 or Icu_Init  .</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description:</strong></p></td>
@@ -849,8 +855,7 @@ ICU input
 signal.</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p>I
-CU_FALLING_EDGE</p></td>
+<td><p>ICU_FALLING_EDGE</p></td>
 <td><p>–</p></td>
 <td><p>An appropriate
 action shall be
@@ -1338,10 +1343,7 @@ driver.</p></td>
 <td><p>Icu_DeInit</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax:</strong></p></td>
-<td><p>void Icu_DeInit(</p>
-<p>void</p>
-<p>)</p>
-</td>
+<td><p>void Icu_DeInit(void)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service ID[hex]:</strong></p></td>
 <td><p>0x01</p></td>
@@ -1523,7 +1525,7 @@ according to ICU050)</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters (in):</strong></p></td>
 <td><p>WakeupSource</p></td>
-<td><p>Informatin on wakeup
+<td><p>Information on wakeup
 source to be checked.
 The associated ICU
 channel can be
@@ -1544,7 +1546,7 @@ configuration data.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description:</strong></p></td>
-<td><p>Checks if awakeup
+<td><p>Checks if wakeup
 capable ICU channel
 is the source for a
 wakeup event and
@@ -1768,6 +1770,7 @@ via:</strong></p></td>
 <td><p>Icu_InputStateType
 Icu_GetInputState(
 Icu_ChannelType
+Channel
 )</p></td>
 <td></td>
 </tr>
@@ -1780,8 +1783,8 @@ Icu_ChannelType
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Reentrancy:</strong></p></td>
-<td><p><em>Reentrant (limited
-according to ICU050)</em></p></td>
+<td><p>Reentrant (limited
+according to ICU050)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters (in):</strong></p></td>
@@ -1979,9 +1982,8 @@ given channel.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax:</strong></p></td>
 <td><p>Icu_IndexType
-I
-cu_GetTimestampIndex(
-Icu_ChannelType
+Icu_GetTimestampIndex
+(Icu_ChannelType
 Channel
 )</p></td>
 <td></td>
@@ -2762,7 +2764,7 @@ is called</p>
 parameter
 NotifyInterval
 is invalid
-(e.g.”0”,
+(e.g.’0’,
 NotifyInterval
 &lt; 1)</p>
 </td>
@@ -2863,7 +2865,7 @@ stopped</p>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

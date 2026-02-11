@@ -146,6 +146,10 @@ typedef struct mipi_host_cfg_s {
  * @stl_ovif:	ignore frame count for ipi overflow error.
  * @stl_stif:	ignore frame count for start.
  * @fatal_ap:	fatal inject function select: fun/ap.
+ * @ipi1_adv_value:	the config value of IPI1 adv_feature register.
+ * @ipi2_adv_value:	the config value of IPI2 adv_feature register.
+ * @ipi3_adv_value:	the config value of IPI3 adv_feature register.
+ * @ipi4_adv_value:	the config value of IPI4 adv_feature register.
  *
  */
 typedef struct mipi_host_param_s {
@@ -187,6 +191,10 @@ typedef struct mipi_host_param_s {
 	uint32_t stl_ovif;
 	uint32_t stl_stif;
 	uint32_t fatal_ap;
+	uint32_t ipi1_adv_value;
+	uint32_t ipi2_adv_value;
+	uint32_t ipi3_adv_value;
+	uint32_t ipi4_adv_value;
 } mipi_host_param_t;
 
 /* run params name strings, see: struct mipi_host_param_s */
@@ -228,6 +236,10 @@ typedef struct mipi_host_param_s {
 	"stl_ovif", \
 	"stl_stif", \
 	"fatal_ap", \
+	"ipi1_adv_value", \
+	"ipi2_adv_value", \
+	"ipi3_adv_value", \
+	"ipi4_adv_value", \
 }
 #define MIPI_HOST_PARAMS_NUM    ((uint32_t)(sizeof(struct mipi_host_param_s)/sizeof(uint32_t)))
 

@@ -405,7 +405,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -443,6 +443,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -471,6 +492,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -565,7 +593,7 @@
 <h1 id="j6-sysdev-timesync-j6-pps-en--page-root"><span class="section-number">12.5. </span>PPS Descriptions<a class="headerlink" href="#j6-sysdev-timesync-j6-pps-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="j6x-pps-introduction">
 <h2 id="j6x-pps-introduction"><span class="section-number">12.5.1. </span>J6X PPS Introduction<a class="headerlink" href="#j6x-pps-introduction" title="Link to this heading">¶</a></h2>
-<img alt="" class="align-center" src="../../_images/image43.png"/>
+<img alt="" class="align-center" src="../../_images/image431.png"/>
 <p>As shown above, the PPS on J6X is divided into PPS Source and PPS Target. The PPS Source generates PPS, which is sent through the Trigger Bus to the PPS Target. The PPS Target uses the incoming PPS to generate a snapshot or LPWM waveform.</p>
 </section>
 <section id="pps-target">
@@ -611,7 +639,7 @@ Modifications, if needed, should be made in the MCU-side Port module.</p>
 <li><p>If there is a need to output PPS at the exact second in flex mode, the PPS output should be configured after the gPTP time synchronization is completed.</p></li>
 <li><p>If there is a need to output PPS at the exact second in fixed mode, you can refer to the diagram below and adjust the LPWM offset. For example, in the case of a camera with 30 frames per second, the PPS rising edge occurs at 537ms, and the falling edge is at the 1-second mark. To output at the exact second, the offset = 463, and the remainder of 463 modulo 33.333 = 29.671ms.</p></li>
 </ul>
-<img alt="" class="align-center" src="../../_images/image44.png"/>
+<img alt="" class="align-center" src="../../_images/image441.png"/>
 </section>
 <section id="acore-eth-pps-output-configurations">
 <h3 id="acore-eth-pps-output-configurations"><span class="section-number">12.5.5.2. </span>Acore Eth PPS Output Configurations<a class="headerlink" href="#acore-eth-pps-output-configurations" title="Link to this heading">¶</a></h3>
@@ -689,7 +717,7 @@ Configure<span class="w"> </span>Eth1<span class="w"> </span>PPS<span class="w">
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

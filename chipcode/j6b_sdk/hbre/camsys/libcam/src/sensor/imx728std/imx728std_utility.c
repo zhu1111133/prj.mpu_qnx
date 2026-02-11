@@ -32,8 +32,6 @@
 
 #define EN_DRIVER_CONTROL 0U
 
-#define CAM_I2C_RETRY_MAX 10
-
 #define EEPROM_I2C_ADDR_ALIAS_ID        (0x51)
 
 typedef int32_t (*SENSOR_CONFIG_FUNC)(sensor_info_t *sensor_info);

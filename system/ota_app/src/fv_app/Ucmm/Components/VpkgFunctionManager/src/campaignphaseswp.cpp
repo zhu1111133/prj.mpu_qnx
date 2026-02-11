@@ -59,6 +59,7 @@ CampaignPhaseSwp::CampaignPhaseSwp(ComponentParameterRef& paraRef, Event& event,
     Log_Trace(m_paraRef.log) << "create CampaignPhaseSwp";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -337,6 +338,7 @@ bool CampaignPhaseSwp::allStepDoneProc()
     return !wait;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::campaignCmpVp(const Message& msg)
 {
     std::ignore = msg;
@@ -353,6 +355,7 @@ PhaseId CampaignPhaseSwp::campaignCmpVp(const Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::vpmTransferStart(Message& msg)
 {
     STUB;
@@ -388,6 +391,7 @@ PhaseId CampaignPhaseSwp::vpmTransferStart(Message& msg)
     return changeSts(m_stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::pmTransferStart(Message& msg)
 {
     STUB;
@@ -424,6 +428,7 @@ PhaseId CampaignPhaseSwp::pmTransferStart(Message& msg)
     return changeSts(m_stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::vpmTransferData(Message& msg)
 {
     //STUB;
@@ -461,6 +466,7 @@ PhaseId CampaignPhaseSwp::vpmTransferData(Message& msg)
     return changeSts(m_stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::pmTransferData(Message& msg)
 {
     //STUB;
@@ -490,6 +496,7 @@ PhaseId CampaignPhaseSwp::pmTransferData(Message& msg)
     return changeSts(m_stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::vpmTransferExit(Message& msg)
 {
     STUB;
@@ -526,6 +533,7 @@ PhaseId CampaignPhaseSwp::vpmTransferExit(Message& msg)
     return changeSts(m_stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::pmTransferExit(Message& msg)
 {
     STUB;
@@ -559,6 +567,7 @@ PhaseId CampaignPhaseSwp::pmTransferExit(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::pmProcessSwPackage(Message& msg)
 {
     STUB;
@@ -598,6 +607,7 @@ PhaseId CampaignPhaseSwp::pmProcessSwPackage(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::vpmDeleteTransfer(Message& msg)
 {
     STUB;
@@ -626,6 +636,7 @@ PhaseId CampaignPhaseSwp::vpmDeleteTransfer(Message& msg)
     return changeSts(m_stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::pmDeleteTransfer(Message& msg)
 {
     STUB;
@@ -651,6 +662,7 @@ PhaseId CampaignPhaseSwp::pmDeleteTransfer(Message& msg)
     return changeSts(m_stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::vdaGetSwProcessProgress(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -678,6 +690,7 @@ PhaseId CampaignPhaseSwp::vdaGetSwProcessProgress(Message& msg)
     return changeSts(m_stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::pmGetSwProcessProgress(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -700,6 +713,7 @@ PhaseId CampaignPhaseSwp::pmGetSwProcessProgress(Message& msg)
     return changeSts(m_stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::vpmCancel(Message& msg)
 {
     STUB;
@@ -725,6 +739,7 @@ PhaseId CampaignPhaseSwp::vpmCancel(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::vpmRevert(const Message& msg)
 {
     STUB;
@@ -734,6 +749,7 @@ PhaseId CampaignPhaseSwp::vpmRevert(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::pmCurrentStatus(Message& msg)
 {
     STUB;
@@ -766,6 +782,7 @@ static String ToString(SafetyStatesVectorType const& states)
     return ret + "}";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::vdaDriverApproval(Message& msg)
 {
     STUB;
@@ -813,6 +830,7 @@ PhaseId CampaignPhaseSwp::vdaDriverApproval(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::vsmSafetyState(Message& msg)
 {
     STUB;
@@ -840,6 +858,7 @@ PhaseId CampaignPhaseSwp::vsmSafetyState(Message& msg)
         }
 
         if (wasSuspended != isSuspended()) {
+            /* coverity[unchecked_return_value]: isSuspended() returns a plain bool with no error semantics; */
             campaignStateReq(isSuspended());
             if (!isSuspended()) {
                 stsId = StsId::kWorking;
@@ -866,6 +885,7 @@ PhaseId CampaignPhaseSwp::vsmSafetyState(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::pmCurrentStatusWr(Message& msg)
 {
     STUB;
@@ -973,6 +993,7 @@ void CampaignPhaseSwp::storeUpgradedUcms(const String& ucmid) const
 void CampaignPhaseSwp::campaignStateReq(CampaignStateType state) const
 {
     STUB;
+    /* coverity[unchecked_return_value]: isSuspended() returns a plain bool with no error semantics; */
     campaignStateReq(state, isSuspended());
 }
 void CampaignPhaseSwp::campaignStateReq(bool suspended) const

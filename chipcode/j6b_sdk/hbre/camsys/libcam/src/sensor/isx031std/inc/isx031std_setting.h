@@ -89,6 +89,7 @@ enum sony_subid {
 #define SONY_SHT_UNIT_USEC		0x03
 #define SONY_SHT_UNIT_FRAME		0x04
 #define SONY_FCNT_FAULT_REG		0xAC4C
+#define SONY_MIPI_FRMNUM_MAX	0x1ae0
 
 #define FCNT_WARN_RANGE			1
 #define FCNT_ERR_RANGE			2

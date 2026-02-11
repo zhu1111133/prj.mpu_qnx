@@ -43,6 +43,11 @@ int32_t push_pym_buffer_to_post_for_codec(uint32_t pipe_id,
 		push_queue(buf_ctl, &(buf_node->node), READY);
 	} else {
 		// buf_node->pym_buf_v3 = *pym_buf;
+		if (pym_buf == NULL) {
+			printf("%s pym_buf was null.\n",__func__);
+			return -1;
+		}
+
 		memcpy(&buf_node->pym_buf_v3, pym_buf, sizeof(*pym_buf));
 		push_queue(buf_ctl, &(buf_node->node), READY);
 	}
@@ -365,7 +370,7 @@ void do_poll_encoding(void *arg)
 		hb_mm_mc_release(context);
 		return;
 	}
-	pthread_create(&thread_id, NULL, (void* (*)(void*))do_poll_encoding_select, ctx);
+	(void)pthread_create(&thread_id, NULL, (void* (*)(void*))do_poll_encoding_select, ctx);
 
 	do {
 		ret = read_video_frame(ctx);
@@ -523,6 +528,7 @@ void *codec_encoding(void *arg)
 	int32_t pipe_id = *(int32_t *)arg;
 	MediaCodecTestContext *ctx = &g_codec_ctx[pipe_id];
 
+	memset(&s_parm, 0, sizeof(s_parm));
 	s_parm.sched_priority = 60;
 	pthread_setschedparam(pthread_self(), SCHED_FIFO, &s_parm);
 

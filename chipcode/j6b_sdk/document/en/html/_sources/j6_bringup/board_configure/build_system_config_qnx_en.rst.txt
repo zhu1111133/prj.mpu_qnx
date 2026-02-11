@@ -1,7 +1,7 @@
-Build system definition and adaptation
+Build System Definition And Adaptation
 **************************************************
 
-Adaptation of Rootfs and Slm
+Adaptation Of Rootfs And Slm
 ======================================
 
 The boot entry is loaded as initrc, and newly created boot management entries can be added to hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc, which, in the case of i2c, reads as follows:
@@ -18,7 +18,7 @@ The boot entry is loaded as initrc, and newly created boot management entries ca
 
 .. _modification partition tables:
 
-Modifications to the partition table
+Modifications To The Partition Table
 =============================================
 
 The partition table configuration file, determined by the make lunch compile option GPT_CONFIG, is as follows:
