@@ -128,7 +128,7 @@ void DriveUpdate::printRemoteLogThroughSlogger2()
     /* Open a log file */
     my_log = slog2_open_log(m_remoteLogFile.c_str());
     if (my_log == 0) {
-        Log_Error(m_paraRef.log) << "Couldn't open " << m_remoteLogFile;  
+        Log_Error(m_paraRef.log) << "Couldn't open " << m_remoteLogFile;
         return;
     }
 
@@ -142,7 +142,7 @@ void DriveUpdate::printRemoteLogThroughSlogger2()
     /* Parse the log file */
     for (UInt32 buffer_index = 0; buffer_index < log_info.num_buffers; buffer_index++) {
         if (slog2_get_buffer_info(my_log, buffer_index, &buffer_info) == -1) {
-            Log_Error(m_paraRef.log) << "Couldn't get info about buffer " << buffer_index;  
+            Log_Error(m_paraRef.log) << "Couldn't get info about buffer " << buffer_index;
             slog2_close_log(my_log);
             return;
         }
@@ -152,7 +152,7 @@ void DriveUpdate::printRemoteLogThroughSlogger2()
         //     return this->printSlogger2LogCallback(info, payload);
         // };
         if (slog2_parse_static_buffer(my_log, buffer_index, &packet_info, &printSlogger2LogCallback, this) == -1) {
-            Log_Error(m_paraRef.log) << "slog2_parse_static_buffer() failed.";  
+            Log_Error(m_paraRef.log) << "slog2_parse_static_buffer() failed.";
             slog2_close_log(my_log);
             return;
         }
@@ -161,7 +161,7 @@ void DriveUpdate::printRemoteLogThroughSlogger2()
     /* Close the log file */
     slog2_close_log(my_log);
 
-    Log_Info(m_paraRef.log) << "------------- END OF OTA LOG -------------";  
+    Log_Info(m_paraRef.log) << "------------- END OF OTA LOG -------------";
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -182,7 +182,7 @@ int DriveUpdate::printSlogger2LogCallback(slog2_packet_info_t* info, void* paylo
 
 void DriveUpdate::printPayload(const std::string& message) const
 {
-    Log_Info(m_paraRef.log) << message;  
+    Log_Info(m_paraRef.log) << message;
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -203,7 +203,7 @@ void DriveUpdate::findRemoteLogFile()
     while (m_readingLog.load()) {
         std::ifstream file(logPath);
         if (!file.is_open()) {
-            Log_Error(m_paraRef.log) << "Unable to open " << logPath;  
+            Log_Error(m_paraRef.log) << "Unable to open " << logPath;
             return;
         }
 
@@ -218,7 +218,7 @@ void DriveUpdate::findRemoteLogFile()
                 /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
                 std::getline(iss, processName, ':');
 
-                Log_Info(m_paraRef.log) << "Found remote log Process Name: " << processName;  
+                Log_Info(m_paraRef.log) << "Found remote log Process Name: " << processName;
                 m_remoteLogFile = std::string("/dev/shmem/slogger2/") + processName;
                 return;
             }
