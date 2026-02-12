@@ -64,13 +64,20 @@ The following chapter describes all requirements for `OTA dia read data by ident
          01      - Response SID (62h)
          02 & 03 - DID 2 byte (F0 F2)
          04      - software reprogramming status
-            kInstallSucceed = 0x00
-            kOtherFailures = 0x01
-            kInstalling = 0x02 
-            kVerifying = 0x03
-            kInstallFailed = 0x04
-            kVerifyFailed = 0x05
-            kInvalid = 0xFF,  
+                     kUpdateSucceed        = 0x00,
+                     kInstalling           = 0x01,      
+                     kInstallFailed        = 0x02,  
+                     kInstallSucceed       = 0x03,  
+                     kVerifying            = 0x04,
+                     kVerifyFailed         = 0x05,
+                     kPartitionSyncing     = 0x06,
+                     kPartitionSyncFailed  = 0x07,
+                     kPartitionSyncSucceed = 0x08,
+                     kReverting            = 0x09,
+                     kRevertFailed         = 0x0A,
+                     kRevertSucceed        = 0x0B,
+                     kOtherFailures        = 0xFE,
+                     kInvalid              = 0xFF,
          05    - software reprogramming progress in percent (example: 100% = 0x64)
 
 .. req-sw:: read data by identifier service of DID 198D
