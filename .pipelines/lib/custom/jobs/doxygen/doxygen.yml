@@ -94,4 +94,4 @@ steps:
     - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts_to_artifactory.yml
       parameters:
         source_file_pattern: "${{ parameters.DOXYGEN_VARIANT }}/**"
-        target_repo_path: $(artifactory_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/doxygen/
+        target_repo_path: $(artifactory_dev_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/doxygen/
