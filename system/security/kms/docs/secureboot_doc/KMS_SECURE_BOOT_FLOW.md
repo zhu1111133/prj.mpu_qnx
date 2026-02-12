@@ -43,7 +43,7 @@ KEY INTEGRATION POINTS & CHANGES:
 3. **HSM Firmware Encryption** (chipcode/j6b_sdk/hbbin/hsm/mk_pkg.sh)
    → KMS Mode: Calls system/security/kms/script/create_encrypted_images.py
    → Local Mode: Uses hb_pack.py with local filesystem keys
-   → Encryption: Uses hsmfwencypt_keyinfo key from kms_key.cfg
+   → Encryption: Uses hsmfwencrypt_keyinfo key from kms_key.cfg
    → Algorithm: AES-256-GCM (always 32 bytes)
 
 4. **Partition Creation** (build/core/build.sh::build_img())
@@ -70,14 +70,14 @@ KEY CONFIGURATION:
   [ota_sign_keyinfo]   → ECDSA key for OTA container signing
 
 • Config sections for ENCRYPTION (NEW):
-  [sblencypt_keyinfo]     → SBL header encryption key (SM4-GCM default, 16/32 bytes)
-  [sbl_r_encypt_keyinfo]  → Recovery SBL encryption key (SM4-GCM default, 16/32 bytes)
-  [splencypt_keyinfo]     → SPL encryption key (SM4-GCM default, 16/32 bytes)
-  [mcuencypt_keyinfo]     → MCU firmware encryption key (SM4-GCM default, 16/32 bytes)
-  [fptencypt_keyinfo]     → FPT CMAC encryption key (AES-256, always 32 bytes)
-  [hsmfwencypt_keyinfo]   → HSM firmware encryption key (AES-256-GCM, always 32 bytes)
-  [keyimgencypt_keyinfo]  → Key image encryption key (AES-256-GCM, always 32 bytes)
-  [ivfencypt_keyinfo]     → IVF firmware encryption key (AES-256-GCM, always 32 bytes)
+  [sblencrypt_keyinfo]     → SBL header encryption key (SM4-GCM default, 16/32 bytes)
+  [sbl_r_encrypt_keyinfo]  → Recovery SBL encryption key (SM4-GCM default, 16/32 bytes)
+  [splencrypt_keyinfo]     → SPL encryption key (SM4-GCM default, 16/32 bytes)
+  [mcuencrypt_keyinfo]     → MCU firmware encryption key (SM4-GCM default, 16/32 bytes)
+  [fptencrypt_keyinfo]     → FPT CMAC encryption key (AES-256, always 32 bytes)
+  [hsmfwencrypt_keyinfo]   → HSM firmware encryption key (AES-256-GCM, always 32 bytes)
+  [keyimgencrypt_keyinfo]  → Key image encryption key (AES-256-GCM, always 32 bytes)
+  [ivfencrypt_keyinfo]     → IVF firmware encryption key (AES-256-GCM, always 32 bytes)
 
 • Each encryption section contains:
   - kms_service: PBDP or ECUPKI
@@ -226,7 +226,7 @@ KEY CONFIGURATION:
                             ▼                                        │
             ┌───────────────────────────────────────────┐            │
             │  1. Read kms_key.cfg section:             │            │
-            │     [<partition>encypt_keyinfo]           │            │
+            │     [<partition>encrypt_keyinfo]           │            │
             │     • kms_service (PBDP/ECUPKI)           │            │
             │     • label (e.g., "spl_encrypt")         │            │
             │     • context (e.g., "horizon_spl")       │            │

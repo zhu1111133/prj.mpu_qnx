@@ -840,7 +840,7 @@ Function: do_key_deriving_kms(key_use_case_id)
 ```python
 elif key_use_case_id == "spl_encrypt":
     # Read config from kms_key.cfg
-    splencry_keyinfo = get_key_values("splencypt_keyinfo")
+    splencry_keyinfo = get_key_values("splencrypt_keyinfo")
     kms_service = splencry_keyinfo["kms_service"]  # "PBDP"
     label = splencry_keyinfo["label"]              # "spl_encrypt"
     context = splencry_keyinfo["context"]          # "horizon_spl"
@@ -874,7 +874,7 @@ elif key_use_case_id == "spl_encrypt":
 export KMS_DEBUG=1
 
 # Verify KMS config file
-cat system/security/kms/keys/platform/kms_key.cfg | grep -A 5 "\[splencypt_keyinfo\]"
+cat system/security/kms/keys/platform/kms_key.cfg | grep -A 5 "\[splencrypt_keyinfo\]"
 ```
 
 ---

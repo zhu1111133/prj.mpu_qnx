@@ -169,9 +169,16 @@ class IMAGE_HEADER(object):
                     "mcu": "mcu_encrypt",
                     "mcuos": "mcu_encrypt",
                     "keyimage": "keyimg_encrypt",
-                    "fpt": "fpt_encrypt",           # FPT partition encryption
-                    "hsm": "hsm_fw_encrypt",        # HSM firmware encryption
-                    "ivf": "ivf_encrypt",           # IVF encryption
+                    "fpt": "fpt_encrypt",
+                    "hsm": "hsm_fw_encrypt",
+                    "ivf": "ivf_encrypt",
+                    "keystorage": "keystore_encrypt",
+                    # Uppercase variants
+                    "SBL": "sbl_encrypt",
+                    "SPL": "spl_encrypt",
+                    "MCU": "mcu_encrypt",
+                    "HSM_FW": "hsm_fw_encrypt",
+                    "IVF": "ivf_encrypt",
                 }
                 
                 kms_key_id = partition_to_kms_key.get(conf["base_name"])

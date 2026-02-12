@@ -48,7 +48,6 @@ def print_info(message: str):
 class SigKey_use_case_id(str, Enum):
     """Supported SigKey  Id."""
 
-    PATITION_IA_SIGN_KEY = "ia_sign"
     PATITION_OTA_SIGN_KEY =  "ota_container_sign"
     SECURE_BOOT_SIGN_KEY = "sec_boot_sign"
 
@@ -57,7 +56,7 @@ def validate_use_case(key_use_case_id: SigKey_use_case_id):
         logging.error("Invalid key_use_case_id type: %s", type(key_use_case_id))
         raise TypeError("key_use_case_id must be SigKey_use_case_id")
 
-    if key_use_case_id.value not in ("ia_sign", "ota_container_sign", "sec_boot_sign"):
+    if key_use_case_id.value not in ("ota_container_sign", "sec_boot_sign"):
         logging.error("Unsupported key use case: %s", key_use_case_id)
         raise ValueError(f"Unsupported key use case: {key_use_case_id}")
 	
