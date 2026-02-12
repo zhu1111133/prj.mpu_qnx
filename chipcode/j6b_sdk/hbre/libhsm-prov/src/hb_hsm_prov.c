@@ -46,7 +46,7 @@ static TEEC_Result prepare_tee_session(struct optee_ctx *ctx)
 	res = TEEC_InitializeContext(NULL, &ctx->ctx);
 	if (res != (TEEC_Result)TEEC_SUCCESS) {
 		pr_err("TEEC_InitializeContext failed with code 0x%x\n", res);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 

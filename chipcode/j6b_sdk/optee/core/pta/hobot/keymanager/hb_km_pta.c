@@ -56,6 +56,7 @@ static struct hobot_km_entry *hobot_km_keyid_list[MAX_KEYID_SLOT];
 /*********************************************************************
  ************************* Function Declaration  *********************
  *********************************************************************/
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern int sha256_nolock(unsigned char *payload, unsigned int payload_len, unsigned char *outbuf);
 
 static TEE_Result hb_km_check_448_type(uint32_t key_type)
@@ -422,7 +423,8 @@ static TEE_Result hobot_km_kek_gen(struct hobot_km_kek *kek, int32_t enlock)
 			return res;
 		}
 	} else {
-		res = sha256_nolock(kek->key, (uint32_t)sizeof(kek->key), sha256buf);
+		res = (TEE_Result)sha256_nolock(kek->key, (uint32_t)sizeof(kek->key), sha256buf);
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		if (res != TEE_SUCCESS) {
 			EMSG("%s:calulate kek iv failed, res 0x%x\n", __func__, res);
 			return res;
@@ -741,6 +743,10 @@ static TEE_Result hobot_km_update_key(struct hobot_km_ctx *ctx,
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
 	key_addr = malloc(params[2].memref.size);
+	if (key_addr == NULL) {
+		EMSG("%s:key_addr malloc failed!\n", __func__);
+		return TEE_ERROR_OUT_OF_MEMORY;
+	}
 	memcpy((void *)key_addr, params[2].memref.buffer, params[2].memref.size);
 
 	hsm_param.data_addr = key_addr;
@@ -1154,6 +1160,10 @@ static TEE_Result hobot_km_derive_key(struct hobot_km_ctx *ctx, uint32_t param_t
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
 	data_addr = malloc(params[2].memref.size);
+	if (data_addr == NULL) {
+		EMSG("%s:data_addr malloc failed!\n", __func__);
+		return TEE_ERROR_OUT_OF_MEMORY;
+	}
 	memcpy((void *)data_addr, params[2].memref.buffer, params[2].memref.size);
 	hsm_param.data_addr = data_addr;
 	hsm_param.data_len = params[2].memref.size;
@@ -2096,7 +2106,7 @@ TEE_Result hobot_km_suspend(void)
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		if (RetVal != TEE_SUCCESS) {
 			EMSG("fill param failed %d %ld", RetVal, entry->optee_key_id);
-			hobot_km_keyid_list[entry->optee_key_id - MAX_KEYID_SLOT] = NULL;
+			hobot_km_keyid_list[(uint32_t)entry->optee_key_id - MAX_KEYID_SLOT] = NULL;
 			hobot_km_key_destroy(&g_ctx.key_ctxes, entry);
 			continue;
 		}
@@ -2107,7 +2117,7 @@ TEE_Result hobot_km_suspend(void)
 		entry->key_data = malloc((size_t)entry->data_len + 16u);
 		if (entry->key_data == NULL) {
 			EMSG("Malloc fail %ld", entry->optee_key_id);
-			hobot_km_keyid_list[entry->optee_key_id - MAX_KEYID_SLOT] = NULL;
+			hobot_km_keyid_list[(uint32_t)entry->optee_key_id - MAX_KEYID_SLOT] = NULL;
 			hobot_km_key_destroy(&g_ctx.key_ctxes, entry);
 			continue;
 		}
@@ -2115,7 +2125,7 @@ TEE_Result hobot_km_suspend(void)
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		if (RetVal != TEE_SUCCESS) {
 			EMSG("fill param failed %d %ld", RetVal, entry->optee_key_id);
-			hobot_km_keyid_list[entry->optee_key_id - MAX_KEYID_SLOT] = NULL;
+			hobot_km_keyid_list[(uint32_t)entry->optee_key_id - MAX_KEYID_SLOT] = NULL;
 			hobot_km_key_destroy(&g_ctx.key_ctxes, entry);
 			continue;
 		}
@@ -2130,7 +2140,7 @@ TEE_Result hobot_km_suspend(void)
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		if (RetVal != TEE_SUCCESS) {
 			EMSG("export failed %d %ld", RetVal, entry->optee_key_id);
-			hobot_km_keyid_list[entry->optee_key_id - MAX_KEYID_SLOT] = NULL;
+			hobot_km_keyid_list[(uint32_t)entry->optee_key_id - MAX_KEYID_SLOT] = NULL;
 			hobot_km_key_destroy(&g_ctx.key_ctxes, entry);
 			continue;
 		}

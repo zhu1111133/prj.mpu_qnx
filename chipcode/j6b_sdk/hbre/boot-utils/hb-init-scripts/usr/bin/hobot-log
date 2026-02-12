@@ -87,6 +87,7 @@ UBOOT_LOGMAX=100
 PSTORE_FS=$(awk '/^pstore/{print $2}' /proc/mounts 2> /dev/null)
 PSTORE_LOG=${LOG_SOURCE_DIR}/pstore
 PSTORE_LOGMAX=100
+LAST_LOG_DIR="/proc/last_log"
 #reset log information
 RESET_LOG_DIR=${LOG_SOURCE_DIR}
 RESET_COUNT_MAX=9999
@@ -132,7 +133,7 @@ calculate_rotate_num()
 	if [ $? -eq 0 ]; then
 		local system_log_size=$((${ROTATESIZE} * ${ROTATEGENS_ALL} + ${JOURNAL_SIZE}))
 		if [ "${log_part_size}" -le "${system_log_size}" ]; then
-			output "WARN: ${SOURCE_DIR} part size is less then all log size"
+			output "WARN: ${SOURCE_DIR} part size is less than all log size"
 		fi
 	fi
 
@@ -211,29 +212,37 @@ del_by_resetcount_and_time()
 
 set_pstore()
 {
-	if [ -n "${PSTORE_FS}" ]; then
-		if [ "$(ls -A ${PSTORE_FS})" == "" ];then
-			return 0
-		fi
+	if [[ "${BOOTREASON}" == "mainreboot" ]] || [[ "${BOOTREASON}" == "offsleep" ]] || [[ "${BOOTREASON}" == "poweroff" ]] || [[ "${BOOTREASON}" == "hwreset" ]] || [[ "${BOOTREASON}" == "mreboot" ]] || [[ "${BOOTREASON}" == "lightsleep" ]] || [[ "${BOOTREASON}" == "deepsleep" ]] || [[ "${BOOTREASON}" == "scpreboot" ]] || [[ "${BOOTREASON}" == "splreboot" ]] || [[ "${BOOTREASON}" == "freboot" ]] || [[ "${BOOTREASON}" == "oreboot" ]] || [[ "${BOOTREASON}" == "ureboot" ]] || [[ "${BOOTREASON}" == "kreboot" ]] || [[ "${BOOTREASON}" == "sblreboot" ]] || [[ "${BOOTREASON}" == "unknown" ]]; then
+		return 0
+	fi
 
-		if [ "${BOOTREASON}" == "mainreboot" ] || [ "${BOOTREASON}" == "offsleep" ] || [ "${BOOTREASON}" == "poweroff" ] || [ "${BOOTREASON}" == "hwreset" ] || [ "${BOOTREASON}" == "mreboot" ] || [ "${BOOTREASON}" == "lightsleep" ] || [ "${BOOTREASON}" == "deepsleep" ] || [ "${BOOTREASON}" == "scpreboot" ] || [ "${BOOTREASON}" == "splreboot" ] || [ "${BOOTREASON}" == "freboot" ] || [ "${BOOTREASON}" == "oreboot" ] || [ "${BOOTREASON}" == "ureboot" ] || [ "${BOOTREASON}" == "upanic" ] || [ "${BOOTREASON}" == "kreboot" ] || [ "${BOOTREASON}" == "unknown" ]; then
-			return 0
-		fi
+	local pstore_log_date=$(date +%Y_%m_%d_%H_%M_%S)
+	local pstore_log_dir="${PSTORE_LOG}/${SOC}_Pstore-${RESET_COUNT_NOW}-${pstore_log_date}"
+	mkdir -p ${pstore_log_dir}
+	output "pstore log to ${pstore_log_dir}"
 
-		local pstore_log_date=$(date +%Y_%m_%d_%H_%M_%S)
-		local pstore_log_dir="${PSTORE_LOG}/${SOC}_Pstore-${RESET_COUNT_NOW}-${pstore_log_date}"
-		mkdir -p ${pstore_log_dir}
-		output "pstore log to ${pstore_log_dir}"
+	if [ -n "${PSTORE_FS}" ] && [ "$(ls -A ${PSTORE_FS})" != "" ]; then
 		cp ${PSTORE_FS}/* ${pstore_log_dir}/
 		hrut_sched_log_parse ${PSTORE_FS}/sched-ramoops-0 > ${pstore_log_dir}/sched-ramoops-0
-		if [ -f "${LANTIN_LOG_PREV_BOOT_FILE}" ]; then
-			cp ${LANTIN_LOG_PREV_BOOT_FILE} ${pstore_log_dir}/lantinhv-ramoops-0
-		fi
-		optee_log -p ${pstore_log_dir}/optee-ramoops-0
-
-		del_by_resetcount_and_time ${PSTORE_LOG} ${PSTORE_LOGMAX}
-		sync
 	fi
+
+	if [ -f "${LANTIN_LOG_PREV_BOOT_FILE}" ]; then
+		cp ${LANTIN_LOG_PREV_BOOT_FILE} ${pstore_log_dir}/lantinhv-ramoops-0
+	fi
+
+	optee_log -p ${pstore_log_dir}/optee-ramoops-0
+
+	local lastlog=""
+	local filename=""
+	for lastlog in ${LAST_LOG_DIR}/*; do
+		if [ -e "${lastlog}" ]; then
+			filename=$(basename "${lastlog}")
+			cat "${lastlog}" > ${pstore_log_dir}/${filename}-ramoops-0
+		fi
+	done
+
+	del_by_resetcount_and_time ${PSTORE_LOG} ${PSTORE_LOGMAX}
+	sync
 }
 
 set_uboot()

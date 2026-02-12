@@ -1,30 +1,29 @@
 
 
-GPIO User Guide
-============================================
-The J6B chip contains GPIO devices in two systems: peri and cam. Each device supports up to 32 GPIO pins, and Each GPIO pin supports interrupts.
+GPIO Usage
+===========
+The J6B chip has a total of 2 systems with GPIO devices: peri and cam. Each device supports up to 32 GPIO pins, and each GPIO pin supports interrupts.
 
 .. image:: ./media_en/gpio_devs_j6b.png
    :align: left
    :scale: 200 %
    :alt:
 
-Driver Layer Description
-----------------------------------------------------
-
+Driver Layer Usage
+-----------------------
 
 GPIO Driver API
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-It includes the following header files:
+Include header file
 
 .. code:: c
 
    #include <libgpio.h>
 
 
-Get and Free GPIO from Device Tree
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Obtain and release GPIO from device tree
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code:: c
 
@@ -44,8 +43,8 @@ Get and Free GPIO from Device Tree
 
 
 
-GPIO Interrupt
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+GPIO Interrupt Related
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
 .. code:: c
@@ -64,46 +63,46 @@ GPIO Interrupt
 
    void gpio_irq_unregister(uint32_t gpio_num, uint32_t index);
 
-Direction
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+direction
+^^^^^^^^^^^^
 
-The `direction` indicates the direction of the GPIO port (0: output, 1: input).
+Here, direction indicates the GPIO port direction (0-output, 1-input).
 
-Value
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+value
+^^^^^^^^
 
-When the `direction` is set to `input`, the `value` represents the input value (0: low, 1: high).
+When setting dir to in, value represents the input value (0-low, 1-high).
 
-Mode
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode
+^^^^^^^^
 
-To set an interrupt, the `direction` must be set to `input`, and the corresponding value should be set to `mode`.
+When setting interrupts, direction must be set to in, then set the corresponding value in mode.
 
-======== ======== ========================================================================================================
-Value    Type     Description
-======== ======== ========================================================================================================
-0        none     The pin is configured as an input,  not an interrupt pin.
-1        rising   The pin is configured as an interrupt input, triggered on the rising edge.
-2        falling  The pin is configured as an interrupt input, triggered on the falling edge.
-3        both     The pin is configured as an interrupt input, triggered on the both edges.
-4        high     The pin is configured as an interrupt input, triggered on the high level.
-8        low      The pin is configured as an interrupt input, triggered on the low level.
-======== ======== ========================================================================================================
+======== ======== ==========================
+Value     Type      Meaning
+======== ======== ==========================
+0        none     Indicates the pin is input, not an interrupt pin
+1        rising   Indicates the pin is interrupt input, triggered on rising edge
+2        falling  Indicates the pin is interrupt input, triggered on falling edge
+3        both     Indicates the pin is interrupt input, edge-triggered
+4        high     Indicates the pin is interrupt input, high-level triggered
+8        low      Indicates the pin is interrupt input, low-level triggered
+======== ======== ==========================
 
 .. note::
 
-   - Extended IO supports only edge-triggered interrupts, not level-triggered. 
-   - The `gpio_irq_register` will return the index value corresponding to the GPIO. You need to use this index when calling `gpio_irq_unregister`.
+   - Extended IO interrupt modes support only edge triggering, not high/low level triggering.
+   - gpio_irq_register returns the index value corresponding to the GPIO; this index value must be provided when calling gpio_irq_unregister.
 
 
 
 
-User-space Layer Description
------------------------------------------------------------------
+User Layer Usage
+------------------
 
-At the user layer, you can view requested GPIO pins via the `/sys/kernel/debug/gpio/request` node.
+At the user layer, the /sys/kernel/debug/gpio/request node can be used to view the status of requested GPIO pins.
 
-Under the `sys` node, the following entries exist: 
+The following nodes exist under the sys node:
 
 .. code:: shell
 
@@ -111,15 +110,15 @@ Under the `sys` node, the following entries exist:
    gpio[503] request, Dir:[in], value:[0], irq:[enable], mode:[IRQF_TRIGGER_FALLING]
 
 
-GPIO Testing Tool
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+GPIO Test Tool
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The `gpio_debug` tool is used at the user layer to test GPIO functionality.
+Use the gpio_debug tool at the user layer to test GPIO functionality.
 
 Usage Instructions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^
 
-Use `gpio_debug` to view the help for using the tool:
+Use gpio_debug to view usage instructions for gpio_debug:
 
 .. code:: shell
 
@@ -147,8 +146,8 @@ Use `gpio_debug` to view the help for using the tool:
       interrupt:  ./gpio_debug -g 503 2 2 &
 
 
-GPIO Print
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Print GPIO Properties
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code:: shell
 
@@ -187,11 +186,14 @@ GPIO Print
    Num:[511], Group:[peri0], mux:[0x0], cfg:[0x32](lo)
 
 
-**mux**: Pin multiplexing value. `0x3` indicates GPIO functionality.
+**mux**
 
-**cfg**: Electrical configuration value. `hi` indicates pull-up, and `lo` indicates pull-down.
+Represents the pin multiplexing value, where 0x3 indicates GPIO function.
 
-**dir**: Direction of the GPIO. Must be set to `input` to support interrupt attributes.
+**cfg**
 
+Represents the electrical property value, where hi indicates pull-up and lo indicates pull-down.
 
+**dir**
 
+Represents the GPIO direction; only when set to in will corresponding interrupt properties appear.

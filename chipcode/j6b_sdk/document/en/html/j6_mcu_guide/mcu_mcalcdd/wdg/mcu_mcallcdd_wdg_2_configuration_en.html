@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.13. </span>WDG User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -505,7 +505,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -561,7 +561,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -575,7 +575,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -587,6 +587,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -929,18 +936,22 @@ Containers</strong></p></td>
 <td><p><strong>Scope / Dependency</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p>WdgDemEventParameterRefs</p></td>
-<td><p>0..1</p></td>
-<td><p>Container for the references to
-DemEventParameter elements which
-shall be invoked using the API
-Dem_SetEventStatus in case the
-corresponding error occurs. The
-EventId is taken from the referenced
-DemEventParameter’s DemEventId
-symbolic value. The standardized
-errors are provided in this container
-and can be extended by
-vendor-specific error references.</p></td>
+<td colspan="2"><dl>
+<dt>0 .. 1             | Container for the references to</dt><dd><div class="line-block">
+<div class="line">DemEventParameter elements which</div>
+<div class="line">shall be invoked using the API</div>
+<div class="line">Dem_SetEventStatus in case the</div>
+<div class="line">corresponding error occurs. The</div>
+<div class="line">EventId is taken from the referenced</div>
+<div class="line">DemEventParameter’s DemEventId</div>
+<div class="line">symbolic value. The standardized</div>
+<div class="line">errors are provided in this container</div>
+<div class="line">and can be extended by</div>
+<div class="line">vendor-specific error references.</div>
+</div>
+</dd>
+</dl>
+</td>
 </tr>
 <tr class="row-even"><td><p>WdgGeneral</p></td>
 <td><p>1</p></td>
@@ -3391,7 +3402,7 @@ list</p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>196</p></td>
@@ -3420,7 +3431,7 @@ list</p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>102</p></td>
@@ -3448,7 +3459,7 @@ list</p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>1</p></td>
@@ -3476,7 +3487,7 @@ list</p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>0</p></td>
@@ -3504,7 +3515,7 @@ list</p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>0</p></td>
@@ -3569,7 +3580,7 @@ list</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

@@ -49,12 +49,20 @@ config REMOTE_TOOLCHAIN_NAME
     string "REMOTE_TOOLCHAIN_NAME"
     default "aarch64-linux-hb-gcc"
 
+config REMOTE_TOOLCHAIN_32_NAME
+    string "REMOTE_TOOLCHAIN_32_NAME"
+    default "arm-none-eabi-gcc"
+
 config TOOLCHAIN_NAME
     string "TOOLCHAIN_NAME"
     default "gcc-ubuntu-9.3.0-2020.03-x86_64-aarch64-linux-gnu" if gcc_9
     default "gcc-ubuntu-11.4.0-2022.03-x86_64-aarch64-linux-gnu" if gcc_11
     default "arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu" if gcc_12
     default "arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu" if qnx
+
+config TOOLCHAIN_32_NAME
+    string "TOOLCHAIN_32_NAME"
+    default "arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi"
 
 config OUT_TOOLCHAIN_DIR
     string "OUT_TOOLCHAIN_DIR"
@@ -64,12 +72,20 @@ config TOOLCHAIN_PATH
     string "TOOLCHAIN_PATH"
     default "${OUT_TOOLCHAIN_DIR}/${TOOLCHAIN_NAME}"
 
+config TOOLCHAIN_32_PATH
+    string "TOOLCHAIN_32_PATH"
+    default "${OUT_TOOLCHAIN_DIR}/${TOOLCHAIN_32_NAME}"
+
 config CROSS_COMPILE
     string "CROSS_COMPILE"
     default "${TOOLCHAIN_PATH}/bin/aarch64-linux-gnu-" if gcc_9
     default "${TOOLCHAIN_PATH}/bin/aarch64-linux-gnu-" if gcc_11
     default "${TOOLCHAIN_PATH}/bin/aarch64-none-linux-gnu-" if gcc_12
     default "${TOOLCHAIN_PATH}/bin/aarch64-none-linux-gnu-" if qnx
+
+config CROSS_32_COMPILE
+    string "CROSS_32_COMPILE"
+    default "${TOOLCHAIN_32_PATH}/bin/arm-none-eabi-" if qnx
 
 config LD_LIBRARY_PATH
     string "LD_LIBRARY_PATH"

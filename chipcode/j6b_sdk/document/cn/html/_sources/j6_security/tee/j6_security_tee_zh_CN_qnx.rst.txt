@@ -107,7 +107,14 @@ OP-TEE OS的版本号可以通过下面几种方法获取：
 
 .. code:: shell
 
-   I/TC: OP-TEE version: 8850482
+   I/TC: OP-TEE version: bd775208a
+
+-  cat /proc/version_optee
+
+.. code:: shell
+
+   root@hobot:/nfs# cat /proc/version_optee
+   optee revision 3.19 (bd775208)
 
 （注：如上打印仅供参考，版本号及日期可能随着SDK发布有变化）
 

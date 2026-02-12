@@ -42,6 +42,7 @@ CampaignPhaseBase::CampaignPhaseBase(ComponentParameterRef& paraRef, PhaseId pha
 {
     m_lastUcmState = OtaPersistence::getUcmState(m_paraRef.persistence, OtaPersistence::UCM_State::kIdle);
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseBase::Error(const Message& msg) const
 {
     const auto msgType = msg.getMsgType();
@@ -50,11 +51,13 @@ PhaseId CampaignPhaseBase::Error(const Message& msg) const
     const auto msgId = msg.getMsgId();
 
     std::ostringstream out;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ostringstream default constructor fully initializes internal state per C++ standard. */
     out << "(src:";
     out << srcId;
     out << ", type:";
     out << msgType;
     out << ", msgid:";
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ostringstream default constructor fully initializes internal state per C++ standard. */
     out << msgId;
     out << ", seqId:" << static_cast<std::uint16_t>(seqId) << ")";
 

@@ -23,6 +23,18 @@ static inline void osal_waitqueue_init(osal_waitqueue_t *wq)
 }
 
 /**
+ * @brief destroy a waitqueue
+ *
+ * @param[in] wq: waitqueue instance to be destroyed
+ *
+ * @return 0 on success, an error code on failure.
+ */
+static inline int32_t osal_waitqueue_destroy(osal_waitqueue_t *wq)
+{
+	return 0;
+}
+
+/**
  * @NO{S21E13C10U}
  * @ASIL{B}
  *

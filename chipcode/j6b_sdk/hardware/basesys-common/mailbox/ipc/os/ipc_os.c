@@ -321,6 +321,7 @@ static int32_t ipc_os_mbox_close(struct ipc_priv_dev_data *data)
  * @callergraph
  * @design
  */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
@@ -388,12 +389,30 @@ int32_t ipc_os_init(int32_t instance, const struct ipc_instance_cfg *cfg,
 #if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	/* request and map local physical shared memory */
 	if (!ipc_os_check_bpuins(instance)) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+		if (instance == MCU_FUSA_CF_INS || instance == MCU_FUSA_NCF_INS) {
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			virt_addr = (uint64_t)osal_iomap(cfg->custom_cfg.data_local_addr,
+										cfg->custom_cfg.data_size);
+		} else {
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			virt_addr = (uint64_t)ioremap_wc(cfg->custom_cfg.data_local_addr,
+										cfg->custom_cfg.data_size);
+		}
+#else
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		virt_addr = (uint64_t)ioremap_wc(cfg->custom_cfg.data_local_addr,
 									cfg->custom_cfg.data_size);
+#endif
 		if (virt_addr == 0UL) {
 			ipc_err("instance %d data local share memory ioremap failed\n", instance);
 			ret = -ENOMEM;
@@ -401,12 +420,30 @@ int32_t ipc_os_init(int32_t instance, const struct ipc_instance_cfg *cfg,
 			goto err_data_local;
 		}
 		priv_ipc_data->ipc_shm_info.custom_cfg.data_local_addr = virt_addr;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+		if (instance == MCU_FUSA_CF_INS || instance == MCU_FUSA_NCF_INS) {
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			virt_addr = (uint64_t)osal_iomap(cfg->custom_cfg.data_remote_addr,
+											cfg->custom_cfg.data_size);
+		} else {
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			virt_addr = (uint64_t)ioremap_wc(cfg->custom_cfg.data_remote_addr,
+											cfg->custom_cfg.data_size);
+		}
+#else
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		virt_addr = (uint64_t)ioremap_wc(cfg->custom_cfg.data_remote_addr,
 										cfg->custom_cfg.data_size);
+#endif
 		if (virt_addr == 0UL)
 		{
 			ipc_err("instance %d data remote share memory ioremap failed\n", instance);

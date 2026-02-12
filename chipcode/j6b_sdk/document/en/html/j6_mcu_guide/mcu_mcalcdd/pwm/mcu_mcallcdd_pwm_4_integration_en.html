@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.6. </span>Pwm User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -334,8 +334,6 @@
         <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.6.5.4. Memmap</a>
         </li>
         <li class="md-nav__item"><a href="#multicore" class="md-nav__link">3.6.5.5. Multicore</a>
-        </li>
-        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.6.5.6. Other</a>
         </li></ul>
             </nav>
         </li>
@@ -419,7 +417,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -475,7 +473,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -489,7 +487,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -501,6 +499,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -571,8 +576,6 @@
         <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.6.5.4. Memmap</a>
         </li>
         <li class="md-nav__item"><a href="#multicore" class="md-nav__link">3.6.5.5. Multicore</a>
-        </li>
-        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.6.5.6. Other</a>
         </li></ul>
             </nav>
         </li>
@@ -599,7 +602,7 @@
 <p>PwmConfigurationOfOptApiServices</p>
 <p>PwmChannelConfigSet</p>
 </div></blockquote>
-<p><img alt="image1" src="../../../_images/image136.png"/></p>
+<p><img alt="image1" src="../../../_images/image149.png"/></p>
 <p><strong>Container CommonPublishedInformation</strong></p>
 <p>Mainly display some common information of PWM modules</p>
 <ul class="simple">
@@ -612,12 +615,12 @@
 <li><p>SwPatchVersion</p></li>
 <li><p>VendorId</p></li>
 </ul>
-<p><img alt="image2" src="../../../_images/image220.png"/></p>
+<p><img alt="image2" src="../../../_images/image228.png"/></p>
 <p><img alt="image3" src="../../../_images/image320.png"/></p>
 <p><strong>Container PwmGeneral</strong></p>
 <p>Support for some features of PWM</p>
-<p><img alt="image4" src="../../../_images/image417.png"/></p>
-<p><img alt="image5" src="../../../_images/image515.png"/></p>
+<p><img alt="image4" src="../../../_images/image418.png"/></p>
+<p><img alt="image5" src="../../../_images/image519.png"/></p>
 <p><strong>Container PwmConfigurationOfOptApiServices</strong></p>
 <p>Some switches of the PWM module API</p>
 <blockquote>
@@ -629,8 +632,8 @@
 <p>PwmVersionInfoApi</p>
 <p>PwmDeInitApi</p>
 </div></blockquote>
-<p><img alt="image6" src="../../../_images/image611.png"/></p>
-<p><img alt="image7" src="../../../_images/image710.png"/></p>
+<p><img alt="image6" src="../../../_images/image615.png"/></p>
+<p><img alt="image7" src="../../../_images/image713.png"/></p>
 <p><strong>Container PwmChannelConfigSet</strong></p>
 <p>Includes all PWM driver channel configurations</p>
 <p>Contains 2 sub containers</p>
@@ -642,25 +645,23 @@
 <blockquote>
 <div><p>Configuration related to the PWM hardware layer.</p>
 </div></blockquote>
-<p><img alt="image8" src="../../../_images/image89.png"/></p>
+<p><img alt="image8" src="../../../_images/image813.png"/></p>
 <p><strong>Container PwmChannel</strong></p>
 <p>Independently configure a list of each PWM channel</p>
 <p>Contains multiple parameters:</p>
+<p>Channel ID (0 -&gt; 1)</p>
 <blockquote>
-<div><p>Channel ID (0 -&gt; 1)</p>
+<div><p>The logical channel of PWM(0 -&gt; 1)</p>
 </div></blockquote>
-<p>Pwm的逻辑通道(0 -&gt; 1)</p>
 <p>PwmHwChannels</p>
 <blockquote>
 <div><p>The underlying hardware channel configuration corresponding to the PWM logic channel, which is a reference node</p>
 </div></blockquote>
-<p><img alt="image9" src="../../../_images/image910.png"/></p>
-<p><img alt="image10" src="../../../_images/image108.png"/></p>
+<p><img alt="image9" src="../../../_images/image915.png"/></p>
+<p><img alt="image10" src="../../../_images/image1011.png"/></p>
 <p><strong>Container PwmModule</strong></p>
 <p>List of configuring PWM hardware IP</p>
-<blockquote>
-<div><p>Contains 2 sub containers</p>
-</div></blockquote>
+<p>Contains 2 sub containers</p>
 <p>Pwm Module Id</p>
 <blockquote>
 <div><p>The ID of the PWM hardware IP</p>
@@ -676,14 +677,14 @@
 <blockquote>
 <div><p>Hardware PWM channel list</p>
 </div></blockquote>
-<p><img alt="image11" src="../../../_images/image1114.png"/></p>
+<p><img alt="image11" src="../../../_images/image1118.png"/></p>
 <p><strong>Container PwmHwChannels</strong></p>
 <p>Mainly includes the following parameter configurations</p>
 <p>Pwm Hardware Channel Id</p>
 <blockquote>
 <div><p>Hardware PWM channel index</p>
 </div></blockquote>
-<p>Channel Clock Div Ratio (0 -&gt; 15)</p>
+<p>Channel Clock Div Ratio (0 -&gt; 255)</p>
 <blockquote>
 <div><p>Channel clock division coefficient</p>
 </div></blockquote>
@@ -694,6 +695,7 @@
 <p>Channel Period</p>
 <blockquote>
 <div><p>PWM Period</p>
+<p>The value of this configuration parameter is equal to the channel clock frequency divided by the desired PWM frequency. On the J6X platform, the channel clock frequency is calculated as 200 MHz (PWM IP clock) divided by (Channel Clock Div Ratio + 1). For example, if the desired PWM frequency is 500 Hz and the Channel Clock Div Ratio for this channel is configured as 1,  the value of this configuration parameter would be 200,000,000 / (1 + 1) / 500 = 200,000</p>
 </div></blockquote>
 <p>Channel Edge Mode</p>
 <blockquote>
@@ -703,6 +705,7 @@
 <blockquote>
 <div><p>PWM duty cycle</p>
 <p>The value of this configuration parameter is equal to the Channel Period value multiplied by the desired duty cycle. For example, if a 50% PWM duty cycle is desired, the value of this configuration parameter should be the Channel Period value multiplied by 50%</p>
+<p>Assuming a PWM frequency of 500 Hz and a duty cycle of 50% is desired, and a Channel Clock Div Ratio of 1 for this channel,  the value of this configuration parameter would be 200000000 / ( 1 + 1 ) / 500 * 50% = 100000</p>
 </div></blockquote>
 <p>Channel Align Mode</p>
 <blockquote>
@@ -732,8 +735,8 @@
 <blockquote>
 <div><p>DMA transmission completion notification function name</p>
 </div></blockquote>
-<p><img alt="image13" src="../../../_images/image137.png"/></p>
-<p><img alt="image14" src="../../../_images/image144.png"/></p>
+<p><img alt="image13" src="../../../_images/image1312.png"/></p>
+<p><img alt="image14" src="../../../_images/image1410.png"/></p>
 </section>
 <section id="initialization-and-scheduling">
 <h2 id="initialization-and-scheduling"><span class="section-number">3.6.5.2. </span>Initialization and Scheduling<a class="headerlink" href="#initialization-and-scheduling" title="Link to this heading">¶</a></h2>
@@ -748,19 +751,19 @@ If the clock is being monitored at this time, the clock monitoring CMM module ma
 <section id="sequence">
 <h2 id="sequence"><span class="section-number">3.6.5.3. </span>Sequence<a class="headerlink" href="#sequence" title="Link to this heading">¶</a></h2>
 <p><strong>Initialization</strong></p>
-<p><img alt="image17" src="../../../_images/image172.png"/></p>
+<p><img alt="image17" src="../../../_images/image176.png"/></p>
 <p><strong>De-initialization</strong></p>
-<p><img alt="image18" src="../../../_images/image184.png"/></p>
+<p><img alt="image18" src="../../../_images/image188.png"/></p>
 <p><strong>Setting the duty cycle</strong></p>
-<p><img alt="image19" src="../../../_images/image193.png"/></p>
+<p><img alt="image19" src="../../../_images/image195.png"/></p>
 <p><strong>Setting the period and the duty</strong></p>
-<p><img alt="image20" src="../../../_images/image205.png"/></p>
+<p><img alt="image20" src="../../../_images/image207.png"/></p>
 <p><strong>Setting the PWM output to idle</strong></p>
-<p><img alt="image21" src="../../../_images/image2110.png"/></p>
+<p><img alt="image21" src="../../../_images/image2113.png"/></p>
 <p><strong>Getting the PWM Output state</strong></p>
-<p><img alt="image22" src="../../../_images/image222.png"/></p>
+<p><img alt="image22" src="../../../_images/image229.png"/></p>
 <p><strong>Using the PWM notifications</strong></p>
-<p><img alt="image23" src="../../../_images/image232.png"/></p>
+<p><img alt="image23" src="../../../_images/image235.png"/></p>
 </section>
 <section id="memmap">
 <h2 id="memmap"><span class="section-number">3.6.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
@@ -835,10 +838,6 @@ every reset.</p></td>
 <h2 id="multicore"><span class="section-number">3.6.5.5. </span>Multicore<a class="headerlink" href="#multicore" title="Link to this heading">¶</a></h2>
 <p>PWM has only one IP, thus concurrent multi-core usage is not supported. However, single-core operation with core migration is possible. In the EB configuration, after selecting the desired operating core via the “Pwm Core Operating Id” parameter, initialization and other driver interfaces must be called on the specified core. Calling these driver interfaces from any non-designated core will have no effect.</p>
 </section>
-<section id="other">
-<h2 id="other"><span class="section-number">3.6.5.6. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
-<p>None</p>
-</section>
 </section>
 
 
@@ -888,7 +887,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

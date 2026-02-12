@@ -11,10 +11,10 @@
 |            | File**          |                     |
 +------------+-----------------+---------------------+
 | Std_Types  |                 | Std_ReturnType      |
-|            | StandardTypes.h |                     |
+|            | Std_Types.h     |                     |
 +------------+-----------------+---------------------+
 | Std_Types  |                 | Std_VersionInfoType |
-|            | StandardTypes.h |                     |
+|            | Std_Types.h     |                     |
 +------------+-----------------+---------------------+
 
 +------------+----------+---------------------+
@@ -54,7 +54,7 @@ Fls_ConfigType
 |                  | Fls_LldCfgType                       |                          |                                 |
 +------------------+--------------------------------------+--------------------------+---------------------------------+
 |                  |                                      | Fls_JobEndNotification   | job end notification function   |
-|                  | Fls_JobEndNotificationFucntionType   |                          |                                 |
+|                  | Fls_JobEndNotificationFunctionType   |                          |                                 |
 |                  |                                      |                          |                                 |
 |                  |                                      |                          |                                 |
 +------------------+--------------------------------------+--------------------------+---------------------------------+
@@ -861,7 +861,7 @@ Fls_BpLock
 |                 | note that you need    |             |     |
 |                 | to unlock the write   |             |     |
 |                 | protection before     |             |     |
-|                 | updating hese flash   |             |     |
+|                 | updating these flash  |             |     |
 |                 | blocks again.         |             |     |
 +-----------------+-----------------------+-------------+-----+
 |                 | Fls.h                 |             |     |

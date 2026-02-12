@@ -262,7 +262,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.2.2. 使用密钥注入功能后，刷写的注意事项</a>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.2.2. 使用密钥注入功能后，烧写的注意事项</a>
         </li></ul>
             </nav>
         </li>
@@ -279,7 +279,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#id4" class="md-nav__link">1.2.2. 使用密钥注入功能后，刷写的注意事项</a>
+      <a href="#id4" class="md-nav__link">1.2.2. 使用密钥注入功能后，烧写的注意事项</a>
       
     
     </li></ul>
@@ -376,6 +376,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -436,7 +443,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.2.2. 使用密钥注入功能后，刷写的注意事项</a>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.2.2. 使用密钥注入功能后，烧写的注意事项</a>
         </li></ul>
             </nav>
         </li>
@@ -451,14 +458,14 @@
             
   <section id="mcu">
 <span id="id1"></span><h1 id="j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-1-img-download--page-root"><span class="section-number">1.2. </span>MCU镜像烧写指南<a class="headerlink" href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-1-img-download--page-root" title="Link to this heading">¶</a></h1>
-<p>整体的镜像烧写流程（包括main域镜像）可以参考 <a class="reference internal" href="../../j6_dvb_user/j6_dvb_user_image_burning/index.html"><span class="doc">镜像烧写工具使用</span></a> 。</p>
+<p>整体的镜像烧写流程（包括Acore镜像）可以参考 <a class="reference internal" href="../../j6_dvb_user/j6_dvb_user_image_burning/index.html"><span class="doc">镜像烧写工具使用</span></a> 。</p>
 <p>本小节更关注MCU的镜像烧写，提供MCU镜像快速烧写方法以及空片烧写/救砖方法。</p>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
 <p>如下的下载形式都是non-secure烧写方式，如果板子是需要secure烧写方式，参考 <a class="reference internal" href="j6_sysdev_mcu_1_1_img_secure_download.html"><span class="doc">Secure模式MCU镜像烧写指南</span></a>。</p>
 </div>
 <ol class="arabic">
-<li><p>参考Serial Uart NonSecure Boot方式下载到mcu阶段， <a class="reference internal" href="../mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_downloadflow.html#serial-uart-nonsecure-boot"><span class="std std-ref">Serial Uart NonSecure Boot</span></a> 。</p></li>
+<li><p>参考Serial Uart Non-Secure Boot方式下载到mcu阶段， <a class="reference internal" href="../mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_downloadflow.html#serial-uart-nonsecure-boot"><span class="std std-ref">Serial Uart NonSecure Boot</span></a> 。</p></li>
 <li><p>在Acore串口依次加载dtb、bl31.bin、tee-pager_v2.bin、u-boot.bin文件。</p></li>
 <li><p>上述流程执行完，从Acore的串口就可以看到uboot启动，在Acore串口 <cite>CTRL+C</cite> 可以进入命令行。</p></li>
 <li><p>在Acore串口命令行中输入：</p>
@@ -472,17 +479,19 @@ fastboot<span class="w"> </span><span class="m">0</span>
 <li><p>在发布镜像包的img_packages目录中执行以下命令：</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
-<span class="c1"># Secure模式下烧写SBL.img</span>
-fastboot<span class="w"> </span>flash<span class="w"> </span>SBL<span class="w"> </span>SBL_nose.img
+<span class="c1"># NonSecure模式下烧写A分区SBL.img</span>
+fastboot<span class="w"> </span>flash<span class="w"> </span>SBL_a<span class="w"> </span>SBL_nose.img
+<span class="c1"># NonSecure模式下烧写B分区SBL.img</span>
+fastboot<span class="w"> </span>flash<span class="w"> </span>SBL_b<span class="w"> </span>SBL_nose.img
 </pre></div>
 </div>
 </div></blockquote>
 </li>
-<li><p>烧写完成后断电，切换拨码回flash启动模式，然后上电即可正常从flash加载镜像并启动。</p></li>
+<li><p>烧写完成后断电，切换拨码回Flash启动模式，然后上电即可正常从Flash加载镜像并启动。</p></li>
 </ol>
 <section id="id2">
 <h2 id="id2"><span class="section-number">1.2.1. </span>更改MCU启动密钥后，更新镜像注意点<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<p>本节介绍在secureboot情况下更换启动密钥后，镜像打包与更新的注意点。安全启动流程和密钥更换方式参考 <a class="reference internal" href="../../j6_security/secure_boot/index.html"><span class="doc">安全启动</span></a>。
+<p>本节介绍在Secure Boot情况下更换启动密钥后，镜像打包与更新的注意点。安全启动流程和密钥更换方式参考 <a class="reference internal" href="../../j6_security/secure_boot/index.html"><span class="doc">安全启动</span></a>。
 SBL镜像会由HSM进行解密与验签，密钥存放在KeyImage中。MCU镜像由SBL进行验签，密钥存放在KeyImage中。因此更换启动密钥涉及到以下镜像的修改。</p>
 <section id="keyimage">
 <h3 id="keyimage"><span class="section-number">1.2.1.1. </span>KeyImage<a class="headerlink" href="#keyimage" title="Link to this heading">¶</a></h3>
@@ -514,7 +523,7 @@ SBL镜像会由HSM进行解密与验签，密钥存放在KeyImage中。MCU镜像
 <p>重新烧写更换密钥后生成的新的KeyImage，SBL镜像（如果修改了校验SBL镜像的密钥），MCU镜像（如果修改了校验MCU镜像的密钥）。</p>
 <ul class="simple">
 <li><p>使用fastboot进行镜像烧写，参考 <a class="reference internal" href="../../j6_sysdev/download/j6_sysdev_download.html#section-fastboot"><span class="std std-ref">Fastboot</span></a>。</p></li>
-<li><p>使用dd命令进行镜像烧写，参考 <span class="xref std std-ref">使用dd命令刷写</span>。</p></li>
+<li><p>使用dd命令进行镜像烧写，参考 <a class="reference internal" href="../../j6_sysdev/download/j6_sysdev_download.html#section-dd"><span class="std std-ref">使用dd命令刷写</span></a>。</p></li>
 <li><p>使用OTA进行镜像烧写，参考 <a class="reference internal" href="../../j6_sysdev/ota/j6_sysdev_ota_upgrade_part_zh_CN.html"><span class="doc">J6X OTA升级端介绍</span></a>。</p></li>
 <li><p>针对于此情境下更新MCU镜像，可以使用flash_secure.py脚本进行镜像刷新，参考 <a class="reference internal" href="j6_sysdev_mcu_1_1_img_secure_download.html"><span class="doc">Secure模式MCU镜像烧写指南</span></a>。</p></li>
 </ul>
@@ -525,7 +534,7 @@ SBL镜像会由HSM进行解密与验签，密钥存放在KeyImage中。MCU镜像
 </section>
 </section>
 <section id="id4">
-<h2 id="id4"><span class="section-number">1.2.2. </span>使用密钥注入功能后，刷写的注意事项<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<h2 id="id4"><span class="section-number">1.2.2. </span>使用密钥注入功能后，烧写的注意事项<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p>使用密钥注入功能后，keystore分区中保存了注入的密钥。在烧写镜像时不可以直接烧写flash_disk.img，需要按分区进行镜像升级，否则keystore分区内的数据将会被擦除。</p>
 </section>
 </section>

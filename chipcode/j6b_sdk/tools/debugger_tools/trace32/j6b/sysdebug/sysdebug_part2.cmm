@@ -1,0 +1,21 @@
+; Horizon Robotics
+; Copyright (C) 2024 Horizon Robotics Inc.
+; All rights reserved.
+; @file        sysdebug_part2.cmm
+; @brief
+; @details
+; @author      Base System
+; @date        2024-8-1
+; @version     SIGIE-RTL1.0
+
+PARAMETERS &encrypt_data0 &encrypt_data1 &encrypt_data2 &encrypt_data3
+
+Data.Set APB3:0x20C15040 %Long &encrypt_data0
+Data.Set APB3:0x20C15044 %Long &encrypt_data1
+Data.Set APB3:0x20C15048 %Long &encrypt_data2
+Data.Set APB3:0x20C1504C %Long &encrypt_data3
+
+Data.Set APB3:0x20C15060 %Long 12A
+Data.Set APB3:0x20C1506C %Long 0x1
+
+ENDDO

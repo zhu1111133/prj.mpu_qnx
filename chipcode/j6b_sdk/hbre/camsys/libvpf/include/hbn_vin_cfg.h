@@ -108,6 +108,7 @@ typedef struct cim_func_desc {
 	uint32_t frame_duration_us;
 	uint32_t time_phase_us;
 	uint32_t sparate_frames_mode;
+	uint32_t endian_mode;
 } cim_func_desc_t;
 
 typedef struct cim_input_rdma {
@@ -303,6 +304,10 @@ typedef struct mipi_host_param_s {
 	uint32_t stl_ovif;
 	uint32_t stl_stif;
 	uint32_t fatal_ap;
+	uint32_t ipi1_adv_value;
+	uint32_t ipi2_adv_value;
+	uint32_t ipi3_adv_value;
+	uint32_t ipi4_adv_value;
 } mipi_host_param_t;
 #define MIPI_HOST_PARAMS_NUM ((int32_t)sizeof(struct mipi_host_param_s) / (int32_t)sizeof(uint32_t))
 
@@ -344,6 +349,10 @@ typedef struct mipi_host_param_s {
 	"stl_ovif", \
 	"stl_stif", \
 	"fatal_ap", \
+	"ipi1_adv_value", \
+	"ipi2_adv_value", \
+	"ipi3_adv_value", \
+	"ipi4_adv_value", \
 }
 
 typedef struct mipi_dev_param_s {

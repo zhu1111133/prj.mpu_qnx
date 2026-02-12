@@ -11,15 +11,15 @@ Time Synchronization Methods Supported by MCU
 ---------------------------------------------------
 The MCU supports the following three time synchronization methods:
 
-* AUTOSAR CANTsync: The synchronization protocol uses Stbm time. 
-* AUTOSAR EthTsync: The synchronization protocol uses Stbm time. It is recommended to use Stbm time based on PHC since the network card can add  timestamp to the hardware synchronization messages, reducing synchronization error. 
+* AUTOSAR CANTsync: The protocol is based on Stbm time. 
+* AUTOSAR EthTsync: The protocol is based on Stbm time. It is recommended to use Stbm time based on PHC since the network card can add  timestamp to the hardware synchronization messages, reducing synchronization error. 
 * PPS-based Timesync: Captures snapshots of two times at the rising edge of a pulse per second (PPS), calculates the error based on the snapshots, and performs synchronization accordingly. 
 
 
 PPS-based Timesync
 ------------------------------------------------------
 
-Code Directory: mcu/Service/TimeSync/src/.
+Code Directory: mcu/Service/TimeSync/.
 
 Supported Time
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -30,16 +30,14 @@ Supported Time
 
 Configuration Method
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-The synchronization method is determined by modifying the configuration. Configuration code is located in `./Service/TimeSync/src/Hobot_TimeSync.c`. Currently, only the following two synchronization methods are supported:
+The synchronization method is determined by modifying the configuration. Configuration code is located in `./Service/TimeSync/src/Hobot_TimeSync.c`.
 
-* Stbm(PHC) synchronizing RTC. 
-* PHC synchronizing RTC.
 
-.. code-block:: c
+.. code:: C
 
-    /*TimeSync Config Begin*/
+    /*Timesync Config Begin*/
     uint8 ConfigSource[] = {
-        TIMEKEEPER_NONE, //TimeKeeperRTC Source
+        TIMEKEEPER_STBMPHC_INDEX, //TimeKeeperRTC Source
         TIMEKEEPER_NONE, //TimeKeeperGPS Source
         TIMEKEEPER_NONE, //TimeKeeperStbmPhc Source
         TIMEKEEPER_NONE, //TimeKeeperSpi Source
@@ -49,26 +47,26 @@ The synchronization method is determined by modifying the configuration. Configu
     };
 
     _Bool EnableTimeKeeper[] = {
-        FALSE,//TimeKeeperRTC 
-        FALSE,//TimeKeeperGPS
-        FALSE,//TimeKeeperStbmPhc
-        FALSE,//TimeKeeperSpi
-        FALSE,//TimeKeeperIPC
-        FALSE,//TimeKeeperPHC
-        FALSE//TimeKeeperGpt
-    };  
+        TRUE,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE
+    };
 
     _Bool Enable_TimeSync_RTC_Once= FALSE;
-
     _Bool Enable_HobotTimesync_Debug = FALSE;
     _Bool EthTsync_Master_Use_Phc = TRUE;
     uint8 TimeSync_PPS_Index = TIMESYNC_MCU_ETH0_PPS;
-
     /*TimeSync Config End*/
 
-ConfigSource: Configures the time source for each type of time. If a time does not need to synchronize with another, set the time source to `TIMEKEEPER_NONE`. 
+
+ConfigSource: Sets the time source for each timekeeper. If a timekeeper does not require synchronization with another, its source should be set to `TIMEKEEPER_NONE`.
 
 The time sources that can be configured are:
+
 
 .. code:: c
 
@@ -84,28 +82,28 @@ The time sources that can be configured are:
         TIMEKEEPER_NUM_MAX,
     } TimeKeeperIndex;
 
-EnableTimeKeeper: Configures whether to enable the time.
+EnableTimeKeeper: Configures whether to enable each timekeeper.
 
-Enable_HobotTimesync_Debug: Configures whether to enable debugging logs. 
+Enable_HobotTimesync_Debug: Configures whether to enable log output. 
 
-TineSync_PPS_Index:  Configures which PPS to use for time synchronization. The PPS that can be used are as follows:
+TimeSync_PPS_Index: Specifies which PPS signal to use for time synchronization. Available PPS signals include:
+
 
 .. code:: c
 
     #define TIMESYNC_AON_RTC_PPS        0
-    #define TIMESYNC_PPS0               2 
-    #define TIMESYNC_PPS1               3
+    #define TIMESYNC_PPS0               2
     #define TIMESYNC_PPS2               4
-    #define TIMESYNC_PCIE0_PTM_PPS      6
-    #define TIMESYNC_PCIE1_PTM_PPS      7
     #define TIMESYNC_ACORE_ETH0_PPS     8
     #define TIMESYNC_ACORE_ETH1_PPS     9
     #define TIMESYNC_MCU_ETH0_PPS       10
     #define TIMESYNC_PPS_DISABLE        11
 
+
 Example Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-If you want to synchronize RTC and GPS time:
+To configure RTC and GPS for mutual time synchronization, use the following configuration:
+
 
 .. code:: c
 
@@ -134,3 +132,5 @@ If you want to synchronize RTC and GPS time:
 
     _Bool Enable_HobotTimesync_Debug = FALSE;
     /*TimeSync Config End*/
+
+

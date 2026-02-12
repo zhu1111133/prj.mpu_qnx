@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.3. </span>Crypto User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -350,17 +350,37 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#hsm-log-function-convention" class="md-nav__link">3.3.5.6.3. HSM Log Function Convention</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#key-import-and-export-parameter-convention" class="md-nav__link">3.3.5.6.3. Key Import and Export Parameter Convention</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hardware-resources" class="md-nav__link">3.3.5.6.3.1. Hardware Resources</a>
+        <li class="md-nav__item"><a href="#keymaterial-layout-of-imported-parameter-for-key-management" class="md-nav__link">3.3.5.6.3.1. KeyMaterial Layout of Imported Parameter for Key Management</a>
         </li>
-        <li class="md-nav__item"><a href="#erase-log-partition" class="md-nav__link">3.3.5.6.3.2. Erase Log Partition</a>
+        <li class="md-nav__item"><a href="#auth-tag-layout-in-key-management-input-parameters" class="md-nav__link">3.3.5.6.3.2. Auth Tag Layout in Key Management Input Parameters</a>
         </li>
-        <li class="md-nav__item"><a href="#write-the-log-from-sram-to-flash" class="md-nav__link">3.3.5.6.3.3. Write the log from SRAM to flash.</a>
+        <li class="md-nav__item"><a href="#gcm-cipher-tag-arrangement" class="md-nav__link">3.3.5.6.3.3. gcm Cipher tag arrangement</a>
+        </li></ul>
+            </nav>
         </li>
-        <li class="md-nav__item"><a href="#abnormal-log" class="md-nav__link">3.3.5.6.3.4. Abnormal Log</a>
+        <li class="md-nav__item"><a href="#keystore-function-convention" class="md-nav__link">3.3.5.6.4. KeyStore Function Convention</a>
         </li>
-        <li class="md-nav__item"><a href="#api-usage-notes" class="md-nav__link">3.3.5.6.3.5. API Usage Notes</a>
+        <li class="md-nav__item"><a href="#hsm-log-function-convention" class="md-nav__link">3.3.5.6.5. HSM Log Function Convention</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hardware-resources" class="md-nav__link">3.3.5.6.5.1. Hardware Resources</a>
+        </li>
+        <li class="md-nav__item"><a href="#erase-log-partition" class="md-nav__link">3.3.5.6.5.2. Erase Log Partition</a>
+        </li>
+        <li class="md-nav__item"><a href="#write-the-log-from-sram-to-flash" class="md-nav__link">3.3.5.6.5.3. Write the log from SRAM to flash.</a>
+        </li>
+        <li class="md-nav__item"><a href="#abnormal-log" class="md-nav__link">3.3.5.6.5.4. Abnormal Log</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-usage-notes" class="md-nav__link">3.3.5.6.5.5. API Usage Notes</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#provision-feature-limitations-and-remarks" class="md-nav__link">3.3.5.6.6. Provision Feature: Limitations and Remarks</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#efuse-operations" class="md-nav__link">3.3.5.6.6.1. Efuse operations</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.3.5.6.6.2. API Usage Notes</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -469,7 +489,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -525,7 +545,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -539,7 +559,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -551,6 +571,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -658,17 +685,37 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#hsm-log-function-convention" class="md-nav__link">3.3.5.6.3. HSM Log Function Convention</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#key-import-and-export-parameter-convention" class="md-nav__link">3.3.5.6.3. Key Import and Export Parameter Convention</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hardware-resources" class="md-nav__link">3.3.5.6.3.1. Hardware Resources</a>
+        <li class="md-nav__item"><a href="#keymaterial-layout-of-imported-parameter-for-key-management" class="md-nav__link">3.3.5.6.3.1. KeyMaterial Layout of Imported Parameter for Key Management</a>
         </li>
-        <li class="md-nav__item"><a href="#erase-log-partition" class="md-nav__link">3.3.5.6.3.2. Erase Log Partition</a>
+        <li class="md-nav__item"><a href="#auth-tag-layout-in-key-management-input-parameters" class="md-nav__link">3.3.5.6.3.2. Auth Tag Layout in Key Management Input Parameters</a>
         </li>
-        <li class="md-nav__item"><a href="#write-the-log-from-sram-to-flash" class="md-nav__link">3.3.5.6.3.3. Write the log from SRAM to flash.</a>
+        <li class="md-nav__item"><a href="#gcm-cipher-tag-arrangement" class="md-nav__link">3.3.5.6.3.3. gcm Cipher tag arrangement</a>
+        </li></ul>
+            </nav>
         </li>
-        <li class="md-nav__item"><a href="#abnormal-log" class="md-nav__link">3.3.5.6.3.4. Abnormal Log</a>
+        <li class="md-nav__item"><a href="#keystore-function-convention" class="md-nav__link">3.3.5.6.4. KeyStore Function Convention</a>
         </li>
-        <li class="md-nav__item"><a href="#api-usage-notes" class="md-nav__link">3.3.5.6.3.5. API Usage Notes</a>
+        <li class="md-nav__item"><a href="#hsm-log-function-convention" class="md-nav__link">3.3.5.6.5. HSM Log Function Convention</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hardware-resources" class="md-nav__link">3.3.5.6.5.1. Hardware Resources</a>
+        </li>
+        <li class="md-nav__item"><a href="#erase-log-partition" class="md-nav__link">3.3.5.6.5.2. Erase Log Partition</a>
+        </li>
+        <li class="md-nav__item"><a href="#write-the-log-from-sram-to-flash" class="md-nav__link">3.3.5.6.5.3. Write the log from SRAM to flash.</a>
+        </li>
+        <li class="md-nav__item"><a href="#abnormal-log" class="md-nav__link">3.3.5.6.5.4. Abnormal Log</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-usage-notes" class="md-nav__link">3.3.5.6.5.5. API Usage Notes</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#provision-feature-limitations-and-remarks" class="md-nav__link">3.3.5.6.6. Provision Feature: Limitations and Remarks</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#efuse-operations" class="md-nav__link">3.3.5.6.6.1. Efuse operations</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.3.5.6.6.2. API Usage Notes</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -731,7 +778,7 @@
 <section id="initialization-and-scheduling">
 <h2 id="initialization-and-scheduling"><span class="section-number">3.3.5.2. </span>Initialization and scheduling<a class="headerlink" href="#initialization-and-scheduling" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>The Crypto initialization function, Crypto_Init(), must be called after the IPC module is initialized, as shown below:</p>
+<li><p>The Crypto initialization function Crypto_Init() must be called after the IPC module is initialized, as shown below:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Ipc_Init<span class="o">(</span><span class="p">&amp;</span>Ipc_PrivShmCfgInstance0,<span class="w"> </span>IpcConf_Priv_IpcInstance_IpcInstance_0<span class="o">)</span><span class="p">;</span>
 
@@ -740,8 +787,7 @@ Crypto_Init<span class="o">(</span>NULL_PTR<span class="o">)</span><span class="
 </div>
 </div></blockquote>
 </li>
-<li><p>Enable interrupt 32 and call the function Ipc_Driver_HSMIpc1Ch4Isr in the interrupt handler.</p></li>
-<li><p>The Crypto module needs to call Crypto_MainFunction periodically in Async poll mode.</p></li>
+<li><p>Enable interrupt 32 and call Ipc_Driver_HSMIpc1Ch4Isr in the interrupt handler.</p></li>
 </ul>
 </section>
 <section id="timing-diagram">
@@ -814,7 +860,7 @@ Crypto_Init<span class="o">(</span>NULL_PTR<span class="o">)</span><span class="
 </section>
 <section id="multicore-support">
 <h2 id="multicore-support"><span class="section-number">3.3.5.5. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
-<p>The driver does not support multi-core. Due to the fact that the secure boot service — which relies on Crypto functionality — is deployed on Core 0, all other services related to Crypto must likewise be deployed on Core 0. Furthermore, the interrupts they depend on must also be affined to Core 0.</p>
+<p>The driver does not support multi-core. Since the secure boot service (which requires Crypto functionality) is deployed on Core 0, all other Crypto-related services must also be deployed on Core 0. Additionally, the dependent interrupts must be bound to Core 0.</p>
 </section>
 <section id="others">
 <h2 id="others"><span class="section-number">3.3.5.6. </span>Others<a class="headerlink" href="#others" title="Link to this heading">¶</a></h2>
@@ -849,7 +895,7 @@ must be padded with zeros.</p></td>
 <td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-even"><td><p>AES-CTR</p></td>
@@ -857,7 +903,7 @@ must be padded with zeros.</p></td>
 <td><p>1  bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-odd"><td><p>AES-CFB</p></td>
@@ -865,7 +911,7 @@ must be padded with zeros.</p></td>
 <td><p>1  bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-even"><td><p>AES-OFB</p></td>
@@ -873,7 +919,7 @@ must be padded with zeros.</p></td>
 <td><p>1  bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-odd"><td><p>SM4-ECB</p></td>
@@ -881,7 +927,7 @@ must be padded with zeros.</p></td>
 <td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-even"><td><p>SM4-CBC</p></td>
@@ -889,7 +935,7 @@ must be padded with zeros.</p></td>
 <td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-odd"><td><p>SM4-CTR</p></td>
@@ -897,7 +943,7 @@ must be padded with zeros.</p></td>
 <td><p>1  bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-even"><td><p>SM4-CFB</p></td>
@@ -905,7 +951,7 @@ must be padded with zeros.</p></td>
 <td><p>1  bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-odd"><td><p>SM4-OFB</p></td>
@@ -913,7 +959,7 @@ must be padded with zeros.</p></td>
 <td><p>1  bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-even"><td><p>AES-XTS</p></td>
@@ -939,8 +985,8 @@ mode is 16.</p></td>
 <td><p>1  bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
-<td><p>As above</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-even"><td><p>AES-CCM</p></td>
 <td><p>128/192/256</p></td>
@@ -965,7 +1011,7 @@ to the power of L, where L = 15 - IV length</p></td>
 iv:  7 ~ 13  bytes;
 tag Len: 4, 6, 8,
 10, 12, 14, 16 bytes;</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-even"><td><p>AES-GCM</p></td>
@@ -987,7 +1033,7 @@ must be padded with zeros.</p></td>
 <td><p>AAD Len &lt; 1024 bytes;
 iv: 12 bytes;
 tag Len:  12 ~ 16 ;</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 </tbody>
@@ -1014,115 +1060,115 @@ tag Len:  12 ~ 16 ;</p></td>
 <tr class="row-odd"><td><p>sha256</p></td>
 <td><p>NA</p></td>
 <td><p>64 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>32 bytes</p></td>
 </tr>
 <tr class="row-even"><td><p>sha384</p></td>
 <td><p>NA</p></td>
 <td><p>128 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>48 bytes</p></td>
 </tr>
 <tr class="row-odd"><td><p>sha512</p></td>
 <td><p>NA</p></td>
 <td><p>128 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>64 bytes</p></td>
 </tr>
 <tr class="row-even"><td><p>sha3-224</p></td>
 <td><p>NA</p></td>
 <td><p>144 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>28 bytes</p></td>
 </tr>
 <tr class="row-odd"><td><p>sha3-256</p></td>
 <td><p>NA</p></td>
 <td><p>136 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>32 bytes</p></td>
 </tr>
 <tr class="row-even"><td><p>sha3-384</p></td>
 <td><p>NA</p></td>
 <td><p>104 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>48 bytes</p></td>
 </tr>
 <tr class="row-odd"><td><p>sha3-512</p></td>
 <td><p>NA</p></td>
 <td><p>72 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>64 bytes</p></td>
 </tr>
 <tr class="row-even"><td><p>SM3</p></td>
 <td><p>NA</p></td>
 <td><p>64 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>32 bytes</p></td>
 </tr>
 <tr class="row-odd"><td><p>hmac-sha224</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>64 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>28 bytes</p></td>
 </tr>
 <tr class="row-even"><td><p>hmac-sha256</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>64 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>32 bytes</p></td>
 </tr>
 <tr class="row-odd"><td><p>hmac-sha384</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>128 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>48 bytes</p></td>
 </tr>
 <tr class="row-even"><td><p>hmac-sha512</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>128 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>64 bytes</p></td>
 </tr>
 <tr class="row-odd"><td><p>hmac-sha3-224</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>144 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>28 bytes</p></td>
 </tr>
 <tr class="row-even"><td><p>hmac-sha3-256</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>136 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>32 bytes</p></td>
 </tr>
 <tr class="row-odd"><td><p>hmac-sha3-384</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>104 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>48 bytes</p></td>
 </tr>
 <tr class="row-even"><td><p>hmac-sha3-512</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>72 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>64 bytes</p></td>
 </tr>
 <tr class="row-odd"><td><p>hmac-SM3</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>64 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>32 bytes</p></td>
 </tr>
 <tr class="row-even"><td><p>AES-CCM</p></td>
 <td><p>128/192/256</p></td>
 <td><p>NA</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>16 bytes</p></td>
 </tr>
 <tr class="row-odd"><td><p>SM4-CCM</p></td>
 <td><p>128</p></td>
 <td><p>NA</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>16 bytes</p></td>
 </tr>
 <tr class="row-even"><td><p>AES-GCM</p></td>
@@ -1134,7 +1180,7 @@ tag Len:  12 ~ 16 ;</p></td>
 <tr class="row-odd"><td><p>SM4-GCM</p></td>
 <td><p>128</p></td>
 <td><p>NA</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>16 bytes</p></td>
 </tr>
 </tbody>
@@ -1168,23 +1214,23 @@ equals key length.</p></td>
 <td><p>3072</p></td>
 <td></td>
 <td><p>1 ~ 373 bytes</p></td>
-<td><p>As above</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td></td>
 <td><p>4096</p></td>
 <td></td>
 <td><p>1 ~ 501 bytes</p></td>
-<td><p>As above</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td><p>rsa-oaep-sha256</p></td>
 <td><p>oaep</p></td>
 <td><p>2048</p></td>
 <td><p>Enc/Dec</p></td>
 <td><p>1 ~ 190 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>padding 66 bytes
 Label len: 1024 bytes</p></td>
 </tr>
@@ -1193,23 +1239,23 @@ Label len: 1024 bytes</p></td>
 <td><p>3072</p></td>
 <td></td>
 <td><p>1 ~ 318 bytes</p></td>
-<td><p>As above</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
 <td><p>4096</p></td>
 <td></td>
 <td><p>1 ~ 446 bytes</p></td>
-<td><p>As above</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-even"><td><p>rsa-oaep-sha384</p></td>
 <td><p>oaep</p></td>
 <td><p>2048</p></td>
 <td><p>Enc/Dec</p></td>
 <td><p>1 ~ 158 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>padding 98 bytes
 Label len: 1024 bytes</p></td>
 </tr>
@@ -1218,23 +1264,23 @@ Label len: 1024 bytes</p></td>
 <td><p>3072</p></td>
 <td></td>
 <td><p>1 ~ 286 bytes</p></td>
-<td><p>As above</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td></td>
 <td><p>4096</p></td>
 <td></td>
 <td><p>1 ~ 414 bytes</p></td>
-<td><p>As above</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td><p>rsa-oaep-sha512</p></td>
 <td><p>oaep</p></td>
 <td><p>2048</p></td>
 <td><p>Enc/Dec</p></td>
 <td><p>1 ~ 126 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>padding 130 bytes
 Label len: 1024 bytes</p></td>
 </tr>
@@ -1243,16 +1289,16 @@ Label len: 1024 bytes</p></td>
 <td><p>3072</p></td>
 <td></td>
 <td><p>1 ~ 254 bytes</p></td>
-<td><p>As above</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
 <td><p>4096</p></td>
 <td></td>
 <td><p>1 ~ 382 bytes</p></td>
-<td><p>As above</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-even"><td><p>rsa-v1.5-sha256</p></td>
 <td><p>pkcs1.5</p></td>
@@ -1268,7 +1314,7 @@ equals key length.</p></td>
 <td><p>2048/3072/4096</p></td>
 <td><p>Signature</p></td>
 <td><p>Digest: 48 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-even"><td><p>rsa-v1.5-sha512</p></td>
@@ -1276,7 +1322,7 @@ equals key length.</p></td>
 <td><p>2048/3072/4096</p></td>
 <td><p>Signature</p></td>
 <td><p>Digest: 64 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-odd"><td><p>rsa-pss-sha256</p></td>
@@ -1284,7 +1330,7 @@ equals key length.</p></td>
 <td><p>2048/3072/4096</p></td>
 <td><p>Signature</p></td>
 <td><p>Digest: 32 bytes</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>saltlen &lt; keysize-hashsize-2bytes</p></td>
 </tr>
 <tr class="row-even"><td><p>rsa-pss-sha384</p></td>
@@ -1292,16 +1338,16 @@ equals key length.</p></td>
 <td><p>2048/3072/4096</p></td>
 <td><p>Signature</p></td>
 <td><p>Digest: 48 bytes</p></td>
-<td><p>As above</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td><p>rsa-pss-sha512</p></td>
 <td><p>pss</p></td>
 <td><p>2048/3072/4096</p></td>
 <td><p>Signature</p></td>
 <td><p>Digest: 64 bytes</p></td>
-<td><p>As above</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-even"><td><p>ecdsa-p256</p></td>
 <td><p>NA</p></td>
@@ -1316,7 +1362,7 @@ share info Length: 0 ~ 1024 bytes</p></td>
 <td><p>NA</p></td>
 <td><p>384</p></td>
 <td><p>Signature</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>96 bytes</p></td>
 <td><p>NA</p></td>
 </tr>
@@ -1324,7 +1370,7 @@ share info Length: 0 ~ 1024 bytes</p></td>
 <td><p>NA</p></td>
 <td><p>521</p></td>
 <td><p>Signature</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>132 bytes</p></td>
 <td><p>NA</p></td>
 </tr>
@@ -1345,7 +1391,7 @@ length is
 <td><p>NA</p></td>
 <td><p>384</p></td>
 <td><p>Enc/Dec</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 <td><p>NA</p></td>
 </tr>
@@ -1353,7 +1399,7 @@ length is
 <td><p>NA</p></td>
 <td><p>521</p></td>
 <td><p>Enc/Dec</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 <td><p>NA</p></td>
 <td><p>NA</p></td>
 </tr>
@@ -1407,15 +1453,15 @@ and can only be used for key derivation.</p></td>
 </tr>
 <tr class="row-odd"><td><p>ecdh-p384</p></td>
 <td><p>384</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-even"><td><p>ecdh-p521</p></td>
 <td><p>521</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td><p>x25519</p></td>
 <td><p>256</p></td>
-<td><p>As above</p></td>
+<td><p>Same as above</p></td>
 </tr>
 <tr class="row-even"><td><p>sm2-kep</p></td>
 <td><p>main private key: 256
@@ -1450,10 +1496,592 @@ id length: 1 ~ 8191</p></td>
 </ul>
 </section>
 </section>
+<section id="key-import-and-export-parameter-convention">
+<h3 id="key-import-and-export-parameter-convention"><span class="section-number">3.3.5.6.3. </span>Key Import and Export Parameter Convention<a class="headerlink" href="#key-import-and-export-parameter-convention" title="Link to this heading">¶</a></h3>
+<section id="keymaterial-layout-of-imported-parameter-for-key-management">
+<h4 id="keymaterial-layout-of-imported-parameter-for-key-management"><span class="section-number">3.3.5.6.3.1. </span>KeyMaterial Layout of Imported Parameter for Key Management<a class="headerlink" href="#keymaterial-layout-of-imported-parameter-for-key-management" title="Link to this heading">¶</a></h4>
+<p>Format of imported or exported KeyMaterial:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key container</p></th>
+<th class="head"><p>Algorithm</p></th>
+<th class="head"><p>type</p></th>
+<th class="head"><p>element</p></th>
+<th class="head"><p>size(bytes)</p></th>
+<th class="head"><p>allocated
+memory size
+(bytes)</p></th>
+<th class="head"><p>element memory
+alignment</p></th>
+<th class="head"><p>KeyDataLen memory
+alignment</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>KeyContainerPtr</p></td>
+<td><p>rsa</p></td>
+<td><p>rsa4096</p></td>
+<td><p>rsa_n</p></td>
+<td><p>512</p></td>
+<td><p>512</p></td>
+<td><p>4-byte alignment,
+pad with zeros if
+necessary</p></td>
+<td><p>16-byte alignment,
+pad with zeros if
+necessary</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_e</p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_p</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_q</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_dp</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_dq</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_qinv</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>rsa</p></td>
+<td><p>rsa3072</p></td>
+<td><p>rsa_n</p></td>
+<td><p>384</p></td>
+<td><p>384</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_e</p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_p</p></td>
+<td><p>192</p></td>
+<td><p>192</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_q</p></td>
+<td><p>192</p></td>
+<td><p>192</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_dp</p></td>
+<td><p>192</p></td>
+<td><p>192</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_dq</p></td>
+<td><p>192</p></td>
+<td><p>192</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_qinv</p></td>
+<td><p>192</p></td>
+<td><p>192</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>rsa</p></td>
+<td><p>rsa2048</p></td>
+<td><p>rsa_n</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_e</p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_p</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_q</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_dp</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_dq</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>rsa_qinv</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>ecdsa</p></td>
+<td><p>p256</p></td>
+<td><p>pub</p></td>
+<td><p>64</p></td>
+<td><p>64</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>priv</p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>p384</p></td>
+<td><p>pub</p></td>
+<td><p>96</p></td>
+<td><p>96</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>priv</p></td>
+<td><p>48</p></td>
+<td><p>48</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>p521</p></td>
+<td><p>pub</p></td>
+<td><p>132</p></td>
+<td><p>136</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>priv</p></td>
+<td><p>66</p></td>
+<td><p>68</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>ed25519</p></td>
+<td><p>ed25519</p></td>
+<td><p>pub</p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>priv</p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>x25519</p></td>
+<td><p>x25519</p></td>
+<td><p>pub</p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>priv</p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>sm2</p></td>
+<td><p>sm2</p></td>
+<td><p>pub</p></td>
+<td><p>65</p></td>
+<td><p>68</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>priv</p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>aes</p></td>
+<td><p>128</p></td>
+<td><p>aes128</p></td>
+<td><p>16</p></td>
+<td><p>16</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>192</p></td>
+<td><p>aes192</p></td>
+<td><p>24</p></td>
+<td><p>24</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>256</p></td>
+<td><p>aes256</p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>sm4</p></td>
+<td><p>sm4</p></td>
+<td><p>sm4</p></td>
+<td><p>16</p></td>
+<td><p>16</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="auth-tag-layout-in-key-management-input-parameters">
+<h4 id="auth-tag-layout-in-key-management-input-parameters"><span class="section-number">3.3.5.6.3.2. </span>Auth Tag Layout in Key Management Input Parameters<a class="headerlink" href="#auth-tag-layout-in-key-management-input-parameters" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key container</p></th>
+<th class="head"><p>Algorithm</p></th>
+<th class="head"><p>type</p></th>
+<th class="head"><p>element</p></th>
+<th class="head"><p>size(bytes)</p></th>
+<th class="head"><p>allocated
+memory size
+(bytes)</p></th>
+<th class="head"><p>element memory
+alignment</p></th>
+<th class="head"><p>KeyDataLen memory
+alignment</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AuthDataPtr</p></td>
+<td><p>rsa</p></td>
+<td><p>rsa4096</p></td>
+<td><p>signature</p></td>
+<td><p>512</p></td>
+<td><p>512</p></td>
+<td><p>4-byte alignment,
+pad with zeros if
+necessary</p></td>
+<td><p>4-byte alignment,
+pad with zeros if
+necessary</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>rsa</p></td>
+<td><p>rsa3072</p></td>
+<td><p>signature</p></td>
+<td><p>384</p></td>
+<td><p>384</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>rsa</p></td>
+<td><p>rsa2048</p></td>
+<td><p>signature</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>ecdsa</p></td>
+<td><p>p256</p></td>
+<td><p>r</p></td>
+<td><p>64</p></td>
+<td><p>64</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>s</p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>p384</p></td>
+<td><p>r</p></td>
+<td><p>96</p></td>
+<td><p>96</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>s</p></td>
+<td><p>48</p></td>
+<td><p>48</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>p521</p></td>
+<td><p>r</p></td>
+<td><p>132</p></td>
+<td><p>136</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>s</p></td>
+<td><p>66</p></td>
+<td><p>68</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>ed25519</p></td>
+<td><p>ed25519</p></td>
+<td><p>r</p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td><p>s</p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>sm2</p></td>
+<td><p>sm2</p></td>
+<td><p>signature</p></td>
+<td><p>64</p></td>
+<td><p>64</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hmac</p></td>
+<td><p>sha256</p></td>
+<td></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>sha384</p></td>
+<td></td>
+<td><p>48</p></td>
+<td><p>48</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>sha512</p></td>
+<td></td>
+<td><p>64</p></td>
+<td><p>64</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>gmac</p></td>
+<td></td>
+<td><p>tag</p></td>
+<td><p>16</p></td>
+<td><p>16</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>cmac</p></td>
+<td></td>
+<td><p>tag</p></td>
+<td><p>16</p></td>
+<td><p>16</p></td>
+<td><p>Same as above</p></td>
+<td><p>Same as above</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="gcm-cipher-tag-arrangement">
+<h4 id="gcm-cipher-tag-arrangement"><span class="section-number">3.3.5.6.3.3. </span>gcm Cipher tag arrangement<a class="headerlink" href="#gcm-cipher-tag-arrangement" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>CipherScheme-&gt;
+AeadCipher.
+TagPtr</p></th>
+<th class="head"><p>Algorithm</p></th>
+<th class="head"><p>type</p></th>
+<th class="head"><p>element</p></th>
+<th class="head"><p>size(bytes)</p></th>
+<th class="head"><p>KeyDataLen
+(bytes)</p></th>
+<th class="head"><p>element memory
+alignment</p></th>
+<th class="head"><p>KeyDataLen memory
+alignment</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td></td>
+<td><p>aes/sm4</p></td>
+<td><p>aes/sm4</p></td>
+<td><p>tag</p></td>
+<td><p>16</p></td>
+<td><p>16</p></td>
+<td><p>4-byte alignment,
+pad with zeros if
+necessary</p></td>
+<td><p>16-byte alignment,
+pad with zeros if
+necessary</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="keystore-function-convention">
+<h3 id="keystore-function-convention"><span class="section-number">3.3.5.6.4. </span>KeyStore Function Convention<a class="headerlink" href="#keystore-function-convention" title="Link to this heading">¶</a></h3>
+<p>Crypto_ImportKeyElementFromFls and Crypto_InstallKeyElement both use the global variable EleSecStoreInfoGlobal. Concurrent calls are not allowed. The caller must ensure serialized access.</p>
+</section>
 <section id="hsm-log-function-convention">
-<h3 id="hsm-log-function-convention"><span class="section-number">3.3.5.6.3. </span>HSM Log Function Convention<a class="headerlink" href="#hsm-log-function-convention" title="Link to this heading">¶</a></h3>
+<h3 id="hsm-log-function-convention"><span class="section-number">3.3.5.6.5. </span>HSM Log Function Convention<a class="headerlink" href="#hsm-log-function-convention" title="Link to this heading">¶</a></h3>
 <section id="hardware-resources">
-<h4 id="hardware-resources"><span class="section-number">3.3.5.6.3.1. </span>Hardware Resources<a class="headerlink" href="#hardware-resources" title="Link to this heading">¶</a></h4>
+<h4 id="hardware-resources"><span class="section-number">3.3.5.6.5.1. </span>Hardware Resources<a class="headerlink" href="#hardware-resources" title="Link to this heading">¶</a></h4>
 <p>By default, HSM log uses the following resources. Users must adapt these settings based on their deployment environment:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HSM_LOG_SRAM_BUF_BASE_FORMCU       (0x3FFF6000u)   /* mcu sram address to store mcu log*/</span>
 <span class="c1">#define HSM_LOG_SRAM_MCUBUF_SIZE           (0x1000u)       /* mcu sram size*/</span>
@@ -1463,27 +2091,28 @@ id length: 1 ~ 8191</p></td>
 </div>
 </section>
 <section id="erase-log-partition">
-<h4 id="erase-log-partition"><span class="section-number">3.3.5.6.3.2. </span>Erase Log Partition<a class="headerlink" href="#erase-log-partition" title="Link to this heading">¶</a></h4>
+<span id="section-hlerase-en"></span><h4 id="erase-log-partition"><span class="section-number">3.3.5.6.5.2. </span>Erase Log Partition<a class="headerlink" href="#erase-log-partition" title="Link to this heading">¶</a></h4>
 <p>After erasing the log partition, call the Log_HsmLogPartFormat interface to retrieve partition header data, then write it to flash using the flash interface. After writing the partition header, if a reboot is not performed, Log_HsmFlashLogSizeGet must be called to refresh the internal state before logs can be stored normally.</p>
 </section>
 <section id="write-the-log-from-sram-to-flash">
-<h4 id="write-the-log-from-sram-to-flash"><span class="section-number">3.3.5.6.3.3. </span>Write the log from SRAM to flash.<a class="headerlink" href="#write-the-log-from-sram-to-flash" title="Link to this heading">¶</a></h4>
+<h4 id="write-the-log-from-sram-to-flash"><span class="section-number">3.3.5.6.5.3. </span>Write the log from SRAM to flash.<a class="headerlink" href="#write-the-log-from-sram-to-flash" title="Link to this heading">¶</a></h4>
 <p>To write logs from SRAM to flash, first call Log_HsmLogRead to retrieve the logs from SRAM, then call Log_HsmLogWriteFlash to write the retrieved data to flash.</p>
 </section>
 <section id="abnormal-log">
-<h4 id="abnormal-log"><span class="section-number">3.3.5.6.3.4. </span>Abnormal Log<a class="headerlink" href="#abnormal-log" title="Link to this heading">¶</a></h4>
+<h4 id="abnormal-log"><span class="section-number">3.3.5.6.5.4. </span>Abnormal Log<a class="headerlink" href="#abnormal-log" title="Link to this heading">¶</a></h4>
 <p>In secure boot scenarios, when the following log appears on the MCU serial port, it indicates an anomaly in the HSM logs in the MCU SRAM. At this time, the MCU will report an error, discard all logs in the current MCU SRAM, and the logs in flash may be incomplete. In non-secure boot scenarios, ignore the following log.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span><span class="m">0540</span>.714905<span class="w"> </span><span class="m">0</span><span class="o">]</span>HSM<span class="w"> </span>logs<span class="w"> </span>out<span class="w"> </span>of<span class="w"> </span>order,<span class="w"> </span>discard
 </pre></div>
 </div>
 </section>
 <section id="api-usage-notes">
-<h4 id="api-usage-notes"><span class="section-number">3.3.5.6.3.5. </span>API Usage Notes<a class="headerlink" href="#api-usage-notes" title="Link to this heading">¶</a></h4>
+<h4 id="api-usage-notes"><span class="section-number">3.3.5.6.5.5. </span>API Usage Notes<a class="headerlink" href="#api-usage-notes" title="Link to this heading">¶</a></h4>
 <ul>
 <li><p>The HSM log API involves time-consuming flash read/write operations. It is recommended to call these APIs in low-priority tasks. HSM log function must be placed in the same task as other flash operations. For flash usage restrictions, see the <a class="reference internal" href="../fls/mcu_mcallcdd_fls_1_overview_en.html#section-fls-constraints-en"><span class="std std-ref">Assumptions and Limitations</span></a> and <a class="reference internal" href="../fls/mcu_mcallcdd_fls_4_integration_en.html#section-fls-multicore-en"><span class="std std-ref">Multicore Support</span></a> sections in the Flash documentation.</p></li>
 <li><p>The HSM log API does not support concurrent operations and is not designed for multi-core deployment.</p></li>
-<li><dl>
-<dt>When using the HSM log function Log_HsmLogWriteFlash, it must be ensured that the value of the last parameter is 0. For example, in the code snippet below, the last parameter of Log_HsmLogWriteFlash is &amp;WrSize, and WrSize must be initialized to 0.</dt><dd><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="n">Ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_OK</span><span class="p">;</span>
+<li><p>When using the HSM log function Log_HsmLogWriteFlash, it must be ensured that the value of the last parameter is 0. For example, in the code snippet below, the last parameter of Log_HsmLogWriteFlash is &amp;WrSize, and WrSize must be initialized to 0.</p>
+<blockquote>
+<div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="n">Ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_OK</span><span class="p">;</span>
 <span class="n">uint32</span><span class="w"> </span><span class="n">RdSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
 <span class="n">uint32</span><span class="w"> </span><span class="n">WrSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
 <span class="n">uint32</span><span class="w"> </span><span class="n">SramLogSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0u</span><span class="p">;</span>
@@ -1514,10 +2143,25 @@ id length: 1 ~ 8191</p></td>
 <span class="p">}</span>
 </pre></div>
 </div>
-</dd>
-</dl>
+</div></blockquote>
 </li>
 <li><p>The HSM log function’s API requires a secure boot environment to run. Under non-secure boot, the HSM log function cannot function properly.</p></li>
+</ul>
+</section>
+</section>
+<section id="provision-feature-limitations-and-remarks">
+<h3 id="provision-feature-limitations-and-remarks"><span class="section-number">3.3.5.6.6. </span>Provision Feature: Limitations and Remarks<a class="headerlink" href="#provision-feature-limitations-and-remarks" title="Link to this heading">¶</a></h3>
+<section id="efuse-operations">
+<h4 id="efuse-operations"><span class="section-number">3.3.5.6.6.1. </span>Efuse operations<a class="headerlink" href="#efuse-operations" title="Link to this heading">¶</a></h4>
+<p>In normal mode, all eFuse operations are irreversible. Before performing any operation, ensure that the value to be written is correct. During software debugging, you can use the Provision_SetMode API to set the current mode to debug mode.</p>
+</section>
+<section id="id1">
+<h4 id="id1"><span class="section-number">3.3.5.6.6.2. </span>API Usage Notes<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>The provision API involves time-consuming flash read/write operations. It is recommended to call these APIs in low-priority tasks. HSM log function must be placed in the same task as other flash operations. For flash usage restrictions, see the <a class="reference internal" href="../fls/mcu_mcallcdd_fls_1_overview_en.html#section-fls-constraints-en"><span class="std std-ref">Assumptions and Limitations</span></a> and <a class="reference internal" href="../fls/mcu_mcallcdd_fls_4_integration_en.html#section-fls-multicore-en"><span class="std std-ref">Multicore Support</span></a> sections in the Flash documentation.</p></li>
+<li><p>The provision feature depends on the partition table obtained by the MCU OTA during the initialization phase and is independent of Acore’s OTA. After each power-on, before performing provisioning, you must first call Provision_GetPartitionTable to retrieve the partition table. Only after this interface returns E_OK can subsequent operations proceed normally.</p></li>
+<li><p>The APIs of the provision feature do not support concurrent usage or multi-core operation. They must reside on the same core as the Crypto driver, and therefore can only be used on Core 0.</p></li>
+<li><p>The provision feature requires that the A/B/R three partitions have been successfully flashed with images on the board; otherwise, the provision functionality may behave abnormally.</p></li>
 </ul>
 </section>
 </section>
@@ -1571,7 +2215,7 @@ id length: 1 ~ 8191</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

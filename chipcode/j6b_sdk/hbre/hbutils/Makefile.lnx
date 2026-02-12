@@ -1,8 +1,8 @@
 include Makefile.in
 $(shell mkdir -p ${MODULE_OUT_DIR})
 
-.PHONY: all clean deb log boardinfo hrut_ddr hrut_ddr_ecc mcu_shell mcu_panic_dump utility veeprom hrut_remoteproc_timesync hrut_ipfull hrut_mac memtools install
-all: log boardinfo hrut_ddr hrut_ddr_ecc mcu_shell mcu_panic_dump utility veeprom hrut_remoteproc_timesync hrut_ipfull hrut_mac memtools install deb
+.PHONY: all clean deb log boardinfo hrut_ddr hrut_ddr_ecc mcu_shell utility veeprom hrut_remoteproc_timesync hrut_ipfull hrut_mac memtools install
+all: log boardinfo hrut_ddr hrut_ddr_ecc mcu_shell utility veeprom hrut_remoteproc_timesync hrut_ipfull hrut_mac memtools install deb
 
 boardinfo:
 	$(Q)$(MAKE) -C boardinfo
@@ -15,9 +15,6 @@ hrut_ddr:
 
 hrut_ddr_ecc:
 	$(Q)$(MAKE) -C hrut_ddr_ecc
-
-mcu_panic_dump:
-	$(Q)$(MAKE) -C mcu_panic_dump
 
 mcu_shell:
 	$(Q)$(MAKE) -C mcu_shell

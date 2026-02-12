@@ -120,6 +120,59 @@ asmlinkage void __arm_smccc_hvc(unsigned long a0, unsigned long a1,
 #define kzalloc osal_kzalloc_pmc
 #endif
 
+/**
+ * @brief bl31 log allocate physical continuous memory
+ *
+ * @param[in] size: memory size to allocate
+ * @param[in] flags: allocation flags, mainly used to align linux GFP_ATOMIC and GFP_KERNEL
+ *                   other OS can ignore this param
+ * @return virutal address pointer.
+ */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+static inline void* bl31_log_kmalloc_pmc(size_t size, uint32_t unused)
+{
+	struct osal_qnx_alloc_head *head;
+	uint32_t flags = (uint32_t)MAP_PRIVATE | (uint32_t)MAP_NOINHERIT | (uint32_t)MAP_PHYS | (uint32_t)MAP_ANON;
+	uint32_t prot = (uint32_t)PROT_READ | (uint32_t)PROT_WRITE | (uint32_t)PROT_NOCACHE;
+	void* vaddr;
+
+	if (size <= 0UL)
+		return NULL;
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+	vaddr = mmap(NULL, size + sizeof(*head) , (int)prot, (int)flags, NOFD, 0);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+	if(vaddr == MAP_FAILED) {
+		osal_pr_err("mmap_device_memory failed");
+		return NULL;
+	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	head = (struct osal_qnx_alloc_head *)vaddr;
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+	head->vaddr = (uint64_t)vaddr;
+	head->len = size + sizeof(*head);
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	return vaddr + sizeof(*head);
+}
+
+/**
+ * @brief bl31 log allocate physical continuous memory and initialized with all 0
+ *
+ * @param[in]  size: memory size to allocate
+ * @param[in] flags: allocation flags, mainly used to align linux GFP_ATOMIC and GFP_KERNEL
+ *
+ * @return virutal address pointer.
+ */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+static inline void* bl31_log_kzalloc_pmc(size_t size, uint32_t unused)
+{
+	void *p = bl31_log_kmalloc_pmc(size, 0);
+
+	if (p != NULL)
+		memset(p, 0, size);
+
+	return p;
+}
+
 #if !defined kfree
 #define kfree osal_kfree_pmc
 #endif

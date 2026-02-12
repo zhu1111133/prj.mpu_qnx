@@ -71,8 +71,24 @@
 #define PORT_INFRA_CONTROL_EN		BIT(14)
 
 #define PHY_STATUS_REG		0x8102
+#define PHY_LINK_LOSSES		0x8353
 
 #define IGNAL_QUALITY_REG   0x8320
+
+#define CABLE_TEST_REG   0x8330
+#define CABLE_TEST_EN    BIT(15)
+#define CABLE_TEST_START BIT(14)
+#define CABLE_TEST_VALID BIT(13)
+
+#define PMA_CONTROL_REG   0x834
+
+#define PORT_FUNC_ENABLE   0x8048
+
+#define PORT_CONFIG_REG   0x101
+
+#define R_BAD_FRAME_CNT_REG   0xA8D2
+
+#define R_SYMBOL_ERROR_COUNTER   0x8350
 
 #define VEND1_PHY_CONFIG		0x8108
 #define PHY_CONFIG_AUTO			BIT(0)
@@ -108,8 +124,18 @@
 #define DWCEQOS_CMD_EXITTESTMODE    1005
 
 #define DWCEQOS_CMD_LINKSTATUS    1006
-
 #define DWCEQOS_CMD_SQI    1007
+#define DWCEQOS_CMD_MASTER_SLAVE    1008
+#define DWCEQOS_CMD_ACTIVATE_DEACTIVATE_PHY    1009
+#define DWCEQOS_CMD_RESET    1010
+#define DWCEQOS_CMD_CABLE_TEST    1011
+#define DWCEQOS_CMD_CRC_ERROR_COUNT    1012
+#define DWCEQOS_CMD_ACTIVATE_DEACTIVATE_PORT    1013
+#define DWCEQOS_CMD_LINK_LOSSES_COUNT    1014
+#define DWCEQOS_CMD_CODE_ERROR_COUNT    1015
+#define DWCEQOS_CMD_SQI_WORST  1016
+#define DWCEQOS_CMD_READ_IPACKETS  1100
+#define DWCEQOS_CMD_READ_IDROPPACKETS  1101
 
 //mdio operation
 int phy_read_mmd_poll_timeout(struct mii_softc *phy, int devad, int regnum, int cond,
@@ -149,10 +175,35 @@ void tja11xxphy_status(struct mii_softc *);
 //test mode
 int tja11xx_enable_test_mode(struct dwceqos_softc *sc, unsigned long cmd);
 int tja11xx_disable_test_mode(struct dwceqos_softc *sc);
+#endif
 
 //link status
 int tja11xx_get_link_status(struct dwceqos_softc *sc, struct ifdrv *ifd);
 
+//link losses counter
+int tja11xx_get_link_losses_counter(struct dwceqos_softc *sc, struct ifdrv *ifd);
+
 //SQI
 int tja11xx_get_sqi(struct dwceqos_softc *sc, struct ifdrv *ifd);
-#endif
+int tja11xx_get_sqi_worst(struct dwceqos_softc *sc, struct ifdrv *ifd);
+
+//Phy master slave
+int tja11xx_set_master_slave(struct dwceqos_softc *sc, struct ifdrv *ifd);
+
+//Phy activate deactivate
+int tja11xx_activate_deactivate_phy(struct dwceqos_softc *sc, struct ifdrv *ifd);
+
+//Phy reset
+int tja11xx_reset(struct dwceqos_softc *sc);
+
+//CABLE_TEST
+int tja11xx_get_cable_fault(struct dwceqos_softc *sc, struct ifdrv *ifd);
+
+//CRC error
+int tja11xx_get_crc_error_count(struct dwceqos_softc *sc, struct ifdrv *ifd);
+
+//Code error
+int tja11xx_get_code_error_count(struct dwceqos_softc *sc, struct ifdrv *ifd);
+
+//Port activate deactivate
+int tja11xx_activate_deactivate_port(struct dwceqos_softc *sc, struct ifdrv *ifd);

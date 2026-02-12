@@ -15,7 +15,7 @@ The EthGeneral configuration set is a general configuration of the Eth module th
     :align: center
 
 - The ETH module index number EthIndex and the maximum number of controllers supported EthMaxCtrlsSupported are non-configurable parameters.
-- The ETH main function period EthMainFunctionPeriod should match the actual scheduling. This configuration does not takes effect in the code.
+- The ETH main function period EthMainFunctionPeriod should match the actual scheduling. This configuration does not take effect in the code.
 - DET development error reporting, driver version retrieval API, TX/RX statistics retrieval API, and global time support API can be enabled or disabled via the checkbox.
 - By default, the Tx Buffer application order needs to be the same as the sending order. If you want to send out of order, you need to check the EthSupportOutOfOrderSend option.
 
@@ -23,7 +23,7 @@ The EthGeneral configuration set is a general configuration of the Eth module th
     :align: center
 
 - IPv4/ICMP/UDP/TCP checksum offload features are required to be enabled/disabled simultaneously.
-- If multi-core usage is nessesary, EthMulticoreSupport is required to be enabled.
+- If multi-core usage is necessary, EthMulticoreSupport is required to be enabled.
 - User mode and DEM event detect are reserved and not supported in this version.
 - The MAC address filter API can be enabled or disabled via the EthUpdatePhysAddrFilterApi checkbox.
 
@@ -51,7 +51,7 @@ The EthCtrlConfigEgressFifo configuration set is the configuration of the FIFO a
 
 
 
-- There are 4 FIFOs at the egress, and the buffer of each FIFO can be configured independently. The length of each buffer ranges from 64 to 1536 (Bytes). The recommended value is 1536 (Bytes). The buffer must be an integer multiple of 8 bytes. The number of buffers ranges from 4 to 2048. The total size of the Buffer should be less than the space allocated by the SRAM for the ETH module. The index of the FIFO at the egress ranges from 0 to 3. The TX callback function for each FIFO is Eth_TxIrqCallback.
+- There are 4 FIFOs at the egress, and the buffer of each FIFO can be configured independently. The length of each buffer ranges from 64 to 1536 bytes. The recommended value is 1536 bytes. The buffer must be an integer multiple of 8 bytes. The number of buffers ranges from 4 to 2048. The total size of the Buffer should be less than the space allocated by the SRAM for the ETH module. The index of the FIFO at the egress ranges from 0 to 3. The TX callback function for each FIFO is Eth_TxIrqCallback.
 
 .. image:: media_en/image6.png
     :align: center

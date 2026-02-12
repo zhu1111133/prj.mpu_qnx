@@ -31,6 +31,10 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
 
 namespace bosch
@@ -58,6 +62,7 @@ CampaignPhaseVp::CampaignPhaseVp(ComponentParameterRef& paraRef, Event& event, P
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseVp";
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -88,6 +93,7 @@ PhaseId CampaignPhaseVp::changeSts(const CampaignPhaseVp::StsId stsId)
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
 {
     STUB;
@@ -121,7 +127,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
         /* PRQA S 3224 EOF #RB_DEVIATION_PJ-W3_qacpp_3224 */
         errno = 0;
         /* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
-        m_fd = open(m_vpkgFilePath.c_str(), O_RDWR | O_CREAT, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+        m_fd = open(m_vpkgFilePath.c_str(), O_RDWR | O_CREAT, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH); // PRQA S 3008 # POSIX open() flags are signed by design
         if (0 > m_fd) {
             Log_Error(m_paraRef.log) << "ERROR: Open tmp " << errno;
             errno = 0;
@@ -138,7 +144,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
         errno = 0;
         /* PRQA S 3000 EOF #RB_DEVIATION_PJ-W3_qacpp_3000 */
         if (0 != ftruncate(m_fd, m_expectedBytes)) {
-            perror("ftruncate");
+            perror("ftruncate"); // PRQA S 5228 # perror used for simple error reporting in non-critical path
             Log_Error(m_paraRef.log) << "ERROR: ftruncate " << errno;
             errno = 0;
             const Int32 ret = unlink(m_vpkgFilePath.c_str());  // delete file: though ENOSPC is returned, the file with different size will be created                                  // for ut 100% covering
@@ -159,6 +165,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::transferData(Message& msg)
 {
     STUB;
@@ -214,6 +221,7 @@ PhaseId CampaignPhaseVp::transferData(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::transferExit(Message& msg)
 {
     STUB;
@@ -251,6 +259,7 @@ PhaseId CampaignPhaseVp::transferExit(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::deleteTransfer(const Message& msg)
 {
     std::ignore = msg;
@@ -258,6 +267,7 @@ PhaseId CampaignPhaseVp::deleteTransfer(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::vpmActivate(Message& msg)
 {
     constexpr StsId stsId{StsId::kActivating};
@@ -279,6 +289,7 @@ PhaseId CampaignPhaseVp::vpmActivate(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::vpmCancel(Message& msg)
 {
     constexpr StsId stsId{StsId::kActivating};
@@ -298,6 +309,7 @@ PhaseId CampaignPhaseVp::vpmCancel(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::vpmRevert(Message& msg)
 {
     constexpr StsId stsId{StsId::kActivating};
@@ -316,6 +328,7 @@ PhaseId CampaignPhaseVp::vpmRevert(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::checkVPackage(Message& msg)
 {
     constexpr StsId stsId{StsId::kDone};

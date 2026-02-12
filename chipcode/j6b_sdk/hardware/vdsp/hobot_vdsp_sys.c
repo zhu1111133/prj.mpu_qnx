@@ -34,20 +34,30 @@ static struct hobot_vdsp_dev_data *dev_to_hobot_vdsp_dev_data(struct device *dev
 static int32_t vdsp_send_msg_byrpmsg(struct hobot_vdsp_dev_data *pdata, char *rpmsgmsg, size_t msgsize)
 {
 	int ret = 0;
-	struct rpmsg_handle *localphandle = hb_get_rpmsg_handle(pdata->dsp_id);
+	struct rpmsg_handle *localphandle = NULL;
+	osal_mutex_t *rpmsg_handle_lock = NULL;
 
 	if (NULL == rpmsgmsg) {
 		dev_err(pdata->dev, "invalid rpmsg msg to send\n");
 		return -EFAULT;
 	}
 
-	if (NULL == localphandle) {
-		dev_warn(pdata->dev, "rpmsg_send msg:'%s', handler is NULL(vdsp not running)\n", rpmsgmsg);
-		return -EFAULT;
+	rpmsg_handle_lock = (osal_mutex_t *)hb_get_rpmsg_handle_lock(pdata->dsp_id);
+	if (IS_ERR_OR_NULL(rpmsg_handle_lock)){
+		dev_err(pdata->dev, "get rpmsg handle lock failed\n");
+		return -EINVAL;
 	}
 
+	mutex_lock(rpmsg_handle_lock);
+	localphandle = hb_get_rpmsg_handle(pdata->dsp_id);
+	if (NULL == localphandle) {
+		dev_warn(pdata->dev, "rpmsg_send msg:'%s', handler is NULL(vdsp not running)\n", rpmsgmsg);
+		mutex_unlock(rpmsg_handle_lock);
+		return -EFAULT;
+	}
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 	ret = hb_rpmsg_send(localphandle, rpmsgmsg, msgsize);
+	mutex_unlock(rpmsg_handle_lock);
 	if (ret < 0) {
 		dev_err(pdata->dev, "rpmsg_send msg:'%s' error with ret:%d\n", rpmsgmsg, ret);
 		return -EFAULT;
@@ -61,20 +71,32 @@ static int32_t vdsp_send_wait_reply_msg_byrpmsg_timeout(
 	struct hobot_vdsp_dev_data *pdata, char *send_msg, size_t send_msg_size, char *recv_msg, size_t recv_msg_size, int32_t timeout_ms)
 {
 	int32_t ret = 0;
+	osal_mutex_t *rpmsg_handle_lock = NULL;
+	struct rpmsg_handle *handle = NULL;
 
-	struct rpmsg_handle *handle = hb_get_rpmsg_handle(pdata->dsp_id);
-	if (NULL == handle) {
+	rpmsg_handle_lock = (osal_mutex_t *)hb_get_rpmsg_handle_lock(pdata->dsp_id);
+	if (IS_ERR_OR_NULL(rpmsg_handle_lock)){
+		dev_err(pdata->dev, "get rpmsg handle lock failed\n");
 		return -EINVAL;
 	}
 
+	mutex_lock(rpmsg_handle_lock);
+	handle = hb_get_rpmsg_handle(pdata->dsp_id);
+	if (NULL == handle) {
+		mutex_unlock(rpmsg_handle_lock);
+		return -EINVAL;
+	}
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 	ret = hb_rpmsg_send(handle, send_msg, send_msg_size);
 	if (ret < 0) {
+		mutex_unlock(rpmsg_handle_lock);
+		dev_err(pdata->dev, "rpmsg send failed\n");
 		return -EFAULT;
 	}
 
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 	ret = hb_rpmsg_recv_timeout(handle, recv_msg, recv_msg_size, timeout_ms);
+	mutex_unlock(rpmsg_handle_lock);
 	if (ret < 0) {
 		dev_info(pdata->dev, "rpmsg recv timeout(%dms) with ret:%d\n", timeout_ms, ret);
 		return -EFAULT;
@@ -101,10 +123,8 @@ int32_t vdsp_get_status_from_core(struct hobot_vdsp_dev_data *pdata, uint32_t *s
 		return -EFAULT;
 	}
 
-	mutex_lock(&pdata->rpmsg_lock);
 	ret = vdsp_send_wait_reply_msg_byrpmsg_timeout(
 		pdata, send_msg, sizeof(send_msg), recv_msg, sizeof(recv_msg), pdata->rpmsg_recv_timeout);
-	mutex_unlock(&pdata->rpmsg_lock);
 	*status = ret < 0 ? DSP_STATUS_OFFLINE : DSP_STATUS_RUNNING;
 
 	return 0;
@@ -353,16 +373,32 @@ static ssize_t vdsp_ctrl_heartbeat_enable_store(
 	struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
 {
 	int32_t rc;
+	uint32_t value = 0;
 	struct hobot_vdsp_dev_data *pdata = dev_to_hobot_vdsp_dev_data(dev);
-
 	char send_msg[RPMSG_SIZE] = {};
+	char recv_msg[RPMSG_SIZE] = {};
+
+	if (sscanf(buf, "%d", &value) != 1) {
+		dev_err(dev, "heartbeat_enable_store param('%s') is invalid\n", buf);
+		return -EINVAL;
+	}
 
 	snprintf(send_msg, sizeof(send_msg), SHELL_STR("heartbeat_enable_set %s"), buf);
+	if (HEARTBEAT_ENABLE == value) {
+		rc = vdsp_send_wait_reply_msg_byrpmsg(pdata, send_msg, sizeof(send_msg), recv_msg, sizeof(recv_msg));
+	} else if (HEARTBEAT_DISABLE == value) {
+		rc = vdsp_send_msg_byrpmsg(pdata, send_msg, sizeof(send_msg));
+	} else {
+		dev_err(dev, "heartbeat_enable_store param('%s') is invalid\n", buf);
+		return -EINVAL;
+	}
 
-	rc = vdsp_send_msg_byrpmsg(pdata, send_msg, sizeof(send_msg));
 	if (rc < 0) {
+		dev_err(dev, "heartbeat_enable_store %s failed, ret:%d\n",
+			((HEARTBEAT_ENABLE == value) ? "enable" : "disable"), rc);
 		return -EFAULT;
 	}
+
 	return (ssize_t)count;
 }
 
@@ -568,6 +604,66 @@ static ssize_t vdsp_unmap_delay_store(
 {
 	(void)sscanf(buf, "%d", &dev_to_hobot_vdsp_dev_data(dev)->unmap_delay);
 	return (ssize_t)count;
+}
+
+int32_t vdsp_get_fw_msg_mode_from_core(struct hobot_vdsp_dev_data *pdata, uint32_t *msg_mode)
+{
+	int32_t ret = 0;
+	int32_t rc;
+	char send_msg[RPMSG_SIZE] = SHELL_STR("msg_mode_get");
+	char recv_msg[RPMSG_SIZE] = {};
+
+	if (NULL == pdata || NULL == msg_mode) {
+		pr_warn("vdsp get msg_mode with invalid param(pdata:%pK, msg_mode:%pK)\n", pdata, msg_mode);
+		return -EINVAL;
+	}
+
+	rc = vdsp_send_wait_reply_msg_byrpmsg_timeout(
+		pdata, send_msg, sizeof(send_msg), recv_msg, sizeof(recv_msg), pdata->rpmsg_recv_timeout);
+
+	if (rc < 0) {
+		ret = -EFAULT;
+	} else {
+		(void)sscanf(recv_msg, "%d", msg_mode);
+	}
+
+	return ret;
+}
+
+static ssize_t vdsp_fw_msg_mode_show(
+	struct device *dev, struct device_attribute *attr, char *buf)
+{
+	int32_t msg_mode = 0;
+	struct hobot_vdsp_dev_data *pdata = dev_to_hobot_vdsp_dev_data(dev);
+
+	(void)vdsp_get_fw_msg_mode_from_core(pdata, &msg_mode);
+
+	return (ssize_t)snprintf(buf, PAGE_SIZE, "%d\n", msg_mode);
+}
+
+static ssize_t vdsp_msg_ctx_show(
+	struct device *dev, struct device_attribute *attr, char *buf)
+{
+	int32_t size = 0;
+	struct hobot_vdsp_msg_ctx *msg_ctx = &dev_to_hobot_vdsp_dev_data(dev)->msg_ctx;
+	int32_t send_cnt_cur = osal_atomic_read(&msg_ctx->send_cnt_cur);
+	int32_t recv_cnt_cur = osal_atomic_read(&msg_ctx->recv_cnt_cur);
+	int32_t send_cnt_total = osal_atomic_read(&msg_ctx->send_cnt_total);
+	int32_t recv_cnt_total = osal_atomic_read(&msg_ctx->recv_cnt_total);
+
+	size = snprintf(buf, PAGE_SIZE,
+		"msg_mode:%d\ncid_bitmap:0x%llx\n"
+		"curr cnt: send(%d) recv(%d)\n"
+		"prev cnt: send(%d) recv(%d)\n"
+		, msg_ctx->ipcf_ctrl_msg_mode
+		, msg_ctx->cid_bitmap
+		, send_cnt_cur
+		, recv_cnt_cur
+		, send_cnt_total
+		, recv_cnt_total
+	);
+
+	return (ssize_t)size;
 }
 
 // trace switch
@@ -797,6 +893,10 @@ static DEVICE_ATTR(unmap_delay, S_IRUGO | S_IWUSR, vdsp_unmap_delay_show, vdsp_u
 static DEVICE_ATTR(trace_switch, (S_IWUSR | S_IRUGO), vdsp_ctrl_trace_switch_show, vdsp_ctrl_trace_switch_store);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(trace, (S_IWUSR | S_IRUGO), vdsp_ctrl_trace_show, NULL);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+static DEVICE_ATTR(fw_msg_mode, (S_IWUSR | S_IRUGO), vdsp_fw_msg_mode_show, NULL);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+static DEVICE_ATTR(msg_ctx, (S_IWUSR | S_IRUGO), vdsp_msg_ctx_show, NULL);
 
 static struct attribute *vdsp_ctrl_attr[] = {
 	&dev_attr_correctecc_inject.attr,
@@ -821,6 +921,8 @@ static struct attribute *vdsp_ctrl_attr[] = {
 	&dev_attr_unmap_delay.attr,
 	&dev_attr_trace_switch.attr,
 	&dev_attr_trace.attr,
+	&dev_attr_fw_msg_mode.attr,
+	&dev_attr_msg_ctx.attr,
 	NULL,
 };
 

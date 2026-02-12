@@ -152,21 +152,21 @@ private:
     void initProvider();
 
 private:
-#if 0
-    void resSwPackageInventory(Message& msg);
-    void resGetSwClusterInfo(Message& msg);
-    void resGetSwPackages(Message& msg);
-    void resAllowCampaign(Message& msg);
-    void resCancelCampaign(Message& msg);
-#endif
+//#if 0
+//    void resSwPackageInventory(Message& msg);
+//    void resGetSwClusterInfo(Message& msg);
+//    void resGetSwPackages(Message& msg);
+//    void resAllowCampaign(Message& msg);
+//    void resCancelCampaign(Message& msg);
+//#endif
     void resTransferStart(Message& msg);
     void resTransferVehiclePackage(Message& msg);
     void resTransferData(const Message& msg);
     void resTransferExit(const Message& msg);
-#if 0
-    void resDeleteTransfer(Message& msg);
-    void resCancel(Message& msg);
-#endif
+//#if 0
+//    void resDeleteTransfer(Message& msg);
+//    void resCancel(Message& msg);
+//#endif
     void resGetCampaignHistory(Message& msg);
     void resSetTransferState(Message& msg);
     void resSetRequestedPackage(Message& msg);

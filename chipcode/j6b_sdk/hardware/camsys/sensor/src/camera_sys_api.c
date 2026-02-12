@@ -1627,7 +1627,7 @@ static int32_t write_register(uint32_t port, uint8_t *pdata, uint32_t setting_si
 			osal_usleep((uint32_t)delay * 1000u);
 			i += 2u;
 		} else {
-			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],  ## violation reason 10_8_violation
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],  ## violation reason SYSSW_V_10.8_01
 			count = (int32_t)(len - 1u);
 			if ((i + 2u + (uint32_t)count) >= setting_size) {
 				sen_err(dev, "%d + 2 + %d over %d\n", i, count, setting_size);

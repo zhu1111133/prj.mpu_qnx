@@ -464,16 +464,17 @@ void gpio_irq_unregister(uint32_t gpio_num, uint32_t index)
 {
 	uint64_t flags;
 	gpio_packet_t gpio_info;
-	struct libgpio_irq *gpio_irq, *gpio_irq_next;
+	struct libgpio_irq *gpio_irq = NULL, *gpio_irq_cur = NULL, *gpio_irq_next = NULL;
 	int32_t ret;
 	osal_spin_lock_irqsave(&g_gpio_irq_list.lock, &flags);
 //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	osal_list_for_each_entry_safe(gpio_irq, gpio_irq_next, &g_gpio_irq_list.list, list) {
+	osal_list_for_each_entry_safe(gpio_irq_cur, gpio_irq_next, &g_gpio_irq_list.list, list) {
 //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-		if (gpio_irq->gpio_num == gpio_num && gpio_irq->index == index) {
-			osal_list_del(&gpio_irq->list);
+		if (gpio_irq_cur->gpio_num == gpio_num && gpio_irq_cur->index == index) {
+			osal_list_del(&gpio_irq_cur->list);
+			gpio_irq = gpio_irq_cur;
 			break;
 		}
 	}

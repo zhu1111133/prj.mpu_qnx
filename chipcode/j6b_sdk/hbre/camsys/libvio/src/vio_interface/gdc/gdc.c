@@ -1331,9 +1331,9 @@ int32_t gdc_process_wrapper(gdc_entity_t *gdc_handle, const gdc_config_t *user_g
 		}
 		gdc_set.gdc_config.config_addr = (uint64_t)user_gdc_cfg->config_addr;
 		gdc_set.gdc_config.config_size = (uint32_t)user_gdc_cfg->config_size;
-		//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
 		gdc_set.binary_ion_id = gdc_cfg_buf.share_id;
-		//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
 		gdc_set.binary_offset = gdc_cfg_buf.offset;
 		gdc_set.gdc_config.total_planes = user_gdc_cfg->total_planes;
 		gdc_set.magicNumber = MAGIC_NUMBER;

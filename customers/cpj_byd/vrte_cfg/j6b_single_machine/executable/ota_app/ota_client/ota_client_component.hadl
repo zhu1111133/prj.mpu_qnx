@@ -31,8 +31,12 @@ package ota_app {
 			provide PP_Program_Dependency_Check for Update_Diag_RID
 			/*Port for Security signature verification rid DD02*/
 			provide PP_Security_Signature_Verify for Update_Diag_RID
-			/*Port for Version installation rid DD03*/
-			provide PP_Version_Insatllation for Update_Diag_RID
+			/*Port for Version installation rid FF12*/
+			provide PP_Version_Installation for Update_Diag_RID
+			/*Port for Software install progress check rid FF13*/
+			provide PP_SW_Install_Progress_Check for Update_Diag_RID
+			/*Port for Software install status check rid FF14*/
+			provide PP_SW_Install_Status_Check for Update_Diag_RID
 
 			}
     

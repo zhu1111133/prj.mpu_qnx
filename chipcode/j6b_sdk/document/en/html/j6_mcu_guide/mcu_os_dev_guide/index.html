@@ -302,7 +302,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_mcu_8_flash_usage_en.html" class="md-nav__link">1.10. Summary of J6X Flash Usage</a>
+      <a href="j6_sysdev_mcu_8_flash_usage_en.html" class="md-nav__link">1.10. J6X Flash Usage Summary</a>
       
     
     </li>
@@ -325,7 +325,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       
     
     </li></ul>
@@ -335,6 +335,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -416,7 +423,6 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_0_build_en.html#mcu-integration-overview">1.1.4. MCU Integration Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_0_build_en.html#flash-py-usage-instructions">1.1.5. flash.py Usage Instructions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html">1.2. MCU Image Flashing Guide</a><ul>
@@ -428,12 +434,6 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#notes-for-usb-flashing-after-using-the-key-injection-feature">1.2.2. Notes for USB Flashing after Using the Key Injection Feature</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#flashing-images-to-norflash-using-lauterbach-debugger">1.2.3. Flashing Images to norflash Using Lauterbach Debugger</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#tool-usage-command-description">1.2.3.1. Tool Usage Command Description</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#description-of-operating-modes">1.2.3.2. Description of Operating Modes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#typical-usage-scenarios">1.2.3.3. Typical Usage Scenarios</a></li>
-</ul>
-</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_1_1_img_secure_download_en.html">1.3. MCU Image Flashing Guide in Secure Mode</a><ul>
@@ -482,8 +482,11 @@
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#shell-related-functions">1.6.2.7. Shell Related Functions:</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#acoreboot-related-functions">1.6.2.8. Acoreboot Related Functions:</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#housekeeping">1.6.2.9. HouseKeeping服务：</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#add-files-to-the-compilation-path">1.6.2.10. Add files to the compilation path</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#add-other-functions">1.6.2.11. Add other functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#adding-new-functionality">1.6.3. Adding New Functionality</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#add-files-to-the-compilation-path">1.6.3.1. Add files to the compilation path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#add-other-functions">1.6.3.2. Add other functions</a></li>
 </ul>
 </li>
 </ul>
@@ -508,24 +511,19 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html">1.10. Summary of J6X Flash Usage</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#upgrade-related">1.10.1. Upgrade Related</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#startup-stage">1.10.1.1. Startup Stage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html">1.10. J6X Flash Usage Summary</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#upgrade-related">1.10.1. Upgrade-related</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#startup-phase">1.10.1.1. Startup Phase</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#image-upgrade">1.10.1.2. Image Upgrade</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#partition-synchronization">1.10.1.3. Partition Synchronization</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#primary-backup-synchronization">1.10.1.3.1. Primary-backup Synchronization</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#ab-synchronization">1.10.1.3.2. AB Synchronization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#partition-synchronization">1.10.1.3. Partition Synchronization</a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#boot-related">1.10.2. Boot Related</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#crypto-related">1.10.3. Crypto Related</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#hsm-related">1.10.4. HSM Related</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#acore-related">1.10.5. Acore Related</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#boot-related">1.10.2. Boot-related</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#crypto-related">1.10.3. Crypto-related</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#hsm-related">1.10.4. HSM-related</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#main-domain-related">1.10.5. Main Domain-related</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#hb-version">1.10.5.1. hb_version</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#ota-tool">1.10.5.2. ota_tool</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#operations-to-query-device-board-type">1.10.5.3. Operations to Query Device Board Type</a></li>
 </ul>
 </li>
 </ul>
@@ -582,7 +580,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

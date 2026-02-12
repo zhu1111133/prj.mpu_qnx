@@ -409,7 +409,7 @@ static int32_t sensor_iq_calc_2dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 							       144, 160, 176, 192, 208, 224, 240, 255 };
 
 	// get 2dnr state
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	iq_ynr_config_t *cfg =
 		(iq_ynr_config_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_YNR_CONFIG, &rows, &cols, &width);
 	size = rows * cols * width;
@@ -429,7 +429,7 @@ static int32_t sensor_iq_calc_2dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 	}
 
 	// distance y
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	y_match_table = (modulation_entry_32_t *)sensor_iq_get_calib_data(
 		p_ictx, CALIBRATION_YNR_2DNR_Y_MATCH_DISTANCE_THRESHOLD, &rows, &cols, &width);
 	size = rows * cols;
@@ -442,7 +442,7 @@ static int32_t sensor_iq_calc_2dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 	}
 
 	// distance uv
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	uv_match_table = (modulation_entry_32_t *)sensor_iq_get_calib_data(
 		p_ictx, CALIBRATION_YNR_2DNR_UV_MATCH_DISTANCE_THRESHOLD, &rows, &cols, &width);
 	size = rows * cols;
@@ -459,11 +459,11 @@ static int32_t sensor_iq_calc_2dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 			ynr_ptr->channel_dynamic_config_2dnr_data.ch_nr2d_uv_match_dist_thd);
 
 	// y sigma; rows = n; cols = 32;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gain_table =
 		(uint32_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_YNR_2DNR_Y_SIGMA_GAIN, &rows, &cols, &width);
 	size = rows * cols;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	lut_table =
 		(uint32_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_YNR_2DNR_Y_SIGMA_LUT, &rows, &cols, &width);
 	if ((gain_table != NULL) && (lut_table != NULL) && (size <= rows) && (cols == DNR_Y_SIGMA_NUM)) {
@@ -478,11 +478,11 @@ static int32_t sensor_iq_calc_2dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 	}
 
 	// uv sigma; rows = n; cols = 16;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gain_table =
 		(uint32_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_YNR_2DNR_UV_SIGMA_GAIN, &rows, &cols, &width);
 	size = rows * cols;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	lut_table =
 		(uint32_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_YNR_2DNR_UV_SIGMA_LUT, &rows, &cols, &width);
 	if ((gain_table != NULL) && (lut_table != NULL) && (size <= rows) && (cols == DNR_UV_SIGMA_NUM)) {
@@ -620,7 +620,7 @@ static int32_t sensor_iq_calc_3dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
 
 	// get tnr state
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	cfg = (iq_ynr_config_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_YNR_CONFIG, &rows, &cols, &width);
 	size = rows * cols * width;
 	if ((cfg != NULL) && (size >= sizeof(iq_ynr_config_t))) {
@@ -639,7 +639,7 @@ static int32_t sensor_iq_calc_3dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 	}
 
 	// pix_blk_en
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	tnr_md_cfg = (iq_ynr_3dnr_md_config_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_YNR_3DNR_PIX_BLK_CTRL,
 									 &rows, &cols, &width);
 	size = rows * cols * width;
@@ -652,7 +652,7 @@ static int32_t sensor_iq_calc_3dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 	};
 
 	// blk_uvd_en
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	tnr_md_cfg = (iq_ynr_3dnr_md_config_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_YNR_3DNR_BLK_UV_CTRL,
 									 &rows, &cols, &width);
 	size = rows * cols * width;
@@ -665,7 +665,7 @@ static int32_t sensor_iq_calc_3dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 	};
 
 	// md mode
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	md_mode = (modulation_entry_32_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_YNR_3DNR_MD_MODE_CTRL, &rows, &cols, &width);
 	size = rows * cols;
 	if ((md_mode != NULL) && ((size % 2u) == 0u)) {
@@ -681,7 +681,7 @@ static int32_t sensor_iq_calc_3dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 		 ynr_ptr->channel_dynamic_config_3dnr_data.ch_nr3d_md_mode);
 
 	// pix strength
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	tnr_ctrl_table = (modulation_entry_32_t *)sensor_iq_get_calib_data(
 		p_ictx, CALIBRATION_YNR_3DNR_MD_PIX_STRENGTH_CTRL, &rows, &cols, &width);
 	size = rows * cols;
@@ -694,7 +694,7 @@ static int32_t sensor_iq_calc_3dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 	}
 
 	// blk strength
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	tnr_ctrl_table = (modulation_entry_32_t *)sensor_iq_get_calib_data(
 		p_ictx, CALIBRATION_YNR_3DNR_MD_BLK_STRENGTH_CTRL, &rows, &cols, &width);
 	size = rows * cols;
@@ -707,7 +707,7 @@ static int32_t sensor_iq_calc_3dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 	}
 
 	// mr thrd l
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	tnr_ctrl_table = (modulation_entry_32_t *)sensor_iq_get_calib_data(
 		p_ictx, CALIBRATION_YNR_3DNR_TNR_MR_THRD_L_CTRL, &rows, &cols, &width);
 	size = rows * cols;
@@ -720,7 +720,7 @@ static int32_t sensor_iq_calc_3dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 	}
 
 	// mr thrd h
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	tnr_ctrl_table = (modulation_entry_32_t *)sensor_iq_get_calib_data(
 		p_ictx, CALIBRATION_YNR_3DNR_TNR_MR_THRD_H_CTRL, &rows, &cols, &width);
 	size = rows * cols;
@@ -733,7 +733,7 @@ static int32_t sensor_iq_calc_3dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 	}
 
 	// blk blend wt ctrl
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	tnr_ctrl_table = (modulation_entry_32_t *)sensor_iq_get_calib_data(
 		p_ictx, CALIBRATION_YNR_3DNR_BLK_BLEND_WT_CTRL, &rows, &cols, &width);
 	size = rows * cols;
@@ -753,14 +753,14 @@ static int32_t sensor_iq_calc_3dnr_param(sensor_iq_ctx_ptr_t p_ictx, struct hobo
 		 ynr_ptr->channel_dynamic_config_3dnr_data.ch_nr3d_mr_blend_wgt);
 
 	// tnr md map
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gain_table = (uint32_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_YNR_3DNR_MOTION_MAP_GAIN, &rows, &cols,
 							  &width);
 	size = rows * cols;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	lut_table_in = (uint32_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_YNR_3DNR_MOTION_MAP_IN_LUT, &rows,
 							    &cols, &width);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	lut_table_out = (uint32_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_YNR_3DNR_MOTION_MAP_OUT_LUT, &rows1,
 							     &cols1, &width1);
 	if ((gain_table != NULL) && (lut_table_in != NULL) && (lut_table_out != NULL) &&
@@ -799,7 +799,7 @@ static int32_t sensor_iq_calc_cim_cpd_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 	uint32_t slope_size = 0u;
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	iq_cim_cpd_config_t *cfg_ptr = (iq_cim_cpd_config_t *)sensor_iq_get_calib_data(
 		p_ictx, CALIBRATION_CIM_CPD_CONFIG, &rows, &cols, &width);
 	size = rows * cols;
@@ -824,7 +824,7 @@ static int32_t sensor_iq_calc_cim_cpd_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 	sen_debug(dev, "[S%d] cpd_on %d, valid_idx %d, clip_h %d, clip_l %d.\n", p_ictx->flow_id,
 			cpd_ptr->cpd_on, cpd_ptr->cpd_valid_idx, cpd_ptr->cpd_clip_h, cpd_ptr->cpd_clip_l);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	lut_in = sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_CPD_LUT_IN, &rows, &cols, &width);
 	lut_in_size = rows * cols;
 	if ((lut_in != NULL) && (lut_in_size <= SENSOR_IQ_DEC_CPD_LUT_MAX)) {
@@ -835,7 +835,7 @@ static int32_t sensor_iq_calc_cim_cpd_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 		sen_debug(dev, "[S%d] CIM_CPD_LUT_IN param is not right.\n", p_ictx->flow_id);
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	lut_out = sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_CPD_LUT_OUT, &rows, &cols, &width);
 	lut_out_size = rows * cols;
 	if ((lut_out != NULL) && (lut_out_size <= SENSOR_IQ_DEC_CPD_LUT_MAX)) {
@@ -846,7 +846,7 @@ static int32_t sensor_iq_calc_cim_cpd_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 		sen_debug(dev, "[S%d] CIM_CPD_LUT_OUT param is not right.\n", p_ictx->flow_id);
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	slope = sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_CPD_SLOPE, &rows, &cols, &width);
 	slope_size = rows * cols;
 	if ((slope != NULL) && (slope_size <= (SENSOR_IQ_DEC_CPD_LUT_MAX - 1u))) {
@@ -880,7 +880,7 @@ static int32_t sensor_iq_calc_cim_dec_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 	uint32_t slope_size = 0u;
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	iq_cim_dec_config_t *cfg_ptr = (iq_cim_dec_config_t *)sensor_iq_get_calib_data(
 		p_ictx, CALIBRATION_CIM_DEC_CONFIG, &rows, &cols, &width);
 	size = rows * cols;
@@ -905,7 +905,7 @@ static int32_t sensor_iq_calc_cim_dec_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 	sen_debug(dev, "[S%d] dec_on %d, valid_idx %d, clip_h %d, clip_l %d.\n", p_ictx->flow_id,
 			dec_ptr->dec_on, dec_ptr->dec_valid_idx, dec_ptr->dec_clip_h, dec_ptr->dec_clip_l);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	lut_in = sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_DEC_LUT_IN, &rows, &cols, &width);
 	lut_in_size = rows * cols;
 	if ((lut_in != NULL) && (lut_in_size <= SENSOR_IQ_DEC_CPD_LUT_MAX)) {
@@ -917,7 +917,7 @@ static int32_t sensor_iq_calc_cim_dec_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 		return -HB_IQ_NOT_INIT;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	lut_out = sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_DEC_LUT_OUT, &rows, &cols, &width);
 	lut_out_size = rows * cols;
 	if ((lut_out != NULL) && (lut_out_size <= SENSOR_IQ_DEC_CPD_LUT_MAX)) {
@@ -929,7 +929,7 @@ static int32_t sensor_iq_calc_cim_dec_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 		return -HB_IQ_NOT_INIT;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	slope = sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_DEC_SLOPE, &rows, &cols, &width);
 	slope_size = rows * cols;
 	if ((slope != NULL) && (slope_size <= (SENSOR_IQ_DEC_CPD_LUT_MAX - 1u))) {
@@ -963,7 +963,7 @@ static int32_t sensor_iq_calc_cim_blc_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 	modulation_entry_32_t *ir_table = NULL;
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	iq_cim_blc_config_t *cfg = (iq_cim_blc_config_t *)sensor_iq_get_calib_data(
 		p_ictx, CALIBRATION_CIM_BLC_CONFIG_LUT, &rows, &cols, &width);
 	size = rows * cols * width;
@@ -984,7 +984,7 @@ static int32_t sensor_iq_calc_cim_blc_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 		return -HB_IQ_NOT_INIT;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	r_table = sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_BLC_R_LUT, &rows, &cols, &width);
 	size = rows * cols;
 	if ((r_table != NULL) && ((size % 2u) == 0u)) {
@@ -994,7 +994,7 @@ static int32_t sensor_iq_calc_cim_blc_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 		blc_ptr->blc_r = 0u;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gr_table = sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_BLC_GR_LUT, &rows, &cols, &width);
 	size = rows * cols;
 	if ((gr_table != NULL) && ((size % 2u) == 0u)) {
@@ -1004,7 +1004,7 @@ static int32_t sensor_iq_calc_cim_blc_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 		blc_ptr->blc_gr = 0u;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gb_table = sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_BLC_GB_LUT, &rows, &cols, &width);
 	size = rows * cols;
 	if ((gb_table != NULL) && ((size % 2u) == 0u)) {
@@ -1014,7 +1014,7 @@ static int32_t sensor_iq_calc_cim_blc_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 		blc_ptr->blc_gb = 0u;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	b_table = sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_BLC_B_LUT, &rows, &cols, &width);
 	size = rows * cols;
 	if ((b_table != NULL) && ((size % 2u) == 0u)) {
@@ -1024,7 +1024,7 @@ static int32_t sensor_iq_calc_cim_blc_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 		blc_ptr->blc_b = 0u;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ir_table = sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_BLC_IR_LUT, &rows, &cols, &width);
 	size = rows * cols;
 	if ((ir_table != NULL) && ((size % 2u) == 0u)) {
@@ -1086,7 +1086,7 @@ static int32_t sensor_iq_calc_cim_dpc_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 	iq_cim_dpc_diff_threshold_config_t *diff_cfg = NULL;
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	dpc_cfg = (iq_cim_dpc_config_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_DPC_CONFIG_LUT, &rows, &cols,
 								  &width);
 	size = rows * cols * width;
@@ -1116,7 +1116,7 @@ static int32_t sensor_iq_calc_cim_dpc_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 		return -HB_IQ_NOT_INIT;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	range_cfg = (cim_dpc_range_threshold_t *)sensor_iq_get_calib_data(
 		p_ictx, CALIBRATION_CIM_DPC_RANGE_THRESHOLD_LUT, &rows, &cols, &width);
 	size = rows * cols * width;
@@ -1134,7 +1134,7 @@ static int32_t sensor_iq_calc_cim_dpc_param(sensor_iq_ctx_ptr_t p_ictx, cim_isp_
 		return -HB_IQ_NOT_INIT;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	diff_cfg = (iq_cim_dpc_diff_threshold_config_t *)sensor_iq_get_calib_data(
 		p_ictx, CALIBRATION_CIM_DPC_DIFF_THRESHOLD_LUT, &rows, &cols, &width);
 	size = rows * cols * width;
@@ -1231,7 +1231,7 @@ static int32_t sensor_iq_calc_cim_rgbir_param(sensor_iq_ctx_ptr_t p_ictx, cim_is
 	// lsb, max_value = 2^20 - 1
 	rgbir_ptr->max_value = 0xfffffu;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	cfg = (iq_cim_rgbir_config_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_RGBIR_CONFIG_LUT, &rows, &cols,
 								&width);
 	size = rows * cols * width;
@@ -1253,7 +1253,7 @@ static int32_t sensor_iq_calc_cim_rgbir_param(sensor_iq_ctx_ptr_t p_ictx, cim_is
 		return -HB_IQ_NOT_INIT;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	remove_cfg = (iq_cim_rgbir_irremove_config_t *)sensor_iq_get_calib_data(
 		p_ictx, rgbir_remove_lut_id, &rows, &cols, &width);
 	size = rows * cols * width;
@@ -1276,7 +1276,7 @@ static int32_t sensor_iq_calc_cim_rgbir_param(sensor_iq_ctx_ptr_t p_ictx, cim_is
 		return -HB_IQ_NOT_INIT;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	blend_cfg = (iq_cim_rgbir_blending_config_t *)sensor_iq_get_calib_data(
 		p_ictx, rgbir_blend_lut_id, &rows, &cols, &width);
 	size = rows * cols * width;
@@ -1366,7 +1366,7 @@ static int32_t sensor_iq_calc_cim_rgbir_param(sensor_iq_ctx_ptr_t p_ictx, cim_is
 			p_ictx->flow_id, remove_cfg->irremove_b_rate_h, remove_cfg->irremove_b_rate_l, remove_cfg->irremove_global_rate,
 			p_ictx->clip_val_diff_blc, remove_cfg->irremove_highlight_b_max, rgbir_ptr->coef_b);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	shift_cfg = (iq_cim_rgbir_shift_config_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_RGBIR_SHIFT, &rows, &cols, &width);
 	size = rows * cols * width;
 	if ((shift_cfg != NULL) && (size >= sizeof(iq_cim_rgbir_shift_config_t))) {
@@ -1390,11 +1390,11 @@ static int32_t sensor_iq_update_ynr_2dnr_image_param(sensor_iq_ctx_ptr_t p_ictx)
 	ret = sensor_iq_calc_2dnr_param(p_ictx, &p_ictx->ynr_info);
 	if (ret) {
 		ret = (ret == -HB_IQ_NOT_INIT) ? HB_IQ_SUCCESS: ret;
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit_flag;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ret = ((struct ynr_interface_ops *)(ynr_ops->cops))->hobot_ynr_set_device_noise_reduction_parameter(p_ictx->flow_id, 0, &p_ictx->ynr_info, YNR_2D_CHOOSE);
 	if (ret < HB_IQ_SUCCESS) {
 		sen_debug(dev, "[S%d] sensor iq update ynr param is not success.\n", p_ictx->flow_id);
@@ -1414,11 +1414,11 @@ static int32_t sensor_iq_update_ynr_3dnr_image_param(sensor_iq_ctx_ptr_t p_ictx)
 	ret = sensor_iq_calc_3dnr_param(p_ictx, &p_ictx->ynr_info);
 	if (ret) {
 		ret = (ret == -HB_IQ_NOT_INIT) ? HB_IQ_SUCCESS: ret;
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit_flag;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ret = ((struct ynr_interface_ops *)(ynr_ops->cops))->hobot_ynr_set_device_noise_reduction_parameter(p_ictx->flow_id, 0, &p_ictx->ynr_info, YNR_3D_CHOOSE);
 	if (ret < HB_IQ_SUCCESS) {
 		sen_debug(dev, "[S%d] sensor iq update ynr param is not success.\n", p_ictx->flow_id);
@@ -1438,7 +1438,7 @@ static int32_t sensor_iq_update_ynr_image_param(sensor_iq_ctx_ptr_t p_ictx)
 	uint32_t status = 0u;
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	status = ((struct ynr_interface_ops *)(ynr_ops->cops))->hobot_ynr_get_status(p_ictx->flow_id, 0);
 	if (status == 0u) {
 		if ((p_ictx->ynr_2dnr_status != 0u) || (p_ictx->ynr_3dnr_status != 0u)) {
@@ -1472,7 +1472,7 @@ static int32_t sensor_iq_update_ynr_frame_deviation_param(sensor_iq_ctx_ptr_t p_
 	uint32_t status = 0u;
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	status = ((struct ynr_interface_ops *)(ynr_ops->cops))->hobot_ynr_get_status(p_ictx->flow_id, 0);
 	if (status == 0u) {
 		if (p_ictx->ynr_3dnr_status != 0u) {
@@ -1481,7 +1481,7 @@ static int32_t sensor_iq_update_ynr_frame_deviation_param(sensor_iq_ctx_ptr_t p_
 		return 0;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	cfg = (uint32_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_YNR_3DNR_FRAME_DEVIATION_LUT, &rows, &cols,
 						   &width);
 	size = rows * cols;
@@ -1493,11 +1493,11 @@ static int32_t sensor_iq_update_ynr_frame_deviation_param(sensor_iq_ctx_ptr_t p_
 	} else {
 		sen_debug(dev, "[S%d] 3DNR_FRAME_DEVIATION_LUT param is not right.\n", p_ictx->flow_id);
 		p_ictx->tnr_frame_deviation = 3;
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit_flag;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ret = ((struct ynr_interface_ops *)(ynr_ops->cops))->hobot_ynr_set_reference_frame_deviation_range(p_ictx->flow_id, 0,
 									     p_ictx->tnr_frame_deviation);
 	if (ret < HB_IQ_SUCCESS) {
@@ -1518,25 +1518,25 @@ static int32_t sensor_iq_update_dec_image_param(sensor_iq_ctx_ptr_t p_ictx)
 	uint32_t module_type = (uint32_t)CIM_ISP_DEC;
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ret = ((struct cim_interface_ops *)(cim_ops->cops))->cim_check_module_support(p_ictx->flow_id, module_type);
 	if (ret != 1) {
 		ret = 0;
 		if (p_ictx->dec_status != 0u) {
 			sen_debug(dev, "[S%d] sensor iq check dec param is not valid.\n", p_ictx->flow_id);
 		}
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit_flag;
 	}
 
 	ret = sensor_iq_calc_cim_dec_param(p_ictx, &p_ictx->dec_info);
 	if (ret) {
 		ret = (ret == -HB_IQ_NOT_INIT) ? HB_IQ_SUCCESS: ret;
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit_flag;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ret = ((struct cim_interface_ops *)(cim_ops->cops))->cim_isp_update_calib_param(p_ictx->flow_id, module_type, &p_ictx->dec_info);
 	if (ret < HB_IQ_SUCCESS) {
 		sen_debug(dev, "[S%d] sensor iq update dec param is not success.\n", p_ictx->flow_id);
@@ -1555,25 +1555,25 @@ static int32_t sensor_iq_update_cpd_image_param(sensor_iq_ctx_ptr_t p_ictx)
 	uint32_t module_type = (uint32_t)CIM_ISP_CPD;
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ret = ((struct cim_interface_ops *)(cim_ops->cops))->cim_check_module_support(p_ictx->flow_id, module_type);
 	if (ret != 1) {
 		ret = 0;
 		if (p_ictx->cpd_status != 0u) {
 			sen_debug(dev, "[S%d] sensor iq check cpd param is not valid.\n", p_ictx->flow_id);
 		}
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit_flag;
 	}
 
 	ret = sensor_iq_calc_cim_cpd_param(p_ictx, &p_ictx->cpd_info);
 	if (ret) {
 		ret = (ret == -HB_IQ_NOT_INIT) ? HB_IQ_SUCCESS: ret;
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit_flag;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ret = ((struct cim_interface_ops *)(cim_ops->cops))->cim_isp_update_calib_param(p_ictx->flow_id, module_type, &p_ictx->cpd_info);
 	if (ret < HB_IQ_SUCCESS) {
 		sen_debug(dev, "[S%d] sensor iq update cpd param is not success.\n", p_ictx->flow_id);
@@ -1592,25 +1592,25 @@ static int32_t sensor_iq_update_dpc_image_param(sensor_iq_ctx_ptr_t p_ictx)
 	uint32_t module_type = (uint32_t)CIM_ISP_DPC;
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ret = ((struct cim_interface_ops *)(cim_ops->cops))->cim_check_module_support(p_ictx->flow_id, module_type);
 	if (ret != 1) {
 		ret = 0;
 		if (p_ictx->dpc_status != 0u) {
 			sen_debug(dev, "[S%d] sensor iq check dpc param is not valid.\n", p_ictx->flow_id);
 		}
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit_flag;
 	}
 
 	ret = sensor_iq_calc_cim_dpc_param(p_ictx, &p_ictx->dpc_info);
 	if (ret) {
 		ret = (ret == -HB_IQ_NOT_INIT) ? HB_IQ_SUCCESS: ret;
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit_flag;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ret = ((struct cim_interface_ops *)(cim_ops->cops))->cim_isp_update_calib_param(p_ictx->flow_id, module_type, &p_ictx->dpc_info);
 	if (ret < HB_IQ_SUCCESS) {
 		sen_debug(dev, "[S%d] sensor iq update dpc param is not success.\n", p_ictx->flow_id);
@@ -1629,25 +1629,25 @@ static int32_t sensor_iq_update_blc_image_param(sensor_iq_ctx_ptr_t p_ictx)
 	uint32_t module_type = (uint32_t)CIM_ISP_BLC;
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ret = ((struct cim_interface_ops *)(cim_ops->cops))->cim_check_module_support(p_ictx->flow_id, module_type);
 	if (ret != 1) {
 		ret = 0;
 		if (p_ictx->blc_status != 0u) {
 			sen_debug(dev, "[S%d] sensor iq check blc param is not valid.\n", p_ictx->flow_id);
 		}
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit_flag;
 	}
 
 	ret = sensor_iq_calc_cim_blc_param(p_ictx, &p_ictx->blc_info);
 	if (ret) {
 		ret = (ret == -HB_IQ_NOT_INIT) ? HB_IQ_SUCCESS: ret;
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit_flag;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ret = ((struct cim_interface_ops *)(cim_ops->cops))->cim_isp_update_calib_param(p_ictx->flow_id, module_type, &p_ictx->blc_info);
 	if (ret < HB_IQ_SUCCESS) {
 		sen_debug(dev, "[S%d] sensor iq update blc param is not success.\n", p_ictx->flow_id);
@@ -1666,25 +1666,25 @@ static int32_t sensor_iq_update_rgbir_image_param(sensor_iq_ctx_ptr_t p_ictx)
 	uint32_t module_type = (uint32_t)CIM_ISP_RGBIR;
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ret = ((struct cim_interface_ops *)(cim_ops->cops))->cim_check_module_support(p_ictx->flow_id, module_type);
 	if (ret != 1) {
 		ret = 0;
 		if (p_ictx->rgbir_status != 0u) {
 			sen_debug(dev, "[S%d] sensor iq check rgbir param is not valid.\n", p_ictx->flow_id);
 		}
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit_flag;
 	}
 
 	ret = sensor_iq_calc_cim_rgbir_param(p_ictx, &p_ictx->rgbir_info);
 	if (ret) {
 		ret = (ret == -HB_IQ_NOT_INIT) ? HB_IQ_SUCCESS: ret;
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit_flag;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ret = ((struct cim_interface_ops *)(cim_ops->cops))->cim_isp_update_calib_param(p_ictx->flow_id, module_type, &p_ictx->rgbir_info);
 	if (ret < HB_IQ_SUCCESS) {
 		sen_debug(dev, "[S%d] sensor iq update rgbir param is not success.\n", p_ictx->flow_id);

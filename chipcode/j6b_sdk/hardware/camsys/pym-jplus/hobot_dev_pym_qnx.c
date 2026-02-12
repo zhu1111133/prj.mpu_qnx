@@ -384,6 +384,62 @@ static void pym_preint_isr(int irq, void *data)
 /**
  * @NO{S09E02C01}
  * @ASIL{B}
+ * @brief PYM suspend function of PM;
+ * @param[in] *dev: point to struct device instance;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 j6_pym_suspend(struct device *dev)
+{
+	s32 ret = 0;
+	struct j6_pym_dev *pym;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_02
+	pym = (struct j6_pym_dev *)dev_get_drvdata(dev);
+	if (osal_atomic_read(&pym->open_cnt) > 0) {
+		dev_err(dev, "%s: open cnt %d\n", __func__, osal_atomic_read(&pym->open_cnt));
+		ret = -EBUSY;
+	}
+	dev_info(dev, "%s\n", __func__);
+
+	return ret;
+}
+
+/**
+ * @NO{S09E02C01}
+ * @ASIL{B}
+ * @brief PYM resume function of PM;
+ * @param[in] *dev: point to struct device instance;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 j6_pym_resume(struct device *dev)
+{
+	s32 ret = 0;
+
+	dev_info(dev, "%s\n", __func__);
+
+	return ret;
+}
+
+
+/**
+ * @NO{S09E02C01}
+ * @ASIL{B}
  * @brief Probe function of pym driver to parse dts config and request resource;
  * @param[in] *pdev: Point to struct platform_device instance;
  * @retval "= 0": success
@@ -593,6 +649,8 @@ void *pym_thread(void *arg)
 	osal_module_param_init(hobot_pym_jplus);
 	pym_entity->func_driver_remove = j6_pym_remove;
 	pym_entity->pdev[index] = pdev;
+	pym_entity->func_driver_suspend = j6_pym_suspend;
+	pym_entity->func_driver_resume = j6_pym_resume;
 	return NULL;
 }
 

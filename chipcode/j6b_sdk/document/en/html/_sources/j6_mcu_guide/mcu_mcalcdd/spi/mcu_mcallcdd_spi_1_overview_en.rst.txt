@@ -6,7 +6,7 @@ Overview
 Assumptions and Limitations
 ---------------------------------------------------------------------
 * Comply with specification AUTOSAR4.4.0
-* If the SPI uses DMA transmission, the following restrictions must be ensured:
+* If SPI uses DMA transfer, the following limitations must be observed:
 
 
   1. The transmission length needs to ensure 8-byte alignment. Otherwise, the data will cross the boundary.
@@ -15,18 +15,20 @@ Assumptions and Limitations
 
 
 * Support SPI as a slave
-* When the MCU's SPI operates as a slave with a speed greater than 9M, only DMA mode can be used
+* When the MCU side SPI is used as a slave, the rate is greater than 9M and only DMA mode can be used. It is recommended to use DMA mode. 
+* When an MCU operates as an SPI slave device, the communication clock is provided by the master device. Consequently, the slave must respond immediately to every data transfer request from the master. If using interrupt handling mode, it is necessary to ensure that the execution time of the SPI interrupt service program is sufficiently short. If the interrupt is blocked for too long and fails to process the data register in a timely manner, it will cause the receive buffer to overflow. Therefore, it is highly recommended to use the DMA transfer mode. This allows data to be moved automatically by hardware, thereby ensuring real-time communication and reliability.
 * When the MCU's SPI operates in 8-bit mode, it has the following limitations:
 
 
   1. Maximum speed of 1 SPI parallel transceiver: 50M;
   2. Maximum speed of 2 SPI parallel transceivers: 33.3M;
 
-* The J6X spi peripheral supports only MSB;
+* The J6X SPI peripheral supports only MSB;
 * The SPI SpiCsPolarity and spitimeclk2c configurations are not supported. SpiCsPolarity defaults to active-low.
 * After enabling the SPI SpiCsToggleEnable configuration,the CS pin will be pulled up after transferring a frame, and only the TRAILING mode is supported, not the LEADING mode.
 * SPI DMA mode consumes lower CPU load compared to non DMA mode.
-* When SPI sends data in non DMA mode, if the system load is relatively high, the SPI FIFO may not be written in time due to delayed SPI interrupt response, resulting in a brief pull-up of the CS pin. In this case, it is recommended to use DMA mode.
+* When SPI uses non-DMA mode for data transmission, heavy system load may cause delayed SPI interrupt responses. This can result in untimely writes to the SPI FIFO, leading to brief de-assertion (pulling high) of the CS pin. DMA mode is recommended in such scenarios.
+* If multiple Sequences asynchronously share the same SPI IP for transmission without defined completion order, queuing of Sequence transmissions may occur. This requires implementing critical section protection with interrupts disabled in the SchM_Spi.c file.
 
 Dependencies
 ---------------------------------------------------------------------
@@ -50,14 +52,14 @@ File List
   - McalCdd/Spi/inc/Spi_Lld.h
   - McalCdd/Spi/src/Spi.c
   - McalCdd/Spi/src/Spi_Lld.c
-  - McalCdd/Common/Register/Spi_Register.h
+  - McalCdd/Common/Register/inc/Spi_Register.h
   - Platform/Schm/SchM_Spi.h
 
 * SPI Generated Files:
 
-  - Config/McalCdd/gen_xxx/inc/Spi_Cfg.h
-  - Config/McalCdd/gen_xxx/inc/Spi_PBcfg.h
-  - Config/McalCdd/gen_xxx/src/Spi_PBcfg.c
+  - Config/McalCdd/gen_xxx/Spi/inc/Spi_Cfg.h
+  - Config/McalCdd/gen_xxx/Spi/inc/Spi_PBcfg.h
+  - Config/McalCdd/gen_xxx/Spi/src/Spi_PBcfg.c
 
 File Relationship Diagram
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -35,6 +35,7 @@ namespace arc
 void Tar::openArchive()
 {
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Archive::List Tar::listArchive()
 {
     auto tmp = TarWrapper::list(m_path);

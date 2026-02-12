@@ -17,6 +17,7 @@
 #define GMSL_3GBPS		       		0x1
 #define GMSL_6GBPS		       		0x2
 #define GMSL_MASK		       		0x3
+#define GMSL_LOCAL_CC       		BIT(5)
 #define MIPICSIA_SPEED_REG			0x320
 #define MIPICSIB_SPEED_REG			0x323
 #define GMSL_REG_LINKA	       		0x01

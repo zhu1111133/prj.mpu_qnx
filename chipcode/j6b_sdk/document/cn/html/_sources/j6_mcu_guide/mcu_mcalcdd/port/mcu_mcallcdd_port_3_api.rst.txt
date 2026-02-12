@@ -9,9 +9,9 @@
 +------------+-----------------+---------------------+
 | **Module** | **Header File** | **Imported Type**   |
 +------------+-----------------+---------------------+
-| Std_Types  | StandardTypes.h | Std_ReturnType      |
+| Std_Types  | Std_Types.h     | Std_ReturnType      |
 +------------+-----------------+---------------------+
-| Std_Types  | StandardTypes.h | Std_VersionInfoType |
+| Std_Types  | Std_Types.h     | Std_VersionInfoType |
 +------------+-----------------+---------------------+
 
 类型定义
@@ -26,8 +26,8 @@ Port_ConfigType
 +------------------+----------------------------------------------------+
 | **Range:**       | None                                               |
 +------------------+----------------------------------------------------+
-| **Description:** | Type of the external data structure containing the |
-|                  | initialization data for this module.               |
+| **Description:** | A type for the external data structure containing  |
+|                  | the initialization data for the PORT Driver.       |
 +------------------+----------------------------------------------------+
 |                  | Port.h                                             |
 | **Available      |                                                    |
@@ -43,7 +43,7 @@ Port_PinType
 +------------------+-----------------------------+
 | **Range:**       | 0 .. 105                    |
 +------------------+-----------------------------+
-| **Description:** | Numeric ID of a Port channe |
+| **Description:** | Numeric ID of Port channels |
 |                  |                             |
 +------------------+-----------------------------+
 |                  | Port.h                      |
@@ -171,6 +171,9 @@ Port_SetPinDirection
 +-----------------+-----------------------+--------------------+
 | **Parameters    | Pin                   | Port Pin ID number |
 | (in)**          |                       |                    |
++-----------------+-----------------------+--------------------+
+|                 | Direction             | Port Pin Direction |
+|                 |                       |                    |
 +-----------------+-----------------------+--------------------+
 | **Parameters    | None                  |                    |
 | (inout)**       |                       |                    |

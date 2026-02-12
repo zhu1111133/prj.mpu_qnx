@@ -302,10 +302,11 @@ def search_part(part, attribute) -> any:
     -------
     """
     if not part.endswith('_r'):
-        conf_d = parse_conf(g_env["gpt_config"], g_env["out_gpt_config"])
+        with open(g_env["out_gpt_config"], "r") as f:
+            conf_d = json.load(f)
     else:
-        conf_d = parse_conf(g_env["gpt_recovery_config"],
-                            g_env["out_gpt_recovery_config"])
+        with open(g_env["out_gpt_recovery_config"], "r") as f:
+            conf_d = json.load(f)
     part_a = f"{part}{conf_d['global']['AB_part_a']}"
     if conf_d.get("nor", None) and (part in conf_d['nor'] or
                                     part_a in conf_d['nor']):
@@ -333,7 +334,8 @@ def search_part(part, attribute) -> any:
 
 
 def get_mtd_patrs():
-    conf_d = parse_conf(g_env["gpt_config"])
+    with open(g_env["out_gpt_config"], "r") as f:
+        conf_d = json.load(f)
     nor_conf = conf_d['nor']
     mtd_ids = "nor0"
     mtd_patrs = "mtdparts=" + mtd_ids + ":"

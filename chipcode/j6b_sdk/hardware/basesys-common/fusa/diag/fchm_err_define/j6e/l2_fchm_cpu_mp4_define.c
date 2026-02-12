@@ -23,23 +23,23 @@ struct errcode_struct l2_fchm_errcode_info_cpu_mp4[] = {
      {    2,    2,    (uint16_t)ModuleId_AcoreDiag0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//EX Fchm Error
      {    3,    3,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//HW Fchm Error
      {    4,    4,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//HW Fchm Error
-     {    5,    5,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
+     {    5,    5,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    12},//HW Fchm Error
      {    6,    6,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//HW Fchm Error
      {    7,    7,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//HW Fchm Error
-     {    8,    8,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
-     {    9,    9,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
+     {    8,    8,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    12},//HW Fchm Error
+     {    9,    9,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    12},//HW Fchm Error
      {   10,   10,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//HW Fchm Error
-     {   11,   11,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
+     {   11,   11,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    12},//HW Fchm Error
      {   12,   12,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//HW Fchm Error
      {   13,   13,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//HW Fchm Error
      {   14,   14,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//HW Fchm Error
-     {   15,   15,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
+     {   15,   15,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    12},//HW Fchm Error
      {   16,   16,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//HW Fchm Error
      {   17,   17,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//HW Fchm Error
-     {   18,   18,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
-     {   19,   19,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
+     {   18,   18,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    12},//HW Fchm Error
+     {   19,   19,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    12},//HW Fchm Error
      {   20,   20,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//HW Fchm Error
-     {   21,   21,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
+     {   21,   21,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    12},//HW Fchm Error
      {   22,   22,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//HW Fchm Error
      {   23,   23,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {   24,   24,        (uint16_t)ModuleId_Dsuae0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error

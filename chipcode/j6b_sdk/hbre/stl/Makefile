@@ -46,7 +46,7 @@ else
 #qnx
 LIST=HBRE_STL
 ifdef J6B
-HBRE_STLLIST=mmc_stl mailbox_stl hwspinlock_stl gpio_stl vdsp_stl eth_stl
+HBRE_STLLIST=mmc_stl mailbox_stl hwspinlock_stl gpio_stl vdsp_stl eth_stl mdma_stl
 endif
 ifdef J6E
 HBRE_STLLIST=mmc_stl mailbox_stl hwspinlock_stl gpio_stl vdsp_stl eth_stl xpcs_stl

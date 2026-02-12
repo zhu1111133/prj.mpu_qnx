@@ -411,6 +411,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -439,6 +460,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -603,7 +631,7 @@
 <h3 id="sysfs-acore"><span class="section-number">11.3.4.3. </span>sysfs调试节点(Acore侧)<a class="headerlink" href="#sysfs-acore" title="Link to this heading">¶</a></h3>
 <section id="statistic">
 <h4 id="statistic"><span class="section-number">11.3.4.3.1. </span>statistic 调试节点<a class="headerlink" href="#statistic" title="Link to this heading">¶</a></h4>
-<p>打印统计的通信信息，包括send_frame_count, recv_frame_count, recv_frame_count等。</p>
+<p>打印统计的通信信息，包括send_frame_count, recv_frame_count等。</p>
 <p>【节点路径】</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#dcore0_rpmsg_bpu表示服务通道，可以选择5个服务通道中的任一个</span>
 /proc/dcore0_rpmsg_bpu/statistics
@@ -611,7 +639,7 @@
 </div>
 <p>【节点作用】</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#统计服务通道接收&amp;发送的count</span>
-<span class="c1">#打印dcore0_rpmsg_op信息的统计，包括</span>
+<span class="c1">#打印dcore0_rpmsg_op信息的统计，包括valid状态和如下统计结构体成员</span>
 struct<span class="w"> </span>debug_statistics<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>int32_t<span class="w"> </span>send_frame_count<span class="p">;</span>
 <span class="w">        </span>int32_t<span class="w"> </span>send_nonblock_fail_count<span class="p">;</span>

@@ -372,7 +372,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -410,6 +410,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -438,6 +459,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -609,7 +637,7 @@
 <h3 id="sysfs-debug-nodes-acore-side"><span class="section-number">11.3.4.3. </span>Sysfs Debug Nodes (Acore Side)<a class="headerlink" href="#sysfs-debug-nodes-acore-side" title="Link to this heading">¶</a></h3>
 <section id="statistic-debug-nodes">
 <h4 id="statistic-debug-nodes"><span class="section-number">11.3.4.3.1. </span>Statistic Debug Nodes<a class="headerlink" href="#statistic-debug-nodes" title="Link to this heading">¶</a></h4>
-<p>It prints statistical communication information, including send_frame_count, recv_frame_count, and recv_frame_count.</p>
+<p>It prints statistical communication information, including send_frame_count, recv_frame_count .eg.</p>
 <p>[Node Path]</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#dcore0_rpmsg_bpu represents the service channel. You can choose any one of the five service channels.</span>
 /proc/dcore0_rpmsg_bpu/statistics
@@ -617,7 +645,7 @@
 </div>
 <p>[Node Function]</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#Count received and sent data for the service channel.</span>
-<span class="c1">#Print statistical information for dcore0_rpmsg_op, including:</span>
+<span class="c1">#Print statistical information for dcore0_rpmsg_op, including valid value and struct debug_statistics:</span>
 struct<span class="w"> </span>debug_statistics<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>int32_t<span class="w"> </span>send_frame_count<span class="p">;</span>
 <span class="w">        </span>int32_t<span class="w"> </span>send_nonblock_fail_count<span class="p">;</span>
@@ -688,7 +716,7 @@ cat<span class="w"> </span>/proc/dcore0_rpmsg_bpu/statistics
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

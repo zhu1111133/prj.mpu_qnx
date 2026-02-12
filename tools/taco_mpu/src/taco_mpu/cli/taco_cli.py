@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Copyright (C) 2025 Robert Bosch GmbH.
+Copyright (C) 2025-2026 Robert Bosch GmbH.
 The reproduction, distribution and utilization of this file as well
 as the communication of its contents to others without express
 authorization is prohibited. Offenders will be held liable for the
@@ -88,7 +88,7 @@ def gtest_command(
     preset: str,
     no_upload: bool,
 ) -> None:
-    """Execute gTest using the provided variant, test-selection and filter.
+    """Execute gTest using the provided variant, test-plan and filter.
 
     Example usage:
         taco gtest \
@@ -110,47 +110,7 @@ def gtest_command(
         test_suite=test_suite,
         filter_str=filter_values,
         preset=preset,
-        upload=False if no_upload else True,
-    ).run()
-    clean_kafka_files()
-
-
-@taco_cli.command("fast-j")
-@click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
-@click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
-@click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
-@click.option("-n", "--node", required=False, help="Node to execute FAST on.")
-@click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
-def fast_jenkins_command(
-    test_selection: str | None,
-    test_suite: str | None,
-    filter_values: str | None,
-    node: str | None,
-    no_upload: bool,
-) -> None:
-    """Execute FAST using the provided variant, test-selection and filter.
-
-    Example usage:
-        taco fast-j \
-            -tl test/test_management/test_selections/example/example.tl.yaml \
-            -ts test/test_management/test_suites/example \
-            -f "{\"test_env\": \"CANoe\", \"query\": \"id.str.contains('AvoidViolationWithBorder')\"}" \
-            -n KOR-C-0195J_MPC4_FAST
-
-    Args:
-        variant (str): Variant to execute FAST for.
-        test_selection (str): Path to the test plan file.
-        test_suite (str): Path to the test suite folder.
-        filter_values (str): Filter to use on the dataframe.
-    """
-    test_selection, test_suite, filter_values = sanitize_input(test_selection, test_suite, filter_values)
-
-    taco_mpu.FAST_Jenkins_Runner().set_parameters(
-        test_selection=test_selection,
-        test_suite=test_suite,
-        filter_str=filter_values,
-        node=node,
-        upload=False if no_upload else True,
+        upload_splunk=False if no_upload else True,
     ).run()
     clean_kafka_files()
 
@@ -161,6 +121,7 @@ def fast_jenkins_command(
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
 @click.option("--ct-conf-paths", required=False, default="", help="Path to the CT configuration files.")
+@click.option("--fast-pool-name", required=False, default="", help="FAST Pool Name")
 @click.option("--ci-params", required=False, default='""', help="CI parameters as JSON string.")
 @click.option("--branch", required=False, default="develop", help="Branch to use for pipeline files.")
 def fast_command(
@@ -169,10 +130,11 @@ def fast_command(
     filter_values: str | None,
     no_upload: bool,
     ct_conf_paths: str,
+    fast_pool_name: str,
     ci_params: str,
     branch: str,
 ) -> None:
-    """Execute FAST using the provided variant, test-selection and filter.
+    """Execute FAST using the provided variant, test-plan and filter.
 
     Example usage:
         az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/
@@ -197,14 +159,92 @@ def fast_command(
     else:
         ci_params = yaml.safe_load(ci_params)
 
+    if fast_pool_name and (fast_pool_name == "None" or fast_pool_name.strip() in ['""', ""]):
+        fast_pool_name = "bsw_testbench"
+
     taco_mpu.FAST_ADO_Runner().set_parameters(
         test_selection=test_selection,
         test_suite=test_suite,
         filter_str=filter_values,
-        upload=False if no_upload else True,
+        upload_splunk=False if no_upload else True,
         ct_conf_paths=ct_conf_paths,
+        fast_pool_name=fast_pool_name,
         ci_params=ci_params,
         branch=branch,
+    ).run()
+    clean_kafka_files()
+
+
+@taco_cli.command("fast-trigger")
+@click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
+@click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
+@click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
+def fast_command(
+    test_selection: str | None,
+    test_suite: str | None,
+    filter_values: str | None,
+) -> None:
+    """Generate input for fast.
+
+    Example usage:
+        taco fast \
+            -tl test/test_management/test_selections/example/example.tl.yaml \
+            -ts test/test_management/test_suites/example \
+            -f "{\"test_env\": \"CANoe\", \"query\": \"id.str.contains('AvoidViolationWithBorder')\"}"
+
+    Args:
+        test_selection (str): Path to the test plan file.
+        test_suite (str): Path to the test suite folder.
+        filter_values (str): Filter to use on the dataframe.
+    """
+    test_selection, test_suite, filter_values = sanitize_input(test_selection, test_suite, filter_values)
+    taco_mpu.FAST_Distributed_Runner().set_parameters(
+        test_selection=test_selection,
+        test_suite=test_suite,
+        filter_str=filter_values,
+        is_trigger=True,
+    ).run()
+    clean_kafka_files()
+
+
+@taco_cli.command("fast-fetch")
+@click.option("--config", required=True, help="Config for which the result shall be fetched (1Box, 2Box,...).")
+@click.option("-id", "--run-id", required=True, help="Run ID to fetch results for.")
+@click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
+@click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
+@click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
+@click.option("--no-upload", required=False, is_flag=True, default=False, help="Disable upload towards Splunk.")
+def fast_command(
+    config: str,
+    run_id: str,
+    test_selection: str | None,
+    test_suite: str | None,
+    filter_values: str | None,
+    no_upload: bool,
+) -> None:
+    """Fetch generated run..
+
+    Example usage:
+        taco fast \
+            -tl test/test_management/test_selections/example/example.tl.yaml \
+            -ts test/test_management/test_suites/example \
+            -f "{\"test_env\": \"CANoe\", \"query\": \"id.str.contains('AvoidViolationWithBorder')\"}"
+
+    Args:
+        test_selection (str): Path to the test plan file.
+        test_suite (str): Path to the test suite folder.
+        filter_values (str): Filter to use on the dataframe.
+        run_id (str): Run ID to fetch results for.
+    """
+    test_selection, test_suite, filter_values = sanitize_input(test_selection, test_suite, filter_values)
+    taco_mpu.FAST_Distributed_Runner().set_parameters(
+        config=config,
+        test_selection=test_selection,
+        test_suite=test_suite,
+        filter_str=filter_values,
+        is_fetch=True,
+        run_id=run_id,
+        upload_splunk=False if no_upload else True,
     ).run()
     clean_kafka_files()
 
@@ -246,7 +286,7 @@ def manual_command(
         test_selection=test_selection,
         test_suite=test_suite,
         filter_str=filter_values,
-        upload=False if no_upload else True,
+        upload_splunk=False if no_upload else True,
     ).run()
     clean_kafka_files()
 
@@ -279,7 +319,7 @@ def update_command(
         test_selection=test_selection,
         test_suite=test_suite,
         filter_str=filter_values,
-        upload=False if no_upload else True,
+        upload_splunk=False if no_upload else True,
     ).run()
     clean_kafka_files()
 

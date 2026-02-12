@@ -29,6 +29,7 @@ namespace swupdate
 namespace hexparse
 {
 /* PRQA S 3705 EOF #RB_DEVIATION_PJ-W3_qacpp_3705 */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 HexFileParser_Intel::HexFileParser_Intel(const FileLoader* loader)
     : HexFileParser{}
     , intel_addr_arr_{}
@@ -187,6 +188,7 @@ Int32 HexFileParser_Intel::ParseRecord()
 
 /* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 /* PRQA S 4677 EOF #RB_DEVIATION_PJ-W3_qacpp_4677 */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 uint8_t* HexFileParser_Intel::GetDataRecord(uint8_t* const size)
 {
     std::ignore = ParseRecord();

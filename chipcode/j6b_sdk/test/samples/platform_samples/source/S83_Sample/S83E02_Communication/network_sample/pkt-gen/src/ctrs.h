@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: BSD-2-Clause
+/*
+ * Copyright (c) 1992-2025 The FreeBSD Project.
+ * All rights reserved.
+ */
 #ifndef CTRS_H_
 #define CTRS_H_
 

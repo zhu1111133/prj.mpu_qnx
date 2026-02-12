@@ -19,12 +19,32 @@ static inline void osal_sema_init(osal_sem_t *sema, int32_t val)
 {
 	int ret;
 	if (sema == NULL) {
-		osal_pr_err("osal_sema_init: sema is not\n");
+		osal_pr_err("osal_sema_init: sema is NULL\n");
 		return;
 	}
 	ret = sem_init((sem_t *)sema, 0, (unsigned int)val);
 	if (ret == -1) {
 		osal_pr_err("sem init failed, %s\n", strerror(errno));
+	}
+}
+
+/**
+ * @NO{S21E13C08U}
+ * @ASIL{B}
+ * @brief destroy a semaphore
+ *
+ * @param[in]  sem: the semaphore instance to destroy
+ */
+static inline void osal_sema_destroy(osal_sem_t *sema)
+{
+	int ret;
+	if (sema == NULL) {
+		osal_pr_err("osal_sema_destroy: sema is NULL\n");
+		return;
+	}
+	ret = sem_destroy((sem_t *)sema);
+	if (ret == -1) {
+		osal_pr_err("sem_destroy failed, %s\n", strerror(errno));
 	}
 }
 
@@ -57,7 +77,7 @@ static inline int32_t osal_sema_down_interruptible(osal_sem_t *sema)
 
 	ret = sem_wait((sem_t *)sema);
 	if (ret == -1) {
-		osal_pr_err("sem_wait  error, %s\n", strerror(errno));
+		osal_pr_err("sem_wait error, %s\n", strerror(errno));
 		ret = -errno;
 	}
 

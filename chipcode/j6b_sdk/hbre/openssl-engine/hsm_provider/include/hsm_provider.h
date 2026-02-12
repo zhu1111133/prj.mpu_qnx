@@ -37,145 +37,145 @@
  * Digests
  * -------
  */
-#define HSM_PROV_DGST_SHA224            "SHA2-224:SHA-224:SHA224"	 /**< hsm povider digest sha224 */
-#define HSM_PROV_DGST_SHA256            "SHA2-256:SHA-256:SHA256"	 /**< hsm povider digest sha256 */
-#define HSM_PROV_DGST_SHA384            "SHA2-384:SHA-384:SHA384"	 /**< hsm povider digest sha384 */
-#define HSM_PROV_DGST_SHA512            "SHA2-512:SHA-512:SHA512"	 /**< hsm povider digest sha512 */
+#define HSM_PROV_DGST_SHA224            "SHA2-224:SHA-224:SHA224"	 /**< hsm provider digest sha224 */
+#define HSM_PROV_DGST_SHA256            "SHA2-256:SHA-256:SHA256"	 /**< hsm provider digest sha256 */
+#define HSM_PROV_DGST_SHA384            "SHA2-384:SHA-384:SHA384"	 /**< hsm provider digest sha384 */
+#define HSM_PROV_DGST_SHA512            "SHA2-512:SHA-512:SHA512"	 /**< hsm provider digest sha512 */
 
-#define HSM_PROVIDER_DGST_SHA224            "SHA2-224"	 /**< hsm povider digest sha224 */
-#define HSM_PROVIDER_DGST_SHA256            "SHA2-256"	 /**< hsm povider digest sha256 */
-#define HSM_PROVIDER_DGST_SHA384            "SHA2-384"	 /**< hsm povider digest sha384 */
-#define HSM_PROVIDER_DGST_SHA512            "SHA2-512"	 /**< hsm povider digest sha512 */
-#define HSM_PROVIDER_DGST_SHA3_224          "SHA3-224"	 /**< hsm povider digest sha3 224 */
-#define HSM_PROVIDER_DGST_SHA3_256          "SHA3-256"	 /**< hsm povider digest sha3 256 */
-#define HSM_PROVIDER_DGST_SHA3_384          "SHA3-384"	 /**< hsm povider digest sha3 384 */
-#define HSM_PROVIDER_DGST_SHA3_512          "SHA3-512"	 /**< hsm povider digest sha3 512 */
-#define HSM_PROVIDER_DGST_SM3               "SM3"		 /**< hsm povider digest sm3 */
+#define HSM_PROVIDER_DGST_SHA224            "SHA2-224"	 /**< hsm provider digest sha224 */
+#define HSM_PROVIDER_DGST_SHA256            "SHA2-256"	 /**< hsm provider digest sha256 */
+#define HSM_PROVIDER_DGST_SHA384            "SHA2-384"	 /**< hsm provider digest sha384 */
+#define HSM_PROVIDER_DGST_SHA512            "SHA2-512"	 /**< hsm provider digest sha512 */
+#define HSM_PROVIDER_DGST_SHA3_224          "SHA3-224"	 /**< hsm provider digest sha3 224 */
+#define HSM_PROVIDER_DGST_SHA3_256          "SHA3-256"	 /**< hsm provider digest sha3 256 */
+#define HSM_PROVIDER_DGST_SHA3_384          "SHA3-384"	 /**< hsm provider digest sha3 384 */
+#define HSM_PROVIDER_DGST_SHA3_512          "SHA3-512"	 /**< hsm provider digest sha3 512 */
+#define HSM_PROVIDER_DGST_SM3               "SM3"		 /**< hsm provider digest sm3 */
 
 /*-
  * Aead Ccm
  * -------
  */
-#define HSM_PROV_CCM_AES_128            "AES-128-CCM:id-aes128-CCM"	 /**< hsm povider ccm aes 128 */
-#define HSM_PROV_CCM_AES_192            "AES-192-CCM:id-aes192-CCM"	 /**< hsm povider ccm aes 192 */
-#define HSM_PROV_CCM_AES_256            "AES-256-CCM:id-aes256-CCM"	 /**< hsm povider ccm aes 256 */
+#define HSM_PROV_CCM_AES_128            "AES-128-CCM:id-aes128-CCM"	 /**< hsm provider ccm aes 128 */
+#define HSM_PROV_CCM_AES_192            "AES-192-CCM:id-aes192-CCM"	 /**< hsm provider ccm aes 192 */
+#define HSM_PROV_CCM_AES_256            "AES-256-CCM:id-aes256-CCM"	 /**< hsm provider ccm aes 256 */
 
-#define HSM_PROVIDER_CCM_AES_128            "AES-128-CCM"	 /**< hsm povider ccm aes 128 */
-#define HSM_PROVIDER_CCM_AES_192            "AES-192-CCM"	 /**< hsm povider ccm aes 192 */
-#define HSM_PROVIDER_CCM_AES_256            "AES-256-CCM"	 /**< hsm povider ccm aes 256 */
-#define HSM_PROVIDER_CCM_AES_SM4            "AES-SM4-CCM"	 /**< hsm povider ccm aes sm4 */
+#define HSM_PROVIDER_CCM_AES_128            "AES-128-CCM"	 /**< hsm provider ccm aes 128 */
+#define HSM_PROVIDER_CCM_AES_192            "AES-192-CCM"	 /**< hsm provider ccm aes 192 */
+#define HSM_PROVIDER_CCM_AES_256            "AES-256-CCM"	 /**< hsm provider ccm aes 256 */
+#define HSM_PROVIDER_CCM_AES_SM4            "AES-SM4-CCM"	 /**< hsm provider ccm aes sm4 */
 
 /*-
  * Aead Gcm
  * -------
  */
-#define HSM_PROV_GCM_AES_128            "AES-128-GCM:id-aes128-GCM"	 /**< hsm povider gcm aes 128 */
-#define HSM_PROV_GCM_AES_192            "AES-192-GCM:id-aes192-GCM"	 /**< hsm povider gcm aes 192 */
-#define HSM_PROV_GCM_AES_256            "AES-256-GCM:id-aes256-GCM"	 /**< hsm povider gcm aes 256 */
+#define HSM_PROV_GCM_AES_128            "AES-128-GCM:id-aes128-GCM"	 /**< hsm provider gcm aes 128 */
+#define HSM_PROV_GCM_AES_192            "AES-192-GCM:id-aes192-GCM"	 /**< hsm provider gcm aes 192 */
+#define HSM_PROV_GCM_AES_256            "AES-256-GCM:id-aes256-GCM"	 /**< hsm provider gcm aes 256 */
 
-#define HSM_PROVIDER_GCM_AES_128            "AES-128-GCM"	 /**< hsm povider gcm aes 128 */
-#define HSM_PROVIDER_GCM_AES_192            "AES-192-GCM"	 /**< hsm povider gcm aes 192 */
-#define HSM_PROVIDER_GCM_AES_256            "AES-256-GCM"	 /**< hsm povider gcm aes 256 */
-#define HSM_PROVIDER_GCM_AES_SM4            "AES-SM4-GCM"	 /**< hsm povider gcm aes sm4 */
+#define HSM_PROVIDER_GCM_AES_128            "AES-128-GCM"	 /**< hsm provider gcm aes 128 */
+#define HSM_PROVIDER_GCM_AES_192            "AES-192-GCM"	 /**< hsm provider gcm aes 192 */
+#define HSM_PROVIDER_GCM_AES_256            "AES-256-GCM"	 /**< hsm provider gcm aes 256 */
+#define HSM_PROVIDER_GCM_AES_SM4            "AES-SM4-GCM"	 /**< hsm provider gcm aes sm4 */
 
 /*-
  * Ecc
  * -------
  */
-#define HSM_PROVIDER_ECC_ECDH          "ECDH"	    /**< hsm povider ecc ecdh p256 */
-#define HSM_PROVIDER_ECC_ECDSA         "ECDSA"	    /**< hsm povider ecc ecdsa p256 */
+#define HSM_PROVIDER_ECC_ECDH          "ECDH"	    /**< hsm provider ecc ecdh p256 */
+#define HSM_PROVIDER_ECC_ECDSA         "ECDSA"	    /**< hsm provider ecc ecdsa p256 */
 
-#define HSM_PROVIDER_ECC_ECDSA_P256         "HSM-ECC-ECDSA-P256"	 /**< hsm povider ecc ecdsa p256 */
-#define HSM_PROVIDER_ECC_ECDSA_P384         "HSM-ECC-ECDSA-P384"	 /**< hsm povider ecc ecdsa p384 */
-#define HSM_PROVIDER_ECC_ECDSA_P521         "HSM-ECC-ECDSA-P521"	 /**< hsm povider ecc ecdsa p521 */
-#define HSM_PROVIDER_ECC_ECDH_P256          "HSM-ECC-ECDH-P256"		 /**< hsm povider ecc ecdh p256 */
-#define HSM_PROVIDER_ECC_ECDH_P384          "HSM-ECC-ECDH-P384"		 /**< hsm povider ecc ecdh p384 */
-#define HSM_PROVIDER_ECC_ECDH_P521          "HSM-ECC-ECDH-P521"		 /**< hsm povider ecc ecdh p521 */
-#define HSM_PROVIDER_ECC_SM2                "SM2"	         /**< hsm povider ecc sm2 */
-#define HSM_PROVIDER_EXCH_SM2               "HSM-EXCH-SM2"	         /**< hsm povider ecc sm2 exch*/
+#define HSM_PROVIDER_ECC_ECDSA_P256         "HSM-ECC-ECDSA-P256"	 /**< hsm provider ecc ecdsa p256 */
+#define HSM_PROVIDER_ECC_ECDSA_P384         "HSM-ECC-ECDSA-P384"	 /**< hsm provider ecc ecdsa p384 */
+#define HSM_PROVIDER_ECC_ECDSA_P521         "HSM-ECC-ECDSA-P521"	 /**< hsm provider ecc ecdsa p521 */
+#define HSM_PROVIDER_ECC_ECDH_P256          "HSM-ECC-ECDH-P256"		 /**< hsm provider ecc ecdh p256 */
+#define HSM_PROVIDER_ECC_ECDH_P384          "HSM-ECC-ECDH-P384"		 /**< hsm provider ecc ecdh p384 */
+#define HSM_PROVIDER_ECC_ECDH_P521          "HSM-ECC-ECDH-P521"		 /**< hsm provider ecc ecdh p521 */
+#define HSM_PROVIDER_ECC_SM2                "SM2"					 /**< hsm provider ecc sm2 */
+#define HSM_PROVIDER_EXCH_SM2               "HSM-EXCH-SM2"	         /**< hsm provider ecc sm2 exch*/
 
 /*-
  * Ecx
  * -------
  */
-#define HSM_PROVIDER_ECX_X25519             "X25519"	 /**< hsm povider ecx x25519 */
-#define HSM_PROVIDER_ECX_X448               "X448"		 /**< hsm povider ecx x448 */
+#define HSM_PROVIDER_ECX_X25519             "X25519"	 /**< hsm provider ecx x25519 */
+#define HSM_PROVIDER_ECX_X448               "X448"		 /**< hsm provider ecx x448 */
 
 /*-
  * Rsa
  * -------
  */
-#define HSM_PROVIDER_RSA                    "RSA"			 /**< hsm povider rsa */
+#define HSM_PROVIDER_RSA                    "RSA"			 /**< hsm provider rsa */
 
 /*-
  * Mac Cmac
  * -------
  */
-#define HSM_PROVIDER_CMAC           "CMAC"	 /**< hsm povider cmac */
+#define HSM_PROVIDER_CMAC           "CMAC"	 /**< hsm provider cmac */
 
-#define HSM_PROVIDER_CMAC_AES_128   HSM_PROVIDER_CMAC	 /**< hsm povider cmac aes 128 */
-#define HSM_PROVIDER_CMAC_AES_192   HSM_PROVIDER_CMAC	 /**< hsm povider cmac aes 192 */
-#define HSM_PROVIDER_CMAC_AES_256   HSM_PROVIDER_CMAC	 /**< hsm povider cmac aes 256 */
-#define HSM_PROVIDER_CMAC_AES_SM4   "HSM-CMAC-AES-SM4"	 /**< hsm povider aes sm4 */
+#define HSM_PROVIDER_CMAC_AES_128   HSM_PROVIDER_CMAC	 /**< hsm provider cmac aes 128 */
+#define HSM_PROVIDER_CMAC_AES_192   HSM_PROVIDER_CMAC	 /**< hsm provider cmac aes 192 */
+#define HSM_PROVIDER_CMAC_AES_256   HSM_PROVIDER_CMAC	 /**< hsm provider cmac aes 256 */
+#define HSM_PROVIDER_CMAC_AES_SM4   "HSM-CMAC-AES-SM4"	 /**< hsm provider aes sm4 */
 
 /*-
  * Mac Hmac
  * -------
  */
-#define HSM_PROVIDER_HMAC              "HMAC"		 /**< hsm povider hmac sha sm3 */
+#define HSM_PROVIDER_HMAC              "HMAC"		 /**< hsm provider hmac sha sm3 */
 
-#define HSM_PROVIDER_HMAC_SHA224    HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha224 */
-#define HSM_PROVIDER_HMAC_SHA256    HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha256 */
-#define HSM_PROVIDER_HMAC_SHA384    HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha384 */
-#define HSM_PROVIDER_HMAC_SHA512    HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha512 */
-#define HSM_PROVIDER_HMAC_SHA3_224  HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha3 224 */
-#define HSM_PROVIDER_HMAC_SHA3_256  HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha3 256*/
-#define HSM_PROVIDER_HMAC_SHA3_384  HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha3 384*/
-#define HSM_PROVIDER_HMAC_SHA3_512  HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha3 512*/
-#define HSM_PROVIDER_HMAC_SM3       HSM_PROVIDER_HMAC    /**< hsm povider hmac sha sm3 */
+#define HSM_PROVIDER_HMAC_SHA224    HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha224 */
+#define HSM_PROVIDER_HMAC_SHA256    HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha256 */
+#define HSM_PROVIDER_HMAC_SHA384    HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha384 */
+#define HSM_PROVIDER_HMAC_SHA512    HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha512 */
+#define HSM_PROVIDER_HMAC_SHA3_224  HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha3 224 */
+#define HSM_PROVIDER_HMAC_SHA3_256  HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha3 256*/
+#define HSM_PROVIDER_HMAC_SHA3_384  HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha3 384*/
+#define HSM_PROVIDER_HMAC_SHA3_512  HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha3 512*/
+#define HSM_PROVIDER_HMAC_SM3       HSM_PROVIDER_HMAC    /**< hsm provider hmac sha sm3 */
 
 /*-
  * Eddsa
  * -------
  */
-#define HSM_PROVIDER_EDDSA_ED25519          "ED25519"	 /**< hsm povider eddsa ed25519 */
-#define HSM_PROVIDER_EDDSA_ED448            "ED448"	 /**< hsm povider eddsa ed448 */
+#define HSM_PROVIDER_EDDSA_ED25519          "ED25519"	 /**< hsm provider eddsa ed25519 */
+#define HSM_PROVIDER_EDDSA_ED448            "ED448"		 /**< hsm provider eddsa ed448 */
 
 /*-
  * Cipher
  * -------
  */
-#define HSM_PROV_CIPHER_CBC_AES_128     "AES-128-CBC:AES128"	 /**< hsm povider cipher cbc aes 128 */
-#define HSM_PROV_CIPHER_CBC_AES_192     "AES-192-CBC:AES192"	 /**< hsm povider cipher cbc aes 192 */
-#define HSM_PROV_CIPHER_CBC_AES_256     "AES-256-CBC:AES256"	 /**< hsm povider cipher cbc aes 256 */
+#define HSM_PROV_CIPHER_CBC_AES_128     "AES-128-CBC:AES128"	 /**< hsm provider cipher cbc aes 128 */
+#define HSM_PROV_CIPHER_CBC_AES_192     "AES-192-CBC:AES192"	 /**< hsm provider cipher cbc aes 192 */
+#define HSM_PROV_CIPHER_CBC_AES_256     "AES-256-CBC:AES256"	 /**< hsm provider cipher cbc aes 256 */
 
-#define HSM_PROV_CIPHER_CBC_SM4         "SM4-CBC:SM4"		        /**< hsm povider cipher cbc sm4 */
-#define HSM_PROV_CIPHER_CFB_SM4         "SM4-CFB:SM4-CFB128"		/**< hsm povider cipher cfb sm4 */
-#define HSM_PROV_CIPHER_OFB_SM4         "SM4-OFB:SM4-OFB128"		/**< hsm povider cipher ofb sm4 */
+#define HSM_PROV_CIPHER_CBC_SM4         "SM4-CBC:SM4"		        /**< hsm provider cipher cbc sm4 */
+#define HSM_PROV_CIPHER_CFB_SM4         "SM4-CFB:SM4-CFB128"		/**< hsm provider cipher cfb sm4 */
+#define HSM_PROV_CIPHER_OFB_SM4         "SM4-OFB:SM4-OFB128"		/**< hsm provider cipher ofb sm4 */
 
-#define HSM_PROVIDER_CIPHER_ECB_AES_128     "AES-128-ECB"	 /**< hsm povider cipher ecb aes 128 */
-#define HSM_PROVIDER_CIPHER_ECB_AES_192     "AES-192-ECB"	 /**< hsm povider cipher ecb aes 192 */
-#define HSM_PROVIDER_CIPHER_ECB_AES_256     "AES-256-ECB"	 /**< hsm povider cipher ecb aes 256 */
-#define HSM_PROVIDER_CIPHER_CBC_AES_128     "AES-128-CBC"	 /**< hsm povider cipher cbc aes 128 */
-#define HSM_PROVIDER_CIPHER_CBC_AES_192     "AES-192-CBC"	 /**< hsm povider cipher cbc aes 192 */
-#define HSM_PROVIDER_CIPHER_CBC_AES_256     "AES-256-CBC"	 /**< hsm povider cipher cbc aes 256 */
-#define HSM_PROVIDER_CIPHER_CTR_AES_128     "AES-128-CTR"	 /**< hsm povider cipher ctr aes 128 */
-#define HSM_PROVIDER_CIPHER_CTR_AES_192     "AES-192-CTR"	 /**< hsm povider cipher ctr aes 192 */
-#define HSM_PROVIDER_CIPHER_CTR_AES_256     "AES-256-CTR"	 /**< hsm povider cipher ctr aes 256 */
-#define HSM_PROVIDER_CIPHER_CFB_AES_128     "AES-128-CFB"	 /**< hsm povider cipher cfb aes 128 */
-#define HSM_PROVIDER_CIPHER_CFB_AES_192     "AES-192-CFB"	 /**< hsm povider cipher cfb aes 192 */
-#define HSM_PROVIDER_CIPHER_CFB_AES_256     "AES-256-CFB"	 /**< hsm povider cipher cfb aes 256 */
-#define HSM_PROVIDER_CIPHER_OFB_AES_128     "AES-128-OFB"	 /**< hsm povider cipher ofb aes 128 */
-#define HSM_PROVIDER_CIPHER_OFB_AES_192     "AES-192-OFB"	 /**< hsm povider cipher ofb aes 192 */
-#define HSM_PROVIDER_CIPHER_OFB_AES_256     "AES-256-OFB"	 /**< hsm povider cipher ofb aes 256 */
-#define HSM_PROVIDER_CIPHER_XTS_AES_128     "AES-128-XTS"	 /**< hsm povider cipher xts aes 128 */
-#define HSM_PROVIDER_CIPHER_XTS_AES_256     "AES-256-XTS"	 /**< hsm povider cipher xts aes 256 */
-#define HSM_PROVIDER_CIPHER_ECB_SM4         "SM4-ECB"		 /**< hsm povider cipher ecb sm4 */
-#define HSM_PROVIDER_CIPHER_CBC_SM4         "SM4-CBC"		 /**< hsm povider cipher cbc sm4 */
-#define HSM_PROVIDER_CIPHER_CTR_SM4         "SM4-CTR"		 /**< hsm povider cipher ctr sm4 */
-#define HSM_PROVIDER_CIPHER_CFB_SM4         "SM4-CFB"		 /**< hsm povider cipher cfb sm4 */
-#define HSM_PROVIDER_CIPHER_OFB_SM4         "SM4-OFB"		 /**< hsm povider cipher ofb sm4 */
-#define HSM_PROVIDER_CIPHER_XTS_SM4         "SM4-XTS"		 /**< hsm povider cipher xts sm4 */
+#define HSM_PROVIDER_CIPHER_ECB_AES_128     "AES-128-ECB"	 /**< hsm provider cipher ecb aes 128 */
+#define HSM_PROVIDER_CIPHER_ECB_AES_192     "AES-192-ECB"	 /**< hsm provider cipher ecb aes 192 */
+#define HSM_PROVIDER_CIPHER_ECB_AES_256     "AES-256-ECB"	 /**< hsm provider cipher ecb aes 256 */
+#define HSM_PROVIDER_CIPHER_CBC_AES_128     "AES-128-CBC"	 /**< hsm provider cipher cbc aes 128 */
+#define HSM_PROVIDER_CIPHER_CBC_AES_192     "AES-192-CBC"	 /**< hsm provider cipher cbc aes 192 */
+#define HSM_PROVIDER_CIPHER_CBC_AES_256     "AES-256-CBC"	 /**< hsm provider cipher cbc aes 256 */
+#define HSM_PROVIDER_CIPHER_CTR_AES_128     "AES-128-CTR"	 /**< hsm provider cipher ctr aes 128 */
+#define HSM_PROVIDER_CIPHER_CTR_AES_192     "AES-192-CTR"	 /**< hsm provider cipher ctr aes 192 */
+#define HSM_PROVIDER_CIPHER_CTR_AES_256     "AES-256-CTR"	 /**< hsm provider cipher ctr aes 256 */
+#define HSM_PROVIDER_CIPHER_CFB_AES_128     "AES-128-CFB"	 /**< hsm provider cipher cfb aes 128 */
+#define HSM_PROVIDER_CIPHER_CFB_AES_192     "AES-192-CFB"	 /**< hsm provider cipher cfb aes 192 */
+#define HSM_PROVIDER_CIPHER_CFB_AES_256     "AES-256-CFB"	 /**< hsm provider cipher cfb aes 256 */
+#define HSM_PROVIDER_CIPHER_OFB_AES_128     "AES-128-OFB"	 /**< hsm provider cipher ofb aes 128 */
+#define HSM_PROVIDER_CIPHER_OFB_AES_192     "AES-192-OFB"	 /**< hsm provider cipher ofb aes 192 */
+#define HSM_PROVIDER_CIPHER_OFB_AES_256     "AES-256-OFB"	 /**< hsm provider cipher ofb aes 256 */
+#define HSM_PROVIDER_CIPHER_XTS_AES_128     "AES-128-XTS"	 /**< hsm provider cipher xts aes 128 */
+#define HSM_PROVIDER_CIPHER_XTS_AES_256     "AES-256-XTS"	 /**< hsm provider cipher xts aes 256 */
+#define HSM_PROVIDER_CIPHER_ECB_SM4         "SM4-ECB"		 /**< hsm provider cipher ecb sm4 */
+#define HSM_PROVIDER_CIPHER_CBC_SM4         "SM4-CBC"		 /**< hsm provider cipher cbc sm4 */
+#define HSM_PROVIDER_CIPHER_CTR_SM4         "SM4-CTR"		 /**< hsm provider cipher ctr sm4 */
+#define HSM_PROVIDER_CIPHER_CFB_SM4         "SM4-CFB"		 /**< hsm provider cipher cfb sm4 */
+#define HSM_PROVIDER_CIPHER_OFB_SM4         "SM4-OFB"		 /**< hsm provider cipher ofb sm4 */
+#define HSM_PROVIDER_CIPHER_XTS_SM4         "SM4-XTS"		 /**< hsm provider cipher xts sm4 */
 
 #define OSSL_HSM_EDDSA_CONTEXT          "eddsa-context"	 	/**< hsm eddsa context */
 #define OSSL_HSM_EDDSA_PHFLAG           "eddsa-phflag"	 	/**< hsm eddsa ph flag */

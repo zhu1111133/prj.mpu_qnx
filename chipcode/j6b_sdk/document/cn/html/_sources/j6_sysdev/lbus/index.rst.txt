@@ -7,5 +7,4 @@
    :caption: Contents:
 
    ./i2c/index.rst
-   ./spi/index.rst
    ./uart/index.rst

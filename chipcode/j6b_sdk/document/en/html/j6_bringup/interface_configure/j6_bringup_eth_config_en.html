@@ -46,7 +46,7 @@
   
   
   
-    <title>2.3. ETH Configuration</title>
+    <title>2.2. ETH Configuration</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -64,8 +64,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="2.4. MIPI TX Display Adaptation" href="j6_bringup_mipitx_config_en.html" />
-    <link rel="prev" title="2.2. SPI Configuration" href="j6_bringup_spi_config_qnx_en.html" />
+    <link rel="next" title="2.3. Camera Integration Adaptation" href="j6_bringup_camera_configure_en.html" />
+    <link rel="prev" title="2.1. Configuration of the storage system" href="j6_bringup_storage_system_config_en.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 2.3. ETH Configuration </span>
+          <span class="md-header-nav__topic"> 2.2. ETH Configuration </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -231,27 +231,20 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_bringup_spi_config_qnx_en.html" class="md-nav__link">2.2. SPI Configuration</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 2.3. ETH Configuration </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 2.2. ETH Configuration </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">2.3. ETH Configuration</a>
+      <a href="#" class="md-nav__link md-nav__link--active">2.2. ETH Configuration</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-bringup-interface-configure-j6-bringup-eth-config-en--page-root" class="md-nav__link">2.3. ETH Configuration</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-bringup-interface-configure-j6-bringup-eth-config-en--page-root" class="md-nav__link">2.2. ETH Configuration</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#pinctrl" class="md-nav__link">2.3.1. pinctrl</a>
+        <li class="md-nav__item"><a href="#pinctrl" class="md-nav__link">2.2.1. PINCTRL</a>
         </li>
-        <li class="md-nav__item"><a href="#phy" class="md-nav__link">2.3.2. Phy</a>
+        <li class="md-nav__item"><a href="#phy" class="md-nav__link">2.2.2. PHY</a>
         </li></ul>
             </nav>
         </li>
@@ -261,14 +254,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#pinctrl" class="md-nav__link">2.3.1. pinctrl</a>
+      <a href="#pinctrl" class="md-nav__link">2.2.1. PINCTRL</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#phy" class="md-nav__link">2.3.2. Phy</a>
+      <a href="#phy" class="md-nav__link">2.2.2. PHY</a>
       
     
     </li></ul>
@@ -277,14 +270,14 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_bringup_mipitx_config_en.html" class="md-nav__link">2.4. MIPI TX Display Adaptation</a>
+      <a href="j6_bringup_camera_configure_en.html" class="md-nav__link">2.3. Camera Integration Adaptation</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_bringup_camera_configure_en.html" class="md-nav__link">2.5. Camera Integration Adaptation</a>
+      <a href="j6_bringup_mipitx_config_en.html" class="md-nav__link">2.4. MIPI TX Display Adaptation</a>
       
     
     </li></ul>
@@ -317,6 +310,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -376,11 +376,11 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-bringup-interface-configure-j6-bringup-eth-config-en--page-root" class="md-nav__link">2.3. ETH Configuration</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-bringup-interface-configure-j6-bringup-eth-config-en--page-root" class="md-nav__link">2.2. ETH Configuration</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#pinctrl" class="md-nav__link">2.3.1. pinctrl</a>
+        <li class="md-nav__item"><a href="#pinctrl" class="md-nav__link">2.2.1. PINCTRL</a>
         </li>
-        <li class="md-nav__item"><a href="#phy" class="md-nav__link">2.3.2. Phy</a>
+        <li class="md-nav__item"><a href="#phy" class="md-nav__link">2.2.2. PHY</a>
         </li></ul>
             </nav>
         </li>
@@ -394,11 +394,11 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="eth-configuration">
-<h1 id="j6-bringup-interface-configure-j6-bringup-eth-config-en--page-root"><span class="section-number">2.3. </span>ETH Configuration<a class="headerlink" href="#j6-bringup-interface-configure-j6-bringup-eth-config-en--page-root" title="Link to this heading">¶</a></h1>
-<p>Note: Acore ETH support RGMII mode</p>
+<h1 id="j6-bringup-interface-configure-j6-bringup-eth-config-en--page-root"><span class="section-number">2.2. </span>ETH Configuration<a class="headerlink" href="#j6-bringup-interface-configure-j6-bringup-eth-config-en--page-root" title="Link to this heading">¶</a></h1>
+<p>Note: Acore ETH supports RGMII mode.</p>
 <section id="pinctrl">
-<h2 id="pinctrl"><span class="section-number">2.3.1. </span>pinctrl<a class="headerlink" href="#pinctrl" title="Link to this heading">¶</a></h2>
-<p>The dts configuration is as follows:</p>
+<h2 id="pinctrl"><span class="section-number">2.2.1. </span>PINCTRL<a class="headerlink" href="#pinctrl" title="Link to this heading">¶</a></h2>
+<p>The DTS path is hbbin/qnxdts/hobot-pinctrl-j6b.dtsi, configured as follows:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>peri_emac1:<span class="w"> </span>peri_emac1_func<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>pinmux<span class="w"> </span><span class="o">{</span>
 <span class="w">                </span><span class="k">function</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"peri_emac1"</span><span class="p">;</span>
@@ -423,15 +423,16 @@
 <span class="o">}</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>pinmux: Configure pinmux for pin;</p>
-<p>pinconf: Configure the electrical properties, mainly focusing on drive-strength, which indicates the drive capability and needs to be determined in conjunction with the signal quality test;</p>
-<p>low-power-enable: Means the voltage of the pin is configured to 1.8V;</p>
-<p>bias-disable: Means the pin is neither pulled up nor pulled down;</p>
+<p>pinmux: Configures pin multiplexing;</p>
+<p>pinconf: Configures electrical properties, with main focus on drive-strength, which indicates driving capability and should be determined based on signal quality testing.</p>
+<p>low-power-enable: Indicates the pin voltage is configured to 1.8V;</p>
+<p>bias-disable: Indicates the pin is neither pulled high nor pulled low.</p>
 </section>
 <section id="phy">
-<h2 id="phy"><span class="section-number">2.3.2. </span>Phy<a class="headerlink" href="#phy" title="Link to this heading">¶</a></h2>
-<p>Ensure that the reset has been completed and is in the unreset state before phy use.</p>
-<p>The uboot dts configuration is as follows:</p>
+<h2 id="phy"><span class="section-number">2.2.2. </span>PHY<a class="headerlink" href="#phy" title="Link to this heading">¶</a></h2>
+<p>DTS configuration as follows:</p>
+<p>Ensure the PHY has been reset and is in deasserted state before use.</p>
+<p>Boot DTS path is uboot/arch/arm/dts/hobot-j6b-evm.dts, configured as follows:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>eth1:<span class="w"> </span>gmac1<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
 <span class="w">        </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-gmac"</span><span class="p">;</span>
@@ -452,37 +453,43 @@
 <span class="o">}</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>phy-mode: phy interface mode;</p>
-<p>pinctrl-names: the name of the configuration group selected by pinctrl, here it means the default configuration is used;</p>
-<p>pinctrl-0: reference node of pinctrl;</p>
-<p>phy-reset-gpios： phy hardware reset gpio pin;</p>
-<p>compatible: match type of phy, supports C22/C45;</p>
-<p>reg: the mdio address of the phy;</p>
-<p>The kernel dts are configured as follows:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ethernet2:<span class="w"> </span>ethernet2@0x23560000<span class="w"> </span><span class="o">{</span>
-<span class="w">        </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"disabled"</span><span class="p">;</span>
+<p>phy-mode: PHY interface mode;</p>
+<p>pinctrl-names: Configuration group name selected by PINCTRL, here indicating default configuration;</p>
+<p>pinctrl-0: Reference node for PINCTRL;</p>
+<p>phy-handle: Selected PHY device node;</p>
+<p>phy-reset-gpios: GPIO pin for PHY hardware reset;</p>
+<p>compatible: PHY matching type, supports C22/C45;</p>
+<p>reg: MDIO address of the PHY.</p>
+<p>Kernel DTS is located at hbbin/qnxdts/hobot-j6b-soc.dtsi, configured as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ethernet1:<span class="w"> </span>ethernet@0x25014000<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
 <span class="w">        </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,hobot_gmac"</span><span class="p">;</span>
+<span class="w">        </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span>0x25014000<span class="w"> </span><span class="m">0</span><span class="w"> </span>0x2000&gt;<span class="p">;</span>
 <span class="w">        </span>phy-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rgmii"</span><span class="p">;</span>
-<span class="w">        </span>phy-handle<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>phy0&gt;<span class="p">;</span>
-<span class="w">        </span><span class="o">}</span><span class="p">;</span>
+<span class="w">        </span>phy-handle<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>phy1&gt;<span class="p">;</span>
+<span class="w">        </span>phy-reset<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">479</span>&gt;<span class="p">;</span>
+<span class="w">        </span><span class="nv">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1</span>&gt;<span class="p">;</span>
+<span class="w">        </span>pinctrl-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"default"</span><span class="p">;</span>
+<span class="w">        </span>pinctrl-0<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>peri_emac1&gt;<span class="p">;</span>
 <span class="w">        </span>mdio<span class="w"> </span><span class="o">{</span>
 <span class="w">                </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"snps,dwmac-mdio"</span><span class="p">;</span>
 <span class="w">                </span><span class="c1">#address-cells = &lt;1&gt;;</span>
 <span class="w">                </span><span class="c1">#size-cells = &lt;0&gt;;</span>
-<span class="w">                </span>phy0:<span class="w"> </span>ethernet-phy@0<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span>phy1:<span class="w"> </span>ethernet-phy@1<span class="w"> </span><span class="o">{</span>
 <span class="w">                        </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x1&gt;<span class="p">;</span><span class="w"> </span>//phy<span class="w"> </span>num
 <span class="w">                </span><span class="o">}</span><span class="p">;</span>
 <span class="w">        </span><span class="o">}</span><span class="p">;</span>
 <span class="o">}</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>phy-mode: phy interface mode;</p>
-<p>phy-reset: phy hardware reset gpio pin;</p>
-<p>index: eth index used to match the corresponding pinctrl function;</p>
-<p>pinctrl-names: configuration group names selected by pinctrl, here it means use default configuration;</p>
-<p>pinctrl-0: reference node of pinctrl;</p>
-<p>compatible: match type of phy, supports C22/C45;</p>
-<p>reg: the mdio address of the phy;</p>
+<p>phy-mode: PHY interface mode;</p>
+<p>phy-handle: Selected PHY device node;</p>
+<p>phy-reset: GPIO pin for PHY hardware reset;</p>
+<p>index: Ethernet interface number, used to match the corresponding PINCTRL function;</p>
+<p>pinctrl-names: Configuration group name selected by PINCTRL, here indicating default configuration;</p>
+<p>pinctrl-0: Reference node for PINCTRL;</p>
+<p>compatible: PHY matching type, supports C22/C45;</p>
+<p>reg: MDIO address of the PHY.</p>
 </section>
 </section>
 
@@ -496,7 +503,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_bringup_spi_config_qnx_en.html" title="2.2. SPI Configuration"
+            <a href="j6_bringup_storage_system_config_en.html" title="2.1. Configuration of the storage system"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -505,17 +512,17 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">2.2. </span>SPI Configuration </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">2.1. </span>Configuration of the storage system </span>
               </div>
             </a>
           
           
-            <a href="j6_bringup_mipitx_config_en.html" title="2.4. MIPI TX Display Adaptation"
+            <a href="j6_bringup_camera_configure_en.html" title="2.3. Camera Integration Adaptation"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">2.4. </span>MIPI TX Display Adaptation </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">2.3. </span>Camera Integration Adaptation </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -533,7 +540,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

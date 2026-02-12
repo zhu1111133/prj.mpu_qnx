@@ -4,7 +4,7 @@ Log Debug
 How to Save Valid Log Records in Case of Coredump?
 ------------------------------------------------------------------------------------------------------------
 
-1. When a driver or application experiences a coredump, the core file will be saved in the /log/coredump/ directory.
+1. When a driver or application experiences a coredump, the core file will be saved in the /ota/coredump/ directory.
 
 How to Effectively Obtain the Logs of the Time When Problems Arise?
 -----------------------------------------------------------------------------------------------

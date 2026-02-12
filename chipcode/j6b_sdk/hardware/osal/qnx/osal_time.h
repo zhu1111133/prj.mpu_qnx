@@ -269,7 +269,7 @@ static inline osal_timer_fn_ret_t osal_timer_restart(osal_timer_t *timer, uint64
 
 
 /**
- * @brief delete a timer
+ * @brief stop a timer
  *
  * @param[in] timer: timer instance
  *
@@ -290,6 +290,7 @@ static inline int32_t osal_timer_stop(osal_timer_t *timer)
 	timer->its.it_interval.tv_nsec = 0;
 	ret = timer_settime(timer->timer, 0, &timer->its, NULL);
 	if (ret == -1) {
+		osal_pr_err("timer_settime failed: %s\n", strerror(errno));
 		ret = -errno;
 	}
 	timer->is_active = false;
@@ -297,6 +298,35 @@ static inline int32_t osal_timer_stop(osal_timer_t *timer)
 	osal_mutex_unlock(&timer->mlock);
 
 	return ret;
+}
+
+/**
+ * @brief destroy a timer
+ *
+ * @param[in] timer: timer instance
+ *
+ * @return 0 on success, error code when failed
+ */
+static inline int32_t osal_timer_destroy(osal_timer_t *timer)
+{
+	int32_t ret = 0;
+
+	if (timer == NULL)
+		return -EINVAL;
+
+	if (timer->is_active) {
+		ret = osal_timer_stop(timer);
+		if (ret < 0)
+			return ret;
+	}
+
+	ret = timer_delete(timer->timer);
+	if (ret == -1) {
+		osal_pr_err("timer_delete failed: %s\n", strerror(errno));
+		ret = -errno;
+	}
+
+	return 0;
 }
 
 static inline int32_t osal_timer_active(osal_timer_t *timer)

@@ -35,14 +35,14 @@ steps:
   - template: ${{ parameters.VARIANT.compiler_warnings.setup_env }}
 
 - ${{ if eq(parameters.USE_BUILD_ARTIFACTS, 'true') }}:
-  - template: ../../utils/download_and_prepare_build_artifacts.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
       ITEM_PATTERN: "**/compiler_warning_boschadpter.log"
 
 - bash: |
-    set -exo pipefail
+    set -xo pipefail
     echo Compiler warnings diff report for variant_${{ parameters.VARIANT.name }}
     source /opt/python/sofa-cli/bin/activate
     # copy compiler_for_files.txt to build variant location
@@ -70,7 +70,7 @@ steps:
     OverWrite: true
     flattenFolders: false
 
-- template: ../../utils/publish_artifacts.yml
+- template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
   parameters:
     artifact_name: warnings_diff_${{ parameters.VARIANT.name }}
     path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}

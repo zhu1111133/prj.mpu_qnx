@@ -991,7 +991,11 @@ void hsm_ipc_rx_irq_cb(void *arg __maybe_unused, uint32_t instance, uint32_t cha
 	if  ((p_msg->Magic != HSM_MSG_DATA_MAGIC) ||
 		 (p_msg->ReqType != HSM_IPC_REQTYPE_ASYNC_IRQ &&
 		 p_msg->ReqType != HSM_IPC_REQTYPE_SYNC &&
-		 p_msg->ReqType != HSM_IPC_REQTYPE_ASYNC_POLL))
+		 p_msg->ReqType != HSM_IPC_REQTYPE_ASYNC_POLL)
+#ifdef IPC_SHADOW_BUF_TAG
+		 || p_msg->DstId.MsgId != 0u
+#endif
+		 )
 	{
 		EMSG("invalid params\n");
 		p_msg->Result = HSM_RSP_IPC_REQ_INVALID;
@@ -1527,6 +1531,9 @@ static uint32_t hsm_ipc_send_request(uint16_t instance, uint16_t channel, uint8_
 	}
 
 	size = (uint32_t)IPC_MAX_BUF_SIZE;
+#ifdef DDR_CACHE_COHERENCY
+	cache_operation(TEE_CACHECLEAN, pdata, size);
+#endif /* DDR_CACHE_COHERENCY */
 #ifndef CFG_QEMU_EMU
 	ret = Ipc_SendMsg(instance, channel, size, pdata, timeout);
 	if(ret) {
@@ -1590,6 +1597,78 @@ static uint32_t hsm_ipc_check_req_no_lock(Hsm_MsgSrvType *req, Hsm_MsgSrvType *r
        return TEE_SUCCESS;
 }
 
+static uint32_t hsm_ipc_get_shadow_size(enum hsmSrvType ReqType)
+{
+	size_t length = 0;
+
+	switch (ReqType)
+	{
+        case HSM_SRV_INIT:
+            length = sizeof(Hsm_InitReqType);
+            break;
+        case HSM_SRV_KEYM:
+            length = sizeof(Hsm_KmReqType);
+            break;
+        case HSM_SRV_CRYPTO:
+            length = sizeof(Hsm_CryproSrv);
+            break;
+        case HSM_SRV_TRNG:
+            length = sizeof(Hsm_TrngSrv);
+            break;
+        case HSM_SRV_EFUSE:
+            length = sizeof(HsmEfuseSrvType);
+            break;
+        case HSM_SRV_LIFECYCLE:
+            length = sizeof(HsmLifecycleSrv_t);
+            break;
+        case HSM_SRV_AUTOSENSE:
+            length = sizeof(HsmAutosenseSrv_t);
+            break;
+        case HSM_SRV_FWUPDATE:
+            length = sizeof(HsmFwUpdateSrv_t);
+            break;
+        case HSM_SRV_HSMPT:
+            length = sizeof(HsmProvSrvType);
+            break;
+        case HSM_SRV_HOSTPT:
+            length = sizeof(HostProvSrvType);
+            break;
+        case HSM_SRV_OTFCRC:
+            length = sizeof(HsmOtfCrcSrv_t);
+            break;
+        case HSM_SRV_FREEZE_REQ:
+            length = sizeof(Hsm_FreezeReqType);
+            break;
+        default:
+            return 0;
+    }
+
+	length += 56U;
+    return (uint32_t)length;
+}
+
+static uint32_t hsm_ipc_set_shadow(hsm_ipc_entry_t *p_entry, uint32_t size, uint32_t msgsize)
+{
+#ifdef IPC_SHADOW_BUF_TAG
+	uint32_t length = 0;
+	if(size < (msgsize<<1))
+	{
+	    EMSG("hsm_ipc_set_shadow_buf size fail\n");
+	    return TEE_ERROR_GENERIC;
+	}
+	
+	length = hsm_ipc_get_shadow_size(p_entry->MsgEntry.SrvType);
+	p_entry->MsgEntry.DstId.Prio = length;
+
+	memcpy((uint8_t *)p_entry+(size>>1), (uint8_t *)p_entry, p_entry->MsgEntry.DstId.Prio);
+#else
+	(void)p_entry;
+	(void)size;
+	(void)msgsize;
+	(void)hsm_ipc_get_shadow_size;
+#endif
+	return TEE_SUCCESS;
+}
 /**
  * @NO{S06E08C10I}
  * @ASIL{B}
@@ -1638,6 +1717,9 @@ uint32_t hsm_ipc_service_request(Hsm_MsgSrvType *req, Hsm_MsgSrvType *reply, uin
 
 	req->ChanId = chan_id;
 	req->Instance = instance_id;
+#ifdef IPC_SHADOW_BUF_TAG
+	req->DstId.MsgId = 0;
+#endif
 	if(IPC_SERVICE_NEED_COPY == addr_type)
 	{
 		ret_val = hsm_ipc_entry_alloc(instance_id, chan_id, req_type, reply, &p_entry);
@@ -1669,6 +1751,11 @@ uint32_t hsm_ipc_service_request(Hsm_MsgSrvType *req, Hsm_MsgSrvType *reply, uin
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	priv = (struct hsm_ipc_priv_t  *)p_entry->PrivData;	
 	p_entry->MsgEntry.Result  = HSM_RSP_INIT;
+	ret_val = hsm_ipc_set_shadow(p_entry, (uint32_t)IPC_MAX_BUF_SIZE, (uint32_t)sizeof(Hsm_MsgEntryType));
+	if (ret_val) {
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
+		goto ret;
+	}
 	dsb();
 	mutex_lock(&g_ctx.ipc_channel[instance_id][chan_id].channel_mutex);
 
@@ -1926,6 +2013,9 @@ uint32_t hsm_ipc_service_request_nolock(Hsm_MsgSrvType *req, Hsm_MsgSrvType *rep
 #endif
 	req->ChanId = chan_id;
 	req->Instance = instance_id;
+#ifdef IPC_SHADOW_BUF_TAG
+	req->DstId.MsgId = 0;
+#endif
 	if(IPC_SERVICE_NEED_COPY == addr_type)
 	{
 		ret_val = hsm_ipc_entry_alloc_nolock(instance_id, chan_id, req_type, reply, &p_entry);
@@ -1956,6 +2046,11 @@ uint32_t hsm_ipc_service_request_nolock(Hsm_MsgSrvType *req, Hsm_MsgSrvType *rep
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	priv = (struct hsm_ipc_priv_t  *)p_entry->PrivData;	
 	p_entry->MsgEntry.Result  = HSM_RSP_INIT;
+	ret_val = hsm_ipc_set_shadow(p_entry, (uint32_t)IPC_MAX_BUF_SIZE, (uint32_t)sizeof(Hsm_MsgEntryType));
+	if (ret_val) {
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
+		goto ret;
+	}
 
 	ret_val = hsm_ipc_send_request(instance_id, chan_id, (uint8_t *)p_entry);
 	if (ret_val) {

@@ -11,7 +11,7 @@ This document focuses on the following Eth implementations:
 - J6X chip peripherals related to Eth
 - The file structure of the Eth driver
 - Configure Eth driver parameters
-- Description of the Eth driven API
+- Description of the Eth driver API
 - Integration guidance
 
 Abbreviations
@@ -31,7 +31,7 @@ Abbreviations
 +---------------+-------------------------------------------------------+
 | EthTrcv       | Ethernet Transceiver                                  |
 +---------------+-------------------------------------------------------+
-| MII           | Media Independent Interface (standardized Interface   |
+| MII           | Media Independent Interface (standardized interface   |
 |               | provided by                                           |
 |               |                                                       |
 |               | Ethernet controllers to access Ethernet               |

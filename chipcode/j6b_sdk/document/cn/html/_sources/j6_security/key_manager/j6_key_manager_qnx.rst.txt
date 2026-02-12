@@ -11,7 +11,7 @@
     :widths: 5, 10, 10, 10, 10, 15
 
     "efuse", "efuse", "efuse", "密钥保存路径为：EfuseDir/efuse_keyregion.json", "替换efuse_keyregion.json指定的密钥内容", "provision_tool升级，只能升级一次"
-    "keyimage", "flash", "keyimage分区", "KmDir/keyimage_tools/key_image.json", "替换key_image.json中指定的密钥文件", "OTA升级，次数无限制"
+    "keyimage", "flash", "keyimage分区", "KimgDir/keyimage_tools/key_image.json", "替换key_image.json中指定的密钥文件", "OTA升级，次数无限制"
     "flash_key", "flash", "fpt分区", "BdDir/ota_p256_public.pem", "替换ota_p256_public.pem", "fastboot升级，次数无限制"
     "code key", "emmc", "uboot、optee源码", "uboot/;optee/", "直接更改源码里的定义密钥内容", "OTA升级，次数无限制"
     "build系统", "NA", "NA", "BdDir/", "替换keys/目录下的密钥文件", "NA"
@@ -21,28 +21,19 @@
 
 	# efuse 密钥保存路径为：EfuseDir
 	EfuseDir=tools/misc_tools/provision_tool/efusemap_parse_tool/
+	# keyimage代码保存路径：KimgDir
+	KimgDir=build_tools/hobot_tools/keyimage_tools/
 	# keyimage密钥保存路径：KmDir
-	KmDir=build_tools/hobot_tools/keyimage_tools/
+	KmDir=device/horizon/j6/secure_keys_files/keyimage/
 	# build系统中密钥保持路径：BdDir
 	BdDir=build_tools/hobot_tools/keys
+	# provision efuse map：EfuseMapDir
+	EfuseMapDir=tools/misc_tools/provision_tool/efusemap_parse_tool
 
 值得注意的是，派生密钥是一类特殊的密钥，这类密钥是HSM每次启动过程自动派生出来保存在SRAM上的，后文会有更详细介绍。
 
 所有密钥列表
 ======================
-
-基于软件SDK的目录树定义如下。
-
-.. code:: shell
-
-	# efuse 密钥保存路径为：EfuseDir
-	EfuseDir=tools/misc_tools/provision_tool/efusemap_parse_tool/
-	# keyimage密钥保存路径：KmDir
-	KmDir=build_tools/hobot_tools/keyimage_tools/
-	# build系统中密钥保持路径：BdDir
-	BdDir=build_tools/hobot_tools/keys
-	# provision efuse map：EfuseMapDir
-	EfuseMapDir=tools/misc_tools/provision_tool/efusemap_parse_tool
 
 通用密钥列表
 ---------------------
@@ -65,23 +56,23 @@
     :header: "序号", "名称及含义", "密钥类别", "密钥位置", "使用场景", "替换方法", "关联密钥位置"
     :widths: 5, 15, 10, 10, 10, 10, 10
 
-    "1", "1.aes128：表示第1把aes128类型的密钥，且存放于build系统中唯一位置", "efuse", "EfuseDir/efuse_keyregion.json：HUK部分密钥（128bit）", "HSM启动：基于HUK密钥派生huk2/huk3", "使用provision灌装工具替换", "NA"
-    "2", "2.aes128.repeat：表示第2把aes128类型的密钥，且重复存放于build系统中不同位置", "efuse", "EfuseDir/efuse_keyregion.json：KTK部分密钥(128bit)", "OTA：解密Keyimage", "使用provision灌装工具替换", "BdDir/header_keyimage_aes128_ohp.key"
-    "3", "3.aes128：表示第3把aes128类型的密钥，且存放于build系统中唯一位置", "efuse", "EfuseDir/efuse_keyregion.json：secure_csight_auth_passwd(128bit)", "Secure debug：debug权限鉴权", "使用provision灌装工具替换", "NA"
+    "1", "1.aes128：表示第1把aes128类型的密钥，HUK部分密钥（128bit），且存放于build系统中唯一位置", "efuse", "EfuseDir/efuse_keyregion.json", "HSM启动：基于HUK密钥派生huk2/huk3", "使用provision灌装工具替换", "NA"
+    "2", "2.aes128.repeat：表示第2把aes128类型的密钥，KTK部分密钥(128bit)，且重复存放于build系统中不同位置", "efuse", "EfuseDir/efuse_keyregion.json", "OTA：解密Keyimage", "使用provision灌装工具替换", "BdDir/header_keyimage_aes128_ohp.key"
+    "3", "3.aes128：表示第3把aes128类型的密钥，secure_csight_auth_passwd(128bit)，且存放于build系统中唯一位置", "efuse", "EfuseDir/efuse_keyregion.json", "Secure debug：debug权限鉴权", "使用provision灌装工具替换", "NA"
     "4", "1.aes256.repeat：表示第1把aes256类型的密钥，且重复存放于build系统中不同位置", "keyimage", "KmDir/sym/AES_256_for_sbl_in_keyimage.txt", "Secure boot：hsm使用该密钥解密sbl镜像", "替换目标密钥文件", "BdDir/header_sbl_aes256.key"
     "5", "5.aes256.na：表示第5把aes256类型的密钥，且存放于build系统中唯一位置", "keyimage", "KmDir/sym/AES_256_for_kimg_in_kimgheader.txt", "NA：暂未使用，可以删除", "NA", "NA"
     "6", "6.aes256.na：表示第6把aes256类型的密钥，且存放于build系统中唯一位置", "keyimage", "KmDir/sym/AES_256_for_bpu_in_keyimage.txt", "NA：暂未使用，可以删除", "NA", "NA"
     "7", "1.ecc.x509 ：表示第1把ECC类型的X509证书", "keyimage", "KmDir/ca/CERT_EC_P256_ROOT_for_host.der", "Secure debug：debug权限鉴权", "替换目标密钥文件", "客户服务器"
     "8", "1.eccp256.priv：表示第1把eccp256类型公私钥对", "keyimage", "KmDir/ecc/EC_P256_for_host_secureboot_verity.pem", "Secure boot：sbl使用该公钥对下一级镜像进行验签", "替换目标密钥文件", "BdDir/ia_p256_private.pem"
-    "9", "3.eccp256.na：表示第3把eccp256类型密钥", "keyimage", "KmDir/ecc/EC_P256_for_hsm_keyimage_verity.txt", "NA：暂未使用，可以删除", "NA", "NA"
+    "9", "3.eccp256.na：表示第3把eccp256类型密钥", "keyimage", "KmDir/ecc/EC_P256_for_hsm_keyimage_verity.pem", "NA：暂未使用，可以删除", "NA", "NA"
     "10", "1.rsa4096.priv：表示第1把rsa4096类型私钥", "keyimage", "KmDir/rsa/RSA_4096_priv_for_securestorageTest.pem", "Acore Secure storage：解密二级kek", "替换目标密钥文件", "客户服务器：加密二级kek"
     "11", "1.rsa2048.priv：表示第1把rsa2048类型私钥，且私钥还存放于optee code中", "keyimage", "KmDir/rsa/RSA_2048_priv_for_ta_verify.pem", "Load TA：验签TA", "替换目标密钥文件", "optee/keys/default_ta.pem"
-    "12", "2.aes256.repeat：表示第2把aes256类型的密钥，且重复存放于build系统中不同位置", "keyimage", "KmDir/sym/AES_256_for_loadta_in_keyimage.txt", "Load  TA：解密TA", "替换目标密钥文件", "optee/ta/arch/arm/link.mk:TA_ENC_KEY "
+    "12", "2.aes256.repeat：表示第2把aes256类型的密钥，且重复存放于build系统中不同位置", "keyimage", "KmDir/sym/AES_256_for_loadta_in_keyimage.txt", "Load  TA：解密TA", "替换目标密钥文件", "optee/ta/arch/arm/link.mk"
     "13", "3.aes256.repeat：表示第3把aes256类型的密钥，且重复存放于build系统中不同位置", "keyimage", "KmDir/sym/AES_256_for_efusemap_in_keyimage.txt", "Provision：解密efuse_map.bin", "替换目标密钥文件", "EfuseMapDir/efusemap_pack.py"
     "14", "4.aes256：表示第4把aes256类型的密钥，且存放于build系统中唯一位置", "keyimage", "KmDir/sym/AES_256_for_keystore_in_keyimage.txt", "Mcu key storage：保护mcu侧注入的密钥", "替换目标密钥文件", "NA"
-    "15", "3.aes256.repeat：表示第3把aes256类型的密钥，且重复存放于build系统中不同位置", "code key", "EfuseMapDir/efusemap_pack.py:main", "build：加密efuse_map.bin", "替换目标密钥", "KmDir/sym/AES_256_for_efusemap_in_keyimage.txt"
-    "16", "2.rsa2048.pub：表示第2把rsa2048类型公钥", "code key", "optee/ta/hb_secure_save/hb_customer_key.c：root_pub_key", "Acore Secure storage:安全存储验签二级公钥", "替换目标密钥", "客户服务器：签名二级公钥"
-    "17", "2.aes256.repeat：表示第2把aes256类型的密钥，且重复存放于build系统中不同位置", "code key", "optee/ta/arch/arm/link.mk:TA_ENC_KEY", "Load TA：TA加密", "替换目标密钥", "KmDir/sym/AES_256_for_loadta_in_keyimage.txt"
+    "15", "3.aes256.repeat：表示第3把aes256类型的密钥，且重复存放于build系统中不同位置", "code key", "EfuseMapDir/efusemap_pack.py", "build：加密efuse_map.bin", "替换目标密钥", "KmDir/sym/AES_256_for_efusemap_in_keyimage.txt"
+    "16", "2.rsa2048.pub：表示第2把rsa2048类型公钥", "code key", "optee/ta/hb_secure_save/hb_customer_key.c", "Acore Secure storage:安全存储验签二级公钥", "替换目标密钥", "客户服务器：签名二级公钥"
+    "17", "2.aes256.repeat：表示第2把aes256类型的密钥，且重复存放于build系统中不同位置", "code key", "optee/ta/arch/arm/link.mk", "Load TA：TA加密", "替换目标密钥", "KmDir/sym/AES_256_for_loadta_in_keyimage.txt"
     "18", "1.rsa2048.priv：表示第1把rsa2048类型私钥，且私钥还存放于build系统中", "code key", "optee/keys/default_ta.pem", "Load TA：TA签名", "替换目标密钥", "KmDir/rsa/RSA_2048_priv_for_ta_verify.pem"
     "19", "2.rsa4096.pub：表示第2把rsa4096类型的公钥，且私钥存放于build系统中不同位置", "code key", "uboot/common/spl/hb_sec_boot.c ：avb_root_pub", "Secure boot:spl验签下一级镜像签名", "替换目标密钥", "BdDir/spl_rsa_common_img_priv.pem"
     "20", "2.aes128.repeat：表示第2把aes128类型的密钥，且重复存放于build系统中不同位置", "build系统", "BdDir/header_keyimage_aes128_ohp.key", "加密ota软件包中的keyimage(lc>=ohp)", "NA(不能替换)", "EfuseDir/efuse_keyregion.json：KTK部分密钥"
@@ -89,7 +80,7 @@
     "22", "5.aes128.0：表示第5把aes128类型的全0密钥", "build系统", "BdDir/header_keyimage_r_aes128.key", "build：加密recovery软件里的keyimage（全0）", "替换目标密钥文件", "recovery中的keyimage里包含的密钥一定是要和主备分区中的key做区分，否则会有密钥泄露的风险"
     "23", "1.aes256.repeat：表示第1把aes256类型的密钥，且重复存放于build系统中不同位置", "build系统", "BdDir/header_sbl_aes256.key", "build：加密sbl镜像", "替换目标密钥文件", "KmDir/sym/AES_256_for_sbl_in_keyimage.txt"
     "24", "1.eccp256.priv：表示第1把eccp256类型私钥", "build系统", "BdDir/ia_p256_private.pem", "build：签名autosar/spl", "替换目标密钥文件", "KmDir/ecc/EC_P256_for_host_secureboot_verity.pem"
-    "25", "2.rsa4096.priv：表示第2把rsa4096类型的私钥，且公钥存放于build系统中不同位置", "build系统", "BdDir/spl_rsa_common_img_priv.pem", "build：签名uboot/optee等", "替换目标密钥文件", "uboot/common/spl/hb_sec_boot.c ：avb_root_pub"
+    "25", "2.rsa4096.priv：表示第2把rsa4096类型的私钥，且公钥存放于build系统中不同位置", "build系统", "BdDir/spl_rsa_common_img_priv.pem", "build：签名uboot/optee等", "替换目标密钥文件", "uboot/common/spl/hb_sec_boot.c"
     "26", "2.eccp256.priv：表示第2把eccp256类型私钥", "build系统", "BdDir/ota_p256_private.pem", "build：签名Ota软件包", "替换目标密钥文件", "BdDir/ota_p256_public.pem"
     "27", "2.eccp256.pub：表示第2把eccp256类型公钥", "flash key", "BdDir/ota_p256_public.pem", "Ota：验签Ota软件包", "替换目标密钥文件", "BdDir/ota_p256_private.pem"
 
@@ -248,7 +239,7 @@ keyimage密钥替换可以参考 :doc:`J6X安全存储方案 <../secure_storage/
 
     "HSM", "1", "属于HSM的密钥"
     "MCU", "2", "属于MCU的密钥"
-    "A78", "4", "属于Main A78的密钥"
+    "Acore", "4", "属于Main Acore的密钥"
 
 Key slot使用情况介绍
 ======================
@@ -289,7 +280,7 @@ flashkey替换步骤说明
 .. code:: shell
 
     cd j6/build_tools/hobot_tools/flashkey_tools
-    ./flashkeypack.py j6e_image_layout_flash_key.xml
+    ./flashkeypack.py j6_image_layout_flash_key.xml
 
 
 在 ``j6/build_tools/hobot_tools`` 目录下会生成 ``flash_key.pkg`` 文件。
@@ -307,6 +298,31 @@ secureboot流程中涉及到很多镜像，这些镜像又对应着加密解密�
 
 IVT
 ------
+IVT使用的是hck的派生key -- hck4，加密ivt使用的hck的存放路径是 ``{sdk_dir}/device/horizon/j6/secure_keys_files/hpack/keys/efusekey/efuse_hck.key`` ，解密IVT使用efuse中的hck派生key，对应efuse中的 ``HCKRegion`` 字段，具体细节参考 :doc:`provision_tool功能简介 <../provision/j6_security_provision-tool_qnx>` 。
+
+``{sdk_dir}/device/horizon/j6/secure_keys_files/hpack/keys/efusekey/efuse_hck.key`` 替换方法如下：
+
+.. code:: shell
+
+    cd device/horizon/j6
+    echo "e41d e384 0bd9 f973 244f 0b7b 535d 01c7" | xxd -r -p > secure_keys_files/hpack/keys/efusekey/efuse_hck.key
+
+efuse map文件是 ``{sdk_dir}/device/horizon/j6/secure_keys_files/efuse/efuse_keyregion.json`` ，替换 ``HCKRegion`` 字段如下：
+
+.. code:: shell
+
+    ..
+    ],
+    "HCKRegion": [
+        {
+            "RegionName_Comment" : "Hck, type must be KeyRaw, keylen 16bytes",
+            "RegionType" : "KeyStr" ,
+            "KeyStr" : "0x84, 0xe3, 0x1d, 0xe4, 0x73, 0xf9, 0xd9, 0x0b, 0x7b, 0x0b, 0x4f, 0x24, 0xc7, 0x01, 0x5d, 0x53",
+            "Lock" : false
+        }
+    ]
+    ..
+
 
 HSCP
 ----------
@@ -322,24 +338,77 @@ FPT
 
 HSM_FW
 ----------
+HSM_FW在lifecycle 小于OHP时使用hck派生key -- hck6，hck的替换流程参考 :ref:`IVT <ivt_key_config>` ；OHP阶段使用hrk派生key -- hrk2，打包镜像使用的hrk文件的存放路径是 ``{sdk_dir}/device/horizon/j6/secure_keys_files/hpack/keys/efusekey/efuse_hrk.key`` ，对应efuse中的 ``HRKRegion`` 字段也需要替换，具体细节参考 :doc:`provision_tool功能简介 <../provision/j6_security_provision-tool_qnx>` 。
 
-HSM_RCA
-----------
+``{sdk_dir}/device/horizon/j6/secure_keys_files/hpack/keys/efusekey/efuse_hrk.key`` 替换方法如下：
 
-参考 :ref:`HSM_FW <hsmfw_key_config>` 。
+.. code:: shell
+
+    cd device/horizon/j6
+    echo "f0b3 64d1 69fe 01a3 f0e4 388a 2af8 3cd9 65ef 17a0 b14a ab0e 2dd9 7018 d0eb 2e36" | xxd -r -p >  secure_keys_files/hpack/keys/efusekey/efuse_hrk.key
+
+efuse map文件是 ``{sdk_dir}/device/horizon/j6/secure_keys_files/efuse/efuse_keyregion.json`` ，替换 ``HRKRegion`` 字段如下：
+
+.. code:: shell
+
+    ..
+    ],
+    "HRKRegion": [
+        {
+            "RegionName_Comment" : "Hrk, type must be KeyRaw, keylen 32bytes",
+            "RegionType" : "KeyStr" ,
+            "KeyStr" : "0xd1, 0x64, 0xb3, 0xf0, 0xa3, 0x01, 0xfe, 0x69, 0x8a, 0x38, 0xe4, 0xf0, 0xd9, 0x3c, 0xf8, 0x2a, 0xa0, 0x17, 0xef, 0x65, 0x0e, 0xab, 0x4a, 0xb1, 0x18, 0x70, 0xd9, 0x2d, 0x36, 0x2e, 0xeb, 0xd0",
+            "Lock" : false
+        }
+    ]
+    ..
+
+
 
 .. _keyimage_key_config:
 
 keyimage
 -----------
 
+keyimage在lifecycle小于OHP时使用0key；在OHP阶段使用KTK，对应keyimage的key文件是 ``{sdk_dir}/device/horizon/j6/secure_keys_files/keyimage/header_keyimage_aes128_ohp.key``, 相应efuse中的KTK也要替换，具体细节参考 :doc:`provision_tool功能简介 <../provision/j6_security_provision-tool_qnx>` 。
+
+``{sdk_dir}/device/horizon/j6/secure_keys_files/keyimage/header_keyimage_aes128_ohp.key`` 替换方法如下：
+
+.. code:: shell
+
+    cd device/horizon/j6
+    echo "de846547430d3946ef6b336a7265acce" >  secure_keys_files/keyimage/header_keyimage_aes128_ohp.key
+
+efuse map文件是 ``{sdk_dir}/device/horizon/j6/secure_keys_files/efuse/efuse_keyregion.json`` ，替换字段如下：
+
+.. code:: shell
+
+    ..
+    {
+        "RegionName_Comment" : "KTK, type must be KeyRaw, keylen 32bytes" ,
+        "RegionNum" : 2,
+        "RegionType" : "KeyStr" ,
+        "KeyStr" : "0x47, 0x65, 0x84, 0xde, 0x46, 0x39, 0x0d, 0x43, 0x6a, 0x33, 0x6b, 0xef, 0xce, 0xac, 0x65, 0x72",
+        "Lock" : false
+    },
+    ..
+
 
 SBL
 --------------
 
+加载SBL使用的key与加载keyimage时使用的key一致，参考 :ref:`keyimage <keyimage_key_config>` 。
 
 nor镜像IA签名
 ---------------
+
+SBL在加载MCU、MCU_r、spl、spl_r时会做完整性校验，使用的key是keyimage中的key，打包时用的key在 ``{sdk_dir}/device/horizon/j6/secure_keys_files/ia_p256_private.pem`` ，对应keyimage中的key在 ``{sdk_dir}/device/horizon/j6/secure_keys_files/keyimage/ecc/EC_P256_for_host_secureboot_verity.pem`` 替换时需要将这两个key都进行替换，替换方法如下：
+
+.. code:: shell
+
+   cd {sdk_dir}/device/horizon/j6/
+   openssl ecparam -name prime256v1 -genkey -noout -out secure_keys_files/ia_p256_private.pem
+   cp secure_keys_files/ia_p256_private.pem secure_keys_files/keyimage/ecc/EC_P256_for_host_secureboot_verity.pem
 
 
 block镜像签名验签key
@@ -365,4 +434,12 @@ nor镜像ota验签用的公钥放在fpt镜像的flash_key分区中，私钥和�
 
 ota整包签名验签key替换说明
 -----------------------------
+
+secureboot板子的ota整包签名私钥使用的是 ``{sdk_dir}/device/horizon/j6/secure_keys_files/ota/private_key.pem``，公钥在 ``{sdk_dir}/device/horizon/j6/secure_keys_files/ota/public_key.pem`` ，替换方法如下：
+
+.. code:: shell
+
+   cd {sdk_dir}/device/horizon/j6/
+   openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out secure_keys_files/ota/private_key.pem
+   openssl rsa -in secure_keys_files/ota/private_key.pem -pubout -out secure_keys_files/ota/public_key.pem
 

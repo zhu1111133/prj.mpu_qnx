@@ -445,7 +445,7 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-log-log--page-root" class="md-nav__link">3.27.1. MCU Log系统</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#log" class="md-nav__link">3.27.1.1. Log 配置</a>
+        <li class="md-nav__item"><a href="#log" class="md-nav__link">3.27.1.1. Log 使用说明</a>
         </li>
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.27.1.2. Log 串口打印</a>
         </li>
@@ -476,6 +476,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -530,7 +537,7 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-log-log--page-root" class="md-nav__link">3.27.1. MCU Log系统</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#log" class="md-nav__link">3.27.1.1. Log 配置</a>
+        <li class="md-nav__item"><a href="#log" class="md-nav__link">3.27.1.1. Log 使用说明</a>
         </li>
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.27.1.2. Log 串口打印</a>
         </li>
@@ -558,7 +565,7 @@
   <section id="mcu-log">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-log-log--page-root"><span class="section-number">3.27.1. </span>MCU Log系统<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-log-log--page-root" title="Link to this heading">¶</a></h1>
 <section id="log">
-<h2 id="log"><span class="section-number">3.27.1.1. </span>Log 配置<a class="headerlink" href="#log" title="Link to this heading">¶</a></h2>
+<h2 id="log"><span class="section-number">3.27.1.1. </span>Log 使用说明<a class="headerlink" href="#log" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
 <li><p>LogSync用于同步打印优先级较低的log。</p>
 <blockquote>
@@ -630,18 +637,18 @@
 <section id="log-acore">
 <h2 id="log-acore"><span class="section-number">3.27.1.3. </span>Log Acore转存<a class="headerlink" href="#log-acore" title="Link to this heading">¶</a></h2>
 <img alt="../../../_images/Log_Acore.png" class="align-center" src="../../../_images/Log_Acore.png"/>
-<p>MCU的Log转存功能通过将MCU sram的部分连续区域作为共享内存实现。</p>
+<p>MCU的Log转存功能通过将MCU SRAM的部分连续区域作为共享内存实现。</p>
 <p>上图中，</p>
 <ol class="arabic simple">
-<li><p>MCU_LOG_ADDR为该段共享sram的起始地址宏。</p></li>
-<li><p>MCU_LOG_SIZE为可写内存大小宏。目前地平线的MCU日志sram设置为6k Bytes。</p></li>
+<li><p>MCU_LOG_ADDR为该段共享SRAM的起始地址宏。</p></li>
+<li><p>MCU_LOG_SIZE为可写内存大小宏。目前地平线的MCU日志SRAM设置为6k Bytes。</p></li>
 <li><p>MCU_LOG_WRITE_INDEX_REG为一个地址宏，存放写入总数，每次写入增加，总数通过对共享内存的大小取余，来确定地址偏移量，同时也被Acore侧读取来确定写位置索引write_index。</p></li>
 <li><p>Acore侧节点内部会维护一个读位置索引read_index，跟随write_index的变动读取内存。</p></li>
 </ol>
 <section id="mculog">
 <h3 id="mculog"><span class="section-number">3.27.1.3.1. </span>MCU侧Log写入<a class="headerlink" href="#mculog" title="Link to this heading">¶</a></h3>
 <p>MCU侧逻辑位于Service/Log/Common/src/Log_Acore.c中。</p>
-<p>Log_Send_To_Acore会持续更新MCU_Log_WRITE_INDEX_REG，记录当前在MCU sram中Log的偏移位置，写满6K后回到偏移为0的位置重新开始：</p>
+<p>Log_Send_To_Acore会持续更新MCU_Log_WRITE_INDEX_REG，记录当前在MCU SRAM中Log的偏移位置，写满6K后回到偏移为0的位置重新开始：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># 伪代码描述主要逻辑</span>
 <span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Log_Send_To_Acore</span><span class="p">(</span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">Num</span><span class="p">)</span>
 <span class="p">{</span>

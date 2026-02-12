@@ -6,31 +6,17 @@ function mk_hsm()
 	if [ x"$1" == x"release" ];then
 		target_mode="release"
 	fi
-	cd hsm_j6p_keymgt_v2/
+	cd hsm/
 
 	# make hck or hrk images
 	mkdir -p out/hsm_ohp
 	mkdir -p out/hsm
 	mkdir -p out/hsm_L0 # 0 key
 
+	export TARGET_DEPLOY_DIR=${PWD}/out
 	cp ./images/in/${target_mode}/* ./images/in/
 	KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/keys/
-	# make zero hck images
-	cp ${KEY_PATH}/efusekey/efuse_hck.key ${KEY_PATH}/efusekey/efuse_hck.key.tmp
-	dd if=/dev/zero of=${KEY_PATH}/efusekey/efuse_hck.key bs=1 count=16 2>&1
-	./mk_pkg_input_key.sh
-	cp -r ./output/secure/efusekey/fips_lc_less_hip/hsmfw_se.pkg out/hsm_L0/hsmfw_se_L0.pkg    
-	cp -r ./output/secure/efusekey/fips_lc_less_hip/hsmrca.pkg out/hsm_L0/hsmrca_L0.pkg        
-	cp -r ./output/secure/efusekey/fips_lc_less_hip/cmd_load_hsmfw out/hsm_L0/cmd_load_hsmfw_L0
-	cp -r ./output/secure/efusekey/fips_lc_less_hip/cmd_exit_hsmfw out/hsm_L0/cmd_exit_hsmfw_L0
-	rm -rf ./output
-
-	mv ${KEY_PATH}/efusekey/efuse_hck.key.tmp ${KEY_PATH}/efusekey/efuse_hck.key
-	# make hck or hrk images
-	./mk_pkg_input_key.sh
-	cp -r ./output/secure/efusekey/fips_lc_less_hip/* out/hsm/
-	cp -r ./output/secure/efusekey/fips_lc_more_hip/* out/hsm_ohp/
-	rm -rf ./output
+	./mk_pkg.sh
 
 	echo "outbin out/hsm out/hsm_ohp out/hsm_L0"
 	cd -
@@ -82,24 +68,21 @@ function mk_fpt()
 	fi
 	fpt_bin=`basename $fpt_conf .json`.bin
 
-	cd ${TOP_DIR}/fpt_input_key
+	cd ${TOP_DIR}/fpt
 	mkdir -p out/fpt
-	cp -r fips_j6p/* out/fpt/
+	cp -r fips/* out/fpt/
 	export TARGET_DEPLOY_DIR=${PWD}/out
 	cd hpack/
-	./mk_pkg_input_key.sh ${FLASH_MODEL}
+	./mk_pkg.sh ${FLASH_MODEL}
 	cd -
 	cp flash_key.pkg out/fpt
-	./gen_fpt.py -f fips_j6p/${fpt_conf}
-	cd ${TOP_DIR}/fpt_input_key/hpack/
+	./gen_fpt.py -f fips/${fpt_conf}
+	export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
+	cd ${TOP_DIR}/fpt/hpack/
 	if [[ "$fpt_conf" == *"_L0.json" ]];then
-		KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/keys/
-		mv $KEY_PATH/efusekey/efuse_hck.key $KEY_PATH/efusekey/efuse_hck.key.old
-		dd if=/dev/zero of=$KEY_PATH/efusekey/efuse_hck.key bs=1 count=16 2>&1
-		./hpack_j6p -f ./xml/j6p/j6p_file_info.xml -a 0 -s 1 -p 0 -k 0 -n -g ${TARGET_DEPLOY_DIR}/fpt/${fpt_bin}
-		mv $KEY_PATH/efusekey/efuse_hck.key.old $KEY_PATH/efusekey/efuse_hck.key
+		python3 scripts/hb_pack.py add_mac:L0:fpt ${TARGET_DEPLOY_DIR}/fpt/fpt_L0.bin configs/fpt_gd25.json
 	else
-		./hpack_j6p -f ./xml/j6p/j6p_file_info.xml -a 0 -s 1 -p 0 -k 0 -n -g ${TARGET_DEPLOY_DIR}/fpt/${fpt_bin}
+		python3 scripts/hb_pack.py add_mac:L2:fpt ${TARGET_DEPLOY_DIR}/fpt/fpt.bin configs/fpt_gd25.json
 	fi
 
 	echo "outbin: out/fpt/${fpt_bin}"

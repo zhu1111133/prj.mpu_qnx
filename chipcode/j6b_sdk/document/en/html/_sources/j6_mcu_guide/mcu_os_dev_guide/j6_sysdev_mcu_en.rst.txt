@@ -295,9 +295,13 @@ MCU Image Layout
 | FLASH_STARTUP       | 0x4000_0000   | 16K             | Startup code location, the first instruction must be placed at 0x40000000.                                    |
 |                     |               |                 | Otherwise, an exception will occur when jumping from SBL to MCU image execution.                              |
 +---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| FIXVARADDR_Reserved | 0x4000_4000   | 24K             | The area used for debugging in the Horizon release version,                                                   |
-|                     |               |                 | used for fixed address variables. If customers use                                                            |
-|                     |               |                 | their own version, this space can be used freely.                                                             |
+| FIXVARADDR_Reserved | 0x4000_4000   | 24K             | The area used for debug in the version released by Horizon,                                                   |
+|                     |               |                 | such as the function of obtaining the MCU version through the device node on the Linux side.                  |
+|                     |               |                 | If the customer does not integrate such a function,                                                           |
+|                     |               |                 | this area can be used for other purposes.                                                                     |
+|                     |               |                 | Deleting or changing the use of this area will affect the function of ACORE querying the MCU version number.  |
+|                     |               |                 | For details, please refer to:                                                                                 |
+|                     |               |                 | :ref:`Check the MCU firmware version <Check the MCU firmware version>`                                        |
 +---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
 | FLASH               | 0x4000_A000   | 6049K           | Area for code etc.                                                                                            |
 +---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
@@ -571,7 +575,7 @@ Below is the link file explaining the roles of some variables provided in the li
 .. attention::
 
 	In the above SRAM layout, **it is strongly recommended that customers do not modify the SCMI_IPC_Reserved and subsequent areas.**
-	These sections are critical locations that will definitely be used by other domains, and modifying them may lead to exceptions. If modification is necessary, please consult Horizon's relevant support personnel first.
+	These sections are critical locations that will definitely be used by other domains, and modifying them may lead to exceptions. 
 
 The SBL_Reserved area can be used freely after the MCU image starts running. Spaces like stacks and heaps, which are only needed after the MCU image starts running, can utilize this area.
 
@@ -584,6 +588,10 @@ Cache/MPU Usage Instructions
 ---------------------------------------------------
 
 For the R52+, the attributes of instruction cache and data cache for a segment of memory space are influenced by multiple MPU configuration parameters. This section provides a summary of the parameters that affect cache attributes and their respective impacts. The related information is derived from ARM documentation. For details, see the technical reference manual for the R52+ from ARM.
+
+.. attention::
+
+	ARM Official Documentation: `Arm® Cortex®-R52+ Processor Technical Reference Manual <https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation>`_
 
 1. SCTLR register
 
@@ -848,6 +856,8 @@ Typically, users employ TCM in various ways. Here, we'll illustrate with two typ
 
 On an ARM R52+ processor, the TCM accessible by a core is determined by these three registers: IMP_ATCMREGIONR, IMP_BTCMREGIONR, and IMP_CTCMREGIONR.
 
+If these three registers are not configured, then the TCM on J6X can only be accessed through physical addresses. If these three registers are configured, then the Core's access to its own TCM will be based on the address specified by the register configuration. It can be different from the physical address of the mentioned TCM space, which means that the Core can access its own TCM through this private address.
+
 For example, for cluster0 core0, if it is configured with a register to map the TCM starting from address 0x08000000, then when core0 accesses address 0, it is accessing its own ATCM. In this case, if cluster1 core0 accesses the external access address 0x09000000, it will also be accessing cluster0 core0's ATCM area.
 
 
@@ -903,7 +913,7 @@ In the example above, users can modify the base addresses of each TCM according 
 
 .. attention::
 
-	If need TCM RAM protection functionality，Accessing TCM has special alignment requirements. Simply put, for B and C TCMs in this scenario, writes must be 4-byte aligned, and for A TCM, they must be 8-byte aligned. For detailed information, please refer to `R52+ TRM文档 <https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation>`_ chapter "Initialization".
+	If need TCM RAM protection functionality，Accessing TCM has special alignment requirements. Simply put, for B and C TCMs in this scenario, writes must be 4-byte aligned, and for A TCM, they must be 8-byte aligned. For detailed information, please refer to `R52 + TRM Document <https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation>`_ chapter "Initialization".
 
 .. attention::
 

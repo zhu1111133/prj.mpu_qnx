@@ -365,6 +365,11 @@ void pym_select_input_path(void __iomem *base_reg, u8 mode)
 			 &pym_fields[PYM_F_INPUT_MODE], mode);
 }
 
+void pym_set_burst_len(void __iomem *base_reg, u8 burst_len)
+{
+    vio_hw_set_field(base_reg, &pym_cmn_regs[PYM_CTRL],
+                &pym_fields[PYM_F_AXI_BURST_LEN], burst_len);
+}
 /**
  * @NO{S09E02C01}
  * @ASIL{B}

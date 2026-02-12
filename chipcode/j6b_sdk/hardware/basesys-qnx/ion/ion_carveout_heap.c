@@ -117,7 +117,7 @@ phys_addr_t ion_carveout_allocate(struct ion_heap *heap,
 		pr_debug("%s: alloc buffer from pool failed\n", __func__);
 		return (phys_addr_t)ION_CARVEOUT_ALLOCATE_FAIL;
 	} else {
-		MEMLOG(TRACE, "%s <%s:%d> Got buffer paddr 0x%x \n", TAG, __FUNCTION__, __LINE__,offset);
+		MEMLOG(TRACE, "%s <%s:%d> Got buffer paddr 0x%lx \n", TAG, __FUNCTION__, __LINE__,offset);
 	}
 	
 

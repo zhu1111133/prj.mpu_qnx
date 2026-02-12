@@ -1,15 +1,15 @@
 IVT和HSCP打包工具使用步骤
 ================================
 
-1、确认flash型号，制作xml文件，例如flash为gd25，创建一个文件为{sdk_dir}/hbbin/fpt/hpack/xml/j6b/j6b_image_layout_gd25.xml。文件的内容需要根据具体的flash参数和分区表来进行修改。
+1、确认flash型号，制作json文件，例如flash为gd25，创建一个文件为{sdk_dir}/hbbin/fpt/hpack/configs/fpt_gd25.json。文件的内容需要根据具体的flash参数和分区表来进行修改。
 
 .. code:: shell
 
-   touch {sdk_dir}/hbbin/fpt/hpack/xml/j6b/j6b_image_layout_gd25.xml
+   touch {sdk_dir}/hbbin/fpt/hpack/configs/fpt_gd25.json
 
-2、将{sdk_dir}device/horizon/j6/kconfigs/partition_Kconfig里FLASH_MODEL的default改为flash型号，默认是gd25。
+2、将{sdk_dir}/device/horizon/j6/kconfigs/partition_Kconfig里FLASH_MODEL的default改为flash型号，默认是gd25。
 
-3、进入{sdk_dir}/hbbin/fpt/hpack/，执行./mk_pkg.sh gd25即可生成ivt、hscp镜像包。输出的镜像包在：{sdk_dir}/hbbin/fpt/fips。
+3、进入{sdk_dir}/hbbin/fpt/hpack/，执行./mk_pkg.sh gd25即可生成ivt、hscp镜像包。输出的镜像包在：{sdk_dir}/out/debug-gcc_12.2.0-64/target/deploy/fpt/。hpack环境配置参考 :ref:`hpack工具使用<hpack工具使用>` 。
 
 .. code:: shell
 
@@ -25,6 +25,7 @@ IVT和HSCP打包工具使用步骤
     cd {sdk_dir}
     make lunch
     source  envsetup.sh
+    sed -i 's/export FLASH_MODEL=".*"/export FLASH_MODEL="gd25"/' .config  # sdk中默认就是gd25
     bdm hbbin  # 需要先整编过，整编命令bdall
     bd img flash_disk
 

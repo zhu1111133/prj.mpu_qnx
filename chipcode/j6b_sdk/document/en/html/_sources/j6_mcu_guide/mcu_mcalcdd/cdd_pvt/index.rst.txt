@@ -1,7 +1,7 @@
 .. generated toc file
 
-pvt
-====
+PVT User Manual
+================
 
 .. toctree::
    :caption: Contents:

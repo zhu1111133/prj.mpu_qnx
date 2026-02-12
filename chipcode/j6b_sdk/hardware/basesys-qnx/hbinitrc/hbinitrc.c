@@ -39,6 +39,11 @@
 #define BIT(n) (1UL << (n))
 #endif /*BIT*/
 
+#define QNX_USER_UID        1000U
+#define QNX_DRIVER_UID      1001U
+#define QNX_USER_ATTR       (PROCMGR_ADN_NONROOT|PROCMGR_AOP_ALLOW|PROCMGR_AOP_INHERIT_YES|PROCMGR_AID_EOL)
+#define QNX_DRIVER_ATTR     (PROCMGR_ADN_NONROOT|PROCMGR_AOP_ALLOW|PROCMGR_AOP_INHERIT_YES|PROCMGR_AID_MEM_PHYS|PROCMGR_AID_IO|PROCMGR_AID_EOL)
+
 typedef struct send_buf
 {
 	uint16_t type;
@@ -54,7 +59,7 @@ typedef union recv_buf {
 typedef struct Service {
     char name[16];
     char command[256];
-    char args[10][50];
+    char args[10][128];
     int arg_count;
     int start_priority_flag;
     char dependencies[MAX_SERVICES][MAX_NAME_LEN];
@@ -614,6 +619,7 @@ int read_sysfs_value(const char *path, char *buf, size_t buflen) {
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_CALLS:SUPPRESS], ## violation reason SYSSW_V_HIS_CALLS_01
 void start_service(Service *local_services, bool boot_flag) {
     int32_t ret;
     uint32_t secpol_count = 0U;
@@ -731,7 +737,21 @@ void start_service(Service *local_services, bool boot_flag) {
 
     local_services->heartbeat_run_flag = true;
     if (local_services->is_heartbeat == true) {
-        pthread_create(&local_services->heartbeat_thread, NULL, heartbeat_recv_thread, (void *)local_services);
+        (void)pthread_create(&local_services->heartbeat_thread, NULL, heartbeat_recv_thread, (void *)local_services);
+    }
+
+    // different privilege for different process
+    //coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+    if (local_services->uid == QNX_USER_UID) {
+        if (procmgr_ability(0, QNX_USER_ATTR) != EOK) {
+            perror("procmgr_ability for user noroot failed");
+            return;
+        }
+    } else if (local_services->uid == QNX_DRIVER_UID) {
+        if (procmgr_ability(0, QNX_DRIVER_ATTR) != EOK) {
+            perror("procmgr_ability for driver noroot failed");
+            return;
+        }
     }
 
     posix_spawnattr_setxflags(&attr, flags);
@@ -994,8 +1014,10 @@ void monitor_services() {
     while (is_monitor) {
         osal_msleep(1000);
         /* monitor by 1s */
-        for (int i = 0; i < service_count; i++)
+        for (int i = 0; i < service_count; i++) {
             monitor_service(&services[i]);
+            osal_msleep(1);
+        }
     }
 }
 
@@ -1311,10 +1333,10 @@ void *monitor_allmemory_thread(void *arg) {
 	}
     //coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
     if (log_mode == 1) {
-        pthread_create(&write_syslog_thread, NULL, write_log_thread_func, (void *)&handle);
+        (void)pthread_create(&write_syslog_thread, NULL, write_log_thread_func, (void *)&handle);
     } else if (log_mode == 2) {
-        pthread_create(&write_syslog_thread, NULL, write_log_thread_func, (void *)&handle);
-        pthread_create(&write_proclog_thread, NULL, monitor_proc_memory, NULL);
+        (void)pthread_create(&write_syslog_thread, NULL, write_log_thread_func, (void *)&handle);
+        (void)pthread_create(&write_proclog_thread, NULL, monitor_proc_memory, NULL);
     }
 
 	while (1) {
@@ -1570,7 +1592,7 @@ int main(int argc, char *argv[]) {
 
     printf("Filename: %s\nSec_Mode: %d\nMonitor_memory_mode: %d", filename, sec_mode, monitor_memory_mode);
 
-    qnx_drv_register_ops(&cdev, "initrc", 0, &fops);
+    (void)qnx_drv_register_ops(&cdev, "initrc", 0, &fops);
 
     //coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
     parse_init_rc(filename);
@@ -1579,9 +1601,9 @@ int main(int argc, char *argv[]) {
     print_dependencies();
 
     if (monitor_memory_mode != -1)
-        pthread_create(&monitor_memory_thread, NULL, monitor_allmemory_thread, (void *)&monitor_memory_mode);
-    pthread_create(&monitor_service_thread, NULL, monitor_services_thread, NULL);
-    pthread_create(&heartbeat_service_thread, NULL, heartbeat_services_thread, NULL);
+        (void)pthread_create(&monitor_memory_thread, NULL, monitor_allmemory_thread, (void *)&monitor_memory_mode);
+    (void)pthread_create(&monitor_service_thread, NULL, monitor_services_thread, NULL);
+    (void)pthread_create(&heartbeat_service_thread, NULL, heartbeat_services_thread, NULL);
 
     pthread_join(monitor_service_thread, NULL);
     pthread_join(control_thread, NULL);

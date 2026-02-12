@@ -173,7 +173,7 @@ int sample_alloc_com_buf_with_cache()
 		return ret;
 	}
 
-	hb_mem_module_close();
+	(void)hb_mem_module_close();
 	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
@@ -382,7 +382,7 @@ int sample_alloc_graph_buf_group()
 		return ret;
 	}
 
-	hb_mem_module_close();
+	(void)hb_mem_module_close();
 	printf("%s done\n", __func__);
 	printf("=================================================\n");
 

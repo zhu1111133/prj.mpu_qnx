@@ -32,6 +32,7 @@ platform_setup()
     echo "export ROOT_CUSTOMER_PATH=$ROOT_CUSTOMER_PATH" >> $tmp_environment_variables
     echo "export RB_BUILD_TYPE=$BUILD_TYPE" >> $tmp_environment_variables
     echo "export RB_CUSTOMER_NAME=$CUSTOMER" >> $tmp_environment_variables
+    echo "export PROJECT_VARIANT=$PROJECT_VARIANT" >> $tmp_environment_variables
     echo "export RB_TARGET_ARCHITECTURE=$TARGET_ARCHITECTURE" >> $tmp_environment_variables
     echo "export VRTEB_SDK_COMPILER_HOME1=${OUT_TOOLCHAIN_DIR}arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin" >> $tmp_environment_variables
     echo "export SW_version=$SW_VERSION" >> $tmp_environment_variables

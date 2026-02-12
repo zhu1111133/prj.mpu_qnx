@@ -15,6 +15,7 @@ config HB_PKG_REMOTEPROC
     select HB_PKG_LIBINTERRUPT
     select HB_PKG_ION_CLIENT
     select HB_PKG_REGMAP
+    select HB_PKG_LIBHB_POWMAN
     bool "Build Remoteproc Driver"
     default y
 

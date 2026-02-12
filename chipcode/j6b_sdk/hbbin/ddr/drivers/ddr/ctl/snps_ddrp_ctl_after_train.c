@@ -32,7 +32,13 @@ struct ddrctl_after_train_para {
 	union reg_zqctl0 zqctl0;
 	union reg_deratectl0 deratectl0;
 	union reg_opctrl1 opctrl1;
-	union reg_pctrl pctrl;
+#if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
+	union reg_pctrl		pctrl;
+#elif defined(CONFIG_SIGIB)
+	union reg_pctrl		port0_pctrl;
+	union reg_pctrl		port1_pctrl;
+	union reg_pctrl		port2_pctrl;
+#endif
 };
 
 /*********************************************************************
@@ -48,7 +54,13 @@ static uint32_t ddrctl_after_train_reg_offset[] = {
 	DDRCTL_ZQCTL0_OFFSET,
 	DDRCTL_DERATECTL0_OFFSET,
 	DDRCTL_OPCTRL1_OFFSET,
+#if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
 	DDRCTL_PCTRL_OFFSET,
+#elif defined(CONFIG_SIGIB)
+	DDRCTL_PORT0_PCTRL_OFFSET,
+	DDRCTL_PORT1_PCTRL_OFFSET,
+	DDRCTL_PORT2_PCTRL_OFFSET,
+#endif
 };
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
@@ -77,9 +89,21 @@ static struct ddrctl_after_train_para ddrctl_after_train_reg_val = {
 		.bits.dis_dq = 0,
 		.bits.dis_hif = 0,
 	},
-	.pctrl = {
-		.bits.port_en = 1,
+#if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
+ 	.pctrl = {
+ 		.bits.port_en = 0x1,
+ 	},
+#elif defined(CONFIG_SIGIB)
+	.port0_pctrl = {
+		.bits.port_en = 0x1,
 	},
+	.port1_pctrl = {
+		.bits.port_en = 0x1,
+	},
+	.port2_pctrl = {
+		.bits.port_en = 0x1,
+	},
+#endif
 };
 
 

@@ -55,12 +55,12 @@ int32_t clockadj_set_freq(clockid_t clkid, double freq)
         }
         systime_freq = freq;
     } else {
-        /* coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] */
-        /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
         tx.modes |= ADJ_FREQUENCY;
-        /* coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] */
-        /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
-        /* coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] */
+        //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+        //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
         tx.freq = freq * 65.536;
         if (ioctl(CLOCKID_TO_FD(clkid), PTP_CLOCK_ADJTIME, &tx))
             return -1;
@@ -90,9 +90,9 @@ int32_t clockadj_step(clockid_t clkid, int64_t step)
         step *= -1;
     }
     (void *)memset(&ts, 0, sizeof(ts));
-    /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     ts.tv_sec = (long)(sign * (step / NS_PER_SEC));
-    /* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] */
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     ts.tv_nsec = (long)(sign * (step % NS_PER_SEC));
 
     /*

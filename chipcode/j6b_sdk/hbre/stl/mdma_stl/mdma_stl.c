@@ -83,6 +83,32 @@
 	#define DCLS_MASK (0x3U)
 #endif
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	#define MDMA_FUSA_PASSWD					0x300
+	#define MDMA_FUSA_CTL1						0x308
+	#define MDMA_FUSA_ECC_MASK					0x318
+	#define MDMA_FUSA_ECC_SET					0x338
+	#define MDMA_FUSA_ECC_STATUS				0x358
+
+	#define PASSWORD_KEY						0x95f2d303
+
+	#define MDMA_FUSA_ECC_INJECT_VAL(_d, _c)	((_d) * 4 + (_c) * 2 + 4)
+	#define MDMA_FUSA_ECC_INJECT_EN(_d, _c)		((_d) * 2 + (_c))
+
+	#define MDMA_FUSA_ECC_LATENT_ERR(_d, _c)	((_d) * 4 + (_c) * 2 + 1)
+	#define MDMA_FUSA_ECC_MISSION_ERR(_d, _c)	((_d) * 4 + (_c) * 2)
+	#define MDMA_FUSA_ECC_TYPE_ERR(_d, _c)		((_d) * 4 + (_c) * 2 + 8)
+
+	#define MDMA_FUSA_DCLS_INJECT_EN(_d, _c)	((_d) * 2)
+	#define MDMA_FUSA_DCLS_ERR(_d, _c)			((_d) * 1)
+	#define MDMAC_MAX_CHAN (2)
+	#define MDMA_ALL_ERR (0x3FFFU)
+	#define MDMA_ALL_ERR_MASK (0xFFU)
+	#define DCLS_MASK (0x3U)
+#endif
+
+
+
 #define HB_MDMA_LEVEL_NCF	(1)
 #define HB_MDMA_LEVEL_CF	(2)
 
@@ -779,7 +805,41 @@ static struct hobot_dmac_stl_event hobot_mdma1_events[] = {
 
 #endif /* CONFIG_ARCH_HOBOT_SOC_SIGIP */
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static struct hobot_dmac_stl_event hobot_mdma0_events[] = {
+	{
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+		.event_id = HB_MDMA_EVENTID_1BIT_ECC,
+		.event_level = HB_MDMA_LEVEL_NCF,
+		.payload = 0,
+		.fchm_id = 1,
+		.fchm_err_code = 15,
+		.debounce_time = 0,
+		.chan = 1,
+		.stl_inject = hb_mdmac_stl_ecc_1bit_inject,
+		.stl_handle_cb = hb_mdmac_stl_ecc_1bit_cb,
+		.stl_clear_cb = hb_mdmac_stl_ecc_1bit_clear,
+		.stl_init = hb_mdmac_stl_ecc_1bit_init,
+		.stl_deinit = NULL,
+	},
+	{
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+		.event_id = HB_MDMA_EVENTID_1BIT_ECC,
+		.event_level = HB_MDMA_LEVEL_NCF,
+		.payload = 0,
+		.fchm_id = 1,
+		.fchm_err_code = 17,
+		.debounce_time = 0,
+		.chan = 0,
+		.stl_inject = hb_mdmac_stl_ecc_1bit_inject,
+		.stl_handle_cb = hb_mdmac_stl_ecc_1bit_cb,
+		.stl_clear_cb = hb_mdmac_stl_ecc_1bit_clear,
+		.stl_init = hb_mdmac_stl_ecc_1bit_init,
+		.stl_deinit = NULL,
+	},
+};
 
+#endif /* CONFIG_ARCH_HOBOT_SOC_SIGIB */
 /**
  * @NO{S17E03C04U}
  * @ASIL{B}
@@ -853,6 +913,7 @@ static struct hobot_dmac_stl hobot_mdmac_stl[] = {
 		.chan_num = MDMAC_MAX_CHAN,
 		.chan_map = {(1 << MDMAC_MAX_CHAN) - 1},
 	},
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	{
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 		.module_id = ModuleId_Mdma3,
@@ -866,6 +927,7 @@ static struct hobot_dmac_stl hobot_mdmac_stl[] = {
 		.chan_num = MDMAC_MAX_CHAN,
 		.chan_map = {(1 << MDMAC_MAX_CHAN) - 1},
 	},
+#endif
 };
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
@@ -877,6 +939,11 @@ int32_t mdma_stl_init(struct user_stl_func *stl_info)
 	for (i = 0; i < ARRAY_SIZE(hobot_mdmac_stl); i++)
 		if (hobot_mdmac_stl[i].module_id == stl_info->module_id)
 			hb_dmac_stl = &hobot_mdmac_stl[i];
+
+	if (hb_dmac_stl == NULL) {
+		pr_err("mdma_stl_init no matched module_id: %d\n", stl_info->module_id);
+		return -1;
+	}
 
 	if (hb_dmac_stl->stl_init != NULL) {
 		if (hb_dmac_stl->stl_init(hb_dmac_stl)) {
@@ -928,6 +995,11 @@ int32_t mdma_stl_deinit(struct user_stl_func *stl_info)
 	for (i = 0; i < ARRAY_SIZE(hobot_mdmac_stl); i++)
 		if (hobot_mdmac_stl[i].module_id == stl_info->module_id)
 			hb_dmac_stl = &hobot_mdmac_stl[i];
+
+	if (hb_dmac_stl == NULL) {
+		pr_err("mdma_stl_deinit no matched module_id: %d\n", stl_info->module_id);
+		return -1;
+	}
 
 	if (hb_dmac_stl->stl_deinit != NULL) {
 		if (hb_dmac_stl->stl_deinit(hb_dmac_stl)) {

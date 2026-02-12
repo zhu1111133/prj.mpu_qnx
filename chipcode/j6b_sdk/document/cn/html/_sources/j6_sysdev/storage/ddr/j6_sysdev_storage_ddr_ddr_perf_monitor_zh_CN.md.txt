@@ -26,7 +26,7 @@ Mandatory arguments to long options are mandatory for short options too.
                      vdo  vdsp  peri  noc  bpu  cpu  hsm
                   cpu        only monitor the throughput of CPU master range
                   bpu        only monitor the throughput of BPU master range
-                  J6B Note: cam and bpu are measured by default
+                  J6B Note: vision(contains cam and video) and mcu are measured by default by fixed port
                   rr_all     RoundRobin between all range types
    -p, --period   The sample period for monitored range. (unit: us, default: 1000, range:[1000, 2000000])
    -d, --device   The char device of DDR Perf Monitor.

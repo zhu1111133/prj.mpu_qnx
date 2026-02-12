@@ -50,7 +50,7 @@ add_extensions = []
 add_exclude_patterns = []
 add_extra_tags = []
 add_needs_types = []
-add_needs_extra_options = ["owner","external_tool_test_case_id", "external_tool_test_unit"]
+add_needs_extra_options = ["owner","external_tool_test_case_id", "external_tool_test_unit", "testcase_name"]
 add_needs_extra_links = []
 add_needs_warnings = {}
 add_needs_string_links = {}
@@ -108,8 +108,9 @@ extensions = [
     "sphinx.ext.inheritance_diagram",
     "sphinx_design",
     "sphinxcontrib.jquery",
-    "taco.taco_management_extension",
-    "taco.test_case_extension",
+    "sphinx_needs_jira_linker",
+    "taco.tm_extension",
+    "taco.tc_extension",
 ]
 
 # Plantuml
@@ -125,7 +126,7 @@ master_doc = "index"
 needs_id_regex = "^[A-Za-z0-9_]{5,}"  # Allow variants to be lowercase
 include_patterns = [
     "index.rst",
-    "tools/taco_mpu/examples/rst/**",
+    "tools/taco_mpu/docs/**",
     "test/test_management/**",
     "system/ota_app/doc/**",
     "system/persistency_manager/doc/**",
@@ -133,6 +134,7 @@ include_patterns = [
     "system/diag_app/doc/**",
     "system/qnx_bsp/doc/**",
     "arch/doc/**",
+    "tools/sw_int_test/**",
 ]
 
 needs_plus_file_path = str(build_path /"output"/"needs_plus.json")
@@ -155,32 +157,53 @@ config_parser = NeedsConfigParser(instance_prefix=elefanto_instance_prefix, inst
 # config_parser.parse_configs(original_config_path=str(metamodel_path / "needs.py"), ontology_paths=ontologies)
 needs_types, needs_extra_options, needs_extra_links, needs_warnings = config_parser.get_configs()
 
-# Taco extension
-taco_test_management = ["test/test_management"]
-taco_test_cases = ["tools/taco_mpu/examples/variant_example/"]
-taco_output_testcases = "../../taco_mpu/examples/rst/generated/"
-taco_output_dir = "../../taco_mpu/examples/rst/generated/test_management/"
+# Taco extensions
+## Test Management
+# taco_tm_debug = True
+taco_tm_dir = [f"{mpu_repo}/test/test_management"]
+taco_tm_output = f"{mpu_repo}/tools/taco_mpu/docs/generated/sw-test-management/"
+
+## Test Cases
+# taco_tc_debug = True
+taco_tc_dirs = [f"{mpu_repo}/tools/sw_int_test/**/"]
+taco_tc_output = f"{mpu_repo}/tools/taco_mpu/docs/generated/sw-test/"
+taco_tc_template_dir = f"{mpu_repo}/tools/taco_mpu/docs/templates/"
+taco_tc_template_mapping = {
+    "cpp": {
+        "template": "cpp.yaml",
+        "output_file": "cpp_tests.rst",
+    },
+}
+
 needs_types.extend(
     [
-        {"directive": "test-plan", "title": "Test Plan", "prefix": "TP_", "color": "#00BFFF", "style": "octagon"},
+        {"directive": "test-selection", "title": "Test Selection", "prefix": "TL_", "color": "#00BFFF", "style": "octagon"},
         {"directive": "test-suite", "title": "Test Suite", "prefix": "TS_", "color": "#FFD700", "style": "ellipse"},
+        {"directive": "par-test", "title": "Test Case", "prefix": "TC_", "color": "#FF69B4", "style": "hexagon"},
     ]
 )
 needs_extra_links.extend(
     [
         {
-            "option": "test_suites",
-            "incoming": "test_selection",  # reverse relation
-            "outgoing": "Test_suites",
+            "option": "refered_test_suite",
+            "incoming": "is referred to by",
+            "outgoing": "refers_test_selection",
             "copy": False,
             "style": "#A9D6E5",
         },
         {
-            "option": "test_cases",
-            "incoming": "Tested_by",  # reverse relation
-            "outgoing": "Test_Cases",
+            "option": "contains_test_case",
+            "incoming": "contains Test Case",
+            "outgoing": "contained_id",
             "copy": False,
             "style": "#F4A261",
+        },
+        {
+            "option": "parameter",
+            "incoming": "is part of",
+            "outgoing": "part_of",
+            "copy": False,
+            "style": "#D8E751",
         },
     ]
 )
@@ -197,10 +220,27 @@ needs_layouts = {
             ],
             "meta": ["<<meta_all(no_links=True)>>", "<<meta_links_all()>>"],
         },
+    },
+    "test_case_layout": {
+        "grid": "simple",
+        "layout": {
+            "head": [
+                '<<meta("type_name")>>: **<<meta("title")>>** <<meta_id()>> <<permalink()>> <<collapse_button("meta", '
+                'collapsed="icon:arrow-down-circle", visible="icon:arrow-right-circle", initial=False)>> '
+            ],
+            "meta": [
+               "<<meta_all(no_links=True)>>",
+               "<<meta_links_all()>>",
+               "Test Outcomes: <<link('https\://rb-itoa-spl-artemis.de.bosch.com:8000/en-US/app/tamer_std_mpc4HwSw/std_taco_details?form.tcidentifier=urn%3Ampc4-mpu-bsw%3A{{id}}', text='Splunk Dashboard', is_dynamic=False)>>",  # noqa: W605
+            ],
+        },
     }
 }
 
 needs_default_layout = "default"
+needs_global_options = {
+    "layout": ("test_case_layout", 'type == "test-case"', "default"),
+}
 
 # elefanto
 rel_template_path = "templates"

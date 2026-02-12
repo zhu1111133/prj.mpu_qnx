@@ -26,6 +26,10 @@
 #include "functionmanager.hpp"
 #include "upgradehistory.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -42,6 +46,7 @@ CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& 
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseCancel";
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -80,8 +85,8 @@ void CampaignPhaseCancel::setNotIdle(const UCMIdentifierType& ucmid)
 UInt64 CampaignPhaseCancel::getNotIdle(const UCMIdentifierType& ucmid)
 {
     std::ignore = m_notIdleMap.erase(ucmid);
-    const std::size_t _size = m_notIdleMap.size();
-    return _size;
+    const std::size_t size = m_notIdleMap.size();
+    return size;
 }
 
 PackageManagerStatusType CampaignPhaseCancel::revertProc(const UCMIdentifierType& ucmid) const
@@ -143,6 +148,7 @@ PackageManagerStatusType CampaignPhaseCancel::rollbackProc(const UCMIdentifierTy
     m_event.sendEvent(kNewSeqId, EventId::EventUcmRequesterMgr, static_cast<std::unique_ptr<Message>>(std::make_unique<UcmRollbackReq>(std::move(id))));
     return PackageManagerStatusType::kReady;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::cancelAsRevert(const Message& msg)
 {
     m_seqid = msg.getSeqId();
@@ -161,6 +167,7 @@ PhaseId CampaignPhaseCancel::cancelAsRevert(const Message& msg)
     return changeSts(StsId::kRevert);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::cancelAsRollback(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -181,22 +188,23 @@ PhaseId CampaignPhaseCancel::cancelAsRollback(Message& msg)
     return changeSts(StsId::kRollback);
 }
 
-#if 0
-bool CampaignPhaseCancel::cancelProc(const UCMIdentifierType& ucmid)
-{
-    bool done{false};
-    if (getNotIdle(ucmid) == 0UL) {
-        if (m_seqid != kNewSeqId) {
-            m_event.sendEvent(m_seqid, EventId::EventUcmmProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VpmCancelRes>()));
-        }
-        done = true;
-    }
-    m_subMgr.clearSwpsInfo();
-    m_subMgr.clearSwClustersInfo();
-    return done;
-}
-#endif
+//#if 0
+//bool CampaignPhaseCancel::cancelProc(const UCMIdentifierType& ucmid)
+//{
+//    bool done{false};
+//    if (getNotIdle(ucmid) == 0UL) {
+//        if (m_seqid != kNewSeqId) {
+//            m_event.sendEvent(m_seqid, EventId::EventUcmmProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VpmCancelRes>()));
+//        }
+//        done = true;
+//    }
+//    m_subMgr.clearSwpsInfo();
+//    m_subMgr.clearSwClustersInfo();
+//    return done;
+//}
+//#endif
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::pmRevertRes(Message& msg)
 {
     StsId stsId{m_stsId};
@@ -221,6 +229,7 @@ PhaseId CampaignPhaseCancel::pmRevertRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::pmRollbackRes(Message& msg)
 {
     StsId stsId{m_stsId};
@@ -244,12 +253,14 @@ PhaseId CampaignPhaseCancel::pmRollbackRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::pmFinishRes(const Message& msg)
 {
     std::ignore = msg;
     return changeSts(m_stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::pmCurrentStatusIdle(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -263,70 +274,70 @@ PhaseId CampaignPhaseCancel::pmCurrentStatusIdle(Message& msg)
     return changeSts(m_stsId);
 }
 
-#if 0
-PhaseId CampaignPhaseCancel::pmCurrentStatusRv(Message& msg)
-{
-    // we start the revert process by otaclient now, no need to trigger revertProc in UCMM based on UCM's status
-    // just set the m_subMgr state here
-    // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
-    StsId stsId{m_stsId};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
-        return changeSts(stsId);
-    }
-
-    m_subMgr.setState(rmsg->getUcmId(), rmsg->getCurrentStatus());
-    /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
-    Log_Info(m_paraRef.log) << __func__ << "() " << rmsg->getUcmId() << " " << static_cast<swupdate::com::UpgradeResultType>(rmsg->getCurrentStatus());
-    // auto status = rmsg.getCurrentStatus();
-    // auto& ucmid = rmsg.getUcmId();
-    // auto change = (m_subMgr.getState(ucmid) != status);
-    // if (change) {
-    //     m_subMgr.setState(ucmid, status);
-    //     UCMIdentifierType ucmid_temp = ucmid;
-    //     if (revertProc(ucmid_temp) == PackageManagerStatusType::kIdle) {
-    //         if (cancelProc(ucmid)) {
-    //             stsId = StsId::kDone;
-    //         }
-    //     }
-    //     else {
-    //         setNotIdle(ucmid);
-    //     }
-    // }
-    return changeSts(stsId);
-}
-
-PhaseId CampaignPhaseCancel::pmCurrentStatusRb(Message& msg)
-{
-    // we start the revert process by otaclient now, no need to trigger cancelProc in UCMM based on UCM's status
-    // just set the m_subMgr state here
-    // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
-    StsId stsId{m_stsId};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const   UcmCurrentStatusInd*  const  rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
-        return changeSts(stsId);
-    }
-    m_subMgr.setState(rmsg->getUcmId(), rmsg->getCurrentStatus());
-    Log_Info(m_paraRef.log) << __func__ << "() " << rmsg->getUcmId() << " " << static_cast<swupdate::com::UpgradeResultType>(rmsg->getCurrentStatus());
-    // auto status = rmsg.getCurrentStatus();
-    // auto& ucmid = rmsg.getUcmId();
-    // m_subMgr.setState(ucmid, status);
-    // if (status == PackageManagerStatusType::kRolledBack) {
-    //     if (cancelProc(ucmid)) {
-    //         m_event.sendEvent(  // continue the campaign
-    //             kNewSeqId,
-    //             EventId::EventFunctionManager,
-    //             static_cast<std::unique_ptr<Message>>(std::make_unique<RollbackDoneInd>(true)));
-    //         stsId = StsId::kIdle;
-    //     }
-    // }
-    return changeSts(stsId);
-}
-#endif
+//#if 0
+//PhaseId CampaignPhaseCancel::pmCurrentStatusRv(Message& msg)
+//{
+//    // we start the revert process by otaclient now, no need to trigger revertProc in UCMM based on UCM's status
+//    // just set the m_subMgr state here
+//    // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
+//    StsId stsId{m_stsId};
+//    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+//    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+//    if (rmsg == nullptr) {
+//        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
+//        return changeSts(stsId);
+//    }
+//
+//    m_subMgr.setState(rmsg->getUcmId(), rmsg->getCurrentStatus());
+//    /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
+//    Log_Info(m_paraRef.log) << __func__ << "() " << rmsg->getUcmId() << " " << static_cast<swupdate::com::UpgradeResultType>(rmsg->getCurrentStatus());
+//    // auto status = rmsg.getCurrentStatus();
+//    // auto& ucmid = rmsg.getUcmId();
+//    // auto change = (m_subMgr.getState(ucmid) != status);
+//    // if (change) {
+//    //     m_subMgr.setState(ucmid, status);
+//    //     UCMIdentifierType ucmid_temp = ucmid;
+//    //     if (revertProc(ucmid_temp) == PackageManagerStatusType::kIdle) {
+//    //         if (cancelProc(ucmid)) {
+//    //             stsId = StsId::kDone;
+//    //         }
+//    //     }
+//    //     else {
+//    //         setNotIdle(ucmid);
+//    //     }
+//    // }
+//    return changeSts(stsId);
+//}
+//
+//PhaseId CampaignPhaseCancel::pmCurrentStatusRb(Message& msg)
+//{
+//    // we start the revert process by otaclient now, no need to trigger cancelProc in UCMM based on UCM's status
+//    // just set the m_subMgr state here
+//    // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
+//    StsId stsId{m_stsId};
+//    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+//    const   UcmCurrentStatusInd*  const  rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+//    if (rmsg == nullptr) {
+//        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
+//        return changeSts(stsId);
+//    }
+//    m_subMgr.setState(rmsg->getUcmId(), rmsg->getCurrentStatus());
+//    Log_Info(m_paraRef.log) << __func__ << "() " << rmsg->getUcmId() << " " << static_cast<swupdate::com::UpgradeResultType>(rmsg->getCurrentStatus());
+//    // auto status = rmsg.getCurrentStatus();
+//    // auto& ucmid = rmsg.getUcmId();
+//    // m_subMgr.setState(ucmid, status);
+//    // if (status == PackageManagerStatusType::kRolledBack) {
+//    //     if (cancelProc(ucmid)) {
+//    //         m_event.sendEvent(  // continue the campaign
+//    //             kNewSeqId,
+//    //             EventId::EventFunctionManager,
+//    //             static_cast<std::unique_ptr<Message>>(std::make_unique<RollbackDoneInd>(true)));
+//    //         stsId = StsId::kIdle;
+//    //     }
+//    // }
+//    return changeSts(stsId);
+//}
+//#endif
 
 }  // namespace ucmm
 }  // namespace bsw

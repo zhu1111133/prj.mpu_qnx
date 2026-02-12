@@ -290,7 +290,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -321,7 +321,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_emmc_controller_introduce_en.html" class="md-nav__link">15.2.1. Controller</a>
+      <a href="j6_sysdev_storage_emmc_controller_introduce_en.html" class="md-nav__link">15.2.1. Controller Introduction</a>
       
     
     </li>
@@ -407,6 +407,27 @@
       <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -435,6 +456,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -506,9 +534,9 @@
 <h1 id="j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-lifecycle-reliability-en--page-root"><span class="section-number">15.2.6. </span>eMMC Reliability Assessment (Lifetime Analysis)<a class="headerlink" href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-lifecycle-reliability-en--page-root" title="Link to this heading">¶</a></h1>
 <ul>
 <li><p>Due to differences in wear-leveling algorithms among eMMC manufacturers, the lifetime of eMMC depends on the specific model and needs to be evaluated based on the corresponding eMMC specifications.</p></li>
-<li><p>During actual operation, you can check the eMMC register <cite>ext_csd[269-268]</cite> to view the current percentage of lifetime usage as defined by the protocol.</p></li>
-<li><p>Additionally, you can check <cite>ext_csd[301-270]</cite> for manufacturer-defined health reports.</p></li>
-<li><p><strong>Estimating eMMC Usage Time:</strong> Based on the manufacturer-provided lifetime equivalent size (TBW, similar to the definition used for commercial SSD), you can estimate the equivalent usable time for a unit amount of data written (<cite>unit_t_write</cite>). TBW represents the total amount of data that can be written to the eMMC under the manufacturer’s wear-leveling algorithm. The eMMC usage time (<cite>life_t</cite>) can be calculated as follows:</p>
+<li><p>During actual operation, you can check the eMMC register ext_csd[269-268] to view the current percentage of lifetime usage as defined by the protocol.</p></li>
+<li><p>Additionally, you can check ext_csd[301-270] for manufacturer-defined health reports.</p></li>
+<li><p>Estimating eMMC Usage Time: Based on the manufacturer-provided lifetime equivalent size (TBW, similar to the definition used for commercial SSD), you can estimate the equivalent usable time for a unit amount of data written (unit_t_write). TBW represents the total amount of data that can be written to the eMMC under the manufacturer’s wear-leveling algorithm. The eMMC usage time (life_t) can be calculated as follows:</p>
 <p>life_t = TBW / unit_t_write</p>
 </li>
 </ul>
@@ -561,7 +589,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

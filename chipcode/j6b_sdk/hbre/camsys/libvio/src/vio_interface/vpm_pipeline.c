@@ -1244,7 +1244,7 @@ void vio_pipeline_destroy(hb_vio_pipeline_t *pipeline)
 	if (pipeline != NULL) {
 		(void)pthread_mutex_destroy(&pipeline->pipeline_lock);
 		vio_pipeline_entity_destroy(pipeline);
-		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free((void *)pipeline); /*PRQA S 5118*/
 	}
 }
@@ -1358,7 +1358,7 @@ static int32_t vio_src_buf_info_get(buffer_mgr_t * fb_src_mgr, hbn_buf_info_t* b
 	buf_node_t *fb_buf_node;
 
 	if (fb_src_mgr != NULL) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		fb_buf_node = (buf_node_t *)fb_src_mgr->buf_nodes;
 		buf_info->buf_num = (int32_t)fb_src_mgr->num_buffers;
 		buf_info->buf_type = (uint32_t)HB_MEM_BUFFER_TYPE_GRAPHIC;

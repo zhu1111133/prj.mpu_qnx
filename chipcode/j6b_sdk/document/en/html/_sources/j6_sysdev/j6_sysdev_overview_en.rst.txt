@@ -9,7 +9,7 @@ The J6X system software consists of four components:
 3. BPU firmware software
 4. VDSP firmware software
 
-The system software block diagram is shown below: 
+The system software block diagram is shown below:
 
 .. image:: ./media_en/image_arch_j6b.png
     :class: img-zoomable
