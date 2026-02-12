@@ -27,6 +27,9 @@
 #include "componentParameterRef.hpp"
 #include "vehiclepackage.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -97,17 +100,17 @@ private:
     /// \details A map with sequence id and counter is used for this
     void setSeqIdCnt(SeqId seqid);
 
-#if 0
-    /// \brief Function used to decrement a counter for same sequence id,
-    ///        which is then used for clustered messages
-    ///
-    /// \param[in] seqid base sequence ID
-    /// \return size - counter of sequence id usage - value from map
-    /// \details A map with sequence id and counter is used for this
-    int16_t getSeqIdCnt(SeqId seqid);
-
-    void cleanupLastUpdateStatus();
-#endif
+//#if 0
+//    /// \brief Function used to decrement a counter for same sequence id,
+//    ///        which is then used for clustered messages
+//    ///
+//    /// \param[in] seqid base sequence ID
+//    /// \return size - counter of sequence id usage - value from map
+//    /// \details A map with sequence id and counter is used for this
+//    int16_t getSeqIdCnt(SeqId seqid);
+//
+//    void cleanupLastUpdateStatus();
+//#endif
 
     /// \brief Function used to unset the map of UCM Subs that are not in
     ///        Idle state.
@@ -183,14 +186,14 @@ private:
     /// \return PhaseId - no change
     PhaseId pmCurrentStatusIdle(Message& msg);
 
-#if 0
-    /// \brief Function that sets the state of the associated UCM Sub with the message object.
-    ///        Current internal phase can be VehicleChecking or Finishing.
-    ///
-    /// \param[in] associated message object
-    /// \return changed state of the campaign
-    PhaseId pmCurrentStatus(Message& msg);
-#endif
+//#if 0
+//    /// \brief Function that sets the state of the associated UCM Sub with the message object.
+//    ///        Current internal phase can be VehicleChecking or Finishing.
+//    ///
+//    /// \param[in] associated message object
+//    /// \return changed state of the campaign
+//    PhaseId pmCurrentStatus(Message& msg);
+//#endif
 
     /// \brief Retrieves the approval of human and checks the safety states.
     ///
@@ -269,7 +272,7 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseActivate::StsId& stsId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseActivate::StsId, String> stsMapStr =
+    static Map<CampaignPhaseActivate::StsId, String> stsMapStr = // PRQA S 2336 # Enum-to-string lookup table, static for performance.
         {
             {CampaignPhaseActivate::StsId::kIdle, "kIdle"},
             {CampaignPhaseActivate::StsId::kApproving, "kApproving"},

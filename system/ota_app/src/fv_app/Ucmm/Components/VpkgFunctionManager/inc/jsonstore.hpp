@@ -26,6 +26,10 @@
 
 #include "configstorer.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -34,7 +38,7 @@ namespace ucmm
 {
 namespace mnf_parser
 {
-constexpr static const std::uint32_t MAXIMUM_CALLER_DEEPNESS = 32U;
+constexpr const std::uint32_t MAXIMUM_CALLER_DEEPNESS = 32U;
 
 ///
 /// \brief Class for parsing the Vehicle package manifest
@@ -289,26 +293,26 @@ private:
         return true;
     }
 
-#if 0 
-    /// \brief check if a bit of given bitmask was set before
-    /// \param[in] mask : mask
-    /// \return true : at least one bit of the mask was set in m_parsed_mask before
-    ///
-    inline bool check_set_before(const std::uint32_t mask) const noexcept
-    {
-        return (m_parsed_mask & mask) != 0U;
-    }
-
-    /// \brief check if all bits of a given bitmask was set
-    /// \param[in] required_mask : mask bits that have to be set
-    /// \param[in] optional_mask : mask bits that can be set or not
-    /// \return true -> all bits of "required_mask" are set
-    ///
-    inline bool check_parsed_mask(const std::uint32_t required_mask, const std::uint32_t optional_mask = 0U) const noexcept
-    {
-        return ((m_parsed_mask & (~(optional_mask))) == required_mask);
-    }
-#endif
+//#if 0 
+//    /// \brief check if a bit of given bitmask was set before
+//    /// \param[in] mask : mask
+//    /// \return true : at least one bit of the mask was set in m_parsed_mask before
+//    ///
+//    inline bool check_set_before(const std::uint32_t mask) const noexcept
+//    {
+//        return (m_parsed_mask & mask) != 0U;
+//    }
+//
+//    /// \brief check if all bits of a given bitmask was set
+//    /// \param[in] required_mask : mask bits that have to be set
+//    /// \param[in] optional_mask : mask bits that can be set or not
+//    /// \return true -> all bits of "required_mask" are set
+//    ///
+//    inline bool check_parsed_mask(const std::uint32_t required_mask, const std::uint32_t optional_mask = 0U) const noexcept
+//    {
+//        return ((m_parsed_mask & (~(optional_mask))) == required_mask);
+//    }
+//#endif
 
     static String toString(ParserState value);
 };

@@ -25,6 +25,10 @@
 #include "aratypesconvert_vpkg.hpp"
 #include "ara/core/variant.h"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -407,157 +411,157 @@ Future<VpmRollbackOutput> UCMMProvider::Rollback()
     return f;
 }
 
-#if 0
-void UCMMProvider::resSwPackageInventory(Message& msg)
-{
-    STUB;
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-       const    VpmSwPackageInventoryRes*   const vpmres = dynamic_cast<VpmSwPackageInventoryRes*>(&msg);
-        if (vpmres != nullptr) {
-            SwPackageInventoryOutput out;
-            out.RequiredSoftwarePackages = swupdate::utl::vectorTypeConvert<ARATypes::SwNameVersionVectorType, SwNameVersionVectorType>(vpmres->GetRequiredSwps(), &swNameVersionTypeConvert2AraCom);
-
-            auto pr = safeMapAt(vpmres->getSeqId());
-            ara::core::Promise<SwPackageInventoryOutput>* const p = pr.get<ara::core::Promise<SwPackageInventoryOutput>>();
-            if (p != nullptr) {
-                p->set_value(out);
-                safeMapErase(vpmres->getSeqId());
-            }
-            else {
-                Log_Error(m_paraRef.log) << "[ UCMM ] resSwPackageInventory : nullptr value";
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not VpmSwPackageInventoryRes msg";
-        }
-    }
-    else {
-        auto pr = safeMapAt(msg.getSeqId());
-        ara::core::Promise<SwPackageInventoryOutput>* const p = pr.get<ara::core::Promise<SwPackageInventoryOutput>>();
-        if (p != nullptr) {
-            //p->SetError(msg.getErrCode());
-            safeMapErase(msg.getSeqId());
-        }
-        else {
-            Log_Error(m_paraRef.log) << "[ UCMM ] resSwPackageInventory : nullptr value";
-        }
-    }
-}
-
-void UCMMProvider::resGetSwClusterInfo(Message& msg)
-{
-    STUB;
-    if (!msg.isError()) {
-        VpmGetSwClusterInfoRes& vpmres = static_cast<VpmGetSwClusterInfoRes&>(msg);
-        GetSwClusterInfoOutput out;
-        out.swcluster_info = swupdate::utl::vectorTypeConvert<ARATypes::SwClusterInfoVectorType, SwClusterInfoVectorType>(vpmres.getSwInfo(), &swClusterInfoTypeConvert2AraCom);
-
-        auto pr = safeMapAt(vpmres.getSeqId());
-        ara::core::Promise<GetSwClusterInfoOutput>* const p = pr.get<ara::core::Promise<GetSwClusterInfoOutput>>();
-        if (nullptr != p) {
-            p->set_value(out);
-            safeMapErase(vpmres.getSeqId());
-        }
-        else {
-            Log_Error(m_paraRef.log) << "[ UCMM ] resGetSwClusterInfo : nullptr value";
-        }
-    }
-    else {
-        auto pr = safeMapAt(msg.getSeqId());
-        ara::core::Promise<GetSwClusterInfoOutput>* const p = pr.get<ara::core::Promise<GetSwClusterInfoOutput>>();
-        if (nullptr != p) {
-            //p->SetError(msg.getErrCode());
-            safeMapErase(msg.getSeqId());
-        }
-        else {
-            Log_Error(m_paraRef.log) << "[ UCMM ] resGetSwClusterInfo : nullptr value";
-        }
-    }
-}
-
-void UCMMProvider::resGetSwPackages(Message& msg)
-{
-    STUB;
-    if (!msg.isError()) {
-        VpmGetSwPackagesRes& vpmres = static_cast<VpmGetSwPackagesRes&>(msg);
-        GetSwPackagesOutput out;
-        out.swpackage_info = swupdate::utl::vectorTypeConvert<ARATypes::SwPackageInfoVectorType, SwPackageInfoVectorType>(vpmres.getSwInfo(), &swPackageInfoTypeConvert2AraCom);
-
-        auto pr = safeMapAt(vpmres.getSeqId());
-        ara::core::Promise<GetSwPackagesOutput>* const p = pr.get<ara::core::Promise<GetSwPackagesOutput>>();
-        if (nullptr != p) {
-            p->set_value(out);
-            safeMapErase(vpmres.getSeqId());
-        }
-        else {
-            Log_Error(m_paraRef.log) << "[ UCMM ] resGetSwPackages : nullptr value";
-        }
-    }
-    else {
-        auto pr = safeMapAt(msg.getSeqId());
-        ara::core::Promise<GetSwPackagesOutput>* const p = pr.get<ara::core::Promise<GetSwPackagesOutput>>();
-        if (nullptr != p) {
-            // //p->SetError(msg.getErrCode());
-            safeMapErase(msg.getSeqId());
-        }
-        else {
-            Log_Error(m_paraRef.log) << "[ UCMM ] resGetSwPackages : nullptr value";
-        }
-    }
-}
-
-void UCMMProvider::resAllowCampaign(Message& msg)
-{
-    STUB;
-    VpmAllowCampaignOutput out{ApplicationErrorType::Ok};
-    if (!msg.isError()) {
-        //VpmAllowCampaignRes& vpmres = static_cast<VpmAllowCampaignRes&>(msg);
-    }
-    else {
-        out.error_code = static_cast<ApplicationErrorType>(msg.getErrCode());
-    }
-
-    auto pr = safeMapAt(msg.getSeqId());
-    ara::core::Promise<VpmAllowCampaignOutput>* const p = pr.get<ara::core::Promise<VpmAllowCampaignOutput>>();
-    if (nullptr != p) {
-        p->set_value(out);
-        safeMapErase(msg.getSeqId());
-    }
-    else {
-        Log_Error(m_paraRef.log) << "[ UCMM ] resAllowCampaign : nullptr value";
-    }
-}
-
-void UCMMProvider::resCancelCampaign(Message& msg)
-{
-    STUB;
-    if (!msg.isError()) {
-        VpmCancelCampaignRes& Vpmres = static_cast<VpmCancelCampaignRes&>(msg);
-        VpmCancelCampaignOutput out{ApplicationErrorType::Ok};
-        auto pr = safeMapAt(Vpmres.getSeqId());
-        ara::core::Promise<VpmCancelCampaignOutput>* const p = pr.get<ara::core::Promise<VpmCancelCampaignOutput>>();
-        if (nullptr != p) {
-            p->set_value(out);
-            safeMapErase(Vpmres.getSeqId());
-        }
-        else {
-            Log_Error(m_paraRef.log) << "[ UCMM ] resCancelCampaign : nullptr value";
-        }
-    }
-    else {
-        auto pr = safeMapAt(msg.getSeqId());
-        ara::core::Promise<VpmCancelCampaignOutput>* const p = pr.get<ara::core::Promise<VpmCancelCampaignOutput>>();
-        if (nullptr != p) {
-            //p->SetError(msg.getErrCode());
-            safeMapErase(msg.getSeqId());
-        }
-        else {
-            Log_Error(m_paraRef.log) << "[ UCMM ] resCancelCampaign : nullptr value";
-        }
-    }
-}
-#endif
+//#if 0
+//void UCMMProvider::resSwPackageInventory(Message& msg)
+//{
+//    STUB;
+//    if (!msg.isError()) {
+//        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+//       const    VpmSwPackageInventoryRes*   const vpmres = dynamic_cast<VpmSwPackageInventoryRes*>(&msg);
+//        if (vpmres != nullptr) {
+//            SwPackageInventoryOutput out;
+//            out.RequiredSoftwarePackages = swupdate::utl::vectorTypeConvert<ARATypes::SwNameVersionVectorType, SwNameVersionVectorType>(vpmres->GetRequiredSwps(), &swNameVersionTypeConvert2AraCom);
+//
+//            auto pr = safeMapAt(vpmres->getSeqId());
+//            ara::core::Promise<SwPackageInventoryOutput>* const p = pr.get<ara::core::Promise<SwPackageInventoryOutput>>();
+//            if (p != nullptr) {
+//                p->set_value(out);
+//                safeMapErase(vpmres->getSeqId());
+//            }
+//            else {
+//                Log_Error(m_paraRef.log) << "[ UCMM ] resSwPackageInventory : nullptr value";
+//            }
+//        }
+//        else {
+//            Log_Warn(m_paraRef.log) << "not VpmSwPackageInventoryRes msg";
+//        }
+//    }
+//    else {
+//        auto pr = safeMapAt(msg.getSeqId());
+//        ara::core::Promise<SwPackageInventoryOutput>* const p = pr.get<ara::core::Promise<SwPackageInventoryOutput>>();
+//        if (p != nullptr) {
+//            //p->SetError(msg.getErrCode());
+//            safeMapErase(msg.getSeqId());
+//        }
+//        else {
+//            Log_Error(m_paraRef.log) << "[ UCMM ] resSwPackageInventory : nullptr value";
+//        }
+//    }
+//}
+//
+//void UCMMProvider::resGetSwClusterInfo(Message& msg)
+//{
+//    STUB;
+//    if (!msg.isError()) {
+//        VpmGetSwClusterInfoRes& vpmres = static_cast<VpmGetSwClusterInfoRes&>(msg);
+//        GetSwClusterInfoOutput out;
+//        out.swcluster_info = swupdate::utl::vectorTypeConvert<ARATypes::SwClusterInfoVectorType, SwClusterInfoVectorType>(vpmres.getSwInfo(), &swClusterInfoTypeConvert2AraCom);
+//
+//        auto pr = safeMapAt(vpmres.getSeqId());
+//        ara::core::Promise<GetSwClusterInfoOutput>* const p = pr.get<ara::core::Promise<GetSwClusterInfoOutput>>();
+//        if (nullptr != p) {
+//            p->set_value(out);
+//            safeMapErase(vpmres.getSeqId());
+//        }
+//        else {
+//            Log_Error(m_paraRef.log) << "[ UCMM ] resGetSwClusterInfo : nullptr value";
+//        }
+//    }
+//    else {
+//        auto pr = safeMapAt(msg.getSeqId());
+//        ara::core::Promise<GetSwClusterInfoOutput>* const p = pr.get<ara::core::Promise<GetSwClusterInfoOutput>>();
+//        if (nullptr != p) {
+//            //p->SetError(msg.getErrCode());
+//            safeMapErase(msg.getSeqId());
+//        }
+//        else {
+//            Log_Error(m_paraRef.log) << "[ UCMM ] resGetSwClusterInfo : nullptr value";
+//        }
+//    }
+//}
+//
+//void UCMMProvider::resGetSwPackages(Message& msg)
+//{
+//    STUB;
+//    if (!msg.isError()) {
+//        VpmGetSwPackagesRes& vpmres = static_cast<VpmGetSwPackagesRes&>(msg);
+//        GetSwPackagesOutput out;
+//        out.swpackage_info = swupdate::utl::vectorTypeConvert<ARATypes::SwPackageInfoVectorType, SwPackageInfoVectorType>(vpmres.getSwInfo(), &swPackageInfoTypeConvert2AraCom);
+//
+//        auto pr = safeMapAt(vpmres.getSeqId());
+//        ara::core::Promise<GetSwPackagesOutput>* const p = pr.get<ara::core::Promise<GetSwPackagesOutput>>();
+//        if (nullptr != p) {
+//            p->set_value(out);
+//            safeMapErase(vpmres.getSeqId());
+//        }
+//        else {
+//            Log_Error(m_paraRef.log) << "[ UCMM ] resGetSwPackages : nullptr value";
+//        }
+//    }
+//    else {
+//        auto pr = safeMapAt(msg.getSeqId());
+//        ara::core::Promise<GetSwPackagesOutput>* const p = pr.get<ara::core::Promise<GetSwPackagesOutput>>();
+//        if (nullptr != p) {
+//            // //p->SetError(msg.getErrCode());
+//            safeMapErase(msg.getSeqId());
+//        }
+//        else {
+//            Log_Error(m_paraRef.log) << "[ UCMM ] resGetSwPackages : nullptr value";
+//        }
+//    }
+//}
+//
+//void UCMMProvider::resAllowCampaign(Message& msg)
+//{
+//    STUB;
+//    VpmAllowCampaignOutput out{ApplicationErrorType::Ok};
+//    if (!msg.isError()) {
+//        //VpmAllowCampaignRes& vpmres = static_cast<VpmAllowCampaignRes&>(msg);
+//    }
+//    else {
+//        out.error_code = static_cast<ApplicationErrorType>(msg.getErrCode());
+//    }
+//
+//    auto pr = safeMapAt(msg.getSeqId());
+//    ara::core::Promise<VpmAllowCampaignOutput>* const p = pr.get<ara::core::Promise<VpmAllowCampaignOutput>>();
+//    if (nullptr != p) {
+//        p->set_value(out);
+//        safeMapErase(msg.getSeqId());
+//    }
+//    else {
+//        Log_Error(m_paraRef.log) << "[ UCMM ] resAllowCampaign : nullptr value";
+//    }
+//}
+//
+//void UCMMProvider::resCancelCampaign(Message& msg)
+//{
+//    STUB;
+//    if (!msg.isError()) {
+//        VpmCancelCampaignRes& Vpmres = static_cast<VpmCancelCampaignRes&>(msg);
+//        VpmCancelCampaignOutput out{ApplicationErrorType::Ok};
+//        auto pr = safeMapAt(Vpmres.getSeqId());
+//        ara::core::Promise<VpmCancelCampaignOutput>* const p = pr.get<ara::core::Promise<VpmCancelCampaignOutput>>();
+//        if (nullptr != p) {
+//            p->set_value(out);
+//            safeMapErase(Vpmres.getSeqId());
+//        }
+//        else {
+//            Log_Error(m_paraRef.log) << "[ UCMM ] resCancelCampaign : nullptr value";
+//        }
+//    }
+//    else {
+//        auto pr = safeMapAt(msg.getSeqId());
+//        ara::core::Promise<VpmCancelCampaignOutput>* const p = pr.get<ara::core::Promise<VpmCancelCampaignOutput>>();
+//        if (nullptr != p) {
+//            //p->SetError(msg.getErrCode());
+//            safeMapErase(msg.getSeqId());
+//        }
+//        else {
+//            Log_Error(m_paraRef.log) << "[ UCMM ] resCancelCampaign : nullptr value";
+//        }
+//    }
+//}
+//#endif
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resTransferStart(Message& msg)
@@ -573,7 +577,7 @@ void UCMMProvider::resTransferStart(Message& msg)
             auto pr = safeMapAt(vpmres->getSeqId());
             //ara::core::Promise<TransferStartOutput>* const p = pr.get<ara::core::Promise<TransferStartOutput>>();
 
-            auto* p = &ara::core::get<ara::core::Promise<TransferStartOutput, ara::core::ErrorCode>>(pr);
+            auto* const p = &ara::core::get<ara::core::Promise<TransferStartOutput, ara::core::ErrorCode>>(pr);
             if (p != nullptr) {
                 p->set_value(out);
                 safeMapErase(vpmres->getSeqId());
@@ -589,7 +593,7 @@ void UCMMProvider::resTransferStart(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<TransferStartOutput>* const p = pr.get<ara::core::Promise<TransferStartOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<TransferStartOutput, ara::core::ErrorCode>>(pr);        
+        auto* const p = &ara::core::get<ara::core::Promise<TransferStartOutput, ara::core::ErrorCode>>(pr);        
         if (p != nullptr) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -613,7 +617,7 @@ void UCMMProvider::resTransferVehiclePackage(Message& msg)
             out.block_size = kVpkgBlockSize;
             auto pr = safeMapAt(vpmres->getSeqId());
 	    //ara::core::Promise<TransferVehiclePackageOutput>* const p = pr.get<ara::core::Promise<TransferVehiclePackageOutput>>();
-            auto* p = &ara::core::get<ara::core::Promise<TransferVehiclePackageOutput, ara::core::ErrorCode>>(pr);    
+            auto* const p = &ara::core::get<ara::core::Promise<TransferVehiclePackageOutput, ara::core::ErrorCode>>(pr);    
             if (p != nullptr) {
                 p->set_value(out);
                 safeMapErase(vpmres->getSeqId());
@@ -629,7 +633,7 @@ void UCMMProvider::resTransferVehiclePackage(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<TransferVehiclePackageOutput>* const p = pr.get<ara::core::Promise<TransferVehiclePackageOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<TransferVehiclePackageOutput, ara::core::ErrorCode>>(pr);    
+        auto* const p = &ara::core::get<ara::core::Promise<TransferVehiclePackageOutput, ara::core::ErrorCode>>(pr);    
         if (p != nullptr) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -659,7 +663,7 @@ void UCMMProvider::resTransferData(const Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<TransferDataOutput>* const p = pr.get<ara::core::Promise<TransferDataOutput>>();
-    auto* p = &ara::core::get<ara::core::Promise<TransferDataOutput, ara::core::ErrorCode>>(pr);    
+    auto* const p = &ara::core::get<ara::core::Promise<TransferDataOutput, ara::core::ErrorCode>>(pr);    
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -687,7 +691,7 @@ void UCMMProvider::resTransferExit(const Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<TransferExitOutput>* const p = pr.get<ara::core::Promise<TransferExitOutput>>();
-    auto* p = &ara::core::get<ara::core::Promise<TransferExitOutput, ara::core::ErrorCode>>(pr);    
+    auto* const p = &ara::core::get<ara::core::Promise<TransferExitOutput, ara::core::ErrorCode>>(pr);    
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -697,59 +701,59 @@ void UCMMProvider::resTransferExit(const Message& msg)
     }
 }
 
-#if 0
-void UCMMProvider::resDeleteTransfer(Message& msg)
-{
-    STUB;
-    DeleteTransferOutput out{ApplicationErrorType::Ok};
-    if (!msg.isError()) {
-        //VpmDeleteTransferRes& vpmres = static_cast<VpmDeleteTransferRes&>(msg);
-        Log_Debug(m_paraRef.log) << __func__ << " delete transfer ok";
-    }
-    else {
-        //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
-        // workaround: set error code to the DeleteTransferOutput, otaclient checks the Value is ApplicationErrorType::Ok or not
-        //p->SetError(msg.getErrCode());
-        out.error_code = static_cast<ApplicationErrorType>(msg.getErrCode());
-    }
-
-    auto pr = safeMapAt(msg.getSeqId());
-    ara::core::Promise<DeleteTransferOutput>* const p = pr.get<ara::core::Promise<DeleteTransferOutput>>();
-    if (nullptr != p) {
-        p->set_value(out);
-        safeMapErase(msg.getSeqId());
-    }
-    else {
-        Log_Error(m_paraRef.log) << "[ UCMM ] resDeleteTransfer, This error will block the Response  : nullptr value";
-    }
-}
-
-void UCMMProvider::resCancel(Message& msg)
-{
-    STUB;
-    CancelOutput out{ApplicationErrorType::Ok};
-    if (!msg.isError()) {
-        //VpmCancelRes& vpmres = static_cast<VpmCancelRes&>(msg);
-        Log_Debug(m_paraRef.log) << __func__ << " cancel ok";
-    }
-    else {
-        //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
-        // workaround: set error code to the CancelOutput, otaclient checks the Value is ApplicationErrorType::Ok or not
-        //p->SetError(msg.getErrCode());
-        out.error_code = static_cast<ApplicationErrorType>(msg.getErrCode());
-    }
-
-    auto pr = safeMapAt(msg.getSeqId());
-    ara::core::Promise<CancelOutput>* const p = pr.get<ara::core::Promise<CancelOutput>>();
-    if (nullptr != p) {
-        p->set_value(out);
-        safeMapErase(msg.getSeqId());
-    }
-    else {
-        Log_Error(m_paraRef.log) << "[ UCMM ] resCancel, This error will block the Response  : nullptr value";
-    }
-}
-#endif
+//#if 0
+//void UCMMProvider::resDeleteTransfer(Message& msg)
+//{
+//    STUB;
+//    DeleteTransferOutput out{ApplicationErrorType::Ok};
+//    if (!msg.isError()) {
+//        //VpmDeleteTransferRes& vpmres = static_cast<VpmDeleteTransferRes&>(msg);
+//        Log_Debug(m_paraRef.log) << __func__ << " delete transfer ok";
+//    }
+//    else {
+//        //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
+//        // workaround: set error code to the DeleteTransferOutput, otaclient checks the Value is ApplicationErrorType::Ok or not
+//        //p->SetError(msg.getErrCode());
+//        out.error_code = static_cast<ApplicationErrorType>(msg.getErrCode());
+//    }
+//
+//    auto pr = safeMapAt(msg.getSeqId());
+//    ara::core::Promise<DeleteTransferOutput>* const p = pr.get<ara::core::Promise<DeleteTransferOutput>>();
+//    if (nullptr != p) {
+//        p->set_value(out);
+//        safeMapErase(msg.getSeqId());
+//    }
+//    else {
+//        Log_Error(m_paraRef.log) << "[ UCMM ] resDeleteTransfer, This error will block the Response  : nullptr value";
+//    }
+//}
+//
+//void UCMMProvider::resCancel(Message& msg)
+//{
+//    STUB;
+//    CancelOutput out{ApplicationErrorType::Ok};
+//    if (!msg.isError()) {
+//        //VpmCancelRes& vpmres = static_cast<VpmCancelRes&>(msg);
+//        Log_Debug(m_paraRef.log) << __func__ << " cancel ok";
+//    }
+//    else {
+//        //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
+//        // workaround: set error code to the CancelOutput, otaclient checks the Value is ApplicationErrorType::Ok or not
+//        //p->SetError(msg.getErrCode());
+//        out.error_code = static_cast<ApplicationErrorType>(msg.getErrCode());
+//    }
+//
+//    auto pr = safeMapAt(msg.getSeqId());
+//    ara::core::Promise<CancelOutput>* const p = pr.get<ara::core::Promise<CancelOutput>>();
+//    if (nullptr != p) {
+//        p->set_value(out);
+//        safeMapErase(msg.getSeqId());
+//    }
+//    else {
+//        Log_Error(m_paraRef.log) << "[ UCMM ] resCancel, This error will block the Response  : nullptr value";
+//    }
+//}
+//#endif
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resGetCampaignHistory(Message& msg)
@@ -765,7 +769,7 @@ void UCMMProvider::resGetCampaignHistory(Message& msg)
 
         auto pr = safeMapAt(vpmres->getSeqId());
         //ara::core::Promise<VpmGetCampaignHistoryOutput>* const p = pr.get<ara::core::Promise<VpmGetCampaignHistoryOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<VpmGetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);    
+        auto* const p = &ara::core::get<ara::core::Promise<VpmGetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);    
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(vpmres->getSeqId());
@@ -777,7 +781,7 @@ void UCMMProvider::resGetCampaignHistory(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<VpmGetCampaignHistoryOutput>* const p = pr.get<ara::core::Promise<VpmGetCampaignHistoryOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<VpmGetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);         
+        auto* const p = &ara::core::get<ara::core::Promise<VpmGetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);         
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -857,7 +861,7 @@ void UCMMProvider::resGetUpgradeResult(Message& msg)
 
             auto pr = safeMapAt(vpmres->getSeqId());
             //ara::core::Promise<VpmGetUpgradeResultOutput>* const p = pr.get<ara::core::Promise<VpmGetUpgradeResultOutput>>();
-            auto* p = &ara::core::get<ara::core::Promise<VpmGetUpgradeResultOutput, ara::core::ErrorCode>>(pr);            
+            auto* const p = &ara::core::get<ara::core::Promise<VpmGetUpgradeResultOutput, ara::core::ErrorCode>>(pr);            
             if (nullptr != p) {
                 p->set_value(out);
                 safeMapErase(vpmres->getSeqId());
@@ -873,7 +877,7 @@ void UCMMProvider::resGetUpgradeResult(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<VpmGetUpgradeResultOutput>* const p = pr.get<ara::core::Promise<VpmGetUpgradeResultOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<VpmGetUpgradeResultOutput, ara::core::ErrorCode>>(pr);       
+        auto* const p = &ara::core::get<ara::core::Promise<VpmGetUpgradeResultOutput, ara::core::ErrorCode>>(pr);       
 
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
@@ -903,7 +907,7 @@ void UCMMProvider::resActivate(const Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<VpmActivateOutput>* const p = pr.get<ara::core::Promise<VpmActivateOutput>>();
-    auto* p = &ara::core::get<ara::core::Promise<VpmActivateOutput, ara::core::ErrorCode>>(pr);     
+    auto* const p = &ara::core::get<ara::core::Promise<VpmActivateOutput, ara::core::ErrorCode>>(pr);     
 
     if (nullptr != p) {
         p->set_value(out);
@@ -932,7 +936,7 @@ void UCMMProvider::resFinish(const Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<VpmFinishOutput>* const p = pr.get<ara::core::Promise<VpmFinishOutput>>();
-    auto* p = &ara::core::get<ara::core::Promise<VpmFinishOutput, ara::core::ErrorCode>>(pr); 
+    auto* const p = &ara::core::get<ara::core::Promise<VpmFinishOutput, ara::core::ErrorCode>>(pr); 
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -961,7 +965,7 @@ void UCMMProvider::resRevert(const Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<VpmRevertOutput>* const p = pr.get<ara::core::Promise<VpmRevertOutput>>();
-    auto* p = &ara::core::get<ara::core::Promise<VpmRevertOutput, ara::core::ErrorCode>>(pr);          
+    auto* const p = &ara::core::get<ara::core::Promise<VpmRevertOutput, ara::core::ErrorCode>>(pr);          
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -989,7 +993,7 @@ void UCMMProvider::resRollback(const Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<VpmRollbackOutput>* const p = pr.get<ara::core::Promise<VpmRollbackOutput>>();
-    auto* p = &ara::core::get<ara::core::Promise<VpmRollbackOutput, ara::core::ErrorCode>>(pr);    
+    auto* const p = &ara::core::get<ara::core::Promise<VpmRollbackOutput, ara::core::ErrorCode>>(pr);    
 
     if (nullptr != p) {
         p->set_value(out);

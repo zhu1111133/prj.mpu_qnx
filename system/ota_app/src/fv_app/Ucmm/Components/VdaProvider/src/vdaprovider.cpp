@@ -24,6 +24,10 @@
 #include "message_vsm.hpp"
 #include "aratypesconvert_vdi.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace
 {
 ara::core::String toString(const SafetyConditionsVectorType& conditions)
@@ -299,7 +303,7 @@ void VdaProvider::resCancelCampaign(const Message& msg)
 
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<CancelCampaignOutput>* const p = pr.get<ara::core::Promise<CancelCampaignOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<CancelCampaignOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<CancelCampaignOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -312,7 +316,7 @@ void VdaProvider::resCancelCampaign(const Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<CancelCampaignOutput>* const p = pr.get<ara::core::Promise<CancelCampaignOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<CancelCampaignOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<CancelCampaignOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -332,7 +336,7 @@ void VdaProvider::resAllowCampaign(const Message& msg)
 
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<AllowCampaignOutput>* const p = pr.get<ara::core::Promise<AllowCampaignOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<AllowCampaignOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<AllowCampaignOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -345,7 +349,7 @@ void VdaProvider::resAllowCampaign(const Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<AllowCampaignOutput>* const p = pr.get<ara::core::Promise<AllowCampaignOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<AllowCampaignOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<AllowCampaignOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -406,7 +410,7 @@ void VdaProvider::resGetCampaignHistory(Message& msg)
 
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetCampaignHistoryOutput>* const p = pr.get<ara::core::Promise<GetCampaignHistoryOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<GetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<GetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -419,7 +423,7 @@ void VdaProvider::resGetCampaignHistory(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetCampaignHistoryOutput>* const p = pr.get<ara::core::Promise<GetCampaignHistoryOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<GetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<GetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -446,7 +450,7 @@ void VdaProvider::resGetSwClusterDescription(Message& msg)
         }
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwClusterDescriptionOutput>* const p = pr.get<ara::core::Promise<GetSwClusterDescriptionOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<GetSwClusterDescriptionOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<GetSwClusterDescriptionOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -459,7 +463,7 @@ void VdaProvider::resGetSwClusterDescription(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwClusterDescriptionOutput>* const p = pr.get<ara::core::Promise<GetSwClusterDescriptionOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<GetSwClusterDescriptionOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<GetSwClusterDescriptionOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -486,7 +490,7 @@ void VdaProvider::resGetSwPackageDescription(Message& msg)
         }
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwPackageDescriptionOutput>* const p = pr.get<ara::core::Promise<GetSwPackageDescriptionOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<GetSwPackageDescriptionOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<GetSwPackageDescriptionOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -499,7 +503,7 @@ void VdaProvider::resGetSwPackageDescription(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwPackageDescriptionOutput>* const p = pr.get<ara::core::Promise<GetSwPackageDescriptionOutput>>();
-        auto* p = &ara::core::get<ara::core::Promise<GetSwPackageDescriptionOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<GetSwPackageDescriptionOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -527,7 +531,7 @@ void VdaProvider::resGetSwTransferProgress(Message& msg)
 
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwTransferProgressOutputVda>* const p = pr.get<ara::core::Promise<GetSwTransferProgressOutputVda>>();
-        auto* p = &ara::core::get<ara::core::Promise<GetSwTransferProgressOutputVda, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<GetSwTransferProgressOutputVda, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -540,9 +544,9 @@ void VdaProvider::resGetSwTransferProgress(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwTransferProgressOutputVda>* const p = pr.get<ara::core::Promise<GetSwTransferProgressOutputVda>>();
-        auto* p = &ara::core::get<ara::core::Promise<GetSwTransferProgressOutputVda, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<GetSwTransferProgressOutputVda, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
-            constexpr GetSwTransferProgressOutputVda out{static_cast<unsigned char>(255)};
+            constexpr GetSwTransferProgressOutputVda out{static_cast<uint8_t>(255)};
             p->set_value(out);
 
             safeMapErase(msg.getSeqId());
@@ -570,7 +574,7 @@ void VdaProvider::resGetSwProcessProgress(Message& msg)
 
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwProcessProgressOutputVda>* const p = pr.get<ara::core::Promise<GetSwProcessProgressOutputVda>>();
-        auto* p = &ara::core::get<ara::core::Promise<GetSwProcessProgressOutputVda, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<GetSwProcessProgressOutputVda, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -583,9 +587,9 @@ void VdaProvider::resGetSwProcessProgress(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwProcessProgressOutputVda>* const p = pr.get<ara::core::Promise<GetSwProcessProgressOutputVda>>();
-        auto* p = &ara::core::get<ara::core::Promise<GetSwProcessProgressOutputVda, ara::core::ErrorCode>>(pr);
+        auto* const p = &ara::core::get<ara::core::Promise<GetSwProcessProgressOutputVda, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
-            constexpr GetSwProcessProgressOutputVda out{static_cast<unsigned char>(255)};
+            constexpr GetSwProcessProgressOutputVda out{static_cast<uint8_t>(255)};
             p->set_value(out);
 
             safeMapErase(msg.getSeqId());
