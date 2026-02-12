@@ -57,7 +57,7 @@
     secpolpush
 
 	#on -u 0 secpolgenerate -u -t 300
-    on -u 0 secpolgenerate -l -v
+    on -u 0 secpolgenerate -l -v     #monitoring,restricted,verbose,slog2 mode
 
 	on -T initrc_t hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
 
