@@ -217,21 +217,40 @@ public:
 
     Vector<UInt8> serialzeMsg() override
     {
+        std::ignore = setValue(startMSB);
+        std::ignore = setValue(startLSB);
+        std::ignore = setValue(diagIdByte1);
+        std::ignore = setValue(diagIdByte2);
         std::ignore = setValue(installStatus);
         std::ignore = setValue(installProgress);
+        std::ignore = setValue(stopMSB);
+        std::ignore = setValue(stopLSB);
         return Serialzers::serialzeMsg();
     }
 
     Vector<UInt8> getPayload() override
     {
+        std::ignore = setValue(startMSB);
+        std::ignore = setValue(startLSB);
+        std::ignore = setValue(diagIdByte1);
+        std::ignore = setValue(diagIdByte2);
         std::ignore = setValue(installStatus);
         std::ignore = setValue(installProgress);
+        std::ignore = setValue(stopMSB);
+        std::ignore = setValue(stopLSB);
         return UDSMessage::getPayload();
     }
 
 public:
+
+    UInt8 startMSB{0x2A};                  
+    UInt8 startLSB{0x2F};                 
+    UInt8 diagIdByte1{0x11};  
+    UInt8 diagIdByte2{0x3A};   
     UInt8 installStatus{0x02};
     UInt8 installProgress{0xFF};
+    UInt8 stopMSB{0x2F};                 
+    UInt8 stopLSB{0x2A};  
 };
 
 // install progress obtain

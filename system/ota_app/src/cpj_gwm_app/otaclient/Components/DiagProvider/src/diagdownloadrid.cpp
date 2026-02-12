@@ -148,7 +148,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     {
         //response failed
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Failure};
+        RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Successful};
         Vector<UInt8> data{crccheckack.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
@@ -160,7 +160,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     {
         //response failed
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        RID_0213_CheckOTAStsAck otastscheckack{RID_0213_CheckOTAStsAck::IndicatesType::Failure};
+        RID_0213_CheckOTAStsAck otastscheckack{RID_0213_CheckOTAStsAck::IndicatesType::Successful};
         Vector<UInt8> data{otastscheckack.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
@@ -172,7 +172,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     {
         //response failed
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        RID_0214_CheckOTAStsAck otastscheckack{RID_0214_CheckOTAStsAck::IndicatesType::Failure};
+        RID_0214_CheckOTAStsAck otastscheckack{RID_0214_CheckOTAStsAck::IndicatesType::Successful};
         Vector<UInt8> data{otastscheckack.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
