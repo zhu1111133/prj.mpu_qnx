@@ -358,17 +358,22 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         break;
     }
     case DID_F0A0_FOTA_STATUS: {
-        Log_Info(m_paraRef.log) << "F0A0 dummy logic";
-
-        DID_F0A0_FotaStatusReadAck l_DID_F0A0_FotaStatusReadAck{};
-        Vector<UInt8> data{l_DID_F0A0_FotaStatusReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        
-        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Info(m_paraRef.log) << "Read F0A0";
+        if (nullptr != m_providerPtr) {
+            auto l_diagF0A0Read = m_providerPtr->f_diagF0A0Read().get(); /*PRQA S 0469 ++*/
+            Vector<UInt8> data{l_diagF0A0Read.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+            Log_Trace(m_paraRef.log) << toString(data);
+        }
+        else {
+            Log_Error(m_paraRef.log) << "m_providerPtr is Null";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        }
         break;
     }
     case DID_F0A1_RESUME_FLAG_AND_ADDRESS: {
+
         Log_Info(m_paraRef.log) << "F0A1 dummy logic";
 
         DID_F0A1_ResumeFlagAndAddressReadAck l_DID_F0A1_ResumeFlagAndAddressReadAck{};
