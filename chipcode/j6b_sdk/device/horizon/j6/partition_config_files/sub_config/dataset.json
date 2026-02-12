@@ -2,9 +2,10 @@
 	"dataset_common": {
 		"components":[],		
 		"medium": "emmc",
-		"is_rootfs": true,
+		"is_rootfs": false,
 		"ota_is_update": false,
 		"part_type": "AB",
+		"img": "${PRODUCT_IMAGE_DIR}/dataset.img",
 		"size": "128m"
 	}
 }
