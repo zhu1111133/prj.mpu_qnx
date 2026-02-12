@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.12. </span>SPI User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -421,7 +421,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -477,7 +477,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -491,7 +491,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -503,6 +503,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -595,7 +602,7 @@
 <span id="spilimit"></span><h2 id="assumptions-and-limitations"><span class="section-number">3.12.2.1. </span>Assumptions and Limitations<a class="headerlink" href="#assumptions-and-limitations" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Comply with specification AUTOSAR4.4.0</p></li>
-<li><p>If the SPI uses DMA transmission, the following restrictions must be ensured:</p>
+<li><p>If SPI uses DMA transfer, the following limitations must be observed:</p>
 <ol class="arabic simple">
 <li><p>The transmission length needs to ensure 8-byte alignment. Otherwise, the data will cross the boundary.</p></li>
 <li><p>The buffer addresses for sending and receiving data must be aligned to 64 bytes.</p></li>
@@ -603,18 +610,20 @@
 </ol>
 </li>
 <li><p>Support SPI as a slave</p></li>
-<li><p>When the MCU’s SPI operates as a slave with a speed greater than 9M, only DMA mode can be used</p></li>
+<li><p>When the MCU side SPI is used as a slave, the rate is greater than 9M and only DMA mode can be used. It is recommended to use DMA mode.</p></li>
+<li><p>When an MCU operates as an SPI slave device, the communication clock is provided by the master device. Consequently, the slave must respond immediately to every data transfer request from the master. If using interrupt handling mode, it is necessary to ensure that the execution time of the SPI interrupt service program is sufficiently short. If the interrupt is blocked for too long and fails to process the data register in a timely manner, it will cause the receive buffer to overflow. Therefore, it is highly recommended to use the DMA transfer mode. This allows data to be moved automatically by hardware, thereby ensuring real-time communication and reliability.</p></li>
 <li><p>When the MCU’s SPI operates in 8-bit mode, it has the following limitations:</p>
 <ol class="arabic simple">
 <li><p>Maximum speed of 1 SPI parallel transceiver: 50M;</p></li>
 <li><p>Maximum speed of 2 SPI parallel transceivers: 33.3M;</p></li>
 </ol>
 </li>
-<li><p>The J6X spi peripheral supports only MSB;</p></li>
+<li><p>The J6X SPI peripheral supports only MSB;</p></li>
 <li><p>The SPI SpiCsPolarity and spitimeclk2c configurations are not supported. SpiCsPolarity defaults to active-low.</p></li>
 <li><p>After enabling the SPI SpiCsToggleEnable configuration,the CS pin will be pulled up after transferring a frame, and only the TRAILING mode is supported, not the LEADING mode.</p></li>
 <li><p>SPI DMA mode consumes lower CPU load compared to non DMA mode.</p></li>
-<li><p>When SPI sends data in non DMA mode, if the system load is relatively high, the SPI FIFO may not be written in time due to delayed SPI interrupt response, resulting in a brief pull-up of the CS pin. In this case, it is recommended to use DMA mode.</p></li>
+<li><p>When SPI uses non-DMA mode for data transmission, heavy system load may cause delayed SPI interrupt responses. This can result in untimely writes to the SPI FIFO, leading to brief de-assertion (pulling high) of the CS pin. DMA mode is recommended in such scenarios.</p></li>
+<li><p>If multiple Sequences asynchronously share the same SPI IP for transmission without defined completion order, queuing of Sequence transmissions may occur. This requires implementing critical section protection with interrupts disabled in the SchM_Spi.c file.</p></li>
 </ul>
 </section>
 <section id="dependencies">
@@ -640,28 +649,28 @@
 <li><p>McalCdd/Spi/inc/Spi_Lld.h</p></li>
 <li><p>McalCdd/Spi/src/Spi.c</p></li>
 <li><p>McalCdd/Spi/src/Spi_Lld.c</p></li>
-<li><p>McalCdd/Common/Register/Spi_Register.h</p></li>
+<li><p>McalCdd/Common/Register/inc/Spi_Register.h</p></li>
 <li><p>Platform/Schm/SchM_Spi.h</p></li>
 </ul>
 </li>
 <li><p>SPI Generated Files:</p>
 <ul>
-<li><p>Config/McalCdd/gen_xxx/inc/Spi_Cfg.h</p></li>
-<li><p>Config/McalCdd/gen_xxx/inc/Spi_PBcfg.h</p></li>
-<li><p>Config/McalCdd/gen_xxx/src/Spi_PBcfg.c</p></li>
+<li><p>Config/McalCdd/gen_xxx/Spi/inc/Spi_Cfg.h</p></li>
+<li><p>Config/McalCdd/gen_xxx/Spi/inc/Spi_PBcfg.h</p></li>
+<li><p>Config/McalCdd/gen_xxx/Spi/src/Spi_PBcfg.c</p></li>
 </ul>
 </li>
 </ul>
 </section>
 <section id="file-relationship-diagram">
 <h3 id="file-relationship-diagram"><span class="section-number">3.12.2.3.2. </span>File Relationship Diagram<a class="headerlink" href="#file-relationship-diagram" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/FileDiagram4.png" class="align-center" src="../../../_images/FileDiagram4.png"/>
+<img alt="../../../_images/FileDiagram2.png" class="align-center" src="../../../_images/FileDiagram2.png"/>
 </section>
 </section>
 <section id="description">
 <h2 id="description"><span class="section-number">3.12.2.4. </span>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>The SPI subsystem, also known as the SPI Driver, abstracts the differences in SPI hardware and provides a unified SPI API to the upper layer.</p>
-<img alt="../../../_images/overview7.png" class="align-center" src="../../../_images/overview7.png"/>
+<img alt="../../../_images/overview4.png" class="align-center" src="../../../_images/overview4.png"/>
 </section>
 </section>
 
@@ -712,7 +721,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

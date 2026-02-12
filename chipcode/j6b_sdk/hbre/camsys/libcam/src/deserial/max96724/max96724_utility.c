@@ -60,7 +60,7 @@ static int32_t max96724_reset(deserial_info_t *deserial_if)
 			RESET_REG, RESET_VAL);
 		return ret;
 	}
-	usleep(100*1000);
+	usleep(60*1000);
 	return 0;
 }
 
@@ -322,7 +322,7 @@ static int32_t max96724_link_enable(deserial_info_t *deserial_if, uint8_t link_m
 			slave_addr, GMSL_REG, val);
 		return ret;
 	}
-	usleep(50 * 1000);
+	usleep(45 * 1000);
 	if(max96724_link_lock_check(deserial_if, link_mask) == 0) {
 		return ret;
 	}

@@ -17,6 +17,7 @@ obj-$(CONFIG_$(SPL_TPL_)INPUT) += input/
 obj-$(CONFIG_$(SPL_TPL_)LED) += led/
 obj-$(CONFIG_$(SPL_TPL_)MMC) += mmc/
 obj-$(CONFIG_$(SPL_)UFS) += ufs/
+obj-$(CONFIG_HOBOT_CONSOLE_RECORD) += last_log/
 obj-y += mtd/
 obj-$(CONFIG_$(SPL_)MULTIPLEXER) += mux/
 obj-$(CONFIG_$(SPL_TPL_)ETH) += net/
@@ -116,6 +117,7 @@ obj-$(CONFIG_MACH_PIC32) += ddr/microchip/
 obj-$(CONFIG_DM_HWSPINLOCK) += hwspinlock/
 obj-$(CONFIG_DM_RNG) += rng/
 
+obj-$(CONFIG_HOBOT_CONSOLE_RECORD) += last_log/
 obj-$(CONFIG_ARCH_HOBOT) += hobot/
 endif
 

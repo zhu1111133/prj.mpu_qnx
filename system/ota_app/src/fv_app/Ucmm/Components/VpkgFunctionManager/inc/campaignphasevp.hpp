@@ -142,7 +142,7 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseVp::StsId& stsId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseVp::StsId, String> stsMapStr =
+    static Map<CampaignPhaseVp::StsId, String> stsMapStr = // PRQA S 2336 # Enum-to-string lookup table, static for performance.
         {
             {CampaignPhaseVp::StsId::kIdle, "kIdle"},
             {CampaignPhaseVp::StsId::kChecking, "kChecking"},

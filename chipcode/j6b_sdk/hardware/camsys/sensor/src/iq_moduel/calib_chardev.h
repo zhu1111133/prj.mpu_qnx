@@ -10,7 +10,7 @@
 #ifdef __linux__
 #include <linux/slab.h>
 #include <linux/uaccess.h>
-#include <linux/miscdevice.h>
+#include <linux/cdev.h>
 #endif
 #include "iq_ctrl.h"
 #include "iq_ctrl_ops.h"
@@ -41,10 +41,16 @@ struct calib_dev_s {
 	int dev_minor_id;
 	char *dev_name;
 	int dev_opened;
-	struct miscdevice calib_dev;
+#if defined(__linux__)
+	struct class *calibclass;
+	struct cdev calib_cdev;
+	struct device *calib_dev;
+	dev_t devno;
+#endif
 	osal_mutex_t fops_lock;
 	int64_t port_file[SENSOR_IQ_MAX_CTX_NUM];
 #ifdef __QNX__
+	struct miscdevice calib_dev;
 	struct calib_share_buf share_buf[SENSOR_IQ_MAX_CTX_NUM];
 #endif
 };

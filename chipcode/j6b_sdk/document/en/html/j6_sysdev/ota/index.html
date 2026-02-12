@@ -288,7 +288,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_ota_upgrade_part_en.html" class="md-nav__link">6.6. J6X OTA Upgrade Client Introduction</a>
+      <a href="j6_sysdev_ota_upgrade_part_en.html" class="md-nav__link">6.6. J6X OTA Upgrade Endpoint Introduction</a>
       
     
     </li></ul>
@@ -339,7 +339,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -377,6 +377,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -405,6 +426,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -486,30 +514,30 @@
 <li class="toctree-l1"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html">6.3. J6X OTA Packaging Tool</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#ota-packaging-tool-introduction">6.3.1. OTA Packaging Tool Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#ota-package-unpacking-and-repackaging">6.3.2. OTA Package Unpacking and Repackaging</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#ota-creating-standard-upgrade-package">6.3.3. OTA Creating Standard Upgrade Package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#ota-creating-incremental-upgrade-package">6.3.4. OTA Creating Incremental Upgrade Package</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#purpose-of-incremental-upgrade">6.3.4.1. Purpose of Incremental Upgrade</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#incremental-upgrade-principle">6.3.4.2. Incremental Upgrade Principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#creating-regular-ota-upgrade-packages">6.3.3. Creating Regular OTA Upgrade Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#creating-differential-ota-upgrade-packages">6.3.4. Creating Differential OTA Upgrade Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#purpose-of-differential-upgrade">6.3.4.1. Purpose of Differential Upgrade</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#principle-of-differential-upgrade">6.3.4.2. Principle of Differential Upgrade</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#limitations">6.3.4.3. Limitations</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#ota-creating-mcu-only-package">6.3.5. OTA Creating MCU_ONLY Package</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#terminology">6.3.5.1. Terminology:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#creating-mcu-only-packages">6.3.5. Creating MCU_ONLY Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#terminology-explanation">6.3.5.1. Terminology Explanation:</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#principle">6.3.5.2. Principle:</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#implementation">6.3.5.3. Implementation:</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#package-mcu-only">6.3.5.3.1. Package MCU_ONLY:</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#upgrade-mcu-only">6.3.5.3.2. Upgrade MCU_ONLY:</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#upgrade-failure">6.3.5.3.3. Upgrade Failure:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#specific-solution">6.3.5.3. Specific Solution:</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#packaging-mcu-only-package">6.3.5.3.1. Packaging MCU_ONLY Package:</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#upgrading-mcu-only-package">6.3.5.3.2. Upgrading MCU_ONLY Package:</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#on-upgrade-failure">6.3.5.3.3. On Upgrade Failure:</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#ota-creating-seamless-upgrade-package">6.3.6. OTA Creating Seamless Upgrade Package</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#seamless-upgrade-definition">6.3.6.1. Seamless Upgrade Definition:</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#interruptible-upgrade-definition">6.3.6.2. Interruptible Upgrade Definition:</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#new-ota-upgrade-packages">6.3.6.3. New OTA Upgrade Packages:</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#seamless-upgrade-principle">6.3.6.4. Seamless Upgrade Principle:</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#pause-resume-operations">6.3.6.5. Pause/Resume Operations:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#creating-seamless-upgrade-packages">6.3.6. Creating Seamless Upgrade Packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#definition-of-seamless-upgrade">6.3.6.1. Definition of Seamless Upgrade:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#definition-of-perceptible-upgrade">6.3.6.2. Definition of Perceptible Upgrade:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#newly-added-ota-upgrade-packages">6.3.6.3. Newly Added OTA Upgrade Packages:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#principle-of-seamless-upgrade">6.3.6.4. Principle of Seamless Upgrade:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#pause-resume-operation">6.3.6.5. Pause/Resume Operation:</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#check-ota-process-status">6.3.6.6. Check OTA Process Status:</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#notes">6.3.6.7. Notes:</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_mk_package_en.html#example">6.3.6.8. Example:</a></li>
@@ -556,7 +584,7 @@
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_en.html#typical-upgrade-flow">6.5.7. Typical Upgrade Flow</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_en.html">6.6. J6X OTA Upgrade Client Introduction</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_en.html">6.6. J6X OTA Upgrade Endpoint Introduction</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_en.html#ota-tool-usage">6.6.1. ota_tool Usage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_en.html#ota-tool-implementation">6.6.2. ota_tool Implementation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_en.html#ota-update-all-img">6.6.2.1. ota_update_all_img</a></li>
@@ -616,7 +644,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

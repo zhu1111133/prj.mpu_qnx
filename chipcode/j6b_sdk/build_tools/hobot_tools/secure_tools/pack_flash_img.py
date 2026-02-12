@@ -7,7 +7,6 @@ import json
 import binascii
 import struct
 import hashlib
-import random
 import subprocess
 
 from fastecdsa.encoding.util import int_to_bytes
@@ -172,13 +171,12 @@ class IMAGE_HEADER(object):
 
         # code encrypt
         if hasattr(self, 'header_key'):
-            keylen = 32
+            keylen = 16
             if str.lower(self.key_type) == "aes256" or \
                     str.lower(self.key_type) == "aes128":
-                keylen = 64
-            code_key = ''.join(str(random.randint(0, 9))
-                               for _ in range(keylen))
-            code_iv = ''.join(str(random.randint(0, 9)) for _ in range(24))
+                keylen = 32
+            code_key = secrets.token_hex(keylen)
+            code_iv = secrets.token_hex(12)
             code_file = img_name
             code_cmac_file = img_name + "_code_cmac"
 
@@ -250,7 +248,7 @@ class IMAGE_HEADER(object):
         # header encrypt
         if hasattr(self, 'header_key'):
             header_key = self.header_key
-            header_iv = ''.join(str(random.randint(0, 9)) for _ in range(24))
+            header_iv = secrets.token_hex(12)
             header_file = img_name + "_header"
             header_cmac_file = img_name + "_header_cmac"
 

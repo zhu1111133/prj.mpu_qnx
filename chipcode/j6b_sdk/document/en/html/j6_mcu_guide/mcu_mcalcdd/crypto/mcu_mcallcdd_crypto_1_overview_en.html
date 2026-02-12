@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.3. </span>Crypto User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -421,7 +421,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -477,7 +477,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -491,7 +491,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -503,6 +503,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -596,7 +603,7 @@
 <ul class="simple">
 <li><p>The software is designed based on basic scenarios and is extensible but does not fully cover all product requirements.</p></li>
 <li><p>Complies with AUTOSAR 4.4.0 specifications.</p></li>
-<li><p>The address provided by the user to the crypto API must be located in non-cacheable memory and not reside on the stack, to avoid potential errors.</p></li>
+<li><p>The address passed by the user to the Crypto interface must be located within the MCU SRAM (0x3FE00000~0x3FFFFFFF) or MCU DRAM (0x40000000~0x7FFFFFFF) address range. Furthermore, it must be a non-cacheable address and must not reside within the stack memory space; otherwise, operation may fail.</p></li>
 <li><p>AES/SM4/GCM/CCM: Input and output addresses must be 4-byte aligned, and the AAD input address for GCM/CCM is also 4-byte aligned.</p></li>
 <li><p>HASH/HMAC/CMAC/GMAC: Input addresses must be 4-byte aligned.</p></li>
 <li><p>Structures within the Crypto module must be compiled using the default packing method.</p></li>
@@ -640,6 +647,15 @@
 </ul>
 </div></blockquote>
 <ul class="simple">
+<li><p>Provision Files</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p>Service/Provision/inc/Provision.h</p></li>
+<li><p>Service/Provision/src/Provision.c</p></li>
+</ul>
+</div></blockquote>
+<ul class="simple">
 <li><p>Crypto Generated Files (Taking j6b_onebox_evm as an example, determine the directory based on the specific module type.)</p></li>
 </ul>
 <blockquote>
@@ -659,13 +675,17 @@
 <li><p>HSM log file struct</p></li>
 </ul>
 <img alt="../../../_images/hsmlog_file_struct.png" class="align-center" src="../../../_images/hsmlog_file_struct.png"/>
+<ul class="simple">
+<li><p>Provision file struct</p></li>
+</ul>
+<img alt="../../../_images/Provision_file_struct.png" class="align-center" src="../../../_images/Provision_file_struct.png"/>
 </section>
 </section>
 <section id="descriptions">
 <h2 id="descriptions"><span class="section-number">3.3.2.4. </span>Descriptions<a class="headerlink" href="#descriptions" title="Link to this heading">¶</a></h2>
-<p>The modules included in the Crypto subsystem are of the standard AutoSAR MCAL type.</p>
+<p>The modules included in the Crypto subsystem are of the standard AUTOSAR MCAL type.</p>
 <p>The overall architecture of the Crypto subsystem is shown in the following figure:</p>
-<img alt="../../../_images/overview8.png" class="align-center" src="../../../_images/overview8.png"/>
+<img alt="../../../_images/overview7.png" class="align-center" src="../../../_images/overview7.png"/>
 </section>
 </section>
 
@@ -716,7 +736,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

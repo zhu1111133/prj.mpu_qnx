@@ -8,7 +8,8 @@
 #include <stdbool.h>
 #include <errno.h>
 #include <sys/neutrino.h>
-
+#include <sys/mman.h>
+#include "types.h"
 #include "psci.h"
 #include "smccc-call.h"
 
@@ -133,6 +134,29 @@ int psci_sys_reset(uint32_t rebootmode)
 	}
 
 	return 0;
+}
+
+/* coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02 */
+/* coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02 */
+void cpu_resume(void)
+{
+	printf("CPU resume\n");
+}
+
+/* coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02 */
+/* coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02 */
+void psci_system_suspend(void)
+{
+	int32_t ret;
+	phys_addr_t addr;
+
+	ret = mem_offset64(cpu_resume, NOFD, 1, (off64_t *)&addr, NULL);
+	if (ret != 0) {
+		printf("failed to get phy addr with %d\n", ret);
+	}
+
+	/* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01 */
+	invoke_psci_fn(PSCI_FN_NATIVE(1_0, SYSTEM_SUSPEND), addr, 0, 0);
 }
 
 #else

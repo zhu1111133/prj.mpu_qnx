@@ -66,7 +66,7 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="8.1. I2C" href="i2c/index.html" />
-    <link rel="prev" title="7.1.3. FAQ" href="../soc/gpio/j6_sysdev_soc_gpio_debug_gpio_pinctrl_FAQ_qnx.html" />
+    <link rel="prev" title="7.2.5. 看门狗监控方案" href="../soc/watchdog/j6_sysdev_soc_watchdog_monitor_qnx.html" />
   
    
 
@@ -275,14 +275,7 @@
     <li class="md-nav__item">
     
     
-      <a href="spi/index.html" class="md-nav__link">8.2. SPI</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="uart/index.html" class="md-nav__link">8.3. UART</a>
+      <a href="uart/index.html" class="md-nav__link">8.2. UART</a>
       
     
     </li></ul>
@@ -357,6 +350,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -385,6 +399,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -470,44 +491,16 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="spi/index.html">8.2. SPI</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_introduce_zh_CN.html">8.2.1. 介绍</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_introduce_zh_CN.html#id2">8.2.1.1. 目的</a></li>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_introduce_zh_CN.html#id3">8.2.1.2. 范围</a></li>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_introduce_zh_CN.html#id4">8.2.1.3. 术语、定义及缩略语</a></li>
+<li class="toctree-l1"><a class="reference internal" href="uart/index.html">8.2. UART</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html">8.2.1. UART使用说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id1">8.2.1.1. 代码路径</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id2">8.2.1.2. UART设备配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id3">8.2.1.3. 使用示例</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id4">8.2.1.3.1. 检查uart节点</a></li>
+<li class="toctree-l4"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id5">8.2.1.3.2. 串口相关操作</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_hw_zh_CN.html">8.2.2. SPI 硬件说明</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_hw_zh_CN.html#id1">8.2.2.1. SPI硬件特性</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_sw_zh_CN_qnx.html">8.2.3. SPI 软件说明</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_sw_zh_CN_qnx.html#id1">8.2.3.1. 软件构架图</a></li>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_sw_zh_CN_qnx.html#id2">8.2.3.2. SPI 相关代码位置</a></li>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_sw_zh_CN_qnx.html#id3">8.2.3.3. SPI 设备配置说明</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_debug_zh_CN.html">8.2.4. SPI 验证及调试</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_debug_zh_CN.html#j6x-spi">8.2.4.1. J6X SPI功能验证</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_debug_zh_CN.html#id1">8.2.4.1.1. 测试环境准备</a></li>
-<li class="toctree-l4"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_debug_zh_CN.html#id2">8.2.4.1.2. SPI 内部回环测试</a></li>
-<li class="toctree-l4"><a class="reference internal" href="spi/j6_sysdev_lbus_spi_debug_zh_CN.html#id3">8.2.4.1.3. SPI 外部回环测试</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="uart/index.html">8.3. UART</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html">8.3.1. UART使用说明</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id1">8.3.1.1. 代码路径</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id2">8.3.1.2. UART设备配置</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id3">8.3.1.3. 使用示例</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id4">8.3.1.3.1. 检查uart节点</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id5">8.3.1.3.2. 串口相关操作</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id6">8.3.1.4. 注意事项</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id6">8.2.1.4. 注意事项</a></li>
 </ul>
 </li>
 </ul>
@@ -526,7 +519,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../soc/gpio/j6_sysdev_soc_gpio_debug_gpio_pinctrl_FAQ_qnx.html" title="7.1.3. FAQ"
+            <a href="../soc/watchdog/j6_sysdev_soc_watchdog_monitor_qnx.html" title="7.2.5. 看门狗监控方案"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -535,7 +528,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">7.1.3. </span>FAQ </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">7.2.5. </span>看门狗监控方案 </span>
               </div>
             </a>
           

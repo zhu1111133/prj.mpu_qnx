@@ -3,7 +3,8 @@ Overview
 
 Assumptions and Limitations
 ---------------------------------------------------------------------
-- Assuming the user has a multicore configuration requirement. If there is no multi-core requirement for each driver configuration, the EcuC module can be omitted.
+- Multicore configuration requirement.
+- If there is no multi-core requirement for each driver configuration, the EcuC module can be omitted.
 
 Dependencies
 ---------------------------------------------------------------------
@@ -18,7 +19,7 @@ Description
 
 Resource
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-There are different models of chips in the same series, such as Horizon's J6E, J6H, J6B etc.
+There are different models of chips in the same series, such as Horizon's J6B.
 
 However, although the peripheral IP of different models of chips is unique, their peripheral resources may be different, such as the number of channels.
 

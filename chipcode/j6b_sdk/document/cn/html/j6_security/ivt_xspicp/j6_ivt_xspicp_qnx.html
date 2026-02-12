@@ -236,6 +236,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../index.html" class="md-nav__link">J6X信息安全指导手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -413,12 +420,12 @@
             
   <section id="ivthscp">
 <h1 id="j6-security-ivt-xspicp-j6-ivt-xspicp-qnx--page-root"><span class="section-number">14.1. </span>IVT和HSCP打包工具使用步骤<a class="headerlink" href="#j6-security-ivt-xspicp-j6-ivt-xspicp-qnx--page-root" title="Link to this heading">¶</a></h1>
-<p>1、确认flash型号，制作xml文件，例如flash为gd25，创建一个文件为{sdk_dir}/hbbin/fpt/hpack/xml/j6b/j6b_image_layout_gd25.xml。文件的内容需要根据具体的flash参数和分区表来进行修改。</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>touch<span class="w"> </span><span class="o">{</span>sdk_dir<span class="o">}</span>/hbbin/fpt/hpack/xml/j6b/j6b_image_layout_gd25.xml
+<p>1、确认flash型号，制作json文件，例如flash为gd25，创建一个文件为{sdk_dir}/hbbin/fpt/hpack/configs/fpt_gd25.json。文件的内容需要根据具体的flash参数和分区表来进行修改。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>touch<span class="w"> </span><span class="o">{</span>sdk_dir<span class="o">}</span>/hbbin/fpt/hpack/configs/fpt_gd25.json
 </pre></div>
 </div>
-<p>2、将{sdk_dir}device/horizon/j6/kconfigs/partition_Kconfig里FLASH_MODEL的default改为flash型号，默认是gd25。</p>
-<p>3、进入{sdk_dir}/hbbin/fpt/hpack/，执行./mk_pkg.sh gd25即可生成ivt、hscp镜像包。输出的镜像包在：{sdk_dir}/hbbin/fpt/fips。</p>
+<p>2、将{sdk_dir}/device/horizon/j6/kconfigs/partition_Kconfig里FLASH_MODEL的default改为flash型号，默认是gd25。</p>
+<p>3、进入{sdk_dir}/hbbin/fpt/hpack/，执行./mk_pkg.sh gd25即可生成ivt、hscp镜像包。输出的镜像包在：{sdk_dir}/out/debug-gcc_12.2.0-64/target/deploy/fpt/。hpack环境配置参考 <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build_qnx.html#hpack"><span class="std std-ref">hpack工具使用</span></a> 。</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="o">{</span>sdk_dir<span class="o">}</span>/hbbin/fpt/hpack
 ./mk_pkg.sh<span class="w"> </span>gd25
 </pre></div>
@@ -427,6 +434,7 @@
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="o">{</span>sdk_dir<span class="o">}</span>
 make<span class="w"> </span>lunch
 <span class="nb">source</span><span class="w">  </span>envsetup.sh
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/export FLASH_MODEL=".*"/export FLASH_MODEL="gd25"/'</span><span class="w"> </span>.config<span class="w">  </span><span class="c1"># sdk中默认就是gd25</span>
 bdm<span class="w"> </span>hbbin<span class="w">  </span><span class="c1"># 需要先整编过，整编命令bdall</span>
 bd<span class="w"> </span>img<span class="w"> </span>flash_disk
 </pre></div>

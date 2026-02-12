@@ -11,10 +11,10 @@
 |            | File**          |                     |
 +------------+-----------------+---------------------+
 | Std_Types  |                 | Std_ReturnType      |
-|            | StandardTypes.h |                     |
+|            | Std_Types.h     |                     |
 +------------+-----------------+---------------------+
 | Std_Types  |                 | Std_VersionInfoType |
-|            | StandardTypes.h |                     |
+|            | Std_Types.h     |                     |
 +------------+-----------------+---------------------+
 
 类型定义
@@ -108,8 +108,8 @@
 |                 |                 |                 | detected since  |
 |                 |                 |                 | the last call   |
 |                 |                 |                 | of              |
-|                 |                 |                 | Icu\_           |
-|                 |                 |                 | GetInputState   |
+|                 |                 |                 | Icu\            |
+|                 |                 |                 | _GetInputState  |
 |                 |                 |                 | or Icu_Init  .  |
 +-----------------+-----------------+-----------------+-----------------+
 | **Desc\         | Input state of  |                 |                 |
@@ -157,7 +157,7 @@
 |                 |                 |                 | ICU input       |
 |                 |                 |                 | signal.         |
 +-----------------+-----------------+-----------------+-----------------+
-|                 | I               | --              | An appropriate  |
+|                 | I\              | --              | An appropriate  |
 |                 | CU_FALLING_EDGE |                 | action shall be |
 |                 |                 |                 | executed when a |
 |                 |                 |                 | falling edge    |
@@ -492,11 +492,7 @@
 +-----------------------------------+-----------------------------------+
 | **Service name:**                 | Icu_DeInit                        |
 +-----------------------------------+-----------------------------------+
-| **Syntax:**                       | void Icu_DeInit(                  |
-|                                   |                                   |
-|                                   | void                              |
-|                                   |                                   |
-|                                   | )                                 |
+| **Syntax:**                       | void Icu_DeInit(void)             |
 +-----------------------------------+-----------------------------------+
 | **Service ID[hex]:**              | 0x01                              |
 +-----------------------------------+-----------------------------------+
@@ -610,7 +606,7 @@
 | **Reentrancy:**       | Reentrant (limited    |                       |
 |                       | according to ICU050)  |                       |
 +-----------------------+-----------------------+-----------------------+
-| **Parameters (in):**  | WakeupSource          | Informatin on wakeup  |
+| **Parameters (in):**  | WakeupSource          | Information on wakeup |
 |                       |                       | source to be checked. |
 |                       |                       | The associated ICU    |
 |                       |                       | channel can be        |
@@ -624,7 +620,7 @@
 +-----------------------+-----------------------+-----------------------+
 | **Return value:**     | None                  |                       |
 +-----------------------+-----------------------+-----------------------+
-| **Description:**      | Checks if awakeup     |                       |
+| **Description:**      | Checks if wakeup      |                       |
 |                       | capable ICU channel   |                       |
 |                       | is the source for a   |                       |
 |                       | wakeup event and      |                       |
@@ -774,14 +770,15 @@
 | **Syntax:**           | Icu_InputStateType    |                       |
 |                       | Icu_GetInputState(    |                       |
 |                       | Icu_ChannelType       |                       |
+|                       | Channel               |                       |
 |                       | )                     |                       |
 +-----------------------+-----------------------+-----------------------+
 | **Service ID[hex]:**  | 0x08                  |                       |
 +-----------------------+-----------------------+-----------------------+
 | **Sync/Async:**       | Synchronous           |                       |
 +-----------------------+-----------------------+-----------------------+
-| **Reentrancy:**       | *Reentrant (limited   |                       |
-|                       | according to ICU050)* |                       |
+| **Reentrancy:**       | Reentrant (limited    |                       |
+|                       | according to ICU050)  |                       |
 +-----------------------+-----------------------+-----------------------+
 | **Parameters (in):**  | Channel               | Numeric identifier of |
 |                       |                       | the ICU channel       |
@@ -910,9 +907,8 @@
 | **Service name:**     | Icu_GetTimestampIndex |                       |
 +-----------------------+-----------------------+-----------------------+
 | **Syntax:**           | Icu_IndexType         |                       |
-|                       | I                     |                       |
-|                       | cu_GetTimestampIndex( |                       |
-|                       | Icu_ChannelType       |                       |
+|                       | Icu_GetTimestampIndex |                       |
+|                       | (Icu_ChannelType      |                       |
 |                       | Channel               |                       |
 |                       | )                     |                       |
 +-----------------------+-----------------------+-----------------------+
@@ -1426,7 +1422,7 @@ Error Classification for DETs
 | parameter       |                 |                 |                 |
 | NotifyInterval  |                 |                 |                 |
 | is invalid      |                 |                 |                 |
-| (e.g.”0”,       |                 |                 |                 |
+| (e.g.'0',       |                 |                 |                 |
 | NotifyInterval  |                 |                 |                 |
 | < 1)            |                 |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+

@@ -156,7 +156,11 @@ static struct ddrctl_time_para ddrctl_time_reg_val_6400 = {
 			.phy_dbi_mode = 0x0,
 			.dfi_data_cs_polarity = 0x1,
 			.dfi_channel_mode = 0x0,
-			.dfi_freq_fsp = 0x1,
+		#if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
+ 			.dfi_freq_fsp = 0x1,
+		#elif defined(CONFIG_SIGIB)
+			.dfi_freq_fsp = 0x0,
+		#endif
 		},
 	},
 	.dfiphymstr = {
@@ -252,6 +256,7 @@ static struct ddrctl_time_para ddrctl_time_reg_val_6400 = {
 			.t_csh = 0x3,
 		},
 	},
+#if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
 	.dramset1tmg9 = {
 		.bits = {
 			.wr2rd_s = 0x14,
@@ -259,6 +264,15 @@ static struct ddrctl_time_para ddrctl_time_reg_val_6400 = {
 			.t_ccd_s = 0x2,
 		},
 	},
+#elif defined(CONFIG_SIGIB)
+	.dramset1tmg9 = {
+		.bits = {
+			.wr2rd_s = 0x14,
+			.t_rrd_s = 0x4,
+			.t_ccd_s = 0x2,
+		},
+	},
+#endif
 	.dramset1tmg12 = {
 		.bits = {
 			.t_cmdcke = 0x3,
@@ -287,7 +301,7 @@ static struct ddrctl_time_para ddrctl_time_reg_val_6400 = {
 		.bits = {
 			.max_wr_sync = 0xe,
 			.max_rd_sync = 0x18,
-			.rd2wr_s = 0x13,
+ 			.rd2wr_s = 0x13,
 			.bank_org = 0x0,
 		},
 	},
@@ -420,7 +434,11 @@ static struct ddrctl_time_para ddrctl_time_reg_val_6400 = {
 		.bits = {
 			.diff_rank_rd_gap = 0x6,
 			//"DQ ODT ON and NT-ODT OFF" setting for both ranks, CAS-WS_FS Broadcast ON, Link ECC ON (9nCK)
-			.diff_rank_wr_gap = 0xa,
+		#if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
+ 			.diff_rank_wr_gap = 0xa,
+		#elif defined(CONFIG_SIGIB)
+			.diff_rank_wr_gap = 0x8,
+		#endif
 		},
 	},
 	.ranktmg1 = {

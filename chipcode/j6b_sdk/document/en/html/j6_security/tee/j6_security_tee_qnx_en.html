@@ -235,6 +235,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -308,6 +315,8 @@
             </nav>
         </li>
         <li class="md-nav__item"><a href="#hobot-ta" class="md-nav__link">2.4.7. Hobot TA</a>
+        </li>
+        <li class="md-nav__item"><a href="#pkcs11-ta" class="md-nav__link">2.4.8. Pkcs11 TA</a>
         </li></ul>
             </nav>
         </li>
@@ -411,6 +420,13 @@
       <a href="#hobot-ta" class="md-nav__link">2.4.7. Hobot TA</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#pkcs11-ta" class="md-nav__link">2.4.8. Pkcs11 TA</a>
+      
+    
     </li></ul>
     
     </li></ul>
@@ -461,42 +477,49 @@
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">9. Lifecycle</a>
+      <a href="../provision/j6_security_provision-tool_qnx_en.html" class="md-nav__link">9. Provision_Tool Function</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../key_manager/index.html" class="md-nav__link">10. key manager</a>
+      <a href="../lifecycle/index.html" class="md-nav__link">10. Lifecycle</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../hsm_log/index.html" class="md-nav__link">11. hsm log</a>
+      <a href="../key_manager/index.html" class="md-nav__link">11. key manager</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../optee_log/index.html" class="md-nav__link">12. optee log</a>
+      <a href="../hsm_log/index.html" class="md-nav__link">12. hsm log</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">13. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      <a href="../optee_log/index.html" class="md-nav__link">13. optee log</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_debug/index.html" class="md-nav__link">14. Secure Debug</a>
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">14. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">15. Secure Debug</a>
       
     
     </li></ul>
@@ -598,6 +621,8 @@
             </nav>
         </li>
         <li class="md-nav__item"><a href="#hobot-ta" class="md-nav__link">2.4.7. Hobot TA</a>
+        </li>
+        <li class="md-nav__item"><a href="#pkcs11-ta" class="md-nav__link">2.4.8. Pkcs11 TA</a>
         </li></ul>
             </nav>
         </li>
@@ -619,9 +644,9 @@
 <h1 id="op-tee-overall-architecture"><span class="section-number">2.2. </span>OP-TEE Overall Architecture<a class="headerlink" href="#op-tee-overall-architecture" title="Link to this heading">¶</a></h1>
 <p>From a system architecture perspective, the following figure illustrates the 64-bit platform system architecture with ARM TrustZone technology enabled. The entire system is divided into two worlds: the non-secure world on the left and the secure world on the right. The secure world can access all resources of both worlds, while the non-secure world can only access its own resources. If the non-secure world attempts to access secure world resources, system hardware bus errors or other exceptions will occur, making the access to the resources impossible.</p>
 <p>Transition between these two worlds requires ARM Trusted Firmware as a bridge. When the CPU is in the non-secure world and needs to enter the secure world, it first enters ARM Trusted Firmware (via ARM’s SMC hardware instruction). In ARM Trusted Firmware, the Secure Monitor code switches the CPU from a non-secure identity to a secure identity, allowing it to enter the secure world. The reverse process also applies. This identity transition between secure and non-secure is completely performed at the hardware level.</p>
-<img alt="" class="align-center" src="../../_images/image011.png"/>
+<img alt="" class="align-center" src="../../_images/image012.png"/>
 <p>Currently, the most widely used open-source project for ARM TrustZone technology is OP-TEE. OP-TEE is an open-source project that fully implements a TEE (Trusted Execution Environment) and can run alongside a non-secure Linux kernel. OP-TEE consists of three main components: optee_os, optee_client, and optee_linuxdriver. The overall architecture figure is shown below:</p>
-<img alt="" class="align-center" src="../../_images/image02.png"/>
+<img alt="" class="align-center" src="../../_images/image021.png"/>
 </section>
 <section id="about-j6x-op-tee">
 <h1 id="about-j6x-op-tee"><span class="section-number">2.3. </span>About J6X OP-TEE<a class="headerlink" href="#about-j6x-op-tee" title="Link to this heading">¶</a></h1>
@@ -676,15 +701,6 @@ I/TC:<span class="w"> </span>Primary<span class="w"> </span>CPU<span class="w"> 
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>Using the dmesg command:</p></li>
-</ul>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>dmesg<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>optee
-<span class="o">[</span><span class="w">    </span><span class="m">1</span>.955067<span class="o">]</span><span class="w"> </span>optee:<span class="w"> </span>probing<span class="w"> </span><span class="k">for</span><span class="w"> </span>conduit<span class="w"> </span>method.
-<span class="o">[</span><span class="w">    </span><span class="m">1</span>.955081<span class="o">]</span><span class="w"> </span>optee:<span class="w"> </span>revision<span class="w"> </span><span class="m">3</span>.19<span class="w"> </span><span class="o">(</span>8850482b<span class="o">)</span>
-<span class="o">[</span><span class="w">    </span><span class="m">1</span>.955633<span class="o">]</span><span class="w"> </span>optee:<span class="w"> </span>initialized<span class="w"> </span>driver
-</pre></div>
-</div>
-<ul class="simple">
 <li><p>cat /proc/version_optee</p></li>
 </ul>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/nfs#<span class="w"> </span>cat<span class="w"> </span>/proc/version_optee
@@ -702,7 +718,7 @@ optee<span class="w"> </span>revision<span class="w"> </span><span class="m">3</
 <section id="keys">
 <h2 id="keys"><span class="section-number">2.4.1. </span>Keys<a class="headerlink" href="#keys" title="Link to this heading">¶</a></h2>
 <p>TA signature and encryption functions require the use of keyimage. Two slots are reserved in the keyimage for storing TA signature and encryption keys. During secure boot, the HSM parses the keyimage and imports the keys into the HSM for storage. When OP-TEE loads the TA, it retrieves the encryption and signature keys from the HSM via IPC for TA parsing.</p>
-<img alt="" class="align-center" src="../../_images/image04.png"/>
+<img alt="" class="align-center" src="../../_images/image042.png"/>
 <p>For detailed descriptions of keyimage, refer to <a class="reference internal" href="../secure_storage/j6_security_secure_storage_en.html#keyimage"><span class="std std-ref">keyimage</span></a>.</p>
 </section>
 <section id="signature">
@@ -767,7 +783,7 @@ Based on this TEE SDK, users can develop their own Trusted Applications (TAs).</
 <li><p>Execute <code class="docutils literal notranslate"><span class="pre">./build.sh</span> <span class="pre">all</span></code>to compile the TA.</p></li>
 <li><p>After compilation, you can find a directory with the same name as the TA source code in the <code class="docutils literal notranslate"><span class="pre">hobot_tee_devkit/out/ta/customer</span></code> directory. Inside this directory, you will find the corresponding TA program, which is a binary file with the .ta extension.</p></li>
 <li><p>If you need to clean the build and start over, you can switch to the hobot_tee_devkit directory and use the following command: <code class="docutils literal notranslate"><span class="pre">./build.sh</span> <span class="pre">clean</span></code>.</p></li>
-<li><p>Place the compiled TA program in the <code class="docutils literal notranslate"><span class="pre">/lib/optee_armtz</span></code>or <code class="docutils literal notranslate"><span class="pre">/usr/hobot/lib/optee_armtz</span></code>directory on the board. The TA can be invoked in the CA using its UUID.</p></li>
+<li><p>Place the compiled TA program in the <code class="docutils literal notranslate"><span class="pre">/system/lib/optee_armtz</span></code>directory on the board. The TA can be invoked in the CA using its UUID.</p></li>
 </ul>
 </section>
 <section id="debugging-methods">
@@ -882,6 +898,11 @@ E/LD:<span class="w">   </span>0x40035d2c<span class="w"> </span>__utee_entry<sp
 <section id="hobot-ta">
 <h2 id="hobot-ta"><span class="section-number">2.4.7. </span>Hobot TA<a class="headerlink" href="#hobot-ta" title="Link to this heading">¶</a></h2>
 <p>In the <code class="docutils literal notranslate"><span class="pre">{sdk_dir}/optee/ta/</span></code>directory, Horizon has developed multiple TAs related to HSM encryption/decryption and secure storage. Users can refer to these TAs to develop their own TAs or directly call Horizon’s TAs within their own TAs implement secure storage and use HSM for encryption/decryption.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>If users needs to use cryptographic algorithms based on HSM implementation, it is recommended to directly use the TA provided by Horizon.</p>
+<p>If users require self-developed TA for HSM-based encryption and decryption, the GP interface must be used in accordance with the rules defined by Horizon. Please refer to the implementation method of the TA provided by Horizon (see Hobot TA) for usage examples.</p>
+</div>
 <p>Hobot TA:</p>
 <table>
 <thead>
@@ -920,6 +941,16 @@ includes signature verification, encryption/decryption, and supports algorithms:
 <p>If a service needs to access OP-TEE, such as using encryption/decryption or secure storage, it must be started after tee-supplicant.</p>
 <p>For details, refer to th hobot-log-hsm.service , and add After=tee-supplicant.service. The file path is: hbre/hb-init-scripts/lib/systemd/system/hobot-log-hsm.service.</p>
 </div>
+</section>
+<section id="pkcs11-ta">
+<h2 id="pkcs11-ta"><span class="section-number">2.4.8. </span>Pkcs11 TA<a class="headerlink" href="#pkcs11-ta" title="Link to this heading">¶</a></h2>
+<p>There are two implementation methods for the TEE underlying encryption and decryption algorithm: one is based on HSM, such as the cryptographic algorithm used in Hobot TA; the other is based on the Optee OS internal algorithm library, namely the cryptographic algorithm used in Pkcs11 TA introduced in this section.</p>
+<ul class="simple">
+<li><p>TEE is a TA implementation based on the Optee OS algorithm library, and supports the following algorithm types: AES/RSA/ECDSA/SHA224/SHA256/SAH384/SHA512/HMAC.</p></li>
+<li><p>TEE is a TA implemented based on the Optee OS algorithm library, and the GP interface is used in accordance with the GP standard.</p></li>
+<li><p>Users who use Pkcs11 TA need to develop (or port) their own upper-layer user library on the REE side; Horizon Robotics does not provide support for upper-layer libraries.</p></li>
+<li><p>The open-source pkcs11_tool tool has been ported as a debugging sample for Pkcs11 TA. Customers can use this tool for functional debugging, and its usage follows open-source standards. An example of its use is as follows: <code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E08_Crypto/optee_pkcs11_sample/bin/pkcs11-tool</span> <span class="pre">--module</span> <span class="pre">/system/lib/libckteec.so</span> <span class="pre">--slot-index</span> <span class="pre">0</span> <span class="pre">--init-token</span> <span class="pre">--label</span> <span class="pre">softtoken0</span> <span class="pre">--so-pin</span> <span class="pre">123456</span> <span class="pre">--init-pin</span> <span class="pre">--pin</span> <span class="pre">654321</span></code></p></li>
+</ul>
 </section>
 </section>
 
@@ -970,7 +1001,7 @@ includes signature verification, encryption/decryption, and supports algorithms:
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

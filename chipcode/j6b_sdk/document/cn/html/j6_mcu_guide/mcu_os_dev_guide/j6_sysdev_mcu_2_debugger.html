@@ -366,6 +366,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -487,7 +494,7 @@ data.load.elf<span class="w"> </span><span class="o">[</span>bin对应的elf<spa
 <p>请注意，当MCU起来之后，只能用调试器attach，并且一定要带上 /nocode /noregister 参数。
 这两个参数是告诉调试器，加载elf的时候，不要根据elf中的entry函数地址去修改当前MCU的PC指针。
 如果不加这两个参数，调试器会默认根据elf，修改PC指针。而由于MCU已经运行起来，
-调试器这个行为就很可能会导致MCU会出现异常。</p>
+调试器这个行为就很可能会导致MCU出现异常。</p>
 </div>
 </section>
 <section id="id2">

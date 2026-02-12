@@ -14,7 +14,7 @@ command
 ===============
 
 -f Specifies the path to init_qnx.rc for parsing.
-The -m command turns on the typeid configuration of secpol or not, 0 does not turn it on 1 does. Note that if you need to turn secpol off completely, secpolgenerate comment in hobot-j6e.build and turn off secpolpush in init_qnx.rc.
+The -m command turns on the typeid configuration of secpol or not, 0 does not turn it on 1 does. Note that if you need to turn secpol off completely, secpolgenerate comment in hobot-j6x.build and turn off secpolpush in init_qnx.rc.
 -s Specify the type of memory monitoring.
 -s 0 monitors the system free mem and alerts below the threshold, which is currently set to 500MB and is turned on by default.
 -s 1 on the basis of mode 0 on free mem, every 1s for logging, log located in /log/mem/sys/mem.log.
@@ -57,7 +57,8 @@ In-script background process monitoring
 
 Restrictions: the process within the script must run in the background, while only supporting the script to pull up a process; the configuration of the process attribute does not support the configuration of the monitoring process within the script scenarios, such as affinity and sched attributes, should not be added to such scenarios.
 
-Instructions for use: On the basis of your own original script, write $! to /tmp/initrc.pid
+Instructions for use: On the basis of your own original script, write $! to /tmp/initrc/$$.pid
+
 
 .. code:: text
 
@@ -67,7 +68,7 @@ Instructions for use: On the basis of your own original script, write $! to /tmp
     demo &
 
     pid=$!
-    echo "$pid" > /tmp/initrc.pid
+    echo "$pid" > /tmp/initrc/$$.pid
 
 The init_qnx.rc script itself needs to add the oneeshot attribute in accordance with the above principle that processes must run in the background. initrc will adjust the background processes to be non-oneshot.
 
@@ -95,4 +96,4 @@ Some of the services started in init_qnx.rc are basic driver services, active ki
 Like regmap, interrupt and other basic functions, Kill will affect the normal operation of the system.
 For example, it is not recommended to kill the process that integrates diagnostics, otherwise it will re-test the system.
 Specifically, the following services can be killed for testing:
-wdtkick, hb_a78_sbist, dumper, videosys, bpu, log related, ddr_monitor, screen_service, rtc, pps, global_time.
+wdtkick, dumper, videosys, bpu, log related, ddr_monitor, screen_service, rtc, pps, global_time.

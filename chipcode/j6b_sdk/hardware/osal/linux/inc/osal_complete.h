@@ -26,6 +26,18 @@ static inline int32_t osal_complete_init(osal_complete_t *cmpl)
 }
 
 /**
+ * @brief destroy a complete
+ *
+ * @param[in] cmpl complete instance to be destroyed
+ *
+ * @return 0 on success, an error code on failure.
+ */
+static inline int32_t osal_complete_destroy(osal_complete_t *cmpl)
+{
+	return 0;
+}
+
+/**
  * @NO{S21E13C09U}
  * @ASIL{B}
  *

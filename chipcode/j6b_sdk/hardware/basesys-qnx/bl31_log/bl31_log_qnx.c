@@ -570,7 +570,7 @@ static int bl31_version_init(void)
     int ret;
 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    bv = kzalloc(sizeof(bv[0]), (uint32_t) GFP_KERNEL);
+    bv = bl31_log_kzalloc_pmc(sizeof(bv[0]), (uint32_t) GFP_KERNEL);
     if (bv == NULL) {
         pr_err("Alloc bl31 version mem failed!\n");
         return -EBUSY;

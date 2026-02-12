@@ -7,7 +7,7 @@
 #
 # Docker configurations
 #
-export DOCKER_IMG="artifactory-02.boschdevcloud.com/mpc4-docker-release-local/prj-mpu_qnx_j6b_sdk:latest"
+export DOCKER_IMG="artifactory-02.boschdevcloud.com/mpc4-docker-release-local/prj-mpu_qnx_j6b_sdk0.8.0:latest"
 
 #
 # horizon
@@ -459,7 +459,6 @@ export BOARD_CONFIG="j6b_debug_defconfig"
 export KEYMGT_V2=y
 
 
-export HB_PKG_CPUSTL=n
 export HB_PKG_LIBVIO_TEST=y
 export HB_PKG_GPU_API_TEST=n
 export HB_PKG_GPU_TEST=n

@@ -15,9 +15,21 @@ typedef struct semaphore osal_sem_t;
  * @brief init a semaphore
  *
  * @param[in]  sem: the semaphore instance to init
- * @param[in]  val: the semaphore instance to init
+ * @param[in]  val: the semaphore value to init
  */
 #define osal_sema_init(sema, val) sema_init((struct semaphore *)(sema), (val))
+
+/**
+ * @NO{S21E13C08U}
+ * @ASIL{B}
+ * @brief destroy a semaphore
+ *
+ * @param[in]  sem: the semaphore instance to destroy
+ */
+static inline void osal_sema_destroy(osal_sem_t *sema)
+{
+	return;
+}
 
 /**
  * @NO{S21E13C08U}

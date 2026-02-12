@@ -35,7 +35,6 @@
 		 "sensor_name": "imx623std",
 		 "serial_addr": "0x42",
 		 "sensor_addr": "0x12",
-		 "calib_lname": "disable",
 		 "sensor_mode": 5,
 		 "fps": 30,
 		 "width": 1920,

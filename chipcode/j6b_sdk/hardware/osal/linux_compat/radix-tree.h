@@ -732,18 +732,22 @@ radix_tree_node_alloc(gfp_t gfp_mask, struct radix_tree_node *parent,
 	// }
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ret = osal_malloc(sizeof(struct radix_tree_node));
+	if (ret == NULL) {
+		osal_pr_err("%s, osal_malloc failed\n", __func__);
+		return NULL;
+	}
 	memset(ret, 0, sizeof(struct radix_tree_node));
 	osal_list_head_init(&ret->private_list);
-// out:
+
 	BUG_ON(radix_tree_is_internal_node(ret));
-	if (NULL != ret) {
-		ret->shift = (typeof(ret->shift))shift;
-		ret->offset = (typeof(ret->offset))offset;
-		ret->count = (typeof(ret->count))count;
-		ret->nr_values = (typeof(ret->nr_values))nr_values;
-		ret->parent = parent;
-		ret->array = root;
-	}
+
+	ret->shift = (typeof(ret->shift))shift;
+	ret->offset = (typeof(ret->offset))offset;
+	ret->count = (typeof(ret->count))count;
+	ret->nr_values = (typeof(ret->nr_values))nr_values;
+	ret->parent = parent;
+	ret->array = root;
+
 	return ret;
 }
 
@@ -1094,14 +1098,14 @@ static inline  bool delete_node(struct radix_tree_root *root,
 
 	do {
 		struct radix_tree_node *parent;
-		unsigned rc = true == deleted ? 1U : 0U;
+		unsigned rc = (deleted ? 1U : 0U);
 
 		if (node->count) {
 			if (node_to_entry(node) ==
 					rcu_dereference_raw(root->xa_head)) {
 				rc |= (true == radix_tree_shrink(root) ? 1U : 0U);
 			}
-			return rc != 0U ? true : false;
+			return (rc != 0U);
 		}
 
 		parent = node->parent;

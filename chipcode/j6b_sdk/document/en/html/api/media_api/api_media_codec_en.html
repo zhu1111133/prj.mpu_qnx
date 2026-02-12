@@ -263,7 +263,7 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#api-media-api-api-media-codec-en--page-root" class="md-nav__link">2.2. Encoding and Decoding</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#mediacodec-interface-description" class="md-nav__link">2.2.1. Mediacodec Interface Description</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#mediacodec-interface-description" class="md-nav__link">2.2.1. MediaCodec Interface Description</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#gop" class="md-nav__link">2.2.1.1. GOP</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -565,7 +565,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#mediacodec-interface-description" class="md-nav__link">2.2.1. Mediacodec Interface Description</a>
+      <a href="#mediacodec-interface-description" class="md-nav__link">2.2.1. MediaCodec Interface Description</a>
       
     
     </li>
@@ -648,6 +648,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
       
     
@@ -703,7 +710,7 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#api-media-api-api-media-codec-en--page-root" class="md-nav__link">2.2. Encoding and Decoding</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#mediacodec-interface-description" class="md-nav__link">2.2.1. Mediacodec Interface Description</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#mediacodec-interface-description" class="md-nav__link">2.2.1. MediaCodec Interface Description</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#gop" class="md-nav__link">2.2.1.1. GOP</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -1011,9 +1018,11 @@
   <section id="encoding-and-decoding">
 <h1 id="api-media-api-api-media-codec-en--page-root"><span class="section-number">2.2. </span>Encoding and Decoding<a class="headerlink" href="#api-media-api-api-media-codec-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="mediacodec-interface-description">
-<h2 id="mediacodec-interface-description"><span class="section-number">2.2.1. </span>Mediacodec Interface Description<a class="headerlink" href="#mediacodec-interface-description" title="Link to this heading">¶</a></h2>
-<p>The MediaCodec module is mainly used for the encoding and decoding of audio, video. It provides a set of interfaces that allow users to input data to be processed and retrieve the processed data. This module supports multiple instances of encoding or decoding working simultaneously. The encoding and decoding of video is implemented by hardware, and users need to call libmultimedia.so. The audio encoding and decoding are implemented by software based on FFMPEG’s interface, and users need to call libffmedia.so. The table below shows the video encoding and decoding specifications and audio encoding and decoding specifications supported by J6X. It should be noted that AAC encoding and decoding requires a license authorization, so users need to obtain authorization before enabling the relevant code.</p>
-<p>H265 profile supports up to Main profile, Level supports up to L5.1, and Tier supports Main-tier. H264 profile supports up to High profile and Level supports up to L5.2. Audio supports G.711 A-law/Mu-law, G.729 ADPCM, ADPCM IMA WAV, FLAC, AAC LC, AAC Main, AAC SSR, AAC LTP, AAC LD, AAC HE, and AAC HEv2 (AAC requires license authorization).</p>
+<h2 id="mediacodec-interface-description"><span class="section-number">2.2.1. </span>MediaCodec Interface Description<a class="headerlink" href="#mediacodec-interface-description" title="Link to this heading">¶</a></h2>
+<p>The MediaCodec module is mainly used for the encoding and decoding of audio, video. It provides a set of interfaces that allow users to input data to be processed and retrieve the processed data. This module supports multiple instances of encoding or decoding working simultaneously. The encoding and decoding of video is implemented by hardware, and users need to call libmultimedia.so. The audio encoding and decoding are implemented by software based on FFMPEG’s interface, and users need to call libffmedia.so. The following shows the video encoding and decoding specifications and audio encoding and decoding specifications supported by J6X. It should be noted that AAC encoding and decoding requires a license authorization, so users need to obtain authorization before enabling the relevant code.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>H265<span class="w"> </span>profile<span class="w"> </span>supports<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>Main<span class="w"> </span>profile,<span class="w"> </span>Level<span class="w"> </span>supports<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>L5.1,<span class="w"> </span>and<span class="w"> </span>Tier<span class="w"> </span>supports<span class="w"> </span>Main-tier.<span class="w"> </span>H264<span class="w"> </span>profile<span class="w"> </span>supports<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>High<span class="w"> </span>profile,<span class="w"> </span>Level<span class="w"> </span>supports<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>L5.2.<span class="w"> </span>Audio<span class="w"> </span>supports<span class="w"> </span>G.711<span class="w"> </span>A-law/Mu-law,<span class="w"> </span>G.729<span class="w"> </span>ADPCM,<span class="w"> </span>ADPCM<span class="w"> </span>IMA<span class="w"> </span>WAV,<span class="w"> </span>FLAC,<span class="w"> </span>AAC<span class="w"> </span>LC,<span class="w"> </span>AAC<span class="w"> </span>Main,<span class="w"> </span>AAC<span class="w"> </span>SSR,<span class="w"> </span>AAC<span class="w"> </span>LTP,<span class="w"> </span>AAC<span class="w"> </span>LD,<span class="w"> </span>AAC<span class="w"> </span>HE,<span class="w"> </span>and<span class="w"> </span>AAC<span class="w"> </span>HEv2<span class="w"> </span><span class="o">(</span>AAC<span class="w"> </span>requires<span class="w"> </span>license<span class="w"> </span>authorization<span class="o">)</span>.
+</pre></div>
+</div>
 <p>In addition, the data sources for video and image include two types: VIO input images and user-input YUV data. User-input YUV data can be loaded from files or obtained through network transmission. As for audio, the data sources include two types: audio input from MIC and user-input PCM data. The audio input from MIC is a digital signal captured by the Audio Codec, while the user-input PCM data can be obtained from files or through network transmission.</p>
 <section id="gop">
 <h3 id="gop"><span class="section-number">2.2.1.1. </span>GOP<a class="headerlink" href="#gop" title="Link to this heading">¶</a></h3>
@@ -1100,7 +1109,7 @@ Requirement</p></td>
 </section>
 <section id="bitrate-control">
 <h3 id="bitrate-control"><span class="section-number">2.2.1.4. </span>Bitrate Control<a class="headerlink" href="#bitrate-control" title="Link to this heading">¶</a></h3>
-<p>MediaCodec supports bitrate control for H264, H265. For H264 and H265 encoding channels, five bitrate control modes are supported: CBR, VBR, AVBR, FixQp, and QpMap. CBR ensures stable overall encoding bitrate, VBR ensures stable quality of the encoded images, and AVBR balances both bitrate and image quality to produce a relatively stable bitstream. FixQp fixes the QP value for each I-frame and P-frame, while QPMAP specifies the QP value for each block in a frame. The block size for H265 is 32x32 and H264 is 16x16.</p>
+<p>MediaCodec supports bitrate control for H264, H265. For H264 and H265 encoding channels, five bitrate control modes are supported: CBR, VBR, AVBR, FixQp, and QpMap. CBR ensures stable overall encoding bitrate, VBR ensures stable quality of the encoded images, and AVBR balances both bitrate and image quality to produce a relatively stable bitstream. FixQp fixes the QP value for each I-frame and P-frame, while QpMap specifies the QP value for each block in a frame. The block size for H265 is 32x32 and H264 is 16x16.</p>
 <p>For CBR and AVBR, the encoder internally finds a suitable QP value for each frame to maintain a constant bitrate. The encoder supports three levels of bitrate control: frame-level, CTU/MB-level, and subCTU/subMB-level. Frame-level control generates a QP value for each frame based on the target bitrate to ensure constant bitrate. CTU/MB-level control generates a QP value for each block based on the target bitrate of each 64x64 CTU or 16x16 MB, providing better bitrate control. However, frequent QP value adjustments can lead to unstable image quality. subCTU/subMB-level control generates a QP value for each 32x32 subCTU or 8x8 subMB. Complex blocks receive higher QP values, while static blocks receive lower QP values because the human eye is more sensitive to static regions compared to complex regions. The detection of complex and static regions relies on internal hardware modules. This level of control aims to improve subjective image quality while ensuring constant bitrate. Under this mode, SSIM score is higher, but PSNR score may decrease.</p>
 </section>
 <section id="roi">
@@ -3144,7 +3153,7 @@ mc_user_data_buffer_t *params , hb_s32 timeout)</p>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Uint32</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">context</span><span class="o">-&gt;</span><span class="n">video_enc_params</span><span class="p">.</span><span class="n">frame_buf_count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">exFb</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">buf</span><span class="p">.</span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">context</span><span class="o">-&gt;</span><span class="n">video_enc_params</span><span class="p">.</span><span class="n">width</span>
-<span class="w">                </span><span class="o">*</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">context</span><span class="o">-&gt;</span><span class="n">video_enc_params</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3</span><span class="o">/</span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="c1">// only for yuv420;</span>
+<span class="w">                </span><span class="o">*</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">context</span><span class="o">-&gt;</span><span class="n">video_enc_params</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3</span><span class="o">/</span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="c1">// only for YUV420;</span>
 <span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">allocate_ion_mem</span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">ionFd</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">exFb</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">buf</span><span class="p">);</span>
 <span class="w">                </span><span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">ret</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -4954,7 +4963,7 @@ mc_audio_decode_param_t *decoder)</p>
 <li><p>HB_MEDIA_ERR_INVALID_PARAMS: Invalid parameters.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>Get the average QP value for the ROI. 0: represents that the value is determined by the user-set QPMAP, applicable to H264/H265.</p>
+<p>Get the average QP value for the ROI. 0: represents that the value is determined by the user-set QpMap, applicable to H264/H265.</p>
 <p>[Sample Code]</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
@@ -5147,7 +5156,7 @@ params)</p>
 <section id="mc-h264-fix-qp-params-t">
 <h3 id="mc-h264-fix-qp-params-t"><span class="section-number">2.2.3.7. </span>mc_h264_fix_qp_params_t<a class="headerlink" href="#mc-h264-fix-qp-params-t" title="Link to this heading">¶</a></h3>
 <p>[Description]</p>
-<p>Define the adjustable parameter set for H264 under the FixQP control mode.</p>
+<p>Define the adjustable parameter set for H264 under the FixQp control mode.</p>
 <p>[Definition]</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_mc_h264_fix_qp_params</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">intra_period</span><span class="p">;</span>
@@ -5162,7 +5171,7 @@ params)</p>
 <section id="mc-h264-qp-map-params-t">
 <h3 id="mc-h264-qp-map-params-t"><span class="section-number">2.2.3.8. </span>mc_h264_qp_map_params_t<a class="headerlink" href="#mc-h264-qp-map-params-t" title="Link to this heading">¶</a></h3>
 <p>[Description]</p>
-<p>Define the adjustable parameter set for H264 under the QPMAP control mode.</p>
+<p>Define the adjustable parameter set for H264 under the QpMap control mode.</p>
 <p>[Definition]</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_mc_h264_qp_map_params</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">intra_period</span><span class="p">;</span>
@@ -5244,7 +5253,7 @@ params)</p>
 <section id="mc-h265-fix-qp-params-t">
 <h3 id="mc-h265-fix-qp-params-t"><span class="section-number">2.2.3.12. </span>mc_h265_fix_qp_params_t<a class="headerlink" href="#mc-h265-fix-qp-params-t" title="Link to this heading">¶</a></h3>
 <p>[Description]</p>
-<p>Define the adjustable parameter set for H265 under the FixQP control mode.</p>
+<p>Define the adjustable parameter set for H265 under the FixQp control mode.</p>
 <p>[Definition]</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_mc_h265_fix_qp_params</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">intra_period</span><span class="p">;</span>
@@ -5259,7 +5268,7 @@ params)</p>
 <section id="mc-h265-qp-map-params-t">
 <h3 id="mc-h265-qp-map-params-t"><span class="section-number">2.2.3.13. </span>mc_h265_qp_map_params_t<a class="headerlink" href="#mc-h265-qp-map-params-t" title="Link to this heading">¶</a></h3>
 <p>[Description]</p>
-<p>Define the adjustable parameter set for H265 under the QPMAP control mode.</p>
+<p>Define the adjustable parameter set for H265 under the QpMap control mode.</p>
 <p>[Definition]</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_mc_h265_qp_map_params</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">intra_period</span><span class="p">;</span>
@@ -5273,7 +5282,7 @@ params)</p>
 <section id="mc-mjpeg-fix-qp-params-t">
 <h3 id="mc-mjpeg-fix-qp-params-t"><span class="section-number">2.2.3.14. </span>mc_mjpeg_fix_qp_params_t<a class="headerlink" href="#mc-mjpeg-fix-qp-params-t" title="Link to this heading">¶</a></h3>
 <p>[Description]</p>
-<p>Define the adjustable parameter set for MJPEG under the FixQP control mode.</p>
+<p>Define the adjustable parameter set for MJPEG under the FixQp control mode.</p>
 <p>[Definition]</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_mc_mjpeg_fix_qp_params</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">frame_rate</span><span class="p">;</span>
@@ -7249,7 +7258,7 @@ media_recorder_state_t *state)</p>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

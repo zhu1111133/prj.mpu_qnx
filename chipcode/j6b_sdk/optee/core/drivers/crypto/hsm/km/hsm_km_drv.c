@@ -55,8 +55,7 @@ static uint8_t std_km_aad[65] __attribute__((aligned(4))) = {
     0xed, 0xfa, 0xce, 0xde, 0xad, 0xbe, 0xef, 0xfe, 0xed, 0xfa, 0xce, 0xde, 0xad, 0xbe, 0xef, 0xab, 0xad,
     0xda, 0xd2, 0x7C, 0xA4, 0x8E, 0x82, 0x99, 0xFC, 0x5A, 0xD3, 0xE9, 0x08, 0xB7, 0x65,
 };
-static uint32_t km_reserve_data[32];
-static uint32_t km_get_otp_done;
+
 /*********************************************************************
  ***************************** Structures  ***************************
  *********************************************************************/
@@ -2837,9 +2836,10 @@ uint32_t hsm_km_kek_derive(struct hsm_km_param *param, uint8_t *kekaddr, int32_t
 	Hsm_MsgSrvType         req_msg;
 	Hsm_GenKekReqType   *hsm_req = NULL;
 	void *addr;
-
 #ifdef DDR_CACHE_COHERENCY
-	cache_operation(TEE_CACHECLEAN, kekaddr, HSM_ROOT_KEK_SIZE);
+	uint8_t kekaddr_tmp[64] __attribute__((aligned(64))) = {0};
+#else
+	void *kekaddr_tmp = NULL;
 #endif
 
 	memset(&req_msg, 0, sizeof(Hsm_MsgSrvType));
@@ -2847,6 +2847,13 @@ uint32_t hsm_km_kek_derive(struct hsm_km_param *param, uint8_t *kekaddr, int32_t
 	if((param->part_id & HSM_CORE_TYPE_MASK) == 0u) {
 		return TEE_ERROR_GENERIC;
 	}
+
+#ifdef DDR_CACHE_COHERENCY
+	memcpy(kekaddr_tmp, kekaddr, HSM_ROOT_KEK_SIZE);
+	cache_operation(TEE_CACHECLEAN, kekaddr_tmp, HSM_ROOT_KEK_SIZE);
+#else
+	kekaddr_tmp = kekaddr;
+#endif
 
 	req_msg.Magic = HSM_MSG_DATA_MAGIC;
 	req_msg.SrvType = (uint32_t)HSM_SRV_KEYM;
@@ -2868,7 +2875,7 @@ uint32_t hsm_km_kek_derive(struct hsm_km_param *param, uint8_t *kekaddr, int32_t
 	hsm_req->KeyId = HSM_INVALID_KEY_SLOT;
 	hsm_req->KeyType = HSM_KEY_TYPE_AES;
 	hsm_req->KeyIters = HSM_ROOT_KEK_ITERS;
-	hsm_req->KeyMatAddr = (uint32_t)virt_to_phys(kekaddr);
+	hsm_req->KeyMatAddr = (uint32_t)virt_to_phys(kekaddr_tmp);
 	hsm_req->KeyMatLen  = HSM_ROOT_KEK_SIZE;
 
 #ifdef CFG_QEMU_EMU
@@ -2890,7 +2897,8 @@ uint32_t hsm_km_kek_derive(struct hsm_km_param *param, uint8_t *kekaddr, int32_t
 		param->key_id_target[0] = hsm_req->KeyId;
 		addr = phys_to_virt(hsm_req->KeyMatAddr, MEM_AREA_TEE_RAM, 32);
 #ifdef DDR_CACHE_COHERENCY
-		cache_operation(TEE_CACHEINVALIDATE, kekaddr, HSM_ROOT_KEK_SIZE);
+		cache_operation(TEE_CACHEINVALIDATE, kekaddr_tmp, HSM_ROOT_KEK_SIZE);
+		memcpy(kekaddr, kekaddr_tmp, HSM_ROOT_KEK_SIZE);
 #endif
 		memcpy((void *)kekaddr, addr, 32);
 		//TODO
@@ -3131,17 +3139,27 @@ TEE_Result hsm_km_get_unique_key(struct tee_hw_unique_key *hwkey)
 	uint32_t  			  ret_val = TEE_SUCCESS;
 	Hsm_MsgSrvType        req_msg;
 	Hsm_GenKekReqType    *hsm_req = NULL;
+	static uint32_t km_get_otp_done;
+	static uint32_t km_reserve_data[32];
+#ifdef DDR_CACHE_COHERENCY
+	uint8_t hwkeydata_tmp[64] __attribute__((aligned(64))) = {0};
+#else
+	void *hwkeydata_tmp = NULL;
+#endif
 
 	if(km_get_otp_done)
 	{
-		memcpy(hwkey->data, km_reserve_data, HW_UNIQUE_KEY_LENGTH);
+		memcpy((void *)hwkey->data, (void *)km_reserve_data, HW_UNIQUE_KEY_LENGTH);
 		return ret_val;
 	}
 
 	memset(&req_msg, 0, sizeof(Hsm_MsgSrvType));
 
 #ifdef DDR_CACHE_COHERENCY
-	cache_operation(TEE_CACHECLEAN, hwkey->data, HW_UNIQUE_KEY_LENGTH);
+	memcpy(hwkeydata_tmp, hwkey->data, HW_UNIQUE_KEY_LENGTH);
+	cache_operation(TEE_CACHECLEAN, hwkeydata_tmp, HW_UNIQUE_KEY_LENGTH);
+#else
+	hwkeydata_tmp = hwkey->data;
 #endif
 
 	req_msg.Magic = HSM_MSG_DATA_MAGIC;
@@ -3157,7 +3175,7 @@ TEE_Result hsm_km_get_unique_key(struct tee_hw_unique_key *hwkey)
 	hsm_req->KeyId = HSM_INVALID_KEY_SLOT;
 	hsm_req->KeyType = HSM_KEY_TYPE_AES;
 	hsm_req->KeyIters = HSM_RPMB_KEK_ITERS;
-	hsm_req->KeyMatAddr = (uint32_t)virt_to_phys(hwkey->data);
+	hsm_req->KeyMatAddr = (uint32_t)virt_to_phys(hwkeydata_tmp);
 	hsm_req->KeyMatLen  = HW_UNIQUE_KEY_LENGTH;
 
 #ifdef CFG_QEMU_EMU
@@ -3173,9 +3191,10 @@ TEE_Result hsm_km_get_unique_key(struct tee_hw_unique_key *hwkey)
 	if(req_msg.Result == HSM_RSP_OK) {
 		IMSG("%s:success to handle in hsm\n",__func__);
 #ifdef DDR_CACHE_COHERENCY
-		cache_operation(TEE_CACHEINVALIDATE, hwkey->data, HW_UNIQUE_KEY_LENGTH);
+		cache_operation(TEE_CACHEINVALIDATE, hwkeydata_tmp, HW_UNIQUE_KEY_LENGTH);
+		memcpy((void *)hwkey->data, hwkeydata_tmp, HW_UNIQUE_KEY_LENGTH);
 #endif
-		memcpy(km_reserve_data, hwkey->data, HW_UNIQUE_KEY_LENGTH);
+		memcpy((void *)km_reserve_data, (void *)hwkey->data, HW_UNIQUE_KEY_LENGTH);
 		km_get_otp_done = 1;
 	} else {
 		EMSG("%s:fail to handle in hsm (0x%x)\n",__func__,req_msg.Result);

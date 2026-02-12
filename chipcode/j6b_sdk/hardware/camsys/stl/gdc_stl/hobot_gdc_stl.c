@@ -601,7 +601,7 @@ static s32 gdc_stl_handler_cb(void *dev, struct diag_cb_info* cb_info)
 	if (ret < 0) {
 		vio_err("%s: send event fail\n", __func__);
 	}
-
+	//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 	ret = diag_send_event_hardware(gdc_stl_get_module_id(gdc->hw_id),
 		event_id, (u8)NCF_LEVEL, (u8)EventStaSuccess, &info);
 

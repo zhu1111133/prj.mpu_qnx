@@ -63,6 +63,7 @@ struct diag_hal_case {
 #define IOCS_PRINT_SWITCH                       _IOWR(FUSA_DEV_MAGIC, 0x43, int)
 #define IOCS_DEBUG_SWITCH                       _IOWR(FUSA_DEV_MAGIC, 0x45, int)
 
+#define IOCS_CLEAR_ERRCODE_SWITCH               _IOWR(FUSA_DEV_MAGIC, 0x62, int)
 
 #define IOCS_SET_INJECT_FLAG                    _IOWR(FUSA_STL_MAGIC, 0x83, int)
 
@@ -124,6 +125,11 @@ struct stl_inject_info {
 struct stl_permit_info {
     uint16_t module_id;
     uint16_t permit;
+};
+
+struct inject_fusa_fg {
+    uint16_t module_id;
+    int8_t get_inject_flag;
 };
 
 struct ncf_count {

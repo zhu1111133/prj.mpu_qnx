@@ -115,6 +115,8 @@ struct dwceqos_softc {
 	struct buf_ring			*br;
 	struct taskqueue		*tq;
 	struct task			tx;
+	struct taskqueue		*rq;
+	struct task			rx;
 	unsigned long			vco;
 	boolean_t			mac_rgmii_txclk_supports_auto_adj;
 

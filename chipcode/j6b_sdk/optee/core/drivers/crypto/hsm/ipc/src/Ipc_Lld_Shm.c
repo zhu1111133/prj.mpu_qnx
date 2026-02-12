@@ -327,7 +327,7 @@ static Ipc_RecvedBufNumType Ipc_Lld_ChannelRx(const uint32 Instance, uint32 Chan
         
         Pool = &Mchan->Pools[Bd.PoolId];
         BufAddr = Pool->RemoteDataAddr + (Bd.BufId * Pool->BufSize);
-		// coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason share memory
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
         Mchan->RxCallback(Mchan->RxCallbackArg, Instance, ChanId, (void *)(unsigned long)BufAddr, Bd.DataSize); 
         NumRecv++;
     }
@@ -724,7 +724,7 @@ void *Ipc_Lld_ShmGetFreeBuf(const uint32 Instance, uint32 ChanId, uint32 Size)
             else
             {
                 BufAddr = Pool->LocalDataAddr + (uint32)(Bd.BufId * Pool->BufSize);
-				// coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason share memory
+				//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
                 RetVal = (void *) (unsigned long)BufAddr;
             }
         }
@@ -809,7 +809,7 @@ Std_ReturnType Ipc_Lld_ShmFreeBuf(const uint32 Instance, uint32 ChanId, const vo
     }
     if (RetVal == E_OK)
     {
-        // coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason share memory
+        //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
         Bd.PoolId = (sint16)Ipc_Lld_FindPoolForBuf(Chan, (uint32)(unsigned long)Buf, 1);
         if (Bd.PoolId == -1) {
             RetVal = IPC_INTERNAL_E_PARAM_ERROR;
@@ -817,7 +817,7 @@ Std_ReturnType Ipc_Lld_ShmFreeBuf(const uint32 Instance, uint32 ChanId, const vo
         else
         {
             Pool = &Chan->Pools[Bd.PoolId];
-			// coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason share memory
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
             Bd.BufId = (uint16)(((uint32)(unsigned long)Buf - Pool->RemoteDataAddr) /
                     Pool->BufSize);
             Bd.DataSize = 0; /* reset size of written data in buffer */
@@ -841,7 +841,7 @@ Std_ReturnType Ipc_Lld_ShmFreeBuf(const uint32 Instance, uint32 ChanId, const vo
  * @callergraph
  * @design
  */
-// coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason extern Api
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 void Ipc_Lld_ShmTriggerIrq(const uint32 Instance)
 {
     Ipc_Lld_HwIrqNotify(&(Ipc_Lld_ShmPrivData[Instance].InstanceCfg->HwInfo));//TODO:modify this api
@@ -882,7 +882,7 @@ Std_ReturnType Ipc_Lld_ShmTx(const uint32 Instance, uint32 ChanId, void *Buf, ui
     }
     if (RetVal == E_OK)
     {
-        // coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason share memory
+        //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
         Bd.PoolId = (sint16)Ipc_Lld_FindPoolForBuf(Chan, (uint32)(unsigned long)Buf, 0);
         if (Bd.PoolId == -1) {
             RetVal = IPC_INTERNAL_E_PARAM_ERROR;
@@ -890,7 +890,7 @@ Std_ReturnType Ipc_Lld_ShmTx(const uint32 Instance, uint32 ChanId, void *Buf, ui
         else
         {
             Pool = &Chan->Pools[Bd.PoolId];
-			// coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason share memory
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
             Bd.BufId = (uint16) (((uint32)(unsigned long)Buf - Pool->LocalDataAddr) / Pool->BufSize);
             Bd.DataSize = (uint32) Size;
             /* push buffer descriptor in queue */
@@ -994,7 +994,7 @@ Std_ReturnType Ipc_Lld_ShmInit
     else
     {
         Priv = &Ipc_Lld_ShmPrivData[Instance];
-		// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason share memory
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
         Priv->Global = (Ipc_ShmGlobalType *)(unsigned long)Cfg->LocalCtlAddr;
         Priv->InstanceCfg = Cfg;
         Priv->Channels = Channel;
@@ -1049,7 +1049,7 @@ Std_ReturnType Ipc_Lld_ShmIsRemoteReady(const uint32 Instance)
     }
     else
     {
-		// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason share memory
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
         RemoteGlobal = (Ipc_ShmGlobalType *)(unsigned long)(Ipc_Lld_ShmPrivData[Instance].InstanceCfg->RemoteCtlAddr);
         if (RemoteGlobal->State != IPC_SHM_STATE_READY)
         {

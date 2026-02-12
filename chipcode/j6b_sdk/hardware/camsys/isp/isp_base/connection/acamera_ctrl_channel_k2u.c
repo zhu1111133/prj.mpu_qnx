@@ -89,7 +89,7 @@ static int ctrl_channel_fops_open(struct inode *inode, struct file *f)
 	}
 
 	if (p_ctx->dev_opened) {
-		LOG(LOG_ERR, "open(%s) failed, already opened.", p_ctx->dev_name);
+		LOG_PR_INFO("open(%s) duplicate, already opened.", p_ctx->dev_name);
 		rc = -EBUSY;
 	} else {
 		p_ctx->dev_opened = 1;

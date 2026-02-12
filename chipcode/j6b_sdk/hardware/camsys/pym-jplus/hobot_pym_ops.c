@@ -1032,8 +1032,16 @@ static void pym_set_common_cfg(struct pym_subdev *subdev)
 	else
 		pym_set_shd_mode(pym->base_reg, MANUAL_TRIG_MODE);
 
+	pym_set_burst_len(pym->base_reg, MAXIMUM_BLEN);
 	pym_set_timeout_grp(pym->base_reg, PYM_HW_TIMEOUT);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (pym->hw_id == PYM0_HW_ID)
+		pym_set_linebuf_watermark(pym->base_reg, IN_LINEBUF_WATERMARK);
+	else
+		pym_set_linebuf_watermark(pym->base_reg, IN_LINEBUF_WATERMARK_SIGIB_LITE);
+#else
 	pym_set_linebuf_watermark(pym->base_reg, IN_LINEBUF_WATERMARK);
+#endif
 	pym_set_common_rdy(pym->base_reg, 1);
 }
 

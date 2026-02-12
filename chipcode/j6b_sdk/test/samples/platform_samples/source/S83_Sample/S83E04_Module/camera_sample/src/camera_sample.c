@@ -543,7 +543,6 @@ static int32_t vflow_show_img(vflow_work_t *vfw, vflow_img_t *img)
 	pic_info_t sinfo = { 0 };
 	const char *ntype = "unknown";
 	uint64_t size = 0;
-	uint32_t type = img->type;
 	image_info_t *info;
 	address_info_t *addr;
 	uint32_t plane_cnt, i;
@@ -554,6 +553,8 @@ static int32_t vflow_show_img(vflow_work_t *vfw, vflow_img_t *img)
 		return -1;
 	if (vflow_show_event == NULL)
 		return 0;
+
+	uint32_t type = img->type;
 
 	if (type == HB_VIO_EMBED_INFO) {
 		return 0;
@@ -568,7 +569,7 @@ static int32_t vflow_show_img(vflow_work_t *vfw, vflow_img_t *img)
 		plane_cnt = info->planeCount;
 		for (i = 0u; i < info->planeCount; i++) {
 			plane_addr[i] = addr->addr[i];
-			plane_size[i] = addr->stride_size * addr->height;
+			plane_size[i] = (uint64_t)addr->stride_size * (uint64_t)addr->height;
 			if (i > 0)
 				plane_size[i] = plane_size[i] / 2;
 			size += plane_size[i];
@@ -802,9 +803,13 @@ static int32_t vflow_img_get(vflow_work_t *vfw, vflow_img_t *img)
 	if (type >= HB_VIO_CIM_RAW_DATA && type <= HB_VIO_EMBED_INFO) {
 		gfun_name = "hb_cam_get_data";
 		ret = hb_cam_get_data(flow_id, cam_type[type - HB_VIO_CIM_RAW_DATA], &img->data);
-	} else {
+	} else if (type < HB_VIO_DATA_TYPE_MAX){
 		gfun_name = "hb_vio_get_data";
 		ret = hb_vio_get_data(flow_id, (VIO_DATA_TYPE_E)type, &img->data);
+	} else {
+		pr_err("flow %d,error vio type%d\n", flow_id, type);
+		vfw->frame_err++;
+		return -HB_VIO_INVALID_DATATYPE;
 	}
 	if (ret < 0) {
 		pr_err("%s(%d, %d:%s) error %d\n", gfun_name, flow_id, type, vio_types[type], ret);
@@ -831,7 +836,7 @@ static void vflow_img_free(vflow_work_t *vfw, vflow_img_t *img)
 
 	if (type >= HB_VIO_CIM_RAW_DATA && type <= HB_VIO_EMBED_INFO) {
 		(void)hb_cam_free_data(flow_id, cam_type[type - HB_VIO_CIM_RAW_DATA], &img->data);
-	} else if ((type >= HB_VIO_IPU_DS0_DATA) && (type <= HB_VIO_IPU_US_DATA)) {
+	} else if (type <= HB_VIO_IPU_US_DATA) {
 		(void)hb_vio_free_ipubuf(flow_id, &img->data.vio_buf);
 	} else {
 		switch (type) {
@@ -918,7 +923,7 @@ static void vflow_img_info(vflow_work_t *vfw, vflow_img_t *img)
 		info = &img->data.pym_v3_buf.pym_img_info;
 	else
 		info = &img->data.vio_buf.img_info;
-	pr_info("[%ld.%06ld] flow%d:%s f%d: buffer %d format %d ts %lu.%03lu.%03lu\n",
+	pr_info("[%ld.%06d] flow%d:%s f%d: buffer %d format %d ts %lu.%03lu.%03lu\n",
 		info->tv.tv_sec, info->tv.tv_usec, vfw->flow_id, vio_types[vfw->flow_type],
 		info->frame_id, info->buf_index, info->img_format,
 		ts2s(info->time_stamp), ts2us(info->time_stamp) / 1000UL, ts2us(info->time_stamp) % 1000UL);
@@ -993,7 +998,6 @@ static int32_t vflow_img_dump(char *filename, vflow_img_t *img)
 	uint64_t size = 0u;
 	char *buffer;
 	uint32_t i;
-	uint32_t type = img->type;
 	image_info_t *info;
 	embed_data_info_t *einfo;
 	address_info_t *addr;
@@ -1003,6 +1007,8 @@ static int32_t vflow_img_dump(char *filename, vflow_img_t *img)
 
 	if (!img || !filename)
 		return -1;
+
+	uint32_t type = img->type;
 
 	if (type == HB_VIO_EMBED_INFO) {
 		einfo = &img->data.embed_info;

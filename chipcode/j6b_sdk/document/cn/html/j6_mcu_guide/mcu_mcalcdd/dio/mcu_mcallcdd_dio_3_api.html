@@ -342,6 +342,8 @@
         <li class="md-nav__item"><a href="#dio-getversioninfo" class="md-nav__link">3.4.4.2.7. Dio_GetVersionInfo</a>
         </li>
         <li class="md-nav__item"><a href="#dio-flipchannel" class="md-nav__link">3.4.4.2.8. Dio_FlipChannel</a>
+        </li>
+        <li class="md-nav__item"><a href="#dio-maskedwriteport" class="md-nav__link">3.4.4.2.9. Dio_MaskedWritePort</a>
         </li></ul>
             </nav>
         </li>
@@ -552,6 +554,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -637,6 +646,8 @@
         <li class="md-nav__item"><a href="#dio-getversioninfo" class="md-nav__link">3.4.4.2.7. Dio_GetVersionInfo</a>
         </li>
         <li class="md-nav__item"><a href="#dio-flipchannel" class="md-nav__link">3.4.4.2.8. Dio_FlipChannel</a>
+        </li>
+        <li class="md-nav__item"><a href="#dio-maskedwriteport" class="md-nav__link">3.4.4.2.9. Dio_MaskedWritePort</a>
         </li></ul>
             </nav>
         </li>
@@ -681,11 +692,11 @@ File</strong></p></td>
 <td><p><strong>Imported Type</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 </tbody>
@@ -1204,16 +1215,15 @@ Name</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
-<td><p>Dio_PortLevelType
-Dio_WriteChannelGroup(</p>
-<p>const Dio_ChannelGroupType* ChannelGroupIdPtr</p>
-<p>)</p>
-</td>
+<td><p>void
+Dio_WriteChannelGroup(const
+Dio_ChannelGroupType* ChannelGroupIdPtr,
+Dio_PortLevelType Level)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service
 Id [hex]</strong></p></td>
-<td><p>0x04</p></td>
+<td><p>0x05</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Source</strong></p></td>
@@ -1405,6 +1415,86 @@ of a channel and
 return the level of
 the channel after
 flip.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Available via</strong></p></td>
+<td><p>Dio.h</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="dio-maskedwriteport">
+<h3 id="dio-maskedwriteport"><span class="section-number">3.4.4.2.9. </span>Dio_MaskedWritePort<a class="headerlink" href="#dio-maskedwriteport" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Service
+Name</strong></p></td>
+<td><p>Dio_MaskedWritePort</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
+<td><p>void Dio_WritePort (</p>
+<p>Dio_PortType
+PortId,</p>
+<p>Dio_PortLevelType
+Level</p>
+<p>Dio_PortLevelType
+Mask
+)</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Service
+Id [hex]</strong></p></td>
+<td><p>0x13</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
+<td><p>Synchronous</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Reentrancy</strong></p></td>
+<td><p>Reentrant</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parameters
+(in)</strong></p></td>
+<td><p>PortId</p></td>
+<td><p>ID of DIO Port.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Level</p></td>
+<td><p>Value to be written.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Mask</p></td>
+<td><p>Channels to be
+masked in the port.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parameters
+(inout)</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parameters
+(out):</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Return
+value</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Service to set the
+value of a given port
+with required mask</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>

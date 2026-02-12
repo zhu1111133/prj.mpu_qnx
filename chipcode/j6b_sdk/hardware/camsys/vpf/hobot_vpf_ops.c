@@ -2530,10 +2530,7 @@ static s32 vpf_video_dqbuf(struct vio_video_ctx *vctx, unsigned long arg)
 		(void)memcpy(&frameinfo, &vdev->curinfo, sizeof(struct frame_info));
 		vio_dbg("[%s][S%d] %s: preint %d\n", vctx->name, vctx->flow_id, __func__, frameinfo.frame_done);
 	} else {
-#if defined __QNX__
-		if (vctx->event == VIO_FRAME_DONE)
-			vctx->event = VIO_FRAME_NONE;
-#endif
+		frameinfo.bit_map = vctx->ctx_index;
 		ret = vio_subdev_dqbuf(vdev, &frameinfo);
 	}
 
@@ -3478,6 +3475,7 @@ s32 vpf_device_open(struct vio_video_ctx *vctx, struct vpf_device *vdevice)
 	vctx->name = vdevice->name;
 	vctx->flow_id = INVALID_FLOW_ID;
 	vctx->ctx_id = INVALID_CTX_ID;
+	vctx->ctx_index = INVALID_CTX_INDEX;
 
 	vpf_dev = vpf_get_drvdata();
 	ret = vio_hw_resource_get(vdevice->vresource);

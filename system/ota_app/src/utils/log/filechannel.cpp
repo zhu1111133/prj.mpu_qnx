@@ -52,6 +52,7 @@ FileChannel::~FileChannel()
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void FileChannel::write(const std::shared_ptr<LogContext>& ctx)
 {
     if (m_logLevel > ctx->getLogLevel()) {
@@ -79,7 +80,9 @@ const String& FileChannel::getPath() const&
 void FileChannel::setPath(const String& path)
 {
     FileChannel::m_path = path;
-    std::ignore = this->open();
+    if (!this->open()) {
+        std::cerr << "[FileChannel] Failed to open log file: " << path.c_str() << std::endl;
+    }
 }
 
 Bool FileChannel::open()

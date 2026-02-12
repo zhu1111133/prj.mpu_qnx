@@ -25,8 +25,10 @@ Secure模式MCU镜像烧写指南
 	.. code:: bash
 
 		fastboot oem interface:mtd
-		# Secure模式下烧写SBL.img
-		fastboot flash SBL SBL.img
+		# Secure模式下烧写A分区SBL.img
+		fastboot flash SBL_a SBL.img
+		# Secure模式下烧写B分区SBL.img
+		fastboot flash SBL_b SBL.img
 
 6. 烧写完成后断电，切换拨码回flash启动模式，然后上电即可正常从flash加载镜像并启动。
 

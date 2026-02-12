@@ -97,6 +97,7 @@ StmRequester::StmRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 
     std::ignore = m_modeType.emplace_back(ModeType::kInvalid);  // soc
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void StmRequester::start()
 {
     EventService::start();
@@ -104,6 +105,7 @@ void StmRequester::start()
     init();
     m_queryThread = Thread(&StmRequester::querySystemUpdateMode, this);
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void StmRequester::stop()
 {
     EventService::stop();
@@ -196,6 +198,7 @@ void StmRequester::init()
     Log_Info(m_paraRef.log) << "End Init().";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void StmRequester::funcSystemModeChangeReq(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -221,7 +224,17 @@ void StmRequester::funcSystemModeChangeReq(Message& msg)
     //     }
     // }
 
-    Log_Info(m_paraRef.log) << "request stm to change system mode";
+    if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kSWUpdate) {
+        Log_Info(m_paraRef.log) << "request stm to change system mode to update";
+        OtaPersistence::setSystemMode(m_paraRef.persistence, 0);        
+    }
+    else if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kNormal) {
+        Log_Info(m_paraRef.log) << "request stm to change system mode to nomal";
+        OtaPersistence::setSystemMode(m_paraRef.persistence, 1);        
+    }
+    else {
+        Log_Error(m_paraRef.log) << "request stm to change to unknown system mode ";
+    }
     // bool isError{false};
     // ara::sm::SysModeType mode = ara::sm::SysModeType::kSysModeNormal;
     // if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kSWUpdate) {
@@ -294,6 +307,7 @@ void StmRequester::stmExitUpdateModeReq(StmSystemMode mode)
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void StmRequester::querySystemUpdateMode() /*PRQA S 2755 EOF*/
 {
     STUB;
@@ -404,6 +418,7 @@ bool StmRequester::isNormalMode()
 //     }
 // }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void StmRequester::funcSystemRebootReq(const Message& msg)
 {
     STUB;
@@ -423,7 +438,8 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     // std::ignore = m_ecu_resetProxy->CustomResetRequest.Set(set_SysMode);
     
     // ECU reset temp solution for SW install post steps
-    Log_Info(m_paraRef.log) << "Request reset.";
+    Log_Info(m_paraRef.log) << "Sleep 1s and request reset.";
+    std::this_thread::sleep_for(std::chrono::seconds(1));
     system("reboot");
 }
 

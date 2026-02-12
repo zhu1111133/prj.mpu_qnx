@@ -1111,6 +1111,9 @@ int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 			}
 			vin_info("sensor%d %s link%d set vc %d\n", sensor_info->port, sensor_info->sensor_name, sensor_info->deserial_port, vc);
 		}
+		//fix the frame number to zero for tunnel report seq fatal
+		ret = hb_vin_i2c_write_reg16_data16(sensor_info->bus_num, sensor_info->sensor_addr,
+			IMX623_MIPI_FRMNUM_MAX, 0x0);
 	}
 
 	// sensor fps set
@@ -1191,7 +1194,6 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 		vin_err("sensor config_index do init fail!!!\n");
 		return ret;
 	}
-
 #ifdef CAM_DIAG
 	/* sensor errb serial -> desrial mfp map */
 	ret = max_serial_errb_mfp_map(sensor_info);

@@ -496,7 +496,7 @@ static VideoDecIntStatus handlingInterruptFlag(ComponentImpl * com)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	VideoDecDecoderCtx *ctx = (VideoDecDecoderCtx *) com->context;
 	DecHandle handle = ctx->handle;
-	Uint32 interruptFlag = 0;
+	Uint32 i, interruptFlag = 0;
 	Uint32 interruptWaitTime = VPU_WAIT_TIME_OUT_CQ;
 	Uint32 interruptTimeout = VPU_DEC_TIMEOUT;
 	VideoDecIntStatus status = VIDEO_DEC_INT_STATUS_NONE;
@@ -542,6 +542,19 @@ static VideoDecIntStatus handlingInterruptFlag(ComponentImpl * com)
 					taskCtx->status.cur_output_buf_cnt,
 					taskCtx->status.total_input_buf_cnt,
 					taskCtx->status.total_output_buf_cnt);
+				QueueStatusInfo qStatus;
+				osal_memset(&qStatus, 0x00, sizeof(QueueStatusInfo));
+				VPU_DecGiveCommand(ctx->handle, DEC_GET_QUEUE_STATUS, &qStatus);
+				VLOG(ERR, "%s[core%02d]%02d Reset VPU InstanceQueue: cmd=%d, report=%d.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, qStatus.instanceQueueCount, qStatus.reportQueueCount);
+				for (i = 0; i < qStatus.instanceQueueCount; i++) {
+					DecOutputInfo outputInfo;
+					VPU_DecGetOutputInfo(ctx->handle, &outputInfo);
+					VPU_DecGiveCommand(ctx->handle, DEC_GET_QUEUE_STATUS, &qStatus);
+					VLOG(WARN, "%s[core%02d]%02d Clear VPU InstanceQueue: cmd=%d, report=%d.\n",
+						FILE_TAG, com->coreIdx, com->instIdx, qStatus.instanceQueueCount, qStatus.reportQueueCount);
+				}
+				ctx->startTimeout = 0ULL;
 				status = VIDEO_DEC_INT_STATUS_TIMEOUT;
 				break;
 			}
@@ -1115,7 +1128,7 @@ static BOOL decodeVideo(ComponentImpl * com, PortContainerES * in,
 		}
 
 		else if (result == RETCODE_VPU_RESPONSE_TIMEOUT) {
-			VLOG(INFO,
+			VLOG(ERR,
 				"%s[core%02d]%02d <%s:%d> Fail to VPU_DecStartOneFrame() ret(%d)\n",
 				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, result);
 			//MCErrorSet(MC_ERROR_HANGUP);
@@ -1801,7 +1814,7 @@ static BOOL updateDecoderBitstream(ComponentImpl* com,
 	if (update == TRUE) {
 		ret = VPU_DecUpdateBitstreamBuffer(ctx->handle,	(Int32)updateSize, 1);
 		if (ret != RETCODE_SUCCESS) {
-			VLOG(INFO,
+			VLOG(ERR,
 				"%s[core%02d]%02d <%s:%d> Fail to VPU_DecUpdateBitstreamBuffer() ret(%d)\n",
 				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ret);
 			ChekcAndPrintDebugInfo(ctx->handle, FALSE, ret);
@@ -2482,7 +2495,7 @@ static Component VideoDecCreateDecoder(ComponentImpl * com,
 	retCode = VPU_InitWithBitcode(coreIdx, firmware, firmwareSize,
 				componentParam->fwPath);
 	if ((retCode != RETCODE_SUCCESS) && (retCode != RETCODE_CALLED_BEFORE)) {
-		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to VPU_InitiWithBitcode, ret(%08x)\n",
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to VPU_InitiWithBitcode, ret(%08x)\n",
 			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, retCode);
 		osal_free(ctx);
 		return NULL;
@@ -2491,7 +2504,7 @@ static Component VideoDecCreateDecoder(ComponentImpl * com,
 	retCode = PrintVpuProductInfo(coreIdx, &ctx->attr);
 	if (retCode == RETCODE_VPU_RESPONSE_TIMEOUT) {
 		//MCErrorSet(MC_ERROR_HANGUP);
-		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to PrintVpuProductInfo()\n",
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to PrintVpuProductInfo()\n",
 			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		HandleDecoderError(ctx->handle, ctx->numDecoded, NULL);
 		VideoDecDestroyDecoder(com);

@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.19. </span>UART User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -462,7 +462,9 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#asynchronous-variable-length-data-reception-notes" class="md-nav__link">3.19.5.6. Asynchronous Variable-Length Data Reception Notes.</a>
+        <li class="md-nav__item"><a href="#asynchronous-data-receive-notes" class="md-nav__link">3.19.5.6. Asynchronous Data Receive Notes</a>
+        </li>
+        <li class="md-nav__item"><a href="#asynchronous-data-transmit-notes" class="md-nav__link">3.19.5.7. Asynchronous Data Transmit Notes</a>
         </li></ul>
             </nav>
         </li>
@@ -511,7 +513,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -525,7 +527,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -537,6 +539,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -644,7 +653,9 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#asynchronous-variable-length-data-reception-notes" class="md-nav__link">3.19.5.6. Asynchronous Variable-Length Data Reception Notes.</a>
+        <li class="md-nav__item"><a href="#asynchronous-data-receive-notes" class="md-nav__link">3.19.5.6. Asynchronous Data Receive Notes</a>
+        </li>
+        <li class="md-nav__item"><a href="#asynchronous-data-transmit-notes" class="md-nav__link">3.19.5.7. Asynchronous Data Transmit Notes</a>
         </li></ul>
             </nav>
         </li>
@@ -692,6 +703,8 @@
 <li><p>UART Callback Capability: Enables or disables callback functionality.</p></li>
 <li><p>UART Callback: Sets the name of the callback function.</p></li>
 </ul>
+<p>It is worth noting that the callback function set by UartCallback is invoked in an interrupt context; therefore, time-consuming user operations are not recommended within the callback function.</p>
+<p>In addition, the internal state of the UART module relies on interrupts for updates. As a result, repeatedly calling the Uart_StatusGet interface within the callback function will not correctly retrieve the UART’s internal state and may cause internal UART anomalies. This is a typical integration error.</p>
 </section>
 <section id="uartglobalconfig">
 <h4 id="uartglobalconfig"><span class="section-number">3.19.5.1.1.3. </span>UartGlobalConfig<a class="headerlink" href="#uartglobalconfig" title="Link to this heading">¶</a></h4>
@@ -732,9 +745,8 @@
 </section>
 <section id="initialization-and-scheduling">
 <h2 id="initialization-and-scheduling"><span class="section-number">3.19.5.2. </span>Initialization and Scheduling<a class="headerlink" href="#initialization-and-scheduling" title="Link to this heading">¶</a></h2>
-<p>The initialization of general I/O pins is outside the scope of the UART driver and should be performed first by the PORT driver.</p>
-<p>Once the I/O initialization is complete, the UART driver can be used.</p>
-<p>The UART driver initialization function is <cite>Uart_Init()</cite>.</p>
+<p>The use of the UART hardware function relies on the initialization of the PORT module <cite>Port_Init()</cite> to complete the relevant configuration of the UART pins.</p>
+<p>The initialization function of the UART module itself is <cite>Uart_Init()</cite>.</p>
 </section>
 <section id="timing-diagrams">
 <h2 id="timing-diagrams"><span class="section-number">3.19.5.3. </span>Timing Diagrams<a class="headerlink" href="#timing-diagrams" title="Link to this heading">¶</a></h2>
@@ -745,7 +757,7 @@
 </section>
 <section id="transfer-task-timing">
 <h3 id="transfer-task-timing"><span class="section-number">3.19.5.3.2. </span>Transfer Task Timing<a class="headerlink" href="#transfer-task-timing" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_081.png" class="align-center" src="../../../_images/EB_081.png"/>
+<img alt="../../../_images/EB_08.png" class="align-center" src="../../../_images/EB_08.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -853,8 +865,10 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>At this point, the core binding for the UART asynchronous interrupt mode is complete.</p>
-<p>Note: In the reference project, <strong>UART0</strong> is default used by the shell and log so the interrupt is already bound to a specific Core0.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>UART0 is by default used by the Shell and Log functions of the Service in the Horizon reference project, and has been bound to a core.</p>
+</div>
 </section>
 <section id="uart-asynchronous-dma-mode-core-binding">
 <h4 id="uart-asynchronous-dma-mode-core-binding"><span class="section-number">3.19.5.5.2.2. </span>UART Asynchronous DMA Mode Core Binding<a class="headerlink" href="#uart-asynchronous-dma-mode-core-binding" title="Link to this heading">¶</a></h4>
@@ -862,7 +876,7 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
 <p>Additionally, integrate the DMA interrupt processing function into the <cite>pdmach0</cite> interrupt handler:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">PDMA0_Ch0Isr</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">  </span><span class="n">Dma_Lld_PdmaISR</span><span class="p">();</span>
+<span class="w">    </span><span class="n">Dma_IrqHandler</span><span class="p">(</span><span class="n">MCU_PDMA_UARTx</span><span class="p">);</span><span class="w"> </span><span class="c1">// Replace 'x' with the actual UART interface number being used</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -870,8 +884,8 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
 </section>
 </section>
 </section>
-<section id="asynchronous-variable-length-data-reception-notes">
-<h2 id="asynchronous-variable-length-data-reception-notes"><span class="section-number">3.19.5.6. </span>Asynchronous Variable-Length Data Reception Notes.<a class="headerlink" href="#asynchronous-variable-length-data-reception-notes" title="Link to this heading">¶</a></h2>
+<section id="asynchronous-data-receive-notes">
+<h2 id="asynchronous-data-receive-notes"><span class="section-number">3.19.5.6. </span>Asynchronous Data Receive Notes<a class="headerlink" href="#asynchronous-data-receive-notes" title="Link to this heading">¶</a></h2>
 <img alt="../../../_images/Uart_AsyncDataReceive.png" class="align-center" src="../../../_images/Uart_AsyncDataReceive.png"/>
 <p>Refer to Horizon sample code: mcu/samples/Uart_Async_Receive.</p>
 <ol class="arabic simple">
@@ -880,12 +894,25 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
 <li><p>To acquire data continuously and completely, the user must call Uart_AsyncDataReceive() again after the previous data reception ends and before the next segment of data arrives.</p></li>
 <li><p>It is recommended to directly call Uart_AsyncDataReceive() within the callback function. The user only needs to ensure that the time elapsed from the UART interrupt trigger to the end of the callback execution is shorter than the data frame interval.</p></li>
 </ol>
-<blockquote>
-<div><p>Note: Since the execution occurs in an interrupt context, the system also expects the internal design of the callback function to consume as little time as possible.</p>
-</div></blockquote>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>Since the execution occurs in an interrupt context, the system also expects the internal design of the callback function to consume as little time as possible.</p>
+</div>
 <ol class="arabic simple" start="5">
-<li><p>The parameter BufferSize of Uart_AsyncDataReceive must be larger than the data frame length, i.e., BufferSize &gt; max(n, m). Otherwise, data loss may occur.</p></li>
+<li><p>The parameter BufferSize of Uart_AsyncDataReceive must be larger than the data frame length, i.e., BufferSize &gt; max(n, m). Otherwise, data truncation may occur.</p></li>
 </ol>
+</section>
+<section id="asynchronous-data-transmit-notes">
+<h2 id="asynchronous-data-transmit-notes"><span class="section-number">3.19.5.7. </span>Asynchronous Data Transmit Notes<a class="headerlink" href="#asynchronous-data-transmit-notes" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Uart_AsyncDataTrans() enables the UART transmission empty interrupt and waits for data output.</p></li>
+<li><p>None data wrote to the Tx signal line triggers an idle interrupt, then data will be wrote in the interrupt handling function.</p></li>
+</ol>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>At the moment of idle interrupt pulling up, when synchronous data writing occurs, the interrupt signal will be pulled back, which may cause false interrupt problems.</p>
+<p>Therefore, it is not recommended for users to mix “synchronous sending” and “asynchronous sending” for the same UART resource.</p>
+</div>
 </section>
 </section>
 
@@ -936,7 +963,7 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

@@ -27,7 +27,6 @@
 	 },
 	 "port_0": {
 		 "sensor_name": "ovx8dstd",
-		 "calib_lname": "lib_CW_OX8DGB_AST1_065_L.so",
 		 "serial_addr": "0x41",
 		 "sensor_addr": "0x11",
 		 "eeprom_addr": "0x51",
@@ -44,7 +43,6 @@
 		 "sensor_name": "imx623std",
 		 "serial_addr": "0x42",
 		 "sensor_addr": "0x12",
-		 "calib_lname": "disable",
 		 "sensor_mode": 5,
 		 "fps": 30,
 		 "width": 1920,
@@ -152,7 +150,6 @@
 			"sensor_name": "imx623std",
 			"serial_addr": "0x42",
 			"sensor_addr": "0x12",
-			"calib_lname": "disable",
 			"sensor_mode": 5,
 			"fps": 25,
 			"width": 1920,

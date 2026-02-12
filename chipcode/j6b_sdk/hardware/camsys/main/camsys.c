@@ -28,6 +28,7 @@
 #include "osal_log_ctx.h"
 #include <dlfcn.h>
 #include "hb_ide_wrapper_drv.h"
+#include "hb_powman.h"
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
@@ -152,13 +153,25 @@ static inline void qnx_vio_module_remove(struct camsys_thread_entity* entity)
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static struct camsys_thread_entity cim, isp, pym, gdc, mipidebug, vinnode;
 static struct camsys_thread_entity lpwm, mipihost, deserial, sensor, ynr, stitch;
-
+static struct camsys_thread_entity* thd_entitys[CAMSYS_MAX_ENTITYS_MUN] = {0};
+static struct hb_powman *powman;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static struct camsys_thread_entity idu, mipidev, ide_wrapper_th, txdphy;
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 static struct camsys_thread_entity mipidsi;
 #endif
+static int32_t qnx_vio_register_thread_entity(struct camsys_thread_entity* entity)
+{
+	u32 i;
+	for(i = 0; i < CAMSYS_MAX_ENTITYS_MUN; i++) {
+		if (thd_entitys[i] == NULL) {
+			thd_entitys[i] = entity;
+			break;
+		}
+	}
 
+	return 0;
+}
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
@@ -231,12 +244,92 @@ static void common_remove_func(int signum)
 	qnx_vio_module_remove(&vinnode);
 
 	j6_camsys_exit();
-
+	hb_powman_unregister(powman);
 	//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
 	signal(signum, SIG_DFL);
 	raise(signum);
 }
+
+static int32_t qnx_vio_module_suspend(struct camsys_thread_entity* entity)
+{
+	uint32_t i, j = 0;
+	int32_t ret;
+
+	if (entity == NULL)
+		return 0;
+	for (i = 0; i < entity->hw_nums; i++) {
+		if (entity->func_driver_suspend != NULL && entity->pdev[i] != NULL) {
+			ret = entity->func_driver_suspend(&entity->pdev[i]->dev);
+			if (ret != 0) {
+				for(j = 0; j < i; j++) {
+					if (entity->func_driver_resume != NULL && entity->pdev[j] != NULL) {
+						entity->func_driver_resume(&entity->pdev[j]->dev);
+					}
+				}
+				vio_warn("camsys_suspend:  %s, ret = %d \n", thd_entitys[i]->pdev[i]->dev.name, ret);
+				return ret;
+			}
+		}
+	}
+	return 0;
+}
+
+
+static int32_t qnx_vio_module_resume(struct camsys_thread_entity* entity)
+{
+	uint32_t i;
+	int32_t ret;
+
+	if (entity == NULL)
+		return 0;
+	for (i = 0; i < entity->hw_nums; i++) {
+		if (entity->func_driver_resume != NULL && entity->pdev[i] != NULL) {
+			ret = entity->func_driver_resume(&entity->pdev[i]->dev);
+			if (ret != 0) {
+				vio_warn("camsys_resume:  %s, ret = %d \n", thd_entitys[i]->pdev[i]->dev.name, ret);
+			}
+		}
+	}
+	return 0;
+}
+
+static int32_t camsys_suspend(struct device *dev)
+{
+	int32_t ret = 0;
+	uint32_t i = 0, j = 0;
+	vio_info("suspend for %s %d\n", dev->name, getpid());
+
+	for(i = 0; i < CAMSYS_MAX_ENTITYS_MUN; i++) {
+		ret = qnx_vio_module_suspend(thd_entitys[i]);
+		if (ret != 0) {
+			for(j = 0; j < i; j++)
+				qnx_vio_module_resume(thd_entitys[j]);
+			return ret;
+		}
+	}
+
+    return 0;
+}
+
+static int32_t camsys_resume(struct device *dev)
+{
+	uint32_t i = 0;
+	vio_info("resume for %s %d\n", dev->name, getpid());
+
+	for(i = 0; i < CAMSYS_MAX_ENTITYS_MUN; i++) {
+		qnx_vio_module_resume(thd_entitys[i]);
+	}
+
+    return 0;
+}
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
+static struct hb_powman_pm_ops camsys_pm_ops = {
+   .suspend = camsys_suspend,
+   .resume = camsys_resume,
+};
+
 
 /**
  * @NO{S09E05C01}
@@ -263,7 +356,7 @@ int main(int argc, char **argv)
 	camsys_setlimit();
 	parse_options(argc, argv);
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1 );
+	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1);
 	if(!alloc_system_wq())
 		return	-1;
 
@@ -295,6 +388,7 @@ int main(int argc, char **argv)
 	cim.hw_nums = CIM_MAX_NUM;
 	cim.stl_init_symbol = "hobot_cim_stl_init";
 	cim.stl_exit_symbol = "hobot_cim_stl_exit";
+	qnx_vio_register_thread_entity(&cim);
 	cim.func_driver_probe = cim_thread;
 	if (pthread_create(&cim.thread_id,
 				NULL, common_probe_func, &cim) != 0) {
@@ -304,6 +398,7 @@ int main(int argc, char **argv)
 
 	memset(&isp, 0, sizeof(struct camsys_thread_entity));
 	isp.hw_nums = ISP_MAX_NUM;
+	qnx_vio_register_thread_entity(&isp);
 	isp.func_driver_probe = isp_thread;
 	if (pthread_create(&isp.thread_id,
 				NULL, common_probe_func, &isp) != 0) {
@@ -315,6 +410,7 @@ int main(int argc, char **argv)
 	pym.hw_nums = PYM_MAX_NUM;
 	pym.stl_init_symbol = "hobot_pym_stl_init";
 	pym.stl_exit_symbol = "hobot_pym_stl_exit";
+	qnx_vio_register_thread_entity(&pym);
 	pym.func_driver_probe = pym_thread;
 	if (pthread_create(&pym.thread_id,
 				NULL, common_probe_func, &pym) != 0) {
@@ -327,6 +423,7 @@ int main(int argc, char **argv)
 	gdc.stl_init_symbol = "hobot_gdc_stl_init";
 	gdc.stl_exit_symbol = "hobot_gdc_stl_exit";
 	gdc.func_driver_probe = gdc_thread;
+	qnx_vio_register_thread_entity(&gdc);
 	if (pthread_create(&gdc.thread_id,
 				NULL, common_probe_func, &gdc) != 0) {
 		vio_err("Create gdc thread error\n");
@@ -338,6 +435,7 @@ int main(int argc, char **argv)
 	ynr.stl_init_symbol = "hobot_ynr_stl_init";
 	ynr.stl_exit_symbol = "hobot_ynr_stl_exit";
 	ynr.func_driver_probe = ynr_thread;
+	qnx_vio_register_thread_entity(&ynr);
 	if (pthread_create(&ynr.thread_id,
 				NULL, common_probe_func, &ynr) != 0) {
 		vio_err("Create ynr thread error\n");
@@ -349,6 +447,7 @@ int main(int argc, char **argv)
 	stitch.stl_init_symbol = "hobot_stitch_stl_init";
 	stitch.stl_exit_symbol = "hobot_stitch_stl_exit";
 	stitch.func_driver_probe = stitch_thread;
+	qnx_vio_register_thread_entity(&stitch);
 	if (pthread_create(&stitch.thread_id,
 				NULL, common_probe_func, &stitch) != 0) {
 		vio_err("Create stitch thread error\n");
@@ -428,6 +527,7 @@ int main(int argc, char **argv)
 	idu.stl_init_symbol = "hobot_idu_stl_drv_init";
 	idu.stl_exit_symbol = "hobot_idu_stl_drv_exit";
 	idu.func_driver_probe = idu_thread;
+	qnx_vio_register_thread_entity(&idu);
 	if (pthread_create(&idu.thread_id,
 				NULL, common_probe_func, &idu) != 0) {
 		vio_err("Create idu thread error\n");
@@ -461,13 +561,23 @@ int main(int argc, char **argv)
 		return -1;
 	}
 	pthread_join(mipidebug.thread_id, NULL);
-
+	struct device *dev;
 	struct sigaction sa;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	dev = (struct device *)osal_malloc(sizeof(struct device));
+	if (dev == NULL) {
+		vio_err("malloc device failed\n");
+		return -ENOMEM;
+	}
+	powman = hb_powman_register(dev, "camsys", (int32_t)HB_PM_PRIORITY_DEVICE_DRIVER_LOWEST + 100, &camsys_pm_ops);
+	if (powman == NULL)
+		vio_err("hb_powman_register fail\n");
 	memset(&sa, 0, sizeof(sa));
 	sa.sa_handler = common_remove_func;
 	sa.sa_flags = 0;
 	if(sigaction(SIGTERM, &sa, NULL) < 0) {
 		perror("sigaction SIGTERM failed");
+		osal_free(dev);
 		return -1;
 	}
 	while(1) {

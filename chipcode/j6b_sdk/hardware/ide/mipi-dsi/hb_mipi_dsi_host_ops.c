@@ -18,6 +18,7 @@
 #include "mipi-dsi/hb_mipi_dsi_host.h"
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 #include "hobot_camsys_ops.h"
+#include "hobot_j6p_rst.h"
 #endif
 
 #ifdef  MIPI_PRINT_INFO
@@ -25,6 +26,8 @@
 #endif
 #define MIPI_PRINT_INFO "MIPI DSI OPS"
 
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+extern int32_t hb_reset_notify(uint32_t id, uint32_t event);
 static struct mipi_dsi_host_priv_s dsi_priv[MIPI_DSI_HOST_DEV_NUM] = {0};
 
 /* #define COMMAND_MODE */
@@ -54,6 +57,15 @@ extern uint32_t mipi_dsi_host_vid_send_cmd;
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern uint32_t mipi_dsi_host_vid_lpcmd_en;
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+void mipi_dsi_host_cmm_ctrl(uint32_t id, uint32_t on_off)
+{
+	uint32_t cmm_reg[] = {RST_IDX_CMM_MIPI_TX0_LANEBYTE , RST_IDX_CMM_MIPI_TX1_LANEBYTE};
+
+	hb_reset_notify(cmm_reg[id], on_off);
+}
+#endif
+
 static int32_t mipi_dsi_host_stop(uint8_t id, void *regbase)
 {
 	if (BIT(MIPI_DSI_HOST_START) != dsi_priv[id].status) {
@@ -69,6 +81,7 @@ static int32_t mipi_dsi_host_stop(uint8_t id, void *regbase)
 		dsi_priv[id].fusa_ops.fusa_stop(id);
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	mipi_dsi_host_cmm_ctrl(id, 1U);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	hobot_mipi_tx_dphy_pll_fusa_ctrl(id, 0U);
 #endif
@@ -368,6 +381,13 @@ static int32_t mipi_dsi_host_init(uint8_t id, void *regbase, struct mipi_dsi_hos
 		MIPI_ERR("mipi dsi host dphy initialize error!!!");
 		return ret;
 	}
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	if (dsi_priv[id].gp_lanebyte_clk != NULL) {
+		//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+		clk_set_rate(dsi_priv[id].gp_lanebyte_clk, (config->mipiclk  / config->lanes / 8UL) * 1000UL * 1000UL);
+	}
+#endif
 	/* Controller power-up*/
 	mipi_dsi_host_power_ctrl(id, regbase, ENABLE);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -473,6 +493,7 @@ static int32_t mipi_dsi_host_start(uint8_t id, void *regbase, struct mipi_dsi_ho
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	hobot_mipi_tx_dphy_pll_fusa_ctrl(id, 1U);
+	mipi_dsi_host_cmm_ctrl(id, 0U);
 #endif
 
 	if (0U == config->cntmode)

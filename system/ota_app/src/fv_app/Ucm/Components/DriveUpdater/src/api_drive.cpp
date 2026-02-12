@@ -34,6 +34,7 @@ namespace api
 #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
 #pragma GCC diagnostic ignored "-Wwrite-strings"
 #pragma GCC diagnostic ignored "-Wsign-compare"
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool updateHsmBak(ComponentParameterRef& paraRef)
 {
     Int32 ret = 0;

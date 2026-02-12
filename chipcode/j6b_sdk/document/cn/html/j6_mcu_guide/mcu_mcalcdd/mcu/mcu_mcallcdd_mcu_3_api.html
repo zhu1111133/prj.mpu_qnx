@@ -385,11 +385,9 @@
         </li>
         <li class="md-nav__item"><a href="#mcu-performreset" class="md-nav__link">3.10.4.2.8. Mcu_PerformReset</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-setmode" class="md-nav__link">3.10.4.2.9. Mcu_SetMode</a>
+        <li class="md-nav__item"><a href="#mcu-getversioninfo" class="md-nav__link">3.10.4.2.9. Mcu_GetVersionInfo</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-getversioninfo" class="md-nav__link">3.10.4.2.10. Mcu_GetVersionInfo</a>
-        </li>
-        <li class="md-nav__item"><a href="#mcu-getramstate" class="md-nav__link">3.10.4.2.11. Mcu_GetRamState</a>
+        <li class="md-nav__item"><a href="#mcu-getramstate" class="md-nav__link">3.10.4.2.10. Mcu_GetRamState</a>
         </li></ul>
             </nav>
         </li>
@@ -558,6 +556,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -644,11 +649,9 @@
         </li>
         <li class="md-nav__item"><a href="#mcu-performreset" class="md-nav__link">3.10.4.2.8. Mcu_PerformReset</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-setmode" class="md-nav__link">3.10.4.2.9. Mcu_SetMode</a>
+        <li class="md-nav__item"><a href="#mcu-getversioninfo" class="md-nav__link">3.10.4.2.9. Mcu_GetVersionInfo</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-getversioninfo" class="md-nav__link">3.10.4.2.10. Mcu_GetVersionInfo</a>
-        </li>
-        <li class="md-nav__item"><a href="#mcu-getramstate" class="md-nav__link">3.10.4.2.11. Mcu_GetRamState</a>
+        <li class="md-nav__item"><a href="#mcu-getramstate" class="md-nav__link">3.10.4.2.10. Mcu_GetRamState</a>
         </li></ul>
             </nav>
         </li>
@@ -693,11 +696,11 @@ File</strong></p></td>
 <td><p><strong>Imported Type</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 </tbody>
@@ -1332,68 +1335,8 @@ void )</p></td>
 </tbody>
 </table>
 </section>
-<section id="mcu-setmode">
-<h3 id="mcu-setmode"><span class="section-number">3.10.4.2.9. </span>Mcu_SetMode<a class="headerlink" href="#mcu-setmode" title="Link to this heading">¶</a></h3>
-<table>
-<tbody>
-<tr class="row-odd"><td><p><strong>Service
-Name</strong></p></td>
-<td><p>Mcu_SetMode</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
-<td><p>void
-Mcu_SetMode (
-Mcu_ModeType
-McuMode )</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
-<td><p>0x08</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar specification</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
-<td><p>Synchronous</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Reentrancy</strong></p></td>
-<td><p>Reentrant</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
-<td><p>McuMode</p></td>
-<td><p>Set different MCU power
-modes configured in the
-configuration set.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Parameters(out)</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Return value</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>This service activates the MCU power modes.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>Available via</strong></p></td>
-<td><p>Mcu.h</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-</section>
 <section id="mcu-getversioninfo">
-<h3 id="mcu-getversioninfo"><span class="section-number">3.10.4.2.10. </span>Mcu_GetVersionInfo<a class="headerlink" href="#mcu-getversioninfo" title="Link to this heading">¶</a></h3>
+<h3 id="mcu-getversioninfo"><span class="section-number">3.10.4.2.9. </span>Mcu_GetVersionInfo<a class="headerlink" href="#mcu-getversioninfo" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -1454,7 +1397,7 @@ of this module.</p></td>
 </table>
 </section>
 <section id="mcu-getramstate">
-<h3 id="mcu-getramstate"><span class="section-number">3.10.4.2.11. </span>Mcu_GetRamState<a class="headerlink" href="#mcu-getramstate" title="Link to this heading">¶</a></h3>
+<h3 id="mcu-getramstate"><span class="section-number">3.10.4.2.10. </span>Mcu_GetRamState<a class="headerlink" href="#mcu-getramstate" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service

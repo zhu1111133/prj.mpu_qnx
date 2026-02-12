@@ -1,4 +1,4 @@
-# Copyright (C) 2025 Robert Bosch GmbH.
+# Copyright (C) 2025-2026 Robert Bosch GmbH.
 # The reproduction, distribution and utilization of this file as well
 # as the communication of its contents to others without express
 # authorization is prohibited. Offenders will be held liable for the
@@ -23,13 +23,14 @@
 parameters:
   # @param VARIANT - Object of the variant to execute software test on
   # Example:
-  # - name: ghsarm_ppj_mpc4_base_b1_rel_app
+  # - name: ppj_fvg4
   #   taco:
   #     enabled: true
   #     docker_image: default_image
   #     pool: default_pool
   #     variant: mpc4_base
   #     needs_upload: true
+  #     smoketest_upload: false
   #     test_selection: test/test_management/test_selections/example/example.tp.yaml
   #     filter: {}
   #     gtest:
@@ -45,31 +46,17 @@ parameters:
   #         SW_VERSION: nightly_develop
   #         ARTIFACTORY_PATH: "https://artprodweu2.artifacts.visualstudio.com/Aa065c68a-8a54-4bef-bc50-f0449f4c54d1/b8964c44-ff27-4e05-94b9-fe6c4267bddc/_apis/artifact/cGlwZWxpbmVhcnRpZmFjdDovL2ZvcmQtZGF0My9wcm9qZWN0SWQvYjg5NjRjNDQtZmYyNy00ZTA1LTk0YjktZmU2YzQyNjdiZGRjL2J1aWxkSWQvOTE0ODUvYXJ0aWZhY3ROYW1lL19hbGw1/content?format=zip&sub=123"  # gitleaks:allow
   #         COMMIT_HASH: 1234
+  #       fastPoolName: "pfint_testbench"
+  #       fast_variants: ["nightly_1box", "nightly_2box"]
   - name: VARIANT
     type: object
 
 stages:
-  - stage: taco_${{ parameters.VARIANT.name }}
-    displayName: Run Software Tests via Taco for ${{ parameters.VARIANT.name }}
-    ${{ if eq(parameters.VARIANT.name, 'fast_poc') }}:
-      condition: always()
-    ${{ else }}:
-      dependsOn: build_${{ parameters.VARIANT.name }}
-      condition: succeeded()
-    variables:
-      - template: ../../../../vars/global_variables.yml
-
-    jobs:
-      - job: taco_${{ parameters.VARIANT.name }}
-        pool:
-          name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
-        workspace:
-          clean: all
-        container: ${{ parameters.VARIANT.taco.docker_image }}
-        condition: eq(${{ parameters.VARIANT.taco.enabled }}, 'true')
-
-        steps:
-          - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-          - template: ../../jobs/taco/taco.yml
-            parameters:
-              VARIANT: ${{ parameters.VARIANT }}
+- ${{ if eq(parameters.VARIANT.taco.gtest.enabled, 'true') }}:
+  - template: /.pipelines/lib/custom/stages/taco/taco_gtest.yml
+    parameters:
+      VARIANT: ${{ parameters.VARIANT }}
+- ${{ if eq(parameters.VARIANT.taco.fast.enabled, 'true') }}:
+  - template: /.pipelines/lib/custom/stages/taco/taco_fast.yml
+    parameters:
+      VARIANT: ${{ parameters.VARIANT}}

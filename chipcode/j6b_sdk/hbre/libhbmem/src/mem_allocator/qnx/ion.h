@@ -257,6 +257,13 @@ struct ion_process_info_data {
 	int32_t pid[MAX_PROCESS_INFO];	/**< the pid of the process.*/
 };
 
+struct ion_process_cons_info_data {
+	int32_t share_id;		/**< share handle id*/
+	int32_t num;			/**< the process number of the buffer*/
+	int32_t hb_pid[MAX_PROCESS_INFO];	/**< the process id of the buffer*/
+	int32_t hb_cnt[MAX_PROCESS_INFO];
+};
+
 /**
  * @struct ion_version_info_data
  * Define the descriptor of version info data.
@@ -460,6 +467,8 @@ struct ion_scatter_allocation_data {
 #define ION_IOC_HEAP_INFO_GET		_IOWR(ION_IOC_MAGIC, 44U, struct ion_heap_info_data)
 
 #define ION_IOC_SCATTER_ALLOC		_IOWR(ION_IOC_MAGIC, 45U, struct ion_scatter_allocation_data)
+
+#define ION_IOC_GET_BUFFER_PROCESS_CONS_INFO  _IOWR(ION_IOC_MAGIC, 46U, struct ion_process_cons_info_data)		/**< ion driver get process info of the buffer.*/
 
 #ifdef __cplusplus
 }

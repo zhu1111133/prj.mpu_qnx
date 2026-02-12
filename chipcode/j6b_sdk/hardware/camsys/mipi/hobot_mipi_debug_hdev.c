@@ -239,6 +239,15 @@ static DEVICE_ATTR(stl_ovif, (S_IWUSR | S_IRUGO), mipi_host_param_show, mipi_hos
 static DEVICE_ATTR(stl_stif, (S_IWUSR | S_IRUGO), mipi_host_param_show, mipi_host_param_store);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(fatal_ap, (S_IWUSR | S_IRUGO), mipi_host_param_show, mipi_host_param_store);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+static DEVICE_ATTR(ipi1_adv_value, (S_IWUSR | S_IRUGO), mipi_host_param_show, mipi_host_param_store);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+static DEVICE_ATTR(ipi2_adv_value, (S_IWUSR | S_IRUGO), mipi_host_param_show, mipi_host_param_store);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+static DEVICE_ATTR(ipi3_adv_value, (S_IWUSR | S_IRUGO), mipi_host_param_show, mipi_host_param_store);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+static DEVICE_ATTR(ipi4_adv_value, (S_IWUSR | S_IRUGO), mipi_host_param_show, mipi_host_param_store);
+
 /* PRQA S ALL -- */
 
 static struct attribute *param_attr[] = {
@@ -279,6 +288,10 @@ static struct attribute *param_attr[] = {
 	&dev_attr_stl_ovif.attr,
 	&dev_attr_stl_stif.attr,
 	&dev_attr_fatal_ap.attr,
+	&dev_attr_ipi1_adv_value.attr,
+	&dev_attr_ipi2_adv_value.attr,
+	&dev_attr_ipi3_adv_value.attr,
+	&dev_attr_ipi4_adv_value.attr,
 	NULL,
 };
 

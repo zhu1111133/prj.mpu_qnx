@@ -99,7 +99,7 @@ s32 vio_chain_init(struct vio_chain *vchain, u32 id)
 	vchain->path_info_size = 0;
 	(void)memset(vchain->vpath, 0, sizeof(vchain->vpath));
 	if (vchain->debug_buf == NULL) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_10.5_01
 		vchain->debug_buf = osal_kzalloc(DEBUG_SIZE, OSAL_KMALLOC_ATOMIC);
 		if (vchain->debug_buf == NULL) {
 			vio_err("%s: debug_buf alloc failed\n", __func__);

@@ -22,6 +22,10 @@
 #include "message_ucm.hpp"
 #include "message_vpm.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -39,6 +43,7 @@ FuncId FuncHistory::changeSts(const StsId stsId)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncHistory::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -51,6 +56,7 @@ FuncId FuncHistory::proc(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncHistory::vpmGetCampaignHistory(Message& msg)
 {
     STUB;
@@ -67,6 +73,7 @@ FuncId FuncHistory::vpmGetCampaignHistory(Message& msg)
     return changeSts(StsId::kGetHistory);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncHistory::pmGetHistory(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */

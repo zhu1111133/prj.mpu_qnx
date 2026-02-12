@@ -122,9 +122,10 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     otaState = OtaPersistence::getOTAState(m_paraRef.persistence, otaState);
     /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
     m_installStatus = upgradeResultType2DiagResult(static_cast<swupdate::com::UpgradeResultType>(otaState), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
-    if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstallSucceed) {
-        m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
-    }
+    // CY: confirm with PF to comment the following code to avoid the status being changed from "succeed" to "verifying"
+    //if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstallSucceed) {
+    //    m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
+    //}
     Log_Info(m_paraRef.log) << "sync update state to --> " << static_cast<UInt32>(m_installStatus) << " " << DiagGetResultInd::str(m_installStatus);
 
     registerEventCallback(MsgId::kDiagGetResultInd,
@@ -178,8 +179,15 @@ void DiagProvider::startServer()
     auto securitySignatureVerifyPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Security_Signature_Verify"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(securitySignatureVerifyPtr));
 
-    auto versionInstallationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Insatllation"), this->shared_from_this());
+    auto versionInstallationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Installation"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(versionInstallationPtr));
+
+    auto softwareInstallProgressCheckPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SW_Install_Progress_Check"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(softwareInstallProgressCheckPtr));
+
+    auto softwareInstallStatusCheckPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SW_Install_Status_Check"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(softwareInstallStatusCheckPtr));
+
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
         std::ignore = diagDownloadRid->Offer();
     }
@@ -416,14 +424,14 @@ UDS_37_RequestingtoExitDownloadingModeAck DiagProvider::handlerDiagRequestingtoE
     return uds37RequestingtoExitDownloadingModeAck;
 }
 
-Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallation(const Vector<UInt8>& payload)
+Future<RID_FF12_VersionInstallationStartAck> DiagProvider::diagVersionInstallation(const Vector<UInt8>& payload)
 {
-    RID_DD03_VersionInstallationStart ridDd03VersionInstallationStart{};
-    std::ignore = ridDd03VersionInstallationStart.deserialzeMsg(payload);
+    RID_FF12_VersionInstallationStart ridFF12VersionInstallationStart{};
+    std::ignore = ridFF12VersionInstallationStart.deserialzeMsg(payload);
     Log_Debug(m_paraRef.log) << "diagVersionInstallation";
 
-    Promise<RID_DD03_VersionInstallationStartAck> p;
-    Future<RID_DD03_VersionInstallationStartAck> f = p.get_future();
+    Promise<RID_FF12_VersionInstallationStartAck> p;
+    Future<RID_FF12_VersionInstallationStartAck> f = p.get_future();
 
     auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
@@ -439,7 +447,7 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
-    const RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
+    const RID_FF12_VersionInstallationStartAck ridFF12VersionInstallationStartAck{RID_FF12_VersionInstallationStartAck::IndicatesType::Successful};
     // if (!msg.isError()) {
     //     DiagUpgradeStartRes& diagUpgradeStartRes = static_cast<DiagUpgradeStartRes&>(msg);
     //     std::ignore = diagUpgradeStartRes;
@@ -447,15 +455,15 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // else {
     // }
     auto pr = safeMapAt(msg.getSeqId());
-    //Promise<RID_DD03_VersionInstallationStartAck>* const p = pr.get<Promise<RID_DD03_VersionInstallationStartAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);  
+    //Promise<RID_FF12_VersionInstallationStartAck>* const p = pr.get<Promise<RID_FF12_VersionInstallationStartAck>>();
+    auto* p = &ara::core::get<ara::core::Promise<RID_FF12_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);  
 
     if (nullptr != p) {
-        p->set_value(ridDd03VersionInstallationStartAck);
+        p->set_value(ridFF12VersionInstallationStartAck);
         safeMapErase(msg.getSeqId());
         //in the res handling function trigger the ECU enter update mode
         m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
-        Log_Info(m_paraRef.log) << "$DD03 send StmEnterUpdateModeReq to FM";
+        Log_Info(m_paraRef.log) << "$FF12 send StmEnterUpdateModeReq to FM";
     }
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
@@ -489,6 +497,63 @@ Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationP
     return f;
 }
 
+Future<RID_FF13_SoftwareInstallProgressCheckStartAck> DiagProvider::diagSoftwareInstallProgressCheck()
+{
+    static UInt32 installProgress{0};
+
+    // 100 would case vflash/tester stop, should report kInstallSucceed and 100 at the same time
+    if (m_installStatus != DiagGetResultInd::DiagGetResultDef::kInstallSucceed && m_installProgress == 100) {
+        m_installProgress = 99;
+    }
+    else if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kOtherFailures 
+            || m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstallFailed 
+            || m_installStatus == DiagGetResultInd::DiagGetResultDef::kVerifyFailed ) {
+        m_installProgress = 0xFF;
+    }
+    else
+    {
+        // do nothing
+    }
+
+    if (installProgress != static_cast<UInt32>(m_installProgress)) {
+        Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
+                                 << static_cast<UInt32>(m_installProgress) << "% "
+                                 << DiagGetResultInd::str(m_installStatus);
+        installProgress = static_cast<UInt32>(m_installProgress);
+    }
+    Promise<RID_FF13_SoftwareInstallProgressCheckStartAck> p;
+    Future<RID_FF13_SoftwareInstallProgressCheckStartAck> f = p.get_future();
+
+    RID_FF13_SoftwareInstallProgressCheckStartAck ridFF13SoftwareInstallProgressCheckAck{};
+    ridFF13SoftwareInstallProgressCheckAck.installProgress = m_installProgress;
+    p.set_value(ridFF13SoftwareInstallProgressCheckAck);
+
+    return f;
+}
+
+Future<RID_FF14_SoftwareInstallStatusCheckStartAck> DiagProvider::diagSoftwareInstallStatusCheck()
+{
+    Promise<RID_FF14_SoftwareInstallStatusCheckStartAck> p;
+    Future<RID_FF14_SoftwareInstallStatusCheckStartAck> f = p.get_future();
+
+    RID_FF14_SoftwareInstallStatusCheckStartAck ridFF14SoftwareInstallStatusCheckAck{};
+    if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstallSucceed)
+    {
+        ridFF14SoftwareInstallStatusCheckAck.installStatus = RID_FF14_SoftwareInstallStatusCheckStartAck::IndicatesType::Successful;
+    }
+    else if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstalling
+        || m_installStatus == DiagGetResultInd::DiagGetResultDef::kVerifying)
+    {
+        ridFF14SoftwareInstallStatusCheckAck.installStatus = RID_FF14_SoftwareInstallStatusCheckStartAck::IndicatesType::InProgress;
+    }
+    else 
+    {
+        ridFF14SoftwareInstallStatusCheckAck.installStatus = RID_FF14_SoftwareInstallStatusCheckStartAck::IndicatesType::Failure;
+    }
+    p.set_value(ridFF14SoftwareInstallStatusCheckAck);
+
+    return f;
+}
 void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
 {
     if (!msg.isError()) {

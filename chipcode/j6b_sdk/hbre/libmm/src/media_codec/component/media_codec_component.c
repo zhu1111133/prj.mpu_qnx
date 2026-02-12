@@ -1196,7 +1196,7 @@ static int SelectFd(ComponentImpl * component) {
 	if (in == NULL) {
 		fds[idx].fd = tmp_in_eventfd;
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		tmp = (uint16_t)POLLIN | (uint16_t)POLLHUP | (uint16_t)POLLERR;
 		fds[idx].events = (int16_t)tmp;
 		fds[idx].revents = 0;
@@ -1205,7 +1205,7 @@ static int SelectFd(ComponentImpl * component) {
 	if (out == NULL) {
 		fds[idx].fd = tmp_out_eventfd;
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		tmp = (uint16_t)POLLIN | (uint16_t)POLLHUP | (uint16_t)POLLERR;
 		fds[idx].events = (int16_t)tmp;
 		fds[idx].revents = 0;
@@ -1214,7 +1214,7 @@ static int SelectFd(ComponentImpl * component) {
 	if (stateDoing != 0) {
 		fds[idx].fd = filterCom->pollIntFd;
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		tmp = (uint16_t)POLLIN | (uint16_t)POLLHUP | (uint16_t)POLLERR;
 		fds[idx].events = (int16_t)tmp;
 		fds[idx].revents = 0;
@@ -1233,7 +1233,12 @@ static int SelectFd(ComponentImpl * component) {
 		VLOG(INFO, "%s[core%02d]%02d Select cost: %lld\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx, osal_gettime_us()- lastTime);
 	}
 	if (ret < 0) {
-		VLOG(ERR, "%s[core%02d]%02d Fail to poll fd = %d.(err %s)\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx,
+		int32_t tmp_loglevel = ERR;
+#ifdef __QNX__
+		if (errno == EINTR)
+			tmp_loglevel = INFO;
+#endif
+		VLOG(tmp_loglevel, "%s[core%02d]%02d poll fd = %d abort.(err %s)\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx,
 			idx, strerror(errno));
 	} else if (ret == 0) {
 		HasPortData(filterCom, &in, &out);
@@ -1245,7 +1250,7 @@ static int SelectFd(ComponentImpl * component) {
 
 		for (i = 0; i < idx; i ++) {
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 			if ((((uint32_t)fds[i].revents & (uint32_t)POLLIN) != 0U) ||
 				(((uint32_t)fds[i].revents & (uint32_t)POLLHUP) != 0U) ||
 				(((uint32_t)fds[i].revents & (uint32_t)POLLERR) != 0U)) {

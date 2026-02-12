@@ -655,7 +655,7 @@ Parameter: FlsWriteVerificationEnabled
 |                  | write.                      |     |              |
 |                  |                             |     |              |
 |                  | false: written              |     |              |
-|                  | date is not compared        |     |              |
+|                  | data is not compared        |     |              |
 |                  | directly after write.       |     |              |
 +------------------+-----------------------------+-----+--------------+
 | **Source**       | AUTOSAR specification       |     |              |
@@ -1061,7 +1061,7 @@ Parameter: FlsMaxWriteNormalMode
 | **Dependency**   | None                     |     |                |
 +------------------+--------------------------+-----+----------------+
 
-Container: CommonPublishedInfomation
+Container: CommonPublishedInformation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Ar Release Major Version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -41,8 +41,8 @@ int lpwm_chip_cdev_create(struct hobot_lpwm_ins *lpwm)
 	ret = qnx_drv_register_ops_unlocked(&lpwm_cdev->chip_cdev, lpwm_cdev->name, 0, &lpwm_cdev_ops);
 	if (ret < 0) {
 		vio_err("register drv ops failed\n");
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason 15_1_01
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_02
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_02 SYSSW_V_11.5_02
 		goto err_unregister;
 	}
 	lpwm->lpwm_cdev = lpwm_cdev;
@@ -79,7 +79,7 @@ int32_t lpwm_sysfs_create(struct platform_device *pdev, struct hobot_lpwm_ins *l
 	return LPWM_RET_OK;
 }
 
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason 8_7_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason SYSSW_V_8.7_01
 int32_t lpwm_sysfs_remove(struct platform_device *pdev)
 {
 	sysfs_remove_group(&pdev->dev.kobj, &lpwm_attr_group);
@@ -100,7 +100,7 @@ int32_t lpwm_sysfs_remove(struct platform_device *pdev)
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],	## violation reason 8_4_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],	## violation reason SYSSW_V_8.4_02
 int hobot_lpwm_init(void)
 {
 	struct platform_device *pdev;

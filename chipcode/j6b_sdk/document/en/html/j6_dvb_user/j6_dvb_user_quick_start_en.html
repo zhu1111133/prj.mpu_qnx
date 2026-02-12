@@ -222,7 +222,7 @@
         </li>
         <li class="md-nav__item"><a href="#board-side-tftp-download" class="md-nav__link">1.1.3.3. Board-side TFTP Download</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#in-u-boot" class="md-nav__link">1.1.3.3.1. In U-Boot</a>
+        <li class="md-nav__item"><a href="#u-boot-command-line" class="md-nav__link">1.1.3.3.1. U-Boot command line</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -394,6 +394,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
       
     
@@ -463,7 +470,7 @@
         </li>
         <li class="md-nav__item"><a href="#board-side-tftp-download" class="md-nav__link">1.1.3.3. Board-side TFTP Download</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#in-u-boot" class="md-nav__link">1.1.3.3.1. In U-Boot</a>
+        <li class="md-nav__item"><a href="#u-boot-command-line" class="md-nav__link">1.1.3.3.1. U-Boot command line</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -515,9 +522,17 @@
 <h2 id="pc-environment-setup"><span class="section-number">1.1. </span>PC Environment Setup<a class="headerlink" href="#pc-environment-setup" title="Link to this heading">¶</a></h2>
 <section id="serial-port-network-port-connection-software">
 <h3 id="serial-port-network-port-connection-software"><span class="section-number">1.1.1. </span>Serial Port / Network Port Connection Software<a class="headerlink" href="#serial-port-network-port-connection-software" title="Link to this heading">¶</a></h3>
-<p>The PC connected to the development board needs to be equipped with software that can communicate with the board either via USB through the serial port or via the network port using the SSH protocol.</p>
-<p>When using Windows to connect to the J6X
-EVM board via serial port, Need to install the corresponding driver, driver download link: <a class="reference external" href="http://www.ftdichip.cn/Drivers/VCP.htm">http://www.ftdichip.cn/Drivers/VCP.htm</a>, the correshe COM ports are numbered starting from one, the third one is used for acore, the last one is used for mcu. serial port baudrate: 921600.</p>
+<p>The PC connected to the development board needs to be equipped with software that can communicate with the board:</p>
+<ul class="simple">
+<li><p>via USB through the serial port;</p></li>
+<li><p>via the network port using the SSH protocol.</p></li>
+</ul>
+<p>When using Windows to connect to the J6X, Please note the following matters:</p>
+<ol class="arabic simple">
+<li><p>Need to install the corresponding driver, driver download link: <a class="reference external" href="http://www.ftdichip.cn/Drivers/VCP.htm">http://www.ftdichip.cn/Drivers/VCP.htm</a>.</p></li>
+<li><p>the correshe COM ports are numbered starting from one, the third one is used for acore, the last one is used for mcu.</p></li>
+<li><p>serial port baudrate: 921600.</p></li>
+</ol>
 </section>
 <section id="horizon-burning-tool">
 <h3 id="horizon-burning-tool"><span class="section-number">1.1.2. </span>Horizon Burning Tool<a class="headerlink" href="#horizon-burning-tool" title="Link to this heading">¶</a></h3>
@@ -560,8 +575,8 @@ sudo<span class="w"> </span>mkdir<span class="w"> </span>/tftpboot
 </section>
 <section id="board-side-tftp-download">
 <h4 id="board-side-tftp-download"><span class="section-number">1.1.3.3. </span>Board-side TFTP Download<a class="headerlink" href="#board-side-tftp-download" title="Link to this heading">¶</a></h4>
-<section id="in-u-boot">
-<h5 id="in-u-boot"><span class="section-number">1.1.3.3.1. </span>In U-Boot<a class="headerlink" href="#in-u-boot" title="Link to this heading">¶</a></h5>
+<section id="u-boot-command-line">
+<h5 id="u-boot-command-line"><span class="section-number">1.1.3.3.1. </span>U-Boot command line<a class="headerlink" href="#u-boot-command-line" title="Link to this heading">¶</a></h5>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenv<span class="w"> </span>serverip<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#IP address of the PC</span>
 setenv<span class="w"> </span>ipaddr<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#IP address in the same subnet as the PC</span>
 setenv<span class="w"> </span>gatewayip<span class="w"> </span>xx.xx.xx.1<span class="w"> </span><span class="c1">#Gateway corresponding to the IP address</span>
@@ -635,7 +650,6 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 <li><p>Supports 2 MIPI CSI RX interfaces</p></li>
 <li><p>Supports 1 MIPI CSI TX interface</p></li>
 <li><p>Supports 4 I2C interfaces</p></li>
-<li><p>Supports 2 SPI master interfaces</p></li>
 <li><p>Supports 1 UART interface</p></li>
 <li><p>Supports 2 x 1Gb Ethernet interfaces with TSN support</p></li>
 <li><p>Supports 4 LPWM interfaces for exposure synchronization</p></li>
@@ -787,7 +801,7 @@ bash<span class="w"> </span>make.sh
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

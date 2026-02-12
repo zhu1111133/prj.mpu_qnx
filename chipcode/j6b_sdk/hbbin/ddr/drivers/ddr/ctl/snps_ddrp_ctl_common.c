@@ -42,7 +42,13 @@ static uint32_t ddrctl_common_reg_offset[] = {
 	DDRCTL_OCPARCFG0_OFFSET,
 	DDRCTL_OCSAPCFG0_OFFSET,
 	DDRCTL_OPCTRL1_OFFSET,
+#if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
 	DDRCTL_PCTRL_OFFSET,
+#elif defined(CONFIG_SIGIB)
+	DDRCTL_PORT0_PCTRL_OFFSET,
+	DDRCTL_PORT1_PCTRL_OFFSET,
+	DDRCTL_PORT2_PCTRL_OFFSET,
+#endif
 	DDRCTL_MSTR0_OFFSET,
 	DDRCTL_MSTR4_OFFSET,
 	DDRCTL_CLKGATECTL_OFFSET,
@@ -88,9 +94,21 @@ static struct ddrctl_common_para ddrctl_common_reg_val = {
 		.bits.dis_dq = 0x1,
 		.bits.dis_hif = 0x1,
 	},
-	.pctrl = {
+#if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
+ 	.pctrl = {
+ 		.bits.port_en = 0x0,
+ 	},
+#elif defined(CONFIG_SIGIB)
+	.port0_pctrl = {
 		.bits.port_en = 0x0,
 	},
+	.port1_pctrl = {
+		.bits.port_en = 0x0,
+	},
+	.port2_pctrl = {
+		.bits.port_en = 0x0,
+	},
+#endif
 	.mstr0 = {
 		.bits = {
 			.lpddr5 = 0x1,

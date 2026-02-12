@@ -65,7 +65,7 @@ int32_t hobot_mipi_csi_tx_probe_os(struct platform_device *pdev)
 	port = of_alias_get_id(dev->of_node, "mipidev");
 	if (port >= MAX_MIPI_TX) {
 		MIPI_ERR("Port %d >= %d overflow error\n", port,
-			      MIPI_DEV_MAX_NUM);
+			      MAX_MIPI_TX);
 		return -ERANGE;
 	}
 
@@ -175,6 +175,32 @@ int32_t hobot_mipi_csi_tx_remove_os(struct platform_device *pdev)
 	return 0;
 }
 
+static int32_t hb_idu_vnode_suspend(struct device *dev)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct hobot_idu_dev *idu = dev_get_drvdata(dev);
+
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (osal_atomic_read(&idu->open_cnt) != 0U) {
+		IDU_VNODE_WARN("suspend stop, device node cnt = %d\n", osal_atomic_read(&idu->open_cnt));
+		return -1;
+	}
+
+	vio_info("idu%d suspend.\n", idu->port);
+
+	return 0;
+}
+
+static int32_t hb_idu_vnode_resume(struct device *dev)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct hobot_idu_dev *idu = dev_get_drvdata(dev);
+
+	vio_info("idu%d resume.\n", idu->port);
+
+	return 0;
+}
+
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
@@ -188,9 +214,9 @@ int32_t hb_mipi_dsi_host_probe_qnx(struct platform_device *pdev)
 	struct resource *res;
 
 	port = of_alias_get_id(dev->of_node, "mipidsi");
-	if (port >= MIPI_DEV_MAX_NUM) {
+	if (port >= MAX_MIPI_TX) {
 		MIPI_ERR("Port %d >= %d overflow error\n", port,
-			      MIPI_DEV_MAX_NUM);
+			      MAX_MIPI_TX);
 		return -ERANGE;
 	}
 
@@ -322,6 +348,8 @@ void *idu_thread(void *arg)
 
 	idu_entity->func_driver_remove = hobot_idu_remove;
 	idu_entity->pdev[index]= pdev;
+	idu_entity->func_driver_suspend = hb_idu_vnode_suspend;
+	idu_entity->func_driver_resume = hb_idu_vnode_resume;
 	return NULL;
 }
 

@@ -46,7 +46,7 @@
   
   
   
-    <title>1.9. TimesyncHal</title>
+    <title>1.9. TimesyncHal API</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -65,7 +65,7 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="1.10. IPC API 介绍" href="api_basic_ipcf/index.html" />
+    <link rel="next" title="1.10. IPC API" href="api_basic_ipcf/index.html" />
     <link rel="prev" title="1.8. Powerctl介绍" href="api_basic_powerctl.html" />
   
    
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 1.9. TimesyncHal </span>
+          <span class="md-header-nav__topic"> 1.9. TimesyncHal API </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -253,7 +253,7 @@
     <li class="md-nav__item">
     
     
-      <a href="api_basic_VDSP.html" class="md-nav__link">1.3. VDSP</a>
+      <a href="api_basic_VDSP.html" class="md-nav__link">1.3. VDSP API</a>
       
     
     </li>
@@ -296,15 +296,15 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.9. TimesyncHal </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.9. TimesyncHal API </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">1.9. TimesyncHal</a>
+      <a href="#" class="md-nav__link md-nav__link--active">1.9. TimesyncHal API</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-timesynchal--page-root" class="md-nav__link">1.9. TimesyncHal</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-timesynchal--page-root" class="md-nav__link">1.9. TimesyncHal API</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#timesynchal-userspace-api" class="md-nav__link">1.9.1. TimesyncHal Userspace API说明</a>
         </li>
@@ -393,7 +393,7 @@
     <li class="md-nav__item">
     
     
-      <a href="api_basic_ipcf/index.html" class="md-nav__link">1.10. IPC API 介绍</a>
+      <a href="api_basic_ipcf/index.html" class="md-nav__link">1.10. IPC API</a>
       
     
     </li>
@@ -413,6 +413,13 @@
       
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
     
     </li>
     <li class="md-nav__item">
@@ -464,7 +471,7 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-timesynchal--page-root" class="md-nav__link">1.9. TimesyncHal</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-timesynchal--page-root" class="md-nav__link">1.9. TimesyncHal API</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#timesynchal-userspace-api" class="md-nav__link">1.9.1. TimesyncHal Userspace API说明</a>
         </li>
@@ -519,8 +526,8 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="timesynchal">
-<h1 id="api-basic-api-api-basic-timesynchal--page-root"><span class="section-number">1.9. </span>TimesyncHal<a class="headerlink" href="#api-basic-api-api-basic-timesynchal--page-root" title="Link to this heading">¶</a></h1>
+  <section id="timesynchal-api">
+<h1 id="api-basic-api-api-basic-timesynchal--page-root"><span class="section-number">1.9. </span>TimesyncHal API<a class="headerlink" href="#api-basic-api-api-basic-timesynchal--page-root" title="Link to this heading">¶</a></h1>
 <p>头文件：hobot_clock_hal.h</p>
 <p>链接库：libhbTimesyncHal.so.1.0.0</p>
 <section id="timesynchal-userspace-api">
@@ -529,18 +536,16 @@
 部分场景无法使用标准的gptp完成时间同步，如将MCU侧RTC时间同步到Acore 网卡phc clock等。此时需要基于pps秒脉冲的机制实现各个clock之间的时间同步。该机制依赖底软提供各个clock的若干硬件能力，如捕获pps时间戳、调频、调幅等。TimesyncHal负责提供上述能力。</p>
 <p>基本特性：</p>
 <ul class="simple">
-<li><p>覆盖的clock包括：网卡phc clock、RTC clock、os系统时间。注意，pcie clock作为低优功能，暂时不启用。</p></li>
+<li><p>覆盖的clock包括：网卡phc clock、RTC clock、os系统时间。</p></li>
 <li><p>覆盖的硬件能力包括： 设置pps源、捕获pps时间戳、获取当前时间、获取snapshot时间、调频、调相。</p></li>
 <li><p>不同clock硬件能力存在差别，如网卡phc具备上述所有硬件能力，rtc只支持读取snapshot时间和当前时间的功能，可通过API查询各个clock的硬件能力。</p></li>
 <li><p>对所有clock硬件资源提供统一接口，从而屏蔽底层硬件差异，让用户专注于编写时间同步业务代码。</p></li>
 <li><p>提供对PPS接口操作的统一接口。</p></li>
 </ul>
-<p>注意，由于网卡phc和rtc 等clock目前完全够用，pcie clock相关功能暂不启用，如有需要请联系我们。
-此外，由于pps信号较多，为了防止混乱，当前时间同步软件的pps信号统一来自MCU侧phc或者rtc，因此timesynchal配置Acore网卡输出pps的功能也暂不启用。用户可参考pps说明章节，使用ethtool工具配置网卡pps输出，用于曝光同步等功能。</p>
+<p>注意，由于pps信号较多，为了防止混乱，当前时间同步软件的pps信号统一来自MCU侧phc或者rtc，因此timesynchal配置Acore网卡输出pps的功能暂不启用。用户可参考pps说明章节，配置网卡pps输出，用于曝光同步等功能。</p>
 </section>
 <section id="id1">
 <h2 id="id1"><span class="section-number">1.9.2. </span>TimesyncHal Userspace API介绍<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<p>API示例代码统一见：test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/src/timesync_sample.c</p>
 <section id="timesyncopenclock">
 <h3 id="timesyncopenclock"><span class="section-number">1.9.2.1. </span>timesyncOpenClock<a class="headerlink" href="#timesyncopenclock" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
@@ -557,6 +562,8 @@
 </ul>
 <p>【功能描述】</p>
 <p>打开指定的clock，支持设置的clock_id类型参见 <a class="reference internal" href="#timesynclockid"><span class="std std-ref">timesynClockID</span></a> 定义</p>
+<p>【示例代码】</p>
+<p>Reference Code: <a class="reference internal" href="#id2"><span class="std std-ref">timesyncGetCurrentTime</span></a>.</p>
 </section>
 <section id="timesynccloseclock">
 <h3 id="timesynccloseclock"><span class="section-number">1.9.2.2. </span>timesyncCloseClock<a class="headerlink" href="#timesynccloseclock" title="Link to this heading">¶</a></h3>
@@ -573,6 +580,13 @@
 </ul>
 <p>【功能描述】</p>
 <p>关闭指定的clock对象</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncCloseClock</span><span class="p">(</span><span class="n">hb_clock</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 <section id="timesyncgetcurrenttime">
 <h3 id="timesyncgetcurrenttime"><span class="section-number">1.9.2.3. </span>timesyncGetCurrentTime<a class="headerlink" href="#timesyncgetcurrenttime" title="Link to this heading">¶</a></h3>
@@ -590,9 +604,19 @@
 </ul>
 <p>【功能描述】</p>
 <p>获取指定clock的当前时间</p>
+<p id="id2">【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">timesynClockID</span><span class="w"> </span><span class="n">phc_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLOCK_PHC0_ID</span><span class="p">;</span>
+<span class="n">timesyncOpenClock</span><span class="p">(</span><span class="n">phc_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">);</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncGetCurrentTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ts</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 <section id="timesyncsetcurrenttime">
-<span id="id2"></span><h3 id="timesyncsetcurrenttime"><span class="section-number">1.9.2.4. </span>timesyncSetCurrentTime<a class="headerlink" href="#timesyncsetcurrenttime" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncsetcurrenttime"><span class="section-number">1.9.2.4. </span>timesyncSetCurrentTime<a class="headerlink" href="#timesyncsetcurrenttime" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t timesyncSetCurrentTime(const timesyncClock *hb_clock, const struct timespec *ts);</p>
 <p>【参数描述】</p>
@@ -635,6 +659,14 @@
 </ul>
 <p>【功能描述】</p>
 <p>微调clock的当前时间</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">freq</span><span class="p">;</span>
+<span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">timesynClockID</span><span class="w"> </span><span class="n">phc_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLOCK_PHC0_ID</span><span class="p">;</span>
+<span class="n">timesyncOpenClock</span><span class="p">(</span><span class="n">phc_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">);</span>
+<span class="n">timesyncAdjClockTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">,</span><span class="w"> </span><span class="n">offset</span><span class="p">);</span>
+</pre></div>
+</div>
 </section>
 <section id="timesyncsetclockfreq">
 <h3 id="timesyncsetclockfreq"><span class="section-number">1.9.2.6. </span>timesyncSetClockFreq<a class="headerlink" href="#timesyncsetclockfreq" title="Link to this heading">¶</a></h3>
@@ -652,9 +684,24 @@
 </ul>
 <p>【功能描述】</p>
 <p>设置指定clock类型的时钟频率</p>
+<p id="id4">【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">freq</span><span class="p">;</span>
+<span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">timesynClockID</span><span class="w"> </span><span class="n">phc_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLOCK_PHC0_ID</span><span class="p">;</span>
+<span class="n">timesyncOpenClock</span><span class="p">(</span><span class="n">phc_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">);</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncGetClockFreq</span><span class="p">(</span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">freq</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncSetClockFreq</span><span class="p">(</span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">,</span><span class="w"> </span><span class="n">freq</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 <section id="timesyncgetclockfreq">
-<span id="id4"></span><h3 id="timesyncgetclockfreq"><span class="section-number">1.9.2.7. </span>timesyncGetClockFreq<a class="headerlink" href="#timesyncgetclockfreq" title="Link to this heading">¶</a></h3>
+<h3 id="timesyncgetclockfreq"><span class="section-number">1.9.2.7. </span>timesyncGetClockFreq<a class="headerlink" href="#timesyncgetclockfreq" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t timesyncGetClockFreq(const timesyncClock *hb_clock, double *freq);</p>
 <p>【参数描述】</p>
@@ -669,6 +716,8 @@
 </ul>
 <p>【功能描述】</p>
 <p>获取指定clock类型的时钟频率</p>
+<p>【示例代码】</p>
+<p>Reference Code: <a class="reference internal" href="#id4"><span class="std std-ref">timesyncSetClockFreq</span></a>.</p>
 </section>
 <section id="timesyncgetmaxclockfreq">
 <h3 id="timesyncgetmaxclockfreq"><span class="section-number">1.9.2.8. </span>timesyncGetMaxClockFreq<a class="headerlink" href="#timesyncgetmaxclockfreq" title="Link to this heading">¶</a></h3>
@@ -685,6 +734,14 @@
 </ul>
 <p>【功能描述】</p>
 <p>返回指定clock类型的最大时钟频率</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">max_freq</span><span class="p">;</span>
+<span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">timesynClockID</span><span class="w"> </span><span class="n">phc_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLOCK_PHC0_ID</span><span class="p">;</span>
+<span class="n">timesyncOpenClock</span><span class="p">(</span><span class="n">phc_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">);</span>
+<span class="n">max_freq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncGetMaxClockFreq</span><span class="p">(</span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">);</span>
+</pre></div>
+</div>
 </section>
 <section id="timesyncsetclocksnapshotsource">
 <h3 id="timesyncsetclocksnapshotsource"><span class="section-number">1.9.2.9. </span>timesyncSetClockSnapshotSource<a class="headerlink" href="#timesyncsetclocksnapshotsource" title="Link to this heading">¶</a></h3>
@@ -702,6 +759,16 @@
 </ul>
 <p>【功能描述】</p>
 <p>设置指定clock的snapshot触发源</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">timesynClockID</span><span class="w"> </span><span class="n">phc_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLOCK_PHC0_ID</span><span class="p">;</span>
+<span class="n">timesyncOpenClock</span><span class="p">(</span><span class="n">phc_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">);</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncSetClockSnapshotSource</span><span class="p">(</span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">,</span><span class="w"> </span><span class="n">pps_source</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 <section id="timesyncgetclocksnapshottime">
 <h3 id="timesyncgetclocksnapshottime"><span class="section-number">1.9.2.10. </span>timesyncGetClockSnapshotTime<a class="headerlink" href="#timesyncgetclocksnapshottime" title="Link to this heading">¶</a></h3>
@@ -719,6 +786,16 @@
 </ul>
 <p>【功能描述】</p>
 <p>获取指定clock类型的snapshot时间</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">timesynClockID</span><span class="w"> </span><span class="n">phc_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLOCK_PHC0_ID</span><span class="p">;</span>
+<span class="n">timesyncOpenClock</span><span class="p">(</span><span class="n">phc_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">);</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncGetClockSnapshotTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ts</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="n">printf</span><span class="p">(</span><span class="s">"get snapshot time failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 <section id="timesyncclockgeneratepps">
 <h3 id="timesyncclockgeneratepps"><span class="section-number">1.9.2.11. </span>timesyncClockGeneratePPS(暂不启用)<a class="headerlink" href="#timesyncclockgeneratepps" title="Link to this heading">¶</a></h3>
@@ -736,6 +813,16 @@
 </ul>
 <p>【功能描述】</p>
 <p>主动触发pps脉冲信号。注意：网卡已提供ethtool工具进行精细化的pps配置，此接口暂不启用，防止冲突。</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">timesynClockID</span><span class="w"> </span><span class="n">phc_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLOCK_PHC0_ID</span><span class="p">;</span>
+<span class="n">timesyncOpenClock</span><span class="p">(</span><span class="n">phc_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">);</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncClockGeneratePPS</span><span class="p">(</span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 <section id="timesyncopenpps">
 <h3 id="timesyncopenpps"><span class="section-number">1.9.2.12. </span>timesyncOpenPPS<a class="headerlink" href="#timesyncopenpps" title="Link to this heading">¶</a></h3>
@@ -753,6 +840,13 @@
 </ul>
 <p>【功能描述】</p>
 <p>根据用户传入的pps_path，打开pps并创建对应pps，存入hb_pps指针对象</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncOpenPPS</span><span class="p">(</span><span class="n">pps_path</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">hb_pps</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 <section id="timesyncfetchpps">
 <h3 id="timesyncfetchpps"><span class="section-number">1.9.2.13. </span>timesyncFetchPPS<a class="headerlink" href="#timesyncfetchpps" title="Link to this heading">¶</a></h3>
@@ -770,6 +864,13 @@
 </ul>
 <p>【功能描述】</p>
 <p>睡眠等待pps信号到来，并将pps中断到来时的os系统时间存入infobuf</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncFetchPPS</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hb_pps</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">infobuf</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 <section id="timesyncclosepps">
 <h3 id="timesyncclosepps"><span class="section-number">1.9.2.14. </span>timesyncClosePPS<a class="headerlink" href="#timesyncclosepps" title="Link to this heading">¶</a></h3>
@@ -786,6 +887,13 @@
 </ul>
 <p>【功能描述】</p>
 <p>关闭hb_pps指针对象</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncClosePPS</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hb_pps</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 <section id="timesyncgetclockcapability">
 <h3 id="timesyncgetclockcapability"><span class="section-number">1.9.2.15. </span>timesyncGetClockCapability<a class="headerlink" href="#timesyncgetclockcapability" title="Link to this heading">¶</a></h3>
@@ -803,6 +911,16 @@
 </ul>
 <p>【功能描述】</p>
 <p>返回指定clock类型的硬件支持能力</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">timesynClockID</span><span class="w"> </span><span class="n">phc_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLOCK_PHC0_ID</span><span class="p">;</span>
+<span class="n">timesyncOpenClock</span><span class="p">(</span><span class="n">phc_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">);</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncGetClockCapability</span><span class="p">(</span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">cap</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 </section>
 <section id="id5">
@@ -839,7 +957,7 @@
 <span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">get_clock_freq</span><span class="p">;</span>
 <span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">get_max_clock_freq</span><span class="p">;</span>
 <span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">set_clock_snapshot_source</span><span class="p">;</span>
-<span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">get_snapshort_time</span><span class="p">;</span>
+<span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">get_snapshot_time</span><span class="p">;</span>
 <span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">generate_pps</span><span class="p">;</span>
 <span class="p">}</span><span class="w"> </span><span class="n">timesynCapability</span><span class="p">;</span>
 
@@ -853,7 +971,7 @@
 </section>
 <section id="timesynchal-userspace-api-error-code">
 <span id="timesync-error-code"></span><h2 id="timesynchal-userspace-api-error-code"><span class="section-number">1.9.4. </span>TimesyncHal Userspace API Error code<a class="headerlink" href="#timesynchal-userspace-api-error-code" title="Link to this heading">¶</a></h2>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define HB_TSYNC_ERR_OPEN_DEV        -1     </span><span class="cm">/* open device faile */</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define HB_TSYNC_ERR_OPEN_DEV        -1     </span><span class="cm">/* open device failed */</span>
 <span class="cp">#define HB_TSYNC_ERR_GET_CAP         -2     </span><span class="cm">/* get support feature failed */</span>
 <span class="cp">#define HB_TSYNC_ERR_GET_PARAM       -3     </span><span class="cm">/* get parameter failed */</span>
 <span class="cp">#define HB_TSYNC_ERR_SET_PARAM       -4     </span><span class="cm">/* set parameter failed */</span>
@@ -895,12 +1013,12 @@
             </a>
           
           
-            <a href="api_basic_ipcf/index.html" title="1.10. IPC API 介绍"
+            <a href="api_basic_ipcf/index.html" title="1.10. IPC API"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.10. </span>IPC API 介绍 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.10. </span>IPC API </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

@@ -539,6 +539,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
       
     
@@ -946,6 +953,7 @@ info_type, void *info);</p>
 <li><p>HB_VIO_ISP_IMG_INFO: Get ISP image information.</p></li>
 <li><p>HB_VIO_PYM_V2_IMG_INFO: Get image information for each layer of PYM (not supported on J6X).</p></li>
 <li><p>HB_VIO_PYM_V3_IMG_INFO: Get image information for each layer of PYM.</p></li>
+<li><p>HB_VIO_GDC_BUF_INFO： Obtain the information of the gdc input and output buffers.</p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>VIO_INFO_TYPE_E<span class="w"> </span><span class="nv">info_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>HB_VIO_PYM_V3_IMG_INFO<span class="p">;</span>
@@ -963,6 +971,12 @@ vio_gtest_dbg<span class="o">(</span><span class="s2">"pym layer(%d)info.buf cou
 <span class="w">   </span>pym_info<span class="o">[</span>pym_layer<span class="o">]</span>.buf_count,
 <span class="w">   </span>pym_info<span class="o">[</span>pym_layer<span class="o">]</span>.width,
 <span class="w">   </span>pym_info<span class="o">[</span>pym_layer<span class="o">]</span>.height<span class="o">)</span><span class="p">;</span>
+vio_buf_info_t<span class="w"> </span><span class="nv">gdc_buf_info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="m">0</span><span class="o">}</span><span class="p">;</span>
+<span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_vio_get_param<span class="o">(</span>pipeline,<span class="w"> </span>HB_VIO_GDC_BUF_INFO,<span class="w"> </span><span class="o">(</span>void<span class="w"> </span>*<span class="o">)(</span><span class="p">&amp;</span>gdc_buf_info<span class="o">))</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="o">(</span>ret<span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+<span class="w">   </span>vio_gtest_dbg<span class="o">(</span><span class="s2">"hb_vio_get_param failed with returned value: %d.\n"</span>,<span class="w"> </span>ret<span class="o">)</span><span class="p">;</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span>ret<span class="p">;</span>
+<span class="o">}</span>
 </pre></div>
 </div>
 </section>
@@ -2580,7 +2594,7 @@ uint32_t *cfg_buf, uint64_t cfg_size);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id: Specifies the software data pipeline ID, within the range 0 to 23.</p></li>
-<li><p>[IN] uint32_t gdc_id: GDC hardware identifier, valid values are 0 or 1 (J6E/M only supports 0).</p></li>
+<li><p>[IN] uint32_t gdc_id：GDC hardware identifier, valid values are 0 or 1 (J6B only supports 0).</p></li>
 <li><p>[IN] uint32_t *cfg_buf: Buffer containing the GDC configuration binary.</p></li>
 <li><p>[IN] uint64_t cfg_size: Size of the GDC configuration binary file, valid range is 1 to 65536.</p></li>
 </ul>
@@ -2671,7 +2685,7 @@ int32_t rotate);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id: Specifies the software data pipeline ID, within the range 0 to 23.</p></li>
-<li><p>[IN] uint32_t gdc_id: The ID of the corresponding GDC module, with valid values 0 or 1 (J6E/M supports only 0).</p></li>
+<li><p>[IN] uint32_t gdc_id：The ID of the corresponding GDC module, with valid values 0 or 1 (J6B supports only 0).</p></li>
 <li><p>[IN] hb_vio_buffer_t *src_img_info: The buffer information that needs to be processed by the GDC. For data structure, refer to <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a>.</p></li>
 <li><p>[OUT] hb_vio_buffer_t *dst_img_info: The image information after GDC processing is completed. For data structure, refer to <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a>.</p></li>
 <li><p>[IN] int32_t rotate: The rotation angle that needs to be processed, supporting angles of 0, 90, 180, 270.</p></li>
@@ -2703,7 +2717,7 @@ int32_t rotate);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id: Specifies the software data pipeline ID, within the range 0 to 23.</p></li>
-<li><p>[IN] uint32_t gdc_id: The ID of the corresponding GDC module, with valid values 0 or 1 (J6E/M supports only 0).</p></li>
+<li><p>[IN] uint32_t gdc_id：The ID of the corresponding GDC module, with valid values 0 or 1 (J6B supports only 0).</p></li>
 <li><p>[IN] const gdc_config_t *gdc_cfg: User-defined GDC configuration. The layout JSON file’s input and output do not require 16-bit alignment, but here the input and output widths must be aligned to 16 bits. For data structure, refer to <a class="reference internal" href="#gdc-config-t"><span class="std std-ref">gdc_config_t</span></a>.</p></li>
 <li><p>[IN] hb_vio_buffer_t *src_img_info: The buffer information that needs to be processed by the GDC. For data structure, refer to <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a>.</p></li>
 <li><p>[OUT] hb_vio_buffer_t *dst_img_info: The image information after GDC processing is completed. For data structure, refer to <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a>.</p></li>
@@ -2715,7 +2729,7 @@ int32_t rotate);</p>
 <li><p>Failure: Returns a negative error code. Refer to <a class="reference internal" href="#vio-return"><span class="std std-ref">VIO Return Value Descriptions</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>Enable GDC processing (used in GDC offline mode with configuration binary parameter input; J6E/M only supports GDC ID 0).</p>
+<p>Enable GDC processing (used in GDC offline mode with configuration binary parameter input; J6B only supports GDC ID 0).</p>
 <p>[Sample Code]</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>TEST_F<span class="o">(</span>VpmGdcTest,<span class="w"> </span>gdc_process_adv<span class="o">)</span>
 <span class="o">{</span>
@@ -4305,19 +4319,14 @@ This interface must be called after hb_vio_start_pipeline. Otherwise, an error w
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>api_test_hb_isp_module_control<span class="o">(</span>VpmISPApiTest,<span class="w"> </span>vpm_api_test_hb_isp_module_control<span class="o">)</span>
 <span class="o">{</span>
 
+<span class="w">        </span>isp_module_ctrl_u<span class="w"> </span>unModCtrl<span class="p">;</span>
+<span class="w">        </span>isp_module_ctrl_u<span class="w"> </span>get_unModCtrl<span class="p">;</span>
 
-<span class="w">        </span>std::cout<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"TEST_F VpmIspTest vpm_isp_file_raw_feedback"</span><span class="w"> </span><span class="s">&lt;&lt; std::endl;</span>
-<span class="s">        isp_module_ctrl_u unModCtrl;</span>
-<span class="s">        isp_module_ctrl_u get_unModCtrl;</span>
-
-<span class="s">        //ASSERT_EQ(hb_cam_init(cam_index, cam_cfg_file), 0);</span>
-<span class="s">        ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);</span>
-<span class="s">        ASSERT_EQ(hb_vio_st</span>art_pipeline<span class="o">(</span>pipe_id<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
-<span class="w">        </span>//ASSERT_EQ<span class="o">(</span>hb_cam_start<span class="o">(</span>pipe_id<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
+<span class="w">        </span>ASSERT_EQ<span class="o">(</span>hb_vio_init<span class="o">(</span>vio_cfg_file<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
+<span class="w">        </span>ASSERT_EQ<span class="o">(</span>hb_vio_start_pipeline<span class="o">(</span>pipe_id<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
 
 <span class="w">        </span>//<span class="w"> </span>not<span class="w"> </span>set_module_control
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_get_module_control<span class="o">(</span><span class="m">0</span>,<span class="w"> </span><span class="p">&amp;</span>unModCtrl<span class="o">)</span>,<span class="w"> </span>HB_SUCCESS<span class="o">)</span><span class="p">;</span>
-<span class="w">        </span>printf<span class="o">(</span><span class="s2">"pipeline = %d, unModCtrl.isp_module_ctrl_reg1.u32Key = %d\n"</span>,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>unModCtrl.isp_module_ctrl_reg1.u32Key<span class="o">)</span><span class="p">;</span>
 
 <span class="w">        </span>//<span class="w"> </span>normal
 <span class="w">        </span>unModCtrl.isp_module_ctrl_reg1.u32Key<span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb967ffe4<span class="p">;</span>
@@ -4331,20 +4340,15 @@ This interface must be called after hb_vio_start_pipeline. Otherwise, an error w
 <span class="w">        </span>unModCtrl.isp_module_ctrl_reg2.bitBypassPFCorrection<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span>
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_set_module_control<span class="o">(</span><span class="m">0</span>,<span class="w"> </span><span class="p">&amp;</span>unModCtrl<span class="o">)</span>,<span class="w"> </span>HB_SUCCESS<span class="o">)</span><span class="p">;</span>
 
-<span class="w">        </span>TEST_OBJECTIVES<span class="o">(</span><span class="s2">"set&amp;get unModCtrl eq NULL"</span><span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_set_module_control<span class="o">(</span><span class="m">0</span>,<span class="w"> </span>NULL<span class="o">)</span>,<span class="w"> </span>-HB_VIO_ISP_NULL_POINTER<span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_get_module_control<span class="o">(</span><span class="m">0</span>,<span class="w"> </span>NULL<span class="o">)</span>,<span class="w"> </span>-HB_VIO_ISP_NULL_POINTER<span class="o">)</span><span class="p">;</span>
 
-<span class="w">        </span>TEST_OBJECTIVES<span class="o">(</span><span class="s2">"pipeline_id eq 24"</span><span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_set_module_control<span class="o">(</span><span class="m">24</span>,<span class="w"> </span><span class="p">&amp;</span>unModCtrl<span class="o">)</span>,<span class="w"> </span>-HB_VIO_ISP_ILLEGAL_PARAM<span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_get_module_control<span class="o">(</span><span class="m">24</span>,<span class="w"> </span><span class="p">&amp;</span>unModCtrl<span class="o">)</span>,<span class="w"> </span>-HB_VIO_ISP_ILLEGAL_PARAM<span class="o">)</span><span class="p">;</span>
 
-<span class="w">        </span>TEST_OBJECTIVES<span class="o">(</span><span class="s2">"pipeline_id uninitialized"</span><span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_set_module_control<span class="o">(</span><span class="m">7</span>,<span class="w"> </span><span class="p">&amp;</span>unModCtrl<span class="o">)</span>,<span class="w"> </span>-HB_VIO_ISP_NOT_INIT<span class="o">)</span><span class="p">;</span>
 
-<span class="w">        </span>//ASSERT_EQ<span class="o">(</span>hb_cam_stop<span class="o">(</span>pipe_id<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>ASSERT_EQ<span class="o">(</span>hb_vio_stop_pipeline<span class="o">(</span>pipe_id<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
-<span class="w">        </span>//ASSERT_EQ<span class="o">(</span>hb_cam_deinit<span class="o">(</span>cam_index<span class="o">)</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>ASSERT_EQ<span class="o">(</span>hb_vio_deinit<span class="o">()</span>,<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="p">;</span>
 
 <span class="w">        </span>EXPECT_EQ<span class="o">(</span>hb_isp_set_module_control<span class="o">(</span><span class="m">0</span>,<span class="w"> </span><span class="p">&amp;</span>unModCtrl<span class="o">)</span>,<span class="w"> </span>-HB_VIO_ISP_NOT_INIT<span class="o">)</span><span class="p">;</span>
@@ -5289,7 +5293,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 </pre></div>
 </div>
 <p>For details on clock source selection, refer to <a class="reference internal" href="../../j6_sysdev/timesync/j6_sysdev_global_time_en.html#global-time"><span class="std std-ref">Global Time Source Configuration</span></a>.</p>
-<p>For more information about trig_tv, refer to <a class="reference internal" href="../../j6_sysdev/exposure_sync/j6_sysdev_exposure_sync_usage_qnx_en.html#lpwm-trigger-time"><span class="std std-ref">LPWM Trigger Time</span></a>.</p>
+<p>For more information about trig_tv, refer to <a class="reference internal" href="../../j6_sysdev/exposure_sync/j6_sysdev_exposure_sync_usage_en.html#lpwm-trigger-time"><span class="std std-ref">LPWM Trigger Time</span></a>.</p>
 <p><strong>chn_img_info_s</strong></p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">chn_img_info_s</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">width</span><span class="p">;</span><span class="c1">//Image data width.</span>
@@ -6433,7 +6437,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <li><p>yuv data-&gt;gdc-&gt;yuv data.</p></li>
 </ol>
 <p>The diagram is shown below:</p>
-<p><a class="reference internal" href="../../_images/image813.png"><img alt="image8" src="../../_images/image813.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
+<p><a class="reference internal" href="../../_images/image815.png"><img alt="image8" src="../../_images/image815.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
 </section>
 <section id="single-channel-video-stream-mode">
 <h3 id="single-channel-video-stream-mode"><span class="section-number">2.1.5.2. </span>Single-Channel Video Stream Mode<a class="headerlink" href="#single-channel-video-stream-mode" title="Link to this heading">¶</a></h3>
@@ -6443,7 +6447,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <li><p>sensor-&gt;cim-&gt;isp-&gt;yuv data.</p></li>
 </ol>
 <p>The diagram is shown below:</p>
-<p><a class="reference internal" href="../../_images/image915.png"><img alt="image9" src="../../_images/image915.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
+<p><a class="reference internal" href="../../_images/image917.png"><img alt="image9" src="../../_images/image917.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
 </section>
 <section id="multi-channel-video-stream-mode">
 <h3 id="multi-channel-video-stream-mode"><span class="section-number">2.1.5.3. </span>Multi-Channel Video Stream Mode<a class="headerlink" href="#multi-channel-video-stream-mode" title="Link to this heading">¶</a></h3>
@@ -6453,7 +6457,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <li><p>sensor-&gt;cim-&gt;isp-&gt;yuv data.</p></li>
 </ol>
 <p>The diagram is shown below:</p>
-<p><a class="reference internal" href="../../_images/image1012.png"><img alt="image10" src="../../_images/image1012.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
+<p><a class="reference internal" href="../../_images/image1013.png"><img alt="image10" src="../../_images/image1013.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
 <p>More software channels follow the same process as the single-channel mode, distinguished by pipe_id in API calls.</p>
 </section>
 <section id="single-channel-video-stream-mode-single-channel-fillback">
@@ -6517,7 +6521,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

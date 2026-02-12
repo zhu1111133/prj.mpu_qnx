@@ -59,7 +59,7 @@
 		};
 
 		smc_scmi_region@A0500000 {
-			reg = <0x0 0xA0500000 0x0 0x00400000>;
+			reg = <0x0 0xA0500000 0x0 0x2000>;
 			no-map;
 		};
 
@@ -325,6 +325,8 @@
 			reg = <0x0 0x25005000 0x0 0x1000>;
 			interrupts = <GIC_SPI PERISYS_UART_INTR_0 PERISYS_I2C_INTR_1_TRIG_TYPE>;
 			clock-frequency = <18000000>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_uart0>;
 			hobot,disable_baud_set;
 			module-id = <ModuleId_Uart0>;
 		};
@@ -547,12 +549,12 @@
 			status = "okay";
 			compatible = "hobot,hobot-iommu";
 			reg = <0x0 0x22260000 0x0 0x2000>;
-			#iommu-cells = <1>;    //后续需要对齐使用0还是1
+			#iommu-cells = <1>;
 			work_mode = <1>;
-			reg_cfg = <0x0>, <0x1>, <0x2>, <0x3>,    //cfg0-3
-					<0x4>, <0x5>, <0x6>, <0x7>,    //cfg4-7
-					<0x8>, <0x9>, <0xA>, <0xB>,    //cfg8-11
-					<0xC>, <0xD>, <0xE>, <0xF>;    //cfg12-15
+			reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+					<0x18>, <0x19>, <0x1A>, <0xB>,    //cfg8-11
+					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
 			module-id = <337>;
 			hw-id = <0>;
 			//stl-name="litemmu-vdsp-core";
@@ -563,12 +565,12 @@
 			status = "okay";
 			compatible = "hobot,hobot-iommu";
 			reg = <0x0 0x22270000 0x0 0x2000>;
-			#iommu-cells = <1>;    //后续需要对齐使用0还是1
+			#iommu-cells = <1>;
 			work_mode = <1>;
-			reg_cfg = <0x0>, <0x1>, <0x2>, <0x3>,    //cfg0-3
-					<0x4>, <0x5>, <0x6>, <0x7>,    //cfg4-7
-					<0x8>, <0x9>, <0xA>, <0xB>,    //cfg8-11
-					<0xC>, <0xD>, <0xE>, <0xF>;    //cfg12-15
+			reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+					<0x18>, <0x19>, <0x1A>, <0xB>,    //cfg8-11
+					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
 			module-id = <917>;
 			hw-id = <1>;
 			//stl-name="litemmu-vdsp-idma";
@@ -579,12 +581,12 @@
 			status = "okay";
 			compatible = "hobot,hobot-iommu";
 			reg = <0x0 0x24030000 0x0 0x2000>;
-			#iommu-cells = <1>;    //后续需要对齐使用0还是1
+			#iommu-cells = <1>;
 			work_mode = <1>;
-			reg_cfg = <0x0>, <0x1>, <0x2>, <0x3>,    //cfg0-3
-					<0x4>, <0x5>, <0x6>, <0x7>,    //cfg4-7
-					<0x8>, <0x9>, <0xA>, <0xB>,    //cfg8-11
-					<0xC>, <0xD>, <0xE>, <0xF>;    //cfg12-15
+			reg_cfg = <0x10>, <0x11>, <0x12>, <0x13>,    //cfg0-3
+					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+					<0x18>, <0x19>, <0x1A>, <0x1B>,    //cfg8-11
+					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
 			module-id = <918>;
 			hw-id = <2>;
 			//stl-name="litemmu-cpe0";
@@ -644,7 +646,7 @@
 			interrupt-parent = <&gic>;
 			interrupts = <GIC_SPI VDSPSYS_WWDT_EARLYRESETREQ_INTR VDSPSYS_WWDT_EARLYRESETREQ_INTR_TRIG_TYPE>,
 					<GIC_SPI 1 4>, // unused
-					<GIC_SPI VDSPSYS_WWDT_EARLYRESETREQ_INTR VDSPSYS_WWDT_EARLYRESETREQ_INTR_TRIG_TYPE>;
+					<GIC_SPI NOC_ROUTER_VM_SW_0 VDSPSYS_WWDT_EARLYRESETREQ_INTR_TRIG_TYPE>;
 			mboxes = <&mailbox1 7 15 7>, <&mailbox1 6 14 6>, <&mailbox1 5 13 5>;
 			fix-map-mode = <2>;
 			vdsp_iram0_map_addr = <0x23000000 0x80000>;// compat with q8 tcm layout
@@ -660,6 +662,11 @@
 			cvsysapb_reg_bitoffset_ctl_status_runstall = <0>;
 			cvsysapb_fchm_reg_va_vdsp = <0x2001bff0 0x4>;
 			cvsysapb_erm_reg_va_vdsp = <0x4A070000 0x300>;
+			vdsp_litemmu_fusa_wa = <1>;
+			vdsp_litemmu_addr = <0x22260000 0x22270000>;
+			vdsp_litemmu_fusa_offset = <0x414 0x41C 0x40C>;
+			vdsp_litemmu_fusa_mask = <0x6>;
+			vdsp_litemmu_fusa_pwd = <0x0BADBEEF 0x95F2D303>;
 			regmap-reg = <0x22230000 0x10000>;
 			vdsp_tee_regmap {
 				compatible = "syscon";
@@ -845,5 +852,8 @@
 		     status = "okay";
 		};
 
+		a520_sbist: a520_sbist@a520 {
+			compatible = "hobot,hb_a520_sbist";
+		};
 	};
 };

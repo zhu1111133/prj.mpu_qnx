@@ -1044,7 +1044,7 @@ static struct idu_error_desp_s *idu_get_error_desp(struct idu_stl_priv_s *stl, u
 
 	return desp;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t idu_fault_parse_cb(void *data, struct idu_error_desp_s *desp,
 				struct fchm_info *fchm_err)
 {
@@ -1080,7 +1080,13 @@ static int32_t idu_fault_parse_cb(void *data, struct idu_error_desp_s *desp,
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ret = diag_send_event_hardware(stl->module_id, EventId_IPStatusMismatchErr, NCF_LEVEL, EventStaFail, fchm_err);
 		if (ret) {
-			IDU_ERR("[%d]Send EventId_IPStatusMismatchErr failed[%d]\n", stl->port, ret);
+			IDU_ERR("[%d]Send EventId_IPStatusMismatchErr EventStaFail failed[%d]\n", stl->port, ret);
+		}
+
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		ret = diag_send_event_hardware(stl->module_id, EventId_IPStatusMismatchErr, NCF_LEVEL, EventStaSuccess, fchm_err);
+		if (ret) {
+			IDU_ERR("[%d]Send EventId_IPStatusMismatchErr EventStaSuccess failed[%d]\n", stl->port, ret);
 		}
 	}
 
@@ -1122,12 +1128,7 @@ static int32_t idu_fault_clear_cb(void *data,
 				IDU_DBG("[%d]Send %s clear success[%d]\n", stl->port, desp->name, ret);
 			}
 		} else {
-			IDU_ERR("[%d]Clear %s fault status failed[%d]\n", stl->port, src->name, ret);
-			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-			ret = diag_send_event_hardware(stl->module_id, EventId_ClearErr, NCF_LEVEL, EventStaFail, fchm_err);
-			if (ret) {
-				IDU_ERR("[%d]Send EventId_ClearErr failed[%d]\n", stl->port, ret);
-			}
+			IDU_ERR("[%d]Clear %s fault status failed[0x%x]\n", stl->port, src->name, fault_status);
 			is_fault = 1;
 		}
 	}
@@ -1164,7 +1165,7 @@ static int32_t idu_fault_inject_cb(void *data,
 
 	return 0;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t ide_wrapper_ide_fault_parse_cb(void *data,
 		 struct idu_error_desp_s *desp,
 		 struct fchm_info *fchm_err)
@@ -1196,7 +1197,13 @@ static int32_t ide_wrapper_ide_fault_parse_cb(void *data,
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ret = diag_send_event_hardware(stl->module_id, EventId_IPStatusMismatchErr, NCF_LEVEL, EventStaFail, fchm_err);
 		if (ret) {
-			IDU_ERR("[%d]Send EventId_IPStatusMismatchErr failed[%d]\n", stl->port, ret);
+			IDU_ERR("[%d]Send EventId_IPStatusMismatchErr EventStaSuccess failed[%d]\n", stl->port, ret);
+		}
+
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		ret = diag_send_event_hardware(stl->module_id, EventId_IPStatusMismatchErr, NCF_LEVEL, EventStaSuccess, fchm_err);
+		if (ret) {
+			IDU_ERR("[%d]Send EventId_IPStatusMismatchErr EventStaSuccess failed[%d]\n", stl->port, ret);
 		}
 	}
 
@@ -1255,12 +1262,6 @@ static int32_t ide_wrapper_ide_fault_clear_cb(void *data,
 		}
 	} else {
 		IDU_ERR("[%d]Clear fault status failed[%d]\n",stl->port, ret);
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		ret = diag_send_event_hardware(stl->module_id, EventId_ClearErr, NCF_LEVEL, EventStaFail, fchm_err);
-		if (ret) {
-			IDU_ERR("[%d]Send EventId_ClearErr failed[%d]\n", stl->port, ret);
-		}
-
 		return -EFAULT;
 	}
 
@@ -1272,7 +1273,6 @@ static int32_t hobot_idu_stl_callback(void *dev, struct diag_cb_info* cb_info)
 	struct fchm_info fchm_err;
 	struct idu_error_desp_s *desp;
 	struct idu_stl_priv_s *stl;
-	int32_t ret;
 
 	if (dev == NULL || cb_info == NULL) {
 		IDU_ERR("%s: parameters is NULL\n", __func__);
@@ -1301,11 +1301,7 @@ static int32_t hobot_idu_stl_callback(void *dev, struct diag_cb_info* cb_info)
 	} else {
 		IDU_ERR("[%d]No match error code, fchm_id=%d, err_code=%d\n",stl->port,
 				fchm_err.fchm_id, fchm_err.fchm_err_code);
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		ret = diag_send_event_hardware(stl->module_id, EventId_CheckErr, NCF_LEVEL, EventStaFail, &fchm_err);
-		if (ret) {
-			IDU_ERR("[%d]Send EventId_CheckErr failed[%d]\n", stl->port, ret);
-		}
+		return -EFAULT;
 	}
 
 	return 0;
@@ -1335,11 +1331,7 @@ static int32_t hobot_idu_stl_fault_injection(void *dev, struct diag_cb_info* cb_
 			ret = desp->fault_inject_cb(stl, desp, cb_info->err_source_id);
 			if(ret) {
 				IDU_ERR("[%d][%s]fault inject failed\n", stl->port, desp->name);
-				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-				ret = diag_send_event_hardware(stl->module_id, EventId_InjectErr, NCF_LEVEL, EventStaFail, &cb_info->fchm_err);
-				if (ret) {
-					IDU_ERR("[%d]Send EventId_InjectErr failed[%d]\n", stl->port, ret);
-				}
+
 				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 				(void)idu_hw_disable_fusa(stl->port);
 				osal_clear_bit(IDU_INJECT_FAULT, &stl->fusa_status);
@@ -1355,12 +1347,7 @@ static int32_t hobot_idu_stl_fault_injection(void *dev, struct diag_cb_info* cb_
 	} else {
 		IDU_ERR("[%d]Unexpect error inject, fchm_id=%d, err_code=%d\n",stl->port,
 				cb_info->fchm_err.fchm_id, cb_info->fchm_err.fchm_err_code);
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		ret = diag_send_event_hardware(stl->module_id, EventId_InjectErr, NCF_LEVEL, EventStaFail,
-						&cb_info->fchm_err);
-		if (ret) {
-			IDU_ERR("[%d]Send EventId_InjectErr failed[%d]\n", stl->port, ret);
-		}
+
 		return -EINVAL;
 	}
 	IDU_INFO("Success inject idu%d err %d source %d\n", stl->port,
@@ -1413,7 +1400,7 @@ static int32_t hobot_idu_stl_selfcheck(void *dev, struct diag_cb_info* cb_info)
 
 static int32_t hobot_idu_stl_fault_clear(void *dev, struct diag_cb_info* cb_info)
 {
-	int32_t ret;
+	int32_t ret = 0;
 	struct idu_error_desp_s *desp;
 	struct idu_stl_priv_s *stl;
 
@@ -1434,17 +1421,13 @@ static int32_t hobot_idu_stl_fault_clear(void *dev, struct diag_cb_info* cb_info
 	} else {
 		IDU_ERR("[%d]Unexpect error inject, fchm_id=%d, err_code=%d\n",stl->port,
 				cb_info->fchm_err.fchm_id, cb_info->fchm_err.fchm_err_code);
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		ret = diag_send_event_hardware(stl->module_id, EventId_ClearErr, NCF_LEVEL, EventStaFail, &cb_info->fchm_err);
-		if (ret) {
-			IDU_ERR("[%d]Send EventId_ClearErr failed[%d]\n", stl->port, ret);
-		}
+		ret = -EFAULT;
 	}
 
 	if (osal_test_bit((uint32_t)IDU_SELFCHECK, &stl->fusa_status))
 		osal_sema_up(&stl->fusa_sem);
 
-	return 0;
+	return ret;
 }
 #ifdef __QNX__
 static int32_t hobot_idu_stl_mask_check(struct idu_stl_priv_s *stl)

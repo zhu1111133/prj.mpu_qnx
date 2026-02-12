@@ -2,12 +2,12 @@ Introduction
 =====================================================================
 This user manual aims to provide relevant information about the CAN driver, including features, configuration parameters, APIs, and integration guidance.  
 
-The CAN driver is implemented based on AUTOSAR standards and is tailored for the Horizon J6 chip.
+The CAN driver is implemented based on AUTOSAR standards and is tailored for the Horizon J6X chip.
 
 Scope
 ---------------------------------------------------------------------
 This document primarily describes the following CAN-related topics:  
-- J6 chip peripherals associated with CAN.  
+- J6X chip peripherals associated with CAN.  
 - CAN driver file structure.  
 - Configuration of CAN driver parameters.  
 - Description of CAN driver APIs.  

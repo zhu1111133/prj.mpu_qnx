@@ -9,7 +9,7 @@ define PINFO
 PINFO DESCRIPTION=J6 GPIO driver
 endef
 
-LIBS+=alog of qh slog2 miscfs fusa-driver pinctrl_client
+LIBS+=alog of qh slog2 miscfs fusa-driver pinctrl_client hb_powman
 NAME=gpio
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin

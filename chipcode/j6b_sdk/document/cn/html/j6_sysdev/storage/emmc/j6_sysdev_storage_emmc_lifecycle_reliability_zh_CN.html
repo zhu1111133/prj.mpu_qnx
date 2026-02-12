@@ -408,6 +408,27 @@
       <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -436,6 +457,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -502,7 +530,7 @@
 <li><p>由于各个厂商的eMMC擦写均衡算法不同，eMMC的寿命与具体型号相关，需要根据具体的eMMC spec来判断寿命。</p></li>
 <li><p>实际运行时，可以查看eMMC寄存器ext_csd[269-268]，根据协议定义可以查看当前的寿命使用的百分比。</p></li>
 <li><p>此外，可通过检查ext_csd[301-270]检查厂商自定义的健康报告。</p></li>
-<li><p>eMMC使用时间估算方法： 根据厂商提供的寿命等效大小（TBW，可参考商用SSD对于TBW的定义），可以估算出单位时间内写入数据量（unit_t_write)等效的可使用时间。TBW意味着在厂商提供的擦写均衡算法下可以往eMMC写入的总数据量。eMMC的使用时间life_t则可通过如下方法算出</p>
+<li><p>eMMC使用时间估算方法： 根据厂商提供的寿命等效大小（TBW，可参考商用SSD对于TBW的定义），可以估算出单位时间内写入数据量（unit_t_write）等效的可使用时间。TBW意味着在厂商提供的擦写均衡算法下可以往eMMC写入的总数据量。eMMC的使用时间life_t则可通过如下方法算出</p>
 <p>life_t = TBW / unit_t_write</p>
 </li>
 </ul>

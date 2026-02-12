@@ -16,10 +16,16 @@
 };
 
 &vin_vcon4 {
-    bus = <1>;
+	bus = <1>;
 	gpio_des = <0 0 488 487 0 0 0 0 0 0 0>;
     lpwm_chn = <0>;
     rx_phy = <1 4>;
+};
+
+&vin_vcon6 {
+	bus = <3>;
+	gpio_ser = <0 499 495 494>;
+	tx_phy = <1 0>;
 };
 
 &lpwm0 {

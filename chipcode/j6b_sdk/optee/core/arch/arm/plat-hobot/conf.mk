@@ -67,13 +67,15 @@ endif
 
 CFG_CORE_HEAP_SIZE ?= 0x200000	#2MB
 
+CFG_MMAP_REGIONS ?= 20
+
 ifeq ($(PLATFORM_FLAVOR),j6p)
 
 CFG_TEE_CORE_NB_CORE = 18
 CFG_TEE_RAM_VA_SIZE := 0x600000                #6MB
 #0x1002000000, 0x8000000
 CFG_TZDRAM_START ?= 0xA2000000
-CFG_TZDRAM_SIZE  ?= 0x03DF8000
+CFG_TZDRAM_SIZE  ?= 0x03E00000
 # SHM chosen arbitrary, in a way that it does not interfere
 # with initial location of linux kernel, dtb and initrd.
 CFG_SHMEM_START ?= 0xA5E00000
@@ -95,7 +97,7 @@ CFG_TEE_CORE_NB_CORE = 6
 CFG_TEE_RAM_VA_SIZE := 0x600000		#6MB
 
 CFG_TZDRAM_START ?= 0xA2000000
-CFG_TZDRAM_SIZE  ?= 0x03DF8000		#62M-32k
+CFG_TZDRAM_SIZE  ?= 0x03E00000		#62M-32k
 
 # SHM chosen arbitrary, in a way that it does not interfere
 # with initial location of linux kernel, dtb and initrd.

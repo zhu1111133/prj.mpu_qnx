@@ -53,15 +53,12 @@ void EventService::stop()
     m_event.end();
     m_worker.join();
 }
-uint8_t counter =0;
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void EventService::Recv()
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName(m_threadName);
-    if ("DiagProvider" == m_threadName && counter++ >100 ){
-        WarnL << "m_threadName: "<<m_threadName;
-        counter =0;
-
-    }
+    /* coverity[infinite_loop] : Loop exits when m_endflag is set to true by stop() from another thread. */
 
     while (!m_endflag) {
         const auto msg = m_event.recv();

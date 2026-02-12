@@ -350,6 +350,63 @@ int32_t hb_vdsp_start(int32_t dsp_id, int32_t timeout, const char* pathname)
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+int32_t hb_vdsp_start_with_msg_mode(int32_t dsp_id, int32_t timeout, const char* pathname)
+{
+	int32_t ret, pathname_len = 0;
+	struct libvdsp_info_ctl info_data;
+	vdsp_mgr_ctx_t *ctx;
+
+	if (is_invalid_dsp_id(dsp_id)) {
+		VDSP_ALOGE("dsp_id error, dsp_id = %d\n", dsp_id);
+		return HB_VDSP_PARAM_INVALID;
+	}
+
+	if (pathname != NULL) {
+		pathname_len = (int32_t)strlen(pathname);
+		if (pathname_len >= VDSP_PATHNAME_BUF_SIZE || pathname_len == 0) {
+			VDSP_ALOGE("vdsp%d pathname_len %d out of range (0, %d]\n",
+				dsp_id, pathname_len, VDSP_PATHNAME_BUF_SIZE);
+			return HB_VDSP_PARAM_INVALID;
+		}
+		if (access(pathname, F_OK) != 0) {
+			VDSP_ALOGE("vdsp%d %s is not exist\n", dsp_id, pathname);
+			return HB_VDSP_PARAM_INVALID;
+		}
+		VDSP_ALOGI("vdsp%d %s is exist.\n", dsp_id, pathname);
+	}
+
+	ctx = vdsp_mgr_get_ctx(dsp_id);
+	if (ctx == NULL) {
+		VDSP_ALOGE("vdsp%d not init.\n", dsp_id);
+		return HB_VDSP_ERR_NOT_INITED;
+	}
+
+	(void)memset(&info_data, 0, sizeof(info_data));
+	info_data.dsp_id = dsp_id;
+	info_data.timeout = timeout;
+#if defined __QNX__
+	if (pathname != NULL) {
+		strncpy(info_data.pathname, pathname, (size_t)pathname_len + 1u);
+	}
+#else
+	info_data.pathname = pathname;
+#endif
+	info_data.pathnamelen = pathname_len;
+
+	ret = ioctl(ctx->vdsp_fd, VDSP_IOCTL_START_VDSP_WITH_MSG_MODE, &info_data);
+	if (ret < 0) {
+		VDSP_ALOGE("vdsp%d Failed to read from the device", dsp_id);
+		vdsp_mgr_dec_ref(ctx);
+		return HB_VDSP_START_IOCTL_ERR;
+	}
+
+	vdsp_mgr_dec_ref(ctx);
+
+	return HB_VDSP_OK;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_vdsp_stop(int32_t dsp_id)
 {
 	int32_t ret;
@@ -1559,6 +1616,308 @@ int32_t hb_vdsp_deinit(int32_t dsp_id)
 		vdsp_mgr_dec_ref(ctx);
 		(void)hb_mem_module_close();
 		VDSP_ALOGD("vdsp%d hb_mem_module_close.\n", dsp_id);
+	}
+
+	return ret;
+}
+
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+const char* hb_vdsp_strerror(int32_t errcode)
+{
+	const char *ret = "unknown errcode";
+	static const struct {
+		int32_t errcode;
+		const char *str;
+	} str_table[] = {
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define ERR_STR(name) { HB_VDSP_##name, #name }
+		ERR_STR(OK),
+		ERR_STR(OPEN_DEV_ERR),
+		ERR_STR(START_IOCTL_ERR),
+		ERR_STR(STOP_IOCTL_ERR),
+		ERR_STR(GET_STATUS_IOCTL_ERR),
+		ERR_STR(RESET_IOCTL_ERR),
+		ERR_STR(PARAM_INVALID),
+		ERR_STR(SET_PATH_ERR),
+		ERR_STR(SET_NAME_ERR),
+		ERR_STR(CLOSE_DEV_ERR),
+		ERR_STR(ERR_IOC_GET_VERSION_INFO),
+		ERR_STR(ERR_IOC_MEM_ALLOC),
+		ERR_STR(ERR_IOC_MEM_FREE),
+		ERR_STR(ERR_IOC_SMMU_MAP),
+		ERR_STR(ERR_IOC_SMMU_UNMAP),
+		ERR_STR(ERR_INIT),
+		ERR_STR(ERR_DEINIT),
+		ERR_STR(ERR_NOT_INITED),
+		ERR_STR(ERR_ALLOC_COM_BUF),
+		ERR_STR(ERR_FREE_MEMBUF),
+		ERR_STR(ERR_GET_COM_BUF_WITH_VADDR),
+		ERR_STR(ERR_SMMU_MAP),
+		ERR_STR(ERR_SMMU_UNMAP),
+		ERR_STR(ERR_CHECK_VERSION),
+		ERR_STR(ERR_INSUFFICIENT_MEM),
+		ERR_STR(ERR_MISMATCH_INTERFACE),
+		ERR_STR(ERR_RBTREE_CREATE_NODE),
+		ERR_STR(ERR_RBTREE_INSERT_NODE),
+		ERR_STR(ERR_RBTREE_SEARCH_NODE),
+		ERR_STR(ERR_MSG_NOT_ENABLE),
+		ERR_STR(ERR_MSG_TIMEOUT),
+		ERR_STR(ERR_MSG_ABORT),
+		ERR_STR(ERR_MSG_INVALID),
+		ERR_STR(ERR_MSG_IPCF_SEND_FAIL),
+		ERR_STR(ERR_MSG_IPCF_RECV_FAIL),
+		ERR_STR(ERR_MSG_IPCF_RECV_OVERFLOW),
+#undef ERR_STR
+	};
+
+	for (uint32_t idx = 0; idx < sizeof(str_table)/sizeof(str_table[0]); ++idx) {
+		if (errcode == str_table[idx].errcode) {
+			ret = str_table[idx].str;
+			break;
+		}
+	}
+
+	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t hb_vdsp_msg_connection_create(int32_t dsp_id)
+{
+	int32_t rc;
+	int32_t ret = (int32_t)HB_VDSP_OK;
+	int32_t msg_mode = 1;
+
+	vdsp_mgr_ctx_t *ctx;
+
+	ctx = vdsp_mgr_get_ctx(dsp_id);
+	if (ctx == NULL) {
+		VDSP_ALOGE("vdsp%d cannot create msg connection with due to not init\n", dsp_id);
+		return HB_VDSP_ERR_NOT_INITED;
+	}
+
+	rc = ioctl(ctx->vdsp_fd, VDSP_IOCTL_MSG_CONNECTION_CREATE, &msg_mode);
+	if (rc < 0) {
+		VDSP_ALOGE("vdsp%d failed to ioctl msg connection create\n", dsp_id);
+		ret = HB_VDSP_ERR_MSG_INVALID;
+	}
+
+	vdsp_mgr_dec_ref(ctx);
+
+	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t hb_vdsp_msg_connection_destroy(int32_t dsp_id)
+{
+	int32_t rc;
+	int32_t ret = (int32_t)HB_VDSP_OK;
+	int32_t msg_mode = 1;
+
+	vdsp_mgr_ctx_t *ctx;
+
+	ctx = vdsp_mgr_get_ctx(dsp_id);
+	if (ctx == NULL) {
+		VDSP_ALOGE("vdsp%d cannot destroy msg connection with due to not init\n", dsp_id);
+		return HB_VDSP_ERR_NOT_INITED;
+	}
+
+	rc = ioctl(ctx->vdsp_fd, VDSP_IOCTL_MSG_CONNECTION_DESTROY, &msg_mode);
+	if (rc < 0) {
+		VDSP_ALOGE("vdsp%d failed to ioctl msg connection destroy\n", dsp_id);
+		ret = HB_VDSP_ERR_MSG_INVALID;
+	}
+
+	vdsp_mgr_dec_ref(ctx);
+
+	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t hb_vdsp_get_msg_status(int32_t dsp_id, int32_t *msg_status)
+{
+	int32_t rc;
+	int32_t ret = (int32_t)HB_VDSP_OK;
+	int32_t status = 0;
+
+	vdsp_mgr_ctx_t *ctx;
+
+	if (msg_status == NULL) {
+		VDSP_ALOGE("vdsp%d get msg status with invalid param\n", dsp_id);
+		return HB_VDSP_PARAM_INVALID;
+	}
+
+	ctx = vdsp_mgr_get_ctx(dsp_id);
+	if (ctx == NULL) {
+		VDSP_ALOGE("vdsp%d get msg status with due to not init\n", dsp_id);
+		return HB_VDSP_ERR_NOT_INITED;
+	}
+
+	rc = ioctl(ctx->vdsp_fd, VDSP_IOCTL_MSG_STATUS_GET, &status);
+	if (rc == 0) {
+		*msg_status = status;
+	} else {
+		VDSP_ALOGE("vdsp%d failed to ioctl msg status get\n", dsp_id);
+		ret = HB_VDSP_ERR_MSG_INVALID;
+	}
+
+	vdsp_mgr_dec_ref(ctx);
+
+	return ret;
+}
+
+static int32_t ioctl_msg(int32_t fd, unsigned long request, struct vdsp_msg_hdr *msg_hdr)
+{
+	int32_t ret = HB_VDSP_OK;
+#if defined __QNX__
+	int32_t __ret_value = 0;
+	size_t total_size = sizeof(*msg_hdr) + msg_hdr->payload_size;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	ret = devctl(fd, request, msg_hdr, total_size, &__ret_value);
+	ret = (ret == EOK) ? __ret_value : -ret;
+	errno = -ret;
+#else
+	ret = ioctl(fd, request, msg_hdr);
+#endif
+	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+int32_t hb_vdsp_msg_send(int32_t dsp_id, const struct hb_vdsp_user_msg *user_msg, size_t msg_size)
+{
+	int32_t ret = HB_VDSP_OK;
+	vdsp_mgr_ctx_t *ctx;
+	struct vdsp_msg_hdr *msg_hdr;
+	size_t total_size = sizeof(struct vdsp_msg_hdr) + msg_size;
+
+	if (NULL == user_msg) {
+		VDSP_ALOGE("vdsp%d msg send with invalid user_msg\n", dsp_id);
+		return HB_VDSP_PARAM_INVALID;
+	}
+
+	if (msg_size < sizeof(*user_msg)) {
+		VDSP_ALOGE("vdsp%d msg recv with invalid msg_size(%ld)\n", dsp_id, msg_size);
+		return HB_VDSP_PARAM_INVALID;
+	}
+
+	ctx = vdsp_mgr_get_ctx(dsp_id);
+	if (ctx == NULL) {
+		VDSP_ALOGE("vdsp%d not init\n", dsp_id);
+		return HB_VDSP_ERR_NOT_INITED;
+	}
+
+	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	msg_hdr = (struct vdsp_msg_hdr *)malloc(total_size);
+	if (NULL == msg_hdr) {
+		vdsp_mgr_dec_ref(ctx);
+		VDSP_ALOGE("vdsp%d fail to allocate send buf\n", dsp_id);
+		return HB_VDSP_ERR_INSUFFICIENT_MEM;
+	}
+
+	memset(msg_hdr, 0, sizeof(*msg_hdr));
+	memcpy((void *)msg_hdr->payload, (const void *)user_msg, msg_size);
+	msg_hdr->payload_size = (uint32_t)msg_size;
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+	ret = ioctl_msg(ctx->vdsp_fd, VDSP_IOCTL_MSG_SEND, msg_hdr);
+	if (ret < 0) {
+		if (errno == EINVAL) {
+			ret = HB_VDSP_ERR_MSG_NOT_ENABLE;
+		} else {
+			ret = HB_VDSP_ERR_MSG_IPCF_SEND_FAIL;
+		}
+		VDSP_ALOGE("vdsp%d msg send failed with ret:%d(%s)\n",
+			dsp_id, ret, hb_vdsp_strerror(ret));
+	} else {
+		ret = HB_VDSP_OK;
+	}
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	free(msg_hdr);
+
+	vdsp_mgr_dec_ref(ctx);
+
+	return ret;
+}
+
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t hb_vdsp_msg_recv(
+	int32_t dsp_id, struct hb_vdsp_user_msg *user_msg, size_t msg_size, int32_t timeout)
+{
+	int32_t ret = HB_VDSP_OK;
+	vdsp_mgr_ctx_t *ctx;
+	struct vdsp_msg_hdr *msg_hdr;
+	size_t total_size = sizeof(struct vdsp_msg_hdr) + msg_size;
+
+	if (NULL == user_msg) {
+		VDSP_ALOGE("vdsp%d msg recv with invalid user_msg\n", dsp_id);
+		return HB_VDSP_PARAM_INVALID;
+	}
+
+	if (msg_size < sizeof(*user_msg)) {
+		VDSP_ALOGE("vdsp%d msg recv with invalid msg_size(%ld)\n", dsp_id, msg_size);
+		return HB_VDSP_PARAM_INVALID;
+	}
+
+	ctx = vdsp_mgr_get_ctx(dsp_id);
+	if (ctx == NULL) {
+		VDSP_ALOGE("vdsp%d not init\n", dsp_id);
+		return HB_VDSP_ERR_NOT_INITED;
+	}
+
+	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	msg_hdr = (struct vdsp_msg_hdr *)malloc(total_size);
+	if (NULL == msg_hdr) {
+		vdsp_mgr_dec_ref(ctx);
+		VDSP_ALOGE("vdsp%d fail to allocate recv buf\n", dsp_id);
+		return HB_VDSP_ERR_INSUFFICIENT_MEM;
+	}
+
+	memset(msg_hdr, 0, sizeof(*msg_hdr));
+	msg_hdr->payload_size = (uint32_t)msg_size;
+	msg_hdr->timeout = timeout;
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+	ret = ioctl_msg(ctx->vdsp_fd, VDSP_IOCTL_MSG_RECV, msg_hdr);
+	if (ret < 0) {
+		if (errno == EINVAL) {
+			ret = HB_VDSP_ERR_MSG_NOT_ENABLE;
+		} else if (errno == ETIMEDOUT) {
+			ret = HB_VDSP_ERR_MSG_TIMEOUT;
+		} else if (errno == EOVERFLOW) {
+			ret = HB_VDSP_ERR_MSG_IPCF_RECV_OVERFLOW;
+		} else if (errno == EIO) {
+			ret = HB_VDSP_ERR_MSG_ABORT;
+		} else {
+			ret = HB_VDSP_ERR_MSG_IPCF_RECV_FAIL;
+		}
+	} else {
+		if (ret > (int32_t)msg_size) {
+			ret = HB_VDSP_ERR_MSG_IPCF_RECV_OVERFLOW;
+		} else if (ret != 0) {
+			memcpy((void *)user_msg, (const void *)msg_hdr->payload, (size_t)ret);
+		} else {
+			VDSP_ALOGE("vdsp%d msg recv failed with invalid ret(%d)\n", dsp_id, ret);
+			ret = HB_VDSP_ERR_MSG_INVALID;
+		}
+	}
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	free(msg_hdr);
+
+	vdsp_mgr_dec_ref(ctx);
+
+	if (ret < 0) {
+		VDSP_ALOGE("vdsp%d msg recv failed with ret:%d(%s)\n",
+			dsp_id, ret, hb_vdsp_strerror(ret));
 	}
 
 	return ret;

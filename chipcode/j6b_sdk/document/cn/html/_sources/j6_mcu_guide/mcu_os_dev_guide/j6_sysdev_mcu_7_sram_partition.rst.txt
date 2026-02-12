@@ -31,7 +31,7 @@ SRAM区域调整
 .. attention::
 
     如果需要调整MCU_DATA这个memory block，请确保该block的地址始终在前。
-    
+
     也就是说在MCU_DATA memory block地址之前的其他memory block只能用于bss类型的数据。其他非bss类型数据所在的memory block地址都必须在MCU_DATA memory block地址范围之后。
 
     这个涉及到SBL在加载MCU镜像时的行为，如果不满足条件，SBL在加载MCU镜像运行时会有问题。
@@ -63,7 +63,7 @@ SBL Build相关文件修改
 
 .. code:: bash
 
-    Bin_StartAddr: 0x0CD97400
+    Bin_StartAddr: 0x3FE00000
 
 修改mcu/Build/Autosar/package_tools/boot/pack_flash_img_j6b.py中的load_address、entry_address为新地址：
 
@@ -80,7 +80,7 @@ SBL Build相关文件修改
 
 .. code:: bash
 
-    entry_address = 0x0cd97400
+    entry_address = 0x3FE00000
 
 .. _LOG区域调整:
 
@@ -98,9 +98,11 @@ Log代码修改
 
 修改mcu/Service/Log/Common/inc/Log_Acore.h中的MCU_LOG_ADDR宏定义地址为新地址：
 
+
 .. code:: bash
 
-    #define MCU_LOG_ADDR (0x0CDD7400)
+    #define MCU_LOG_ADDR (0x3FFE6000U)
+
 
 Shell代码修改
 ^^^^^^^^^^^^^^^^^^^^^^^^^^

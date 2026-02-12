@@ -80,12 +80,16 @@ enum ddr_type_e {
 /* TODO: should adapt count */
 enum ddrctl_sys {
 	DDR_SYS0 = 0,
+#if defined(CONFIG_SIGIP) || defined(CONFIG_SIGIE)
 	DDR_SYS1,
 	DDR_SYS2,
+#endif
 #ifdef CONFIG_SIGIP
 	DDR_SYS3,
 	DDR_SYS4,
 	DDR_SYS5,
+	DDR_SYS6,
+	DDR_SYS7,
 #endif
 	DDR_SYS_MAX
 };
@@ -93,9 +97,6 @@ enum ddrctl_sys {
 /* Support port enum constant */
 enum ddrctl_port {
 	PORT0 = 0,
-#ifdef CONFIG_SIGIP
-	PORT1,
-#endif
 	PORT_MAX
 };
 
@@ -163,6 +164,8 @@ enum phy_byte {
 #define DDR_48Gb   (0x180000000)
 #define DDR_64Gb   (0x200000000)
 #define DDR_128Gb  (0x400000000)
+
+#define CHIP_PG_MAP     (0x232105C4u)
 
 
 /*********************************************************************

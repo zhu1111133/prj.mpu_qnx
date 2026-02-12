@@ -443,7 +443,7 @@ static int32_t stl_get_stl_complete(void)
     for (i = 0; i < USER_STL_MAX; i++) {
         module_id = g_stl_array[i].module_id;
         if (STL_ON_SELFCHECK == stl_run_state[module_id] && g_stl_array[i].run_permit == (uint16_t)Permit_Ok) {
-            if (cnt++ >= 6) {
+            if (cnt++ >= STL_GET_STL_TIMES) {
                 return 0;
             }
             usleep(500000);
@@ -519,7 +519,7 @@ static void *stl_init_thread(void *args)
                 }
 #endif
                 run_user_stl_selfcheck(&g_stl_array[i]);
-                usleep(5000);
+                usleep(STL_SLEFCHECK_SLEEP_TIME);
                 (void)diag_inform_check_stl_result(module_id);
             }
             stl_set_stl_status(module_id, STL_OFF_SELFCHECK);

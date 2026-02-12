@@ -205,6 +205,10 @@
 #define XPCS_VR_MII_RX_PPM_CTRL0			0x7E194
 #define VR_MII_RX_PPM_CTRL0_RX0_CDR_MAX		19
 
+#define GMAC0_XPCS_BASE						0x33400000
+#define GMAC1_XPCS_BASE						0x33480000
+#define GMAC2_XPCS_BASE						0x33380000
+
 extern int pcie_refclk_mode_set(int refclk_mode, int hsi_mode);
 extern int pcie_phy_fw_update(int fw_update);
 extern int pcie_bypass_sram_bootload_phy_fw(void);
@@ -290,6 +294,7 @@ static inline u32 ioreadl(void * base, u32 offset)
 int hobot_config_sgmii(void * xpcs_base, bool combophy)
 {
 	int ret;
+	u32 vboost = 0;
 
 	/*wait power good*/
 	ret = wait_for_bits(xpcs_base + XPCS_VR_MII_DIG_STS, VR_MII_DIG_STS_PSEQ_STATE_MASK,
@@ -313,6 +318,26 @@ int hobot_config_sgmii(void * xpcs_base, bool combophy)
 
 	/*close clause37 auto negotiation*/
 	clrbits_le32(xpcs_base + XPCS_SR_MII_CTRL, SR_MII_CTRL_AN_ENABLE);
+
+	switch ((fdt_addr_t)xpcs_base) {
+	case (fdt_addr_t)GMAC0_XPCS_BASE: //gmac0 xpcs
+		vboost = g_hb_hsis_priv.vboost[0];
+		break;
+	case (fdt_addr_t)GMAC1_XPCS_BASE: //gmac1 xpcs
+		vboost = g_hb_hsis_priv.vboost[1];
+		break;
+	case (fdt_addr_t)GMAC2_XPCS_BASE: //gmac2 xpcs
+		vboost = g_hb_hsis_priv.vboost[2];
+		break;
+	default:
+		//do nothing
+		break;
+	}
+	if (vboost != 0 && vboost <= 7) {
+		/*configure tx gen ctrl1====*/
+		clrsetbits_le32(xpcs_base + XPCS_XS_TX_GENCTRL1, 0x700, (vboost << 8) | 0x10);
+		debug("%s: line=%d XPCS_XS_TX_GENCTRL1 val:0x%08x\n\n", __func__, __LINE__, readl(xpcs_base + XPCS_XS_TX_GENCTRL1));
+	}
 
 
 	if ( combophy ) {

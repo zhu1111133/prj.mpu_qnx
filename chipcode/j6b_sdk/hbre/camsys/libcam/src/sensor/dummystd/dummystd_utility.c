@@ -997,6 +997,56 @@ static int32_t sensor_calib_data_init(sensor_info_t *sensor_info)
 	return ret;
 }
 
+static int32_t max96714_remote_control_disable(deserial_info_t *deserial_if)
+{
+	int32_t ret = RET_OK;
+	uint8_t val = 0;
+	uint32_t bus = deserial_if->bus_num;
+	uint8_t slave_addr = deserial_if->deserial_addr;
+
+	val = hb_vin_i2c_read_reg16_data8(bus, slave_addr, 0x1U);
+	val |= 0x10U;
+	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, 0x1U, val);
+	if (ret < 0)
+		vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n", bus, slave_addr,
+			0x1U, val);
+	return ret;
+}
+
+static int32_t max96718_remote_control_disable(deserial_info_t *deserial_if, uint32_t remote_mask)
+{
+	int32_t ret = RET_OK;
+	uint8_t val = 0;
+	uint32_t bus = deserial_if->bus_num;
+	uint8_t slave_addr = deserial_if->deserial_addr;
+
+
+	if ((BIT(0) & remote_mask)) {	//LinkA remote disable
+		val = hb_vin_i2c_read_reg16_data8(bus, slave_addr, 0x1U);
+		val |= 0x10U;
+		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, 0x1U, val);
+		if (ret < 0) {
+			vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n", bus, slave_addr,
+				0x1U, val);
+			return ret;
+		}
+
+	}
+
+	if ((BIT(1) & remote_mask)) {	//LinkB remote disable
+		val = hb_vin_i2c_read_reg16_data8(bus, slave_addr, 0x3U);
+		val |= 0x1U;
+		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, 0x3U, val);
+		if (ret < 0) {
+			vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n", bus, slave_addr,
+				0x3U, val);
+			return ret;
+		}
+	}
+
+	return ret;
+}
+
 static int32_t sensor_init(sensor_info_t *sensor_info)
 {
 	int32_t ret = RET_OK, addr_back = 0;
@@ -1060,6 +1110,22 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 					if (ret < 0) {
 						vin_err("deserial%d %s remount control channel set 0x%x fail\n",
 							deserial_if->index, deserial_if->deserial_name, enable_mask);
+						hb_vin_i2c_unlock(deserial_if->bus_num);
+						return ret;
+					}
+				} else if ((strcmp(deserial_if->deserial_name, "max96714") == 0)) {
+					ret = max96714_remote_control_disable(deserial_if);
+					if (ret < 0) {
+						vin_err("deserial%d %s remount control channel set 0x%x fail\n",
+							deserial_if->index, deserial_if->deserial_name, enable_mask);
+						hb_vin_i2c_unlock(deserial_if->bus_num);
+						return ret;
+					}
+				} else if ((strcmp(deserial_if->deserial_name, "max96718") == 0)) {
+					ret = max96718_remote_control_disable(deserial_if, remote_mask);
+					if (ret < 0) {
+						vin_err("deserial%d %s remount control channel set 0x%x fail\n",
+							deserial_if->index, deserial_if->deserial_name, remote_mask);
 						hb_vin_i2c_unlock(deserial_if->bus_num);
 						return ret;
 					}

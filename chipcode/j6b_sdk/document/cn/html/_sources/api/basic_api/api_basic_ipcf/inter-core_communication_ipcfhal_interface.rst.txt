@@ -61,7 +61,7 @@ hb_ipcfhal_init
 
 - 成功: =0
 
-- 失败: !0，参考 :ref:`核间通信IPCFHAL API返回值 <ipchal_api_return>`
+- 失败: !=0，参考 :ref:`核间通信IPCFHAL API返回值 <ipchal_api_return>`
 
 ..
 
@@ -509,7 +509,7 @@ hb_ipcfhal_deinit
 
 - 成功: =0
 
-- 失败: !0，参考 :ref:`核间通信IPCFHAL API返回值 <ipchal_api_return>`
+- 失败: !=0，参考 :ref:`核间通信IPCFHAL API返回值 <ipchal_api_return>`
 
 ..
 
@@ -544,7 +544,7 @@ hb_ipcfhal_trans_err
 
 - 成功: =0
 
-- 失败: !0，参考 :ref:`核间通信IPCFHAL API返回值 <ipchal_api_return>`
+- 失败: !=0，参考 :ref:`核间通信IPCFHAL API返回值 <ipchal_api_return>`
 
 ..
 
@@ -581,7 +581,7 @@ hb_ipcfhal_get_version
 
 - 成功: =0
 
-- 失败: !0，参考 :ref:`核间通信IPCFHAL API返回值 <ipchal_api_return>`
+- 失败: !=0，参考 :ref:`核间通信IPCFHAL API返回值 <ipchal_api_return>`
 
 ..
 
@@ -613,7 +613,7 @@ HorizonHal_IPCF_Init
 
 - 成功: =0
 
-- 失败: !0，参考 :ref:`核间通信IPCFHAL API返回值 <ipchal_api_return>`
+- 失败: !=0，参考 :ref:`核间通信IPCFHAL API返回值 <ipchal_api_return>`
 
 ..
 
@@ -1050,7 +1050,7 @@ HorizonHal_IPCF_Deinit
 
 - 成功: =0
 
-- 失败: !0，参考 :ref:`核间通信IPCFHAL API返回值 <ipchal_api_return>`
+- 失败: !=0，参考 :ref:`核间通信IPCFHAL API返回值 <ipchal_api_return>`
 
 ..
 

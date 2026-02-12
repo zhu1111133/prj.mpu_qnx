@@ -102,7 +102,9 @@ static void usage()
     printf("\n");
     printf("                  cpu        only monitor the throughput of CPU master range\n");
     printf("                  bpu        only monitor the throughput of BPU master range\n");
+    #if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
     printf("                  cam        only monitor the throughput of Camera master range\n");
+    #endif
     #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
     printf("                  all        monitor the throughput of all range types (default)\n");
     printf("                  J6E/J6M Note: type 'all' contains all types, cam contains cpe cpelite");
@@ -112,7 +114,7 @@ static void usage()
 				"bpu id range: bpu_p0, bpu_p1(only in vm), bpu_p2(only in vm)\n");
     #endif
     #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
-    printf("                  J6B Note: cam and mcu are measured by default\n");
+    printf("                  J6B Note: vision(contains cam and video) and mcu are measured by default by fixed port\n");
     #endif
     printf("                  rr_all     RoundRobin between all range types\n");
     printf("   -p, --period   The sample period for monitored range. (unit: us, default: 1000, range:[1000, 2000000])\n");
@@ -479,7 +481,7 @@ static void cmd_show_monitor_data_raw(uint64_t elapsed_us, port_data_t *port,
  * @callergraph
  * @design
  */
-#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)  || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 uint64_t raw_to_MB_s(const uint64_t num, const int use_bl2,
 							const uint32_t usecs)
 {
@@ -494,7 +496,7 @@ uint64_t raw_to_MB_s(const uint64_t num, const int use_bl2,
 	return (uint64_t)ret;
 }
 #endif
-#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 /**
  * Converts raw data rate to megabytes per second (MB/s).
  *
@@ -598,8 +600,11 @@ int is_type_mcu(const uint32_t rd_cfg)
 
 static void print_datetime(const struct timeval *g_tv, const long microseconds) {
     struct timeval new_tv;
-    new_tv.tv_sec = g_tv->tv_sec;
-    new_tv.tv_usec = g_tv->tv_usec + microseconds;
+    long add_sec = microseconds / 1000000;
+    long add_usec = microseconds % 1000000;
+
+    new_tv.tv_sec = g_tv->tv_sec + add_sec;
+    new_tv.tv_usec = g_tv->tv_usec + add_usec;
 
     if (new_tv.tv_usec >= 1000000) {
         new_tv.tv_sec += new_tv.tv_usec / 1000000;
@@ -652,10 +657,10 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 	int idx_col = 0;
 	int idx_row = 0;
 	int idx_port = 0;
-	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)  || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	int use_bl2 = 1; /* 1 addr 2 blusrt ddr io*/
 	#endif
-	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	float rd_bl = 2;
 	float wr_bl = 2;
 	int devices_enabled = 0;
@@ -706,7 +711,7 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 
 	/* construct data */
 	/* read and write row*/
-	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)  || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	for (idx_port = 0, idx_col = 0;
 		 idx_port < ports_cnt; idx_port++, idx_col++) {
 		if(is_type_mcu(ports[idx_port].master_rid_cfg / get_enabled_devices_cnt()))
@@ -729,6 +734,23 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 			raw_to_MB_s(ports[idx_port].waddr_tx_num, wr_bl, g_in_cfg.sample.period);
 	}
 	#endif
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	for (idx_port = 0, idx_col = 0;
+		idx_port < ports_cnt - PORTS_FIXED_CNT; idx_port++, idx_col++) {
+		devices_enabled = get_enabled_devices_cnt();
+		rd_bl = get_busrt_len(ports[idx_port].master_rid_cfg/devices_enabled, BL_READ);
+		wr_bl = get_busrt_len(ports[idx_port].master_rid_cfg/devices_enabled, BL_WRITE);
+		cell[idx_col] = raw_to_MB_s(ports[idx_port].raddr_tx_num, rd_bl, g_in_cfg.sample.period);
+		cell[1 * cell_cols + idx_col] =
+			raw_to_MB_s(ports[idx_port].waddr_tx_num, wr_bl, g_in_cfg.sample.period);
+	}
+	for (idx_port = ports_cnt - PORTS_FIXED_CNT, idx_col = idx_port;
+		idx_port < ports_cnt; idx_port++, idx_col++) {
+		cell[idx_col] = raw_to_MB_s(ports[idx_port].rdata_tx_num, RW_DATA_BL, g_in_cfg.sample.period) / 2; /* 128 bits */
+		cell[1 * cell_cols + idx_col] =
+			raw_to_MB_s(ports[idx_port].wdata_tx_num, RW_DATA_BL, g_in_cfg.sample.period) / 2 ;/* 128 bits*/
+	}
+	#endif
 	/* range sum */
 	for (idx_row = 0; idx_row < 2; idx_row++) {
 		sum = 0;
@@ -748,8 +770,8 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 	w_bandwidth /= (ports_cnt - PORTS_FIXED_CNT);
 	/* add fixed ports bandwidth */
 	for (idx_port = ports_cnt - PORTS_FIXED_CNT; idx_port < ports_cnt; idx_port++) {
-		r_bandwidth += ports[idx_port].rdata_tx_num;
-		w_bandwidth += ports[idx_port].wdata_tx_num;
+		r_bandwidth += ports[idx_port].rdata_tx_num / 2; /* 128 bits*/
+		w_bandwidth += ports[idx_port].wdata_tx_num / 2; /* 128 bits*/
 	}
 	#else
 	for (idx_port = 0; idx_port < ports_cnt; idx_port++) {
@@ -759,13 +781,13 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 	r_bandwidth /= ports_cnt;
 	w_bandwidth /= ports_cnt;
 	#endif
-	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)  || defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	cell[cell_cols - 1] = raw_to_MB_s(r_bandwidth, 0, g_in_cfg.sample.period);
 	cell[2 * cell_cols - 1] = raw_to_MB_s(w_bandwidth, 0, g_in_cfg.sample.period);
 	#endif
-	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
-	cell[cell_cols - 1] = raw_to_MB_s(r_bandwidth, J6P_RW_DATA_BL, g_in_cfg.sample.period);
-	cell[2 * cell_cols - 1] = raw_to_MB_s(w_bandwidth, J6P_RW_DATA_BL, g_in_cfg.sample.period);
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	cell[cell_cols - 1] = raw_to_MB_s(r_bandwidth, RW_DATA_BL, g_in_cfg.sample.period);
+	cell[2 * cell_cols - 1] = raw_to_MB_s(w_bandwidth, RW_DATA_BL, g_in_cfg.sample.period);
 	#endif
 
 	printf("\n");
@@ -814,7 +836,7 @@ static void fprintf_monitor_data_fd(FILE *fd, uint64_t elapsed_us,
 	int i = 0, j = 0;
 	int port_idx = 0;
 	uint64_t num_u64 = 0;
-	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	float burst_len = 2;
 	float rd_bl = 2;
 	float wr_bl = 2;
@@ -833,7 +855,7 @@ static void fprintf_monitor_data_fd(FILE *fd, uint64_t elapsed_us,
 	for (i = 0; i < ports_cnt; i++) {
 		p_u32 = &ports[port_idx].master_rid_cfg;
 		fprintf(fd, ",%s", ports_name[i]);
-		#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)  || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+		#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 		for (j = 0; j < port_mem_cnt; j++, p_u32++) {
 			if (1 == j || 6 == j) {
 				num_u64 = raw_to_MB_s(*p_u32, 1, g_in_cfg.sample.period);
@@ -846,7 +868,7 @@ static void fprintf_monitor_data_fd(FILE *fd, uint64_t elapsed_us,
 				fprintf(fd, ",%u", *p_u32);
 		}
 		#endif
-		#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+		#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 		rd_cfg = p_u32[0];
 		devices_enabled = get_enabled_devices_cnt();
 		rd_bl = get_busrt_len(rd_cfg/devices_enabled, BL_READ);
@@ -863,7 +885,7 @@ static void fprintf_monitor_data_fd(FILE *fd, uint64_t elapsed_us,
 				fprintf(fd, ",%lu", num_u64);
 			} else if (2 == j || 7 == j){
 				/* for rdata_tx_num and wdata_tx_num, burst len set to 2 */
-				num_u64 = raw_to_MB_s(*p_u32, J6P_RW_DATA_BL, g_in_cfg.sample.period);
+				num_u64 = raw_to_MB_s(*p_u32, RW_DATA_BL, g_in_cfg.sample.period);
 				fprintf(fd, ",%lu", num_u64);
 			}
 			else

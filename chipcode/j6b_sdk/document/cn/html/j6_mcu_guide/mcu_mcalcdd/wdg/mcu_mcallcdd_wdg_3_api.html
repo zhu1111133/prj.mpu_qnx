@@ -544,6 +544,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -665,11 +672,11 @@ File</strong></p></td>
 <td><p><strong>Imported Type</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 <tr class="row-even"><td><p>Dem</p></td>
@@ -706,23 +713,23 @@ File</strong></p></td>
 <tr class="row-odd"><td><p><strong>Element:</strong></p></td>
 <td><p>0x00</p></td>
 <td><p>WDG_INIT_API_ID</p></td>
-<td><p>Api Id of Wdg_Init</p></td>
+<td><p>API Id of Wdg_Init</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>0x01</p></td>
 <td><p>WDG_SETMODE_API_ID</p></td>
-<td><p>Api Id of Wdg_SetMode</p></td>
+<td><p>API Id of Wdg_SetMode</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>0x02</p></td>
 <td><p>WDG_SETTRIGGERCONDITION_API_ID</p></td>
-<td><p>Api Id of
+<td><p>API Id of
 Wdg_SetTriggerCondition</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>0x03</p></td>
 <td><p>WDG_GETVERSION_API_ID</p></td>
-<td><p>Api Id of
+<td><p>API Id of
 Wdg_GetVersionInfo</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description:</strong></p></td>
@@ -756,33 +763,33 @@ via</strong></p></td>
 <tr class="row-odd"><td><p><strong>Element:</strong></p></td>
 <td><p>0x10</p></td>
 <td><p>WDG_E_DRIVER_STATE</p></td>
-<td><p>Err Id of wrong driver
+<td><p>Error ID of wrong driver
 state</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>0x11</p></td>
 <td><p>WDG_E_PARAM_MODE</p></td>
-<td><p>Err Id of wrong mode</p></td>
+<td><p>Error ID of wrong mode</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>0x12</p></td>
 <td><p>WDG_E_PARAM_CONFIG</p></td>
-<td><p>Err Id of wrong config</p></td>
+<td><p>Error ID of wrong config</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>0x13</p></td>
 <td><p>WDG_E_PARAM_TIMEOUT</p></td>
-<td><p>Err Id of wrong timeout</p></td>
+<td><p>Error ID of wrong timeout</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>0x14</p></td>
 <td><p>WDG_E_PARAM_POINTER</p></td>
-<td><p>Err Id of wrong pointer</p></td>
+<td><p>Error ID of wrong pointer</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>0x15</p></td>
 <td><p>WDG_E_INIT_FAILED</p></td>
-<td><p>Err Id of init failed</p></td>
+<td><p>Error ID of init failed</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description:</strong></p></td>
 <td><p>WDG ErrId Enumeration</p></td>
@@ -859,13 +866,13 @@ via</strong></p></td>
 <tr class="row-odd"><td><p><strong>Element:</strong></p></td>
 <td><p>uint32</p></td>
 <td><p>Wdg_GptPeriod</p></td>
-<td><p>Timeout period of Gpt used
+<td><p>Timeout period of GPT used
 by WDG</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>const Wdg_Lld_ConfigType *</p></td>
 <td><p>Wdg_Lld_ConfigPtr</p></td>
-<td><p>Pointer to WDG Lld Config</p></td>
+<td><p>Pointer to WDG Low-Level Driver Config</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description:</strong></p></td>
 <td><p>WDG Mode Structure</p></td>
@@ -915,12 +922,12 @@ Wdg_ModeType
 <tr class="row-even"><td></td>
 <td><p>Gpt_ChannelType</p></td>
 <td><p>Wdg_GptChannel</p></td>
-<td><p>Channel of Gpt used by WDG</p></td>
+<td><p>Channel of GPT used by WDG</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>uint32</p></td>
 <td><p>Wdg_GptFreq</p></td>
-<td><p>Frequency of Gpt used by
+<td><p>Frequency of GPT used by
 WDG</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description:</strong></p></td>
@@ -1255,25 +1262,25 @@ via</strong></p></td>
 </section>
 <section id="id9">
 <h2 id="id9"><span class="section-number">3.13.4.6. </span>临界区<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
-<p>使用SchM_Enter_Wdg_ExclusiveZone_XX和SchM_Exit_Wdg_ExclusiveZone_XX来定义进入和退出临界区的操作，WDG驱动程序需要用户结合实际应用部署情况来处理临界区，其函数已在驱动中调用，处理方式可由用户定义。
+<p>使用SchM_Enter_Wdg_ExclusiveZone_XX和SchM_Exit_Wdg_ExclusiveZone_XX来定义进入和退出临界区的操作，WDG驱动程序需要用户结合实际应用部署情况来处理临界区，其函数已在驱动中调用。
 <strong>SchM_Enter_Wdg_ExclusiveZone_00</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_00</strong></p>
-<p>保护Wdg_LastMode；</p>
+<p>保护Wdg_LastMode。</p>
 <p><strong>SchM_Enter_Wdg_ExclusiveZone_01</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_01</strong></p>
-<p>保护Wdg_CurrMode；</p>
+<p>保护Wdg_CurrMode。</p>
 <p><strong>SchM_Enter_Wdg_ExclusiveZone_02</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_02</strong></p>
-<p>保护Wdg_State；</p>
+<p>保护Wdg_State。</p>
 <p><strong>SchM_Enter_Wdg_ExclusiveZone_03</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_03</strong></p>
-<p>保护Wdg_GptPeriod；</p>
+<p>保护Wdg_GptPeriod。</p>
 <p><strong>SchM_Enter_Wdg_ExclusiveZone_04</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_04</strong></p>
-<p>保护Wdg_Timeout；</p>
+<p>保护Wdg_Timeout。</p>
 <p><strong>SchM_Enter_Wdg_ExclusiveZone_05</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_05</strong></p>
-<p>保护Wdg_PausePtr；</p>
+<p>保护Wdg_PausePtr。</p>
 <p><strong>SchM_Enter_Wdg_ExclusiveZone_06</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_06</strong></p>
 <p>保护Wdg_Lld_Rst。</p>
@@ -1284,7 +1291,7 @@ via</strong></p></td>
 <h3 id="det"><span class="section-number">3.13.4.7.1. </span>DET错误<a class="headerlink" href="#det" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
-<tr class="row-odd"><td><p><strong>Type or error</strong></p></td>
+<tr class="row-odd"><td><p><strong>Type of error</strong></p></td>
 <td><p><strong>Related error
 code</strong></p></td>
 <td><p><strong>Relevance</strong></p></td>
@@ -1337,12 +1344,12 @@ set selection</p></td>
 <h3 id="dem"><span class="section-number">3.13.4.7.2. </span>DEM错误<a class="headerlink" href="#dem" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
-<tr class="row-odd"><td><p><strong>Type or error</strong></p></td>
+<tr class="row-odd"><td><p><strong>Type of error</strong></p></td>
 <td><p><strong>Related error code</strong></p></td>
 <td><p><strong>Relevance</strong></p></td>
 <td><p><strong>Value[hex]</strong></p></td>
 </tr>
-<tr class="row-even"><td><p>Setting watchdog mdoe
+<tr class="row-even"><td><p>Setting watchdog mode
 failed</p></td>
 <td><p>WDG_E_MODE_FAILED</p></td>
 <td><p>Diagnostic</p></td>

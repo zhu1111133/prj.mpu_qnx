@@ -3,14 +3,14 @@ Overview
 
 Assumptions and Limitations
 ---------------------------------------------------------------------
-- The AutoSAR OS has been initialized and is running
+- The AUTOSAR OS has been initialized and is running
 
 Dependencies
 ---------------------------------------------------------------------
-- startup: A basic initialization of the MCU has to be executed before the MCU driver can be initialized.
+- STARTUP: A basic initialization of the MCU has to be executed before the MCU driver can be initialized.
 - OS: The operating system module is used to obtain information such as the running core of the module.
 - RESOURCE: The RESOURCE module is used to select microcontroller derivatives.
-- Common: The Common module contains the common files and definitions required for all MCAL modules.
+- COMMON: The COMMON module contains the common files and definitions required for all MCAL modules.
 - DET: Error monitoring and reporting for the DET module and DIO module.
 
 File Structure

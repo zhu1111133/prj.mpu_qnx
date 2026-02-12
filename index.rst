@@ -17,15 +17,16 @@ SW_Arch
    arch/doc/index.rst
 
 
-Taco Example
-------------
+Software Test Case Documentation
+--------------------------------
 
 .. toctree::
    :numbered:
    :maxdepth: 2
-   :caption: Taco Example
+   :caption: Software Test Case Documentation
 
-   tools/taco_mpu/examples/rst/index.rst
+   tools/taco_mpu/docs/index.rst
+
 
 System
 ------
@@ -41,3 +42,9 @@ System
    system/diag_app/doc/index.rst
    system/qnx_bsp/doc/index.rst
 
+.. toctree::
+   :numbered:
+   :maxdepth: 2
+   :caption: PF SW Integration
+
+   tools/sw_int_test/index.rst

@@ -823,7 +823,7 @@ int32_t hb_videostitch_set_cfg(sth_mode_ctrl_t mode_ctrl, uint32_t roi_num, cons
 		g_sth_ctx.status != (uint32_t)STH_PROCESSING) { //double check
 		vio_err("status invalid, status = %d\n", g_sth_ctx.status);
 		ret = -HB_VPS_VIDEOSTITCH_INVALID_STATUS;
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	} else if (g_sth_ctx.status == (uint32_t)STH_INITED) { //第一次配置
 		is_configed = 0;
@@ -835,14 +835,14 @@ int32_t hb_videostitch_set_cfg(sth_mode_ctrl_t mode_ctrl, uint32_t roi_num, cons
 	if (ret < 0) {
 		ret = -HB_VPS_VIDEOSTITCH_INVALID_PARAMETER;
 		vio_err("get_lut_info faild, ret = %d\n", ret);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 	ret = get_lut_info(&g_sth_ctx.base_attr.beta_lut, &blending_lut->beta_lut_table);
 	if (ret < 0) {
 		ret = -HB_VPS_VIDEOSTITCH_INVALID_PARAMETER;
 		vio_err("get_lut_info faild, ret = %d\n", ret);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 	if (is_configed == 0u) {
@@ -850,7 +850,7 @@ int32_t hb_videostitch_set_cfg(sth_mode_ctrl_t mode_ctrl, uint32_t roi_num, cons
 		if (ret < 0) {
 			ret = -HB_VPS_VIDEOSTITCH_INVALID_PARAMETER;
 			vio_err("set cfg faild, ret = %d\n", ret);
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 		}
 		if (mode_ctrl.working_mode == STITCH_MODE_INTERNAL_BUF) {
@@ -863,7 +863,7 @@ int32_t hb_videostitch_set_cfg(sth_mode_ctrl_t mode_ctrl, uint32_t roi_num, cons
 			if (ret < 0) {
 				ret = -HB_VPS_VIDEOSTITCH_SET_CFG_FAILD;
 				vio_err("set output buf attr faild, ret = %d\n", ret);
-				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto err;
 			}
 		}
@@ -871,7 +871,7 @@ int32_t hb_videostitch_set_cfg(sth_mode_ctrl_t mode_ctrl, uint32_t roi_num, cons
 		if (ret < 0) {
 			ret = -HB_VPS_VIDEOSTITCH_SET_CFG_FAILD;
 			vio_err("start flow faild, ret = %d\n", ret);
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 		}
 		g_sth_ctx.base_attr.mode = mode_ctrl.working_mode; //只有第一次设置mode才能成功
@@ -879,7 +879,7 @@ int32_t hb_videostitch_set_cfg(sth_mode_ctrl_t mode_ctrl, uint32_t roi_num, cons
 		if (g_sth_ctx.base_attr.mode != mode_ctrl.working_mode) {
 			ret = -HB_VPS_VIDEOSTITCH_INVALID_WORK_MODE;
 			vio_err("update cfg faild, can not change mode, cur mode = %d\n", g_sth_ctx.base_attr.mode);
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 		}
 		if (g_sth_ctx.base_attr.mode == STITCH_MODE_INTERNAL_BUF &&
@@ -889,14 +889,14 @@ int32_t hb_videostitch_set_cfg(sth_mode_ctrl_t mode_ctrl, uint32_t roi_num, cons
 			vio_err("update cfg faild, using internal buffer can not change the output size, \
 					cur output size = %d * %d\n",
 					g_sth_ctx.och_attr.width, g_sth_ctx.och_attr.height);
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 		}
 		ret = hb_sth_update_cfg(roi_num, roi_cfg);
 		if (ret < 0) {
 			ret = -HB_VPS_VIDEOSTITCH_INVALID_PARAMETER;
 			vio_err("update cfg faild, ret = %d\n", ret);
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 		}
 	}

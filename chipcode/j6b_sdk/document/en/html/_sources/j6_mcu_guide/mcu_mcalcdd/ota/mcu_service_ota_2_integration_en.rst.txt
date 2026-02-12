@@ -1,89 +1,24 @@
-Integrated Guidance
+Integration Guide
 =====================================================================
 
 Mcal Flash Driver Integration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The OTA service involves operations such as reading, writing, and erasing the flash, and the OTA function relies on the integration of the flash driver.
-For details, see HorizonTask.c:
+The OTA service involves operations related to flash read, write, and erase, so OTA functionality depends on the integration of the flash driver. Refer to HorizonTask.c for integration details as follows:
 
-In the TASK of Target/Target_J6EM/Target-hobot/target/HorizonTask.c, add Fls_Init(NULL_PTR), as shown below:
 
-.. code:: c
 
-    TASK(OsTask_SysCore_Startup)
-    {
-        ......
-        Fls_Init(NULL_PTR);
-        ......
-    }
-
-In the TASK function of Target/Target_J6EM/Target-hobot/target/HorizonTask.c, add Fls_MainFunction();, as shown below:
-
-.. code:: c
-
-    TASK(OsTask_SysCore_BSW_2ms)
-    {
-        ......
-        Fls_MainFunction();
-        ......
-    }
-
-OTA service Integration
+OTA Service Integration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Integrate the initialization and mainloop functions for the OTA service.
-In the TASK of Target/Target_J6EM/Target-hobot/target/HorizonTask.c, add OtaFlashIpc_Init(), as shown below:
+Integrate initialization and main loop functions related to the OTA service.
 
-.. code:: c
 
-    TASK(OsTask_SysCore_Startup)
-    {
-        ......
-        OtaFlashIpc_Init();
-        ......
-    }
 
-In the TASK of Target/Target_J6EM/Target-hobot/target/HorizonTask.c, add OtaFlash_MainFunction(), as shown below:
+An interrupt handler function must be registered:
 
-.. code:: c
 
-    TASK(OsTask_SysCore_ASW_100ms)
-    {
-        ......
-        OtaFlash_MainFunction();
-        ......
-    }
-
-To register the interrupt handler function:
-In the ISR(Ipc_CpuIpc0Ch11Isr) function of ./Target/Target_J6EM/Target-hobot/target/HorizonISR.c, add Ipc_CpuIpc0Chan11HandlerforOtaFlash(), as shown below:
-
-.. code:: c
-
-    ISR(Ipc_CpuIpc0Ch11Isr) {
-        Ipc_CpuIpc0Chan11HandlerforOtaFlash();
-    }
-
-Integration of crypto
+Crypto Integration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If it is the secure version, it also needs to rely on the crypto driver, and the integration steps are as follows:
-In the TASK function of Target/Target_J6EM/Target-hobot/target/HorizonTask.c, add Ipc_Init(&Ipc_PrivShmCfgInstance0,IpcConf_Priv_IpcInstance_IpcInstance_0) and Crypto_Init(NULL_PTR), as shown below:
-
-.. code:: c
-
-    TASK(OsTask_ECU_Startup)
-    {
-        ......
-        Ipc_Init(&Ipc_PrivShmCfgInstance0, IpcConf_Priv_IpcInstance_IpcInstance_0);
-        Crypto_Init(NULL_PTR);
-        ......
-    }
-
-Additionally, the interrupt handler function needs to be registered. In the ISR(Ipc_HsmIpc1Ch4Isr) function of ./Target/Target_J6EM/Target-hobot/target/HorizonISR.c, add Ipc_Driver_HSMIpc1Ch4Isr(), as shown below:
-
-.. code:: c
-
-    ISR(Ipc_HsmIpc1Ch4Isr) {
-        Ipc_Driver_HSMIpc1Ch4Isr();
-    }
+For secure versions, the crypto driver is also required. Follow the steps below for integration:

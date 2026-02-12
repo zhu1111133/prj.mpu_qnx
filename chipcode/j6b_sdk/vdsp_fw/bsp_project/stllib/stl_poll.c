@@ -23,6 +23,12 @@
 #include "wwdt.h"
 #include "stl_eventid.h"
 #include <xtensa/tie/xt_ivpn_scalarfp.h>
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#include <xtensa/tie/xt_core.h>
+#include <xtensa/core-macros.h>
+#include <xtensa/tie/xt_prefetch.h>
+#include <xtensa/tie/xt_mmu.h>
+#endif
 
 typedef enum stl_state {
 	E_STL_STATE_STOPPED = 0,
@@ -55,6 +61,10 @@ struct stl_cxt {
  */
 static void stl_poll();
 
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define STL_REL_VERSION 0x00001510
+#endif
+
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t dram0_test_buf[(XTSTL_DRAM0_BUF_BYTES/4)] __attribute__((aligned(XTSTL_DRAM0_BUF_BYTES), section(".dram0.data"))) = {0};
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
@@ -63,14 +73,30 @@ static uint32_t idma_ecc_enc_dram0_test_buf[(XTSTL_IDMA_ECC_ENC_DRAM0_BUF_BYTES/
 static uint32_t dram1_test_buf[(XTSTL_DRAM1_BUF_BYTES/4)] __attribute__((aligned(XTSTL_DRAM1_BUF_BYTES), section(".dram1.data"))) = {0};
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t idma_ecc_enc_dram1_test_buf[(XTSTL_IDMA_ECC_ENC_DRAM1_BUF_BYTES/4)] __attribute__((aligned(XTSTL_IDMA_ECC_ENC_DRAM1_BUF_BYTES), section(".dram1.data"))) = {0};
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t iram0_test_buf[XCHAL_INST_FETCH_WIDTH/4] __attribute__((aligned(XCHAL_INST_FETCH_WIDTH), section(".iram0.text"))) = {0};
+#endif
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+static uint32_t sysram_test_buf[STL_PIF_WIDTH/4] __attribute__((aligned(STL_PIF_WIDTH), section(".sram.data"))) = {0};
+#else
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t sysram_test_buf[STL_PIF_WIDTH/4] __attribute__((aligned(STL_PIF_WIDTH), section(".stl.noncached.data"))) = {0};
+#endif
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t externint_ex_ops_en = 1; //L32EX/S32EX test enable passed to xtstl_externint()
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+static uint32_t dcache_ways_test_buf[XTSTL_DCACHE_BUF_BYTES/4] __attribute__((aligned(XTSTL_DCACHE_BUF_BYTES), section(".sram.data"))) = {0};
+static uint32_t icache_ways_test_buf[XTSTL_ICACHE_BUF_BYTES/4] __attribute__((aligned(XTSTL_ICACHE_BUF_BYTES/2), section(".sram.text"))) = {0};
+#endif
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+static uint32_t idma_sram_buf[XTSTL_IDMA_SRAM_BUF_BYTES/4] __attribute__((aligned(XCHAL_IDMA_DATA_WIDTH), section(".noncached.data"))) = {0};
+#else
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t idma_sram_buf[XTSTL_IDMA_SRAM_BUF_BYTES/4] __attribute__((aligned(XCHAL_IDMA_DATA_WIDTH), section(".sram.data"))) = {0};
+#endif
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t idma_dram0_buf[XTSTL_IDMA_DRAM_BUF_BYTES/4] __attribute__((aligned(XCHAL_DATA_WIDTH), section(".dram0.data"))) = {0};
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
@@ -82,11 +108,22 @@ static uint32_t regfile_ls_buf_dram0[STL_MAX_REGFILE_WIDTH/4] __attribute__((ali
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t regfile_ls_buf_dram1[STL_MAX_REGFILE_WIDTH/4] __attribute__((aligned(STL_MAX_REGFILE_WIDTH), section(".dram1.data"))) = {0};
 
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define TBEXIT (0xa3000)
+volatile uint32_t _reftb_exit_location __attribute__((section(".stl.data"))) = 0;
+#else
 #define TBEXIT (0xcea7d000)
+#endif
 
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+static uint32_t* mpu_dummy_pointer = (uint32_t *) 0xB3FFC000U;
+#else
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 static uint32_t* mpu_dummy_pointer = (uint32_t *) 0xF3FFC000U;
+#endif
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static rpmsg_handle *stl_handle = NULL;
 
@@ -175,8 +212,7 @@ static int hb_stl_wwdt_keyreg_check()
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static void stl_loop()
 {
-#if !defined CONFIG_ARCH_HOBOT_SOC_SIGIB
-
+	int32_t i = 0;
 #define STL_CASE_BEFORE_INTR_0()           \
 	uint32_t ps;                           \
 	(void)xos_preemption_disable();        \
@@ -209,11 +245,15 @@ static void stl_loop()
 					send_ret, (_stl_eventid));                       \
 			}                                                        \
 		}                                                            \
-		DSP_DBG("STL CASE:%s count cost:%d\n", #case_expr, count_end - count_start); \
+		DSP_DBG("STL CASE[%02d]: count cost:%6d %s\n", ++i, count_end - count_start, #case_expr); \
 	} while(0)                                                       \
 
 	STL_CASE(1, xtstl_win_rot(), EventIdXtstl_winrotErr);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	STL_CASE(0, xtstl_icache_ways(icache_ways_test_buf), EventIdXtstl_icachewaysErr);
+#else
 	STL_CASE(0, xtstl_icache_ways(), EventIdXtstl_icachewaysErr);
+#endif
 #if 0
 	// Those testcase will trigger corrected ecc error 16
 	STL_CASE(0, xtstl_icache_prot_iram0(), EventIdXtstl_icacheprotiram0Err);
@@ -239,8 +279,10 @@ static void stl_loop()
 	STL_CASE(1, xtstl_instfetch(), EventIdXtstl_instfetchErr);
 	STL_CASE(0, xtstl_sr(), EventIdXtstl_srErr);
 	STL_CASE(0, xtstl_er(), EventIdXtstl_erErr);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	STL_CASE(1, xtstl_iram_loadstore(iram0_test_buf), EventIdXtstl_iramloadstoreErr);
 	STL_CASE(1, xtstl_iram0_l32r(), EventIdXtstl_iram0l32rErr);
+#endif
 	STL_CASE(1, xtstl_regfile_loadstore(regfile_ls_buf_dram0), EventIdXtstl_regfileloadstore0Err);
 	STL_CASE(1, xtstl_regfile_loadstore(regfile_ls_buf_dram1), EventIdXtstl_regfileloadstore1Err);
 #if 0
@@ -253,12 +295,18 @@ static void stl_loop()
 #endif
 	STL_CASE(0, xtstl_mpu(), EventIdXtstl_mpuErr);
 	STL_CASE(0, xtstl_mpu_entry(mpu_dummy_pointer), EventIdXtstl_mpuentryErr);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t dataIndex = 0;
 	STL_CASE(1, xtstl_dsp_vq8_all_noDspOpts(dataIndex), EventIdXtstl_dspvq8allnoDspOptsErr);
+#endif
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	STL_CASE(0, xtstl_ar_reg_csrparity(), EventIdXtstl_ar_reg_csrparityErr);
+	STL_CASE(0, xtstl_vec_reg_csrparity(), EventIdXtstl_vec_reg_csrparityErr);
+#endif
 	STL_CASE(0, xtstl_csrparity(), EventIdXtstl_csrparityErr);
 	STL_CASE(0, xtstl_wwdt(), EventIdXtstl_wwdtErr);
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 	STL_CASE(1, hb_stl_wwdt_keyreg_check(), EventIdXtstl_hbwwdtkeyregcheckErr);
-#endif
 }
 
 static void stl_poll()
@@ -266,6 +314,16 @@ static void stl_poll()
 	uint32_t ccount1, ccount2;
 
 	DSP_INFO("%s: entry.\n", __func__);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	int32_t ret = 0;
+	if(STL_REL_VERSION != xtstl_version()){
+		DSP_ERR("STL Failed : xtstl_version expect[0x%x] != actual[0x%x]\n", STL_REL_VERSION, xtstl_version());
+		ret = vdsp_diag_send_msg(EventIdXtstl_versionErr);
+		if (ret != 0) {
+			DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_versionErr);
+		}
+	}
+#endif
 #ifdef CONFIG_J6X_SPARKLER
 	//once
 #else
@@ -636,7 +694,9 @@ int32_t xtlx_correctecc_injection(char *recvbuf)
 {
 	DSP_INFO("%s: run %s.\n", __func__, recvbuf);
 
-#if !defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	xtstl_icache_prot_noncached();
+#else
 	xtstl_icache_prot_iram0();
 #endif
 	// xtstl_itag_prot_iram0();
