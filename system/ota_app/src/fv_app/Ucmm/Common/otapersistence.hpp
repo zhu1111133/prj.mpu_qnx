@@ -34,7 +34,7 @@ namespace ucmm
 {
 using bosch::bsw::swupdate::per::Persistence;
 
-static const String UCM_DELIM = " ";
+extern const String UCM_DELIM;
 
 class OtaPersistence
 {

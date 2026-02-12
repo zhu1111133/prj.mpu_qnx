@@ -25,6 +25,9 @@
 #include "message_vsm.hpp"
 #include "componentParameterRef.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -158,14 +161,14 @@ private:
     /// \return PhaseId - no change
     PhaseId pmCurrentStatusIdle(Message& msg);
 
-#if 0
-    /// \brief Function that sets the state of the associated UCM Sub with the message object.
-    ///        Current internal phase can be VehicleChecking or Finishing.
-    ///
-    /// \param[in] associated message object
-    /// \return changed state of the campaign
-    PhaseId pmCurrentStatus(Message& msg);
-#endif
+//#if 0
+//    /// \brief Function that sets the state of the associated UCM Sub with the message object.
+//    ///        Current internal phase can be VehicleChecking or Finishing.
+//    ///
+//    /// \param[in] associated message object
+//    /// \return changed state of the campaign
+//    PhaseId pmCurrentStatus(Message& msg);
+//#endif
 
     /// \brief Function that requests from all the UCM Subs that has successfully
     ///        activated the packages to procede with the Finish method.
@@ -227,7 +230,7 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseFinish::StsId& stsId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseFinish::StsId, String> stsMapStr =
+    static Map<CampaignPhaseFinish::StsId, String> stsMapStr = // PRQA S 2336 # Enum-to-string lookup table, static for performance.
         {
             {CampaignPhaseFinish::StsId::kIdle, "kIdle"},
             {CampaignPhaseFinish::StsId::kVehicleChecking, "kVehicleChecking"},
