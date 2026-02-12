@@ -8,7 +8,7 @@ echo "Detected board_id = $board_id"
 
 board_mac_addrss=02:47:57:4D:00:60
 debug_mac_addrss=02:50:51:00:00:02
-board_ip_addrss=172.16.2.60
+board_ip_addrss=10.44.0.28
 debug_ip_addrss=10.43.0.28
 board_netmask=255.255.255.0
 debug_netmask=255.255.255.0
@@ -36,11 +36,12 @@ fi
 ifconfig dwceqos0 up
 ifconfig dwceqos0 tso
 
-# --- 创建 VLAN 2 on dwceqos0 ---# 检查 vlan 模块是否已加载（QNX 通常默认支持）# 创建虚拟接口：dwceqos0.2
-ifconfig dwceqos0.2 create
-# 配置 VLAN 接口 IP
-ifconfig dwceqos0.2 172.16.2.60 netmask 255.255.255.0 up
-
+ifconfig vlan2 create
+if_up -p vlan2
+ifconfig vlan2 vlan 2 vlandev dwceqos0
+ifconfig vlan2 vlanpcp 5
+ifconfig vlan2 172.16.2.60 netmask 255.255.255.0 up
+pfctl -d
 # >>> 在这里添加 ARP 静态绑定 <<<
 #arp -s 172.16.2.99 02:47:57:4d:00:99
 #echo "Static ARP entry added for 172.16.2.99"
