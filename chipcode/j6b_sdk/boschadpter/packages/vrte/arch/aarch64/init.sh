@@ -15,6 +15,9 @@ fi
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
 
+ifconfig dwceqos0 delete 10.44.0.28
+ifconfig dwceqos0 0.0.0.0 netmask 255.255.255.0 up
+
 if [ -f /opt/vrte/etc/startup.sh ]; then
 	echo "VRTE: startup found, executing..."
 	/opt/vrte/etc/startup.sh
