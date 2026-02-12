@@ -2,6 +2,10 @@ import AUTOSAR.StdTypes.uint8_t
 
 package RB.DiagApp namespace DiagApp {
     
+    
+    
+    interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
+    
     interface<DiagnosticDataIdentifierInterface> DataIdentifier_MyPort 
     {
     	read(value of uint8_t)
@@ -9,6 +13,8 @@ package RB.DiagApp namespace DiagApp {
     
     component DiagApp {
 
+       
+        provide PPortPrototype_EcuReset_Hard for DiagnosticEcuResetInterface
         provide pMyPort for DataIdentifier_MyPort
     }
 }
