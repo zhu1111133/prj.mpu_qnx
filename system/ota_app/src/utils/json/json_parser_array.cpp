@@ -59,7 +59,7 @@ JsonError JsonParserArrayItem::parse(JsonInputInterface& input) noexcept
         return JSON_CALL_ERROR;
     }
     if (JSON_NO_ERROR == parse_char_no_store<'['>(input)) {
-        char c;
+        char c = '\0';
         JsonError error = m_parser.get_first_char_after_whiterspace(input, c);
         if (JSON_NO_ERROR != error) {
             return error;

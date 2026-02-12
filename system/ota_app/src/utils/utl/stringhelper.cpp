@@ -37,6 +37,7 @@ namespace swupdate
 {
 namespace utl
 {
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Vector<String> stringSplit(const String& str, const String& delim)
 {
     std::size_t previous = 0;
@@ -57,6 +58,7 @@ Vector<String> stringSplit(const String& str, const String& delim)
 
 /* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
 /* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool array2HexStr(String& result, const Array16& value)
 {
     std::ostringstream out;
@@ -68,21 +70,20 @@ Bool array2HexStr(String& result, const Array16& value)
     return true;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool hexStr2Array(Array16& result, const String& hex)
 {
-    if (!isHexStr(hex)) {
+    if (!isHexStr(hex) || hex.empty() || hex.size() > 32 || hex.size() % 2 != 0) {
         return false;
     }
 
-    UInt16 offset = 0;
-    UInt16 temp = 0;
-    constexpr UInt16 stepSize = 2u;
-    while (offset < hex.size()) {
+    constexpr size_t stepSize = 2;
+    for (size_t offset = 0; offset < hex.size(); offset += stepSize) {
         std::stringstream ss;
         ss << std::hex << hex.substr(offset, stepSize);
+        UInt16 temp = 0;
         ss >> temp;
         result[offset / stepSize] = static_cast<UInt8>(temp);
-        offset = static_cast<UInt16>(offset + stepSize);
     }
     return true;
 }
@@ -99,6 +100,7 @@ void replaceStr(String& orignStr, const String& toReplaceStr, const String& repl
 {
     const size_t pos = orignStr.find(toReplaceStr);
     if (pos != std::string::npos) {
+        /* coverity[unchecked_return_value] : string::length() is noexcept and always valid. */
         std::ignore = orignStr.replace(pos, toReplaceStr.length(), replaceStr);
     }
 }

@@ -81,10 +81,10 @@ public:
 
 private:
     void safeMapEmplace(SeqId seqId, DoPromiseTypeVsm&& pr);
-#if 0
-    DoPromiseTypeVsm&& safeMapAt(SeqId seqId);
-    void safeMapErase(SeqId seqId);
-#endif
+//#if 0
+//    DoPromiseTypeVsm&& safeMapAt(SeqId seqId);
+//    void safeMapErase(SeqId seqId);
+//#endif
 
 private:
     void setSafetyConditionsInner(const SafetyConditionsVectorType& safetyConditions);

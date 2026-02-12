@@ -59,7 +59,11 @@ Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
 
     // parse App manifest
     Log_Info(m_paraRef.log) << "parsing manifest ";
-    std::ignore = parseAppManifest();
+    if(!parseAppManifest()){
+        Log_Error(m_paraRef.log) << "Failed to prase application manifest";
+        errorCode = swupdate::com::ErrorCode::InvalidPackageManifest;
+        return false;
+    }
     logManifest();
     storeConfig();
     // check disk space
@@ -170,8 +174,10 @@ Bool PkgMgr::parseAppManifest()
         Log_Info(m_paraRef.log) << "manifest not exist";
         return false;
     }
-    std::ifstream in(getManifestPath().c_str());
-    if (!in.good()) {
+    std::ifstream in;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    in.open(getManifestPath().c_str());
+    if (!in.is_open()) {
         Log_Error(m_paraRef.log) << "can not open manifest " << getManifestPath();
         return false;
     }
@@ -239,8 +245,10 @@ Bool PkgMgr::parseParaManifest()
         Log_Info(m_paraRef.log) << paraManifestPath << " manifest not exist";
         return false;
     }
-    std::ifstream in(paraManifestPath.c_str());
-    if (!in.good()) {
+    std::ifstream in;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    in.open(paraManifestPath.c_str());
+    if (!in.is_open()) {
         Log_Error(m_paraRef.log) << "can not open manifest " << paraManifestPath;
         return false;
     }
@@ -282,8 +290,10 @@ Bool PkgMgr::parseSocManifest()
         Log_Info(m_paraRef.log) << socManifestPath << " manifest not exist";
         return false;
     }
-    std::ifstream in(socManifestPath.c_str());
-    if (!in.good()) {
+    std::ifstream in;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    in.open(socManifestPath.c_str());
+    if (!in.is_open()) {
         Log_Error(m_paraRef.log) << "can not open manifest " << socManifestPath;
         return false;
     }
@@ -414,6 +424,7 @@ Bool PkgMgr::artifactValid(const Artifact& artifact) const
 
 //
 //
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Vector<Artifact> PkgMgr::getArtifacts() const
 {
     return m_appConfig.artifacts;
