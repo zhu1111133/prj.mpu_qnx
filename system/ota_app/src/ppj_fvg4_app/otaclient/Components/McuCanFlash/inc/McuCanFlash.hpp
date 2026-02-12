@@ -138,7 +138,7 @@ private:
     Int32 ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "VehicleReq"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+    inline const Char* logComponentName() const { return "McuCanFlash"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
     void ReadIPCdataPerEachcycle(void);
     void McuDecodeUDSMsg(int16_t length);
     uint8_t McuUDSpayload[4096];
