@@ -162,7 +162,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     std::ignore = dataIdentifier;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
-
+    Log_Debug(m_paraRef.log) << "Start() did is " << dataIdentifier;
     //    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read, sid: " << std::hex << Int32(dataIdentifier);
     ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput, ara::core::ErrorCode> promise;
     // we make a promise of OperationOutput and ErrorCode (default if not written)
@@ -170,26 +170,39 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     // Response data of positive respone message
     switch (dataIdentifier) {
     case DID_SOFTWARE_FINGERPRINT: {
-        UInt8 readYear = 0;
-        UInt8 readMonth = 0;
-        UInt8 readDay = 0;
-        String strData{""};
-        readYear = OtaPersistence::getFingerPrintYear(m_paraRef.persistence, readYear);
-        readMonth = OtaPersistence::getFingerPrintMonth(m_paraRef.persistence, readMonth);
-        readDay = OtaPersistence::getFingerPrintDay(m_paraRef.persistence, readDay);
-        strData = OtaPersistence::getFingerprintData(m_paraRef.persistence, strData);
+        // UInt8 readYear = 0;
+        // UInt8 readMonth = 0;
+        // UInt8 readDay = 0;
+        // String strData{""};
+        // readYear = OtaPersistence::getFingerPrintYear(m_paraRef.persistence, readYear);
+        // readMonth = OtaPersistence::getFingerPrintMonth(m_paraRef.persistence, readMonth);
+        // readDay = OtaPersistence::getFingerPrintDay(m_paraRef.persistence, readDay);
+        // strData = OtaPersistence::getFingerprintData(m_paraRef.persistence, strData);
 
-        handleFingerPrintReadData(readYear, readMonth, readDay, strData);
-        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: " << strData;
-        Vector<UInt8> vData(strData.begin(), strData.end());
-        DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readYear, readMonth, readDay, std::move(vData));
-        Vector<UInt8> data{fingerPrintDataReading.getPayload()};
-        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        Log_Trace(m_paraRef.log) << toString(data);
+        // handleFingerPrintReadData(readYear, readMonth, readDay, strData);
+        // Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: " << strData;
+        // Vector<UInt8> vData(strData.begin(), strData.end());
+        // DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readYear, readMonth, readDay, std::move(vData));
+        // Vector<UInt8> data{fingerPrintDataReading.getPayload()};
+        // Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();
+        // operationOutput.responseData.assign(data.begin(), data.end());
+        // promise.set_value(operationOutput);
+        // Log_Trace(m_paraRef.log) << toString(data);
 
-        break;
+        // break;
+            {
+                Vector<UInt8> data{};
+                if (m_providerPtr) {
+                    Log_Info(m_paraRef.log) << "Start() DID_SOFTWARE_FINGERPRINT";
+                    data.push_back('E'); /*PRQA S 3715 EOF*/
+                    operationOutput.responseData.assign(data.begin(), data.end());
+                    promise.set_value(operationOutput);
+                }
+                else {
+                    Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+                }
+            }
+            break;
     }
     case DID_SW_VERSION: {
         String strData{""};
@@ -263,6 +276,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     }
     case DID_INSTALLATION_PROGRESS: {
         if (nullptr != m_providerPtr) {
+            Log_Warn(m_paraRef.log) << "Start() DID_INSTALLATION_PROGRESS";
             auto installProgressObtaining = m_providerPtr->diagInstallationProgressandResultObtaining().get(); /*PRQA S 0469 ++*/
 
             Vector<UInt8> data{installProgressObtaining.getPayload()};
@@ -278,6 +292,53 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
+    case DID_HW_VERSION: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_HW_VERSION AB";
+                data.push_back('A'); /*PRQA S 3715 EOF*/
+                data.push_back('B');
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    case DID_DIAGmod_VERSION: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_DIAGmod_VERSION";
+                data.push_back('C'); /*PRQA S 3715 EOF*/
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    case DID_ECULOG_GET: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_ECULOG_GET";
+                data.push_back('D'); /*PRQA S 3715 EOF*/
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    
     case DID_NUMBER_OF_PROGRAM_SUCCESS: {
         UInt32 installSuccessCounter{0};
         installSuccessCounter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, installSuccessCounter);
@@ -374,40 +435,41 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
 
     if (dataIdentifier == DID_SOFTWARE_FINGERPRINT) {
-        const UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
-        if (counter == 3000) {
-            Log_Error(m_paraRef.log) << "Max Programming Attempts Counter";
-            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
-        }
-        else {
-            OtaPersistence::setProgrammingAttemptsCounter(m_paraRef.persistence, counter + 1);
-            DID_F184_FingerPrintDataWriting fingerPrintDataWriting{};
-            std::ignore = fingerPrintDataWriting.deserialzeMsg(reqData);
-            Vector<UInt8> fpData(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, 0x20);
-            if (fingerPrintDataWriting.data.size() < UDS_F184CMD_FINGERPRINT_TOTAL_LEN) {
-                /* PRQA S 3000 EOF # RB_DEVIATION_PJ-W3_qacpp_3000 */
-                std::ignore = fpData.erase(fpData.cbegin(), fpData.cbegin() + fingerPrintDataWriting.data.size());
-                std::ignore = fpData.insert(fpData.cbegin(), fingerPrintDataWriting.data.cbegin(), fingerPrintDataWriting.data.cend());
-            }
-            else {
-                fpData.clear();
-                std::ignore = fpData.insert(fpData.cbegin(), fingerPrintDataWriting.data.cbegin(), fingerPrintDataWriting.data.cbegin() + UDS_F184CMD_FINGERPRINT_TOTAL_LEN);
-            }
+        // const UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
+        // if (counter == 3000) {
+        //     Log_Error(m_paraRef.log) << "Max Programming Attempts Counter";
+        //     promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        // }
+        // else {
+        //     OtaPersistence::setProgrammingAttemptsCounter(m_paraRef.persistence, counter + 1);
+        //     DID_F184_FingerPrintDataWriting fingerPrintDataWriting{};
+        //     std::ignore = fingerPrintDataWriting.deserialzeMsg(reqData);
+        //     Vector<UInt8> fpData(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, 0x20);
+        //     if (fingerPrintDataWriting.data.size() < UDS_F184CMD_FINGERPRINT_TOTAL_LEN) {
+        //         /* PRQA S 3000 EOF # RB_DEVIATION_PJ-W3_qacpp_3000 */
+        //         std::ignore = fpData.erase(fpData.cbegin(), fpData.cbegin() + fingerPrintDataWriting.data.size());
+        //         std::ignore = fpData.insert(fpData.cbegin(), fingerPrintDataWriting.data.cbegin(), fingerPrintDataWriting.data.cend());
+        //     }
+        //     else {
+        //         fpData.clear();
+        //         std::ignore = fpData.insert(fpData.cbegin(), fingerPrintDataWriting.data.cbegin(), fingerPrintDataWriting.data.cbegin() + UDS_F184CMD_FINGERPRINT_TOTAL_LEN);
+        //     }
 
-            const String data{fpData.begin(), fpData.end()};
-            if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, data)) {
-                OtaPersistence::setFingerPrintYear(m_paraRef.persistence, fingerPrintDataWriting.year);
-                OtaPersistence::setFingerPrintMonth(m_paraRef.persistence, fingerPrintDataWriting.month);
-                OtaPersistence::setFingerPrintDay(m_paraRef.persistence, fingerPrintDataWriting.day);
-                OtaPersistence::setFingerprintData(m_paraRef.persistence, data);
+        //     const String data{fpData.begin(), fpData.end()};
+        //     if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, data)) {
+        //         OtaPersistence::setFingerPrintYear(m_paraRef.persistence, fingerPrintDataWriting.year);
+        //         OtaPersistence::setFingerPrintMonth(m_paraRef.persistence, fingerPrintDataWriting.month);
+        //         OtaPersistence::setFingerPrintDay(m_paraRef.persistence, fingerPrintDataWriting.day);
+        //         OtaPersistence::setFingerprintData(m_paraRef.persistence, data);
 
-                promise.set_value();
-            }
-            else {
-                Log_Error(m_paraRef.log) << "Write fingerprint: writing data is illegal!";
-                promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
-            }
-        }
+        //         promise.set_value();
+        //     }
+        //     else {
+        //         Log_Error(m_paraRef.log) << "Write fingerprint: writing data is illegal!";
+        //         promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+        //     }
+        // }
+        promise.set_value();
     }
 
     return promise.get_future();

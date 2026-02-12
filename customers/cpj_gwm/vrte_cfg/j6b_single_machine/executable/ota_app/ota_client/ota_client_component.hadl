@@ -11,6 +11,9 @@ package ota_app {
 		interface <DiagnosticDataIdentifierGenericInterface> Update_Diag_DID
 		/* doip update Rid interface */
 		interface <DiagnosticRoutineGenericInterface> Update_Diag_RID
+		/* doip update SecureAccess interface */
+		interface <DiagnosticSecurityLevelInterface> Svi_Diag_Security
+ 
 		
 		component Diag_SWC {
 			/*Port for service 36 37 38*/
@@ -33,6 +36,10 @@ package ota_app {
 			provide PP_Security_Signature_Verify for Update_Diag_RID
 			/*Port for Version installation rid DD03*/
 			provide PP_Version_Insatllation for Update_Diag_RID
+			/*Port for sevice 2701*/
+			provide PP_SecurityLevel01 for Svi_Diag_Security
+			/*Port for sevice 2735*/
+			provide PP_SecurityLevel35 for Svi_Diag_Security
 
 			}
     

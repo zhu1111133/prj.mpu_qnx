@@ -35,10 +35,13 @@ using swupdate::utl::Serialzers;
 static constexpr UInt8 SID_RID_31 = 0x31;
 static constexpr UInt8 SID_RID_31_ACK = 0x71;
 // RoutineControl
-static constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
-static constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
-static constexpr UInt16 RID_VERSION_INSTALLATION = 0xDD03;
-
+static constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0x202;
+static constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0x212;//DD02
+static constexpr UInt16 RID_VERSION_INSTALLATION = 0x208;//0xDD03
+static constexpr UInt16 RID_MD5_CKECK = 0x0210;
+static constexpr UInt16 RID_CRC_CKECK = 0x0211;
+static constexpr UInt16 RID_OTASts_CKECK = 0x0213;
+static constexpr UInt16 RID_OTASts1_CKECK = 0x0214;
 // RoutineControl
 
 class RID_MessageBaseStart : public UDSMessage
@@ -223,6 +226,119 @@ public:
         return UDSMessage::getPayload();
     }
 
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+
+class RID_0210_Md5CheckAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_0210_Md5CheckAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_MD5_CKECK}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+ 
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_0211_CRCCheckAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_0211_CRCCheckAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_CRC_CKECK}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+ 
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_0213_CheckOTAStsAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_0213_CheckOTAStsAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_OTASts_CKECK}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+ 
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_0214_CheckOTAStsAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_0214_CheckOTAStsAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_OTASts1_CKECK}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+ 
 private:
     IndicatesType m_indicates{IndicatesType::Successful};
 };
