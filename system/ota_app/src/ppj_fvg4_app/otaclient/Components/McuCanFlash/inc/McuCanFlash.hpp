@@ -56,6 +56,16 @@ enum class McuDiagHanderRequestSequence : UInt8
     kStateReqExitDownload = 0x03,  // sid37
     kStateUnkown = 0x04,
 };
+    using McuDiagGetResultDef = enum class McuDiagGetResultDef : uint8_t  /// install status
+    {
+        kInstallSucceed = 0x00,  // install successed
+        kOtherFailures = 0x01,   // other failures
+        kInstalling = 0x02,      // is installing
+        kVerifying = 0x03,       // is being verified
+        kInstallFailed = 0x04,   // install failed
+        kVerifyFailed = 0x05,
+        kInvalid = 0xFF,  // invalid value
+    };
 
 class Service34_req{
     public:
@@ -143,9 +153,18 @@ private:
     void McudiagTransmittingDataRes(Message& msg);
     void McudiagRequestingtoExitDownloadingModeRes(const Message& msg);
     void mpu_testingData();
-
+    void McuProcessRID(void);
+    void McuResponseRID(Message& msg);
+    uint16_t RID_value;
+    uint16_t IPCRecivedDataLength;
+    void processService34(void);
+    void processService36(void);
+    void processService37(void);
+    void McuProcessDID(void);
+    void McuResponseDID(Message& msg);
     McuDiagHanderRequestSequence m_diagRequestSeq{McuDiagHanderRequestSequence::kStateInit};
-
+    McuDiagGetResultDef m_installStatus{McuDiagGetResultDef::kInstalling};
+    uint8_t m_installProgress{0};
   
 private:
     using Lock = std::lock_guard<std::mutex>;
