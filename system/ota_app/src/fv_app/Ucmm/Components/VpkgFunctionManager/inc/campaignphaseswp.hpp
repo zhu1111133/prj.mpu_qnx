@@ -28,6 +28,10 @@
 #include "componentParameterRef.hpp"
 #include "aratypes.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -213,7 +217,7 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseSwp::StsId& stsId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseSwp::StsId, String> stsMapStr =
+    static Map<CampaignPhaseSwp::StsId, String> stsMapStr = // PRQA S 2336 # Enum-to-string lookup table, static for performance.
         {
             {CampaignPhaseSwp::StsId::kIdle, "kIdle"},
             {CampaignPhaseSwp::StsId::kApproving, "kApproving"},
