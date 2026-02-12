@@ -67,6 +67,8 @@ type hb_powman_t;
 type ddr_monitor_t;
 type hobot_litemmu_t;
 type cpupower_t;
+type aos_esme_default_t;
+type aos_amp_default_t;
 
 ability iofunc/dup allow { root };
 ability smmu/attach allow { root };
@@ -1815,3 +1817,32 @@ allow hobot_litemmu_t {
     slogger2_t
     hb_powman_t
 }:channel connect;
+
+allow aos_esme_default_t self:ability {
+    nonroot
+    noinherit
+    mem_lock
+    mem_phys
+    pgrp
+    priority
+    prot_exec
+    spawn
+    settypeid:aos_esme_default_t
+    signal
+    spawn_setgid
+    spawn_setuid
+    spawn_setgid
+    wait
+};
+
+allow aos_amp_default_t self:ability {
+    nonroot
+    noinherit
+    mem_lock
+    mem_phys
+    pgrp
+    priority
+    prot_exec
+    map_fixed
+    signal:41-46
+};
