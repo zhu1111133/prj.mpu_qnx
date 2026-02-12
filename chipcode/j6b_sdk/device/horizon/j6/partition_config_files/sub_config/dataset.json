@@ -3,8 +3,7 @@
 		"depends": ["boot_a"],
 		"medium": "emmc",
 		"is_rootfs": true,
-		"ota_is_update": true,
-		"ota_update_mode": "image",
+		"ota_is_update": false,
 		"part_type": "AB",
 		"size": "128m"
 	}
