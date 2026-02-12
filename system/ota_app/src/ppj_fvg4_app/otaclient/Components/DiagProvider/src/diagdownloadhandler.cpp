@@ -91,7 +91,7 @@ Future<UDS_34_RequestingtoDownloadAck> DiagDownloadHandler::transferReq(UDS_34_R
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
 
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
-    Log_Info(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
+    Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
     msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
     // ToDo get the file size
     msgPtr->setFileSize(transferReq.fileSize);
@@ -111,13 +111,14 @@ Future<UDS_36_TransmittingDataAck> DiagDownloadHandler::transferData(UDS_36_Tran
     Promise<UDS_36_TransmittingDataAck> p;
     Future<UDS_36_TransmittingDataAck> f = p.get_future();
     UDS_36_TransmittingDataAck ack{};
-
+    Log_Debug(m_paraRef.log) << "transferData";
     // length check:
     // transmittingData.getPayload() including sid, SID_36_MINIUM_DATA_LENGTH_DOWNLOAD includes complete message length
     if (transmittingData.getPayload().size() < SID_36_MINIUM_DATA_LENGTH_DOWNLOAD) {
         ack.setError(UDSMessage::UDSErrorDef::UDSNG);
         ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
         p.set_value(ack);
+         Log_Debug(m_paraRef.log) << "SID_36_MINIUM_DATA_LENGTH_DOWNLOAD";
     }
     else {
         if (m_diagRequestSeq == DiagHanderRequestSequence::kStateReqTrasferFile || m_diagRequestSeq == DiagHanderRequestSequence::kStateTransferData) {
@@ -134,11 +135,13 @@ Future<UDS_36_TransmittingDataAck> DiagDownloadHandler::transferData(UDS_36_Tran
             f.wait();
 
             m_diagRequestSeq = DiagHanderRequestSequence::kStateTransferData;
+            Log_Debug(m_paraRef.log) << "transferData ::Correct sequence";
         }
         else {
             ack.setError(UDSMessage::UDSErrorDef::UDSNG);
             ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
             p.set_value(ack);
+            Log_Debug(m_paraRef.log) << "transferData ::kRequestSequenceError";
 
             m_diagRequestSeq = DiagHanderRequestSequence::kStateInit;
         }
@@ -191,6 +194,7 @@ void DiagDownloadHandler::diagRequestingtoDownloadRes(const Message& msg)
 {
     STUB;
     UDS_34_RequestingtoDownloadAck udsRequestingtoDownloadAck{};
+    Log_Debug(m_paraRef.log) << "reached :diagRequestingtoDownloadRes";
 
     auto pr = safeMapAt(msg.getSeqId());
 

@@ -68,7 +68,9 @@ void Event::sendEvent(const DstEventId id, std::unique_ptr<Message>&& msg)
 void Event::sendEvent(const SeqId seqid, const DstEventId dstId, std::unique_ptr<Message>&& msg) const
 {
     msg->setSrcId(m_eventInfo.getSrcId());
+
     EventManager::sendEvent(seqid, dstId, std::move(msg));
+    //Log_Debug(m_paraRef.log) << "msg.getSrcId()" <<msg.getSrcId();
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */

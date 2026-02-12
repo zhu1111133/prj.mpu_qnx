@@ -33,6 +33,8 @@
 #include "didmessage.hpp"
 #include "message.hpp"
 #include "message_diag.hpp"
+#include "message_fun.hpp"
+
 
 namespace bosch
 {
@@ -53,6 +55,9 @@ constexpr UInt8 UDS_36CMD_INIT_SEQUENCE_ID = 1;
 constexpr UInt8 UDS_36CMD_MAX_SEQUENCE_ID = 0xFF;
 constexpr UInt16 UDS_36CMD_MAX_RESET_COUNTERS = 642;
 constexpr UInt8 UDS_36CMD_MAX_RETRY_COUNTERS = 2;  // 2 reties + first 1 send/receive, total 3 times
+
+
+
 
 class DiagProvider : public EventService, public std::enable_shared_from_this<DiagProvider>
 {
@@ -104,6 +109,7 @@ public:
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
     void diagGetVehicleStatusRes(Message& msg);
+    void McuUDSRequestProcess(Message& msg);
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
@@ -117,10 +123,10 @@ private:
     UInt16 getTransferDataTotalResetCounter() const;
     void incTransferDataTotalResetCounter();
     Bool judgeDiagTransmittingDataSequence(UInt8 seq);
-    void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
+    void safeMapEmplace(SeqId seqId, DiagProvider::DoPromiseType&& pr);
     DoPromiseType&& safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
-
+   
 private:
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
     std::mutex m_promiseMapMutex{};            /// protects m_promiseMap
@@ -134,6 +140,8 @@ private:
 
     DiagGetResultInd::DiagGetResultDef m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     UInt8 m_installProgress{0};
+   
+
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};

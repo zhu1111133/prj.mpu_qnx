@@ -297,26 +297,56 @@ private:
     VectorVehicleData m_vehicleDatas;
 };
 
-class FuncStartQueryVehicleStatusReq : public MessageFunc
+class McuDiagReq : public MessageFunc
 {
 public:
-    FuncStartQueryVehicleStatusReq()
-        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartQueryVehicleStatus)}
+    explicit McuDiagReq() //const uint8_t ptrpayload
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncMcuDiagRequest)}
+       // , m_ptrpayload {ptrpayload}
     {
+      
     }
-    ~FuncStartQueryVehicleStatusReq() override = default;
+    ~McuDiagReq() override = default;
+     UInt8*  m_ptrpayload;
+     uint16_t length;
 };
 
-class FuncStartQueryVehicleStatusRes : public MessageFunc
+class McuDiagRes : public MessageFunc
 {
 public:
-    explicit FuncStartQueryVehicleStatusRes()
-        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartQueryVehicleStatus)}
+    explicit McuDiagRes()
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncMcuDiagRequest)}
+           {
+       
+    }
+    ~McuDiagRes() override = default;
+    std::vector<uint8_t> m_ptrpayload;
+};
+#if 0
+class McuDiagReq : public MessageFunc
+{
+public:
+    McuDiagReq()
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncMcuDiagRequest)}
     {
     }
-    ~FuncStartQueryVehicleStatusRes() override = default;
+    ~McuDiagReq() override = default;
+    UInt8*  m_ptrpayload;
+    uint16_t length;
 };
 
+class McuDiagRes : public MessageFunc
+{
+public:
+    McuDiagRes()
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncMcuDiagRequest)}
+    {
+    }
+    ~McuDiagRes() override = default;
+    std::vector<uint8_t> m_ptrpayload;
+
+};
+#endif
 class FuncStopQueryVehicleStatusReq : public MessageFunc
 {
 public:

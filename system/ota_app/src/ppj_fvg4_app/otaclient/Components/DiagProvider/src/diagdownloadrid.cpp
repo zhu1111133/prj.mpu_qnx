@@ -26,7 +26,7 @@
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
 #include <memory>
 #include <ostream>
-
+int counter =0;
 namespace
 {
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
@@ -104,6 +104,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
         Log_Trace(m_paraRef.log) << toString(data);
+        Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
         break;
     }
     case RID_VERSION_INSTALLATION: {

@@ -413,7 +413,7 @@ FuncId FuncIdle::diagVehicleStatusCheck(Message& msg) const
     std::ignore = msg;
 
     Log_Info(m_paraRef.log) << "conditionCheck start Query thread";
-    m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStartQueryVehicleStatusReq>());
+    m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<McuDiagReq>());
     // wait for query thread start and has received vehicle data
     std::this_thread::sleep_for(std::chrono::seconds(1));
 

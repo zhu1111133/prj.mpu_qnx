@@ -89,7 +89,7 @@ Future<UDS_34_RequestingtoDownloadAck> DiagDownloadHandler::transferReq(UDS_34_R
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
 
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
-    Log_Info(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
+    Log_Warn(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
     msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
     // ToDo get the file size
     msgPtr->setFileSize(transferReq.fileSize);
@@ -114,6 +114,7 @@ Future<UDS_36_TransmittingDataAck> DiagDownloadHandler::transferData(UDS_36_Tran
     if (transmittingData.getPayload().size() < SID_36_MINIUM_DATA_LENGTH_DOWNLOAD) {
         ack.setError(UDSMessage::UDSErrorDef::UDSNG);
         ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
+        Log_Warn(m_paraRef.log) << "ra::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat:";
         p.set_value(ack);
     }
     else {

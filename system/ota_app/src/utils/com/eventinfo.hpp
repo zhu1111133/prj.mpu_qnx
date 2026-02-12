@@ -71,6 +71,7 @@ enum class EventId : UInt16
     EventParameterUpdaterProvider = 35U,
     EventParameterFunctionManager = 36U,
     EventBootChainProvider = 37U,
+    EventMcuCanFlash=38u,
 };
 
 using SrcEventId = EventId;
