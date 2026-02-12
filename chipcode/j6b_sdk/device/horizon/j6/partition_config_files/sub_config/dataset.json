@@ -1,6 +1,6 @@
 {
 	"dataset_common": {
-		"depends": ["boot_a"],
+		"components":[],		
 		"medium": "emmc",
 		"is_rootfs": true,
 		"ota_is_update": false,
