@@ -63,6 +63,10 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_max_vpu_ins
 ```
 
 ## SECURITY patches
+Security patches provided in these PRs:<br>
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_changes.patch --whitespace=nowarn
+```
 
 ## ota patches
 ota patches were provided in this PR:<br>
