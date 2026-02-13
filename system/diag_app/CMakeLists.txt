@@ -24,13 +24,6 @@ get_filename_component(J6B_SDK_PATH "${J6B_SDK_PATH}" ABSOLUTE)
 set(HR_SDK_BUILT_LIBS_DIR "${J6B_SDK_PATH}/install/aarch64le/lib")
 set(HR_SDK_BUILT_INCLUDES_DIR "${J6B_SDK_PATH}/install/usr/include")
 
-
-# DRIVE_UPDATE_LIB_DIRS 
-set(CUR_PREBUILD_LIB_DIR "qnx_aarch64")
-set(DRIVE_UPDATE_LIB_DIRS "${DIAG_APP_BASE_DIR}/prebuild/lib/${CUR_PREBUILD_LIB_DIR}/libHBre/")
-get_filename_component(DRIVE_UPDATE_LIB_DIRS "${DRIVE_UPDATE_LIB_DIRS}" ABSOLUTE)
-
-
 # Detect QNX environment for conditional compilation and linking
 if (CMAKE_SYSTEM_NAME MATCHES "QNX" OR EXISTS "$ENV{QNX_TARGET}")
     set(QNX TRUE)
@@ -47,15 +40,15 @@ find_package(exm-executionclient-lib CONFIG REQUIRED)
 
 # ARA::DIA
 find_package(dia-diagnostic-manager CONFIG REQUIRED)
-
 #find_package(ara-core REQUIRED)
 #find_package(ara-log REQUIRED)
+
 
 include(vrteb_fs_cli)
 set(ARXML_FILES
     # Component Specific
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/DiagApp.arxml
-    #${RB_CFG_PATH}/j6e_single_machine/executable/DiagApp/Components/DEXT_DiagnosticDescription.arxml
+	#${RB_CFG_PATH}/j6e_single_machine/executable/DiagApp/Components/DEXT_DiagnosticDescription.arxml
     # someip interfaces
     #${ROOT_PROJECT_PATH}/com/vrte/interfaces/DiagApp_interface.arxml
 )
@@ -79,6 +72,9 @@ add_executable(${PROJECT_NAME}
     ${EXE_APP_NAME}.cpp
     diag_app_read.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
+    # Local implementations for EcuReset handlers (located in 0x11)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_hard_reset.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_soft_reset.cpp
 )
 
 add_dependencies(${PROJECT_NAME} generate_sources)
@@ -95,6 +91,7 @@ target_include_directories(${PROJECT_NAME}
    
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/0x11
         ${CMAKE_BINARY_DIR}/gen
         ${dia_diagnostic_manager_INCLUDE_DIRS}
 )
@@ -105,8 +102,8 @@ if(QNX)
         ${HR_SDK_BUILT_INCLUDES_DIR} 
         $ENV{QNX_TARGET}/aarch64le/usr/include
         ${J6B_SDK_PATH}/install/usr/include 
-        ${DRIVE_UPDATE_LIB_DIRS}/../include 
     )
+
 endif(QNX)
 
 TARGET_LINK_DIRECTORIES(
@@ -123,8 +120,8 @@ if(QNX)
     TARGET_LINK_DIRECTORIES(${PROJECT_NAME} PUBLIC
         ${HR_SDK_BUILT_LIBS_DIR}
         ${J6B_SDK_PATH}/install/aarch64le/lib 
-        ${DRIVE_UPDATE_LIB_DIRS}
     )
+
 endif(QNX)
 
 add_library(acl INTERFACE)
