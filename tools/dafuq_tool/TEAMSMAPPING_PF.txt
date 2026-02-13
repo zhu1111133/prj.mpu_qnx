@@ -11,7 +11,7 @@ system/diag_app/.*
 ### OTA_APP
 system/ota_app/.*
 
-### PERSISTENCY_MANAGER
+### PDM
 system/persistency_manager/.*
 
 ### QNX_BSP
