@@ -319,6 +319,7 @@ struct j6_cim_dev {
 	u8 dma_en_record[CIM_IPI_MAX_NUM];// record which dma ch enable for next frame;
 	u8 dma_en_checker[CIM_IPI_MAX_NUM]; //Add flag to handle frame done or frame drop once in one frame time
 	u8 ipi_reset_done[CIM_IPI_MAX_NUM];
+	u8 ipi_ready_flag[CIM_IPI_MAX_NUM];
 };
 struct j6_cim_dev *cim_get_dev(u32 hw_id);
 u32 cim_get_clk_freq(void);

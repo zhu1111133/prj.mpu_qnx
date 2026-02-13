@@ -506,6 +506,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -579,7 +586,7 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-4-flash-write-protection--page-root"><span class="section-number">3.26.5. </span>Flash写保护自定义功能添加<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-4-flash-write-protection--page-root" title="Link to this heading">¶</a></h1>
 <section id="callback">
 <h2 id="callback"><span class="section-number">3.26.5.1. </span>callback函数说明<a class="headerlink" href="#callback" title="Link to this heading">¶</a></h2>
-<p>当用户将flash的ota相关区域配置为写保护的区域时，ota写镜像操作需要在擦写flash前解除flash的保护， 并在写镜像完成后重新配置上flash的写保护。用户需要在VirtXspi_Fls_BpLock_callback和VirtXspi_Fls_BpUnLock_callback函数中实现解除写保护以及设置写保护的的相关操作。</p>
+<p>当用户将flash的OTA相关区域配置为写保护的区域时，OTA写镜像操作需要在擦写flash前解除flash的保护， 并在写镜像完成后重新配置上flash的写保护。用户需要在VirtXspi_Fls_BpLock_callback和VirtXspi_Fls_BpUnLock_callback函数中实现解除写保护以及设置写保护的的相关操作。</p>
 <section id="virtxspi-fls-bplock-callback">
 <h3 id="virtxspi-fls-bplock-callback"><span class="section-number">3.26.5.1.1. </span>VirtXspi_Fls_BpLock_callback<a class="headerlink" href="#virtxspi-fls-bplock-callback" title="Link to this heading">¶</a></h3>
 <table>

@@ -234,15 +234,16 @@ void rb_erase(struct rb_node *node, struct rb_root *root)
 		while ((left = node->rb_left) != NULL)
 			node = left;
 
+		parent = rb_parent(old);
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
-		if (rb_parent(old) != NULL) {
+		if (parent != NULL) {
 			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
-			if (rb_parent(old)->rb_left == old)
+			if (parent->rb_left == old)
 				//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
-				rb_parent(old)->rb_left = node;
+				parent->rb_left = node;
 			else
 				//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
-				rb_parent(old)->rb_right = node;
+				parent->rb_right = node;
 		} else {
 			root->rb_node = node;
 		}
@@ -351,13 +352,15 @@ struct rb_node *rb_augment_erase_begin(struct rb_node *node)
 		deepest = node->rb_right;
 	} else {
 		deepest = rb_next(node);
-		if (deepest->rb_right != NULL)
-			deepest = deepest->rb_right;
-		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
-		else {
-			if (rb_parent(deepest) != node)
-				//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
-				deepest = rb_parent(deepest);
+		if (deepest != NULL) {
+			if (deepest->rb_right != NULL)
+				deepest = deepest->rb_right;
+			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
+			else {
+				if (rb_parent(deepest) != node)
+					//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
+					deepest = rb_parent(deepest);
+			}
 		}
 	}
 

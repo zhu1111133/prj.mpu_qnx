@@ -10,7 +10,7 @@
 - STARTUP: 在初始化MCU驱动程序之前, 必须执行MCU的基本初始化。
 - OS: 操作系统模块用于获取模块所在运行核等信息。
 - RESOURCE: RESOURCE模块用于选择微控制器衍生产品。
-- Common: Common模块包含所有MCAL模块所需的通用文件和定义。
+- COMMON: COMMON模块包含所有MCAL模块所需的通用文件和定义。
 - DET: DET模块DIO模块错误的监测与上报。
 
 文件结构

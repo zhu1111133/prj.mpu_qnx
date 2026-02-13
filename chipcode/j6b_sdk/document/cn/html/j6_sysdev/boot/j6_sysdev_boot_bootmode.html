@@ -266,7 +266,7 @@
         </li>
         <li class="md-nav__item"><a href="#id4" class="md-nav__link">5.1.4.2. 进入方法</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#strap-pinuart" class="md-nav__link">5.1.4.2.1. 通过切换Strap pin进入uart下载模式</a>
+        <li class="md-nav__item"><a href="#strap-pinuart" class="md-nav__link">5.1.4.2.1. 通过切换Strap Pin进入Uart下载模式</a>
         </li></ul>
             </nav>
         </li>
@@ -274,7 +274,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#pc" class="md-nav__link">5.1.4.3.1. PC环境设置</a>
         </li>
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">5.1.4.3.2. 使用uart启动</a>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">5.1.4.3.2. 使用Uart启动</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -414,6 +414,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -442,6 +463,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -512,7 +540,7 @@
         </li>
         <li class="md-nav__item"><a href="#id4" class="md-nav__link">5.1.4.2. 进入方法</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#strap-pinuart" class="md-nav__link">5.1.4.2.1. 通过切换Strap pin进入uart下载模式</a>
+        <li class="md-nav__item"><a href="#strap-pinuart" class="md-nav__link">5.1.4.2.1. 通过切换Strap Pin进入Uart下载模式</a>
         </li></ul>
             </nav>
         </li>
@@ -520,7 +548,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#pc" class="md-nav__link">5.1.4.3.1. PC环境设置</a>
         </li>
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">5.1.4.3.2. 使用uart启动</a>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">5.1.4.3.2. 使用Uart启动</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -547,7 +575,7 @@
 </section>
 <section id="id1">
 <h2 id="id1"><span class="section-number">5.1.2. </span>支持的启动模式<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<p>J6X支持Flash启动和Uart启动两种模式，各个启动模式之间可以通过strap pin来控制。</p>
+<p>J6X支持Flash启动和Uart启动两种模式，各个启动模式之间可以通过Strap Pin来控制。</p>
 <section id="boot-mode-table">
 <span id="id2"></span><h3 id="boot-mode-table"><span class="section-number">5.1.2.1. </span>启动模式对照表<a class="headerlink" href="#boot-mode-table" title="Link to this heading">¶</a></h3>
 <p>请根据下表的配置信息，通过调整Bootstrap[1:0]来控制启动模式。</p>
@@ -560,17 +588,17 @@
 <td><p>Flash</p></td>
 </tr>
 <tr class="row-odd"><td><p>01</p></td>
-<td><p>UART</p></td>
+<td><p>Uart</p></td>
 </tr>
 </tbody>
 </table>
-<p>由于Bootstrap没有拨码，可通过控制下方strap飞线的连接，调整Bootstrap，改变启动模式。拔掉是00 Flash；接上是01 UART：</p>
+<p>由于Bootstrap没有拨码，可通过控制下方strap飞线的连接，调整Bootstrap，改变启动模式。拔掉是00 Flash；接上是01 Uart：</p>
 <img alt="../../_images/j6b_qnx_bootmode_line.jpg" src="../../_images/j6b_qnx_bootmode_line.jpg"/>
 </section>
 </section>
 <section id="nor-flash">
 <h2 id="nor-flash"><span class="section-number">5.1.3. </span>Nor Flash启动<a class="headerlink" href="#nor-flash" title="Link to this heading">¶</a></h2>
-<p>Nor flash启动是主要使用的启动模式，镜像写入到Nor flash之后，配置好相应的strap pin，再重新上电后即可使用。</p>
+<p>Nor Flash启动是主要使用的启动模式，镜像写入到Nor Flash之后，配置好相应的Strap Pin，再重新上电后即可使用。</p>
 </section>
 <section id="uart">
 <h2 id="uart"><span class="section-number">5.1.4. </span>Uart启动<a class="headerlink" href="#uart" title="Link to this heading">¶</a></h2>
@@ -585,8 +613,8 @@ CCCCCCCCCCCCCCC
 <section id="id4">
 <h3 id="id4"><span class="section-number">5.1.4.2. </span>进入方法<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <section id="strap-pinuart">
-<h4 id="strap-pinuart"><span class="section-number">5.1.4.2.1. </span>通过切换Strap pin进入uart下载模式<a class="headerlink" href="#strap-pinuart" title="Link to this heading">¶</a></h4>
-<p>通过切换strap pin的状态，J6X会直接进入Uart启动模式。</p>
+<h4 id="strap-pinuart"><span class="section-number">5.1.4.2.1. </span>通过切换Strap Pin进入Uart下载模式<a class="headerlink" href="#strap-pinuart" title="Link to this heading">¶</a></h4>
+<p>通过切换Strap Pin的状态，J6X会直接进入Uart启动模式。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uart&gt;&gt;&gt;
 CCCCCCCCCCCCCCC
 </pre></div>
@@ -597,8 +625,8 @@ CCCCCCCCCCCCCCC
 <h3 id="id5"><span class="section-number">5.1.4.3. </span>环境配置<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <section id="pc">
 <h4 id="pc"><span class="section-number">5.1.4.3.1. </span>PC环境设置<a class="headerlink" href="#pc" title="Link to this heading">¶</a></h4>
-<p>在此章节中，暂时假设用户有一定的基础知识，知道python依赖库如何安装，uart权限的设置等基础知识，如果读者没有掌握这些技能，请学习相应的知识之后再阅读本文档。</p>
-<p>进入uart启动模式后，可以使用如下工具来将镜像下载到板子上运行。</p>
+<p>本节假设用户具备基础知识，如Python依赖库安装及Uart权限配置等。如果读者没有掌握这些技能，请学习相应的知识之后再阅读本文档。</p>
+<p>进入Uart启动模式后，可以使用如下工具来将镜像下载到板子上运行。</p>
 <p><strong>参考工具源码</strong></p>
 <p>发布包中如下位置有参考的工具代码：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xmodem_tools/
@@ -606,7 +634,7 @@ CCCCCCCCCCCCCCC
 </div>
 </section>
 <section id="id6">
-<h4 id="id6"><span class="section-number">5.1.4.3.2. </span>使用uart启动<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
+<h4 id="id6"><span class="section-number">5.1.4.3.2. </span>使用Uart启动<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
 <p>启动命令参考 <a class="reference internal" href="../../j6_dvb_user/j6_dvb_user_image_burning/index.html"><span class="doc">镜像烧写工具使用</span></a>。</p>
 </section>
 </section>

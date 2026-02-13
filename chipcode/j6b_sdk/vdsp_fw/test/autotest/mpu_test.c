@@ -11,6 +11,11 @@
 #include "hb_vdsp_log.h"
 #include "hb_auto_test.h"
 
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define VDSP_COREDUMP_DEV_ADDR				(0x22400000)
+#else
+#define VDSP_COREDUMP_DEV_ADDR				(0x00000004)
+#endif
 
 int32_t mpu_test(void)
 {
@@ -19,7 +24,7 @@ int32_t mpu_test(void)
 
 	DSP_INFO("%s-%d: entry\n", __func__, __LINE__);
 
-	ptr = 0x00000000;
+	ptr = (char *)VDSP_COREDUMP_DEV_ADDR;
 	*(ptr) = 0x5A;
 
 	DSP_INFO("%s-%d: end\n", __func__, __LINE__);

@@ -112,8 +112,8 @@ static void Ipc_Lld_QueueMemcpy(void *Dest, const void *Src, uint32 Size)
     uint32 Index;
     for(Index = 0u; Index < Size; Index++)
     {
-		// coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason share memory
-		// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason share memory
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
         ((uint8 *)(unsigned long)Dest)[Index] = ((uint8 *)(unsigned long)Src)[Index];
     }
 }
@@ -160,8 +160,8 @@ Std_ReturnType Ipc_Lld_QueuePop(Ipc_QueueType *Queue, void *Buf)
         else
         {
             /* copy Queue element in Buffer */
-			// coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason share memory
-			// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason share memory
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
             Src = (void *)((unsigned long)(Queue->PopRing) + sizeof(Ipc_RingType) + Read * Queue->ElemSize);
             // Src = &Queue->PopRing->Data[Read * Queue->ElemSize];
             Ipc_Lld_QueueMemcpy(Buf, Src, Queue->ElemSize);
@@ -212,8 +212,8 @@ Std_ReturnType Ipc_Lld_QueuePush(Ipc_QueueType *Queue, const void *Buf)
         else
         {
             /* copy element from Buffer in Queue */
-			// coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason share memory
-			// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason share memory
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
             Dst = (void *)((unsigned long)(Queue->PushRing) + sizeof(Ipc_RingType) + Write * Queue->ElemSize);
             // Dst = &Queue->PushRing->Data[Write * Queue->ElemSize];
             Ipc_Lld_QueueMemcpy(Dst, Buf, Queue->ElemSize);
@@ -260,7 +260,7 @@ Std_ReturnType Ipc_Lld_QueueInit(Ipc_QueueType *Queue,
         Queue->ElemNum = ElemNum + 1u;
         Queue->ElemSize = ElemSize;
         /* map and init push ring in local memory */
-		// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason share memory
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
         Queue->PushRing = (Ipc_RingType*)(unsigned long)PushRingAddr;
         if(ReInit == FALSE)
         {
@@ -269,7 +269,7 @@ Std_ReturnType Ipc_Lld_QueueInit(Ipc_QueueType *Queue,
             dsb();
         }
         /* map pop ring in remote memory (init is done by remote) */
-		// coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason share memory
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
         Queue->PopRing = (Ipc_RingType*)(unsigned long)PopRingAddr;
     }
     return RetVal;

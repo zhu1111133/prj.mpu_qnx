@@ -338,6 +338,151 @@ public:
     UInt8 data[DID_F195_SIZE] = {0};
 };
 
+// Vehicle Manufacturer Spare Part Number Nissan - F012
+class DID_F012_VehicleManufacturerSparePartNumberNissanReadAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F012_VehicleManufacturerSparePartNumberNissanReadAck()
+        : DID_MessageBaseReadAck{DID_F012_VEHICLE_MANUFACTURER_SPARE_PART_NUMBER_N}
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    UInt8 data[DID_F012_SIZE] = {0};
+};
+
+// FOTA Status - F0A0
+class DID_F0A0_FotaStatusReadAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F0A0_FotaStatusReadAck()
+        : DID_MessageBaseReadAck{DID_F0A0_FOTA_STATUS}
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    UInt8 data[DID_F0A0_SIZE] = {0};
+};
+
+// Resume flag and Address - F0A1
+class DID_F0A1_ResumeFlagAndAddressReadAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F0A1_ResumeFlagAndAddressReadAck()
+        : DID_MessageBaseReadAck{DID_F0A1_RESUME_FLAG_AND_ADDRESS}
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    UInt8 data[DID_F0A1_SIZE] = {0};
+};
+
+// Flash Memory Bank Number - F0A2
+class DID_F0A2_FlashMemoryBankNumberReadAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F0A2_FlashMemoryBankNumberReadAck()
+        : DID_MessageBaseReadAck{DID_F0A2_FLASH_MEMORY_BANK_NUMBER}
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    UInt8 data[DID_F0A2_SIZE] = {0};
+};
+
+// Digest - FD01
+class DID_FD01_DigestReadAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_FD01_DigestReadAck()
+        : DID_MessageBaseReadAck{DID_DIGEST_FD01}
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    UInt8 data[DID_FD01_SIZE] = {0};
+};
+
+class DID_FD01_DigestWriteAck : public DID_MessageBaseWriteAck
+{
+public:
+    DID_FD01_DigestWriteAck()
+        : DID_MessageBaseWriteAck{DID_DIGEST_FD01}
+    {
+    }
+
+    bool parseMsg(const Vector<UInt8>& buffer) override
+    {
+        Bool bRet = Deserialzers::parseMsg(buffer);
+        /* PRQA S 3230 EOF #RB_DEVIATION_PJ-W3_qacpp_3230 */
+        bRet = bRet && getValue(data);
+        return bRet;
+    }
+
+public:
+    UInt8 data[DID_FD01_SIZE] = {0};
+};
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch

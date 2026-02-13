@@ -100,7 +100,7 @@ static struct brate_table_t __maybe_unused val_ddlcal_max_phase[] = {
 	{0,	1500, VAL_NA}, /*ignore this lower or equal to 1500*/
 };
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
 static struct brate_table_t __maybe_unused val_maximum_phase_bound_reg[] = {
 	{4500,	4500, 71},
 	{4000,	4499, 103},
@@ -537,7 +537,7 @@ static struct brate_cfg_table_t dphy_brate_tbl[] = {
 	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE2_CTRL_2_9_F_OA_LANE2_HSRX_HS_CLK_DIV,
 		ARRAY_INFO(val_oa_lane_n_hsrx_hs_clk_div)},
 #endif
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	{MIPI_RX_R_CORE_DIG_DLANE_0_RW_HS_RX_9_F_HS_RX_9_PHASE_BOUND_REG, ARRAY_INFO(val_maximum_phase_bound_reg)},
 	{MIPI_RX_R_CORE_DIG_DLANE_1_RW_HS_RX_9_F_HS_RX_9_PHASE_BOUND_REG, ARRAY_INFO(val_maximum_phase_bound_reg)},
 	{MIPI_RX_R_CORE_DIG_DLANE_2_RW_HS_RX_9_F_HS_RX_9_PHASE_BOUND_REG, ARRAY_INFO(val_maximum_phase_bound_reg)},

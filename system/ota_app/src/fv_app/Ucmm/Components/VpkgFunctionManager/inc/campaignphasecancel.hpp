@@ -76,19 +76,19 @@ private:
     UInt64 getNotIdle(const UCMIdentifierType& ucmid);
     ARATypes::PackageManagerStatusType revertProc(const UCMIdentifierType& ucmid) const;
     ARATypes::PackageManagerStatusType rollbackProc(const UCMIdentifierType& ucmid) const;
-#if 0
-    bool cancelProc(const UCMIdentifierType& ucmid);
-#endif
+//#if 0
+//    bool cancelProc(const UCMIdentifierType& ucmid);
+//#endif
     PhaseId cancelAsRevert(const Message& msg);
     PhaseId cancelAsRollback(Message& msg);
     PhaseId pmRevertRes(Message& msg);
     PhaseId pmRollbackRes(Message& msg);
     PhaseId pmFinishRes(const Message& msg);
     PhaseId pmCurrentStatusIdle(Message& msg);
-#if 0
-    PhaseId pmCurrentStatusRv(Message& msg);
-    PhaseId pmCurrentStatusRb(Message& msg);
-#endif
+//#if 0
+//    PhaseId pmCurrentStatusRv(Message& msg);
+//    PhaseId pmCurrentStatusRb(Message& msg);
+//#endif
 
     StsId m_stsId;
     NotIdleMap m_notIdleMap{};
@@ -134,7 +134,7 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseCancel::StsId& stsId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseCancel::StsId, String> stsMapStr =
+    static Map<CampaignPhaseCancel::StsId, String> stsMapStr = // PRQA S 2336 # Enum-to-string lookup table, static for performance.
         {
             {CampaignPhaseCancel::StsId::kIdle, "kIdle"},
             {CampaignPhaseCancel::StsId::kRevert, "kRevert"},

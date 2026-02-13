@@ -11,10 +11,10 @@ Imported Types
 |            | File**          |                     |
 +------------+-----------------+---------------------+
 | Std_Types  |                 | Std_ReturnType      |
-|            | StandardTypes.h |                     |
+|            | Std_Types.h     |                     |
 +------------+-----------------+---------------------+
 | Std_Types  |                 | Std_VersionInfoType |
-|            | StandardTypes.h |                     |
+|            | Std_Types.h     |                     |
 +------------+-----------------+---------------------+
 
 Type Definitions
@@ -29,7 +29,7 @@ Type Definitions
 +--------------------+-----------------------------------------------------+
 | **Description:**   | Pvt Sensor ID                                       |
 +--------------------+-----------------------------------------------------+
-| **Available via:** | Pvt_Lld_J6e.h                                       |
+| **Available via:** | Pvt_Lld_J6.h                                        |
 +--------------------+-----------------------------------------------------+
 
 +--------------------+-----------------------------------------------------+
@@ -65,7 +65,7 @@ Type Definitions
 +--------------------+---------------------------------------------------------+
 | **Description:**   | type of sensor                                          |
 +--------------------+---------------------------------------------------------+
-| **Available via:** | Pvt_Lld_J6e.h                                           |
+| **Available via:** | Pvt_Types.h                                             |
 +--------------------+---------------------------------------------------------+
 
 +--------------------+---------------------------------------------------------+
@@ -73,9 +73,9 @@ Type Definitions
 +--------------------+---------------------------------------------------------+
 | **Type:**          | Structure                                               |
 +--------------------+---------------------------------------------------------+
-| **Range:**         | Pvt init info                                           |
+| **Range:**         | Implementation specific                                 |
 +--------------------+---------------------------------------------------------+
-| **Description:**   | Implementation specific                                 |
+| **Description:**   | Pvt init info                                           |
 +--------------------+---------------------------------------------------------+
 | **Available via:** | Pvt.h                                                   |
 +--------------------+---------------------------------------------------------+
@@ -251,8 +251,8 @@ Pvt_SetAlarmThreshold
 |                 | Pvt_SetAlarmThreshold    |                          |
 |                 | (Pvt_Lld_SensorType      |                          |
 |                 | SensorId,                |                          |
-|                 | Pvt_AlarmThresholdType*  |                          |
-|                 | Threshold)               |                          |
+|                 | Pvt_AlarmThresholdType   |                          |
+|                 | \*Threshold)             |                          |
 +-----------------+--------------------------+--------------------------+
 | **Service       | None                     |                          |
 | Id[hex]**       |                          |                          |
@@ -297,8 +297,8 @@ Pvt_GetAlarmThreshold
 |                 | Pvt_GetAlarmThreshold    |                          |
 |                 | (Pvt_Lld_SensorType      |                          |
 |                 | SensorId,                |                          |
-|                 | Pvt_AlarmThresholdType*  |                          |
-|                 | Threshold)               |                          |
+|                 | Pvt_AlarmThresholdType   |                          |
+|                 | \*Threshold)             |                          |
 +-----------------+--------------------------+--------------------------+
 | **Service       | None                     |                          |
 | Id[hex]**       |                          |                          |
@@ -431,8 +431,9 @@ This chapter lists the scheduling function of PVT: Software Alarm Strategies.
 +-----------------+------------------------+-----+
 | **Source**      | feature                |     |
 +-----------------+------------------------+-----+
-| **Description** | Check ts and vm        |     |
-|                 | periodically           |     |
+| **Description** | Software monitor       |     |
+|                 | temperature and        |     |
+|                 | voltage periodically   |     |
 +-----------------+------------------------+-----+
 | **Available     | PvtM.h                 |     |
 | via**           |                        |     |
@@ -443,9 +444,9 @@ Interrupt Handling
 The PVT driver does not handle any interrupts. Hardware alarm errors are reported via the FCHM.
 
 
-Excusive Zone
+Exclusive Zone
 ---------------------------------------------------------------------
-The PVT driver does not handle any excusive zones.
+The PVT driver does not handle any exclusive zones.
 
 Error Classification
 ---------------------------------------------------------------------
@@ -453,7 +454,7 @@ Error Classification
 DET Error
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +-----------------------------------------+--------------------------------+-------------+--------------+
-|              Type or error              |       Related error code       | Rele vance  | Value\[hex\] |
+|              Type or error              |       Related error code       | Relevance   | Value\[hex\] |
 +=========================================+================================+=============+==============+
 | Passed-in parameter is null pointer     | PVT_E_PARAM_POINTER            | Development | 0x00         |
 +-----------------------------------------+--------------------------------+-------------+--------------+

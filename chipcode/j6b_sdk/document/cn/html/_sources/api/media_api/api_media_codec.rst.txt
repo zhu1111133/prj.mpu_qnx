@@ -1,13 +1,15 @@
 编解码
 =========
 
-Mediacodec接口说明
+MediaCodec接口说明
 ---------------------
 
 
-MediaCodec模块主要用于音视频的编解码。本模块将会提供一系列的接口便于用户输入待处理的数据和获取处理完的数据。本模块支持多路编码或解码实例同时工作，视频编解码由硬件实现，用户需要调用libmultimedia.so，音频则基于FFMPEG的接口由软件实现，用户需要调用libffmedia.so，如下表所示为J6X所支持的视频编解码规范和音频编解码规范，需要注意的是AAC的编解码需要license授权，因此用户需要获得授权后才能使能相关代码。
+MediaCodec模块主要用于音视频的编解码。本模块将会提供一系列的接口便于用户输入待处理的数据和获取处理完的数据。本模块支持多路编码或解码实例同时工作，视频编解码由硬件实现，用户需要调用libmultimedia.so，音频则基于FFMPEG的接口由软件实现，用户需要调用libffmedia.so，如下所示为J6X所支持的视频编解码规范和音频编解码规范，需要注意的是AAC的编解码需要license授权，因此用户需要获得授权后才能使能相关代码。
 
-H265 profile最高支持Main profile，Level最高支持L5.1，Tier支持Main-tier。H264 profile最高支持High profile，Level最高支持L5.2。音频支持：G.711 A-law/Mu-law，G.729 ADPCM，ADPCM IMA WAV，FLAC，AAC LC，AAC Main，AAC SSR，AAC LTP，AAC LD，AAC HE，AAC HEv2（AAC需要license授权）。
+.. code:: shell
+
+    H265 profile最高支持Main profile，Level最高支持L5.1，Tier支持Main-tier。H264 profile最高支持High profile，Level最高支持L5.2。音频支持G.711 A-law/Mu-law，G.729 ADPCM，ADPCM IMA WAV，FLAC，AAC LC，AAC Main，AAC SSR，AAC LTP，AAC LD，AAC HE，AAC HEv2（AAC需要license授权）。
 
 此外视频的数据源包括VIO输入的图像和用户输入的YUV数据两类，用户输入的YUV数据则可能是从文件中加载或者通过网络传输获得；音频的数据源包括MIC输入的音频和用户输入的PCM数据两类，MIC输入的音频是由Audio Codec采集的数字信号，用户输入的PCM数据则可能是从文件或网络传输获得。
 
@@ -88,7 +90,7 @@ Refresh模式通过在非I帧内部周期性的插入帧内编码的MB/CTU来提
 ~~~~~~~~~~~
 
 
-MediaCodec支持对H264、H265的码率控制，分别支持H264、H265编码通道的CBR、VBR、AVBR、FixQp和QpMap五种码率控制方式。CBR能够保证整体的编码码率稳定；VBR则是保证编码图像的质量稳定；而AVBR会兼顾码率和图像质量，产生码率和图像质量相对稳定的码流；FixQp则是固定每一个I帧、P帧的QP值；QPMAP则是为一帧图像中的每一个块指定QP值，其中H265块大小为32x32，H264块大小为16x16。
+MediaCodec支持对H264、H265的码率控制，分别支持H264、H265编码通道的CBR、VBR、AVBR、FixQp和QpMap五种码率控制方式。CBR能够保证整体的编码码率稳定；VBR则是保证编码图像的质量稳定；而AVBR会兼顾码率和图像质量，产生码率和图像质量相对稳定的码流；FixQp则是固定每一个I帧、P帧的QP值；QpMap则是为一帧图像中的每一个块指定QP值，其中H265块大小为32x32，H264块大小为16x16。
 
 
 对于CBR和AVBR来说，编码器内部会为每一帧图片找到合适的QP值，从而保证恒定码率。编码器内部支持三种级别的码率控制，分别为帧级别、CTU/MB级别和subCTU/subMB级别。其中帧级别的控制主要会根据目标码率为每一帧图片产生一个QP值，从而保证码率恒定；CTU/MB级别的控制则根据每一个64x64的CTU或16x16的MB的目标码率为每个block产生一个QP值，能够得到更好的码率控制，但是频繁的QP值调整会造成图像质量不稳定的问题；subCTU/subMB级别的控制则为每一个32x32的subCTU或8x8的subMB产生一个QP值，其中复杂的块会得到较高的QP值，静态的块则会得到较低的QP值，因为相比于复杂的区域人眼对于静态的区域更敏感，复杂和静态区域的检测主要依赖于内部硬件模块，这个级别控制主要是为了提高主观图像质量同时保证码率恒定，该模式控制下SSIM得分较高，但是PSNR得分会降低。
@@ -96,7 +98,7 @@ MediaCodec支持对H264、H265的码率控制，分别支持H264、H265编码通
 ROI
 ~~~~~~
 
-ROI编码的实现依赖于和QPMAP类似，需要用户按照光栅扫描的方向为每一个块设定QP值，如下图：
+ROI编码的实现依赖于和QpMap类似，需要用户按照光栅扫描的方向为每一个块设定QP值，如下图：
 
 |roi_map|
 
@@ -118,7 +120,7 @@ MediaCodec的buffer包括输入和输出buffer两种，一般情况下，这些b
 
 MediaCodec内部目前不支持帧率控制，当用户不使用hb_mm_mc_set_camera接口使能VIO和MediaCodec的直接交互时，用户可自行控制buffer的输入帧率；当用户使能VIO和MediaCodec的交互后，用户不需要控制输入buffer，只需要操作输出buffer，此时MediaCodec内部也不会对输入buffer进行帧率控制，当编码出现卡顿或者输入buffer队列满等情况时，MediaCodec会等待队列控线后再次操作。
 
-帧Skip设置
+帧skip设置
 ~~~~~~~~~~~~~
 
 用户可调用hb_mm_mc_skip_pic设置下一次queue操作输入的图像的编码模式为skip模式，该模式只对非I帧编码有效；skip模式下编码器内部会忽略输入帧，而是利用上一帧的重构帧生成该次输入的的重构帧，输入帧则被编码成P帧。
@@ -1137,7 +1139,9 @@ mc_video_longterm_ref_mode_t \*params)
         ENC_CONFIG_3DNR = (1 << 22),
         ENC_CONFIG_REQUEST_IDR_HEADER = (1 << 23),
         ENC_CONFIG_ENABLE_IDR = (1 << 24),
-        ENC_CONFIG_TOTAL = (1 << 25),
+        ENC_CONFIG_ENABLE_EXP_HEADER = (1 << 25),
+        ENC_CONFIG_ROI_AVG_QP = (1 << 26),
+        ENC_CONFIG_TOTAL = (1 << 27),
     } ENC_CONFIG_MESSAGE;
     
     typedef struct MediaCodecTestContext {
@@ -1161,6 +1165,8 @@ mc_video_longterm_ref_mode_t \*params)
         mc_video_transform_params_t transform;
         mc_video_roi_params_t roi;
         mc_video_mode_decision_params_t mode_decision;
+        hb_s32 enable_explicit_header;
+        hb_u32 roi_avg_qp;
     } MediaCodecTestContext;
     
     Uint64 osal_gettime(void)
@@ -1441,6 +1447,14 @@ mc_video_longterm_ref_mode_t \*params)
         if (ctx->message & ENC_CONFIG_REQUEST_IDR_HEADER) {
             ret = hb_mm_mc_request_idr_header(context, ctx->force_idr_header);
         }
+
+        if (ctx->message & ENC_CONFIG_ENABLE_EXP_HEADER) {
+            ret = hb_mm_mc_set_explicit_header_config(context, ctx->enable_explicit_header);
+        }
+
+        if (ctx->message & ENC_CONFIG_ROI_AVG_QP) {
+            ret = hb_mm_mc_set_roi_avg_qp(context, ctx->roi_avg_qp);
+        }
     }
     
     static void do_sync_encoding(void *arg) {
@@ -1627,6 +1641,19 @@ mc_video_longterm_ref_mode_t \*params)
         ctx.inputFileName = inputFileName;
         ctx.outputFileName = outputFileName;
         ctx.duration = 5;
+
+        ret = hb_mm_mc_get_explicit_header_config(context, &ctx.enable_explicit_header);
+        if (ret) {
+            return -1;
+        }
+        ctx.enable_explicit_header = 1;
+        ret = hb_mm_mc_get_roi_avg_qp(context, &ctx.roi_avg_qp);
+        if (ret) {
+            return -1;
+        }
+        ctx.roi_avg_qp = 10;
+        ctx.message = ENC_CONFIG_ENABLE_EXP_HEADER | ENC_CONFIG_ROI_AVG_QP;
+
         do_sync_encoding(&ctx);
     }
 
@@ -2647,7 +2674,7 @@ mc_user_data_buffer_t \*params , hb_s32 timeout)
                 }
                 for (Uint32 i=0; i<ctx->context->video_enc_params.frame_buf_count; i++) {
                     ctx->exFb[i].buf.size = ctx->context->video_enc_params.width
-                    * ctx->context->video_enc_params.height * 3/2; // only for yuv420;
+                    * ctx->context->video_enc_params.height * 3/2; // only for YUV420;
                     ret = allocate_ion_mem(ctx->ionFd, &ctx->exFb[i].buf);
                     EXPECT_EQ(ret, 0);
                     if (ret != 0) {
@@ -4648,7 +4675,7 @@ hb_s32 hb_mm_mc_get_roi_avg_qp(media_codec_context_t \* context, hb_u32
 
 【功能描述】
 
-获取ROI 平均QP值，0：代表该值由用户设定得QPMAP决定，适用于H264/H265。
+获取ROI 平均QP值，0：代表该值由用户设定得QpMap决定，适用于H264/H265。
 
 【示例代码】
 
@@ -4890,7 +4917,7 @@ mc_h264_fix_qp_params_t
 
 【描述】
 
-定义H264的FixQP控制方式下的可调节的参数集。
+定义H264的FixQp控制方式下的可调节的参数集。
 
 【定义】
 
@@ -4909,7 +4936,7 @@ mc_h264_qp_map_params_t
 
 【描述】
 
-定义H264的QPMAP控制方式下的可调节的参数集。
+定义H264的QpMap控制方式下的可调节的参数集。
 
 【定义】
 
@@ -5008,7 +5035,7 @@ mc_h265_fix_qp_params_t
 
 【描述】
 
-定义H265的FixQP控制方式下的可调节的参数集。
+定义H265的FixQp控制方式下的可调节的参数集。
 
 【定义】
 
@@ -5027,7 +5054,7 @@ mc_h265_qp_map_params_t
 
 【描述】
 
-定义H265的QPMAP控制方式下的可调节的参数集。
+定义H265的QpMap控制方式下的可调节的参数集。
 
 【定义】
 
@@ -5045,7 +5072,7 @@ mc_mjpeg_fix_qp_params_t
 
 【描述】
 
-定义MJPEG的FixQP控制方式下的可调节的参数集。
+定义MJPEG的FixQp控制方式下的可调节的参数集。
 
 【定义】
 
@@ -5991,8 +6018,8 @@ hb_s32 hb_mm_mr_get_default_context(media_recorder_context_t \*context)
             return -1;
         }
     
-        mr_ret = hb_mm_mr_set_camera(recorderCtx, mr_ctx->pipeline,
-                    mr_ctx->channel_id);
+        mr_ret = hb_mm_mr_set_camera_pym(recorderCtx, mr_ctx->pipeline,
+                    mr_ctx->channel_id, PYM_SRC_DATA);
         if (mr_ret) {
             hb_mm_mr_release(recorderCtx);
             printf("%s Failed to set camera.\n", TAG);
@@ -6407,7 +6434,7 @@ pipeline, hb_s32 channel_port_id)
 
 【示例代码】
 
-参考 :ref:`hb_mm_mr_get_default_context <hb_mm_mr_get_default_context>`
+参考 :ref:`hb_mm_mr_get_mr_video_source_ex <hb_mm_mr_get_mr_video_source_ex>`
 
 hb_mm_mr_set_camera_pym
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

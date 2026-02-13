@@ -17,7 +17,7 @@ Customers can enhance the Lite image based on their own project management and i
 Compilation Description
 ---------------------------------------------------------
 
-Refer to :ref:`MCU complile environment installation illustratation <section-build>`.
+Refer to :doc:`MCU Code Compilation Guide <./j6_sysdev_mcu_0_build_en>`.
 
 Existing Function Description
 --------------------------------------------------------------
@@ -171,6 +171,12 @@ HouseKeeping服务：
     }
 
 This service is critical; its absence will cause issues with Acore's startup.
+
+
+Adding New Functionality
+---------------------------
+
+To add specific functionalities based on a Lite image, you first need to include the relevant function files in the compilation path of the corresponding configuration file, and then invoke the related functional functions.
 
 
 Add files to the compilation path

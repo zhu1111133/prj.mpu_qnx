@@ -46,6 +46,7 @@ public:
 
 public:
     template <typename T>
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool setValue(const T& value)
     {
         /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
@@ -57,6 +58,7 @@ public:
         return true;
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool setValue(Vector<UInt8>& buffer)
     {
         for (auto& item : buffer) {
@@ -103,6 +105,7 @@ public:
 
 protected:
     template <typename T>
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool getValue(T& value)
     {
         if (m_currentIndex >= m_buffer.size()) {
@@ -123,6 +126,7 @@ protected:
         return true;
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool getValue(Vector<UInt8>& buffer, UInt64 len)
     {
         if (m_buffer.size() >= m_currentIndex + len) {

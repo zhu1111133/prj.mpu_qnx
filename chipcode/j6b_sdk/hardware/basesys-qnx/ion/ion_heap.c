@@ -192,7 +192,7 @@ int ion_heap_pages_zero(struct ion_heap *heap, struct page *heap_page, size_t si
 	memset(vaddr, 0, size);
 	munmap(vaddr, size);
 	MEMLOG(TRACE, "%s <%s:%d> Leave ion_heap_pages_zero.\n",
-			TAG, __FUNCTION__, __LINE__, size);
+			TAG, __FUNCTION__, __LINE__);
 	return 0;
 }
 #endif

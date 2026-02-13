@@ -1,0 +1,14 @@
+# hobot optee reefs reinit
+
+[Unit]
+Description=Hobot optee reefs reinit server
+After=hobot-mount.service hobot-crypttab.service
+Wants=hobot-mount.service hobot-crypttab.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hobot-optee-reefs-reinit.sh
+TimeoutStartSec=infinity
+
+[Install]
+WantedBy=multi-user.target

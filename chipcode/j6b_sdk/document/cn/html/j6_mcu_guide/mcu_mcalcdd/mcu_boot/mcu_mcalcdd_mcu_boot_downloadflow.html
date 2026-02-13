@@ -532,6 +532,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -601,12 +608,12 @@
             
   <section id="mcu-boot">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-downloadflow--page-root"><span class="section-number">3.24.4. </span>MCU Boot 启动方式说明<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-downloadflow--page-root" title="Link to this heading">¶</a></h1>
-<p>MCU Boot 支持NonSecure/Secure 两种Boot模式，这两种Boot模式都支持Serial/Flash下载方式，Serial下载方式又可以细分为Uart/Usb两种。本章主要介绍各种启动方式所需镜像，以及具体步骤。</p>
-<p>Boot相关模式、下载方式可参考 <a class="reference internal" href="../../../j6_sysdev/boot/j6_sysdev_boot_bootmode.html"><span class="doc">J6X Boot Mode</span></a></p>
+<p>MCU Boot 支持NonSecure/Secure 两种Boot模式，这两种Boot模式都支持Serial/Flash下载方式，Serial下载方式又可以细分为Uart/CAN两种。本章主要介绍各种启动方式所需镜像，以及具体步骤。
+Boot相关模式、下载方式可参考 <a class="reference internal" href="../../../j6_sysdev/boot/j6_sysdev_boot_bootmode.html"><span class="doc">J6X Boot Mode</span></a></p>
 <p>镜像烧写流程可参考 <a class="reference internal" href="../../../j6_dvb_user/j6_dvb_user_image_burning/index.html"><span class="doc">镜像烧写工具使用</span></a></p>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>如果板子已经烧了ohp，secure启动时需要使用ohp相关镜像。</p>
+<p>如果板子已经烧录ohp，secure启动时需要使用ohp相关镜像。</p>
 </div>
 <section id="serial-uart-nonsecure-boot">
 <span id="id1"></span><h2 id="serial-uart-nonsecure-boot"><span class="section-number">3.24.4.1. </span>Serial Uart NonSecure Boot<a class="headerlink" href="#serial-uart-nonsecure-boot" title="Link to this heading">¶</a></h2>
@@ -625,7 +632,7 @@
 <p>将板子拨码设置Flash NonSecure Boot模式，重启之后就可以通过Flash NonSecure Boot模式启动。</p>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>如果板子已经烧了ohp，使用cmd_load_hsmfw_ohp、hsmfw_se_ohp.pkg、cmd_exit_hsmfw_ohp、hsmrca_ohp.pkg替换
+<p>如果板子已经烧录ohp，使用cmd_load_hsmfw_ohp、hsmfw_se_ohp.pkg、cmd_exit_hsmfw_ohp、hsmrca_ohp.pkg替换
 cmd_load_hsmfw、hsmfw_se.pkg、cmd_exit_hsmfw、hsmrca.pkg文件。</p>
 </div>
 </section>

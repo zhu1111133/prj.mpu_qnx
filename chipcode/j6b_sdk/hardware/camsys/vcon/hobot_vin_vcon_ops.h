@@ -391,6 +391,7 @@ struct vcon_ctx_s {
 	uint32_t          sensor_attached;
 	uint32_t          sensor_index;
 	uint32_t          sensor_start_cnt;
+	osal_mutex_t      start_mutex;
 };
 
 typedef struct vcon_device_s vcon_device_t;

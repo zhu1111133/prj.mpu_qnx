@@ -1,12 +1,12 @@
 Configuration Descriptions
 =====================================================================
 
-This chapter describes all configuration parameters related to the CRC module, including those required by the AUTOSAR CRC module standard and additional configuration options provided by J6 chip features.
-`Crc_PBcfg.h` primarily includes macro switches for all functions and defined symbol names.
+This chapter describes all configuration parameters related to the CRC module, including those required by the AUTOSAR CRC module standard document and those provided by J6 chip features.
+`Crc_PBcfg.h` contains the macro switches for all functions and the defined symbolic names.
 
-Configuration Concept
+Configuration Concepts
 ---------------------------------------------------------------------
-Classification
+Configuration Classes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +------------------+------------------------------------------------+
 |       Item       |                  Description                   |
@@ -26,7 +26,7 @@ Classification
 |                  | or at a later stage.                           |
 +------------------+------------------------------------------------+
 
-Variant
+Variants
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +---------------------+-----------------------------------------------+
 |        Item         |                  Description                  |
@@ -44,7 +44,7 @@ Variant
 |                     | time, Link time and Post-build time.          |
 +---------------------+-----------------------------------------------+
 
-Version Parameter
+Version Parameters
 ---------------------------------------------------------------------
 +-----------------------------------+----------+-------+-----------------------------------------------+
 |               Item                | File     | Value |                     Description               |
@@ -60,7 +60,7 @@ Version Parameter
 | CRC_SW_PATCH_VERSION              | Crc_Hw.c | 0     | Patch  version number of this driver          |
 +-----------------------------------+----------+-------+-----------------------------------------------+
 
-EB Tresos Configurations
+EB Tresos Configuration
 ---------------------------------------------------------------------
 
 +--------------------------------+-----------------------------------------------+
@@ -204,7 +204,7 @@ Parameters: CrcInitValue
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Name**          | CrcInitValue                                                                                     |
 +===================+==================================================================================================+
-| **Description**   | Described the initialization value of the algorithm at the beginning of the CRC calcula.         |
+| **Description**   | Described the initialization value of the algorithm at the beginning of the CRC calculation.     |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+
@@ -222,7 +222,7 @@ Parameters: CrcXorValue
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Name**          | CrcXorValue                                                                                      |
 +===================+==================================================================================================+
-| **Description**   | Described the Xor value used in calculating CRC.                                                 |
+| **Description**   | Describes the XOR value used in CRC calculation.                                                 |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+
@@ -240,7 +240,7 @@ Parameters: CrcInputReflect
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Name**          | CrcInputReflect                                                                                  |
 +===================+==================================================================================================+
-| **Description**   | Described the settings for Crc input reflection.                                                 |
+| **Description**   | Describes the settings for Crc input reflection.                                                 |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+

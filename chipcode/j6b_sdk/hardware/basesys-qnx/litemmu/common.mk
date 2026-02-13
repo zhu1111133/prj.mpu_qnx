@@ -18,7 +18,7 @@ define PINFO
 PINFO DESCRIPTION= Hobot LITEMMU.
 endef
 
-LIBS += drvr of miscfs qh regmap slog2 fusa-driver
+LIBS += drvr of miscfs qh regmap slog2 fusa-driver hb_powman
 NAME=hobot_litemmu
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin

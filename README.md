@@ -80,9 +80,8 @@ No further changes in hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin and hbbin/m
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/enable_bosch_adapter.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/provide_cpj_nissan.patch --whitespace=nowarn
-```
 
-## Viper patches
+```
 Viper patches were provided in these PRs:
 - https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/257
 - https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/261
@@ -98,13 +97,9 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_lib
 Arch patches are provided in these PRs:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/484<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/485<br>
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/530<br>
 ```
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_qnx_hang_fix.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk/hardware/camsys/ sdk_patches/arch_patches/0001-feat-isp-RAT-10032-Optimize-Power-Bist-
-memory.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk/hardware/basesys-qnx/ sdk_patches/arch_patches/arch_ram_opt_threadstack.patch
 ```
 ## SECURITY patches
 Security patches were provided in this PR:<br>
@@ -115,7 +110,6 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_key
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/secure_serial_scriptAdoptive_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_custvar_changes.patch --whitespace=nowarn
 ```
-
 ## BSP V2 patches
 Patches are taken from https://inside-docupedia.bosch.com/confluence2/download/attachments/819147757/patchV2.zip?version=1&modificationDate=1763454110000&api=v2 <br>
 Documented here: <br>
@@ -130,12 +124,10 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_temp_mcu_prede
 ## ota patches
 ota patches were provided in this PR:<br>
 https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/pull/139
-https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/pull/605
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
 
 ```sh
-git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
-git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/02_patch_ota_generation_script.patch
-```
 
 ## BSP V3 patches
 Patches are taken from https://inside-docupedia.bosch.com/confluence2/download/attachments/860724149/V3_patch.zip?version=1&modificationDate=1764317260292&api=v2 <br>
@@ -159,6 +151,7 @@ error: chipcode/j6b_sdk/install/aarch64le/calib/MPC4_OneBoxIntrinsicCalibration.
 
 Resolved by using file from https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/tree/release_0.6.0_sdk_for_BSP_V3
 https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/3afe07c6f9b1bfba2aa1e6c6abde5490b641bf9c/install/aarch64le/calib/MPC4_OneBoxIntrinsicCalibration.bin
+```
 
 ## Further INT patch
 ```sh
@@ -167,7 +160,6 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/adapt_qnx_toolcha
 
 ## Further Viper patch
 details see https://rb-tracker.bosch.com/tracker08/browse/MPCGIV-6470?focusedId=10300652&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-10300652
-
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/cim_fix.patch
 
@@ -219,43 +211,22 @@ source /opt/python/conan1/bin/activate
 #### cpj_byd variant
 Compile in devcontainer and build SW from root
 
-```
+```sh
 ./build.sh -P cpj_byd
 ```
 
 #### cpj_ghac variant
 Compile in devcontainer and build SW from root
 
-```
+```sh
 ./build.sh -P cpj_ghac
-```
-
-#### cpj_gwm variant
-Compile in devcontainer and build SW from root
-
-```
-./build.sh -P cpj_gwm
-```
-
-#### cpj_jetour variant
-Compile in devcontainer and build SW from root
-
-```
-./build.sh -P cpj_jetour
 ```
 
 #### cpj_chery variant
 Compile in devcontainer and build SW from root
 
-```
+```sh
 ./build.sh -P cpj_chery
-```
-
-#### cpj_isuzu variant
-Compile in devcontainer and build SW from root
-
-```
-./build.sh -P cpj_isuzu
 ```
 
 # To build SDK compilation (executing from root of repository)
@@ -302,10 +273,10 @@ MPU unit test framework
 =======================
   Unit test build and execution for gcc on PC
    ```sh
-   conan install . -pr:h tools/conan/profiles/ut_gcc_ppj_fvg4 --build=missing
-   cmake --preset ut_gcc_ppj_fvg4
-   cmake --build --preset ut_gcc_ppj_fvg4 --target mpc4_mcu_app_all_unit_tests
-   cmake --build --preset ut_gcc_ppj_fvg4 --target test
+   conan install . -pr:h tools/conan/profiles/ut_gcc --build=missing
+   cmake --preset ut_gcc
+   cmake --build --preset ut_gcc --target mpc4_mcu_app_all_unit_tests
+   cmake --build --preset ut_gcc --target test
    ```
 
   Coco and unit test build and execution for gcc on PC
@@ -315,9 +286,7 @@ MPU unit test framework
    cmake --build --preset coco_gcc --target mpc4_mcu_app_all_unit_tests
    cmake --build --preset coco_gcc --target test
    ```
-
   Doxygen build and execution on PC
-
    ```sh
    conan install . -pr:h tools/conan/profiles/doxygen_ppj_fvg4 --build=missing
    cmake --preset doxygen_ppj_fvg4

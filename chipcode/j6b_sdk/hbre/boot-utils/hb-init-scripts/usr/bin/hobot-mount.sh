@@ -98,10 +98,12 @@ IFS=$IFSOLD
 
 mount -a --fstab /etc/hb-target-fstab
 
-if [ ! -d "/userdata/data" ]; then
-	mkdir -p /userdata/data
+if [ -d "/userdata" ]; then
+	if [ ! -d "/userdata/data" ]; then
+		mkdir -p /userdata/data
+	fi
+	ln -sf /userdata/data /
 fi
-ln -s /userdata/data /
 
 # set init selinux file context for rw partitions
 if [ -f "/sys/class/boardinfo/soc_name" ]; then

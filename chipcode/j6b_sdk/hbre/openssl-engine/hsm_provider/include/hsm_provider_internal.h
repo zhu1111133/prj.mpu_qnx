@@ -104,7 +104,7 @@
 #define KEY_SIZE_192BIT		24U		/**< key size 192 bits */
 #define KEY_SIZE_256BIT		32U		/**< key size 256 bits */
 
-#define HSM_MAC_FIINAL_OUT_LENGTH 64  /**< hsm povider mac final length */
+#define HSM_MAC_FIINAL_OUT_LENGTH 64  /**< hsm provider mac final length */
 
 /**
  * @struct HSM_PROVIDER_CTX

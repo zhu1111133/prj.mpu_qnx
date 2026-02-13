@@ -51,6 +51,12 @@ config IORETENTION
 	help
 		Support ddr ioretention
 
+config ONLY_IORETENTION
+	bool "only support ioretention"
+	default n
+	help
+		Only support ddr ioretention
+
 config SSMOD
 	bool "enable ssmod"
 	default n
@@ -154,28 +160,22 @@ config TRAIN_MSG_LOG_LEVEL
 		1 means DETAILED_DEBUG
 		2 means MAX_DETAILED_DEBUG
 
-config DDR_CHECK
-	bool "whether check ddr"
+config REWRITE_MICRON_DRAM_MEM_SPACE
+	bool "rewrite micron dram mem space when boot up"
 	default n
 	help
-		Check whole ddr when caller want to check ddr
+		Rewrite micron dram mem space when boot up
+endmenu
 
-config DDR_CHECK_MAX_FAIL_CNT
-	int "max fail count of ddr check"
-	depends on DDR_CHECK
-	range 1 15
-	default 3
+config ASILD_REGION_SIZE
+	hex "define size of asild region"
+	default 0x0
+	depends on SIGIB
 	help
-		Max fail count of ddr check, if exceed this count, system will
-		call callback function to handle this error.
+		On the SIGIB platform, the range of ASILD memory in use needs to be cleared to 0.
+		This option defines the size of the ASILD memory range being used.
 
-config DDR_CHECK_RANGE_NUM
-	int "Divide the memory space into N parts for detection"
-	depends on DDR_CHECK
-	range 1 128
-	default 16
-	help
-		Divide the memory space into N partitions for detection.
-		A partition is aligned to 1MB.
+menu "Phy"
+	source "drivers/ddr/phy/Kconfig"
 endmenu
 

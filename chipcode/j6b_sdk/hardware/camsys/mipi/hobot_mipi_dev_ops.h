@@ -30,7 +30,7 @@
 /* mipi dev user struct */
 struct mipi_dev_user_s {
 	osal_mutex_t      open_mutex;
-	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],   ## violation reason 5_7_violation
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],   ## violation reason SYSSW_V_5.7_01
 	osal_mutex_t      mutex;
 	uint32_t          open_cnt;
 	uint32_t          init_cnt;
@@ -45,7 +45,7 @@ struct mipi_dev_user_s {
 struct mipi_mdev_s {
 	int32_t port;
 	struct os_dev               osdev;
-	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],   ## violation reason 5_7_violation
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],   ## violation reason SYSSW_V_5.7_01
 	struct mipi_dev_user_s      user;
 };
 

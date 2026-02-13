@@ -33,7 +33,7 @@ typedef struct pipe_info_s {
 	int32_t pipe_vc_arry[LINK_MAX][VC_MAX];
 	uint32_t pdata[LINK_MAX][SETTING_SIZE];
 	uint32_t setting_size[LINK_MAX];
-// coverity[misra_c_2012_rule_5_6_violation:SUPPRESS]
+// coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 }pipe_info_t;
 
 
@@ -72,9 +72,9 @@ static int32_t max96714_get_deserial_link_info(deserial_info_t *deserial_if,
 	for (i = 0; i < LINK_MAX; i++) {
 		if (deserial_if->sensor_info[i] != NULL) {
 			if (((sensor_info_t *)(deserial_if->sensor_info[i]))->sensor_ops != NULL) {
-                                // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-                                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-                                // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+				// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+				// coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+				// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 				tmp |= (1 << SENSOR_INFO(i)->deserial_port);
 				ret = vin_sensor_emode_parse(SENSOR_INFO(i), 'D');
 				if (ret < 0) {
@@ -94,9 +94,9 @@ static int32_t max96714_get_deserial_link_info(deserial_info_t *deserial_if,
 			}
 			pipe_info->pipe_num++;
 		} else if (deserial_if->port_desp[i] != NULL) {
-                        // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+			// coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			tmp |= (1 << i);
 			ret = vin_string_parse(deserial_if->port_desp[i], 'D');
 			if (ret < 0) {
@@ -131,7 +131,7 @@ static void max96714_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe
 	for (i = 0; i < LINK_MAX; i ++) {
 		if (deserial_if->sensor_info[i] != NULL) {
 			link_vc_arry[i][0] = vc++;
-                        // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
+			// coverity[misra_c_2012_rule_12_2_violation:SUPPRESS],, ## violation reason SYSSW_V_12.2_01
 			if (SENSOR_INFO(i)->config_index & BIT(B_DUAL_ROI))
 				link_vc_arry[i][1] = vc++;
 			else
@@ -141,9 +141,9 @@ static void max96714_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe
 		if (deserial_if->port_desp[i] != NULL) {
 			link_vc_arry[i][0] = vc++;
 			ret = vin_string_parse(deserial_if->port_desp[i], PDESP_F_SEN_CONFIG_INDEX);
-            // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
-            // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
-            // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
+            // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
+            // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+            // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
             if ((ret >= 0) && (ret & BIT(B_DUAL_ROI)))
 				link_vc_arry[i][1] = vc++;
 			else
@@ -181,7 +181,7 @@ static int32_t max96714_change_pipe_setting(uint32_t *pdata, pipe_info_t *pipe_i
 	return 0;
 }
 
-// coverity[HIS_metric_violation:SUPPRESS]
+// coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t max96714_get_pipe_setting(pipe_info_t *pipe_info)
 {
 	int32_t ret = RET_OK;
@@ -419,7 +419,7 @@ static int32_t max96714_trig_mode_config(deserial_info_t *deserial_if, uint8_t d
 	reg_addr = (uint16_t)(REG_ADDR_GPIO((uint16_t)gpio_index));
 	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg_addr, val);
 	if (ret < 0) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
 			slave_addr,
 			GPIO_BASE_REG + (gpio_index * 3U),
@@ -500,8 +500,8 @@ static int32_t max96714_diag_mode_config(deserial_info_t *deserial_if, uint8_t d
 		slave_addr, deserial_link, gpio_index, reg_addr, val);
 	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg_addr, val);
 	if (ret < 0) {
-                // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
 			slave_addr,
 			GPIO_BASE_REG + (gpio_index * 3),
@@ -702,7 +702,7 @@ static int32_t data_intf_init(deserial_info_t *deserial_if, pipe_info_t *pipe_in
 		deserial_if->index, deserial_if->deserial_name,
 		pipe_info->pipe_num, pipe_info->pipe_config_index, *intf_init);
 	for (i = 0; i < (uint32_t)LINK_MAX; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		if (pipe_info->pipe_config_index & BIT(i)) {
 			desport = (int32_t)i;
 		} else {
@@ -1793,8 +1793,8 @@ static int32_t deserializer_diag_nodes_init(deserial_info_t *max96714_info)
 }
 #endif  //  #ifdef CAM_DIAG
 
-// coverity[misra_c_2012_rule_2_2_violation:SUPPRESS]
-// coverity[misra_c_2012_rule_8_4_violation:SUPPRESS]
+// coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+// coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 DESERIAL_MAX_MODULE(max96714, max96714_link_enable, NULL, max96714_mfp_cfg, max96714_get_pipe_info);
 deserial_module_t max96714 = {
 	.module = DESERIAL_MNAME(max96714),

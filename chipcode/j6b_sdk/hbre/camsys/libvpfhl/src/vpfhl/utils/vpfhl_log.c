@@ -11,13 +11,13 @@
 #include "vpfhl_log.h"
 #include "hb_camsys_osal.h"
 
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define android_printLog_dbg(fmt, ...) android_printLog(3, NULL, fmt, ##__VA_ARGS__)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define android_printLog_info(fmt, ...) android_printLog(4, NULL, fmt, ##__VA_ARGS__)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define android_printLog_warn(fmt, ...) android_printLog(5, NULL, fmt, ##__VA_ARGS__)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define android_printLog_err(fmt, ...) android_printLog(6, NULL, fmt, ##__VA_ARGS__)
 
 #define MAX_VPFHL_PRINT_LENGTH 512 /**< max vpfhl print length  @NO{S09E05C02U} */

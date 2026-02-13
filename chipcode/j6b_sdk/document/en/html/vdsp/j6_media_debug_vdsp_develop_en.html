@@ -234,6 +234,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
       
     
@@ -433,12 +440,12 @@
 <h2 id="cpu-side-development"><span class="section-number">1.1. </span>CPU-side Development<a class="headerlink" href="#cpu-side-development" title="Link to this heading">¶</a></h2>
 <section id="image-loading-and-unloading">
 <h3 id="image-loading-and-unloading"><span class="section-number">1.1.1. </span>Image Loading and Unloading<a class="headerlink" href="#image-loading-and-unloading" title="Link to this heading">¶</a></h3>
-<p>By default, the J6X system does not start VDSP FW (Firmware) during startup. Users must manually load and unload the firmware using the following commands:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"firmware path"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
+<p>J6X vdsp core0 and vdsp core1 share one firmware, and the default name is vdsp0. By default, the J6X system does not start VDSP FW (Firmware) during startup. Users must manually load and unload the firmware using the following commands:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span>&lt;firmware<span class="w"> </span>path&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
 
 <span class="c1">#J6X VDSP0</span>
 <span class="c1"># Set VDSP0 FW name:</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"firmware name"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/firmware
+<span class="nb">echo</span><span class="w"> </span>&lt;firmware<span class="w"> </span>name&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/firmware
 <span class="c1">#Load VDSP0 FW:</span>
 <span class="nb">echo</span><span class="w"> </span>start<span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state
 <span class="c1">#Unload VDSP0 FW:</span>
@@ -446,19 +453,19 @@
 </pre></div>
 </div>
 <p>The user can modify the FW path using the following command (must be an absolute path):</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"firmware path"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span>&lt;firmware<span class="w"> </span>path&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
 </pre></div>
 </div>
 <p>Users can make adjustments based on their custom FW names before loading:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#J6X VDSP0</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"firmware name"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/firmware
+<span class="nb">echo</span><span class="w"> </span>&lt;firmware<span class="w"> </span>name&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/firmware
 </pre></div>
 </div>
 <p>Users need to modify the original image and configure init.rc, and the VDSP image will be automatically loaded by the init process after the kernel starts.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#First, copy the compiled FW image (such as vdsp0) to the /userdata directory.</span>
-<span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"firmware path"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
+<span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span>&lt;firmware<span class="w"> </span>path&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
 <span class="c1">#J6X VDSP0</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"firmware name"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/firmware
+<span class="nb">echo</span><span class="w"> </span>&lt;firmware<span class="w"> </span>name&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/firmware
 <span class="nb">echo</span><span class="w"> </span>start<span class="w"> </span>&gt;<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state
 </pre></div>
 </div>
@@ -560,19 +567,8 @@ cat<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state<span class="w
 <td><p>hb_vdsp_mgr.h</p></td>
 <td><p>libvdsp.so</p></td>
 </tr>
-<tr class="row-odd"><td><p>hb_vdsp_mmu_map</p></td>
-<td><p>SMMU mapping.</p></td>
-<td><p>hb_vdsp_mgr.h</p></td>
-<td><p>libvdsp.so</p></td>
-</tr>
-<tr class="row-even"><td><p>hb_vdsp_mmu_unmap</p></td>
-<td><p>SMMU unmapping.</p></td>
-<td><p>hb_vdsp_mgr.h</p></td>
-<td><p>libvdsp.so</p></td>
-</tr>
 </tbody>
 </table>
-<p>The hb_vdsp_get_status interface does not support concurrent use of multiple processes and multiple threads.</p>
 </section>
 <section id="message-connection-and-transmission">
 <h3 id="message-connection-and-transmission"><span class="section-number">1.1.3. </span>Message Connection and Transmission<a class="headerlink" href="#message-connection-and-transmission" title="Link to this heading">¶</a></h3>
@@ -694,14 +690,20 @@ By Default</p></th>
 <section id="vdsp-development-environment-setup-and-compilation">
 <h3 id="vdsp-development-environment-setup-and-compilation"><span class="section-number">1.2.1. </span>VDSP Development Environment Setup and Compilation<a class="headerlink" href="#vdsp-development-environment-setup-and-compilation" title="Link to this heading">¶</a></h3>
 <p>The steps for obtaining the code are as follows:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="w"> </span>First,<span class="w"> </span>obtain<span class="w"> </span>the<span class="w"> </span>release<span class="w"> </span>package<span class="w"> </span>and<span class="w"> </span>confirm<span class="w"> </span>that<span class="w"> </span>the<span class="w"> </span>VDSP<span class="w"> </span><span class="nb">source</span><span class="w"> </span>code<span class="w"> </span>is<span class="w"> </span>included<span class="w"> </span>after<span class="w"> </span>extraction.
-<span class="o">(</span><span class="m">2</span><span class="o">)</span><span class="w"> </span>The<span class="w"> </span>VDSP<span class="w"> </span><span class="nb">source</span><span class="w"> </span>code<span class="w"> </span>can<span class="w"> </span>be<span class="w"> </span>found<span class="w"> </span>under<span class="w"> </span>the<span class="w"> </span>vdsp<span class="w"> </span>directory.
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(1) First, obtain the release package and confirm that the VDSP source code is included after extraction.
+(2) The VDSP source code can be found under the vdsp directory.
+</pre></div>
+</div>
+<p>The way to obtain the DSP toolkit is as follows:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(1) The customer applies to the Horizon customer representative for the DSP toolkit.
+(2) After the internal application by the Horizon customer representative is approved, the DSP toolkit will be released to the customer.
+(3) The DSP tools and manuals mentioned in this document are all released through toolkits.
 </pre></div>
 </div>
 <p>Xtensa Xplorer is an IDE (integrated development environment) for VDSP provided by Cadence. Users can use this IDE to perform code development, compilation, debugging, software analysis, performance analysis, and more. Xtensa Xplorer supports both Windows and Linux environments, and users can choose based on their needs. For environment setup, refer to <a class="reference internal" href="../pc_tools/vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_en.html#xplorer-guide"><span class="std std-ref">Xplorer Installation</span></a>. For external API documentation, refer to <a class="reference internal" href="../api/basic_api/api_basic_VDSP_en.html"><span class="doc">VDSP Interface Description</span></a>.</p>
 <p>Development is also supported in the Linux environment. After obtaining the source code, follow the steps below to compile:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>vdsp_fw
-<span class="o">(</span><span class="m">2</span><span class="o">)</span><span class="w"> </span>bash<span class="w"> </span>make.sh
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(1) cd vdsp_fw
+(2) bash make.sh
 </pre></div>
 </div>
 <p>The static library is generated in the library directory</p>
@@ -763,7 +765,7 @@ By Default</p></th>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

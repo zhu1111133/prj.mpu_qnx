@@ -65,7 +65,7 @@
     <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
-    <link rel="next" title="3.17.3. 配置文档" href="mcu_mcallcdd_pvt_2_configuration.html" />
+    <link rel="next" title="3.17.3. 配置说明" href="mcu_mcallcdd_pvt_2_configuration.html" />
     <link rel="prev" title="3.17.1. 简介" href="mcu_mcallcdd_pvt_0_introduction.html" />
   
    
@@ -418,7 +418,7 @@
     <li class="md-nav__item">
     
     
-      <a href="mcu_mcallcdd_pvt_2_configuration.html" class="md-nav__link">3.17.3. 配置文档</a>
+      <a href="mcu_mcallcdd_pvt_2_configuration.html" class="md-nav__link">3.17.3. 配置说明</a>
       
     
     </li>
@@ -516,6 +516,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -646,12 +653,12 @@
 </section>
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.17.2.4. </span>描述<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<p>PVT子系统属于 CDD 模块，获取SoC内不同点位的温度和电压等基本物理指标，地平线当前的PVT子系统提供：</p>
+<p>PVT子系统属于 CDD 模块，可以获取SoC内不同点位的温度和电压等基本物理指标，地平线当前的PVT子系统提供：</p>
 <ol class="arabic simple">
 <li><p>Temperature Sensor和Voltage Sensor的数据获取。</p></li>
 <li><p>部分sensor阈值配置，包括软件alarm和硬件alarm。</p></li>
 </ol>
-<img alt="../../../_images/J6B_PVT.png" class="align-center" src="../../../_images/J6B_PVT.png"/>
+<img alt="../../../_images/J6B_PVT1.png" class="align-center" src="../../../_images/J6B_PVT1.png"/>
 <section id="id7">
 <h3 id="id7"><span class="section-number">3.17.2.4.1. </span>传感器说明<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <p>温度数值单位：m℃</p>
@@ -780,17 +787,25 @@ pvtread<span class="w"> </span>0x41000100<span class="w"> </span>//<span class="
 <div><p>针对HighHyst和LowHyst，地平线在EB工程中提供了默认值。</p>
 <p>实际监测机制（例如Rising Alarm），只有温度值从小于HighHyst，到最终大于HighAlarm，才能触发硬件alarm。</p>
 </div></blockquote>
-<img alt="../../../_images/image149.png" class="align-center" src="../../../_images/image149.png"/>
+<img alt="../../../_images/image137.png" class="align-center" src="../../../_images/image137.png"/>
 </section>
 <section id="id9">
 <h3 id="id9"><span class="section-number">3.17.2.4.4. </span>软件Alarm<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <p>软件alarm是在硬件alarm基础上，为了提早发现温度电压异常，而设置的方案。</p>
 <p>MCU侧会在一个周期Task检查温度与电压，详见集成指导章节。</p>
-<img alt="../../../_images/image228.png" class="align-center" src="../../../_images/image228.png"/>
+<img alt="../../../_images/image219.png" class="align-center" src="../../../_images/image219.png"/>
 </section>
 <section id="id10">
 <h3 id="id10"><span class="section-number">3.17.2.4.5. </span>电压阈值配置<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
-<p>Base代表监测节点的电压理论值，电压阈值是偏移百分比。其中：</p>
+<ul class="simple">
+<li><p>Base           (监测节点的电压理论值)</p></li>
+<li><p>HighAlarm      (硬件最大电压告警偏移百分数)</p></li>
+<li><p>HighHyst       (硬件最大电压告警防抖百分数)</p></li>
+<li><p>LowAlarm       (硬件最小电压告警偏移百分数)</p></li>
+<li><p>LowHyst        (硬件最小电压告警防抖百分数)</p></li>
+<li><p>HighSoft       (软件最大电压告警偏移百分数)</p></li>
+<li><p>LowSoft        (软件最小电压告警偏移百分数)</p></li>
+</ul>
 <ol class="arabic">
 <li><p>HighAlarm一般是芯片正常工作可承受的最大电压上偏，HighHyst代表最大上偏防抖线；LowAlarm与LowHyst对应的下偏同理。</p>
 <blockquote>
@@ -803,18 +818,17 @@ pvtread<span class="w"> </span>0x41000100<span class="w"> </span>//<span class="
 </div></blockquote>
 </li>
 </ol>
-<ul class="simple">
-<li><p>Base</p></li>
-<li><p>HighAlarm</p></li>
-<li><p>HighHyst</p></li>
-<li><p>LowAlarm</p></li>
-<li><p>LowHyst</p></li>
-<li><p>HighSoft</p></li>
-<li><p>LowSoft</p></li>
-</ul>
 </section>
 <section id="id11">
 <h3 id="id11"><span class="section-number">3.17.2.4.6. </span>温度阈值配置<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>HighAlarm      (硬件最大温度告警值)</p></li>
+<li><p>HighHyst       (硬件最大温度告警防抖值)</p></li>
+<li><p>LowAlarm       (硬件最小温度告警值)</p></li>
+<li><p>LowHyst        (硬件最小温度告警防抖值)</p></li>
+<li><p>HighSoft       (软件最大温度告警值)</p></li>
+<li><p>LowSoft        (软件最小温度告警值)</p></li>
+</ul>
 <ol class="arabic">
 <li><p>HighAlarm一般是芯片正常工作可承受的温度上限，HighHyst代表温度上限告警防抖线。LowAlarm与LowHyst对应的低温同理。</p>
 <blockquote>
@@ -827,14 +841,6 @@ pvtread<span class="w"> </span>0x41000100<span class="w"> </span>//<span class="
 </div></blockquote>
 </li>
 </ol>
-<ul class="simple">
-<li><p>HighAlarm</p></li>
-<li><p>HighHyst</p></li>
-<li><p>LowAlarm</p></li>
-<li><p>LowHyst</p></li>
-<li><p>HighSoft</p></li>
-<li><p>LowSoft</p></li>
-</ul>
 </section>
 </section>
 </section>
@@ -863,12 +869,12 @@ pvtread<span class="w"> </span>0x41000100<span class="w"> </span>//<span class="
             </a>
           
           
-            <a href="mcu_mcallcdd_pvt_2_configuration.html" title="3.17.3. 配置文档"
+            <a href="mcu_mcallcdd_pvt_2_configuration.html" title="3.17.3. 配置说明"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.17.3. </span>配置文档 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.17.3. </span>配置说明 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

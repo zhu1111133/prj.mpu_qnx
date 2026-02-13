@@ -13,16 +13,15 @@ Hardware Behavior
 ---------------------------------------------------------------------------------
 
 1. After MCU power-on, all regions in each Firewall default to allowing secure master read/write access; non-secure masters have no access.
-2. By default, all Firewall masters on the MCU side are remapped to ID31. **To control the access permissions of a specific master individually, it must first be remapped to a new and unique Remap_ID.**
-3. During MCU boot code execution, each master in the MCU domain is set as a secure master, thus allowing default access to MCU address space.
-4. During Acore's boot process, it operates as a secure master in BL31/UBoot, and becomes a non-secure master after entering the kernel.
-5. Firewall region start and end addresses must be aligned to 4KB. The protected range is [start, end + 4KB). Here, `start` and `end` are values read from the region registers. **Note that when determining the protected range, the hardware internally adds 4KB to the end address.**
-6. A master accessing an address may pass through multiple Firewalls. If any of them fails the permission check for that master, access is denied.
-7. If a master is a secure master, only its read-write permissions are checked. If it's a non-secure master, both its own read-write permissions and the non-secure access permissions of the corresponding region must be verified.
-8. If two regions overlap in configuration, the overlapping address space is subject to the **stricter** of the two permission sets. For example, read-write vs. read-only results in read-only.
-9. A region register in a Firewall can be locked individually, or the entire Firewall register set can be locked. The former is immutable unless reset; the latter can be unlocked via API.
+2. By default, all Firewall masters on the MCU side are remapped to ID31. To control the access permissions of a specific master individually, it must first be remapped to a new and unique Remap_ID.
+3. During Acore's boot process, it operates as a secure master in BL31/UBoot, and becomes a non-secure master after entering the kernel.
+4. Firewall region start and end addresses must be aligned to 4KB and whole length must be multiples of 4K. The protected range is [start, end + 4KB). Here, start and end are values read from the region registers. 
+5. A master accessing an address may pass through multiple Firewalls. If any of them fails the permission check for that master, access is denied.
+6. If a master is a secure master, only its read-write permissions are checked. If it's a non-secure master, both its own read-write permissions and the non-secure access permissions of the corresponding region must be verified.
+7. If two regions overlap in configuration, the overlapping address space is subject to the stricter of the two permission sets. For example, read-write vs. read-only results in read-only.
+8. A region register in a Firewall can be locked individually, or the entire Firewall register set can be locked. The former is immutable unless reset; the latter can be unlocked via API.
 
-In practice, an access that fails permission checks is called a **violation**.
+In practice, an access that fails permission checks is called a violation.
 When an AXI Firewall detects a violation, it triggers a FUSA interrupt without raising an exception.
 When an AHB/APB Firewall detects a violation, it triggers a FUSA interrupt and raises an exception.
 
@@ -31,10 +30,10 @@ Software Behavior
 
 In Horizon's software, Firewall is configured before the OS boots, with the following access rules:
 
-1. For SRAM storing MCU code/data: Acore can **read**, but **not write**.
-2. For shared SRAM between MCU and Acore: Acore can **read and write**.
-3. Other memory regions: Acore **cannot access** them after entering the kernel.
-4. MCU has **read-write** access to all SRAM regions in the Firewall configuration.
+1. For address storing MCU code/data: Acore can read, but not write.
+2. For shared space between MCU and Acore: Acore can read and write.
+3. MCU registers space: Acore cannot access them after entering the kernel.
+4. MCU master has read and write access to all MCU space.
 
 
 API Description
@@ -47,7 +46,7 @@ For APB/AHB Firewalls: Only permissions are configured (start/end addresses are 
 
 .. attention::
 
-    Addresses like `SRAM_START_ADDR` come from the linker script. If the start address already meets the alignment requirement, no adjustment is needed.
+    Addresses like SRAM_START_ADDR come from the linker script. If the start address already meets the alignment requirement, no adjustment is needed.
 
 Typical configuration process:
 
@@ -139,8 +138,8 @@ A region configuration can also be completed with a single function call:
 
 Comparison between the two approaches:
 
-1. The `Firewall_ConfigureRegion` interface sets up an entire region at once, but the read/write and non-secure permissions are raw bit fields, which require understanding of each bit's meaning.
-2. Using individual APIs allows fine-grained control of each setting (start/end address, master’s read/write access), but requires more function calls.
+1. The Firewall_ConfigureRegion interface sets up an entire region at once, but the read/write and non-secure permissions are raw bit fields, which require understanding of each bit's meaning.
+2. Using individual APIs allows fine-grained control of each setting (start/end address, master's read/write access), but requires more function calls.
 
 Both methods achieve the same result. Use based on familiarity. The first method is recommended, as bit-level mistakes are easy to make with the second. The second is useful when multiple regions share the same settings.
 
@@ -159,8 +158,7 @@ Common Issues
 
 3. Manually verify Firewall configuration:
     - Use Horizon's chip documentation to compare register values directly.
-    - Use `Firewall_DumpRegister` API to dump register values and consult Horizon engineers.
+    - Use Firewall_DumpRegister API to dump register values.
 
 4. Modify Firewall register configuration at runtime:
-    - It's difficult to predict what issues might occur if accesses happen during the Firewall configuration update process.
-    - Consider whether this is necessary and if alternative debugging methods can be used.
+    - will cause system unexpected error.

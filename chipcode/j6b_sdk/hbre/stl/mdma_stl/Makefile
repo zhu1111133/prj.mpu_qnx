@@ -1,3 +1,4 @@
+ifdef KERNEL_VER
 OUT_DIR = ${MODULE_OUT_DIR}/mdma_stl
 
 .PHONY: all clean
@@ -67,3 +68,6 @@ clean:
 	rm -rf ${MODULE_OUT_DIR}/*
 	rm -f ${PRODUCT_DEB_DIR}/*/${MODULE_NAME}*.deb
 	rm -f ${PRODUCT_DEB_DIR}/*/${MODULE_NAME}*.tar.xz
+else
+include Makefile.qnx
+endif

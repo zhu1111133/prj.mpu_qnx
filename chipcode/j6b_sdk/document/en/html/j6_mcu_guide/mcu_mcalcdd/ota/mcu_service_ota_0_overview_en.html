@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.26. </span>OTA User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -414,7 +414,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -458,7 +458,7 @@
     <li class="md-nav__item">
     
     
-      <a href="mcu_service_ota_2_integration_en.html" class="md-nav__link">3.26.3. Integrated Guidance</a>
+      <a href="mcu_service_ota_2_integration_en.html" class="md-nav__link">3.26.3. Integration Guide</a>
       
     
     </li>
@@ -481,7 +481,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -493,6 +493,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -571,8 +578,8 @@
             
   <section id="introduction">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-0-overview-en--page-root"><span class="section-number">3.26.1. </span>Introduction<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-0-overview-en--page-root" title="Link to this heading">¶</a></h1>
-<p>This document aims to provide relevant information about the MCU-side OTA service, including its functions, integration guidance, and main process description.</p>
-<p>Since all flash operations need to be executed on the MCU side, the MCU-side OTA service mainly performs the read, write, and erase operations for the flash during OTA upgrades initiated by the Acore, and returns the results to the Acore via IPC. This is applicable to the Horizon J6X chip.</p>
+<p>This document aims to provide relevant information about the MCU-side OTA Service, including its functions, integration guidance, and main process description.</p>
+<p>Since all flash operations need to be executed on the MCU side, the MCU-side OTA Service mainly performs the read, write, and erase operations for the flash during OTA upgrades initiated by the Acore, and returns the results to the Acore via IPC. This is applicable to the Horizon J6X chip platform.</p>
 <section id="scope">
 <h2 id="scope"><span class="section-number">3.26.1.1. </span>Scope<a class="headerlink" href="#scope" title="Link to this heading">¶</a></h2>
 <p>This document mainly describes the following contents related to MCU-side OTA:</p>
@@ -584,7 +591,7 @@
 </section>
 <section id="acore-side-ota-related-description">
 <h2 id="acore-side-ota-related-description"><span class="section-number">3.26.1.2. </span>Acore Side OTA-related Description<a class="headerlink" href="#acore-side-ota-related-description" title="Link to this heading">¶</a></h2>
-<p>For detailed information about the Acore side OTA, see <a class="reference internal" href="../../../j6_sysdev/ota/j6_sysdev_ota_introduction_en.html"><span class="doc">J6X OTA</span></a>.</p>
+<p>For detailed information about the Acore side OTA, see <a class="reference internal" href="../../../j6_sysdev/ota/j6_sysdev_ota_introduction_en.html"><span class="doc">J6X OTA Introduction</span></a>.</p>
 </section>
 </section>
 
@@ -635,7 +642,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

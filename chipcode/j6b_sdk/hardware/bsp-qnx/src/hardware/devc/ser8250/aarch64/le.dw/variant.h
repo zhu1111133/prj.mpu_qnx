@@ -34,6 +34,8 @@
 
 #define REG_DLF                     (0xC0 >> 2)
 #define DLF_SIZE                    (6)
+
+#define UART_LSR_BOTH_EMPTY			(LSR_TXRDY | LSR_TSRE)
 typedef struct {
     dma_functions_t     dma_funcs;
     dma_attach_flags    dma_flags;
@@ -67,6 +69,7 @@ typedef struct dev_8250 {
 	struct _pulse pulse;
 	int chid;
 	unsigned dma_channel;
+	bool disable_baud_set;
 
 } DEV_8250_DW;
 

@@ -235,6 +235,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -295,7 +302,7 @@
         </li>
         <li class="md-nav__item"><a href="#id2" class="md-nav__link">4.8. VDSP在运行过程中出现卡住问题</a>
         </li>
-        <li class="md-nav__item"><a href="#simseg" class="md-nav__link">4.9. 使用sim软仿时出现seg段溢出问题</a>
+        <li class="md-nav__item"><a href="#simseg-vq8" class="md-nav__link">4.9. 使用sim软仿时出现seg段溢出问题（以VQ8为例）</a>
         </li>
         <li class="md-nav__item"><a href="#idma" class="md-nav__link">4.10. Idma搬运过程中出现异常停止问题</a>
         </li>
@@ -375,7 +382,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#simseg" class="md-nav__link">4.9. 使用sim软仿时出现seg段溢出问题</a>
+      <a href="#simseg-vq8" class="md-nav__link">4.9. 使用sim软仿时出现seg段溢出问题（以VQ8为例）</a>
       
     
     </li>
@@ -485,7 +492,7 @@
         </li>
         <li class="md-nav__item"><a href="#id2" class="md-nav__link">4.8. VDSP在运行过程中出现卡住问题</a>
         </li>
-        <li class="md-nav__item"><a href="#simseg" class="md-nav__link">4.9. 使用sim软仿时出现seg段溢出问题</a>
+        <li class="md-nav__item"><a href="#simseg-vq8" class="md-nav__link">4.9. 使用sim软仿时出现seg段溢出问题（以VQ8为例）</a>
         </li>
         <li class="md-nav__item"><a href="#idma" class="md-nav__link">4.10. Idma搬运过程中出现异常停止问题</a>
         </li>
@@ -565,8 +572,8 @@
 <p>（3）（int16_t *）类型的变量指针的地址需要二字节对齐</p>
 <p>确认在中断handler是否使用了标准C库的printf等函数，目前中断handler不支持使用。</p>
 </section>
-<section id="simseg">
-<h2 id="simseg"><span class="section-number">4.9. </span>使用sim软仿时出现seg段溢出问题<a class="headerlink" href="#simseg" title="Link to this heading">¶</a></h2>
+<section id="simseg-vq8">
+<h2 id="simseg-vq8"><span class="section-number">4.9. </span>使用sim软仿时出现seg段溢出问题（以VQ8为例）<a class="headerlink" href="#simseg-vq8" title="Link to this heading">¶</a></h2>
 <p>需要更改sim的xmm文件，路径：xtensa/xtensa/XtDevTools/install/builds/RI-2023.11-win32/Vision_Q8/xtensa-elf/lib/sim/memmap.xmm，
 将相应的溢出段的值改大，在xplorer下打开cmd：</p>
 <img alt="" class="align-center" src="../_images/image_6.png"/>

@@ -20,11 +20,17 @@ __must_check __devm_reset_control_get(struct device *dev, const char *id, int in
 	const char *name;
 	struct of_phandle_args args;
 	struct reset_control *rstc;
-	struct device_node *node = dev->of_node;
+	struct device_node *node;
 	int ret;
 
-	if ((dev == NULL) || (node == NULL)) {
-		osal_pr_err("%s, dev info invalid\n", __func__);
+	if (dev == NULL) {
+		osal_pr_err("%s, dev is NULL\n", __func__);
+		return NULL;
+	}
+
+	node = dev->of_node;
+	if (node == NULL) {
+		osal_pr_err("%s, node is NULL\n", __func__);
 		return NULL;
 	}
 

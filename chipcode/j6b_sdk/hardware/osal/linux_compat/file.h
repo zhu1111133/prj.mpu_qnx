@@ -20,6 +20,7 @@ struct file {
 	loff_t			f_pos;
 	fmode_t			f_mode;
 	int32_t peer_pid;
+	uint32_t private_flags;
 };
 
 

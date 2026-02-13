@@ -15,7 +15,7 @@
 #define HOBOT_CAMSYS_H
 #include "osal.h"
 
-
+#define CAMSYS_MAX_ENTITYS_MUN 20u
 struct camsys_thread_entity {
 	pthread_t thread_id;
     u32 hw_nums;
@@ -25,6 +25,8 @@ struct camsys_thread_entity {
     void* (*func_driver_probe)(void *arg);
     s32 (*func_driver_init)(void);
 	void (*func_driver_exit)(void);
+	int32_t (*func_driver_suspend)(struct device *dev);
+	int32_t (*func_driver_resume) (struct device *dev);
     char* stl_init_symbol;
     char* stl_exit_symbol;
 	void *data;
@@ -70,6 +72,9 @@ struct camsys_thread_entity {
  * The MAX hardware instance number of LPWM
  */
 #define LPWM_MAX_NUM	3
+
+#define CONFIG_HOBOT_MIPI_DEV_MAX_NUM 2
+
 #elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 /**
  * The MAX hardware instance number of CIM
@@ -111,6 +116,11 @@ struct camsys_thread_entity {
  * The MAX hardware instance number of LPWM
  */
 #define LPWM_MAX_NUM	1
+
+#define CONFIG_HOBOT_MIPI_DEV
+
+#define CONFIG_HOBOT_MIPI_DEV_MAX_NUM 1
+
 #endif
 
 /*MIPI driver CONFIG*/
@@ -118,10 +128,11 @@ struct camsys_thread_entity {
 #define CONFIG_HOBOT_MIPI_CSI_DRV
 #define CONFIG_HOBOT_MIPI_HOST
 #define CONFIG_HOBOT_MIPI_HOST_MAX_NUM 6
-#define CONFIG_HOBOT_MIPI_DEV_MAX_NUM 2
 #define CONFIG_HOBOT_MIPI_PHY
 #define CONFIG_HOBOT_DIAG_FUSA
 #define CONFIG_HOBOT_MIPI_CSI_HOST_STL
+
+#define CONFIG_HOBOT_SENSOR_NUM (12u)
 
 extern void *hobot_vin_node_thread(void *arg);
 extern int hobot_vin_vcon_module_init(void);

@@ -18,6 +18,9 @@
  */
 
 #include "proto.h"
+#include "hb_powman.h"
+#include "8250_stl.h"
+
 
 void dw8250_clear_fifos(const DEV_8250* const dev)
 {
@@ -92,6 +95,11 @@ void dw8250_set_divisor(DEV_8250 *dev, const unsigned divisor)
     unsigned frac_val = 0;
 
     if(dev->baud == dev->tty.baud) return;
+    /* WA: If device tree has 'disable_baud_set', skip baud rate set*/
+    if (dev->disable_baud_set) {
+        slogf(_SLOG_SETCODE(_SLOGC_CHAR, 0), _SLOG_INFO, "skip set baud rate for uart:%x\n\r",dev->port);
+        return;
+    }
 
     if(dev->tty.verbose) {
         slogf(_SLOG_SETCODE(_SLOGC_CHAR, 0), _SLOG_DEBUG2, "io-char: %s: Line %d: Changing baud rate from %d to %d",__func__, __LINE__, dev->baud, dev->tty.baud);
@@ -125,3 +133,102 @@ void dw8250_init(DEV_8250 *dev)
 {
     dev->baud = ~0U;
 }
+
+static void serial8250_stop_tx(DEV_8250 *device)
+{
+	const uintptr_t* const port = device->port;
+	write_8250(port[REG_IE], read_8250(port[REG_IE]) & ~IE_TX);
+}
+
+static void serial8250_stop_rx(DEV_8250 *device)
+{
+	const uintptr_t* const port = device->port;
+	write_8250(port[REG_IE], read_8250(port[REG_IE]) & ~IE_RX);
+}
+
+static void serial8250_set_IER(DEV_8250 *device, uint32_t ier)
+{
+	const uintptr_t* const port = device->port;
+	write_8250(port[REG_IE], ier);
+}
+
+static unsigned int serial8250_tx_empty(DEV_8250 *device)
+{
+	u16 lsr;
+	const uintptr_t* const port = device->port;
+
+	dev_lock(&device->tty);
+	lsr = read_8250(port[REG_LS]);
+	dev_unlock(&device->tty);
+
+	return (lsr & UART_LSR_BOTH_EMPTY) == UART_LSR_BOTH_EMPTY;
+}
+
+static void serial8250_do_shutdown(DEV_8250 *device)
+{
+	const uintptr_t* const port = device->port;
+
+	/*
+	 * Disable interrupts from this port
+	 */
+	dev_lock(&device->tty);
+	serial8250_set_IER(device, IE_CLR_ALL);
+	/*
+	 * Disable break condition and FIFOs
+	 */
+	write_8250(port[REG_LC], read_8250(port[REG_LC]) & ~LCR_BREAK);
+	dw8250_clear_fifos(device);
+	/*
+	 * Read data port to reset things,
+	 */
+	read_8250(port[REG_RX]);
+
+	dev_unlock(&device->tty);
+}
+
+int uart_suspend(struct device *dev)
+{
+	int32_t ret;
+	uint16_t tries;
+	DEV_8250 *device = (DEV_8250 *)dev_get_drvdata(dev);
+	const uintptr_t* const port = device->port;
+
+	hobot_dw8250_stl_disable(device, false);
+
+	dev_lock(&device->tty);
+	serial8250_stop_tx(device);
+	serial8250_stop_rx(device);
+	dev_unlock(&device->tty);
+
+	for (tries = 3; !serial8250_tx_empty(device) ; tries --)
+		usleep(10000);
+	if (!tries) {
+		osal_pr_err("%s wait uart tx empty fail",__FUNCTION__);
+		return -EBUSY;
+	}
+
+	serial8250_do_shutdown(device);
+
+	ser_detach_intr(device);
+
+	return EOK;
+}
+
+int uart_resume(struct device *dev)
+{
+	int32_t ret;
+	DEV_8250 *device = (DEV_8250 *)dev_get_drvdata(dev);
+
+	ret = enable_device(device);
+	if (ret) {
+		osal_pr_err("%s resume enable uart fail\n",__FUNCTION__);
+		return ret;
+	}
+
+	return EOK;
+}
+
+struct hb_powman_pm_ops uart_pm_ops = {
+   .suspend = uart_suspend,
+   .resume = uart_resume,
+};

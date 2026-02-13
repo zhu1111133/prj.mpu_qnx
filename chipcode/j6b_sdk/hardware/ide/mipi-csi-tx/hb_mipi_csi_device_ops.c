@@ -17,6 +17,9 @@
 #include "hb_mipi_csi_device_debug.h"
 #include "hb_ide_wrapper_drv.h"
 #include "hobot_camsys_ops.h"
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#include "hobot_j6p_rst.h"
+#endif
 
 #ifdef  MIPI_PRINT_INFO
 #undef MIPI_PRINT_INFO
@@ -38,7 +41,7 @@ static struct mipi_csi_dev_priv_s csi_priv[2];
 #define MIPI_CSI_DEV_IPI_HSA_HBP_TIME     (0x6U)
 
 #define DEV_DPHY_STATE(s)                 (((s) >> 6))                               /*b'00 1xxx*/
-#define DEV_DPHY_STATE_STOP(l)            (0xFFU >> ((MAX_OF_PHY_LANES - (l)) << 1U))  /*b'11 11 11 11 (00 1xxx)*/
+#define DEV_DPHY_STATE_STOP(l)            (0xFFU >> ((MAX_OF_TX_PHY_LANES - (l)) << 1U))  /*b'11 11 11 11 (00 1xxx)*/
 
 #define CLKMGR_RAISE                      (0x09)
 #define CSI2_RAISE                        (0x01)
@@ -66,12 +69,14 @@ enum mipi_csi_dev_test_clk_st_e {
 };
 
 #define mipi_csi_dev_set_field_val(rv, f, fv) {\
-	mipi_set_field_val((rv), (uint32_t)(fv), mipi_csi_dev_fields[(f)].field_offset, mipi_csi_dev_fields[(f)].field_length);\
+	mipitx_set_field_val((rv), (uint32_t)(fv), mipi_csi_dev_fields[(f)].field_offset, mipi_csi_dev_fields[(f)].field_length);\
 }
 
 #define mipi_csi_dev_get_field_val(v, f) \
-	mipi_get_field_val((v), mipi_csi_dev_fields[(f)].field_offset, mipi_csi_dev_fields[(f)].field_length)
+	mipitx_get_field_val((v), mipi_csi_dev_fields[(f)].field_offset, mipi_csi_dev_fields[(f)].field_length)
 
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+extern int32_t hb_reset_notify(uint32_t id, uint32_t event);
 void mipi_csi_dev_dphy_dump(uint32_t id, void *regbase, uint16_t testcode_start, uint16_t testcode_end);
 
 static int32_t mipi_csi_dev_uninit(uint32_t id, void *regbase);
@@ -136,7 +141,7 @@ static uint32_t mipi_csi_dev_read_reg(uint32_t id, void *regbase, enum mipi_csi_
 		return 0;
 	}
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
-	return mipi_read_reg(regbase, mipi_csi_dev_regs[reg].offset);
+	return mipitx_read_reg(regbase, mipi_csi_dev_regs[reg].offset);
 }
 
 static void mipi_csi_dev_write_reg(uint32_t id, void *regbase, enum mipi_csi_dev_reg_name reg, uint32_t value)
@@ -153,7 +158,7 @@ static void mipi_csi_dev_write_reg(uint32_t id, void *regbase, enum mipi_csi_dev
 	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 	MIPI_DBG("[P%d]Set register [0x%x]: 0x%x\n", id, mipi_csi_dev_regs[reg].offset, value);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
-	mipi_write_reg(regbase, mipi_csi_dev_regs[reg].offset, value);
+	mipitx_write_reg(regbase, mipi_csi_dev_regs[reg].offset, value);
 }
 
 static uint32_t mipi_csi_dev_read_field(uint32_t id, void *regbase, enum mipi_csi_dev_field_name field)
@@ -173,15 +178,15 @@ static uint32_t mipi_csi_dev_read_field(uint32_t id, void *regbase, enum mipi_cs
 	info = &mipi_csi_dev_fields[field];
 	osal_spin_lock(&csi_io_lock);
 	switch (info->access) {
-		case ACC_WO:
-		case ACC_WC:
-		case ACC_NONE:
-		case ACC_MAX:
+		case REG_ACC_WO:
+		case REG_ACC_WC:
+		case REG_ACC_NONE:
+		case REG_ACC_MAX:
 			MIPI_ERR("[P%d]Unsupported read field\n", id);
 			break;
 		default:
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
-			mipi_read_field(regbase, info->reg_offset, info->field_offset, info->field_length);
+			mipitx_read_field(regbase, info->reg_offset, info->field_offset, info->field_length);
 			break;
 	}
 	osal_spin_unlock(&csi_io_lock);
@@ -209,10 +214,10 @@ static void mipi_csi_dev_write_field(uint32_t id, void *regbase,
 	info = &mipi_csi_dev_fields[field];
 	osal_spin_lock(&csi_io_lock);
 	switch (info->access) {
-		case ACC_RO:
-		case ACC_RC:
-		case ACC_NONE:
-		case ACC_MAX:
+		case REG_ACC_RO:
+		case REG_ACC_RC:
+		case REG_ACC_NONE:
+		case REG_ACC_MAX:
 			break;
 		default:
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -222,7 +227,7 @@ static void mipi_csi_dev_write_field(uint32_t id, void *regbase,
 			MIPI_DBG("[P%d]Set register field [0x%x][%d:%d]: 0x%x\n", id,
 					info->reg_offset, info->field_offset + info->field_length - 1U, info->field_offset, field_value);
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
-			mipi_write_field(regbase, info->reg_offset, info->field_offset, info->field_length, field_value);
+			mipitx_write_field(regbase, info->reg_offset, info->field_offset, info->field_length, field_value);
 			break;
 	}
 	osal_spin_unlock(&csi_io_lock);
@@ -252,7 +257,14 @@ static void mipi_csi_dev_irq_disable(uint32_t id, void *regbase)
 		mipi_csi_dev_write_reg(id, regbase, g_intr_mask[i].reg, temp);
 	}
 }
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+void mipi_csi_dev_cmm_ctrl(uint32_t id, uint32_t on_off)
+{
+	uint32_t cmm_reg[] = {RST_IDX_CMM_MIPI_TX0_LANEBYTE , RST_IDX_CMM_MIPI_TX1_LANEBYTE};
 
+	hb_reset_notify(cmm_reg[id], on_off);
+}
+#endif
 /**
  * @brief mipi_csi_dev_get_hline : get hline time in vpg mode
  *
@@ -423,7 +435,7 @@ static int32_t mipi_csi_dev_initialize_vpg(uint32_t id, void *regbase, struct mi
 	if (0U == mipi_csi_dev_nocheck) {
 		do {
 			status = mipi_csi_dev_read_reg(id, regbase, MIPI_CSI_DEV_R_VPG_STATUS);
-			if (ncount >= MAX_OF_MIPI_CHECK) {
+			if (ncount >= MAX_OF_MIPITX_CHECK) {
 				MIPI_ERR("[P%d]VPG Status: 0x%x\n", id, status);
 				return -1;
 			}
@@ -520,7 +532,7 @@ static int32_t mipi_csi_dev_wait_phy_ready(uint32_t id, void *regbase, uint32_t 
 		if (!(mipi_csi_dev_get_field_val(status, MIPI_CSI_DEV_R_PHY_STATUS_F_TXULPSACTIVENOT_CLK) == 1U &&
 				mipi_csi_dev_get_field_val(status, MIPI_CSI_DEV_R_PHY_STATUS_F_TXSTOPSTATE_CLK) == 1U &&
 				mipi_csi_dev_get_field_val(status, MIPI_CSI_DEV_R_PHY_STATUS_F_PLL_LOCK) == 1U &&
-				mipi_csi_dev_get_field_val(status, MIPI_CSI_DEV_R_PHY_STATUS_F_LANE_MAX_NUM) == (MAX_OF_PHY_LANES - 1U))) {
+				mipi_csi_dev_get_field_val(status, MIPI_CSI_DEV_R_PHY_STATUS_F_LANE_MAX_NUM) == (MAX_OF_TX_PHY_LANES - 1U))) {
 			ncount++;
 			osal_msleep(10);
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -538,7 +550,7 @@ static int32_t mipi_csi_dev_wait_phy_ready(uint32_t id, void *regbase, uint32_t 
 		ncount++;
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		osal_msleep(10);
-	} while (mipi_csi_dev_notimeout || ncount <= MAX_OF_MIPI_CHECK);
+	} while (mipi_csi_dev_notimeout || ncount <= MAX_OF_MIPITX_CHECK);
 	MIPI_ERR("[P%d]Timeout of 5s to wait PHY ready, status: 0x%x\n", id, status);
 
 	return -1;
@@ -578,7 +590,9 @@ static int32_t mipi_csi_dev_start(uint32_t id, void *regbase, struct mipi_csi_de
 			return ret;
 		}
 	}
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	mipi_csi_dev_cmm_ctrl(id, 0);
+#endif
 	/* Configure the High-Speed clock */
 	if (config->lpclk_mode)
 		mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_LPCLK_CTRL, CONTI_CLK_MODE);
@@ -672,6 +686,10 @@ static int32_t mipi_csi_dev_stop(uint32_t id, void *regbase)
 		MIPI_ERR("[P%d]mipi dev is not start\n", id);
 		return 0;
 	}
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	mipi_csi_dev_cmm_ctrl(id, 1);
+#endif
 
 	if (csi_priv[id].fusa_ops.fusa_stop != NULL)
 		csi_priv[id].fusa_ops.fusa_stop(id);
@@ -925,6 +943,12 @@ static int32_t mipi_csi_dev_init(uint32_t id, void *regbase, void *phy_regbase, 
 		MIPI_ERR("[P%d]mipi dev initialize error!\n", id);
 		return ret;
 	}
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	if (csi_priv[id].gp_lanebyte_clk != NULL) {
+		//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+		clk_set_rate(csi_priv[id].gp_lanebyte_clk, (config->mipiclk  / config->lanes / 8UL) * 1000UL * 1000UL);
+	}
+#endif
 	/* Power on PHY */
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY_RSTZ_F_PHY_ENABLECLK, ENABLE);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -947,7 +971,11 @@ static int32_t mipi_csi_dev_init(uint32_t id, void *regbase, void *phy_regbase, 
 		camsys_set_tx_fun(id, config->rx_select << 2U);	//config rx sel
 #else
 		if (config->rx_select == 4U) {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+			camsys_set_tx_fun(id, 1U << 2U);	//config rx sel
+#else
 			camsys_set_tx_fun(id, 8);	//config rx sel
+#endif
 		} else {
 			//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
 			camsys_set_tx_fun(id, config->rx_select << 2U);	//config rx sel
@@ -1144,7 +1172,7 @@ uint32_t mipi_csi_dev_get_idi_fifo_status(int32_t port, void *regbase)
 
 struct mipi_csi_dev_priv_s* mipi_csi_get_priv_data(int32_t port)
 {
-	if (port < 0 || port >= MIPI_DEV_MAX_NUM) {
+	if (port < 0 || port >= MIPITX_DEV_MAX_NUM) {
 		MIPI_ERR("Invalid port number.\n");
 		return NULL;
 	}
@@ -1174,7 +1202,7 @@ struct mipi_csi_dev_priv_s* mipi_csi_dev_register(int32_t port,
 {
 	struct mipi_csi_dev_priv_s *priv;
 
-	if (port < 0 || port >= MIPI_DEV_MAX_NUM) {
+	if (port < 0 || port >= MIPITX_DEV_MAX_NUM) {
 		MIPI_ERR("Invalid port number.\n");
 		return NULL;
 	}
@@ -1207,7 +1235,7 @@ int32_t mipi_csi_dev_fusa_register(int32_t port, struct mipi_csi_tx_fusa_ops *op
 {
 	struct mipi_csi_dev_priv_s *priv;
 
-	if (port < 0 || port >= MIPI_DEV_MAX_NUM) {
+	if (port < 0 || port >= MIPITX_DEV_MAX_NUM) {
 		MIPI_ERR("Invalid port number.\n");
 		return -EINVAL;
 	}
@@ -1229,7 +1257,7 @@ int32_t mipi_csi_dev_fusa_unregister(int32_t port)
 {
 	struct mipi_csi_dev_priv_s *priv;
 
-	if (port < 0 || port >= MIPI_DEV_MAX_NUM) {
+	if (port < 0 || port >= MIPITX_DEV_MAX_NUM) {
 		MIPI_ERR("Invalid port number.\n");
 		return -EINVAL;
 	}

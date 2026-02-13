@@ -1044,7 +1044,11 @@ static int32_t bpu_task_to_prio_sched(struct bpu_core *core,
 	struct bpu_core *tmp_core;
 	uint64_t tmp_core_mask = core_mask;
 	uint64_t tmp_run_c_mask = run_c_mask;
-	int32_t ret;
+	int32_t ret = -1;
+
+	if (core == NULL) {
+		return ret;
+	}
 
 	osal_mutex_lock(&core->m_lock);
 	if (!bpu_core_is_online(core)) {
@@ -1059,12 +1063,10 @@ static int32_t bpu_task_to_prio_sched(struct bpu_core *core,
 			tmp_core_mask &= tmp_run_c_mask;
 		}
 
-		if (core != NULL) {
-			/* if core support hotplug choose other cores */
-			if ((tmp_core_mask == ((uint64_t)0x1 << (uint32_t)core->index))
-					&& (core->hotplug != 0u)) {
-				tmp_core_mask = ALL_CORE_MASK;
-			}
+		/* if core support hotplug choose other cores */
+		if ((tmp_core_mask == ((uint64_t)0x1 << (uint32_t)core->index))
+				&& (core->hotplug != 0u)) {
+			tmp_core_mask = ALL_CORE_MASK;
 		}
 		tmp_core = bpu_opt_core(g_bpu, tmp_core_mask);
 		if (tmp_core == NULL) {
@@ -1432,7 +1434,7 @@ int32_t bpu_memory_allocate(size_t size, uint64_t *paddr,
 			(uint32_t)ION_HEAP_TYPE_CARVEOUT, (uint32_t)12 << 16u);
 #endif
 	if (IS_ERR_OR_NULL((void *)tmp_handle)) {
-		bpu_pr_err("%s: Create bpu ion alloc failed size[%d]!!\n", __func__, size);
+		bpu_pr_err("%s: Create bpu ion alloc failed size[%lu]!!\n", __func__, size);
 		return -ENOMEM;
 	}
 
@@ -1669,6 +1671,9 @@ static long bpu_ioctl(struct file *filp,
 			group = bpu_create_group(group_id);
 			if (group != NULL) {
 				group->proportion = (int32_t)tmp_group.prop;
+				if (bpu_group_user(group_id) != 0u) {
+					group->user_id = tmp_user->id;
+				}
 			} else {
 				osal_mutex_unlock(g_bpu_m_lock);
 				bpu_pr_err("BPU create group(%u)(%u) prop(%u) error\n",
@@ -1750,7 +1755,7 @@ static long bpu_ioctl(struct file *filp,
 		osal_mutex_lock(g_bpu_m_lock);
 		if (tmp_val < 1u || tmp_val >= (u64)BPU_MAX_ID_NUM - 1u) {
 			osal_mutex_unlock(g_bpu_m_lock);
-			bpu_pr_err("BPU: To put invalid bpu global id(%d)\n", tmp_val);
+			bpu_pr_err("BPU: To put invalid bpu global id(%lld)\n", tmp_val);
 			return -EFAULT;
 		}
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
@@ -2198,7 +2203,7 @@ struct bpu_user *bpu_user_data_init(struct bpu *bpu_dev, resmgr_context_t *ctp)
  */
 static int32_t bpu_open(struct inode *ind, struct file *filp)
 {
-	struct bpu *bpu_dev = (struct bpu *)container_of(filp->private_data, struct bpu, miscdev);
+	struct bpu *bpu_dev = container_of(ind->i_cdev, struct bpu, c_dev);
 	struct bpu_user *buser;
 	uint64_t flags;
 	int32_t ret;
@@ -2294,7 +2299,7 @@ static void release_user_resource(struct bpu *bpu_dev, struct bpu_user *buser)
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	osal_list_for_each_entry_safe(tmp_group, tmp_group_next, &g_bpu->group_list, list) {
-		if (bpu_group_user(tmp_group->id) == (uint32_t)(buser->id & USER_MASK)) {
+		if (tmp_group->user_id == buser->id) {
 			osal_list_del((osal_list_head_t *)tmp_group);
 			osal_kfree((void *)tmp_group);
 		}
@@ -2617,6 +2622,12 @@ void bpu_extra_ops_unregister(const struct bpu_extra_ops *ops)
 }
 EXPORT_SYMBOL(bpu_extra_ops_unregister);
 
+struct class bpu_class = {
+	.name = "bpu",
+	.owner = THIS_MODULE,
+};
+EXPORT_SYMBOL(bpu_class);
+
 /**
  * @NO{S04E02C01I}
  * @brief register bpu misc dev to kernel
@@ -2648,18 +2659,63 @@ static int32_t bpu_misc_dev_init(struct bpu *bpu_dev)
 		.compat_ioctl = bpu_ioctl,
 		.mmap		= bpu_mmap,
 	};
+	struct device *devf = NULL;
 
-	bpu_dev->miscdev.minor = MISC_DYNAMIC_MINOR;
-	bpu_dev->miscdev.name = "bpu";
-	bpu_dev->miscdev.fops = &bpu_fops;
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason SYSSW_V_10.8_01
+	bpu_dev->name = kasprintf(GFP_KERNEL, "bpu");
+	if (bpu_dev->name == NULL) {
+		bpu_pr_err("failed to alloc bpu framework name\n");
+		return -1;
+	}
 
-	ret = misc_register(&bpu_dev->miscdev);
-	if (ret != 0) {
-		bpu_pr_err("Register bpu device failed\n");
+	ret = class_register(&bpu_class);
+	if (ret < 0) {
+		bpu_pr_err("bpu class init failed\n");
+		kfree(bpu_dev->name);
 		return ret;
 	}
 
+	ret = alloc_chrdev_region(&bpu_dev->devt, 0, 1, bpu_dev->name);
+	if (ret) {
+		bpu_pr_err("bpu alloc chrdev region err with ret %d!\n", ret);
+		class_unregister(&bpu_class);
+		kfree(bpu_dev->name);
+		return ret;
+	}
+
+	cdev_init(&bpu_dev->c_dev, &bpu_fops);
+	bpu_dev->c_dev.owner = THIS_MODULE;
+
+	ret = cdev_add(&bpu_dev->c_dev, bpu_dev->devt, 1);
+	if (ret) {
+		unregister_chrdev_region(bpu_dev->devt, 1);
+		class_unregister(&bpu_class);
+		kfree(bpu_dev->name);
+		bpu_pr_err("bpu add cdev failed %d\n",ret);
+		return ret;
+	}
+
+	devf = device_create(&bpu_class, NULL, bpu_dev->devt, NULL, bpu_dev->name);
+	if (IS_ERR(devf)) {
+		bpu_pr_err("create bpu device fail!\n");
+		cdev_del(&bpu_dev->c_dev);
+		unregister_chrdev_region(bpu_dev->devt, 1);
+		class_unregister(&bpu_class);
+		kfree(bpu_dev->name);
+		return ret;
+	}
+	bpu_dev->dev = devf;
+
 	return 0;
+}
+
+static void bpu_misc_dev_deinit(struct bpu *bpu_dev)
+{
+	device_destroy(&bpu_class, bpu_dev->devt);
+	unregister_chrdev_region(bpu_dev->devt, 1);
+	cdev_del(&bpu_dev->c_dev);
+	class_unregister(&bpu_class);
+	kfree(bpu_dev->name);
 }
 #endif
 /**
@@ -2922,7 +2978,7 @@ static int32_t __init bpu_init(void)
 err_free_bpu_sys_system:
 	bpu_sys_system_exit(bpu_dev);
 err_free_bpu_misc_dev:
-	misc_deregister(&bpu_dev->miscdev);
+	bpu_misc_dev_deinit(bpu_dev);
 err_free_bpu_mem:
 	(void)bpu_memory_free(id_info_mem->size, id_info_mem->phy_addr,
 			id_info_mem->addr, id_info_mem->reserved);
@@ -2957,7 +3013,7 @@ static void __exit bpu_exit(void)
 
 	if (bpu_dev != NULL) {
 		bpu_sys_system_exit(bpu_dev);
-		misc_deregister(&bpu_dev->miscdev);
+		bpu_misc_dev_deinit(bpu_dev);
 		(void)bpu_memory_free(id_info_mem->size, id_info_mem->phy_addr,
 				id_info_mem->addr, id_info_mem->reserved);
 		if (bpu_dev->mem_client != NULL) {
@@ -3105,6 +3161,9 @@ int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg)
 			group = bpu_create_group(group_id);
 			if (group != NULL) {
 				group->proportion = (int32_t)tmp_group.prop;
+				if (bpu_group_user(group_id) != 0u) {
+					group->user_id = tmp_user->id;
+				}
 			} else {
 				osal_mutex_unlock(g_bpu_m_lock);
 				bpu_pr_err("BPU create group(%u)(%u) prop(%u) error\n",
@@ -3186,7 +3245,7 @@ int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg)
 		osal_mutex_lock(g_bpu_m_lock);
 		if (tmp_val < 1u || tmp_val >= (u64)BPU_MAX_ID_NUM - 1u) {
 			osal_mutex_unlock(g_bpu_m_lock);
-			bpu_pr_err("BPU: To put invalid bpu global id(%d)\n", tmp_val);
+			bpu_pr_err("BPU: To put invalid bpu global id(%lu)\n", tmp_val);
 			return -EFAULT;
 		}
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
@@ -3870,6 +3929,7 @@ static int32_t bpu_destory_shm_object(struct bpu_core_mem *id_info_mem)
 	shm_unlink(shm_name);
 	return 0;
 }
+
 /**
  * @NO{S04E02C01I}
  * @brief Linux module init function
@@ -3964,7 +4024,6 @@ static struct bpu *bpu_init(void)
 
 err_free_bpu_misc_dev:
 	g_bpu = NULL;
-//	misc_deregister(&bpu_dev->osdev.miscdev);
 err_free_bpu_mem:
 	bpu_destory_shm_object(id_info_mem);
 	(void)bpu_memory_free(id_info_mem->size, id_info_mem->phy_addr,
@@ -4021,7 +4080,8 @@ void *bpu_drv_thread(void *arg)
 
 	bpu_ptr = bpu_init();
 	if (bpu_ptr == NULL) {
-		bpu_pr_err("bpu core Init Failed, ret %x\n", bpu_ptr);
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
+		bpu_pr_err("bpu core Init Failed, ret %llx\n", (uint64_t)bpu_ptr);
 		return NULL;
 	}
 	sem_post(sem);

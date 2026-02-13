@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 LANTIN_VPTP_NAME="/dev/lantin_vptp"
 

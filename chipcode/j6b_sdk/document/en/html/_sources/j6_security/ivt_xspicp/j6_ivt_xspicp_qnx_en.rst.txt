@@ -1,14 +1,14 @@
-IVT and HSCP Packaging Tool Usage Steps
+IVT/HSCP Packaging Tool Usage Steps
 ================================================================================================
-1. Confirm the flash model and create the XML file. For example, if the flash model is gd25, create the file at {sdk_dir}/hbbin/fpt/hpack/xml/j6b/j6b_image_layout_gd25.xml. The content of the file should be modified based on the specific flash parameters and partition table.
+1. Confirm the flash model and create the json file. For example, if the flash model is gd25, create the file at {sdk_dir}/hbbin/fpt/hpack/configs/fpt_gd25.json. The content of the file should be modified based on the specific flash parameters and partition table.
 
 .. code:: shell
 
-   touch {sdk_dir}/hbbin/fpt/hpack/xml/j6b/j6b_image_layout_gd25.xml
+   touch {sdk_dir}/hbbin/fpt/hpack/configs/fpt_gd25.json
 
-2. In {sdk_dir}device/horizon/j6/kconfigs/partition_Kconfig, modify the default value of FLASH_MODEL to the desired flash model. The default value is gd25.
+2. In {sdk_dir}/device/horizon/j6/kconfigs/partition_Kconfig, modify the default value of FLASH_MODEL to the desired flash model. The default value is gd25.
 
-3. Go to {sdk_dir}/hbbin/fpt/hpack/ and run ./mk_pkg.sh gd25 to generate the IVT and HSCP image packages. The output image packages will be located in {sdk_dir}/hbbin/fpt/fips。
+3. Go to {sdk_dir}/hbbin/fpt/hpack/ and run ./mk_pkg.sh gd25 to generate the IVT and HSCP image packages. The output image packages will be located in {sdk_dir}/out/debug-qnx-64/target/deploy/fpt/。
 
 .. code:: shell
 

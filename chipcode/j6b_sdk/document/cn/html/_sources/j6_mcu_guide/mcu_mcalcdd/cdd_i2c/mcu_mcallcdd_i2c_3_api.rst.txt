@@ -140,7 +140,7 @@ I2c_SyncMultiDataTrans
 |                       |                      | command has not been        |
 |                       |                      | accepted                    |
 +-----------------------+----------------------+-----------------------------+
-| **Description**       | Sends or receives an I2c message blocking.         |
+| **Description**       | Support the transmission of multiple I2C data.     |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | I2c.h                |                             |
 +-----------------------+----------------------+-----------------------------+

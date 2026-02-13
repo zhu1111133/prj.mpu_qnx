@@ -29,7 +29,7 @@
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 osal_static void vin_cfg_info_print(vin_attr_t *vin_attr)
 {
-	// coverity[misra_c_2012_rule_5_7_violation:SUPPRESS]
+	// coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	cim_attr_t *cim_attr;
 	vin_ichn_attr_t *vin_ichn_attr;
 	cim_input_rdma_t *cim_rdma_attr;
@@ -193,7 +193,7 @@ osal_static void vin_json_parse_input_cfg(const cJSON *json, vin_attr_t *vin_att
 	cJSON *p_node_mipi;
 	cJSON *p_node_ddrin;
 	cJSON *p_node_func;
-	// coverity[misra_c_2012_rule_5_7_violation:SUPPRESS]
+	// coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	cim_attr_t *cim_attr;
 	cim_input_rdma_t *cim_rdma_attr;
 	cim_func_desc_t *p_func;
@@ -227,6 +227,7 @@ osal_static void vin_json_parse_input_cfg(const cJSON *json, vin_attr_t *vin_att
 	p_func->frame_duration_us = (uint32_t)vpf_get_json_value(p_node_func, "frame_duration_us");
 	p_func->time_phase_us = (uint32_t)vpf_get_json_value(p_node_func, "time_phase_us");
 	p_func->sparate_frames_mode = (uint32_t)vpf_get_json_value_default(p_node_func, "sparate_frames_mode", 0);
+	p_func->endian_mode = (uint32_t)vpf_get_json_value_default(p_node_func, "endian_mode", 0);
 	p_func->lpwm_trig_sel = (uint32_t)vpf_get_json_value_default(p_node_func, "lpwm_trig_sel", (int32_t)LPWM_CHN_INVALID);
 
 	p_node_ddrin = cJSON_GetObjectItem(json, "ddr_in");
@@ -270,7 +271,7 @@ osal_static void vin_json_parse_output_cfg(const cJSON *json, vin_attr_t *vin_at
 	vin_ochn_buff_attr_t *vin_ochn3_buff_attr;
 	vin_ochn_buff_attr_t *vin_ochn4_buff_attr;
 	vin_attr_ex_t *vin_attr_ex;
-	// coverity[misra_c_2012_rule_5_7_violation:SUPPRESS]
+	// coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	cim_attr_t *cim_attr;
 
 	vin_attr_ex = &vin_attr->vin_attr_ex;

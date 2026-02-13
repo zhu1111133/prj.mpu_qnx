@@ -2334,6 +2334,7 @@ static int32_t mipi_host_configure_ipi(struct mipi_hdev_s *hdev, const mipi_host
 	uint32_t adv_value;
 	int32_t vcid_dft[] = {MIPI_VC0, MIPI_VC1, MIPI_VC2, MIPI_VC3};
 	uint32_t *dt_sys = &param->ipi1_dt;
+	uint32_t *adv_value_sys = &param->ipi1_adv_value;
 	uint32_t ipi_16bit = 0U, ipi_infshow = 0U;
 	int32_t is_1p5 = MIPI_VERSION_GE(iomem, MIPI_IP_VERSION_1P5);
 #if defined CONFIG_HOBOT_J5 || defined CONFIG_HOBOT_FPGA_J5
@@ -2417,12 +2418,15 @@ static int32_t mipi_host_configure_ipi(struct mipi_hdev_s *hdev, const mipi_host
 				ipi_infshow = 1U;
 			}
 			ipi_mode = ipi_mode_dft | ((ipi_16bit != 0U) ? MIPI_HOST_BITWIDTH_16 : MIPI_HOST_BITWIDTH_48);
-			if ((dt_sys[index] != 0U) || (vcid != vcid_dft[index]) ||
+			if ((dt_sys[index] != 0U) || (vcid != vcid_dft[index]) || (adv_value_sys[index] != 0U) ||
 				((datatype & MIPI_HOST_EMB_DATA) != 0U) || (ipi_infshow != 0U)) {
-				mipi_info(dev, "ipi%u vc%d datatype 0x%02x %dbit%s\n", index + 1U,
+				//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS], ## violation reason SYSSW_V_18.1_01
+				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+				mipi_info(dev, "ipi%u vc%d datatype 0x%02x %dbit%s adv_value %#x\n", index + 1U,
 						vcid, datatype_real,
 						((ipi_mode & MIPI_HOST_BITWIDTH_16) != 0U) ? MIPI_HOST_IPI_16BIT: MIPI_HOST_IPI_48BIT,
-						((datatype & MIPI_HOST_EMB_DATA) != 0U) ? " as embedded" : "");
+						((datatype & MIPI_HOST_EMB_DATA) != 0U) ? " as embedded" : "",
+						((adv_value_sys[index] != 0) ? adv_value_sys[index] : adv_value));
 			}
 
 			/* reset ipi */
@@ -2437,7 +2441,10 @@ static int32_t mipi_host_configure_ipi(struct mipi_hdev_s *hdev, const mipi_host
 			mhost_putreg(host, g_mh_ipireg[index][HOST_IPI_INFO_HSA], cfg->hsaTime);
 			mhost_putreg(host, g_mh_ipireg[index][HOST_IPI_INFO_HBP], cfg->hbpTime);
 			mhost_putreg(host, g_mh_ipireg[index][HOST_IPI_INFO_HSD], cfg->hsdTime);
-			mhost_putreg(host, g_mh_ipireg[index][HOST_IPI_INFO_ADV], adv_value);
+			if(adv_value_sys[index] != 0U)
+				mhost_putreg(host, g_mh_ipireg[index][HOST_IPI_INFO_ADV], adv_value_sys[index]);
+			else
+				mhost_putreg(host, g_mh_ipireg[index][HOST_IPI_INFO_ADV], adv_value);
 			ipi_num ++;
 		} else {
 			mhost_putreg(host, g_mh_ipireg[index][HOST_IPI_INFO_MODE],
@@ -3581,7 +3588,7 @@ static uint16_t mipi_host_get_hbp(struct mipi_hdev_s *hdev, mipi_host_cfg_t *cfg
 	n_active_ipi = 1U;
 #endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],  ## violation reason 10_7_violation
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],  ## violation reason SYSSW_V_10.7_01
 	hbp = (has_lsle * (pkt2pkt_time + (2U * short_pkt_bytes / cfg->lane + 2U) * t_ppi_hs / bytes_per_hsclk) +
 			has_lsle * pkt2pkt_time + bytes_to_trans / cfg->lane * t_ppi_hs / bytes_per_hsclk) \
 		* (n_active_ipi - 1U) * ipiclk / HOST_S_TO_NS - hsa;
@@ -4680,6 +4687,7 @@ int32_t hobot_mipi_host_open_do(struct mipi_hdev_s *hdev)
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void hobot_mipi_host_params_release(struct mipi_host_param_s *param)
 {
 	param->ipi1_dt = 0U;
@@ -4687,6 +4695,10 @@ static void hobot_mipi_host_params_release(struct mipi_host_param_s *param)
 	param->ipi3_dt = 0U;
 	param->ipi4_dt = 0U;
 	param->pkt2pkt_time = 0U;
+	param->ipi1_adv_value =0U;
+	param->ipi2_adv_value =0U;
+	param->ipi3_adv_value =0U;
+	param->ipi4_adv_value =0U;
 }
 
 /**
@@ -6438,7 +6450,7 @@ static int32_t hobot_mipi_host_phy_register(const struct mipi_hdev_s *hdev)
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_01
 	sub.osdev = (struct os_dev *)&hdev->osdev;
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
-	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS],	## violation reason 11_8_violation
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS],	## violation reason SYSSW_V_11.8_01
 	sub.param = (void *)&hdev->pg_map;
 #else
 	sub.param = NULL;

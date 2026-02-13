@@ -180,7 +180,7 @@ Based on the type, perform different actual operations to obtain the data struct
 
 - HB_VIO_PYM_V3_IMG_INFO: Get image information for each layer of PYM.
 
-
+- HB_VIO_GDC_BUF_INFO： Obtain the information of the gdc input and output buffers.
 
 [Sample Code]
 
@@ -201,7 +201,12 @@ Based on the type, perform different actual operations to obtain the data struct
       pym_info[pym_layer].buf_count,
       pym_info[pym_layer].width,
       pym_info[pym_layer].height);
-
+   vio_buf_info_t gdc_buf_info = {0};
+   ret = hb_vio_get_param(pipeline, HB_VIO_GDC_BUF_INFO, (void *)(&gdc_buf_info));
+   if (ret != 0) {
+      vio_gtest_dbg("hb_vio_get_param failed with returned value: %d.\n", ret);
+      return ret;
+   }
 
 .. _hb_vio_get_data:
 
@@ -1919,7 +1924,9 @@ uint32_t \*cfg_buf, uint64_t cfg_size);
 
 - [IN] uint32_t pipeline_id: Specifies the software data pipeline ID, within the range 0 to 23.
 
-- [IN] uint32_t gdc_id: GDC hardware identifier, valid values are 0 or 1 (J6E/M only supports 0).
+
+- [IN] uint32_t gdc_id：GDC hardware identifier, valid values are 0 or 1 (J6B only supports 0).
+
 
 - [IN] uint32_t \*cfg_buf: Buffer containing the GDC configuration binary.
 
@@ -2039,7 +2046,9 @@ int32_t rotate);
 
 - [IN] uint32_t pipeline_id: Specifies the software data pipeline ID, within the range 0 to 23.
 
-- [IN] uint32_t gdc_id: The ID of the corresponding GDC module, with valid values 0 or 1 (J6E/M supports only 0).
+
+- [IN] uint32_t gdc_id：The ID of the corresponding GDC module, with valid values 0 or 1 (J6B supports only 0).
+
 
 - [IN] hb_vio_buffer_t \*src_img_info: The buffer information that needs to be processed by the GDC. For data structure, refer to :ref:`hb_vio_buffer_t <hb_vio_buffer_t>`.
 
@@ -2086,7 +2095,9 @@ int32_t rotate);
 
 - [IN] uint32_t pipeline_id: Specifies the software data pipeline ID, within the range 0 to 23.
 
-- [IN] uint32_t gdc_id: The ID of the corresponding GDC module, with valid values 0 or 1 (J6E/M supports only 0).
+
+- [IN] uint32_t gdc_id：The ID of the corresponding GDC module, with valid values 0 or 1 (J6B supports only 0).
+
 
 - [IN] const gdc_config_t \*gdc_cfg: User-defined GDC configuration. The layout JSON file's input and output do not require 16-bit alignment, but here the input and output widths must be aligned to 16 bits. For data structure, refer to :ref:`gdc_config_t <gdc_config_t>`.
 
@@ -2104,7 +2115,9 @@ int32_t rotate);
 
 [Feature Description]
 
-Enable GDC processing (used in GDC offline mode with configuration binary parameter input; J6E/M only supports GDC ID 0).
+
+Enable GDC processing (used in GDC offline mode with configuration binary parameter input; J6B only supports GDC ID 0).
+
 
 [Sample Code]
 
@@ -4073,22 +4086,18 @@ This interface must be called after hb_vio_start_pipeline. Otherwise, an error w
 
 .. code:: shell
 
+
 	api_test_hb_isp_module_control(VpmISPApiTest, vpm_api_test_hb_isp_module_control)
 	{
 
-
-		std::cout << "TEST_F VpmIspTest vpm_isp_file_raw_feedback" << std::endl;
 		isp_module_ctrl_u unModCtrl;
 		isp_module_ctrl_u get_unModCtrl;
 
-		//ASSERT_EQ(hb_cam_init(cam_index, cam_cfg_file), 0);
 		ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);
 		ASSERT_EQ(hb_vio_start_pipeline(pipe_id), 0);
-		//ASSERT_EQ(hb_cam_start(pipe_id), 0);
 
 		// not set_module_control
 		EXPECT_EQ(hb_isp_get_module_control(0, &unModCtrl), HB_SUCCESS);
-		printf("pipeline = %d, unModCtrl.isp_module_ctrl_reg1.u32Key = %d\n", 0, unModCtrl.isp_module_ctrl_reg1.u32Key);
 
 		// normal
 		unModCtrl.isp_module_ctrl_reg1.u32Key = 0xb967ffe4;
@@ -4102,20 +4111,15 @@ This interface must be called after hb_vio_start_pipeline. Otherwise, an error w
 		unModCtrl.isp_module_ctrl_reg2.bitBypassPFCorrection = 1;
 		EXPECT_EQ(hb_isp_set_module_control(0, &unModCtrl), HB_SUCCESS);
 
-		TEST_OBJECTIVES("set&get unModCtrl eq NULL");
 		EXPECT_EQ(hb_isp_set_module_control(0, NULL), -HB_VIO_ISP_NULL_POINTER);
 		EXPECT_EQ(hb_isp_get_module_control(0, NULL), -HB_VIO_ISP_NULL_POINTER);
 
-		TEST_OBJECTIVES("pipeline_id eq 24");
 		EXPECT_EQ(hb_isp_set_module_control(24, &unModCtrl), -HB_VIO_ISP_ILLEGAL_PARAM);
 		EXPECT_EQ(hb_isp_get_module_control(24, &unModCtrl), -HB_VIO_ISP_ILLEGAL_PARAM);
 
-		TEST_OBJECTIVES("pipeline_id uninitialized");
 		EXPECT_EQ(hb_isp_set_module_control(7, &unModCtrl), -HB_VIO_ISP_NOT_INIT);
 
-		//ASSERT_EQ(hb_cam_stop(pipe_id), 0);
 		ASSERT_EQ(hb_vio_stop_pipeline(pipe_id), 0);
-		//ASSERT_EQ(hb_cam_deinit(cam_index), 0);
 		ASSERT_EQ(hb_vio_deinit(), 0);
 
 		EXPECT_EQ(hb_isp_set_module_control(0, &unModCtrl), -HB_VIO_ISP_NOT_INIT);

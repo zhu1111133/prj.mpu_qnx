@@ -25,6 +25,10 @@
 //#include "ara/ara_ucm_ucmm_includes.h"
 #include "stepmgr.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -66,6 +70,12 @@ Bool ManifestParser::parse()
     swupdate::json::JsonInputIStream jsonStream(m_strm);
     JsonStorer jsonStore{m_paraRef};
     const auto jsonParser = swupdate::json::JsonParserInterface::create_parser(PARSER_MEM_SIZE, parserMem_ptr, jsonStore);
+
+    if (!jsonParser) {
+        Log_Error(m_paraRef.log) << "ManifestParser::parse - Failed to create JSON parser (out of memory or invalid config)";
+        return false;
+    }
+    
     const swupdate::json::JsonError err = jsonParser->parse(jsonStream, PARSER_MAX_INPUT_LEVELS);
     if (err != swupdate::json::JSON_NO_ERROR) {
         Log_Error(m_paraRef.log) << "ManifestParser::Open - Parser error " << static_cast<Int32>(err) << " encountered\n";
@@ -99,7 +109,7 @@ void ManifestParser::saveConfig()
 
     // iterate through the vector of UcmStep
     // (ucm_processing member of VehicleRolloutStep class)
-    for (auto& ucm_step : vehicle_rollout_step.begin()->get_ucm_processing()) {
+    for (auto& ucm_step : vehicle_rollout_step.begin()->get_ucm_processing()) { //PRQA S 4691 # Range-based for with multiple calls, safe in this context
         m_subMgr.regSub(ucm_step.get_ucm());
 
         // iterate through the vector of SoftwarePackageStep

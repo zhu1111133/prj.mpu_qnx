@@ -510,6 +510,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -588,10 +595,10 @@
 <section id="section-fls-constraints">
 <span id="id2"></span><h2 id="section-fls-constraints"><span class="section-number">3.7.2.1. </span>假设和限制<a class="headerlink" href="#section-fls-constraints" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>FLS只能擦除或编程完整的FLASH扇区或页面，即它不提供任何重写策略，因为它不使用任何内部缓冲区。</p></li>
+<li><p>Fls只能擦除或编程完整的Flash扇区或页面，即它不提供任何重写策略，因为它不使用任何内部缓冲区。</p></li>
 <li><p>闪存驱动程序不提供数据完整性的机制（例如校验和、冗余存储等）。</p></li>
-<li><p>默认是高速模式（8d-8d-8d ）。写需要参考flash手册按要求的写入字节数对齐写入。以gd25lx512me为例，写入字节数为8字节对齐写入，以S28HS512T为例，写入字节数为16字节对齐写入。</p></li>
-<li><p>同一时刻只能有一个上层应用调用FLS层驱动接口，假如存在多个应用调用FLS层驱动接口，则需要上层应用通过诸如FLS请求缓存队列之类的方式来使用FLS层驱动接口。</p></li>
+<li><p>默认是高速模式（8d-8d-8d）。写需要参考Flash手册按要求的写入字节数对齐写入。以gd25lx512me为例，写入字节数为8字节对齐写入，以S28HS512T为例，写入字节数为16字节对齐写入。</p></li>
+<li><p>同一时刻只能有一个上层应用调用Fls层驱动接口，假如存在多个应用调用FLS层驱动接口，则需要上层应用通过诸如Fls请求缓存队列之类的方式来使用Fls层驱动接口。</p></li>
 </ul>
 </section>
 <section id="id3">
@@ -637,19 +644,19 @@
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.7.2.3.2. </span>文件关系图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image07.png" class="align-center" src="../../../_images/image07.png"/>
+<img alt="../../../_images/image08.png" class="align-center" src="../../../_images/image08.png"/>
 </section>
 </section>
 <section id="id7">
 <h2 id="id7"><span class="section-number">3.7.2.4. </span>描述<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
-<p>Flash Driver提供了读取、写入和擦除flash
+<p>Flash Driver提供了读取、写入和擦除Flash
 memory的服务，如果底层硬件支持，还提供了用于设置和重置写保护，设置和重置擦除保护的配置接口。</p>
 <p>S01E09 Fls由 Flash Driver 和 XSPI Lowlevel Driver 以及XSPI
 STL构成，其中，XSPI Lowlevel
 Driver主要是面向硬件IP，直接操作硬件寄存器，Flash
 Driver部分提供符合AUTOSAR标准的API和数据类型定义等。XSPI
 STL提供了IP功能安全相关的操作。</p>
-<img alt="../../../_images/image139.png" class="align-center" src="../../../_images/image139.png"/>
+<img alt="../../../_images/image160.png" class="align-center" src="../../../_images/image160.png"/>
 </section>
 </section>
 

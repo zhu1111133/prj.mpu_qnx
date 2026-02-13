@@ -580,7 +580,7 @@ s32 vin_node_set_attr(struct vio_video_ctx *vctx, vin_node_attr_t *vin_node_attr
 			}
 			osal_set_bit((u32)LPWM_CHN0_OPEN + i, &subdev->state);
 
-			ret = vin_ops->video_set_attr(vctx, lpwm_attr);
+			ret = vin_ops->video_set_attr(vctx, &lpwm_attr->lpwm_chn_attr[i]);
 			if (ret < 0) {
 				vio_err("[S%d]%s LPWM set attr fail\n", vnode->flow_id, __func__);
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],  ## violation reason SYSSW_V_15.1_01
@@ -767,7 +767,7 @@ s32 vin_node_set_internal_attr(struct vio_video_ctx *vctx, void *attr)
 			ret = vin_ops->video_set_internal_attr(vctx, &inter_attr->mipi_inter_attr);
 			if (ret < 0) {
 				osal_mutex_unlock(&vin_node_dev->attch_mlock);
-				vio_err("[S%d] %s mipi_set_attr fail\n", vnode->flow_id, __func__);
+				vio_err("[S%d] %s mipi_set_attr fail ret = %d\n", vnode->flow_id, __func__, ret);
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],  ## violation reason SYSSW_V_15.1_01
 				goto err_internal_mipi;
 			}

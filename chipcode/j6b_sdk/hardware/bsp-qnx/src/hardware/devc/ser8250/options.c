@@ -20,6 +20,9 @@
 #include "proto.h"
 #include <hw/sysinfo.h>
 #include <drvr/hwinfo.h>
+#include "hb_powman.h"
+
+#define HB_PM_UART_PRIORITY (HB_PM_PRIORITY_LOWEST + 10U)
 
 unsigned
 options(const int argc, char *argv[]) {
@@ -28,6 +31,8 @@ options(const int argc, char *argv[]) {
 	unsigned fifo_rx = DEFAULT_RX_TRIG_LVL;  /* Default RX FIFO trigger level */
 	unsigned dma_channel = DEFAULT_NOT_USE_DMA;
 	DEV_8250 *device_list[MAX_DEVICES];
+	struct device *suspend_resume_device;
+
 	static TTYINIT devinit = {
         .port = 0,
         .port_shift = 0,
@@ -146,6 +151,14 @@ options(const int argc, char *argv[]) {
 		if(enable_device(device_list[i]) != -1) {
 			enabled_cnt++;
 		}
+		suspend_resume_device = (struct device *)osal_malloc(sizeof(struct device));
+		if (suspend_resume_device == NULL) {
+			osal_pr_err("%s: malloc suspend resume device failed!",__FUNCTION__);
+			return -ENOMEM;
+		}
+
+		dev_set_drvdata(suspend_resume_device, device_list[i]);
+		hb_powman_register(suspend_resume_device, "uart", HB_PM_UART_PRIORITY, &uart_pm_ops);
 	}
 
 	return (enabled_cnt);

@@ -13,7 +13,6 @@ import copy
 import traceback
 
 from gen_gpt import creat_gpt_img
-from GPTParse import parse_conf
 from core_utils import is_newer
 from parse_env import env_setup
 from paral_build import paral
@@ -94,9 +93,11 @@ def is_update_image(mod, components, out_img):
 class pack_img(paral):
     def __init__(self, modname, conf=None):
         super().__init__(modname, conf)
-        self.g_conf = parse_conf(g_env["gpt_config"], g_env["out_gpt_config"])
-        self.g_r_conf = parse_conf(g_env["gpt_recovery_config"],
-                                   g_env["out_gpt_recovery_config"])
+        with open(g_env["out_gpt_config"], "r") as f:
+            self.g_conf = json.load(f)
+
+        with open(g_env["out_gpt_recovery_config"], "r") as f:
+            self.g_r_conf = json.load(f)
         return
 
     def run_cmd(self, mod, cmd_list, img=""):
@@ -353,9 +354,11 @@ class package:
         os.makedirs(g_env["img_disk_out_dir"], exist_ok=True)
         os.makedirs(g_env["recovery_img_path"], exist_ok=True)
 
-        self.g_conf = parse_conf(g_env["gpt_config"], g_env["out_gpt_config"])
-        self.g_r_conf = parse_conf(g_env["gpt_recovery_config"],
-                                   g_env["out_gpt_recovery_config"])
+        with open(g_env["out_gpt_config"], "r") as f:
+            self.g_conf = json.load(f)
+
+        with open(g_env["out_gpt_recovery_config"], "r") as f:
+            self.g_r_conf = json.load(f)
         self.parse_cmd()
         # for debug
         out_file = g_env["img_middle_dir"] + "/img_cmd.json"
@@ -536,7 +539,8 @@ class package:
                 tmp1["out"] = part["out"] + tmp1["name"] + ".img"
                 self.mod_set[tmp1["name"]] = tmp1
                 part_set.append(tmp1["name"])
-            if img["keys"] and len(img["keys"]) > 1:
+            if img["keys"] and len(img["keys"]) > 1 and\
+               not len(img["raw_img_list"]):
                 tmp["config"]["multi_key"] = True
                 for key in img["keys"][1:]:
                     tmp1 = copy.deepcopy(tmp)
@@ -586,6 +590,18 @@ class package:
                         tmp1["config"]["secure"] = False
                     part_set.append(tmp1["name"])
                     self.mod_set[tmp1["name"]] = tmp1
+                    if img["keys"] and len(img["keys"]) > 1 \
+                       and "_nose" not in tmp1["name"]:
+                        tmp1["config"]["multi_key"] = True
+                        for key in img["keys"][1:]:
+                            tmp2 = copy.deepcopy(tmp1)
+                            tmp2["name"] = tmp1["name"] + "_" + key
+                            tmp2["config"]["keys"] = [key]
+                            tmp2["out"] = tmp1["out"][:-len(".img")] + \
+                                "_" + key + ".img"
+                            part_set.append(tmp2["name"])
+                            self.mod_set[tmp2["name"]] = tmp2
+                        tmp1["config"]["keys"] = img["keys"][:1]  # unified key
                 if len(tmp["config"]["components"]) == 0:
                     tmp["config"]["components"] = tmp1["config"]["components"]
         return part_set

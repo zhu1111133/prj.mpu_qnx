@@ -100,7 +100,6 @@
 #define POC_REG_WIDTH        REG8_VAL8
 #define DEFAULT_POC_ADDR     (0x28)
 #define POC_I2C_ADDR_PILOT   (0x2a)
-#define CAM_I2C_RETRY_MAX    10
 #define FCNT_RETRY_MAX       4
 #define FCNT_ERR_RANGE       2
 

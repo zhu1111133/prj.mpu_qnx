@@ -281,6 +281,30 @@ enum fchm_turn_sta {
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 int32_t hb_set_fchm_error_switch(uint16_t fchm_id, uint16_t fchm_err_code, enum fchm_turn_sta on_off_flag);
 
+
+/**
+ * @NO{S20E02C02}
+ * @ASIL{B}
+ * @brief Open fchm_err_code detection
+ *
+ * @param[in] fchm_id: fchm id with l1_fchm
+ * @param[in] fchm_err_code: fchm error code with l2_fchm
+ * @param[out] None
+ *
+ * @retval 0: mean succ!
+ * @retval <0: mean fail!
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+int32_t hb_open_clear_fchm_switch(uint16_t fchm_id, uint16_t fchm_err_code);
+
 enum fchm_answer_core {
     ACORE_ANS = 0,
     RCORE_ANS,

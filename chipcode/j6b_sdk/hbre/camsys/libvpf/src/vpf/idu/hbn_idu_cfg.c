@@ -1,4 +1,4 @@
-/*
+ /*
  * hbre/camsys/libvpf/src/vpf/idu/hbn_idu_cfg.c
  *
  * Copyright (C) 2020 horizon
@@ -393,12 +393,14 @@ static void parser_configfile_channel_cfg(const void *root, disp_cfg_t *disp_cfg
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_04
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_PARAM_01
-static int32_t idu_cal_timing_param(uint32_t width, uint32_t height, uint32_t fps, uint32_t *pixclk,
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t idu_cal_timing_param(uint32_t width, uint32_t height, uint32_t fps, uint32_t *pixclk,
 		uint32_t *hbp, uint32_t *hfp, uint32_t *hs,
 		uint32_t *vbp, uint32_t *vfp, uint32_t *vs)
 {
 	double_t total_ratio, target_pclk, base_pclk;
 	uint32_t htotal, vtotal, hblank, vblank, h_remain, v_remain, pclk;
+	int32_t retry_cal = 0;
 
 	if (fps == 0U || width == 0U || height == 0U) {
 		return -HB_DISP_FAILED;
@@ -406,8 +408,16 @@ static int32_t idu_cal_timing_param(uint32_t width, uint32_t height, uint32_t fp
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	base_pclk = (double)(fps * width * height);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-	target_pclk = MAX_IDU_PCLK;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (*pixclk == MAX_PLUS_IDU_PCLK / 1000U) {	//fix timing for evm plus 450M dpiclk
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+		target_pclk = MAX_PLUS_IDU_PCLK;
+	} else if (*pixclk == 0U) {	//auto cal timing, default use base clk
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+		target_pclk = MAX_IDU_PCLK;
+	} else {	// do nothing for already set pixclk
+		return 0;
+	}
 #else
 	if (base_pclk < (double_t)MIM_IDU_PCLK) {
 		target_pclk = (double_t)MIM_IDU_PCLK * IDU_BLANKING_RATIO;
@@ -428,10 +438,16 @@ static int32_t idu_cal_timing_param(uint32_t width, uint32_t height, uint32_t fp
 
 	if (htotal < width + 10U) {
 		htotal = width + 10U;
+		retry_cal = 1;
 	}
 
 	if (vtotal < height + 10U) {
 		vtotal = height + 10U;
+		retry_cal = 1;
+	}
+
+	if (retry_cal == 1) {
+		pclk = htotal * vtotal * fps;
 	}
 
 	hblank = htotal - width;
@@ -452,13 +468,17 @@ static int32_t idu_cal_timing_param(uint32_t width, uint32_t height, uint32_t fp
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	*hfp = h_remain * IDU_BLANKING_H_RATIO;
 	*hbp = h_remain - *hfp;
+	if (*hbp + *hs > 4095U) {	// hbp+hs > 4095, fix hbp value for maximum value limit
+		*hbp = 4095U - *hs;
+		*hfp = h_remain - *hbp;
+	}
 	*vfp = v_remain / 2U;
 	*vbp = v_remain - *vfp;
-
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	if (pclk < (uint32_t)MIM_IDU_PCLK || pclk > (uint32_t)MAX_IDU_PCLK) {
 		return -HB_DISP_FAILED;
 	}
-
+#endif
 	if (*hfp == 0U || *hbp == 0U || *vfp == 0U || *vbp == 0U) {
 		return -HB_DISP_FAILED;
 	}
@@ -566,7 +586,7 @@ static int32_t parse_output_serial_cfg(const cJSON *board_node, disp_cfg_t *disp
 	board_info_t *board_info = &disp_cfg->board_info;
 
 	board_info->port_num = (uint32_t)vpf_get_json_value(board_node, "port_number");
-	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
 	board_info->interface_type = (enum interface_type_e)vpf_get_json_value(board_node, "interface_type");
 	node = cJSON_GetObjectItem(board_node, "bus_num");
 	if (node == NULL) {
@@ -842,7 +862,7 @@ static int32_t parse_output_cfg_output(const cJSON *outputcfg, disp_cfg_t *disp_
 	if (board_node == NULL) {
 		vpf_warn("can't get board config for board!\n");
 	} else {
-		//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
 		disp_cfg->board_info.type = (board_type_e)vpf_get_json_value(board_node, "board_type");
 		if (disp_cfg->board_info.type != NONE_BOARD) {
 			STRCPY_JSON_STRING(board_node, config, board_file);

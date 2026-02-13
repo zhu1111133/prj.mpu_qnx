@@ -480,6 +480,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -508,6 +529,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -636,48 +664,48 @@ J6B只支持zip格式。</p>
 <h2 id="ota"><span class="section-number">6.3.1. </span>OTA 打包工具介绍<a class="headerlink" href="#ota" title="Link to this heading">¶</a></h2>
 <p>OTA打包工具位于”img_packages/ota_tools”路径下，使用前参考build章节获取shell环境变量。</p>
 <p>若未获取相关环境变量，且需zip格式，可手动指定（默认为tar格式）。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">OTA_COMPRESS_TYPE</span><span class="o">=</span><span class="s2">"zip"</span><span class="w"> </span><span class="c1"># zip格式</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>export OTA_COMPRESS_TYPE="zip" # zip格式
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>&gt;<span class="w"> </span>tree
-<span class="w">   </span>.
-<span class="w">   </span>├──<span class="w"> </span>core_utils.py<span class="w">        </span>//<span class="w"> </span>核心工具函数库，提供通用的工具函数
-<span class="w">   </span>├──<span class="w"> </span>gpt.conf<span class="w">             </span>//<span class="w"> </span>GPT<span class="w"> </span>配置文件，用于磁盘分区管理
-<span class="w">   </span>├──<span class="w"> </span>hdiffz<span class="w">               </span>//<span class="w"> </span>差分工具，用于生成文件差异
-<span class="w">   </span>├──<span class="w"> </span>hpatchz<span class="w">              </span>//<span class="w"> </span>差分工具，用于应用文件差异
-<span class="w">   </span>├──<span class="w"> </span>kconfiglib.py<span class="w">        </span>//<span class="w"> </span>Kconfig<span class="w"> </span>解析库，用于解析<span class="w"> </span>Kconfig<span class="w"> </span>配置文件
-<span class="w">   </span>├──<span class="w"> </span>mk_otapackage.py<span class="w">     </span>//<span class="w"> </span>OTA<span class="w"> </span>打包工具，用于生成<span class="w"> </span>OTA<span class="w"> </span>升级包
-<span class="w">   </span>├──<span class="w"> </span>ota_info.json<span class="w">        </span>//<span class="w"> </span>OTA<span class="w"> </span>信息配置文件，包含<span class="w"> </span>OTA<span class="w"> </span>包的相关信息
-<span class="w">   </span>├──<span class="w"> </span>ota_pack_tool.sh<span class="w">     </span>//<span class="w"> </span>OTA<span class="w"> </span>打包脚本，封装了<span class="w"> </span>mk_otapackage.py<span class="w"> </span>的功能
-<span class="w">   </span>├──<span class="w"> </span>ota_process<span class="w">          </span>//<span class="w"> </span>OTA<span class="w"> </span>升级过程中使用的二进制工具，包含在<span class="w"> </span>OTA<span class="w"> </span>包中
-<span class="w">   </span>├──<span class="w"> </span>ota_sign.py<span class="w">          </span>//<span class="w"> </span>OTA<span class="w"> </span>签名工具，用于对<span class="w"> </span>OTA<span class="w"> </span>包进行签名
-<span class="w">   </span>├──<span class="w"> </span>paral_build.py<span class="w">       </span>//<span class="w"> </span>并行构建工具，用于加速编译过程
-<span class="w">   </span>├──<span class="w"> </span>parse_env.py<span class="w">         </span>//<span class="w"> </span>环境变量解析工具，用于解析和设置环境变量
-<span class="w">   </span>├──<span class="w"> </span>part_env.json<span class="w">        </span>//<span class="w"> </span>分区环境配置文件，包含分区相关的环境信息
-<span class="w">   </span>├──<span class="w"> </span>part_ota_cmd.json<span class="w">    </span>//<span class="w"> </span>分区<span class="w"> </span>OTA<span class="w"> </span>命令配置文件，包含分区<span class="w"> </span>OTA<span class="w"> </span>操作的相关命令
-<span class="w">   </span>├──<span class="w"> </span>private_key.pem<span class="w">      </span>//<span class="w"> </span>私钥文件，用于<span class="w"> </span>OTA<span class="w"> </span>包的签名
-<span class="w">   </span>└──<span class="w"> </span>zstd.py<span class="w">              </span>//<span class="w"> </span>Zstandard<span class="w"> </span>压缩工具，用于文件的压缩和解压缩
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&gt; tree
+   .
+   ├── core_utils.py        // 核心工具函数库，提供通用的工具函数
+   ├── gpt.conf             // GPT 配置文件，用于磁盘分区管理
+   ├── hdiffz               // 差分工具，用于生成文件差异
+   ├── hpatchz              // 差分工具，用于应用文件差异
+   ├── kconfiglib.py        // Kconfig 解析库，用于解析 Kconfig 配置文件
+   ├── mk_otapackage.py     // OTA 打包工具，用于生成 OTA 升级包
+   ├── ota_info.json        // OTA 信息配置文件，包含 OTA 包的相关信息
+   ├── ota_pack_tool.sh     // OTA 打包脚本，封装了 mk_otapackage.py 的功能
+   ├── ota_process          // OTA 升级过程中使用的二进制工具，包含在 OTA 包中
+   ├── ota_sign.py          // OTA 签名工具，用于对 OTA 包进行签名
+   ├── paral_build.py       // 并行构建工具，用于加速编译过程
+   ├── parse_env.py         // 环境变量解析工具，用于解析和设置环境变量
+   ├── part_env.json        // 分区环境配置文件，包含分区相关的环境信息
+   ├── part_ota_cmd.json    // 分区 OTA 命令配置文件，包含分区 OTA 操作的相关命令
+   ├── private_key.pem      // 私钥文件，用于 OTA 包的签名
+   └── zstd.py              // Zstandard 压缩工具，用于文件的压缩和解压缩
 </pre></div>
 </div>
 <p>一般使用ota_pack_tool.sh制作所需的OTA升级包，支持OTA升级包解包，解包后重打包，制作升级包以及制作差分包等。使用方法如下：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Usage:<span class="w"> </span>./ota_pack_tool.sh<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>...
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Usage: ./ota_pack_tool.sh [OPTIONS]...
 Options:
--c,<span class="w"> </span>-create<span class="w"> </span>&lt;pack_type&gt;<span class="w"> </span>-d<span class="w"> </span>&lt;source_dir&gt;
-<span class="w">    </span>Generate<span class="w"> </span>OTA<span class="w"> </span>package<span class="w"> </span>by<span class="w"> </span><span class="nb">source</span><span class="w"> </span>dir<span class="w"> </span>or<span class="w"> </span>img_packages.
-<span class="w">    </span>&lt;pack_type&gt;:<span class="w"> </span>middleware,<span class="w"> </span>app,<span class="w"> </span>sys,<span class="w"> </span>full<span class="w"> </span>...<span class="w"> </span>etc.
-<span class="w">    </span>&lt;source_dir&gt;:<span class="w"> </span>app<span class="w"> </span>and<span class="w"> </span>middleware<span class="w"> </span>require<span class="w"> </span>the<span class="w"> </span>fs<span class="w"> </span>dir<span class="w"> </span>or<span class="w"> </span>xxx.img,<span class="w"> </span>sys<span class="w"> </span>and<span class="w"> </span>full<span class="w"> </span>require<span class="w"> </span>img<span class="w"> </span>dir.
-<span class="w">    </span><span class="o">(</span>e.g.<span class="o">)</span>run<span class="w"> </span><span class="s2">"./ota_pack_tool.sh -c app -d /root/app/"</span>.
-<span class="w">    </span><span class="o">(</span>e.g.<span class="o">)</span>run<span class="w"> </span><span class="s2">"./ota_pack_tool.sh -c sys -d /root/img_packages/"</span>
--i,<span class="w"> </span>-inc<span class="w"> </span>&lt;pack_type&gt;<span class="w"> </span>-old<span class="w"> </span>&lt;old_pkg&gt;<span class="w"> </span>-new<span class="w"> </span>&lt;new_pkg&gt;
-<span class="w">    </span>Create<span class="w"> </span>an<span class="w"> </span>incremental<span class="w"> </span>OTA<span class="w"> </span>package.
-<span class="w">    </span>&lt;pack_type&gt;:<span class="w"> </span>sys,<span class="w"> </span>full,<span class="w"> </span>middleware,<span class="w"> </span>app<span class="w"> </span>...<span class="w"> </span>etc.
-<span class="w">    </span>&lt;old_pkg&gt;,<span class="w"> </span>&lt;new_pkg&gt;:<span class="w"> </span>ota<span class="w"> </span>pack,<span class="w"> </span>xxx.zip.
-<span class="w">    </span><span class="o">(</span>e.g.<span class="o">)</span>run<span class="w"> </span><span class="s2">"./ota_pack_tool.sh -inc app -old /old/app.zip -new /new/app.zip"</span>.
--h,<span class="w"> </span>-help<span class="w">                        </span>Display<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message.
+-c, -create &lt;pack_type&gt; -d &lt;source_dir&gt;
+    Generate OTA package by source dir or img_packages.
+    &lt;pack_type&gt;: middleware, app, sys, full ... etc.
+    &lt;source_dir&gt;: app and middleware require the fs dir or xxx.img, sys and full require img dir.
+    (e.g.)run "./ota_pack_tool.sh -c app -d /root/app/".
+    (e.g.)run "./ota_pack_tool.sh -c sys -d /root/img_packages/"
+-i, -inc &lt;pack_type&gt; -old &lt;old_pkg&gt; -new &lt;new_pkg&gt;
+    Create an incremental OTA package.
+    &lt;pack_type&gt;: sys, full, middleware, app ... etc.
+    &lt;old_pkg&gt;, &lt;new_pkg&gt;: ota pack, xxx.zip.
+    (e.g.)run "./ota_pack_tool.sh -inc app -old /old/app.zip -new /new/app.zip".
+-h, -help                        Display this help message.
 </pre></div>
 </div>
 <p>ota_pack_tool.sh在使用时需要确保GPT_CONFIG环境变量设置正确，值为”img_packages”目录下的GPT json文件，如果没有设置，必须手动设置，示例如下：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GPT_CONFIG</span><span class="o">=</span>j6b-gpt.json
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>export GPT_CONFIG=j6b-gpt.json
 </pre></div>
 </div>
 </section>
@@ -700,28 +728,28 @@ unzip<span class="w"> </span>xxx.zip<span class="w"> </span>-d<span class="w"> <
 <section id="id2">
 <h2 id="id2"><span class="section-number">6.3.3. </span>OTA 制作普通升级包<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>可以制作app.zip，middleware.zip，系统升级包与全量升级包，MCU_ONLY包等。使用的分区表配置文件j6b-gpt.json与ota_process均位于ota_tools目录下，可根据实际需求修改分区表。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>-c,<span class="w"> </span>-create<span class="w"> </span>&lt;pack_type&gt;<span class="w"> </span>-d<span class="w"> </span>&lt;source_dir&gt;
-<span class="w">    </span>Generate<span class="w"> </span>OTA<span class="w"> </span>package<span class="w"> </span>by<span class="w"> </span><span class="nb">source</span><span class="w"> </span>dir<span class="w"> </span>or<span class="w"> </span>img_packages.
-<span class="w">    </span>&lt;pack_type&gt;:<span class="w"> </span>middleware,<span class="w"> </span>app,<span class="w"> </span>sys,<span class="w"> </span>full<span class="w"> </span>...<span class="w"> </span>etc.
-<span class="w">    </span>&lt;source_dir&gt;:<span class="w"> </span>app<span class="w"> </span>and<span class="w"> </span>middleware<span class="w"> </span>require<span class="w"> </span>the<span class="w"> </span>fs<span class="w"> </span>dir<span class="w"> </span>or<span class="w"> </span>xxx.img,<span class="w"> </span>sys<span class="w"> </span>and<span class="w"> </span>full<span class="w"> </span>require<span class="w"> </span>img<span class="w"> </span>dir.
-<span class="w">    </span><span class="o">(</span>e.g.<span class="o">)</span>run<span class="w"> </span><span class="s2">"./ota_pack_tool.sh -c app -d /root/app/app.img"</span>
-<span class="w">    </span><span class="o">(</span>e.g.<span class="o">)</span>run<span class="w"> </span><span class="s2">"./ota_pack_tool.sh -c sys -d /root/img_packages/"</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-c, -create &lt;pack_type&gt; -d &lt;source_dir&gt;
+    Generate OTA package by source dir or img_packages.
+    &lt;pack_type&gt;: middleware, app, sys, full ... etc.
+    &lt;source_dir&gt;: app and middleware require the fs dir or xxx.img, sys and full require img dir.
+    (e.g.)run "./ota_pack_tool.sh -c app -d /root/app/app.img"
+    (e.g.)run "./ota_pack_tool.sh -c sys -d /root/img_packages/"
 
 
-<span class="c1"># 将app.img生成app.zip</span>
-./ota_pack_tool.sh<span class="w"> </span>-c<span class="w"> </span>app<span class="w"> </span>-d<span class="w"> </span>/root/app/app.img
+# 将app.img生成app.zip
+./ota_pack_tool.sh -c app -d /root/app/app.img
 
-<span class="c1"># 将/root/img_packages/目录下的分区镜像制作成sys系统包（all_in_one.zip）</span>
-./ota_pack_tool.sh<span class="w"> </span>-c<span class="w"> </span>sys<span class="w"> </span>-d<span class="w"> </span>/root/img_packages/
+# 将/root/img_packages/目录下的分区镜像制作成sys系统包（all_in_one.zip）
+./ota_pack_tool.sh -c sys -d /root/img_packages/
 
-<span class="c1"># 将/root/img_packages/目录下的分区镜像制作成full全量包（all_in_one_full.zip）</span>
-./ota_pack_tool.sh<span class="w"> </span>-c<span class="w"> </span>full<span class="w"> </span>-d<span class="w"> </span>/root/img_packages/
+# 将/root/img_packages/目录下的分区镜像制作成full全量包（all_in_one_full.zip）
+./ota_pack_tool.sh -c full -d /root/img_packages/
 
-<span class="c1"># 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_ine_one.zip）</span>
-./ota_pack_tool.sh<span class="w"> </span>-c<span class="w"> </span>mcu<span class="w"> </span>-d<span class="w"> </span>/root/img_packages/
+# 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_ine_one.zip）
+./ota_pack_tool.sh -c mcu -d /root/img_packages/
 
-<span class="c1"># 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_in_one_signed.zip）</span>
-./ota_pack_tool.sh<span class="w"> </span>-c<span class="w"> </span>mcu_signed<span class="w"> </span>-d<span class="w"> </span>/root/img_packages/
+# 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_in_one_signed.zip）
+./ota_pack_tool.sh -c mcu_signed -d /root/img_packages/
 </pre></div>
 </div>
 </section>

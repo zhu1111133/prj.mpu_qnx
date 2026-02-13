@@ -401,7 +401,7 @@
     "type"  : "FW_API_LUT",
     "name"  : "CALIBRATION_AWB_WARMING_CCT",
     "width" : "2" ,
-    "value" : [ 7500, 6000, 4700, 2800 ],
+    "value" : [ 7000, 6000, 4000, 2800 ],
     "rows"  : "1",
     "cols"  : "4"
     },
@@ -428,7 +428,7 @@
     "type"  : "FW_API_LUT",
     "name"  : "CALIBRATION_AWB_WARMING_LS_D50",
     "width" : "2" ,
-    "value" : [ 255, 256, 255 ],
+    "value" : [ 256, 256, 256 ],
     "rows"  : "1",
     "cols"  : "3"
   },
@@ -436,10 +436,10 @@
     "__comment": "CALIBRATION_STATIC_WB",
     "type": "FW_API_LUT",
     "name": "CALIBRATION_STATIC_WB",
-    "width": 2,
+    "width": "2" ,
     "value": [ 366, 256, 256, 509],
-    "rows": 1,
-    "cols": 4
+    "rows": "1",
+    "cols": "4"
   },
   {
     "__comment": "CALIBRATION_IRIDIX_ASYMMETRY",
@@ -455,7 +455,7 @@
     "type": "FW_API_LUT",
     "name": "CALIBRATION_CA_CORRECTION_MEM",
     "width": 2,
-    "value": [65522, 65525, 65531, 65529, 27, 11, 7, 65526, 65535, 65528, 65533, 65486, 2, 65513, 16, 43, 26, 65525, 65528, 65532, 65383, 41, 0, 5, 178, 65506, 2, 53, 65534, 65354, 65447, 59, 11, 28, 108, 65475, 65504, 65499, 74, 65439],
+    "value": [ 65456, 65519, 65466, 31, 148, 92, 65535, 65501, 65508, 65471, 11, 65459, 65510, 65391, 20, 114, 220, 65496, 65475, 65509, 77, 12, 132, 42, 65389, 65393, 65401, 113, 104, 65395, 3, 59, 35, 99, 65500, 65436, 65376, 46, 98, 65445 ],
     "rows": 4,
     "cols": 10
   },
@@ -464,7 +464,7 @@
     "type": "FW_API_LUT",
     "name": "CALIBRATION_CA_CORRECTION",
     "width": 2,
-    "value": [0, 63, 52],
+    "value": [0, 78, 52],
     "rows": 1,
     "cols": 3
   },

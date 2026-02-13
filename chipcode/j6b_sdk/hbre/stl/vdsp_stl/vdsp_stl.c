@@ -183,26 +183,26 @@ static struct vdsp_fusa_event vdsp0_event[] = {
 	 *   The array subscripts represent the fault bit
 	 */
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	[VDSP_CORRECTED_ECC_ERR_BIT] = {VDSP0_CORRECTED_ECC_ERR, ERR_CODE_CORRECTED_ECC_ERR, EventId_IntMisinfoErr, "vdsp corrected ecc err"},
+	[VDSP_CORRECTED_ECC_ERR_BIT] = {VDSP0_CORRECTED_ECC_ERR, ERR_CODE_CORRECTED_ECC_ERR, EventId_IntMisinfoErr, "vdsp corrected ecc event"},
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIE || defined CONFIG_ARCH_HOBOT_SOC_SIGIP
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	[VDSP_DOUBLE_EXCEPTION_ERR_BIT] = {VDSP0_DOUBLE_EXCEPTION_ERR, ERR_CODE_DOUBLE_EXCEPTION_ERR, EventId_IntMisinfoErr, "vdsp double exception err"},
+	[VDSP_DOUBLE_EXCEPTION_ERR_BIT] = {VDSP0_DOUBLE_EXCEPTION_ERR, ERR_CODE_DOUBLE_EXCEPTION_ERR, EventId_IntMisinfoErr, "vdsp double exception event"},
 #endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	[VDSP_UNCORRECTABLE_ECC_ERR_BIT] = {VDSP0_UNCORRECTABLE_ECC_ERROR, ERR_CODE_UNCORRECTABLE_ECC_ERROR, EventId_IntMisinfoErr, "vdsp Uncorrectable ECC Err"},
+	[VDSP_UNCORRECTABLE_ECC_ERR_BIT] = {VDSP0_UNCORRECTABLE_ECC_ERROR, ERR_CODE_UNCORRECTABLE_ECC_ERROR, EventId_IntMisinfoErr, "vdsp Uncorrectable ECC event"},
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIE || defined CONFIG_ARCH_HOBOT_SOC_SIGIP
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	[VDSP_REFILL_ECC_ERR_BIT] = {VDSP0_REFILL_ECC_ERROR, ERR_CODE_REFILL_ECC_ERROR, EventId_IntMisinfoErr, "vdsp refill ecc err"},
+	[VDSP_REFILL_ECC_ERR_BIT] = {VDSP0_REFILL_ECC_ERROR, ERR_CODE_REFILL_ECC_ERROR, EventId_IntMisinfoErr, "vdsp refill ecc event"},
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	[VDSP_CLEAN_DROP_ECC_ERR_BIT] = {VDSP0_CLEAN_DROP_ECC_ERROR, ERR_CODE_CLEAN_DROP_ECC_ERROR, EventId_IntMisinfoErr, "vdsp clean drop ecc err"},
+	[VDSP_CLEAN_DROP_ECC_ERR_BIT] = {VDSP0_CLEAN_DROP_ECC_ERROR, ERR_CODE_CLEAN_DROP_ECC_ERROR, EventId_IntMisinfoErr, "vdsp clean drop ecc event"},
 #endif
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	[VDSP_INT_PORT_ERR_BIT] = {VDSP0_INT_PORT_ERROR, ERR_CODE_INT_PORT_ERROR, EventId_IntMisinfoErr, "vdsp int port err"},
+	[VDSP_INT_PORT_ERR_BIT] = {VDSP0_INT_PORT_ERROR, ERR_CODE_INT_PORT_ERROR, EventId_IntMisinfoErr, "vdsp int port event"},
 #endif
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIP || defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	[VDSP_PFATALERROR_ERR_BIT] = {VDSP0_PFATALERROR_ERR, ERR_CODE_PFATALERROR_ERR, EventId_IntMisinfoErr, "vdsp pfatal err"},
+	[VDSP_PFATALERROR_ERR_BIT] = {VDSP0_PFATALERROR_ERR, ERR_CODE_PFATALERROR_ERR, EventId_IntMisinfoErr, "vdsp pfatal event"},
 #endif
 };
 
@@ -296,7 +296,7 @@ static int32_t vdsp_uio_stl_trigger_err(struct vdsp_uio_info *uio_info, uint16_t
 		return -1;
 	}
 
-	VDSP_STL_INFO("try to inject err:%s\n", vdsp0_event[i].event_name);
+	VDSP_STL_INFO("try to inject event:%s\n", vdsp0_event[i].event_name);
 	mask = vdsp0_event[i].event_raw;
 	vdsp_uio_stl_config_err_mask(uio_info, mask, 0);
 	hb_regmap_write(uio_info->module_id, VDSP_MISSION_INT_SET1_OFFSET, mask);
@@ -389,10 +389,10 @@ static int32_t vdsp_uio_stl_clear_err_policy(uint32_t i, struct user_stl_func *s
 		if (ret == 0) {
 			return 0;
 		}
-		VDSP_STL_INFO("ModuleId[%d]: %s, clear err eta try_cnt:%d\n", stl_info->module_id, vdsp0_event[i].event_name, try_cnt);
+		VDSP_STL_INFO("ModuleId[%d]: %s, clear event eta try_cnt:%d\n", stl_info->module_id, vdsp0_event[i].event_name, try_cnt);
 	}
 
-	VDSP_STL_ERR("ModuleId[%d]: %s, clear err failed\n", stl_info->module_id, vdsp0_event[i].event_name);
+	VDSP_STL_ERR("ModuleId[%d]: %s, clear event failed\n", stl_info->module_id, vdsp0_event[i].event_name);
 
 	return ret;
 }
@@ -430,7 +430,7 @@ static int32_t vdsp_uio_stl_reset_vdsp(struct user_stl_func *stl_info, struct vd
 	if (ret < 0) {
 		VDSP_STL_ERR("vdsp%d VDSP_IOCTL_STL_RESET_VDSP Failed.\n", uio_info->dsp_id);
 	}
-	VDSP_STL_INFO("vdsp%d reset count(%d), reason(err_code:%d)\n",
+	VDSP_STL_INFO("vdsp%d reset count(%d), reason(fusa code:%d)\n",
 		uio_info->dsp_id, info_data.reset_cnt, stl_info->fchm_info.fchm_err_code);
 
 	return ret;
@@ -507,7 +507,7 @@ static int32_t vdsp_uio_stl_parse_pfatal_err(struct user_stl_func *stl_info, str
 
 	pfaultinfol = (uint32_t)hb_regmap_read(uio_info->module_id, VDSP_PFAULTINFO_L_OFFSET);
 	pfaultinfoh = (uint32_t)hb_regmap_read(uio_info->module_id, VDSP_PFAULTINFO_H_OFFSET);
-	VDSP_STL_INFO("pfatalerr: pfaultinfo-0x%x%x.\n", pfaultinfoh, pfaultinfol);
+	VDSP_STL_INFO("pfaultinfo-0x%x%x.\n", pfaultinfoh, pfaultinfol);
 
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 	(void)vdsp_uio_stl_send_msg(stl_info, EventId_Vdsp0SoftErr, NCF_LEVEL, EventStaFail, report);
@@ -915,7 +915,7 @@ int32_t vdsp_stl_handle(struct user_stl_func *stl_info)
 	}
 
 	err_code = stl_info->fchm_info.fchm_err_code;
-	VDSP_STL_INFO("[handle]try to parse & clear & report err_code:%d\n", err_code);
+	VDSP_STL_INFO("[handle]try to parse & clear & report fusa code:%d\n", err_code);
 
 	if ((uint32_t)ERR_CODE_WWDT_RESETREQ_ERR == err_code) {
 		ret = vdsp_uio_stl_parse_wwdt_err(stl_info, uio_info, 1);
@@ -1030,7 +1030,7 @@ int32_t vdsp_stl_inject(struct user_stl_func *stl_info)
 		return -1;
 	}
 
-	VDSP_STL_INFO("[inject]try to inject err_code:%d\n", stl_info->fchm_info.fchm_err_code);
+	VDSP_STL_INFO("[inject]try to inject fusa code:%d\n", stl_info->fchm_info.fchm_err_code);
 
 	// special fchm_err_code handling
 	if ((uint32_t)ERR_CODE_WWDT_RESETREQ_ERR == stl_info->fchm_info.fchm_err_code) {
@@ -1068,7 +1068,7 @@ int32_t vdsp_stl_selfcheck(struct user_stl_func *stl_info)
 		if (0u == vdsp0_event[i].event_raw) {
 			continue;
 		}
-		VDSP_STL_INFO("[self check]try to inject err:%s\n", vdsp0_event[i].event_name);
+		VDSP_STL_INFO("[self check]try to inject event:%s\n", vdsp0_event[i].event_name);
 		vdsp_uio_stl_trigger_err(uio_info, vdsp0_event[i].err_code);
 		usleep(100000);
 	}
@@ -1101,7 +1101,7 @@ int32_t vdsp_stl_clear(struct user_stl_func *stl_info)
 		return -1;
 	}
 
-	VDSP_STL_INFO("[clear]try to parse & clear err\n");
+	VDSP_STL_INFO("[clear]try to parse & clear event\n");
 
 	ret = vdsp_uio_stl_parse_err(stl_info, uio_info, 0, 1);
 

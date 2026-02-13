@@ -617,6 +617,12 @@ static void __iomem *cim_get_stl_base(struct j6_cim_dev *cim, u32 domain_id, u32
 	return cim->base_reg + offset;
 }
 
+static void __iomem *cim_get_dma_ch_stl_base(struct j6_cim_dev *cim, u32 dma_num, u32 dma_ch)
+{
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
+	return cim->base_reg + CIM_FIFO_DMA_OFFSET + FIFO_DMA_WCHN0_OFFSET + dma_num * FIFO_DMA_REG_SIZE +
+			dma_ch * FIFO_DMA_CHN_REG_SIZE + CIM_FIFO_CH_STL_OFFSET;
+}
 /**
  * @NO{S10E04C02}
  * @ASIL{B}
@@ -815,7 +821,7 @@ static u16 cim_hw_stl_check(struct j6_cim_dev *cim, u16 err_code, u8 *payload)
 //coverity[HIS_metric_violation:SUPPRESS]
 static void cim_stl_passwd_enable(struct j6_cim_dev *cim, u32 enable)
 {
-	u8 ipi_index, domain_id;
+	u8 i, j, domain_id;
 	u32 passwd;
 
 	if (enable == 1u)
@@ -824,12 +830,16 @@ static void cim_stl_passwd_enable(struct j6_cim_dev *cim, u32 enable)
 		passwd = CIM_STL_DEF_PASSWD;
 
 	vio_hw_set_reg(cim_get_stl_base(cim, CIM_DOMAIN, 0), &cim_stl_regs[CIM_PASSWORD], passwd);
-	vio_hw_set_reg(cim_get_stl_base(cim, FIFO_DMA_DOMAIN, 0), &cim_stl_regs[CIM_PASSWORD], passwd);  // fifo dma0
-	vio_hw_set_reg(cim_get_stl_base(cim, FIFO_DMA_DOMAIN, 1), &cim_stl_regs[CIM_PASSWORD], passwd);  // fifo dma1
 
-	for (ipi_index = 0; ipi_index < CIM_IPI_MAX_NUM; ipi_index++) {
+	for (i = 0; i < FIFO_DMA_NUM; i++) {
+		vio_hw_set_reg(cim_get_stl_base(cim, FIFO_DMA_DOMAIN, i), &cim_stl_regs[CIM_PASSWORD], passwd);
+		for (j = 0; j < FIFO_W_CHN_MAX; j++)
+			vio_hw_set_reg(cim_get_dma_ch_stl_base(cim, i, j), &cim_stl_regs[CIM_PASSWORD], passwd);
+	}
+
+	for (i = 0; i < CIM_IPI_MAX_NUM; i++) {
 		for (domain_id = IPI_DOMAIN; domain_id <= CPD_DOMAIN; domain_id++)
-			vio_hw_set_reg(cim_get_stl_base(cim, domain_id, ipi_index),
+			vio_hw_set_reg(cim_get_stl_base(cim, domain_id, i),
 						&cim_stl_regs[CIM_PASSWORD], passwd);
 	}
 	vio_dbg("%s: cim%d done\n", __func__, cim->hw_id);
@@ -855,7 +865,7 @@ static void cim_stl_passwd_enable(struct j6_cim_dev *cim, u32 enable)
 //coverity[HIS_metric_violation:SUPPRESS]
 static void cim_stl_irq_enable(struct j6_cim_dev *cim, u32 enable)
 {
-	u32 mask, i;
+	u32 mask, i, j;
 
 	if (enable == 1u)
 		mask = 0u;
@@ -872,6 +882,8 @@ static void cim_stl_irq_enable(struct j6_cim_dev *cim, u32 enable)
 		vio_hw_set_reg(cim_get_stl_base(cim, FIFO_DMA_DOMAIN, i), &cim_stl_regs[FIFO_MISSION_INT_MASK_0], mask);
 		vio_hw_set_reg(cim_get_stl_base(cim, FIFO_DMA_DOMAIN, i), &cim_stl_regs[FIFO_MISSION_INT_MASK_1], mask);
 		vio_hw_set_reg(cim_get_stl_base(cim, FIFO_DMA_DOMAIN, i), &cim_stl_regs[FIFO_MISSION_INT_MASK_2], mask);
+		for (j = 0; j < FIFO_W_CHN_MAX; j++)
+			vio_hw_set_reg(cim_get_dma_ch_stl_base(cim, i, j), &cim_stl_regs[CIM_MISSION_INT_MASK_0], mask);
 	}
 	vio_dbg("%s: done hw_id %d\n", __func__, cim->hw_id);
 }
@@ -991,13 +1003,18 @@ static void cim_ipi_stl_irq_clear(struct j6_cim_dev *cim, u32 ipi_index)
 //coverity[HIS_metric_violation:SUPPRESS]
 static void cim_stl_parity_decoder_enable(struct j6_cim_dev *cim, u32 enable)
 {
-	u32 i;
+	u32 i, j;
 
 	vio_hw_set_field(cim_get_stl_base(cim, CIM_DOMAIN, 0), &cim_stl_regs[CIM_FUSA_CTRL],
 			&cim_stl_fields[PARITY_DECODER_ENABLE], enable);
-	for (i = 0; i < FIFO_DMA_NUM; i++)
+	for (i = 0; i < FIFO_DMA_NUM; i++) {
 		vio_hw_set_field(cim_get_stl_base(cim, FIFO_DMA_DOMAIN, i), &cim_stl_regs[CIM_FUSA_CTRL],
 			&cim_stl_fields[PARITY_DECODER_ENABLE], enable);
+		for (j = 0; j < FIFO_W_CHN_MAX; j++)
+			vio_hw_set_field(cim_get_dma_ch_stl_base(cim, i, j),
+				&cim_stl_regs[CIM_FUSA_CTRL],
+				&cim_stl_fields[PARITY_DECODER_ENABLE], enable);
+	}
 
 	vio_dbg("%s: cim%d done\n", __func__, cim->hw_id);
 

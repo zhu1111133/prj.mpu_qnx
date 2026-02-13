@@ -6,7 +6,7 @@ EB 配置
 
 
 
-J6X spi 包括acore和mcu的spi，eb配置只包含mcu spi配置（对于J6B，spi0和spi1为acore spi，spi2-spi3为mcu spi，eb配置只包含mcu spi，即eb spi0 –> J6x spi2，以此类推）。
+J6X spi eb配置只包含mcu spi配置（对于J6B，spi2-spi3为mcu spi，eb配置只包含mcu spi，即eb spi0 –> J6x spi2，以此类推）。
 
 Spi 页面
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -103,7 +103,7 @@ SpiExternalDevice
 * SpiShiftClockIdleLevel ：Spi Clock初始电平状态，CPOL，极性
 * SpiDataShiftEdge ：Spi在第几个边沿移位，CPHA，相位
 * SpiCsIdentifier ：Spi所用的cs
-* SpiBaudrate ：配置Spi传输使用的波特率，时钟源是200M，分频系数需要为偶数，即200M/波特率需要为偶数
+* SpiBaudrate ：配置Spi传输使用的波特率，spi时钟源为200M，spi分频系数只能为偶数，因此200M/波特率需要为偶数，如果不是偶数，则会向下取满足条件的波特率，例如如果配置的是11M，实际配置的则是10M。
 * SpiHwUnit ：对应映射到的硬件Spi的Index号
 * SpiEnableCs：是否是能对cs配置的修改（Ip不支持），不关注
 * SpiCsToggleEnable：Spi传输完一个frame后，拉高CS引脚，仅支持TRAILING模式，LEADING模式不支持。
@@ -177,12 +177,12 @@ General
 * SpiInterruptibleSequence：该Sequence是否是可被中断的
 * SpiSequenceId ：Spi sequence的Id
 
-SpiJobAssigment
+SpiJobAssignment
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. image:: media/Intergra-SpiSequence03-EB.png
     :align: center
 
-* SpiJobAssigment：该sequence包含了那些Job
+* SpiJobAssignment：该sequence包含了那些Job
 
 PublishedInformation 页面
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -281,22 +281,22 @@ Memmap
 +----------------------------------+-----------+-------------------+
 |       Spi_IrqHandler_1           |   120     |    Spi1 Irq       |
 +----------------------------------+-----------+-------------------+
-|       Dma_Lld_PdmaISRMask(xxx)   |   138     |   Pdma Core0 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   138     |   Pdma Core0 Irq  |
 +----------------------------------+-----------+-------------------+
-|       Dma_Lld_PdmaISRMask(xxx)   |   139     |   Pdma Core1 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   139     |   Pdma Core1 Irq  |
 +----------------------------------+-----------+-------------------+
-|       Dma_Lld_PdmaISRMask(xxx)   |   140     |   Pdma Core2 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   140     |   Pdma Core2 Irq  |
 +----------------------------------+-----------+-------------------+
-|       Dma_Lld_PdmaISRMask(xxx)   |   141     |   Pdma Core3 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   141     |   Pdma Core3 Irq  |
 +----------------------------------+-----------+-------------------+
-|       Dma_Lld_PdmaISRMask(xxx)   |   142     |   Pdma Core4 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   142     |   Pdma Core4 Irq  |
 +----------------------------------+-----------+-------------------+
 
 Spi中断非DMA模式: 只需添加Spi中断。
 
 Spi中断DMA模式: 需添加Spi中断和Pdma中断。
 
-Dma_Lld_PdmaISRMask(xxx): 通过设置不同的mask值, 选择需要处理的外设中断。
+Dma_IrqHandler(MCU_PDMA_SPIx): x对应Spix。
 
 
 多核支持
@@ -364,29 +364,20 @@ Pdma中断处理函数
 
 在HorizonISR.c中实现对应的中断处理函数。
 
-Pdma提供了两种中断处理函数：
 
 .. code:: c
 
-    函数说明: 响应所有pdma外设中断
+    函数说明: 根据Handshake, 响应对应的pdma外设中断
 
-    void Dma_Lld_PdmaISR(void);
+    void Dma_IrqHandler(DmaHs_t Handshake);
 
-.. code:: c
+    Handshake:
 
-    函数说明: 根据Mask, 响应对应的pdma外设中断
-
-    void Dma_Lld_PdmaISRMask(uint32 IP_Mask);
-
-    参数说明: 
-
-    IP_Mask: 每个bit代表一个外设, 具体对应关系参考DmaHs_t枚举, 置1代表响应此外设中断, 置0代表不响应
-
-显然，多核场景下，需要使用第二种。
-
-.. attention::
-
-    Core0不止需要处理SPI的DMA中断, 还需要处理其余外设的DMA中断。
+        Uart对应: MCU_PDMA_UARTx, x代表Uart编号
+        Spi对应 : MCU_PDMA_SPIx, x代表Spi编号
+        I2c对应 : MCU_PDMA_I2Cx, x代表I2c编号
+        Pwm对应 : MCU_PDMA_PWMx, x代表Pwm通道编号
+        Adc对应 : MCU_PDMA_ADCx, x代表Adc编号
 
 
 举例：HorizonISR.c：
@@ -401,29 +392,17 @@ Pdma提供了两种中断处理函数：
 
     ISR(PDMA0_Ch0Isr)
     {
-        uint32 Mask = 0xFFFFFFFFU;
-
-        Mask &= ~(uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI1);  //MCU_PDMA_SPI1对应位置0
-        Mask &= ~(uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI3);  //MCU_PDMA_SPI3对应位置0
-
-        //响应除mcu spi1 和mcu spi3以外的所有的pdma中断
-        Dma_Lld_PdmaISRMask(Mask);
+        Dma_IrqHandler(MCU_PDMA_SPI0);
     }
 
     ISR(PDMA0_Ch1Isr)
     {
-        uint32 Mask = 0;
-        Mask |= (uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI1);  //MCU_PDMA_SPI1对应位置1
-        //只响应mcu spi1 pdma中断
-        Dma_Lld_PdmaISRMask(Mask);
+        Dma_IrqHandler(MCU_PDMA_SPI1);
     }
 
     ISR(PDMA0_Ch2Isr)
     {
-        uint32 Mask = 0;
-        Mask |= (uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI3);  //MCU_PDMA_SPI3对应位置1
-        //只响应mcu spi3 pdma中断
-        Dma_Lld_PdmaISRMask(Mask);
+        Dma_IrqHandler(MCU_PDMA_SPI2);
     }
 
 
@@ -534,7 +513,7 @@ sample内容如下：
 
 根据以上场景，中断分配情况如下：
 
-* Core0不需要处理spi中断，需要处理pdmach0_isr，因为其余外设也使用了pdmach0_isr，默认需要core0处理。
+* Core0不需要处理spi中断，但是其它外设默认使用pdmach0_isr，且默认在core0上，因此需要pdmach0_isr绑在core0。
 
 * Core1需要处理spi0 spi1 spi中断和pdmach1_isr。
 
@@ -583,22 +562,13 @@ HorizonISR.c：
 
     ISR(PDMA0_Ch0Isr)
     {
-        uint32 Mask = 0xFFFFFFFFU; //全部置位
-        Mask &= ~(uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI0); //MCU_PDMA_SPI0对应位置0
-        Mask &= ~(uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI1); //MCU_PDMA_SPI1对应位置0
 
-        //响应除mcu spi0 和mcu spi1以外的所有的pdma中断
-        Dma_Lld_PdmaISRMask(Mask);
     }
 
     ISR(PDMA0_Ch1Isr)
     {
-        uint32 Mask = 0; //全部置0
-        Mask |= (uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI0);  //MCU_PDMA_SPI0对应位置1
-        Mask |= (uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI1);  //MCU_PDMA_SPI1对应位置1
-
-        //只响应mcu spi0 和spi1 pdma中断
-        Dma_Lld_PdmaISRMask(Mask);
+        Dma_IrqHandler(MCU_PDMA_SPI0);
+        Dma_IrqHandler(MCU_PDMA_SPI1);
     }
 
 Spi中断绑核

@@ -11,3 +11,4 @@ cmake==3.24.3
 fastecdsa==2.3.2
 pyOpenSSL==24.2.1
 zstandard==0.23.0
+bitstruct==8.21.0

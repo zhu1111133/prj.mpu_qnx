@@ -8,11 +8,12 @@ Assumptions and Limitations
 - The length of a single received frame (including the 14-byte Ethernet frame header and the 4-byte FCS) must be less than or equal to the configured length of the RX buffer.
 - The module clock frequency is set to 300M and the PTP clock period is 20ns.
 - In the MCU sleep scenario, the SW and PHY peripherals will be powered off. Therefore, you need to stop ETH transmission before powering off.
+- The initialization of the ETH module depends on the clock input from external devices, such as a PHY or SWITCH. If this clock signal is absent, the initialization process will fail and report a DET error. It is recommended to enable DET error logging to facilitate troubleshooting.
 
 Dependencies
 ---------------------------------------------------------------------
 - PORT: The PORT module is used to configure port pins with the required mode before they are utilized by the Eth module.
-- DET: The DET module is used for enabling Development error detection. The API function used is Det_ReportError(). The activation or deactivation of Development error detection is configurable using the Eth_DevErrorDetect configuration parameter.
+- DET: The DET module is used for enabling Development Error Detection. The API function used is Det_ReportError(). The activation or deactivation of Development Error Detection is configurable using the Eth_DevErrorDetect configuration parameter.
 - Common: The Common module contains the common files and definitions required for all MCAL modules.
 - RESOURCE: The RESOURCE module is used to select microcontroller derivatives.
 - OS: The OS module is used for OS configuration. MCAL modules need OS to retrieve the application information.

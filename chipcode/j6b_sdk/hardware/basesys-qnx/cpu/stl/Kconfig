@@ -12,6 +12,6 @@ config HB_PKG_CPUSTL
 config HB_PKG_CPUSTL_PATH
     depends on HB_PKG_CPUSTL
     string "Path to boardinfo driver"
-    default "hardware/basesys-qnx/cpu/"
+    default "hardware/basesys-qnx/cpu/stl"
 
 endmenu

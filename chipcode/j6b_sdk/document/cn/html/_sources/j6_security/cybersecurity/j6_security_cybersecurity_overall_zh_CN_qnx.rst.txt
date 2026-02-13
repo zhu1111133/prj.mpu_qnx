@@ -59,8 +59,8 @@
     :widths: 10, 30
 
     "HSM", "HSM是一个独立的安全子系统，HSM和HSM Firmware是J6的可信根。HSM无法被外部访问，仅通过IPC接受外部安全服务申请。"
-    "Secure Domain", "Secure Domain是HSM外部的secure world。包括处于secure态的A78处理器，MCU的R52+处理器，其他配置为Secure的Master，slave，安全firmware和OS等。"
-    "Non-Secure Domain", "Non-Secure Domain是HSM外部的Normal world。包括处于Non-Secure态的A78处理器，其他配置为Non-Secure的Master，slave，非安全的firmware和OS等。"
+    "Secure Domain", "Secure Domain是HSM外部的secure world。包括处于secure态的Acore处理器，MCU的R52+处理器，其他配置为Secure的Master，slave，安全firmware和OS等。"
+    "Non-Secure Domain", "Non-Secure Domain是HSM外部的Normal world。包括处于Non-Secure态的Acore处理器，其他配置为Non-Secure的Master，slave，非安全的firmware和OS等。"
 
 
 软件架构
@@ -169,7 +169,7 @@ BootMode3是一种旁路HSM Firmware的启动方式：
    :align: center
    :alt:
 
-1. bootrom 加载IVT和HSCP，并使用hck对其进行认证；bootrom加载hsmfw，并使用HRK对其进行解密和验证。
+1. bootrom 加载IVF、IVT和HSCP，并使用hck对其进行认证。bootrom加载hsmfw，并使用HRK对其进行解密和验证。
 
 2. hsmfw加载FPT，并使用hck对其进行认证；hsmfw加载keyimage，并使用HUK对其进行解密认证。
 
@@ -411,7 +411,7 @@ HSM以服务的方式对Acore和MCU侧提供服务，诸如：
 
 9.  A/B/R Slot：A 、B、 Recovery slot管理切换。
 
-10. secure boot：KeyImage加载，引导sbl启动，支持usb、uart 启动。
+10. secure boot：KeyImage加载，引导sbl启动，支持can、uart 启动。
 
 11. secure debug：hsm和host侧鉴权打开。
 

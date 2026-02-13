@@ -311,6 +311,16 @@ static void gic_it_add(struct gic_data *gd, size_t it)
 #endif
 }
 
+static uint32_t gic_is_720ae(struct gic_data *gd)
+{
+	uint32_t iidr = io_read32(gd->gicd_base + 0x8);
+
+	if (((iidr >> 24) & 0xff) == 0x7)
+		return 1U;
+
+	return 0U;
+}
+
 static void gic_it_set_cpu_mask(struct gic_data *gd, size_t it,
 				uint8_t cpu_mask)
 {
@@ -319,6 +329,9 @@ static void gic_it_set_cpu_mask(struct gic_data *gd, size_t it,
 	uint32_t target, target_shift;
 	vaddr_t itargetsr = gd->gicd_base +
 			    GICD_ITARGETSR(it / NUM_TARGETS_PER_REG);
+
+	if (gic_is_720ae(gd))
+		return;
 
 	/* Assigned to group0 */
 	assert(!(io_read32(gd->gicd_base + GICD_IGROUPR(idx)) & mask));
@@ -438,7 +451,12 @@ static uint32_t __maybe_unused gic_it_get_target(struct gic_data *gd, size_t it)
 	uint32_t target_shift = (it % NUM_TARGETS_PER_REG) *
 				ITARGETSR_FIELD_BITS;
 	uint32_t target_mask = ITARGETSR_FIELD_MASK << target_shift;
-	uint32_t target = io_read32(gd->gicd_base + GICD_ITARGETSR(reg_idx));
+	uint32_t target;
+
+	if (gic_is_720ae(gd))
+		return 0;
+
+	target = io_read32(gd->gicd_base + GICD_ITARGETSR(reg_idx));
 
 	return (target & target_mask) >> target_shift;
 }

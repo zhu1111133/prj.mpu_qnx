@@ -432,7 +432,7 @@ static int32_t qga_msgfwd_socket_monitor(void *data)
 /**
  * @NO{S15E05C01}
  * @ASIL{B}
- * @brief: Creat qga socket and monitor thread	
+ * @brief: Creat qga socket and monitor thread
  *
  * @param[in] *dev: Pointer of qga msgfwd device
  * @retval 0: Success
@@ -702,6 +702,7 @@ static int32_t qga_msg_handle_init(struct qga_msgfwd_info *qm_info)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t qga_msgfwd_probe(struct platform_device *pdev)
 {
 	int32_t ret;
@@ -720,8 +721,12 @@ static int32_t qga_msgfwd_probe(struct platform_device *pdev)
 
 	dev_set_drvdata(dev, qm_info);
 	osal_spin_init(&qm_info->lock);
-	osal_fifo_alloc(&qm_info->msg_fifo,
+	ret = osal_fifo_alloc(&qm_info->msg_fifo,
 		(uint32_t)sizeof(struct qga_msgfwd_msgfifo) * QGA_MSGFWD_BUF_SIZE, (uint32_t)OSAL_KMALLOC_KERNEL);
+	if (ret != 0) {
+		dev_err(dev,"osal_fifo_alloc failed with %d\n", ret);
+		return ret;
+	}
 
 	ret = qga_msgfwd_chn_init(qm_info->dev);
 	if (ret < 0) {

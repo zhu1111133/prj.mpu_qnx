@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.13. </span>WDG User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -403,9 +403,9 @@
         </li>
         <li class="md-nav__item"><a href="#scheduling-functions" class="md-nav__link">3.13.4.4. Scheduling Functions</a>
         </li>
-        <li class="md-nav__item"><a href="#interrupt-handlings" class="md-nav__link">3.13.4.5. Interrupt Handlings</a>
+        <li class="md-nav__item"><a href="#interrupt-handling" class="md-nav__link">3.13.4.5. Interrupt Handling</a>
         </li>
-        <li class="md-nav__item"><a href="#exclusive-zones" class="md-nav__link">3.13.4.6. Exclusive Zones</a>
+        <li class="md-nav__item"><a href="#exclusive-area" class="md-nav__link">3.13.4.6. Exclusive Area</a>
         </li>
         <li class="md-nav__item"><a href="#error-classification" class="md-nav__link">3.13.4.7. Error Classification</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -455,7 +455,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -511,7 +511,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -525,7 +525,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -537,6 +537,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -634,9 +641,9 @@
         </li>
         <li class="md-nav__item"><a href="#scheduling-functions" class="md-nav__link">3.13.4.4. Scheduling Functions</a>
         </li>
-        <li class="md-nav__item"><a href="#interrupt-handlings" class="md-nav__link">3.13.4.5. Interrupt Handlings</a>
+        <li class="md-nav__item"><a href="#interrupt-handling" class="md-nav__link">3.13.4.5. Interrupt Handling</a>
         </li>
-        <li class="md-nav__item"><a href="#exclusive-zones" class="md-nav__link">3.13.4.6. Exclusive Zones</a>
+        <li class="md-nav__item"><a href="#exclusive-area" class="md-nav__link">3.13.4.6. Exclusive Area</a>
         </li>
         <li class="md-nav__item"><a href="#error-classification" class="md-nav__link">3.13.4.7. Error Classification</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -671,11 +678,11 @@ File</strong></p></td>
 <td><p><strong>Imported Type</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 <tr class="row-even"><td><p>Dem</p></td>
@@ -712,23 +719,23 @@ File</strong></p></td>
 <tr class="row-odd"><td><p><strong>Element:</strong></p></td>
 <td><p>0x00</p></td>
 <td><p>WDG_INIT_API_ID</p></td>
-<td><p>Api Id of Wdg_Init</p></td>
+<td><p>API Id of Wdg_Init</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>0x01</p></td>
 <td><p>WDG_SETMODE_API_ID</p></td>
-<td><p>Api Id of Wdg_SetMode</p></td>
+<td><p>API Id of Wdg_SetMode</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>0x02</p></td>
 <td><p>WDG_SETTRIGGERCONDITION_API_ID</p></td>
-<td><p>Api Id of
+<td><p>API Id of
 Wdg_SetTriggerCondition</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>0x03</p></td>
 <td><p>WDG_GETVERSION_API_ID</p></td>
-<td><p>Api Id of
+<td><p>API Id of
 Wdg_GetVersionInfo</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description:</strong></p></td>
@@ -762,33 +769,33 @@ via</strong></p></td>
 <tr class="row-odd"><td><p><strong>Element:</strong></p></td>
 <td><p>0x10</p></td>
 <td><p>WDG_E_DRIVER_STATE</p></td>
-<td><p>Err Id of wrong driver
+<td><p>Error ID of wrong driver
 state</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>0x11</p></td>
 <td><p>WDG_E_PARAM_MODE</p></td>
-<td><p>Err Id of wrong mode</p></td>
+<td><p>Error ID of wrong mode</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>0x12</p></td>
 <td><p>WDG_E_PARAM_CONFIG</p></td>
-<td><p>Err Id of wrong config</p></td>
+<td><p>Error ID of wrong config</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>0x13</p></td>
 <td><p>WDG_E_PARAM_TIMEOUT</p></td>
-<td><p>Err Id of wrong timeout</p></td>
+<td><p>Error ID of wrong timeout</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>0x14</p></td>
 <td><p>WDG_E_PARAM_POINTER</p></td>
-<td><p>Err Id of wrong pointer</p></td>
+<td><p>Error ID of wrong pointer</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>0x15</p></td>
 <td><p>WDG_E_INIT_FAILED</p></td>
-<td><p>Err Id of init failed</p></td>
+<td><p>Error ID of init failed</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description:</strong></p></td>
 <td><p>WDG ErrId Enumeration</p></td>
@@ -865,13 +872,13 @@ via</strong></p></td>
 <tr class="row-odd"><td><p><strong>Element:</strong></p></td>
 <td><p>uint32</p></td>
 <td><p>Wdg_GptPeriod</p></td>
-<td><p>Timeout period of Gpt used
+<td><p>Timeout period of GPT used
 by WDG</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>const Wdg_Lld_ConfigType *</p></td>
 <td><p>Wdg_Lld_ConfigPtr</p></td>
-<td><p>Pointer to WDG Lld Config</p></td>
+<td><p>Pointer to WDG Low-Level Driver Config</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description:</strong></p></td>
 <td><p>WDG Mode Structure</p></td>
@@ -921,12 +928,12 @@ Wdg_ModeType
 <tr class="row-even"><td></td>
 <td><p>Gpt_ChannelType</p></td>
 <td><p>Wdg_GptChannel</p></td>
-<td><p>Channel of Gpt used by WDG</p></td>
+<td><p>Channel of GPT used by WDG</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>uint32</p></td>
 <td><p>Wdg_GptFreq</p></td>
-<td><p>Frequency of Gpt used by
+<td><p>Frequency of GPT used by
 WDG</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description:</strong></p></td>
@@ -1237,8 +1244,8 @@ via</strong></p></td>
 <h2 id="scheduling-functions"><span class="section-number">3.13.4.4. </span>Scheduling Functions<a class="headerlink" href="#scheduling-functions" title="Link to this heading">¶</a></h2>
 <p>This chapter lists all the functions provided by the WDG module that are directly called by the Basic Software Module Scheduler. The WDG module does not have any functions that need to be scheduled.</p>
 </section>
-<section id="interrupt-handlings">
-<h2 id="interrupt-handlings"><span class="section-number">3.13.4.5. </span>Interrupt Handlings<a class="headerlink" href="#interrupt-handlings" title="Link to this heading">¶</a></h2>
+<section id="interrupt-handling">
+<h2 id="interrupt-handling"><span class="section-number">3.13.4.5. </span>Interrupt Handling<a class="headerlink" href="#interrupt-handling" title="Link to this heading">¶</a></h2>
 <table>
 <tbody>
 <tr class="row-odd"><td><p>ISR Name</p></td>
@@ -1259,30 +1266,30 @@ via</strong></p></td>
 </tbody>
 </table>
 </section>
-<section id="exclusive-zones">
-<h2 id="exclusive-zones"><span class="section-number">3.13.4.6. </span>Exclusive Zones<a class="headerlink" href="#exclusive-zones" title="Link to this heading">¶</a></h2>
-<p>The functions SchM_Enter_Wdg_ExclusiveZone_XX and SchM_Exit_Wdg_ExclusiveZone_XX are used to define the operations for entering and exiting exclusive zones. The WDG driver requires users to handle the exclusive zone based on the actual application deployment, with the functions already called in the driver. The specific handling can be defined by the user.
+<section id="exclusive-area">
+<h2 id="exclusive-area"><span class="section-number">3.13.4.6. </span>Exclusive Area<a class="headerlink" href="#exclusive-area" title="Link to this heading">¶</a></h2>
+<p>The functions SchM_Enter_Wdg_ExclusiveZone_XX and SchM_Exit_Wdg_ExclusiveZone_XX are used to define the operations for entering and exiting exclusive zones. The WDG driver requires users to handle the exclusive zone based on the actual application deployment, with the functions already called in the driver.
 <strong>SchM_Enter_Wdg_ExclusiveZone_00</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_00</strong></p>
-<p>Protects Wdg_LastMode</p>
+<p>Protects Wdg_LastMode.</p>
 <p><strong>SchM_Enter_Wdg_ExclusiveZone_01</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_01</strong></p>
-<p>Protects Wdg_CurrMode</p>
+<p>Protects Wdg_CurrMode.</p>
 <p><strong>SchM_Enter_Wdg_ExclusiveZone_02</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_02</strong></p>
-<p>Protects Wdg_State</p>
+<p>Protects Wdg_State.</p>
 <p><strong>SchM_Enter_Wdg_ExclusiveZone_03</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_03</strong></p>
-<p>Protects Wdg_GptPeriod</p>
+<p>Protects Wdg_GptPeriod.</p>
 <p><strong>SchM_Enter_Wdg_ExclusiveZone_04</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_04</strong></p>
-<p>Protects Wdg_Timeout</p>
+<p>Protects Wdg_Timeout.</p>
 <p><strong>SchM_Enter_Wdg_ExclusiveZone_05</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_05</strong></p>
-<p>Protects Wdg_PausePtr</p>
+<p>Protects Wdg_PausePtr.</p>
 <p><strong>SchM_Enter_Wdg_ExclusiveZone_06</strong></p>
 <p><strong>SchM_Exit_Wdg_ExclusiveZone_06</strong></p>
-<p>Protects Wdg_Lld_Rst</p>
+<p>Protects Wdg_Lld_Rst.</p>
 </section>
 <section id="error-classification">
 <h2 id="error-classification"><span class="section-number">3.13.4.7. </span>Error Classification<a class="headerlink" href="#error-classification" title="Link to this heading">¶</a></h2>
@@ -1290,7 +1297,7 @@ via</strong></p></td>
 <h3 id="error-classification-for-dets"><span class="section-number">3.13.4.7.1. </span>Error Classification for DETs<a class="headerlink" href="#error-classification-for-dets" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
-<tr class="row-odd"><td><p><strong>Type or error</strong></p></td>
+<tr class="row-odd"><td><p><strong>Type of error</strong></p></td>
 <td><p><strong>Related error
 code</strong></p></td>
 <td><p><strong>Relevance</strong></p></td>
@@ -1343,12 +1350,12 @@ set selection</p></td>
 <h3 id="error-classification-for-dems"><span class="section-number">3.13.4.7.2. </span>Error Classification for DEMs<a class="headerlink" href="#error-classification-for-dems" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
-<tr class="row-odd"><td><p><strong>Type or error</strong></p></td>
+<tr class="row-odd"><td><p><strong>Type of error</strong></p></td>
 <td><p><strong>Related error code</strong></p></td>
 <td><p><strong>Relevance</strong></p></td>
 <td><p><strong>Value[hex]</strong></p></td>
 </tr>
-<tr class="row-even"><td><p>Setting watchdog mdoe
+<tr class="row-even"><td><p>Setting watchdog mode
 failed</p></td>
 <td><p>WDG_E_MODE_FAILED</p></td>
 <td><p>Diagnostic</p></td>
@@ -1413,7 +1420,7 @@ mode failed.</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>
