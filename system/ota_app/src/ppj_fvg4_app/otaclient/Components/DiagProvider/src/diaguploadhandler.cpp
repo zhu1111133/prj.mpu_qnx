@@ -78,7 +78,8 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
 
         /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
         ack.workmode = static_cast<WorkMode>(transferFile.workmode);
-        ack.fileSizeParameterLen = sizeof(UInt32);
+        ack.dataFormat = transferFile.dataForamt;
+        ack.fileSizeParameterLen = sizeof(UInt64);
         m_diagSlaveRequester = false;
         UInt64 fileSize = 0;
         if (getFileLength(filePath, fileSize)) {
@@ -111,6 +112,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
         // return f;
     }
     else {
+        Log_Error(m_paraRef.log) << "File Not in white list";
         ack.setError(UDSMessage::UDSErrorDef::UDSNG);
         p.set_value(ack);
     }
@@ -239,7 +241,7 @@ Bool DiagUploadHandler::diagTransferData(Vector<UInt8>& data, UInt32 requestCoun
 {
     STUB;
     Bool bSuccess{false};
-    constexpr UInt64 MAX_BLOCK_SIZE = 32 * 1024u;
+    constexpr UInt64 MAX_BLOCK_SIZE = 8 * 1024u;
 
     if (0 == requestCount) {
         return bSuccess;
