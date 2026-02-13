@@ -13,7 +13,6 @@ The following chapter describes all requirements for `Secure Access Service`.
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a) Flash memory has to be erased or flash all image
                               b) Enter extended session
@@ -32,7 +31,6 @@ The following chapter describes all requirements for `Secure Access Service`.
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a) Flash memory has to be erased or flash all image
                               b) Send valid length request seed in unsupported session(valid is extended)
@@ -50,7 +48,6 @@ The following chapter describes all requirements for `Secure Access Service`.
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a) Flash memory has to be erased or flash all image
                               b) Enter into extended session
@@ -69,7 +66,6 @@ The following chapter describes all requirements for `Secure Access Service`.
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a) Flash memory has to be erased or flash all image
                               c) Enter into extended session
@@ -88,7 +84,6 @@ The following chapter describes all requirements for `Secure Access Service`.
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a) Flash memory has to be erased or flash all image
                               b) Enter into extended session
@@ -107,7 +102,6 @@ The following chapter describes all requirements for `Secure Access Service`.
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a) Flash memory has to be erased or flash all image
                               b) Enter into extended session
@@ -126,7 +120,6 @@ The following chapter describes all requirements for `Secure Access Service`.
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a) Flash memory has to be erased or flash all image
                               b) Enter into extended session
@@ -144,7 +137,6 @@ The following chapter describes all requirements for `Secure Access Service`.
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a) Flash memory has to be erased or flash all image
                               b) Enter into extended session
@@ -163,7 +155,6 @@ The following chapter describes all requirements for `Secure Access Service`.
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a) Flash memory has to be erased or flash all image
                               b) Enter into extended session
