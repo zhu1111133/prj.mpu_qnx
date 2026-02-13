@@ -49,6 +49,7 @@ BootChainProvider::BootChainProvider(ComponentParameterRef& paraRef, Event::Ptr 
     registerEventCallback(MsgId::kDaGetActiveBootChain, std::bind(&BootChainProvider::daGetActiveBootChain, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain, std::bind(&BootChainProvider::diagGetActiveBootChain, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncChangeBootChain, std::bind(&BootChainProvider::changeBootChain, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagSetActiveBootChain, std::bind(&BootChainProvider::setActiveBootChain, this, std::placeholders::_1));
 }
 
 void BootChainProvider::start()
@@ -129,6 +130,21 @@ void BootChainProvider::changeBootChain(Message& msg) const
 
     // send back to da provider directly
     m_event.sendEvent(msg.getSeqId(), EventId::EventDaProvider, std::make_unique<DaChangeBootChainRes>(ret));
+}
+
+void BootChainProvider::setActiveBootChain(Message& msg) const
+{
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const DiagSetActiveBootChainReq* const msgReq = dynamic_cast<DiagSetActiveBootChainReq*>(&msg);
+    if (nullptr == msgReq) {
+        Log_Error(m_paraRef.log) << "not DiagSetActiveBootChainReq message";
+        return;
+    }
+    Bool ret = false;
+    UInt8 toSetValue = msgReq->getInputBootChain();
+    ret = trySetBootChain(toSetValue);
+
+    m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagSetActiveBootChainRes>(ret, toSetValue));
 }
 
 String BootChainProvider::getActiveBootChain() const

@@ -764,6 +764,55 @@ private:
     String m_activeBootChain;
 };
 
+class DiagSetActiveBootChainReq : public MessageDiag
+{
+public:
+    explicit DiagSetActiveBootChainReq(const UInt8& input)
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagSetActiveBootChain)}
+        , m_inputBootChain(input)
+    {
+    }
+
+    // for fixing qacpp-6.2.0:4619
+    void getInputBootChain() && = delete;
+    const UInt8& getInputBootChain() const&
+    {
+        return m_inputBootChain;
+    }
+
+private:
+    UInt8 m_inputBootChain;
+};
+
+class DiagSetActiveBootChainRes : public MessageDiag
+{
+public:
+    explicit DiagSetActiveBootChainRes(const UInt8& result, const UInt8& activeBank)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagSetActiveBootChain)}
+        , m_result(result)
+        , m_activeBank(activeBank)
+    {
+    }
+
+    // for fixing qacpp-6.2.0:4619
+    void getResult() && = delete;
+    const UInt8& getResult() const&
+    {
+        return m_result;
+    }
+
+    // for fixing qacpp-6.2.0:4619
+    void getActiveBank() && = delete;
+    const UInt8& getActiveBank() const&
+    {
+        return m_activeBank;
+    }
+
+private:
+    UInt8 m_result;
+    UInt8 m_activeBank;
+};
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
