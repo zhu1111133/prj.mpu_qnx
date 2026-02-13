@@ -1099,7 +1099,7 @@ void DiagProvider::kDiagUpgradeStartCallback(const Message& msg)
     } else {
         Log_Warn(m_paraRef.log) << "SeqID not found in seqidToSrcReqMap!";
     }
-    Log_Debug(m_paraRef.log) << "SeqID: " << msg.getSeqId() << " srcReq:" << toString(srcReq);
+    Log_Debug(m_paraRef.log) << "SeqID: " << msg.getSeqId() << " srcReq:" << toString(static_cast<UInt8>(srcReq));
     switch (srcReq) {
         case SrcReqType::RID_DD03: {
             diagVersionInstallationRes(msg);
