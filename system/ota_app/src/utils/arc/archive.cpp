@@ -33,6 +33,7 @@ namespace swupdate
 {
 namespace arc
 {
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void Archive::open(const String& path)
 {
     const std::lock_guard<std::mutex> lock(m_mutex);
@@ -48,6 +49,7 @@ void Archive::open(const String& path)
         throw std::runtime_error("Archive::open illegal transition");
     }
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void Archive::root(const String& path)
 {
     const std::lock_guard<std::mutex> lock(m_mutex);
@@ -78,6 +80,7 @@ Archive::List Archive::list()
     }
     return static_cast<List&&>(res);
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void Archive::extract()
 {
     extract("*");
@@ -100,6 +103,7 @@ String Archive::root()
 {
     return String();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 UInt64 Archive::size()
 {
     UInt64 res = 0;

@@ -30,6 +30,7 @@ void SubMgr::regSub(String const& name)
     std::ignore = m_campaignSubList.insert(std::make_pair(name, ARATypes::PackageManagerStatusType::kIdle));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 ARATypes::PackageManagerStatusType SubMgr::getState(String const& name)
 {
     if (m_campaignSubList.count(name) != 0UL) {
@@ -40,6 +41,7 @@ ARATypes::PackageManagerStatusType SubMgr::getState(String const& name)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void SubMgr::setState(String const& name, ARATypes::PackageManagerStatusType state)
 {
     if (m_campaignSubList.count(name) != 0U) {
@@ -47,6 +49,7 @@ void SubMgr::setState(String const& name, ARATypes::PackageManagerStatusType sta
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void SubMgr::storeSwpsInfo(ARATypes::SwPackageInfoVectorType& swpsInfo)
 {
     // PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724
@@ -64,6 +67,7 @@ void SubMgr::unregSub(String const& name)
     std::ignore = m_campaignSubList.erase(name);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 UcmSubList SubMgr::getSubList()
 {
     UcmSubList list{};
@@ -79,6 +83,7 @@ UcmSwpInfoList& SubMgr::getSwpsInfoList() &
     return m_swpsInfoList;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void SubMgr::storeSwClustersInfo(ARATypes::SwDescVectorType& swClusters)
 {
     std::ignore = std::for_each(

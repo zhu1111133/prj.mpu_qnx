@@ -346,6 +346,61 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
+    case DID_F012_VEHICLE_MANUFACTURER_SPARE_PART_NUMBER_N: {
+        Log_Info(m_paraRef.log) << "F012 dummy logic";
+
+        DID_F012_VehicleManufacturerSparePartNumberNissanReadAck l_DID_F012_VehicleManufacturerSparePartNumberNissanReadAck{};
+        Vector<UInt8> data{l_DID_F012_VehicleManufacturerSparePartNumberNissanReadAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
+    case DID_F0A0_FOTA_STATUS: {
+        Log_Info(m_paraRef.log) << "F0A0 dummy logic";
+
+        DID_F0A0_FotaStatusReadAck l_DID_F0A0_FotaStatusReadAck{};
+        Vector<UInt8> data{l_DID_F0A0_FotaStatusReadAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
+    case DID_F0A1_RESUME_FLAG_AND_ADDRESS: {
+        Log_Info(m_paraRef.log) << "F0A1 dummy logic";
+
+        DID_F0A1_ResumeFlagAndAddressReadAck l_DID_F0A1_ResumeFlagAndAddressReadAck{};
+        Vector<UInt8> data{l_DID_F0A1_ResumeFlagAndAddressReadAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
+    case DID_F0A2_FLASH_MEMORY_BANK_NUMBER: {
+        Log_Info(m_paraRef.log) << "F0A2 dummy logic";
+
+        DID_F0A2_FlashMemoryBankNumberReadAck l_DID_F0A2_FlashMemoryBankNumberReadAck{};
+        Vector<UInt8> data{l_DID_F0A2_FlashMemoryBankNumberReadAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
+    case DID_DIGEST_FD01: {
+        Log_Info(m_paraRef.log) << "FD01 dummy logic";
+
+        DID_FD01_DigestReadAck l_DID_FD01_DigestReadAck{};
+        Vector<UInt8> data{l_DID_FD01_DigestReadAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
     default: {
         Log_Error(m_paraRef.log) << "[DiagDownloadDid] Unsupported DID: " << std::hex << dataIdentifier;
         promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
@@ -395,40 +450,58 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
 
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
 
-    if (dataIdentifier == DID_SOFTWARE_FINGERPRINT) {
-        const UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
-        if (counter == 3000) {
-            Log_Error(m_paraRef.log) << "Max Programming Attempts Counter";
-            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+    switch (dataIdentifier) {
+        case DID_SOFTWARE_FINGERPRINT: {
+            const UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
+            if (counter == 3000) {
+                Log_Error(m_paraRef.log) << "Max Programming Attempts Counter";
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            }
+            else {
+                OtaPersistence::setProgrammingAttemptsCounter(m_paraRef.persistence, counter + 1);
+                DID_F184_FingerPrintDataWriting fingerPrintDataWriting{};
+                std::ignore = fingerPrintDataWriting.deserialzeMsg(reqData);
+                Vector<UInt8> fpData(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, 0x20);
+                if (fingerPrintDataWriting.data.size() < UDS_F184CMD_FINGERPRINT_TOTAL_LEN) {
+                    /* PRQA S 3000 EOF # RB_DEVIATION_PJ-W3_qacpp_3000 */
+                    std::ignore = fpData.erase(fpData.cbegin(), fpData.cbegin() + fingerPrintDataWriting.data.size());
+                    std::ignore = fpData.insert(fpData.cbegin(), fingerPrintDataWriting.data.cbegin(), fingerPrintDataWriting.data.cend());
+                }
+                else {
+                    fpData.clear();
+                    std::ignore = fpData.insert(fpData.cbegin(), fingerPrintDataWriting.data.cbegin(), fingerPrintDataWriting.data.cbegin() + UDS_F184CMD_FINGERPRINT_TOTAL_LEN);
+                }
+
+                const String data{fpData.begin(), fpData.end()};
+                if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, data)) {
+                    OtaPersistence::setFingerPrintYear(m_paraRef.persistence, fingerPrintDataWriting.year);
+                    OtaPersistence::setFingerPrintMonth(m_paraRef.persistence, fingerPrintDataWriting.month);
+                    OtaPersistence::setFingerPrintDay(m_paraRef.persistence, fingerPrintDataWriting.day);
+                    OtaPersistence::setFingerprintData(m_paraRef.persistence, data);
+
+                    promise.set_value();
+                }
+                else {
+                    Log_Error(m_paraRef.log) << "Write fingerprint: writing data is illegal!";
+                    promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+                }
+            }
+
+            break;
         }
-        else {
-            OtaPersistence::setProgrammingAttemptsCounter(m_paraRef.persistence, counter + 1);
-            DID_F184_FingerPrintDataWriting fingerPrintDataWriting{};
-            std::ignore = fingerPrintDataWriting.deserialzeMsg(reqData);
-            Vector<UInt8> fpData(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, 0x20);
-            if (fingerPrintDataWriting.data.size() < UDS_F184CMD_FINGERPRINT_TOTAL_LEN) {
-                /* PRQA S 3000 EOF # RB_DEVIATION_PJ-W3_qacpp_3000 */
-                std::ignore = fpData.erase(fpData.cbegin(), fpData.cbegin() + fingerPrintDataWriting.data.size());
-                std::ignore = fpData.insert(fpData.cbegin(), fingerPrintDataWriting.data.cbegin(), fingerPrintDataWriting.data.cend());
-            }
-            else {
-                fpData.clear();
-                std::ignore = fpData.insert(fpData.cbegin(), fingerPrintDataWriting.data.cbegin(), fingerPrintDataWriting.data.cbegin() + UDS_F184CMD_FINGERPRINT_TOTAL_LEN);
-            }
+        case DID_DIGEST_FD01: {
+            DID_FD01_DigestWriteAck m_DID_FD01_DigestWriteAck{};
+            std::ignore = m_DID_FD01_DigestWriteAck.deserialzeMsg(reqData);
 
-            const String data{fpData.begin(), fpData.end()};
-            if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, data)) {
-                OtaPersistence::setFingerPrintYear(m_paraRef.persistence, fingerPrintDataWriting.year);
-                OtaPersistence::setFingerPrintMonth(m_paraRef.persistence, fingerPrintDataWriting.month);
-                OtaPersistence::setFingerPrintDay(m_paraRef.persistence, fingerPrintDataWriting.day);
-                OtaPersistence::setFingerprintData(m_paraRef.persistence, data);
+            promise.set_value();
 
-                promise.set_value();
-            }
-            else {
-                Log_Error(m_paraRef.log) << "Write fingerprint: writing data is illegal!";
-                promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
-            }
+            break;
+        }
+
+        default: {
+            Log_Error(m_paraRef.log) << "[DiagDownloadDid] Unsupported DID: " << std::hex << dataIdentifier;
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+            break;
         }
     }
 

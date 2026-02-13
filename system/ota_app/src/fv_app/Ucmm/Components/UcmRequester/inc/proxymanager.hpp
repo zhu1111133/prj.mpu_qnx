@@ -30,6 +30,10 @@
 #include "message_fun.hpp"
 #include "executable.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -98,6 +102,7 @@ public:
                 else {
                     Log_Warn(m_paraRef.log) << " find service no value" << id;
                     std::ignore = sleep(1);
+                    /* coverity[useless_continue] SYSSW_V_NO_EFFECT_01: This does not affect functional correctness or runtime behavior.*/
                     continue;
                 }
             }

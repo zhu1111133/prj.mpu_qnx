@@ -112,7 +112,10 @@ JsonError JsonParser::get_first_char_after_whiterspace(JsonInputInterface& input
     if (nullptr == whitespace_item) {
         return JSON_OUT_OF_MEMORY;
     }
-    whitespace_item->parse(input);
+    JsonError err = whitespace_item->parse(input);
+    if (err != JSON_NO_ERROR) {
+        return err;
+    }
     if (!whitespace_item->destroy()) {
         return JSON_MEMORY_ERROR;
     }
