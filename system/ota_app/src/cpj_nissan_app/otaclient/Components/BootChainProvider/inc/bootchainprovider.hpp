@@ -71,6 +71,7 @@ private:
     void daGetActiveBootChain(Message& msg) const;
     void diagGetActiveBootChain(Message& msg) const;
     void changeBootChain(Message& msg) const;
+    void setActiveBootChain(Message& msg) const;
 
     String getActiveBootChain() const;
     Bool tryGetActiveBootChain(UInt8& bootChain) const;

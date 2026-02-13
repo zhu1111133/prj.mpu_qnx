@@ -164,8 +164,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::kDiagUpgradeStartCallback, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diag_RID_C002_Res, this, std::placeholders::_1));
-    // registerEventCallback(MsgId::kDiagUpgradeStart,
-    //                       std::bind(&DiagProvider::diagRid02A2SwitchAbBankRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagSetActiveBootChain,
+                          std::bind(&DiagProvider::diagRid02A2SwitchAbBankRes, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diagRidFF06SelfCheckRes, this, std::placeholders::_1));
 }
@@ -991,18 +991,18 @@ Future<RID_02A2_SwitchAbBank_StartAck> DiagProvider::diagRid02A2SwitchAbBankStar
     Promise<RID_02A2_SwitchAbBank_StartAck> p;
     Future<RID_02A2_SwitchAbBank_StartAck> f = p.get_future();
 
-    // do something here then wait() 
-    // f.wait();
-
-    // dummy set_value to ignore wait()
-    p.set_value(RID_02A2_SwitchAbBank_StartAck{RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful,
-                                               RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA});
-
+    auto msgPtr = std::make_unique<DiagSetActiveBootChainReq>(payload[0]);
+    const SeqId id = m_event.setMsgId(*msgPtr.get());
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventBootChainProvider, std::move(msgPtr));
+    Log_Debug(m_paraRef.log) << "m_event.sendEvent msgPtr DiagSetActiveBootChainReq";
     return f;
+
 }
 
 void DiagProvider::diagRid02A2SwitchAbBankRes(const Message& msg)
 {
+    Log_Debug(m_paraRef.log) << "diagRid02A2SwitchAbBankRes() dummy response";
     STUB;
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
