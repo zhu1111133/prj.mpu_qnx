@@ -25,7 +25,7 @@ class EcupkiKmsWrapper:
     def __init__(self, key_use_case_id: SigKey_use_case_id):
         self.key_use_case_id = key_use_case_id
 
-    def sign_and_fetch_certificate(self, data: bytes, mechanism: str = "ECDSA") -> None:
+    def sign_and_fetch_certificate(self, data: bytes, mechanism: str = "ECDSA", output_path: str = None) -> None:
         # Fetch certificate in hex format and convert to bytes
         cert_hex = get_cvccertificate_by_ecupkiclient(self.key_use_case_id)
         cert_bytes = bytes.fromhex(cert_hex.decode())
@@ -43,19 +43,17 @@ class EcupkiKmsWrapper:
         # Prepare the binary buffer
         binary_buffer = cert_bytes + signature_bytes
 
-        # Create out directory in script folder
-        script_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        out_dir = os.path.join(script_dir, "out")
-        os.makedirs(out_dir, exist_ok=True)
-
-        # Write hex formatted data to update.ecdsa file
-        output_file = os.path.join(out_dir, "update.ecdsa")
+        # Determine output file path
+        if output_path:
+            output_file = output_path
+            output_dir = os.path.dirname(output_file)
+            if output_dir:  # Only create directory if path contains a directory component
+                os.makedirs(output_dir, exist_ok=True)
 
         try:
-            hex_output = ", ".join(f"0x{b:02X}" for b in binary_buffer)
-            with open(output_file, "w") as f:
-                # f.write("Output buffer:\n")
-                f.write(hex_output)
+           # hex_output = ", ".join(f"0x{b:02X}" for b in binary_buffer)
+            with open(output_file, "wb") as f:
+                f.write(binary_buffer)
 
             print_info(
                 f"Output file written successfully: {output_file} "
@@ -72,8 +70,9 @@ def get_ota_signing(
     data: bytes,
     key_use_case_id: SigKey_use_case_id,
     mechanism: str = "ECDSA",
+    output_path: str = None,
 ) -> None:
     # Create an instance of the wrapper and write the data to the file
     wrapper = EcupkiKmsWrapper(key_use_case_id)
     use_case_str = use_case_to_str(key_use_case_id)
-    wrapper.sign_and_fetch_certificate(data, mechanism)
+    wrapper.sign_and_fetch_certificate(data, mechanism, output_path)
