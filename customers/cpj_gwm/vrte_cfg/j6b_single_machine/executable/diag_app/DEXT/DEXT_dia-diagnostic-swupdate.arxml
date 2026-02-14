@@ -540,7 +540,7 @@
                           </DATA-ELEMENTS>
                         </DIAGNOSTIC-PARAMETER>
                       </DATA-ELEMENTS>
-                      <DID-SIZE>1</DID-SIZE>
+                      <DID-SIZE>85</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
                     <DIAGNOSTIC-DATA-IDENTIFIER>
                       <SHORT-NAME>DID_F0FF</SHORT-NAME>
