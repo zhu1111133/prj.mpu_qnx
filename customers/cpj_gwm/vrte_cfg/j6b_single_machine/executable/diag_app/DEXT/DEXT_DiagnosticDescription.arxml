@@ -212,6 +212,7 @@
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/WDBI_F0FF</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SECURITY-ACCESS">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSecurityAccess_0</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SECURITY-ACCESS">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSecurityAccess_1</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-REQUEST-UPLOAD">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_35</SERVICE-INSTANCE-REF>
               </SERVICE-INSTANCE-REFS>
             </DIAGNOSTIC-SERVICE-TABLE>
           </ELEMENTS>
