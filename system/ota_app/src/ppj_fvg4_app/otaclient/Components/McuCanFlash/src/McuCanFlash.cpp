@@ -209,7 +209,7 @@ void McuCanFlash::McuDecodeUDSMsg(int16_t length){
     Log_Warn(m_paraRef.log) << "exit test_diag ";   
    }
 void McuCanFlash::processService34(void){
-     if(m_diagRequestSeq == McuDiagHanderRequestSequence::kStateInit){
+     //if(m_diagRequestSeq == McuDiagHanderRequestSequence::kStateInit){
             memset(&McuUdsResponse, 0, sizeof( McuUdsResponse));
             McuUdsResponse[0] = 0x74;       
             Service34_req Service34_req_data;
@@ -223,12 +223,14 @@ void McuCanFlash::processService34(void){
             getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));  
             Log_Debug(m_paraRef.log) << "after event 0x34";
             m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqTrasferFile;         
+        #if 0
         }
         else{
             memset(&McuUdsResponse, 0, sizeof( McuUdsResponse));
             McuUdsResponse[0] = 0x74;    
             McuUdsResponse[0] = uint8_t(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);            
         }
+        #endif
         memset(&McuUDSpayload[0], 0, sizeof(McuUDSpayload));
 }
 void McuCanFlash::processService36(void){  
@@ -295,7 +297,7 @@ void McuCanFlash::processService37(void){
             ack.setError(UDSMessage::UDSErrorDef::UDSNG);
             ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
             McuUdsResponse[1] = uint8_t(ara::diag::DiagUdsNrcErrc::kRequestSequenceError); 
-            // m_diagRequestSeq = DiagHanderRequestSequence::kStateInit;
+            m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
             Log_Error(m_paraRef.log) << "UDSRequestingtoExitDownloadingMode 37 sid sequence is not correct!";
         }
         memset(&McuUDSpayload[0], 0, sizeof(McuUDSpayload));
@@ -312,7 +314,7 @@ void McuCanFlash::McudiagRequestingtoDownloadRes(const Message& msg){
 void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
     const DiagTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagTransferDataRes*>(&msg);
     McuUdsResponse[1] = diagTransferDataRes->blockCounter();    
-    Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes";
+    Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes Block Number ="<<McuUdsResponse[1];
     std::vector<UInt8> request_msg;
     request_msg.push_back( McuUdsResponse[0]);
     request_msg.push_back( McuUdsResponse[1]);
@@ -355,7 +357,7 @@ void McuCanFlash::McuResponseRID(Message& msg){
 void McuCanFlash::McuProcessDID(void){
 
     static UInt32 installProgress{0};
-
+    
     if (installProgress != static_cast<UInt32>(m_installProgress)) {
         Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
                                  << static_cast<UInt32>(m_installProgress) << "% "
