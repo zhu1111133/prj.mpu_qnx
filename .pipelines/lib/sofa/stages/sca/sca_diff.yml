@@ -31,7 +31,7 @@ stages:
   dependsOn:  
     - pipeline_preparation
     - build_${{ parameters.VARIANT.name }}
-  condition: and(succeeded()
+  condition: succeeded()
   variables:
     - template: /.pipelines/vars/global_variables.yml
 
