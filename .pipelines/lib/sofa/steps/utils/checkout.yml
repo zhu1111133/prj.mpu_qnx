@@ -128,9 +128,6 @@ steps:
       GITHUB_USERNAME: $(technical-user-name)
       GITHUB_TOKEN: $(technical-user-token-github)
 
-  - bash: |
-        echo "HAS_SOURCE_FILE_CHANGED value = $HAS_SOURCE_FILE_CHANGED"
-    displayName: Debug
 
 # - checkout: none # disable default checkout to use custom implementation
 
