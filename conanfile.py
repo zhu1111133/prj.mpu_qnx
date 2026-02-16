@@ -67,9 +67,9 @@ class Mpc4MpuConanfile(ConanFile):
             self.requires("qnx_build_tools_arm/8.0.2.1.0.1.02206t202512102320l-2@compiler-team/qoshrop_exp_c2_release")
 
             # integrate VRTE packages: SDK, target and VRTEB
-            self.requires("prp-class1-sdk-package-conan2/21.0.0@vrte-ci-prj13/stable")
-            self.requires("prp-class1-target-package-conan2/21.0.0@vrte-ci-prj13/stable")
-            self.requires("vrteb-conan2/r25-07@vrte-ci-prj13/tools")
+            self.requires("prp-class1-sdk-package-conan2/23.0.0@vrte-ci-prj13/stable")
+            self.requires("prp-class1-target-package-conan2/23.0.0@vrte-ci-prj13/stable")
+            self.requires("vrteb-conan2/r26-01@vrte-ci-prj13/tools")
     
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
@@ -94,7 +94,7 @@ class Mpc4MpuConanfile(ConanFile):
                 f.write(f"source {qnxsdp_env_path}\n")
 
             ### VRTE integration ###
-            vrte_tool_path = self.dependencies["vrteb-conan2"].package_folder + "/Tools"
+            vrte_tool_path = self.dependencies["vrteb-conan2"].package_folder + "/tools"
             vrte_sdk_path = self.dependencies["prp-class1-sdk-package-conan2"].package_folder
             vrte_target_path = self.dependencies["prp-class1-target-package-conan2"].package_folder
             with open("vrte_setup.sh", "w") as f:

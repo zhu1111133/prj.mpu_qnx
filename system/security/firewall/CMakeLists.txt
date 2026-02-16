@@ -17,6 +17,10 @@ if(NOT DEFINED CUSTOMER_VARIANT OR CUSTOMER_VARIANT STREQUAL "")
     set(CUSTOMER_VARIANT "ppj_fvg4")  # Default to ppj_fvg4
 endif()
 
+#setting QNX install path for firewall activation file
+set(QNX_INSTALL_PATH "$ENV{HR_TOP_DIR}/install/etc/init.d")
+set(FIREWALL_ACTIVATION_FILE "${CMAKE_CURRENT_SOURCE_DIR}/firewall.sh")
+
 message(STATUS "Security firewall config for QNX - Customer: ${CUSTOMER_VARIANT}")
 
 # Determine which firewall configuration to use based on customer
@@ -106,3 +110,9 @@ else()
         add_subdirectory(platform)
     endif()
 endif()
+
+add_custom_target(
+    copy_firewall_activation_shell ALL
+    COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_ACTIVATION_FILE} ${QNX_INSTALL_PATH}/firewall.sh
+    COMMENT "Copying firewall.sh to ${QNX_INSTALL_PATH}/firewall.sh"
+)

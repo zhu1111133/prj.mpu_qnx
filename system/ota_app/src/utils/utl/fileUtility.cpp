@@ -385,6 +385,7 @@ Vector<File> getAllFilesAndDirs(const String& rootPath)
     return retval;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void copyAllFiles(const String& fromDir, const String& toDir)
 {
     Vector<File> files = getAllFilesAndDirs(fromDir);

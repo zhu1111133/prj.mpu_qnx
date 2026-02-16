@@ -59,7 +59,11 @@ Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
 
     // parse App manifest
     Log_Info(m_paraRef.log) << "parsing manifest ";
-    std::ignore = parseAppManifest();
+    if(!parseAppManifest()){
+        Log_Error(m_paraRef.log) << "Failed to prase application manifest";
+        errorCode = swupdate::com::ErrorCode::InvalidPackageManifest;
+        return false;
+    }
     logManifest();
     storeConfig();
     // check disk space
@@ -420,6 +424,7 @@ Bool PkgMgr::artifactValid(const Artifact& artifact) const
 
 //
 //
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Vector<Artifact> PkgMgr::getArtifacts() const
 {
     return m_appConfig.artifacts;

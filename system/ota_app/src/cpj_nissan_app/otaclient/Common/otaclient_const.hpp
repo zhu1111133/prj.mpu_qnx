@@ -48,6 +48,13 @@ static constexpr UInt16 DID_NUMBER_OF_PROGRAM_SUCCESS = 0xF0F3;
 static constexpr UInt16 DID_SW_VERSION = 0x198D;
 static constexpr UInt16 DID_F194 = 0xF194;
 static constexpr UInt16 DID_F195 = 0xF195;
+static constexpr UInt16 DID_F012_VEHICLE_MANUFACTURER_SPARE_PART_NUMBER_N = 0xF012;
+static constexpr UInt16 DID_F0A0_FOTA_STATUS = 0xF0A0;
+static constexpr UInt16 DID_F0A1_RESUME_FLAG_AND_ADDRESS = 0xF0A1;
+static constexpr UInt16 DID_F0A2_FLASH_MEMORY_BANK_NUMBER = 0xF0A2;
+
+// Read&WriteDataByIdentifier
+static constexpr UInt16 DID_DIGEST_FD01 = 0xFD01;
 
 // File paths
 static constexpr Char SW_VERSION_FILE_PATH[] = "/opt/version";
@@ -55,6 +62,11 @@ static constexpr Char SW_VERSION_FILE_PATH[] = "/opt/version";
 // DID size
 static constexpr UInt8 DID_F194_SIZE = 32;
 static constexpr UInt8 DID_F195_SIZE = 32;
+static constexpr UInt8 DID_F012_SIZE = 10;
+static constexpr UInt8 DID_F0A0_SIZE = 1;
+static constexpr UInt8 DID_F0A1_SIZE = 18;
+static constexpr UInt8 DID_F0A2_SIZE = 1;
+static constexpr UInt16 DID_FD01_SIZE = 256;
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch

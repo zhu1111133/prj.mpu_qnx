@@ -65,6 +65,7 @@ public:
     void wait()
     {
         std::unique_lock<std::recursive_mutex> lock(m_mutex);
+        /* coverity[infinite_loop] : This is a blocking semaphore wait. Loop exits when another thread calls post(). */
         while (m_count == 0) {
             m_condition.wait(lock);
         }
