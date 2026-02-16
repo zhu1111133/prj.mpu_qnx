@@ -120,13 +120,18 @@ steps:
           echo "If you are devops, and want to check your script, please use rm file.cpp + commit for merging PR"
           echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]true"
           echo "##vso[task.setvariable variable=TARGET_BRANCH;isOutput=true]$TARGET_BRANCH"
-          echo "HAS_SOURCE_FILE_CHANGED = $(HAS_SOURCE_FILE_CHANGED)"
+          echo "Executed here"
         fi
     name: check_files
     displayName: Checking for changed source files
     env:
       GITHUB_USERNAME: $(technical-user-name)
       GITHUB_TOKEN: $(technical-user-token-github)
+
+  - bash: |
+        echo "HAS_SOURCE_FILE_CHANGED value = $HAS_SOURCE_FILE_CHANGED"
+    displayName: Debug
+
 # - checkout: none # disable default checkout to use custom implementation
 
 # # Remark: when using built-in checkout it is highly recommended to use treeless checkout
