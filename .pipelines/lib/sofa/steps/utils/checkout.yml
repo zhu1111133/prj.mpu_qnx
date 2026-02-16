@@ -82,9 +82,9 @@ steps:
     condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
 
   - bash: |
-        set -exo pipefail
-        echo "Adding credential helper for Git operations"
-        git config --local credential.helper '!f() { echo "username=$GITHUB_USERNAME"; echo "password=$GITHUB_TOKEN"; }; f'
+      set -exo pipefail
+      echo "Adding credential helper for Git operations"
+      git config --local credential.helper '!f() { echo "username=$GITHUB_USERNAME"; echo "password=$GITHUB_TOKEN"; }; f'
     displayName: Adding credential helper for Git operations
     condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
     env:
@@ -93,35 +93,35 @@ steps:
 
 
   - bash: |
-        set -exo pipefail
-        if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
-          TARGET_BRANCH=develop
-        else
-          TARGET_BRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
-        fi
+      set -exo pipefail
+      if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
+        TARGET_BRANCH=develop
+      else
+        TARGET_BRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
+      fi
 
-        if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
-          git fetch origin $TARGET_BRANCH --unshallow --no-recurse-submodules
-        else
-          git fetch origin $TARGET_BRANCH --no-recurse-submodules
-        fi
+      if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
+        git fetch origin $TARGET_BRANCH --unshallow --no-recurse-submodules
+      else
+        git fetch origin $TARGET_BRANCH --no-recurse-submodules
+      fi
 
-        git diff origin/$TARGET_BRANCH HEAD --name-only -- "*.c" "*.h" "*.cpp" "*.hpp" "*.inl" > $(Build.Repository.LocalPath)/build/compiler_for_files.txt
+      git diff origin/$TARGET_BRANCH HEAD --name-only -- "*.c" "*.h" "*.cpp" "*.hpp" "*.inl" > $(Build.Repository.LocalPath)/build/compiler_for_files.txt
 
-        # Skip further steps if file is empty, set SKIP flag for later usage, which to skip sca, qac as needed
-        if [ ! -s "$(Build.Repository.LocalPath)/build/compiler_for_files.txt" ]; then
-          echo "No changed source files detected. Skipping further analysis."
-          echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]false"
-          exit 0
-        else
-          echo "Changed source files:"
-          cat $(Build.Repository.LocalPath)/build/compiler_for_files.txt
-          echo "If you are devops, and want to check your script, please use touch file.cpp + commit it for trigger PR"
-          echo "If you are devops, and want to check your script, please use rm file.cpp + commit for merging PR"
-          echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]true"
-          echo "##vso[task.setvariable variable=TARGET_BRANCH;isOutput=true]$TARGET_BRANCH"
-          echo "Executed here"
-        fi
+      # Skip further steps if file is empty, set SKIP flag for later usage, which to skip sca, qac as needed
+      if [ ! -s "$(Build.Repository.LocalPath)/build/compiler_for_files.txt" ]; then
+        echo "No changed source files detected. Skipping further analysis."
+        echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]false"
+        exit 0
+      else
+        echo "Changed source files:"
+        cat $(Build.Repository.LocalPath)/build/compiler_for_files.txt
+        echo "If you are devops, and want to check your script, please use touch file.cpp + commit it for trigger PR"
+        echo "If you are devops, and want to check your script, please use rm file.cpp + commit for merging PR"
+        echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]true"
+        echo "##vso[task.setvariable variable=TARGET_BRANCH;isOutput=true]$TARGET_BRANCH"
+        echo "Executed here"
+      fi
     name: check_files
     displayName: Checking for changed source files
     env:

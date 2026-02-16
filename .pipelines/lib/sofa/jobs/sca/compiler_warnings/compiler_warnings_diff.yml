@@ -41,7 +41,7 @@ steps:
       VARIANT: ${{ parameters.VARIANT }}
       ITEM_PATTERN: "**/compiler_warning_boschadpter.log"
 - bash: |
-    echo "HAS_SOURCE_FILE_CHANGED = $[ stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.HAS_SOURCE_FILE_CHANGED'] ]"
+    echo "HAS_SOURCE_FILE_CHANGED = $(HAS_SOURCE_FILE_CHANGED)
   displayName: Debug variable
 
 - bash: |
