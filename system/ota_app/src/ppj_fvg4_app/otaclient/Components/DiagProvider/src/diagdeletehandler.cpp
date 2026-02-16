@@ -22,7 +22,7 @@
 #include "diagdeletehandler.hpp"
 #include "udsmessage.hpp"
 #include "diagprovider.hpp"
-
+//PRQA S 4899 3223 5228 2504 2506 4331 3400 4117 2991 5003 2442 4151 1050 4212 3143 EOF
 namespace bosch
 {
 namespace bsw

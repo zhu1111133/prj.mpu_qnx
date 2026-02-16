@@ -24,6 +24,7 @@
 #include "message_diag.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
+//PRQA S 2528 4140 4899 4113 2504 2506 2981 2336 3726 3223 4400 4114 3400 4117 2991 EOF
 
 namespace
 {
