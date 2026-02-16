@@ -17,7 +17,7 @@ set(HB_IPCFHAL_JSON_CONFIG ${CMAKE_CURRENT_SOURCE_DIR}/EvM_ipcfhal_config.json)
 
 # --- SDK Path and Platform Configuration ---
 set(DIAG_APP_BASE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
-set(J6B_SDK_PATH "${DIAG_APP_BASE_DIR}/../../chipcode/j6b_sdk")
+set(J6B_SDK_PATH "${DIAG_APP_BASE_DIR}/../../../chipcode/j6b_sdk")
 get_filename_component(J6B_SDK_PATH "${J6B_SDK_PATH}" ABSOLUTE)
 
 # Confirmed location for HR-specific and common libraries after SDK compilation
