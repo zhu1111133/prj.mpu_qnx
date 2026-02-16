@@ -114,6 +114,8 @@ steps:
           echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]false"
           exit 0
         else
+          echo "Changed source files:"
+          cat $(Build.Repository.LocalPath)/build/compiler_for_files.txt
           echo "If you are devops, and want to check your script, please use touch file.cpp + commit it for trigger PR"
           echo "If you are devops, and want to check your script, please use rm file.cpp + commit for merging PR"
           echo "##vso[task.setvariable variable=HAS_SOURCE_FILE_CHANGED;isOutput=true]true"
