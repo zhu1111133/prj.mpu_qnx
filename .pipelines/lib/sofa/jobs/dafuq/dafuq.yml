@@ -39,11 +39,20 @@ steps:
       ls -larth $(Build.Repository.LocalPath)/build/
     displayName: Run dafuq tool for ${{ parameters.VARIANT.name }}
 
-  - task: PublishPipelineArtifact@1
-    displayName: Publish dafuq artifacts for ${{ parameters.VARIANT.name }}
+  - task: CopyFiles@2
+    displayName: Copy build artifacts
     inputs:
-      targetPath: $(Build.Repository.LocalPath)/build
-      artifact: dafuq_${{ parameters.VARIANT.name }}
+      SourceFolder: $(Build.Repository.LocalPath)/build
+      Contents: |
+        mpc4_base_b1_rel_app/**
+      TargetFolder: $(Build.ArtifactStagingDirectory)/dafuq_${{parameters.VARIANT.name}}
+      preserveTimestamp: true
+
+  # - task: PublishPipelineArtifact@1
+  #   displayName: Publish dafuq artifacts for ${{ parameters.VARIANT.name }}
+  #   inputs:
+  #     targetPath: $(Build.Repository.LocalPath)/build
+  #     artifact: dafuq_${{ parameters.VARIANT.name }}
 
   - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
     parameters:
