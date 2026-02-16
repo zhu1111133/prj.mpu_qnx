@@ -36,7 +36,7 @@ It may be that the service was never started when attempting to stop it, or it w
 How Can I Add User Threads on the VDSP-side?
 --------------------------------------------------------------------------------------------------------------
 
-Currently, two threads are started by default main.c, as shown below:
+Currently, two threads are started by default in main.c, as shown below:
 
 .. code:: C
 
@@ -74,7 +74,7 @@ Why Are Variables of Type int64_t, uint64_t, and float Not Printed Correctly?
 
 If you encounter abnormal values when printing variables defined with int64_t, uint64_t, or float, but the actual values of the variables are normal during usage (such as for size comparison operations).
 
-It is because the extendsa/xtuti. h header file replaces functions such as printf and vsnprintf with xt_printf and xt-vsnprintf. Users need to comment out the xttil. h header file and use the native printf and vsnprintf interfaces.
+It is because the xtensa/xtuti. h header file replaces functions such as printf and vsnprintf with xt_printf and xt-vsnprintf. Users need to comment out the xttil. h header file and use the native printf and vsnprintf interfaces.
 
 Note that the standard C library functions like printf cannot be used in an interrupt handler, as it may cause the system to get stuck.
 
@@ -95,7 +95,7 @@ Please verify whether standard C library functions like printf are used within t
 
 
 
-When Encountering a Segment Overflow Issue During SIM (Software Simulation)
+When Encountering a Segment Overflow Issue During SIM (Software Simulation) (Take VQ8 as an example)
 ---------------------------------------------------------------------------------------------------------------------
 
 You need to modify the SIM xmm file located at: xtensa/xtensa/XtDevTools/install/builds/RI-2023.11-win32/Vision_Q8/xtensa-elf/lib/sim/memmap.xmm. Increase the value of the corresponding overflow segment. Open cmd under Xplorer:

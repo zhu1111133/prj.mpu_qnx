@@ -768,10 +768,10 @@ Parameter: ClockRate
 | **Dependency**   | None                              |     |                             |
 +------------------+-----------------------------------+-----+-----------------------------+
 
-Container: CommonPublishedInfomation
+Container: CommonPublishedInformation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +-----------------+------------------------------------------------------------------------+
-| **Container     | CommonPublishedInfomation                                              |
+| **Container     | CommonPublishedInformation                                             |
 | Name**          |                                                                        |
 +-----------------+------------------------------------------------------------------------+
 |                 | Mcu driver version information.                                        |

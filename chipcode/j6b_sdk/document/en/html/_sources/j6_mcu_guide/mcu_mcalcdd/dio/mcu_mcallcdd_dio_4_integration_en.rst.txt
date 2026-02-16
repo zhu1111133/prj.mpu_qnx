@@ -34,10 +34,8 @@ Only Offset and Bit Number are required for the channel group configuration. The
 Initialization and Scheduling
 ---------------------------------------------------------------------
 Initialization: General I/O pin initialization is not part of the DIO module.
-Port initialization should be handled by the Port Driver.
-The DIO driver should be used only after the Port Driver is initialized.
-
-Scheduling: The DIO module does not have any functions requiring scheduling.
+Port initialization should be handled by the Port Driver,The DIO driver should be used only after the Port Driver is initialized.
+The DIO module does not have any functions requiring scheduling.
 
 Timing Diagram
 ---------------------------------------------------------------------
@@ -93,32 +91,32 @@ Memmap
 
 MultiCore Support
 ---------------------------------------------------------------------
-The DIO module supports multi-core configurations, which can be achieved by configuring the DioEcucPartitionRef to map the pins to an Ecuc Partition.
+The DIO module supports multi-core configurations, which can be achieved by configuring the DioEcucPartitionRef to map the pins to an Ecuc Partition:
 
-When multi-core is enabled:
-
-- Within the module, the Core ID returned by API `Dio_GetCoreID()` will be used to return the ID of the running core.
+- Within the module, the Core ID returned by API Dio_GetCoreID() will be used to return the ID of the running core.
 - If DET error reporting is enabled, the module checks whether the current resource is available on the core.
 
 Configuration Requirements for MultiCore Support:
 
-- Enable the macro `DIO_SUPPORT_MULTICORE`.
+- Enable the macro DIO_SUPPORT_MULTICORE.
 - Reference at least one Ecuc Partition in the DioEcucPartitionRef list.
 
-To configure an Ecuc Partition:
-1. Add the Partition in the Ecuc module at the specified location.
+To configure the Ecuc Partition, you need to add the Partition at the following location in the Ecuc module.
 
 .. image:: media_en/image20.png
     :align: center
 
-2. Add the corresponding Partition in DioEcucPartitionRef within the DIO module. The following figure shows Partition 0 and Partition 2 added.
+Add the corresponding Partition in DioEcucPartitionRef within the DIO module. The following figure shows Partition 0 and Partition 2 added.
 
 .. image:: media_en/image21.png
     :align: center
 
+
+.. _DIO correspondence relationship:
+
 Others
 ---------------------------------------------------------------------
-The following table provides the mapping between DIO ports, DIO channels, and the corresponding hardware Pad Names.
+The table below shows the correspondence between DIO port, DIO channel and the hardware Pad Name.
 
 
 

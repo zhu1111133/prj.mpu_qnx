@@ -30,12 +30,14 @@
  *************************** Global Variable  ************************
  *********************************************************************/
 struct ddr_ctrl_para ctrl_para = {
+#if !defined(CONFIG_ONLY_IORETENTION)
 	.get_common_config = ddrc_get_common_config,
 	.get_addrmap_config = ddrc_get_addrmap_config,
 	.get_time_config = ddrc_get_time_config,
 	.get_time2_config = ddrc_get_time2_config,
 	.get_perf_config = ddrc_get_perf_config,
 	.get_after_train_config = ddrc_get_after_train_config,
+#endif
 #if defined(CONFIG_IORETENTION)
 	.get_ioretention_reg_list = ddrc_get_ioretention_save_reg_list,
 #endif

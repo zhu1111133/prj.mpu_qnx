@@ -1,0 +1,15 @@
+Application scenarios
+==============================
+
+Typical 4V scenario
+----------------------------------------
+
+.. image:: ./media_en/gdc_scenario_4v.png
+    :align: center
+    :alt:
+
+
+Feedback scenario
+------------------------------
+
+For the feedback scenario, please refer to :doc:`gdc_sample <../../sample_doc/platform_samples/sample_doc_platform_samples_gdc_sample_en>` .

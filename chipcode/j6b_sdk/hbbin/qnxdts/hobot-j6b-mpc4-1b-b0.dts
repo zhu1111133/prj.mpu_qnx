@@ -20,7 +20,7 @@
 
 		ion_reserved: ion_reserved@400000000 {
 			compatible = "ion-pool";
-			reg = <0x0 0xC0000000 0x0 0x0E000000>;
+			reg = <0x0 0xC0000000 0x0 0x0EC00000>;
 			status = "okay";
 		};
 
@@ -42,9 +42,9 @@
 // 	status = "disabled";
 // };
 
-// &i2c3 {
-// 	status = "disabled";
-// };
+&i2c3 {
+status = "disabled";
+};
 
 /* ---------------MPC4 1-box Pinctrl configuration--------------- */
 &pinctrl_peri {

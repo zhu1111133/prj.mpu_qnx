@@ -1202,6 +1202,7 @@
 #define DDRCTL_PCFGIDMASKCH15_OFFSET                      0x20088
 #define DDRCTL_PCFGIDVALUECH15_OFFSET                     0x2008c
 #define DDRCTL_PCTRL_OFFSET                               0x20090
+#define DDRCTL_PORT0_PCTRL_OFFSET                         0x20090
 #define DDRCTL_PCFGQOS0_OFFSET                            0x20094
 #define DDRCTL_PCFGQOS1_OFFSET                            0x20098
 #define DDRCTL_PCFGWQOS0_OFFSET                           0x2009c
@@ -1224,6 +1225,8 @@
 #define DDRCTL_SBRRANGE1_OFFSET                           0x200fc
 #define DDRCTL_PDCH_OFFSET                                0x20110
 #define DDRCTL_PSTAT_OFFSET                               0x20114
+#define DDRCTL_PORT1_PCTRL_OFFSET                         0x21090
+#define DDRCTL_PORT2_PCTRL_OFFSET                         0x22090
 #define DDRCTL_ADDRMAP0_OFFSET                            0x30000
 #define DDRCTL_ADDRMAP1_OFFSET                            0x30004
 #define DDRCTL_ADDRMAP3_OFFSET                            0x3000c

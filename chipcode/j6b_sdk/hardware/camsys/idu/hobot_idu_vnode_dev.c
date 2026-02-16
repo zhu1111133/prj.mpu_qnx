@@ -143,6 +143,7 @@ static int32_t hbmem_format_to_bpp(uint32_t format)
  * @design
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 static irqreturn_t idu_vnode_isr(int this_irq, void *data)
@@ -165,34 +166,21 @@ static irqreturn_t idu_vnode_isr(int this_irq, void *data)
 		}
 #endif
 		dc_hw_clear_irq_status(idu->port, irq_status);
-#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
-		if (irq_status & BIT(IDU_ST_CBUF_FRAME_END)) {
-			if (idu->hw->capture.base.enable) {
-				vio_set_hw_free(&idu->vnode);
-				vio_frame_done(&idu->subnode.idu_ochn_sdev[OCHN_WRITEBACK].vdev);
-				idu->subnode.cap_end = 1;
-				osal_wake_up(&idu->subnode.cap_done);
-			}
-		}
-
-		if (irq_status & BIT(IDU_ST_CBUF_FIFOFULL)) {
-			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-			IDU_VNODE_ERR("[S%d][P%d]Capture fifo overflow - %d\n", idu->vnode.flow_id, idu->port, irq_status);
-		}
-
-#endif
 		if (irq_status & BIT(IDU_ST_FRAME_END)) {
 			for (i = 0; i < (uint32_t)IDU_ICH_MAX; i++) {
 				framemgr = &idu->vnode.ich_subdev[i]->framemgr;
-				if (idu->vnode.ich_subdev[i]->prev == NULL &&
-					framemgr->queued_count[FS_PROCESS] != 0U) {
-						vio_frame_done(idu->vnode.ich_subdev[i]);
+				if (framemgr->queued_count[FS_PROCESS] != 0U) {
+					if ((idu->vnode.ich_subdev[i]->prev == NULL) ||
+						osal_test_bit((uint32_t)IDU_ONESHOT_MODE, &idu->subnode.mode)) {
+						vio_frame_done(&idu->subnode.idu_ichn_sdev[i].vdev);
 						vio_e_barrier_irqs(framemgr, flags);
 						frame = peek_frame(framemgr, FS_COMPLETE);
 						if (frame != NULL)
 							trans_frame(framemgr, frame, FS_USED);
 						vio_x_barrier_irqr(framemgr, flags);
+					}
 				}
+
 			}
 			idu->subnode.frame_end = 1;
 			osal_wake_up(&idu->subnode.done);
@@ -217,6 +205,23 @@ static irqreturn_t idu_vnode_isr(int this_irq, void *data)
 			}
 
 		}
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+		if (irq_status & BIT(IDU_ST_CBUF_FRAME_END)) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+			if (idu->hw->capture.base.enable && idu->hw->display.enable) {
+				vio_frame_done(&idu->subnode.idu_ochn_sdev[OCHN_WRITEBACK].vdev);
+				vio_set_hw_free(&idu->vnode);
+				idu->subnode.cap_end = 1;
+				osal_wake_up(&idu->subnode.cap_done);
+			}
+		}
+
+		if (irq_status & BIT(IDU_ST_CBUF_FIFOFULL)) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+			IDU_VNODE_ERR("[S%d][P%d]Capture fifo overflow - %d\n", idu->vnode.flow_id, idu->port, irq_status);
+		}
+
+#endif
 
 		if (irq_status & BIT(IDU_ST_VSYNC)) {
 			idu->subnode.frame_end = 0;
@@ -462,7 +467,7 @@ static int32_t idu_vpf_get_done_flag_ioctl(struct hobot_idu_dev *idu , unsigned 
 		idu->subnode.frame_end = 0;
 	}
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -482,6 +487,7 @@ static int32_t idu_vpf_get_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned lo
 	int32_t ret = 0;
 	ulong copy_ret;
 	uint32_t wb_crc = 0;
+	uint64_t dpi_clk_rate = 0;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct hobot_idu_dev *idu = (struct hobot_idu_dev *)vctx->device;
 	switch (cmd) {
@@ -501,6 +507,15 @@ static int32_t idu_vpf_get_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned lo
 				return -EFAULT;
 			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 			copy_ret = osal_copy_to_app((void __user *)arg, (void *)&wb_crc, sizeof(uint32_t));
+			if (copy_ret != 0u) {
+				vio_err("%s: failed to copy to user, ret = %ld\n", __func__, copy_ret);
+				return -EFAULT;
+			}
+			break;
+		case (int32_t)IDU_EXT_GET_DPICLK:
+			dpi_clk_rate = clk_get_rate(idu->hw->dpi_clk);
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+			copy_ret = osal_copy_to_app((void __user *)arg, (void *)&dpi_clk_rate, sizeof(uint64_t));
 			if (copy_ret != 0u) {
 				vio_err("%s: failed to copy to user, ret = %ld\n", __func__, copy_ret);
 				return -EFAULT;
@@ -766,6 +781,15 @@ static int32_t hobot_idu_hw_init_qnx(struct hobot_idu_dev *idu)
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
 		return PTR_ERR(hw->apb_clk);
+	}
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	hw->dpi_clk = devm_clk_get_optional(dev, "idu_dpi");
+	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
+	if (IS_ERR_OR_NULL(hw->dpi_clk)) {
+		IDU_VNODE_ERR("failed to get dpi_clk source\n");
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
+		return PTR_ERR(hw->dpi_clk);
 	}
 #endif
 	ret = dc_hw_init(idu->port);

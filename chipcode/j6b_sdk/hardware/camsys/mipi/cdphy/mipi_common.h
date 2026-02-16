@@ -15,7 +15,7 @@
 #endif
 
 #define MAX_MIPI_RX						(6)	/*define max num of MIPI RX supported */
-#define MAX_MIPI_TX						(2)	/*define max num of MIPI TX supported */
+
 #define PARTIAL_GOOD_MIN_MIPI_RX		(1u) /*minimum MIPI RX id supported partial good*/
 #define PARTIAL_GOOD_MAX_MIPI_RX		(2u) /*maximum MIPI RX id supported partial good*/
 #define MAX_MIPI_DPHY_LANE_BITRATE		(4500)	/*max mipi bitrate of one lane */

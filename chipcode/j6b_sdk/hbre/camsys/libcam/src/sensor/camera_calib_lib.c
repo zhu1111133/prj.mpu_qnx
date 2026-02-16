@@ -516,14 +516,14 @@ static int32_t camera_calib_mem_relayout(calib_info_t *cal_if, camera_calib_t *p
 	cal_if->handle = share_info.handle;
 	cal_if->shm_fd = shm_open_handle(cal_if->handle, O_RDWR);
 	if (cal_if->shm_fd < 0) {
-		cam_err("sensor shm_open_handle error %d \n", cal_if->handle);
+		cam_err("sensor shm_open_handle error %ld \n", cal_if->handle);
 		camera_sensor_idev_put_share_handle(cal_if, &share_info);
 		ret = cal_if->shm_fd;
 		return ret;
 	}
 	cal_if->share_buf_base = mmap(0, share_info.mem_size , PROT_READ | PROT_WRITE, MAP_SHARED, cal_if->shm_fd, 0);
 	if (cal_if->share_buf_base == NULL) {
-		cam_err("sensor mmap error %d\n");
+		cam_err("sensor mmap error\n");
 		camera_sensor_idev_put_share_handle(cal_if, &share_info);
 		close(cal_if->shm_fd);
 		ret = -HBN_STATUS_CAM_NOMEM;

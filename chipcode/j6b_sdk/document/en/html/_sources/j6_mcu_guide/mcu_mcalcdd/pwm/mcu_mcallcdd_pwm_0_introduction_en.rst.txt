@@ -11,7 +11,7 @@ This document focuses on the following PWM implementations:
 - Peripherals related to PWM on the J6X chip
 - The file structure of the PWM driver
 - Configure PWM driver parameters
-- Description of the PWM driven API
+- Description of the PWM driver API
 - Integration guidance
 
 Abbreviations

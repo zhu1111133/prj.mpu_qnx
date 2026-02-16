@@ -367,7 +367,7 @@
     <li class="md-nav__item">
     
     
-      <a href="exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -405,6 +405,27 @@
       <a href="board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -433,6 +454,13 @@
     
     
       <a href="../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -536,7 +564,7 @@
 <h3 id="docker-host-environment-setup"><span class="section-number">2.1.1. </span>Docker Host Environment Setup<a class="headerlink" href="#docker-host-environment-setup" title="Link to this heading">¶</a></h3>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The Docker daemon must run in root mode; rootless mode is not supported.</p>
+<p>The Docker daemon must run in root mode, rootless mode is not supported.</p>
 </div>
 <p>Taking Ubuntu 22.04 as an example, update the apt sources and install the required tools:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
@@ -576,6 +604,7 @@ rsync<span class="w"> </span>lz4<span class="w"> </span>u-boot-tools<span class=
 <p>The Python environment must be version 3.8 or later. Required libraries include:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cat<span class="w"> </span>requirements.txt
 <span class="nv">cffi</span><span class="o">==</span><span class="m">1</span>.15.1
+<span class="nv">cryptography</span><span class="o">=</span><span class="m">42</span>.0.8
 <span class="nv">progressbar</span><span class="o">==</span><span class="m">2</span>.5
 <span class="nv">pycparser</span><span class="o">==</span><span class="m">2</span>.21
 <span class="nv">pyelftools</span><span class="o">==</span><span class="m">0</span>.29
@@ -584,8 +613,10 @@ rsync<span class="w"> </span>lz4<span class="w"> </span>u-boot-tools<span class=
 <span class="nv">GitPython</span><span class="o">==</span><span class="m">3</span>.1.41
 sel4-deps<span class="o">==</span><span class="m">0</span>.3.1
 <span class="nv">cmake</span><span class="o">==</span><span class="m">3</span>.24.3
-<span class="nv">fastecdsa</span><span class="o">==</span><span class="m">2</span>.3.1
+<span class="nv">fastecdsa</span><span class="o">==</span><span class="m">2</span>.3.2
 <span class="nv">pyOpenSSL</span><span class="o">==</span><span class="m">24</span>.2.1
+<span class="nv">zstandard</span><span class="o">==</span><span class="m">0</span>.23.0
+<span class="nv">bitstruct</span><span class="o">==</span><span class="m">8</span>.21.0
 docutils
 </pre></div>
 </div>
@@ -678,7 +709,7 @@ lib: Stores dynamic libraries.</p>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

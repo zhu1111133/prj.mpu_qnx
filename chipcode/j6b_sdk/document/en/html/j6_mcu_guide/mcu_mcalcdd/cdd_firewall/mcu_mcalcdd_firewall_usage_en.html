@@ -64,7 +64,7 @@
     <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="3.17. pvt" href="../cdd_pvt/index.html" />
+    <link rel="next" title="3.17. PVT User Manual" href="../cdd_pvt/index.html" />
     <link rel="prev" title="3.16.3. Application Programming Interface (API)" href="mcu_mcalcdd_firewall_api_en.html" />
   
    
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.16. </span>Firewall User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -408,7 +408,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -464,7 +464,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -478,7 +478,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -490,6 +490,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -584,16 +591,15 @@
 <h2 id="hardware-behavior"><span class="section-number">3.16.4.1. </span>Hardware Behavior<a class="headerlink" href="#hardware-behavior" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>After MCU power-on, all regions in each Firewall default to allowing secure master read/write access; non-secure masters have no access.</p></li>
-<li><p>By default, all Firewall masters on the MCU side are remapped to ID31. <strong>To control the access permissions of a specific master individually, it must first be remapped to a new and unique Remap_ID.</strong></p></li>
-<li><p>During MCU boot code execution, each master in the MCU domain is set as a secure master, thus allowing default access to MCU address space.</p></li>
+<li><p>By default, all Firewall masters on the MCU side are remapped to ID31. To control the access permissions of a specific master individually, it must first be remapped to a new and unique Remap_ID.</p></li>
 <li><p>During Acore’s boot process, it operates as a secure master in BL31/UBoot, and becomes a non-secure master after entering the kernel.</p></li>
-<li><p>Firewall region start and end addresses must be aligned to 4KB. The protected range is [start, end + 4KB). Here, <cite>start</cite> and <cite>end</cite> are values read from the region registers. <strong>Note that when determining the protected range, the hardware internally adds 4KB to the end address.</strong></p></li>
+<li><p>Firewall region start and end addresses must be aligned to 4KB and whole length must be multiples of 4K. The protected range is [start, end + 4KB). Here, start and end are values read from the region registers.</p></li>
 <li><p>A master accessing an address may pass through multiple Firewalls. If any of them fails the permission check for that master, access is denied.</p></li>
 <li><p>If a master is a secure master, only its read-write permissions are checked. If it’s a non-secure master, both its own read-write permissions and the non-secure access permissions of the corresponding region must be verified.</p></li>
-<li><p>If two regions overlap in configuration, the overlapping address space is subject to the <strong>stricter</strong> of the two permission sets. For example, read-write vs. read-only results in read-only.</p></li>
+<li><p>If two regions overlap in configuration, the overlapping address space is subject to the stricter of the two permission sets. For example, read-write vs. read-only results in read-only.</p></li>
 <li><p>A region register in a Firewall can be locked individually, or the entire Firewall register set can be locked. The former is immutable unless reset; the latter can be unlocked via API.</p></li>
 </ol>
-<p>In practice, an access that fails permission checks is called a <strong>violation</strong>.
+<p>In practice, an access that fails permission checks is called a violation.
 When an AXI Firewall detects a violation, it triggers a FUSA interrupt without raising an exception.
 When an AHB/APB Firewall detects a violation, it triggers a FUSA interrupt and raises an exception.</p>
 </section>
@@ -601,10 +607,10 @@ When an AHB/APB Firewall detects a violation, it triggers a FUSA interrupt and r
 <h2 id="software-behavior"><span class="section-number">3.16.4.2. </span>Software Behavior<a class="headerlink" href="#software-behavior" title="Link to this heading">¶</a></h2>
 <p>In Horizon’s software, Firewall is configured before the OS boots, with the following access rules:</p>
 <ol class="arabic simple">
-<li><p>For SRAM storing MCU code/data: Acore can <strong>read</strong>, but <strong>not write</strong>.</p></li>
-<li><p>For shared SRAM between MCU and Acore: Acore can <strong>read and write</strong>.</p></li>
-<li><p>Other memory regions: Acore <strong>cannot access</strong> them after entering the kernel.</p></li>
-<li><p>MCU has <strong>read-write</strong> access to all SRAM regions in the Firewall configuration.</p></li>
+<li><p>For address storing MCU code/data: Acore can read, but not write.</p></li>
+<li><p>For shared space between MCU and Acore: Acore can read and write.</p></li>
+<li><p>MCU registers space: Acore cannot access them after entering the kernel.</p></li>
+<li><p>MCU master has read and write access to all MCU space.</p></li>
 </ol>
 </section>
 <section id="api-description">
@@ -614,7 +620,7 @@ When an AHB/APB Firewall detects a violation, it triggers a FUSA interrupt and r
 For APB/AHB Firewalls: Only permissions are configured (start/end addresses are fixed).</p>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>Addresses like <cite>SRAM_START_ADDR</cite> come from the linker script. If the start address already meets the alignment requirement, no adjustment is needed.</p>
+<p>Addresses like SRAM_START_ADDR come from the linker script. If the start address already meets the alignment requirement, no adjustment is needed.</p>
 </div>
 <p>Typical configuration process:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Firewall_RegionIndex</span><span class="w"> </span><span class="n">index</span><span class="p">;</span>
@@ -701,7 +707,7 @@ For APB/AHB Firewalls: Only permissions are configured (start/end addresses are 
 </div>
 <p>Comparison between the two approaches:</p>
 <ol class="arabic simple">
-<li><p>The <cite>Firewall_ConfigureRegion</cite> interface sets up an entire region at once, but the read/write and non-secure permissions are raw bit fields, which require understanding of each bit’s meaning.</p></li>
+<li><p>The Firewall_ConfigureRegion interface sets up an entire region at once, but the read/write and non-secure permissions are raw bit fields, which require understanding of each bit’s meaning.</p></li>
 <li><p>Using individual APIs allows fine-grained control of each setting (start/end address, master’s read/write access), but requires more function calls.</p></li>
 </ol>
 <p>Both methods achieve the same result. Use based on familiarity. The first method is recommended, as bit-level mistakes are easy to make with the second. The second is useful when multiple regions share the same settings.</p>
@@ -730,15 +736,14 @@ For APB/AHB Firewalls: Only permissions are configured (start/end addresses are 
 <li><dl class="simple">
 <dt>Manually verify Firewall configuration:</dt><dd><ul class="simple">
 <li><p>Use Horizon’s chip documentation to compare register values directly.</p></li>
-<li><p>Use <cite>Firewall_DumpRegister</cite> API to dump register values and consult Horizon engineers.</p></li>
+<li><p>Use Firewall_DumpRegister API to dump register values.</p></li>
 </ul>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
 <dt>Modify Firewall register configuration at runtime:</dt><dd><ul class="simple">
-<li><p>It’s difficult to predict what issues might occur if accesses happen during the Firewall configuration update process.</p></li>
-<li><p>Consider whether this is necessary and if alternative debugging methods can be used.</p></li>
+<li><p>will cause system unexpected error.</p></li>
 </ul>
 </dd>
 </dl>
@@ -771,12 +776,12 @@ For APB/AHB Firewalls: Only permissions are configured (start/end addresses are 
             </a>
           
           
-            <a href="../cdd_pvt/index.html" title="3.17. pvt"
+            <a href="../cdd_pvt/index.html" title="3.17. PVT User Manual"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.17. </span>pvt </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.17. </span>PVT User Manual </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -794,7 +799,7 @@ For APB/AHB Firewalls: Only permissions are configured (start/end addresses are 
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

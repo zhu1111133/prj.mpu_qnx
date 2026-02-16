@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.21. </span>I2C User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -429,19 +429,13 @@
         </li>
         <li class="md-nav__item"><a href="#i2c-syncdatatrans" class="md-nav__link">3.21.4.3. I2c_SyncDataTrans</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.21.4.4. I2c_Init</a>
+        <li class="md-nav__item"><a href="#i2c-syncmultidatatrans" class="md-nav__link">3.21.4.4. I2c_SyncMultiDataTrans</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.21.4.5. I2c_DeInit</a>
+        <li class="md-nav__item"><a href="#i2c-asyncdatatrans" class="md-nav__link">3.21.4.5. I2c_AsyncDataTrans</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.21.4.6. I2c_SyncDataTrans</a>
+        <li class="md-nav__item"><a href="#i2c-statusget" class="md-nav__link">3.21.4.6. I2c_StatusGet</a>
         </li>
-        <li class="md-nav__item"><a href="#i2c-syncmultidatatrans" class="md-nav__link">3.21.4.7. I2c_SyncMultiDataTrans</a>
-        </li>
-        <li class="md-nav__item"><a href="#i2c-asyncdatatrans" class="md-nav__link">3.21.4.8. I2c_AsyncDataTrans</a>
-        </li>
-        <li class="md-nav__item"><a href="#i2c-statusget" class="md-nav__link">3.21.4.9. I2c_StatusGet</a>
-        </li>
-        <li class="md-nav__item"><a href="#i2c-getversioninfo" class="md-nav__link">3.21.4.10. I2c_GetVersionInfo</a>
+        <li class="md-nav__item"><a href="#i2c-getversioninfo" class="md-nav__link">3.21.4.7. I2c_GetVersionInfo</a>
         </li></ul>
             </nav>
         </li>
@@ -483,7 +477,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -497,7 +491,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -509,6 +503,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -576,19 +577,13 @@
         </li>
         <li class="md-nav__item"><a href="#i2c-syncdatatrans" class="md-nav__link">3.21.4.3. I2c_SyncDataTrans</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.21.4.4. I2c_Init</a>
+        <li class="md-nav__item"><a href="#i2c-syncmultidatatrans" class="md-nav__link">3.21.4.4. I2c_SyncMultiDataTrans</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.21.4.5. I2c_DeInit</a>
+        <li class="md-nav__item"><a href="#i2c-asyncdatatrans" class="md-nav__link">3.21.4.5. I2c_AsyncDataTrans</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.21.4.6. I2c_SyncDataTrans</a>
+        <li class="md-nav__item"><a href="#i2c-statusget" class="md-nav__link">3.21.4.6. I2c_StatusGet</a>
         </li>
-        <li class="md-nav__item"><a href="#i2c-syncmultidatatrans" class="md-nav__link">3.21.4.7. I2c_SyncMultiDataTrans</a>
-        </li>
-        <li class="md-nav__item"><a href="#i2c-asyncdatatrans" class="md-nav__link">3.21.4.8. I2c_AsyncDataTrans</a>
-        </li>
-        <li class="md-nav__item"><a href="#i2c-statusget" class="md-nav__link">3.21.4.9. I2c_StatusGet</a>
-        </li>
-        <li class="md-nav__item"><a href="#i2c-getversioninfo" class="md-nav__link">3.21.4.10. I2c_GetVersionInfo</a>
+        <li class="md-nav__item"><a href="#i2c-getversioninfo" class="md-nav__link">3.21.4.7. I2c_GetVersionInfo</a>
         </li></ul>
             </nav>
         </li>
@@ -607,7 +602,8 @@
 <h2 id="i2c-init"><span class="section-number">3.21.4.1. </span>I2c_Init<a class="headerlink" href="#i2c-init" title="Link to this heading">¶</a></h2>
 <table>
 <thead>
-<tr class="row-odd"><th class="head"><p><strong>Service Name</strong></p></th>
+<tr class="row-odd"><th class="head"><p><strong>Service
+Name</strong></p></th>
 <th class="head" colspan="2"><p>I2c_Init</p></th>
 </tr>
 </thead>
@@ -662,7 +658,8 @@ structure</p></td>
 <h2 id="i2c-deinit"><span class="section-number">3.21.4.2. </span>I2c_DeInit<a class="headerlink" href="#i2c-deinit" title="Link to this heading">¶</a></h2>
 <table>
 <thead>
-<tr class="row-odd"><th class="head"><p><strong>Service Name</strong></p></th>
+<tr class="row-odd"><th class="head"><p><strong>Service
+Name</strong></p></th>
 <th class="head" colspan="2"><p>I2c_DeInit</p></th>
 </tr>
 </thead>
@@ -714,120 +711,6 @@ void )</p></td>
 </section>
 <section id="i2c-syncdatatrans">
 <h2 id="i2c-syncdatatrans"><span class="section-number">3.21.4.3. </span>I2c_SyncDataTrans<a class="headerlink" href="#i2c-syncdatatrans" title="Link to this heading">¶</a></h2>
-</section>
-<section id="id1">
-<h2 id="id1"><span class="section-number">3.21.4.4. </span>I2c_Init<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<table>
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Service
-Name</strong></p></th>
-<th class="head" colspan="2"><p>I2c_Init</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
-<td colspan="2"><p>void
-I2c_Init (
-const I2c_ConfigType * Config )</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
-<td><p>0x00</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Source</strong></p></td>
-<td colspan="2"><p>Horizon Robotics specification</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
-<td><p>Synchronous</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Reentrancy</strong></p></td>
-<td colspan="2"><p>Non Reentrant</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
-<td><p>Config</p></td>
-<td><p>Pointer to configuration
-structure</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Parameters(out)</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Return value</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Subsystem driver initialization function.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>Available via</strong></p></td>
-<td><p>I2c.h</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id2">
-<h2 id="id2"><span class="section-number">3.21.4.5. </span>I2c_DeInit<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<table>
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Service
-Name</strong></p></th>
-<th class="head" colspan="2"><p>I2c_DeInit</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
-<td colspan="2"><p>void
-I2c_DeInit (
-void )</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
-<td><p>0x01</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Source</strong></p></td>
-<td colspan="2"><p>Horizon Robotics specification</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
-<td><p>Synchronous</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Reentrancy</strong></p></td>
-<td colspan="2"><p>Non Reentrant</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Parameters(out)</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Return value</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>De-initialize of i2c system to reset values.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>Available via</strong></p></td>
-<td><p>I2c.h</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id3">
-<h2 id="id3"><span class="section-number">3.21.4.6. </span>I2c_SyncDataTrans<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Service
@@ -894,7 +777,7 @@ accepted</p></td>
 </table>
 </section>
 <section id="i2c-syncmultidatatrans">
-<h2 id="i2c-syncmultidatatrans"><span class="section-number">3.21.4.7. </span>I2c_SyncMultiDataTrans<a class="headerlink" href="#i2c-syncmultidatatrans" title="Link to this heading">¶</a></h2>
+<h2 id="i2c-syncmultidatatrans"><span class="section-number">3.21.4.4. </span>I2c_SyncMultiDataTrans<a class="headerlink" href="#i2c-syncmultidatatrans" title="Link to this heading">¶</a></h2>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Service
@@ -956,7 +839,7 @@ command has not been
 accepted</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Sends or receives an I2c message blocking.</p></td>
+<td colspan="2"><p>Support the transmission of multiple I2C data.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
 <td><p>I2c.h</p></td>
@@ -966,7 +849,7 @@ accepted</p></td>
 </table>
 </section>
 <section id="i2c-asyncdatatrans">
-<h2 id="i2c-asyncdatatrans"><span class="section-number">3.21.4.8. </span>I2c_AsyncDataTrans<a class="headerlink" href="#i2c-asyncdatatrans" title="Link to this heading">¶</a></h2>
+<h2 id="i2c-asyncdatatrans"><span class="section-number">3.21.4.5. </span>I2c_AsyncDataTrans<a class="headerlink" href="#i2c-asyncdatatrans" title="Link to this heading">¶</a></h2>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Service
@@ -1034,7 +917,7 @@ message non-blocking</p></td>
 </table>
 </section>
 <section id="i2c-statusget">
-<h2 id="i2c-statusget"><span class="section-number">3.21.4.9. </span>I2c_StatusGet<a class="headerlink" href="#i2c-statusget" title="Link to this heading">¶</a></h2>
+<h2 id="i2c-statusget"><span class="section-number">3.21.4.6. </span>I2c_StatusGet<a class="headerlink" href="#i2c-statusget" title="Link to this heading">¶</a></h2>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Service
@@ -1089,7 +972,7 @@ uint8 Channel )</p></td>
 </table>
 </section>
 <section id="i2c-getversioninfo">
-<h2 id="i2c-getversioninfo"><span class="section-number">3.21.4.10. </span>I2c_GetVersionInfo<a class="headerlink" href="#i2c-getversioninfo" title="Link to this heading">¶</a></h2>
+<h2 id="i2c-getversioninfo"><span class="section-number">3.21.4.7. </span>I2c_GetVersionInfo<a class="headerlink" href="#i2c-getversioninfo" title="Link to this heading">¶</a></h2>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Service
@@ -1194,7 +1077,7 @@ this module</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

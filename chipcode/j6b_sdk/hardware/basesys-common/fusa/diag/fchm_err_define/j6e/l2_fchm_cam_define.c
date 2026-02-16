@@ -25,7 +25,7 @@ struct errcode_struct l2_fchm_errcode_info_cam[] = {
      {    4,    4,     (uint16_t)ModuleId_Firewall4,   (uint8_t)CF, (uint8_t)Y, (uint8_t)Rcore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {    5,    5,     (uint16_t)ModuleId_Firewall4,   (uint8_t)CF, (uint8_t)Y, (uint8_t)Rcore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {    6,    6,     (uint16_t)ModuleId_Firewall4,   (uint8_t)CF, (uint8_t)Y, (uint8_t)Rcore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
-     {    7,    7,    (uint16_t)ModuleId_Mipitxcsi1,  (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
+     {    7,    7,    (uint16_t)ModuleId_Mipitxcsi1,  (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {    8,    8,      (uint16_t)ModuleId_Mipidsi1,  (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {    9,    9,    (uint16_t)ModuleId_Mipitxcsi1,  (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {   10,   10,    (uint16_t)ModuleId_Mipitxcsi1,  (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
@@ -35,7 +35,7 @@ struct errcode_struct l2_fchm_errcode_info_cam[] = {
      {   14,   14,    (uint16_t)ModuleId_Mipitxcsi1,  (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {   15,   15,    (uint16_t)ModuleId_Mipitxcsi1,  (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {   16,   16,    (uint16_t)ModuleId_Mipitxcsi1,  (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
-     {   17,   17,    (uint16_t)ModuleId_Mipitxcsi0,  (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
+     {   17,   17,    (uint16_t)ModuleId_Mipitxcsi0,  (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {   18,   18,      (uint16_t)ModuleId_Mipidsi0,  (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {   19,   19,    (uint16_t)ModuleId_Mipitxcsi0,  (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {   20,   20,    (uint16_t)ModuleId_Mipitxcsi0,  (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error

@@ -32,7 +32,13 @@ struct ddrctl_common_para {
 	union reg_ocparcfg0 	ocparcfg0;
 	union reg_ocsapcfg0	ocsapcfg0;
 	union reg_opctrl1	opctrl1;
+#if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
 	union reg_pctrl		pctrl;
+#elif defined(CONFIG_SIGIB)
+	union reg_pctrl		port0_pctrl;
+	union reg_pctrl		port1_pctrl;
+	union reg_pctrl		port2_pctrl;
+#endif
 	union reg_mstr0		mstr0;
 	union reg_mstr4 	mstr4;
 	union reg_clkgatectl 	clkgatectl;
@@ -56,8 +62,12 @@ struct ddrctl_perf_para {
 	union reg_perflpr1 	perflpr1;
 	union reg_perfwr1 	perfwr1;
 	union reg_sched0 	sched0;
-	union reg_sched3 	sched3;
+#if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
+ 	union reg_sched3 	sched3;
 	union reg_sched4 	sched4;
+#elif defined(CONFIG_SIGIB)
+	union reg_addrmap12	addrmap12;
+#endif
 };
 
 struct ddrctl_addrmap_para {

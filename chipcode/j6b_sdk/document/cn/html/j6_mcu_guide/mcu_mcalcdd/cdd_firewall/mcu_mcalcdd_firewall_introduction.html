@@ -501,6 +501,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -650,7 +657,7 @@ region，一些Firewall模块有对应的region寄存器可配</p></td>
 <li><p>首先我们从上图找到AON是被MCU_APB0_APB0_FW直接保护的；</p></li>
 <li><p>而main域过来的访问必须先经过MCU_APB0_AXI3_FW；</p></li>
 </ol>
-<p>所以，要想让main域能访问AON区域，上述 <strong>所有提到的Firewall的都需要用一个REGION来控制AON地址空间，并且该REGION配置上放开main域访问权限</strong> ，只要有一个的对应权限没有放开，main域的访问就会被阻止。</p>
+<p>所以，要想让main域能访问AON区域，上述所有提到的Firewall的都需要用一个REGION来控制AON地址空间，并且该REGION配置上放开main域访问权限，只要有一个的对应权限没有放开，main域的访问就会被阻止。</p>
 </section>
 </section>
 <section id="id6">

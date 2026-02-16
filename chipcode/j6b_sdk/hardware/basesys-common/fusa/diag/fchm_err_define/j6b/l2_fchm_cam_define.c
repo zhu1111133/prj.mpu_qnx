@@ -55,7 +55,6 @@ struct errcode_struct l2_fchm_errcode_info_cam[] = {
     {  62U,  62U,        (uint16_t)ModuleId_Cim4,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[9]*/
     {  63U,  63U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[10]*/
     {  64U,  64U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[11]*/
-    {  65U,  65U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[12]*/
     {  68U,  68U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[15]*/
     {  69U,  69U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[16]*/
     {  70U,  70U,        (uint16_t)ModuleId_Cim4, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap0, fusa_ bus_cim0[17]*/
@@ -108,7 +107,7 @@ struct errcode_struct l2_fchm_errcode_info_cam[] = {
     { 162U, 162U,  (uint16_t)ModuleId_AcoreDiag0, (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)N, 4,},  /*SW, NA, NA*/
 };
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-uint16_t l2_fchm_cam_index = 89U;
+uint16_t l2_fchm_cam_index = 88U;
 
 
 /* Autogen:Define_Fault_Index  */

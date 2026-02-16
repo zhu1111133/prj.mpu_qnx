@@ -132,7 +132,7 @@ HSM
                 </tr>
                 <tr>
                     <td>SHA3</td>
-                    <td>sha3-224、sh3-a256、sha3-384、sha3-512</td>
+                    <td>sha3-224、sha3-256、sha3-384、sha3-512</td>
                     <td>/</td>
                 </tr>
                 <tr>
@@ -148,7 +148,7 @@ HSM
                 </tr>
                 <tr>
                     <td>HMAC(SHA3)</td>
-                    <td>hmac-sha3-224、hmac-sh3-a256、hmac-sha3-384、hmac-sha3-512</td>
+                    <td>hmac-sha3-224、hmac-sha3-256、hmac-sha3-384、hmac-sha3-512</td>
                     <td>/</td>
                 </tr>
                 <tr>
@@ -168,7 +168,7 @@ HSM
                     <td>libhb_crypto</td>
                 </tr>
                 <tr>
-                    <td rowspan="10">非对称算法</td>
+                    <td rowspan="8">非对称算法</td>
                     <td>RSA加解密</td>
                     <td>rsa-v1.5-es、rsa-oaep-sha256、rsa-oaep-sha384、rsa-oaep-sha512</td>
                     <td>/</td>
@@ -212,7 +212,7 @@ HSM
                     <td>最大签名长度1KB</td>
                 </tr>
                 <tr>
-                    <td rowspan="5">密钥协商算法</td>
+                    <td rowspan="4">密钥协商算法</td>
                     <td>ECDH</td>
                     <td>ecdh-p256、ecdh-p384、ecdh-p521</td>
                    <td>/</td>
@@ -536,9 +536,11 @@ API不支持的算法，例如：ECIES等。
 
 用户调用HSM算法时，使用的密钥均为keyid格式，HSM会根据keyid获取到密钥数据，进行后续计算。
 
+用户程序注册keyid之前需要检查keyid是否已经注册，避免重复注册导致keyid泄漏，如果keyid注册之后没有释放会导致keyid（注册keyid数量有上限）被用尽导致无法注册keyid， 因此用户需要自己管理keyid。
+
 hsm crypto
 ~~~~~~~~~~
-为了给用户提供加解密API，目前qnx采用的是hsm_crypto，提供libhsm_crypto.so。
+libhsm_crypto.so提供加解密API，该包提供的API为底层API，openssl hsm provider会对这些接口进行封装，建议客户使用opessl hsm provider。具体算法见hsm provider。
 
 skcipher
 ^^^^^^^^^^^^
@@ -552,17 +554,15 @@ skcipher
    * @NO{S06E02C02}
    */
   typedef struct hb_skcipher_config {
-          uint32_t                         algo;                /**< skcipher algo */
-          uint32_t                         mode;                /**< encrypt or decrypt */
-          const uint8_t                *key;                /**< key id, provided by key management module,
-                                                                           * when mode is XTS, key = key1+key2
-                                                                           */
-          const uint8_t                *iv;                /**< IV to be used for cipher operation,
-                                                                           * when mode is XTS, tweak is iv
-                                                                           */
-          uint32_t         keylen;                                /**< key length, when mode is XTS, keylen = sizeof(key_id) * 2 */
-          uint32_t         ivlen;                                /**< iv length, be equal with block size */
-          uint8_t                reserve[4];                        /**< reserved */
+          uint32_t         algo;                /**< skcipher algo */
+          uint32_t         mode;                /**< encrypt or decrypt */
+          const uint8_t    *key;                /**< key id, provided by key management module,
+                                                     * when mode is XTS, key = key1+key2 */
+          const uint8_t    *iv;                 /**< IV to be used for cipher operation,
+                                                     * when mode is XTS, tweak is iv */
+          uint32_t         keylen;              /**< key length, when mode is XTS, keylen = sizeof(key_id) * 2 */
+          uint32_t         ivlen;               /**< iv length, be equal with block size */
+          uint8_t          reserve[4];          /**< reserved */
   } hb_skcipher_config;
 
 .. csv-table:: 函数声明
@@ -589,16 +589,16 @@ aead
    * @NO{S06E02C02}
    */
   typedef struct hb_aead_config {
-      uint32_t                         algo;                        /**< aead algo, ccm or gcm */
-      uint32_t                         mode;                        /**< encrypt or decrypt */
-      uint8_t                *key;                                        /**< key id, provided by key management module */
-      uint8_t                *iv;                                        /**< IV to be used for cipher operation */
-      uint32_t         keylen;                                        /**< key length, keylen = sizeof(key_id) */
-      uint32_t         ivlen;                                        /**< iv length */
-      uint32_t         tag_len;                                /**< tag length */
-      size_t                 aad_len;                                /**< additional authentication data length */
-      size_t                 payload_len;                        /**< length in bytes of the data */
-      uint8_t                reserve[4];                                /**< reserved */
+      uint32_t         algo;                        /**< aead algo, ccm or gcm */
+      uint32_t         mode;                        /**< encrypt or decrypt */
+      uint8_t          *key;                        /**< key id, provided by key management module */
+      uint8_t          *iv;                         /**< IV to be used for cipher operation */
+      uint32_t         keylen;                      /**< key length, keylen = sizeof(key_id) */
+      uint32_t         ivlen;                       /**< iv length */
+      uint32_t         tag_len;                     /**< tag length */
+      size_t           aad_len;                     /**< additional authentication data length */
+      size_t           payload_len;                 /**< length in bytes of the data */
+      uint8_t          reserve[4];                  /**< reserved */
   } hb_aead_config;
 
 .. csv-table:: 函数声明
@@ -633,10 +633,10 @@ md
      * @NO{S06E02C02}
   */
   typedef struct hb_md_config {
-            uint32_t         algo;                /**< md algo, hash or hmac or cmac or gmac */
-            uint8_t                *key;                                /**< key id, provided by key management module , used by hmac, cmac, gmac */
-            uint32_t         keylen;                                /**< key length, keylen = sizeof(key_id) */
-            uint8_t                reserve[4];                        /**< reserved */
+            uint32_t    algo;       /**< md algo, hash or hmac or cmac or gmac */
+            uint8_t     *key;       /**< key id, provided by key management module , used by hmac, cmac, gmac */
+            uint32_t    keylen;     /**< key length, keylen = sizeof(key_id) */
+            uint8_t     reserve[4]; /**< reserved */
   } hb_md_config;
 
 .. csv-table:: 函数声明
@@ -664,11 +664,11 @@ akcipher
      * @NO{S06E02C02}
   */
   typedef struct hb_akcipher_config {
-          uint32_t                         algo;                        /**< akcipher algo, include ecc, rsa, sm2, ed25519 */
-          uint32_t                         mode;                        /**< operation mode, encrypt or decrypt, sign or verify */
-          uint8_t                *key;                                        /**< key id, provided by key management module */
-          uint32_t         keylen;                                        /**< key length, keylen = sizeof(key_id) */
-          uint8_t                reserve[4];                                /**< reserved */
+          uint32_t     algo;           /**< akcipher algo, include ecc, rsa, sm2, ed25519 */
+          uint32_t     mode;           /**< operation mode, encrypt or decrypt, sign or verify */
+          uint8_t      *key;           /**< key id, provided by key management module */
+          uint32_t     keylen;         /**< key length, keylen = sizeof(key_id) */
+          uint8_t      reserve[4];     /**< reserved */
   } hb_akcipher_config;
 
 
@@ -678,8 +678,8 @@ akcipher
       * @NO{S06E02C02}
       */
   struct rsa_oaep_param_t {
-          uint8_t                *label;                                        /**< label buffer */
-          size_t                 label_len;                                /**< label length */
+          uint8_t      *label;         /**< label buffer */
+          size_t       label_len;      /**< label length */
   };
 
   /**
@@ -688,7 +688,7 @@ akcipher
       * @NO{S06E02C02}
       */
   struct rsa_pss_param_t {
-          int         saltlen;                                /**< salt length */
+          int       saltlen;          /**< salt length */
   };
 
   /**
@@ -697,8 +697,8 @@ akcipher
       * @NO{S06E02C02}
       */
   struct sm2_dsa_param_t {
-          uint8_t                *id;                                /**< id buffer */
-          size_t                 id_len;                                /**< id length */
+          uint8_t    *id;             /**< id buffer */
+          size_t     id_len;          /**< id length */
   };
 
   /**
@@ -707,12 +707,12 @@ akcipher
       * @NO{S06E02C02}
       */
   struct eddsa_param_t {
-          uint8_t         prehash_flag;                /**< pre hashed or not */
-          uint8_t                *ctx;                                /**< ctx buffer */
-          uint32_t         ctx_len;                        /**< ctx length,
-                                                                              * for ed25519ctx and ed448ctx, length must be in range from 1 to 255,
-                                                                      * for ed25519ph and ed448ph, length must be in range from 0 to 255
-                                                                              */
+          uint8_t      prehash_flag;   /**< pre hashed or not */
+          uint8_t      *ctx;           /**< ctx buffer */
+          uint32_t     ctx_len;        /**< ctx length,
+                                            * for ed25519ctx and ed448ctx, length must be in range from 1 to 255,
+                                            * for ed25519ph and ed448ph, length must be in range from 0 to 255
+                                            */
   };
 
   /**
@@ -721,14 +721,14 @@ akcipher
       * @NO{S06E02C02}
       */
   struct hb_akcipher_params {
-          uint32_t                                 algo;                                /**< algo type */
+          uint32_t                         algo;           /**< algo type */
           union {
-              struct rsa_oaep_param_t                rsa_oaep;        /**< rsa_oaep params */
-              struct rsa_pss_param_t                rsa_pss;        /**< rsa_pss params */
-              struct sm2_dsa_param_t                sm2_dsa;        /**< sm2_dsa params */
-              struct eddsa_param_t                eddsa;                /**< eddsa params */
+              struct rsa_oaep_param_t      rsa_oaep;       /**< rsa_oaep params */
+              struct rsa_pss_param_t       rsa_pss;        /**< rsa_pss params */
+              struct sm2_dsa_param_t       sm2_dsa;        /**< sm2_dsa params */
+              struct eddsa_param_t         eddsa;          /**< eddsa params */
           } param_type;
-          uint8_t                reserve[4];                                                /**< reserved */
+          uint8_t                          reserve[4];     /**< reserved */
   };
 
 .. csv-table:: 函数声明
@@ -759,14 +759,14 @@ kpp
 .. code:: c
 
   struct hb_sm2_kep_param {
-      int                 role;
-      uint8_t                *peer_eph_key;                                        /**< key id, provided by key management module */
-      uint32_t         peer_eph_keylen;                                        /**< key length, keylen = sizeof(key_id) */
+      int             role;
+      uint8_t         *peer_eph_key;           /**< key id, provided by key management module */
+      uint32_t        peer_eph_keylen;         /**< key length, keylen = sizeof(key_id) */
       uint8_t         *initiatorid;
-      size_t                 initiatoridlen;
+      size_t          initiatoridlen;
       uint8_t         *responderid;
-      size_t                 responderidlen;
-      uint8_t                reserve[4];                                /**< reserved */
+      size_t          responderidlen;
+      uint8_t         reserve[4];              /**< reserved */
   } ;
   /**
    * @struct hb_kpp_config
@@ -774,12 +774,12 @@ kpp
    * @NO{S06E02C02}
    */
   typedef struct hb_kpp_config {
-      uint32_t                 algo;                        /**< kpp algo, include sm2, ecdh, x25519 */
-      uint8_t                *own_key;                                /**< own key id, provided by key management module */
-      uint32_t        own_keylen;                                /**< own ephemeral key id, provided by key management module */
-      uint8_t                *own_eph_key;                        /**< key id, provided by key management module */
-      uint32_t         own_eph_keylen;                        /**< key length, keylen = sizeof(key_id) */
-      uint8_t                reserve[1];                                /**< reserved */
+      uint32_t        algo;                /**< kpp algo, include sm2, ecdh, x25519 */
+      uint8_t         *own_key;            /**< own key id, provided by key management module */
+      uint32_t        own_keylen;          /**< own ephemeral key id, provided by key management module */
+      uint8_t         *own_eph_key;        /**< key id, provided by key management module */
+      uint32_t        own_eph_keylen;      /**< key length, keylen = sizeof(key_id) */
+      uint8_t         reserve[1];          /**< reserved */
   } hb_kpp_config;
 
 .. csv-table:: 函数声明
@@ -799,6 +799,64 @@ kpp
 libhb_crypto
 ~~~~~~~~~~~~~~~~~~~~
 对于openssl不支持的算法，我们提供了libhb_crypto动态库，支持的算法包括ECIES、GMAC、TRNG。用户可调用libhb_crypto中的对外API来使用HSM中的这几类算法。
+
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>算法类型</th>
+                    <th>标准编号</th>
+                    <th>算法名称</th>
+                    <th>算法模式</th>
+                    <th>算法限制</th>
+                    <th>对外API形式</th>
+                </tr>
+                <tr>
+                    <td rowspan="1">消息认证码MAC</td>
+                    <td>NIST SP800-38D</td>
+                    <td>GMAC</td>
+                    <td>gmac-aes、gmac-sm4</td>
+                    <td>最大支持16KB</td>
+                    <td rowspan="2">libhb_crypto</td>
+                </tr>
+                <tr>
+                    <td rowspan="1">非对称算法</td>
+                    <td>ANXI X9.63</td>
+                    <td>ECIES</td>
+                    <td>ecies-p256、ecies-p384、ecies-p521</td>
+                    <td>ANSIX9.63标准，hmac key len支持10-128字节，share info长度最长为1KB，最大明文长度16KB</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- gmac-aes128、gmac-aes192、gmac-aes256密钥长度分别为16/24/32字节，密钥类型为TEE_TYPE_AES
+- gmac-sm4密钥长度为16字节，密钥类型为TEE_TYPE_SM4
+- ecies-p256、ecies-p384、ecies-p521的密钥长度分别为256/384/521bit，密钥类型为TEE_TYPE_ECDSA_KEYPAIR
+
+
 
 调用流程如下：
 
@@ -898,6 +956,60 @@ hsm provider头文件：hsm_provider.h，链接库-lhsm_provider -lhsm_crypto
 在加载完hsm provider之后，可使用EVP\*接口调用HSM中的对称算法，需注意设置key应指向keyid的地址。
 g_libctx和provider_name为全局变量。
 
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>算法类型</th>
+                    <th>标准编号</th>
+                    <th>算法名称</th>
+                    <th>算法模式</th>
+                    <th>算法限制</th>
+                    <th>对外API形式</th>
+                </tr>
+                <tr>
+                    <td rowspan="2">对称算法</td>
+                    <td>FIPS 197</td>
+                    <td>AES</td>
+                    <td>cbc(aes)、ecb(aes)、ctr(aes)、xts(aes)、cfb(aes)、ofb(aes)</td>
+                    <td>/</td>
+                    <td rowspan="2">openssl</td>
+                </tr>
+                <tr>
+                    <td>GM/T 0002</td>
+                    <td>SM4</td>
+                    <td>cbc(sm4)、ecb(sm4)、ctr(sm4)、xts(sm4)、cfb(sm4)、ofb(sm4)</td>
+                    <td>/</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- cbc128/192/256(aes)、ecb128/192/256(aes)、ctr128/192/256(aes)、cfb128/192/256(aes)、ofb128/192/256(aes)支持密钥长度为16/24/32字节，xts128/256(aes)支持密钥长度为16/32字节，密钥类型为TEE_TYPE_AES。
+- cbc(sm4)、ecb(sm4)、ctr(sm4)、cfb(sm4)、ofb(sm4)支持密钥长度为16字节，xts(sm4)支持密钥长度为16字节，密钥类型为TEE_TYPE_SM4。
+
 .. code:: c
 
     int skcipher_encrypt(unsigned char *key, int key_len, unsigned char *plaintext, int plaintext_len,
@@ -967,6 +1079,63 @@ g_libctx和provider_name为全局变量。
 在加载完hsm provider之后，可使用EVP\*接口调用HSM中的哈希算法。
 g_libctx和provider_name为全局变量。
 
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>算法类型</th>
+                    <th>标准编号</th>
+                    <th>算法名称</th>
+                    <th>算法模式</th>
+                    <th>算法限制</th>
+                    <th>对外API形式</th>
+                </tr>
+                <tr>
+                    <td rowspan="3">摘要算法</td>
+                    <td>FIPS 180</td>
+                    <td>SHA2</td>
+                    <td>sha224、sha256、sha384、sha512</td>
+                    <td>/</td>
+                    <td rowspan="3">openssl</td>
+                </tr>
+                <tr>
+                    <td>FIPS 202</td>
+                    <td>SHA3</td>
+                    <td>sha3-224、sha3-256、sha3-384、sha3-512</td>
+                    <td>/</td>
+                </tr>
+                <tr>
+                    <td>GM/T 0004</td>
+                    <td>SM3</td>
+                    <td>sm3</td>
+                    <td>/</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
 .. code:: c
 
     int digest_message(const char *algorithm_name, const unsigned char *message, size_t message_len,
@@ -1020,6 +1189,67 @@ HMAC算法
 
 在加载完hsm provider之后，可使用EVP\*接口调用HSM中的HMAC算法，key应指向keyid的地址。
 g_libctx和provider_name为全局变量。
+
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>算法类型</th>
+                    <th>标准编号</th>
+                    <th>算法名称</th>
+                    <th>算法模式</th>
+                    <th>算法限制</th>
+                    <th>对外API形式</th>
+                </tr>
+                <tr>
+                    <td rowspan="3">消息认证码MAC</td>
+                    <td>FIPS 198</td>
+                    <td>HMAC(SHA2)</td>
+                    <td>hmac-sha224、hmac-sha256、hmac-sha384、hmac-sha512</td>
+                    <td>/</td>
+                    <td rowspan="3">openssl</td>
+                </tr>
+                <tr>
+                    <td>FIPS 198</td>
+                    <td>HMAC(SHA3)</td>
+                    <td>hmac-sha3-224、hmac-sha3-256、hmac-sha3-384、hmac-sha3-512</td>
+                    <td>/</td>
+                </tr>
+                <tr>
+                    <td>FIPS 198</td>
+                    <td>HMAC(SM3)</td>
+                    <td>hmac-sm3</td>
+                    <td>/</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- hmac-sha224、hmac-sha256、hmac-sha384、hmac-sha512支持的密钥长度分别为28/32/48/64字节，密钥类型分别是TEE_TYPE_HMAC_SHA224/TEE_TYPE_HMAC_SHA256/TEE_TYPE_HMAC_SHA384/TEE_TYPE_HMAC_SHA512
+- hmac-sha3-224、hmac-sha3-256、hmac-sha3-384、hmac-sha3-512支持的密钥长度分别为28/32/48/64字节，密钥类型分别是TEE_TYPE_HMAC_SHA3_224/TEE_TYPE_HMAC_SHA3_256/TEE_TYPE_HMAC_SHA3_384/TEE_TYPE_HMAC_SHA3_512
+- hmac-sm3支持的密钥长度为32字节，密钥类型分别是TEE_TYPE_HMAC_SM3
 
 .. code:: c
 
@@ -1117,7 +1347,7 @@ g_libctx和provider_name为全局变量。
             goto err;
         }
 
-        if (1 != EVP_DigestSignInit_ex(mdctx, NULL, EVP_MD_name(EVP_sha256()), g_libctx, p, pkey, NULL)) {
+        if (1 != EVP_DigestSignInit_ex(mdctx, NULL, EVP_MD_name(EVP_sha256()), g_libctx, provider_name, pkey, NULL)) {
             ret = -3;
             goto err;
         }
@@ -1149,6 +1379,54 @@ CMAC算法
 
 在加载完hsm provider之后，可使用EVP\*接口调用HSM中的CMAC算法，key应指向keyid的地址。
 g_libctx和provider_name为全局变量。
+
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>算法类型</th>
+                    <th>标准编号</th>
+                    <th>算法名称</th>
+                    <th>算法模式</th>
+                    <th>算法限制</th>
+                    <th>对外API形式</th>
+                </tr>
+                <tr>
+                    <td rowspan="1">消息认证码MAC</td>
+                    <td>NIST SP800-38B</td>
+                    <td>CMAC</td>
+                    <td>cmac-aes-cbc、cmac-sm4-cbc</td>
+                    <td>/</td>
+                    <td rowspan="1">openssl</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- cmac-aes-cbc128、cmac-aes-cbc192、cmac-aes-cbc128支持的密钥长度分别为16/24/32字节，密钥类型是TEE_TYPE_AES
+- cmac-sm4-cbc支持的密钥长度为16，密钥类型为TEE_TYPE_SM4
 
 .. code:: c
 
@@ -1286,6 +1564,62 @@ AEAD算法
 
 在加载完hsm provider之后，可使用EVP\*接口调用HSM中的AEAD算法，key应指向keyid的地址。以CCM为例。
 g_libctx和provider_name为全局变量。
+
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>算法类型</th>
+                    <th>标准编号</th>
+                    <th>算法名称</th>
+                    <th>算法模式</th>
+                    <th>算法限制</th>
+                    <th>对外API形式</th>
+                </tr>
+                <tr>
+                    <td rowspan="2">认证加密算法</td>
+                    <td>NIST SP800-38C</td>
+                    <td>CCM</td>
+                    <td>ccm-aes、ccm-sm4</td>
+                    <td>aad len最大支持1KB，iv长度支持7-13，tag长度支持4，6，8，10，12，14，16</td>
+                    <td rowspan="2">openssl</td>
+                </tr>
+                <tr>
+                    <td>NIST SP800-38D</td>
+                    <td>GCM</td>
+                    <td>gcm-aes、gcm-sm4</td>
+                    <td>aad len最大支持1KB，iv长度支持12，tag长度支持12-16</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- ccm-aes128， ccm-aes192， ccm-aes256的密钥长度分别为16/24/32字节，密钥类型是TEE_TYPE_AES
+- ccm-sm4的密钥长度是16字节，密钥类型是TEE_TYPE_SM4
+- gcm-aes128， gcm-aes192， gcm-aes256的密钥长度分别为16/24/32字节，密钥类型是TEE_TYPE_AES
+- gcm-sm4的密钥长度是16字节，密钥类型是TEE_TYPE_SM4
 
 .. code:: c
 
@@ -1429,6 +1763,93 @@ g_libctx和provider_name为全局变量。
 在加载完hsm provider之后，可使用EVP_PKEY\*接口调用HSM中的非对称加解密算法；
 g_libctx和provider_name为全局变量；
 以RSA-OAEP-SHA256为例：
+
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>算法类型</th>
+                    <th>标准编号</th>
+                    <th>算法名称</th>
+                    <th>算法模式</th>
+                    <th>算法限制</th>
+                    <th>对外API形式</th>
+                </tr>
+                <tr>
+                    <td rowspan="7">非对称算法</td>
+                    <td>RFC 3447</td>
+                    <td>RSA加解密</td>
+                    <td>rsa-v1.5-es、rsa-oaep-sha256、rsa-oaep-sha384、rsa-oaep-sha512</td>
+                    <td>/</td>
+                    <td rowspan="7">openssl</td>
+                </tr>
+                <tr>
+                    <td>RFC 3447</td>
+                    <td>RSA签名验签</td>
+                    <td>rsa-v1.5-sha256、rsa-v1.5-sha384、rsa-v1.5-sha512、rsa-pss-sha256、rsa-pss-sha384、rsa-pss-sha512</td>
+                    <td>/</td>
+                </tr>
+                <tr>
+                    <td>ANSI X9.62</td>
+                    <td>ECDSA</td>
+                    <td>ecdsa-p256、ecdsa-p384、ecdsa-p521</td>
+                    <td>/</td>
+                </tr>
+                <tr>
+                    <td>RFC 8032</td>
+                    <td>ED25519</td>
+                    <td>ed25519、ed25519ph、ed25519ctx</td>
+                    <td>最大签名长度1KB</td>
+                </tr>
+                <tr>
+                    <td>RFC 8032</td>
+                    <td>ED448</td>
+                    <td>ed448、ed448ph</td>
+                    <td>最大签名长度1KB</td>
+                </tr>
+                <tr>
+                    <td>GM/T 0003</td>
+                    <td>SM2加解密</td>
+                    <td>sm2-pke</td>
+                    <td>最大加密长度16KB</td>
+                </tr>
+                <tr>
+                    <td>GM/T 0003</td>
+                    <td>SM2签名验签</td>
+                    <td>sm2-dsa</td>
+                    <td>最大签名长度1KB</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- rsa的密钥模长分别为2048/3072/4098bit，密钥类型是TEE_TYPE_RSA_KEYPAIR/TEE_TYPE_RSA_KEYPAIR
+- ecdsa密钥模长分别为256/384/521bit，密钥类型是TEE_TYPE_ECDSA_KEYPAIR/TEE_TYPE_ECDSA_PUBLIC_KEY
+- ed25519密钥模长为256bit,密钥类型是TEE_TYPE_ED25519_KEYPAIR/TEE_TYPE_X25519_PUBLIC_KEY
+- ed448密钥模长为448bit,密钥类型是TEE_TYPE_ED448_KEYPAIR/TEE_TYPE_ED448_PUBLIC_KEY
+- sm2密钥长度为256bit,密钥类型是TEE_TYPE_SM2_DSA_KEYPAIR/TEE_TYPE_SM2_DSA_PUBLIC_KEY/TEE_TYPE_SM2_PKE_KEYPAIR/TEE_TYPE_SM2_PKE_PUBLIC_KEY
 
 .. code:: c
 
@@ -1807,7 +2228,7 @@ g_libctx和provider_name为全局变量；
             goto err;
         }
 
-        if (EVP_DigestSignInit_ex(md_ctx, NULL, algorithm_name, libctx, p, pkey, NULL) != 1) {
+        if (EVP_DigestSignInit_ex(md_ctx, NULL, algorithm_name, libctx, provider_name, pkey, NULL) != 1) {
             ERR_print_errors_fp(stderr);
             Log_Error("%s %d: rsa digest sign init 0x%x\n", __func__, __LINE__, ret);
             ret = -2;
@@ -2071,7 +2492,7 @@ g_libctx和provider_name为全局变量；
             goto err;
         }
 
-        if (EVP_DigestSignInit_ex(md_ctx, NULL, algorithm_name, g_libctx, p, pkey, NULL) != 1) {
+        if (EVP_DigestSignInit_ex(md_ctx, NULL, algorithm_name, g_libctx, provider_name, pkey, NULL) != 1) {
             ret = -3;
             goto err;
         }
@@ -2101,6 +2522,73 @@ g_libctx和provider_name为全局变量；
 协商后的密钥会以keyid的形式返回给用户，此keyid只能用于派生算法，用户可基于此密钥进行派生。
 
 g_libctx和provider_name为全局变量。
+
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>算法类型</th>
+                    <th>标准编号</th>
+                    <th>算法名称</th>
+                    <th>算法模式</th>
+                    <th>算法限制</th>
+                    <th>对外API形式</th>
+                </tr>
+                <tr>
+                    <td rowspan="4">密钥协商算法</td>
+                    <td>NIST SP800-56A</td>
+                    <td>ECDH</td>
+                    <td>ecdh-p256、ecdh-p384、ecdh-p521</td>
+                   <td>/</td>
+                    <td rowspan="4">openssl</td>
+                </tr>
+                <tr>
+                    <td>RFC 7748</td>
+                    <td>X25519</td>
+                    <td>x25519</td>
+                    <td>/</td>
+                </tr>
+                <tr>
+                    <td>RFC 7748</td>
+                    <td>X448</td>
+                    <td>x448</td>
+                    <td>/</td>
+                </tr>
+                <tr>
+                    <td>GM/T 0003</td>
+                    <td>SM2</td>
+                    <td>sm2-kep</td>
+                    <td>/</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- ecdh的密钥长度为256/384/512bit，密钥类型为TEE_TYPE_ECDSA_KEYPAIR/TEE_TYPE_ECDSA_PUBLIC_KEY
+- x25519的密钥长度为256bit，密钥类型为TEE_TYPE_X25519_KEYPAIR/TEE_TYPE_X25519_PUBLIC_KEY
+- x448的密钥长度为448bit，密钥类型为TEE_TYPE_X448_KEYPAIR/TEE_TYPE_X448_PUBLIC_KEY
 
 以X25519为例：
 
@@ -2260,20 +2748,20 @@ Digest：
 
 .. code:: c
 
-    #define HSM_PROV_DGST_SHA224            "SHA2-224:SHA-224:SHA224"	 /**< hsm povider digest sha224 */
-    #define HSM_PROV_DGST_SHA256            "SHA2-256:SHA-256:SHA256"	 /**< hsm povider digest sha256 */
-    #define HSM_PROV_DGST_SHA384            "SHA2-384:SHA-384:SHA384"	 /**< hsm povider digest sha384 */
-    #define HSM_PROV_DGST_SHA512            "SHA2-512:SHA-512:SHA512"	 /**< hsm povider digest sha512 */
+    #define HSM_PROV_DGST_SHA224            "SHA2-224:SHA-224:SHA224"	 /**< hsm provider digest sha224 */
+    #define HSM_PROV_DGST_SHA256            "SHA2-256:SHA-256:SHA256"	 /**< hsm provider digest sha256 */
+    #define HSM_PROV_DGST_SHA384            "SHA2-384:SHA-384:SHA384"	 /**< hsm provider digest sha384 */
+    #define HSM_PROV_DGST_SHA512            "SHA2-512:SHA-512:SHA512"	 /**< hsm provider digest sha512 */
 
-    #define HSM_PROVIDER_DGST_SHA224            "SHA2-224"	 /**< hsm povider digest sha224 */
-    #define HSM_PROVIDER_DGST_SHA256            "SHA2-256"	 /**< hsm povider digest sha256 */
-    #define HSM_PROVIDER_DGST_SHA384            "SHA2-384"	 /**< hsm povider digest sha384 */
-    #define HSM_PROVIDER_DGST_SHA512            "SHA2-512"	 /**< hsm povider digest sha512 */
-    #define HSM_PROVIDER_DGST_SHA3_224          "SHA3-224"	 /**< hsm povider digest sha3 224 */
-    #define HSM_PROVIDER_DGST_SHA3_256          "SHA3-256"	 /**< hsm povider digest sha3 256 */
-    #define HSM_PROVIDER_DGST_SHA3_384          "SHA3-384"	 /**< hsm povider digest sha3 384 */
-    #define HSM_PROVIDER_DGST_SHA3_512          "SHA3-512"	 /**< hsm povider digest sha3 512 */
-    #define HSM_PROVIDER_DGST_SM3               "SM3"		 /**< hsm povider digest sm3 */
+    #define HSM_PROVIDER_DGST_SHA224            "SHA2-224"	 /**< hsm provider digest sha224 */
+    #define HSM_PROVIDER_DGST_SHA256            "SHA2-256"	 /**< hsm provider digest sha256 */
+    #define HSM_PROVIDER_DGST_SHA384            "SHA2-384"	 /**< hsm provider digest sha384 */
+    #define HSM_PROVIDER_DGST_SHA512            "SHA2-512"	 /**< hsm provider digest sha512 */
+    #define HSM_PROVIDER_DGST_SHA3_224          "SHA3-224"	 /**< hsm provider digest sha3 224 */
+    #define HSM_PROVIDER_DGST_SHA3_256          "SHA3-256"	 /**< hsm provider digest sha3 256 */
+    #define HSM_PROVIDER_DGST_SHA3_384          "SHA3-384"	 /**< hsm provider digest sha3 384 */
+    #define HSM_PROVIDER_DGST_SHA3_512          "SHA3-512"	 /**< hsm provider digest sha3 512 */
+    #define HSM_PROVIDER_DGST_SM3               "SM3"		 /**< hsm provider digest sm3 */
 
 API
 
@@ -2293,37 +2781,37 @@ Cipher：
 
 .. code:: c
 
-    #define HSM_PROV_CIPHER_CBC_AES_128     "AES-128-CBC:AES128"	 /**< hsm povider cipher cbc aes 128 */
-    #define HSM_PROV_CIPHER_CBC_AES_192     "AES-192-CBC:AES192"	 /**< hsm povider cipher cbc aes 192 */
-    #define HSM_PROV_CIPHER_CBC_AES_256     "AES-256-CBC:AES256"	 /**< hsm povider cipher cbc aes 256 */
+    #define HSM_PROV_CIPHER_CBC_AES_128     "AES-128-CBC:AES128"	 /**< hsm provider cipher cbc aes 128 */
+    #define HSM_PROV_CIPHER_CBC_AES_192     "AES-192-CBC:AES192"	 /**< hsm provider cipher cbc aes 192 */
+    #define HSM_PROV_CIPHER_CBC_AES_256     "AES-256-CBC:AES256"	 /**< hsm provider cipher cbc aes 256 */
 
-    #define HSM_PROV_CIPHER_CBC_SM4         "SM4-CBC:SM4"		        /**< hsm povider cipher cbc sm4 */
-    #define HSM_PROV_CIPHER_CFB_SM4         "SM4-CFB:SM4-CFB128"		/**< hsm povider cipher cfb sm4 */
-    #define HSM_PROV_CIPHER_OFB_SM4         "SM4-OFB:SM4-OFB128"		/**< hsm povider cipher ofb sm4 */
+    #define HSM_PROV_CIPHER_CBC_SM4         "SM4-CBC:SM4"		        /**< hsm provider cipher cbc sm4 */
+    #define HSM_PROV_CIPHER_CFB_SM4         "SM4-CFB:SM4-CFB128"		/**< hsm provider cipher cfb sm4 */
+    #define HSM_PROV_CIPHER_OFB_SM4         "SM4-OFB:SM4-OFB128"		/**< hsm provider cipher ofb sm4 */
 
-    #define HSM_PROVIDER_CIPHER_ECB_AES_128     "AES-128-ECB"	 /**< hsm povider cipher ecb aes 128 */
-    #define HSM_PROVIDER_CIPHER_ECB_AES_192     "AES-192-ECB"	 /**< hsm povider cipher ecb aes 192 */
-    #define HSM_PROVIDER_CIPHER_ECB_AES_256     "AES-256-ECB"	 /**< hsm povider cipher ecb aes 256 */
-    #define HSM_PROVIDER_CIPHER_CBC_AES_128     "AES-128-CBC"	 /**< hsm povider cipher cbc aes 128 */
-    #define HSM_PROVIDER_CIPHER_CBC_AES_192     "AES-192-CBC"	 /**< hsm povider cipher cbc aes 192 */
-    #define HSM_PROVIDER_CIPHER_CBC_AES_256     "AES-256-CBC"	 /**< hsm povider cipher cbc aes 256 */
-    #define HSM_PROVIDER_CIPHER_CTR_AES_128     "AES-128-CTR"	 /**< hsm povider cipher ctr aes 128 */
-    #define HSM_PROVIDER_CIPHER_CTR_AES_192     "AES-192-CTR"	 /**< hsm povider cipher ctr aes 192 */
-    #define HSM_PROVIDER_CIPHER_CTR_AES_256     "AES-256-CTR"	 /**< hsm povider cipher ctr aes 256 */
-    #define HSM_PROVIDER_CIPHER_CFB_AES_128     "AES-128-CFB"	 /**< hsm povider cipher cfb aes 128 */
-    #define HSM_PROVIDER_CIPHER_CFB_AES_192     "AES-192-CFB"	 /**< hsm povider cipher cfb aes 192 */
-    #define HSM_PROVIDER_CIPHER_CFB_AES_256     "AES-256-CFB"	 /**< hsm povider cipher cfb aes 256 */
-    #define HSM_PROVIDER_CIPHER_OFB_AES_128     "AES-128-OFB"	 /**< hsm povider cipher ofb aes 128 */
-    #define HSM_PROVIDER_CIPHER_OFB_AES_192     "AES-192-OFB"	 /**< hsm povider cipher ofb aes 192 */
-    #define HSM_PROVIDER_CIPHER_OFB_AES_256     "AES-256-OFB"	 /**< hsm povider cipher ofb aes 256 */
-    #define HSM_PROVIDER_CIPHER_XTS_AES_128     "AES-128-XTS"	 /**< hsm povider cipher xts aes 128 */
-    #define HSM_PROVIDER_CIPHER_XTS_AES_256     "AES-256-XTS"	 /**< hsm povider cipher xts aes 256 */
-    #define HSM_PROVIDER_CIPHER_ECB_SM4         "SM4-ECB"		 /**< hsm povider cipher ecb sm4 */
-    #define HSM_PROVIDER_CIPHER_CBC_SM4         "SM4-CBC"		 /**< hsm povider cipher cbc sm4 */
-    #define HSM_PROVIDER_CIPHER_CTR_SM4         "SM4-CTR"		 /**< hsm povider cipher ctr sm4 */
-    #define HSM_PROVIDER_CIPHER_CFB_SM4         "SM4-CFB"		 /**< hsm povider cipher cfb sm4 */
-    #define HSM_PROVIDER_CIPHER_OFB_SM4         "SM4-OFB"		 /**< hsm povider cipher ofb sm4 */
-    #define HSM_PROVIDER_CIPHER_XTS_SM4         "SM4-XTS"		 /**< hsm povider cipher xts sm4 */
+    #define HSM_PROVIDER_CIPHER_ECB_AES_128     "AES-128-ECB"	 /**< hsm provider cipher ecb aes 128 */
+    #define HSM_PROVIDER_CIPHER_ECB_AES_192     "AES-192-ECB"	 /**< hsm provider cipher ecb aes 192 */
+    #define HSM_PROVIDER_CIPHER_ECB_AES_256     "AES-256-ECB"	 /**< hsm provider cipher ecb aes 256 */
+    #define HSM_PROVIDER_CIPHER_CBC_AES_128     "AES-128-CBC"	 /**< hsm provider cipher cbc aes 128 */
+    #define HSM_PROVIDER_CIPHER_CBC_AES_192     "AES-192-CBC"	 /**< hsm provider cipher cbc aes 192 */
+    #define HSM_PROVIDER_CIPHER_CBC_AES_256     "AES-256-CBC"	 /**< hsm provider cipher cbc aes 256 */
+    #define HSM_PROVIDER_CIPHER_CTR_AES_128     "AES-128-CTR"	 /**< hsm provider cipher ctr aes 128 */
+    #define HSM_PROVIDER_CIPHER_CTR_AES_192     "AES-192-CTR"	 /**< hsm provider cipher ctr aes 192 */
+    #define HSM_PROVIDER_CIPHER_CTR_AES_256     "AES-256-CTR"	 /**< hsm provider cipher ctr aes 256 */
+    #define HSM_PROVIDER_CIPHER_CFB_AES_128     "AES-128-CFB"	 /**< hsm provider cipher cfb aes 128 */
+    #define HSM_PROVIDER_CIPHER_CFB_AES_192     "AES-192-CFB"	 /**< hsm provider cipher cfb aes 192 */
+    #define HSM_PROVIDER_CIPHER_CFB_AES_256     "AES-256-CFB"	 /**< hsm provider cipher cfb aes 256 */
+    #define HSM_PROVIDER_CIPHER_OFB_AES_128     "AES-128-OFB"	 /**< hsm provider cipher ofb aes 128 */
+    #define HSM_PROVIDER_CIPHER_OFB_AES_192     "AES-192-OFB"	 /**< hsm provider cipher ofb aes 192 */
+    #define HSM_PROVIDER_CIPHER_OFB_AES_256     "AES-256-OFB"	 /**< hsm provider cipher ofb aes 256 */
+    #define HSM_PROVIDER_CIPHER_XTS_AES_128     "AES-128-XTS"	 /**< hsm provider cipher xts aes 128 */
+    #define HSM_PROVIDER_CIPHER_XTS_AES_256     "AES-256-XTS"	 /**< hsm provider cipher xts aes 256 */
+    #define HSM_PROVIDER_CIPHER_ECB_SM4         "SM4-ECB"		 /**< hsm provider cipher ecb sm4 */
+    #define HSM_PROVIDER_CIPHER_CBC_SM4         "SM4-CBC"		 /**< hsm provider cipher cbc sm4 */
+    #define HSM_PROVIDER_CIPHER_CTR_SM4         "SM4-CTR"		 /**< hsm provider cipher ctr sm4 */
+    #define HSM_PROVIDER_CIPHER_CFB_SM4         "SM4-CFB"		 /**< hsm provider cipher cfb sm4 */
+    #define HSM_PROVIDER_CIPHER_OFB_SM4         "SM4-OFB"		 /**< hsm provider cipher ofb sm4 */
+    #define HSM_PROVIDER_CIPHER_XTS_SM4         "SM4-XTS"		 /**< hsm provider cipher xts sm4 */
 
 API
 
@@ -2365,22 +2853,22 @@ Hsm hmac仅支持SHA2-224、SHA2-256、SHA2-384、SHA2-512、SHA3-224、SHA3-256
 
 .. code:: c
 
-    #define HSM_PROVIDER_CMAC           "CMAC"	 /**< hsm povider cmac */
-    #define HSM_PROVIDER_CMAC_AES_128   HSM_PROVIDER_CMAC	 /**< hsm povider cmac aes 128 */
-    #define HSM_PROVIDER_CMAC_AES_192   HSM_PROVIDER_CMAC	 /**< hsm povider cmac aes 192 */
-    #define HSM_PROVIDER_CMAC_AES_256   HSM_PROVIDER_CMAC	 /**< hsm povider cmac aes 256 */
-    #define HSM_PROVIDER_CMAC_AES_SM4   "HSM-CMAC-AES-SM4"	 /**< hsm povider aes sm4 */
+    #define HSM_PROVIDER_CMAC           "CMAC"	 /**< hsm provider cmac */
+    #define HSM_PROVIDER_CMAC_AES_128   HSM_PROVIDER_CMAC	 /**< hsm provider cmac aes 128 */
+    #define HSM_PROVIDER_CMAC_AES_192   HSM_PROVIDER_CMAC	 /**< hsm provider cmac aes 192 */
+    #define HSM_PROVIDER_CMAC_AES_256   HSM_PROVIDER_CMAC	 /**< hsm provider cmac aes 256 */
+    #define HSM_PROVIDER_CMAC_AES_SM4   "HSM-CMAC-AES-SM4"	 /**< hsm provider aes sm4 */
 
-    #define HSM_PROVIDER_HMAC              "HMAC"		 /**< hsm povider hmac sha sm3 */
-    #define HSM_PROVIDER_HMAC_SHA224    HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha224 */
-    #define HSM_PROVIDER_HMAC_SHA256    HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha256 */
-    #define HSM_PROVIDER_HMAC_SHA384    HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha384 */
-    #define HSM_PROVIDER_HMAC_SHA512    HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha512 */
-    #define HSM_PROVIDER_HMAC_SHA3_224  HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha3 224 */
-    #define HSM_PROVIDER_HMAC_SHA3_256  HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha3 256*/
-    #define HSM_PROVIDER_HMAC_SHA3_384  HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha3 384*/
-    #define HSM_PROVIDER_HMAC_SHA3_512  HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha3 512*/
-    #define HSM_PROVIDER_HMAC_SM3       HSM_PROVIDER_HMAC    /**< hsm povider hmac sha sm3 */
+    #define HSM_PROVIDER_HMAC              "HMAC"		 /**< hsm provider hmac sha sm3 */
+    #define HSM_PROVIDER_HMAC_SHA224    HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha224 */
+    #define HSM_PROVIDER_HMAC_SHA256    HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha256 */
+    #define HSM_PROVIDER_HMAC_SHA384    HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha384 */
+    #define HSM_PROVIDER_HMAC_SHA512    HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha512 */
+    #define HSM_PROVIDER_HMAC_SHA3_224  HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha3 224 */
+    #define HSM_PROVIDER_HMAC_SHA3_256  HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha3 256*/
+    #define HSM_PROVIDER_HMAC_SHA3_384  HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha3 384*/
+    #define HSM_PROVIDER_HMAC_SHA3_512  HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha3 512*/
+    #define HSM_PROVIDER_HMAC_SM3       HSM_PROVIDER_HMAC    /**< hsm provider hmac sha sm3 */
 
 API
 
@@ -2397,21 +2885,21 @@ Gcm/Ccm：
 
 .. code:: c
 
-    #define HSM_PROV_GCM_AES_128            "AES-128-GCM:id-aes128-GCM"	 /**< hsm povider gcm aes 128 */
-    #define HSM_PROV_GCM_AES_192            "AES-192-GCM:id-aes192-GCM"	 /**< hsm povider gcm aes 192 */
-    #define HSM_PROV_GCM_AES_256            "AES-256-GCM:id-aes256-GCM"	 /**< hsm povider gcm aes 256 */
-    #define HSM_PROVIDER_GCM_AES_128            "AES-128-GCM"	 /**< hsm povider gcm aes 128 */
-    #define HSM_PROVIDER_GCM_AES_192            "AES-192-GCM"	 /**< hsm povider gcm aes 192 */
-    #define HSM_PROVIDER_GCM_AES_256            "AES-256-GCM"	 /**< hsm povider gcm aes 256 */
-    #define HSM_PROVIDER_GCM_AES_SM4            "AES-SM4-GCM"	 /**< hsm povider gcm aes sm4 */
+    #define HSM_PROV_GCM_AES_128            "AES-128-GCM:id-aes128-GCM"	 /**< hsm provider gcm aes 128 */
+    #define HSM_PROV_GCM_AES_192            "AES-192-GCM:id-aes192-GCM"	 /**< hsm provider gcm aes 192 */
+    #define HSM_PROV_GCM_AES_256            "AES-256-GCM:id-aes256-GCM"	 /**< hsm provider gcm aes 256 */
+    #define HSM_PROVIDER_GCM_AES_128            "AES-128-GCM"	 /**< hsm provider gcm aes 128 */
+    #define HSM_PROVIDER_GCM_AES_192            "AES-192-GCM"	 /**< hsm provider gcm aes 192 */
+    #define HSM_PROVIDER_GCM_AES_256            "AES-256-GCM"	 /**< hsm provider gcm aes 256 */
+    #define HSM_PROVIDER_GCM_AES_SM4            "AES-SM4-GCM"	 /**< hsm provider gcm aes sm4 */
 
-    #define HSM_PROV_CCM_AES_128            "AES-128-CCM:id-aes128-CCM"	 /**< hsm povider ccm aes 128 */
-    #define HSM_PROV_CCM_AES_192            "AES-192-CCM:id-aes192-CCM"	 /**< hsm povider ccm aes 192 */
-    #define HSM_PROV_CCM_AES_256            "AES-256-CCM:id-aes256-CCM"	 /**< hsm povider ccm aes 256 */
-    #define HSM_PROVIDER_CCM_AES_128            "AES-128-CCM"	 /**< hsm povider ccm aes 128 */
-    #define HSM_PROVIDER_CCM_AES_192            "AES-192-CCM"	 /**< hsm povider ccm aes 192 */
-    #define HSM_PROVIDER_CCM_AES_256            "AES-256-CCM"	 /**< hsm povider ccm aes 256 */
-    #define HSM_PROVIDER_CCM_AES_SM4            "AES-SM4-CCM"	 /**< hsm povider ccm aes sm4 */
+    #define HSM_PROV_CCM_AES_128            "AES-128-CCM:id-aes128-CCM"	 /**< hsm provider ccm aes 128 */
+    #define HSM_PROV_CCM_AES_192            "AES-192-CCM:id-aes192-CCM"	 /**< hsm provider ccm aes 192 */
+    #define HSM_PROV_CCM_AES_256            "AES-256-CCM:id-aes256-CCM"	 /**< hsm provider ccm aes 256 */
+    #define HSM_PROVIDER_CCM_AES_128            "AES-128-CCM"	 /**< hsm provider ccm aes 128 */
+    #define HSM_PROVIDER_CCM_AES_192            "AES-192-CCM"	 /**< hsm provider ccm aes 192 */
+    #define HSM_PROVIDER_CCM_AES_256            "AES-256-CCM"	 /**< hsm provider ccm aes 256 */
+    #define HSM_PROVIDER_CCM_AES_SM4            "AES-SM4-CCM"	 /**< hsm provider ccm aes sm4 */
 
 API
 
@@ -2437,15 +2925,15 @@ hsm ecdh仅支持prime256v1，secp384r1，secp521r1密钥协商，且密钥协�
 
 .. code:: c
 
-    #define HSM_PROVIDER_ECC_ECDH          "ECDH"	    /**< hsm povider ecc ecdh p256 */
+    #define HSM_PROVIDER_ECC_ECDH          "ECDH"	    /**< hsm provider ecc ecdh p256 */
 
 Group name
 
 .. code:: c
 
-    #define HSM_PROVIDER_ECC_ECDH_P256          "HSM-ECC-ECDH-P256"		 /**< hsm povider ecc ecdh p256 */
-    #define HSM_PROVIDER_ECC_ECDH_P384          "HSM-ECC-ECDH-P384"		 /**< hsm povider ecc ecdh p384 */
-    #define HSM_PROVIDER_ECC_ECDH_P521          "HSM-ECC-ECDH-P521"		 /**< hsm povider ecc ecdh p521 */
+    #define HSM_PROVIDER_ECC_ECDH_P256          "HSM-ECC-ECDH-P256"		 /**< hsm provider ecc ecdh p256 */
+    #define HSM_PROVIDER_ECC_ECDH_P384          "HSM-ECC-ECDH-P384"		 /**< hsm provider ecc ecdh p384 */
+    #define HSM_PROVIDER_ECC_ECDH_P521          "HSM-ECC-ECDH-P521"		 /**< hsm provider ecc ecdh p521 */
 
 API
 
@@ -2462,15 +2950,15 @@ Ecdsa：
 
 .. code:: c
 
-    #define HSM_PROVIDER_ECC_ECDSA         "ECDSA"	    /**< hsm povider ecc ecdsa p256 */
+    #define HSM_PROVIDER_ECC_ECDSA         "ECDSA"	    /**< hsm provider ecc ecdsa p256 */
 
 Group name
 
 .. code:: c
 
-    #define HSM_PROVIDER_ECC_ECDSA_P256         "HSM-ECC-ECDSA-P256"	 /**< hsm povider ecc ecdsa p256 */
-    #define HSM_PROVIDER_ECC_ECDSA_P384         "HSM-ECC-ECDSA-P384"	 /**< hsm povider ecc ecdsa p384 */
-    #define HSM_PROVIDER_ECC_ECDSA_P521         "HSM-ECC-ECDSA-P521"	 /**< hsm povider ecc ecdsa p521 */
+    #define HSM_PROVIDER_ECC_ECDSA_P256         "HSM-ECC-ECDSA-P256"	 /**< hsm provider ecc ecdsa p256 */
+    #define HSM_PROVIDER_ECC_ECDSA_P384         "HSM-ECC-ECDSA-P384"	 /**< hsm provider ecc ecdsa p384 */
+    #define HSM_PROVIDER_ECC_ECDSA_P521         "HSM-ECC-ECDSA-P521"	 /**< hsm provider ecc ecdsa p521 */
 
 API
 
@@ -2497,8 +2985,8 @@ Ecx：
 
 .. code:: c
 
-    #define HSM_PROVIDER_ECX_X25519             "X25519"	 /**< hsm povider ecx x25519 */
-    #define HSM_PROVIDER_ECX_X448               "X448"		 /**< hsm povider ecx x448 */
+    #define HSM_PROVIDER_ECX_X25519             "X25519"	 /**< hsm provider ecx x25519 */
+    #define HSM_PROVIDER_ECX_X448               "X448"		 /**< hsm provider ecx x448 */
 
 API
 
@@ -2518,8 +3006,8 @@ eddsa直接传入加密数据即可。
 
 .. code:: c
 
-    #define HSM_PROVIDER_EDDSA_ED25519          "ED25519"	 /**< hsm povider eddsa ed25519 */
-    #define HSM_PROVIDER_EDDSA_ED448            "ED448"	 /**< hsm povider eddsa ed448 */
+    #define HSM_PROVIDER_EDDSA_ED25519          "ED25519"	 /**< hsm provider eddsa ed25519 */
+    #define HSM_PROVIDER_EDDSA_ED448            "ED448"	 /**< hsm provider eddsa ed448 */
 
 API
 
@@ -2540,7 +3028,7 @@ Hsm sm2算法仅支持sm3(md)+sm2的算法。
 
 .. code:: c
 
-    #define HSM_PROVIDER_ECC_SM2                "SM2"	         /**< hsm povider ecc sm2 */
+    #define HSM_PROVIDER_ECC_SM2                "SM2"	         /**< hsm provider ecc sm2 */
 
 API
 
@@ -2573,7 +3061,7 @@ Hsm RSA仅支持RSA_PKCS1_PADDING、RSA_PKCS1_OAEP_PADDING,RSA_PKCS1_PSS_PADDING
 
 .. code:: c
 
-    #define HSM_PROVIDER_RSA                    "RSA"			 /**< hsm povider rsa */
+    #define HSM_PROVIDER_RSA                    "RSA"			 /**< hsm provider rsa */
 
 API
 

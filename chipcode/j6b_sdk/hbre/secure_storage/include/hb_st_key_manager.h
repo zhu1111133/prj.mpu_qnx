@@ -147,7 +147,7 @@ extern "C" {
 
 #define HB_INVALID_KEY_ID      (-1)
 
-//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 typedef int64_t key_serial_t;
 
 #define TEE_TYPE_CMAC_AES TEE_TYPE_AES

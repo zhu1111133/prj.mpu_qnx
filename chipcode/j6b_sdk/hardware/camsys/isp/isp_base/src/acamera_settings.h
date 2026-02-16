@@ -52,6 +52,7 @@ typedef struct _acamera_settings {
 	void *virt_isp_base; // ISP context CDMA offset from memory start address(virt address in kernel space)
 
 	int32_t ion_share_id;
+	uint8_t cmda_iridix[0x2000];
 } acamera_settings;
 
 #endif //__ACAMERA_SETTINGS_H__

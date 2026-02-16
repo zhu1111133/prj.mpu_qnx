@@ -51,6 +51,8 @@ int32_t shutdown_reason_set(uint32_t reason);
 /* coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01 */
 int32_t shutdown_mode_set(uint32_t mode);
 /* coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01 */
+int32_t shutdown_mode_get(uint32_t *mode);
+/* coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01 */
 int32_t syscon_reboot_reason_debugfs_init(void);
 /* coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01 */
 int32_t shutdown_mode_get_byname(char *name, uint32_t *mode);
@@ -59,7 +61,9 @@ int32_t hb_shutdown_init(void);
 /* coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01 */
 void psci_sys_poweroff(void);
 /* coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01 */
-int psci_sys_reset(uint32_t rebootmode);
-void hb_shutdown_system(int type);
+int32_t psci_sys_reset(uint32_t rebootmode);
+void hb_shutdown_system(int32_t type, uint32_t shut_mode);
+/* coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01 */
+void psci_system_suspend(void);
 
 #endif /* _LIBHB_SHUTDOWN_HB_SHUTDOWN_H */

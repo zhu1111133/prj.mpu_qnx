@@ -257,6 +257,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -333,7 +340,7 @@
 <li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_BPU_Platform_API.html#bpu-api">1.2.3. BPU API返回值</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_VDSP.html">1.3. VDSP</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_VDSP.html">1.3. VDSP API</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_VDSP.html#rpmsg">1.3.1. 核间通信RPMSG接口</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_VDSP.html#id1">1.3.1.1. 核间通信RPMSG 头文件和链接库</a></li>
 <li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_VDSP.html#rpmsg-api">1.3.1.2. 核间通信RPMSG API 返回值</a></li>
@@ -396,9 +403,9 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_VDSP.html#id13">1.3.4. VDSP启停控制接口</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_VDSP.html#id14">1.3.4.1. VDSP启停控制 头文件和链接库</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_VDSP.html#vdsp-api">1.3.4.2. VDSP启停控制 API 返回值</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_VDSP.html#vdsp">1.3.4. VDSP启停控制接口</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_VDSP.html#id13">1.3.4.1. VDSP启停控制 头文件和链接库</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_VDSP.html#vdspboot-api-return">1.3.4.2. VDSP启停控制 API 返回值</a></li>
 <li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_VDSP.html#id15">1.3.4.3. VDSP启停控制 API</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="basic_api/api_basic_VDSP.html#hb-vdsp-get-version">1.3.4.3.1. hb_vdsp_get_version</a></li>
 <li class="toctree-l5"><a class="reference internal" href="basic_api/api_basic_VDSP.html#hb-vdsp-init">1.3.4.3.2. hb_vdsp_init</a></li>
@@ -419,6 +426,28 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_VDSP.html#id20">1.3.5. VDSP消息转发接口</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_VDSP.html#id21">1.3.5.1. 消息转发头文件和链接库</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_VDSP.html#api">1.3.5.2. 消息转发 API 返回值</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_VDSP.html#id22">1.3.5.3. 消息转发(VDSP侧) API</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="basic_api/api_basic_VDSP.html#hb-vdsp-msg-callback-register">1.3.5.3.1. hb_vdsp_msg_callback_register</a></li>
+<li class="toctree-l5"><a class="reference internal" href="basic_api/api_basic_VDSP.html#hb-vdsp-event-callback-register">1.3.5.3.2. hb_vdsp_event_callback_register</a></li>
+<li class="toctree-l5"><a class="reference internal" href="basic_api/api_basic_VDSP.html#hb-vdsp-msg-reply">1.3.5.3.3. hb_vdsp_msg_reply</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_VDSP.html#acore-api">1.3.5.4. 消息转发(Acore侧) API</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="basic_api/api_basic_VDSP.html#hb-vdsp-start-with-msg-mode">1.3.5.4.1. hb_vdsp_start_with_msg_mode</a></li>
+<li class="toctree-l5"><a class="reference internal" href="basic_api/api_basic_VDSP.html#hb-vdsp-strerror">1.3.5.4.2. hb_vdsp_strerror</a></li>
+<li class="toctree-l5"><a class="reference internal" href="basic_api/api_basic_VDSP.html#hb-vdsp-msg-connection-create">1.3.5.4.3. hb_vdsp_msg_connection_create</a></li>
+<li class="toctree-l5"><a class="reference internal" href="basic_api/api_basic_VDSP.html#hb-vdsp-msg-connection-destroy">1.3.5.4.4. hb_vdsp_msg_connection_destroy</a></li>
+<li class="toctree-l5"><a class="reference internal" href="basic_api/api_basic_VDSP.html#hb-vdsp-get-msg-status">1.3.5.4.5. hb_vdsp_get_msg_status</a></li>
+<li class="toctree-l5"><a class="reference internal" href="basic_api/api_basic_VDSP.html#hb-vdsp-msg-send">1.3.5.4.6. hb_vdsp_msg_send</a></li>
+<li class="toctree-l5"><a class="reference internal" href="basic_api/api_basic_VDSP.html#hb-vdsp-msg-recv">1.3.5.4.7. hb_vdsp_msg_recv</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_VDSP.html#id25">1.3.6. 注意</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_Security_API.html">1.4. Security API</a><ul>
@@ -561,9 +590,10 @@
 <li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-set-buf-gid">1.5.3.81. hb_mem_set_buf_gid</a></li>
 <li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-heap-size">1.5.3.82. hb_mem_get_heap_size</a></li>
 <li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-scatter-alloc-com-buf-with-label">1.5.3.83. hb_mem_scatter_alloc_com_buf_with_label</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-buffer-process-cons-info-with-share-id">1.5.3.84. hb_mem_get_buffer_process_cons_info_with_share_id</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#id23">1.5.4. Hbmem返回值</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#id24">1.5.4. Hbmem返回值</a></li>
 <li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-alloc-att">1.5.5. Hbmem内存分配属性</a></li>
 <li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-graphic-buffer-format">1.5.6. Hbmem graphic buffer format</a></li>
 </ul>
@@ -600,7 +630,7 @@
 <li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_powerctl.html#powerctl-api">1.8.1. Powerctl API说明</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_timesynchal.html">1.9. TimesyncHal</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_timesynchal.html">1.9. TimesyncHal API</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_timesynchal.html#timesynchal-userspace-api">1.9.1. TimesyncHal Userspace API说明</a></li>
 <li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_timesynchal.html#id1">1.9.2. TimesyncHal Userspace API介绍</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_timesynchal.html#timesyncopenclock">1.9.2.1. timesyncOpenClock</a></li>
@@ -625,7 +655,7 @@
 <li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_timesynchal.html#apisample">1.9.5. API使用sample完整示例</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_ipcf/index.html">1.10. IPC API 介绍</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_ipcf/index.html">1.10. IPC API</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_ipcf/inter-core_communication_rpmsg_interface.html">1.10.1. 核间通信RPMSG接口</a></li>
 <li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_ipcf/inter-core_communication_ipcfhal_interface.html">1.10.2. 核间通信IPCFHAL接口</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ipcf/inter-core_communication_ipcfhal_interface.html#id1">1.10.2.1. 核间通信IPCFHAL头文件和链接库</a></li>
@@ -788,7 +818,7 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="media_api/api_media_codec.html">2.2. 编解码</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="media_api/api_media_codec.html#mediacodec">2.2.1. Mediacodec接口说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="media_api/api_media_codec.html#mediacodec">2.2.1. MediaCodec接口说明</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="media_api/api_media_codec.html#gop">2.2.1.1. GOP</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="media_api/api_media_codec.html#id2">2.2.1.1.1. GOP预置结构</a></li>
 </ul>
@@ -799,7 +829,7 @@
 <li class="toctree-l4"><a class="reference internal" href="media_api/api_media_codec.html#roi">2.2.1.5. ROI</a></li>
 <li class="toctree-l4"><a class="reference internal" href="media_api/api_media_codec.html#buffer">2.2.1.6. 输入输出buffer管理</a></li>
 <li class="toctree-l4"><a class="reference internal" href="media_api/api_media_codec.html#id5">2.2.1.7. 帧率控制</a></li>
-<li class="toctree-l4"><a class="reference internal" href="media_api/api_media_codec.html#skip">2.2.1.8. 帧Skip设置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="media_api/api_media_codec.html#skip">2.2.1.8. 帧skip设置</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="media_api/api_media_codec.html#mediacodec-api">2.2.2. MediaCodec API</a><ul>

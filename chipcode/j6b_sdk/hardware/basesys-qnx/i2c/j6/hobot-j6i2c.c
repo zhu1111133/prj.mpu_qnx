@@ -17,11 +17,16 @@
 #include "hobot-j6i2c-debug.h"
 #include "hobot-j6i2c-stl.h"
 #include "hobot-j6i2c-buslock.h"
+#include "hb_powman.h"
+
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define _i2c_slogf(dev, level, fmt, ...) \
 	(i2c_slogf((dev)->verbosity, (level), (fmt), ##__VA_ARGS__))
 
 #define I2C_REGS_BUFSIZE	(1024u)
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
+static struct hb_powman *powman;
 
 enum {
 	i2c_idle,
@@ -697,6 +702,52 @@ static bool hobot_j6i2c_init_check(hobot_j6i2c_t  *dev){
 	return false;
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+static int32_t hobot_j6i2c_suspend(struct device *device)
+{
+	uint64_t flags;
+	int ret;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	hobot_j6i2c_t *dev = (hobot_j6i2c_t *)container_of(device, hobot_j6i2c_t, dev);
+	ret = mtx_trylock(&dev->lock);
+	if ( ret != thrd_success ) {
+		dev_err(dev, "i2c %d is transferring",  dev->bus_num);
+		return -EBUSY;
+	}
+	dev->is_suspend = true;
+	mtx_unlock(&dev->lock);
+	osal_spin_lock_irqsave(&(dev->i2c_stl_spinlock), &flags);
+	dev->is_assert = true;
+	osal_spin_unlock_irqrestore(&(dev->i2c_stl_spinlock), &flags);
+	dev_info(dev, "%s", __func__);
+	return 0;
+}
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+static int32_t hobot_j6i2c_resume(struct device *device)
+{
+	uint64_t flags;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	hobot_j6i2c_t *dev = (hobot_j6i2c_t *)container_of(device, hobot_j6i2c_t, dev);
+	osal_spin_lock_irqsave(&(dev->i2c_stl_spinlock), &flags);
+	dev->is_assert = false;
+	osal_spin_unlock_irqrestore(&(dev->i2c_stl_spinlock), &flags);
+	mtx_lock(&dev->lock);
+	dev->is_suspend = false;
+	mtx_unlock(&dev->lock);
+	dev_info(dev, "%s", __func__);
+	return 0;
+}
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
+static struct hb_powman_pm_ops hobot_j6i2c_pm_ops = {
+   .suspend = hobot_j6i2c_suspend,
+   .resume = hobot_j6i2c_resume,
+};
+
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void * hobot_j6i2c_init(int argc, char *argv[])
@@ -795,6 +846,18 @@ void * hobot_j6i2c_init(int argc, char *argv[])
 		goto fail;
 	}
 #endif
+#ifdef CONFIG_I2C_STL
+        osal_spin_lock_irqsave(&(dev->i2c_stl_spinlock), &flags);
+        dev->is_assert = false;
+        osal_spin_unlock_irqrestore(&(dev->i2c_stl_spinlock), &flags);
+#endif
+
+	char name[NAME_MAX_LEN];
+	(void)snprintf(name, sizeof(name), "i2c-%d", dev->bus_num);
+	powman = hb_powman_register(&dev->dev, name, (int32_t)HB_PM_PRIORITY_DEVICE_DRIVER_LOWEST + 90, &hobot_j6i2c_pm_ops);
+	if (powman == NULL)
+		dev_err(dev, "hb_powman_register fail");
+
 	dev_info(dev,"%s done", __func__);
 	return dev;
 	fail:

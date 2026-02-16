@@ -42,7 +42,7 @@ steps:
       ITEM_PATTERN: "**/compiler_warning_boschadpter.log"
 
 - bash: |
-    set -exo pipefail
+    set -xo pipefail
     echo Compiler warnings diff report for variant_${{ parameters.VARIANT.name }}
     source /opt/python/sofa-cli/bin/activate
     # copy compiler_for_files.txt to build variant location

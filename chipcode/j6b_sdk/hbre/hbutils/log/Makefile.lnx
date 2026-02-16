@@ -24,6 +24,7 @@ ifeq ($(HB_PKG_HBUTILS_RUNTIME_DEB), y)
 	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
 	install $(OBJECT) ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
 	install syslogd/syslogd ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
+	install devmem ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
 	ln -srf ${MODULE_RUNTIME_DIR}/usr/hobot/bin/syslogd ${MODULE_RUNTIME_DIR}/usr/hobot/bin/klogd
 endif
 

@@ -3757,6 +3757,49 @@ int32_t mem_osal_get_buffer_process_info(
 	return ret;
 }
 
+static int32_t mem_ion_get_buffer_process_cons_info(
+	int32_t fd, int32_t share_id, int32_t *hb_pid, int32_t *cnt, int32_t num, int32_t *ret_num)
+{
+	int32_t ret;
+	int32_t i = 0;
+
+	struct ion_process_cons_info_data data = {
+		.share_id = share_id,
+		.num = num,
+	};
+
+	ret = ioctl(fd, ION_IOC_GET_BUFFER_PROCESS_CONS_INFO, (void *)&data);/* PRQA S 4513 */
+	if (ret < 0) {
+		ret = errno;
+		MEMLOG(ERR, "%s <%s:%d> Fail to do ION_IOC_GET_BUFFER_PROCESS_CONS_INFO(ret=%s)!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, strerror(ret));
+		return -errno;
+	}
+
+	for (i = 0; i < data.num; i++) {
+		hb_pid[i] = data.hb_pid[i];
+		cnt[i] = data.hb_cnt[i];
+	}
+	*ret_num = data.num;
+
+	return ret;
+}
+
+int32_t mem_osal_get_buffer_process_cons_info(
+	int32_t fd, int32_t share_id, int32_t *hb_pid, int32_t *cnt, int32_t num, int32_t *ret_num)
+{
+	int32_t ret = 0;
+
+	ret = mem_ion_get_buffer_process_cons_info(fd, share_id, hb_pid, cnt, num, ret_num);
+	if (ret != 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to get buffer process consume cnt info(%s).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, strerror(ret));
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	return ret;
+}
+
 /**
  * @NO{S21E04C02U}
  * @ASIL{B}

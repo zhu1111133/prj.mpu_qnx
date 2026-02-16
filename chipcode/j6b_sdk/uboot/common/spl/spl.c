@@ -36,6 +36,7 @@
 #include <fdt_support.h>
 #include <bootcount.h>
 #include <wdt.h>
+#include <last_log.h>
 
 DECLARE_GLOBAL_DATA_PTR;
 
@@ -406,6 +407,12 @@ __weak void __noreturn jump_to_image_no_args(struct spl_image_info *spl_image)
 		(image_entry_noargs_t)spl_image->entry_point;
 
 	debug("image entry point: 0x%lx\n", spl_image->entry_point);
+
+#ifdef CONFIG_HOBOT_CONSOLE_RECORD
+	struct console_record_header *header = (struct console_record_header *)CONFIG_CONSOLE_RECORD_OUT_WP;
+	header->head = gd->console_out.head;
+#endif
+
 	image_entry();
 }
 

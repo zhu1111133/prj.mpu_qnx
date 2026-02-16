@@ -86,8 +86,16 @@ $(SUB_VER):
 
 else
 
+SRC_PATH = $(shell pwd)
+ifneq ($(OUTPUT_BUILD_DIR),)
+	AUTO_MK_DIR = ${OUTPUT_BUILD_DIR}/$(shell realpath --relative-to=${HR_TOP_DIR} ${SRC_PATH}/../../)
+else
+
+	AUTO_MK_DIR = ${SRC_PATH}/out
+endif
+
 # include .autoconfig.mk file
-CONFIG_MK = ../../.autoconfig.mk
+CONFIG_MK = ${AUTO_MK_DIR}/.autoconfig.mk
 -include $(CONFIG_MK)
 
 # make for one sub: version default

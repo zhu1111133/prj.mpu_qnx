@@ -268,18 +268,18 @@ s32 sth_generate_cfg_word(struct stitch_subnode *subnode)
 	alpha_offset = sth_cfg->alpha_iommu_paddr;
 	beta_offset = sth_cfg->beta_iommu_paddr;
 	for (i = 0; i < sth_cfg->base_attr.roi_nums; i++) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word0.bites.mode = blending[i].blending_mode;
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word0.bites.direct = blending[i].direct;
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word0.bites.uv_en = blending[i].uv_en;
 
 		src0_index = blending[i].src0_index;
 		src1_index = blending[i].src1_index;
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word0.bites.roi_w = och_attr->rois[i].roi_w;
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word0.bites.roi_h = och_attr->rois[i].roi_h;
 
 		//计算输入buf y地址
@@ -313,45 +313,45 @@ s32 sth_generate_cfg_word(struct stitch_subnode *subnode)
 			if (cfg_w.word0.bites.mode == (u32)BLENDING_MODE_ALPHA_BETA)
 				beta_offset += och_attr->rois[i].roi_w * och_attr->rois[i].roi_h;
 		}
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word9.bites.y_src1_stride = inch_attr[src1_index].strid[0];
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word9.bites.y_src0_stride = inch_attr[src0_index].strid[0];
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word10.bites.uv_src1_stride = inch_attr[src1_index].strid[1];
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word10.bites.uv_src0_stride = inch_attr[src0_index].strid[1];
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word11.bites.uv_dst_stride = och_attr->strid[0];
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word11.bites.y_dst_stride = och_attr->strid[1];
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word12.bites.margin_inv = blending[i].margin_inv;
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word12.bites.margin = blending[i].margin;
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word13.bites.config_flag0 = CFG_MAGIC_NUM0;	//标志数据, 规定值
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word13.bites.src0_sel = src0_index;
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word13.bites.src1_gain_y = blending[i].gain_src1_yuv[0];
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word13.bites.src0_gain_y = blending[i].gain_src0_yuv[0];
 
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word14.bites.config_flag1 = CFG_MAGIC_NUM1;	//标志数据, 规定值
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word14.bites.src1_sel = src1_index;
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word14.bites.src1_gain_u = blending[i].gain_src1_yuv[1];
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word14.bites.src0_gain_u = blending[i].gain_src0_yuv[1];
 
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word15.bites.config_flag2 = CFG_MAGIC_NUM2;	//标志数据, 规定值
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word15.bites.src1_gain_v = blending[i].gain_src1_yuv[2];
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],  ## violation reason SYSSW_V_10.3_01
 		cfg_w.word15.bites.src0_gain_v = blending[i].gain_src0_yuv[2];
 
 		//cfg word 写DDR
@@ -1301,7 +1301,7 @@ static s32 sth_push_work(struct stitch_subnode *subnode) {
 	avail = osal_fifo_size(&subnode->synced_fifo) - osal_fifo_len(&subnode->synced_fifo);
 	if (avail < sizeof(struct sth_synced_node)) {
 		sth_err("[C%d] tesk_fifo: avail mem not enough, kfifo_avail = %d\n", subnode->ctx_id, avail);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason  SYSSW_V_15.1_01
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 
@@ -1309,7 +1309,7 @@ static s32 sth_push_work(struct stitch_subnode *subnode) {
 	if (size != sizeof(struct sth_synced_node)) {
 		sth_err("[C%d] tesk_fifo: failed to write data to FIFO, kfifo_avail = %d, size = %d\n",
 				subnode->ctx_id, avail, size);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason  SYSSW_V_15.1_01
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 	sth_dbg("[C%d] frame_state = %lld, kfifo_size = %d, osal_fifo_len = %d, kfifo_avail = %d\n",

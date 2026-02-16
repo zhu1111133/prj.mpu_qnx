@@ -4,7 +4,9 @@ Integration Guidance
 EB Configurations
 ---------------------------------------------------------------------
 
-The J6X SPI includes both ACore and MCU SPI configurations. The EB configuration only includes the MCU SPI configuration.
+
+
+The J6X SPI EB configuration only covers MCU SPI configuration (for J6B, spi2–spi3 are MCU SPI; only MCU SPI is included in EB configuration, i.e., EB spi0 → J6X spi2, and so on).
 
 SPI Page
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -101,7 +103,7 @@ SpiExternalDevice
 * SpiShiftClockIdleLevel: The initial level state of the SPI clock, CPOL (polarity)
 * SpiDataShiftEdge: The edge on which SPI shifts data, CPHA (phase)
 * SpiCsIdentifier: The CS used by SPI
-* SpiBaudrate: SpiBaudrate: Configure the baud rate used for Spi transmission. The clock source is 200M, and the frequency division coefficient needs to be an even number, that is, 200M/baud rate needs to be an even number.
+* SpiBaudrate: SpiBaudrate: Configure the baud rate used for Spi transmission. The SPI clock source is 200 MHz. The SPI frequency divider coefficient must be an even number. Therefore, the result of 200 MHz / [Target Baud Rate] needs to be an even number. If it is not an even number, the system will round down to the nearest achievable baud rate that meets the condition. For example, if 11M is configured, the actual baud rate set will be 10M.
 * SpiHwUnit: The index number of the hardware SPI mapped
 * SpiEnableCs: Whether changes to the CS configuration can be made (IP does not support this), not focused on
 * SpiCsToggleEnable: After transmitting one frame, the CS pin is pulled high. Only TRAILING mode is supported and LEADING mode is not supported
@@ -175,12 +177,12 @@ General
 * SpiInterruptibleSequence: Whether the sequence can be interrupted
 * SpiSequenceId: The ID of the SPI sequence
 
-SpiJobAssigment
+SpiJobAssignment
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. image:: media_en/Intergra-SpiSequence03-EB.png
     :align: center
 
-* SpiJobAssigment: The jobs included in this sequence
+* SpiJobAssignment: The jobs included in this sequence
 
 PublishedInformation Page
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -279,15 +281,15 @@ IRQ
 +----------------------------------+-----------+-------------------+
 |       Spi_IrqHandler_1           |   120     |    Spi1 Irq       |
 +----------------------------------+-----------+-------------------+
-|       Dma_Lld_PdmaISRMask(xxx)   |   138     |   Pdma Core0 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   138     |   Pdma Core0 Irq  |
 +----------------------------------+-----------+-------------------+
-|       Dma_Lld_PdmaISRMask(xxx)   |   139     |   Pdma Core1 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   139     |   Pdma Core1 Irq  |
 +----------------------------------+-----------+-------------------+
-|       Dma_Lld_PdmaISRMask(xxx)   |   140     |   Pdma Core2 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   140     |   Pdma Core2 Irq  |
 +----------------------------------+-----------+-------------------+
-|       Dma_Lld_PdmaISRMask(xxx)   |   141     |   Pdma Core3 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   141     |   Pdma Core3 Irq  |
 +----------------------------------+-----------+-------------------+
-|       Dma_Lld_PdmaISRMask(xxx)   |   142     |   Pdma Core4 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   142     |   Pdma Core4 Irq  |
 +----------------------------------+-----------+-------------------+
 
 
@@ -295,7 +297,7 @@ Spi interrupt non-DMA mode: Only the Spi interrupt needs to be added.
 
 Spi interrupt DMA mode: Both the Spi interrupt and the Pdma interrupt need to be added.
 
-Dma_Lld_PdmaISRMask(xxx): Select the peripheral interrupt to be processed by setting different mask values.
+Dma_IrqHandler(MCU_PDMA_SPIx) :Process the DMA interrupt for SPI peripheral x (e.g., SPI0, SPI1)
 
 
 Multicore support
@@ -360,29 +362,27 @@ PDMA Interrupt Handler Functions
 
 In HorizonISR.c, implement the corresponding interrupt handler functions.
 
-PDMA provides two types of interrupt handler functions:
+
 
 .. code:: c
 
-    Function description: Respond to all PDMA peripheral interrupts
+    Function Description: Responds to the corresponding PDMA peripheral interrupt based on the Handshake.
 
-    void Dma_Lld_PdmaISR(void);
+    void Dma_IrqHandler(DmaHs_t Handshake);
 
-.. code:: c
+    Handshake:
 
-    Function description: Respond to the corresponding PDMA peripheral interrupt based on the mask
+        UART: MCU_PDMA_UARTx, x represents the UART number
 
-    void Dma_Lld_PdmaISRMask(uint32 IP_Mask);
+        SPI: MCU_PDMA_SPIx, x represents the SPI number
 
-    Parameter description:
+        I2C: MCU_PDMA_I2Cx, x represents the I2C number
 
-    IP_Mask: Each bit represents a peripheral. For the specific mapping, refer to the DmaHs_t enumeration. Set 1 to respond to the interrupt of that peripheral, and set 0 to not respond.
+        PWM: MCU_PDMA_PWMx, x represents the PWM Channel number
 
-Clearly, in a multicore scenario, the second option needs to be used.
+        ADC: MCU_PDMA_ADCx, x represents the ADC number
 
-.. attention::
 
-    Core0 not only needs to handle the DMA interrupt for SPI but also for the DMA interrupts of other peripherals.
 
 
 Example: HorizonISR.c:
@@ -397,29 +397,17 @@ Example: HorizonISR.c:
 
     ISR(PDMA0_Ch0Isr)
     {
-        uint32 Mask = 0xFFFFFFFFU;
-
-        Mask &= ~(uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI1);  //Set MCU_PDMA_SPI1 to 0
-        Mask &= ~(uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI3);  //Set MCU_PDMA_SPI3 to 0
-
-        //Respond to all PDMA interrupts except for mcu spi1 and mcu spi3
-        Dma_Lld_PdmaISRMask(Mask);
+        Dma_IrqHandler(MCU_PDMA_SPI0);
     }
 
     ISR(PDMA0_Ch1Isr)
     {
-        uint32 Mask = 0;
-        Mask |= (uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI1);  //Set MCU_PDMA_SPI1 to 1
-        //Respond only to mcu spi1 pdma interrupt
-        Dma_Lld_PdmaISRMask(Mask);
+        Dma_IrqHandler(MCU_PDMA_SPI1);
     }
 
     ISR(PDMA0_Ch2Isr)
     {
-        uint32 Mask = 0;
-        Mask |= (uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI3);  //Set MCU_PDMA_SPI3 to 1
-        //Respond only to mcu spi3 pdma interrupt
-        Dma_Lld_PdmaISRMask(Mask);
+        Dma_IrqHandler(MCU_PDMA_SPI3);
     }
 
 
@@ -522,7 +510,7 @@ Multicore Sample
 
 The sample content is as follows:
 
-* Core0 does not use the SPI channel.
+* Core0 does not need to handle SPI interrupts, but other peripherals default to using pdmach0_isr and are on Core0 by default. Therefore, pdmach0_isr need be bound to Core0.
 
 * Core1 uses spi0 and spi1 with dma.
 
@@ -530,7 +518,7 @@ The sample content is as follows:
 
 Based on the above scenario, the interrupt allocation is as follows:
 
-* Core0 does not need to handle SPI interrupts but needs to handle pdmach0_isr, as other peripherals also use pdmach0_isr, which by default requires core0 to handle it.
+* Core0 does not need to handle SPI interrupts.
 
 * Core1 needs to handle spi0 and spi interrupts, as well as pdmach1_isr.
 
@@ -579,23 +567,15 @@ HorizonISR.c:
 
     ISR(PDMA0_Ch0Isr)
     {
-        uint32 Mask = 0xFFFFFFFFU; //Set all bits
-        Mask &= ~(uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI0); //Set MCU_PDMA_SPI0 to 0
-        Mask &= ~(uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI1); //Set MCU_PDMA_SPI1 to 0
 
-        //Respond to all PDMA interrupts except for mcu spi0 and mcu spi1
-        Dma_Lld_PdmaISRMask(Mask);
     }
 
     ISR(PDMA0_Ch1Isr)
     {
-        uint32 Mask = 0; //Set all to 0
-        Mask |= (uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI0);  //Set MCU_PDMA_SPI0 to 1
-        Mask |= (uint32 )((uint32 )1 << (uint32 )MCU_PDMA_SPI1);  //Set MCU_PDMA_SPI1 to 1
-
-        //Only respond to PDMA interrupts for mcu spi0 and spi1
-        Dma_Lld_PdmaISRMask(Mask);
+        Dma_IrqHandler(MCU_PDMA_SPI0);
+        Dma_IrqHandler(MCU_PDMA_SPI1);
     }
+
 
 SPI Interrupt Core Binding
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

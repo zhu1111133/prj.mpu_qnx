@@ -7,18 +7,12 @@ EB 配置
 General 页面
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Config Variant & Post Build Variant Used
+Config Variant
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-* 指示配置文件生成的时机是预编译生成、链接时生成还是编译后生成。有效配置项：
-
-- Post Build Variant Used
-- VariantLinkTime
-
-* 如下图示例:
-
 .. image:: media/EB_01.png
     :align: center
+
+* Config Variant：指示配置文件生成的时机，不支持配置
 
 GeneralConfiguration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -28,7 +22,7 @@ GeneralConfiguration
 * CRC User Mode Support: 使能用户模式（预留宏）
 * CRC Multicore Enable: 多核支持
 * CRC Development Error Detection: 错误检测支持
-* CRC Version lnfo Api: 是否提供CRC version Api
+* CRC Version Info API: 是否提供CRC version Api
 
 CrcEcucPartitionRef 页面
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -132,7 +126,3 @@ Memmap
 多核支持
 ---------------------------------------------------------------------
 CRC可支持多核运行，但当前仅有一个硬件CRC IP，因此客户在多核运行CRC时需注意做好同步。
-
-其它
----------------------------------------------------------------------
-无

@@ -29,7 +29,7 @@
 #else
 #define MIPI_HOST_MAX_NUM	((uint32_t)6)
 #endif
-#ifdef CONFIG_HOBOT_MIPI_HOST_MAX_NUM
+#ifdef CONFIG_HOBOT_MIPI_DEV_MAX_NUM
 #define MIPI_DEV_MAX_NUM	CONFIG_HOBOT_MIPI_DEV_MAX_NUM
 #else
 #define MIPI_DEV_MAX_NUM	((uint32_t)2)
@@ -120,12 +120,12 @@ struct mipi_reg_s {
 #ifndef HB_MIPI_TX_DPHY_OPS_H
 /* mipi reg r/w */
 static inline uint32_t mipi_getreg(const volatile void __iomem *iomem, uint32_t offs) {
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_01
 	return (readl((volatile void __iomem *)(&(((const volatile uint8_t __iomem *)iomem)[offs])))); /* PRQA S ALL */ /* linux macro */
 }
 static inline void mipi_putreg(const volatile void __iomem *iomem, uint32_t offs, uint32_t val) {
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_01
 	writel(val, (volatile void __iomem *)(&(((volatile uint8_t __iomem *)iomem)[offs]))); /* PRQA S ALL */ /* linux macro */
 }

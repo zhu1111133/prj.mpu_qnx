@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.12. </span>SPI User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -401,7 +401,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.12.5.1.6.1. General</a>
         </li>
-        <li class="md-nav__item"><a href="#spijobassigment" class="md-nav__link">3.12.5.1.6.2. SpiJobAssigment</a>
+        <li class="md-nav__item"><a href="#spijobassignment" class="md-nav__link">3.12.5.1.6.2. SpiJobAssignment</a>
         </li></ul>
             </nav>
         </li>
@@ -525,7 +525,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -581,7 +581,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -595,7 +595,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -607,6 +607,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -702,7 +709,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.12.5.1.6.1. General</a>
         </li>
-        <li class="md-nav__item"><a href="#spijobassigment" class="md-nav__link">3.12.5.1.6.2. SpiJobAssigment</a>
+        <li class="md-nav__item"><a href="#spijobassignment" class="md-nav__link">3.12.5.1.6.2. SpiJobAssignment</a>
         </li></ul>
             </nav>
         </li>
@@ -801,7 +808,7 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-spi-mcu-mcallcdd-spi-4-integration-en--page-root"><span class="section-number">3.12.5. </span>Integration Guidance<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-spi-mcu-mcallcdd-spi-4-integration-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="eb-configurations">
 <h2 id="eb-configurations"><span class="section-number">3.12.5.1. </span>EB Configurations<a class="headerlink" href="#eb-configurations" title="Link to this heading">¶</a></h2>
-<p>The J6X SPI includes both ACore and MCU SPI configurations. The EB configuration only includes the MCU SPI configuration.</p>
+<p>The J6X SPI EB configuration only covers MCU SPI configuration (for J6B, spi2–spi3 are MCU SPI; only MCU SPI is included in EB configuration, i.e., EB spi0 → J6X spi2, and so on).</p>
 <section id="spi-page">
 <h3 id="spi-page"><span class="section-number">3.12.5.1.1. </span>SPI Page<a class="headerlink" href="#spi-page" title="Link to this heading">¶</a></h3>
 <section id="config-variant-post-build-variant-used">
@@ -890,7 +897,7 @@
 <li><p>SpiShiftClockIdleLevel: The initial level state of the SPI clock, CPOL (polarity)</p></li>
 <li><p>SpiDataShiftEdge: The edge on which SPI shifts data, CPHA (phase)</p></li>
 <li><p>SpiCsIdentifier: The CS used by SPI</p></li>
-<li><p>SpiBaudrate: SpiBaudrate: Configure the baud rate used for Spi transmission. The clock source is 200M, and the frequency division coefficient needs to be an even number, that is, 200M/baud rate needs to be an even number.</p></li>
+<li><p>SpiBaudrate: SpiBaudrate: Configure the baud rate used for Spi transmission. The SPI clock source is 200 MHz. The SPI frequency divider coefficient must be an even number. Therefore, the result of 200 MHz / [Target Baud Rate] needs to be an even number. If it is not an even number, the system will round down to the nearest achievable baud rate that meets the condition. For example, if 11M is configured, the actual baud rate set will be 10M.</p></li>
 <li><p>SpiHwUnit: The index number of the hardware SPI mapped</p></li>
 <li><p>SpiEnableCs: Whether changes to the CS configuration can be made (IP does not support this), not focused on</p></li>
 <li><p>SpiCsToggleEnable: After transmitting one frame, the CS pin is pulled high. Only TRAILING mode is supported and LEADING mode is not supported</p></li>
@@ -960,11 +967,11 @@
 <li><p>SpiSequenceId: The ID of the SPI sequence</p></li>
 </ul>
 </section>
-<section id="spijobassigment">
-<h4 id="spijobassigment"><span class="section-number">3.12.5.1.6.2. </span>SpiJobAssigment<a class="headerlink" href="#spijobassigment" title="Link to this heading">¶</a></h4>
+<section id="spijobassignment">
+<h4 id="spijobassignment"><span class="section-number">3.12.5.1.6.2. </span>SpiJobAssignment<a class="headerlink" href="#spijobassignment" title="Link to this heading">¶</a></h4>
 <img alt="../../../_images/Intergra-SpiSequence03-EB.png" class="align-center" src="../../../_images/Intergra-SpiSequence03-EB.png"/>
 <ul class="simple">
-<li><p>SpiJobAssigment: The jobs included in this sequence</p></li>
+<li><p>SpiJobAssignment: The jobs included in this sequence</p></li>
 </ul>
 </section>
 </section>
@@ -1085,23 +1092,23 @@ every reset.</p></td>
 <td><p>120</p></td>
 <td><p>Spi1 Irq</p></td>
 </tr>
-<tr class="row-even"><td><p>Dma_Lld_PdmaISRMask(xxx)</p></td>
+<tr class="row-even"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>138</p></td>
 <td><p>Pdma Core0 Irq</p></td>
 </tr>
-<tr class="row-odd"><td><p>Dma_Lld_PdmaISRMask(xxx)</p></td>
+<tr class="row-odd"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>139</p></td>
 <td><p>Pdma Core1 Irq</p></td>
 </tr>
-<tr class="row-even"><td><p>Dma_Lld_PdmaISRMask(xxx)</p></td>
+<tr class="row-even"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>140</p></td>
 <td><p>Pdma Core2 Irq</p></td>
 </tr>
-<tr class="row-odd"><td><p>Dma_Lld_PdmaISRMask(xxx)</p></td>
+<tr class="row-odd"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>141</p></td>
 <td><p>Pdma Core3 Irq</p></td>
 </tr>
-<tr class="row-even"><td><p>Dma_Lld_PdmaISRMask(xxx)</p></td>
+<tr class="row-even"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>142</p></td>
 <td><p>Pdma Core4 Irq</p></td>
 </tr>
@@ -1109,7 +1116,7 @@ every reset.</p></td>
 </table>
 <p>Spi interrupt non-DMA mode: Only the Spi interrupt needs to be added.</p>
 <p>Spi interrupt DMA mode: Both the Spi interrupt and the Pdma interrupt need to be added.</p>
-<p>Dma_Lld_PdmaISRMask(xxx): Select the peripheral interrupt to be processed by setting different mask values.</p>
+<p>Dma_IrqHandler(MCU_PDMA_SPIx) :Process the DMA interrupt for SPI peripheral x (e.g., SPI0, SPI1)</p>
 </section>
 <section id="multicore-support">
 <h2 id="multicore-support"><span class="section-number">3.12.5.6. </span>Multicore support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
@@ -1154,25 +1161,22 @@ every reset.</p></td>
 <section id="pdma-interrupt-handler-functions">
 <h5 id="pdma-interrupt-handler-functions"><span class="section-number">3.12.5.6.2.1.3. </span>PDMA Interrupt Handler Functions<a class="headerlink" href="#pdma-interrupt-handler-functions" title="Link to this heading">¶</a></h5>
 <p>In HorizonISR.c, implement the corresponding interrupt handler functions.</p>
-<p>PDMA provides two types of interrupt handler functions:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Function</span><span class="w"> </span><span class="n">description</span><span class="o">:</span><span class="w"> </span><span class="n">Respond</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">all</span><span class="w"> </span><span class="n">PDMA</span><span class="w"> </span><span class="n">peripheral</span><span class="w"> </span><span class="n">interrupts</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Function</span><span class="w"> </span><span class="n">Description</span><span class="o">:</span><span class="w"> </span><span class="n">Responds</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">corresponding</span><span class="w"> </span><span class="n">PDMA</span><span class="w"> </span><span class="n">peripheral</span><span class="w"> </span><span class="n">interrupt</span><span class="w"> </span><span class="n">based</span><span class="w"> </span><span class="n">on</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Handshake</span><span class="p">.</span>
 
-<span class="kt">void</span><span class="w"> </span><span class="n">Dma_Lld_PdmaISR</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">Dma_IrqHandler</span><span class="p">(</span><span class="n">DmaHs_t</span><span class="w"> </span><span class="n">Handshake</span><span class="p">);</span>
+
+<span class="nl">Handshake</span><span class="p">:</span>
+
+<span class="w">    </span><span class="nl">UART</span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_UARTx</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">represents</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">UART</span><span class="w"> </span><span class="n">number</span>
+
+<span class="w">    </span><span class="nl">SPI</span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_SPIx</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">represents</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">SPI</span><span class="w"> </span><span class="n">number</span>
+
+<span class="w">    </span><span class="nl">I2C</span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_I2Cx</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">represents</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">I2C</span><span class="w"> </span><span class="n">number</span>
+
+<span class="w">    </span><span class="nl">PWM</span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_PWMx</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">represents</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">PWM</span><span class="w"> </span><span class="n">Channel</span><span class="w"> </span><span class="n">number</span>
+
+<span class="w">    </span><span class="nl">ADC</span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_ADCx</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">represents</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">ADC</span><span class="w"> </span><span class="n">number</span>
 </pre></div>
-</div>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Function</span><span class="w"> </span><span class="n">description</span><span class="o">:</span><span class="w"> </span><span class="n">Respond</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">corresponding</span><span class="w"> </span><span class="n">PDMA</span><span class="w"> </span><span class="n">peripheral</span><span class="w"> </span><span class="n">interrupt</span><span class="w"> </span><span class="n">based</span><span class="w"> </span><span class="n">on</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">mask</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="n">Dma_Lld_PdmaISRMask</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="n">IP_Mask</span><span class="p">);</span>
-
-<span class="n">Parameter</span><span class="w"> </span><span class="n">description</span><span class="o">:</span>
-
-<span class="nl">IP_Mask</span><span class="p">:</span><span class="w"> </span><span class="n">Each</span><span class="w"> </span><span class="n">bit</span><span class="w"> </span><span class="n">represents</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">peripheral</span><span class="p">.</span><span class="w"> </span><span class="n">For</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">specific</span><span class="w"> </span><span class="n">mapping</span><span class="p">,</span><span class="w"> </span><span class="n">refer</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">DmaHs_t</span><span class="w"> </span><span class="n">enumeration</span><span class="p">.</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">respond</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">interrupt</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="n">peripheral</span><span class="p">,</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="n">set</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">not</span><span class="w"> </span><span class="n">respond</span><span class="p">.</span>
-</pre></div>
-</div>
-<p>Clearly, in a multicore scenario, the second option needs to be used.</p>
-<div class="admonition attention">
-<p class="admonition-title">Attention</p>
-<p>Core0 not only needs to handle the DMA interrupt for SPI but also for the DMA interrupts of other peripherals.</p>
 </div>
 <p>Example: HorizonISR.c:</p>
 <ul class="simple">
@@ -1182,29 +1186,17 @@ every reset.</p></td>
 </ul>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">PDMA0_Ch0Isr</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xFFFFFFFFU</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">Mask</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)((</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="n">MCU_PDMA_SPI1</span><span class="p">);</span><span class="w">  </span><span class="c1">//Set MCU_PDMA_SPI1 to 0</span>
-<span class="w">    </span><span class="n">Mask</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)((</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="n">MCU_PDMA_SPI3</span><span class="p">);</span><span class="w">  </span><span class="c1">//Set MCU_PDMA_SPI3 to 0</span>
-
-<span class="w">    </span><span class="c1">//Respond to all PDMA interrupts except for mcu spi1 and mcu spi3</span>
-<span class="w">    </span><span class="n">Dma_Lld_PdmaISRMask</span><span class="p">(</span><span class="n">Mask</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Dma_IrqHandler</span><span class="p">(</span><span class="n">MCU_PDMA_SPI0</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="n">ISR</span><span class="p">(</span><span class="n">PDMA0_Ch1Isr</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="n">Mask</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)((</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="n">MCU_PDMA_SPI1</span><span class="p">);</span><span class="w">  </span><span class="c1">//Set MCU_PDMA_SPI1 to 1</span>
-<span class="w">    </span><span class="c1">//Respond only to mcu spi1 pdma interrupt</span>
-<span class="w">    </span><span class="n">Dma_Lld_PdmaISRMask</span><span class="p">(</span><span class="n">Mask</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Dma_IrqHandler</span><span class="p">(</span><span class="n">MCU_PDMA_SPI1</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="n">ISR</span><span class="p">(</span><span class="n">PDMA0_Ch2Isr</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="n">Mask</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)((</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="n">MCU_PDMA_SPI3</span><span class="p">);</span><span class="w">  </span><span class="c1">//Set MCU_PDMA_SPI3 to 1</span>
-<span class="w">    </span><span class="c1">//Respond only to mcu spi3 pdma interrupt</span>
-<span class="w">    </span><span class="n">Dma_Lld_PdmaISRMask</span><span class="p">(</span><span class="n">Mask</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Dma_IrqHandler</span><span class="p">(</span><span class="n">MCU_PDMA_SPI3</span><span class="p">);</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -1291,13 +1283,13 @@ every reset.</p></td>
 <h3 id="multicore-sample"><span class="section-number">3.12.5.6.4. </span>Multicore Sample<a class="headerlink" href="#multicore-sample" title="Link to this heading">¶</a></h3>
 <p>The sample content is as follows:</p>
 <ul class="simple">
-<li><p>Core0 does not use the SPI channel.</p></li>
+<li><p>Core0 does not need to handle SPI interrupts, but other peripherals default to using pdmach0_isr and are on Core0 by default. Therefore, pdmach0_isr need be bound to Core0.</p></li>
 <li><p>Core1 uses spi0 and spi1 with dma.</p></li>
 <li><p>Core2 uses spi3 with interrupt mode or synchronous mode.</p></li>
 </ul>
 <p>Based on the above scenario, the interrupt allocation is as follows:</p>
 <ul class="simple">
-<li><p>Core0 does not need to handle SPI interrupts but needs to handle pdmach0_isr, as other peripherals also use pdmach0_isr, which by default requires core0 to handle it.</p></li>
+<li><p>Core0 does not need to handle SPI interrupts.</p></li>
 <li><p>Core1 needs to handle spi0 and spi interrupts, as well as pdmach1_isr.</p></li>
 <li><p>Core2 needs to handle the spi interrupt of spi3, but does not need to handle the dma interrupt, as dma is not used in this mode.</p></li>
 </ul>
@@ -1330,22 +1322,13 @@ every reset.</p></td>
 <p>HorizonISR.c:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">PDMA0_Ch0Isr</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xFFFFFFFFU</span><span class="p">;</span><span class="w"> </span><span class="c1">//Set all bits</span>
-<span class="w">    </span><span class="n">Mask</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)((</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="n">MCU_PDMA_SPI0</span><span class="p">);</span><span class="w"> </span><span class="c1">//Set MCU_PDMA_SPI0 to 0</span>
-<span class="w">    </span><span class="n">Mask</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)((</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="n">MCU_PDMA_SPI1</span><span class="p">);</span><span class="w"> </span><span class="c1">//Set MCU_PDMA_SPI1 to 0</span>
 
-<span class="w">    </span><span class="c1">//Respond to all PDMA interrupts except for mcu spi0 and mcu spi1</span>
-<span class="w">    </span><span class="n">Dma_Lld_PdmaISRMask</span><span class="p">(</span><span class="n">Mask</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="n">ISR</span><span class="p">(</span><span class="n">PDMA0_Ch1Isr</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="c1">//Set all to 0</span>
-<span class="w">    </span><span class="n">Mask</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)((</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="n">MCU_PDMA_SPI0</span><span class="p">);</span><span class="w">  </span><span class="c1">//Set MCU_PDMA_SPI0 to 1</span>
-<span class="w">    </span><span class="n">Mask</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)((</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="p">)</span><span class="n">MCU_PDMA_SPI1</span><span class="p">);</span><span class="w">  </span><span class="c1">//Set MCU_PDMA_SPI1 to 1</span>
-
-<span class="w">    </span><span class="c1">//Only respond to PDMA interrupts for mcu spi0 and spi1</span>
-<span class="w">    </span><span class="n">Dma_Lld_PdmaISRMask</span><span class="p">(</span><span class="n">Mask</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Dma_IrqHandler</span><span class="p">(</span><span class="n">MCU_PDMA_SPI0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Dma_IrqHandler</span><span class="p">(</span><span class="n">MCU_PDMA_SPI1</span><span class="p">);</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -1495,7 +1478,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

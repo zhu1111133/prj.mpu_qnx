@@ -440,6 +440,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -468,6 +489,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -726,111 +754,115 @@
 <td><p>hb_mem_scatter_alloc_com_buf_with_label</p></td>
 <td><p>申请或者共享内存</p></td>
 </tr>
-<tr class="row-even"><td><p>内存池功能接口:hb_mem_pool.c</p></td>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_buffer_process_cons_info_with_share_id</p></td>
+<td><p>获取指定buffer的consume cnt进程信息</p></td>
+</tr>
+<tr class="row-odd"><td><p>内存池功能接口:hb_mem_pool.c</p></td>
 <td><p>hb_mem_pool_create</p></td>
 <td><p>创建内存池</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_pool_destroy</p></td>
 <td><p>销毁内存池</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_pool_alloc_buf</p></td>
 <td><p>在内存池上分配buffer</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_pool_free_buf</p></td>
 <td><p>释放在内存池上分配的内存</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_pool_get_info</p></td>
 <td><p>获取内存池信息</p></td>
 </tr>
-<tr class="row-odd"><td><p>共享内存池功能接口:hb_mem_share_pool.c</p></td>
+<tr class="row-even"><td><p>共享内存池功能接口:hb_mem_share_pool.c</p></td>
 <td><p>hb_mem_share_pool_create</p></td>
 <td><p>创建共享内存池</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_share_pool_destroy</p></td>
 <td><p>销毁共享内存池</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_share_pool_alloc_buf</p></td>
 <td><p>在共享内存池上分配buffer</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_share_pool_free_buf</p></td>
 <td><p>释放在共享内存池上分配的内存</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_share_pool_get_info</p></td>
 <td><p>获取共享内存池信息</p></td>
 </tr>
-<tr class="row-even"><td><p>内存队列功能接口:hb_mem_queue.c</p></td>
+<tr class="row-odd"><td><p>内存队列功能接口:hb_mem_queue.c</p></td>
 <td><p>hb_mem_create_buf_queue</p></td>
 <td><p>创建queue</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_destroy_buf_queue</p></td>
 <td><p>销毁queue</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_dequeue_buf</p></td>
 <td><p>取出queue中的空闲可用slot</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_queue_buf</p></td>
 <td><p>在queue中插入buffer</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_request_buf</p></td>
 <td><p>在queue中请求buffer</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_release_buf</p></td>
 <td><p>释放queue中请求的buffer</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_cancel_buf</p></td>
 <td><p>取消对queue的操作</p></td>
 </tr>
-<tr class="row-odd"><td><p>内存共享功能接口:hb_mem_share.c</p></td>
+<tr class="row-even"><td><p>内存共享功能接口:hb_mem_share.c</p></td>
 <td><p>hb_mem_import_com_buf</p></td>
 <td><p>共享 com_buf</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_import_graph_buf</p></td>
 <td><p>共享 graph buffer</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_inc_com_buf_consume_cnt</p></td>
 <td><p>增加com buffer consume count</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_dec_consume_cnt</p></td>
 <td><p>减少consume count</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_dec_consume_cnt_with_vaddr</p></td>
 <td><p>通过虚拟地址减少consume count</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_inc_graph_buf_consume_cnt</p></td>
 <td><p>增加graph buffer consume count</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_import_com_buf_with_paddr</p></td>
 <td><p>通过物理地址进行import操作</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_import_graph_buf_group</p></td>
 <td><p>共享 graphic buffer group</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_inc_graph_buf_group_consume_cnt</p></td>
 <td><p>增加graphic buffer group consume count</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_dma_copy</p></td>
 <td><p>dma 拷贝</p></td>
 </tr>

@@ -486,6 +486,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -551,7 +558,7 @@
             
   <section id="mpu">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-cdd-cpusys-mcu-mcalcdd-mpu-usage--page-root"><span class="section-number">3.14.3. </span>MPU功能集成指导<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-cdd-cpusys-mcu-mcalcdd-mpu-usage--page-root" title="Link to this heading">¶</a></h1>
-<p>MPU功能是属于ARM R52上的功能，具体的功能细节可以参考ARM R52 technical reference manual文档的MPU章节。这里主要说明一下在MPU的使用需要注意的地方。</p>
+<p>MPU功能是属于ARM R52上的功能，具体的功能细节可以参考ARM R52 technical reference manual文档的MPU章节。这里主要说明一下MPU使用的注意事项。</p>
 <section id="id1">
 <h2 id="id1"><span class="section-number">3.14.3.1. </span>基础信息<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
@@ -559,7 +566,7 @@
 <li><p>在启动代码中和J6相关重要寄存器等配置在 <a class="reference internal" href="../../mcu_os_dev_guide/j6_sysdev_mcu.html"><span class="doc">MCU最小系统开发</span></a> 有说明。</p></li>
 <li><p>每个MPU region的范围不能有重叠，有重叠时，当MCU访问到重叠区域会产生abort异常。</p></li>
 <li><p>每个region的范围最小有64bytes。</p></li>
-<li><p>MPU相关寄存器说明可以参考ARM文档，汇编的操作可以参考：<a class="reference internal" href="../../mcu_os_dev_guide/j6_sysdev_mcu.html#mpu"><span class="std std-ref">MPU相关寄存器</span></a> 里的说明。</p></li>
+<li><p>MPU相关寄存器说明可以参考ARM文档，汇编的操作可以参考：<a class="reference internal" href="../../mcu_os_dev_guide/j6_sysdev_mcu.html#mpu"><span class="std std-ref">Cache/MPU使用说明</span></a> 里的说明。</p></li>
 </ol>
 </section>
 <section id="mpu-api">

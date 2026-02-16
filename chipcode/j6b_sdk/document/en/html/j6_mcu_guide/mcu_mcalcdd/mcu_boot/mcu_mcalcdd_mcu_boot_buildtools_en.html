@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.24. </span>MCU Boot User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -493,7 +493,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -507,7 +507,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -519,6 +519,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -602,26 +609,26 @@
 <li><p>Default debug version compilation</p></li>
 </ul>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># If compiling with the GreenHills toolchain</span>
-python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span class="w"> </span>j6b
 <span class="c1"># If compiling with the hightec toolchain</span>
-python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span class="w"> </span>hightec
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span class="w"> </span>j6b<span class="w"> </span>hightec
 </pre></div>
 </div>
 <ul class="simple">
 <li><p>Release version compilation (while retaining full debug version functionality, but without serial log printing):</p></li>
 </ul>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># If compiling with the GreenHills toolchain</span>
-python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span class="w"> </span>release
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span class="w"> </span>j6b<span class="w"> </span>release
 <span class="c1"># If compiling with the hightec toolchain</span>
-python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span class="w"> </span>release<span class="w"> </span>hightec
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span class="w"> </span>j6b<span class="w"> </span>release<span class="w"> </span>hightec
 </pre></div>
 </div>
 <p>After executing the compilation command, SBL will be generated in the <code class="docutils literal notranslate"><span class="pre">output/dbg</span></code> directory.
 Serial NonSecure Boot use cmd_load_sbl, cmd_exit, sbl.pkg.
 Flash Boot or Serial Secure Boot use SBL_fips.img.
 Flash NonSecure Boot use SBL_nose.img.</p>
-<div class="admonition attention">
-<p class="admonition-title">Attention</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
 <p>The MCU SRAM allocated for the SBL image is 256KB, so the size of J6_BootLoader_DEBUG.bin does not exceed (256KB-0x4c0), where 0x4c0 is the header size of the SBL.img.</p>
 </div>
 </section>
@@ -674,7 +681,7 @@ Flash NonSecure Boot use SBL_nose.img.</p>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

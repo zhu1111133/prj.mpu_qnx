@@ -1,0 +1,51 @@
+# Copyright (C) 2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+  - name: VARIANT
+    type: object
+    default: ''
+  - name: et_generation_type
+    type: string
+    default: '1Box'
+  - name: artifact_name
+    type: string
+    default: ''
+
+jobs:
+  - job: create_et_container_${{ parameters.et_generation_type }}_${{ parameters.VARIANT.name }}_job
+    pool:
+      name: $(default_pool)
+    workspace:
+      clean: all
+    container: default_image
+    continueOnError: true
+    steps:
+      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+      - task: Cache@2
+        inputs:
+          key: 'rbadas_et_${{ parameters.VARIANT.name }}_v$(Build.BuildId)'
+          path: $(Build.ArtifactStagingDirectory)/downloaded_artifacts/${{ parameters.VARIANT.name }}
+          cacheHitVar: 'CACHE_HIT'
+      - bash: |
+          set -exo pipefail
+          # image_path=${{ parameters.VARIANT.et_container_generation.download.img_path }}
+          image_path=$(find $(Build.ArtifactStagingDirectory)/downloaded_artifacts/${{ parameters.VARIANT.name }} -name "*.tar.gz")
+          
+          config_path=tools/et_container_creation_script/configs
+          output_path=$(Build.SourcesDirectory)/build/${{ parameters.VARIANT.name }}/et_gen_${{ lower(parameters.et_generation_type) }}/
+          mkdir -p "$output_path"
+          tools/et_container_creation_script/et_container_creation.sh -t ${{ parameters.et_generation_type }} -i ${image_path} -o ${output_path} -c ${config_path}
+        displayName: 'Generate ${{ parameters.et_generation_type }} container'
+        workingDirectory: $(Build.SourcesDirectory)
+      - task: PublishBuildArtifacts@1
+        inputs:
+          pathToPublish: $(Build.SourcesDirectory)/build/${{ parameters.VARIANT.name }}/et_gen_${{ lower(parameters.et_generation_type) }}/
+          artifactName: ${{ parameters.artifact_name }}
+          publishLocation: 'Container'
+        displayName: 'Publish ${{ parameters.et_generation_type }} artifacts'
+        condition: succeeded()

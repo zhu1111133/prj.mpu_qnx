@@ -12,11 +12,11 @@ Scope
 ---------------------------------------------------------------------
 This document focuses on the following WDG implementations:
 
-- J6X chip peripherals related to WDG
-- The file structure of the WDG driver
-- Configure WDG driver parameters
-- Description of the WDG driven API
-- Integration guidance
+- J6X chip peripherals related to WDG.
+- The file structure of the WDG driver.
+- Configure WDG driver parameters.
+- Description of the WDG driven API.
+- Integration guidance.
 
 Abbreviations
 ---------------------------------------------------------------------

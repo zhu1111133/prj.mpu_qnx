@@ -120,10 +120,10 @@
 			pxe_label = "j6p-hdc366-A-200-kernel";
 			bootsrc = "ufs";
 		};
-		j6h_brandy_1_0 {
+		j6p_brandy_1_0 {
 			u-boot,dm-spl;
 			boardid = <0x4400000>;
-			soc_name = "J6H";
+			soc_name = "J6P";
 			hw_name = "Brandy";
 			version = "V1.0";
 			pcie_mode = "rc";

@@ -21,6 +21,10 @@
 
 #include "stepmgr.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -47,6 +51,7 @@ std::tuple<bool, bool> StepMgr::getVehicleDriverNotification(mnf_parser::Vehicle
 }
 
 /* PRQA S 4024 EOF #RB_DEVIATION_PJ-W3_qacpp_4024 */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 ARATypes::SafetyConditions& StepMgr::getSafetyConditions() &
 {
     STUB;
@@ -59,12 +64,13 @@ ARATypes::SafetyConditions& StepMgr::getSafetyConditions() &
     return m_safetyPolicy;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Vector<SoftwarePackageName> StepMgr::getProcList()
 {
     STUB;
     Vector<SoftwarePackageName> list{};
     if (m_vehicleRolloutSteps.size() > 0U) {
-        for (auto& sub : m_vehicleRolloutSteps[static_cast<std::uint64_t>(m_rolloutStepCount)].get_ucm_processing()) {
+        for (auto& sub : m_vehicleRolloutSteps[static_cast<std::uint64_t>(m_rolloutStepCount)].get_ucm_processing()) { //PRQA S 4691 # Range-based for with multiple calls, safe in this context
             for (auto& step : sub.get_software_package_step()) {
                 list.push_back(step.get_process());
             }
@@ -74,12 +80,13 @@ Vector<SoftwarePackageName> StepMgr::getProcList()
 }
 
 /* RULECHECKER_comment(1,1, check_max_control_nesting_depth, "all cases are to be covered", true_no_defect); */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Vector<SoftwarePackageName> StepMgr::getXferList()
 {
     STUB;
     Vector<SoftwarePackageName> list{};
     if (m_vehicleRolloutSteps.size() > 0U) {
-        for (auto& sub : m_vehicleRolloutSteps[static_cast<std::uint64_t>(m_rolloutStepCount)].get_ucm_processing()) {
+        for (auto& sub : m_vehicleRolloutSteps[static_cast<std::uint64_t>(m_rolloutStepCount)].get_ucm_processing()) { //PRQA S 4691 # Range-based for with multiple calls, safe in this context
             for (auto& step : sub.get_software_package_step()) {
                 for (auto& transfer : step.get_transfer()) {
                     for (auto& i : transfer.get_software_package()) {
@@ -93,6 +100,7 @@ Vector<SoftwarePackageName> StepMgr::getXferList()
 }
 
 /* RULECHECKER_comment(1,1, check_max_control_nesting_depth, "all cases are to be covered", true_no_defect); */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Vector<SoftwarePackageName> StepMgr::getUcmStepTransferList(const String& ucm_id)
 {
     STUB;
@@ -131,6 +139,7 @@ Vector<SoftwarePackageName> StepMgr::getUcmStepTransferList(const String& ucm_id
     return list;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Vector<SoftwarePackageName> StepMgr::getUcmStepProcessList(const String& ucm_id)
 {
     STUB;
@@ -166,6 +175,7 @@ Vector<SoftwarePackageName> StepMgr::getUcmStepProcessList(const String& ucm_id)
 /* RULECHECKER_comment(3,1, check_max_control_nesting_depth, "all cases are to be covered", true_no_defect); */
 /* RULECHECKER_comment(2,1, check_max_cyclomatic_complexity, "all cases are to be covered", true_no_defect); */
 /* RULECHECKER_comment(1,1, check_max_number_of_called_functions, "all cases are to be covered", true_no_defect); */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 bool StepMgr::isUcmStepCompletedForStepCheck(StepCheck type, const String& ucm_id, const SoftwarePackageName& name) /*PRQA S 2755 EOF*/
 {
     Log_Debug(m_paraRef.log) << __FUNCTION__ << "() type = " << static_cast<std::uint32_t>(type) << ", ucm_id = " << ucm_id << ", swp name = " << name;
@@ -264,13 +274,13 @@ bool StepMgr::isUcmStepCompleted(const mnf_parser::UcmStep& step)
     return step.get_software_package_step().empty();
 }
 
-#if 0
-bool StepMgr::isVehicleRolloutStepCompleted(const mnf_parser::VehicleRolloutStep& step)
-{
-    auto result = step.get_ucm_processing().empty();
-    return result;
-}
-#endif
+//#if 0
+//bool StepMgr::isVehicleRolloutStepCompleted(const mnf_parser::VehicleRolloutStep& step)
+//{
+//    auto result = step.get_ucm_processing().empty();
+//    return result;
+//}
+//#endif
 
 bool StepMgr::isAllStepDone() const
 {

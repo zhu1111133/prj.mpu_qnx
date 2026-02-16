@@ -126,7 +126,7 @@ HSM
                 </tr>
                 <tr>
                     <td>SHA3</td>
-                    <td>sha3-224、sh3-a256、sha3-384、sha3-512</td>
+                    <td>sha3-224、sha3-256、sha3-384、sha3-512</td>
                     <td>/</td>
                 </tr>
                 <tr>
@@ -142,7 +142,7 @@ HSM
                 </tr>
                 <tr>
                     <td>HMAC(SHA3)</td>
-                    <td>hmac-sha3-224、hmac-sh3-a256、hmac-sha3-384、hmac-sha3-512</td>
+                    <td>hmac-sha3-224、hmac-sha3-256、hmac-sha3-384、hmac-sha3-512</td>
                     <td>/</td>
                 </tr>
                 <tr>
@@ -162,7 +162,7 @@ HSM
                     <td>libhb_crypto</td>
                 </tr>
                 <tr>
-                    <td rowspan="10">Asymmetric algorithm</td>
+                    <td rowspan="8">Asymmetric algorithm</td>
                     <td>RSA encryption and decryption</td>
                     <td>rsa-v1.5-es、rsa-oaep-sha256、rsa-oaep-sha384、rsa-oaep-sha512</td>
                     <td>/</td>
@@ -206,7 +206,7 @@ HSM
                     <td>Maximum signature length: 1KB</td>
                 </tr>
                 <tr>
-                    <td rowspan="5">Key agreement algorithm</td>
+                    <td rowspan="4">Key agreement algorithm</td>
                     <td>ECDH</td>
                     <td>ecdh-p256、ecdh-p384、ecdh-p521</td>
                    <td>/</td>
@@ -526,9 +526,11 @@ The third method uses the hsm provider to perform encryption/decryption operatio
 
 When users call HSM algorithms, the keys used are all in keyid format. The HSM retrieves the key data based on the keyid for subsequent computations.
 
+Before registering a keyid, the user program needs to check whether the keyid has already been registered to avoid duplicate registration and keyid leakage. If the keyid is not released after registration, the number of keyids (there is a limit to the number of keyids that can be registered) will be exhausted, making it impossible to register a new keyid. Therefore, users need to manage their keyids themselves.
+
 hsm crypto
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-To provide users with encryption and decryption APIs, QNX currently uses hsm_crypto, , which provides the library libhsm_crypto.so.
+libhsm_crypto.so provides encryption and decryption APIs. This package provides low-level APIs. The OpenSSL HSM provider encapsulates these interfaces. We recommend using the OpenSSL HSM provider. For detailed algorithms, see the HSM provider.
 
 skcipher
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -542,17 +544,15 @@ Data Structure
    * @NO{S06E02C02}
    */
   typedef struct hb_skcipher_config {
-          uint32_t                         algo;                /**< skcipher algo */
-          uint32_t                         mode;                /**< encrypt or decrypt */
-          const uint8_t                *key;                /**< key id, provided by key management module,
-                                                                           * when mode is XTS, key = key1+key2
-                                                                           */
-          const uint8_t                *iv;                /**< IV to be used for cipher operation,
-                                                                           * when mode is XTS, tweak is iv
-                                                                           */
-          uint32_t         keylen;                                /**< key length, when mode is XTS, keylen = sizeof(key_id) * 2 */
-          uint32_t         ivlen;                                /**< iv length, be equal with block size */
-          uint8_t                reserve[4];                        /**< reserved */
+          uint32_t         algo;                /**< skcipher algo */
+          uint32_t         mode;                /**< encrypt or decrypt */
+          const uint8_t    *key;                /**< key id, provided by key management module,
+                                                     * when mode is XTS, key = key1+key2 */
+          const uint8_t    *iv;                 /**< IV to be used for cipher operation,
+                                                     * when mode is XTS, tweak is iv */
+          uint32_t         keylen;              /**< key length, when mode is XTS, keylen = sizeof(key_id) * 2 */
+          uint32_t         ivlen;               /**< iv length, be equal with block size */
+          uint8_t          reserve[4];          /**< reserved */
   } hb_skcipher_config;
 
 .. csv-table:: Function Declaration
@@ -579,16 +579,16 @@ Data Structure
    * @NO{S06E02C02}
    */
   typedef struct hb_aead_config {
-      uint32_t                         algo;                        /**< aead algo, ccm or gcm */
-      uint32_t                         mode;                        /**< encrypt or decrypt */
-      uint8_t                *key;                                        /**< key id, provided by key management module */
-      uint8_t                *iv;                                        /**< IV to be used for cipher operation */
-      uint32_t         keylen;                                        /**< key length, keylen = sizeof(key_id) */
-      uint32_t         ivlen;                                        /**< iv length */
-      uint32_t         tag_len;                                /**< tag length */
-      size_t                 aad_len;                                /**< additional authentication data length */
-      size_t                 payload_len;                        /**< length in bytes of the data */
-      uint8_t                reserve[4];                                /**< reserved */
+      uint32_t         algo;                        /**< aead algo, ccm or gcm */
+      uint32_t         mode;                        /**< encrypt or decrypt */
+      uint8_t          *key;                        /**< key id, provided by key management module */
+      uint8_t          *iv;                         /**< IV to be used for cipher operation */
+      uint32_t         keylen;                      /**< key length, keylen = sizeof(key_id) */
+      uint32_t         ivlen;                       /**< iv length */
+      uint32_t         tag_len;                     /**< tag length */
+      size_t           aad_len;                     /**< additional authentication data length */
+      size_t           payload_len;                 /**< length in bytes of the data */
+      uint8_t          reserve[4];                  /**< reserved */
   } hb_aead_config;
 
 .. csv-table:: Function Declaration
@@ -623,10 +623,10 @@ Data Structure
      * @NO{S06E02C02}
   */
   typedef struct hb_md_config {
-            uint32_t         algo;                /**< md algo, hash or hmac or cmac or gmac */
-            uint8_t                *key;                                /**< key id, provided by key management module , used by hmac, cmac, gmac */
-            uint32_t         keylen;                                /**< key length, keylen = sizeof(key_id) */
-            uint8_t                reserve[4];                        /**< reserved */
+            uint32_t    algo;       /**< md algo, hash or hmac or cmac or gmac */
+            uint8_t     *key;       /**< key id, provided by key management module , used by hmac, cmac, gmac */
+            uint32_t    keylen;     /**< key length, keylen = sizeof(key_id) */
+            uint8_t     reserve[4]; /**< reserved */
   } hb_md_config;
 
 .. csv-table:: Function Declaration
@@ -654,11 +654,11 @@ Data Structure
      * @NO{S06E02C02}
   */
   typedef struct hb_akcipher_config {
-          uint32_t                         algo;                        /**< akcipher algo, include ecc, rsa, sm2, ed25519 */
-          uint32_t                         mode;                        /**< operation mode, encrypt or decrypt, sign or verify */
-          uint8_t                *key;                                        /**< key id, provided by key management module */
-          uint32_t         keylen;                                        /**< key length, keylen = sizeof(key_id) */
-          uint8_t                reserve[4];                                /**< reserved */
+          uint32_t     algo;           /**< akcipher algo, include ecc, rsa, sm2, ed25519 */
+          uint32_t     mode;           /**< operation mode, encrypt or decrypt, sign or verify */
+          uint8_t      *key;           /**< key id, provided by key management module */
+          uint32_t     keylen;         /**< key length, keylen = sizeof(key_id) */
+          uint8_t      reserve[4];     /**< reserved */
   } hb_akcipher_config;
 
 
@@ -668,8 +668,8 @@ Data Structure
       * @NO{S06E02C02}
       */
   struct rsa_oaep_param_t {
-          uint8_t                *label;                                        /**< label buffer */
-          size_t                 label_len;                                /**< label length */
+          uint8_t      *label;         /**< label buffer */
+          size_t       label_len;      /**< label length */
   };
 
   /**
@@ -678,7 +678,7 @@ Data Structure
       * @NO{S06E02C02}
       */
   struct rsa_pss_param_t {
-          int         saltlen;                                /**< salt length */
+          int       saltlen;          /**< salt length */
   };
 
   /**
@@ -687,8 +687,8 @@ Data Structure
       * @NO{S06E02C02}
       */
   struct sm2_dsa_param_t {
-          uint8_t                *id;                                /**< id buffer */
-          size_t                 id_len;                                /**< id length */
+          uint8_t    *id;             /**< id buffer */
+          size_t     id_len;          /**< id length */
   };
 
   /**
@@ -697,12 +697,12 @@ Data Structure
       * @NO{S06E02C02}
       */
   struct eddsa_param_t {
-          uint8_t         prehash_flag;                /**< pre hashed or not */
-          uint8_t                *ctx;                                /**< ctx buffer */
-          uint32_t         ctx_len;                        /**< ctx length,
-                                                                              * for ed25519ctx and ed448ctx, length must be in range from 1 to 255,
-                                                                      * for ed25519ph and ed448ph, length must be in range from 0 to 255
-                                                                              */
+          uint8_t      prehash_flag;   /**< pre hashed or not */
+          uint8_t      *ctx;           /**< ctx buffer */
+          uint32_t     ctx_len;        /**< ctx length,
+                                            * for ed25519ctx and ed448ctx, length must be in range from 1 to 255,
+                                            * for ed25519ph and ed448ph, length must be in range from 0 to 255
+                                            */
   };
 
   /**
@@ -711,14 +711,14 @@ Data Structure
       * @NO{S06E02C02}
       */
   struct hb_akcipher_params {
-          uint32_t                                 algo;                                /**< algo type */
+          uint32_t                         algo;           /**< algo type */
           union {
-              struct rsa_oaep_param_t                rsa_oaep;        /**< rsa_oaep params */
-              struct rsa_pss_param_t                rsa_pss;        /**< rsa_pss params */
-              struct sm2_dsa_param_t                sm2_dsa;        /**< sm2_dsa params */
-              struct eddsa_param_t                eddsa;                /**< eddsa params */
+              struct rsa_oaep_param_t      rsa_oaep;       /**< rsa_oaep params */
+              struct rsa_pss_param_t       rsa_pss;        /**< rsa_pss params */
+              struct sm2_dsa_param_t       sm2_dsa;        /**< sm2_dsa params */
+              struct eddsa_param_t         eddsa;          /**< eddsa params */
           } param_type;
-          uint8_t                reserve[4];                                                /**< reserved */
+          uint8_t                          reserve[4];     /**< reserved */
   };
 
 .. csv-table:: Function Declaration
@@ -749,14 +749,14 @@ Data Structure
 .. code:: c
 
   struct hb_sm2_kep_param {
-      int                 role;
-      uint8_t                *peer_eph_key;                                        /**< key id, provided by key management module */
-      uint32_t         peer_eph_keylen;                                        /**< key length, keylen = sizeof(key_id) */
+      int             role;
+      uint8_t         *peer_eph_key;           /**< key id, provided by key management module */
+      uint32_t        peer_eph_keylen;         /**< key length, keylen = sizeof(key_id) */
       uint8_t         *initiatorid;
-      size_t                 initiatoridlen;
+      size_t          initiatoridlen;
       uint8_t         *responderid;
-      size_t                 responderidlen;
-      uint8_t                reserve[4];                                /**< reserved */
+      size_t          responderidlen;
+      uint8_t         reserve[4];              /**< reserved */
   } ;
   /**
    * @struct hb_kpp_config
@@ -764,12 +764,12 @@ Data Structure
    * @NO{S06E02C02}
    */
   typedef struct hb_kpp_config {
-      uint32_t                 algo;                        /**< kpp algo, include sm2, ecdh, x25519 */
-      uint8_t                *own_key;                                /**< own key id, provided by key management module */
-      uint32_t        own_keylen;                                /**< own ephemeral key id, provided by key management module */
-      uint8_t                *own_eph_key;                        /**< key id, provided by key management module */
-      uint32_t         own_eph_keylen;                        /**< key length, keylen = sizeof(key_id) */
-      uint8_t                reserve[1];                                /**< reserved */
+      uint32_t        algo;                /**< kpp algo, include sm2, ecdh, x25519 */
+      uint8_t         *own_key;            /**< own key id, provided by key management module */
+      uint32_t        own_keylen;          /**< own ephemeral key id, provided by key management module */
+      uint8_t         *own_eph_key;        /**< key id, provided by key management module */
+      uint32_t        own_eph_keylen;      /**< key length, keylen = sizeof(key_id) */
+      uint8_t         reserve[1];          /**< reserved */
   } hb_kpp_config;
 
 .. csv-table:: Function Declaration
@@ -790,6 +790,63 @@ libhb_crypto
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 For algorithms not supported by OpenSSL, we provide the libhb_crypto dynamic library, which supports algorithms including ECIES, GMAC, and TRNG. Users can call the external APIs in libhb_crypto to use these types of algorithms within the HSM.
+
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>Algorithm type</th>
+                    <th>Standard Number</th>
+                    <th>Algorithm name</th>
+                    <th>Algorithm mode</th>
+                    <th>Limitations</th>
+                    <th>External API</th>
+                </tr>
+                <tr>
+                    <td rowspan="1">MAC (Message Authentication Code)</td>
+                    <td>NIST SP800-38D</td>
+                    <td>GMAC</td>
+                    <td>gmac-aes、gmac-sm4</td>
+                    <td>Maximum support: 16 KB</td>
+                    <td rowspan="2">libhb_crypto</td>
+                </tr>
+                <tr>
+                    <td rowspan="1">Asymmetric algorithm</td>
+                    <td>ANXI X9.63</td>
+                    <td>ECIES</td>
+                    <td>ecies-p256、ecies-p384、ecies-p521</td>
+                    <td>ANSI X9.63 standard; HMAC key length: 10-128 bytes; Maximum share info length: 1KB; Max plaintext length: 16KB</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- gmac-aes128, gmac-aes192, and gmac-aes256 have key lengths of 16/24/32 bytes respectively, and the key type is TEE_TYPE_AES.
+- gmac-sm4 has a key length of 16 bytes, and the key type is TEE_TYPE_SM4.
+- ecies-p256, ecies-p384, and ecies-p521 have key lengths of 256/384/521 bits respectively, and the key type is TEE_TYPE_ECDSA_KEYPAIR.
+
 
 The call flow is as follows:
 
@@ -887,6 +944,60 @@ Symmetric Algorithms
 After loading the HSM provider, the symmetric algorithms in the HSM can be called using the EVP\* interfaces. Note that the key must point to the address of the keyid.
 g_libctx and provider_name are global variables.
 
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>Algorithm type</th>
+                    <th>Standard Number</th>
+                    <th>Algorithm name</th>
+                    <th>Algorithm mode</th>
+                    <th>Limitations</th>
+                    <th>External API</th>
+                </tr>
+                <tr>
+                    <td rowspan="2">Symmetric algorithm</td>
+                    <td>FIPS 197</td>
+                    <td>AES</td>
+                    <td>cbc(aes)、ecb(aes)、ctr(aes)、xts(aes)、cfb(aes)、ofb(aes)</td>
+                    <td>/</td>
+                    <td rowspan="2">openssl</td>
+                </tr>
+                <tr>
+                    <td>GM/T 0002</td>
+                    <td>SM4</td>
+                    <td>cbc(sm4)、ecb(sm4)、ctr(sm4)、xts(sm4)、cfb(sm4)、ofb(sm4)</td>
+                    <td>/</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- cbc128/192/256(aes), ecb128/192/256(aes), ctr128/192/256(aes), cfb128/192/256(aes), and ofb128/192/256(aes) support key lengths of 16/24/32 bytes. xts128/256(aes) supports key lengths of 16/32 bytes. The key type is TEE_TYPE_AES.
+- cbc(sm4), ecb(sm4), ctr(sm4), cfb(sm4), and ofb(sm4) support key lengths of 16 bytes. xts(sm4) supports key lengths of 16 bytes. The key type is TEE_TYPE_SM4.
+
 .. code:: c
 
     int skcipher_encrypt(unsigned char *key, int key_len, unsigned char *plaintext, int plaintext_len,
@@ -956,6 +1067,63 @@ Hash Algorithms
 After loading the HSM provider, the hash algorithms in the HSM can be called using the EVP\* interfaces.
 g_libctx and provider_name are global variables.
 
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>Algorithm type</th>
+                    <th>Standard Number</th>
+                    <th>Algorithm name</th>
+                    <th>Algorithm mode</th>
+                    <th>Limitations</th>
+                    <th>External API</th>
+                </tr>
+                <tr>
+                    <td rowspan="3">Hash algorithm</td>
+                    <td>FIPS 180</td>
+                    <td>SHA2</td>
+                    <td>sha224、sha256、sha384、sha512</td>
+                    <td>/</td>
+                    <td rowspan="3">openssl</td>
+                </tr>
+                <tr>
+                    <td>FIPS 202</td>
+                    <td>SHA3</td>
+                    <td>sha3-224、sha3-256、sha3-384、sha3-512</td>
+                    <td>/</td>
+                </tr>
+                <tr>
+                    <td>GM/T 0004</td>
+                    <td>SM3</td>
+                    <td>sm3</td>
+                    <td>/</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
 .. code:: c
 
     int digest_message(const char *algorithm_name, const unsigned char *message, size_t message_len,
@@ -1009,6 +1177,66 @@ HMAC Algorithms
 
 After loading the HSM provider, the HMAC algorithms in the HSM can be called using the EVP\* interfaces, with the key pointing to the address of the key ID.
 g_libctx and provider_name are global variables.
+
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>Algorithm type</th>
+                    <th>Standard Number</th>
+                    <th>Algorithm name</th>
+                    <th>Algorithm mode</th>
+                    <th>Limitations</th>
+                    <th>External API</th>
+                </tr>
+                <tr>
+                    <td rowspan="3">MAC (Message Authentication Code)</td>
+                    <td>FIPS 198</td>
+                    <td>HMAC(SHA2)</td>
+                    <td>hmac-sha224、hmac-sha256、hmac-sha384、hmac-sha512</td>
+                    <td>/</td>
+                    <td rowspan="3">openssl</td>
+                </tr>
+                <tr>
+                    <td>FIPS 198</td>
+                    <td>HMAC(SHA3)</td>
+                    <td>hmac-sha3-224、hmac-sha3-256、hmac-sha3-384、hmac-sha3-512</td>
+                    <td>/</td>
+                </tr>
+                <tr>
+                    <td>FIPS 198</td>
+                    <td>HMAC(SM3)</td>
+                    <td>hmac-sm3</td>
+                    <td>/</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- The key lengths supported by hmac-sha224, hmac-sha256, hmac-sha384, and hmac-sha512 are 28/32/48/64 bytes respectively, and the key types are TEE_TYPE_HMAC_SHA224/TEE_TYPE_HMAC_SHA256/TEE_TYPE_HMAC_SHA384/TEE_TYPE_HMAC_SHA512 respectively.
+- The key lengths supported by hmac-sha3-224, hmac-sha3-256, hmac-sha3-384, and hmac-sha3-512 are 28/32/48/64 bytes respectively, and the key types are TEE_TYPE_HMAC_SHA3_224/TEE_TYPE_HMAC_SHA3_256/TEE_TYPE_HMAC_SHA3_384/TEE_TYPE_HMAC_SHA3_512 respectively. hmac-sm3 supports a key length of 32 bytes and a key type of TEE_TYPE_HMAC_SM3.
 
 .. code:: c
 
@@ -1106,7 +1334,7 @@ g_libctx and provider_name are global variables.
             goto err;
         }
 
-        if (1 != EVP_DigestSignInit_ex(mdctx, NULL, EVP_MD_name(EVP_sha256()), g_libctx, p, pkey, NULL)) {
+        if (1 != EVP_DigestSignInit_ex(mdctx, NULL, EVP_MD_name(EVP_sha256()), g_libctx, provider_name, pkey, NULL)) {
             ret = -3;
             goto err;
         }
@@ -1138,6 +1366,54 @@ CMAC Algorithms
 
 After loading the HSM provider, the CMAC algorithms in the HSM can be called using the EVP\* interfaces, with the key pointing to the address of the key ID.
 g_libctx and provider_name are global variables.
+
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>Algorithm type</th>
+                    <th>Standard Number</th>
+                    <th>Algorithm name</th>
+                    <th>Algorithm mode</th>
+                    <th>Limitations</th>
+                    <th>External API</th>
+                </tr>
+                <tr>
+                    <td rowspan="1">MAC (Message Authentication Code)</td>
+                    <td>NIST SP800-38B</td>
+                    <td>CMAC</td>
+                    <td>cmac-aes-cbc、cmac-sm4-cbc</td>
+                    <td>/</td>
+                    <td rowspan="1">openssl</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- cmac-aes-cbc128, cmac-aes-cbc192, and cmac-aes-cbc128 support key lengths of 16/24/32 bytes respectively, and the key type is TEE_TYPE_AES.
+- cmac-sm4-cbc supports a key length of 16 bytes and the key type is TEE_TYPE_SM4.
 
 .. code:: c
 
@@ -1275,6 +1551,62 @@ AEAD Algorithms
 
 After loading the HSM provider, the AEAD algorithms in the HSM can be called using the EVP\* interfaces, with the key pointing to the address of the key ID. CCM is used as an example.
 g_libctx and provider_name are global variables.
+
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>Algorithm type</th>
+                    <th>Standard Number</th>
+                    <th>Algorithm name</th>
+                    <th>Algorithm mode</th>
+                    <th>Limitations</th>
+                    <th>External API</th>
+                </tr>
+                <tr>
+                    <td rowspan="2">Authenticated encryption algorithm</td>
+                    <td>NIST SP800-38C</td>
+                    <td>CCM</td>
+                    <td>ccm-aes、ccm-sm4</td>
+                    <td>Maximum AAD length: 1 KB; IV length: 7-13 bytes; Tag length: 4, 6, 8, 10, 12, 14, and 16 bytes</td>
+                    <td rowspan="2">openssl</td>
+                </tr>
+                <tr>
+                    <td>NIST SP800-38D</td>
+                    <td>GCM</td>
+                    <td>gcm-aes、gcm-sm4</td>
+                    <td>Maximum AAD length: 1 KB; IV length: 12 bytes; Tag length: 12-16 bytes</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- The key lengths of ccm-aes128, ccm-aes192, and ccm-aes256 are 16/24/32 bytes respectively, and the key type is TEE_TYPE_AES.
+- The key length of ccm-sm4 is 16 bytes, and the key type is TEE_TYPE_SM4.
+- The key lengths of gcm-aes128, gcm-aes192, and gcm-aes256 are 16/24/32 bytes respectively, and the key type is TEE_TYPE_AES.
+- The key length of gcm-sm4 is 16 bytes, and the key type is TEE_TYPE_SM4.
 
 .. code:: c
 
@@ -1417,6 +1749,94 @@ Asymmetric Algorithms
 Keys for asymmetric algorithms must be loaded first.
 After loading the HSM provider, the asymmetric encryption and decryption algorithms in the HSM can be called using the EVP_PKEY\* interfaces.
 g_libctx and provider_name are global variables.
+
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>Algorithm type</th>
+                    <th>Standard Number</th>
+                    <th>Algorithm name</th>
+                    <th>Algorithm mode</th>
+                    <th>Limitations</th>
+                    <th>External API</th>
+                </tr>
+                <tr>
+                    <td rowspan="7">Asymmetric algorithm</td>
+                    <td>RFC 3447</td>
+                    <td>RSA encryption and decryption</td>
+                    <td>rsa-v1.5-es、rsa-oaep-sha256、rsa-oaep-sha384、rsa-oaep-sha512</td>
+                    <td>/</td>
+                    <td rowspan="7">openssl</td>
+                </tr>
+                <tr>
+                    <td>RFC 3447</td>
+                    <td>RSA signature and verification</td>
+                    <td>rsa-v1.5-sha256、rsa-v1.5-sha384、rsa-v1.5-sha512、rsa-pss-sha256、rsa-pss-sha384、rsa-pss-sha512</td>
+                    <td>/</td>
+                </tr>
+                <tr>
+                    <td>ANSI X9.62</td>
+                    <td>ECDSA</td>
+                    <td>ecdsa-p256、ecdsa-p384、ecdsa-p521</td>
+                    <td>/</td>
+                </tr>
+                <tr>
+                    <td>RFC 8032</td>
+                    <td>ED25519</td>
+                    <td>ed25519、ed25519ph、ed25519ctx</td>
+                    <td>Maximum signature length: 1KB</td>
+                </tr>
+                <tr>
+                    <td>RFC 8032</td>
+                    <td>ED448</td>
+                    <td>ed448、ed448ph</td>
+                    <td>Maximum signature length: 1KB</td>
+                </tr>
+                <tr>
+                    <td>GM/T 0003</td>
+                    <td>SM2 encryption and decryption</td>
+                    <td>sm2-pke</td>
+                    <td>Maximum encryption length: 16 KB</td>
+                </tr>
+                <tr>
+                    <td>GM/T 0003</td>
+                    <td>SM2 signature and verification</td>
+                    <td>sm2-dsa</td>
+                    <td>Maximum signature length: 1KB</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- RSA key lengths are 2048/3072/4098 bits, and key types are TEE_TYPE_RSA_KEYPAIR/TEE_TYPE_RSA_KEYPAIR.
+- ECDSA key lengths are 256/384/521 bits, and key types are TEE_TYPE_ECDSA_KEYPAIR/TEE_TYPE_ECDSA_PUBLIC_KEY.
+- ED25519 key length is 256 bits, and key types are TEE_TYPE_ED25519_KEYPAIR/TEE_TYPE_X25519_PUBLIC_KEY.
+- ED448 key length is 448 bits, and key types are TEE_TYPE_ED448_KEYPAIR/TEE_TYPE_ED448_PUBLIC_KEY. 
+- SM2 key length is 256 bits, and the key type is TEE_TYPE_SM2_DSA_KEYPAIR/TEE_TYPE_SM2_DSA_PUBLIC_KEY/TEE_TYPE_SM2_PKE_KEYPAIR/TEE_TYPE_SM2_PKE_PUBLIC_KEY
+
 RSA-OAEP-SHA256 is used as an example:
 
 .. code:: c
@@ -1796,7 +2216,7 @@ Using RSA-V1.5-SHA256 as an example with the EVP_DigestSign interface:
             goto err;
         }
 
-        if (EVP_DigestSignInit_ex(md_ctx, NULL, algorithm_name, libctx, p, pkey, NULL) != 1) {
+        if (EVP_DigestSignInit_ex(md_ctx, NULL, algorithm_name, libctx, provider_name, pkey, NULL) != 1) {
             ERR_print_errors_fp(stderr);
             Log_Error("%s %d: rsa digest sign init 0x%x\n", __func__, __LINE__, ret);
             ret = -2;
@@ -2060,7 +2480,7 @@ Using ED25519 as an example with the EVP_DigestSign interface:
             goto err;
         }
 
-        if (EVP_DigestSignInit_ex(md_ctx, NULL, algorithm_name, g_libctx, p, pkey, NULL) != 1) {
+        if (EVP_DigestSignInit_ex(md_ctx, NULL, algorithm_name, g_libctx, provider_name, pkey, NULL) != 1) {
             ret = -3;
             goto err;
         }
@@ -2090,6 +2510,73 @@ In key agreement algorithms, the key used is also in the form of a keyid, simila
 The agreed key is returned to the user as a keyid. This keyid can only be used for key derivation algorithms, allowing users to perform key derivation based on this key.
 
 g_libctx and provider_name are global variables.
+
+.. raw:: html
+
+    <html xmlns="2">
+        <head></head>
+        <body>
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: center; /* Center align text in table cells */
+                }
+            </style>
+            <table>
+                <colgroup>
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                    <col style="width: 30%;">
+                    <col style="width: 30%;">
+                    <col style="width: 10%;">
+                </colgroup>
+                <tr>
+                    <th>Algorithm type</th>
+                    <th>Standard Number</th>
+                    <th>Algorithm name</th>
+                    <th>Algorithm mode</th>
+                    <th>Limitations</th>
+                    <th>External API</th>
+                </tr>
+                <tr>
+                    <td rowspan="4">Key agreement algorithm</td>
+                    <td>NIST SP800-56A</td>
+                    <td>ECDH</td>
+                    <td>ecdh-p256、ecdh-p384、ecdh-p521</td>
+                   <td>/</td>
+                    <td rowspan="4">openssl</td>
+                </tr>
+                <tr>
+                    <td>RFC 7748</td>
+                    <td>X25519</td>
+                    <td>x25519</td>
+                    <td>/</td>
+                </tr>
+                <tr>
+                    <td>RFC 7748</td>
+                    <td>X448</td>
+                    <td>x448</td>
+                    <td>/</td>
+                </tr>
+                <tr>
+                    <td>GM/T 0003</td>
+                    <td>SM2</td>
+                    <td>sm2-kep</td>
+                    <td>/</td>
+                </tr>
+            </table>
+         </body>
+     </html>
+
+- ECDH key lengths are 256/384/512 bits, and key types are TEE_TYPE_ECDSA_KEYPAIR/TEE_TYPE_ECDSA_PUBLIC_KEY
+- X25519 key length is 256 bits, and key types are TEE_TYPE_X25519_KEYPAIR/TEE_TYPE_X25519_PUBLIC_KEY
+- X448 key length is 448 bits, and key types are TEE_TYPE_X448_KEYPAIR/TEE_TYPE_X448_PUBLIC_KEY
 
 Using X25519 as an example:
 
@@ -2249,20 +2736,20 @@ Algorithm Name
 
 .. code:: c
 
-    #define HSM_PROV_DGST_SHA224            "SHA2-224:SHA-224:SHA224"	 /**< hsm povider digest sha224 */
-    #define HSM_PROV_DGST_SHA256            "SHA2-256:SHA-256:SHA256"	 /**< hsm povider digest sha256 */
-    #define HSM_PROV_DGST_SHA384            "SHA2-384:SHA-384:SHA384"	 /**< hsm povider digest sha384 */
-    #define HSM_PROV_DGST_SHA512            "SHA2-512:SHA-512:SHA512"	 /**< hsm povider digest sha512 */
+    #define HSM_PROV_DGST_SHA224            "SHA2-224:SHA-224:SHA224"	 /**< hsm provider digest sha224 */
+    #define HSM_PROV_DGST_SHA256            "SHA2-256:SHA-256:SHA256"	 /**< hsm provider digest sha256 */
+    #define HSM_PROV_DGST_SHA384            "SHA2-384:SHA-384:SHA384"	 /**< hsm provider digest sha384 */
+    #define HSM_PROV_DGST_SHA512            "SHA2-512:SHA-512:SHA512"	 /**< hsm provider digest sha512 */
 
-    #define HSM_PROVIDER_DGST_SHA224            "SHA2-224"	 /**< hsm povider digest sha224 */
-    #define HSM_PROVIDER_DGST_SHA256            "SHA2-256"	 /**< hsm povider digest sha256 */
-    #define HSM_PROVIDER_DGST_SHA384            "SHA2-384"	 /**< hsm povider digest sha384 */
-    #define HSM_PROVIDER_DGST_SHA512            "SHA2-512"	 /**< hsm povider digest sha512 */
-    #define HSM_PROVIDER_DGST_SHA3_224          "SHA3-224"	 /**< hsm povider digest sha3 224 */
-    #define HSM_PROVIDER_DGST_SHA3_256          "SHA3-256"	 /**< hsm povider digest sha3 256 */
-    #define HSM_PROVIDER_DGST_SHA3_384          "SHA3-384"	 /**< hsm povider digest sha3 384 */
-    #define HSM_PROVIDER_DGST_SHA3_512          "SHA3-512"	 /**< hsm povider digest sha3 512 */
-    #define HSM_PROVIDER_DGST_SM3               "SM3"		 /**< hsm povider digest sm3 */
+    #define HSM_PROVIDER_DGST_SHA224            "SHA2-224"	 /**< hsm provider digest sha224 */
+    #define HSM_PROVIDER_DGST_SHA256            "SHA2-256"	 /**< hsm provider digest sha256 */
+    #define HSM_PROVIDER_DGST_SHA384            "SHA2-384"	 /**< hsm provider digest sha384 */
+    #define HSM_PROVIDER_DGST_SHA512            "SHA2-512"	 /**< hsm provider digest sha512 */
+    #define HSM_PROVIDER_DGST_SHA3_224          "SHA3-224"	 /**< hsm provider digest sha3 224 */
+    #define HSM_PROVIDER_DGST_SHA3_256          "SHA3-256"	 /**< hsm provider digest sha3 256 */
+    #define HSM_PROVIDER_DGST_SHA3_384          "SHA3-384"	 /**< hsm provider digest sha3 384 */
+    #define HSM_PROVIDER_DGST_SHA3_512          "SHA3-512"	 /**< hsm provider digest sha3 512 */
+    #define HSM_PROVIDER_DGST_SM3               "SM3"		 /**< hsm provider digest sm3 */
 
 API
 
@@ -2282,37 +2769,37 @@ Algorithm Name
 
 .. code:: c
 
-    #define HSM_PROV_CIPHER_CBC_AES_128     "AES-128-CBC:AES128"	 /**< hsm povider cipher cbc aes 128 */
-    #define HSM_PROV_CIPHER_CBC_AES_192     "AES-192-CBC:AES192"	 /**< hsm povider cipher cbc aes 192 */
-    #define HSM_PROV_CIPHER_CBC_AES_256     "AES-256-CBC:AES256"	 /**< hsm povider cipher cbc aes 256 */
+    #define HSM_PROV_CIPHER_CBC_AES_128     "AES-128-CBC:AES128"	 /**< hsm provider cipher cbc aes 128 */
+    #define HSM_PROV_CIPHER_CBC_AES_192     "AES-192-CBC:AES192"	 /**< hsm provider cipher cbc aes 192 */
+    #define HSM_PROV_CIPHER_CBC_AES_256     "AES-256-CBC:AES256"	 /**< hsm provider cipher cbc aes 256 */
 
-    #define HSM_PROV_CIPHER_CBC_SM4         "SM4-CBC:SM4"		        /**< hsm povider cipher cbc sm4 */
-    #define HSM_PROV_CIPHER_CFB_SM4         "SM4-CFB:SM4-CFB128"		/**< hsm povider cipher cfb sm4 */
-    #define HSM_PROV_CIPHER_OFB_SM4         "SM4-OFB:SM4-OFB128"		/**< hsm povider cipher ofb sm4 */
+    #define HSM_PROV_CIPHER_CBC_SM4         "SM4-CBC:SM4"		        /**< hsm provider cipher cbc sm4 */
+    #define HSM_PROV_CIPHER_CFB_SM4         "SM4-CFB:SM4-CFB128"		/**< hsm provider cipher cfb sm4 */
+    #define HSM_PROV_CIPHER_OFB_SM4         "SM4-OFB:SM4-OFB128"		/**< hsm provider cipher ofb sm4 */
 
-    #define HSM_PROVIDER_CIPHER_ECB_AES_128     "AES-128-ECB"	 /**< hsm povider cipher ecb aes 128 */
-    #define HSM_PROVIDER_CIPHER_ECB_AES_192     "AES-192-ECB"	 /**< hsm povider cipher ecb aes 192 */
-    #define HSM_PROVIDER_CIPHER_ECB_AES_256     "AES-256-ECB"	 /**< hsm povider cipher ecb aes 256 */
-    #define HSM_PROVIDER_CIPHER_CBC_AES_128     "AES-128-CBC"	 /**< hsm povider cipher cbc aes 128 */
-    #define HSM_PROVIDER_CIPHER_CBC_AES_192     "AES-192-CBC"	 /**< hsm povider cipher cbc aes 192 */
-    #define HSM_PROVIDER_CIPHER_CBC_AES_256     "AES-256-CBC"	 /**< hsm povider cipher cbc aes 256 */
-    #define HSM_PROVIDER_CIPHER_CTR_AES_128     "AES-128-CTR"	 /**< hsm povider cipher ctr aes 128 */
-    #define HSM_PROVIDER_CIPHER_CTR_AES_192     "AES-192-CTR"	 /**< hsm povider cipher ctr aes 192 */
-    #define HSM_PROVIDER_CIPHER_CTR_AES_256     "AES-256-CTR"	 /**< hsm povider cipher ctr aes 256 */
-    #define HSM_PROVIDER_CIPHER_CFB_AES_128     "AES-128-CFB"	 /**< hsm povider cipher cfb aes 128 */
-    #define HSM_PROVIDER_CIPHER_CFB_AES_192     "AES-192-CFB"	 /**< hsm povider cipher cfb aes 192 */
-    #define HSM_PROVIDER_CIPHER_CFB_AES_256     "AES-256-CFB"	 /**< hsm povider cipher cfb aes 256 */
-    #define HSM_PROVIDER_CIPHER_OFB_AES_128     "AES-128-OFB"	 /**< hsm povider cipher ofb aes 128 */
-    #define HSM_PROVIDER_CIPHER_OFB_AES_192     "AES-192-OFB"	 /**< hsm povider cipher ofb aes 192 */
-    #define HSM_PROVIDER_CIPHER_OFB_AES_256     "AES-256-OFB"	 /**< hsm povider cipher ofb aes 256 */
-    #define HSM_PROVIDER_CIPHER_XTS_AES_128     "AES-128-XTS"	 /**< hsm povider cipher xts aes 128 */
-    #define HSM_PROVIDER_CIPHER_XTS_AES_256     "AES-256-XTS"	 /**< hsm povider cipher xts aes 256 */
-    #define HSM_PROVIDER_CIPHER_ECB_SM4         "SM4-ECB"		 /**< hsm povider cipher ecb sm4 */
-    #define HSM_PROVIDER_CIPHER_CBC_SM4         "SM4-CBC"		 /**< hsm povider cipher cbc sm4 */
-    #define HSM_PROVIDER_CIPHER_CTR_SM4         "SM4-CTR"		 /**< hsm povider cipher ctr sm4 */
-    #define HSM_PROVIDER_CIPHER_CFB_SM4         "SM4-CFB"		 /**< hsm povider cipher cfb sm4 */
-    #define HSM_PROVIDER_CIPHER_OFB_SM4         "SM4-OFB"		 /**< hsm povider cipher ofb sm4 */
-    #define HSM_PROVIDER_CIPHER_XTS_SM4         "SM4-XTS"		 /**< hsm povider cipher xts sm4 */
+    #define HSM_PROVIDER_CIPHER_ECB_AES_128     "AES-128-ECB"	 /**< hsm provider cipher ecb aes 128 */
+    #define HSM_PROVIDER_CIPHER_ECB_AES_192     "AES-192-ECB"	 /**< hsm provider cipher ecb aes 192 */
+    #define HSM_PROVIDER_CIPHER_ECB_AES_256     "AES-256-ECB"	 /**< hsm provider cipher ecb aes 256 */
+    #define HSM_PROVIDER_CIPHER_CBC_AES_128     "AES-128-CBC"	 /**< hsm provider cipher cbc aes 128 */
+    #define HSM_PROVIDER_CIPHER_CBC_AES_192     "AES-192-CBC"	 /**< hsm provider cipher cbc aes 192 */
+    #define HSM_PROVIDER_CIPHER_CBC_AES_256     "AES-256-CBC"	 /**< hsm provider cipher cbc aes 256 */
+    #define HSM_PROVIDER_CIPHER_CTR_AES_128     "AES-128-CTR"	 /**< hsm provider cipher ctr aes 128 */
+    #define HSM_PROVIDER_CIPHER_CTR_AES_192     "AES-192-CTR"	 /**< hsm provider cipher ctr aes 192 */
+    #define HSM_PROVIDER_CIPHER_CTR_AES_256     "AES-256-CTR"	 /**< hsm provider cipher ctr aes 256 */
+    #define HSM_PROVIDER_CIPHER_CFB_AES_128     "AES-128-CFB"	 /**< hsm provider cipher cfb aes 128 */
+    #define HSM_PROVIDER_CIPHER_CFB_AES_192     "AES-192-CFB"	 /**< hsm provider cipher cfb aes 192 */
+    #define HSM_PROVIDER_CIPHER_CFB_AES_256     "AES-256-CFB"	 /**< hsm provider cipher cfb aes 256 */
+    #define HSM_PROVIDER_CIPHER_OFB_AES_128     "AES-128-OFB"	 /**< hsm provider cipher ofb aes 128 */
+    #define HSM_PROVIDER_CIPHER_OFB_AES_192     "AES-192-OFB"	 /**< hsm provider cipher ofb aes 192 */
+    #define HSM_PROVIDER_CIPHER_OFB_AES_256     "AES-256-OFB"	 /**< hsm provider cipher ofb aes 256 */
+    #define HSM_PROVIDER_CIPHER_XTS_AES_128     "AES-128-XTS"	 /**< hsm provider cipher xts aes 128 */
+    #define HSM_PROVIDER_CIPHER_XTS_AES_256     "AES-256-XTS"	 /**< hsm provider cipher xts aes 256 */
+    #define HSM_PROVIDER_CIPHER_ECB_SM4         "SM4-ECB"		 /**< hsm provider cipher ecb sm4 */
+    #define HSM_PROVIDER_CIPHER_CBC_SM4         "SM4-CBC"		 /**< hsm provider cipher cbc sm4 */
+    #define HSM_PROVIDER_CIPHER_CTR_SM4         "SM4-CTR"		 /**< hsm provider cipher ctr sm4 */
+    #define HSM_PROVIDER_CIPHER_CFB_SM4         "SM4-CFB"		 /**< hsm provider cipher cfb sm4 */
+    #define HSM_PROVIDER_CIPHER_OFB_SM4         "SM4-OFB"		 /**< hsm provider cipher ofb sm4 */
+    #define HSM_PROVIDER_CIPHER_XTS_SM4         "SM4-XTS"		 /**< hsm provider cipher xts sm4 */
 
 API
 
@@ -2354,22 +2841,22 @@ Algorithm Name
 
 .. code:: c
 
-    #define HSM_PROVIDER_CMAC           "CMAC"	 /**< hsm povider cmac */
-    #define HSM_PROVIDER_CMAC_AES_128   HSM_PROVIDER_CMAC	 /**< hsm povider cmac aes 128 */
-    #define HSM_PROVIDER_CMAC_AES_192   HSM_PROVIDER_CMAC	 /**< hsm povider cmac aes 192 */
-    #define HSM_PROVIDER_CMAC_AES_256   HSM_PROVIDER_CMAC	 /**< hsm povider cmac aes 256 */
-    #define HSM_PROVIDER_CMAC_AES_SM4   "HSM-CMAC-AES-SM4"	 /**< hsm povider aes sm4 */
+    #define HSM_PROVIDER_CMAC           "CMAC"	 /**< hsm provider cmac */
+    #define HSM_PROVIDER_CMAC_AES_128   HSM_PROVIDER_CMAC	 /**< hsm provider cmac aes 128 */
+    #define HSM_PROVIDER_CMAC_AES_192   HSM_PROVIDER_CMAC	 /**< hsm provider cmac aes 192 */
+    #define HSM_PROVIDER_CMAC_AES_256   HSM_PROVIDER_CMAC	 /**< hsm provider cmac aes 256 */
+    #define HSM_PROVIDER_CMAC_AES_SM4   "HSM-CMAC-AES-SM4"	 /**< hsm provider aes sm4 */
 
-    #define HSM_PROVIDER_HMAC              "HMAC"		 /**< hsm povider hmac sha sm3 */
-    #define HSM_PROVIDER_HMAC_SHA224    HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha224 */
-    #define HSM_PROVIDER_HMAC_SHA256    HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha256 */
-    #define HSM_PROVIDER_HMAC_SHA384    HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha384 */
-    #define HSM_PROVIDER_HMAC_SHA512    HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha512 */
-    #define HSM_PROVIDER_HMAC_SHA3_224  HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha3 224 */
-    #define HSM_PROVIDER_HMAC_SHA3_256  HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha3 256*/
-    #define HSM_PROVIDER_HMAC_SHA3_384  HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha3 384*/
-    #define HSM_PROVIDER_HMAC_SHA3_512  HSM_PROVIDER_HMAC	 /**< hsm povider hmac sha3 512*/
-    #define HSM_PROVIDER_HMAC_SM3       HSM_PROVIDER_HMAC    /**< hsm povider hmac sha sm3 */
+    #define HSM_PROVIDER_HMAC              "HMAC"		 /**< hsm provider hmac sha sm3 */
+    #define HSM_PROVIDER_HMAC_SHA224    HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha224 */
+    #define HSM_PROVIDER_HMAC_SHA256    HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha256 */
+    #define HSM_PROVIDER_HMAC_SHA384    HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha384 */
+    #define HSM_PROVIDER_HMAC_SHA512    HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha512 */
+    #define HSM_PROVIDER_HMAC_SHA3_224  HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha3 224 */
+    #define HSM_PROVIDER_HMAC_SHA3_256  HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha3 256*/
+    #define HSM_PROVIDER_HMAC_SHA3_384  HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha3 384*/
+    #define HSM_PROVIDER_HMAC_SHA3_512  HSM_PROVIDER_HMAC	 /**< hsm provider hmac sha3 512*/
+    #define HSM_PROVIDER_HMAC_SM3       HSM_PROVIDER_HMAC    /**< hsm provider hmac sha sm3 */
 
 API
 
@@ -2386,21 +2873,21 @@ Algorithm Name
 
 .. code:: c
 
-    #define HSM_PROV_GCM_AES_128            "AES-128-GCM:id-aes128-GCM"	 /**< hsm povider gcm aes 128 */
-    #define HSM_PROV_GCM_AES_192            "AES-192-GCM:id-aes192-GCM"	 /**< hsm povider gcm aes 192 */
-    #define HSM_PROV_GCM_AES_256            "AES-256-GCM:id-aes256-GCM"	 /**< hsm povider gcm aes 256 */
-    #define HSM_PROVIDER_GCM_AES_128            "AES-128-GCM"	 /**< hsm povider gcm aes 128 */
-    #define HSM_PROVIDER_GCM_AES_192            "AES-192-GCM"	 /**< hsm povider gcm aes 192 */
-    #define HSM_PROVIDER_GCM_AES_256            "AES-256-GCM"	 /**< hsm povider gcm aes 256 */
-    #define HSM_PROVIDER_GCM_AES_SM4            "AES-SM4-GCM"	 /**< hsm povider gcm aes sm4 */
+    #define HSM_PROV_GCM_AES_128            "AES-128-GCM:id-aes128-GCM"	 /**< hsm provider gcm aes 128 */
+    #define HSM_PROV_GCM_AES_192            "AES-192-GCM:id-aes192-GCM"	 /**< hsm provider gcm aes 192 */
+    #define HSM_PROV_GCM_AES_256            "AES-256-GCM:id-aes256-GCM"	 /**< hsm provider gcm aes 256 */
+    #define HSM_PROVIDER_GCM_AES_128            "AES-128-GCM"	 /**< hsm provider gcm aes 128 */
+    #define HSM_PROVIDER_GCM_AES_192            "AES-192-GCM"	 /**< hsm provider gcm aes 192 */
+    #define HSM_PROVIDER_GCM_AES_256            "AES-256-GCM"	 /**< hsm provider gcm aes 256 */
+    #define HSM_PROVIDER_GCM_AES_SM4            "AES-SM4-GCM"	 /**< hsm provider gcm aes sm4 */
 
-    #define HSM_PROV_CCM_AES_128            "AES-128-CCM:id-aes128-CCM"	 /**< hsm povider ccm aes 128 */
-    #define HSM_PROV_CCM_AES_192            "AES-192-CCM:id-aes192-CCM"	 /**< hsm povider ccm aes 192 */
-    #define HSM_PROV_CCM_AES_256            "AES-256-CCM:id-aes256-CCM"	 /**< hsm povider ccm aes 256 */
-    #define HSM_PROVIDER_CCM_AES_128            "AES-128-CCM"	 /**< hsm povider ccm aes 128 */
-    #define HSM_PROVIDER_CCM_AES_192            "AES-192-CCM"	 /**< hsm povider ccm aes 192 */
-    #define HSM_PROVIDER_CCM_AES_256            "AES-256-CCM"	 /**< hsm povider ccm aes 256 */
-    #define HSM_PROVIDER_CCM_AES_SM4            "AES-SM4-CCM"	 /**< hsm povider ccm aes sm4 */
+    #define HSM_PROV_CCM_AES_128            "AES-128-CCM:id-aes128-CCM"	 /**< hsm provider ccm aes 128 */
+    #define HSM_PROV_CCM_AES_192            "AES-192-CCM:id-aes192-CCM"	 /**< hsm provider ccm aes 192 */
+    #define HSM_PROV_CCM_AES_256            "AES-256-CCM:id-aes256-CCM"	 /**< hsm provider ccm aes 256 */
+    #define HSM_PROVIDER_CCM_AES_128            "AES-128-CCM"	 /**< hsm provider ccm aes 128 */
+    #define HSM_PROVIDER_CCM_AES_192            "AES-192-CCM"	 /**< hsm provider ccm aes 192 */
+    #define HSM_PROVIDER_CCM_AES_256            "AES-256-CCM"	 /**< hsm provider ccm aes 256 */
+    #define HSM_PROVIDER_CCM_AES_SM4            "AES-SM4-CCM"	 /**< hsm provider ccm aes sm4 */
 
 API
 
@@ -2426,15 +2913,15 @@ Algorithm Name
 
 .. code:: c
 
-    #define HSM_PROVIDER_ECC_ECDH          "ECDH"	    /**< hsm povider ecc ecdh p256 */
+    #define HSM_PROVIDER_ECC_ECDH          "ECDH"	    /**< hsm provider ecc ecdh p256 */
 
 Group name
 
 .. code:: c
 
-    #define HSM_PROVIDER_ECC_ECDH_P256          "HSM-ECC-ECDH-P256"		 /**< hsm povider ecc ecdh p256 */
-    #define HSM_PROVIDER_ECC_ECDH_P384          "HSM-ECC-ECDH-P384"		 /**< hsm povider ecc ecdh p384 */
-    #define HSM_PROVIDER_ECC_ECDH_P521          "HSM-ECC-ECDH-P521"		 /**< hsm povider ecc ecdh p521 */
+    #define HSM_PROVIDER_ECC_ECDH_P256          "HSM-ECC-ECDH-P256"		 /**< hsm provider ecc ecdh p256 */
+    #define HSM_PROVIDER_ECC_ECDH_P384          "HSM-ECC-ECDH-P384"		 /**< hsm provider ecc ecdh p384 */
+    #define HSM_PROVIDER_ECC_ECDH_P521          "HSM-ECC-ECDH-P521"		 /**< hsm provider ecc ecdh p521 */
 
 API
 
@@ -2451,15 +2938,15 @@ Algorithm Name
 
 .. code:: c
 
-    #define HSM_PROVIDER_ECC_ECDSA         "ECDSA"	    /**< hsm povider ecc ecdsa p256 */
+    #define HSM_PROVIDER_ECC_ECDSA         "ECDSA"	    /**< hsm provider ecc ecdsa p256 */
 
 Group name
 
 .. code:: c
 
-    #define HSM_PROVIDER_ECC_ECDSA_P256         "HSM-ECC-ECDSA-P256"	 /**< hsm povider ecc ecdsa p256 */
-    #define HSM_PROVIDER_ECC_ECDSA_P384         "HSM-ECC-ECDSA-P384"	 /**< hsm povider ecc ecdsa p384 */
-    #define HSM_PROVIDER_ECC_ECDSA_P521         "HSM-ECC-ECDSA-P521"	 /**< hsm povider ecc ecdsa p521 */
+    #define HSM_PROVIDER_ECC_ECDSA_P256         "HSM-ECC-ECDSA-P256"	 /**< hsm provider ecc ecdsa p256 */
+    #define HSM_PROVIDER_ECC_ECDSA_P384         "HSM-ECC-ECDSA-P384"	 /**< hsm provider ecc ecdsa p384 */
+    #define HSM_PROVIDER_ECC_ECDSA_P521         "HSM-ECC-ECDSA-P521"	 /**< hsm provider ecc ecdsa p521 */
 
 API
 
@@ -2486,8 +2973,8 @@ Algorithm Name
 
 .. code:: c
 
-    #define HSM_PROVIDER_ECX_X25519             "X25519"	 /**< hsm povider ecx x25519 */
-    #define HSM_PROVIDER_ECX_X448               "X448"		 /**< hsm povider ecx x448 */
+    #define HSM_PROVIDER_ECX_X25519             "X25519"	 /**< hsm provider ecx x25519 */
+    #define HSM_PROVIDER_ECX_X448               "X448"		 /**< hsm provider ecx x448 */
 
 API
 
@@ -2507,8 +2994,8 @@ Algorithm Name
 
 .. code:: c
 
-    #define HSM_PROVIDER_EDDSA_ED25519          "ED25519"	 /**< hsm povider eddsa ed25519 */
-    #define HSM_PROVIDER_EDDSA_ED448            "ED448"	 /**< hsm povider eddsa ed448 */
+    #define HSM_PROVIDER_EDDSA_ED25519          "ED25519"	 /**< hsm provider eddsa ed25519 */
+    #define HSM_PROVIDER_EDDSA_ED448            "ED448"	 /**< hsm provider eddsa ed448 */
 
 API
 
@@ -2529,7 +3016,7 @@ Algorithm Name
 
 .. code:: c
 
-    #define HSM_PROVIDER_ECC_SM2                "SM2"	         /**< hsm povider ecc sm2 */
+    #define HSM_PROVIDER_ECC_SM2                "SM2"	         /**< hsm provider ecc sm2 */
 
 API
 
@@ -2562,7 +3049,7 @@ Algorithm Name
 
 .. code:: c
 
-    #define HSM_PROVIDER_RSA                    "RSA"			 /**< hsm povider rsa */
+    #define HSM_PROVIDER_RSA                    "RSA"			 /**< hsm provider rsa */
 
 API
 

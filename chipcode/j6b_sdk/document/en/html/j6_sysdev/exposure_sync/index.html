@@ -46,7 +46,7 @@
   
   
   
-    <title>13. exposure_sync</title>
+    <title>13. Exposure Sync</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 13. exposure_sync </span>
+          <span class="md-header-nav__topic"> 13. Exposure Sync </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -289,9 +289,9 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 13. exposure_sync </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 13. Exposure Sync </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">13. exposure_sync</a>
+      <a href="#" class="md-nav__link md-nav__link--active">13. Exposure Sync</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -309,7 +309,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_exposure_sync_usage_qnx_en.html" class="md-nav__link">13.2. LPWM usage</a>
+      <a href="j6_sysdev_exposure_sync_usage_en.html" class="md-nav__link">13.2. LPWM Usage</a>
       
     
     </li></ul>
@@ -349,6 +349,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -377,6 +398,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -445,7 +473,7 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="exposure-sync">
-<h1 id="j6-sysdev-exposure-sync-index--page-root"><span class="section-number">13. </span>exposure_sync<a class="headerlink" href="#j6-sysdev-exposure-sync-index--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-exposure-sync-index--page-root"><span class="section-number">13. </span>Exposure Sync<a class="headerlink" href="#j6-sysdev-exposure-sync-index--page-root" title="Link to this heading">¶</a></h1>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
@@ -454,29 +482,29 @@
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_exposure_sync_introduction_en.html#exposure-synchronization-implementation">13.1.2. Exposure Synchronization Implementation</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html">13.2. LPWM usage</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#hardware-architecture">13.2.1. hardware architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#software-description">13.2.2. Software Description</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#software-architecture">13.2.2.1. software architecture</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#source-code-location">13.2.2.2. source code location</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#dts">13.2.2.3. DTS</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#lpwm-dts-location">13.2.2.3.1. LPWM dts location</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#lpwm-dts-configuration">13.2.2.3.2. LPWM dts configuration</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#lpwm-dts-configuration-instructions">13.2.2.3.3. LPWM dts configuration instructions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html">13.2. LPWM Usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#hardware-architecture">13.2.1. Hardware Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#software-description">13.2.2. Software Description</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#software-architecture">13.2.2.1. Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#code-path">13.2.2.2. Code Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#dts-related">13.2.2.3. DTS Related</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#lpwm-dts-path">13.2.2.3.1. LPWM DTS Path</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#lpwm-dts-configuration">13.2.2.3.2. LPWM DTS Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#lpwm-dts-configuration-description">13.2.2.3.3. LPWM DTS Configuration Description</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#lpwm-user-layer-json-configuration">13.2.2.4. LPWM User Layer JSON Configuration</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#json-parameter-description">13.2.2.4.1. JSON parameter description</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#lpwm-user-layer-json-configuration">13.2.2.4. LPWM User Layer JSON Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#json-parameter-description">13.2.2.4.1. JSON Parameter Description</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#description-of-configuration-calculations">13.2.2.5. Description of configuration calculations</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#period-offset-duty-time">13.2.2.5.1. period/offset/duty_time</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#threshold-adjust-step">13.2.2.5.2. threshold/adjust_step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#configuration-calculation-description">13.2.2.5. Configuration Calculation Description</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#period-offset-duty-time">13.2.2.5.1. period/offset/duty_time</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#threshold-adjust-step">13.2.2.5.2. threshold/adjust_step</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#recommended-configurations">13.2.2.6. Recommended Configurations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#lpwm-trigger-time">13.2.2.7. LPWM trigger time</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_qnx_en.html#lpwm-debug">13.2.2.8. LPWM debug</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#recommended-configuration">13.2.2.6. Recommended Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#lpwm-trigger-time">13.2.2.7. LPWM trigger time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_exposure_sync_usage_en.html#lpwm-debug">13.2.2.8. LPWM debug</a></li>
 </ul>
 </li>
 </ul>
@@ -532,7 +560,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

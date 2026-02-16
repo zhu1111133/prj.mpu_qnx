@@ -60,7 +60,7 @@ static TEEC_Result prepare_tee_session(struct optee_ctx *ctx)
 	res = TEEC_InitializeContext(NULL, &ctx->ctx);
 	if (res != (TEEC_Result)TEEC_SUCCESS) {
 		pr_err("TEEC_InitializeContext failed with code 0x%x\n", res);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 
@@ -241,7 +241,7 @@ int32_t hb_hsm_fw_auth(uint32_t fw_type, uint8_t *signature)
 	res = prepare_tee_session(&ctx);
 	if (res != (TEEC_Result)TEEC_SUCCESS) {
 		pr_err("prepare_tee_session failed with code 0x%x\n", res);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 
@@ -279,7 +279,7 @@ int32_t hb_hsm_fw_recrypt(uint32_t fw_type, uint8_t *fw_buf, uint32_t fw_size)
 	res = prepare_tee_session(&ctx);
 	if (res != (TEEC_Result)TEEC_SUCCESS) {
 		pr_err("prepare_tee_session failed with code 0x%x\n", res);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 

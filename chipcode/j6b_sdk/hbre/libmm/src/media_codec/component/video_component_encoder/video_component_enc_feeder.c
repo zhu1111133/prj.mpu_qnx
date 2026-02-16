@@ -822,7 +822,7 @@ static BOOL VideoEncCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 		return TRUE;
 	}
 
-	VLOG(INFO, "%s[core%02d]%02d Invalid input buffer information: Buffer type=%d, "
+	VLOG(TRACE, "%s[core%02d]%02d Invalid input buffer information: Buffer type=%d, "
 		"Virtual addr=%p, Physical addr=0x%llx, Size=%u.\nThe right buffer information "
 		"should be Buffer type=%d, Virtual addr=0x%llx, Physical addr=0x%llx, Size=%u.\n",
 		FILE_TAG, com->coreIdx, com->instIdx, buffer->type, buffer->vframe_buf.vir_ptr[0],

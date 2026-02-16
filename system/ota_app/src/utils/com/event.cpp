@@ -57,18 +57,21 @@ SeqId Event::setMsgId(Message& msg, const SeqId seqId) const
     return EventManager::setMsgSeqId(msg, seqId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void Event::sendEvent(const DstEventId id, std::unique_ptr<Message>&& msg)
 {
     msg->setSrcId(m_eventInfo.getSrcId());
     EventManager::sendEvent(id, std::move(msg));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void Event::sendEvent(const SeqId seqid, const DstEventId dstId, std::unique_ptr<Message>&& msg) const
 {
     msg->setSrcId(m_eventInfo.getSrcId());
     EventManager::sendEvent(seqid, dstId, std::move(msg));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void Event::sendEvent(std::unique_ptr<Message>&& msg)
 {
     EventQueue<std::unique_ptr<Message>>::send(std::move(msg));

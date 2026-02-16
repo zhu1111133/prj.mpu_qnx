@@ -1925,3 +1925,17 @@ int32_t camera_deserial_debug_add(deserial_info_t *des_if, uint8_t dev_addr)
 	return ret;
 }
 
+int32_t camera_deserial_state_clear(deserial_info_t *des_if, uint32_t link_index)
+{
+	int32_t ret = RET_OK;
+
+	if (des_if == NULL)
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+
+	ret = camera_deserial_dev_state_clear(des_if, link_index);
+
+	return ret;
+}
+
+
+

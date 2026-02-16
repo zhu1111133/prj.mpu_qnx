@@ -556,8 +556,8 @@ void bpu_sched_stop(struct bpu *bpu_dev)
 
 	osal_spin_lock_irqsave(&bpu_dev->sched_spin_lock, &flags);
 	bpu_recovery_work_inited = 0u;
-	ret = osal_timer_stop(&bpu_dev->sched_timer);
 	osal_spin_unlock_irqrestore(&bpu_dev->sched_spin_lock, &flags);
+	ret = osal_timer_stop(&bpu_dev->sched_timer);
 	destroy_workqueue(bpu_recovery_workqueue);
 	if (ret == 0) {
 		osal_pr_debug("del no sched timer\n");

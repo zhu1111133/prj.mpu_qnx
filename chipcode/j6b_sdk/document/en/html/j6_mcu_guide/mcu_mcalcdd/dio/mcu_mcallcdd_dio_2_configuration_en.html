@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.4. </span>DIO User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -357,7 +357,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#container-commonpublishedinfomation" class="md-nav__link">3.4.3.3.3. Container: CommonPublishedInfomation</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#container-commonpublishedinformation" class="md-nav__link">3.4.3.3.3. Container: CommonPublishedInformation</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#parameter-ar-release-major-version" class="md-nav__link">3.4.3.3.3.1. Parameter: Ar Release Major Version</a>
         </li>
@@ -489,7 +489,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -545,7 +545,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -559,7 +559,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -571,6 +571,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -692,7 +699,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#container-commonpublishedinfomation" class="md-nav__link">3.4.3.3.3. Container: CommonPublishedInfomation</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#container-commonpublishedinformation" class="md-nav__link">3.4.3.3.3. Container: CommonPublishedInformation</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#parameter-ar-release-major-version" class="md-nav__link">3.4.3.3.3.1. Parameter: Ar Release Major Version</a>
         </li>
@@ -1933,14 +1940,12 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
 <td><p>–</p></td>
-<td><p>VAR
-IANT-LINK-TIME</p></td>
+<td><p>VARIANT-LINK-TIME</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
@@ -2241,8 +2246,8 @@ Class</strong></p></td>
 </section>
 </section>
 </section>
-<section id="container-commonpublishedinfomation">
-<h3 id="container-commonpublishedinfomation"><span class="section-number">3.4.3.3.3. </span>Container: CommonPublishedInfomation<a class="headerlink" href="#container-commonpublishedinfomation" title="Link to this heading">¶</a></h3>
+<section id="container-commonpublishedinformation">
+<h3 id="container-commonpublishedinformation"><span class="section-number">3.4.3.3.3. </span>Container: CommonPublishedInformation<a class="headerlink" href="#container-commonpublishedinformation" title="Link to this heading">¶</a></h3>
 <section id="parameter-ar-release-major-version">
 <h4 id="parameter-ar-release-major-version"><span class="section-number">3.4.3.3.3.1. </span>Parameter: Ar Release Major Version<a class="headerlink" href="#parameter-ar-release-major-version" title="Link to this heading">¶</a></h4>
 <table>
@@ -2276,7 +2281,7 @@ Class</strong></p></td>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
-<td><p>Ar Release Major Version</p></td>
+<td><p>Ar Release Minor Version</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td><p>Minor version number of AUTOSAR specification on which the driver is based on.</p></td>
@@ -2518,7 +2523,7 @@ Class</strong></p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

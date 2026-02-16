@@ -36,7 +36,7 @@ Input delay refers to the delay of the signal data path from the eMMC card side 
 | HS SDR（50M） | Fixed value(Initial training to obtain configuration and add it to the device tree) | cdns,phy-input-delay-mmc-highspeed |
 | HS DDR（50M） | Fixed value(Initial training to obtain configuration and add it to the device tree) | cdns,phy-input-delay-mmc-ddr       |
 | HS200         | tuning(Initial training to obtain configuration and add it to the device tree) | hs200-tuning-point                 |
-| HS400         | trainng(Initial training to obtain configuration and add it to the device tree) | cdns,phy-dll-delay-strobe          |
+| HS400         | training(Initial training to obtain configuration and add it to the device tree) | cdns,phy-dll-delay-strobe          |
 
 ## Fast Training
 

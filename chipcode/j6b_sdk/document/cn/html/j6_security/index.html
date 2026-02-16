@@ -66,7 +66,7 @@
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="1. 网络安全整体介绍" href="cybersecurity/index.html" />
-    <link rel="prev" title="2.3. 显示输出系统" href="../api/media_api/api_media_display.html" />
+    <link rel="prev" title="1.8. J6X SOC内外部监控机制" href="../j6_safety/stl/j6_safty_stl_monitor.html" />
   
    
 
@@ -228,6 +228,13 @@
     
     
       <a href="../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -653,21 +660,21 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#sbl">7.3. SBL安全启动介绍</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id8">7.3.1. 安全启动条件</a></li>
-<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id9">7.3.2. 安全启动实现</a></li>
+<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id9">7.3.1. 安全启动条件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id10">7.3.2. 安全启动实现</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#spl">7.4. SPL安全启动介绍</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id10">7.4.1. 总体安全启动流程</a></li>
-<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id11">7.4.2. 安全启动条件</a></li>
-<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id13">7.4.3. 安全启动实现</a></li>
-<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id15">7.4.4. 异常处理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id11">7.4.1. 总体安全启动流程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id12">7.4.2. 安全启动条件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id14">7.4.3. 安全启动实现</a></li>
+<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id16">7.4.4. 异常处理</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#uboot">7.5. UBOOT安全启动介绍</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id17">7.5.1. 安全启动条件</a></li>
-<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id19">7.5.2. 安全启动实现</a></li>
-<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id21">7.5.3. 异常处理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id18">7.5.1. 安全启动条件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id20">7.5.2. 安全启动实现</a></li>
+<li class="toctree-l3"><a class="reference internal" href="secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#id22">7.5.3. 异常处理</a></li>
 </ul>
 </li>
 </ul>
@@ -700,7 +707,54 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="provision/index.html">9. provision_tool使用说明</a><ul class="simple">
+<li class="toctree-l1"><a class="reference internal" href="provision/index.html">9. provision_tool使用说明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html">9.1. provision_tool功能简介</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id1">9.1.1. 引言</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id2">9.1.1.1. 简言</a></li>
+<li class="toctree-l4"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id3">9.1.1.2. 名词解释</a></li>
+<li class="toctree-l4"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id4">9.1.1.3. 硬件形态</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id5">9.1.1.3.1. 早期开发形态</a></li>
+<li class="toctree-l5"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id6">9.1.1.3.2. 中期开发形态</a></li>
+<li class="toctree-l5"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id7">9.1.1.3.3. 后期量产形态</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id8">9.1.2. 方案详述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#provision">9.1.2.1. 客户产线provision整体介绍</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id9">9.1.2.1.1. 流程图</a></li>
+<li class="toctree-l5"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id10">9.1.2.1.2. 密钥变化表</a></li>
+<li class="toctree-l5"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#efuse">9.1.2.1.3. efuse烧写</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id11">9.1.2.1.3.1. 方案说明</a></li>
+<li class="toctree-l6"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id12">9.1.2.1.3.2. 客户efuse区域介绍</a></li>
+<li class="toctree-l6"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id13">9.1.2.1.3.3. 客户efuse区域解析工具介绍</a></li>
+<li class="toctree-l6"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#efusekey">9.1.2.1.3.4. 客户efuse中key在产线上机密性保护</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id14">9.1.2.1.4. 重加密</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id15">9.1.2.1.4.1. 方案说明</a></li>
+<li class="toctree-l6"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id16">9.1.2.1.4.2. provision补救方法</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id17">9.1.3. provision_tool指令说明</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#autosense">9.1.3.1. autosense测试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#id18">9.1.3.2. efuse正式烧写</a></li>
+<li class="toctree-l4"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#ifd">9.1.3.3. 升级到IFD生命周期</a></li>
+<li class="toctree-l4"><a class="reference internal" href="provision/j6_security_provision-tool_qnx.html#rpmb">9.1.3.4. RPMB密钥变化</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="provision/j6_security_key_erase_for_chip_returns.html">9.2. j6x 芯片客退流程中的密钥处理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="provision/j6_security_key_erase_for_chip_returns.html#id1">9.2.1. 生成鉴权文件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="provision/j6_security_key_erase_for_chip_returns.html#id2">9.2.2. 密钥擦除</a></li>
+<li class="toctree-l3"><a class="reference internal" href="provision/j6_security_key_erase_for_chip_returns.html#id3">9.2.3. 注意事项</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="lifecycle/index.html">10. Lifecycle介绍</a><ul>
@@ -748,12 +802,11 @@
 <li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#hscp">11.6.2. HSCP</a></li>
 <li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#fpt">11.6.3. FPT</a></li>
 <li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#hsm-fw">11.6.4. HSM_FW</a></li>
-<li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#hsm-rca">11.6.5. HSM_RCA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#keyimage">11.6.6. keyimage</a></li>
-<li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#sbl">11.6.7. SBL</a></li>
-<li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#noria">11.6.8. nor镜像IA签名</a></li>
-<li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#blockkey">11.6.9. block镜像签名验签key</a></li>
-<li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#avbkey">11.6.10. avb镜像签名验签key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#keyimage">11.6.5. keyimage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#sbl">11.6.6. SBL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#noria">11.6.7. nor镜像IA签名</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#blockkey">11.6.8. block镜像签名验签key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#avbkey">11.6.9. avb镜像签名验签key</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="key_manager/j6_key_manager_qnx.html#ota-key">11.7. ota key替换步骤说明</a><ul>
@@ -786,7 +839,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="secure_debug/j6_security_secure_debug_zh_CN_qnx.html#host-secure-debug">15.2. Host Secure Debug鉴权</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="secure_debug/j6_security_secure_debug_zh_CN_qnx.html#id4">15.2.1. 总体方案</a></li>
-<li class="toctree-l3"><a class="reference internal" href="secure_debug/j6_security_secure_debug_zh_CN_qnx.html#lifecycleefusehost-secure-debug">15.2.2. LifeCycle与Efuse对于Host Secure Debug的控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="secure_debug/j6_security_secure_debug_zh_CN_qnx.html#lcefusehost-secure-debug">15.2.2. LC与eFuse对于Host Secure Debug的控制</a></li>
 <li class="toctree-l3"><a class="reference internal" href="secure_debug/j6_security_secure_debug_zh_CN_qnx.html#auth-regauth-ram">15.2.3. auth_reg与auth_ram介绍</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="secure_debug/j6_security_secure_debug_zh_CN_qnx.html#auth-reg">15.2.3.1. auth_reg</a></li>
 <li class="toctree-l4"><a class="reference internal" href="secure_debug/j6_security_secure_debug_zh_CN_qnx.html#auth-ram">15.2.3.2. auth_ram</a></li>
@@ -806,7 +859,7 @@
 <li class="toctree-l3"><a class="reference internal" href="secure_debug/j6_security_secure_debug_zh_CN_qnx.html#support-apdp-perm">15.3.3. 已经支持的权限控制</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="secure_debug/j6_security_secure_debug_zh_CN_qnx.html#debugefuse-bit">15.4. Debug使用的Efuse bit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="secure_debug/j6_security_secure_debug_zh_CN_qnx.html#debugefuse-bit">15.4. Debug使用的eFuse bit</a></li>
 </ul>
 </li>
 </ul>
@@ -823,7 +876,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../api/media_api/api_media_display.html" title="2.3. 显示输出系统"
+            <a href="../j6_safety/stl/j6_safty_stl_monitor.html" title="1.8. J6X SOC内外部监控机制"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -832,7 +885,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">2.3. </span>显示输出系统 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.8. </span>J6X SOC内外部监控机制 </span>
               </div>
             </a>
           

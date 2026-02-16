@@ -26,3 +26,6 @@ J6X系统软件开发手册
    ./log/index.rst
    ./initrc/index.rst
    ./board_id/index.rst
+   ./power/index.rst
+   ./recovery_mode/index.rst
+   ./kdump/index.rst

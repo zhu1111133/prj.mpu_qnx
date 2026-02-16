@@ -64,15 +64,10 @@ int32_t hb_ipcfhal_getchan_byjson(const char *name,
 
 	memcpy((void *)channel, (void *)&tmp_channel, sizeof(tmp_channel));
 
-	IPCF_HAL_LOGINFO("config: %s\n", config_num);
-	IPCF_HAL_LOGINFO("name: %s\n", channel->name);
-	IPCF_HAL_LOGINFO("instance: %d\n", channel->instance);
-	IPCF_HAL_LOGINFO("channel id: %d\n", channel->id);
-	IPCF_HAL_LOGINFO("pkg_size_max: %d\n", channel->ipcf_hal.pkg_size_max);
-	IPCF_HAL_LOGINFO("fifo_size: %d\n", channel->fifo_size);
-	IPCF_HAL_LOGINFO("fifo_type: %d\n", channel->fifo_type);
-	IPCF_HAL_LOGINFO("dev: %s\n", channel->ipcf_dev.dev_path);
-
+	IPCF_HAL_LOGINFO("config:%s name:%s instance:%d channel id:%d\n",
+		config_num, channel->name, channel->instance, channel->id);
+	IPCF_HAL_LOGINFO("\tpkg_size_max:%d fifo_size:%d fifo_type:%d dev:%s\n",
+		channel->ipcf_hal.pkg_size_max, channel->fifo_size, channel->fifo_type, channel->ipcf_dev.dev_path);
 	return channel->id;
 }
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
@@ -174,6 +169,58 @@ int32_t hb_ipcfhal_config(ipcfhal_chan_t *channel)
 	channel->ipcf_hal.vaild_state = true;
 	IPCF_HAL_LOGINFO("[%d][%d] %s config success.\n",
 		channel->instance, channel->id, channel->name);
+
+	return ret;
+}
+
+int32_t ipcfhal_channel_sendv(struct ipcf_bufv *bufv, uint32_t bufv_num, ipcfhal_chan_t *channel)
+{
+	int32_t ret = IPCF_HAL_E_OK;
+	struct ipcf_txinfo_t tx_info;
+
+	memset(&tx_info, 0, sizeof(tx_info));
+	if (channel == NULL) {
+		IPCF_HAL_LOGERR("send fail, invalid param.\n");
+
+		return -IPCF_HAL_E_NOK;
+	}
+
+	if ((channel->instance < 0) ||
+		(channel->id < IPCFHAL_CHANNEL_CONFIG_MIN) ||
+		(strlen(channel->name)) == 0U) {
+		IPCF_HAL_LOGERR("[%d][%d] %s info error, send failed.\n",
+				channel->instance, channel->id, channel->name);
+
+		return -IPCF_HAL_E_NOK;
+	}
+
+	if (!channel->ipcf_hal.init_state) {
+		IPCF_HAL_LOGERR("[%d][%d] %s not init but send.\n",
+				channel->instance, channel->id, channel->name);
+
+		return -IPCF_HAL_E_UNINIT;
+	}
+
+	if (!channel->ipcf_hal.vaild_state) {
+		IPCF_HAL_LOGERR("[%d][%d] %s not config but send.\n",
+				channel->instance, channel->id, channel->name);
+
+		return -IPCF_HAL_E_UNINIT;
+	}
+
+	ret = ipcfhal_sendv(channel->instance, channel->id, bufv, bufv_num);
+	if (ret < 0) {
+		if (ret == -EINVAL)
+			ret = -IPCF_HAL_E_PARAM_INVALID;
+		else if (ret == -EAGAIN)
+			ret = -IPCF_HAL_E_CHANNEL_INVALID;
+		else if (ret == -EOVERFLOW)
+			ret = -IPCF_HAL_E_BUFFER_OVERFLOW;
+		else if (ret == -EBADE)
+			ret = -IPCF_HAL_E_TIMEOUT;
+		else
+			ret = -IPCF_HAL_E_NOK;
+	}
 
 	return ret;
 }

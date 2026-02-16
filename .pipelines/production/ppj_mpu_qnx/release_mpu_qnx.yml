@@ -205,39 +205,6 @@ stages:
             displayName: 'Prepare fvg4 build result for artifact upload'
 
           - script: |
-               echo "Starting the ppj_fvg4_4GB build process..."
-               ./build.sh -P ppj_fvg4 -s ${{parameters.sw_release_version}} -b 4GB
-            displayName: 'Execute ppj_fvg4_4GB build script'
-            env:
-              TERM: xterm-256color
-              TERMINFO: /etc/terminfo
-
-          - script: |
-              mkdir -p $(Build.ArtifactStagingDirectory)/ppj_fvg4_4GB_output
-              OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/ppj_fvg4_4GB_output"
-              BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
-
-              echo "Checking if BUILD_OUTPUT exists: $BUILD_OUTPUT"
-              ls -lah "$(dirname "$BUILD_OUTPUT")"  # List parent directory for debugging
-
-              if [ ! -d "$BUILD_OUTPUT" ]; then
-                  echo "Error: BUILD_OUTPUT directory does not exist."
-                  exit 1
-              fi
-
-              mkdir -p "$OUTPUT_DIR/img_packages"
-              mkdir -p "$OUTPUT_DIR/xmodem_tools"
-              cp -R "$BUILD_OUTPUT/img_packages"/* "$OUTPUT_DIR/img_packages"
-              cp -R "$BUILD_OUTPUT/xmodem_tools"/* "$OUTPUT_DIR/xmodem_tools"
-              echo "Creating tar archive..."
-              tar --warning=no-file-changed -czf "ppj_fvg4_${{parameters.sw_release_version}}_B1_output.tar.gz" -C "$OUTPUT_DIR" .
-
-              mv ppj_fvg4_${{parameters.sw_release_version}}_B1_output.tar.gz "$(Build.ArtifactStagingDirectory)/ppj_fvg4_${{parameters.sw_release_version}}_B1_output.tar.gz"
-
-              rm -rf "$OUTPUT_DIR"/*
-            displayName: 'Prepare ppj_fvg4_B1 build result for artifact upload'
-
-          - script: |
               echo "Installing JFrog CLI..."
               curl -fL https://install-cli.jfrog.io | sh
             displayName: "Install JFrog CLI"

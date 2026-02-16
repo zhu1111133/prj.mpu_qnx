@@ -136,7 +136,7 @@ gmac_config：gmac算法参数，包含算法类型、iv、key等，参考 :ref:
 
 [IN] message：数据地址
 
-[IN] msg_len：数据长度，单位为字节，最长为16384，单位为字节
+[IN] msg_len：数据长度，最长为16384，单位为字节
 
 [OUT] mac：gmac值的输出地址
 
@@ -559,8 +559,8 @@ SecureStorage API
       2 从RPMB读出后，注入二级kek密文encryptedAesKey及二级kek明文签名aesKeySign进入tee :key_st_type= 0xa = 0b1010，需要使用security_pri_key(rsa2048私钥)解密，使用客户公钥验证明文签名.
       3 从RPMB读出后，注入CMAC_AES_Key:key_st_type=0xc=0b1100，需要tee使用二级 KEK解密，使用客户公钥验证明文签名.
       4 从RPMB读出后，注入IOT密钥：key_st_type=0xc=0b1100，需要tee使用二级 KEK解密，使用客户公钥验证明文签名.
-      5 从RPMB读出后，注入TEE新生密钥Encrypt_AES_Key：key_st_type==0x1=0b0001，需要tee使用J5 KEK解密
-      6 从RPMB读出后，注入TEE新生密钥Reset_AES_Key：key_st_type==0x1=0b0001,需要tee使用J5 KEK解密
+      5 从RPMB读出后，注入TEE新生密钥Encrypt_AES_Key：key_st_type==0x1=0b0001，需要tee使用J6X KEK解密
+      6 从RPMB读出后，注入TEE新生密钥Reset_AES_Key：key_st_type==0x1=0b0001,需要tee使用J6X KEK解密
       */
       uint32_t	key_st_type;	/**< key store type, need to decrypt by which key
                   * range:[0,31]; default:0
@@ -585,7 +585,7 @@ SecureStorage API
                         */
 
             /* 选择的hash类型 参考 hb_persist_hash_type */
-            uint32_t	hash;		/**< data degist used hash
+            uint32_t	hash;		/**< data digest used hash
                         * range:[1,2]; default: 1
                         */
          };
@@ -1469,7 +1469,7 @@ int64_t hb_st_key_init(const char \*main_prefix, const char \*backup_prefix);
 
 - [IN] main_prefix：安全存储主文件储存的文件前缀
 
-- [IN] backup_prefix:安全存储主备份储存的文件前缀
+- [IN] backup_prefix：安全存储主备份储存的文件前缀
 
 ..
 
@@ -1832,9 +1832,9 @@ int64_t hb_persist_encrypt_data(int32_t fd, hb_persist_meta_data \*persistdata);
 
 【参数描述】
 
-- [IN] fd:与安全存储服务建立起来的连接
+- [IN] fd：与安全存储服务建立起来的连接
 
-- [INOUT] persistdata:需要加密的文件信息，以及纯加密时的加密结果
+- [INOUT] persistdata：需要加密的文件信息，以及纯加密时的加密结果
 
 ..
 
@@ -1876,9 +1876,9 @@ int64_t hb_persist_decrypt_data(int32_t fd, hb_persist_meta_data \*persistdata);
 
 【参数描述】
 
-- [IN] fd:与安全存储服务建立起来的连接
+- [IN] fd：与安全存储服务建立起来的连接
 
-- [INOUT] persistdata:需要解密的文件信息，以及解密结果。
+- [INOUT] persistdata：需要解密的文件信息，以及解密结果。
 
 ..
 
@@ -1920,9 +1920,9 @@ int64_t hb_persist_delete_data(int32_t fd, const char \*file_name);
 
 【参数描述】
 
-- [IN] fd:与安全存储服务建立起来的连接
+- [IN] fd：与安全存储服务建立起来的连接
 
-- [INOUT] file_name:需要删除的文件名称。
+- [INOUT] file_name：需要删除的文件名称。
 
 ..
 
@@ -1964,11 +1964,11 @@ int64_t hb_persist_delete_data_full(int32_t fd, const char \*file_name, hb_persi
 
 【参数描述】
 
-- [IN] fd:与安全存储服务建立起来的连接。
+- [IN] fd：与安全存储服务建立起来的连接。
 
-- [INOUT] file_name:需要删除的文件名称。
+- [INOUT] file_name：需要删除的文件名称。
 
-- [IN] persistdata:需要删除的文件信息。
+- [IN] persistdata：需要删除的文件信息。
 
 ..
 
@@ -2011,7 +2011,7 @@ int64_t hb_persist_unregister(int32_t fd);
 
 【参数描述】
 
-- [IN] fd:与安全存储服务建立起来的连接
+- [IN] fd：与安全存储服务建立起来的连接
 
 ..
 

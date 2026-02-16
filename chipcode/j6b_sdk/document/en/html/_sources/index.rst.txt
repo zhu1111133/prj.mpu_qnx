@@ -15,6 +15,7 @@ This document applies to the Journey(R) 6 series chips and applies to the J6B pr
     j6_media_debug/index
     j6_mcu_guide/index
     api/index
+    j6_safety/index
     j6_security/index
     vdsp/index
     pc_tools/index

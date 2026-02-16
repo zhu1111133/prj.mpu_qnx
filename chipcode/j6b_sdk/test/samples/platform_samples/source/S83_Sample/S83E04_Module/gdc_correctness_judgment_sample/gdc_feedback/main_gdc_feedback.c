@@ -26,62 +26,106 @@ static void get_exit_signal(int signal) {
 
 static int gdc_cfg_bin_gen(const char *layout_file, char* config_file, void **cfg_buf, uint64_t *config_size)
 {
-	int ret = 0;
-	window_t* windows = NULL;
-	uint32_t  wnd_num = 0;
-	param_t gdc_param;
+    int ret = 0;
+    window_t* windows = NULL;
+    uint32_t  wnd_num = 0;
+    int32_t json_sz = 0;
+    char* json = NULL;
+    FILE* file = NULL;
+    param_t gdc_param = {0};
 
-	FILE* f = fopen(layout_file, "r");
-	if (!f) {
-		gdc_print_err("Can't open transfo para file %s\n", layout_file);
-		return -1;
-	}
+    if (layout_file == NULL || config_file == NULL || cfg_buf == NULL || config_size == NULL) {
+        gdc_print_err("Invalid parameter: layout_file(%p), config_file(%p), cfg_buf(%p), config_size(%p),\n",
+                      layout_file, config_file, cfg_buf, config_size);
+        return -1;
+    }
 
-	fseek(f, 0, SEEK_END);
-	size_t json_sz = ftell(f);
-	char* json = (char*)malloc(json_sz+1);  // NOLINT
-	rewind(f);
-	json[fread(json, sizeof(char), json_sz, f)] = 0;
-	fclose(f);
-	memset(&gdc_param, 0, sizeof(gdc_param));
+    file = fopen(layout_file, "r");
+    if (!file) {
+        gdc_print_err("Can't open gdc layout file %s\n", layout_file);
+        return -1;
+    }
 
-	if (gdc_parse_json(json, &gdc_param, &windows, &wnd_num)) {
-	    gdc_print_err("ERROR: Can't process json\n");
-	    gdc_parse_json_clean(&windows, wnd_num);
-	    return -1;
-	}
+    ret = fseek(file, 0, SEEK_END);
+    if (ret != 0) {
+        gdc_print_err("fseek failed with return value %d\n", ret);
+        ret = -1;
+        goto clean;
+    }
 
-	free(json);
-	json = NULL;
+    json_sz = ftell(file);
+    if (json_sz < 0) {
+        gdc_print_err("ftell failed with return value %d\n", json_sz);
+        ret = -1;
+        goto clean;
+    }
 
-	if(gdc_param.format == FMT_UNKNOWN) {
-	    gdc_print_err("Can't process json: unknown frame format.\n");
-	    gdc_parse_json_clean(&windows, wnd_num);
-	    return -1;
-	}
+    json = (char*)calloc(sizeof(char),json_sz + 1);
+    if (json == NULL) {
+        gdc_print_err("No enough space for %d\n", json_sz);
+        ret = -1;
+        goto clean;
+    }
 
-	if(wnd_num == 0) {
-	    gdc_print_err("Warning: no windows are specified.\n");
-	    gdc_parse_json_clean(&windows, wnd_num);
-	    return -1;
-	}
+    rewind(file);
 
-	ret = hb_vio_gen_gdc_cfg(&gdc_param,
-							windows,
-							wnd_num,
-							cfg_buf,
-							config_size);
+    if (json_sz != fread(json, sizeof(char), json_sz, file)) {
+        ret = -1;
+        goto clean;
+    }
 
-	if (ret == 0 && config_file != NULL) {
-		FILE *f = fopen(config_file, "wb");
-		if (f != NULL) {
-			fwrite(*cfg_buf, sizeof(char), *config_size, f);
-			fclose(f);
-		}
-	}
-	gdc_print_info("gdc gen cfg_buf %p, size %lu \n", *cfg_buf, *config_size);
-	gdc_parse_json_clean(&windows, wnd_num);
-	return ret;
+    fclose(file);
+    file = NULL;
+
+    if (gdc_parse_json(json, &gdc_param, &windows, &wnd_num)) {
+        gdc_print_err("ERROR: Can't process json\n");
+        ret = -1;
+        goto clean;
+    }
+
+    if(gdc_param.format == FMT_UNKNOWN) {
+        gdc_print_err("Can't process json: unknown frame format.\n");
+        ret = -1;
+        goto clean;
+    }
+
+    if(wnd_num == 0) {
+        gdc_print_err("Warning: no windows are specified.\n");
+        ret = -1;
+        goto clean;
+    }
+
+    ret = hb_vio_gen_gdc_cfg(&gdc_param,
+                            windows,
+                            wnd_num,
+                            cfg_buf,
+                            config_size);
+    if (ret != 0) {
+        gdc_print_err("hb_vio_gen_gdc_cfg failed with returned value %d.\n", ret);
+        ret = -1;
+        goto clean;
+    }
+
+    file = fopen(config_file, "wb");
+    if (file == NULL) {
+        gdc_print_err("fopen %s file failed.\n", config_file);
+        ret = -1;
+        goto clean;
+    }
+
+    fwrite(*cfg_buf, sizeof(char), *config_size, file);
+
+    gdc_print_info("gdc gen cfg_buf %p, size %lu \n", *cfg_buf, *config_size);
+
+clean:
+    if (file)
+        fclose(file);
+    if (json)
+        free(json);
+    if (windows)
+        gdc_parse_json_clean(&windows, wnd_num);
+
+    return ret;
 }
 
 static int gdc_cfg_bin_update(uint32_t pipe_id, const char *layout_file)

@@ -146,6 +146,8 @@ source "drivers/watchdog/Kconfig"
 
 source "drivers/xen/Kconfig"
 
+source "drivers/last_log/Kconfig"
+
 source "drivers/hobot/Kconfig"
 
 config PHYS_TO_BUS

@@ -17,6 +17,8 @@ Example：PortGeneral
 .. image:: media/image2.png
     :align: center
 
+.. _section-port_integration:
+
 Example：Step to configure a pin
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 点击PortContainer界面，在此可建立多个PortContainer，对不同类型的引脚进行分类。

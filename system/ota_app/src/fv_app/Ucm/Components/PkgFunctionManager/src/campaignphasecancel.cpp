@@ -38,6 +38,7 @@ CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& 
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseCancel";
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -67,6 +68,7 @@ PhaseId CampaignPhaseCancel::changeSts(const CampaignPhaseCancel::StsId stsId)
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::updateFinish(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */

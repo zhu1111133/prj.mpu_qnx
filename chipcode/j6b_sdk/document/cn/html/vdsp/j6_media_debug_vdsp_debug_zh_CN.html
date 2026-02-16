@@ -235,6 +235,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -430,12 +437,12 @@
 </pre></div>
 </div>
 <p>当没有串口可用的情况下，用户可通过ssh登录板子，后台默认会启动hrut_remoteproc_log服务：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#J6X VDSP0 默认开机执行的启动命令，日志保存路径：/log/dsp0/message</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#hrut_remoteproc_log --help 可以查看参数含义和使用说明</span>
+<span class="c1">#J6X VDSP0 默认开机执行的启动命令，日志保存路径：/log/dsp0/message</span>
 hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/sys/class/remoteproc/remoteproc1/log<span class="w"> </span>-f<span class="w"> </span>/log/dsp0/message<span class="w"> </span>-r<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-n<span class="w"> </span><span class="m">200</span>
 </pre></div>
 </div>
-<p>VDSP FW的日志会写入Share
-memory中，由CPU侧log服务进程存入文件系统中。因此用户可查看以下路径下的文件查看日志，但是需要注意的是这里的日志并不是实时的。</p>
+<p>VDSP FW的日志会写入共享内存中，由CPU侧log服务进程存入文件系统中。因此用户可查看以下路径下的文件查看日志，但是需要注意的是这里的日志并不是实时的。</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#J6X VDSP0的日志路径：</span>
 /log/dsp0/message,
 /log/dsp0/archive/
@@ -487,18 +494,16 @@ hb_enable_coredump<span class="o">()</span><span class="p">;</span>
 /*<span class="w">  </span>Reserved<span class="w"> </span><span class="m">9</span>-15<span class="w">  </span>*/
 </pre></div>
 </div>
-<p>不应在 VQ8 上为异常原因 4（调试异常）/5（SYSCALL 异常）/8（协处理器异常）注册异常处理程序，为系统预留使用。
+<p>不应在 V130 上为异常原因 4（调试异常）/5（SYSCALL 异常）/8（协处理器异常）注册异常处理程序，为系统预留使用。
 需要注意的是：9-15 为预留类型，也需要略过不注册。</p>
 <p>离线调试方法如下：
-VDSP发生coredump时，Acore会把VDSP所有可能使用的memory空间(iram/dram0/dram1/reserved
-ddr)全部写入指定的文件系统中，路径如下：</p>
+VDSP发生coredump时，Acore会把VDSP所有可能使用的memory空间(dram0/dram1/reserved
+ddr)全部写入指定的文件系统中，路径如下：（V130 没有iram， 可以忽略）</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#vdsp0</span>
-/log/coredump/
-<span class="c1">#vdsp1</span>
 /log/coredump/
 </pre></div>
 </div>
-<p>新建restore.script.sh脚本，4个memory
+<p>新建restore.script.sh脚本，将memory
 dump文件的路径根据实际项目的存放路径设置，把获得到的CPU寄存器复制到该脚本对应处，如下所示：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>import<span class="w"> </span>thread_aware_rtos
 python<span class="w"> </span>thread_aware_rtos.k.rtos_support.dump_analysis_mode<span class="w"> </span><span class="o">=</span><span class="w"> </span>True
@@ -506,9 +511,8 @@ b<span class="w"> </span>main
 run
 
 restore<span class="w"> </span>vdsp0_ddr_1970-01-07-00-31-06.hex<span class="w"> </span>binary<span class="w"> </span>0xB2400000
-restore<span class="w"> </span>vdsp0_dram0_1970-01-07-00-31-06.hex<span class="w"> </span>binary<span class="w"> </span>0x23080000
+restore<span class="w"> </span>vdsp0_dram0_1970-01-07-00-31-06.hex<span class="w"> </span>binary<span class="w"> </span>0x23000000
 restore<span class="w"> </span>vdsp0_dram1_1970-01-07-00-31-06.hex<span class="w"> </span>binary<span class="w"> </span>0x23080000
-restore<span class="w"> </span>vdsp0_iram_1970-01-07-00-31-06.hex<span class="w"> </span>binary<span class="w"> </span>0x23000000
 
 <span class="nb">set</span><span class="w"> </span><span class="nv">$ar0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb2432d4e
 <span class="nb">set</span><span class="w"> </span><span class="nv">$ar1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e9a0
@@ -553,7 +557,6 @@ python<span class="w"> </span>thread_aware_rtos.k.rtos_support.XOS_initialized<s
 <p>打开xt-gdb命令行(xplorer或者命令行模式均可)，按照顺序执行如下操作：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>xt-gdb<span class="w"> </span>vdsp0<span class="w"> </span><span class="o">(</span>可执行文件的目标文件<span class="o">)</span>
 <span class="o">(</span>xt-gdb<span class="o">)</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="nb">source</span><span class="w"> </span>restore.script.sh
-<span class="o">(</span>xt-gdb<span class="o">)</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>run
 ctrl+c<span class="w"> </span>//取消运行
 <span class="o">(</span>xt-gdb<span class="o">)</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>stepi
 <span class="o">(</span>xt-gdb<span class="o">)</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>info<span class="w"> </span>threads

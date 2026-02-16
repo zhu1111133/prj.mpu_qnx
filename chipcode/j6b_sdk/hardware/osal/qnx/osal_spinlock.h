@@ -9,7 +9,7 @@
 #include "osal_debug.h"
 
 typedef pthread_mutex_t osal_spinlock_t;
-typedef pthread_mutex_t osal_raw_spinlock_t;
+typedef intrspin_t osal_raw_spinlock_t;
 
 /**
  * @brief initialize a spin lock
@@ -25,6 +25,21 @@ static inline void osal_spin_init(osal_spinlock_t *lock)
 		osal_pr_err("osal_spin_init failed, lock: %p, ret: %d\n", lock, ret);
 	}
 }
+
+/**
+ * @brief destroy a spin lock
+ *
+ * @param[in] lock: the spinlock instance to be destroyed
+ */
+static inline void osal_spin_destroy(osal_spinlock_t *lock)
+{
+	int ret;
+	ret = pthread_mutex_destroy((pthread_mutex_t *)lock);
+	if (ret != EOK) {
+		osal_pr_err("osal_spin_destroy failed, ret: %d\n", ret);
+	}
+}
+
 
 /**
  * @brief lock a spinlock, busyloop if the lock is on contention

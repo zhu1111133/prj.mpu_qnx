@@ -853,6 +853,11 @@ void acamera_isp_ctx_process_interrupt(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr
 				isp_dump_context(acamera_isp_ctx_ptr->hw_id, acamera_isp_ctx_ptr->slot_id, ACAMERA_IRQ_BE_FRAME_END);
 			}
 
+			//for reset iridix stat
+			if (acamera_isp_ctx_ptr->mcbe_fusa_occured == 0) {
+				memcpy((void*)acamera_isp_ctx_ptr->settings.cmda_iridix, acamera_isp_ctx_ptr->settings.virt_isp_base, 0x2000);
+			}
+
 			// isp_frame_done(p_hw_ctx->hw_id, acamera_isp_ctx_ptr->slot_id, 0);
 			acamera_isp_ctx_fsm_isphw_frame_end(acamera_isp_ctx_ptr);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB

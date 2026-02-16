@@ -1,7 +1,7 @@
 MPU功能集成指导
 =======================
 
-MPU功能是属于ARM R52上的功能，具体的功能细节可以参考ARM R52 technical reference manual文档的MPU章节。这里主要说明一下在MPU的使用需要注意的地方。
+MPU功能是属于ARM R52上的功能，具体的功能细节可以参考ARM R52 technical reference manual文档的MPU章节。这里主要说明一下MPU使用的注意事项。
 
 基础信息
 ~~~~~~~~~~~~~~
@@ -14,7 +14,7 @@ MPU功能是属于ARM R52上的功能，具体的功能细节可以参考ARM R52
 
 4. 每个region的范围最小有64bytes。
 
-5. MPU相关寄存器说明可以参考ARM文档，汇编的操作可以参考：:ref:`MPU相关寄存器 <MPU相关寄存器>` 里的说明。
+5. MPU相关寄存器说明可以参考ARM文档，汇编的操作可以参考：:ref:`Cache/MPU使用说明 <MPU相关寄存器>` 里的说明。
 
 MPU API使用说明
 ~~~~~~~~~~~~~~~~

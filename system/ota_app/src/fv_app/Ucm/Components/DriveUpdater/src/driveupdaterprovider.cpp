@@ -63,12 +63,14 @@ DriveUpdaterProvider::DriveUpdaterProvider(ComponentParameterRef& paraRef, Event
     // registerEventCallback(MsgId::kVmStateDeinit, std::bind(&DriveUpdaterProvider::vmStateDeinit, this, std::placeholders::_1));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::start()
 {
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::stop()
 {
     stopUpgradeThread();
@@ -86,6 +88,7 @@ void DriveUpdaterProvider::stopUpgradeThread()
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
 {
     const FuncStartUpdatingReq* const rmsg = dynamic_cast<FuncStartUpdatingReq*>(&msg);
@@ -193,6 +196,7 @@ void DriveUpdaterProvider::notifyProgress()
     getEvent().sendEvent(swupdate::com::kNewSeqId, EventId::EventUcmProvider, std::make_unique<UcmUpgradeResultNotify>(result, errorCode, progress));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::fmStartActivating(Message& msg)
 {
     STUB;
@@ -237,6 +241,7 @@ void DriveUpdaterProvider::fmStartActivating(Message& msg)
     getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(resMsg));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::fmStartFinishing(Message& msg)
 {
     STUB;
@@ -288,6 +293,7 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
 }
 
 // revert the processing of software package by cloning active software to inactive software
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::fmRevert(Message& msg)
 {
     STUB;
@@ -314,6 +320,9 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
             SeqId seqId = rmsg->getSeqId();
             Thread([this, seqId, artifactType]() {
                 bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("revert");
+                // add this delay for slog2 finish logging
+                std::this_thread::sleep_for(std::chrono::seconds(2));
+                Log_Info(m_paraRef.log) << "wait 2s, start revert";
                 removeInactiveBootChainUnavailableFileIfExists();
                 Bool rs = m_driveUpdate.revert();
                 if (!rs) {
@@ -338,6 +347,7 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
 }
 
 // rollback the action of activating boot chain(fmStartActivating)
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::fmRollback(Message& msg)
 {
     STUB;
@@ -422,7 +432,13 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
         Log_Warn(m_paraRef.log) << "failed to create path for " << flagFile;
         return;
     }
-    std::ofstream fs(flagFile.c_str(), std::ofstream::out | std::ofstream::trunc);
+    std::ofstream fs;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    fs.open(flagFile.c_str(), std::ofstream::out | std::ofstream::trunc);
+    if(!fs.is_open()){
+        Log_Error(m_paraRef.log) << "Failed to open flag file";
+        return;
+    }
     fs << inactiveBootChain;
     fs.close();
 }

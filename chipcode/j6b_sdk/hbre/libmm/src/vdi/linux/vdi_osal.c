@@ -619,7 +619,7 @@ osal_sem_t osal_sem_init(Uint32 count)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	semaphore = (sem_t*)osal_malloc(sizeof(sem_t));
 	if (sem_init(semaphore, 0, count) < 0) {
-		VLOG(INFO, "<%s:%d> Failed to sem_init\n", __FUNCTION__, __LINE__);
+		VLOG(ERR, "<%s:%d> Failed to sem_init\n", __FUNCTION__, __LINE__);
 		osal_free(semaphore);
 		semaphore = NULL;
 	}

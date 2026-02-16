@@ -1005,6 +1005,13 @@ uint32_t rpmb_process_request(void *req, size_t req_size, void *rsp,
 	return res;
 #endif /* __QNX__ */
 #endif /*RPMB_UFS_SUPPORT*/
+
+#if defined(RPMB_EMMC_SUPPORT) && defined(__QNX__)
+	tee_supp_mutex_lock(&rpmb_mutex);
+	res = qnx_emmc_rpmb_process_request_unlocked(req, req_size, rsp, rsp_size);
+	tee_supp_mutex_unlock(&rpmb_mutex);
+	return res;
+#endif /*RPMB_EMMC_SUPPORT*/
 #endif /* RPMB_EMU */
 	tee_supp_mutex_lock(&rpmb_mutex);
 	res = rpmb_process_request_unlocked(req, req_size, rsp, rsp_size);

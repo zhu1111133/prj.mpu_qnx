@@ -22,54 +22,10 @@ parameters:
   default: 'none'
 
 steps:
-  # ----------------------------------------------------------------------
-  # Download Version Artifact
-  # Optimized Condition: Runs if (Upload OR Download is needed) AND (No manual version)
-  # ----------------------------------------------------------------------
-  - download: release_pipeline
-    artifact: VersionInfo
-    displayName: 'Fetch release version from upstream pipeline artifact'
-    condition: eq('${{ parameters.RELEASE_VERSION }}', 'none')
+  - template: /.pipelines/lib/sofa/jobs/utils/detect_release_version.yml
+    parameters:
+      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
 
-  - script: |
-      echo "⬇️ Downloaded files:"
-      ls -R $(Pipeline.Workspace)
-      cat $(Pipeline.Workspace)/release_pipeline/VersionInfo/version.txt
-    displayName: 'Verify downloaded version.txt'
-    condition: eq('${{ parameters.RELEASE_VERSION }}', 'none')
-
-  # ----------------------------------------------------------------------
-  # Set Release Version Variable
-  # Optimized Condition: Runs if Upload OR Download is needed
-  # ----------------------------------------------------------------------
-  - bash: |
-      set -e
-      echo "📝 Determining RELEASE_VERSION..."
-
-      MANUAL_VERSION="${{ parameters.RELEASE_VERSION }}"
-
-      if [ "$MANUAL_VERSION" != "none" ]; then
-          echo "🔹 Manual RELEASE_VERSION provided: $MANUAL_VERSION"
-          FINAL_VERSION="$MANUAL_VERSION"
-      else
-          echo "🔹 No manual version provided. Reading from downloaded artifact..."
-          FILE_PATH="$(Pipeline.Workspace)/release_pipeline/VersionInfo/version.txt"
-
-          if [ -f "$FILE_PATH" ]; then
-              FINAL_VERSION=$(cat "$FILE_PATH")
-          else
-              echo "##vso[task.logissue type=error]❌ ERROR: version.txt not found and no manual version provided."
-              exit 1
-          fi
-      fi
-
-      echo "✅ Setting Pipeline Variable RELEASE_VERSION = $FINAL_VERSION"
-      echo "##vso[task.setvariable variable=RELEASE_VERSION]$FINAL_VERSION"
-    displayName: 'Set RELEASE_VERSION for Artifactory operations'
-
-  # ----------------------------------------------------------------------
-  # Wildcard Download and Extract
-  # ----------------------------------------------------------------------
   - bash: |
       set -e
 
@@ -79,7 +35,7 @@ steps:
       # Check if branch is develop OR starts with refs/heads/release/
       if [[ "$BRANCH_NAME" == "refs/heads/develop" || "$BRANCH_NAME" =~ ^refs/heads/release/ ]]; then
           echo "✅ Match found (develop/release). Using Release Path."
-          BASE_PATH_INPUT="$(artifactory_release_base_path)"
+          BASE_PATH_INPUT="$(artifactory_dev_base_path)"
       else
           echo "ℹ️ No match. Using Temp/Dev Path."
           BASE_PATH_INPUT="$(artifactory_temp_base_path)"

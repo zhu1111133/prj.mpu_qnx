@@ -61,7 +61,7 @@ sysfs调试节点(Acore侧)
 statistic 调试节点
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-打印统计的通信信息，包括send_frame_count, recv_frame_count, recv_frame_count等。
+打印统计的通信信息，包括send_frame_count, recv_frame_count等。
 
 【节点路径】
 
@@ -75,7 +75,7 @@ statistic 调试节点
 .. code:: bash
 
 	#统计服务通道接收&发送的count
-	#打印dcore0_rpmsg_op信息的统计，包括
+	#打印dcore0_rpmsg_op信息的统计，包括valid状态和如下统计结构体成员
 	struct debug_statistics {
 		int32_t send_frame_count;
 		int32_t send_nonblock_fail_count;

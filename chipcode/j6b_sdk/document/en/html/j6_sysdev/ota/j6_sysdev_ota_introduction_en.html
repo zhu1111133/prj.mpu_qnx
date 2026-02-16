@@ -312,7 +312,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_ota_upgrade_part_en.html" class="md-nav__link">6.6. J6X OTA Upgrade Client Introduction</a>
+      <a href="j6_sysdev_ota_upgrade_part_en.html" class="md-nav__link">6.6. J6X OTA Upgrade Endpoint Introduction</a>
       
     
     </li></ul>
@@ -363,7 +363,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -401,6 +401,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -429,6 +450,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -509,17 +537,20 @@
 <h1 id="j6-sysdev-ota-j6-sysdev-ota-introduction-en--page-root"><span class="section-number">6.1. </span>J6X OTA Introduction<a class="headerlink" href="#j6-sysdev-ota-j6-sysdev-ota-introduction-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="overview">
 <h2 id="overview"><span class="section-number">6.1.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
-<p><strong>OTA</strong>: (Over-the-Air Technology) refers to remote upgrade technology. OTA essentially enables remote upgrades, originally introduced by Android for mobile devices. Through OTA, users can avoid the complex traditional upgrade process of connecting devices to computers, downloading software, and then performing software updates. In automotive applications, OTA primarily enables remote upgrades of in-vehicle systems and application software.
-- OTA generally consists of two main components in a broad sense: the cloud side and the device side. The cloud side handles device upgrade requests, performs upgrade verification, distributes upgrade packages, and collects upgrade results. The device side is responsible for completing upgrades to device system software (FOTA) or application software (SOTA) using upgrade packages distributed by the cloud.
-- J6X OTA delivers a set of APIs and their implementation (libupdate.so), which implements functions such as low-level burning and verification.
-- The upper-layer ota service is implemented by the customer to integrate with the customer’s cloud service. After downloading the upgrade package from the cloud, the ota service calls upgrade and verification interfaces in libupdate.so to perform version upgrades.</p>
+<p><strong>OTA</strong>: (Over-the-Air Technology), also known as over-the-air technology. OTA essentially refers to remote updates, originally introduced by Android on mobile phones. With OTA, the complicated steps of connecting the device to a computer, downloading software, and then performing software updates—required in traditional upgrades—can be eliminated. In the automotive domain, OTA mainly refers to remotely upgrading in-vehicle systems and application software.</p>
+<ul class="simple">
+<li><p>Broadly speaking, OTA can be divided into two parts: the cloud side and the device side. The cloud side handles upgrade requests from devices, performs upgrade verification, delivers update packages, and collects upgrade results. The device side is primarily responsible for using the update packages delivered from the cloud to complete upgrades of the device’s system software (FOTA) or applications (SOTA).</p></li>
+<li><p>The J6X OTA external deliverable is a set of APIs and their corresponding implementation (libupdate.so), which implements low-level functions such as writing and verification.</p></li>
+<li><p>The upper-layer OTA Service is implemented by the customer to interface with their cloud service. After downloading the update package from the cloud, the OTA Service calls the update and verification interfaces in libupdate.so to perform version upgrades.</p></li>
+</ul>
 <img alt="Framework" class="align-center" src="../../_images/framework.png"/>
 </section>
 <section id="abbreviations">
 <h2 id="abbreviations"><span class="section-number">6.1.2. </span>Abbreviations<a class="headerlink" href="#abbreviations" title="Link to this heading">¶</a></h2>
 <table>
 <thead>
-<tr class="row-odd"><th class="head" colspan="2"><p>Abbreviation | English Full Name</p></th>
+<tr class="row-odd"><th class="head"><p>Abbreviation</p></th>
+<th class="head"><p>Full English Term</p></th>
 <th class="head"><p>Explanation</p></th>
 </tr>
 </thead>
@@ -534,23 +565,23 @@
 </tr>
 <tr class="row-even"><td><p>SPL</p></td>
 <td><p>Secondary Program Loader</p></td>
-<td><p>Secondary program loader</p></td>
+<td><p>Secondary Program Loader</p></td>
 </tr>
 <tr class="row-odd"><td><p>GPT</p></td>
 <td><p>GUID Partition Table</p></td>
-<td><p>GUID disk partition table</p></td>
+<td><p>GUID Partition Table</p></td>
 </tr>
 <tr class="row-even"><td><p>GUID</p></td>
-<td><p>Globally Unique IDentifier</p></td>
-<td><p>Globally unique identifier</p></td>
+<td><p>Globally Unique Identifier</p></td>
+<td><p>Globally Unique Identifier</p></td>
 </tr>
 <tr class="row-odd"><td><p>RSA</p></td>
 <td><p>RSA Algorithm</p></td>
-<td><p>RSA public-key cryptosystem</p></td>
+<td><p>RSA Public Key Cryptosystem</p></td>
 </tr>
 <tr class="row-even"><td><p>eMMC</p></td>
 <td><p>embedded MultiMedia Card</p></td>
-<td><p>embedded non-volatile memory</p></td>
+<td><p>Embedded Non-volatile Memory</p></td>
 </tr>
 </tbody>
 </table>
@@ -604,7 +635,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>
