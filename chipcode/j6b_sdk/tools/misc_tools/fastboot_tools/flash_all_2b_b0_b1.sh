@@ -282,7 +282,7 @@ fastboot_flash_app() {
 	if [ x"${mode_app}" == x"false" ];then
 		return
 	fi
-	echo "this will flash all img to asw and bsw"
+	echo "this will flash imges to asw, bsw, dataset"
 	fastboot oem interface:blk
 
 	if [ x"${slot_a}" == x"true" ];then
