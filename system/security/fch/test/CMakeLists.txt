@@ -11,7 +11,6 @@ add_executable(fch_test
 # Enable test mode
 target_compile_definitions(fch_test PRIVATE 
     TEST_FCH_CERT_VERIFY
-    USE_HSM_VERIFICATION
 )
 
 # Include directories

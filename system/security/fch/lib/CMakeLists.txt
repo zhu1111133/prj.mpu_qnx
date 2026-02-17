@@ -37,6 +37,7 @@ target_include_directories(${EXE_LIB_NAME}
 )
 
 # Link libraries by name (CMake will find them in the link directories)
+# Required for ECDSA P-256 verification with OmniVision certificates
 target_link_libraries(${EXE_LIB_NAME} PUBLIC 
        hsm_crypto
        teec

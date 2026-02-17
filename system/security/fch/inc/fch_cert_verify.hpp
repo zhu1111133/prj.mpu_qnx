@@ -2,13 +2,27 @@
  * fch_cert_verify.hpp
  * Front Camera Head X.509 Certificate Signature Verification
  * 
+ * OmniVision Sensor Certificate Verification:
+ * - Algorithm: ECDSA with SHA-256
+ * - Curve: NIST P-256 (secp256r1)
+ * - Verification: HSM hardware-accelerated
+ * - CA Certificate: Hardcoded OmniVision Technologies Inc. Global CA
+ * 
  * Copyright (c) 2026 Robert Bosch GmbH
  */
 
 #ifndef FCH_CERT_VERIFY_HPP
 #define FCH_CERT_VERIFY_HPP
 
+
 #include <cstddef>
+#include <openssl/x509.h>    // for X509
+#include <stdint.h>          // for uint32_t
+#ifdef __QNX__
+typedef long key_serial_t;
+#else
+#include <sys/types.h>       // for key_serial_t (Linux)
+#endif
 
 /**
  * @brief PRIMARY FUNCTION - Verifies sensor certificate from hex buffer using hardcoded OmniVision global cert
@@ -30,7 +44,8 @@
  * @return 0 on success (certificate signature is valid)
  * @return non-zero on failure (certificate verification failed)
  * 
- * @note Supports X.509v3 certificates with SECP256R1 public keys
+ * @note Algorithm: ECDSA P-256 with SHA-256 (OmniVision requirement)
+ * @note Verification: HSM hardware-accelerated
  * @note Maximum sensor certificate size: 344 bytes DER (688 hex characters)
  * @note OmniVision global cert: Hardcoded in firmware (OmniVision Technologies Inc.)
  */
@@ -81,5 +96,25 @@ int fch_verify_sensor_certificate(const char *sensor_cert_path);
  * @warning Use fch_verify_sensor_certificate() for production
  */
 int fch_verify_x509_signature(const char *cert_path, const char *ca_cert_path);
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+
+// Internal helper function declarations for FCH certificate verification
+int read_pem_pubkey_from_cert(X509 *cert, char **pem_pubkey, int *pem_len);
+int invalidate_hsm_key(key_serial_t keyid);
+#ifdef __QNX__
+int ecdsa_verify_hsm_crypto(uint32_t algo,
+							const uint8_t *msg, size_t msg_len,
+							const uint8_t *key, size_t key_len,
+							const uint8_t *sig, size_t sig_len);
+#endif
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FCH_CERT_VERIFY_HPP */
