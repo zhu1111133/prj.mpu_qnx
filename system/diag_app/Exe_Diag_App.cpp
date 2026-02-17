@@ -28,7 +28,6 @@
 #include <unistd.h>
 #include <sys/socket.h>
 
-#define test_var
 // Define logging macros if not already defined
 #ifndef pr_debug_with_tag
 #define pr_debug_with_tag(tag, fmt, ...) printf("[DEBUG] " tag ": " fmt, ##__VA_ARGS__)
