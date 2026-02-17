@@ -210,6 +210,15 @@ steps:
 
       echo "Archive created successfully: $TAR_PATH"
     displayName: Archive full artifact staging directory
+    condition: |
+      and(
+        succeeded(),
+        eq(variables['Build.SourceBranch'], 'refs/heads/develop'),
+        or(
+          eq(variables['Build.Reason'], 'Manual'),
+          eq(variables['Build.Reason'], 'Schedule')
+        )
+      )
 
   - bash: |
       set -euo pipefail
@@ -240,3 +249,12 @@ steps:
 
       echo "Upload completed successfully."
     displayName: Publish artifacts to Artifactory
+    condition: |
+      and(
+        succeeded(),
+        eq(variables['Build.SourceBranch'], 'refs/heads/develop'),
+        or(
+          eq(variables['Build.Reason'], 'Manual'),
+          eq(variables['Build.Reason'], 'Schedule')
+        )
+      )
