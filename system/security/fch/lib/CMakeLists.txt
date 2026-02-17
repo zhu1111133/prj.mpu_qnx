@@ -9,6 +9,12 @@ add_library(${EXE_LIB_NAME} SHARED)
 set_target_properties(${EXE_LIB_NAME} PROPERTIES POSITION_INDEPENDENT_CODE on)
 
 file(GLOB COMPONENT_SRC_LIST ../src/*.cpp ../inc/*.h ../inc/*.hpp)
+
+# Ensure new ECDH keygen files are included
+list(APPEND COMPONENT_SRC_LIST
+  ${CMAKE_CURRENT_SOURCE_DIR}/../src/fch_ecdh_keygen.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../inc/fch_ecdh_keygen.hpp
+)
  
 target_sources(${EXE_LIB_NAME}
         PRIVATE
