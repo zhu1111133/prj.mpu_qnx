@@ -1,0 +1,31 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+parameters:
+- name: VARIANT
+  type: object
+
+steps:
+  - template: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+    parameters:
+        VARIANT: ${{ parameters.VARIANT }}
+
+  # Setup Coco QLS license
+  - bash: |
+      set -eo pipefail
+      $Coco_ROOT/license-service/qtlicd --register
+      $Coco_ROOT/bin/cocolic --set-license-provider=QLS
+      $Coco_ROOT/license-service/qtlicensetool --accept-terms-and-conditions
+      $Coco_ROOT/license-service/qtlicensetool --set-server-address $Coco_LICENSE_SERVER_CLOUD
+      LICENSE_OUTPUT=$($Coco_ROOT/bin/cocolic --check)
+      echo "$LICENSE_OUTPUT"
+      if echo "$LICENSE_OUTPUT" | grep -q "License: Full Commercial"; then
+          echo "[INFO] Coco license successfully activated: Full Commercial"
+      else
+          echo "[WARNING] Coco license check did not return 'Full Commercial'"
+          exit 1
+      fi
+    displayName: Activate Coco QLS license
