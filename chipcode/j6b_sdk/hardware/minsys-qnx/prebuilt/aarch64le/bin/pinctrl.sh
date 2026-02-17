@@ -19,7 +19,6 @@ case "$board_id" in
 		devmem 0x2500806c 0x12 > /dev/null  2>&1 &
 		devmem 0x25008070 0x12 > /dev/null  2>&1 &
 		devmem 0x250080a8 0x18 > /dev/null  2>&1 &
-		devmem 0x250080a4 0x12 > /dev/null  2>&1 &
 		devmem 0x250080ac 0x18 > /dev/null  2>&1 &
 		devmem 0x250080b4 0x18 > /dev/null  2>&1 &
 		devmem 0x250080b8 0x18 > /dev/null  2>&1 &
@@ -52,11 +51,13 @@ case "$board_id" in
 		devmem 0x25008068 0x12 > /dev/null  2>&1 &
 		devmem 0x2500806c 0x12 > /dev/null  2>&1 &
 		devmem 0x25008070 0x12 > /dev/null  2>&1 &
-		devmem 0x25008074 0x12 > /dev/null  2>&1 &		
-		devmem 0x250080a8 0x18 > /dev/null  2>&1 &
-		devmem 0x250080ac 0x18 > /dev/null  2>&1 &
-		devmem 0x250080b4 0x18 > /dev/null  2>&1 &
-		devmem 0x250080b8 0x18 > /dev/null  2>&1 &
+		devmem 0x25008074 0x12 > /dev/null  2>&1 &	
+		devmem 0x250080a4 0x12 > /dev/null  2>&1 &		
+		devmem 0x250080a8 0x12 > /dev/null  2>&1 &
+		devmem 0x250080ac 0x12 > /dev/null  2>&1 &
+		devmem 0x250080b0 0x12 > /dev/null  2>&1 &		
+		devmem 0x250080b4 0x12 > /dev/null  2>&1 &
+		devmem 0x250080b8 0x12 > /dev/null  2>&1 &
 		devmem 0x250080bc 0x18 > /dev/null  2>&1 &
 		devmem 0x250080dc 0x12 > /dev/null  2>&1 &
 		devmem 0x250080e8 0x12 > /dev/null  2>&1 &
