@@ -21,7 +21,7 @@ DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}
 CFLAGS += -Wall -g $(DEFINES)
 CXXFLAGS += -Wall -g $(DEFINES)
 
-LIBS += jsoncpp hbipcfhal alog
+LIBS += jsoncpp hbipcfhal alog cjson vio vpf hbmem gdcbin camera hbplayer
 
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=stil/main_service/bin

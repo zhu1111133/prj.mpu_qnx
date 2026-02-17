@@ -16,24 +16,8 @@
 
 /// ==============================================================================
 /// Includes and global declarations
-#include "stil_main_service.hpp"
-#include <future>
-#include <iostream>
-#include <fstream>
-#include <memory>
-#include <stdexcept>
-#include <string>
-#include <vector>
-#include <sstream>
-#include <sys/stat.h>
-#include <unistd.h>
-#include <array>
-#include <thread>
-#include <chrono>
-#include <mutex>
-#include <condition_variable>
-#include <iomanip>
 
+#include "stil_main_service.hpp"
 
 /// Macros
 #define pr_fmt(fmt)		"[stil_main_service] " fmt
@@ -317,8 +301,30 @@ std::future<std::string> execute_from_filesystem_async(const std::string& app_pa
     });
 }
 
+/// @brief Executes a shell command and captures its output.
+/// @param command The full command to execute (e.g., "i2cdump -b 1 0x28").
+/// @return A string containing the standard output of the command.
+/// @throws std::runtime_error if the command cannot be executed.
+std::string execute_command(const std::string& command) {
+    std::string result;
+    std::array<char, 256> buffer;
 
-char* binaryToHex(const uint8_t* binaryData, size_t dataLength, char* hexString, size_t bufferSize) 
+    // Manage popen with a unique_ptr for safe resource management, ensuring pclose is called.
+    std::unique_ptr<FILE, decltype(&pclose)> pipe(popen(command.c_str(), "r"), pclose);
+    if (!pipe) {
+        throw std::runtime_error("popen() failed for command: " + command);
+    }
+
+    // Read the output from the pipe until the end.
+    while (fgets(buffer.data(), buffer.size(), pipe.get()) != nullptr) {
+        result += buffer.data();
+    }
+
+    return result;
+}
+
+
+char* binaryToHex(uint8_t* binaryData, size_t dataLength, char* hexString, size_t bufferSize) 
 {
     if (bufferSize < (dataLength * 2 + 1)) {
         return nullptr;
@@ -356,7 +362,7 @@ int hexCharToValue(char c)
     return -1;
 }
 
-int hexToBinary(const char* hexString, uint8_t* binaryData, size_t bufferSize) 
+int hexToBinary(char* hexString, uint8_t* binaryData, size_t bufferSize) 
 {
     size_t hexLen = strlen(hexString);
 
@@ -484,6 +490,63 @@ static void print_usage(void)
 }
 */
 
+void testCode(uint8_t* dataIn, uint32_t dataInLen, uint8_t* dataOut, uint32_t* dataOutLen)
+{
+    // This is a placeholder for the actual test code logic.
+
+    // init
+    camera_gpio_init();
+
+    // turn on devices
+    // DESERIALIZER
+    camera_gpio_set_dir(479, CAMERA_GPIO_OUT);
+    camera_gpio_set_value(479, CAMERA_GPIO_HIGH); // example: set GPIO high to turn on the device
+
+    // POC
+    //camera_gpio_set_dir(451, CAMERA_GPIO_OUT);
+    //camera_gpio_set_value(451, CAMERA_GPIO_HIGH);
+
+    // IMAGER
+    //camera_gpio_set_dir(480, CAMERA_GPIO_OUT);
+    //camera_gpio_set_value(480, CAMERA_GPIO_HIGH);
+
+    // SERIALIZER
+    //camera_gpio_set_dir(491, CAMERA_GPIO_OUT);
+    //camera_gpio_set_value(491, CAMERA_GPIO_HIGH); // example: set GPIO high to turn on the device
+
+   
+    // i2c
+    // SERIALIZER I2C
+    
+    delay(10); // wait for the device to be ready after power on
+    camera_i2c_init(1);
+    uint8_t rw = *((uint8_t*)dataIn); // example: 0 for read, 1 for write
+    uint16_t regAddr = *((uint16_t*)(dataIn+1));
+    uint32_t byteCnt = *((uint32_t*)(dataIn + 3));
+    uint8_t* bytesToWrite = dataIn + 7; // example: data to write starts from byte 7
+
+    if (rw == 1) { // write
+        if(camera_i2c_write_block_reg8(1, 0x28, regAddr, bytesToWrite, byteCnt) == 0){
+            pr_info("i2c write successful: regAddr=0x%04X, byteCnt=%u\n", regAddr, byteCnt);
+        } else {
+            pr_err("i2c write failed: regAddr=0x%04X, byteCnt=%u\n", regAddr, byteCnt);
+        } // example: write byteCnt bytes to register 0x84 from dataIn
+    } else { // read
+        if(camera_i2c_read_block_reg8(1, 0x28, regAddr, dataOut, byteCnt) == 0){
+            pr_info("i2c read successful: regAddr=0x%04X, byteCnt=%u\n", regAddr, byteCnt);
+            *dataOutLen = byteCnt;
+        } else {
+            pr_err("i2c read failed: regAddr=0x%04X, byteCnt=%u\n", regAddr, byteCnt);
+        } // example: read dataInLen bytes from register 0x84 into dataIn
+        
+    }
+    // uninit
+    camera_i2c_deinit(1);
+    //camera_gpio_deinit();
+
+}
+
+
 // test buffers
 uint8_t* request;
 uint32_t requestLen = 0;
@@ -498,8 +561,17 @@ static void parse_opts(int32_t argc, char *argv[])
 {  
 	int32_t cmd_ret;
 	const char short_options[] =
-		"r:";    //  request data in hex string
+		"r:"
+        "t:";
     
+    uint8_t dataIn[1024];
+    memset(dataIn, 0, sizeof(dataIn));
+    uint32_t dataInLen = 0;
+    uint8_t dataOut[1024];
+    memset(dataOut, 0, sizeof(dataOut));
+    uint32_t dataOutLen = 0;
+    char hexStr[2048];
+
 	while (1) {
 		cmd_ret = getopt_long(argc, argv, short_options, NULL, NULL);
 		if (cmd_ret == -1)
@@ -509,8 +581,17 @@ static void parse_opts(int32_t argc, char *argv[])
 			case 'r':
                 requestLen = hexToBinary(optarg, request, sizeof(requestBuf));
 			    break;
+            case 't':          
+                dataInLen = hexToBinary(optarg, dataIn, sizeof(dataIn));
+                if (dataInLen > 0) {
+                    testCode(dataIn, dataInLen, dataOut, &dataOutLen);
+                    pr_info("testCode executed. Output: %s (%d bytes)\n", binaryToHex(dataOut, dataOutLen, hexStr, sizeof(hexStr)), dataOutLen);
+                    exit(0);
+                }
+                break;
 		    default:
                 exit(0);
+                break;
 		}
 	}
 }
@@ -524,8 +605,8 @@ void signal_handler(int signum) {
     keep_running = false;
 }
 
-/// =============================================================================
-/// Main function
+// =============================================================================
+// Main function
 int main(int argc, char *argv[])
 {
     char hexStr[2048] = {0};

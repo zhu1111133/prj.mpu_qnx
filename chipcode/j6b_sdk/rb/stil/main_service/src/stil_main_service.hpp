@@ -31,9 +31,24 @@
 #include <semaphore.h>
 #include <signal.h>
 #include <stdint.h>
-#include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
+#include <future>
+#include <iostream>
+#include <fstream>
+#include <memory>
+#include <stdexcept>
+#include <vector>
+#include <sstream>
+#include <sys/stat.h>
+#include <array>
+#include <thread>
+#include <chrono>
+#include <mutex>
+#include <condition_variable>
+#include <iomanip>
+
+#include "camera_gpio.h"
+#include "camera_i2c.h"
 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"

@@ -26,6 +26,7 @@
       "stopAtEntry": true,
       //"preLaunchTask": "stil_main_service_task",
       //"args": ["-r", "01", "-l", "1"], // Example argument to pass to the program
+      "args": ["-t", "00000008000000"], // Example argument to pass to the program
     },
     {
       "type": "qnx-gdb",

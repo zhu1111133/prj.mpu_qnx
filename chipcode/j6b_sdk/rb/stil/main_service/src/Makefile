@@ -20,7 +20,7 @@ CFLAGS += -Wall $(DEFINES)
 CXXFLAGS += -Wall $(DEFINES)
 LDFLAGS := -L${OUTPUT_HBROOTFS_DIR}/usr/lib ${LDFLAGS}
 INCS := $(INCS)
-LIBS += -lhbipcfhal -lpthread -lalog
+LIBS += -lhbipcfhal -lpthread -lalog -lvio -lhbmem
 
 build: ${OBJECT}
 
