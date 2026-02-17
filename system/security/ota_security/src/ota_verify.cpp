@@ -140,48 +140,6 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(bosch::bsw::otaclient::ComponentPa
     return pem_vector;
 }
 
-// std::vector<uint8_t> get_ecdsa_hex( bosch::bsw::otaclient::ComponentParameterRef &m_paraRef ,const std::string &ecdsa_filePath) {
-//     std::vector<uint8_t> ecdsa_hex{};
-//     std::ifstream file(ecdsa_filePath);
-
-//     if (file.is_open()) {
-//         std::string line;
-//         while (std::getline(file, line, ',')) {
-//             // Trim whitespace
-//             size_t start = line.find_first_not_of(" \t\n\r");
-//             size_t end = line.find_last_not_of(" \t\n\r");
-//             std::string token = (start == std::string::npos) ? "" : line.substr(start, end - start + 1);
-
-//             // Remove 0x or 0X prefix if present
-//             if (token.size() > 2 && (token[0] == '0') && (token[1] == 'x' || token[1] == 'X')) {
-//                 token = token.substr(2);
-//             }
-
-//             uint32_t value;
-//             std::stringstream ss(token);
-//             ss >> std::hex >> value;
-
-//             // Check for parsing errors and value range
-//             if (ss.fail() || value > 0xFF) {
-//                 Log_Debug(m_paraRef.log)  << "Invalid hex value in signature file: " << line << std::endl;
-//                 file.close();
-//                 return {};  // Return empty vector on error
-//             }
-
-//             ecdsa_hex.push_back(static_cast<uint8_t>(value));
-//         }
-
-//         file.close();
-//         if (ecdsa_hex.empty()) {
-//             Log_Debug(m_paraRef.log)  << "No valid data found in signature file" << std::endl;
-//         }
-//     } else {
-//         Log_Debug(m_paraRef.log)  << "cannot open the signature file: " << ecdsa_filePath
-//                   << std::endl;
-//     }
-//     return ecdsa_hex;
-// }
-
 static std::vector<uint8_t> read_file_data(bosch::bsw::otaclient::ComponentParameterRef &m_paraRef, const std::string &file_path)
 {
     std::vector<uint8_t> buffer;
@@ -389,7 +347,7 @@ uint8_t calculateHash(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, c
         Log_Debug(m_paraRef.log)  << "File mode requires non-empty file path\n";
         return rv;
     }
-    const auto startTime = std::chrono::high_resolution_clock::now();
+    const auto startTime = std::chrono::steady_clock::now();
     
     EVP_MD_CTX *ctx = EVP_MD_CTX_new();
     if (ctx == nullptr) {
@@ -472,7 +430,7 @@ uint8_t calculateHash(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, c
         return rv;
     }
     
-    const auto endTime = std::chrono::high_resolution_clock::now();
+    const auto endTime = std::chrono::steady_clock::now();
     const auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(
         endTime - startTime);
     Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration.count()

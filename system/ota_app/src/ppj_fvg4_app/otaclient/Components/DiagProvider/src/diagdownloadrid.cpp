@@ -27,6 +27,7 @@
 #include <memory>
 #include <ostream>
 #include "ota_verify.hpp"
+#include "ota_decrypt.hpp"
 
 namespace
 {
@@ -107,12 +108,26 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
               //SignatureVerifyResult signature_verify(int hash_alg, std::string package_file_path, std::string ecdsa_file_path);
         int hash_alg =1;
         std::string package_file_path ="/ota/update.zip";
+        std::string update_encrypted_file_path ="/ota/update_encrypted.bin";
         std::string ecdsa_file_path ="/ota/update.ecdsa";
 
         //ComponentParameterRef& m_paraRef;
-
+        // const auto startTime = std::chrono::steady_clock::now();
         auto SignatureVerifyResult = signature_verify(m_paraRef,hash_alg,package_file_path,ecdsa_file_path);
+        // const auto endTime = std::chrono::steady_clock::now();
+        // const auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(
+        //     endTime - startTime);
+        // Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration.count()
+        //       << " milliseconds\n";
         Log_Debug(m_paraRef.log) <<"verify signature return value"<<uint8_t(SignatureVerifyResult);
+
+        const auto startTime = std::chrono::steady_clock::now();
+        auto DecryptResult = aes_ctr_decrypt_file(m_paraRef, update_encrypted_file_path, "/ota/update_decrypted.bin");
+        const auto endTime = std::chrono::steady_clock::now();
+        const auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(
+            endTime - startTime);
+        Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration.count() << " milliseconds\n";
+        Log_Debug(m_paraRef.log) <<"decrypt file return value"<<uint8_t(DecryptResult);
 
         break;
     }
