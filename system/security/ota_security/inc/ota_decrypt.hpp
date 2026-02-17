@@ -7,6 +7,7 @@ enum class AesDecryptResult : uint8_t {
     E_INVALID_PARAMETERS,
     E_INIT_FAIL,
     E_UPDATE_FAIL,
+    E_HASH_MISMATCH,
     E_FINAL_FAIL
 };
 
