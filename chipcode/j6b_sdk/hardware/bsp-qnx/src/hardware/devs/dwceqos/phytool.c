@@ -13,8 +13,11 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 	if (strcmp(ifd->ifd_name, ifp->if_xname) != 0)
 		return EINVAL;
 
-	int ret = 0;
+#ifndef DV_TEST
 	uint64_t ipackets = 0;
+#endif	
+
+	int ret = 0;
 
 	switch (ifd->ifd_cmd) {
 #ifdef DV_TEST
@@ -69,11 +72,12 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 			ipackets = ifp->if_get_counter(ifp, IFCOUNTER_IQDROPS);
 			ret = copyout(&ipackets, ifd->ifd_data, sizeof(ipackets));
 			break;
+#endif			
 		default:
 			ret = EOPNOTSUPP;
 			break;
-	}
+}
 
-	return ret;
-#endif
+return ret;
+
 }
