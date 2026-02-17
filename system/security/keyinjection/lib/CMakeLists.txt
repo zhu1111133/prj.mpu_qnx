@@ -34,11 +34,10 @@ target_include_directories(${EXE_LIB_NAME}
 )
 
 target_link_libraries(${EXE_LIB_NAME} PUBLIC 
-       ${J6B_SDK_PATH}/tools/sdk_package_generate/package_sdk_debug/target/deploy/rootfs/lib/libhsm_crypto.so.1
-       
-       ${J6B_SDK_PATH}/tools/sdk_package_generate/package_sdk_debug/target/deploy/rootfs/lib/libteec.so
-       ${J6B_SDK_PATH}/tools/sdk_package_generate/package_sdk_debug/target/deploy/rootfs/lib/libsecure_storage.so
-       ${J6B_SDK_PATH}/tools/sdk_package_generate/package_sdk_debug/target/deploy/rootfs/lib/libalog.so
+       ${J6B_SDK_PATH}/install/aarch64le/lib/libhsm_crypto.so.1
+       ${J6B_SDK_PATH}/install/aarch64le/lib/libteec.so
+       ${J6B_SDK_PATH}/install/aarch64le/lib/libsecure_storage.so
+       ${J6B_SDK_PATH}//install/aarch64le/lib/libalog.so
        crypto
      )
   
