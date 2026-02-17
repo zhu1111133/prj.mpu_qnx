@@ -57,7 +57,7 @@ config QTD_KEY_PATH
 
 config QTD_ENABLE
     string "enable QTD"
-    default "no"
+    default "yes"
 
 config FLASH_MODEL
     string "flash model"
