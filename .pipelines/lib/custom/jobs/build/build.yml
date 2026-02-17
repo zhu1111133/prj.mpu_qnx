@@ -181,6 +181,7 @@ steps:
     path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     publish_on_fail: true
 
+# upload build artifacts to artifactory for ppj_fvg4 variant.
 - ${{ if eq(parameters.VARIANT.name, 'ppj_fvg4') }}:
   - bash: |
       set -euo pipefail
@@ -221,7 +222,7 @@ steps:
       TAR_PATH="$STAGING_DIR/$TAR_NAME"
 
       ARTIFACTORY_SERVER_URL="$(artifactory_server_url)"
-      ARTIFACT_PATH="$(artifactory_temp_base_path)/mpu_qnx/nightly/$TAR_NAME"
+      ARTIFACT_PATH="$(artifactory_temp_base_path)/nightly/$TAR_NAME"
 
       if [ ! -f "$TAR_PATH" ]; then
         echo "##vso[task.logissue type=error]Artifact not found: $TAR_PATH"
