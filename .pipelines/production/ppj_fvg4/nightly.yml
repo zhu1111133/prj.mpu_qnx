@@ -159,6 +159,9 @@ parameters:
             SW_VERSION: nightly_develop
           fastPoolName: "pfint_testbench"
           fast_variants: ["nightly_1box_mcu_mpu", "nightly_2box_mcu_mpu"]
+      dafuq:
+        enabled: true
+        artifactory_upload: false
 
     - name: cpj_nissan
       build:
@@ -242,6 +245,9 @@ parameters:
         fast:
           enabled: false
           fast_variants: ["nightly_1box", "nightly_2box"]
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
     - name: cpj_msil
       build:
@@ -325,6 +331,9 @@ parameters:
         fast:
           enabled: false
           fast_variants: ["nightly_1box", "nightly_2box"]
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
     - name: cpj_byd
       build:
@@ -402,6 +411,9 @@ parameters:
           target: dummy
         fast:
           enabled: false
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
     - name: cpj_chery
       build:
@@ -487,6 +499,9 @@ parameters:
           target: dummy
         fast:
           enabled: false
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
     - name: cpj_gwm
       build:
@@ -569,6 +584,9 @@ parameters:
           target: dummy
         fast:
           enabled: false
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
     - name: ppj_fvg4_dv
       build:
@@ -645,6 +663,9 @@ parameters:
         fast:
           enabled: false
           fast_variants: ["nightly_1box", "nightly_2box"]
+      dafuq:
+        enabled: false
+        artifactory_upload: false
 
 stages:
 - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
@@ -676,6 +697,9 @@ stages:
         VARIANT: ${{ variant }}
 
   - template: /.pipelines/lib/custom/stages/doxygen/doxygen.yml
+    parameters:
+      VARIANT: ${{ variant }}
+  - template: /.pipelines/lib/sofa/stages/dafuq/dafuq.yml
     parameters:
       VARIANT: ${{ variant }}
 
