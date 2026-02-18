@@ -69,7 +69,7 @@ def setup_partition_config_dir():
         str: Path to partition config directory
     """
     kms_mode = os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n').lower()
-    
+
     # Get base partition config directory
     partition_config_base = os.getenv('SRC_PARTITION_CONFIG_DIR')
     if not partition_config_base:
@@ -77,27 +77,31 @@ def setup_partition_config_dir():
         script_dir = os.path.dirname(os.path.abspath(__file__))
         sdk_root = os.path.abspath(os.path.join(script_dir, '../../../..'))
         partition_config_base = os.path.join(
-            sdk_root, 'device/horizon/j6/partition_config_files'
+            sdk_root, 'j6b_sdk/device/horizon/j6/partition_config_files'
         )
-    
+
+    print(f"[DEBUG] partition_config_base: {partition_config_base}")
+
     if kms_mode == 'y':
         sub_config_dir = os.path.join(partition_config_base, 'sub_config_kms')
         print(f"[INFO] KMS Mode: Using {sub_config_dir}")
-        
+
         # Validate KMS signed images exist
         if not validate_kms_signed_images():
             sys.exit(1)
     else:
         sub_config_dir = os.path.join(partition_config_base, 'sub_config')
         print(f"[INFO] Local Mode: Using {sub_config_dir}")
-    
+
+    print(f"[DEBUG] sub_config_dir: {sub_config_dir}")
+
     if not os.path.exists(sub_config_dir):
         print(f"[ERROR] Partition config directory not found: {sub_config_dir}")
         sys.exit(1)
-    
+
     # Export the sub_config directory for use by gen_gpt.py
     os.environ['PARTITION_SUB_CONFIG_DIR'] = sub_config_dir
-    
+
     return sub_config_dir
 
 

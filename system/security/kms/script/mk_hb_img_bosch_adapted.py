@@ -23,8 +23,15 @@ from struct import unpack, pack
 import OpenSSL
 from OpenSSL import crypto
 import warnings
-from kms_sign import do_rsa_pss_hsm
+from kms_sign_mcu import get_signature_by_swsigningclient, SigKey_use_case_id
 import hashlib
+import sys
+print("[DEBUG] PYTHONPATH:", os.environ.get("PYTHONPATH"))
+print("[DEBUG] LD_LIBRARY_PATH:", os.environ.get("LD_LIBRARY_PATH"))
+print("[DEBUG] KMS_KEY_CFG_PATH:", os.environ.get("KMS_KEY_CFG_PATH"))
+print("[DEBUG] Smartcard device candidates:")
+for dev in ["/dev/smartcard0", "/dev/smartcard1", "/dev/smartcard", "/dev/scard0", "/dev/scard1"]:
+    print(f"  {dev}:", "Exists" if os.path.exists(dev) else "Missing")
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
@@ -308,17 +315,29 @@ class HBIMG_V3(HbBaseImage):
                                 self.header['spl_antirollback_ver'],
                                 self.header['sign_type'],
                                 self.header['reserved'])
-        print(len(blob_header_sign))
+        print("[DEBUG] blob_header_sign length:", len(blob_header_sign))
 
         with open(self.rawimg, "rb") as f:
             self.blob_file = f.read()
 
-            sign = do_rsa_pss_hsm(blob_header_sign +
-                                  self.blob_file + self.pad_blob,
-                                  "sha256", self.pincode, self.key_id)
-            self.header['signature_i'] = sign
-            print(len(sign))
-            pass
+        print("[DEBUG] PIN:", self.pincode)
+        print("[DEBUG] key_id:", self.key_id)
+        print("[DEBUG] Calling do_rsa_pss_hsm with:")
+        print("  Data length:", len(blob_header_sign + self.blob_file + self.pad_blob))
+        print("  Hash type: sha256")
+        # Use KMS SW Signing Client for RSA-PSS
+        data_to_sign = blob_header_sign + self.blob_file + self.pad_blob
+        # Compute SHA-256 digest as required by KMS API
+        digest = hashlib.sha256(data_to_sign).digest()
+        # Use sec_boot_sign as use case for BL31
+        sign = get_signature_by_swsigningclient(
+            digest,
+            SigKey_use_case_id.SECURE_BOOT_SIGN_KEY,
+            hash_algo="SHA2_256",
+            padding_algo="PSS"
+        )
+        self.header['signature_i'] = sign
+        print("[DEBUG] Signature length:", len(sign))
 
         pks_pad = b'\xff' + b'\x00'
         reserve_pad = HbBaseImage.HB_PADDING_SIZE * b'\x00'
@@ -393,16 +412,28 @@ class HBIMG_V4_POST_HASH(HbBaseImage):
                                 self.header['optee_sha256_d'],
                                 self.header['uboot_sha256_d'],
                                 self.header['reserved'])
-        print(len(blob_header_sign))
+        print("[DEBUG] blob_header_sign length:", len(blob_header_sign))
 
         with open(self.rawimg, "rb") as f:
             self.blob_file = f.read()
 
-            sign = do_rsa_pss_hsm(blob_header_sign +
-                                  self.blob_file + self.pad_blob,
-                                  "sha256", self.pincode, self.key_id)
-            self.header['signature_i'] = sign
-            pass
+        print("[DEBUG] PIN:", self.pincode)
+        print("[DEBUG] key_id:", self.key_id)
+        print("[DEBUG] Calling do_rsa_pss_hsm with:")
+        print("  Data length:", len(blob_header_sign + self.blob_file + self.pad_blob))
+        print("  Hash type: sha256")
+        # Use KMS SW Signing Client for RSA-PSS
+        data_to_sign = blob_header_sign + self.blob_file + self.pad_blob
+        # Compute SHA-256 digest as required by KMS API
+        digest = hashlib.sha256(data_to_sign).digest()
+        sign = get_signature_by_swsigningclient(
+            digest,
+            SigKey_use_case_id.SECURE_BOOT_SIGN_KEY,
+            hash_algo="SHA2_256",
+            padding_algo="PSS"
+        )
+        self.header['signature_i'] = sign
+        print("[DEBUG] Signature length:", len(sign))
 
         return self.header['signature_i'] + blob_header_sign + \
             self.blob_file + self.pad_blob

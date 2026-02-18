@@ -411,68 +411,84 @@ def get_signature_by_swsigningclient(
     """
     # Resolve key ID and PIN from config
     key_id, smart_card_pin = init_smartcard_and_kmskeys(key_use_case_id)
-    
+
+    # Select algorithm for secure boot and OTA use cases
+    if key_use_case_id == SigKey_use_case_id.SECURE_BOOT_SIGN_KEY:
+        sign_algo = "RSA_4096"
+        hash_algo = "SHA2_256"
+        padding_algo = "PKCS_V1_5"
+    elif key_use_case_id == SigKey_use_case_id.PATITION_OTA_SIGN_KEY:
+        sign_algo = "ECDSA"
+        hash_algo = "SHA2_256"
+        padding_algo = "ECDSA"
+    else:
+        # Default to ECDSA for any other use case
+        sign_algo = "ECDSA"
+        hash_algo = "SHA2_256"
+        padding_algo = "ECDSA"
+
     # Initialize SW Signing Client
     sw_signing_lib = init_swsigning_client(smart_card_pin)
-    
+
     # Output pointers for signature
     signature_ptr = ctypes.POINTER(ctypes.c_uint8)()
     signature_len = ctypes.c_uint64()
-    
-    # Set up function signature
+
+    # Set up function signature (PDF order: data, data_len, keyId, padding, hash, signature, signature_len)
     sw_signing_lib.escrypt_sw_signing_client_signHashBinary.restype = ctypes.c_int32
     sw_signing_lib.escrypt_sw_signing_client_signHashBinary.argtypes = [
+        ctypes.POINTER(ctypes.c_uint8),                 # binaryHash
+        ctypes.c_uint64,                                # binaryHashLen
         ctypes.c_int64,                                 # keyId
-        ctypes.c_char_p,                                # hashAlgo
-        ctypes.c_char_p,                                # paddingAlgo
-        ctypes.POINTER(ctypes.c_uint8),                 # hash data
-        ctypes.c_uint64,                                # hash length
+        ctypes.c_char_p,                                # paddingScheme
+        ctypes.c_char_p,                                # hashAlgorithm
         ctypes.POINTER(ctypes.POINTER(ctypes.c_uint8)), # signature out
         ctypes.POINTER(ctypes.c_uint64),                # signature length out
     ]
-    
+
     # Convert data to C buffer
     data_buf = (ctypes.c_uint8 * len(data))(*data)
-    
-    print_info(f"SW Signing Client: Signing hash with key_id={key_id}, algo={hash_algo}/{padding_algo}")
+
+    # Print selected algorithm for debug
+    print_info(f"SW Signing Client: Signing hash with key_id={key_id}, algo={sign_algo}/{hash_algo}/{padding_algo}")
     logging.info(
-        "Calling SW Signing Client signHashBinary(key_id=%s, hash_algo=%s, padding=%s, data_len=%d)",
-        key_id, hash_algo, padding_algo, len(data)
+        "Calling SW Signing Client signHashBinary(key_id=%s, sign_algo=%s, hash_algo=%s, padding=%s, data_len=%d)",
+        key_id, sign_algo, hash_algo, padding_algo, len(data)
     )
-    
-    # Call signing function with progress spinner
+
+    # Call signing function with progress spinner (PDF argument order)
     with with_spinner(f"Signing with SW Signing Client (key {key_id})"):
         ret = sw_signing_lib.escrypt_sw_signing_client_signHashBinary(
-            ctypes.c_int64(key_id),
-            ctypes.c_char_p(hash_algo.encode('utf-8')),
-            ctypes.c_char_p(padding_algo.encode('utf-8')),
             data_buf,
             ctypes.c_uint64(len(data)),
+            ctypes.c_int64(key_id),
+            ctypes.c_char_p(padding_algo.encode('utf-8')),
+            ctypes.c_char_p(hash_algo.encode('utf-8')),
             ctypes.byref(signature_ptr),
             ctypes.byref(signature_len),
         )
-    
+    print_info(f"[DEBUG] SW Signing Client signHashBinary returned: {ret}")
+    print(f"[PDF_SAMPLE] escrypt_sw_signing_client_signHashBinary() return value: {ret}")
+    print_info(f"[DEBUG] signature_ptr: {signature_ptr}")
+    print_info(f"[DEBUG] signature_len: {signature_len.value}")
     if ret != 0:
-        # Get error message
+        # Get error message and error code
         sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg.restype = ctypes.c_char_p
+        sw_signing_lib.escrypt_sw_signing_client_getLastErrorCode.restype = ctypes.c_int32
         error_msg = sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg()
-        print_info(f"[ERROR] SW Signing Client signing failed: {error_msg.decode('utf-8')}")
-        logging.error("SW Signing Client signing failed (key_id=%s): %s", key_id, error_msg.decode('utf-8'))
-        
+        error_code = sw_signing_lib.escrypt_sw_signing_client_getLastErrorCode()
+        print_info(f"[ERROR] SW Signing Client signing failed: {error_msg.decode('utf-8')} (code {error_code})")
+        logging.error("SW Signing Client signing failed (key_id=%s): %s (code %d)", key_id, error_msg.decode('utf-8'), error_code)
         # Cleanup
         sw_signing_lib.escrypt_sw_signing_client_cleanup()
-        raise RuntimeError(f"Signing failed: {error_msg.decode('utf-8')}")
-    
+        raise RuntimeError(f"Signing failed: {error_msg.decode('utf-8')} (code {error_code})")
     # Success - copy signature data
     print_info(f"Signature generated successfully (length={signature_len.value} bytes)")
     logging.info("Signature generated successfully (len=%d bytes, key_id=%s)", signature_len.value, key_id)
-    
     signature = bytes(signature_ptr[:signature_len.value])
-    
+    print_info(f"[DEBUG] signature (hex): {binascii.hexlify(signature)}")
     # Free memory allocated by SW Signing Client
     sw_signing_lib.escrypt_sw_signing_client_free(signature_ptr)
-    
     # Cleanup library
     sw_signing_lib.escrypt_sw_signing_client_cleanup()
-    
     return signature

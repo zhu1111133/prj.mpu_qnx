@@ -19,17 +19,19 @@ import logging
 from parse_env import env_setup
 from hb_sec import nor_img_sec
 
-# KMS integration imports
-try:
-    # Add KMS script path to Python path
-    kms_script_path = os.path.join(os.getenv('SRC_BUILD_TOOLS_DIR', ''), '../system/security/kms/script')
-    if os.path.exists(kms_script_path):
-        sys.path.insert(0, kms_script_path)
-    from kms_keyderive_mcu import do_key_deriving_kms
-    KMS_AVAILABLE = True
-except ImportError as e:
-    logging.warning("KMS module not available: %s", e)
-    KMS_AVAILABLE = False
+
+# KMS integration imports (only if KMS is enabled)
+KMS_AVAILABLE = False
+if os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n').lower() == 'y':
+    try:
+        # Add KMS script path to Python path
+        kms_script_path = os.path.join(os.getenv('SRC_BUILD_TOOLS_DIR', ''), '../system/security/kms/script')
+        if os.path.exists(kms_script_path):
+            sys.path.insert(0, kms_script_path)
+        from kms_keyderive_mcu import do_key_deriving_kms
+        KMS_AVAILABLE = True
+    except ImportError as e:
+        logging.warning("KMS module not available: %s", e)
 
 g_env = env_setup()
 g_sec_env = env_setup("ENV_SECURE_CONFIG_FILE")
