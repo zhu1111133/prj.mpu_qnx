@@ -1,3 +1,4 @@
+
 menu "emmcdvtestapp"
 
 config HB_PKG_EMMCDVTESTAPP
@@ -29,4 +30,5 @@ config HB_PKG_EMMCDVTESTAPP_PATH
     depends on HB_PKG_EMMCDVTESTAPP && !HB_PKG_EMMCDVTESTAPP_USE_REMOTE
     string "Path to package emmcdvtestapp"
     default "boschadpter/packages/emmcdvtestapp"
-endmenu
+
+endmenu # EMMC Test App

@@ -1,4 +1,3 @@
-@@ -0,0 +1,101 @@
 #!/bin/bash
 
 echo "Build emmcdvtestapp package..."
