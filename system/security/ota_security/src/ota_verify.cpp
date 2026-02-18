@@ -215,7 +215,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
     hb_res = hb_st_key_init(nullptr, nullptr);
     if (hb_res != 0) {
         Log_Debug(m_paraRef.log) << "hb_st_key_init failed with code 0x" << std::hex << hb_res << "\n";
-        return EcdsaVerifyResult::E_INIT_FAIL;
+        return EcdsaVerifyResult::E_KEY_INIT_FAIL;
     }
     
     // Step 1: Store the key first
@@ -223,7 +223,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
     if (key_meta_data == nullptr) {
         Log_Debug(m_paraRef.log) << "Failed to allocate memory for key metadata\n";
         hb_st_key_deinit();
-        return EcdsaVerifyResult::E_INIT_FAIL;
+        return EcdsaVerifyResult::E_KEY_INIT_FAIL;
     }
     
     // Setup key metadata for ECDSA public key storage
@@ -247,7 +247,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
         Log_Debug(m_paraRef.log) << "Failed to store ECDSA key, error code: 0x" << std::hex << hb_res << "\n";
         free(key_meta_data);
         hb_st_key_deinit();
-        return EcdsaVerifyResult::E_INIT_FAIL;
+        return EcdsaVerifyResult::E_KEY_STORE_FAIL;
     }
     
     // Step 2: Import the stored key using the same metadata structure
@@ -258,7 +258,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
         Log_Debug(m_paraRef.log) << "Failed to import ECDSA key, error code: 0x" << std::hex << key_id << "\n";
         free(key_meta_data);
         hb_st_key_deinit();
-        return EcdsaVerifyResult::E_INIT_FAIL;
+        return EcdsaVerifyResult::E_KEY_IMPORT_FAIL;
     }
     
     Log_Debug(m_paraRef.log) << "Successfully imported ECDSA key with ID: " << std::dec << key_id << "\n";
@@ -284,7 +284,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
         hb_st_key_delete(key_path, key_meta_data);
         free(key_meta_data);
         hb_st_key_deinit();
-        return EcdsaVerifyResult::E_INIT_FAIL;
+        return EcdsaVerifyResult::E_AKCIPHER_INIT_FAIL;
     }
 
     memset(&akcipher_param, 0, sizeof(hb_akcipher_params));
@@ -485,7 +485,7 @@ SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameter
     
     // Step 2: Extract user certificate without signature (bytes 5-220)
     std::vector<uint8_t> user_cert_buffer;
-    user_cert_buffer.assign(ecdsa_hex.begin() + 5, ecdsa_hex.end() - CERT_SIGNATURE_SIZE - 3 - CERT_SIGNATURE_SIZE);
+    user_cert_buffer.assign(ecdsa_hex.begin() + E_CONST_VALUE_FIVE, ecdsa_hex.end() - CERT_SIGNATURE_SIZE - E_CONST_VALUE_THREE - CERT_SIGNATURE_SIZE);
     
     // Print the extracted user certificate buffer
     Log_Debug(m_paraRef.log) << "Extracted user certificate buffer (" << user_cert_buffer.size() << " bytes): ";

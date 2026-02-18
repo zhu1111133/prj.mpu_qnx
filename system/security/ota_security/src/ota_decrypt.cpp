@@ -59,7 +59,7 @@ AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterR
     hb_res = hb_st_key_init(nullptr, nullptr);
     if (hb_res != 0) {
         Log_Debug(m_paraRef.log) << "Failed to initialize secure storage, error code: 0x" << std::hex << hb_res << std::endl;
-        return AesDecryptResult::E_INIT_FAIL;
+        return AesDecryptResult::E_KEY_INIT_FAIL;
     }
     Log_Debug(m_paraRef.log) << "Secure storage initialized successfully" << std::endl;
     
@@ -69,7 +69,7 @@ AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterR
     if (key_meta_data == nullptr) {
         Log_Debug(m_paraRef.log) << "Failed to allocate memory for key metadata" << std::endl;
         hb_st_key_deinit();
-        return AesDecryptResult::E_INIT_FAIL;
+        return AesDecryptResult::E_KEY_INIT_FAIL;
     }
     
     // Setup key metadata for AES key storage
@@ -96,7 +96,7 @@ AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterR
         memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
         free(key_meta_data);
         hb_st_key_deinit();
-        return AesDecryptResult::E_INIT_FAIL;
+        return AesDecryptResult::E_KEY_STORE_FAIL;
     }
     Log_Debug(m_paraRef.log) << "AES key stored successfully" << std::endl;
     
@@ -110,7 +110,7 @@ AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterR
         memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
         free(key_meta_data);
         hb_st_key_deinit();
-        return AesDecryptResult::E_INIT_FAIL;
+        return AesDecryptResult::E_KEY_IMPORT_FAIL;
     }
     Log_Debug(m_paraRef.log) << "Successfully imported AES key with ID: " << std::dec << key_id << std::endl;
     
@@ -139,7 +139,7 @@ AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterR
         memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
         free(key_meta_data);
         hb_st_key_deinit();
-        return AesDecryptResult::E_INIT_FAIL;
+        return AesDecryptResult::E_SKCIPHER_INIT_FAIL;
     }
     Log_Debug(m_paraRef.log) << "HSM crypto context initialized successfully" << std::endl;
 
@@ -153,7 +153,7 @@ AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterR
         memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
         free(key_meta_data);
         hb_st_key_deinit();
-        return AesDecryptResult::E_INIT_FAIL;
+        return AesDecryptResult::E_HASH_INIT_FAIL;
     }
     
     Log_Debug(m_paraRef.log) << "Initializing hash context for decrypted data verification" << std::endl;
@@ -166,7 +166,7 @@ AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterR
         memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
         free(key_meta_data);
         hb_st_key_deinit();
-        return AesDecryptResult::E_INIT_FAIL;
+        return AesDecryptResult::E_HASH_INIT_FAIL;
     }
     Log_Debug(m_paraRef.log) << "Hash context initialized successfully" << std::endl;
     
@@ -218,14 +218,14 @@ AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterR
         
         if (ret != TEEC_SUCCESS) {
             Log_Debug(m_paraRef.log) << "HSM cipher update failed, error code: 0x" << std::hex << ret << std::endl;
-            final_result = AesDecryptResult::E_UPDATE_FAIL;
+            final_result = AesDecryptResult::E_SKCIPHER_UPDATE_FAIL;
             break;
         }
         
         // Hash the decrypted data
         if (EVP_DigestUpdate(hash_context, output_buffer.data(), output_length) != 1) {
             Log_Debug(m_paraRef.log) << "Hash update failed" << std::endl;
-            final_result = AesDecryptResult::E_UPDATE_FAIL;
+            final_result = AesDecryptResult::E_HASH_UPDATE_FAIL;
             break;
         }
         
@@ -233,7 +233,7 @@ AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterR
         output_file.write(reinterpret_cast<const char*>(output_buffer.data()), output_length);
         if (!output_file.good()) {
             Log_Debug(m_paraRef.log) << "Failed to write decrypted data to output file" << std::endl;
-            final_result = AesDecryptResult::E_UPDATE_FAIL;
+            final_result = AesDecryptResult::E_FILE_WRITE_FAIL;
             break;
         }
         
@@ -257,7 +257,7 @@ AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterR
         
         if (ret != TEEC_SUCCESS) {
             Log_Debug(m_paraRef.log) << "Failed to finalize cipher operation, error code: 0x" << std::hex << ret << std::endl;
-            final_result = AesDecryptResult::E_FINAL_FAIL;
+            final_result = AesDecryptResult::E_SKCIPHER_FINAL_FAIL;
         } else {
             Log_Debug(m_paraRef.log) << "Cipher finalized successfully, produced " << final_len << " final bytes" << std::endl;
             
@@ -266,13 +266,13 @@ AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterR
                 // Hash the final decrypted data
                 if (EVP_DigestUpdate(hash_context, output_buffer.data(), final_len) != 1) {
                     Log_Debug(m_paraRef.log) << "Failed to hash final decrypted data" << std::endl;
-                    final_result = AesDecryptResult::E_FINAL_FAIL;
+                    final_result = AesDecryptResult::E_HASH_UPDATE_FAIL;
                 } else {
                     // Write final decrypted data
                     output_file.write(reinterpret_cast<const char*>(output_buffer.data()), final_len);
                     if (!output_file.good()) {
                         Log_Debug(m_paraRef.log) << "Failed to write final decrypted data" << std::endl;
-                        final_result = AesDecryptResult::E_FINAL_FAIL;
+                        final_result = AesDecryptResult::E_FILE_WRITE_FAIL;
                     }
                 }
             }
@@ -286,7 +286,7 @@ AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterR
         Log_Debug(m_paraRef.log) << "Finalizing hash computation" << std::endl;
         if (EVP_DigestFinal_ex(hash_context, computed_hash, &hash_len) != 1) {
             Log_Debug(m_paraRef.log) << "Failed to finalize hash computation" << std::endl;
-            final_result = AesDecryptResult::E_FINAL_FAIL;
+            final_result = AesDecryptResult::E_HASH_FINAL_FAIL;
         } else {
             Log_Debug(m_paraRef.log) << "Hash computation completed successfully, hash length: " << hash_len << " bytes" << std::endl;
             // Log full hash for verification

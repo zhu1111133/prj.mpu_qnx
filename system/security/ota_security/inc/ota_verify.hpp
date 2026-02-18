@@ -4,13 +4,15 @@
 #include "diagprovider.hpp"
 #include "typesdefine.hpp"
 // Define constants for better code maintainability
-const size_t CERT_SIGNATURE_OFFSET = 223;
-const size_t CERT_SIGNATURE_SIZE = 64;    // Typical ECDSA P256 signature size
-const size_t PUBLIC_KEY_OFFSET = 67;
-const size_t PUBLIC_KEY_SIZE = 65;        // Typical ECDSA P256 public key size (uncompressed)
-const size_t CONTAINER_SIGNATURE_OFFSET = 287;
-const size_t CERT_CONTENT_END_OFFSET = 222;
-const size_t ECDSA_TOTAL_SIZE = 351;
+constexpr size_t E_CONST_VALUE_THREE = 3;
+constexpr size_t E_CONST_VALUE_FIVE = 5;
+constexpr size_t CERT_SIGNATURE_OFFSET = 223;
+constexpr size_t CERT_SIGNATURE_SIZE = 64;    // Typical ECDSA P256 signature size
+constexpr size_t PUBLIC_KEY_OFFSET = 67;
+constexpr size_t PUBLIC_KEY_SIZE = 65;        // Typical ECDSA P256 public key size (uncompressed)
+constexpr size_t CONTAINER_SIGNATURE_OFFSET = 287;
+constexpr size_t CERT_CONTENT_END_OFFSET = 222;
+constexpr size_t ECDSA_TOTAL_SIZE = 351;
 
 enum class SignatureVerifyResult : uint8_t {
     E_SUCCESS = 0,
@@ -30,7 +32,10 @@ enum class SignatureVerifyResult : uint8_t {
 enum class EcdsaVerifyResult : uint8_t {
     E_SUCCESS = 0,
     E_INVALID_PARAMETERS,
-    E_INIT_FAIL,
+    E_KEY_INIT_FAIL,
+    E_KEY_STORE_FAIL,
+    E_KEY_IMPORT_FAIL,
+    E_AKCIPHER_INIT_FAIL,
     E_VERIFY_FAIL
 };
 
