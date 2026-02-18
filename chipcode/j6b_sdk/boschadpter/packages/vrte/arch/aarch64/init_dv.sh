@@ -22,28 +22,38 @@ else
 	echo "VRTE: startup not found"
 fi
 
+# Camera DV Test SW 
+
 gpio_debug -g 456 0 1
 
-sleep 1
-echo "start camera_dv_test"
-chmod -R +x /opt/camera_dv_test/
-/opt/camera_dv_test/camera_test.sh &
-sleep 1
-
-i2ctransfer -y -f 2 w3@0x42 0x00 0x10 0x21
-sleep 1
-i2ctransfer -y -f 2 w3@0x42 0x00 0x02 0x03
-
-i2ctransfer -y -f 2 w3@0x42 0x00 0x02 0x43
+board_id=$(cat /sys/class/boardinfo/adc_boardid | tr -d ' \n')
 
 
-i2ctransfer -y -f 2 w3@0x40 0x00 0x10 0x21
-sleep 1
-i2ctransfer -y -f 2 w3@0x40 0x00 0x02 0x03
+case "$board_id" in
+    0x14|0xCC1|0xCC2)
+		sleep 1
+		echo "start camera_dv_test"
+		chmod -R +x /opt/camera_dv_test/
+		/opt/camera_dv_test/camera_test.sh &
+		sleep 1
 
-i2ctransfer -y -f 2 w3@0x40 0x00 0x02 0x43
+		i2ctransfer -y -f 2 w3@0x42 0x00 0x10 0x21
+		sleep 1
+		i2ctransfer -y -f 2 w3@0x42 0x00 0x02 0x03
+
+		i2ctransfer -y -f 2 w3@0x42 0x00 0x02 0x43
 
 
-unset ENV
-sleep 1
-/system/sbin/pfctl -d
+		i2ctransfer -y -f 2 w3@0x40 0x00 0x10 0x21
+		sleep 1
+		i2ctransfer -y -f 2 w3@0x40 0x00 0x02 0x03
+
+		i2ctransfer -y -f 2 w3@0x40 0x00 0x02 0x43
+
+
+		unset ENV
+		sleep 1
+		/system/sbin/pfctl -d
+        ;;
+esac
+		
