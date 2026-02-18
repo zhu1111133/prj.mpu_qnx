@@ -551,7 +551,6 @@ class paral_bd(paral):
         with subprocess.Popen(cmd, cwd=build_dir, shell=True,
                               stdout=mod.log_fd,
                               stderr=mod.log_err_fd, text=True) as done_proc:
-
             while (done_proc.poll() is None):
                 if mod.need_stop_early():
                     done_proc.terminate()

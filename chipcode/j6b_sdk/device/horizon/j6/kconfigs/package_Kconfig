@@ -30,59 +30,38 @@ config HB_PKG_UBOOT
 
 config HB_PKG_UBOOT_PATH
 	depends on HB_PKG_UBOOT
-	string "Path to package uboot"
-	default "uboot"
 
-endmenu
-
-menu "optee"
-
-config HB_PKG_OPTEE
-	bool "Build package optee"
-	default y
-
-config HB_PKG_OPTEE_PATH
-	depends on HB_PKG_OPTEE
-	string "Path to package optee"
-	default "optee"
-
-endmenu
-
-menu "hbre"
-
-config HB_COMP_HBRE
-	bool "Build all packages in component hbre"
-	default y
-
-source "hbre/camsys/libcam/Kconfig.qnx"
-source "hbre/camsys/libvio/Kconfig.qnx"
-source "hbre/camsys/libvpf/Kconfig.qnx"
-source "hbre/camsys/libvpfhl/Kconfig.qnx"
-source "hbre/camsys/txser-adapter/Kconfig.qnx"
-source "hbre/hbutils/hrut_remoteproc_timesync/Kconfig"
-source "hbre/hbutils/boardinfo/Kconfig.qnx"
-source "hbre/libarmce/Kconfig"
 source "hbre/libautosense/Kconfig.qnx"
+
 source "hbre/libdisp/Kconfig.qnx"
 source "hbre/libefuse/Kconfig.qnx"
+
 source "hbre/libfusa/diaglib/Kconfig"
 source "hbre/libfusa/stl_service/Kconfig.qnx"
+
 source "hbre/stl/Kconfig"
 source "hbre/libhbmem/Kconfig.qnx"
 source "hbre/libmm/Kconfig.qnx"
+
 source "hbre/libhb_crypto/Kconfig.qnx"
 source "hbre/libipc/librpmsg/Kconfig"
 source "hbre/liblifecycle/Kconfig.qnx"
 source "hbre/libotfcrc/Kconfig"
+
 source "hbre/libvdsp/Kconfig"
+
 source "hbre/power-ctl/Kconfig"
 source "hbre/timesync/Kconfig.qnx"
+
 source "hbre/libipc/libipcfhal/Kconfig.qnx"
 source "hbre/openssl-engine/Kconfig.qnx"
+
 source "hbre/secure_storage/Kconfig.qnx"
 source "hbre/hbutils/security_policies/Kconfig"
 source "hbre/hbutils/log/Kconfig"
+
 source "hbre/hbutils/utility/Kconfig"
+
 source "hbre/otaupdate/Kconfig.qnx"
 source "hbre/boot-utils/hb-init-scripts/Kconfig"
 source "hbre/virt_can/Kconfig"

@@ -1,35 +1,32 @@
-menu "Bosch Pakcage Configurations"
+menu "Bosch Package Configurations"
 
-menu "vrtes"
+# --- Independent EMMC app ---
+source "boschadpter/packages/emmcdvtestapp/Kconfig"
+
+# --- VRTE-based apps ---
+menu "VRTE Packages"
 
 config HB_COMP_VRTES
     bool "Build package vrtes"
     default y
 
 source "boschadpter/packages/vrte/Kconfig"
-
-# Place VRTE based app below
-
 source "boschadpter/packages/diag_app/Kconfig"
-
 source "boschadpter/packages/persistency_manager/Kconfig"
-
 source "boschadpter/packages/ota/Kconfig"
 
-endmenu
+endmenu # VRTE Packages
 
-# Place Non-VRTE based app below
-
+# --- Non-VRTE apps ---
 source "boschadpter/packages/secmanager/Kconfig"
 
-source "boschadpter/packages/emmcdvtestapp/Kconfig"
-
-menu "dbg"
+# --- Debug tools ---
+menu "Debug Tools"
 
 config HB_COMP_DBG
     bool "Build debug tools"
     default y
-endmenu
 
-endmenu
+endmenu # Debug Tools
 
+endmenu # Bosch Package Configurations
