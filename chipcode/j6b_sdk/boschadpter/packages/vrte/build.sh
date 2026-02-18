@@ -60,6 +60,14 @@ function install_package()
     else
         cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
     fi  
+
+    #DV_ test variant overrides the init.sh
+    if [ "$DV_TEST" = "y" ]; then
+        cp -f arch/$TARGET_ARCHITECTURE/init_dv.sh ${RB_INSTALL_PATH}/opt/init.sh
+        
+        mkdir -p ${RB_INSTALL_PATH}/opt/camera_dv_test/
+        cp -rfP "${ROOT_PROJECT_PATH}/test/camera_dv_test/." "${RB_INSTALL_PATH}/opt/camera_dv_test/"
+    fi
 }
 
 function update_software_version()
