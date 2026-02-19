@@ -24,6 +24,10 @@
 #include "funcidle.hpp"
 #include "funccampaign.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw

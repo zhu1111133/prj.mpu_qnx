@@ -22,6 +22,10 @@
 #include "campaignphasebase.hpp"
 #include "logcontextcapturer.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -34,7 +38,7 @@ using bosch::bsw::swupdate::com::MessageInfo;
 using bosch::bsw::swupdate::com::MsgType;
 
 /* PRQA S 4283 EOF #RB_DEVIATION_PJ-W3_qacpp_4283 */
-CampaignPhaseBase::CampaignPhaseBase(ComponentParameterRef& paraRef, PhaseId phaseId, Event& event, PkgMgr::Ptr& pkgMgr)
+CampaignPhaseBase::CampaignPhaseBase(const ComponentParameterRef& paraRef, PhaseId phaseId, Event& event, PkgMgr::Ptr& pkgMgr)
     : m_paraRef{paraRef}
     , m_event{event}
     , m_pkgMgr{pkgMgr}
