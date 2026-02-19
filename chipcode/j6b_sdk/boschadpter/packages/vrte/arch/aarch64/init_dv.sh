@@ -1,3 +1,5 @@
+gpio_debug -g 456 0 1
+
 #!/bin/sh
 echo "ASW: App initialization"
 
@@ -23,8 +25,6 @@ else
 fi
 
 # Camera DV Test SW 
-
-gpio_debug -g 456 0 1
 
 board_id=$(cat /sys/class/boardinfo/adc_boardid | tr -d ' \n')
 
