@@ -21,6 +21,7 @@
 
 #include "componentsmanager.hpp"
 #include "timehelper.hpp"
+
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 2322, 2442, 2528, 4151, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */

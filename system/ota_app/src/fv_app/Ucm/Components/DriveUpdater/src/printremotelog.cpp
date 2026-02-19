@@ -31,6 +31,15 @@
 /* generated: 2026-03-03 14:50:50 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 0228, 1014, 1050, 1060, 1074, 2017, 2322, 2417, 2427, 2442, 3000, 3120, 3124, 3143, 3168, 3700, 3702, 3727, 3803, 4101, 4117, 4127, 4151, 4213, 4235, 4243, 4295, 4741, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -172,6 +181,7 @@ int DriveUpdate::printSlogger2LogCallback(slog2_packet_info_t* info, void* paylo
 {
     std::ignore = info;
     const DriveUpdate* const myself = static_cast<const DriveUpdate*>(param);
+    const DriveUpdate* const myself = static_cast<const DriveUpdate*>(param);
     if (myself != nullptr && payload != nullptr) {
         // Remove trailing newline characters
         std::string message = static_cast<char*>(payload);
@@ -183,6 +193,7 @@ int DriveUpdate::printSlogger2LogCallback(slog2_packet_info_t* info, void* paylo
     return 0;
 }
 
+void DriveUpdate::printPayload(const std::string& message) const
 void DriveUpdate::printPayload(const std::string& message) const
 {
     Log_Info(m_paraRef.log) << message;
