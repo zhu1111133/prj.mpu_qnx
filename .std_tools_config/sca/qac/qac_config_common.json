@@ -18,11 +18,11 @@
     "BLACKLIST_PATTERN": ".std_tools_config/sca/qac/find_includes_blacklist.txt",
     "QAC_SYNC_PATH_BLACKLIST": [
         "system/ota_app/3rdparty",
-        ".conan2"
+        "AGENT_HOME_DIR/.conan2"
     ],
     "QAC_ANALYSIS_PATH_BLACKLIST": [
         "system/ota_app/3rdparty",
-        ".conan2"
+        "AGENT_HOME_DIR/.conan2"
     ],
     "TRANSLATION_UNITS_BLACKLIST": [
         ".*\\.conan2/.*" ]
