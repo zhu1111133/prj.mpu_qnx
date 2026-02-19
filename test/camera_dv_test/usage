@@ -1,0 +1,11 @@
+tunnel mode need to run receving first
+RX receive command:
+echo 1 > /sys/class/vps/mipi_host4/param/nocheck
+cd /userdata/1V_YUV_IDU1080P_TRLOOP_3G_RX4_tunnel
+/userdata/camera_sample -v ./vpm_config.json -c ./hb_j6dev.json -t b25 -r 10000 -s 1
+
+Extract the sending configuration file to the directory
+"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg"
+TX send command:
+/app/sample/S83_Sample/S83E04_Module/display_sample/bin/display_sample -V /app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_csi_108
+0p_30fps_tmax96717_tunnel/ -p /app/sample/S83_Sample/S83E04_Module/display_sample/res/1080p.yuv -d 1 -l 100000
