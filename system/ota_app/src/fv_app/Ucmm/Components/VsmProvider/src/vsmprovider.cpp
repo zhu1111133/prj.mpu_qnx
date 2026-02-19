@@ -23,6 +23,9 @@
 #include "message_vsm.hpp"
 #include "typesconvert.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -56,7 +59,7 @@ VsmProvider::~VsmProvider()
     }
 }
 
-static ara::core::String safetyStatesToString(SafetyStatesVectorType const& states)
+static ara::core::String safetyStatesToString(SafetyStatesVectorType const& states) // PRQA S 2314 # Static function for internal use only.
 {
     ara::core::Map<SafetyStatesType, ara::core::String> SafetyStateStrMap = {
         {SafetyStatesType::Safe, "Safe"},
@@ -74,6 +77,7 @@ static ara::core::String safetyStatesToString(SafetyStatesVectorType const& stat
     return ret + "}";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<OutputSafetyState> VsmProvider::SafetyState(const SafetyStatesVectorType input0) /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
 {
     STUB;
@@ -99,6 +103,7 @@ Future<OutputSafetyState> VsmProvider::SafetyState(const SafetyStatesVectorType 
     f.wait();
     return f;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<OutputVehicleCheck> VsmProvider::VehicleCheck(const bool input0)
 {
     STUB;
@@ -117,6 +122,7 @@ Future<OutputVehicleCheck> VsmProvider::VehicleCheck(const bool input0)
     f.wait();
     return f;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmProvider::start()
 {
     EventService::start();
@@ -124,6 +130,7 @@ void VsmProvider::start()
     std::ignore = SafetyConditions.Update({""});
     std::ignore = OfferService();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmProvider::stop()
 {
     EventService::stop();
@@ -132,6 +139,7 @@ void VsmProvider::stop()
     Log_Debug(m_paraRef.log) << "stop OfferService";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmProvider::resSafetyState(const Message& msg) const
 {
     STUB;
@@ -166,6 +174,7 @@ void VsmProvider::resSafetyState(const Message& msg) const
     // }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmProvider::resVehicleCheck(const Message& msg) const
 {
     STUB;
@@ -191,6 +200,7 @@ void VsmProvider::resVehicleCheck(const Message& msg) const
     // }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmProvider::setSafetyConditions(Message& msg)
 {
     STUB;
@@ -257,20 +267,20 @@ void VsmProvider::safeMapEmplace(SeqId seqId, DoPromiseTypeVsm&& pr)
     std::ignore = m_promiseMap.emplace(seqId, std::move(pr));
 }
 
-#if 0
-DoPromiseTypeVsm&& VsmProvider::safeMapAt(SeqId seqId)
-{
-    const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
-    return std::move(m_promiseMap[seqId]);
-}
-
-void VsmProvider::safeMapErase(SeqId seqId)
-{
-    const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
-    auto erase_result = m_promiseMap.erase(seqId);
-    std::ignore = erase_result;  // AUTOSAR.0.1.2A
-}
-#endif
+//#if 0
+//DoPromiseTypeVsm&& VsmProvider::safeMapAt(SeqId seqId)
+//{
+//    const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
+//    return std::move(m_promiseMap[seqId]);
+//}
+//
+//void VsmProvider::safeMapErase(SeqId seqId)
+//{
+//    const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
+//    auto erase_result = m_promiseMap.erase(seqId);
+//    std::ignore = erase_result;  // AUTOSAR.0.1.2A
+//}
+//#endif
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

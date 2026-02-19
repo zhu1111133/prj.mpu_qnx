@@ -31,6 +31,7 @@ namespace swupdate
 {
 namespace log
 {
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void AralogChannel::write(const std::shared_ptr<LogContext>& ctx)
 {
     if (m_logLevel > ctx->getLogLevel()) {

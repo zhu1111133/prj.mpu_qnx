@@ -1103,10 +1103,10 @@ public class CommunicationDeployment implements IJavaM2MAction {
 					String.format("Can't find Process %s. ", memoryDestinationMapping.getProcess().getShortName()));
 		}
 		AdminData adminDataServiceId = createVrteAdminData("Service-Instance-Id",
-				String.valueOf(getFnv1aHash(process.getShortName() + "$"
-						+ getInstanceSpecifier(memoryDestinationMapping.getRPortPrototypeInExecutable()))));
-		String shortName = createValidShortName(
-				rPort.getShortName() + "__" + serviceInterface.getServiceInterface().getShortName());
+				String.valueOf(getFnv1aHash(memoryDestinationMapping.getMemoryDestination().getShortName())));
+		String shortName = createValidShortName(process.getShortName() + rPort.getShortName() + "__"
+				+ serviceInterface.getServiceInterface().getShortName());
+
 		return addRequiredUserDefinedInstanceGeneric(serviceInterface, rPort, arxmlResource, process,
 				adminDataServiceId, shortName);
 	}
@@ -1329,10 +1329,10 @@ public class CommunicationDeployment implements IJavaM2MAction {
 					String.format("Can't find Process %s. ", memoryDestinationMapping.getProcess().getShortName()));
 		}
 		AdminData adminDataServiceId = createVrteAdminData("Service-Instance-Id",
-				String.valueOf(getFnv1aHash(memoryDestinationProcess.getShortName() + "$"
-						+ getInstanceSpecifier(memoryDestinationMapping.getRPortPrototypeInExecutable()))));
+				String.valueOf(getFnv1aHash(memoryDestinationMapping.getMemoryDestination().getShortName())));
 		String shortName = createValidShortName(
 				pPort.getShortName() + "__" + serviceInterface.getServiceInterface().getShortName());
+
 		return addProvidedUserDefinedInstanceGeneric(serviceInterface, pPort, arxmlResource, adminDataServiceId,
 				process, shortName);
 	}

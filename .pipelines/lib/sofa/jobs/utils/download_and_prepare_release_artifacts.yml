@@ -35,7 +35,7 @@ steps:
       # Check if branch is develop OR starts with refs/heads/release/
       if [[ "$BRANCH_NAME" == "refs/heads/develop" || "$BRANCH_NAME" =~ ^refs/heads/release/ ]]; then
           echo "✅ Match found (develop/release). Using Release Path."
-          BASE_PATH_INPUT="$(artifactory_release_base_path)"
+          BASE_PATH_INPUT="$(artifactory_dev_base_path)"
       else
           echo "ℹ️ No match. Using Temp/Dev Path."
           BASE_PATH_INPUT="$(artifactory_temp_base_path)"

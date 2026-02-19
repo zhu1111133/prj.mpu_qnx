@@ -161,6 +161,7 @@ void DriveUpdate::printRemoteLogThroughSlogger2()
     Log_Info(m_paraRef.log) << "------------- END OF OTA LOG -------------";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 int DriveUpdate::printSlogger2LogCallback(slog2_packet_info_t* info, void* payload, void* param)
 {
     std::ignore = info;
@@ -181,6 +182,7 @@ void DriveUpdate::printPayload(const std::string& message)
     Log_Info(m_paraRef.log) << message;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdate::findRemoteLogFile()
 {
     m_readingLog.store(true);

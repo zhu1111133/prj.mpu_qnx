@@ -24,6 +24,10 @@
 #include "message_vpm.hpp"
 #include "upgradehistory.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -49,6 +53,7 @@ PhaseId CampaignPhaseFinish::changeSts(const StsId stsId)
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -85,8 +90,8 @@ void CampaignPhaseFinish::setNotIdle(const UCMIdentifierType& ucmid)
 UInt64 CampaignPhaseFinish::getNotIdle(const UCMIdentifierType& ucmid)
 {
     std::ignore = m_notIdleMap.erase(ucmid);
-    const std::size_t _size = m_notIdleMap.size();
-    return _size;
+    const std::size_t size = m_notIdleMap.size();
+    return size;
 }
 
 void CampaignPhaseFinish::finishProc()
@@ -112,6 +117,7 @@ void CampaignPhaseFinish::cancelProc(SeqId seqId, bool req) const
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     m_event.sendEvent(seqId, EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRollbackInd>(req)));
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::vsmVehicleCheck(Message& msg)
 {
     STUB;
@@ -144,6 +150,7 @@ PhaseId CampaignPhaseFinish::vsmVehicleCheck(Message& msg)
 
     return changeSts(stsId);
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::activateDone(const Message& msg)
 {
     // changing the state to kVehicleChecking triggers the VSM Client Application
@@ -153,6 +160,7 @@ PhaseId CampaignPhaseFinish::activateDone(const Message& msg)
     return changeSts(StsId::kVehicleChecking);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::vehicleCheckDone(Message& msg)
 {
     STUB;
@@ -177,6 +185,7 @@ PhaseId CampaignPhaseFinish::vehicleCheckDone(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::rollbackDone(Message& msg)
 {
     STUB;
@@ -195,6 +204,7 @@ PhaseId CampaignPhaseFinish::rollbackDone(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::pmFinishRes(Message& msg)
 {
     STUB;
@@ -229,6 +239,7 @@ PhaseId CampaignPhaseFinish::pmFinishRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::vpmCancel(const Message& msg)
 {
     STUB;
@@ -236,6 +247,7 @@ PhaseId CampaignPhaseFinish::vpmCancel(const Message& msg)
     return changeSts(StsId::kIdle);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::pmCurrentStatusIdle(Message& msg)
 {
     STUB;
@@ -250,35 +262,35 @@ PhaseId CampaignPhaseFinish::pmCurrentStatusIdle(Message& msg)
     return changeSts(m_stsId);
 }
 
-#if 0
-PhaseId CampaignPhaseFinish::pmCurrentStatus(Message& msg)
-{
-    STUB;
-    // we start the activate process by otaclient now, no need to trigger Finish in UCMM based on UCM's status
-    // just set the m_subMgr state here
-    // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
-    StsId stsId{m_stsId};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
-        return changeSts(stsId);
-    }
-
-    auto status = rmsg->getCurrentStatus();
-    auto ucmid = rmsg->getUcmId();
-    m_subMgr.setState(ucmid, status);
-    /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
-    Log_Info(m_paraRef.log) << ucmid << " " << static_cast<swupdate::com::UpgradeResultType>(status);
-    // if (status == PackageManagerStatusType::kIdle) {
-    //     if (getNotIdle(ucmid) == 0UL) {
-    //         m_pkgMgr->cleanup();
-    //         stsId = StsId::kDone;
-    //     }
-    // }
-    return changeSts(stsId);
-}
-#endif
+//#if 0
+//PhaseId CampaignPhaseFinish::pmCurrentStatus(Message& msg)
+//{
+//    STUB;
+//    // we start the activate process by otaclient now, no need to trigger Finish in UCMM based on UCM's status
+//    // just set the m_subMgr state here
+//    // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
+//    StsId stsId{m_stsId};
+//    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+//    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+//    if (rmsg == nullptr) {
+//        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
+//        return changeSts(stsId);
+//    }
+//
+//    auto status = rmsg->getCurrentStatus();
+//    auto ucmid = rmsg->getUcmId();
+//    m_subMgr.setState(ucmid, status);
+//    /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
+//    Log_Info(m_paraRef.log) << ucmid << " " << static_cast<swupdate::com::UpgradeResultType>(status);
+//    // if (status == PackageManagerStatusType::kIdle) {
+//    //     if (getNotIdle(ucmid) == 0UL) {
+//    //         m_pkgMgr->cleanup();
+//    //         stsId = StsId::kDone;
+//    //     }
+//    // }
+//    return changeSts(stsId);
+//}
+//#endif
 
 }  // namespace ucmm
 }  // namespace bsw

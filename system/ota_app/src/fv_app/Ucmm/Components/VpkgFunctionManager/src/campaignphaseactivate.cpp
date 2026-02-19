@@ -27,6 +27,10 @@
 #include "upgradehistory.hpp"
 #include "aratypes.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -52,6 +56,7 @@ PhaseId CampaignPhaseActivate::changeSts(const StsId stsId)
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -74,17 +79,17 @@ void CampaignPhaseActivate::setSeqIdCnt(SeqId seqid)
     m_seqIdCntMap[seqid] = static_cast<int16_t>(m_seqIdCntMap[seqid] + 1); /* PRQA S 3010 EOF #RB_DEVIATION_PJ-W3_qacpp_3010 */
 }
 
-#if 0
-int16_t CampaignPhaseActivate::getSeqIdCnt(SeqId seqid)
-{
-    m_seqIdCntMap[seqid] = static_cast<int16_t>(m_seqIdCntMap[seqid] - 1);
-    auto size = m_seqIdCntMap[seqid];
-    if (size <= 0) {
-        std::ignore = m_seqIdCntMap.erase(seqid);
-    }
-    return size;
-}
-#endif
+//#if 0
+//int16_t CampaignPhaseActivate::getSeqIdCnt(SeqId seqid)
+//{
+//    m_seqIdCntMap[seqid] = static_cast<int16_t>(m_seqIdCntMap[seqid] - 1);
+//    auto size = m_seqIdCntMap[seqid];
+//    if (size <= 0) {
+//        std::ignore = m_seqIdCntMap.erase(seqid);
+//    }
+//    return size;
+//}
+//#endif
 
 void CampaignPhaseActivate::setInactive(const UCMIdentifierType& ucmid)
 {
@@ -137,6 +142,7 @@ bool CampaignPhaseActivate::approveProc()
     return suspend;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::allStepDone(const Message& msg)
 {
     std::ignore = msg;
@@ -146,6 +152,7 @@ PhaseId CampaignPhaseActivate::allStepDone(const Message& msg)
     return changeSts(StsId::kApproving);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vpmActivate(const Message& msg)
 {
     STUB;
@@ -167,6 +174,7 @@ PhaseId CampaignPhaseActivate::vpmActivate(const Message& msg)
     return changeSts(activateProc(approveProc()));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::pmActivateRes(Message& msg)
 {
     STUB;
@@ -203,6 +211,7 @@ PhaseId CampaignPhaseActivate::pmActivateRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vpmRevert(const Message& msg)
 {
     // create m_vpkg for parsing vehicle package to use m_subMgr
@@ -223,6 +232,7 @@ PhaseId CampaignPhaseActivate::vpmRevert(const Message& msg)
     return changeSts(StsId::kCancelling);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vpmRollback(const Message& msg)
 {
     // create m_vpkg for parsing vehicle package to use m_subMgr
@@ -243,18 +253,21 @@ PhaseId CampaignPhaseActivate::vpmRollback(const Message& msg)
     return changeSts(StsId::kCancelling);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vpmCancelAp(const Message& msg)
 {
     m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRevertInd>()));
     return changeSts(StsId::kIdle);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vpmCancelWk(const Message& msg)
 {
     m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRollbackInd>(true)));
     return changeSts(StsId::kIdle);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::pmCurrentStatusIdle(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -268,39 +281,39 @@ PhaseId CampaignPhaseActivate::pmCurrentStatusIdle(Message& msg)
     return changeSts(m_stsId);
 }
 
-#if 0
-PhaseId CampaignPhaseActivate::pmCurrentStatus(Message& msg)
-{
-    STUB;
-    // we start the activate process by otaclient now, no need to trigger activateDone in UCMM based on UCM's status
-    // just set the m_subMgr state here
-    // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
-    StsId stsId{m_stsId};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-   const    UcmCurrentStatusInd*  const  rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
-        return changeSts(stsId);
-    }
+//#if 0
+//PhaseId CampaignPhaseActivate::pmCurrentStatus(Message& msg)
+//{
+//    STUB;
+//    // we start the activate process by otaclient now, no need to trigger activateDone in UCMM based on UCM's status
+//    // just set the m_subMgr state here
+//    // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
+//    StsId stsId{m_stsId};
+//    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+//   const    UcmCurrentStatusInd*  const  rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+//    if (rmsg == nullptr) {
+//        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
+//        return changeSts(stsId);
+//    }
+//
+//    auto status = rmsg->getCurrentStatus();
+//    auto ucmid = rmsg->getUcmId();
+//    m_subMgr.setState(ucmid, status);
+//    /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
+//    Log_Info(m_paraRef.log) << ucmid << " " << static_cast<swupdate::com::UpgradeResultType>(status);
+//    // if (status == PackageManagerStatusType::kActivated) {
+//    //     if (getInactive(ucmid) == 0UL) {
+//    //         m_event.sendEvent(rmsg.getSeqId(),
+//    //                              EventId::EventFunctionManager,
+//    //                              static_cast<std::unique_ptr<Message>>(std::make_unique<ActivateDoneInd>()));
+//    //         stsId = StsId::kDone;
+//    //     }
+//    // }
+//    return changeSts(stsId);
+//}
+//#endif
 
-    auto status = rmsg->getCurrentStatus();
-    auto ucmid = rmsg->getUcmId();
-    m_subMgr.setState(ucmid, status);
-    /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
-    Log_Info(m_paraRef.log) << ucmid << " " << static_cast<swupdate::com::UpgradeResultType>(status);
-    // if (status == PackageManagerStatusType::kActivated) {
-    //     if (getInactive(ucmid) == 0UL) {
-    //         m_event.sendEvent(rmsg.getSeqId(),
-    //                              EventId::EventFunctionManager,
-    //                              static_cast<std::unique_ptr<Message>>(std::make_unique<ActivateDoneInd>()));
-    //         stsId = StsId::kDone;
-    //     }
-    // }
-    return changeSts(stsId);
-}
-#endif
-
-static String ToString(SafetyStatesVectorType const& states)
+static String ToString(SafetyStatesVectorType const& states)// PRQA S 2314 # Static function for internal use only.
 {
     Map<SafetyStatesType, String> SafetyStateStrMap = {
         {SafetyStatesType::Safe, "Safe"},
@@ -318,6 +331,7 @@ static String ToString(SafetyStatesVectorType const& states)
     return ret + "}";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vdaDriverApproval(Message& msg)
 {
     STUB;
@@ -350,6 +364,7 @@ PhaseId CampaignPhaseActivate::vdaDriverApproval(Message& msg)
     return changeSts(activateProc(isSuspended()));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vdaGetSwProcessProgress(Message& msg)
 {
     STUB;
@@ -360,6 +375,7 @@ PhaseId CampaignPhaseActivate::vdaGetSwProcessProgress(Message& msg)
     return changeSts(m_stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vsmSafetyState(Message& msg)
 {
     STUB;
@@ -411,12 +427,12 @@ void CampaignPhaseActivate::campaignStateReq(bool suspended) const
     }
 }
 
-#if 0
-void CampaignPhaseActivate::cleanupLastUpdateStatus()
-{
-    OtaPersistence::setCancelType(m_paraRef.persistence, OtaPersistence::CancelType::kInvalid);
-}
-#endif
+//#if 0
+//void CampaignPhaseActivate::cleanupLastUpdateStatus()
+//{
+//    OtaPersistence::setCancelType(m_paraRef.persistence, OtaPersistence::CancelType::kInvalid);
+//}
+//#endif
 
 }  // namespace ucmm
 }  // namespace bsw

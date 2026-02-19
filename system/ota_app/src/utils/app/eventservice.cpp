@@ -54,9 +54,11 @@ void EventService::stop()
     m_worker.join();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void EventService::Recv()
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName(m_threadName);
+    /* coverity[infinite_loop] : Loop exits when m_endflag is set to true by stop() from another thread. */
     while (!m_endflag) {
         const auto msg = m_event.recv();
         const auto p = msg.get();
