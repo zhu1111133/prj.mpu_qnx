@@ -73,36 +73,65 @@ class Service34_req{
     uint32_t FileSize;    
 };
 
+class Service34_res{
+    public:
+	uint8_t sid_resp =0x74;
+    uint8_t nrc;    
+};
 class Service36_req{
     public:
 	uint8_t sid;
 	uint8_t blockSize;
     uint8_t data[4093];    
 };
+class Service36_res{
+    public:
+	uint8_t sid_resp =0x76;
+    uint8_t blockSize;
+    uint8_t nrc;    
+};
 
 class Service37_req{
     public:
-	uint8_t sid;    
-};
-
-
-class Service34_res{
-    public:
-	uint8_t sidRes;
-    uint8_t Response;     
-};
-
-class Service36_res{
-    public:
-	uint8_t sidRes;
-    uint32_t BlockNum;    
+	uint8_t sid; 
+    uint8_t nrc;       
 };
 
 class Service37_res{
     public:
-	uint8_t sid;
-	uint8_t Response;    
+	uint8_t sid_resp =0x77;
+    uint8_t nrc;     
 };
+class Service22_req{
+    public:
+    uint8_t sid;
+	uint16_t did; 
+};
+
+class Service22_res{
+    public:
+    uint8_t sid_res =0x62;
+	uint16_t did=0xf0f2; 
+    uint8_t status;
+    uint8_t progress;
+};
+
+class Service31_req{
+    public:
+    uint8_t sid;
+    uint8_t SubID;
+	uint16_t RID; 
+};
+
+class Service31_res{
+    public:
+    uint8_t sid_res =0x71;
+    uint8_t SubID=0x1;
+	uint16_t RID=0xdd03; 
+    uint8_t results;// 0- Sucessful or other than failure
+};
+
+
 
 class McuCanFlash : public EventService, public std::enable_shared_from_this<McuCanFlash>
 {
@@ -144,14 +173,14 @@ private:
     uint8_t McuUDSpayload[4096];
     void McuSendUDSMsg(Message& msg);
     uint8_t McuUdsResponse[10];
-    Int32 ipc_Mcu_response(const std::vector<UInt8>& request_msg);
-    void stopQueryThread();
+    Int32 ipc_Mcu_response(UInt8*request_msg , uint8_t size);
+     void stopQueryThread();
     void funcGetVehicleStatusReq(Message& msg);
     void stopQueryReq(const Message& msg);
     void startQueryReq(const Message& msg);
-    void McudiagRequestingtoDownloadRes(const Message& msg);
+    void McudiagRequestingtoDownloadRes( Message& msg);
     void McudiagTransmittingDataRes(Message& msg);
-    void McudiagRequestingtoExitDownloadingModeRes(const Message& msg);
+    void McudiagRequestingtoExitDownloadingModeRes( Message& msg);
     void mpu_testingData();
     void McuProcessRID(void);
     void McuResponseRID(Message& msg);
@@ -162,6 +191,13 @@ private:
     void processService37(void);
     void McuProcessDID(void);
     void McuResponseDID(Message& msg);
+    uint32_t Ser34_request_size;
+    uint32_t Total_Size_recived;
+    Service34_res m_Service34_res;
+    Service36_res m_Service36_res;
+    Service37_res m_Service37_res;
+    Service31_res m_Service31_res;
+    Service22_res m_Service22_res;
     McuDiagHanderRequestSequence m_diagRequestSeq{McuDiagHanderRequestSequence::kStateInit};
     McuDiagGetResultDef m_installStatus{McuDiagGetResultDef::kInstalling};
     uint8_t m_installProgress{0};

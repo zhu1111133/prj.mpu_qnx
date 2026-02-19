@@ -392,11 +392,15 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
 {
     STUB;
     Bool bError{false};
+    	 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagRequestDownloadReq* const diagRequestDownloadReq = dynamic_cast<DiagRequestDownloadReq*>(&msg);
     if (diagRequestDownloadReq == nullptr) {
         Log_Error(m_paraRef.log) << "not DiagRequestDownloadReq message";
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::WrongMessageType));
+        auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
+        msgPtr->setErrCode(ErrorCode::WrongMessageType);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
 
@@ -405,6 +409,9 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     if (filePath.empty()) {
         Log_Error(m_paraRef.log) << "file path is empty";
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::FilePathInvalid));
+        auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
+        msgPtr->setErrCode(ErrorCode::FilePathInvalid);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
 
@@ -423,6 +430,10 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
         }
         else {
             Log_Error(m_paraRef.log) << "Can't create Folder";
+            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestDownload), ErrorCode::CreateFolderFailed));
+            auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
+            msgPtr->setErrCode(ErrorCode::CreateFolderFailed);
+            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
             bError = true;
         }
     }
@@ -435,10 +446,13 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     else {
         bError = true;
         Log_Error(m_paraRef.log) << "There is no enough disk memory [" << destDir << "] available:" << getDiskSpace(destDir) << " need:" << diagRequestDownloadReq->fileSize();
-    }
+     }
 
     if (bError) {
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::FileNotOpen));
+        auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
+        msgPtr->setErrCode(ErrorCode::FileNotOpen);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         Log_Trace(m_paraRef.log) << "changeSts: kIdle";
         return changeSts(StsId::kIdle);
     }
