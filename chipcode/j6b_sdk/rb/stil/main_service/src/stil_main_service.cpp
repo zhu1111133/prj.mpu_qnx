@@ -362,10 +362,24 @@ int hexCharToValue(char c)
     return -1;
 }
 
-int hexToBinary(char* hexString, uint8_t* binaryData, size_t bufferSize) 
+int hexToBinary(char* hexStringIn, uint8_t* binaryData, size_t bufferSize) 
 {
-    size_t hexLen = strlen(hexString);
+    // remove spaces from hexString
+    char hexString[1024];
+    char* p = hexString;
+    char* q = hexStringIn;
+    
+    //memcpy(hexString, hexStringIn, hexLen);
 
+    while (*q) {
+        if (*q != ' ') {
+            *p++ = *q;
+        }
+        q++;
+    }
+    *p = '\0';
+
+    size_t hexLen = strlen(hexString);
     if (hexLen % 2 != 0) 
 	{
         return -1;
@@ -490,17 +504,79 @@ static void print_usage(void)
 }
 */
 
+#pragma pack(push, 1)
+struct i2c_write_clust_t{
+    uint16_t addr;
+    uint32_t dataLen;
+    uint8_t data[1];
+};
+
+struct i2c_read_clust_t{
+    uint16_t addr;
+    uint32_t dataLen;
+};
+#pragma pack(pop)
+
+// read data clusters
+bool i2c_read_clust(uint32_t bus, uint8_t devAddr, uint32_t numOfClust, uint8_t* clustPtr, std::vector<uint8_t>* data){
+    int32_t regVal = 0;
+    i2c_read_clust_t* p = (i2c_read_clust_t*)clustPtr;
+
+    pr_info("I2C read clusters on bus %d, dev 0x%01X:\n", bus, devAddr);
+    for(uint32_t i = 0; i < numOfClust; i++){
+        for(uint32_t j = 0; j < (p+i)->dataLen; j++){
+            regVal = camera_i2c_read_reg16_data8(bus, devAddr, ((p+i)->addr)+j);
+            if(0 > regVal){
+                pr_info("I2C read clusters failed at addr 0x%02X!\n", ((p+i)->addr)+j);
+                return false;
+            }
+            else{
+                data->push_back(regVal);
+                pr_info("addr 0x%02X = 0x%01X\n", ((p+i)->addr)+j, regVal);
+            }
+        }
+    }
+    pr_info("I2C read clusters done!\n");
+    return true;
+}
+
+// write data clusters
+bool i2c_write_clust(uint32_t bus, uint8_t devAddr, uint32_t numOfClust, uint8_t* clustPtr){
+    
+    uint8_t* p = clustPtr;
+    i2c_write_clust_t* q = (i2c_write_clust_t*)p;    // 1th cluster
+    
+    pr_info("I2C write clusters on bus %d, dev 0x%01X:\n", bus, devAddr);
+    for(uint32_t i = 0; i < numOfClust; i++){
+        for(uint32_t j = 0; j < (q+i)->dataLen; j++){
+            //pr_info("data: %01X", *((q+i)->data+j));
+            if(0 != camera_i2c_write_reg16_data8(bus, devAddr, ((q+i)->addr)+j, *((q+i)->data+j))){
+                pr_info("I2C write clusters failed at addr 0x%02X!\n", (q+i)->addr);
+                return false;
+            }
+            else{
+                pr_info("addr 0x%02X -> 0x%01X\n", ((q+i)->addr)+j, *((q+i)->data+j));
+            }
+        }
+        // inc ptrs
+        p = (uint8_t*)q + (q+i)->dataLen - 1; 
+        q = (i2c_write_clust_t*)p;
+    }
+    pr_info("I2C write clusters done!\n");
+    return true;
+}
+
 void testCode(uint8_t* dataIn, uint32_t dataInLen, uint8_t* dataOut, uint32_t* dataOutLen)
 {
     // This is a placeholder for the actual test code logic.
 
     // init
-    camera_gpio_init();
+    //camera_gpio_init();
 
     // turn on devices
     // DESERIALIZER
-    camera_gpio_set_dir(479, CAMERA_GPIO_OUT);
-    camera_gpio_set_value(479, CAMERA_GPIO_HIGH); // example: set GPIO high to turn on the device
+    //camera_gpio_set_dir(479, CAMERA_GPIO_OUT);
+    //camera_gpio_set_value(479, CAMERA_GPIO_HIGH); // example: set GPIO high to turn on the device
 
     // POC
     //camera_gpio_set_dir(451, CAMERA_GPIO_OUT);
@@ -519,29 +595,38 @@ void testCode(uint8_t* dataIn, uint32_t dataInLen, uint8_t* dataOut, uint32_t* d
     // SERIALIZER I2C
     
     delay(10); // wait for the device to be ready after power on
-    camera_i2c_init(1);
-    uint8_t rw = *((uint8_t*)dataIn); // example: 0 for read, 1 for write
-    uint16_t regAddr = *((uint16_t*)(dataIn+1));
-    uint32_t byteCnt = *((uint32_t*)(dataIn + 3));
-    uint8_t* bytesToWrite = dataIn + 7; // example: data to write starts from byte 7
 
-    if (rw == 1) { // write
-        if(camera_i2c_write_block_reg8(1, 0x28, regAddr, bytesToWrite, byteCnt) == 0){
-            pr_info("i2c write successful: regAddr=0x%04X, byteCnt=%u\n", regAddr, byteCnt);
-        } else {
-            pr_err("i2c write failed: regAddr=0x%04X, byteCnt=%u\n", regAddr, byteCnt);
-        } // example: write byteCnt bytes to register 0x84 from dataIn
-    } else { // read
-        if(camera_i2c_read_block_reg8(1, 0x28, regAddr, dataOut, byteCnt) == 0){
-            pr_info("i2c read successful: regAddr=0x%04X, byteCnt=%u\n", regAddr, byteCnt);
-            *dataOutLen = byteCnt;
-        } else {
-            pr_err("i2c read failed: regAddr=0x%04X, byteCnt=%u\n", regAddr, byteCnt);
-        } // example: read dataInLen bytes from register 0x84 into dataIn
-        
+    // parse input: bus(1) + devAddr(1) + rw(1) + numOfClusts(1) + numOfClust * (regAddr(2) + dataLen(4))
+    // e.g. 01 28 00 02 0000 08000000 0100 04000000
+    uint8_t bus = *((uint8_t*)dataIn);             // byte1
+    uint8_t devAddr = *((uint8_t*)dataIn+1);        // byte2
+    uint8_t rw = *((uint8_t*)dataIn+2);             // byte3: r=00, w=01
+    uint8_t numOfClusts = *((uint8_t*)dataIn+3);  // byte4
+
+    std::vector<uint8_t> data;  // buffer for read data in order
+
+    camera_i2c_init(bus);
+
+    delay(1);
+
+    if(rw == 0x00){ // read  
+        uint8_t* clustPtr = (dataIn+4);
+        if(!i2c_read_clust((uint32_t)bus, devAddr, numOfClusts, clustPtr, &data)){
+            // error
+        }
     }
+    else if(rw == 0x01){ // write
+        uint8_t* clustPtr = (dataIn+4);
+        if(!i2c_write_clust((uint32_t)bus, devAddr, numOfClusts, clustPtr)){
+            // error
+        }
+    }
+    
+    memcpy(dataOut, data.data(), data.size());
+    *dataOutLen = (uint32_t)data.size();
+    
     // uninit
-    camera_i2c_deinit(1);
+    camera_i2c_deinit(bus);
     //camera_gpio_deinit();
 
 }
@@ -581,7 +666,7 @@ static void parse_opts(int32_t argc, char *argv[])
 			case 'r':
                 requestLen = hexToBinary(optarg, request, sizeof(requestBuf));
 			    break;
-            case 't':          
+            case 't':
                 dataInLen = hexToBinary(optarg, dataIn, sizeof(dataIn));
                 if (dataInLen > 0) {
                     testCode(dataIn, dataInLen, dataOut, &dataOutLen);
