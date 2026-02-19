@@ -82,9 +82,9 @@ private:
     // void vmStateDeinit(Message& msg);
 
     /// @brief used to check if clone action in manifest or not
-    bool isCloneRequired() noexcept;
+    bool isCloneRequired() const;
 
-    bool isRollbackEnable() noexcept;
+    bool isRollbackEnable() const;
 
     void notifyProgress();
     void stopUpgradeThread();
