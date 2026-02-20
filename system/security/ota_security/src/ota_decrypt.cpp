@@ -11,29 +11,26 @@
 
 #define FILE_BUFFER_SIZE 9437184 /* 1024*1024*9 */
 
-uint8_t key[32] = {0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
-                 0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff};
+uint8_t key[32] = {0xF5, 0x3B, 0x91, 0x77, 0xD5, 0x14, 0x79, 0xC9, 0x52, 0x3D, 0xAE, 0x46, 0x17, 0xAA, 0x41, 0x27,
+    0xEF, 0xB5, 0x63, 0x5E, 0x50, 0xA2, 0xFE, 0x21, 0x17, 0xD8, 0x4E, 0xDA, 0xE1, 0x01, 0x4B, 0xC6};
 
-uint8_t iv[16] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x01};
-
-uint8_t container_hash[32] = {0x28, 0x67, 0xc8, 0xb5, 0xbc, 0xdc, 0xa4, 0xea, 0x6c, 0x40, 0x65, 0xf8, 0x48, 0x7f, 0xbf, 0x8a,
-    0xe5, 0xcb, 0x73, 0xb4, 0x4f, 0xc8, 0x7a, 0x1a, 0x30, 0x19, 0x66, 0x34, 0xd7, 0xf9, 0x97, 0x27};
-
-AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef,const std::string& encrypted_file_path,
-                                     const std::string& decrypted_file_path) {
+AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef,
+                                     const std::string& encrypted_file_path,
+                                     const std::string& decrypted_file_path,
+                                     const uint8_t* aes_iv,
+                                     const uint8_t* expected_hash) {
     Log_Debug(m_paraRef.log) << "Starting AES CTR decryption for file: " << encrypted_file_path << std::endl;
     
-    // Use hardcoded key and IV
+    // Use hardcoded key and passed IV
     const uint8_t* aes_key = key;
-    const uint8_t* aes_iv = iv;
     const size_t keylen = sizeof(key);
-    const size_t ivlen = sizeof(iv);
+    const size_t ivlen = 16;  // IV is always 16 bytes for AES
     
-    Log_Debug(m_paraRef.log) << "Using hardcoded key (" << keylen << " bytes) and IV (" << ivlen << " bytes)" << std::endl;
+    Log_Debug(m_paraRef.log) << "Using hardcoded key (" << keylen << " bytes) and passed IV (" << ivlen << " bytes)" << std::endl;
     
     // Validate input parameters
-    if (encrypted_file_path.empty() || decrypted_file_path.empty()) {
-        Log_Debug(m_paraRef.log) << "Invalid parameters: empty file paths" << std::endl;
+    if (encrypted_file_path.empty() || decrypted_file_path.empty() || aes_iv == nullptr || expected_hash == nullptr) {
+        Log_Debug(m_paraRef.log) << "Invalid parameters: empty file paths or null pointers" << std::endl;
         return AesDecryptResult::E_INVALID_PARAMETERS;
     }
     
@@ -300,7 +297,7 @@ AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterR
 
     //Compare the calculated hash with the expected container hash
     if (final_result == AesDecryptResult::E_SUCCESS) {
-        if (hash_len != sizeof(container_hash) || memcmp(computed_hash, container_hash, sizeof(container_hash)) != 0) {
+        if (hash_len != 32 || memcmp(computed_hash, expected_hash, 32) != 0) {
             Log_Debug(m_paraRef.log) << "Decrypted file hash does not match expected container hash" << std::endl;
             final_result = AesDecryptResult::E_HASH_MISMATCH;
         } else {

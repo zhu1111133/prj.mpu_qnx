@@ -107,27 +107,30 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
         Log_Trace(m_paraRef.log) << toString(data);
               //SignatureVerifyResult signature_verify(int hash_alg, std::string package_file_path, std::string ecdsa_file_path);
-        int hash_alg =1;
         std::string package_file_path ="/ota/update.zip";
-        std::string update_encrypted_file_path ="/ota/update_encrypted.bin";
+        std::string update_encrypted_file_path ="/ota/update_encrypted.zip";
         std::string ecdsa_file_path ="/ota/update.ecdsa";
+        uint8_t iv[16] = {0x3A, 0xA7, 0xD4, 0xE3, 0xE9, 0x9F, 0xA0, 0x0C, 0x2E, 0xC8, 0xBE, 0x8A, 0x62, 0x01, 0xA4, 0x55};
+
+        uint8_t container_hash[32] = {0x28, 0x67, 0xc8, 0xb5, 0xbc, 0xdc, 0xa4, 0xea, 0x6c, 0x40, 0x65, 0xf8, 0x48, 0x7f, 0xbf, 0x8a,
+            0xe5, 0xcb, 0x73, 0xb4, 0x4f, 0xc8, 0x7a, 0x1a, 0x30, 0x19, 0x66, 0x34, 0xd7, 0xf9, 0x97, 0x27};
 
         //ComponentParameterRef& m_paraRef;
-        // const auto startTime = std::chrono::steady_clock::now();
-        auto SignatureVerifyResult = signature_verify(m_paraRef,hash_alg,package_file_path,ecdsa_file_path);
-        // const auto endTime = std::chrono::steady_clock::now();
-        // const auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(
-        //     endTime - startTime);
-        // Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration.count()
-        //       << " milliseconds\n";
+        const auto startTime_sign = std::chrono::steady_clock::now();
+        auto SignatureVerifyResult = signature_verify(m_paraRef, update_encrypted_file_path, ecdsa_file_path);
+        const auto endTime_sign = std::chrono::steady_clock::now();
+        const auto duration_sign = std::chrono::duration_cast<std::chrono::milliseconds>(
+            endTime_sign - startTime_sign);
+        Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration_sign.count()
+              << " milliseconds\n";
         Log_Debug(m_paraRef.log) <<"verify signature return value"<<uint8_t(SignatureVerifyResult);
 
-        const auto startTime = std::chrono::steady_clock::now();
-        auto DecryptResult = aes_ctr_decrypt_file(m_paraRef, update_encrypted_file_path, "/ota/update_decrypted.bin");
-        const auto endTime = std::chrono::steady_clock::now();
-        const auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(
-            endTime - startTime);
-        Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration.count() << " milliseconds\n";
+        const auto startTime_decrypt = std::chrono::steady_clock::now();
+        auto DecryptResult = aes_ctr_decrypt_file(m_paraRef, update_encrypted_file_path, "/ota/update_decrypted.zip", iv, container_hash);
+        const auto endTime_decrypt = std::chrono::steady_clock::now();
+        const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
+            endTime_decrypt - startTime_decrypt);
+        Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
         Log_Debug(m_paraRef.log) <<"decrypt file return value"<<uint8_t(DecryptResult);
 
         break;

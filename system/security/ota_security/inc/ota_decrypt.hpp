@@ -19,4 +19,4 @@ enum class AesDecryptResult : uint8_t {
 };
 
 AesDecryptResult aes_ctr_decrypt_file(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, const std::string& encrypted_file_path,
-                                     const std::string& decrypted_file_path);
+                                     const std::string& decrypted_file_path, const uint8_t* aes_iv, const uint8_t* expected_hash);

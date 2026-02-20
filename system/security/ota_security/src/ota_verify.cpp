@@ -442,7 +442,7 @@ uint8_t calculateHash(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, c
 }
 
 
-SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameterRef & m_paraRef,int hash_alg,
+SignatureVerifyResult signature_verify(bosch::bsw::otaclient::ComponentParameterRef & m_paraRef,
                          std::string package_file_path,
                          std::string ecdsa_file_path) {
    // m_paraRef =m_paraRef1;
