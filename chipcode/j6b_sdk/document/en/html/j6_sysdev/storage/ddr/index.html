@@ -289,7 +289,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -343,35 +343,56 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-system-address-and-interleaving" class="md-nav__link">15.1.4. DDR System Address and Interleaving</a>
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-quickboot" class="md-nav__link">15.1.4. DDR Quickboot</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-combination-solutions" class="md-nav__link">15.1.5. DDR Combination Solutions</a>
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-system-address-map-and-interleaving" class="md-nav__link">15.1.5. DDR System Address Map and Interleaving</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-function-safety" class="md-nav__link">15.1.6. DDR Function Safety</a>
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-configuration" class="md-nav__link">15.1.6. DDR Configuration</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#chip-support" class="md-nav__link">15.1.7. Chip Support</a>
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-functional-safety" class="md-nav__link">15.1.7. DDR Functional Safety</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html" class="md-nav__link">15.1.8. DDR Traffic Monitor Tool</a>
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-debug" class="md-nav__link">15.1.8. DDR Debug</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-spread-spectrum" class="md-nav__link">15.1.9. DDR Spread Spectrum</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-device-support" class="md-nav__link">15.1.10. DDR Device Support</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html" class="md-nav__link">15.1.11. DDR Traffic Monitoring Tool</a>
       
     
     </li></ul>
@@ -413,6 +434,27 @@
       <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -441,6 +483,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -514,31 +563,72 @@
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html">15.1.1. DDR Feature Overview</a></li>
-<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-identification">15.1.2. DDR Identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-identification">15.1.2. DDR Identification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#using-mr5-mr8-to-automatically-detect-rank-information-without-adc">15.1.2.1. Using MR5-MR8 to Automatically Detect RANK Information Without ADC</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-images">15.1.3. DDR Images</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-image-log-output">15.1.3.1. DDR Image Log Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddrc">15.1.3.1. DDRC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddrp">15.1.3.2. DDRP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#combining-ddrc-and-ddrp">15.1.3.3. Combining DDRC and DDRP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-image-log-output">15.1.3.4. DDR Image Log Output</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-system-address-and-interleaving">15.1.4. DDR System Address and Interleaving</a></li>
-<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-combination-solutions">15.1.5. DDR Combination Solutions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-function-safety">15.1.6. DDR Function Safety</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-inline-ecc">15.1.6.1. DDR Inline ECC</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#inline-ecc-configuration">15.1.6.1.1. Inline ECC Configuration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#enabling-inline-ecc">15.1.6.1.2. Enabling Inline ECC</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#impact-of-enabling-inline-ecc-on-system-address">15.1.6.1.3. Impact of Enabling Inline ECC on System Address</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#initialization-of-inline-ecc-regions">15.1.6.1.4. Initialization of Inline ECC Regions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-quickboot">15.1.4. DDR Quickboot</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#flow">15.1.4.1. Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#configuration">15.1.4.2. Configuration</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-link-ecc">15.1.6.2. DDR Link ECC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-system-address-map-and-interleaving">15.1.5. DDR System Address Map and Interleaving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-configuration">15.1.6. DDR Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-functional-safety">15.1.7. DDR Functional Safety</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-inline-ecc">15.1.7.1. DDR Inline ECC</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#inline-ecc-configuration">15.1.7.1.1. Inline ECC Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#enabling-inline-ecc">15.1.7.1.2. Enabling Inline ECC</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#using-the-hrut-ddr-ecc-tool">15.1.7.1.2.1. 1. Using the <code class="docutils literal notranslate"><span class="pre">hrut_ddr_ecc</span></code> Tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#modifying-the-ddrp-configuration-file">15.1.7.1.2.2. 2. Modifying the DDRP Configuration File</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#chip-support">15.1.7. Chip Support</a></li>
-<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html">15.1.8. DDR Traffic Monitor Tool</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html#introduction">15.1.8.1. Introduction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html#tool-components">15.1.8.2. Tool Components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html#basic-usage">15.1.8.3. Basic Usage</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html#csv-format-analysis">15.1.8.3.1. CSV Format Analysis</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html#explanation-of-important-csv-columns">15.1.8.3.2. Explanation of Important CSV Columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#impact-of-enabling-inline-ecc-on-system-address-map">15.1.7.1.3. Impact of Enabling Inline ECC on System Address Map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#initialization-of-inline-ecc-regions">15.1.7.1.4. Initialization of Inline ECC Regions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-link-ecc">15.1.7.2. DDR Link ECC</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-debug">15.1.8. DDR Debug</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#printing-detailed-ddr-training-information">15.1.8.1. Printing Detailed DDR Training Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-diagnostics">15.1.8.2. DDR Diagnostics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#write-access-test">15.1.8.2.1. Write Access Test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#read-access-test">15.1.8.2.2. Read Access Test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#writeread-access-test">15.1.8.2.3. Write–Read Access Test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#tx-eye-diagram-test">15.1.8.2.4. TX Eye Diagram Test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#rx-eye-diagram-test">15.1.8.2.5. RX Eye Diagram Test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#mr-write-test">15.1.8.2.6. MR Write Test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#mr-read-test">15.1.8.2.7. MR Read Test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#configuration-file-example">15.1.8.2.8. Configuration File Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#notes-and-usage-considerations">15.1.8.2.9. Notes and Usage Considerations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-spread-spectrum">15.1.9. DDR Spread Spectrum</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#using-the-hrut-ddr-ssmod-tool">15.1.9.1. 1. Using the <code class="docutils literal notranslate"><span class="pre">hrut_ddr_ssmod</span></code> Tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#id1">15.1.9.2. 2. Modifying the DDRP Configuration File</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_feature_j6b_en.html#ddr-device-support">15.1.10. DDR Device Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html">15.1.11. DDR Traffic Monitoring Tool</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html#overview">15.1.11.1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html#components">15.1.11.2. Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html#basic-usage">15.1.11.3. Basic Usage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html#help-and-options">15.1.11.3.1. Help and Options</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html#result-analysis">15.1.11.4. Result Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html#text-output-analysis">15.1.11.4.1. Text Output Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html#csv-output-analysis">15.1.11.4.2. CSV Output Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html#meaning-of-important-csv-columns">15.1.11.4.3. Meaning of Important CSV Columns</a></li>
 </ul>
 </li>
 </ul>
@@ -594,7 +684,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

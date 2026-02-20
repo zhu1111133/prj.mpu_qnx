@@ -121,9 +121,6 @@ if [[ "$1" == full ]];then
         exit 1
     }
 
-    # parse partition table for OTA build
-    GPTParse.py -p
-
     # configure python environment
     # cd ${OUTPUT_DIR}
     if [ ! -z "$is_in_docker" ];then

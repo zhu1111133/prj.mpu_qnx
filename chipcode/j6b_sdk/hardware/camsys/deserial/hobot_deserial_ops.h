@@ -240,7 +240,11 @@ struct deserial_s {
 extern struct deserial_s* deserial_global(void);
 extern int32_t deserial_device_open(struct deserial_device_s *des);
 extern int32_t deserial_device_close(struct deserial_device_s *des);
+#if defined __linux__
 extern int32_t deserial_device_ioctl(struct deserial_device_s *des, uint32_t cmd, unsigned long arg);
+#elif defined __QNX__
+extern int32_t deserial_device_ioctl(struct deserial_device_s *des, uint32_t cmd, unsigned long arg, int32_t client_pid);
+#endif
 extern int32_t deserial_device_status_info_show(struct deserial_device_s *des, char *buf);
 extern int32_t deserial_device_status_cfg_show(struct deserial_device_s *des, char *buf);
 extern int32_t deserial_device_status_regs_show(struct deserial_device_s *des, char *buf);

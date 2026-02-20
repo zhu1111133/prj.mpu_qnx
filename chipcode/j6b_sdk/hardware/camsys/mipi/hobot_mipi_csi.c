@@ -357,7 +357,7 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 	int32_t rx_en_bak = config->rx_enable;
 	int32_t tx_en_bak = config->tx_enable;
 	int32_t tx_id_bak = config->tx_index;
-	int32_t host = csi->index, dev, dev_add = -1, tx_do = 0;
+	int32_t host = csi->index, dev, dev_add = -1, tx_do = 0, rx_do = 1;
 
 	/* use attr prepare set ? */
 	if ((cfg->rx_enable == 0) && (config->rx_enable != 0))
@@ -367,6 +367,9 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 	/* tx do attach if: tx only, or tx with rx */
 	if (((c_tx == cfg) && (c_rx == config)) || (c_rx == c_tx))
 		tx_do = 1;
+	/* rx not attach if: tx only */
+	if ((c_tx == cfg) && (c_rx == config))
+		rx_do = 0;
 
 	dev = c_tx->tx_index;
 	dev_add = mipi_csi_tx_add_index(c_tx);
@@ -427,7 +430,7 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 		}
 	}
 
-	if (c_rx->rx_enable != 0) {
+	if ((rx_do != 0) && (c_rx->rx_enable != 0)) {
 		/* rx init */
 		mipi_debug(NULL, "RX%d init\n", host);
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -474,13 +477,6 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 			memcpy(&config->rx_attr, &c_rx->rx_attr, sizeof(struct mipi_host_cfg_s));
 		}
 		mipi_debug(NULL, "RX%d attach 0x%x\n", host, config->attach);
-
-		/* auto close rx: if rx open > rx attach */
-		while (csi->open_cnt > ((uint32_t)config->attach & MIPI_CSI_RX_ATTACHED)) {
-			mipi_rx_op(close, host);
-			csi->open_cnt--;
-			mipi_debug(NULL, "RX%d auto close %d\n", host, csi->open_cnt);
-		}
 	}
 	if (tx_inited) {
 		if (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED_DEV(dev)) !=  MIPI_CSI_TX_ATTACHED_DEV(dev))
@@ -501,6 +497,16 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 			mipi_debug(NULL, "TX%d attach 0x%x\n", dev, config->attach);
 		}
 	}
+
+	if ((((uint32_t)config->attach & MIPI_CSI_RX_ATTACHED) != 0U) && (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED) != 0U)) {
+		/* auto close rx: if rx open > rx attach */
+		while (csi->open_cnt > ((uint32_t)config->attach & MIPI_CSI_RX_ATTACHED)) {
+			mipi_rx_op(close, host);
+			csi->open_cnt--;
+			mipi_debug(NULL, "RX%d auto close %d\n", host, csi->open_cnt);
+		}
+	}
+
 	return ret;
 
 attach_err:
@@ -547,7 +553,12 @@ static int32_t mipi_csi_detach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 	struct mipi_attr_s *config = &csi->config;
 	int32_t host = csi->index, dev = config->tx_index;
 	int32_t dev_add = mipi_csi_tx_add_index(cfg);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	//J6B only one mipi_dev, fix g_csi.tx[] table coverity out of bounds issue
+	dev_add = -1;
+#else
 	int32_t dev_attached = 0;
+
 	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_03
 	if (dev_add  < 0 && (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED) != MIPI_CSI_TX_ATTACHED_DEV(dev))) {
 		/* NOTE:
@@ -573,7 +584,7 @@ static int32_t mipi_csi_detach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 			}
 		}
 	}
-
+#endif
 	/* deinit hw */
 	if ((cfg->tx_enable != 0) && (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED_DEV(dev)) != 0U)) {
 		/* tx deinit */
@@ -593,6 +604,7 @@ static int32_t mipi_csi_detach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 			if (dev_add >= 0) {
 				mipi_debug(NULL, "TX%d add close\n", dev_add);
 				mipi_tx_op(close, dev_add);
+				//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS], ## violation reason SYSSW_V_18.1_01
 				g_csi.tx[dev_add] = NULL;
 			}
 			config->tx_enable = 0;
@@ -610,7 +622,7 @@ static int32_t mipi_csi_detach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 	}
 
 	if ((cfg->rx_enable != 0) && (((uint32_t)config->attach & MIPI_CSI_RX_ATTACHED) != 0U)) {
-		/* tx deinit */
+		/* rx deinit */
 		mipi_debug(NULL, "RX%d deinit\n", host);
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		mipi_rx_op(ioctl, host, MIPIHOSTIOC_DEINIT, 0UL);
@@ -619,7 +631,7 @@ static int32_t mipi_csi_detach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 		}
 		if (((uint32_t)config->attach & MIPI_CSI_RX_ATTACHED) >= (uint32_t)MIPI_CSI_RX_ATTACHED_1)
 			config->attach -= MIPI_CSI_RX_ATTACHED_1;
-		mipi_debug(NULL, "RX%d detach 0x%x\n", dev, config->attach);
+		mipi_debug(NULL, "RX%d detach 0x%x\n", host, config->attach);
 	}
 	return 0;
 }
@@ -1457,6 +1469,10 @@ int32_t hobot_mipi_csi_module_init(void)
 		if ((g_csi.tx_mask & ((uint32_t)0x1 << i)) != 0U)
 			g_csi.tx_num++;
 	}
+#if defined (__QNX__) && defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	//coverity[misra_c_2012_rule_17_3_violation:SUPPRESS], ## violation reason SYSSW_V_17.3_01
+	hobot_mipi_dev_module_init();
+#endif
 #endif
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
@@ -1524,6 +1540,10 @@ void hobot_mipi_csi_module_exit(void)
 #endif
 
 #ifdef CONFIG_HOBOT_MIPI_DEV
+#if defined (__QNX__) && defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	//coverity[misra_c_2012_rule_17_3_violation:SUPPRESS], ## violation reason SYSSW_V_17.3_01
+	hobot_mipi_dev_module_exit();
+#endif
 	if ((g_csi.tx_ops != NULL) && (g_csi.tx_ops->setcb != NULL)) {
 		for (i = 0; i < (uint32_t)MIPI_CSI_TXNUM; i++) {
 			if ((g_csi.tx_mask & ((uint32_t)0x1 << i)) != 0U)

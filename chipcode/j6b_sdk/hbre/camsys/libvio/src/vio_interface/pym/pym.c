@@ -253,7 +253,7 @@ void pym_entity_destroy(pym_entity_t *pym_handle)
 	pipeline_id = pym_handle->pipeline_id;
 	buffer_mgr_destroy(pym_handle->fb_src_mgr);
 	pym_handle->fb_src_mgr = NULL;
-	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free((void *)pym_handle); /*PRQA S 5118*/
 
 	vio_log("pipe:%u pym_entity_destroy.\n", pipeline_id);
@@ -775,7 +775,7 @@ int32_t pym_entity_get_buf(pym_entity_t *handle, VIO_DATA_TYPE_E data_type, void
 		vio_dbg("pipe:%u pym start get frame, vnodefd = 0x%lx, timeout=%u\n", pipe_id, handle->pym_vnode_fd, timeout);
 		ret_status = hbn_vnode_getframe_group(handle->pym_vnode_fd, 0, timeout, &out_img_group);
 		vio_dbg("pipe:%u pym end get frame, vnodefd = 0x%lx\n", pipe_id, handle->pym_vnode_fd);
-		//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
 		(void)vnode_group_image_to_pym_buffer(&pym_buf, &out_img_group, pipe_id);
 		(void)memcpy(data, (void *)(&pym_buf), sizeof(pym_buffer_v3_t));
 
@@ -957,10 +957,10 @@ int32_t pym_entity_put_buf(pym_entity_t *handle, VIO_DATA_TYPE_E data_type, cons
 	case HB_VIO_PYM_FEEDBACK_SRC_DATA:
 		buf_mgr = handle->fb_src_mgr;
 		if (buf_mgr != NULL) {
-			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 			vio_buf = (const hb_vio_buffer_t *)data;
 			buf_index = vio_buf->img_info.buf_index;
-			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 			ret = buffer_mgr_put_done_buf(buf_mgr, data);
 		} else {
 			/*! <explain> src buffer manager is null*/
@@ -972,8 +972,8 @@ int32_t pym_entity_put_buf(pym_entity_t *handle, VIO_DATA_TYPE_E data_type, cons
 		vio_dbg("Pipe:%u Pym %d Put fb src buf %d sucess.\n", pipe_id, hw_id, buf_index);
 		break;
 	case HB_VIO_PYM_DATA_V3:
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
-		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		pym_img_info = (pym_buffer_v3_t *)data;
 		ret = pym_vnode_release_group_image(handle, pym_img_info);
 		if (ret < 0) {
@@ -1028,6 +1028,66 @@ int32_t pym_entity_parser_config(const void *root, pym_cfg_t *p_ctrl)
 /**
  * @NO{S09E06C01}
  * @ASIL{B}
+ * @brief get pym src img format
+ *
+ * @param[in] uint8_t data_type: input buf type
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static uint16_t pym_get_src_format(uint8_t data_type)
+{
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (data_type == 0x1u)
+		return (uint16_t)MEM_PIX_FMT_NV12_10_8_8;
+	else if(data_type == 0x2u)
+		return (uint16_t)MEM_PIX_FMT_NV12_12_8_8;
+	else
+		return (uint16_t)MEM_PIX_FMT_NV12;
+#else
+	return (uint16_t)MEM_PIX_FMT_NV12;
+#endif
+}
+
+/**
+ * @NO{S09E06C01}
+ * @ASIL{B}
+ * @brief get pym out img format
+ *
+ * @param[in] uint8_t data_type: out buf type
+ * @param[in] uint32_t ds_num: index of pym layer
+ * @param[in] uint16_t src_format: src img format
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static uint16_t pym_get_ds_format(uint8_t data_type, uint32_t ds_num, uint16_t src_format)
+{
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	uint32_t force_8bit = 0;
+	force_8bit = (uint32_t)data_type & (uint32_t)(1ul << ds_num);
+	if (force_8bit != 0u)
+		return (uint16_t)MEM_PIX_FMT_NV12;
+	else
+		return src_format;
+#else
+	return (uint16_t)MEM_PIX_FMT_NV12;
+#endif
+}
+
+/**
+ * @NO{S09E06C01}
+ * @ASIL{B}
  * @brief get pym image size
  *
  * @param[in] pym_entity_t *handle: pym entity handle
@@ -1067,7 +1127,8 @@ int32_t pym_get_img_size(const pym_entity_t *pym_handle, chn_img_info_t *pym_img
 		pym_img_info[i].width = (uint16_t)p_chn_ctrl->ds_roi_info[i].out_width;
 		pym_img_info[i].height = (uint16_t)p_chn_ctrl->ds_roi_info[i].out_height;
 		pym_img_info[i].buf_count = buf_count;
-		pym_img_info[i].format = (uint16_t)MEM_PIX_FMT_NV12;
+		pym_img_info[i].format = pym_get_ds_format(pym_handle->pym_cfg.outdata_type, i,
+									pym_get_src_format(pym_handle->pym_cfg.indata_type));
 		vio_dbg("pym_img ds layer %d-width = %u\n", i, pym_img_info[i].width);
 		vio_dbg("pym_img ds layer %d-height = %u\n", i, pym_img_info[i].height);
 		vio_dbg("pym_img ds layer %d-buf_count =%u\n", i, pym_img_info[i].buf_count);
@@ -1158,7 +1219,7 @@ int32_t pym_buf_info_attach(const pym_entity_t *pym_handle, vcs_pym_info_t *pym_
 	//pym_buf_info->pym_ds_en = (int32_t)pym_cfg->chn_ctrl.ds_roi_en;
 
 	if (fb_buf_mgr != NULL) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		fb_buf_node = (buf_node_t *)fb_buf_mgr->buf_nodes;
 		pym_buf_info->fb_buf_num = (int32_t)fb_buf_mgr->num_buffers;
 		if ((pym_buf_info->fb_buf_num == 0) || (pym_buf_info->fb_buf_num > HB_VIO_PYM_FB_BUFF_MAX_NUM)) {

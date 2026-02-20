@@ -8,7 +8,7 @@ Scope
 ---------------------------------------------------------------------
 This document focuses on the following MCU implementations:
 
-- J6X chip hardware control related to the MCU driver
+- J6X chip hardware control related to the MCU driver, Including clock, power supply, RAM
 - The file structure of the MCU driver
 - Configure MCU driver parameters
 - Description of the MCU driven API

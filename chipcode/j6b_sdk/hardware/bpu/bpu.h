@@ -19,6 +19,7 @@
 #include "bpu_debug.h"
 
 #ifdef __linux__
+#include <linux/cdev.h>
 	#include "../ion/ion.h"
 #elif defined __QNX__
 #include "utils/osdep_qnx.h"
@@ -131,6 +132,7 @@ struct bpu_task {
 struct bpu_task_group {
 	osal_list_head_t list;
 	uint32_t id;
+	uint64_t user_id;
 	int32_t proportion;
 
 	osal_spinlock_t spin_lock;
@@ -263,8 +265,16 @@ struct qnx_osdev {
  * can be accessed via a struct BPU.
  * @NO{S04E02C01}
  *
- * @var bpu::miscdev
- * for misc device node
+ * @var bpu::devt
+ * bpu device no
+ * @var bpu::c_dev
+ * bpu device cdev
+ * @var bpu::name
+ * bpu device name
+ * @var bpu::dev_class
+ * bpu device class
+ * @var bpu::dev
+ * bpu device
  * @var bpu::open_counter
  * record bpu framework dev file open number
  * @var bpu::sched_timer
@@ -304,7 +314,11 @@ struct qnx_osdev {
  */
 struct bpu {
 #ifdef __linux__
-	struct miscdevice miscdev;
+	dev_t devt;
+	struct cdev c_dev;
+	char *name;
+	struct class dev_class;
+	struct device *dev;
 #endif
 #ifdef __QNX__
 	struct device *dev;
@@ -480,6 +494,13 @@ struct bpu_extra_ops {
 	 * @dev: could not be null, the extra device
 	 */
 	void (*deinit)(struct device *dev);
+
+	/**
+	 * addition()- Additional operation
+	 * @dev: could not be null, the extra device
+	 * @arg: Customize arg
+	 */
+	void (*addition)(struct device *dev, uint32_t arg);
 };
 
 /**
@@ -599,6 +620,9 @@ int32_t bpu_hw_io_register(bpu_hw_io_t *hw_io);
 int32_t bpu_hw_io_unregister(bpu_hw_io_t *hw_io);
 
 extern struct bpu *g_bpu;
+#ifdef __linux__
+extern struct class bpu_class;
+#endif
 
 void bpu_task_clear(struct bpu_task *task);
 void bpu_task_bypass_clear(struct bpu_task *task);

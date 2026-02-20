@@ -161,8 +161,8 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.17. </span>pvt</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.17. </span>PVT User Manual</a></li>
       </ul>
     </div>
   </nav>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="index.html" class="md-nav__link">3.17. PVT User Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -383,7 +383,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#assumptions-and-limitations" class="md-nav__link">3.17.2.1. Assumptions and Limitations</a>
         </li>
-        <li class="md-nav__item"><a href="#denpendencies" class="md-nav__link">3.17.2.2. Denpendencies</a>
+        <li class="md-nav__item"><a href="#dependencies" class="md-nav__link">3.17.2.2. Dependencies</a>
         </li>
         <li class="md-nav__item"><a href="#file-structure" class="md-nav__link">3.17.2.3. File Structure</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -393,7 +393,7 @@
         </li>
         <li class="md-nav__item"><a href="#descriptions" class="md-nav__link">3.17.2.4. Descriptions</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sensor" class="md-nav__link">3.17.2.4.1. Sensor</a>
+        <li class="md-nav__item"><a href="#sensor-illustration" class="md-nav__link">3.17.2.4.1. Sensor illustration</a>
         </li>
         <li class="md-nav__item"><a href="#sensor-reading" class="md-nav__link">3.17.2.4.2. Sensor Reading</a>
         </li>
@@ -489,7 +489,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -503,7 +503,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -515,6 +515,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -578,7 +585,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#assumptions-and-limitations" class="md-nav__link">3.17.2.1. Assumptions and Limitations</a>
         </li>
-        <li class="md-nav__item"><a href="#denpendencies" class="md-nav__link">3.17.2.2. Denpendencies</a>
+        <li class="md-nav__item"><a href="#dependencies" class="md-nav__link">3.17.2.2. Dependencies</a>
         </li>
         <li class="md-nav__item"><a href="#file-structure" class="md-nav__link">3.17.2.3. File Structure</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -588,7 +595,7 @@
         </li>
         <li class="md-nav__item"><a href="#descriptions" class="md-nav__link">3.17.2.4. Descriptions</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sensor" class="md-nav__link">3.17.2.4.1. Sensor</a>
+        <li class="md-nav__item"><a href="#sensor-illustration" class="md-nav__link">3.17.2.4.1. Sensor illustration</a>
         </li>
         <li class="md-nav__item"><a href="#sensor-reading" class="md-nav__link">3.17.2.4.2. Sensor Reading</a>
         </li>
@@ -619,14 +626,14 @@
 <h2 id="assumptions-and-limitations"><span class="section-number">3.17.2.1. </span>Assumptions and Limitations<a class="headerlink" href="#assumptions-and-limitations" title="Link to this heading">¶</a></h2>
 <p>None</p>
 </section>
-<section id="denpendencies">
-<h2 id="denpendencies"><span class="section-number">3.17.2.2. </span>Denpendencies<a class="headerlink" href="#denpendencies" title="Link to this heading">¶</a></h2>
+<section id="dependencies">
+<h2 id="dependencies"><span class="section-number">3.17.2.2. </span>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>BDISO: Used for cross-domain access.</p></li>
 <li><p>DET: The DET module enables development error detection using the API function <cite>Det_ReportError()</cite>. Activation or deactivation of development error detection can be configured through <cite>PVT_DEV_ERROR_DETECT</cite> macro.</p></li>
 <li><p>RESOURCE: The RESOURCE module is used to select microcontroller derivatives.</p></li>
 <li><p>RTE: The RTE module manages private regions within the PVT driver.</p></li>
-<li><p>Operating System: The operating system module is responsible for system configuration. RTD modules require the OS to retrieve application information.</p></li>
+<li><p>Operating System: The operating system module is responsible for system configuration. PVT modules require the OS to retrieve application information.</p></li>
 <li><p>MCU: The MCU driver provides services such as basic microcontroller initialization, shutdown functionality, reset, and microcontroller-specific features required by each driver modules. Before using the PVT driver, it is necessary to initialize the clock and power on/off the CMN and BPU resources for PVT.</p></li>
 <li><p>POWER: The implementation of PVT module sensor monitoring function relies on the normal operation of POWER module.</p></li>
 </ul>
@@ -652,15 +659,14 @@
 </section>
 <section id="descriptions">
 <h2 id="descriptions"><span class="section-number">3.17.2.4. </span>Descriptions<a class="headerlink" href="#descriptions" title="Link to this heading">¶</a></h2>
-<p>The PVT subsystem is classified as a CDD module. It provides the following features:</p>
+<p>The PVT subsystem is classified as a CDD module, which can acquire temperature and voltage at different points within the SoC, horizon robotics’ current PVT subsystem provides:</p>
 <ul class="simple">
 <li><p>Temperature and voltage sensor data acquisition</p></li>
-<li><p>Threshold configuration</p></li>
-<li><p>Software and hardware alarms</p></li>
+<li><p>Partial sensor threshold configuration, including software alarm and hardware alarm</p></li>
 </ul>
 <img alt="../../../_images/J6B_PVT.png" class="align-center" src="../../../_images/J6B_PVT.png"/>
-<section id="sensor">
-<h3 id="sensor"><span class="section-number">3.17.2.4.1. </span>Sensor<a class="headerlink" href="#sensor" title="Link to this heading">¶</a></h3>
+<section id="sensor-illustration">
+<h3 id="sensor-illustration"><span class="section-number">3.17.2.4.1. </span>Sensor illustration<a class="headerlink" href="#sensor-illustration" title="Link to this heading">¶</a></h3>
 <p>Temperature unit: Millidegree Celsius</p>
 <p>Temperature range: -40°C to 125°C</p>
 <p>Number of temperature channels: 3</p>
@@ -771,65 +777,70 @@
 pvtread<span class="w"> </span>0x41000100<span class="w"> </span>//<span class="w"> </span>Read<span class="w"> </span>the<span class="w"> </span>voltage
 </pre></div>
 </div>
-<p>Acore-Side Example
-The Acore side retrieves the latest data from the MCU via SCMI. If not explicitly triggered by a command, the data is updated every 10 minutes.</p>
+<p>Acore-Side Example</p>
+<p>Note: The Acore side retrieves the latest data from the MCU via SCMI. If not explicitly triggered by a command, the data is updated every 10 minutes.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>hrut_somstatus<span class="w"> </span>//<span class="w"> </span>Get<span class="w"> </span>all<span class="w"> </span>sensor<span class="w"> </span>information
 </pre></div>
 </div>
 </section>
 <section id="hardware-alarm">
 <h3 id="hardware-alarm"><span class="section-number">3.17.2.4.3. </span>Hardware Alarm<a class="headerlink" href="#hardware-alarm" title="Link to this heading">¶</a></h3>
-<p>Hardware alarm means that when the hardware automatically detects that the actual temperature or voltage changes beyond the theoretical working range of the chip,</p>
-<p>it will immediately trigger an interrupt and report it to the FCHM module for subsequent processing.</p>
-<p>Configuration:</p>
+<p>Hardware alarm means that when the hardware automatically detects that the actual temperature or voltage changes beyond the theoretical working range of the chip, it will immediately trigger an interrupt and report it to the FCHM module for subsequent processing.</p>
 <ul class="simple">
 <li><p>Set <cite>HighAlarm &gt; HighHyst</cite> to enable <strong>Rising Alarm</strong> mode (high temperature/voltage).</p></li>
 <li><p>Set <cite>LowAlarm &lt; LowHyst</cite> to enable <strong>Falling Alarm</strong> mode (low temperature/voltage).</p></li>
 </ul>
 <p>Note:</p>
 <ul class="simple">
-<li><p>Example values for <cite>HighHyst</cite> and <cite>LowHyst</cite> are provided in the EB project.</p></li>
+<li><p>For HighHyst and LowHyst, Horizon provides default values ​​in EB projects.</p></li>
 <li><p>The actual monitoring mechanism (such as Rising Alarm) can trigger the hardware alarm only when the temperature value changes from less than <strong>HighHyst</strong> to more than HighAlarm.</p></li>
 </ul>
-<img alt="../../../_images/image127.png" class="align-center" src="../../../_images/image127.png"/>
+<img alt="../../../_images/image125.png" class="align-center" src="../../../_images/image125.png"/>
 </section>
 <section id="software-alarm">
 <h3 id="software-alarm"><span class="section-number">3.17.2.4.4. </span>Software Alarm<a class="headerlink" href="#software-alarm" title="Link to this heading">¶</a></h3>
 <p>Software alarms act as an early warning mechanism based on hardware alarms to detect temperature or voltage anomalies earlier.</p>
 <p>The MCU side will check the temperature and voltage in a cycle Task. See the integration guidance chapter for details.</p>
-<img alt="../../../_images/image217.png" class="align-center" src="../../../_images/image217.png"/>
+<img alt="../../../_images/image216.png" class="align-center" src="../../../_images/image216.png"/>
 </section>
 <section id="voltage-threshold-configuration">
 <h3 id="voltage-threshold-configuration"><span class="section-number">3.17.2.4.5. </span>Voltage Threshold Configuration<a class="headerlink" href="#voltage-threshold-configuration" title="Link to this heading">¶</a></h3>
-<p>Base represents the theoretical voltage value of the monitoring node, and the voltage threshold is the offset percentage. Including:</p>
+<ul class="simple">
+<li><p>Base              (theoretical voltage value of monitoring node)</p></li>
+<li><p>HighAlarm         (hardware maximum voltage alarm deviation percentage)</p></li>
+<li><p>HighHyst          (Percentage of maximum hardware voltage alarm anti shake)</p></li>
+<li><p>LowAlarm          (Hardware minimum voltage alarm deviation percentage)</p></li>
+<li><p>LowHyst           (Hardware minimum voltage alarm anti shake percentage)</p></li>
+<li><p>HighSoft          (software maximum voltage alarm deviation percentage)</p></li>
+<li><p>LowSoft           (Minimum deviation percentage of software voltage alarm)</p></li>
+</ul>
 <ol class="arabic">
-<li><p><strong>HighAlarm</strong> is generally the maximum voltage up deflection that the chip can withstand under normal operation. <strong>HighHyst</strong> represents the maximum up deflection anti shake wire;</p>
+<li><p><strong>HighAlarm</strong> is generally the maximum voltage up deflection that the chip can withstand under normal operation. <strong>HighHyst</strong> represents the maximum up deflection anti shake wire. The lower bias corresponding to <strong>LowAlarm</strong> and <strong>LowHyst</strong> is the same.</p>
 <blockquote>
-<div><p>The lower bias corresponding to <strong>LowAlarm</strong> and <strong>LowHyst</strong> is the same.</p>
-<p>Generally, <strong>HighHyst</strong> is 3%~4% lower than <strong>HighAlarm</strong> , and <strong>LowHyst</strong> is 3%~4% higher than <strong>LowAlarm</strong> to achieve hardware anti-shake.</p>
+<div><p>Generally, <strong>HighHyst</strong> is 3%~4% lower than <strong>HighAlarm</strong> , and <strong>LowHyst</strong> is 3%~4% higher than <strong>LowAlarm</strong> to achieve hardware anti-shake.</p>
 </div></blockquote>
 </li>
 <li><p><strong>HighSoft</strong> and <strong>LowSoft</strong> are the up and down deviation of software alarm, and only print alarm is actually triggered.</p>
-<p>Generally, <strong>HighSoft</strong> is 3%~4% lower than <strong>HighAlarm</strong> , and <strong>LowSoft</strong> is 3%~4% higher than <strong>LowAlarm</strong> to realize early warning (close to anti-shake line).</p>
+<blockquote>
+<div><p>Generally, <strong>HighSoft</strong> is 3%~4% lower than <strong>HighAlarm</strong> , and <strong>LowSoft</strong> is 3%~4% higher than <strong>LowAlarm</strong> to realize early warning (close to anti-shake line).</p>
+</div></blockquote>
 </li>
 </ol>
-<ul class="simple">
-<li><p>Base</p></li>
-<li><p>HighAlarm</p></li>
-<li><p>HighHyst</p></li>
-<li><p>LowAlarm</p></li>
-<li><p>LowHyst</p></li>
-<li><p>HighSoft</p></li>
-<li><p>LowSoft</p></li>
-</ul>
 </section>
 <section id="temperature-threshold-configuration">
 <h3 id="temperature-threshold-configuration"><span class="section-number">3.17.2.4.6. </span>Temperature Threshold Configuration<a class="headerlink" href="#temperature-threshold-configuration" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>HighAlarm         (Hardware maximum temperature alarm value)</p></li>
+<li><p>HighHyst          (Hardware maximum temperature alarm anti shake value)</p></li>
+<li><p>LowAlarm          (Hardware minimum temperature alarm value)</p></li>
+<li><p>LowHyst           (Hardware minimum temperature alarm anti shake value)</p></li>
+<li><p>HighSoft          (software maximum temperature alarm value)</p></li>
+<li><p>LowSoft           (Minimum temperature alarm value of software)</p></li>
+</ul>
 <ol class="arabic">
-<li><p><strong>HighAlarm</strong> is generally the upper temperature limit that the chip can withstand under normal operation. <strong>HighHyst</strong> represents the upper temperature limit alarm anti shake line.</p>
+<li><p><strong>HighAlarm</strong> is generally the upper temperature limit that the chip can withstand under normal operation. <strong>HighHyst</strong> represents the upper temperature limit alarm anti shake line. The low temperature corresponding to <strong>LowAlarm</strong> and <strong>LowHyst</strong> is the same.</p>
 <blockquote>
-<div><p>The low temperature corresponding to <strong>LowAlarm</strong> and <strong>LowHyst</strong> is the same.</p>
-<p>Generally, <strong>HighHyst</strong> is 5~10 ℃ lower than <strong>HighAlarm</strong> and <strong>LowHyst</strong> is 5~10 ℃ higher than <strong>LowAlarm</strong> to achieve hardware anti-shake.</p>
+<div><p>Generally, <strong>HighHyst</strong> is 5~10 ℃ lower than <strong>HighAlarm</strong> and <strong>LowHyst</strong> is 5~10 ℃ higher than <strong>LowAlarm</strong> to achieve hardware anti-shake.</p>
 </div></blockquote>
 </li>
 <li><p><strong>HighSoft</strong>  and <strong>LowSoft</strong> are the upper and lower limits of software alarm, and only print alarm is actually triggered.</p>
@@ -838,14 +849,6 @@ The Acore side retrieves the latest data from the MCU via SCMI. If not explicitl
 </div></blockquote>
 </li>
 </ol>
-<ul class="simple">
-<li><p>HighAlarm</p></li>
-<li><p>HighHyst</p></li>
-<li><p>LowAlarm</p></li>
-<li><p>LowHyst</p></li>
-<li><p>HighSoft</p></li>
-<li><p>LowSoft</p></li>
-</ul>
 </section>
 </section>
 </section>
@@ -897,7 +900,7 @@ The Acore side retrieves the latest data from the MCU via SCMI. If not explicitl
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

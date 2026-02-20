@@ -236,6 +236,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../index.html" class="md-nav__link">J6X信息安全指导手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -516,24 +523,24 @@
 <td><p>不需要客户主动演进</p></td>
 </tr>
 <tr class="row-odd"><td><p>HKP</p></td>
-<td><p>地平线密钥等敏感信息注入</p></td>
-<td><p>客戶产线升级</p></td>
-<td><p>需要客户主动演进</p></td>
+<td><p>暂未用到，客户无需关心</p></td>
+<td></td>
+<td></td>
 </tr>
 <tr class="row-even"><td><p>RKG</p></td>
-<td><p>芯片Root Key等敏感信息注入</p></td>
-<td><p>客戶产线升级</p></td>
-<td><p>需要客户主动演进</p></td>
+<td><p>暂未用到，客户无需关心</p></td>
+<td></td>
+<td></td>
 </tr>
 <tr class="row-odd"><td><p>HIP</p></td>
-<td><p>HSM固件灌装</p></td>
+<td><p>代表efuse烧写完毕，进行固件重加密</p></td>
 <td><p>客户产线升级：地平线提供的Provision工具，用于演进到该生命周期</p></td>
-<td><p>需要客户主动演进</p></td>
+<td><p>provision流程中自动升级，具体参考provision章节</p></td>
 </tr>
 <tr class="row-even"><td><p>OHP</p></td>
-<td><p>Host efuse信息，KeyImage灌装</p></td>
-<td><p>客户产线升级： 地平线提供的Provision工具，用于演进到该生命周期</p></td>
-<td><p>需要客户主动演进</p></td>
+<td><p>代表provision结束</p></td>
+<td><p>客户产线升级：地平线提供的Provision工具，用于演进到该生命周期</p></td>
+<td><p>provision流程中升级，具体参考provision章节</p></td>
 </tr>
 <tr class="row-odd"><td><p>IFD</p></td>
 <td><p>功能已经准备就绪，需要鉴权才能开启Host侧jtag debug，产品最终交到客户手中</p></td>
@@ -541,9 +548,9 @@
 <td><p>建议客户升级到该生命周期</p></td>
 </tr>
 <tr class="row-even"><td><p>RMA</p></td>
-<td><p>返厂阶段：芯片返回地平线用于缺陷分析，一旦升级到该阶段，软件将永远无法启动，请谨慎使用</p></td>
-<td><p>客户可根据自身需求决定是否启用该生命周期，升级到该生命周期需要权限检查</p></td>
-<td><p>客户定制选择</p></td>
+<td><p>返厂阶段：芯片返回地平线用于缺陷分析</p></td>
+<td><p>地平线提供方式升级</p></td>
+<td><p>地平线提供方式升级到RMA</p></td>
 </tr>
 <tr class="row-odd"><td><p>RIP</p></td>
 <td><p>永久报废阶段：一旦升级到该阶段，软件将永远无法启动，请谨慎使用</p></td>

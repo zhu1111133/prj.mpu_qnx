@@ -440,6 +440,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -697,7 +704,7 @@ bx  lr
 </tbody>
 </table>
 <ol class="arabic" start="5">
-<li><p>启动代码接下来做了enable_prefetche、nable_peri_secure、使能VFP、配置SYSCNT寄存器等操作，建议客户保留这些代码。</p></li>
+<li><p>启动代码接下来做了enable_prefetch、enable_peri_secure、使能VFP、配置SYSCNT寄存器等操作，建议客户保留这些代码。</p></li>
 <li><p>接下来是做栈的初始化，每个core都有自己的一段栈区域。启动代码初始化了R52+上abort、undefined、system mode的栈寄存器，并没有初始化配置irq、fiq mode的栈寄存器。客户需要根据自己OS的情况，确定R52+各个模式的栈寄存器是否需要初始化:</p>
 <blockquote>
 <div><div class="highlight-asm notranslate"><div class="highlight"><pre><span></span><span class="nl">dostack:</span>

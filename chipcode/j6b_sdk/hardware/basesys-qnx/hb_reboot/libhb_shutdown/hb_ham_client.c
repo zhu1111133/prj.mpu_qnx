@@ -32,6 +32,7 @@
 #define HAM_DEV_PATH "/dev/initrc"
 #define INIT_RC_PATH "/etc/slm/init_qnx.rc"
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int ham_get_service_list(struct ham_service_name *service_name, uint64_t num_max)
 {
 	char line[HAM_INITRC_LINE_MAX] = {0};
@@ -63,7 +64,7 @@ int ham_get_service_list(struct ham_service_name *service_name, uint64_t num_max
 
 			// printf("service_name:%s\n", command_with_args);
 
-			snprintf(service_name[service_count++].name, HAM_SERVICE_NAME_MAX, 
+			snprintf(service_name[service_count++].name, HAM_SERVICE_NAME_MAX,
 								"%s", basename(command_with_args));
 
 			if (service_count >= (int)num_max) {

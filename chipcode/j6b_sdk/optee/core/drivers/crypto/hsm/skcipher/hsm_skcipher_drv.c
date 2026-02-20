@@ -25,6 +25,7 @@
 #include <hsm_crypto_ipc.h>
 
 #include <hb_km_secure_key.h>
+#include "hsm_ipc_service.h"
 
 /**
  * @struct hsm_skcipher_ctx
@@ -340,6 +341,25 @@ static TEE_Result hsm_skcipher_update_ipc_request(struct hsm_skcipher_ctx *c, ui
 	TEE_Result ret;
 	uint32_t reply_id = HSM_INITIAL_REQ_ID - 1U;
 	uint32_t req_id;
+	uint8_t *dst_tmp = NULL;
+#ifdef DDR_CACHE_COHERENCY
+	uint8_t cache_flag = 0;
+#endif /* DDR_CACHE_COHERENCY */
+
+#ifdef DDR_CACHE_COHERENCY
+	if ((0 == ((uintptr_t)dst & 0x3F)) && (0 == dst_len % DDR_CACHE_COHERENCY_SIZE)) {
+		dst_tmp = dst;
+	} else {
+		dst_tmp = hsm_mem_alloc(dst_len, HSM_MEM_TYPE_ALIGN | HSM_MEM_TYPE_ZEROED);
+		if (NULL == dst_tmp) {
+			return TEE_ERROR_OUT_OF_MEMORY;
+		}
+		memcpy(dst_tmp, dst, dst_len);
+		cache_flag = 1;
+	}
+#else
+	dst_tmp = dst;
+#endif /* DDR_CACHE_COHERENCY */
 
 	req_id = c->hsm_req_id;
 
@@ -349,14 +369,19 @@ static TEE_Result hsm_skcipher_update_ipc_request(struct hsm_skcipher_ctx *c, ui
 
 	skcipher_req = &skcipher_msg.HsmSrv.CryptoReq.Srv.SymReq;
 
-	ret = hsm_skcipher_update_ipc_prepare(skcipher_req, c, last_block, src, src_len, dst, dst_len);
+	ret = hsm_skcipher_update_ipc_prepare(skcipher_req, c, last_block, src, src_len, dst_tmp, dst_len);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (ret != TEE_SUCCESS) {
+#ifdef DDR_CACHE_COHERENCY
+		if (cache_flag) {
+			hsm_mem_free(dst_tmp);
+		}
+#endif /* DDR_CACHE_COHERENCY */
 		return ret;
 	}
 
 	cache_operation(TEE_CACHECLEAN, src, src_len);
-	cache_operation(TEE_CACHEFLUSH, dst, dst_len);
+	cache_operation(TEE_CACHEFLUSH, dst_tmp, dst_len);
 
 	ret = hsm_crypto_ipc(&skcipher_msg, &reply_msg);
 	if (reply_msg != NULL) {
@@ -366,15 +391,32 @@ static TEE_Result hsm_skcipher_update_ipc_request(struct hsm_skcipher_ctx *c, ui
 	if (ret != TEE_SUCCESS) {
 		EMSG("skcipher update ipc fail with code 0x%x", ret);
 		c->hsm_req_id = (reply_id == HSM_INITIAL_REQ_ID) ? HSM_INITIAL_REQ_ID : req_id;
+#ifdef DDR_CACHE_COHERENCY
+		if (cache_flag) {
+			hsm_mem_free(dst_tmp);
+		}
+#endif /* DDR_CACHE_COHERENCY */
 		return ret;
 	}
 
 	if (req_id != reply_id) {
 		EMSG("skcipher update req id check fail %d %d", req_id, reply_id);
+#ifdef DDR_CACHE_COHERENCY
+		if (cache_flag) {
+			hsm_mem_free(dst_tmp);
+		}
+#endif /* DDR_CACHE_COHERENCY */
 		return TEE_ERROR_GENERIC;
 	}
 
-	cache_operation(TEE_CACHEINVALIDATE, dst, dst_len);
+	cache_operation(TEE_CACHEINVALIDATE, dst_tmp, dst_len);
+
+#ifdef DDR_CACHE_COHERENCY
+	if (cache_flag) {
+		memcpy(dst, dst_tmp, dst_len);
+		hsm_mem_free(dst_tmp);
+	}
+#endif /* DDR_CACHE_COHERENCY */
 
 	return TEE_SUCCESS;
 }
@@ -445,7 +487,11 @@ static TEE_Result hsm_skcipher_update(struct drvcrypt_cipher_update *dupdate)
 {
 	struct hsm_skcipher_ctx *c = NULL;
 	uint8_t last_src[32] = { 0 };
+#ifdef DDR_CACHE_COHERENCY
+	uint8_t last_dst[128] __attribute__((aligned(DDR_CACHE_COHERENCY_SIZE))) = { 0 };	//osr bug
+#else
 	uint8_t last_dst[80] = { 0 };	//osr bug
+#endif /* DDR_CACHE_COHERENCY */
 	size_t last_src_len;
 	size_t last_dst_len;
 	uint8_t last_block = 0;

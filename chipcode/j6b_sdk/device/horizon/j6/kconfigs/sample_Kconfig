@@ -28,6 +28,7 @@ source "test/samples/platform_samples/source/S83_Sample/S83E03_BaseService/diagn
 source "test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/Kconfig.qnx"
 source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample/Kconfig.qnx"
 source "test/samples/platform_samples/source/S83_Sample/S83E03_BaseService/chip_log_sample/Kconfig.qnx"
+source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/crypted_file_sample/Kconfig.qnx"
 endmenu
 
 

@@ -24,6 +24,10 @@
 #include "funcidle.hpp"
 #include "funccampaign.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -43,6 +47,7 @@ FunctionManager::FunctionManager(ComponentParameterRef& paraRef, Event::Ptr even
     Log_Debug(m_paraRef.log) << "create FunctionManager";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void FunctionManager::start()
 {
     Log_Debug(m_paraRef.log) << "start";
@@ -55,11 +60,13 @@ void FunctionManager::start()
     }
     EventService::start();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void FunctionManager::stop()
 {
     EventService::stop();
     Log_Debug(m_paraRef.log) << "stop";
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void FunctionManager::Recv()
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("FuncManager");

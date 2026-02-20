@@ -2,6 +2,8 @@
 #Copyright: Horizon Robotic
 #Function: This scripts is used to run gdc_correctness_judgment_sample
 
+export LD_LIBRARY_PATH=/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/lib/:$LD_LIBRARY_PATH
+
 function usage() {
 	cat << EOF
 Usage: $0 [CASE_NAME].

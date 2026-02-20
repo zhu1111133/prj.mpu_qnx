@@ -22,18 +22,6 @@
 						0x0 0x25820000 0x0 0x1EC0>;
 		};
 
-		ddr_axi_cam_firewall@27890000 {
-			#address-cells = <2>;
-			#size-cells = <2>;
-
-			compatible = "hobot,j6x,axi-firewall";
-			recovery-id = <RECOVERY_IDX_TOP>;
-			sys_info_bit = <SYS_MASK_DDR0>;
-			hobot,bypass;
-			reg =   <0x0 0x1 0x0 0x0
-						0x0 0x27890000 0x0 0x1EC0>;
-		};
-
 		ddr_axi_mcu_firewall@27860000 {
 			#address-cells = <2>;
 			#size-cells = <2>;
@@ -46,7 +34,7 @@
 						0x0 0x27860000 0x0 0x1EC0>;
 		};
 
-		ddr_axi_cpu_firewall@27850000 {
+		ddr_axi_main_firewall@40000000 {
 			#address-cells = <2>;
 			#size-cells = <2>;
 
@@ -54,11 +42,30 @@
 			recovery-id = <RECOVERY_IDX_TOP>;
 			sys_info_bit = <SYS_MASK_DDR0>;
 			hobot,bypass;
-			reg =   <0x0 0x1 0x0 0x0
-						0x0 0x27850000 0x0 0x1EC0>;
+			reg =   <0x0 0x40000000 0x3 0xC0000000
+						0x0 0x27850000 0x0 0x1EC0
+						0x0 0x27890000 0x0 0x1EC0>;
+
+			optee_non_sec_disable_region@a2000000 {
+				reg = <0x0 0xa2000000 0x0 0x8000>;
+				/* non-secure disable */
+				security_cfg = <0x3>;
+				/* enable all masters */
+				read_disable = <0x0>;
+				write_disable = <0x0>;
+			};
+
+			reserved_region@100000000 {
+					reg = <0x1 0x0 0x1 0x0>;
+					/* non-secure disable */
+					security_cfg = <0x3>;
+					/* disable all masters */
+					read_disable = <0xffffffff>;
+					write_disable = <0xffffffff>;
+			};
 		};
 
-		ddr_apb_firewall@27870000 {
+		ddr_top_firewall@27870000 {
 			#address-cells = <2>;
 			#size-cells = <2>;
 
@@ -66,8 +73,26 @@
 			recovery-id = <RECOVERY_IDX_TOP>;
 			sys_info_bit = <SYS_MASK_DDR0>;
 			hobot,bypass;
-			reg =   <0x0 0x1 0x0 0x0
+			reg =   <0x0 0x26000000 0x0 0x18B0000
 						0x0 0x27870000 0x0 0x1EC0>;
+
+			apbfw_axifw_256_mcu_region@27850000 {
+					reg = <0x0 0x27850000 0x0 0x30000>;
+					region_index = <0x0>;
+					/* non-secure disable */
+					security_cfg = <0x3>;
+					read_disable = <0x0>;
+					write_disable = <0x0>;
+			};
+
+			axifw_cam_region@27890000 {
+					reg = <0x0 0x27890000 0x0 0x10000>;
+					region_index = <0x1>;
+					/* non-secure disable */
+					security_cfg = <0x3>;
+					read_disable = <0x0>;
+					write_disable = <0x0>;
+			};
 		};
 
 		ddr_intf_apb_firewall@25ff0000 {
@@ -128,90 +153,6 @@
 			hobot,bypass;
 			reg =   <0x0 0x1 0x0 0x0
 						0x0 0x22250000 0x0 0x1EC0>;
-		};
-
-		mcu_apb0_firewall@201a0000 {
-			#address-cells = <2>;
-			#size-cells = <2>;
-
-			compatible = "hobot,j6x,apb-firewall";
-			recovery-id = <RECOVERY_IDX_TOP>;
-			sys_info_bit = <SYS_MASK_MCU>;
-			hobot,bypass;
-			reg =   <0x0 0x1 0x0 0x0
-						0x0 0x201a0000 0x0 0x1EC0>;
-		};
-
-		mcu_axi3_firewall@201b0000 {
-			#address-cells = <2>;
-			#size-cells = <2>;
-
-			compatible = "hobot,j6x,axi-firewall";
-			recovery-id = <RECOVERY_IDX_TOP>;
-			sys_info_bit = <SYS_MASK_MCU>;
-			hobot,bypass;
-			reg =   <0x0 0x1 0x0 0x0
-						0x0 0x201b0000 0x0 0x1EC0>;
-		};
-
-		mcu_axi1_firewall@201c0000 {
-			#address-cells = <2>;
-			#size-cells = <2>;
-
-			compatible = "hobot,j6x,axi-firewall";
-			recovery-id = <RECOVERY_IDX_TOP>;
-			sys_info_bit = <SYS_MASK_MCU>;
-			hobot,bypass;
-			reg =   <0x0 0x1 0x0 0x0
-						0x0 0x201c0000 0x0 0x1EC0>;
-		};
-
-		mcu_axi2_firewall@201d0000 {
-			#address-cells = <2>;
-			#size-cells = <2>;
-
-			compatible = "hobot,j6x,axi-firewall";
-			recovery-id = <RECOVERY_IDX_TOP>;
-			sys_info_bit = <SYS_MASK_MCU>;
-			hobot,bypass;
-			reg =   <0x0 0x1 0x0 0x0
-						0x0 0x201d0000 0x0 0x1EC0>;
-		};
-
-		mcu_axi0_firewall@203d2000 {
-			#address-cells = <2>;
-			#size-cells = <2>;
-
-			compatible = "hobot,j6x,axi-firewall";
-			recovery-id = <RECOVERY_IDX_TOP>;
-			sys_info_bit = <SYS_MASK_MCU>;
-			hobot,bypass;
-			reg =   <0x0 0x1 0x0 0x0
-						0x0 0x203d2000 0x0 0x1EC0>;
-		};
-
-		mcu_axi4_firewall@203e0000 {
-			#address-cells = <2>;
-			#size-cells = <2>;
-
-			compatible = "hobot,j6x,axi-firewall";
-			recovery-id = <RECOVERY_IDX_TOP>;
-			sys_info_bit = <SYS_MASK_MCU>;
-			hobot,bypass;
-			reg =   <0x0 0x1 0x0 0x0
-						0x0 0x203e0000 0x0 0x1EC0>;
-		};
-
-		mcu_apb1_firewall@204b0000 {
-			#address-cells = <2>;
-			#size-cells = <2>;
-
-			compatible = "hobot,j6x,apb-firewall";
-			recovery-id = <RECOVERY_IDX_TOP>;
-			sys_info_bit = <SYS_MASK_MCU>;
-			hobot,bypass;
-			reg =   <0x0 0x1 0x0 0x0
-						0x0 0x204b0000 0x0 0x1EC0>;
 		};
 
 		peri_qspi_apb_firewall@25010000 {

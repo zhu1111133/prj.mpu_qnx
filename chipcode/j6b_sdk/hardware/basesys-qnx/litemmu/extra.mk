@@ -22,3 +22,4 @@ EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/sysfs
 EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/libregmap/include
 EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/ion_client/inc
 EXTRA_SRCVPATH += $(BSP_ROOT)/hardware/osal/qnx
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/libhb_powman/include

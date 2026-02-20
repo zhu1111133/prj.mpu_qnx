@@ -72,6 +72,7 @@ enum idu_ext_command {
 	IDU_EXT_GET_DONE_FLAG = 0x1000U,
 	IDU_EXT_GET_WAIT_VSYNC = 0x1001U,
 	IDU_EXT_GET_CAPTURE_CRC = 0x1002U,
+	IDU_EXT_GET_DPICLK = 0x1003U,
 };
 
 enum idu_ext_set_command {

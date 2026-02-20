@@ -8,13 +8,11 @@ package RB {
 
 
 interface<PerKeyValueStorage> KVSIF1 {
-redundancy = REDUNDANT
 updateStrategy = KEEP_EXISTING
 }
 
 interface<PerKeyValueStorage> vehicleInfo_if {
         minimumSustainedSize = 1024
-        redundancy = REDUNDANT
         updateStrategy = KEEP_EXISTING
         dataElement sparePartNumber of string = {                     //0xF187
             updateStrategy = KEEP_EXISTING
@@ -40,7 +38,6 @@ interface<PerKeyValueStorage> vehicleInfo_if {
     }
 
 interface<PerFileStorage> FileProxyIF1 {
-redundancy = REDUNDANT
 updateStrategy = KEEP_EXISTING
 maxNumberOfFiles = 5
 fileElement File1Proxy = {

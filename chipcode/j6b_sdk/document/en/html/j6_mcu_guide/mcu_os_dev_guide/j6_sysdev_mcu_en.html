@@ -400,7 +400,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_mcu_8_flash_usage_en.html" class="md-nav__link">1.10. Summary of J6X Flash Usage</a>
+      <a href="j6_sysdev_mcu_8_flash_usage_en.html" class="md-nav__link">1.10. J6X Flash Usage Summary</a>
       
     
     </li>
@@ -423,7 +423,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       
     
     </li></ul>
@@ -433,6 +433,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -889,9 +896,13 @@ Otherwise, an exception will occur when jumping from SBL to MCU image execution.
 <tr class="row-even"><td><p>FIXVARADDR_Reserved</p></td>
 <td><p>0x4000_4000</p></td>
 <td><p>24K</p></td>
-<td><p>The area used for debugging in the Horizon release version,
-used for fixed address variables. If customers use
-their own version, this space can be used freely.</p></td>
+<td><p>The area used for debug in the version released by Horizon,
+such as the function of obtaining the MCU version through the device node on the Linux side.
+If the customer does not integrate such a function,
+this area can be used for other purposes.
+Deleting or changing the use of this area will affect the function of ACORE querying the MCU version number.
+For details, please refer to:
+<a class="reference internal" href="../../j6_dvb_user/boot_checking/mcu_working_status_check_en.html#check-the-mcu-firmware-version"><span class="std std-ref">Check the MCU firmware version</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>FLASH</p></td>
 <td><p>0x4000_A000</p></td>
@@ -1197,7 +1208,7 @@ SECTIONS<span class="w"> </span><span class="o">{</span>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
 <p>In the above SRAM layout, <strong>it is strongly recommended that customers do not modify the SCMI_IPC_Reserved and subsequent areas.</strong>
-These sections are critical locations that will definitely be used by other domains, and modifying them may lead to exceptions. If modification is necessary, please consult Horizon’s relevant support personnel first.</p>
+These sections are critical locations that will definitely be used by other domains, and modifying them may lead to exceptions.</p>
 </div>
 <p>The SBL_Reserved area can be used freely after the MCU image starts running. Spaces like stacks and heaps, which are only needed after the MCU image starts running, can utilize this area.</p>
 <p>If SRAM region allocation needs to be adjusted, refer to <a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html"><span class="doc">MCU SRAM Adjustment Guide</span></a>.</p>
@@ -1205,6 +1216,10 @@ These sections are critical locations that will definitely be used by other doma
 <section id="cache-mpu-usage-instructions">
 <span id="mpu-related-registers"></span><h2 id="cache-mpu-usage-instructions"><span class="section-number">1.5.5. </span>Cache/MPU Usage Instructions<a class="headerlink" href="#cache-mpu-usage-instructions" title="Link to this heading">¶</a></h2>
 <p>For the R52+, the attributes of instruction cache and data cache for a segment of memory space are influenced by multiple MPU configuration parameters. This section provides a summary of the parameters that affect cache attributes and their respective impacts. The related information is derived from ARM documentation. For details, see the technical reference manual for the R52+ from ARM.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>ARM Official Documentation: <a class="reference external" href="https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation">Arm® Cortex®-R52+ Processor Technical Reference Manual</a></p>
+</div>
 <ol class="arabic simple">
 <li><p>SCTLR register</p></li>
 </ol>
@@ -1528,6 +1543,7 @@ mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,
 </table>
 <p>Typically, users employ TCM in various ways. Here, we’ll illustrate with two typical scenarios.</p>
 <p>On an ARM R52+ processor, the TCM accessible by a core is determined by these three registers: IMP_ATCMREGIONR, IMP_BTCMREGIONR, and IMP_CTCMREGIONR.</p>
+<p>If these three registers are not configured, then the TCM on J6X can only be accessed through physical addresses. If these three registers are configured, then the Core’s access to its own TCM will be based on the address specified by the register configuration. It can be different from the physical address of the mentioned TCM space, which means that the Core can access its own TCM through this private address.</p>
 <p>For example, for cluster0 core0, if it is configured with a register to map the TCM starting from address 0x08000000, then when core0 accesses address 0, it is accessing its own ATCM. In this case, if cluster1 core0 accesses the external access address 0x09000000, it will also be accessing cluster0 core0’s ATCM area.</p>
 <section id="tcm-typical-scenario-1">
 <span id="id4"></span><h3 id="tcm-typical-scenario-1"><span class="section-number">1.5.6.1. </span>TCM typical scenario 1<a class="headerlink" href="#tcm-typical-scenario-1" title="Link to this heading">¶</a></h3>
@@ -1571,7 +1587,7 @@ mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,
 <p>In the example above, users can modify the base addresses of each TCM according to their requirements, as long as they don’t conflict with other address spaces within the MCU domain. As you can see, in addition to the various TCM registers, IMP_MEMPROTCTLR and IMP_SLAVEPCTLR also need to be configured as needed.</p>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>If need TCM RAM protection functionality，Accessing TCM has special alignment requirements. Simply put, for B and C TCMs in this scenario, writes must be 4-byte aligned, and for A TCM, they must be 8-byte aligned. For detailed information, please refer to <a class="reference external" href="https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation">R52+ TRM文档</a> chapter “Initialization”.</p>
+<p>If need TCM RAM protection functionality，Accessing TCM has special alignment requirements. Simply put, for B and C TCMs in this scenario, writes must be 4-byte aligned, and for A TCM, they must be 8-byte aligned. For detailed information, please refer to <a class="reference external" href="https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation">R52 + TRM Document</a> chapter “Initialization”.</p>
 </div>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
@@ -1822,7 +1838,7 @@ provide<span class="o">(</span><span class="nv">eth_code_and_data_len</span><spa
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

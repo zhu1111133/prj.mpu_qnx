@@ -50,6 +50,9 @@
 #include "bpu_ctrl.h"
 #include "bpu_core.h"
 #include "bpu_core_hp.h"
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#include "hb_powman.h"
+#endif
 
 /* Use for diagnose report payload code */
 #define DIAG_ID	207
@@ -2210,8 +2213,7 @@ void bpu_core_discard_user(struct bpu_user *buser)
  */
 static int32_t bpu_core_open(struct inode *ind, struct file *filp)
 {
-	struct bpu_core *core =
-		(struct bpu_core *)container_of(filp->private_data, struct bpu_core, miscdev);
+	struct bpu_core *core = (struct bpu_core *)container_of(ind->i_cdev, struct bpu_core, c_dev);
 	struct bpu_user *buser;
 	int32_t ret, i;
 
@@ -2505,8 +2507,9 @@ static int32_t bpu_core_release(struct inode *ind, struct file *filp)
 
 	return 0;
 }
+#endif
 
-#ifdef CONFIG_PM
+#if defined(CONFIG_PM) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
 /**
  * @NO{S04E02C02I}
  * @brief  suspend callback for linux
@@ -2525,11 +2528,18 @@ static int32_t bpu_core_release(struct inode *ind, struct file *filp)
  */
 static int32_t bpu_core_suspend(struct device *dev)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct bpu_core *core = (struct bpu_core *)dev_get_drvdata(dev);
 	uint16_t tmp_hw_state;
 	int32_t ret;
 
 	osal_mutex_lock(&core->m_lock);
+	if (core->running_task_num != 0) {
+		osal_mutex_unlock(&core->m_lock);
+		bpu_dev_err(core, "BPU core%d suspend failed, %d running tasks\n",
+			core->index, core->running_task_num);
+		return -EBUSY;
+	}
 	tmp_hw_state = core->hw_enabled;
 	ret = bpu_core_disable(core);
 	if (ret != 0) {
@@ -2561,6 +2571,7 @@ static int32_t bpu_core_suspend(struct device *dev)
  */
 static int32_t bpu_core_resume(struct device *dev)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct bpu_core *core = (struct bpu_core *)dev_get_drvdata(dev);
 	int32_t ret;
 
@@ -2618,9 +2629,19 @@ static int32_t bpu_core_resume(struct device *dev)
 	return ret;
 }
 
+#ifdef CONFIG_PM
 static SIMPLE_DEV_PM_OPS(bpu_core_pm_ops,
 			bpu_core_suspend, bpu_core_resume);
 #endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+static struct hb_powman_pm_ops bpu_pm_ops = {
+   .suspend = bpu_core_suspend,
+   .resume = bpu_core_resume,
+};
+#endif
+
 #endif
 
 /**
@@ -3526,7 +3547,6 @@ static void bpu_core_irq_deinit(struct platform_device *pdev, struct bpu_core *c
 static int32_t bpu_core_alloc_misc_dev(struct bpu_core *core)
 {
 	int32_t ret;
-	char name[NAME_LEN];
 	static atomic_t bpu_core_fd_idx = ATOMIC_INIT(0);
 	static const struct file_operations bpu_core_fops = {
 		.owner		= THIS_MODULE,
@@ -3540,21 +3560,37 @@ static int32_t bpu_core_alloc_misc_dev(struct bpu_core *core)
 		.mmap		= bpu_core_mmap,
 	};
 
-	ret = snprintf(name, NAME_LEN, "bpu_core%d", atomic_fetch_add(1, &bpu_core_fd_idx));
-	if (ret <= 0) {
-		bpu_dev_err(core, "BPU core%d name create failed\n", core->index);
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason SYSSW_V_10.8_01
+	core->name = kasprintf(GFP_KERNEL, "bpu_core%d", atomic_fetch_add(1, &bpu_core_fd_idx));
+	if (core->name == NULL) {
+		bpu_pr_err("failed to alloc bpu core name\n");
+		return -1;
 	}
 
-	core->miscdev.minor	= MISC_DYNAMIC_MINOR;
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason SYSSW_V_10.8_01
-	core->miscdev.name	= kstrdup(name, GFP_KERNEL);
-	core->miscdev.fops	= &bpu_core_fops;
+	ret = alloc_chrdev_region(&core->devt, 0, 1, core->name);
+	if (ret) {
+		bpu_pr_err("bpu core alloc chrdev region err with ret %d!\n", ret);
+		kfree(core->name);
+		return ret;
+	}
 
-	ret = misc_register(&core->miscdev);
-	if (ret != 0) {
-		kfree(core->miscdev.name);
-		bpu_dev_err(core, "Register bpu core device failed\n");
-		return -1;
+	cdev_init(&core->c_dev, &bpu_core_fops);
+	core->c_dev.owner = THIS_MODULE;
+
+	ret = cdev_add(&core->c_dev, core->devt, 1);
+	if (ret) {
+		unregister_chrdev_region(core->devt, 1);
+		kfree(core->name);
+		bpu_pr_err("bpu core add cdev err with return value %d\n",ret);
+		return ret;
+	}
+
+	if (IS_ERR(device_create(&bpu_class, NULL, core->devt, NULL, core->name))) {
+		cdev_del(&core->c_dev);
+		unregister_chrdev_region(core->devt, 1);
+		kfree(core->name);
+		bpu_pr_err("bpu core create device fail!\n");
+		return ret;
 	}
 
 	return 0;
@@ -3575,8 +3611,10 @@ static int32_t bpu_core_alloc_misc_dev(struct bpu_core *core)
  */
 static void bpu_core_free_misc_dev(struct bpu_core *core)
 {
-	misc_deregister(&core->miscdev);
-	kfree(core->miscdev.name);
+	device_destroy(&bpu_class, core->devt);
+	unregister_chrdev_region(core->devt, 1);
+	cdev_del(&core->c_dev);
+	kfree(core->name);
 }
 #endif
 /**
@@ -4158,7 +4196,7 @@ static int bpu_core_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *oc
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	ret = bpu_read_with_user(core, buser, buf, len);
 	if (ret < 0) {
-		bpu_pr_err("bpu core read %d bytes failed\n", len);
+		bpu_pr_err("bpu core read %lu bytes failed\n", len);
 		return -EIO;
 	} else {
 		//os_mutex_unlock(&log->mutex);
@@ -4647,7 +4685,7 @@ static int32_t bpu_core_probe(struct platform_device *pdev)
 
 	ret = bpu_core_mem_alloc(core, LOG_MEM_SIZE, log_mem);
 	if (ret != 0) {
-		bpu_dev_err(core, "bpu core log mem alloc failed[0x%llx]\n", LOG_MEM_SIZE);
+		bpu_dev_err(core, "bpu core log mem alloc failed[0x%x]\n", LOG_MEM_SIZE);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS] ## violation reason SYSSW_V_15.1_01
 		goto err_bpu_dev_free;
 	}
@@ -4693,6 +4731,16 @@ static int32_t bpu_core_probe(struct platform_device *pdev)
 		goto err_unregister_core;
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+	core->powman = hb_powman_register(core->dev, "bpu", HB_PM_PRIORITY_DEVICE_DRIVER_LOWEST + 100U, &bpu_pm_ops);
+	if (core->powman == NULL) {
+		bpu_dev_err(core, "bpu powman register failed\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS] ## violation reason SYSSW_V_15.1_01
+		goto err_unregister_core;
+	}
+#endif
+
 	osal_pr_debug("bpu_core_init success\n");
 	return 0;
 
@@ -4734,6 +4782,9 @@ err_bpu_dev_free:
  */
 static int32_t bpu_core_exit(struct bpu_core *core)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	hb_powman_unregister(core->powman);
+#endif
 	//bpu_core_irq_deinit(pdev, core);
 	bpu_core_unregister(core);
 	bpu_core_dvfs_unregister(core);
@@ -4787,7 +4838,8 @@ void *bpu_core_thread(void *arg)
 	sem_wait(sem);
 	core = bpu_core_init();
 	if (core == NULL) {
-		bpu_pr_err("bpu core Init Failed, ret %x\n", core);
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
+		bpu_pr_err("bpu core Init Failed, ret %llx\n", (uint64_t)core);
 		return NULL;
 	}
 

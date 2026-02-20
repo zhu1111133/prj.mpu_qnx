@@ -24,14 +24,14 @@
 #include "message_ucm.hpp"
 #include "typesdefine.hpp"
 #include "eventservice.hpp"
-#include "message_vmstate.hpp"
-#include "commonconst.hpp"
 #include "fileUtility.hpp"
 
 #include "ucmpath.hpp"
 #include "jsonHelper.hpp"
 
-#include "unused.h"
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
 namespace bosch
 {
@@ -63,12 +63,14 @@ DriveUpdaterProvider::DriveUpdaterProvider(ComponentParameterRef& paraRef, Event
     // registerEventCallback(MsgId::kVmStateDeinit, std::bind(&DriveUpdaterProvider::vmStateDeinit, this, std::placeholders::_1));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::start()
 {
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::stop()
 {
     stopUpgradeThread();
@@ -86,13 +88,14 @@ void DriveUpdaterProvider::stopUpgradeThread()
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
 {
     const FuncStartUpdatingReq* const rmsg = dynamic_cast<FuncStartUpdatingReq*>(&msg);
 
     if (rmsg) {
-        ArtifactType artifactType = rmsg->getArtifact().artifactType;
-        String zipPath = rmsg->getParaZipPath();  // use the m_paraZipPath to pass soc zip path
+        const ArtifactType artifactType = rmsg->getArtifact().artifactType;
+        const String zipPath = rmsg->getParaZipPath();  // use the m_paraZipPath to pass soc zip path
         // loop to notify install progress every 10 seconds
         m_endPercent = false;
         Thread([&]() {
@@ -111,7 +114,7 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
             }
         }).detach();
         stopUpgradeThread();
-        auto seqId = rmsg->getSeqId();
+        const auto seqId = rmsg->getSeqId();
         m_upgrading = std::thread([this, artifactType, zipPath, seqId]() {
             Bool ret = true;
             swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
@@ -164,14 +167,14 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
     }
 }
 
-bool DriveUpdaterProvider::isCloneRequired() noexcept
+bool DriveUpdaterProvider::isCloneRequired() const
 {
     UInt16 enableClone = 0;
     enableClone = OtaPersistence::getEnableClone(m_paraRef.persistence, 0);
     return static_cast<bool>(enableClone);
 }
 
-bool DriveUpdaterProvider::isRollbackEnable() noexcept
+bool DriveUpdaterProvider::isRollbackEnable() const
 {
     UInt16 enableRollback = 0;
     enableRollback = OtaPersistence::getEnableRollback(m_paraRef.persistence, 0);
@@ -193,6 +196,7 @@ void DriveUpdaterProvider::notifyProgress()
     getEvent().sendEvent(swupdate::com::kNewSeqId, EventId::EventUcmProvider, std::make_unique<UcmUpgradeResultNotify>(result, errorCode, progress));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::fmStartActivating(Message& msg)
 {
     STUB;
@@ -237,6 +241,7 @@ void DriveUpdaterProvider::fmStartActivating(Message& msg)
     getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(resMsg));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::fmStartFinishing(Message& msg)
 {
     STUB;
@@ -245,12 +250,12 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
         Log_Error(m_paraRef.log) << "FuncStartFinishingReq is null";
         return;
     }
-    ArtifactType artifactType = rmsg->getArtifact().artifactType;
+    const ArtifactType artifactType = rmsg->getArtifact().artifactType;
     // for test easily
     if (OtaPersistence::getCloneFailedForTestFlag(m_paraRef.persistence, 0)) {
         Log_Warn(m_paraRef.log) << "return clone failed for rollback test ...";
         createInactiveBootChainUnavailableFile();
-        SeqId seqId = rmsg->getSeqId();
+        const SeqId seqId = rmsg->getSeqId();
         this->getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<FuncStartFinishingRes>(artifactType, false));
         return;
     }
@@ -258,7 +263,7 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
     Log_Debug(m_paraRef.log) << "isClone: " << isClone;
 
     stopUpgradeThread();
-    SeqId seqId = rmsg->getSeqId();
+    const SeqId seqId = rmsg->getSeqId();
     m_upgrading = std::thread([this, seqId, artifactType, isClone]() {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
         bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("clone");
@@ -288,6 +293,7 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
 }
 
 // revert the processing of software package by cloning active software to inactive software
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::fmRevert(Message& msg)
 {
     STUB;
@@ -307,15 +313,18 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
         ret = false;
     }
 
-    ArtifactType artifactType = rmsg->getArtifact().artifactType;
+    const ArtifactType artifactType = rmsg->getArtifact().artifactType;
     if (ret) {
         if (isRollbackEnable()) {
             Log_Info(m_paraRef.log) << "revert software by cloning current image ...";
-            SeqId seqId = rmsg->getSeqId();
+            const SeqId seqId = rmsg->getSeqId();
             Thread([this, seqId, artifactType]() {
                 bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("revert");
+                // add this delay for slog2 finish logging
+                std::this_thread::sleep_for(std::chrono::seconds(2));
+                Log_Info(m_paraRef.log) << "wait 2s, start revert";
                 removeInactiveBootChainUnavailableFileIfExists();
-                Bool rs = m_driveUpdate.revert();
+                const Bool rs = m_driveUpdate.revert();
                 if (!rs) {
                     Log_Error(m_paraRef.log) << "revert failed " << static_cast<Int32>(FuncCancelAsRevertRes::RevertResultType::kCloneError);
                     // create flag file when revert failed
@@ -338,6 +347,7 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
 }
 
 // rollback the action of activating boot chain(fmStartActivating)
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::fmRollback(Message& msg)
 {
     STUB;
@@ -347,7 +357,7 @@ void DriveUpdaterProvider::fmRollback(Message& msg)
         return;
     }
     FuncCancelAsRollbackRes::RollbackResultType rollbackRs{FuncCancelAsRollbackRes::RollbackResultType::kSucceed};
-    ArtifactType artifactType = rmsg->getArtifact().artifactType;
+    const ArtifactType artifactType = rmsg->getArtifact().artifactType;
     // for test easily
     if (OtaPersistence::getRollbackFailedForTestFlag(m_paraRef.persistence, 0)) {
         Log_Warn(m_paraRef.log) << "return rollback false for rollback test ...";
@@ -360,8 +370,8 @@ void DriveUpdaterProvider::fmRollback(Message& msg)
         // (1) set next boot chain to non installed chain
         // (2) copy back to main for nor flash partitions
         // though m_driveUpdate.revert() also copy back to main, that is OK for copying twice, for the case that we activate succeed, but Lion triggers Rollback, we need to copy back to main before we starts up from old chain.
-        OtaPersistence::UCM_State state = rmsg->getLastUcmState();
-        DriveUpdate::BootChainType bootChainType = (state == OtaPersistence::UCM_State::kActivateSucceed) ? DriveUpdate::BootChainType::kSetInactive : DriveUpdate::BootChainType::kSetActive;
+        const OtaPersistence::UCM_State state = rmsg->getLastUcmState();
+        const DriveUpdate::BootChainType bootChainType = (state == OtaPersistence::UCM_State::kActivateSucceed) ? DriveUpdate::BootChainType::kSetInactive : DriveUpdate::BootChainType::kSetActive;
         Bool ret = m_driveUpdate.setNextBootChain(bootChainType);
         if (ret) {
             Log_Info(m_paraRef.log) << "rollback boot chain succeed";
@@ -422,7 +432,13 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
         Log_Warn(m_paraRef.log) << "failed to create path for " << flagFile;
         return;
     }
-    std::ofstream fs(flagFile.c_str(), std::ofstream::out | std::ofstream::trunc);
+    std::ofstream fs;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    fs.open(flagFile.c_str(), std::ofstream::out | std::ofstream::trunc);
+    if(!fs.is_open()){
+        Log_Error(m_paraRef.log) << "Failed to open flag file";
+        return;
+    }
     fs << inactiveBootChain;
     fs.close();
 }

@@ -29,11 +29,11 @@ variables:
 
 # Variables for coverage threshold
   - name: C0_THRESHOLD_PERCENTAGE
-    value: 75
+    value: 100
   - name: C1_THRESHOLD_PERCENTAGE
-    value: 75
+    value: 100
   - name: MCDC_THRESHOLD_PERCENTAGE
-    value: 75
+    value: 100
 
 # Variables for build machine pool
   - name: default_pool
@@ -99,5 +99,9 @@ variables:
     value: mpc4-generic-temp-local/prj.mpc4_qnx/
   - name: artifactory_base_path
     value: $(artifactory_release_base_path)
+  - name: artifactory_release_base_path_plant_delivery
+    value: mpc4-generic-release-local/plant_delivery/
+  - name: artifactory_dev_base_path_plant_delivery
+    value: mpc4-generic-develop-local/plant_delivery/
   - name: artifactory_server_url
     value: "https://artifactory-02.boschdevcloud.com/artifactory/"

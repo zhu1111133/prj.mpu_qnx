@@ -556,6 +556,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -688,11 +695,11 @@
 <td><p>Imported Type</p></td>
 </tr>
 <tr class="row-even"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 </tbody>
@@ -714,7 +721,7 @@
 <tr class="row-odd"><td><p>Element:</p></td>
 <td><p>boolean</p></td>
 <td><p>ReInit</p></td>
-<td><p>Driver Private param, User Do not need to care</p></td>
+<td><p>Driver’s private parameters. User need not care.</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>boolean</p></td>
@@ -1316,7 +1323,7 @@ Instance is not open</p></td>
 <td></td>
 <td><p>IPC_E_NO_DATA_TO_RECEIVE_ER
 ROR:
-No data to be recvived</p></td>
+No data to be received</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>poll message If the Instance does not
@@ -1503,7 +1510,7 @@ uint8** Buf)</p></td>
 ChanId
 Size</p></td>
 <td><p>Instance id
-Chanel Id
+Channel id
 buf size</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
@@ -1582,7 +1589,7 @@ const void* Buf)</p></td>
 ChanId
 const void* Buf</p></td>
 <td><p>Instance id
-Chanel Id
+Channel id
 buf addr</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
@@ -1677,8 +1684,8 @@ param err.</p></td>
 <section id="share-region">
 <span id="id10"></span><h2 id="share-region"><span class="section-number">3.18.4.6. </span>专有区<a class="headerlink" href="#share-region" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>SchM_Enter_Ipc_ExclusiveZone_01 用来保护 variable Ipc_MainPowerUp.</p></li>
-<li><p>SchM_Exit_Ipc_ExclusiveZone_01 用来保护 variable Ipc_MainPowerUp.</p></li>
+<li><p>SchM_Enter_Ipc_ExclusiveZone_01 用来保护 Ipc_MainPowerUp.</p></li>
+<li><p>SchM_Exit_Ipc_ExclusiveZone_01 用来保护 Ipc_MainPowerUp.</p></li>
 </ul>
 </section>
 <section id="id11">
@@ -1689,7 +1696,7 @@ param err.</p></td>
 <thead>
 <tr class="row-odd"><th class="head"><p>Type or error</p></th>
 <th class="head"><p>Related error code</p></th>
-<th class="head"><p>Rele vance</p></th>
+<th class="head"><p>Relevance</p></th>
 <th class="head"><p>Value[hex]</p></th>
 </tr>
 </thead>

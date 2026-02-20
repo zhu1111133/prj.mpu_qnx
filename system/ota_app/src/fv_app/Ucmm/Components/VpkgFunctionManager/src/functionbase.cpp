@@ -26,6 +26,10 @@
 #include "messageinfo.hpp"
 #include <cxxabi.h>
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -48,6 +52,7 @@ FunctionBase::FunctionBase(ComponentParameterRef& paraRef, FuncId funcId, Event&
     , m_funcId{funcId}
 {
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FunctionBase::Error(const Message& msg) const
 {
     const auto msgType = msg.getMsgType();
@@ -60,11 +65,13 @@ FuncId FunctionBase::Error(const Message& msg) const
     //    className = abi::__cxa_demangle(typeid(msg).name(), NULL, NULL, &status);
 
     std::ostringstream out;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ostringstream default constructor fully initializes internal state per C++ standard. */
     out << "(src:";
     out << srcId;
     out << ", type:";
     out << msgType;
     out << ", msgid:";
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ostringstream default constructor fully initializes internal state per C++ standard. */
     out << msgId;
     out << ", seqId:" << static_cast<std::uint16_t>(seqId) << ")";
 

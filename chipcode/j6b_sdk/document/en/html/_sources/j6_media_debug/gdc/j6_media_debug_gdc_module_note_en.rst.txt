@@ -1,0 +1,128 @@
+Precautions
+===============
+GDC out-of-bounds memory access interception
+--------------------------------------------------------------------
+J6B lacks smmu and is unable to intercept memory out-of-bounds. \
+For GDC, out-of-bounds memory access occurs when the input/output resolution in the gdcbin is greater than the input/output buffer of the GDC. \
+You can refer to the following code to perform size_check on both to prevent out-of-bounds access (code excerpted from gdc_sample) :
+
+.. code:: c
+
+    if (gdc_parse_json(json, &gdc_param, &windows, &wnd_num)) {
+        gdc_print_err("ERROR: Can't process json\n");
+        ret = RUN_ERR;
+        goto clean;
+    }
+
+    ......
+
+    ret = hb_vio_get_param(g_gdc_default_pipe, HB_VIO_GDC_BUF_INFO, (void *)(&gdc_buf_info));
+    if (ret != 0) {
+        gdc_print_err("hb_vio_get_param failed with returned value: %d.\n", ret);
+        ret = RUN_ERR;
+	    goto clean;
+    }
+
+    if (gdc_buf_info.ibuf.buf_num > 0 && gdc_buf_info.ibuf.buf[0].format != MEM_PIX_FMT_NV12) {
+	stride_multiplier = 2u;
+    }
+
+    if (gdc_buf_info.ibuf.buf_num < 1 || gdc_buf_info.obuf.buf_num < 1 ||
+        gdc_buf_info.ibuf.buf[0].stride < gdc_param.in.w * stride_multiplier || gdc_buf_info.ibuf.buf[0].vstride < gdc_param.in.h ||
+        gdc_buf_info.obuf.buf[0].stride < gdc_param.out.w * stride_multiplier || gdc_buf_info.obuf.buf[0].vstride < gdc_param.out.h) {
+        gdc_print_err("buffer size is less than gdcbin required size, "
+		      "ibuf size: %dx%d, buf_num: %d; obuf size: %dx%d, buf_num: %d; "
+		      "gdcbin ibuf size: %dx%d, obuf size: %dx%d.",
+		      gdc_buf_info.ibuf.buf[0].stride, gdc_buf_info.ibuf.buf[0].vstride, gdc_buf_info.ibuf.buf_num,
+		      gdc_buf_info.obuf.buf[0].stride, gdc_buf_info.obuf.buf[0].vstride, gdc_buf_info.obuf.buf_num,
+		      gdc_param.in.w, gdc_param.in.h,
+		      gdc_param.out.w, gdc_param.out.h);
+        ret = RUN_ERR;
+	    goto clean;
+    }
+
+Differences between J6X and J5 GDC
+--------------------------------------------------------------------
+
+- In the GDC bin configuration, addresses that were previously physical addresses now need to be changed to virtual addresses:
+
+For example, before modification:
+
+.. code:: c
+
+    gdc_config_t gdc_user_cfg;
+    ......
+
+    gdc_user_cfg.total_planes = 2;
+    gdc_user_cfg.config_size = config_size;
+    gdc_cfg_vaddr = hb_common_buf.virt_addr;
+    gdc_user_cfg.config_addr = (uint64_t)hb_common_buf.phys_addr;
+
+After modification:
+
+.. code:: c
+
+    gdc_config_t gdc_user_cfg;
+    ......
+
+    gdc_user_cfg.total_planes = 2;
+    gdc_user_cfg.config_size = config_size;
+    gdc_cfg_vaddr = hb_common_buf.virt_addr;
+    gdc_user_cfg.config_addr = (uint64_t)hb_common_buf.virt_addr;
+
+- In the GDC configuration file:
+
+.. code:: json
+
+    "gdc_node0": {
+        "input_width": 640,
+        "input_height": 480,
+        "output_width": 640,
+        "output_height": 480,
+        "buf_num": 8,
+        "fb_buf_num": 8
+    }
+
+When using the GDC advanced user interface, "buf_num" need to be set to 0.
+
+- When rotating 90 degrees, it's not required to swap output_width and output_height in J5. However, in J6X, to align with layout.json, they need to be swapped.
+
+.. code:: json
+
+    "gdc_node0": {
+        "input_width": 1920,
+        "input_height": 1080,
+        "output_width": 1080,
+        "output_height": 1920,
+        "buf_num": 8,
+        "fb_buf_num": 8
+    }
+
+
+- When using the GDC advanced user interface, the allocated dst buffer fd needs to be assigned.
+
+.. code:: c
+
+    // Assign values
+    dst_buf.img_info.fd[0] = grap_buffer.fd[0];
+    dst_buf.img_info.fd[1] = grap_buffer.fd[1];
+
+    dst_buf.img_info.planeCount = grap_buffer.plane_cnt;
+    dst_buf.img_info.pipeline_id = 0;
+    dst_buf.img_addr.width = width;
+    dst_buf.img_addr.stride_size = stride;
+    dst_buf.img_addr.height = height;
+    dst_buf.img_addr.addr[0] = (char *)grap_buffer.virt_addr[0];
+    dst_buf.img_addr.paddr[0] = grap_buffer.phys_addr[0];
+    dst_buf.img_info.size[0] = grap_buffer.size[0];
+    dst_buf.img_addr.addr[1] = (char *)grap_buffer.virt_addr[1];
+    dst_buf.img_addr.paddr[1] = grap_buffer.phys_addr[1];
+    dst_buf.img_info.size[1] = grap_buffer.size[1];
+
+    printf("dst graph buffer wxh=%dx%d,fd:%d,%d,size =%d,%d,addr=%p,%p,paddr=%lx,%lx,\n", width, height,
+            dst_buf.img_info.fd[0], dst_buf.img_info.fd[1], dst_buf.img_info.size[0],
+            dst_buf.img_info.size[1], dst_buf.img_addr.addr[0], dst_buf.img_addr.addr[1],
+            dst_buf.img_addr.paddr[0], dst_buf.img_addr.paddr[1]);
+    for (int j = 0; j < get_loops; j++) {
+        hb_vio_run_gdc_adv_user(pipe_id, gdc_id, gdc_cfg, &src_buf, &dst_buf, rotate);
+    }

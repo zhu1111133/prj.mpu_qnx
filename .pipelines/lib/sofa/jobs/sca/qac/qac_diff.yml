@@ -63,8 +63,17 @@ steps:
     export FLEXLM_TIMEOUT=3000000
     source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
     source /opt/python/sofa-cli/bin/activate
-    echo "Target branch is: $(stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.TARGET_BRANCH'])"
-    $(cli_command) qac diff ${{ parameters.QAC_VARIANT }} --cli-config-path $(cli_config_path) --target-branch origin/$(stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.TARGET_BRANCH']) --use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
+    # Replace placeholder for .conan2 folder for whitelisting
+    sed -i "s|AGENT_HOME_DIR|$HOME|g" $(Build.Repository.LocalPath)/.std_tools_config/sca/qac/qac_config_common.json
+    if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
+        TARGET_BRANCH=develop
+    else
+        TARGET_BRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
+    fi
+    if ! $(cli_command) qac diff ${{ parameters.QAC_VARIANT }} --cli-config-path $(cli_config_path) --target-branch origin/$TARGET_BRANCH --use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}; then
+      echo "##[warning]QAC diff check failed for ${{ parameters.QAC_VARIANT }}"
+      echo "##vso[task.setvariable variable=DIFF_CHECK_FAILED]true"
+    fi
   displayName: QAC diff check ${{ parameters.QAC_VARIANT }}
   continueOnError: true
   env:
@@ -95,3 +104,10 @@ steps:
     artifact_name: qac_diff_${{parameters.QAC_VARIANT}}
     path: $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
     publish_on_fail: true
+
+- bash: |
+    set -xo pipefail
+    echo -e "\033[1;33mQAC diff check failed, maybe new compiler warning introduced, please check the report in the pipeline artifact.\033[0m"
+    exit 1
+  displayName: 'Fail job if qac diff check failed'
+  condition: eq(variables['DIFF_CHECK_FAILED'], 'true')

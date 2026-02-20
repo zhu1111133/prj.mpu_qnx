@@ -27,7 +27,7 @@
              compatible = "hobot,l1_fchm";
              interrupts = <0 NOCSYS_L1_FCHM_INTR IRQ_TYPE_LEVEL_HIGH>;
              vm_id = <0>;
-             selfcheck_intr_print = <1>;
+             selfcheck_intr_print = <0>;
              l1-fchm-base = <0x25850000>;
              status = "okay";
         };

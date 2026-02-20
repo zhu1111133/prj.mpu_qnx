@@ -96,7 +96,7 @@ struct hobot_lpwm_ins {
 	int32_t valid_chn[LPWM_CNUM];		// lpwm channel index 4.
 };
 
-//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS],	## violation reason 8_5_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS],	## violation reason SYSSW_V_8.5_01
 extern struct hobot_lpwm_ins *lpwm_ins_ptr(uint32_t i_id);
 #ifdef __QNX__
 extern int32_t hobot_lpwm_probe(struct platform_device *pdev);

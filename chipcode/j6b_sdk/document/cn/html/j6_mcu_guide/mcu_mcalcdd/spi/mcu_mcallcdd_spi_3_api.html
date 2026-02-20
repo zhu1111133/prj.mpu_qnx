@@ -435,9 +435,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.12.4.5. 中断处理</a>
-        </li>
-        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.12.4.6. 临界区</a>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.12.4.5. 临界区</a>
         </li></ul>
             </nav>
         </li>
@@ -574,6 +572,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -696,9 +701,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.12.4.5. 中断处理</a>
-        </li>
-        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.12.4.6. 临界区</a>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.12.4.5. 临界区</a>
         </li></ul>
             </nav>
         </li>
@@ -733,10 +736,10 @@
 <td><p>Dem_EventStatusType</p></td>
 </tr>
 <tr class="row-even"><td rowspan="2"><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
-<tr class="row-odd"><td><p>StandardTypes.h</p></td>
+<tr class="row-odd"><td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 </tbody>
@@ -871,7 +874,7 @@ data for the SPI Handler/Driver.</p></td>
 </tr>
 <tr class="row-even"><td><p>SPI_SEQ_CANCELED</p></td>
 <td><p>–</p></td>
-<td colspan="2"><p>The last transmission of the Sequence has been canceledby user.</p></td>
+<td colspan="2"><p>The last transmission of the Sequence has been canceled by user.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="4"><p>This type defines a range of specific Sequences status for SPI Handler/Driver.</p></td>
@@ -2050,37 +2053,7 @@ transmission state machine.</p></td>
 </section>
 </section>
 <section id="id9">
-<h2 id="id9"><span class="section-number">3.12.4.5. </span>中断处理<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
-<table>
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>ISR Name</strong></p></th>
-<th class="head"><p><strong>Hardware Interrupt Vector</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Spi0_Isr</p></td>
-<td><p>171</p></td>
-</tr>
-<tr class="row-odd"><td><p>Spi1_Isr</p></td>
-<td><p>172</p></td>
-</tr>
-<tr class="row-even"><td><p>Spi2_Isr</p></td>
-<td><p>173</p></td>
-</tr>
-<tr class="row-odd"><td><p>Spi3_Isr</p></td>
-<td><p>174</p></td>
-</tr>
-<tr class="row-even"><td><p>Spi4_Isr</p></td>
-<td><p>175</p></td>
-</tr>
-<tr class="row-odd"><td><p>Spi5_Isr</p></td>
-<td><p>176</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id10">
-<h2 id="id10"><span class="section-number">3.12.4.6. </span>临界区<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
+<h2 id="id9"><span class="section-number">3.12.4.5. </span>临界区<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
 <p>SPI驱动程序需要用户结合实际应用部署情况处理临界区，其函数已在驱动中调用，处理方式待用户定义。
 <strong>SchM_Enter_Spi_ExclusiveZone_00</strong></p>
 <p><strong>SchM_Exit_Spi_ExclusiveZone_00</strong></p>

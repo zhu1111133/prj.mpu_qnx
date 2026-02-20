@@ -406,6 +406,27 @@
       <a href="board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -434,6 +455,13 @@
     
     
       <a href="../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -570,6 +598,7 @@ rsync<span class="w"> </span>lz4<span class="w"> </span>u-boot-tools<span class=
 <p>python环境需要python3.8以上，所需要的库如下：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cat<span class="w"> </span>requirements.txt
 <span class="nv">cffi</span><span class="o">==</span><span class="m">1</span>.15.1
+<span class="nv">cryptography</span><span class="o">=</span><span class="m">42</span>.0.8
 <span class="nv">progressbar</span><span class="o">==</span><span class="m">2</span>.5
 <span class="nv">pycparser</span><span class="o">==</span><span class="m">2</span>.21
 <span class="nv">pyelftools</span><span class="o">==</span><span class="m">0</span>.29
@@ -578,8 +607,10 @@ rsync<span class="w"> </span>lz4<span class="w"> </span>u-boot-tools<span class=
 <span class="nv">GitPython</span><span class="o">==</span><span class="m">3</span>.1.41
 sel4-deps<span class="o">==</span><span class="m">0</span>.3.1
 <span class="nv">cmake</span><span class="o">==</span><span class="m">3</span>.24.3
-<span class="nv">fastecdsa</span><span class="o">==</span><span class="m">2</span>.3.1
+<span class="nv">fastecdsa</span><span class="o">==</span><span class="m">2</span>.3.2
 <span class="nv">pyOpenSSL</span><span class="o">==</span><span class="m">24</span>.2.1
+<span class="nv">zstandard</span><span class="o">==</span><span class="m">0</span>.23.0
+<span class="nv">bitstruct</span><span class="o">==</span><span class="m">8</span>.21.0
 docutils
 </pre></div>
 </div>

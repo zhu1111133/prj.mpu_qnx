@@ -8,6 +8,9 @@
 #include <drvr/hwinfo.h>
 #include <sys/mman.h>
 #include "gpio_resmgr.h"
+#include "hb_powman.h"
+#include <stdatomic.h>
+
 #define LOG_NDEBUG 0
 #define GPIO_PATH_NAME_LEN 40
 /**
@@ -15,6 +18,8 @@
  */
 
 osal_list_head_t g_gpio_list;
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+atomic_int g_gpio_suspend = ATOMIC_VAR_INIT(0);
 
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
@@ -135,6 +140,30 @@ int32_t unregister_gpio_dev(gpio_attr_t *gpio_attr)
 	return (int)((unsigned int)ret1 | (unsigned int)ret2);
 }
 
+static int32_t test_suspend(struct device *dev)
+{
+    HB_PM_PRINTF(HB_POWMAN_LOG_ERR, "suspend for %s %d\n", dev->name, getpid());
+	atomic_store(&g_gpio_suspend, 1);
+
+    return 0;
+}
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t test_resume(struct device *dev)
+{
+    HB_PM_PRINTF(HB_POWMAN_LOG_ERR, "resume for %s %d\n", dev->name, getpid());
+
+    return 0;
+}
+
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+struct hb_powman_pm_ops pm_ops = {
+   .suspend = test_suspend,
+   .resume = test_resume,
+};
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 int32_t gpio_init(void)
@@ -146,15 +175,21 @@ int32_t gpio_init(void)
 
 	pdev = qnx_drv_register_device("gpio", "snps,dw-apb-gpio", gpio_probe);
 	if (pdev == NULL) {
-		osal_pr_err("Can not find gpio device\n");
+		osal_pr_err("Can not find gpio device, gpio init failed\n");
+		return -1;
 	}
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_05
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	hb_powman_register(&pdev->dev, "gpio_hbpowman", HB_PM_PRIORITY_DEVICE_DRIVER_LOWEST + 10 , &pm_ops);
+
 	pdev = qnx_drv_register_device("gpio", "ti,tca9539", pca953x_probe);
 	if (pdev == NULL) {
-		osal_pr_err("Can not find gpio ti,tca9539\n");
+		osal_pr_info("Can not find gpio ti,tca9539\n");
 	}
 	pdev = qnx_drv_register_device("gpio", "ti,tca6408", pca953x_probe);
 	if (pdev == NULL) {
-		osal_pr_err("Can not find gpio ti,tca6408\n");
+		osal_pr_info("Can not find gpio ti,tca6408\n");
 	}
 	ret = gpio_debugfs_init(dentryp);
 	if (ret) {

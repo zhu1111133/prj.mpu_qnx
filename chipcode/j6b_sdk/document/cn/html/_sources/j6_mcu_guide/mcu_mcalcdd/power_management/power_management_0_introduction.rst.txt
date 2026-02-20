@@ -44,6 +44,6 @@
 
 .. attention::
 
-    硬件需要调成flash启动模式，其他模式例如USB DFU模式不支持。
+    硬件需要调成flash启动模式，其他模式例如serial模式不支持。
 
-A核侧电源管理相关内容详见 :doc:`J6X电源状态 <../../../../j6_sysdev/power/j6_sysdev_powerstate>`
+A核侧电源管理相关内容详见 :doc:`J6X电源状态 <../../../../j6_sysdev/power/j6_sysdev_powerstate_qnx>`

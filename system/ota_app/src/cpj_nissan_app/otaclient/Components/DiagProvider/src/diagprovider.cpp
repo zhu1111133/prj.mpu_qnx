@@ -141,6 +141,12 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diag_RID_C001_Res, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diag_RID_C002_Res, this, std::placeholders::_1));
+    // registerEventCallback(MsgId::kDiagUpgradeStart,
+    //                       std::bind(&DiagProvider::diagRid02A0FotaStatusRes, this, std::placeholders::_1));
+    // registerEventCallback(MsgId::kDiagUpgradeStart,
+    //                       std::bind(&DiagProvider::diagRid02A2SwitchAbBankRes, this, std::placeholders::_1));
+    // registerEventCallback(MsgId::kDiagUpgradeStart,
+    //                       std::bind(&DiagProvider::diagRidFF06SelfCheckRes, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -178,6 +184,21 @@ void DiagProvider::startServer()
     auto DID_F195 = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_DID_F195"), this->shared_from_this());
     m_diagDownloadDidVector.push_back(std::move(DID_F195));
 
+    auto vehicleManufacturerSparePartNumberNissanPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_DID_F012"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(vehicleManufacturerSparePartNumberNissanPtr));
+
+    auto readFotaStatusPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_DID_F0A0"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(readFotaStatusPtr));
+
+    auto resumeFlagAndAddressPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_DID_F0A1"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(resumeFlagAndAddressPtr));
+
+    auto flashMemoryBankNumberPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_DID_F0A2"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(flashMemoryBankNumberPtr));
+
+    auto digestPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_DID_FD01"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(digestPtr));
+
     for (auto& diagDownloadDid : m_diagDownloadDidVector) {
         std::ignore = diagDownloadDid->Offer();
     }
@@ -199,6 +220,15 @@ void DiagProvider::startServer()
 
     auto RID_C002_Ptr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_RID_C002"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(RID_C002_Ptr));
+
+    auto writeFotaStatusPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_RID_02A0"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(writeFotaStatusPtr));
+
+    auto switchABBankPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_RID_02A2"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(switchABBankPtr));
+
+    auto selfCheckPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_RID_FF06"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(selfCheckPtr));
 
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
         std::ignore = diagDownloadRid->Offer();
@@ -758,6 +788,126 @@ void DiagProvider::diag_RID_C002_Res(const Message& msg)
         //in the res handling function trigger the ECU enter update mode
         m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
         Log_Info(m_paraRef.log) << "$C001 send StmEnterUpdateModeReq to FM";
+    }
+    else {
+        Log_Error(m_paraRef.log) << "This error will block the Response";
+    }
+}
+
+Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(const Vector<UInt8>& payload)
+{
+    RID_02A0_FotaStatus_Start l_diagRid02A0FotaStatusStart{};
+    std::ignore = l_diagRid02A0FotaStatusStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "diagRid02A0FotaStatusStart()";
+
+    Promise<RID_02A0_FotaStatus_StartAck> p;
+    Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+
+    // do something here then wait() 
+    // f.wait();
+
+    // dummy set_value to ignore wait()
+    p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
+                                             RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle});
+
+    return f;
+}
+
+void DiagProvider::diagRid02A0FotaStatusRes(const Message& msg)
+{
+    STUB;
+    // initialize status and progress of installing
+    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
+    m_installProgress = 0;
+    const RID_02A0_FotaStatus_StartAck l_diagRid02A0FotaStatusStartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
+                                                                       RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle};
+    auto pr = safeMapAt(msg.getSeqId());
+    auto* p = &ara::core::get<ara::core::Promise<RID_02A0_FotaStatus_StartAck, ara::core::ErrorCode>>(pr);  
+
+    if (nullptr != p) {
+        p->set_value(l_diagRid02A0FotaStatusStartAck);
+        safeMapErase(msg.getSeqId());
+        Log_Info(m_paraRef.log) << "diagRid02A0FotaStatusRes() done";
+    }
+    else {
+        Log_Error(m_paraRef.log) << "This error will block the Response";
+    }
+}
+
+Future<RID_02A2_SwitchAbBank_StartAck> DiagProvider::diagRid02A2SwitchAbBankStart(const Vector<UInt8>& payload)
+{
+    RID_02A2_SwitchABBank_Start l_diagRid02A2SwitchAbBankStart{};
+    std::ignore = l_diagRid02A2SwitchAbBankStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "diagRid02A2SwitchAbBankStart()";
+
+    Promise<RID_02A2_SwitchAbBank_StartAck> p;
+    Future<RID_02A2_SwitchAbBank_StartAck> f = p.get_future();
+
+    // do something here then wait() 
+    // f.wait();
+
+    // dummy set_value to ignore wait()
+    p.set_value(RID_02A2_SwitchAbBank_StartAck{RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful,
+                                               RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA});
+
+    return f;
+}
+
+void DiagProvider::diagRid02A2SwitchAbBankRes(const Message& msg)
+{
+    STUB;
+    // initialize status and progress of installing
+    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
+    m_installProgress = 0;
+    const RID_02A2_SwitchAbBank_StartAck l_diagRid02A2SwitchAbBankStartAck{RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful,
+                                                                           RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA};
+    auto pr = safeMapAt(msg.getSeqId());
+    auto* p = &ara::core::get<ara::core::Promise<RID_02A2_SwitchAbBank_StartAck, ara::core::ErrorCode>>(pr);  
+
+    if (nullptr != p) {
+        p->set_value(l_diagRid02A2SwitchAbBankStartAck);
+        safeMapErase(msg.getSeqId());
+        Log_Info(m_paraRef.log) << "diagRid02A2SwitchAbBankRes() done";
+    }
+    else {
+        Log_Error(m_paraRef.log) << "This error will block the Response";
+    }
+}
+
+Future<RID_FF06_SelfCheck_StartAck> DiagProvider::diagRidFF06SelfCheckStart(const Vector<UInt8>& payload)
+{
+    RID_FF06_SelfCheck_Start l_diagRidFF06SelfCheckStart{};
+    std::ignore = l_diagRidFF06SelfCheckStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "diagRidFF06SelfCheckStart()";
+
+    Promise<RID_FF06_SelfCheck_StartAck> p;
+    Future<RID_FF06_SelfCheck_StartAck> f = p.get_future();
+
+    // do something here then wait() 
+    // f.wait();
+
+    // dummy set_value to ignore wait()
+    p.set_value(RID_FF06_SelfCheck_StartAck{RID_FF06_SelfCheck_StartAck::IndicatesType::Successful,
+                                            RID_FF06_SelfCheck_StartAck::SelfCheckResultType::Passed});
+
+    return f;
+}
+
+void DiagProvider::diagRidFF06SelfCheckRes(const Message& msg)
+{
+    STUB;
+    // initialize status and progress of installing
+    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
+    m_installProgress = 0;
+    const RID_FF06_SelfCheck_StartAck l_diagRidFF06SelfCheckStartAck{RID_FF06_SelfCheck_StartAck::IndicatesType::Successful,
+                                                                     RID_FF06_SelfCheck_StartAck::SelfCheckResultType::Passed};
+    auto pr = safeMapAt(msg.getSeqId());
+    auto* p = &ara::core::get<ara::core::Promise<RID_FF06_SelfCheck_StartAck, ara::core::ErrorCode>>(pr);  
+
+    if (nullptr != p) {
+        p->set_value(l_diagRidFF06SelfCheckStartAck);
+        safeMapErase(msg.getSeqId());
+        Log_Info(m_paraRef.log) << "diagRidFF06SelfCheckRes() done";
     }
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";

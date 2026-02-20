@@ -284,7 +284,7 @@ typedef struct sensor_data_s {
 	uint32_t  RHS1;
 	uint32_t  RHS2;
 	uint32_t  lane;
-	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],	## violation reason 5_7_violation
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],	## violation reason SYSSW_V_5.7_01
 	uint32_t  clk;
 	uint32_t  fps;
 	uint32_t  gain_max;
@@ -359,9 +359,9 @@ struct sensor_arg {
 typedef struct ctrlp_s {
 	int32_t ratio;
 	uint32_t offset;
-	//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS],	## violation reason 5_5_violation
+	//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS],	## violation reason SYSSW_V_5.5_01
 	uint32_t max;
-	//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS],	## violation reason 5_5_violation
+	//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS],	## violation reason SYSSW_V_5.5_01
 	uint32_t min;
 } ctrlp_t;
 
@@ -512,7 +512,7 @@ typedef struct sensor_tuning_data_s {
 	char      sensor_name[CAMERA_SENSOR_NAME];
 	uint32_t  sensor_addr;
 	uint32_t  bus_num;
-	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],	## violation reason 5_7_violation
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],	## violation reason SYSSW_V_5.7_01
 	uint32_t  bus_type;
 	uint32_t  reg_width;
 	uint32_t  chip_id;
@@ -526,7 +526,7 @@ typedef struct sensor_tuning_data_s {
 	pwl_t    pwl;
 	sensor_awb_ctrl_t sensor_awb;
 	stream_ctrl_t stream_ctrl;
-	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_.7_01
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	sensor_data_t sensor_data;
 	sensor_led_t led_info;
 }sensor_tuning_data_t;

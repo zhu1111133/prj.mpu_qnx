@@ -50,7 +50,7 @@
 		};
 
 		scmi_region@a0280000 {
-			reg = <0x00 0xa0500000 0x00 0x00400000>;
+			reg = <0x00 0xa0500000 0x00 0x2000>;
 			no-map;
 		};
 
@@ -135,6 +135,7 @@
 			reg-shift = <0x02>;
 			reg-io-width = <0x04>;
 			u-boot,dm-pre-reloc;
+			hobot,j6x,atf-log-init;
 		};
 
 		syscnt: syscnt@0 {

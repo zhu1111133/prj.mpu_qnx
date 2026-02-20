@@ -16,6 +16,8 @@
 #include <linux/sizes.h>
 #include <blk.h>
 #include <hb_info.h>
+#include <console.h>
+#include <last_log.h>
 
 
 static u32 j6p_l2sram_base0[7] = {0x253c0000, 0x25350000, 0x25050000, 0x250f1000, 0x250f3000, 0x250f5000, 0x250f7000}; //l2sram0
@@ -134,6 +136,13 @@ void board_init_f(ulong dummy)
 
 	spl_dram_init();
 	icache_enable();
+
+#if defined(CONFIG_HOBOT_CONSOLE_RECORD)
+#if defined(CONFIG_HOBOT_LAST_LOG)
+	spl_uboot_last_log_save();
+#endif
+	console_record_init();
+#endif
 }
 
 

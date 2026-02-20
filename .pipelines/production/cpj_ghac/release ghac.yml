@@ -31,9 +31,9 @@ variables:
   - template: /.pipelines/vars/containers.yml
   - name: artifactory_base_path
     ${{ if eq(parameters.upload_release, true) }}:
-      value: $(artifactory_release_base_path)
-    ${{ else }}:
       value: $(artifactory_dev_base_path)
+    ${{ else }}:
+      value: $(artifactory_temp_base_path)
 
 parameters:
   - name: sw_release_version

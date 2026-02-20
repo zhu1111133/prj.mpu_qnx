@@ -134,7 +134,9 @@ I2C测试
 
 .. code:: shell
 
-   root@hobot:~# ls /sys/class/i2c-dev/
+   root@hobot:/# ls /dev/i2c*
+   /dev/i2c0       /dev/i2c1       /dev/i2c3
+   /dev/i2c0_lock  /dev/i2c1_lock  /dev/i2c3_lock
 
 
 测试步骤
@@ -186,8 +188,8 @@ MCU说明
    McalCdd/I2c/src/I2c_Lld.c # 底层驱动代码
    McalCdd/I2c/inc/I2c.h  # 驱动头文件
    McalCdd/I2c/inc/I2c_Lld.h # 底层驱动头文件
-   Config/McalCdd/gen_matrix_A/I2c/src/I2c_PBcfg.c  # PB配置文件，gen_matrix_A为样例，根据具体板块类型确定目录
-   Config/McalCdd/gen_matrix_A/I2c/inc/I2c_PBcfg.h  # PB配置头文件
+   Config/McalCdd/gen_twobox_plus_evm_6b/I2c/src/I2c_PBcfg.c  # PB配置文件，gen_twobox_plus_evm_6b为样例，根据具体板块类型确定目录
+   Config/McalCdd/gen_twobox_plus_evm_6b/I2c/inc/I2c_PBcfg.h  # PB配置头文件
 
 **基地址说明**
 
@@ -230,6 +232,8 @@ MCU说明
 
 使用层面配置
 ----------------
+
+注意，不同板子结果会有差异，如下测试log仅供参考。
 
 使用方面，mcu提供了三个i2cset、i2cget和i2cdetect命令用于调试和验证i2c是否工作正常
 

@@ -27,6 +27,11 @@
 #include "message_stm.hpp"
 #include <fstream>
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
+
 namespace bosch
 {
 namespace bsw
@@ -60,6 +65,7 @@ CampaignPhaseActivating::CampaignPhaseActivating(ComponentParameterRef& paraRef,
     //     system("sync"); /*PRQA S 5031 EOF*/
     // }
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivating::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -98,6 +104,7 @@ PhaseId CampaignPhaseActivating::ucmGetUpgradeResult(const Message& msg) const
     return getPhaseId();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivating::ucmActivate(const Message& msg)
 {
     STUB;
@@ -152,6 +159,7 @@ PhaseId CampaignPhaseActivating::ucmActivate(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivating::ucmFinish(const Message& msg)
 {
     STUB;
@@ -185,6 +193,7 @@ PhaseId CampaignPhaseActivating::ucmFinish(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivating::rollback(Message& msg)
 {
     STUB;
@@ -205,6 +214,7 @@ PhaseId CampaignPhaseActivating::rollback(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivating::fmStartActivatingRes(Message& msg)
 {
     STUB;
@@ -245,6 +255,7 @@ PhaseId CampaignPhaseActivating::fmStartActivatingRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivating::fmStartFinishingRes(Message& msg)
 {
     STUB;

@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.9. </span>Icu User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -425,7 +425,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -481,7 +481,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -495,7 +495,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -507,6 +507,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -752,11 +759,11 @@ every reset.</p></td>
 </table>
 </section>
 <section id="multicore-support">
-<h2 id="multicore-support"><span class="section-number">3.9.5.4. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
+<span id="icu-multicore-cfg"></span><h2 id="multicore-support"><span class="section-number">3.9.5.4. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
 <section id="limitations">
 <h3 id="limitations"><span class="section-number">3.9.5.4.1. </span>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>For J6B, there are three GPIO groups: GPIO0, GPIO1, and GPIO_AON. The IO pins within the same GPIO group can only be assigned to a single core and cannot be shared across cores.</p></li>
+<li><p>For J6B, there are three GPIO banks: GPIO0, GPIO1, and GPIO_AON. I/O pins within the same GPIO bank can only be assigned to a single core and cannot be shared across cores.</p></li>
 <li><p>PWM channels corresponding to the same PWM IP can only be bound to a single core and cannot be shared across cores.</p></li>
 <li><p>Each core can independently execute Icu_Init and Icu_DeInit interfaces without affecting other cores.</p></li>
 <li><p>When binding a specific ICU channel to a core, ensure that the corresponding interrupt is also assigned to the same core.</p></li>
@@ -831,7 +838,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

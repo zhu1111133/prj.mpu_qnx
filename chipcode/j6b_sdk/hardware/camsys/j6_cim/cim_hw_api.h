@@ -135,6 +135,7 @@ void cim_emb_debug_clear(void __iomem *base_reg, u8 channel, u8 clear);
 void dma_set_intr_mask(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u8 cfg);
 void dma_set_intr_linenum(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u8 index, u32 lines);
 void dma_set_base_addr(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u32 addr);
+void dma_set_data_endian_mode(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u32 endian_mode);
 #if 0
 void dma_set_max_blen(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u8 cfg);
 #endif

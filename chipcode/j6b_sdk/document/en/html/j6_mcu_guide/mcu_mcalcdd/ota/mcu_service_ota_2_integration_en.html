@@ -46,7 +46,7 @@
   
   
   
-    <title>3.26.3. Integrated Guidance</title>
+    <title>3.26.3. Integration Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 3.26.3. Integrated Guidance </span>
+          <span class="md-header-nav__topic"> 3.26.3. Integration Guide </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.26. </span>OTA User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -414,7 +414,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -441,21 +441,21 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.26.3. Integrated Guidance </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.26.3. Integration Guide </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">3.26.3. Integrated Guidance</a>
+      <a href="#" class="md-nav__link md-nav__link--active">3.26.3. Integration Guide</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-2-integration-en--page-root" class="md-nav__link">3.26.3. Integrated Guidance</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-2-integration-en--page-root" class="md-nav__link">3.26.3. Integration Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#mcal-flash-driver-integration" class="md-nav__link">3.26.3.1. Mcal Flash Driver Integration</a>
         </li>
-        <li class="md-nav__item"><a href="#ota-service-integration" class="md-nav__link">3.26.3.2. OTA service Integration</a>
+        <li class="md-nav__item"><a href="#ota-service-integration" class="md-nav__link">3.26.3.2. OTA Service Integration</a>
         </li>
-        <li class="md-nav__item"><a href="#integration-of-crypto" class="md-nav__link">3.26.3.3. Integration of crypto</a>
+        <li class="md-nav__item"><a href="#crypto-integration" class="md-nav__link">3.26.3.3. Crypto Integration</a>
         </li></ul>
             </nav>
         </li>
@@ -483,7 +483,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -495,6 +495,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -554,13 +561,13 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-2-integration-en--page-root" class="md-nav__link">3.26.3. Integrated Guidance</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-2-integration-en--page-root" class="md-nav__link">3.26.3. Integration Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#mcal-flash-driver-integration" class="md-nav__link">3.26.3.1. Mcal Flash Driver Integration</a>
         </li>
-        <li class="md-nav__item"><a href="#ota-service-integration" class="md-nav__link">3.26.3.2. OTA service Integration</a>
+        <li class="md-nav__item"><a href="#ota-service-integration" class="md-nav__link">3.26.3.2. OTA Service Integration</a>
         </li>
-        <li class="md-nav__item"><a href="#integration-of-crypto" class="md-nav__link">3.26.3.3. Integration of crypto</a>
+        <li class="md-nav__item"><a href="#crypto-integration" class="md-nav__link">3.26.3.3. Crypto Integration</a>
         </li></ul>
             </nav>
         </li>
@@ -573,79 +580,20 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="integrated-guidance">
-<h1 id="j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-2-integration-en--page-root"><span class="section-number">3.26.3. </span>Integrated Guidance<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-2-integration-en--page-root" title="Link to this heading">¶</a></h1>
+  <section id="integration-guide">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-2-integration-en--page-root"><span class="section-number">3.26.3. </span>Integration Guide<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-2-integration-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="mcal-flash-driver-integration">
 <h2 id="mcal-flash-driver-integration"><span class="section-number">3.26.3.1. </span>Mcal Flash Driver Integration<a class="headerlink" href="#mcal-flash-driver-integration" title="Link to this heading">¶</a></h2>
-<p>The OTA service involves operations such as reading, writing, and erasing the flash, and the OTA function relies on the integration of the flash driver.
-For details, see HorizonTask.c:</p>
-<p>In the TASK of Target/Target_J6EM/Target-hobot/target/HorizonTask.c, add Fls_Init(NULL_PTR), as shown below:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TASK</span><span class="p">(</span><span class="n">OsTask_SysCore_Startup</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="p">......</span>
-<span class="w">    </span><span class="n">Fls_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
-<span class="w">    </span><span class="p">......</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>In the TASK function of Target/Target_J6EM/Target-hobot/target/HorizonTask.c, add Fls_MainFunction();, as shown below:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TASK</span><span class="p">(</span><span class="n">OsTask_SysCore_BSW_2ms</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="p">......</span>
-<span class="w">    </span><span class="n">Fls_MainFunction</span><span class="p">();</span>
-<span class="w">    </span><span class="p">......</span>
-<span class="p">}</span>
-</pre></div>
-</div>
+<p>The OTA service involves operations related to flash read, write, and erase, so OTA functionality depends on the integration of the flash driver. Refer to HorizonTask.c for integration details as follows:</p>
 </section>
 <section id="ota-service-integration">
-<h2 id="ota-service-integration"><span class="section-number">3.26.3.2. </span>OTA service Integration<a class="headerlink" href="#ota-service-integration" title="Link to this heading">¶</a></h2>
-<p>Integrate the initialization and mainloop functions for the OTA service.
-In the TASK of Target/Target_J6EM/Target-hobot/target/HorizonTask.c, add OtaFlashIpc_Init(), as shown below:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TASK</span><span class="p">(</span><span class="n">OsTask_SysCore_Startup</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="p">......</span>
-<span class="w">    </span><span class="n">OtaFlashIpc_Init</span><span class="p">();</span>
-<span class="w">    </span><span class="p">......</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>In the TASK of Target/Target_J6EM/Target-hobot/target/HorizonTask.c, add OtaFlash_MainFunction(), as shown below:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TASK</span><span class="p">(</span><span class="n">OsTask_SysCore_ASW_100ms</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="p">......</span>
-<span class="w">    </span><span class="n">OtaFlash_MainFunction</span><span class="p">();</span>
-<span class="w">    </span><span class="p">......</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>To register the interrupt handler function:
-In the ISR(Ipc_CpuIpc0Ch11Isr) function of ./Target/Target_J6EM/Target-hobot/target/HorizonISR.c, add Ipc_CpuIpc0Chan11HandlerforOtaFlash(), as shown below:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">Ipc_CpuIpc0Ch11Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">Ipc_CpuIpc0Chan11HandlerforOtaFlash</span><span class="p">();</span>
-<span class="p">}</span>
-</pre></div>
-</div>
+<h2 id="ota-service-integration"><span class="section-number">3.26.3.2. </span>OTA Service Integration<a class="headerlink" href="#ota-service-integration" title="Link to this heading">¶</a></h2>
+<p>Integrate initialization and main loop functions related to the OTA service.</p>
+<p>An interrupt handler function must be registered:</p>
 </section>
-<section id="integration-of-crypto">
-<h2 id="integration-of-crypto"><span class="section-number">3.26.3.3. </span>Integration of crypto<a class="headerlink" href="#integration-of-crypto" title="Link to this heading">¶</a></h2>
-<p>If it is the secure version, it also needs to rely on the crypto driver, and the integration steps are as follows:
-In the TASK function of Target/Target_J6EM/Target-hobot/target/HorizonTask.c, add Ipc_Init(&amp;Ipc_PrivShmCfgInstance0,IpcConf_Priv_IpcInstance_IpcInstance_0) and Crypto_Init(NULL_PTR), as shown below:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TASK</span><span class="p">(</span><span class="n">OsTask_ECU_Startup</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="p">......</span>
-<span class="w">    </span><span class="n">Ipc_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Ipc_PrivShmCfgInstance0</span><span class="p">,</span><span class="w"> </span><span class="n">IpcConf_Priv_IpcInstance_IpcInstance_0</span><span class="p">);</span>
-<span class="w">    </span><span class="n">Crypto_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
-<span class="w">    </span><span class="p">......</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>Additionally, the interrupt handler function needs to be registered. In the ISR(Ipc_HsmIpc1Ch4Isr) function of ./Target/Target_J6EM/Target-hobot/target/HorizonISR.c, add Ipc_Driver_HSMIpc1Ch4Isr(), as shown below:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">Ipc_HsmIpc1Ch4Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">Ipc_Driver_HSMIpc1Ch4Isr</span><span class="p">();</span>
-<span class="p">}</span>
-</pre></div>
-</div>
+<section id="crypto-integration">
+<h2 id="crypto-integration"><span class="section-number">3.26.3.3. </span>Crypto Integration<a class="headerlink" href="#crypto-integration" title="Link to this heading">¶</a></h2>
+<p>For secure versions, the crypto driver is also required. Follow the steps below for integration:</p>
 </section>
 </section>
 
@@ -696,7 +644,7 @@ In the TASK function of Target/Target_J6EM/Target-hobot/target/HorizonTask.c, ad
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

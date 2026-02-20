@@ -14,12 +14,12 @@ OTA打包工具位于"img_packages/ota_tools"路径下，使用前参考build章
 若未获取相关环境变量，且需zip格式，可手动指定（默认为tar格式）。
 
 
-.. code:: bash
+.. code:: text
 
     export OTA_COMPRESS_TYPE="zip" # zip格式
 
 
-.. code:: bash
+.. code:: text
 
      > tree
         .
@@ -43,7 +43,7 @@ OTA打包工具位于"img_packages/ota_tools"路径下，使用前参考build章
 
 一般使用ota_pack_tool.sh制作所需的OTA升级包，支持OTA升级包解包，解包后重打包，制作升级包以及制作差分包等。使用方法如下：
 
-.. code:: bash
+.. code:: text
 
     Usage: ./ota_pack_tool.sh [OPTIONS]...
     Options:
@@ -64,7 +64,7 @@ OTA打包工具位于"img_packages/ota_tools"路径下，使用前参考build章
 ota_pack_tool.sh在使用时需要确保GPT_CONFIG环境变量设置正确，值为"img_packages"目录下的GPT json文件，如果没有设置，必须手动设置，示例如下：
 
 
-.. code:: bash
+.. code:: text
 
 
 
@@ -99,7 +99,7 @@ OTA 制作普通升级包
 
 可以制作app.zip，middleware.zip，系统升级包与全量升级包，MCU_ONLY包等。使用的分区表配置文件j6b-gpt.json与ota_process均位于ota_tools目录下，可根据实际需求修改分区表。
 
-.. code:: bash
+.. code:: text
 
     -c, -create <pack_type> -d <source_dir>
         Generate OTA package by source dir or img_packages.

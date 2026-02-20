@@ -324,8 +324,8 @@ int32_t buffer_mgr_init(buffer_mgr_t *this, uint32_t buffer_num)
 		hb_utils_send_sfmu_msg(EventIdMgInitErr, __LINE__, SUB_EVENT_NUMBER_1, EVENT_ERROR_LEVEL_1, VPMC);
 		return ret;
 	}
-	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS]
-	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	buf_nodes_tmp = osal_malloc(sizeof(buf_node_t) * buffer_num); /*PRQA S 2707,5118*/
 	if (buf_nodes_tmp != NULL) {
 		this->buf_nodes = buf_nodes_tmp;

@@ -267,7 +267,7 @@ int32_t poc_reset(sensor_info_t *sensor_info, uint8_t slave_addr, uint8_t reset_
 	vin_info("desreial%d %s poc power down 0x%x, set val: 0x%02x\n",
 		deserial_if->index, deserial_if->deserial_name, reset_mask, val);
 	hb_vin_i2c_unlock(poc_bus);
-	usleep(100 *1000);
+	usleep(20 *1000);
 	/* POC Powern Up*/
 	ret = hb_vin_i2c_try_lock(poc_bus, lock_timeout);
 	if (ret < 0)
@@ -289,7 +289,7 @@ int32_t poc_reset(sensor_info_t *sensor_info, uint8_t slave_addr, uint8_t reset_
 	vin_info("desreial%d %s poc power up 0x%x, set val: 0x%02x\n",
 		deserial_if->index, deserial_if->deserial_name, reset_mask, val);
 	hb_vin_i2c_unlock(poc_bus);
-	usleep(100 *1000);
+	usleep(45 *1000);
 	return ret;
 }
 
@@ -1378,12 +1378,13 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 			sensor_info->port, sensor_info->sensor_name, rst_mfp);
 		return ret;
 	}
-	usleep(100 *1000);
+	usleep(20 *1000);
 	ret = max_serial_local_control_config(sensor_info, 1);
 	if (ret < 0) {
 		vin_err("port:%02d serial local control enable fail\n", sensor_info->port);
 		return ret;
 	}
+	usleep(80 *1000);
 
 	return ret;
 }

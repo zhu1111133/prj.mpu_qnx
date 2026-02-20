@@ -65,6 +65,7 @@
 
 #define INVALID_FLOW_ID 	0xFFFFu
 #define INVALID_CTX_ID 		0xFFFFu
+#define INVALID_CTX_INDEX 		0xFFFFu
 
 #define MIPI_RX0 0u
 #define MIPI_RX1 1u
@@ -153,7 +154,7 @@ struct vpf_ext_ctrl {
 
 #define VIO_IOC_BIND_CTX         _IOWR(VIO_IOC_MAGIC, 0, int)
 #define VIO_IOC_SET_ATTR    	 _IOW(VIO_IOC_MAGIC, 1, int)
-#define VIO_IOC_GET_ATTR         _IOR(VIO_IOC_MAGIC, 2, int)
+#define VIO_IOC_GET_ATTR         _IOWR(VIO_IOC_MAGIC, 2, int)
 #define VIO_IOC_SET_ATTR_EX      _IOW(VIO_IOC_MAGIC, 3, int)
 #if defined __linux__
 #define VIO_IOC_GET_ATTR_EX      _IOW(VIO_IOC_MAGIC, 4, int)

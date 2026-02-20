@@ -5,7 +5,8 @@ export ROOT_BUILD_PATH=${ROOT_PATH}/build
 
 # trigger conan step
 conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
-source _build/conanbuild.sh
+source _build/qnxsdp_setup.sh
+source _build/vrte_setup.sh
 
 source ${ROOT_BUILD_PATH}/core/early_common_init.sh
 
@@ -27,7 +28,6 @@ print_usage () {
     echo -en "Use -d to define dv_variant build. true/false (default: false)\n"
     echo -en "Use -v to define sw release version. FVG4_2512.4.1_J6B (default: develop)\n"
     echo -en "Use -O to define the HR OTA package type (default: false)\n"
-    echo -en "Use -b to define sbl release version. 2GB/4GB (default: 2GB)\n"
 }
 
 build_hr_ota_package()
@@ -106,7 +106,7 @@ function buildinfo(){
 
 #opt
 #echo $OPTIND
-while getopts :t:P:v:m:a:d:s:b:hclM:O: OPT
+while getopts :t:P:v:m:a:d:s:hclM:O: OPT
 do
     case $OPT in
         h)
@@ -139,9 +139,6 @@ do
             ;;
         s)
             SW_VERSION=$OPTARG
-            ;;
-        b)
-            SBL_VARIANT=$OPTARG
             ;;
         M)
             BUILD_MODULES_ONLY=true

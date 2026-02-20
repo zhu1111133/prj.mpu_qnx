@@ -206,6 +206,9 @@ typedef uint32_t  Hsm_SrvResponseType;
 #define HSM_RSP_NOT_ALLOWED                     ((Hsm_SrvResponseType)0x10001006U)
 #define HSM_RSP_NOT_SUPPORTED                   ((Hsm_SrvResponseType)0x10001007U)
 #define HSM_RSP_POLL_RECEIVED                   ((Hsm_SrvResponseType)0x10001008U)
+#define HSM_RSP_INVALID_CORE                    ((Hsm_SrvResponseType)0x10001009U)
+#define HSM_RSP_ERR_PUSH_QUE                    ((Hsm_SrvResponseType)0x1000100AU)
+#define HSM_RSP_ERR_POP_QUE                     ((Hsm_SrvResponseType)0x1000100BU)
 
 /* @brief IPC Response code no. */
 #define HSM_RSP_IPC_BASE                        ((Hsm_SrvResponseType)0x10002000U)
@@ -219,7 +222,16 @@ typedef uint32_t  Hsm_SrvResponseType;
 #define HSM_RSP_IPC_FREEZE_BUSY                 ((Hsm_SrvResponseType)0x10002200U)
 #define HSM_RSP_IPC_MCU_DOWN                    ((Hsm_SrvResponseType)0x10002201U)
 #define HSM_RSP_IPC_BUSY                        ((Hsm_SrvResponseType)0x10002202U)
-
+#define HSM_RSP_IPC_INVALID_PARAM               ((Hsm_SrvResponseType)0x10002203U)
+#define HSM_RSP_IPC_ERR_FREE_BUF                ((Hsm_SrvResponseType)0x10002204U)
+#define HSM_RSP_IPC_INVALID_INST                ((Hsm_SrvResponseType)0x10002205U)
+#define HSM_RSP_IPC_INVALID_SESS                ((Hsm_SrvResponseType)0x10002206U)
+#define HSM_RSP_IPC_INVALID_ADDR                ((Hsm_SrvResponseType)0x10002207U)
+#define HSM_RSP_IPC_INVALID_TASK                ((Hsm_SrvResponseType)0x10002208U)
+#define HSM_RSP_IPC_INVALID_LIST                ((Hsm_SrvResponseType)0x10002209U)
+#define HSM_RSP_IPC_INVALID_PRIO                ((Hsm_SrvResponseType)0x1000220AU)
+#define HSM_RSP_IPC_BUF_SIZE_ERR                ((Hsm_SrvResponseType)0x1000220BU)
+#define HSM_RSP_IPC_SHAD_BUF_ERR                ((Hsm_SrvResponseType)0x1000220CU)
 /* @brief KeyMananger Response code no. */
 #define HSM_RSP_KM_SUCCESS                      (0)
 #define HSM_RSP_KM_BASE                         ((Hsm_SrvResponseType)0x10003000U)
@@ -245,6 +257,15 @@ typedef uint32_t  Hsm_SrvResponseType;
 #define HSM_RSP_KM_ERR_KEYINFO                  ((Hsm_SrvResponseType)0x1000302AU)
 #define HSM_RSP_KM_PORT_ERR_AUTH                ((Hsm_SrvResponseType)0x1000302BU)
 #define HSM_RSP_KM_ERR_SHORT_BUF                ((Hsm_SrvResponseType)0x1000302CU)
+#define HSM_RSP_KM_ERR_KEYTYPE                  ((Hsm_SrvResponseType)0x1000302DU)
+#define HSM_RSP_KM_ERR_KEYFLAG                  ((Hsm_SrvResponseType)0x1000302EU)
+#define HSM_RSP_KM_ERR_KEYLEN                   ((Hsm_SrvResponseType)0x1000302FU)
+#define HSM_RSP_KM_ERR_KEYSLOT                  ((Hsm_SrvResponseType)0x10003030U)
+#define HSM_RSP_KM_ERR_KEYCURVE                 ((Hsm_SrvResponseType)0x10003031U)
+#define HSM_RSP_KM_ERR_OVER_SLOT                ((Hsm_SrvResponseType)0x10003032U)
+#define HSM_RSP_KM_ERR_HASH_ALGO                ((Hsm_SrvResponseType)0x10003033U)
+#define HSM_RSP_KM_ERR_CLEARTYPE                ((Hsm_SrvResponseType)0x10003034U)
+#define HSM_RSP_KM_INVALID_KEYSTAT              ((Hsm_SrvResponseType)0x10003035U)
 
 /* @brief Crypto Response code no. */
 #define HSM_RSP_CRYPTO_SUCCESS                  (0)
@@ -263,6 +284,7 @@ typedef uint32_t  Hsm_SrvResponseType;
 #define HSM_RSP_CRYPTO_ERR_BUFFER_NULL			((Hsm_SrvResponseType)0x1000400CU)
 #define HSM_RSP_CRYPTO_ERR_BAD_KEY				((Hsm_SrvResponseType)0x1000400DU)
 #define HSM_RSP_CRYPTO_ERR_TIMEOUT				((Hsm_SrvResponseType)0x1000400EU)
+#define HSM_RSP_CRYPTO_ERR_ADDR_INVALID         ((Hsm_SrvResponseType)0x1000400FU)
 
 /* @brief EFUSE Response code no. */
 #define HSM_RSP_EFUSE_SUCCESS                  (0)
@@ -389,7 +411,7 @@ typedef struct {
  */
 typedef struct {
 	uint8_t   ChanType;      /**< enum Hsm_MsgChanType */
-	uint8_t   Reserve[1];    /**< NA;default:0 */
+	uint8_t   Prio;    /**< default:0 */
 	uint16_t  MsgOwner;      /**< enum Hsm_CoreTypeType */
 	uint32_t  MsgId;         /**< reserved;default:0 */
 } Hsm_MsgType;

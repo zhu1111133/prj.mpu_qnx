@@ -15,6 +15,7 @@
 int32_t hb_ipcfhal_probe(struct platform_device *pdev);
 
 #define TEST_BUF_SIZE (32)
+#define CDEV_STACK_SIZE (32 * 1024)/**< cdev stack size */
 
 /*coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02*/
 int32_t main(int32_t argc, char *argv[])
@@ -68,5 +69,18 @@ int32_t kstrtoint_from_user(const char __user *s, size_t count, unsigned int bas
 	}
 
 	return 0;
+}
+
+void init_default_attr(pthread_attr_t *attr)
+{
+	struct sched_param param;
+
+	memset(&param, 0, sizeof(param));
+	pthread_attr_init(attr);
+	pthread_attr_setschedpolicy(attr, SCHED_FIFO);
+	param.sched_priority = DEFAULT_DISPATCH_PRIORITY;
+	pthread_attr_setschedparam(attr, &param);
+	pthread_attr_setstacksize(attr, CDEV_STACK_SIZE);
+	pthread_attr_setinheritsched(attr, PTHREAD_EXPLICIT_SCHED);
 }
 #endif

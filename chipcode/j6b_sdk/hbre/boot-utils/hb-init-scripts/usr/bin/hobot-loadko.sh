@@ -77,10 +77,11 @@ load_modules_j6e()
 	modprobe hb_mipi_csi_tx_stl_drv
 	modprobe hb_mipi_dsi_stl_drv
 	modprobe j6x_suspend_mode &
+	modprobe last_log_drv &
 
 	soc_name=$(cat /sys/class/boardinfo/soc_name)
 
-	if [ "$soc_name" == "J6P" ]; then
+	if [[ "$soc_name" == "J6P" ]]; then
 		modprobe hb_pvt &
 		modprobe l2dma_stl &
 	fi
@@ -146,17 +147,15 @@ load_modules_j6p()
 	modprobe qga_msgfwd &
 	modprobe hb_idu_stl_drv &
 	modprobe hb_mipi_csi_tx_stl_drv &
+	modprobe hb_mipi_dsi_stl_drv &
 	modprobe j6x_suspend_mode &
+	modprobe last_log_drv &
 
 	soc_name=$(cat /sys/class/boardinfo/soc_name)
 
-	if [ "$soc_name" == "J6P" ]; then
+	if [[ "$soc_name" == "J6P" ]]; then
 		modprobe hb_pvt &
 		modprobe l2dma_stl &
-	fi
-
-	if [ "$soc_name" == "J6E" ] || [ "$soc_name" == "J6M" ]; then
-		modprobe hb_mipi_dsi_stl_drv &
 	fi
 
 	load_lantin_modules &
@@ -173,7 +172,7 @@ grep release /etc/version -wq && {
 
 echo "load_ko_begin"
 soc_name=$(cat /sys/class/boardinfo/soc_name)
-if [ "${soc_name}" == "J6P" ]; then
+if [[ "${soc_name}" == "J6P" ]]; then
 	load_modules_j6p
 else
 	load_modules_j6e

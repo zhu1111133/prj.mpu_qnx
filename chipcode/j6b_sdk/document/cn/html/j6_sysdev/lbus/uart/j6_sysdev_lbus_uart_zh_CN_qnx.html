@@ -46,7 +46,7 @@
   
   
   
-    <title>8.3.1. UART使用说明</title>
+    <title>8.2.1. UART使用说明</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
@@ -66,7 +66,7 @@
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="9. ETH" href="../../eth/index.html" />
-    <link rel="prev" title="8.3. UART" href="index.html" />
+    <link rel="prev" title="8.2. UART" href="index.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 8.3.1. UART使用说明 </span>
+          <span class="md-header-nav__topic"> 8.2.1. UART使用说明 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -163,7 +163,7 @@
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">8. </span>低速总线</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">8.3. </span>UART</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">8.2. </span>UART</a></li>
       </ul>
     </div>
   </nav>
@@ -268,42 +268,35 @@
     <li class="md-nav__item">
     
     
-      <a href="../spi/index.html" class="md-nav__link">8.2. SPI</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="index.html" class="md-nav__link">8.3. UART</a>
+      <a href="index.html" class="md-nav__link">8.2. UART</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.3.1. UART使用说明 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.2.1. UART使用说明 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">8.3.1. UART使用说明</a>
+      <a href="#" class="md-nav__link md-nav__link--active">8.2.1. UART使用说明</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-zh-cn-qnx--page-root" class="md-nav__link">8.3.1. UART使用说明</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-zh-cn-qnx--page-root" class="md-nav__link">8.2.1. UART使用说明</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">8.3.1.1. 代码路径</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">8.2.1.1. 代码路径</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.3.1.2. UART设备配置</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.2.1.2. UART设备配置</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">8.3.1.3. 使用示例</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">8.2.1.3. 使用示例</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">8.3.1.3.1. 检查uart节点</a>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">8.2.1.3.1. 检查uart节点</a>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">8.3.1.3.2. 串口相关操作</a>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">8.2.1.3.2. 串口相关操作</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">8.3.1.4. 注意事项</a>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">8.2.1.4. 注意事项</a>
         </li></ul>
             </nav>
         </li>
@@ -385,6 +378,27 @@
       <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -413,6 +427,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -465,21 +486,21 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-zh-cn-qnx--page-root" class="md-nav__link">8.3.1. UART使用说明</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-zh-cn-qnx--page-root" class="md-nav__link">8.2.1. UART使用说明</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">8.3.1.1. 代码路径</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">8.2.1.1. 代码路径</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.3.1.2. UART设备配置</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.2.1.2. UART设备配置</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">8.3.1.3. 使用示例</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">8.2.1.3. 使用示例</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">8.3.1.3.1. 检查uart节点</a>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">8.2.1.3.1. 检查uart节点</a>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">8.3.1.3.2. 串口相关操作</a>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">8.2.1.3.2. 串口相关操作</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">8.3.1.4. 注意事项</a>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">8.2.1.4. 注意事项</a>
         </li></ul>
             </nav>
         </li>
@@ -493,11 +514,11 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="uart">
-<h1 id="j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-zh-cn-qnx--page-root"><span class="section-number">8.3.1. </span>UART使用说明<a class="headerlink" href="#j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-zh-cn-qnx--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-zh-cn-qnx--page-root"><span class="section-number">8.2.1. </span>UART使用说明<a class="headerlink" href="#j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-zh-cn-qnx--page-root" title="Link to this heading">¶</a></h1>
 <p>J6X芯片只有1路uart，即uart0。当uart0作为调试控制台使用时，需要通过控制Bootstrip pin决定波特率为115200或921600；
 当uart0用作数据传输功能时，支持用户通过软件配置为各种波特率，常用波特率为921600。uart0支持硬件流控功能。</p>
 <section id="id1">
-<h2 id="id1"><span class="section-number">8.3.1.1. </span>代码路径<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2 id="id1"><span class="section-number">8.2.1.1. </span>代码路径<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hardware/bsp-qnx/src/hardware/devc/ser8250/main.c     #uart驱动主函数入口
 hardware/bsp-qnx/src/hardware/devc/ser8250/init.c     #uart驱动初始化
 hardware/bsp-qnx/src/hardware/devc/ser8250/options.c  #uart options处理
@@ -507,23 +528,23 @@ hardware/bsp-qnx/src/hardware/devc/ser8250/tto.c      #uart端口操作
 </div>
 </section>
 <section id="id2">
-<h2 id="id2"><span class="section-number">8.3.1.2. </span>UART设备配置<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2 id="id2"><span class="section-number">8.2.1.2. </span>UART设备配置<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>QNX下UART硬件配置是通过命令行参数传入。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>devc-ser8250-dw -b576000 -c18000000/16 -e -F 0x25005000^2,125
 </pre></div>
 </div>
 </section>
 <section id="id3">
-<h2 id="id3"><span class="section-number">8.3.1.3. </span>使用示例<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<h2 id="id3"><span class="section-number">8.2.1.3. </span>使用示例<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <section id="id4">
-<h3 id="id4"><span class="section-number">8.3.1.3.1. </span>检查uart节点<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<h3 id="id4"><span class="section-number">8.2.1.3.1. </span>检查uart节点<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ls /dev/ser*
 /dev/ser1
 </pre></div>
 </div>
 </section>
 <section id="id5">
-<h3 id="id5"><span class="section-number">8.3.1.3.2. </span>串口相关操作<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<h3 id="id5"><span class="section-number">8.2.1.3.2. </span>串口相关操作<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p>查看串口波特率等配置：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>stty -a &lt; /dev/ser1
@@ -549,7 +570,7 @@ hardware/bsp-qnx/src/hardware/devc/ser8250/tto.c      #uart端口操作
 </section>
 </section>
 <section id="id6">
-<h2 id="id6"><span class="section-number">8.3.1.4. </span>注意事项<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<h2 id="id6"><span class="section-number">8.2.1.4. </span>注意事项<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <p>由于UART本身功能限制，尽量不要在U-boot读秒之前（出现“Hit any key to stop autoboot”字样之前）频繁使用串口，否则可能会导致UART波特率设置出错的问题。</p>
 </section>
 </section>
@@ -564,7 +585,7 @@ hardware/bsp-qnx/src/hardware/devc/ser8250/tto.c      #uart端口操作
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="8.3. UART"
+            <a href="index.html" title="8.2. UART"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -573,7 +594,7 @@ hardware/bsp-qnx/src/hardware/devc/ser8250/tto.c      #uart端口操作
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.3. </span>UART </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.2. </span>UART </span>
               </div>
             </a>
           

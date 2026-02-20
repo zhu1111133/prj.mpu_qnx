@@ -146,6 +146,9 @@ enum cim_ctrl_e {
 	CIM_PAUSE_CTRL,
 };
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+struct vio_node *cim_get_master_vnode(u32 hw_id);
+#endif
 int cim_set_ichn_attr(struct vio_video_ctx *vctx, vin_ichn_attr_t *cim_ichn_attr);
 void cim_set_group_frameid(struct vio_node *vnode);
 s32 cim_subdev_init_ex(struct vio_video_ctx *vctx, vin_attr_ex_t *vin_attr_ex);

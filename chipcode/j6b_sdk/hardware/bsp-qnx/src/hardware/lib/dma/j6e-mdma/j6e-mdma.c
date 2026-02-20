@@ -1110,6 +1110,7 @@ static int dwc_dma_init(const char* const options)
 	// Only initialize once per process
 	do {
 		if (n_users_in_process == 1) {
+			(void)diag_report_probe_sta((u16)ModuleId_Mdma2, MODULE_STATE_BEGIN);
 			if ((dwc_dma_slog2_init() )!= 0) {
 				save_errno = errno;
 				n_users_in_process--;
@@ -1166,6 +1167,7 @@ static void dwc_dma_fini(void)
 {
 	pthread_mutex_lock(&procs_init_mutex);
 	if (n_users_in_process == 1) {
+		(void)diag_report_probe_sta((u16)ModuleId_Mdma2, MODULE_STATE_END);
 		if (dwc_dev != NULL) {
 			munmap(dwc_dev->dmac_regs_base, DWC_DMAC_SIZE * XDMA_DMAC_AP_NUM);
 			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01

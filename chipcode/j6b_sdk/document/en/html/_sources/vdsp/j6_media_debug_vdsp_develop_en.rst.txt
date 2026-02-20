@@ -13,15 +13,15 @@ CPU-side Development
 Image Loading and Unloading
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-By default, the J6X system does not start VDSP FW (Firmware) during startup. Users must manually load and unload the firmware using the following commands:
+J6X vdsp core0 and vdsp core1 share one firmware, and the default name is vdsp0. By default, the J6X system does not start VDSP FW (Firmware) during startup. Users must manually load and unload the firmware using the following commands:
 
 .. code:: shell
 
-   echo -n "firmware path" > /sys/module/firmware_class/parameters/path
+   echo -n <firmware path> > /sys/module/firmware_class/parameters/path
 
    #J6X VDSP0
    # Set VDSP0 FW name:
-   echo "firmware name" > /sys/class/remoteproc/remoteproc1/firmware
+   echo <firmware name> > /sys/class/remoteproc/remoteproc1/firmware
    #Load VDSP0 FW:
    echo start > /sys/class/remoteproc/remoteproc1/state
    #Unload VDSP0 FW:
@@ -31,23 +31,23 @@ The user can modify the FW path using the following command (must be an absolute
 
 .. code:: shell
 
-   echo -n "firmware path" > /sys/module/firmware_class/parameters/path
+   echo -n <firmware path> > /sys/module/firmware_class/parameters/path
 
 Users can make adjustments based on their custom FW names before loading:
 
 .. code:: shell
 
    #J6X VDSP0
-   echo "firmware name" > /sys/class/remoteproc/remoteproc1/firmware
+   echo <firmware name> > /sys/class/remoteproc/remoteproc1/firmware
 
 Users need to modify the original image and configure init.rc, and the VDSP image will be automatically loaded by the init process after the kernel starts.
 
 .. code:: shell
 
    #First, copy the compiled FW image (such as vdsp0) to the /userdata directory.
-   echo -n "firmware path" > /sys/module/firmware_class/parameters/path
+   echo -n <firmware path> > /sys/module/firmware_class/parameters/path
    #J6X VDSP0
-   echo "firmware name" > /sys/class/remoteproc/remoteproc1/firmware
+   echo <firmware name> > /sys/class/remoteproc/remoteproc1/firmware
    echo start > /sys/class/remoteproc/remoteproc1/state
 
 FW Version Viewing
@@ -119,14 +119,6 @@ The following table lists the APIs available for user use:
 +---------------------+-------------------------------------------------+---------------+-------------------+
 | hb_vdsp_mem_free    | Free hbmem and unmap it.                        | hb_vdsp_mgr.h | libvdsp.so        |
 +---------------------+-------------------------------------------------+---------------+-------------------+
-| hb_vdsp_mmu_map     | SMMU mapping.                                   | hb_vdsp_mgr.h | libvdsp.so        |
-+---------------------+-------------------------------------------------+---------------+-------------------+
-| hb_vdsp_mmu_unmap   | SMMU unmapping.                                 | hb_vdsp_mgr.h | libvdsp.so        |
-+---------------------+-------------------------------------------------+---------------+-------------------+
-
-
-The hb_vdsp_get_status interface does not support concurrent use of multiple processes and multiple threads.
-
 
 Message Connection and Transmission
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -223,16 +215,25 @@ VDSP Development Environment Setup and Compilation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 The steps for obtaining the code are as follows:
 
-.. code:: shell
+.. code:: text
 
    (1) First, obtain the release package and confirm that the VDSP source code is included after extraction.
    (2) The VDSP source code can be found under the vdsp directory.
+
+The way to obtain the DSP toolkit is as follows:
+
+.. code:: text
+
+   (1) The customer applies to the Horizon customer representative for the DSP toolkit.
+   (2) After the internal application by the Horizon customer representative is approved, the DSP toolkit will be released to the customer.
+   (3) The DSP tools and manuals mentioned in this document are all released through toolkits.
+
 
 Xtensa Xplorer is an IDE (integrated development environment) for VDSP provided by Cadence. Users can use this IDE to perform code development, compilation, debugging, software analysis, performance analysis, and more. Xtensa Xplorer supports both Windows and Linux environments, and users can choose based on their needs. For environment setup, refer to :ref:`Xplorer Installation <Xplorer_guide>`. For external API documentation, refer to :doc:`VDSP Interface Description <../api/basic_api/api_basic_VDSP_en>`.  
 
 Development is also supported in the Linux environment. After obtaining the source code, follow the steps below to compile:
 
-.. code:: shell
+.. code:: text
 
    (1) cd vdsp_fw
    (2) bash make.sh

@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.24. </span>MCU Boot User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -467,19 +467,29 @@
         </li>
         <li class="md-nav__item"><a href="#image-verification-and-execution" class="md-nav__link">3.24.5.8. Image Verification and Execution</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-boot" class="md-nav__link">3.24.5.9. MCU Boot</a>
+        <li class="md-nav__item"><a href="#key-rotation" class="md-nav__link">3.24.5.9. Key Rotation</a>
         </li>
-        <li class="md-nav__item"><a href="#main-boot" class="md-nav__link">3.24.5.10. Main Boot</a>
+        <li class="md-nav__item"><a href="#mcu-boot" class="md-nav__link">3.24.5.10. MCU Boot</a>
         </li>
-        <li class="md-nav__item"><a href="#abnormal-reboot-description" class="md-nav__link">3.24.5.11. Abnormal Reboot Description</a>
+        <li class="md-nav__item"><a href="#main-boot" class="md-nav__link">3.24.5.11. Main Boot</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-boot-recovery-partition-entry-mechanism" class="md-nav__link">3.24.5.12. MCU Boot Recovery Partition Entry Mechanism</a>
+        <li class="md-nav__item"><a href="#abnormal-reboot-description" class="md-nav__link">3.24.5.12. Abnormal Reboot Description</a>
         </li>
-        <li class="md-nav__item"><a href="#rom-bootcount-description" class="md-nav__link">3.24.5.13. ROM BootCount Description</a>
+        <li class="md-nav__item"><a href="#mcu-boot-recovery-partition-entry-mechanism" class="md-nav__link">3.24.5.13. MCU Boot Recovery Partition Entry Mechanism</a>
         </li>
-        <li class="md-nav__item"><a href="#ivf-update-api-usage-instructions" class="md-nav__link">3.24.5.14. IVF Update API Usage Instructions</a>
+        <li class="md-nav__item"><a href="#bootrom-boot-count-description" class="md-nav__link">3.24.5.14. BootROM boot_count Description</a>
         </li>
-        <li class="md-nav__item"><a href="#sbl-board-level-customization-architecture" class="md-nav__link">3.24.5.15. SBL Board-Level Customization Architecture</a>
+        <li class="md-nav__item"><a href="#ivf-update-api-usage-instructions" class="md-nav__link">3.24.5.15. IVF Update API Usage Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl-board-level-customization-architecture" class="md-nav__link">3.24.5.16. SBL Board-Level Customization Architecture</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#framework-overview" class="md-nav__link">3.24.5.16.1. Framework Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#handler-function-interfaces" class="md-nav__link">3.24.5.16.2. Handler Function Interfaces</a>
+        </li>
+        <li class="md-nav__item"><a href="#how-to-use-this-framework" class="md-nav__link">3.24.5.16.3. How to Use This Framework</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li>
@@ -521,7 +531,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -535,7 +545,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -547,6 +557,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -624,19 +641,29 @@
         </li>
         <li class="md-nav__item"><a href="#image-verification-and-execution" class="md-nav__link">3.24.5.8. Image Verification and Execution</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-boot" class="md-nav__link">3.24.5.9. MCU Boot</a>
+        <li class="md-nav__item"><a href="#key-rotation" class="md-nav__link">3.24.5.9. Key Rotation</a>
         </li>
-        <li class="md-nav__item"><a href="#main-boot" class="md-nav__link">3.24.5.10. Main Boot</a>
+        <li class="md-nav__item"><a href="#mcu-boot" class="md-nav__link">3.24.5.10. MCU Boot</a>
         </li>
-        <li class="md-nav__item"><a href="#abnormal-reboot-description" class="md-nav__link">3.24.5.11. Abnormal Reboot Description</a>
+        <li class="md-nav__item"><a href="#main-boot" class="md-nav__link">3.24.5.11. Main Boot</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-boot-recovery-partition-entry-mechanism" class="md-nav__link">3.24.5.12. MCU Boot Recovery Partition Entry Mechanism</a>
+        <li class="md-nav__item"><a href="#abnormal-reboot-description" class="md-nav__link">3.24.5.12. Abnormal Reboot Description</a>
         </li>
-        <li class="md-nav__item"><a href="#rom-bootcount-description" class="md-nav__link">3.24.5.13. ROM BootCount Description</a>
+        <li class="md-nav__item"><a href="#mcu-boot-recovery-partition-entry-mechanism" class="md-nav__link">3.24.5.13. MCU Boot Recovery Partition Entry Mechanism</a>
         </li>
-        <li class="md-nav__item"><a href="#ivf-update-api-usage-instructions" class="md-nav__link">3.24.5.14. IVF Update API Usage Instructions</a>
+        <li class="md-nav__item"><a href="#bootrom-boot-count-description" class="md-nav__link">3.24.5.14. BootROM boot_count Description</a>
         </li>
-        <li class="md-nav__item"><a href="#sbl-board-level-customization-architecture" class="md-nav__link">3.24.5.15. SBL Board-Level Customization Architecture</a>
+        <li class="md-nav__item"><a href="#ivf-update-api-usage-instructions" class="md-nav__link">3.24.5.15. IVF Update API Usage Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl-board-level-customization-architecture" class="md-nav__link">3.24.5.16. SBL Board-Level Customization Architecture</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#framework-overview" class="md-nav__link">3.24.5.16.1. Framework Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#handler-function-interfaces" class="md-nav__link">3.24.5.16.2. Handler Function Interfaces</a>
+        </li>
+        <li class="md-nav__item"><a href="#how-to-use-this-framework" class="md-nav__link">3.24.5.16.3. How to Use This Framework</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li>
@@ -655,6 +682,11 @@
 <span id="id1"></span><h2 id="overall-boot-process"><span class="section-number">3.24.5.1. </span>Overall Boot Process<a class="headerlink" href="#overall-boot-process" title="Link to this heading">¶</a></h2>
 <p>For a detailed introduction to the Boot module, refer to <a class="reference internal" href="../../../j6_sysdev/boot/j6_sysdev_boot_bootmode_en.html"><span class="doc">J6X Boot Mode</span></a>.</p>
 <p>The overall Boot process is shown in the figure below:</p>
+<img alt="../../../_images/bootflow_b_en.png" class="align-center" src="../../../_images/bootflow_b_en.png"/>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>BootROM selects the A/B/R Slot using Aon_reg and IVF, and verifies the IVF image data in HSM_FW to determine if the IVF image data needs to be updated.</p>
+</div>
 </section>
 <section id="using-flash-to-store-board-id">
 <h2 id="using-flash-to-store-board-id"><span class="section-number">3.24.5.2. </span>Using Flash to Store Board ID<a class="headerlink" href="#using-flash-to-store-board-id" title="Link to this heading">¶</a></h2>
@@ -676,29 +708,27 @@
 <h2 id="module-initialization"><span class="section-number">3.24.5.4. </span>Module Initialization<a class="headerlink" href="#module-initialization" title="Link to this heading">¶</a></h2>
 <p>Related modules and initialization functions:</p>
 <ul class="simple">
-<li><p>Syscnt: Enable the system clock source.</p></li>
-<li><p>Uart: Initialize the Uart module.</p></li>
-<li><p>MCUsysClk: MCU peripheral clock configuration.</p></li>
+<li><p>Syscnt: Initialize system counters.</p></li>
+<li><p>UART: Initialize the UART module.</p></li>
+<li><p>MCUSysClk: MCU peripheral clock configuration.</p></li>
 <li><p>ADC: Obtain Board ID via the ADC interface.</p></li>
-<li><p>PmicGpio: Identify board type via Board ID and configure related PmicGpio.</p></li>
-<li><p>CrcHw: Initialize hardware CRC.</p></li>
-<li><p>Fls: Initialize the Flash module.</p></li>
+<li><p>PmicGpio: Identify the board type based on the Board ID and configure the relevant PmicGpio.</p></li>
+<li><p>CRC_Hw: Initialize the hardware CRC calculation module.</p></li>
+<li><p>Fls: Initialize the Flash memory controller driver.</p></li>
 <li><p>Gic: Initialize the GIC (only in Secure mode).</p></li>
 <li><p>Ipc_Irq: Register IPC interrupt handlers used in Secure mode (only in Secure mode).</p></li>
 <li><p>Ipc: Initialize the IPC module (only in Secure mode).</p></li>
-<li><p>Crypto: Initialize Crypto module (only in Secure mode).</p></li>
-<li><p>Usb: Initialize the USB module (only in USB download mode).</p></li>
+<li><p>Crypto: Initialize the hardware encryption module (only in Secure mode).</p></li>
 </ul>
 </section>
 <section id="obtaining-bootinfo">
 <h2 id="obtaining-bootinfo"><span class="section-number">3.24.5.5. </span>Obtaining BootInfo<a class="headerlink" href="#obtaining-bootinfo" title="Link to this heading">¶</a></h2>
 <p>The process to obtain BootInfo in MCU Boot is shown below:</p>
-<img alt="../../../_images/BootInfo.png" class="align-center" src="../../../_images/BootInfo.png"/>
-<p>BootStrap is configured based on the hardware DIP settings.
-The value of AonBootInfo is stored in the AON register and is invalid by default.
-The value of BootCount is also stored in the AON register and is incremented by BootRom.</p>
-<p>In BootMode3, the boot mode is set to NonSecure.
-In BootMode1, it is set to Secure.</p>
+<img alt="../../../_images/BootInfo_en.png" class="align-center" src="../../../_images/BootInfo_en.png"/>
+<p>BootStrap configures boot parameters based on hardware DIP switches.
+The value of AonBootInfo is stored in Aon_reg, and its default state is invalid.</p>
+<p>When BootMode3 is detected, the boot mode is set to Non-Secure.
+When BootMode1 is detected, the boot mode is set to Secure.</p>
 </section>
 <section id="pmicgpio-configuration">
 <h2 id="pmicgpio-configuration"><span class="section-number">3.24.5.6. </span>PmicGpio Configuration<a class="headerlink" href="#pmicgpio-configuration" title="Link to this heading">¶</a></h2>
@@ -706,75 +736,74 @@ In BootMode1, it is set to Secure.</p>
 </section>
 <section id="loading-images">
 <h2 id="loading-images"><span class="section-number">3.24.5.7. </span>Loading Images<a class="headerlink" href="#loading-images" title="Link to this heading">¶</a></h2>
-<p>The method to load images is determined by BootInfo:</p>
+<p>BootDownloadSrc comes in two types: Flash and Serial:</p>
 <ul class="simple">
 <li><p>The <cite>BootDownloadSrc</cite> can be Flash or Serial.</p></li>
-<li><p>Based on <cite>BootSrc</cite>, the Serial mode can be Uart or USB.</p></li>
+<li><p>Serial mode is further divided into UART and CAN based on <cite>BootSrc</cite>.</p></li>
 </ul>
 </section>
 <section id="image-verification-and-execution">
 <h2 id="image-verification-and-execution"><span class="section-number">3.24.5.8. </span>Image Verification and Execution<a class="headerlink" href="#image-verification-and-execution" title="Link to this heading">¶</a></h2>
-<p>In NonSecure (Flash) and Secure modes, image verification is required.</p>
-<p>In NonSecure (Flash) mode, both the image Header and Code must pass CRC checks.</p>
+<p>In both Non-Secure (Flash) and Secure modes, image verification is required.</p>
+<p>Non-Secure Flash mode requires CRC verification of both the image’s header and code.</p>
 <p>In Secure mode:</p>
 <ul class="simple">
-<li><p>First, calculate the Hash of the image Header, and then verify the signature of the Hash.</p></li>
-<li><p>After the Header passes verification, repeat the same process for the image Code.</p></li>
-<li><p>If both Header and Code pass, jump to the image execution address.</p></li>
+<li><p>First, calculate the hash value of the image header; then, use a signature verification algorithm to verify the signature on this hash value.</p></li>
+<li><p>After the image header verification passes, perform the same operation on the image code: calculate the hash value of the image code and verify the signature using the hash value.</p></li>
+<li><p>After both the image header and code verifications pass, the system will jump to the corresponding image’s execution function.</p></li>
 </ul>
 </section>
+<section id="key-rotation">
+<h2 id="key-rotation"><span class="section-number">3.24.5.9. </span>Key Rotation<a class="headerlink" href="#key-rotation" title="Link to this heading">¶</a></h2>
+<p>Refer to <a class="reference internal" href="../../../j6_security/secure_boot/j6_security_secure_boot_introduction_qnx_en.html#introduction-to-sbl-secure-boot"><span class="std std-ref">Introduction to SBL Secure Boot</span></a> for the key rotation process used by SBL.</p>
+</section>
 <section id="mcu-boot">
-<h2 id="mcu-boot"><span class="section-number">3.24.5.9. </span>MCU Boot<a class="headerlink" href="#mcu-boot" title="Link to this heading">¶</a></h2>
+<h2 id="mcu-boot"><span class="section-number">3.24.5.10. </span>MCU Boot<a class="headerlink" href="#mcu-boot" title="Link to this heading">¶</a></h2>
 <p>MCU Boot consists of two stages: SBL Boot and MCU Boot.</p>
-<p>In Flash download mode, during the SBL stage, the system downloads, verifies, and runs the MCU image . In the MCU Boot stage, it downloads, verifies, and runs the SPL image.</p>
-<p>In Serial download mode, during the SBL stage, the system downloads and verifies both the SPL and MCU images, and then runs the MCU image. Since the SPL image also requires the USB driver after it starts, to avoid having two USB drivers active at the same time, the system does not immediately execute the SPL image after it’s loaded. Instead, the SPL image is executed during the MCU Boot stage.</p>
-<div class="admonition attention">
-<p class="admonition-title">Attention</p>
+<p>In Flash download mode, the SBL stage downloads, verifies, and runs the MCU image. The MCU Boot stage downloads, verifies, and runs the SPL image.</p>
+<p>In Serial download mode, the SBL phase downloads and verifies the SPL and MCU images, and then runs the MCU image. The SPL image does not run immediately after loading; instead, it runs during the MCU Boot phase.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
 <p>In Secure mode, if booting from Flash, make sure that the Crypto module, along with its dependent IPC and interrupts, are functional. Otherwise, the MCU image will fail to verify the signature when verifying the SPL image.</p>
 </div>
 </section>
 <section id="main-boot">
-<h2 id="main-boot"><span class="section-number">3.24.5.10. </span>Main Boot<a class="headerlink" href="#main-boot" title="Link to this heading">¶</a></h2>
-<p>After DDR initialization is completed by the SPL image, a flag is written in AON SRAM.
-A task in the MCU image loops to monitor this flag. Once it is set, modules requiring DDR will initialize (e.g., PwrIf, Scmi).
-When the SPL image finishes and Main Boot enters the bl31 phase, it checks whether the <cite>ScmiProcess</cite> in the MCU image is running, and waits up to 10 seconds.
-Once <cite>Scmi</cite> initialization is complete and <cite>ScmiProcess</cite> is running, <cite>bl31</cite> continues execution.</p>
+<h2 id="main-boot"><span class="section-number">3.24.5.11. </span>Main Boot<a class="headerlink" href="#main-boot" title="Link to this heading">¶</a></h2>
+<p>After completing DDR initialization, the SPL image writes a flag to the AON SRAM. The MCU image has a task that continuously monitors this flag. Once the flag is detected as set, DDR-dependent modules (such as PwrId and SCMI) will then initialize.
+When the SPL image finishes running and Main Boot enters the BL31 stage, it checks whether the <cite>ScmiProcess</cite> in the MCU image is already running and sets a maximum wait time of 10 seconds.
+Once <cite>Scmi</cite> initialization is complete and <cite>ScmiProcess</cite> is running, <cite>BL31</cite> continues execution.</p>
 </section>
 <section id="abnormal-reboot-description">
-<h2 id="abnormal-reboot-description"><span class="section-number">3.24.5.11. </span>Abnormal Reboot Description<a class="headerlink" href="#abnormal-reboot-description" title="Link to this heading">¶</a></h2>
-<p>The reboot reasons recorded during the MCU Boot stage are uniformly logged as <cite>SBL Panic</cite>.
-When image download or verification fails, the boot log will display the SBL version, and the system will execute a reboot process.</p>
+<h2 id="abnormal-reboot-description"><span class="section-number">3.24.5.12. </span>Abnormal Reboot Description<a class="headerlink" href="#abnormal-reboot-description" title="Link to this heading">¶</a></h2>
+<p>The reasons for abnormal restarts recorded during the MCU Boot phase are uniformly recorded using <cite>SBL Panic</cite>. The abnormal restart procedure is executed in the event of image download or verification failures during the boot process</p>
 <p>Image Download Failure:
 1. Parsed image address is invalid, e.g., using a 32M flash but the address lies between 32M~64M.
 2. Image length is abnormal and exceeds the flash address range.</p>
 <p>Image Verification Failure:
-1. Corrupted image causes verification failure.
-2. Abnormalities in the SRAM used to store the image cause verification failure. For example, if the VDSP SRAM that stores the SPL image is faulty or not properly initialized, it may lead to SPL image verification failure.
+1. Image file is damaged.
+2. An error in the SRAM where the image is stored, such as an error in the VDSP SRAM storing the SPL image or improper initialization, causes the SPL image verification to fail.
 3. Key mismatch causes image signature verification failure.
 4. If the interrupt used by the Crypto module is disabled, calls to Crypto interfaces for Hash calculation or signature verification may fail.</p>
 </section>
 <section id="mcu-boot-recovery-partition-entry-mechanism">
-<h2 id="mcu-boot-recovery-partition-entry-mechanism"><span class="section-number">3.24.5.12. </span>MCU Boot Recovery Partition Entry Mechanism<a class="headerlink" href="#mcu-boot-recovery-partition-entry-mechanism" title="Link to this heading">¶</a></h2>
+<h2 id="mcu-boot-recovery-partition-entry-mechanism"><span class="section-number">3.24.5.13. </span>MCU Boot Recovery Partition Entry Mechanism<a class="headerlink" href="#mcu-boot-recovery-partition-entry-mechanism" title="Link to this heading">¶</a></h2>
 <p id="id2">MCU Boot enters the Recovery partition under the following conditions:</p>
-<ol class="arabic simple" start="2">
-<li><p>The <cite>recovery_cmd</cite> flag in the AON register is set to 0x5.</p></li>
-<li><p>In the parsed Slot data from the Misc partition, both A and B partitions are marked as corrupted.</p></li>
+<ol class="arabic simple">
+<li><p>Parse Aon_reg and IVF data; Current Slot is the Recovery partition.</p></li>
 </ol>
 </section>
-<section id="rom-bootcount-description">
-<h2 id="rom-bootcount-description"><span class="section-number">3.24.5.13. </span>ROM BootCount Description<a class="headerlink" href="#rom-bootcount-description" title="Link to this heading">¶</a></h2>
+<section id="bootrom-boot-count-description">
+<h2 id="bootrom-boot-count-description"><span class="section-number">3.24.5.14. </span>BootROM boot_count Description<a class="headerlink" href="#bootrom-boot-count-description" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple" id="id3">
-<li><p>The selection between main and backup partitions is determined based on the ROM boot count. This count register is incremented automatically during ROM boot.</p></li>
-<li><p>In MCU Only mode, during the Autosar phase when determining the boot mode (normal or MCU Only), if it’s MCU Only, the MCU will clear the ROM bootcount to 0.</p></li>
-<li><p>Before U-Boot executes a reset command to reboot, it will clear the ROM bootcount to 0.</p></li>
-<li><p>The ROM bootcount is only cleared to 0 when the system successfully enters the kernel. If a test case fails to enter the kernel normally, the MCU side must proactively call the <cite>Bl_ClearBootCount</cite> interface to clear the ROM bootcount to 0.</p></li>
+<li><p>The BootROM maintains a variable called curr_slot_try_cnt via Aon_reg, which increments each time the BootROM starts and is cleared to 0 when it enters the kernel;</p></li>
+<li><p>BootROM switches slot partitions based on the value of curr_slot_try_cnt.</p></li>
 </ol>
 </section>
 <section id="ivf-update-api-usage-instructions">
-<h2 id="ivf-update-api-usage-instructions"><span class="section-number">3.24.5.14. </span>IVF Update API Usage Instructions<a class="headerlink" href="#ivf-update-api-usage-instructions" title="Link to this heading">¶</a></h2>
+<h2 id="ivf-update-api-usage-instructions"><span class="section-number">3.24.5.15. </span>IVF Update API Usage Instructions<a class="headerlink" href="#ivf-update-api-usage-instructions" title="Link to this heading">¶</a></h2>
 <p>For more information about the API, please refer to: <a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#loadimage-updateivf"><span class="std std-ref">LoadImage_UpdateIVF</span></a>。</p>
-<div class="admonition attention">
-<p class="admonition-title">Attention</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
 <p>This interface will call the underlying Flash read and write interface during execution.
 Before calling this function, ensure that the Flash module is correctly initialized. During execution, avoid concurrent execution with other Flash operations to prevent resource conflicts or data anomalies.</p>
 </div>
@@ -783,37 +812,37 @@ Before calling this function, ensure that the Flash module is correctly initiali
 For specific usage, please refer to the <cite>Boot_UpdateIVF_Test</cite> function implementation, which is located in the following path: mcu/Service/Cmd_Utility/boot_cmd/src/BootIVF_cmd.c</p>
 </section>
 <section id="sbl-board-level-customization-architecture">
-<h2 id="sbl-board-level-customization-architecture"><span class="section-number">3.24.5.15. </span>SBL Board-Level Customization Architecture<a class="headerlink" href="#sbl-board-level-customization-architecture" title="Link to this heading">¶</a></h2>
-<p id="id4">To meet functional configuration needs of specific IO and other board-level customization, SBL includes a board customization framework for customer use.</p>
-<ol class="arabic simple">
-<li><p>Framework Overview</p></li>
-</ol>
+<h2 id="sbl-board-level-customization-architecture"><span class="section-number">3.24.5.16. </span>SBL Board-Level Customization Architecture<a class="headerlink" href="#sbl-board-level-customization-architecture" title="Link to this heading">¶</a></h2>
+<p id="id4">Due to the need for some I/O functions to be configured within the SBL, as well as other board-level customized functional requirements, a board-level customized framework has been implemented within the SBL to provide customers with customized development capabilities.</p>
+<section id="framework-overview">
+<h3 id="framework-overview"><span class="section-number">3.24.5.16.1. </span>Framework Overview<a class="headerlink" href="#framework-overview" title="Link to this heading">¶</a></h3>
 <p>Board customization structure diagram:</p>
-<img alt="../../../_images/Boot.png" class="align-center" src="../../../_images/Boot.png"/>
-<ol class="arabic simple" start="2">
-<li><p>Handler Function Interfaces</p></li>
-</ol>
+<img alt="../../../_images/Boot_en.png" class="align-center" src="../../../_images/Boot_en.png"/>
+</section>
+<section id="handler-function-interfaces">
+<h3 id="handler-function-interfaces"><span class="section-number">3.24.5.16.2. </span>Handler Function Interfaces<a class="headerlink" href="#handler-function-interfaces" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>Handler_General_Init: Initialize customized peripherals used by SBL (e.g., I2C, PORT).</p></li>
-<li><p>If PMIC initialization is required, it should be implemented within this callback. Note that in a software reset scenario, the PMIC watchdog (WDG) is still running, so if you intend to feed the watchdog, PMIC initialization is not necessary.</p></li>
-<li><p>Handler_p_Feed: Implement the logic for feeding the watchdog.</p></li>
-<li><p>Handler_p_CloseDog: Implement the logic for disabling the watchdog.</p></li>
-<li><p>Handler_p_PmicGpio: Encode PMIC GPIO configuration.</p></li>
-<li><p>Handler_Pmic_Deinit: Encode PMIC DeInit logic.</p></li>
-<li><p>Handler_General_Deinit: Deinitialize special peripheral features used by SBL and release related resources to prevent interference with Autosar functionality.</p></li>
+<li><p>Handler_General_Init: Perform the initialization of board-level peripheral functions required by SBL, such as I2C, PORT, etc.</p></li>
+<li><p>Handler_Pmic_Init: If you need to initialize the PMIC, implement this callback function. Note: In a software reset scenario, the PMIC WDG may still be running. If you need to perform dog-feeding operations later, you do not need to reinitialize the PMIC here.</p></li>
+<li><p>Handler_p_Feed: The specific dog-feeding logic is implemented in this function.</p></li>
+<li><p>Handler_p_CloseDog: The specific dog-disabling logic is implemented in this function.</p></li>
+<li><p>Handler_p_PmicGpio: Configure the PMIC-related GPIOs in this function.</p></li>
+<li><p>Handler_Pmic_Deinit: Implement the PMIC Deinit logic in this function.</p></li>
+<li><p>Handler_General_Deinit: Perform the Deinit operation on the specialized peripheral functions used by SBL to unregister the corresponding resources and prevent them from affecting the normal operation of the subsequent AUTOSAR software.</p></li>
 </ul>
-<ol class="arabic simple" start="3">
-<li><p>How to Use This Framework</p></li>
-</ol>
+</section>
+<section id="how-to-use-this-framework">
+<h3 id="how-to-use-this-framework"><span class="section-number">3.24.5.16.3. </span>How to Use This Framework<a class="headerlink" href="#how-to-use-this-framework" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>This section uses the PORT module as an example to demonstrate how to apply the framework. Unless otherwise specified, all referenced code paths are under <cite>BootLoader/BoardId/</cite>.</p></li>
-<li><p>Prepare the configuration file <cite>Port_PBcfg.c</cite>. A template is available at <cite>Config/Customer/Port</cite>.</p></li>
-<li><p>Modify the <cite>Port_PBcfg.c</cite> file: only include the required IO configurations in <cite>Port_McuPinConfigs_Customer</cite>.</p></li>
-<li><p>Under the <cite>sys/</cite> directory, define <cite>Board_Customer.c</cite>, and implement it following the structure of other board-level source files.</p></li>
-<li><p>In <cite>Board_main.c</cite>, implement the <cite>Board_GetType</cite> interface. Based on board ID, obtain the address of the global variable of type <cite>BoardData_Type</cite>. Here assume the global variable is named <cite>Customer_Data</cite>.</p></li>
-<li><p>Handler_General_Init Initialization: Make sure this is called after SBL reads the Board ID. An example call can be found in <cite>main.c</cite> under the <cite>SBL</cite> path.</p></li>
-<li><p>After completing related functions, make sure to call <cite>Handler_General_Deinit</cite> to release the corresponding peripheral resources, or it may affect the operation of Autosar.</p></li>
+<li><p>This section uses the PORT module as an example to introduce how to use this framework for customized development. Unless otherwise specified, all code paths mentioned below are located in the <cite>BootLoader/BoardId/</cite> directory.</p></li>
+<li><p>First, prepare the configuration file <cite>Port_PBcfg.c</cite>, which can be found in the path <cite>Config/&lt;BoardType&gt;/&lt;Variant&gt;/Port/src</cite>.</p></li>
+<li><p>Modify the <cite>Port_PBcfg.c</cite> file; in the Port_McuPinConfigs section, only place the necessary IO configurations.</p></li>
+<li><p>Define <cite>Board_Customer.c</cite> in the <cite>sys/J6X/src</cite> path, and follow the specific coding of other board-level source files.</p></li>
+<li><p>In the <cite>Board_GetType</cite> function of the <cite>Board_main.c</cite> file, the address of a global variable of type <cite>BoardData_Type</cite> is returned based on the read board ID. Here, we assume the global variable name is <cite>Customer_Data</cite>.</p></li>
+<li><p>Calling Handler_General_Init: This function must be called after SBL reads the Board ID. Example code for calling this function is available in <cite>main.c</cite> within the <cite>SBL</cite> source code directory.</p></li>
+<li><p>After the SBL has finished using these peripherals, it must call <cite>Handler_General_Deinit</cite> to unregister the corresponding peripheral resources. Otherwise, unreleased peripheral resources may affect the normal operation of the subsequent AUTOSAR software.</p></li>
 </ul>
+</section>
 </section>
 </section>
 
@@ -864,7 +893,7 @@ For specific usage, please refer to the <cite>Boot_UpdateIVF_Test</cite> functio
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

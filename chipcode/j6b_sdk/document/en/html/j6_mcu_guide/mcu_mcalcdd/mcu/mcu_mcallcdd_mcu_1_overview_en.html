@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.10. </span>Mcu User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -363,7 +363,7 @@
     <li class="md-nav__item">
     
     
-      <a href="mcu_mcallcdd_mcu_3_api_en.html" class="md-nav__link">3.10.4. API</a>
+      <a href="mcu_mcallcdd_mcu_3_api_en.html" class="md-nav__link">3.10.4. Application Programming Interface (API)</a>
       
     
     </li>
@@ -421,7 +421,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -477,7 +477,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -491,7 +491,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -503,6 +503,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -594,16 +601,16 @@
 <section id="assumptions-and-limitations">
 <h2 id="assumptions-and-limitations"><span class="section-number">3.10.2.1. </span>Assumptions and Limitations<a class="headerlink" href="#assumptions-and-limitations" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>The AutoSAR OS has been initialized and is running</p></li>
+<li><p>The AUTOSAR OS has been initialized and is running</p></li>
 </ul>
 </section>
 <section id="dependencies">
 <h2 id="dependencies"><span class="section-number">3.10.2.2. </span>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>startup: A basic initialization of the MCU has to be executed before the MCU driver can be initialized.</p></li>
+<li><p>STARTUP: A basic initialization of the MCU has to be executed before the MCU driver can be initialized.</p></li>
 <li><p>OS: The operating system module is used to obtain information such as the running core of the module.</p></li>
 <li><p>RESOURCE: The RESOURCE module is used to select microcontroller derivatives.</p></li>
-<li><p>Common: The Common module contains the common files and definitions required for all MCAL modules.</p></li>
+<li><p>COMMON: The COMMON module contains the common files and definitions required for all MCAL modules.</p></li>
 <li><p>DET: Error monitoring and reporting for the DET module and DIO module.</p></li>
 </ul>
 </section>
@@ -632,7 +639,7 @@
 <h2 id="description"><span class="section-number">3.10.2.4. </span>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>The MCU driver provides basic microcontroller initialization, power-down functions, reset, and microcontroller-specific services for other MCAL software modules.</p>
 <p>The MCU driver accesses the microcontroller hardware directly and is located in the MCAL (Microcontroller Abstraction Layer).</p>
-<img alt="../../../_images/overview5.png" class="align-center" src="../../../_images/overview5.png"/>
+<img alt="../../../_images/overview3.png" class="align-center" src="../../../_images/overview3.png"/>
 </section>
 </section>
 
@@ -683,7 +690,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

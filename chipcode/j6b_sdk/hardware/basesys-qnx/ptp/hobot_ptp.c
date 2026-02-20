@@ -879,6 +879,7 @@ s32 ptp_register(struct hobot_priv *priv)
 
 	for (i = 0; i < (s32)pps_out_num; i++) {
 		if (i >= PPS_MAX)
+			//coverity[DEADCODE : SUPPRESS]
 			break;
 
 		priv->pps[i].available = true;
@@ -1042,6 +1043,8 @@ static int32_t hobot_ptp_probe(struct platform_device *pdev)
 	ret = of_property_read_u32(np, "hobot,pps", &priv->plat->pps_mode);
 	if (ret != 0) {
 	    osal_pr_err("Failed to get pps mode.\n");
+	    osal_free(plat);
+	    osal_free(priv);
 	    return ret;
 	}
 
@@ -1142,7 +1145,7 @@ static s32 hobot_emac_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	if (index > (uint32_t)MAX_INDEX) {
+	if (index >= (uint32_t)MAX_INDEX) {
 		osal_pr_err("Index too large.\n");
 		return -1;
 	}

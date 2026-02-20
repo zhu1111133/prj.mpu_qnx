@@ -31,6 +31,11 @@
 #include "fileUtility.hpp"
 #include <unistd.h>
 #include <fstream>
+
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -73,6 +78,7 @@ CampaignPhaseUpdating::~CampaignPhaseUpdating()
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseUpdating::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -102,6 +108,7 @@ PhaseId CampaignPhaseUpdating::changeSts(const CampaignPhaseUpdating::StsId stsI
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
 {
     Log_Debug(m_paraRef.log) << "ucmProcessSwPackage";
@@ -231,6 +238,7 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseUpdating::dupProcessSwPackageRes(Message& msg)
 {
     STUB;

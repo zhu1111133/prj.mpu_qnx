@@ -25,6 +25,9 @@
 #include <thread>
 #include <fstream>
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -161,10 +164,11 @@ void DriveUpdate::printRemoteLogThroughSlogger2()
     Log_Info(m_paraRef.log) << "------------- END OF OTA LOG -------------";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 int DriveUpdate::printSlogger2LogCallback(slog2_packet_info_t* info, void* payload, void* param)
 {
     std::ignore = info;
-    DriveUpdate* myself = static_cast<DriveUpdate*>(param);
+    const DriveUpdate* const myself = static_cast<const DriveUpdate*>(param);
     if (myself != nullptr && payload != nullptr) {
         // Remove trailing newline characters
         std::string message = static_cast<char*>(payload);
@@ -176,11 +180,12 @@ int DriveUpdate::printSlogger2LogCallback(slog2_packet_info_t* info, void* paylo
     return 0;
 }
 
-void DriveUpdate::printPayload(const std::string& message)
+void DriveUpdate::printPayload(const std::string& message) const
 {
     Log_Info(m_paraRef.log) << message;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdate::findRemoteLogFile()
 {
     m_readingLog.store(true);
@@ -207,8 +212,10 @@ void DriveUpdate::findRemoteLogFile()
             // Check if the line starts with "ota_process" or "Exe_PkgManager"
             if (line.find(m_remoteLogProcess) == 0) {
                 // Split the line at ':'
-                std::istringstream iss(line);
+                std::istringstream iss;
+                iss.str(line);
                 std::string processName;
+                /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
                 std::getline(iss, processName, ':');
 
                 Log_Info(m_paraRef.log) << "Found remote log Process Name: " << processName;

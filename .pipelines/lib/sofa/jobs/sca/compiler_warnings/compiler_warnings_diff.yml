@@ -42,13 +42,17 @@ steps:
       ITEM_PATTERN: "**/compiler_warning_boschadpter.log"
 
 - bash: |
-    set -exo pipefail
+    set -xo pipefail
     echo Compiler warnings diff report for variant_${{ parameters.VARIANT.name }}
     source /opt/python/sofa-cli/bin/activate
     # copy compiler_for_files.txt to build variant location
     cp $(Build.Repository.LocalPath)/build/compiler_for_files.txt $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compiler_for_files.txt
-    echo "Target branch is: $(stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.TARGET_BRANCH'])"
-    $(cli_command) warnings diff ${{ parameters.VARIANT.name }} --cli-config-path $(cli_config_path) --use-baseline --target-branch origin/$(stageDependencies.pipeline_preparation.pre_job_clone_and_cache_repo.outputs['check_files.TARGET_BRANCH']) --output-folder $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/warnings/diff
+    if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
+        TARGET_BRANCH=develop
+    else
+        TARGET_BRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
+    fi
+    $(cli_command) warnings diff ${{ parameters.VARIANT.name }} --cli-config-path $(cli_config_path) --use-baseline --target-branch origin/$TARGET_BRANCH --output-folder $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/warnings/diff
     if [ $? -ne 0 ]; then
       echo "##vso[task.setvariable variable=DIFF_CHECK_FAILED]true"
       exit 1

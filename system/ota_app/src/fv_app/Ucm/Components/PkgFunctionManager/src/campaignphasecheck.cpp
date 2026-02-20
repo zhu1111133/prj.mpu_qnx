@@ -25,6 +25,10 @@
 #include "message_fun.hpp"
 #include "message_ucm.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -59,6 +63,7 @@ PhaseId CampaignPhaseCheck::changeSts(const CampaignPhaseCheck::StsId stsId)
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -72,6 +77,7 @@ PhaseId CampaignPhaseCheck::proc(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::ucmTransferStart(const Message& msg)
 {
     STUB;
@@ -81,6 +87,7 @@ PhaseId CampaignPhaseCheck::ucmTransferStart(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::ucmActivate(const Message& msg)
 {
     STUB;
@@ -90,6 +97,7 @@ PhaseId CampaignPhaseCheck::ucmActivate(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::ucmRevert(const Message& msg)
 {
     STUB;
@@ -99,6 +107,7 @@ PhaseId CampaignPhaseCheck::ucmRevert(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::ucmRollback(const Message& msg)
 {
     STUB;

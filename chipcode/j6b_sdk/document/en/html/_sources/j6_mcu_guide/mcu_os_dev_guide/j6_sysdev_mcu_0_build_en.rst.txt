@@ -4,7 +4,7 @@ MCU Code Compilation Guide
 Basic Information
 ------------------------------------
 
-1. The MCU compilation toolchain currently supports the GreenHills toolchain. For the GreenHills toolchain, Horizon has tested versions 2021.01.04 and 2022.01.04 internally. In principle, any GreenHills version supporting ARMV8-R Cortex-R52 can be used.
+1. The MCU compilation toolchain currently supports the GreenHills toolchain. For the GreenHills toolchain, Horizon has tested version 2022.01.04 internally. To avoid inconsistency issues, please use the 2022 version where possible.
 2. MCAL development follows the AUTOSAR 4.4 standard.
 3. The MCU core is ARM R52+. You can refer the ARM website for details: `Arm® Cortex®-R52+ Processor Technical Reference Manual <https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation>`_ .
 
@@ -68,7 +68,7 @@ Building an MCU Image
 		.. code:: bash
 
 			# Navigate to the Build/Autosar directory. If using the GreenHills toolchain:
-			python build_autosar.py product evm onebox j6b       # # 'evm onebox' indicates the board/project name (e.g., Horizon Matrix board)
+			python build_autosar.py product evm onebox j6b       # # 'evm onebox' indicates the board/project name (e.g., Horizon evm onebox board)
 			python build_autosar.py product evm onebox debug j6b # Equivalent to the above; default builds as a debug image using GreenHills
 	* Building a Lite Image (For detailed information about the Lite image, please refer to the section: :ref:`section-lite-introduction <section-lite-introduction>`)
 
@@ -106,7 +106,7 @@ Building an MCU Image
 			# SBL image, using GreenHills
 			python build_autosar.py boot release j6b
 
-2. Compilation Success Output
+1. Compilation Success Output
 
 	If the build is successful, you will see output similar to the following:
 
@@ -115,7 +115,7 @@ Building an MCU Image
 3. Description of Compilation Artifacts
 
 	The generated files are located in the output directory of the source package, specifically under mcu/output/dbg. This directory contains essential build artifacts such as .rsp, .elf, and .bin files.
-	If your environment is set up correctly, the output will also include a packaged .img file. For example, if you run the command: python build_autosar.py product matrix A, The output will be found in mcu/output/dbg/J6M_MCU_Matrix_V1.1, and will include files like:
+	If your environment is set up correctly, the output will also include a packaged .img file. For example, if you run the command: python build_autosar.py product evm onebox j6b, The output will be found in mcu/output/dbg/J6B_MCU_EVM_ONEBOX_V1.0, and will include files like:
 
 		.. image:: ./media_en/j6b_build_output_en.png
 
@@ -184,7 +184,7 @@ Adding/Modifying MCU Image Compilation
 	* Build Configuration File: .yaml
 
 		Locate the configuration directory at: mcu/Build/Autosar/build_config/J6B. Based on your specific needs, create a new .yaml file. The file name should correspond to your desired build command.\
-		For example, if you create a file named **product-evm-onebox**.yaml, then the associated build command would be: python build_autosar.py **product-evm-onebox**
+		For example, if you create a file named **product-evm-onebox**.yaml, then the associated build command would be: python build_autosar.py product evm onebox j6b
 
 		.. attention::
 
@@ -204,7 +204,7 @@ Adding/Modifying MCU Image Compilation
 			- MY_IMAGE_MACRO
 			BuildPath:                      # Code directories to compile (must include a SConscript file)
 			- McalCdd
-			- Config/McalCdd/gen_evm
+			- Config/McalCdd/gen_onebox_evm_6b
 			- Platform
 			- BootLoader/Xmodem
 			- Service/PowerManagement
@@ -290,30 +290,3 @@ When users receive the SDK and need to integrate their own functionality, they t
 	Modifying parameters such as `-thumb -align8`, etc., may affect data structure alignment and instruction generation, potentially leading to issues.
 
 
-flash.py Usage Instructions
----------------------------------------------------------
-
-Install tqdm in the pip3 environment:
-
-.. code:: bash
-
-        python3 -m pip install tqdm # Install tqdm in the python3 environment.
-
-1. For non-secure mode, refer to the Serial USB Non-Secure Boot method to download to the SBL stage (Steps 1 and 2). You can see :ref:`Serial Usb NonSecure Boot <Serial Usb NonSecure Boot>`.
-
-For secure mode, refer to the Serial USB Secure Boot method to download to the SBL stage (Steps 1, 2, and 3). You can see :ref:`Serial Usb Secure Boot <Serial Usb Secure Boot>`.
-
-2. In non-secure mode, place the J6_MCU_DEBUG.bin file in the same directory as flash.py.
-In secure mode, place the J6_MCU_DEBUG.img file in the same directory as flash_secure.py.
-
-3. In non-secure mode, execute:
-
-.. code:: bash
-
-        python3 flash.py
-
-In secure mode, execute:
-
-.. code:: bash
-
-        python3 flash_secure.py

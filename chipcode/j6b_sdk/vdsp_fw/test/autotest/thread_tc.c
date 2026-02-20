@@ -287,13 +287,14 @@ int32_t thread_sleep_tc()
 	return ret;
 }
 
-int32_t thread_clkfreq_tc(void)
+int32_t thread_clkfreq_tc(rpmsg_handle *handle_test, int32_t *param)
 {
 	int32_t ret = 0;
 	uint32_t clkfreq = xos_get_clock_freq();
+	uint32_t target_clkfreq = param[0];
 
-	DSP_INFO("xos_get_clock_freq %d.\n", clkfreq);
-	if (clkfreq != DSP_FREQ) {
+	DSP_INFO("xos_get_clock_freq %d, target clock freq: %d.\n", clkfreq, target_clkfreq);
+	if (clkfreq != target_clkfreq) {
 		ret = -1;
 	}
 	return ret;

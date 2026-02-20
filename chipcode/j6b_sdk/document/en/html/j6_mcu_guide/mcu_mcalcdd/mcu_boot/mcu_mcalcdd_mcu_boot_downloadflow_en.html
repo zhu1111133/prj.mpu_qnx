@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.24. </span>MCU Boot User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -499,7 +499,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -513,7 +513,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -525,6 +525,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -607,17 +614,17 @@
             
   <section id="mcu-boot-method-description">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-downloadflow-en--page-root"><span class="section-number">3.24.4. </span>MCU Boot Method Description<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-downloadflow-en--page-root" title="Link to this heading">¶</a></h1>
-<p>MCU Boot supports two boot modes: NonSecure and Secure. Both Boot modes support Serial and Flash download methods. The Serial download method can be subdivided into Uart and Usb. This chapter mainly introduces the required images and detailed steps for various boot methods.</p>
-<p>For Boot related modes and download methods, see <a class="reference internal" href="../../../j6_sysdev/boot/j6_sysdev_boot_bootmode_en.html"><span class="doc">J6X Boot Mode</span></a>.</p>
+<p>MCU Boot supports two boot modes: NonSecure and Secure. Both Boot modes support Serial and Flash download methods. The Serial download method can be subdivided into Uart and CAN. This chapter mainly introduces the required images and detailed steps for various boot methods.
+For Boot related modes and download methods, see <a class="reference internal" href="../../../j6_sysdev/boot/j6_sysdev_boot_bootmode_en.html"><span class="doc">J6X Boot Mode</span></a>.</p>
 <p>For the image burning process, refer to <a class="reference internal" href="../../../j6_dvb_user/j6_dvb_user_image_burning/index.html"><span class="doc">Image Burning Tool Usage</span></a>.</p>
-<div class="admonition attention">
-<p class="admonition-title">Attention</p>
-<p>If the board has already been flashed with OHP, the OHP-related image needs to be used during secure boot.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the board has already been flashed with ohp, the ohp-related image needs to be used during secure boot.</p>
 </div>
 <section id="serial-uart-nonsecure-boot">
 <span id="id1"></span><h2 id="serial-uart-nonsecure-boot"><span class="section-number">3.24.4.1. </span>Serial Uart NonSecure Boot<a class="headerlink" href="#serial-uart-nonsecure-boot" title="Link to this heading">¶</a></h2>
 <p>Required image:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmd_load_sbl、sbl.pkg、cmd_exit、u-boot-spl_ddr.bin、J6_MCU_DEBUG.bin
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmd_load_sbl,sbl.pkg,cmd_exit,u-boot-spl_ddr.bin,J6_MCU_DEBUG.bin
 </pre></div>
 </div>
 <ol class="arabic simple">
@@ -629,16 +636,16 @@
 <section id="flash-nonsecure-boot">
 <h2 id="flash-nonsecure-boot"><span class="section-number">3.24.4.2. </span>Flash NonSecure Boot<a class="headerlink" href="#flash-nonsecure-boot" title="Link to this heading">¶</a></h2>
 <p>Set the board’s dip switches to Flash NonSecure Boot mode, and after rebooting, it will boot through Flash NonSecure Boot mode.</p>
-<div class="admonition attention">
-<p class="admonition-title">Attention</p>
-<p>If the board has already been flashed with OHP, use cmd_load_hsmfw_ohp, hsmfw_se_ohp.pkg, cmd_exit_hsmfw_ohp, and hsmrca_ohp.pkg to replace the cmd_load_hsmfw, hsmfw_se.pkg, cmd_exit_hsmfw, and hsmrca.pkg files.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the board has already been flashed with ohp, use cmd_load_hsmfw_ohp, hsmfw_se_ohp.pkg, cmd_exit_hsmfw_ohp, and hsmrca_ohp.pkg to replace the cmd_load_hsmfw, hsmfw_se.pkg, cmd_exit_hsmfw, and hsmrca.pkg files.</p>
 </div>
 </section>
 <section id="serial-uart-secure-boot">
 <span id="id2"></span><h2 id="serial-uart-secure-boot"><span class="section-number">3.24.4.3. </span>Serial Uart Secure Boot<a class="headerlink" href="#serial-uart-secure-boot" title="Link to this heading">¶</a></h2>
 <p>Required image:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmd_load_hsmfw、hsmfw_se.pkg、cmd_exit_hsmfw、fpt.img、keyimage.img、SBL.img、hsmrca.pkg、
-spl.img、MCU.img
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmd_load_hsmfw,<span class="w"> </span>hsmfw_se.pkg,<span class="w"> </span>cmd_exit_hsmfw,<span class="w"> </span>fpt.img,<span class="w"> </span>keyimage.img,<span class="w"> </span>SBL.img,<span class="w"> </span>hsmrca.pkg,
+spl.img,<span class="w"> </span>MCU.img
 </pre></div>
 </div>
 <ol class="arabic simple">
@@ -701,7 +708,7 @@ spl.img、MCU.img
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

@@ -10,39 +10,39 @@ dafuq_scope_path: tools/dafuq_tool/SWE4_UNITTEST_SCOPE_PF.txt
 dafuq_teams_path: tools/dafuq_tool/TEAMSMAPPING_PF.txt
 dafuq_test_inspector_path: tools/dafuq_tool/test_inspector.ini
 
+# profile_name will be used as profile name of the output folder, if not provided, filename will be used
+# profile_name: RA7_PF
+profile_output_folder: build
+
+# disable git statistics collection to speed up processing time
+disable_git_statistics: false
+# disable git information collection
+disable_git_information: false
+
+# optional , if not provided, default to "build"
+# cmake_output_folder: build
 
 production_builds:
-  ut_gcc:
+  ppj_fvg4:
     build_commands:
-      - conan install . -pr:h tools/conan/profiles/ut_gcc_ppj_fvg4 --build=missing
-      - ./tools/cx-scripts/setup_and_configure.sh . ut_gcc_ppj_fvg4 ut_gcc_ppj_fvg4
-      - ./tools/cx-scripts/build-cmake.sh . ut_gcc_ppj_fvg4 ut_gcc_ppj_fvg4
-      - ./tools/dafuq_tool/flist_to_bom.sh ./build/ut_gcc_ppj_fvg4/flist/flist.txt ./build/ut_gcc_ppj_fvg4/bom.txt
+      - ./tools/dafuq_tool/generate_flist.sh ./build/ppj_fvg4/compile_commands_combined.json ./build/ppj_fvg4/flist.txt
+      - ./tools/dafuq_tool/flist_to_bom.sh ./build/ppj_fvg4/flist.txt ./build/ppj_fvg4/bom.txt
 
-    # compiler_warnings: # SBB should implement rabbit_sca first
-    #   - ./tools/cx-scripts/compiler-warnings.sh . xR7_PF_MEM_B2_SAM_B0_01_ARM_LGU xR7_PF_MEM_B2_SAM_B0_01_ARM_LGU
-    # helix:
-    #   - ./tools/cx-scripts/helix-c-export.sh . xR7_PF_MEM_B2_SAM_B0_01_ARM_LGU xR7_PF_MEM_B2_SAM_B0_01_ARM_LGU
-    #   - ./tools/cx-scripts/helix-cpp-export.sh . xR7_PF_MEM_B2_SAM_B0_01_ARM_LGU xR7_PF_MEM_B2_SAM_B0_01_ARM_LGU
-    # coverity:
-    #   - ./tools/cx-scripts/coverity-export.sh . xR7_PF_MEM_B2_SAM_B0_01_ARM_LGU xR7_PF_MEM_B2_SAM_B0_01_ARM_LGU coverity_export_analysis_default
 test_builds:
   coco_gcc:
     build_commands:
       - conan install . -pr:h tools/conan/profiles/coco_gcc_ppj_fvg4 --build=missing
       - ./tools/cx-scripts/setup_and_configure.sh . coco_gcc_ppj_fvg4 coco_gcc_ppj_fvg4
       - ./tools/cx-scripts/build-cmake.sh . coco_gcc_ppj_fvg4 coco_gcc_ppj_fvg4
-      - ./tools/dafuq_tool/flist_to_bom.sh ./build/coco_gcc_ppj_fvg4/flist/flist.txt ./build/coco_gcc_ppj_fvg4/bom.txt
 
     ctests:
       - ctest --preset=coco_gcc_ppj_fvg4  -R .*test.*
 
-  #coco_gcc_ppj_mpc4_base_b1_rel_app:
-    #build_commands:
-    #  - conan install . -pr:h tools/conan/profiles/coco_gcc_ppj_mpc4_base_b1_rel_app --build=missing
-    #  - ./tools/cx-scripts/setup_and_configure.sh . coco_gcc_ppj_mpc4_base_b1_rel_app coco_gcc_ppj_mpc4_base_b1_rel_app
-    #  - ./tools/cx-scripts/build-cmake.sh . coco_gcc_ppj_mpc4_base_b1_rel_app coco_gcc_ppj_mpc4_base_b1_rel_app
-    #  - ./tools/dafuq_tool/flist_to_bom.sh ./build/coco_gcc_ppj_mpc4_base_b1_rel_app/flist/flist.txt ./build/coco_gcc_ppj_mpc4_base_b1_rel_app/bom.txt
+  ut_gcc:
+    build_commands:
+      - conan install . -pr:h tools/conan/profiles/ut_gcc_ppj_fvg4 --build=missing
+      - ./tools/cx-scripts/setup_and_configure.sh . ut_gcc_ppj_fvg4 ut_gcc_ppj_fvg4
+      - ./tools/cx-scripts/build-cmake.sh . ut_gcc_ppj_fvg4 ut_gcc_ppj_fvg4
 
-    #ctests:
-    #  - ctest --preset=coco_gcc_ppj_mpc4_base_b1_rel_app  -R .*test.*
+    ctests:
+      - ctest --preset=ut_gcc_ppj_fvg4  -R .*test.*

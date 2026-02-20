@@ -1025,6 +1025,8 @@ static int32_t hb_disp_init_dev(uint32_t disp_id, disp_cfg_t *disp_cfg)
 	int32_t ret;
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	hbn_buf_alloc_attr_t alloc_attr;
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	uint64_t dpi_clk = 0;
 #endif
 	vnode_entity_t *vnode = NULL;
 
@@ -1076,6 +1078,33 @@ static int32_t hb_disp_init_dev(uint32_t disp_id, disp_cfg_t *disp_cfg)
 		return -HB_DISP_OPEN_DEVICE_FAIL;
 	}
 	vnode->priv_data = &disp_handle[disp_id]->disp_cfg;
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	idu_get_dpi_clk_rate(disp_handle[disp_id]->idu_vnode_fd, &dpi_clk);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (dpi_clk == MAX_PLUS_IDU_PCLK) {
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		disp_cfg->output_cfg.timing.pix_rate = MAX_PLUS_IDU_PCLK / 1000U;
+		ret = idu_cal_timing_param(disp_cfg->output_cfg.width,
+					disp_cfg->output_cfg.height,
+					disp_cfg->output_cfg.csi_tx_cfg.fps,
+					&disp_cfg->output_cfg.timing.pix_rate,
+					&disp_cfg->output_cfg.timing.hbp,
+					&disp_cfg->output_cfg.timing.hfp,
+					&disp_cfg->output_cfg.timing.hs,
+					&disp_cfg->output_cfg.timing.vbp,
+					&disp_cfg->output_cfg.timing.vfp,
+					&disp_cfg->output_cfg.timing.vs);
+		if (ret) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+			disp_err("Calculation %dx%d@%d timing param failed\n", disp_cfg->output_cfg.width,
+						disp_cfg->output_cfg.height,
+						disp_cfg->output_cfg.csi_tx_cfg.fps);
+			return ret;
+		}
+	}
+#endif
 
 	ret = hbn_vnode_set_attr(disp_handle[disp_id]->idu_vnode_fd,
 				 &disp_handle[disp_id]->disp_cfg);

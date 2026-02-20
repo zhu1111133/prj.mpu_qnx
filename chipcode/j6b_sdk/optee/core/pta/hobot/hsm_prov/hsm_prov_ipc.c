@@ -43,7 +43,7 @@
 static TEE_Result hsm_ipc_prov_prepare_common(Hsm_MsgSrvType *send_msg)
 {
 	send_msg->Magic = HSM_MSG_DATA_MAGIC;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	send_msg->SrvType = HSM_SRV_HSMPT;
 	send_msg->Session = 0;
 	send_msg->ChanId  = 0;
@@ -80,14 +80,14 @@ TEE_Result hsm_ipc_prov_key(void)
 	Hsm_MsgSrvType hsm_prov_msg;
 	memset((void*)&hsm_prov_msg, 0, sizeof(Hsm_MsgSrvType));
 	res = hsm_ipc_prov_prepare_common(&hsm_prov_msg);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	hsm_prov_msg.HsmSrv.HsmprovReq.Cmd = HSM_PROV_CMD_KEY;
 	res = hsm_ipc_service_request(&hsm_prov_msg, &hsm_prov_msg ,IPC_SERVICE_NEED_COPY);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	res = hsm_ipc_fw_update_check_reply(&hsm_prov_msg, HSM_PROV_CMD_KEY);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	return TEE_SUCCESS;
 }
@@ -98,14 +98,14 @@ TEE_Result hsm_ipc_prov_fw_finish(void)
 	Hsm_MsgSrvType hsm_prov_msg;
 	memset((void*)&hsm_prov_msg, 0, sizeof(Hsm_MsgSrvType));
 	res = hsm_ipc_prov_prepare_common(&hsm_prov_msg);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	hsm_prov_msg.HsmSrv.HsmprovReq.Cmd = HSM_PROV_CMD_FW_FINISH;
 	res = hsm_ipc_service_request(&hsm_prov_msg, &hsm_prov_msg ,IPC_SERVICE_NEED_COPY);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	res = hsm_ipc_fw_update_check_reply(&hsm_prov_msg, HSM_PROV_CMD_FW_FINISH);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	return TEE_SUCCESS;
 }
@@ -116,15 +116,15 @@ TEE_Result hsm_ipc_prov_set_mode(uint32_t mode)
 	Hsm_MsgSrvType hsm_prov_msg;
 	memset((void*)&hsm_prov_msg, 0, sizeof(Hsm_MsgSrvType));
 	res = hsm_ipc_prov_prepare_common(&hsm_prov_msg);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	hsm_prov_msg.HsmSrv.HsmprovReq.Cmd = HSM_PROV_CMD_SET_MODE;
 	hsm_prov_msg.HsmSrv.HsmprovReq.HsmProvSrv.ProvMode = mode;
 	res = hsm_ipc_service_request(&hsm_prov_msg, &hsm_prov_msg ,IPC_SERVICE_NEED_COPY);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	res = hsm_ipc_fw_update_check_reply(&hsm_prov_msg, HSM_PROV_CMD_SET_MODE);
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	CHECK_RES(res);
 	return TEE_SUCCESS;
 }

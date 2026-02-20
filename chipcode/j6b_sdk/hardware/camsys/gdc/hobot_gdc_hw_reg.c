@@ -36,7 +36,7 @@ static struct vio_reg_def gdc_regs[NUM_OF_GDC_REG]={
 	{"GDC_WDMA2_IMG_ADDR",              0x0058, RW, 0x0},
 	{"GDC_WDMA2_LINE_OFFSET",           0x005c, RW, 0x0},
 	{"GDC_STATUS",                      0x0060, RO, 0x0},
-	{"GDC_PROCESS_CONFIG",              0x0064, RW, 0x0},
+	{"GDC_PROCESS_CONFIG",              0x0064, W1T, 0x0},
 	{"GDC_CAPABILITY_STATUS",           0x0068, RO, 0x9452013D},
 	{"GDC_DEFAULT_CH1",                 0x0070, RW, 0x0},
 	{"GDC_DEFAULT_CH2",                 0x0074, RW, 0x0},

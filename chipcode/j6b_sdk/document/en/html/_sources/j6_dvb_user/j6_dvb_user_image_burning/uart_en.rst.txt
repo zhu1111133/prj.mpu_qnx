@@ -9,7 +9,7 @@ Preparing for burning:
 
 2) Download and extract the release package.
 
-3) find xmodem_tools folder and execute below command to boot uboot(COM1: MCU serial port, COM2: Acore serial port):
+3) Find the xmodem_tools directory and execute the following command to boot into U-Boot (COM1: MCU serial port, COM2: Acore serial port):
 
 .. code:: shell
 

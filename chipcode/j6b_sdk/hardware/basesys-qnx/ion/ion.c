@@ -110,6 +110,15 @@ struct ion_share_pool_buf {
 
 #define MAXSYNCNUM 16				/**< max sync num*/
 
+struct ion_share_label {
+	char label[ION_LABEL_LEN];			/**< the label information */
+	struct list_head list;				/**< the list node */
+	struct kref refcount;				/**< the refer count */
+	int32_t share_id;					/**< the share handle id */
+	struct ion_device *dev;				/**< thn ion device */
+	struct ion_buffer *buffer;			/**< the ion buffer struct */
+};
+
 /**
  * @struct ion_share_handle
  * @brief Define the ion share handle
@@ -129,6 +138,8 @@ struct ion_share_handle {
 	osal_waitqueue_t consume_cnt_wait_q;	/**< the client wait queue for consume count.*/
 	int32_t consume_cnt;		/**< the consume count.*/
 	osal_mutex_t consume_cnt_lock;	/**< the consume count lock.*/
+	struct ion_share_label *share_label;	/**< the share label struct*/
+	bool label_shared;				/**< the label shared flag */
 };
 
 /**
@@ -546,6 +557,68 @@ static void ion_buffer_remove_from_handle(struct ion_buffer *buffer)
 	osal_mutex_unlock(&buffer->lock);
 }
 
+static void ion_share_label_destroy(struct kref *hb_kref)
+{
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct ion_share_label *share_label = container_of(hb_kref, struct ion_share_label, refcount);
+
+	osal_list_del(&share_label->list);
+	osal_kfree(share_label);
+}
+
+static struct ion_share_label *ion_share_label_create(struct ion_device *dev, int32_t share_id,
+		char *label, struct ion_buffer *buffer)
+{
+	struct ion_share_label *share_label;
+	int32_t ret;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	share_label = (struct ion_share_label*)osal_kzalloc(sizeof(struct ion_share_label), 0);
+	if (share_label == NULL) {
+		pr_err("%s:%d alloc ion share label struct failed\n", __FUNCTION__, __LINE__);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		return ERR_PTR(-ENOMEM);
+	}
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	ret = strlcpy(share_label->label, label, ION_LABEL_LEN);
+	if (ret == -E2BIG) {
+		osal_kfree(share_label);
+
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		return ERR_PTR(ret);
+	}
+
+	share_label->dev = dev;
+	kref_init(&share_label->refcount);
+	osal_mutex_lock(&dev->share_label_lock);
+	osal_list_add(&share_label->list, &dev->share_labels);
+	osal_mutex_unlock(&dev->share_label_lock);
+	share_label->buffer = buffer;
+	share_label->share_id = share_id;
+
+	return share_label;
+}
+
+static void ion_share_label_put(struct ion_share_label *share_label)
+{
+	struct ion_device *dev = share_label->dev;
+	int ret;
+
+	osal_mutex_lock(&dev->share_label_lock);
+	ret = kref_put(&share_label->refcount, ion_share_label_destroy);
+	osal_mutex_unlock(&dev->share_label_lock);
+}
+
+static void ion_share_label_get(struct ion_share_label *share_label)
+{
+	kref_get(&share_label->refcount);
+}
+
 /**
  * @NO{S21E04C01U}
  * @ASIL{B}
@@ -590,6 +663,7 @@ static struct ion_share_handle *ion_share_handle_create(struct ion_device *dev,
 
 	share_hd->consume_cnt = 0;
 	share_hd->client_cnt++;
+	share_hd->label_shared = false;
 	for (i = 0; i < MAXSYNCNUM; i++) {
         osal_waitqueue_init(&share_hd->share_pool_sync[i].share_pool_wait_q);
 		share_hd->share_pool_sync[i].share_pool_cnt = 0;
@@ -625,6 +699,7 @@ static void ion_share_handle_destroy(struct kref *hb_kref)
 	struct ion_share_handle *share_hd = container_of(hb_kref, struct ion_share_handle, ref);
 	struct ion_device *dev = share_hd->dev;
 	struct ion_buffer *buffer = share_hd->buffer;
+	struct ion_share_label *share_label = share_hd->share_label;
 
 	(void)idr_remove(&dev->shd_idr, share_hd->id);
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
@@ -635,6 +710,9 @@ static void ion_share_handle_destroy(struct kref *hb_kref)
 		rb_erase(&share_hd->hb_node, &dev->share_buffers);
 
 	(void)ion_buffer_put(buffer);
+	if (share_hd->label_shared) {
+		ion_share_label_put(share_label);
+	}
 
 	osal_kfree(share_hd);
 }
@@ -2285,7 +2363,7 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 			heap_id_mask &= ~(uint32_t)ION_HEAP_TYPE_CMA_RESERVED_MASK;
 			heap_id_mask |= (uint32_t)ION_HEAP_CARVEOUT_MASK;
 #else
-			MEMLOG(ERR, "%s <%s:%d> there is none heap for ion cma\n", TAG, __FUNCTION__, __LINE__, len);
+			MEMLOG(ERR, "%s <%s:%d> there is none heap for ion cma\n", TAG, __FUNCTION__, __LINE__);
 			up_read(&dev->lock);
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 			//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
@@ -2401,6 +2479,675 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 }
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+
+static struct ion_share_label *hobot_ion_find_buffer_by_label(struct ion_client *client, const char *label)
+{
+	struct ion_device *dev;
+	struct ion_share_label *share_label = NULL;
+
+	dev = client->dev;
+	osal_mutex_lock(&dev->share_label_lock);
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	osal_list_for_each_entry(share_label, &dev->share_labels, list) {
+		if (strncmp(share_label->label, label, ION_LABEL_LEN) == 0) {
+			ion_share_label_get(share_label);
+			osal_mutex_unlock(&dev->share_label_lock);
+
+			return share_label;
+		}
+	}
+	osal_mutex_unlock(&dev->share_label_lock);
+
+	return NULL;
+}
+
+static void hobot_ion_cleanup_label_list(struct ion_device *dev)
+{
+	struct ion_share_label *label_node, *tmp_node = NULL;
+
+	osal_mutex_lock(&dev->share_label_lock);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	osal_list_for_each_entry_safe(label_node, tmp_node, &dev->share_labels, list) {
+		osal_list_del(&label_node->list);
+		osal_kfree(label_node);
+	}
+	osal_mutex_unlock(&dev->share_label_lock);
+}
+
+#ifdef __linux__
+/**
+ * @NO{S21E04C01U}
+ * @ASIL{B}
+ * @brief alloc scatter buffer with label
+ *
+ * @param[in] client: the ion client
+ * @param[in] sizes: the alloc buffer sizes ptr
+ * @param[in] align: the alloc align
+ * @param[in] heap_mask: the alloc buffer heap mask ptr
+ * @param[in] flags: the alloc buffer flags
+ *
+ * @retval "0": succeed
+ * @retval "<0": Linux errno
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static struct ion_buffer *ion_scatter_alloc_buffer(struct ion_client *client, size_t *sizes,
+			size_t align, uint32_t *heap_mask, uint32_t flags)
+{
+	struct ion_device *dev;
+	struct ion_buffer *buffer[ION_SRAM_SG_NUM];
+	struct ion_heap *heap;
+	int32_t ret, i;
+	struct sg_table *table;
+	struct page *hb_page[ION_SRAM_SG_NUM];
+	size_t size[ION_SRAM_SG_NUM];
+	struct scatterlist *sg;
+	uint32_t j = 0;
+
+	dev = client->dev;
+	flags = flags & 0xffffU;
+	if ((flags & (uint32_t)ION_FLAG_CACHED) == 0U) {
+		pr_err("%s: Don't allow alloc uncache buffer from sram heap!\n", __func__);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return (struct ion_buffer *)ERR_PTR(-EINVAL);
+	}
+
+	if ((flags & (uint32_t)ION_FLAG_USE_SG) == 0U) {
+		pr_err("%s: Don't allow alloc sg buffer without flag:0x%x!\n", __func__, (uint32_t)ION_FLAG_USE_SG);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return (struct ion_buffer *)ERR_PTR(-EINVAL);
+	}
+
+	buffer[ION_SRAM_SG_FIR] = NULL;
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	osal_list_for_each_entry(heap, &dev->heaps, hb_node) {
+		/* if the caller didn't specify this heap id */
+		if ((((uint32_t)1U << (uint32_t)heap->type) & heap_mask[ION_SRAM_SG_FIR]) == 0U)
+			continue;
+		buffer[ION_SRAM_SG_FIR] = ion_buffer_create(heap, dev, sizes[0], align, flags, client->hb_pid, client->hb_uid, client->hb_gid);
+	}
+	if (IS_ERR_OR_NULL(buffer[ION_SRAM_SG_FIR])) {
+		pr_err("%s: alloc from sram heap failed\n", __func__);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return (struct ion_buffer *)ERR_PTR(-ENOMEM);
+	}
+
+	buffer[ION_SRAM_SG_SEC] = NULL;
+	osal_list_for_each_entry(heap, &dev->heaps, hb_node) {
+		/* if the caller didn't specify this heap id */
+		if ((((uint32_t)1U << (uint32_t)heap->type) & heap_mask[ION_SRAM_SG_SEC]) == 0U)
+			continue;
+		buffer[ION_SRAM_SG_SEC] = ion_buffer_create(heap, dev, sizes[1], align, flags, client->hb_pid, client->hb_uid, client->hb_gid);
+	}
+	if (IS_ERR_OR_NULL(buffer[ION_SRAM_SG_SEC])) {
+		pr_err("%s: alloc from ddr heap failed\n", __func__);
+		ion_buffer_put(buffer[ION_SRAM_SG_FIR]);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return (struct ion_buffer *)ERR_PTR(-ENOMEM);
+	}
+
+	pr_debug("alloc from other heap success, the size is %lx, the heap type is %d, the heap name is %s\n",
+				buffer[ION_SRAM_SG_SEC]->size, buffer[ION_SRAM_SG_SEC]->heap->type, buffer[ION_SRAM_SG_SEC]->heap->name);
+
+	for (i = 0; i < ION_SRAM_SG_NUM; i++) {
+		hb_page[i] = sg_page(buffer[i]->hb_sg_table->sgl);
+		size[i] = buffer[i]->size;
+	}
+
+	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	table = (struct sg_table *)osal_kzalloc(sizeof(struct sg_table), 0);
+	if (table == NULL) {
+		(void)ion_buffer_put(buffer[ION_SRAM_SG_SEC]);
+		(void)ion_buffer_put(buffer[ION_SRAM_SG_FIR]);
+		(void)pr_err("%s: alloc table structure failed\n", __func__);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return (struct ion_buffer *)ERR_PTR(-ENOMEM);
+	}
+
+	ret = sg_alloc_table(table, ION_SRAM_SG_NUM, 0);
+	if (ret) {
+		osal_kfree(table);
+		(void)ion_buffer_put(buffer[ION_SRAM_SG_SEC]);
+		(void)ion_buffer_put(buffer[ION_SRAM_SG_FIR]);
+		(void)pr_err("%s: sg alloc table failed\n", __func__);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return (struct ion_buffer *)ERR_PTR(-ENOMEM);
+	}
+
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	for_each_sg(table->sgl, sg, table->nents, j) {
+		sg_set_page(sg, hb_page[j], (uint32_t)size[j], 0);
+	}
+
+	sg_free_table(buffer[ION_SRAM_SG_FIR]->hb_sg_table);
+	osal_kfree(buffer[ION_SRAM_SG_FIR]->hb_sg_table);
+
+	buffer[ION_SRAM_SG_FIR]->priv_virt = table;
+	buffer[ION_SRAM_SG_FIR]->hb_sg_table = table;
+	buffer[ION_SRAM_SG_FIR]->priv_buffer = (void *)buffer[ION_SRAM_SG_SEC];
+	buffer[ION_SRAM_SG_FIR]->size = ((uint64_t)size[ION_SRAM_SG_FIR] + (uint64_t)size[ION_SRAM_SG_SEC]);
+
+	//the seconed buffer handle count is always 1
+	ion_buffer_add_to_handle(buffer[ION_SRAM_SG_SEC]);
+
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	for_each_sg(buffer[ION_SRAM_SG_FIR]->hb_sg_table->sgl, sg, table->nents, j) {
+		pr_debug("%d:the alloc size is %x\n", j, sg->length);
+	}
+
+	return buffer[ION_SRAM_SG_FIR];
+}
+
+/**
+ * @NO{S21E04C01U}
+ * @ASIL{B}
+ * @brief try to alloc scatter buffer with label
+ *
+ * @param[in] client: the ion client
+ * @param[in] sizes: the alloc buffer sizes ptr
+ * @param[in] align: the alloc align
+ * @param[in] heap_mask: the alloc buffer heap mask ptr
+ * @param[in] flags: the alloc buffer flags
+ *
+ * @retval "0": succeed
+ * @retval "<0": Linux errno
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static struct ion_handle *ion_scatter_alloc_mem(struct ion_client *client, size_t *sizes,
+			size_t align, uint32_t *heap_mask, uint32_t flags)
+{
+	struct ion_handle *handle;
+	struct ion_buffer *buffer, *priv_buffer;
+	struct ion_share_handle *share_hd;
+	struct ion_device *dev;
+	uint32_t type = 0;
+	int32_t ret;
+	size_t align_size;
+
+	align_size = ALIGN(sizes[ION_SRAM_SG_FIR], SZ_64K);
+	if ((align_size - sizes[ION_SRAM_SG_FIR]) != 0UL) {
+		(void)pr_err("%s: invalid first size:0x%lx, should algin:0%x\n", __func__,
+				sizes[ION_SRAM_SG_FIR], SZ_64K);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return (struct ion_handle *)ERR_PTR(-EINVAL);
+	}
+
+	dev = client->dev;
+	down_read(&dev->lock);
+	type = flags >> 16;
+	buffer = ion_scatter_alloc_buffer(client, sizes, align, heap_mask, flags);
+	up_read(&dev->lock);
+	if (IS_ERR_OR_NULL(buffer)) {
+		(void)pr_err("%s: alloc scatter buffer failed, size0:0x%lx, size2:0x%lx, align:0x%lx, heap_mask_id0:%d, \
+				heap_mask_id1:%d, flags:0x%x\n", __func__, sizes[0], sizes[1], align,
+				heap_mask[0], heap_mask[1], flags);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return (struct ion_handle *)buffer;
+	}
+	buffer->private_flags = type;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	priv_buffer = (struct ion_buffer*)buffer->priv_buffer;
+	priv_buffer->private_flags = type;
+
+#ifdef __linux__
+	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	(void)get_task_comm(buffer->task_comm, current->group_leader);
+	buffer->hb_pid = task_pid_nr(current);
+#endif
+
+	handle = ion_handle_create(client, buffer);
+
+	/*
+	* ion_buffer_create will create a buffer with a ref_cnt of 1,
+	* and ion_handle_create will take a second reference, drop one here
+	*/
+	(void)ion_buffer_put(buffer);
+
+	if (IS_ERR(handle)) {
+		(void)pr_err("%s: handle create error[%ld]\n",
+				__func__, PTR_ERR(handle));
+		(void)ion_buffer_put(buffer);
+		return handle;
+	}
+
+	share_hd = ion_share_handle_create(dev, buffer);
+	if (IS_ERR(share_hd)) {
+		(void)ion_handle_put(handle);
+		(void)pr_err("%s: handle create error[%ld]\n",
+				__func__, PTR_ERR(share_hd));
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return (struct ion_handle *)ERR_CAST(share_hd);
+	}
+
+	osal_mutex_lock(&dev->share_lock);
+	ret = ion_share_handle_add(dev, share_hd, handle);
+	osal_mutex_unlock(&dev->share_lock);
+	if (ret) {
+		(void)pr_err("%s: share handle add failed[%d]\n", __func__, ret);
+		(void)ion_share_handle_put(share_hd);
+		(void)ion_handle_put(handle);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		handle = (struct ion_handle *)ERR_PTR(ret);
+		return handle;
+	}
+
+	osal_mutex_lock(&client->lock);
+	ret = ion_handle_add(client, handle);
+	osal_mutex_unlock(&client->lock);
+	if (ret) {
+		(void)pr_err("%s: handle add failed[%d]\n", __func__, ret);
+		(void)ion_handle_put(handle);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		handle = (struct ion_handle *)ERR_PTR(ret);
+	}
+
+	return handle;
+}
+#endif
+
+/**
+ * @NO{S21E04C01U}
+ * @ASIL{B}
+ * @brief try to alloc scatter buffer or normal with label
+ *
+ * @param[in] client: the ion client
+ * @param[in] data: the ion_scatter_allocation_data from userspace
+ *
+ * @retval "0": succeed
+ * @retval "<0": Linux errno
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static struct ion_handle *ion_scatter_alloc_label(struct ion_client *client,
+		struct ion_scatter_allocation_data *data)
+{
+	struct ion_handle *handle;
+	struct ion_share_label *share_label;
+	struct ion_device *dev;
+#ifdef __linux__
+	struct ion_buffer *priv_buffer;
+	int32_t i;
+#endif
+	bool shared = false;
+	uint32_t num;
+
+	dev = client->dev;
+	shared = data->shared;
+	num = data->num;
+	if (num == 1U) {
+		handle = ion_alloc(client, data->len[0], data->align, data->heap_mask[0], data->flags);
+		if (IS_ERR_OR_NULL(handle)) {
+			(void)pr_err("%s: alloc failed, size:0x%lx, align:0x%lx, heap_mask_id:%d, flags:0x%x\n", __func__,
+					data->len[0], data->align, data->heap_mask[0], data->flags);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+			return handle;
+		}
+	} else {
+#ifdef __linux__
+		//heap mask check
+		if ((data->heap_mask[ION_SRAM_SG_FIR] & ION_HEAP_TYPE_CUSTOM_MASK) == 0U) {
+			(void)pr_err("%s: first heap mask:0x%x should be: 0%x, which alloc from sram\n", __func__,
+					data->heap_mask[ION_SRAM_SG_FIR], ION_HEAP_TYPE_CUSTOM_MASK);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+			return (struct ion_handle *)ERR_PTR(-EINVAL);
+		}
+
+		for (i = 1; (uint32_t)i < num; i++) {
+			if ((data->heap_mask[i] & ION_HEAP_TYPE_CUSTOM_MASK) != 0U) {
+				(void)pr_err("%s: index:%d heap mask:0x%x, should not has bit 0%x\n", __func__,
+						i, data->heap_mask[i], ION_HEAP_TYPE_CUSTOM_MASK);
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				return (struct ion_handle *)ERR_PTR(-EINVAL);
+			}
+		}
+
+		handle = ion_scatter_alloc_mem(client, data->len, data->align, data->heap_mask, data->flags);
+		if (IS_ERR_OR_NULL(handle)) {
+			(void)pr_err("%s: alloc failed, size0:0x%lx, size2:0x%lx, align:0x%lx, heap_mask_id0:%d, \
+					heap_mask_id1:%d, flags:0x%x\n", __func__, data->len[0], data->len[1], data->align,
+					data->heap_mask[0], data->heap_mask[1], data->flags);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+			return handle;
+		}
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		priv_buffer = (struct ion_buffer*)handle->buffer->priv_buffer;
+		strlcpy(priv_buffer->hb_label, data->label, strlen(data->label) + 1U);
+#else
+		(void)pr_err("%s: not support scatter alloc\n", __func__);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		return (struct ion_handle *)ERR_PTR(-EFAULT);
+#endif
+	}
+
+	if (shared) {
+		//insert label
+		share_label = ion_share_label_create(dev, handle->share_id, data->label, handle->buffer);
+		if (IS_ERR_OR_NULL(share_label)) {
+			ion_handle_put(handle);
+			(void)pr_err("%s: alloc share lable struct failed\n", __func__);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+			//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+			return (struct ion_handle *)ERR_PTR(-ENOMEM);
+		}
+		handle->sh_hd->share_label = share_label;
+		handle->sh_hd->label_shared = true;
+	}
+	strlcpy(handle->buffer->hb_label, data->label, strlen(data->label) + 1U);
+
+	return handle;
+}
+
+/**
+ * @NO{S21E04C01U}
+ * @ASIL{B}
+ * @brief try check import flags from userspace
+ *
+ * @param[in] buffer: the scatter buffer
+ * @param[in] input_flags: the import flags from userspace
+ *
+ * @retval "0": succeed
+ * @retval "<0": Linux errno
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int32_t ion_scatter_import_flags_check(struct ion_buffer* buffer, uint32_t input_flags)
+{
+	uint32_t origin_flags, change_in_flags;
+	uint32_t origin_type, change_in_type;
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	origin_flags = buffer->flags & (~((uint32_t)ION_FLAG_READ_PORT | (uint32_t)ION_FLAG_WRITE_PORT));
+	change_in_flags = (input_flags & 0xFFFFU) & (~(uint32_t)ION_FLAG_USE_POOL);
+	change_in_flags = change_in_flags & (~((uint32_t)ION_FLAG_READ_PORT | (uint32_t)ION_FLAG_WRITE_PORT));
+	if (origin_flags != change_in_flags) {
+		(void)pr_err("%s(%d): invalid input flags:0x%x, shoulde be:0x%x.\n",
+				__func__, __LINE__, change_in_flags, origin_flags);
+
+		return -EINVAL;
+	}
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	origin_type = buffer->private_flags;
+	change_in_type = input_flags >> 16U;
+	if (origin_type != change_in_type) {
+		(void)pr_err("%s(%d): invalid input flags type:0x%x, shoulde be:0x%x.\n",
+				__func__, __LINE__, change_in_type, origin_type);
+
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+/**
+ * @NO{S21E04C01U}
+ * @ASIL{B}
+ * @brief try check import data from userspace
+ *
+ * @param[in] client: the ion client
+ * @param[in] data: the ion_scatter_allocation_data from userspace
+ * @param[in] buffer: the scatter buffer
+ *
+ * @retval "0": succeed
+ * @retval "<0": Linux errno
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int32_t ion_scatter_import_params_check(struct ion_client *client,
+		struct ion_scatter_allocation_data *data, struct ion_buffer *buffer)
+{
+	size_t align_size;
+	struct ion_buffer *priv_buffer;
+	int32_t i, ret;
+
+	//heap mask check
+	if ((data->heap_mask[ION_SRAM_SG_FIR] & ION_HEAP_TYPE_CUSTOM_MASK) == 0U) {
+		(void)pr_err("%s: first heap mask:0x%x should be: 0%x, which alloc from sram\n", __func__,
+				data->heap_mask[ION_SRAM_SG_FIR], ION_HEAP_TYPE_CUSTOM_MASK);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return -EINVAL;
+	}
+
+	for (i = 1; (uint32_t)i < data->num; i++) {
+		if ((data->heap_mask[i] & ION_HEAP_TYPE_CUSTOM_MASK) != 0U) {
+			(void)pr_err("%s: index:%d heap mask:0x%x, should not has bit 0%x\n", __func__,
+					i, data->heap_mask[i], ION_HEAP_TYPE_CUSTOM_MASK);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+			return -EINVAL;
+		}
+	}
+
+	align_size = ALIGN(data->len[ION_SRAM_SG_FIR], SZ_64K);
+	if ((align_size - data->len[ION_SRAM_SG_FIR]) != 0UL) {
+		(void)pr_err("%s: invalid first size:0x%lx, should algin:0%x\n", __func__,
+				data->len[ION_SRAM_SG_FIR], SZ_64K);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return -EINVAL;
+	}
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	priv_buffer = (struct ion_buffer*)buffer->priv_buffer;
+	if ((buffer->size - priv_buffer->size) != data->len[ION_SRAM_SG_FIR]) {
+		(void)pr_err("%s: invalid input size0:0x%lx, shoulde be:0x%lx.\n",
+				__func__, data->len[ION_SRAM_SG_FIR], buffer->size - priv_buffer->size);
+
+		return -EINVAL;
+	}
+
+	if (priv_buffer->size != ALIGN(data->len[ION_SRAM_SG_SEC], SZ_64K)) {
+		(void)pr_err("%s: invalid input size1:0x%lx, shoulde be:0x%lx.\n",
+				__func__, data->len[ION_SRAM_SG_SEC], priv_buffer->size);
+
+		return -EINVAL;
+	}
+
+	//ignore r/w
+	ret = ion_scatter_import_flags_check(buffer, data->flags);
+	if (ret != 0) {
+		(void)pr_err("%s: flag check failed.\n", __func__);
+
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+/**
+ * @NO{S21E04C01U}
+ * @ASIL{B}
+ * @brief try import scatter buffer
+ *
+ * @param[in] client: the ion client
+ * @param[in] data: the ion_scatter_allocation_data from userspace
+ * @param[in] share_hd: the ion share handle for scatter buffer
+ *
+ * @retval "0": succeed
+ * @retval "<0": Linux errno
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static struct ion_handle *ion_scatter_import(struct ion_client *client,
+			struct ion_scatter_allocation_data *data, struct ion_share_handle *share_hd)
+{
+	struct ion_handle *handle;
+	struct ion_buffer *buffer;
+	int32_t ret;
+	uint32_t num;
+
+	buffer = share_hd->buffer;
+	num = data->num;
+	if (num == 1U) {
+		if (buffer->size != ALIGN(data->len[ION_SRAM_SG_FIR], SZ_64K)) {
+			(void)pr_err("%s: invalid input size:0x%lx, shoulde be:0x%lx.\n",
+					__func__, data->len[ION_SRAM_SG_FIR], buffer->size);
+
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+			//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+			return ERR_PTR(-EINVAL);
+		}
+		ret = ion_scatter_import_flags_check(buffer, data->flags);
+		if (ret != 0) {
+			(void)pr_err("%s: flag check failed.\n", __func__);
+
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+			//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+			return ERR_PTR(-EINVAL);
+		}
+	} else {
+		ret = ion_scatter_import_params_check(client, data, buffer);
+		if (ret != 0) {
+			(void)pr_err("%s: parameters check failed.\n", __func__);
+
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+			//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+			return ERR_PTR(-EINVAL);
+		}
+	}
+
+	//import
+	handle = ion_import_dma_buf_with_shareid(client, share_hd->id);
+	if (IS_ERR_OR_NULL(handle)) {
+		(void)pr_err("%s: import buffer with share id:%d failed\n", __func__, share_hd->id);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	}
+
+	return handle;
+}
+
+/**
+ * @NO{S21E04C01U}
+ * @ASIL{B}
+ * @brief try to alloc or import scatter buffer
+ *
+ * @param[in] client: the ion client
+ * @param[in] data: the ion_scatter_allocation_data from userspace
+ *
+ * @retval "0": succeed
+ * @retval "<0": Linux errno
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static struct ion_handle *ion_scatter_alloc(struct ion_client *client, struct ion_scatter_allocation_data *data)
+{
+	struct ion_handle *handle;
+	struct ion_share_label *share_label;
+	struct ion_buffer *buffer;
+	struct ion_share_handle *share_hd;
+	struct ion_device *dev;
+	int32_t share_id;
+
+	dev = client->dev;
+	// normal buffer
+	if (data->shared) {
+		// share buffer
+		//find label buffer
+		osal_mutex_lock(&dev->share_label_insert_lock);
+		osal_mutex_lock(&dev->share_lock);
+		share_label = hobot_ion_find_buffer_by_label(client, data->label);
+		if (IS_ERR_OR_NULL(share_label)) {
+			osal_mutex_unlock(&dev->share_lock);
+			handle = ion_scatter_alloc_label(client, data);
+			osal_mutex_unlock(&dev->share_label_insert_lock);
+			if (IS_ERR_OR_NULL(handle)) {
+				(void)pr_err("%s: failed to alloc share buffer\n", __func__);
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				return handle;
+			}
+		} else {
+			share_id = share_label->share_id;
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			share_hd = idr_find(&dev->shd_idr, (unsigned long)share_id);
+			if (IS_ERR_OR_NULL(share_hd)) {
+				osal_mutex_unlock(&dev->share_lock);
+				osal_mutex_unlock(&dev->share_label_insert_lock);
+				ion_share_label_put(share_label);
+				(void)pr_err("%s: find ion share handle failed, share id:[%d].\n",
+						__func__, share_id);
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+				return (share_hd != NULL) ? (struct ion_handle *)ERR_CAST(share_hd): (struct ion_handle *)ERR_PTR(-EINVAL);
+			}
+			buffer = share_hd->buffer;
+			ion_buffer_get(buffer);
+			ion_share_handle_get(share_hd);
+			osal_mutex_unlock(&dev->share_lock);
+			osal_mutex_unlock(&dev->share_label_insert_lock);
+
+			//check flags
+			handle = ion_scatter_import(client, data, share_hd);
+			ion_share_handle_put(share_hd);
+			ion_buffer_put(buffer);
+			ion_share_label_put(share_label);
+			if (IS_ERR_OR_NULL(handle)) {
+				(void)pr_err("%s: failed to import share buffer\n", __func__);
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				return handle;
+			}
+		}
+	} else {
+		// normal alloc buffer
+		handle = ion_scatter_alloc_label(client, data);
+		if (IS_ERR_OR_NULL(handle)) {
+			(void)pr_err("%s: failed to alloc normal buffer\n", __func__);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+			return handle;
+		}
+	}
+
+	return handle;
+}
 
 /**
  * @NO{S21E04C01U}
@@ -4932,6 +5679,7 @@ int32_t hb_mem_server_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB
 		struct ion_permission_data permission_data;
 		struct ion_gid_data	gid_data;
 		struct ion_heap_info_data heap_info_data;
+		struct ion_scatter_allocation_data scatter_alloca_data;
 	} data;
 	(void)memset(&data, 0x00, sizeof(data));
 
@@ -5540,6 +6288,25 @@ int32_t hb_mem_server_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB
 		}
 		break;
 	}
+	case ION_IOC_SCATTER_ALLOC :
+	{
+		struct ion_handle *handle;
+
+		handle = ion_scatter_alloc(client, &data.scatter_alloca_data);
+		if (IS_ERR(handle)) {
+			ret = (int32_t)PTR_ERR(handle);
+			(void)pr_err("%s:%d fail to do ion_scatter_alloc [%d].",
+					__func__, __LINE__, ret);
+			break;
+		}
+
+		data.scatter_alloca_data.handle = handle->id;
+		data.scatter_alloca_data.sh_handle = handle->share_id;
+#ifdef __linux__
+		cleanup_handle = handle;
+#endif
+		break;
+	}
 	default:
 	{
 		ret = -ENOTTY;
@@ -6146,6 +6913,9 @@ debugfs_done:
 	idr_init(&idev->buffer_idr);
 	osal_mutex_init(&idev->share_lock);
 	osal_mutex_init(&idev->share_group_lock);
+	osal_mutex_init(&idev->share_label_lock);
+	osal_mutex_init(&idev->share_label_insert_lock);
+	osal_list_head_init(&idev->share_labels);
 
 	MEMLOG(TRACE, "%s <%s:%d> [-]\n", TAG, __FUNCTION__, __LINE__);
 	return idev;
@@ -6157,6 +6927,7 @@ void ion_device_destroy(struct ion_device *dev)
 {
 	MEMLOG(TRACE, "%s <%s:%d> [+]\n", TAG, __FUNCTION__, __LINE__);
 
+	hobot_ion_cleanup_label_list(dev);
 	idr_destroy(&dev->shd_idr);
 	idr_destroy(&dev->group_idr);
 	idr_destroy(&dev->buffer_idr);

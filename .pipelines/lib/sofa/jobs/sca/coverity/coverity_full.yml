@@ -96,6 +96,8 @@ steps:
     ls -R $(Build.Repository.LocalPath)/_build
     export FLEXLM_TIMEOUT=3000000
     source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
+    export QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-cap.de.bosch.com
+    export QNX_SHARED_LICENSE_FILE=~/.qnx/license/licenses
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) coverity full ${{ parameters.VARIANT.name }} --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   workingDirectory: $(Build.Repository.LocalPath)
@@ -149,4 +151,4 @@ steps:
   - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts_to_artifactory.yml
     parameters:
       source_file_pattern: "${{ parameters.VARIANT.name }}/**"
-      target_repo_path: $(artifactory_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/coverity/
+      target_repo_path: $(artifactory_dev_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/coverity/

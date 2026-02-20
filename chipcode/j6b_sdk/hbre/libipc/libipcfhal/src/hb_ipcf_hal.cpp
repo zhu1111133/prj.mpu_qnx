@@ -434,6 +434,7 @@ int32_t hb_ipcfhal_send(const uint8_t *data, uint32_t length,
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	ret = write(channel->ipcf_dev.fd, reinterpret_cast<char *>(&tx_info),
 			sizeof(tx_info));
+	ret = (ret >= 0) ? (int32_t)length : ret;
 #endif
 	if (ret < 0) {
 		err = errno;
@@ -478,6 +479,7 @@ int32_t hb_ipcfhal_recv(uint8_t *data, uint32_t length, int32_t timeout,
 	struct ipcf_rxinfo_t *rx_info = (struct ipcf_rxinfo_t *)malloc(total_len);
 #else
 	struct ipcf_rxinfo_t rx_info;
+	int32_t valid_size = 0;
 #endif
 
 #ifdef __QNX__
@@ -541,9 +543,12 @@ int32_t hb_ipcfhal_recv(uint8_t *data, uint32_t length, int32_t timeout,
 	rx_info.buffer = (uint64_t)data;
 	rx_info.len = (uint32_t)length;
 	rx_info.timeout = timeout;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	rx_info.valid_size = (uint64_t)&valid_size;
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	ret = read(channel->ipcf_dev.fd, reinterpret_cast<char *>(&rx_info),
 		   sizeof(rx_info));
+	ret = (ret >= 0) ? valid_size : ret;
 #endif
 	if (ret < 0) {
 #ifdef __QNX__
