@@ -2,6 +2,8 @@
 set -e
 echo "QTD build"
 PRIKEY_QTD=${QTD_KEY_PATH}/ec_private_key.pem
+PARTITION_SIZE=$3
+echo "Partition size is $PARTITION_SIZE"
 
 if [ "$QTD_ENABLE" = "yes" ]; then
 	echo "******QTD enable*******"
