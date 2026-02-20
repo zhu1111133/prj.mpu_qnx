@@ -150,7 +150,7 @@ function mount_all
 		mount_part bsw"$slot_suffix" qtd
 	else
 		mount_part system"$slot_suffix"
-		mount_part bsw"$slot_suffix" qtd
+		mount_part bsw"$slot_suffix" 
 	fi
 	mount_part log
 	record_timestamp mount
