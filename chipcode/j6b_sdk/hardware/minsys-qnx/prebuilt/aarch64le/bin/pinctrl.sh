@@ -58,7 +58,7 @@ case "$board_id" in
 		devmem 0x250080b0 0x12 > /dev/null  2>&1 &		
 		devmem 0x250080b4 0x12 > /dev/null  2>&1 &
 		devmem 0x250080b8 0x12 > /dev/null  2>&1 &
-		devmem 0x250080bc 0x18 > /dev/null  2>&1 &
+		devmem 0x250080bc 0x12 > /dev/null  2>&1 &
 		devmem 0x250080dc 0x12 > /dev/null  2>&1 &
 		devmem 0x250080e8 0x12 > /dev/null  2>&1 &
 		#cam pin conf configuration
