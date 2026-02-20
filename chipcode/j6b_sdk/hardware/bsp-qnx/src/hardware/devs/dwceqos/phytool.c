@@ -13,9 +13,7 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 	if (strcmp(ifd->ifd_name, ifp->if_xname) != 0)
 		return EINVAL;
 
-#ifndef DV_TEST
 	uint64_t ipackets = 0;
-#endif	
 
 	int ret = 0;
 
