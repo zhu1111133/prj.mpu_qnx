@@ -505,17 +505,71 @@ static void print_usage(void)
 */
 
 #pragma pack(push, 1)
-struct i2c_write_clust_t{
-    uint16_t addr;
-    uint32_t dataLen;
-    uint8_t data[1];
+struct gpio_read_clust_t{
+    uint16_t chn;
 };
+
+struct gpio_write_clust_t{
+    uint16_t chn;
+    uint8_t value;  // 0x00 or 0x01
+};
+
 
 struct i2c_read_clust_t{
     uint16_t addr;
     uint32_t dataLen;
 };
+
+struct i2c_write_clust_t{
+    uint16_t addr;
+    uint32_t dataLen;
+    uint8_t data[1];
+};
 #pragma pack(pop)
+
+bool gpio_read_clust(uint32_t numOfClust, gpio_read_clust_t* gpio_clust, std::vector<uint8_t>* data){
+    uint32_t gpioVal = 0;
+    pr_info("GPIO read clusters:\n");
+    for(uint32_t i = 0; i < numOfClust; i++)
+    { 
+        // if(0 > camera_gpio_set_dir((uint32_t)(gpio_clust+i)->chn, CAMERA_GPIO_IN)){ // set direction
+        //    pr_info("GPIO set dir failed at gpio %d!\n", (gpio_clust+i)->chn);
+        //     return false;
+        // }
+        if(0 > camera_gpio_get_value((uint32_t)(gpio_clust+i)->chn, &gpioVal)){ // get value
+            pr_info("GPIO get value failed at gpio %d!\n", (gpio_clust+i)->chn);
+            return false;
+        }
+        else{
+            data->push_back((uint8_t)gpioVal);
+            pr_info("gpio %d = 0x%01X\n", (gpio_clust+i)->chn, gpioVal);
+        }
+    }
+    pr_info("GPIO read clusters done!\n");
+    return true;
+}
+
+bool gpio_write_clust(uint32_t numOfClust, gpio_write_clust_t* gpio_clust){
+
+    pr_info("GPIO write clusters:\n");
+    for(uint32_t i = 0; i < numOfClust; i++)
+    {
+        if(0 > camera_gpio_set_dir((uint32_t)(gpio_clust+i)->chn, CAMERA_GPIO_OUT)){    // set direction 
+            pr_info("GPIO set dir failed at gpio %d!\n", (gpio_clust+i)->chn);
+            return false;
+        }
+        if(0 > camera_gpio_set_value((uint32_t)(gpio_clust+i)->chn, (uint32_t)(gpio_clust+i)->value)){ // set value
+            pr_info("GPIO set value failed at gpio %d! (value = %01X)\n", (gpio_clust+i)->chn, (gpio_clust+i)->value);
+            return false;
+        }
+        else{
+            pr_info("gpio %d -> 0x%01X\n", (gpio_clust+i)->chn, (gpio_clust+i)->value);
+        }
+    }
+    pr_info("GPIO write clusters done!\n");
+    return true;
+}
+
 
 // read data clusters
 bool i2c_read_clust(uint32_t bus, uint8_t devAddr, uint32_t numOfClust, uint8_t* clustPtr, std::vector<uint8_t>* data){
@@ -531,7 +585,7 @@ bool i2c_read_clust(uint32_t bus, uint8_t devAddr, uint32_t numOfClust, uint8_t*
                 return false;
             }
             else{
-                data->push_back(regVal);
+                data->push_back((uint8_t)regVal);
                 pr_info("addr 0x%02X = 0x%01X\n", ((p+i)->addr)+j, regVal);
             }
         }
@@ -566,57 +620,64 @@ bool i2c_write_clust(uint32_t bus, uint8_t devAddr, uint32_t numOfClust, uint8_t
     return true;
 }
 
-void testCode(uint8_t* dataIn, uint32_t dataInLen, uint8_t* dataOut, uint32_t* dataOutLen)
+void gpioTestCode(uint8_t* dataIn, uint32_t dataInLen, uint8_t* dataOut, uint32_t* dataOutLen)
 {
-    // This is a placeholder for the actual test code logic.
+    // parse input: rw(1) + numOfClust(1) + numOfClust * (gpioChn(2) + value(1))
+    // e.g. write: 01 02 0800 01 0900 00
+    uint8_t rw = *((uint8_t*)dataIn);               // byte1
+    uint8_t numOfClusts = *((uint8_t*)dataIn+1);    // byte2
+
+    std::vector<uint8_t> data;  // buffer for read data in order
 
     // init
     //camera_gpio_init();
 
-    // turn on devices
-    // DESERIALIZER
-    //camera_gpio_set_dir(479, CAMERA_GPIO_OUT);
-    //camera_gpio_set_value(479, CAMERA_GPIO_HIGH); // example: set GPIO high to turn on the device
+    delay(1);
 
-    // POC
-    //camera_gpio_set_dir(451, CAMERA_GPIO_OUT);
-    //camera_gpio_set_value(451, CAMERA_GPIO_HIGH);
-
-    // IMAGER
-    //camera_gpio_set_dir(480, CAMERA_GPIO_OUT);
-    //camera_gpio_set_value(480, CAMERA_GPIO_HIGH);
-
-    // SERIALIZER
-    //camera_gpio_set_dir(491, CAMERA_GPIO_OUT);
-    //camera_gpio_set_value(491, CAMERA_GPIO_HIGH); // example: set GPIO high to turn on the device
-
-   
-    // i2c
-    // SERIALIZER I2C
+    if(rw == 0x00){ // read  
+        gpio_read_clust_t* clustPtr = (gpio_read_clust_t*)(dataIn+2);   // byte3
+        if(!gpio_read_clust((uint32_t)numOfClusts, clustPtr, &data)){
+            // error
+        }
+    }
+    else if(rw == 0x01){ // write
+        
+        gpio_write_clust_t* clustPtr = (gpio_write_clust_t*)(dataIn+2);   // byte3
+        if(!gpio_write_clust((uint32_t)numOfClusts, clustPtr)){
+            // error
+        }
+    }
     
-    delay(10); // wait for the device to be ready after power on
+    memcpy(dataOut, data.data(), data.size());
+    *dataOutLen = (uint32_t)data.size();
+    
+    // uninit
+    //camera_gpio_deinit();
 
+}
+
+void i2cTestCode(uint8_t* dataIn, uint32_t dataInLen, uint8_t* dataOut, uint32_t* dataOutLen)
+{
     // parse input: bus(1) + devAddr(1) + rw(1) + numOfClusts(1) + numOfClust * (regAddr(2) + dataLen(4))
     // e.g. 01 28 00 02 0000 08000000 0100 04000000
-    uint8_t bus = *((uint8_t*)dataIn);             // byte1
+    uint8_t bus = *((uint8_t*)dataIn);              // byte1
     uint8_t devAddr = *((uint8_t*)dataIn+1);        // byte2
     uint8_t rw = *((uint8_t*)dataIn+2);             // byte3: r=00, w=01
-    uint8_t numOfClusts = *((uint8_t*)dataIn+3);  // byte4
-
+    uint8_t numOfClusts = *((uint8_t*)dataIn+3);    // byte4
+    uint8_t* clustPtr = (dataIn+4);                 // from byte5
     std::vector<uint8_t> data;  // buffer for read data in order
 
+    // init
     camera_i2c_init(bus);
 
     delay(1);
 
     if(rw == 0x00){ // read  
-        uint8_t* clustPtr = (dataIn+4);
         if(!i2c_read_clust((uint32_t)bus, devAddr, numOfClusts, clustPtr, &data)){
             // error
         }
     }
     else if(rw == 0x01){ // write
-        uint8_t* clustPtr = (dataIn+4);
         if(!i2c_write_clust((uint32_t)bus, devAddr, numOfClusts, clustPtr)){
             // error
         }
@@ -627,10 +688,8 @@ void testCode(uint8_t* dataIn, uint32_t dataInLen, uint8_t* dataOut, uint32_t* d
     
     // uninit
     camera_i2c_deinit(bus);
-    //camera_gpio_deinit();
 
 }
-
 
 // test buffers
 uint8_t* request;
@@ -647,7 +706,8 @@ static void parse_opts(int32_t argc, char *argv[])
 	int32_t cmd_ret;
 	const char short_options[] =
 		"r:"
-        "t:";
+        "g:"
+        "i:";
     
     uint8_t dataIn[1024];
     memset(dataIn, 0, sizeof(dataIn));
@@ -666,11 +726,19 @@ static void parse_opts(int32_t argc, char *argv[])
 			case 'r':
                 requestLen = hexToBinary(optarg, request, sizeof(requestBuf));
 			    break;
-            case 't':
+            case 'g':
                 dataInLen = hexToBinary(optarg, dataIn, sizeof(dataIn));
                 if (dataInLen > 0) {
-                    testCode(dataIn, dataInLen, dataOut, &dataOutLen);
-                    pr_info("testCode executed. Output: %s (%d bytes)\n", binaryToHex(dataOut, dataOutLen, hexStr, sizeof(hexStr)), dataOutLen);
+                    gpioTestCode(dataIn, dataInLen, dataOut, &dataOutLen);
+                    pr_info("GPIO test executed. Output: %s (%d bytes)\n", binaryToHex(dataOut, dataOutLen, hexStr, sizeof(hexStr)), dataOutLen);
+                    exit(0);
+                }
+                break;
+            case 'i':
+                dataInLen = hexToBinary(optarg, dataIn, sizeof(dataIn));
+                if (dataInLen > 0) {
+                    i2cTestCode(dataIn, dataInLen, dataOut, &dataOutLen);
+                    pr_info("I2C test executed. Output: %s (%d bytes)\n", binaryToHex(dataOut, dataOutLen, hexStr, sizeof(hexStr)), dataOutLen);
                     exit(0);
                 }
                 break;
@@ -680,7 +748,6 @@ static void parse_opts(int32_t argc, char *argv[])
 		}
 	}
 }
-
 
 volatile bool keep_running = true;
 
