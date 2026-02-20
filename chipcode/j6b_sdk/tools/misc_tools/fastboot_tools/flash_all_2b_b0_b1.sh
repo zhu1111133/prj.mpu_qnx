@@ -394,10 +394,10 @@ case $flash_mode in
         ;;
 	*)
 		echo "fastboot flash mode [default]"
-		mode_disk="true"
-		mode_mtd="false"
+		mode_disk="false"
+		mode_mtd="true"
 		mode_blk="true"
-		mode_app="true"
+		mode_app="false"
 		mode_recovery="true"
         ;;
 esac
