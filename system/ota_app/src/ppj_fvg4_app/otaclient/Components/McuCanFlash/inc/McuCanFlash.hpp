@@ -131,6 +131,14 @@ class Service31_res{
     uint8_t results;// 0- Sucessful or other than failure
 };
 
+class ServiceDefualt_res{
+    public:
+    uint8_t sid_res =0x7f;
+    uint8_t SubID=0x1;
+    uint8_t results =0x22;// 0- Sucessful or other than failure
+};
+
+   
 
 
 class McuCanFlash : public EventService, public std::enable_shared_from_this<McuCanFlash>
