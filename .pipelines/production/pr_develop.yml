@@ -154,7 +154,7 @@ parameters:
             HW_VERSION: EV5.0
             SW_VERSION: PR_develop
           fastPoolName: "pfint_testbench"
-          fast_variants: ["PR_1box"]
+          fast_variants: ["PR_1box_mpu"]
 
     - name: cpj_nissan_l42p
       build:
