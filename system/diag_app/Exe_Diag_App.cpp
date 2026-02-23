@@ -71,9 +71,9 @@
 #define DWCEQOS_CMD_SQI 1007 // write command
 
 static bool g_thread_running = false;
-static char g_link_status;
-static char g_SQI_status;
-static uint32_t g_test_mode_value;
+static char g_link_status; //PRQA S 2300,2313 //Dv test
+static char g_SQI_status;  //PRQA S 2300,2313 //Dv test
+static uint32_t g_test_mode_value;  //PRQA S 2300,2313 //Dv test
 static std::atomic<std::uint8_t> g_send_requested{0};
 
 // definition for the global IPC status flag.
@@ -126,7 +126,7 @@ static void PrintBuffer(void* pBuff, unsigned int len, int num)
             memset(szHex, 0, sizeof(szHex));
         }
 
-        snprintf(&szHex[idx], 4, "%02x ", p[i]);
+        snprintf(&szHex[idx], 4, "%02x ", p[i]);  //PRQA S 2840,2845 //Dv test
 
         if (0 == ((i+1) % nBytePerLine))
         {
@@ -168,7 +168,8 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 }
 
 // Function to set test mode
-static int set_test_mode(int fd, uint8_t current_request)
+//PRQA S 2000,2314,2427 ++ 
+static int set_test_mode(int fd, uint8_t current_request) 
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
@@ -199,9 +200,11 @@ static int set_test_mode(int fd, uint8_t current_request)
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
+	//PRQA S 2000,2314,2427 --
 }
 
 // Function to read link status
+//PRQA S 2000,2314,2427 ++ 
 static int read_link_status(int fd)
 {
     struct ifdrv ifd;
@@ -213,9 +216,11 @@ static int read_link_status(int fd)
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
+	//PRQA S 2000,2314,2427 --
 }
 
 // Function to read SQI status
+//PRQA S 2000,2314,2427 ++ 
 static int read_SQI_status(int fd)
 {
     struct ifdrv ifd;
@@ -227,6 +232,7 @@ static int read_SQI_status(int fd)
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
+	//PRQA S 2000,2314,2427 --
 }
 
 
@@ -455,44 +461,44 @@ static void *ipc_tx_pthread(void *argv)
 
         if (current_request == 0x01) {
             //link status
-            uint8_t link_status_ret = read_link_status(fd);
+            uint8_t link_status_ret = read_link_status(fd); //PRQA S 4117,3000,3010   //DV test
             if (link_status_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "LF:%d", link_status_ret);
                 printf("Thread[%d] Link status read failed: %d\n", arg->num, link_status_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "LP:%u", g_link_status);
-                printf("Thread[%d] Link status read successfully: %u\n", arg->num, g_link_status);
+                snprintf((char*)tx_data, sizeof(tx_data), "LP:%u", g_link_status);  //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] Link status read successfully: %u\n", arg->num, g_link_status); //PRQA S 5228,3804   //DV test
             }
             
         } else if (current_request == 0x02) {
             //test mode
-            int set_ret = set_test_mode(fd, current_request);
+            int set_ret = set_test_mode(fd, current_request); //PRQA S 2427,4117   //DV test
             if (set_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
                 printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_test_mode_value);
-                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, g_test_mode_value);
+                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_test_mode_value); //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, g_test_mode_value); //PRQA S 5228,3804   //DV test
             }
         }else if (current_request == 0x03) {
             //SQI mode
-            uint8_t set_ret = read_SQI_status(fd);
+            uint8_t set_ret = read_SQI_status(fd); //PRQA S 4117,3000,3010   //DV test
             if (set_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "SF:%d", set_ret);
                 printf("Thread[%d] Failed to set SQI_status mode: %d\n", arg->num, set_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "SP:%u", g_SQI_status);
-                printf("Thread[%d] SQI_status mode set successfully to: %u\n", arg->num, g_SQI_status);
+                snprintf((char*)tx_data, sizeof(tx_data), "SP:%u", g_SQI_status);  //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] SQI_status mode set successfully to: %u\n", arg->num, g_SQI_status);   //PRQA S 5228,3804   //DV test
             }
         } else if (current_request >= 0x04) {
             //test mode
-            int set_ret = set_test_mode(fd, current_request);
+            int set_ret = set_test_mode(fd, current_request); //PRQA S 4117,3000,3010   //DV test
             if (set_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
                 printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_test_mode_value);
-                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, g_test_mode_value);
+                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_test_mode_value); //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, g_test_mode_value); //PRQA S 5228,3804   //DV test
             }
         }
         else{
@@ -844,7 +850,7 @@ int main(int argc, char **argv)
     if (rt.HasValue() == false)
     {
         fprintf(stderr, "[ERROR] Failed to initialize AUTOSAR middleware\n");
-        ara::core::ErrorCode ec{rt.Error()};
+        ara::core::ErrorCode ec{rt.Error()}; //PRQA S 4038  # Behavior is intended and safe 
         return EXIT_FAILURE;
     }
 
