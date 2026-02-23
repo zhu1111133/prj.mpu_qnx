@@ -137,8 +137,7 @@ class ServiceDefualt_res{
     uint8_t SubID=0x1;
     uint8_t results =0x22;// 0- Sucessful or other than failure
 };
-
-   
+ 
 
 
 class McuCanFlash : public EventService, public std::enable_shared_from_this<McuCanFlash>
@@ -177,22 +176,16 @@ private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "McuCanFlash"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
     void ReadIPCdataPerEachcycle(void);
-    void McuDecodeUDSMsg(int16_t length);
+    void McuDecodeUDSMsg();
     uint8_t McuUDSpayload[4096];
     void McuSendUDSMsg(Message& msg);
-    uint8_t McuUdsResponse[10];
     Int32 ipc_Mcu_response(UInt8*request_msg , uint8_t size);
-     void stopQueryThread();
-    void funcGetVehicleStatusReq(Message& msg);
-    void stopQueryReq(const Message& msg);
-    void startQueryReq(const Message& msg);
+    void stopQueryThread();
     void McudiagRequestingtoDownloadRes( Message& msg);
     void McudiagTransmittingDataRes(Message& msg);
     void McudiagRequestingtoExitDownloadingModeRes( Message& msg);
-    void mpu_testingData();
     void McuProcessRID(void);
     void McuResponseRID(Message& msg);
-    uint16_t RID_value;
     uint16_t IPCRecivedDataLength;
     void processService34(void);
     void processService36(void);
@@ -209,14 +202,15 @@ private:
     McuDiagHanderRequestSequence m_diagRequestSeq{McuDiagHanderRequestSequence::kStateInit};
     McuDiagGetResultDef m_installStatus{McuDiagGetResultDef::kInstalling};
     uint8_t m_installProgress{0};
+    Vector<UInt8> data;
   
 private:
-    using Lock = std::lock_guard<std::mutex>;
+    //using Lock = std::lock_guard<std::mutex>;// not required, shall be check with Xiangyu
     ComponentParameterRef& m_paraRef;
-    std::atomic<UInt16> m_reqID{0};
+    //std::atomic<UInt16> m_reqID{0};// not required, shall be check with Xiangyu
     Bool m_stopQuery{false};
-    std::atomic<Bool> m_reqByOutside{false};
-    std::atomic<UInt16> m_outsideReqID{0};
+    //std::atomic<Bool> m_reqByOutside{false};// not required, shall be check with Xiangyu
+    //std::atomic<UInt16> m_outsideReqID{0};// not required, shall be check with Xiangyu
     std::thread m_queryThread{};
 };
 

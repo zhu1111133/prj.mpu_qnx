@@ -143,13 +143,13 @@ void McuCanFlash::start()
 void McuCanFlash::ReadIPCdataPerEachcycle(void){
     std::this_thread::sleep_for(std::chrono::milliseconds(10000));
     while(!m_endflag){
-    std::this_thread::sleep_for(std::chrono::milliseconds(100));
-    auto return_value = ipc_request_response(McuUDSpayload);    
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        auto return_value = ipc_request_response(McuUDSpayload);    
         if(return_value >0){
             Log_Debug(m_paraRef.log) << "IPC data Received";
             Log_Debug(m_paraRef.log) << "Length of IPC data"<<return_value;
             IPCRecivedDataLength = return_value;
-            McuDecodeUDSMsg(return_value);
+            McuDecodeUDSMsg();
         } 
     }
 }
@@ -189,100 +189,87 @@ void McuCanFlash::init()
 }
 
 
-void McuCanFlash::McuDecodeUDSMsg(int16_t length){
+void McuCanFlash::McuDecodeUDSMsg(){
 
-   if (McuUDSpayload[0] == 0x34 ){        
+   switch (McuUDSpayload[0]) {        
+    case 0x34 :
        processService34();
-   }
-   else if (McuUDSpayload[0] == 0x36){
+       break;
+   case 0x36 :   
        processService36();
-    }
-    else if (McuUDSpayload[0] == 0x37){     
-       processService37();	  
-    }
-    else if(McuUDSpayload[0] == 0x31){
-        McuProcessRID();
-    }
-    else if(McuUDSpayload[0] == 0x22){
-        McuProcessDID();
-    }
-    else{
+       break;
+    case 0x37 :   
+       processService37();
+       break;       
+    case 0x31 :   
+       McuProcessRID();
+       break; 
+    case 0x22 :   
+       McuProcessDID();
+       break; 
+    default :   
         ServiceDefualt_res l_ServiceDefualt_res;
         l_ServiceDefualt_res.sid_res=McuUDSpayload[0];
         ipc_Mcu_response((uint8_t*) &l_ServiceDefualt_res, sizeof(l_ServiceDefualt_res));
-
+        break;
     }
     Log_Warn(m_paraRef.log) << "exit test_diag ";   
    }
 void McuCanFlash::processService34(void){
-     //if(m_diagRequestSeq == McuDiagHanderRequestSequence::kStateInit){       
-            Service34_req Service34_req_data;
-            m_Service34_res.nrc =0;
-            memcpy(&Service34_req_data, &McuUDSpayload[0],IPCRecivedDataLength);
-            Log_Debug(m_paraRef.log) << "Service 34 file size"<<Service34_req_data.FileSize;
-            auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
-            Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
-            msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
-            Ser34_request_size = Service34_req_data.FileSize;
-            Total_Size_recived =0;
-            msgPtr->setFileSize(Ser34_request_size);  
-            getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));  
-            Log_Debug(m_paraRef.log) << "after event 0x34";            
-            m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqTrasferFile;         
-        #if 0
-        }
-        else{
-            memset(&McuUdsResponse, 0, sizeof( McuUdsResponse));
-            McuUdsResponse[0] = 0x74;    
-            McuUdsResponse[0] = uint8_t(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);            
-        }
-        #endif
+    Service34_req Service34_req_data;
+    m_Service34_res.nrc =0;
+    memcpy(&Service34_req_data, &McuUDSpayload[0],IPCRecivedDataLength);
+    Log_Debug(m_paraRef.log) << "Service 34 file size"<<Service34_req_data.FileSize;
+    auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
+    Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
+    msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+    Ser34_request_size = Service34_req_data.FileSize;
+    Total_Size_recived =0;
+    msgPtr->setFileSize(Ser34_request_size);  
+    getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));  
+    Log_Debug(m_paraRef.log) << "after event 0x34";            
+    m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqTrasferFile;       
+
 }
 void McuCanFlash::processService36(void){  
-
-        Service36_req Service36_req_data; 
-        m_Service36_res.nrc =0;
-        memcpy(&Service36_req_data, &McuUDSpayload[0],IPCRecivedDataLength);    
-	    Log_Debug(m_paraRef.log) << "Enter Service 36";
-        UDS_36_TransmittingData transmittingData;
-        transmittingData.blockSequenceCounter = Service36_req_data.blockSize;
-        Log_Debug(m_paraRef.log) << "Service36_req_data.blockSize"<<Service36_req_data.blockSize;
-        std::copy(&Service36_req_data.data[0], &Service36_req_data.data[IPCRecivedDataLength-2], std::back_inserter(transmittingData.data));
-        Total_Size_recived += IPCRecivedDataLength-2;
-        if (transmittingData.getPayload().size() < SID_36_MINIUM_DATA_LENGTH_DOWNLOAD) {
-            Log_Debug(m_paraRef.log) << "SID_36_MINIUM_DATA_LENGTH_DOWNLOAD";
-            m_Service36_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
-            ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
+        
+    m_Service36_res.nrc =0;       
+    const Service36_req* Service36_req_data = reinterpret_cast<const Service36_req*>(McuUDSpayload); 
+	Log_Debug(m_paraRef.log) << "Enter Service 36";       
+    Total_Size_recived += IPCRecivedDataLength-2;
+    if (IPCRecivedDataLength < SID_36_MINIUM_DATA_LENGTH_DOWNLOAD && Total_Size_recived >Ser34_request_size) {
+        Log_Debug(m_paraRef.log) << "SID_36_MINIUM_DATA_LENGTH_DOWNLOAD";
+        m_Service36_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
+        ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
+    }
+    else {
+        if (m_diagRequestSeq == McuDiagHanderRequestSequence::kStateReqTrasferFile || m_diagRequestSeq == McuDiagHanderRequestSequence::kStateTransferData) {
+            auto msgPtr = std::make_unique<DiagTransferDataReq>();
+            msgPtr->setBlockCounter(Service36_req_data->blockSize);
+            data.assign(Service36_req_data->data,
+            Service36_req_data->data + (IPCRecivedDataLength - 2));
+            msgPtr->setData(data);
+            getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+            m_diagRequestSeq = McuDiagHanderRequestSequence::kStateTransferData;
+            Log_Debug(m_paraRef.log) << "transferData ::Correct sequence";
         }
         else {
-            if (m_diagRequestSeq == McuDiagHanderRequestSequence::kStateReqTrasferFile || m_diagRequestSeq == McuDiagHanderRequestSequence::kStateTransferData) {
-                auto msgPtr = std::make_unique<DiagTransferDataReq>();
-                msgPtr->setBlockCounter(transmittingData.blockSequenceCounter);
-                const Vector<UInt8> data{transmittingData.data.begin(), transmittingData.data.end()};
-                msgPtr->setData(data);
-                getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-                m_diagRequestSeq = McuDiagHanderRequestSequence::kStateTransferData;
-                Log_Debug(m_paraRef.log) << "transferData ::Correct sequence";
+            m_Service36_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
+            Log_Debug(m_paraRef.log) << "transferData ::kRequestSequenceError";
+            m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
+            ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
             }
-            else {
-                m_Service36_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
-                Log_Debug(m_paraRef.log) << "transferData ::kRequestSequenceError";
-                m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
-                ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
-             }
         }
 }
 void McuCanFlash::processService37(void){
         Log_Debug(m_paraRef.log) << "UDSRequestingtoExitDownloadingMode";
         m_Service37_res.nrc =0;
-
         if (m_diagRequestSeq == McuDiagHanderRequestSequence::kStateReqTrasferFile || m_diagRequestSeq == McuDiagHanderRequestSequence::kStateTransferData) {
         // sid nrc priority 24 > 13, first judge sequence, second judge length = 0(sid37 cmd only have sid, do not have data parameters)
             if ((IPCRecivedDataLength-1) != 0 && Ser34_request_size != Total_Size_recived) {
                 Log_Error(m_paraRef.log) << "UDSRequestingtoExitDownloadingMode 37 sid length is not zero!";
                 m_Service37_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
                 ipc_Mcu_response((uint8_t*) &m_Service37_res, sizeof(m_Service37_res));
-
              }
             else {
                 auto msgPtr = std::make_unique<DiagTransferExitReq>();
@@ -305,7 +292,7 @@ void McuCanFlash::McudiagRequestingtoDownloadRes( Message& msg){
     if(diagRequestDownloadRes->isError() == true){        
        m_Service34_res.nrc =uint8_t(diagRequestDownloadRes->getErrCode());
        Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes NRC error code ="<<int(m_Service34_res.nrc);
-       m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;         
+       m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;        
 
     }
     ipc_Mcu_response((uint8_t *) &m_Service34_res, sizeof(m_Service34_res));   
@@ -317,8 +304,7 @@ void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
     Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes Block Number ="<<int(m_Service36_res.blockSize);
     if(diagTransferDataRes->isError() == true){
        m_Service36_res.nrc = uint8_t(diagTransferDataRes->getErrCode());
-       m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;    
-
+       m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
        Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes NRC error code ="<<int(m_Service36_res.nrc);
     }    
     ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
@@ -331,27 +317,24 @@ void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
     if(diagTransferExitRes->isError() == true){        
        m_Service37_res.nrc =uint8_t(diagTransferExitRes->getErrCode());
        Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes NRC error code ="<<int(m_Service37_res.nrc);
-       //m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;         
-
     }
-
     ipc_Mcu_response((uint8_t *) &m_Service37_res, sizeof(m_Service37_res));   
 }
 
 //================testing RID DDO3==================================
  void McuCanFlash::McuProcessRID(void){    
-    if(RID_value==0xdd03){
+    Service31_req l_Service31_req;
+    memcpy(&l_Service31_req,&McuUDSpayload[0],IPCRecivedDataLength); 
+    if(l_Service31_req.RID==0xdd03){
         Log_Debug(m_paraRef.log) << "diagVersionInstallation";
         auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
         m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
     }
-    else{
-           
+    else{           
         ServiceDefualt_res l_ServiceDefualt_res;
         l_ServiceDefualt_res.sid_res=McuUDSpayload[0];
         l_ServiceDefualt_res.results=0x22;
         ipc_Mcu_response((uint8_t*) &l_ServiceDefualt_res, sizeof(l_ServiceDefualt_res));
-
     }
     
  }
@@ -364,19 +347,16 @@ void McuCanFlash::McuResponseRID(Message& msg){
 
 void McuCanFlash::McuProcessDID(void){
 
-
     static UInt32 installProgress{0}; 
     Service22_req l_Service22_req; 
     memcpy(&l_Service22_req,&McuUDSpayload[0],sizeof(l_Service22_req));
-    if(l_Service22_req.did != 0xf0f2){
-  
+    if(l_Service22_req.did != 0xf0f2){  
         ServiceDefualt_res l_ServiceDefualt_res;
         l_ServiceDefualt_res.sid_res=McuUDSpayload[0];
         l_ServiceDefualt_res.results=0x22;
         ipc_Mcu_response((uint8_t*) &l_ServiceDefualt_res, sizeof(l_ServiceDefualt_res));  
     }
     else{
-
         if (installProgress != static_cast<UInt32>(m_installProgress)) {
              Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
                                  << static_cast<UInt32>(m_installProgress) << "% "
@@ -562,7 +542,6 @@ Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int 
 
     return 0;
 }
-
 
 }  // namespace otaclient
 }  // namespace bsw
