@@ -81,14 +81,14 @@ def taco_cli(*, version: bool) -> None:
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
 @click.option("-p", "--preset", required=True, help="Preset to execute gTest with")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
-@click.option("--test-objective-version", required=False, default="latest", help="Test objective version for the execution.")
+@click.option("--test-object-version", required=True, default="latest", help="Test object version for the execution.")
 def gtest_command(
     test_selection: str | None,
     test_suite: str | None,
     filter_values: str | None,
     preset: str,
     no_upload: bool,
-    test_objective_version: str,
+    test_object_version: str,
 ) -> None:
     """Execute gTest using the provided variant, test-plan and filter.
 
@@ -112,7 +112,7 @@ def gtest_command(
         test_suite=test_suite,
         filter_str=filter_values,
         preset=preset,
-        test_objective_version=test_objective_version,
+        test_object_version=test_object_version,
         upload_splunk=False if no_upload else True,
     ).run()
     clean_kafka_files()
@@ -217,7 +217,7 @@ def fast_command(
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Disable upload towards Splunk.")
-@click.option("--test-objective-version", required=False, default="latest", help="Test objective version for the execution.")
+@click.option("--test-object-version", required=True, default="latest", help="Test object version for the execution.")
 def fast_command(
     config: str,
     run_id: str,
@@ -225,7 +225,7 @@ def fast_command(
     test_suite: str | None,
     filter_values: str | None,
     no_upload: bool,
-    test_objective_version: str | None,
+    test_object_version: str | None,
 ) -> None:
     """Fetch generated run..
 
@@ -250,7 +250,7 @@ def fast_command(
         is_fetch=True,
         run_id=run_id,
         upload_splunk=False if no_upload else True,
-        test_objective_version=test_objective_version,
+        test_object_version=test_object_version,
     ).run()
     clean_kafka_files()
 
@@ -267,13 +267,13 @@ def publish_command() -> None:
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
-@click.option("--test-objective-version", required=False, default="latest", help="Test objective version for the execution.")
+@click.option("--test-object-version", required=True, default="latest", help="Test object version for the execution.")
 def manual_command(
     test_selection: str | None,
     test_suite: str | None,
     filter_values: str | None,
     no_upload: bool,
-    test_objective_version: str | None
+    test_object_version: str | None
 ) -> None:
     """Execute manual testing using the provided variant, test-plan and filter.
 
@@ -295,7 +295,7 @@ def manual_command(
         test_suite=test_suite,
         filter_str=filter_values,
         upload_splunk=False if no_upload else True,
-        test_objective_version=test_objective_version
+        test_object_version=test_object_version
     ).run()
     clean_kafka_files()
 
@@ -305,13 +305,13 @@ def manual_command(
 @click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
-@click.option("--test-objective-version", required=False, default="latest", help="Test objective version for the execution.")
+@click.option("--test-object-version", required=True, default="latest", help="Test object version for the execution.")
 def update_command(
     filter_values: str | None,
     test_selection: str | None,
     test_suite: str | None,
     no_upload: bool,
-    test_objective_version: str | None
+    test_object_version: str | None
 ) -> None:
     """Update the Test Outcome of any test case matching the passed filter.
 
@@ -331,7 +331,7 @@ def update_command(
         test_suite=test_suite,
         filter_str=filter_values,
         upload_splunk=False if no_upload else True,
-        test_objective_version=test_objective_version
+        test_object_version=test_object_version
     ).run()
     clean_kafka_files()
 
