@@ -38,7 +38,7 @@ variables:
 parameters:
   - name: sw_release_version
     type: string
-    default: 'FVG4_2503'
+    default: 'CPJ_BYD'
   
   - name: upload_release
     type: boolean
@@ -152,8 +152,11 @@ stages:
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
-      ARTIFACT_PATH: $(artifactory_base_path)
+      ${{ if or(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')) }}:
+        ARTIFACT_PATH: $(artifactory_release_base_path)
+      ${{ else }}:
+        ARTIFACT_PATH: $(artifactory_temp_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
-  - template: /.pipelines/lib/custom/stages/utils/trigger_fast_pipeline.yml
-    parameters:
-      VARIANT: ${{ parameters.VARIANTS }}
+  # - template: /.pipelines/lib/custom/stages/utils/trigger_fast_pipeline.yml
+  #   parameters:
+  #     VARIANT: ${{ parameters.VARIANTS }}
