@@ -310,7 +310,7 @@ fastboot_flash_calib() {
 	echo "this will flash calibration image"
 	fastboot oem interface:blk
 
-	fastboot flash -S 32M calib "${img_dir}/calib.img"
+	fastboot flash -S 32M calib "${img_dir}/calib_static.img"
 }
 
 mode_disk=" "
