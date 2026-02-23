@@ -40,9 +40,9 @@
 #include <slog2_parse.h>
 #endif
 
-#define BootChain_A (0)
-#define BootChain_B (1)
-#define BootChain_INVALID_ID (64)
+constexpr uint8_t BOOTCHAIN_A = 0;
+constexpr uint8_t BOOTCHAIN_B = 1;
+constexpr uint8_t BOOTCHAIN_INVALID_ID = 64;
 
 namespace bosch
 {
@@ -91,7 +91,7 @@ private:
     void findRemoteLogFile();
     void printRemoteLogThroughSlogger2();
     static int printSlogger2LogCallback(slog2_packet_info_t* info, void* payload, void* param);
-    void printPayload(const std::string& payload);
+    void printPayload(const std::string& payload) const;
 #endif
     Bool processUpdate(const Char* pPkgPath) noexcept;
     Bool checkDeployImpl();
