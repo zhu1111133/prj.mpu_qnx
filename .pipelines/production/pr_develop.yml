@@ -616,6 +616,10 @@ stages:
   - template: /.pipelines/lib/custom/stages/coverage/coverage_diff.yml
     parameters:
       VARIANT: ${{ variant }}
+  - ${{ if eq(variant.taco.enabled, 'true') }}:
+    - template: /.pipelines/lib/custom/stages/taco/taco.yml
+      parameters:
+        VARIANT: ${{ variant }}
 # - template: /.pipelines/lib/custom/stages/taco/taco.yml
 #   parameters:
 #     publish_needs: false
