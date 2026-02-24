@@ -18,7 +18,8 @@ jobs:
 
     # Nightly on develop only
     # if: github.ref_name == 'develop' && github.event_name == 'schedule'
-    if: github.ref_name == 'develop'
+    # if: github.ref_name == 'develop'
+    if: always()
 
     steps:
       - name: Checkout Code
