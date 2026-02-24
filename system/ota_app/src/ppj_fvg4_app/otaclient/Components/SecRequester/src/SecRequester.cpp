@@ -43,7 +43,7 @@ SecRequester::SecRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create SecRequester";
-    registerEventCallback(MsgId::kFuncGetActiveBootChain, std::bind(&SecRequester::SignatureVerification, this, std::placeholders::_1));
+    //registerEventCallback(MsgId::kFuncGetActiveBootChain, std::bind(&SecRequester::SignatureVerification, this, std::placeholders::_1));
  }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -51,6 +51,9 @@ void SecRequester::start()
 {
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
+    sleep(10);
+    SignatureVerification();
+
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -61,9 +64,35 @@ void SecRequester::stop()
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void SecRequester::SignatureVerification(Message& msg) 
+void SecRequester::SignatureVerification() 
 {
 
+    //Dummy testing code. It shall be removed once original code updated
+    std::string package_file_path ="/ota/update.zip";
+    std::string update_encrypted_file_path ="/ota/update_encrypted.zip";
+    std::string ecdsa_file_path ="/ota/update.ecdsa";
+    uint8_t iv[16] = {0x3A, 0xA7, 0xD4, 0xE3, 0xE9, 0x9F, 0xA0, 0x0C, 0x2E, 0xC8, 0xBE, 0x8A, 0x62, 0x01, 0xA4, 0x55};
+
+    uint8_t container_hash[32] = {0x28, 0x67, 0xc8, 0xb5, 0xbc, 0xdc, 0xa4, 0xea, 0x6c, 0x40, 0x65, 0xf8, 0x48, 0x7f, 0xbf, 0x8a,
+        0xe5, 0xcb, 0x73, 0xb4, 0x4f, 0xc8, 0x7a, 0x1a, 0x30, 0x19, 0x66, 0x34, 0xd7, 0xf9, 0x97, 0x27};
+
+    //ComponentParameterRef& m_paraRef;
+    const auto startTime_sign = std::chrono::steady_clock::now();
+    auto SignatureVerifyResult = Otacontainer_Signature_Verify(m_paraRef, update_encrypted_file_path, ecdsa_file_path);
+    const auto endTime_sign = std::chrono::steady_clock::now();
+    const auto duration_sign = std::chrono::duration_cast<std::chrono::milliseconds>(
+        endTime_sign - startTime_sign);
+    Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration_sign.count()
+            << " milliseconds\n";
+    Log_Debug(m_paraRef.log) <<"verify signature return value"<<uint8_t(SignatureVerifyResult);
+
+    const auto startTime_decrypt = std::chrono::steady_clock::now();
+    auto DecryptResult = Otacontainer_Decrypt(m_paraRef, update_encrypted_file_path, "/ota/update_decrypted.zip", iv, container_hash);
+    const auto endTime_decrypt = std::chrono::steady_clock::now();
+    const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
+        endTime_decrypt - startTime_decrypt);
+    Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
+    Log_Debug(m_paraRef.log) <<"decrypt file return value"<<uint8_t(DecryptResult);
 }
 
 }  // namespace otaclient

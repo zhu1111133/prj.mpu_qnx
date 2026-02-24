@@ -25,6 +25,8 @@
 #include "event.hpp"
 //#include "ara/stm_inculdes.h" /*PRQA S 1012 ++*/
 #include "message_stm.hpp"
+#include "security_otacontainer_signatureverify.hpp"
+#include "security_otacontainer_decrypt.hpp"
 
 namespace bosch
 {
@@ -79,14 +81,15 @@ public:
     void stop() override;
 
     void init();
+    ComponentParameterRef& m_paraRef;
+
 
 private:
-    void SignatureVerification(Message& msg);
+    void SignatureVerification();
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "SecRequester"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
 private:
-    ComponentParameterRef& m_paraRef;
 
     // std::shared_ptr<ara::sm::sysmode_request::proxy::TriggerInOut_SysModeRequestProxy> m_sysModeRequestProxy{nullptr};
     // std::shared_ptr<ara::sm::proxy::TriggerOut_EcuStateNotifierProxy> m_ecuStateProxy{nullptr};
