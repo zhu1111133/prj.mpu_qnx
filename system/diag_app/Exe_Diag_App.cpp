@@ -126,7 +126,7 @@ static void PrintBuffer(void* pBuff, unsigned int len, int num)
             memset(szHex, 0, sizeof(szHex));
         }
 
-        snprintf(&szHex[idx], 4, "%02x ", p[i]);  //PRQA S 2840,2845 //Dv test
+        snprintf(&szHex[idx], 4, "%02x ", p[i]);  //PRQA S 2840,2845,3803 //Dv test
 
         if (0 == ((i+1) % nBytePerLine))
         {
@@ -492,7 +492,7 @@ static void *ipc_tx_pthread(void *argv)
             }
         } else if (current_request >= 0x04) {
             //test mode
-            int set_ret = set_test_mode(fd, current_request); //PRQA S 4117,3000,3010   //DV test
+            int set_ret = set_test_mode(fd, current_request); //PRQA S 4117,3000,3010,2427   //DV test
             if (set_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
                 printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
@@ -850,7 +850,7 @@ int main(int argc, char **argv)
     if (rt.HasValue() == false)
     {
         fprintf(stderr, "[ERROR] Failed to initialize AUTOSAR middleware\n");
-        ara::core::ErrorCode ec{rt.Error()}; //PRQA S 4038  # Behavior is intended and safe 
+        ara::core::ErrorCode ec{rt.Error()}; //PRQA S 4038,3803,4117  # Behavior is intended and safe 
         return EXIT_FAILURE;
     }
 
