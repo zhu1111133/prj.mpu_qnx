@@ -14,20 +14,16 @@ from kms_logging import setup_logging
 # Auto-detect customer from OEM environment variable (set by build scripts)
 # This replaces the need for manual KMS_KEY_CFG_PATH export
 oem_name = os.getenv("OEM", "ppj_fvg4")
-print("\n" + "="*80)
-print("[DEBUG:kms_sign_mcu.py] Auto-detecting KMS config")
-print("="*80)
-print(f"[DEBUG:kms_sign_mcu.py] OEM environment variable = '{oem_name}'")
-print(f"[DEBUG:kms_sign_mcu.py] Current KMS_KEY_CFG_PATH = {os.getenv('KMS_KEY_CFG_PATH')}")
+logging.info("Auto-detecting KMS config")
+logging.info("OEM environment variable = '%s'", oem_name)
+logging.info("Current KMS_KEY_CFG_PATH = %s", os.getenv('KMS_KEY_CFG_PATH'))
 try:
     set_kms_config_for_customer(oem_name)
-    print(f"[DEBUG:kms_sign_mcu.py] After set_kms_config_for_customer: KMS_KEY_CFG_PATH = {os.getenv('KMS_KEY_CFG_PATH')}")
-    print("="*80 + "\n")
+    logging.info("After set_kms_config_for_customer: KMS_KEY_CFG_PATH = %s", os.getenv('KMS_KEY_CFG_PATH'))
 except Exception as e:
-    print(f"[WARNING:kms_sign_mcu.py] Could not auto-set KMS config for '{oem_name}': {e}")
-    print(f"[INFO:kms_sign_mcu.py] Falling back to KMS_KEY_CFG_PATH environment variable")
-    print(f"[DEBUG:kms_sign_mcu.py] Fallback KMS_KEY_CFG_PATH = {os.getenv('KMS_KEY_CFG_PATH')}")
-    print("="*80 + "\n")
+    logging.warning("Could not auto-set KMS config for '%s': %s", oem_name, e)
+    logging.info("Falling back to KMS_KEY_CFG_PATH environment variable")
+    logging.info("Fallback KMS_KEY_CFG_PATH = %s", os.getenv('KMS_KEY_CFG_PATH'))
 
 setup_logging()
 
@@ -118,35 +114,28 @@ def init_ecupki_client(smart_card_pin: str):
     return proxy._kms_api
 
 def get_key_values(section):
-    print(f"\n[DEBUG:kms_sign_mcu.py] get_key_values() called for section: '{section}'")
+    logging.debug("get_key_values() called for section: '%s'", section)
     
     file_path = os.getenv("KMS_KEY_CFG_PATH")
-    print(f"[DEBUG:kms_sign_mcu.py] KMS_KEY_CFG_PATH env var = {file_path}")
-    
+    logging.debug("KMS_KEY_CFG_PATH env var = %s", file_path)
     if not file_path:
-        print("[ERROR:kms_sign_mcu.py] KMS_KEY_CFG_PATH environment variable is NOT SET!")
+        logging.error("KMS_KEY_CFG_PATH environment variable is NOT SET!")
         raise EnvironmentError("KMS_KEY_CFG_PATH not set")
-
-    print(f"[DEBUG:kms_sign_mcu.py] Checking if file exists: {file_path}")
+    logging.debug("Checking if file exists: %s", file_path)
     if not os.path.exists(file_path):
-        print(f"[ERROR:kms_sign_mcu.py] Config file does NOT exist at: {file_path}")
+        logging.error("Config file does NOT exist at: %s", file_path)
         raise FileNotFoundError(f"KMS key config not found: {file_path}")
-    
-    print(f"[DEBUG:kms_sign_mcu.py] Config file found, reading...")
+    logging.debug("Config file found, reading...")
     config = configparser.ConfigParser()
     config.read(file_path)
     print_info(f"Using KMS key config : {os.getenv('KMS_KEY_CFG_PATH')}")
-    
-    print(f"[DEBUG:kms_sign_mcu.py] Available sections in config file: {config.sections()}")
-
+    logging.debug("Available sections in config file: %s", config.sections())
     if section not in config:
-        print(f"[ERROR:kms_sign_mcu.py] Section '{section}' NOT FOUND in config file!")
-        print(f"[ERROR:kms_sign_mcu.py] Available sections: {config.sections()}")
+        logging.error("Section '%s' NOT FOUND in config file!", section)
+        logging.error("Available sections: %s", config.sections())
         raise KeyError(f"Section '{section}' not found in {file_path}")
-    
     section_dict = dict(config[section])
-    print(f"[DEBUG:kms_sign_mcu.py] Section '{section}' contents: {section_dict}")
-    
+    logging.debug("Section '%s' contents: %s", section, section_dict)
     return section_dict
 
 def parse_ecdsa_signature(asn1_signature):
@@ -434,7 +423,7 @@ def get_signature_by_swsigningclient(
     signature_ptr = ctypes.POINTER(ctypes.c_uint8)()
     signature_len = ctypes.c_uint64()
 
-    # Set up function signature (PDF order: data, data_len, keyId, padding, hash, signature, signature_len)
+    # Set up function signature (data, data_len, keyId, padding, hash, signature, signature_len)
     sw_signing_lib.escrypt_sw_signing_client_signHashBinary.restype = ctypes.c_int32
     sw_signing_lib.escrypt_sw_signing_client_signHashBinary.argtypes = [
         ctypes.POINTER(ctypes.c_uint8),                 # binaryHash
@@ -456,7 +445,7 @@ def get_signature_by_swsigningclient(
         key_id, sign_algo, hash_algo, padding_algo, len(data)
     )
 
-    # Call signing function with progress spinner (PDF argument order)
+    # Call signing function with progress spinner (argument order)
     with with_spinner(f"Signing with SW Signing Client (key {key_id})"):
         ret = sw_signing_lib.escrypt_sw_signing_client_signHashBinary(
             data_buf,
@@ -468,7 +457,7 @@ def get_signature_by_swsigningclient(
             ctypes.byref(signature_len),
         )
     print_info(f"[DEBUG] SW Signing Client signHashBinary returned: {ret}")
-    print(f"[PDF_SAMPLE] escrypt_sw_signing_client_signHashBinary() return value: {ret}")
+    print(f"escrypt_sw_signing_client_signHashBinary() return value: {ret}")
     print_info(f"[DEBUG] signature_ptr: {signature_ptr}")
     print_info(f"[DEBUG] signature_len: {signature_len.value}")
     if ret != 0:

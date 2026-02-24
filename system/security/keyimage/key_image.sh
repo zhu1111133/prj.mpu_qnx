@@ -15,7 +15,7 @@ function help() {
     echo "  bigend       : Use big-endian format"
     echo "  littleend    : Use little-endian format (default)"
     echo "  recovery     : Generate recovery keyimage (affects filenames/params)"
-    echo "  json_file    : JSON description file (optional, default: keyimage.json)"
+    echo "  json_file    : JSON description file (optional, default: key_image.json)"
     echo "  --kms        : Enable(y) / Disable(n) KMS key derivation"
     echo "  -P           : Customer/Project name (ppj_fvg4|cpj_nissan|cpj_msil|cpj_isuzu|cpj_byd|cpj_chery|cpj_ghac|cpj_gwm|cpj_jetour)"
     exit 1
@@ -75,7 +75,7 @@ done
 
 # Set default JSON file if not provided
 if [ -z "${json_file}" ]; then
-    json_file="keyimage.json"
+    json_file="key_image.json"
     echo "INFO: Using default JSON file: ${json_file}"
 fi
 

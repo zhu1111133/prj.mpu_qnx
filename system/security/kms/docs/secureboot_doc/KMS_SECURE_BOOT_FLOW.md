@@ -41,10 +41,15 @@ KEY INTEGRATION POINTS & CHANGES:
    → Algorithm selection: Controlled by key_type parameter (SM4-GCM default, AES256 for some images)
 
 3. **HSM Firmware Encryption** (chipcode/j6b_sdk/hbbin/hsm/mk_pkg.sh)
-   → KMS Mode: Calls system/security/kms/script/create_encrypted_images.py
-   → Local Mode: Uses hb_pack.py with local filesystem keys
-   → Encryption: Uses hsmfwencrypt_keyinfo key from kms_key.cfg
-   → Algorithm: AES-256-GCM (always 32 bytes)
+  → **mk_pkg.sh and hb_pack.py are NOT responsible for KMS key derivation or encryption logic.**
+  → KMS Mode: All key derivation and encryption is handled BEFORE calling mk_pkg.sh, typically in pack_flash_img.py and kms_keyderive_mcu.py.
+  → mk_pkg.sh simply calls hb_pack.py, which packages the firmware using keys that have already been derived (from KMS or local files).
+  → Encryption: Uses hsmfwencrypt_keyinfo key from kms_key.cfg (already derived if KMS is enabled)
+  → Algorithm: AES-256-GCM (always 32 bytes)
+  → **Reference:** See KMS_INTEGRATION_CLARIFICATION.md and README_KMS_INTEGRATION.md for architectural details and rationale.
+  → **Note:** hb_pack.py is unchanged for both KMS and local modes; it always consumes pre-derived keys.
+    - For KMS ON (PART_BUILD_WITH_KMS_KEYS=y): Keys are derived from KMS config files (e.g., kms_key.cfg, kms_key_<customer>.cfg).
+    - For KMS OFF (PART_BUILD_WITH_KMS_KEYS=n): Keys are local (e.g., testkey, efusekey) and NOT from KMS config files; the flow matches the develop branch.
 
 4. **Partition Creation** (build/core/build.sh::build_img())
    → Wrapper: chipcode/j6b_sdk/build_tools/hobot_tools/partition_tools/partitions_kms_wrapper.py

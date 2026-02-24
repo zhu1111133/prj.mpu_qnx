@@ -26,12 +26,7 @@ import warnings
 from kms_sign_mcu import get_signature_by_swsigningclient, SigKey_use_case_id
 import hashlib
 import sys
-print("[DEBUG] PYTHONPATH:", os.environ.get("PYTHONPATH"))
-print("[DEBUG] LD_LIBRARY_PATH:", os.environ.get("LD_LIBRARY_PATH"))
-print("[DEBUG] KMS_KEY_CFG_PATH:", os.environ.get("KMS_KEY_CFG_PATH"))
-print("[DEBUG] Smartcard device candidates:")
-for dev in ["/dev/smartcard0", "/dev/smartcard1", "/dev/smartcard", "/dev/scard0", "/dev/scard1"]:
-    print(f"  {dev}:", "Exists" if os.path.exists(dev) else "Missing")
+## Debug prints removed; use logger if needed
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
@@ -338,6 +333,7 @@ class HBIMG_V3(HbBaseImage):
         )
         self.header['signature_i'] = sign
         print("[DEBUG] Signature length:", len(sign))
+        print("[DEBUG] BL31 signing complete. Proceeding to next image signing step.")
 
         pks_pad = b'\xff' + b'\x00'
         reserve_pad = HbBaseImage.HB_PADDING_SIZE * b'\x00'
@@ -434,6 +430,13 @@ class HBIMG_V4_POST_HASH(HbBaseImage):
         )
         self.header['signature_i'] = sign
         print("[DEBUG] Signature length:", len(sign))
+        print("[DEBUG] BL31 signing complete. Proceeding to next image signing step.")
+
+        # Print debug for OPTEE and U-Boot signing start (if present)
+        if os.path.exists(self.header.get('optee_sha256_d', b'')):
+            print("[DEBUG] Starting OPTEE image signing...")
+        if os.path.exists(self.header.get('uboot_sha256_d', b'')):
+            print("[DEBUG] Starting U-Boot image signing...")
 
         return self.header['signature_i'] + blob_header_sign + \
             self.blob_file + self.pad_blob

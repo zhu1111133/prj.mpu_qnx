@@ -1,6 +1,7 @@
 {
 	"acore_cfg_common": {
-		"components":["${PRODUCT_IMAGE_DIR}/acore_cfg.img:2m"],
+		"components": ["${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.img.dtb:2m"],
+		// NOTE: For KMS ON, signing is performed by create_signed_images.py and mk_hb_img_bosch_adapted.py. This pre_cmd is not used.
 		"depends": [
 			"bl31_a",
 			"optee_a",

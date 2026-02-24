@@ -1,6 +1,7 @@
 {
 	"uboot_common": {
-		"components":["${PRODUCT_IMAGE_DIR}/uboot.img:4m"],
+		"components": ["${TARGET_DEPLOY_DIR}/uboot/u-boot.img.bin:4m"],
+		// NOTE: For KMS ON, signing is performed by create_signed_images.py and mk_hb_img_bosch_adapted.py. This pre_cmd is not used.
 		"fs_type": null,
 		"medium": "emmc",
 		"load_addr": "0xAB200000",

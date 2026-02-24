@@ -1,6 +1,7 @@
 {
 	"optee_common": {
-		"components":["${PRODUCT_IMAGE_DIR}/optee.img:2m"],
+		"components": ["${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/tee-pager_v2.img.bin:2m"],
+		// NOTE: For KMS ON, signing is performed by create_signed_images.py and mk_hb_img_bosch_adapted.py. This pre_cmd is not used.
 		"fs_type": null,
 		"medium": "emmc",
 		"load_addr": "0x43400000",

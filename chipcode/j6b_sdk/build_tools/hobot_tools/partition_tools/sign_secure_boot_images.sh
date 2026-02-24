@@ -18,11 +18,15 @@
 #
 
 # Enable immediate exit on error for KMS mode (fail fast)
-# We want the build to STOP if smartcard is missing or PIN is wrong
+# Temporarily DISABLED set -e for advanced diagnostics
 if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
-    set -e  # Exit immediately if any command fails in KMS mode
-    echo "KMS Mode: Strict error checking enabled (build will stop on signing failure)"
+    # set -e  # DISABLED for diagnostics
+    echo "KMS Mode: Strict error checking enabled (build will stop on signing failure) (set -e DISABLED for diagnostics)"
 fi
+
+# Trap handlers for diagnostics
+trap 'echo "[TRAP] ERR trap triggered at line $LINENO (exit code: $?)"' ERR
+trap 'echo "[TRAP] EXIT trap triggered at line $LINENO (exit code: $?)"' EXIT
 
 # Get script directory
 # Use BASH_SOURCE[0] with fallback to $0 for compatibility with different invocation methods
@@ -133,11 +137,13 @@ IMAGES_TO_SIGN=(
 SIGN_SUCCESS=0
 SIGN_FAILED=0
 
+echo "[TRACE] Entering image signing loop. Total images: ${#IMAGES_TO_SIGN[@]}"
+image_idx=0
 for image in "${IMAGES_TO_SIGN[@]}"; do
     echo "----------------------------------------"
-    echo "Signing image: ${image}"
-    echo "----------------------------------------"
-    
+    echo "[TRACE] Loop index: $image_idx, Image: ${image}"
+    echo "[DEBUG] Signing image: ${image}"
+    echo "[DEBUG] Command: python3 ${SIGNING_SCRIPT} --deploy_path ${DEPLOY_PATH} --image_path ${IMAGE_PATH} --oem ${OEM_NAME} --image_name ${image} ${PINCODE_ARG}"
     # Build signing command
     CMD="python3 ${SIGNING_SCRIPT} \
         --deploy_path ${DEPLOY_PATH} \
@@ -145,24 +151,24 @@ for image in "${IMAGES_TO_SIGN[@]}"; do
         --oem ${OEM_NAME} \
         --image_name ${image} \
         ${PINCODE_ARG}"
-    
-    # Execute signing
-    if ${CMD}; then
-        echo "[SUCCESS] Signed ${image}"
+    set -x
+    if eval ${CMD}; then
+        set +x
+        echo "[SUCCESS] Signed ${image} (index: $image_idx)"
         ((SIGN_SUCCESS++))
     else
+        set +x
         EXIT_CODE=$?
-        echo "[FAILED] Failed to sign ${image} (exit code: ${EXIT_CODE})"
+        echo "[FAILED] Failed to sign ${image} (exit code: ${EXIT_CODE}, index: $image_idx)"
         ((SIGN_FAILED++))
-        
-        # In KMS mode, fail immediately on first error
+        # Print KMS-specific error block, but do not exit immediately
         if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
             echo ""
             echo "╔════════════════════════════════════════════════════════════════╗"
             echo "║                    KMS SIGNING FAILED                          ║"
             echo "╚════════════════════════════════════════════════════════════════╝"
             echo ""
-            echo "ERROR: KMS signing failed for ${image}"
+            echo "ERROR: KMS signing failed for ${image} (index: $image_idx)"
             echo ""
             echo "Possible causes:"
             echo "  1. Smartcard not inserted or not detected"
@@ -171,15 +177,18 @@ for image in "${IMAGES_TO_SIGN[@]}"; do
             echo "  4. Timeout waiting for smartcard response"
             echo "  5. Wrong KMS config file for this project"
             echo ""
-            echo "Build STOPPED to prevent using unsigned images."
+            echo "Continuing to next image (summary will be shown at end)."
             echo ""
-            exit 1
         fi
     fi
+    echo "[TRACE] Finished signing ${image} (index: $image_idx)"
     echo ""
+    ((image_idx++))
 done
+echo "[TRACE] Exited image signing loop."
 
 # Summary
+echo "[TRACE] Entering summary section..."
 echo "========================================"
 echo "Secure Boot Signing Summary"
 echo "========================================"
@@ -190,9 +199,11 @@ echo "Total: ${#IMAGES_TO_SIGN[@]}"
 echo "========================================"
 
 if [ ${SIGN_FAILED} -gt 0 ]; then
+    echo "[TRACE] Exiting script with failure (some images failed)"
     echo "ERROR: Some images failed to sign"
     exit 1
 else
+    echo "[TRACE] Exiting script with success (all images signed)"
     echo "SUCCESS: All secure boot images signed successfully!"
     exit 0
 fi
