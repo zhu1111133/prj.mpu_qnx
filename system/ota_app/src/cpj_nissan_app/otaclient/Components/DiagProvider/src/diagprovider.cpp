@@ -1000,26 +1000,43 @@ Future<RID_02A2_SwitchAbBank_StartAck> DiagProvider::diagRid02A2SwitchAbBankStar
 
 }
 
-void DiagProvider::diagRid02A2SwitchAbBankRes(const Message& msg)
+void DiagProvider::diagRid02A2SwitchAbBankRes(Message& msg)
 {
-    Log_Debug(m_paraRef.log) << "diagRid02A2SwitchAbBankRes() dummy response";
+    Log_Debug(m_paraRef.log) << "diagRid02A2SwitchAbBankRes()";
     STUB;
-    // initialize status and progress of installing
-    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
-    m_installProgress = 0;
-    const RID_02A2_SwitchAbBank_StartAck l_diagRid02A2SwitchAbBankStartAck{RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful,
-                                                                           RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA};
-    auto pr = safeMapAt(msg.getSeqId());
-    auto* p = &ara::core::get<ara::core::Promise<RID_02A2_SwitchAbBank_StartAck, ara::core::ErrorCode>>(pr);  
 
-    if (nullptr != p) {
-        p->set_value(l_diagRid02A2SwitchAbBankStartAck);
-        safeMapErase(msg.getSeqId());
-        Log_Info(m_paraRef.log) << "diagRid02A2SwitchAbBankRes() done";
+    if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const DiagSetActiveBootChainRes* const diagSetActiveBootChainRes = dynamic_cast<DiagSetActiveBootChainRes*>(&msg);
+        if (diagSetActiveBootChainRes != nullptr) {
+
+            auto l_indicate = diagSetActiveBootChainRes->getResult() ? 
+                RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful : 
+                RID_02A2_SwitchAbBank_StartAck::IndicatesType::Failure;
+            auto l_bankNum = diagSetActiveBootChainRes->getActiveBank() == 0x00 ? 
+                RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA : 
+                RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankB;
+            const RID_02A2_SwitchAbBank_StartAck l_diagRid02A2SwitchAbBankStartAck{l_indicate, l_bankNum};
+            auto pr = safeMapAt(msg.getSeqId());
+            auto* p = &ara::core::get<ara::core::Promise<RID_02A2_SwitchAbBank_StartAck, ara::core::ErrorCode>>(pr);  
+
+            if (nullptr != p) {
+                p->set_value(l_diagRid02A2SwitchAbBankStartAck);
+                safeMapErase(msg.getSeqId());
+                Log_Info(m_paraRef.log) << "diagRid02A2SwitchAbBankRes() done";
+            }
+            else {
+                Log_Error(m_paraRef.log) << "Promise error";
+            }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagSetActiveBootChainRes msg";
+        }
     }
     else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
+        Log_Error(m_paraRef.log) << "msg error";
     }
+
 }
 
 Future<RID_FF06_SelfCheck_StartAck> DiagProvider::diagRidFF06SelfCheckStart(const Vector<UInt8>& payload)
