@@ -278,7 +278,7 @@ fastboot_flash_app() {
 	if [ x"${mode_app}" == x"false" ];then
 		return
 	fi
-	echo "this will flash all img to asw and bsw"
+	echo "this will flash images to asw, bsw, dataset"
 	fastboot oem interface:blk
 
 	if [ x"${slot_a}" == x"true" ];then
@@ -294,6 +294,13 @@ fastboot_flash_app() {
 	if [ x"${slot_b}" == x"true" ];then
 		fastboot flash -S 32M bsw_b "${img_dir}/bsw.img"
 	fi
+	
+	if [ x"${slot_a}" == x"true" ];then
+		fastboot flash -S 32M dataset_a "${img_dir}/dataset.img"
+	fi
+	if [ x"${slot_b}" == x"true" ];then
+		fastboot flash -S 32M dataset_b "${img_dir}/dataset.img"
+	fi	
 }
 
 fastboot_flash_calib() {
@@ -358,7 +365,7 @@ case $flash_mode in
 		mode_mtd="true"
 		mode_blk="true"
 		mode_app="true"
-		mode_calib="true"
+		mode_calib="false"
 		mode_recovery="true"
 		;;
 	"mtd")
@@ -399,11 +406,11 @@ case $flash_mode in
         ;;
 	*)
 		echo "fastboot flash mode [default]"
-		mode_disk="true"
-		mode_mtd="false"
+		mode_disk="false"
+		mode_mtd="true"
 		mode_blk="true"
-		mode_app="true"
-		mode_calib="true"
+		mode_app="false"
+		mode_calib="false"
 		mode_recovery="true"
         ;;
 esac
