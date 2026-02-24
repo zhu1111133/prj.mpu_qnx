@@ -1,7 +1,7 @@
 MCU Image Flashing Guide in Secure Mode
 ==============================================================================
 
-.. For overall image flashing process (including main domain images), refer to :doc:`镜像烧写工具使用 <../../j6_dvb_user/j6_dvb_user_image_burning>`.
+For overall image flashing process (including main domain images), refer to :doc:`Image Burning Tool Usage <../../j6_dvb_user/j6_dvb_user_image_burning/index>`.
 
 This section focuses on the MCU image flashing in Secure mode, providing methods for quickly flashing MCU images as well as blank chip flashing and bricked device recovery.
 
@@ -25,8 +25,10 @@ This section focuses on the MCU image flashing in Secure mode, providing methods
 	.. code:: bash
 
 		fastboot oem interface:mtd
-		# Secure模式下烧写SBL.img
-		fastboot flash SBL SBL.img
+		# Flash partition A SBL.img in Secure mode
+		fastboot flash SBL_a SBL.img
+		# Flash partition B SBL.img in Secure mode
+		fastboot flash SBL_b SBL.img
 
 6. After flashing is complete, power off the board, switch the DIP switches back to flash boot mode, then power on again. The system will load the image from flash and boot normally.
 
@@ -35,4 +37,4 @@ This section focuses on the MCU image flashing in Secure mode, providing methods
 Flashing the MCU Image Using the dd Command
 ---------------------------------------------------------------------------
 
-Please refer to: :ref:`Using the dd Command for Flashing <section-dd>`.
+Please refer to: :ref:`Use dd Command to Flash <section-dd>`.

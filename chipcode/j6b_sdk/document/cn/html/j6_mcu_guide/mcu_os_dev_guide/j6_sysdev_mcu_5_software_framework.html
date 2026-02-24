@@ -343,6 +343,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -446,10 +453,10 @@
 <li><p>Power Services</p></li>
 </ul>
 <p>提供电源管理服务，主要包括如下四个模块：</p>
-<p>Scmi Service：MCU域内高优先级Task调用，给Main域提供Scmi服务，当Main域发起Scmi请求时，由该服务进行协议解析及处理。</p>
+<p>Scmi Service：MCU域内高优先级Task调用，给Acore提供Scmi服务，当Acore发起Scmi请求时，由该服务进行协议解析及处理。</p>
 <p>Pwr_State：MCU域内低优先级Task调用，完成各电源状态机过程流转。</p>
 <p>Pmic Drv：MCU域Pmic驱动，实现对芯片及外设的供电控制。</p>
-<p>Ipc：核间通信模块，MCU域Main域之间通过Ipc进行相互通讯。</p>
+<p>Ipc：核间通信模块，MCU域Acore之间通过Ipc进行相互通讯。</p>
 <ul class="simple">
 <li><p>MCAL Configuration Tool</p></li>
 </ul>

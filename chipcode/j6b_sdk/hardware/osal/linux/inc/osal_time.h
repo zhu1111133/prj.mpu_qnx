@@ -259,7 +259,7 @@ static inline osal_timer_fn_ret_t osal_timer_restart(osal_timer_t *timer, uint64
 /**
  * @NO{S21E13C14U}
  * @ASIL{B}
- * @brief delete a timer
+ * @brief stop a timer
  *
  * @param[in] timer: timer instance
  *
@@ -274,6 +274,25 @@ static inline int32_t osal_timer_stop(osal_timer_t *timer)
 
 	(void)hrtimer_cancel(&timer->hrt);
 
+	return 0;
+}
+
+/**
+ * @brief destroy a timer
+ *
+ * @param[in] timer: timer instance
+ *
+ * @return 0 on success, error code when failed
+ */
+static inline int32_t osal_timer_destroy(osal_timer_t *timer)
+{
+	if (timer == NULL)
+		return -EINVAL;
+
+	(void)hrtimer_cancel(&timer->hrt);
+
+	timer->cb_func = NULL;
+	timer->data = NULL;
 	return 0;
 }
 

@@ -48,6 +48,11 @@ enum stl_eventid {
 	EventIdXtstl_csrparityErr,
 	EventIdXtstl_wwdtErr,
 	EventIdXtstl_hbwwdtkeyregcheckErr,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	EventIdXtstl_versionErr,
+	EventIdXtstl_ar_reg_csrparityErr,
+	EventIdXtstl_vec_reg_csrparityErr,
+#endif
 	EventIdXtstl_Max,
 };
 

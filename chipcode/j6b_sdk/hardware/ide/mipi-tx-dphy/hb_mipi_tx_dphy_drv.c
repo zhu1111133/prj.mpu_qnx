@@ -275,6 +275,8 @@ static int32_t hobot_mipi_tx_dphy_bind(struct device *dev, struct device *master
 				      void *data)
 {
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 	dev_dbg(dev, "hobot mipi tx dphy bind.\n");
 
 	return 0;
@@ -284,6 +286,8 @@ static void hobot_mipi_tx_dphy_unbind(struct device *dev, struct device *master,
 				      void *data)
 {
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 	dev_dbg(dev, "hobot mipi tx dphy unbind.\n");
 }
 
@@ -720,6 +724,8 @@ static int32_t hobot_mipi_tx_dphy_probe(struct platform_device *pdev)
 	hobot_mipi_tx_dphy_reg_init(pdev, tx_dphy);
 	if (NULL == tx_dphy->regs) {
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 		dev_dbg(dev, "Get iomem failed.\n");
 		return  -ENOMEM;
 	}
@@ -744,6 +750,8 @@ static int32_t hobot_mipi_tx_dphy_probe(struct platform_device *pdev)
 	}
 
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 	dev_dbg(dev, "MIPI TX DPHY probe.\n");
 
 	return ret;
@@ -763,6 +771,8 @@ int32_t hobot_mipi_tx_dphy_remove(struct platform_device *pdev)
 	mipi_tx_dphy_sysfs_destroy(dev);
 	debugfs_remove(tx_dphy->debugfs);
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 	dev_dbg(dev, "MIPI TX DPHY remove.\n");
 
 	return 0;

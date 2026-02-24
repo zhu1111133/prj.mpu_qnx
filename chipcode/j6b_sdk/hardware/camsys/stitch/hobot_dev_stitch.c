@@ -734,7 +734,7 @@ static s32 stitch_device_node_init(struct hobot_stitch_dev *sth)
 			sth_err("register src[%d] device node fail, ret = %d", j, ret);
 			for (i = 0; i < j; i++)
 				vio_unregister_device_node(&sth->vps_device[i]);
-			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason  SYSSW_V_15.1_01
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err;
 		}
 	}
@@ -757,7 +757,7 @@ static s32 stitch_device_node_init(struct hobot_stitch_dev *sth)
 		sth_err("register cap device node fail, ret = %d", ret);
 		for (i = 0; i < STH_ICH_NUM; i++)
 			vio_unregister_device_node(&sth->vps_device[i]);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason  SYSSW_V_15.1_01
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
 	sth_info("ichn_active = 0x%x, ochn_active = 0x%x\n", vnode[0].active_ich, vnode[0].active_och);
@@ -765,12 +765,12 @@ static s32 stitch_device_node_init(struct hobot_stitch_dev *sth)
 	//预分配的ION  buffer
 	ret = sth_cfg_buffer_alloc(sth, &sth->cfg_buff);
 	if (ret != 0)
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason  SYSSW_V_15.1_01
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err2;
 	ret = sth_backup_frame_alloc(sth, &sth->bkframe);
 	if (ret != 0) {
 		sth_cfg_buffer_free(sth, &sth->cfg_buff);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason  SYSSW_V_15.1_01
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err2;
 	}
 	return ret;

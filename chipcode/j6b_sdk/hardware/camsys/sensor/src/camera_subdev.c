@@ -381,7 +381,7 @@ int32_t common_get_param(uint32_t chn, struct _setting_param_t *user_para)
 	user_para->active_height = (uint16_t)sensor_param[chn].active_height;
 	user_para->fps = sensor_param[chn].fps;
 	user_para->data_width = (uint8_t)sensor_param[chn].data_width;
-	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],	## violation reason 10_5_violation
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],	## violation reason SYSSW_V_10.5_01
 	user_para->bayer_start = (bayer_start_u)sensor_param[chn].bayer_start;/*PRQA S 4342*/
 	user_para->bayer_pattern = (bayer_pattern_e)sensor_param[chn].bayer_pattern;/*PRQA S 4342*/
 	user_para->exposure_max_bit_width = (uint8_t)sensor_param[chn].exposure_max_bit_width;

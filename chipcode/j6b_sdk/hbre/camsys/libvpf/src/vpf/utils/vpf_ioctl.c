@@ -25,7 +25,7 @@
 
 #define VIO_IOC_BIND_CTX _IOWR(VIO_IOC_MAGIC, 0u, int)
 #define VIO_IOC_SET_ATTR _IOW(VIO_IOC_MAGIC, 1u, int)
-#define VIO_IOC_GET_ATTR _IOR(VIO_IOC_MAGIC, 2u, int)
+#define VIO_IOC_GET_ATTR _IOWR(VIO_IOC_MAGIC, 2u, int)
 #define VIO_IOC_SET_ATTR_EX _IOW(VIO_IOC_MAGIC, 3u, int)
 #ifdef __linux__
 #define VIO_IOC_GET_ATTR_EX _IOW(VIO_IOC_MAGIC, 4u, int)
@@ -1221,7 +1221,7 @@ int32_t vio_dev_node_dqbuf_poll(int32_t fd, frame_desc_t *frame_desc, int32_t ti
 
 	pfds.fd = fd;
 //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10_8_01
 	pfds.events = (short)((uint16_t)POLLIN | (uint16_t)POLLERR);
 	pfds.revents = 0;
 

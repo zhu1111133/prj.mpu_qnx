@@ -34,7 +34,7 @@ uint64_t vdi_mmap_instance_pool(const char *shm_path, uint32_t size, int32_t *sh
 	uint64_t vaddr = 0UL;
 	fd = shm_open(shm_path, O_RDWR, 0600);
 	if (fd < 0) {
-		VLOG(INFO, "%s <%s:%d> Failed to open shm_fd(%d).\n",
+		VLOG(ERR, "%s <%s:%d> Failed to open shm_fd(%d).\n",
 			FILE_TAG, __FUNCTION__, __LINE__, fd);
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		return (uint64_t)MAP_FAILED;
@@ -46,7 +46,7 @@ uint64_t vdi_mmap_instance_pool(const char *shm_path, uint32_t size, int32_t *sh
 	vaddr = (uint64_t)mmap(0, size, (int)((uint32_t)PROT_READ | (uint32_t)PROT_WRITE), MAP_SHARED, fd, 0);
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	if (vaddr == (uint64_t)MAP_FAILED) {
-		VLOG(INFO, "%s <%s:%d> Failed to mmap shm_fd(%d).\n",
+		VLOG(ERR, "%s <%s:%d> Failed to mmap shm_fd(%d).\n",
 			FILE_TAG, __FUNCTION__, __LINE__, fd);
 		close(fd);
 		return vaddr;

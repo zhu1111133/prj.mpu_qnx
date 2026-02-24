@@ -53,13 +53,13 @@ MCU Boot模块主要由SBL完成MCU镜像的加载和启动，以及由MCU镜像
 
 提供电源管理服务，主要包括如下四个模块：
 
-Scmi Service：MCU域内高优先级Task调用，给Main域提供Scmi服务，当Main域发起Scmi请求时，由该服务进行协议解析及处理。
+Scmi Service：MCU域内高优先级Task调用，给Acore提供Scmi服务，当Acore发起Scmi请求时，由该服务进行协议解析及处理。
 
 Pwr_State：MCU域内低优先级Task调用，完成各电源状态机过程流转。
 
 Pmic Drv：MCU域Pmic驱动，实现对芯片及外设的供电控制。
 
-Ipc：核间通信模块，MCU域Main域之间通过Ipc进行相互通讯。
+Ipc：核间通信模块，MCU域Acore之间通过Ipc进行相互通讯。
 
 * MCAL Configuration Tool
 

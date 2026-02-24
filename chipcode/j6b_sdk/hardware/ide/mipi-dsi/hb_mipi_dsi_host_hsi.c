@@ -80,11 +80,11 @@
 #define CONFIG_BY_DISPLAY_TIMING			(1U)
 
 #define mipi_dsi_set_field_val(rv, f, fv) {\
-	mipi_set_field_val(rv, (uint32_t)fv, mipi_dsi_host_fields[f].field_offset, mipi_dsi_host_fields[f].field_length);\
+	mipitx_set_field_val(rv, (uint32_t)fv, mipi_dsi_host_fields[f].field_offset, mipi_dsi_host_fields[f].field_length);\
 }
 
 #define mipi_dsi_get_field_val(v, f) \
-	mipi_get_field_val(v, mipi_dsi_host_fields[f].field_offset, mipi_dsi_host_fields[f].field_length)
+	mipitx_get_field_val(v, mipi_dsi_host_fields[f].field_offset, mipi_dsi_host_fields[f].field_length)
 
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
@@ -174,7 +174,7 @@ uint32_t mipi_dsi_read_reg(uint32_t id, void *regbase, enum mipi_dsi_host_reg_na
 		return 0;
 	}
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
-	return mipi_read_reg(regbase, mipi_dsi_host_regs[reg].offset);
+	return mipitx_read_reg(regbase, mipi_dsi_host_regs[reg].offset);
 }
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_02
 void mipi_dsi_write_reg(uint32_t id, void *regbase, enum mipi_dsi_host_reg_name reg, uint32_t value)
@@ -193,7 +193,7 @@ void mipi_dsi_write_reg(uint32_t id, void *regbase, enum mipi_dsi_host_reg_name 
 	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 	MIPI_DBG("[P%d]Set register [0x%x]: 0x%x\n", id, mipi_dsi_host_regs[reg].offset, value);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
-	mipi_write_reg(regbase, mipi_dsi_host_regs[reg].offset, value);
+	mipitx_write_reg(regbase, mipi_dsi_host_regs[reg].offset, value);
 }
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_02
 uint32_t mipi_dsi_read_field(uint32_t id, void *regbase, enum mipi_dsi_host_field_name field)
@@ -213,14 +213,14 @@ uint32_t mipi_dsi_read_field(uint32_t id, void *regbase, enum mipi_dsi_host_fiel
 	info = &mipi_dsi_host_fields[field];
 	osal_spin_lock(&dsi_io_lock);
 	switch (info->access) {
-		case ACC_WO:
-		case ACC_WC:
-		case ACC_NONE:
-		case ACC_MAX:
+		case REG_ACC_WO:
+		case REG_ACC_WC:
+		case REG_ACC_NONE:
+		case REG_ACC_MAX:
 			break;
 		default:
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
-			mipi_read_field(regbase, info->reg_offset, info->field_offset, info->field_length);
+			mipitx_read_field(regbase, info->reg_offset, info->field_offset, info->field_length);
 			break;
 	}
 	osal_spin_unlock(&dsi_io_lock);
@@ -247,10 +247,10 @@ void mipi_dsi_write_field(uint32_t id, void *regbase, enum mipi_dsi_host_field_n
 	info = &mipi_dsi_host_fields[field];
 	osal_spin_lock(&dsi_io_lock);
 	switch (info->access) {
-		case ACC_RO:
-		case ACC_RC:
-		case ACC_NONE:
-		case ACC_MAX:
+		case REG_ACC_RO:
+		case REG_ACC_RC:
+		case REG_ACC_NONE:
+		case REG_ACC_MAX:
 			break;
 		default:
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -260,7 +260,7 @@ void mipi_dsi_write_field(uint32_t id, void *regbase, enum mipi_dsi_host_field_n
 			MIPI_DBG("[P%d]Set register field [0x%x][%d:%d]: 0x%x\n", id,
 					info->reg_offset, info->field_offset + info->field_length - 1U, info->field_offset, field_value);
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
-			mipi_write_field(regbase, info->reg_offset, info->field_offset, info->field_length, field_value);
+			mipitx_write_field(regbase, info->reg_offset, info->field_offset, info->field_length, field_value);
 			break;
 	}
 	osal_spin_unlock(&dsi_io_lock);

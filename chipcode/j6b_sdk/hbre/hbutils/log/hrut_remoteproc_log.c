@@ -239,13 +239,13 @@ int32_t main(int32_t argc, char *argv[])
 #ifdef __QNX__
 		g_in_fd = open(g_nodename, O_RDONLY);
 		if (g_in_fd < 0) {
-			printf("ERR: open %s error %d\n", g_nodename, g_in_fd);
-			return g_in_fd;
+			printf("INFO: open %s again\n", g_nodename);
+			continue;
 		}
 #endif
 
 		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
-		lseek(g_in_fd, 0, SEEK_SET);
+		(void)lseek(g_in_fd, 0, SEEK_SET);
 		read_count = (int32_t)read(g_in_fd, read_log, READ_LOG_LEN);
 		if (read_count < 0) {
 			printf("ERR: read log %d\n", read_count);

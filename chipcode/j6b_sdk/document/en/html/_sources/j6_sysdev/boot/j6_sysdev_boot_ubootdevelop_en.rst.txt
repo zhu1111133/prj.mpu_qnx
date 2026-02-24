@@ -1,46 +1,46 @@
 U-Boot Development Manual
-==================================
+=============================
 
-J6X Boot Process
-----------------------------------
+J6X Boot Process Overview
+-----------------------------
 
-The J6X system software boot process includes the following components, as shown in the figure below:
+The J6X system software boot process consists of the following components, as shown in the figure below:
 
 |image1|
 
-U-Boot Function
-----------------------------------
+U-Boot Function Overview
+----------------------------
 
-In the boot flowchart, BL33 refers to the U-Boot component, which provides functions such as fault recovery, software download, and kernel loading and verification.
+In the boot flow diagram, U-Boot provides functions such as fault recovery, software downloading, and kernel loading and verification.
 
 Verified Boot
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~
 
-In the J6X BOOT software system, the verified boot function adopts the mature AVB2.0 solution from the Android platform. This solution is complete, mature, efficient, supports A/B partitions, and comes with a full set of tools.
+In the J6X BOOT software system, verified boot functionality adopts the mature Android platform AVB2.0 solution. This solution is comprehensive, mature, efficient, supports A/B partitioning, and comes with complete tools for use.
 
 Download
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~
 
-U-Boot must support firmware flashing over Ethernet. Currently, the solution uses the fastboot protocol via Ethernet.
+U-Boot needs to support firmware flashing over Ethernet. The current approach uses the fastboot protocol via Ethernet connection.
 
 |image2|
 
 
-U-Boot Development
-----------------------------------
+Introduction to U-Boot Development
+------------------------------------
 
-U-Boot Build and Packaging
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+U-Boot Compilation and Packaging
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-For development environment, refer to :doc:`Development Environment Preparation <../j6_sysdev_development_environment_en>`.
+For development environment setup, refer to: :doc:`Development Environment Preparation <../j6_sysdev_development_environment_en>`.
 
-For build environment setup, refer to :doc:`Building and Image Generation <../build/index>`
+For build environment setup, refer to: :doc:`Build and Generate Images <../build/index>`
 
-Reference build and packaging commands:
+Refer to the following commands for compilation and packaging:
 
 .. code:: text
 
-    # Initialize build-related environment variables.
+    # Initialize environment variables related to compilation
     user.name@hz-server-1:~/work/J6/soc$ source build_tools/Compiler/qnx800/qnxsdp-env.sh
     QNX_HOST=/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/host/linux/x86_64
     QNX_TARGET=/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/target/qnx
@@ -85,27 +85,27 @@ Reference build and packaging commands:
                     dir/            - Build all files in dir and below
                     dir/file.[ois]  - Build specified target only
 
-    #Compile U-Boot.
+    # Compile U-Boot
     bdm uboot
 
-    #Package the full image. After packaging, the image will be generated in $HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages.
+    # Package full image; after packaging, the image will be generated in $HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages
     cd $HR_TOP_DIR
     bd img disk
 
-    #Package U-Boot image. After packaging, the image will be generated in $HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages.
+    # Package U-Boot image; after packaging, the image will be generated in $HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages
     bd img uboot_a
     bd img uboot_b
 
 
 Network Debugging
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
 
-In the J6X system software, one of U-Boot’s primary functions is to flash images, which depends on the network. Therefore, network adaptation and debugging are key focuses during U-Boot development.
+In the J6X system software, one of the main functions in U-Boot—flashing images—relies on the network. Therefore, network adaptation and debugging are key concerns during U-Boot development.
 
 PHY Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^
 
-In PHY adaptation, aside from the PHY chip driver itself, the focus is placed on the PHY address and pin configuration under the GMAC node in the DTS, as shown below:
+For PHY-related adaptation, in addition to the PHY chip's own driver, the main focus should be on the PHY address and pin configuration under the gmac node in the DTS, as shown below:
 
 .. code:: bash
 
@@ -152,21 +152,22 @@ In PHY adaptation, aside from the PHY chip driver itself, the focus is placed on
 
 
 
-J6X Pin Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-During eMMC debugging, check whether the power supply voltage of the eMMC matches that of the J6X SDIO interface. Verify whether the PAD configuration voltage is consistent. If waveforms do not match expectations, you can adjust the drive strength of the corresponding J6X pins. Configuration file: $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-pinctrl.dtsi.
+J6X Pin Configuration
+^^^^^^^^^^^^^^^^^^^^^
+
+During eMMC debugging, it is necessary to verify whether the eMMC supply voltage matches the J6X SDIO interface supply voltage, check if the PAD configuration voltage is properly set, and adjust the driving capability of the corresponding J6X pins if the signal waveform does not meet expectations. This configuration can be done in $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-pinctrl.dtsi.
 
 |image5|
 
-Where the `low-power-enable` configures the pin group to 1.8V and the `low-power-disable` configures it to 3.3V. The `drive-strength` sets the drive capability to level 8.
+Here, low-power-enable indicates that the pin group is configured for 1.8V, while low-power-disable indicates the pin group is configured for 3.3V. drive-strength sets the driving capability of the pin group to level 8.
 
 
 
 Fix-link Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
 
-When J6X connects directly to the switch without going through a PHY chip, it is called fix-link mode. You can refer to the eth1 node configuration in the device tree at: $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-soc.dts. Example: 
+When J6X connects directly to a switch without going through a PHY chip, this is referred to as fix-link mode. Refer to the eth1 node configuration in the device tree $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-soc.dts, as shown below:
 
 .. code:: bash
 
@@ -185,53 +186,53 @@ When J6X connects directly to the switch without going through a PHY chip, it is
         };
     };
 
-Here, `speed = <1000>` indicates gigabit mode; `full-duplex` indicates full-duplex operation.
+Here, speed = <1000> indicates operation in Gigabit mode, and full-duplex indicates full-duplex operation mode.
+
 
 Common Debugging Methods
-------------------------------------------------------------
+------------------------
 
 Debug Log
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~
 
-The boot console can output errors and trace logs. However, by default, macros like `debug()`, `pr\_debug()` used by U-Boot do not output anything.
+The boot console can be used to output error and trace logs, but by default, macros such as debug() and pr\_debug() in U-Boot do not output any content.
 
-To enable these debug outputs in a specific `.c` file, define the `DEBUG` macro and change the `CONFIG\_LOGLEVEL` macro. Add the following three macro definitions before `#include`, or modify the Makefile of that `.c` file. Example:
+To enable these debug outputs in a specific .c file, you need to define the DEBUG macro and modify the CONFIG\_LOGLEVEL macro. Add the following three macro definitions before #include, or modify the Makefile of this .c file, as shown in the figure below:
 
 |image7|
 
 |image8|
 
-To enable debug output across all U-Boot source code files, add `CONFIG\_LOGLEVEL=8` to the $HR_TOP_DIR/uboot/configs/\*defconfig, and then add `KBUILD\_CFLAGS += -DDEBUG=1` to the top Makefile. Example:
+To enable debug output across all U-Boot source code, first add CONFIG\_LOGLEVEL=8 to $HR_TOP_DIR/uboot/configs/\*defconfig, then add KBUILD\_CFLAGS += -DDEBUG=1 to the top-level Makefile, as shown below:
 
 |image9|
 
 |image10|
 
 Common Commands
-~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~
 
 .. code:: bash
 
-    #Environment Variables
-    printenv #Print current environment variables.
-    setenv #Set environment variables.
-    editenv #Edit environment variables.
-    saveenv #Save environment variables.
-    #Network Settings
-    setenv ipaddr xx.xx.xx.xx #Set local IP.
-    setenv serverip xx.xx.xx.xx #Set server IP.
-    setenv ethaddr/eth1addr x.x.x.x.x.x #Set MAC address.
-    setenv netmask xx.xx.xx.xx #Set netmask.
-    setenv ethact ethernet@59110000/59120000 #Set target network interface.
-    #Add parameters to kernel cmdline.
+    #Environment variables related
+    printenv #Print current environment variables
+    setenv #Set environment variable
+    editenv #Edit environment variable
+    saveenv #Save environment variable
+    #Network related
+    setenv ipaddr xx.xx.xx.xx #Set local IP
+    setenv serverip xx.xx.xx.xx #Set server IP
+    setenv ethaddr/eth1addr x.x.x.x.x.x #Set MAC address
+    setenv netmask xx.xx.xx.xx #Set gateway
+    setenv ethact ethernet@59110000/59120000 #Set target network interface
+    #Add parameters to kernel cmdline
     setenv bootargs ${bootargs} <items to add>
-    #Enable kernel debug output.
+    #Enable kernel debug output
     setenv loglevel 10
     setenv console "ttyS1"
     setenv console "uart8250,mmio32,0x43B90000"
     #Others
-    fastboot udp #Flash image via network using fastboot.
-    fastboot 0   #Flash image via USB DFU tool using fastboot.
+    fastboot udp #Fastboot flash image over network
 
 .. |image1| image:: ./media_en/boot.drawio_qnx.png
    

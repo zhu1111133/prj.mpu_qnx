@@ -24,10 +24,11 @@
 #define MaxErrCodeCamCpel 119
 #define Err_Jiffies_Max 10
 
-#define MAX_FUSA_CNT_SIZE 10
+#define MAX_FUSA_CNT_SIZE 15
 #define FUSA_TIME_WINDOWS 90 //ms
 #define MASK_FUSA 1
 #define UNMASK_FUSA 2
+#define DIAG_SLEFCHECK_IRQ_NUM_THRESHOLD 3U
 
 struct errcode_info {
     uint16_t module_id;

@@ -118,7 +118,7 @@ steps:
     continueOnError: true
     displayName: "Check quality diff and create JIRA ticket based on result"
 
-  - template: ../../../sofa/jobs/utils/publish_artifacts.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
     parameters:
       artifact_name: quality_diff_${{ parameters.quality_artifact_name }}
       path: $(Build.Repository.LocalPath)/build/quality_diff_results

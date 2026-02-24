@@ -286,7 +286,8 @@ static uint32_t even_parity(uint32_t num)
 
 	return parity;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t lockstep_uio_init(struct hwlock_uio_info *uio_info)
 {
 	int32_t ret = 0;
@@ -350,7 +351,8 @@ static int32_t lockstep_uio_deinit(struct hwlock_uio_info *uio_info)
 
 	return 0;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t lockstep_uio_selfcheck(struct hwlock_uio_info *uio_info)
 {
 	int32_t ret = 0;
@@ -389,7 +391,8 @@ static int32_t lockstep_uio_selfcheck(struct hwlock_uio_info *uio_info)
 
 	return 0;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t lockstep_uio_clear(struct hwlock_uio_info *uio_info)
 {
 	int32_t ret = 0;
@@ -428,7 +431,8 @@ static int32_t lockstep_uio_clear(struct hwlock_uio_info *uio_info)
 
 	return 0;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t lockstep_uio_inject(struct hwlock_uio_info *uio_info)
 {
 	int32_t ret = 0;
@@ -832,7 +836,8 @@ static int32_t hwlock_uio_selfcheck(struct hwlock_uio_info *uio_info)
 
 	return ret;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hwlock_uio_clear(struct hwlock_uio_info *uio_info)
 {
 	int32_t ret = 0;
@@ -1065,6 +1070,8 @@ int32_t hwspinlock_stl_selfcheck(struct user_stl_func *stl_info)
 
 	return ret;
 }
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hwspinlock_stl_clear(struct user_stl_func *stl_info)
 {
@@ -1135,6 +1142,8 @@ int32_t hwspinlock_stl_inject(struct user_stl_func *stl_info)
 
 	return ret;
 }
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hwspinlock_stl_handle(struct user_stl_func *stl_info)
 {

@@ -65,7 +65,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.25.2. Integration Guide" href="power_management_2_integration_en.html" />
-    <link rel="prev" title="3.25. Power Management Manual" href="index.html" />
+    <link rel="prev" title="3.25. Power Management User Manual" href="index.html" />
   
    
 
@@ -161,8 +161,8 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.25. </span>Power Management Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.25. </span>Power Management User Manual</a></li>
       </ul>
     </div>
   </nav>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -414,7 +414,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -462,7 +462,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -474,6 +474,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -554,14 +561,13 @@
             
   <section id="introduction">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-power-management-power-management-0-introduction-en--page-root"><span class="section-number">3.25.1. </span>Introduction<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-power-management-power-management-0-introduction-en--page-root" title="Link to this heading">¶</a></h1>
-<p>This document aims to provide relevant information on power management, including API and integration guidance.</p>
-<p>The document focuses on introducing externally callable APIs and their functions, applicable to the Horizon J6X chip.</p>
-<p>The SCP mainly implements power management and some system control functions for the J6X chip, including:</p>
+<p>This user document aims to introduce power management related content, including API interface descriptions and system integration guidelines, applicable to the Horizon J6X chip platform. It focuses on externally callable APIs and their functionalities to help developers achieve efficient system integration.
+Specifically includes:</p>
 <ul class="simple">
-<li><p>pmu/clock/reset and other chip power-related register operations</p></li>
+<li><p>pmu/clock/reset and other chip power-related register operations.</p></li>
 <li><p>Main domain power management, including controlling main domain on/off/reboot/suspend/resume, etc.</p></li>
-<li><p>SCMI service implementation, communicating with the main domain and providing power-related control to the main domain</p></li>
-<li><p>Control of system reboot/shutdown/sleep/wake-up</p></li>
+<li><p>SCMI service implementation, Communicate with A-core and provide power-related control for the main domain.</p></li>
+<li><p>Control of system reboot/shutdown/sleep/wake-up.</p></li>
 </ul>
 <section id="scope">
 <h2 id="scope"><span class="section-number">3.25.1.1. </span>Scope<a class="headerlink" href="#scope" title="Link to this heading">¶</a></h2>
@@ -614,9 +620,9 @@
 <h2 id="limitations"><span class="section-number">3.25.1.3. </span>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h2>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>he hardware needs to be set to flash boot mode. Other modes, such as USB DFU mode, are not supported.</p>
+<p>The hardware needs to be set to flash boot mode. Other modes, such as serial mode, are not supported.</p>
 </div>
-<p>For power management details on the Acore side, refer to <span class="xref std std-doc">J6X Power States</span>.</p>
+<p>For power management details on the Acore side, refer to <a class="reference internal" href="../../../j6_sysdev/power/j6_sysdev_powerstate_qnx_en.html"><span class="doc">J6X Power States</span></a>.</p>
 </section>
 </section>
 
@@ -630,7 +636,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="3.25. Power Management Manual"
+            <a href="index.html" title="3.25. Power Management User Manual"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -639,7 +645,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.25. </span>Power Management Manual </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.25. </span>Power Management User Manual </span>
               </div>
             </a>
           
@@ -667,7 +673,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

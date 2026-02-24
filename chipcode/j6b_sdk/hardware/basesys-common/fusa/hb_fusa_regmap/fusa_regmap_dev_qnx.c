@@ -35,7 +35,8 @@ int32_t  hobot_fusa_regmap_init(void) {
 	ret = qnx_drv_register_ops(&os_fusa_regmap.diag_cdev, os_fusa_regmap.name, 0, &hobot_regmap_dev_fops);
 	if (ret) {
 		osal_pr_err("Failed Register char device %s, ret = %d", os_fusa_regmap.name, ret);
+		return ret;
 	}
-
-    return ret;
+    osal_pr_info("hobot fusa regmap init done\n");
+    return 0;
 }

@@ -139,6 +139,7 @@ int main(int argc, char **argv)
 		}
 		addr = argv[num];
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+		//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS] ## violation reason SYSSW_V_4.14_01
 		if (check_mac_para(addr, strlen(addr))) {
 			printf("Error: invalid MAC value %s !\n", addr);
 			help();

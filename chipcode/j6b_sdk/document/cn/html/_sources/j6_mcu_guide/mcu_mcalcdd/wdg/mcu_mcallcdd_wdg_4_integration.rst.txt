@@ -25,9 +25,9 @@
 .. image:: media/Wdg_PublishInfo.png
     :align: center
 
-- 多核场景下，用户将需要用到的WDG instance模块添加到工程中，对每个instance的配置开启绑核选项。
+- 多核场景下，用户将需要使用的WDG instance模块添加到工程中，用户需为每个instance的配置开启绑核选项。
 
-- 绑核开启之后，不同instance配置CoreId需要参考： :doc:`Resource/EcuC/Os用户手册 <../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration>`。
+- 绑核开启之后，不同instance配置CoreId需要参考： :doc:`集成指导 <../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration>`。
 
 .. image:: media/Wdg_Multicore.png
     :align: center
@@ -36,7 +36,7 @@
 初始化和调度
 ---------------------------------------------------------------------
 WDG使用初始化函数进行初始化，不涉及调度。
-Wdgx_Init函数即为Wdg_Init标准接口在不同instance上的表现形式。
+Wdgx_Init函数是Wdg_Init标准接口在不同instance上的表现形式。
 
 如下序列图来自AUTOSAR_SWS_WatchdogDriver.pdf。
 
@@ -146,11 +146,11 @@ EB配置WdgEnableFlushByself开启
 ***************************************************************************************************
 WDG Api仅运行WDG本身的硬件功能。
 
-1. WDG的硬件timeout实际的设置值不是连续的，可选值如下3、6、13、26、52、104、209、419、838、1677、3355、6710、13421、26843、53687和107375。
+1. WDG的硬件timeout实际的设置值不是连续的，可选值如下：3、6、13、26、52、104、209、419、838、1677、3355、6710、13421、26843、53687和107375 （以ms为单位）。
 
-2. Wdgx_SetTriggerCondition可设置0~65535中的任意值，实际生效的时间为第一个大于等于设置值的可选值。如：
+2. Wdgx_SetTriggerCondition可设置0~65535中的任意值，实际生效的超时值为第一个大于等于设置值的可选值。如：
 
- * Wdgx_SetTriggerCondition(50)，则实际设置的超时时间为52ms。
+ * Wdgx_SetTriggerCondition(50)则实际设置的超时时间为52ms。
 
  * Wdgx_SetTriggerCondition(0)的语义为不触发硬件喂狗, Wdgx_SetTriggerCondition(50)的语义为设置WDG的硬件timeout为52ms，并且触发一次硬件喂狗。
 

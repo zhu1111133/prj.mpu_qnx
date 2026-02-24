@@ -54,7 +54,7 @@ struct hobot_lpwm_ins *lpwm_ins_ptr(uint32_t i_id)
  */
 static osal_timer_fn_ret_t swtig_timer_func(void *data)
 {
-//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_02
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_02 SYSSW_V_11.5_02
 	osal_timer_t *hrt = (osal_timer_t *)data;
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
@@ -303,7 +303,7 @@ static int32_t lpwm_platform_init(struct platform_device *pdev, struct hobot_lpw
 	lpwm->base = devm_ioremap_resource(&pdev->dev, lpwm_res);
 	if (IS_ERR(lpwm->base)) {
 		vio_err("%s Ioremap resource failed\n", __func__);
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		return PTR_ERR(lpwm->base);
 	}
 
@@ -542,11 +542,11 @@ static int lpwm_chip_cdev_create(struct hobot_lpwm_ins *lpwm)
 	ret = alloc_chrdev_region(&lpwm_cdev->devt, 0, 1, lpwm_cdev->name);
 	if (ret < 0) {
 		vio_err("[lpwm%d]%s Alloc chrdev region fail, ret-%d\n", lpwm->dev_idx, __func__, ret);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 		goto err_free;
 	} else {
 		lpwm_cdev->major = MAJOR(lpwm_cdev->devt);
-		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason SYSSW_V_10.4_01
 		lpwm_cdev->minor = MINOR(lpwm_cdev->devt);
 	}
 
@@ -556,7 +556,7 @@ static int lpwm_chip_cdev_create(struct hobot_lpwm_ins *lpwm)
 	ret = cdev_add(&lpwm_cdev->chip_cdev, lpwm_cdev->devt, 1);
 	if (ret) {
 		vio_err("[lpwm%d]%s Add cdev fail, ret-%d\n", lpwm->dev_idx, __func__, ret);
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason 15_1_violation
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
 		goto err_unregister;
 	}
 
@@ -564,7 +564,7 @@ static int lpwm_chip_cdev_create(struct hobot_lpwm_ins *lpwm)
 			     lpwm_cdev->devt, NULL, lpwm_cdev->name);
 	if (IS_ERR(devf)) {
 		vio_err("[lpwm%d]%s Device create fail\n", lpwm->dev_idx, __func__);
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		ret = PTR_ERR(devf);
 //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_del;

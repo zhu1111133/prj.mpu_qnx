@@ -267,6 +267,10 @@
             </nav>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#use-mtd-command-to-flash" class="md-nav__link">4.2.2. Use <cite>mtd</cite> Command to Flash</a>
+        </li>
+        <li class="md-nav__item"><a href="#use-dd-command-to-flash" class="md-nav__link">4.2.3. Use dd Command to Flash</a>
         </li></ul>
             </nav>
         </li>
@@ -293,6 +297,20 @@
     
     
       <a href="#fastboot" class="md-nav__link">4.2.1. Fastboot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#use-mtd-command-to-flash" class="md-nav__link">4.2.2. Use <cite>mtd</cite> Command to Flash</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#use-dd-command-to-flash" class="md-nav__link">4.2.3. Use dd Command to Flash</a>
       
     
     </li></ul>
@@ -366,7 +384,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -404,6 +422,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -432,6 +471,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -518,6 +564,10 @@
             </nav>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#use-mtd-command-to-flash" class="md-nav__link">4.2.2. Use <cite>mtd</cite> Command to Flash</a>
+        </li>
+        <li class="md-nav__item"><a href="#use-dd-command-to-flash" class="md-nav__link">4.2.3. Use dd Command to Flash</a>
         </li></ul>
             </nav>
         </li>
@@ -541,7 +591,7 @@
 </section>
 </section>
 <section id="flashing-methods">
-<h1 id="flashing-methods"><span class="section-number">4.2. </span>Flashing Methods<a class="headerlink" href="#flashing-methods" title="Link to this heading">¶</a></h1>
+<span id="download-config"></span><h1 id="flashing-methods"><span class="section-number">4.2. </span>Flashing Methods<a class="headerlink" href="#flashing-methods" title="Link to this heading">¶</a></h1>
 <section id="fastboot">
 <span id="section-fastboot"></span><h2 id="fastboot"><span class="section-number">4.2.1. </span>Fastboot<a class="headerlink" href="#fastboot" title="Link to this heading">¶</a></h2>
 <p>All the above storage media can be flashed using the <cite>fastboot</cite> command.</p>
@@ -564,10 +614,10 @@
 <section id="switch-flash-media">
 <h3 id="switch-flash-media"><span class="section-number">4.2.1.3. </span>Switch Flash Media<a class="headerlink" href="#switch-flash-media" title="Link to this heading">¶</a></h3>
 <p>J6X fastboot supports flashing both eMMC and Nor Flash. Use the following commands on host to switch:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># emmc</span>
-fastboot<span class="w"> </span>oem<span class="w"> </span>interface:blk
-<span class="c1"># nor flash</span>
-fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># emmc
+fastboot oem interface:blk
+# nor flash
+fastboot oem interface:mtd
 </pre></div>
 </div>
 </section>
@@ -580,10 +630,23 @@ fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
 </section>
 <section id="flash-all">
 <h3 id="flash-all"><span class="section-number">4.2.1.5. </span>Flash All<a class="headerlink" href="#flash-all" title="Link to this heading">¶</a></h3>
-<p>After building the J6X source code (refer to <a class="reference internal" href="../build/j6_sysdev_build_qnx_en.html"><span class="doc">Build and Generate Images</span></a>), all files and scripts needed for fastboot flashing will be located in: $HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages.</p>
+<p>After building the J6X source code (refer to <a class="reference internal" href="../build/index.html"><span class="doc">Build and Generate Images</span></a>), all files and scripts needed for fastboot flashing will be located in: $HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages.</p>
 <p>Once the board enters flash mode, flashing can begin.</p>
 <p>On host, run:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="n">flash_all</span><span class="o">.</span><span class="n">sh</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># If the board's UFS is empty or requires partition changes, the following commands are needed to pre-update the partition table image</span>
+<span class="n">fastboot</span> <span class="n">oem</span> <span class="n">interface</span><span class="p">:</span><span class="n">ram</span>
+<span class="n">fastboot</span> <span class="n">flash</span> <span class="mh">0x90000000</span> <span class="n">gpt_main_ufs</span><span class="o">.</span><span class="n">img</span>
+<span class="n">fastboot</span> <span class="n">oem</span> <span class="n">runcommand</span><span class="p">:</span><span class="n">scsi</span> <span class="n">write</span> <span class="mh">0x90000000</span> <span class="mh">0x0</span> <span class="mh">0x1000</span>
+<span class="n">fastboot</span> <span class="n">oem</span> <span class="n">runcommand</span><span class="p">:</span><span class="n">scsi</span> <span class="n">scan</span>
+<span class="n">fastboot</span> <span class="n">oem</span> <span class="n">runcommand</span><span class="p">:</span><span class="n">scsi</span> <span class="n">part</span>
+<span class="c1"># If the board's eMMC is empty or requires partition changes, the following commands are needed to pre-update the partition table image</span>
+<span class="n">fastboot</span> <span class="n">oem</span> <span class="n">interface</span><span class="p">:</span><span class="n">ram</span>
+<span class="n">fastboot</span> <span class="n">flash</span> <span class="mh">0x90000000</span> <span class="n">gpt_main</span><span class="o">.</span><span class="n">img</span>
+<span class="n">fastboot</span> <span class="n">oem</span> <span class="n">runcommand</span><span class="p">:</span><span class="n">mmc</span> <span class="n">write</span> <span class="mh">0x90000000</span> <span class="mh">0x0</span> <span class="mh">0x1000</span>
+<span class="n">fastboot</span> <span class="n">oem</span> <span class="n">runcommand</span><span class="p">:</span><span class="n">mmc</span> <span class="n">rescan</span>
+<span class="n">fastboot</span> <span class="n">oem</span> <span class="n">runcommand</span><span class="p">:</span><span class="n">mmc</span> <span class="n">part</span>
+<span class="c1"># Execute the following script to completely flash the image</span>
+<span class="o">./</span><span class="n">flash_all</span><span class="o">.</span><span class="n">sh</span>
 </pre></div>
 </div>
 </section>
@@ -604,17 +667,84 @@ fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
 </section>
 </section>
 </section>
+<section id="use-mtd-command-to-flash">
+<h2 id="use-mtd-command-to-flash"><span class="section-number">4.2.2. </span>Use <cite>mtd</cite> Command to Flash<a class="headerlink" href="#use-mtd-command-to-flash" title="Link to this heading">¶</a></h2>
+<p>This method is also applicable when U-Boot networking is not available during bring-up.</p>
+<p>Run the <cite>mtd list</cite> command in U-Boot allows you to view the current system partition information. As the partition table may be adjusted in the future, the output of this command is not shown here.</p>
+<p>The usage of the <cite>mtd</cite> command can be learned by the user and is not elaborated on here.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mtd --help
+mtd - MTD utils
+
+Usage:
+mtd - generic operations on memory technology devices
+
+mtd list
+mtd read[.raw][.oob]                  &lt;name&gt; &lt;addr&gt; [&lt;off&gt; [&lt;size&gt;]]
+mtd dump[.raw][.oob]                  &lt;name&gt;        [&lt;off&gt; [&lt;size&gt;]]
+mtd write[.raw][.oob][.dontskipff]    &lt;name&gt; &lt;addr&gt; [&lt;off&gt; [&lt;size&gt;]]
+mtd erase[.dontskipbad]               &lt;name&gt;        [&lt;off&gt; [&lt;size&gt;]]
+
+Specific functions:
+mtd bad                               &lt;name&gt;
+
+With:
+   &lt;name&gt;: NAND partition/chip name (or corresponding DM device name or OF path)
+   &lt;addr&gt;: user address from/to which data will be retrieved/stored
+   &lt;off&gt;: offset in &lt;name&gt; in bytes (default: start of the part)
+      * must be block-aligned for erase
+      * must be page-aligned otherwise
+   &lt;size&gt;: length of the operation in bytes (default: the entire device)
+      * must be a multiple of a block for erase
+      * must be a multiple of a page otherwise (special case: default is a page with dump)
+
+The .dontskipff option forces writing empty pages, don't use it if unsure.
+</pre></div>
+</div>
+</section>
+<section id="use-dd-command-to-flash">
+<span id="section-dd"></span><h2 id="use-dd-command-to-flash"><span class="section-number">4.2.3. </span>Use dd Command to Flash<a class="headerlink" href="#use-dd-command-to-flash" title="Link to this heading">¶</a></h2>
+<p id="section-load-image">Enter the kernel command line:</p>
+<ol class="arabic simple">
+<li><p>Download the partition image to the file system, e.g., <cite>/userdata/image.img</cite>.</p></li>
+<li><p>View partition information via <cite>ls /userdata/block/platform/by-name/</cite> to find the corresponding device node.</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:/# ls /userdata/block/platform/by-name/
+HB_APDP      app_a         fpt           optee_a    system_verity_a
+HSM_FW       app_b         hb_vspiflash  optee_b    system_verity_b
+HSM_FW_bak   app_param     keyimage      ota        uboot_a
+HSM_RCA      backhaul      keyimage_bak  quickboot  uboot_b
+HSM_RCA_bak  basesystem_a  keystorage    recovery   ubootenv
+MCU_a        basesystem_b  log           scp_a      userdata
+MCU_b        bl31_a        map           scp_b      vbmeta_a
+SBL          bl31_b        middleware_a  spl_a      vbmeta_b
+SBL_bak      boot_a        middleware_b  spl_b      veeprom
+acore_cfg_a  boot_b        minidump      system_a
+acore_cfg_b  flashcmd      misc          system_b
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>Use the <cite>dd</cite> command to write <cite>app.img</cite> to the app_a partition.</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dd if=/userdata/app.img of=/userdata/block/platform/by-name/app_a oflag=direct bs=1M
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If flashing a Nor Flash partition, do <strong>not</strong> use <cite>oflag=direct</cite> in the kernel. See <a class="reference internal" href="../storage/flash/index.html"><span class="doc">Virtual XSPI-NOR Flash User Guide</span></a> for more information.</p>
+</div>
+</section>
 </section>
 <section id="image-version-retrieval">
 <h1 id="image-version-retrieval"><span class="section-number">4.3. </span>Image Version Retrieval<a class="headerlink" href="#image-version-retrieval" title="Link to this heading">¶</a></h1>
 <p>To retrieve a specific image version, run the following command in the kernel command line:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Release</span> <span class="n">version</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">version</span>
-<span class="n">SDK</span> <span class="n">version</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">hb_sdk_version</span>
-<span class="n">SPL</span> <span class="n">version</span><span class="p">:</span> <span class="n">strings</span> <span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">mtd12</span> <span class="o">|</span> <span class="n">grep</span> <span class="s2">"U-Boot SPL"</span>
-<span class="n">OPTEE</span> <span class="n">version</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">proc</span><span class="o">/</span><span class="n">version_optee</span>
-<span class="n">UBOOT</span> <span class="n">version</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">proc</span><span class="o">/</span><span class="n">bootloader_log</span> <span class="o">|</span> <span class="n">grep</span> <span class="n">U</span><span class="o">-</span><span class="n">Boot</span> <span class="o">|</span> <span class="n">head</span> <span class="o">-</span><span class="n">n</span> <span class="mi">1</span>
-<span class="n">BPU</span> <span class="n">version</span><span class="p">,</span> <span class="n">check</span> <span class="n">after</span> <span class="n">BPU</span> <span class="n">boots</span> <span class="n">using</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">system</span><span class="o">/</span><span class="n">bpu</span><span class="o">/</span><span class="n">bpu0</span><span class="o">/</span><span class="n">fw_version</span>
-<span class="n">VDSP</span> <span class="n">version</span><span class="p">,</span> <span class="n">check</span> <span class="n">after</span> <span class="n">VDSP</span> <span class="n">boots</span> <span class="n">using</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">class</span><span class="o">/</span><span class="n">remoteproc</span><span class="o">/</span><span class="n">remoteproc1</span><span class="o">/</span><span class="n">version</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Release version: cat /etc/version
+SDK version: cat /etc/hb_sdk_version
+SPL version: strings /dev/mtd12 | grep "U-Boot SPL"
+OPTEE version: cat /proc/version_optee
+UBOOT version: cat /proc/bootloader_log | grep U-Boot | head -n 1
+BPU version, check after BPU boots using: cat /sys/devices/system/bpu/bpu0/fw_version
+VDSP version, check after VDSP boots using: cat /sys/class/remoteproc/remoteproc1/version
+BL31 version: cat /proc/bl31_debug/version
 </pre></div>
 </div>
 </section>
@@ -666,7 +796,7 @@ fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

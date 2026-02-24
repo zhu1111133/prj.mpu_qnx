@@ -1,18 +1,26 @@
 import sys
 import os
+import configparser
+import logging
+from enum import Enum
+from getpass import getpass
+from env_bootstrap import ensure_customer_base_dir_interactive
+from kms_logging import setup_logging
+
 import ecupki_proxy as proxy
 import kms_lib.kms.pbdp_proxy as proxy1
 import kms_lib.logging.logging_util as log
 from kms_lib.kms.kms_exceptions import KmsError, KmsLoginError
-from enum import Enum
-from getpass import getpass
-import configparser
+
+ensure_customer_base_dir_interactive()
+setup_logging()
+logger = logging.getLogger(__name__)
 
 current_file_path = os.path.abspath(__file__)
 for _ in range(6):
     current_file_path = os.path.dirname(current_file_path)
 prj_root_dir=current_file_path
-print(f"kms_sign_tool1 prj_root_dir: {prj_root_dir}")
+logger.info("kms keyderive prj_root_dir=%s", prj_root_dir)
 
 class Key_use_case_id(str, Enum):
     """Supported Key  Id."""
@@ -24,39 +32,36 @@ class Key_use_case_id(str, Enum):
 
 
 def get_key_values(section):
-    # # RB_CUSTOMER_NAME_L = os.getenv('HR_BASE_BOARD_TYPE')
-    # # RB_CUSTOMER_NAME = os.getenv('RB_CUSTOMER_NAME')
-    # RB_CUSTOMER_NAME = 'entrytrim'
-    # RB_CUSTOMER_NAME_L = 'platform_qnx'
-    # if RB_CUSTOMER_NAME_L is not None:
-    #     if RB_CUSTOMER_NAME_L == 'entrytrim':
-    #         if RB_CUSTOMER_NAME is not None:
-    #             RB_CUSTOMER_NAME_L = RB_CUSTOMER_NAME
-    #         else:
-    #             RB_CUSTOMER_NAME_L = 'Nissan'
-    #     print(f"RB_CUSTOMER_NAME: {RB_CUSTOMER_NAME_L}")
-    #     if RB_CUSTOMER_NAME_L.endswith('_qnx'):
-    #         rb_customer_folder = RB_CUSTOMER_NAME_L[:-4]
-    #     else:
-    #         rb_customer_folder = RB_CUSTOMER_NAME_L
-    # else:
-    #     print("No customer specified when copying ser flash pub key")
-    #     sys.exit(1)
-    
-    file_path = os.path.join(prj_root_dir, "ws", "system", "security", "kms", "platform", "kms_dummykey.cfg")
-    print(f"key cfg file is: {file_path}")
-    if not os.path.exists(file_path):
-        raise FileNotFoundError(f"The file '{file_path}' does not exist.")
-    config = configparser.ConfigParser()
+    file_path = os.getenv("KMS_KEY_CFG_PATH")
+    if not file_path:
+        logger.error("KMS_KEY_CFG_PATH not set")
+        raise EnvironmentError("KMS_KEY_CFG_PATH environment variable not set")
 
+    logger.debug("Using key config file: %s", file_path)
+
+    if not os.path.exists(file_path):
+        logger.error("Key config file not found: %s", file_path)
+        raise FileNotFoundError(file_path)
+
+    config = configparser.ConfigParser()
     config.read(file_path)
 
-    if section in config:
-        return dict(config[section])
-    else:
-        raise KeyError(f"Section '{section}' not found in the configuration file.")
+    if section not in config:
+        logger.error("Missing section [%s] in key config", section)
+        raise KeyError(section)
 
-def do_key_deriving_kms(key_use_case_id:Key_use_case_id):
+    return dict(config[section])
+
+def _resolve_pin() -> str:
+    smcard_cfg = get_key_values("smartcard_info")
+    return smcard_cfg["smartcard_pw"]
+
+def _derived_key_length_from_env(default_len: int) -> int:
+    if os.getenv("PART_MISC_ENC_MODE") == "fips":
+        return 32
+    return default_len
+
+def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
     key_hex = None
     smart_card_pin = ""
     #print("start key driving")

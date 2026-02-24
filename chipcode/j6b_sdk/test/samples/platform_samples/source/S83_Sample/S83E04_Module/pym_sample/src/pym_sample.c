@@ -133,12 +133,21 @@ int read_yuv420_file(const char *filename, char *addr0, char *addr1, uint32_t y_
 
 	buffer = (char *)malloc(y_size + y_size / 2);
 
+	if (buffer == NULL) {
+		fclose(Fd);
+		pym_print_err("malloc buffer fail\n");
+		return -1;
+	}
 	if (fread(buffer, 1, y_size, Fd) != y_size) {
+		free(buffer);
+		fclose(Fd);
 		pym_print_err("read bin(%s) to addr fail #1\n", filename);
 		return -1;
 	}
 
 	if (fread(buffer + y_size, 1, y_size / 2, Fd) != y_size / 2) {
+		free(buffer);
+		fclose(Fd);
 		pym_print_err("read bin(%s) to addr fail #2\n", filename);
 		return -1;
 	}
@@ -147,11 +156,9 @@ int read_yuv420_file(const char *filename, char *addr0, char *addr1, uint32_t y_
 	memcpy(addr1, buffer + y_size, y_size / 2);
 
 	fflush(Fd);
+	fclose(Fd);
 
-	if (Fd)
-		fclose(Fd);
-	if (buffer)
-		free(buffer);
+	free(buffer);
 
 	pym_print_dbg("(%s):file read(%s), size(%d)\n", __func__, filename, y_size);
 	return 0;
@@ -382,7 +389,7 @@ int main(int argc, char *argv[])
         }
 
 		pipe_id[id] = id;
-		ret = pthread_create(&thid[id], NULL, pym_feedback_worker_thread,
+		(void)pthread_create(&thid[id], NULL, pym_feedback_worker_thread,
 				     (void *)(&pipe_id[id]));
 
 		pym_print_dbg("pipe(%d)Test pym work thread---running.\n", id);

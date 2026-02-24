@@ -46,7 +46,7 @@
   
   
   
-    <title>1.9.2. Inter-core Communication IPCFHAL Interface</title>
+    <title>1.10.2. Inter-core Communication IPCFHAL Interface</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
@@ -64,8 +64,8 @@
     <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="2. Media Interface" href="../../media_api/index.html" />
-    <link rel="prev" title="1.9.1. Inter-core Communication RPMSG Interface" href="inter-core_communication_rpmsg_interface_en.html" />
+    <link rel="next" title="1.11. Diagnostic API" href="../api_basic_diagnosis_en.html" />
+    <link rel="prev" title="1.10.1. Inter-core Communication RPMSG Interface" href="inter-core_communication_rpmsg_interface_en.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 1.9.2. Inter-core Communication IPCFHAL Interface </span>
+          <span class="md-header-nav__topic"> 1.10.2. Inter-core Communication IPCFHAL Interface </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -162,7 +162,7 @@
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X Platform Underlying Software Interface Manual</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">1. </span>Basic Interface</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1.9. </span>IPC API Introduction</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1.10. </span>IPC API</a></li>
       </ul>
     </div>
   </nav>
@@ -253,7 +253,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../api_basic_VDSP_en.html" class="md-nav__link">1.3. VDSP</a>
+      <a href="../api_basic_VDSP_en.html" class="md-nav__link">1.3. VDSP API</a>
       
     
     </li>
@@ -281,26 +281,33 @@
     <li class="md-nav__item">
     
     
-      <a href="../api_basic_powerctl_en.html" class="md-nav__link">1.7. Powerctl Introduction</a>
+      <a href="../api_basic_boardinfo_en.html" class="md-nav__link">1.7. Boardinfo API Introduction</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../api_basic_timesynchal_en.html" class="md-nav__link">1.8. TimesyncHal</a>
+      <a href="../api_basic_powerctl_en.html" class="md-nav__link">1.8. Powerctl Introduction</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">1.9. IPC API Introduction</a>
+      <a href="../api_basic_timesynchal_en.html" class="md-nav__link">1.9. TimesyncHal API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1.10. IPC API</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
-      <a href="inter-core_communication_rpmsg_interface_en.html" class="md-nav__link">1.9.1. Inter-core Communication RPMSG Interface</a>
+      <a href="inter-core_communication_rpmsg_interface_en.html" class="md-nav__link">1.10.1. Inter-core Communication RPMSG Interface</a>
       
     
     </li>
@@ -308,51 +315,51 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.9.2. Inter-core Communication IPCFHAL Interface </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.10.2. Inter-core Communication IPCFHAL Interface </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">1.9.2. Inter-core Communication IPCFHAL Interface</a>
+      <a href="#" class="md-nav__link md-nav__link--active">1.10.2. Inter-core Communication IPCFHAL Interface</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-ipcf-inter-core-communication-ipcfhal-interface-en--page-root" class="md-nav__link">1.9.2. Inter-core Communication IPCFHAL Interface</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-ipcf-inter-core-communication-ipcfhal-interface-en--page-root" class="md-nav__link">1.10.2. Inter-core Communication IPCFHAL Interface</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#inter-core-communication-ipcfhal-header-file-and-library" class="md-nav__link">1.9.2.1. Inter-core Communication IPCFHAL - Header File and Library</a>
+        <li class="md-nav__item"><a href="#inter-core-communication-ipcfhal-header-file-and-library" class="md-nav__link">1.10.2.1. Inter-core Communication IPCFHAL - Header File and Library</a>
         </li>
-        <li class="md-nav__item"><a href="#inter-core-communication-ipcfhal-api-return-values" class="md-nav__link">1.9.2.2. Inter-core Communication IPCFHAL - API Return Values</a>
+        <li class="md-nav__item"><a href="#inter-core-communication-ipcfhal-api-return-values" class="md-nav__link">1.10.2.2. Inter-core Communication IPCFHAL - API Return Values</a>
         </li>
-        <li class="md-nav__item"><a href="#inter-core-communication-ipcfhal-api-acore-side" class="md-nav__link">1.9.2.3. Inter-core Communication IPCFHAL API (Acore side)</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#inter-core-communication-ipcfhal-api-acore-side" class="md-nav__link">1.10.2.3. Inter-core Communication IPCFHAL API (Acore side)</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hb-ipcfhal-init" class="md-nav__link">1.9.2.3.1. hb_ipcfhal_init</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-init" class="md-nav__link">1.10.2.3.1. hb_ipcfhal_init</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-getchan-byjson" class="md-nav__link">1.9.2.3.2. hb_ipcfhal_getchan_byjson</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-getchan-byjson" class="md-nav__link">1.10.2.3.2. hb_ipcfhal_getchan_byjson</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-config" class="md-nav__link">1.9.2.3.3. hb_ipcfhal_config</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-config" class="md-nav__link">1.10.2.3.3. hb_ipcfhal_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-send" class="md-nav__link">1.9.2.3.4. hb_ipcfhal_send</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-send" class="md-nav__link">1.10.2.3.4. hb_ipcfhal_send</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-recv" class="md-nav__link">1.9.2.3.5. hb_ipcfhal_recv</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-recv" class="md-nav__link">1.10.2.3.5. hb_ipcfhal_recv</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-deinit" class="md-nav__link">1.9.2.3.6. hb_ipcfhal_deinit</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-deinit" class="md-nav__link">1.10.2.3.6. hb_ipcfhal_deinit</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-trans-err" class="md-nav__link">1.9.2.3.7. hb_ipcfhal_trans_err</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-trans-err" class="md-nav__link">1.10.2.3.7. hb_ipcfhal_trans_err</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-get-version" class="md-nav__link">1.9.2.3.8. hb_ipcfhal_get_version</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-get-version" class="md-nav__link">1.10.2.3.8. hb_ipcfhal_get_version</a>
         </li>
-        <li class="md-nav__item"><a href="#horizonhal-ipcf-init" class="md-nav__link">1.9.2.3.9. HorizonHal_IPCF_Init</a>
+        <li class="md-nav__item"><a href="#horizonhal-ipcf-init" class="md-nav__link">1.10.2.3.9. HorizonHal_IPCF_Init</a>
         </li>
-        <li class="md-nav__item"><a href="#horizonhal-ipcf-getchannelbyjson" class="md-nav__link">1.9.2.3.10. HorizonHal_IPCF_GetChannelbyJson</a>
+        <li class="md-nav__item"><a href="#horizonhal-ipcf-getchannelbyjson" class="md-nav__link">1.10.2.3.10. HorizonHal_IPCF_GetChannelbyJson</a>
         </li>
-        <li class="md-nav__item"><a href="#horizonhal-ipcf-config" class="md-nav__link">1.9.2.3.11. HorizonHal_IPCF_Config</a>
+        <li class="md-nav__item"><a href="#horizonhal-ipcf-config" class="md-nav__link">1.10.2.3.11. HorizonHal_IPCF_Config</a>
         </li>
-        <li class="md-nav__item"><a href="#horizonhal-ipcf-send" class="md-nav__link">1.9.2.3.12. HorizonHal_IPCF_Send</a>
+        <li class="md-nav__item"><a href="#horizonhal-ipcf-send" class="md-nav__link">1.10.2.3.12. HorizonHal_IPCF_Send</a>
         </li>
-        <li class="md-nav__item"><a href="#horizonhal-ipcf-recv" class="md-nav__link">1.9.2.3.13. HorizonHal_IPCF_Recv</a>
+        <li class="md-nav__item"><a href="#horizonhal-ipcf-recv" class="md-nav__link">1.10.2.3.13. HorizonHal_IPCF_Recv</a>
         </li>
-        <li class="md-nav__item"><a href="#horizonhal-ipcf-deinit" class="md-nav__link">1.9.2.3.14. HorizonHal_IPCF_Deinit</a>
+        <li class="md-nav__item"><a href="#horizonhal-ipcf-deinit" class="md-nav__link">1.10.2.3.14. HorizonHal_IPCF_Deinit</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-request-channel-tovdsp" class="md-nav__link">1.9.2.3.15. hb_ipcfhal_request_channel_tovdsp</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-request-channel-tovdsp" class="md-nav__link">1.10.2.3.15. hb_ipcfhal_request_channel_tovdsp</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -364,6 +371,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../api_basic_diagnosis_en.html" class="md-nav__link">1.11. Diagnostic API</a>
+      
+    
     </li></ul>
     
     </li>
@@ -374,6 +388,13 @@
       
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      
     
     </li>
     <li class="md-nav__item">
@@ -432,43 +453,43 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-ipcf-inter-core-communication-ipcfhal-interface-en--page-root" class="md-nav__link">1.9.2. Inter-core Communication IPCFHAL Interface</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-ipcf-inter-core-communication-ipcfhal-interface-en--page-root" class="md-nav__link">1.10.2. Inter-core Communication IPCFHAL Interface</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#inter-core-communication-ipcfhal-header-file-and-library" class="md-nav__link">1.9.2.1. Inter-core Communication IPCFHAL - Header File and Library</a>
+        <li class="md-nav__item"><a href="#inter-core-communication-ipcfhal-header-file-and-library" class="md-nav__link">1.10.2.1. Inter-core Communication IPCFHAL - Header File and Library</a>
         </li>
-        <li class="md-nav__item"><a href="#inter-core-communication-ipcfhal-api-return-values" class="md-nav__link">1.9.2.2. Inter-core Communication IPCFHAL - API Return Values</a>
+        <li class="md-nav__item"><a href="#inter-core-communication-ipcfhal-api-return-values" class="md-nav__link">1.10.2.2. Inter-core Communication IPCFHAL - API Return Values</a>
         </li>
-        <li class="md-nav__item"><a href="#inter-core-communication-ipcfhal-api-acore-side" class="md-nav__link">1.9.2.3. Inter-core Communication IPCFHAL API (Acore side)</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#inter-core-communication-ipcfhal-api-acore-side" class="md-nav__link">1.10.2.3. Inter-core Communication IPCFHAL API (Acore side)</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hb-ipcfhal-init" class="md-nav__link">1.9.2.3.1. hb_ipcfhal_init</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-init" class="md-nav__link">1.10.2.3.1. hb_ipcfhal_init</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-getchan-byjson" class="md-nav__link">1.9.2.3.2. hb_ipcfhal_getchan_byjson</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-getchan-byjson" class="md-nav__link">1.10.2.3.2. hb_ipcfhal_getchan_byjson</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-config" class="md-nav__link">1.9.2.3.3. hb_ipcfhal_config</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-config" class="md-nav__link">1.10.2.3.3. hb_ipcfhal_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-send" class="md-nav__link">1.9.2.3.4. hb_ipcfhal_send</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-send" class="md-nav__link">1.10.2.3.4. hb_ipcfhal_send</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-recv" class="md-nav__link">1.9.2.3.5. hb_ipcfhal_recv</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-recv" class="md-nav__link">1.10.2.3.5. hb_ipcfhal_recv</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-deinit" class="md-nav__link">1.9.2.3.6. hb_ipcfhal_deinit</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-deinit" class="md-nav__link">1.10.2.3.6. hb_ipcfhal_deinit</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-trans-err" class="md-nav__link">1.9.2.3.7. hb_ipcfhal_trans_err</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-trans-err" class="md-nav__link">1.10.2.3.7. hb_ipcfhal_trans_err</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-get-version" class="md-nav__link">1.9.2.3.8. hb_ipcfhal_get_version</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-get-version" class="md-nav__link">1.10.2.3.8. hb_ipcfhal_get_version</a>
         </li>
-        <li class="md-nav__item"><a href="#horizonhal-ipcf-init" class="md-nav__link">1.9.2.3.9. HorizonHal_IPCF_Init</a>
+        <li class="md-nav__item"><a href="#horizonhal-ipcf-init" class="md-nav__link">1.10.2.3.9. HorizonHal_IPCF_Init</a>
         </li>
-        <li class="md-nav__item"><a href="#horizonhal-ipcf-getchannelbyjson" class="md-nav__link">1.9.2.3.10. HorizonHal_IPCF_GetChannelbyJson</a>
+        <li class="md-nav__item"><a href="#horizonhal-ipcf-getchannelbyjson" class="md-nav__link">1.10.2.3.10. HorizonHal_IPCF_GetChannelbyJson</a>
         </li>
-        <li class="md-nav__item"><a href="#horizonhal-ipcf-config" class="md-nav__link">1.9.2.3.11. HorizonHal_IPCF_Config</a>
+        <li class="md-nav__item"><a href="#horizonhal-ipcf-config" class="md-nav__link">1.10.2.3.11. HorizonHal_IPCF_Config</a>
         </li>
-        <li class="md-nav__item"><a href="#horizonhal-ipcf-send" class="md-nav__link">1.9.2.3.12. HorizonHal_IPCF_Send</a>
+        <li class="md-nav__item"><a href="#horizonhal-ipcf-send" class="md-nav__link">1.10.2.3.12. HorizonHal_IPCF_Send</a>
         </li>
-        <li class="md-nav__item"><a href="#horizonhal-ipcf-recv" class="md-nav__link">1.9.2.3.13. HorizonHal_IPCF_Recv</a>
+        <li class="md-nav__item"><a href="#horizonhal-ipcf-recv" class="md-nav__link">1.10.2.3.13. HorizonHal_IPCF_Recv</a>
         </li>
-        <li class="md-nav__item"><a href="#horizonhal-ipcf-deinit" class="md-nav__link">1.9.2.3.14. HorizonHal_IPCF_Deinit</a>
+        <li class="md-nav__item"><a href="#horizonhal-ipcf-deinit" class="md-nav__link">1.10.2.3.14. HorizonHal_IPCF_Deinit</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-ipcfhal-request-channel-tovdsp" class="md-nav__link">1.9.2.3.15. hb_ipcfhal_request_channel_tovdsp</a>
+        <li class="md-nav__item"><a href="#hb-ipcfhal-request-channel-tovdsp" class="md-nav__link">1.10.2.3.15. hb_ipcfhal_request_channel_tovdsp</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -484,9 +505,9 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="inter-core-communication-ipcfhal-interface">
-<h1 id="api-basic-api-api-basic-ipcf-inter-core-communication-ipcfhal-interface-en--page-root"><span class="section-number">1.9.2. </span>Inter-core Communication IPCFHAL Interface<a class="headerlink" href="#api-basic-api-api-basic-ipcf-inter-core-communication-ipcfhal-interface-en--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="api-basic-api-api-basic-ipcf-inter-core-communication-ipcfhal-interface-en--page-root"><span class="section-number">1.10.2. </span>Inter-core Communication IPCFHAL Interface<a class="headerlink" href="#api-basic-api-api-basic-ipcf-inter-core-communication-ipcfhal-interface-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="inter-core-communication-ipcfhal-header-file-and-library">
-<h2 id="inter-core-communication-ipcfhal-header-file-and-library"><span class="section-number">1.9.2.1. </span>Inter-core Communication IPCFHAL - Header File and Library<a class="headerlink" href="#inter-core-communication-ipcfhal-header-file-and-library" title="Link to this heading">¶</a></h2>
+<h2 id="inter-core-communication-ipcfhal-header-file-and-library"><span class="section-number">1.10.2.1. </span>Inter-core Communication IPCFHAL - Header File and Library<a class="headerlink" href="#inter-core-communication-ipcfhal-header-file-and-library" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p>VDSP side</p>
 <p>Header file: hb_ipcfhal_interface.h ipcf_hal_errno.h</p>
@@ -499,7 +520,7 @@
 </ul>
 </section>
 <section id="inter-core-communication-ipcfhal-api-return-values">
-<span id="ipchal-api-return"></span><h2 id="inter-core-communication-ipcfhal-api-return-values"><span class="section-number">1.9.2.2. </span>Inter-core Communication IPCFHAL - API Return Values<a class="headerlink" href="#inter-core-communication-ipcfhal-api-return-values" title="Link to this heading">¶</a></h2>
+<span id="ipchal-api-return"></span><h2 id="inter-core-communication-ipcfhal-api-return-values"><span class="section-number">1.10.2.2. </span>Inter-core Communication IPCFHAL - API Return Values<a class="headerlink" href="#inter-core-communication-ipcfhal-api-return-values" title="Link to this heading">¶</a></h2>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define IPCF_HAL_E_OK                   0</span><span class="cm">/**&lt; General OK*/</span>
 <span class="cp">#define IPCF_HAL_E_NOK                  1</span><span class="cm">/**&lt; General Not OK*/</span>
 <span class="cp">#define IPCF_HAL_E_CONFIG_FAIL          2</span><span class="cm">/**&lt; Config fail*/</span>
@@ -520,9 +541,9 @@
 <p>API return values are negative values of the above macro definitions.</p>
 </section>
 <section id="inter-core-communication-ipcfhal-api-acore-side">
-<h2 id="inter-core-communication-ipcfhal-api-acore-side"><span class="section-number">1.9.2.3. </span>Inter-core Communication IPCFHAL API (Acore side)<a class="headerlink" href="#inter-core-communication-ipcfhal-api-acore-side" title="Link to this heading">¶</a></h2>
+<h2 id="inter-core-communication-ipcfhal-api-acore-side"><span class="section-number">1.10.2.3. </span>Inter-core Communication IPCFHAL API (Acore side)<a class="headerlink" href="#inter-core-communication-ipcfhal-api-acore-side" title="Link to this heading">¶</a></h2>
 <section id="hb-ipcfhal-init">
-<h3 id="hb-ipcfhal-init"><span class="section-number">1.9.2.3.1. </span>hb_ipcfhal_init<a class="headerlink" href="#hb-ipcfhal-init" title="Link to this heading">¶</a></h3>
+<h3 id="hb-ipcfhal-init"><span class="section-number">1.10.2.3.1. </span>hb_ipcfhal_init<a class="headerlink" href="#hb-ipcfhal-init" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_init(ipcfhal_chan_t</span> <span class="pre">*channel);</span></code></p>
 <p>[Parameter Description]</p>
@@ -531,8 +552,8 @@
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
-<li><p>Success: 0.</p></li>
-<li><p>Failure: !0, Refer to <a class="reference internal" href="#ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
+<li><p>success: =0.</p></li>
+<li><p>Failure: !=0, Refer to <a class="reference internal" href="#ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Initialize the IPCFHAL.</p>
@@ -808,7 +829,7 @@
 </div>
 </section>
 <section id="hb-ipcfhal-getchan-byjson">
-<h3 id="hb-ipcfhal-getchan-byjson"><span class="section-number">1.9.2.3.2. </span>hb_ipcfhal_getchan_byjson<a class="headerlink" href="#hb-ipcfhal-getchan-byjson" title="Link to this heading">¶</a></h3>
+<h3 id="hb-ipcfhal-getchan-byjson"><span class="section-number">1.10.2.3.2. </span>hb_ipcfhal_getchan_byjson<a class="headerlink" href="#hb-ipcfhal-getchan-byjson" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_getchan_byjson(const</span> <span class="pre">char</span> <span class="pre">*name,</span> <span class="pre">ipcfhal_chan_t</span> <span class="pre">*channel,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*json_file);</span></code></p>
 <p>[Parameter Description]</p>
@@ -828,7 +849,7 @@
 <p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_ipcfhal_init IPCFHAL Initialization</span></a>.</p>
 </section>
 <section id="hb-ipcfhal-config">
-<h3 id="hb-ipcfhal-config"><span class="section-number">1.9.2.3.3. </span>hb_ipcfhal_config<a class="headerlink" href="#hb-ipcfhal-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-ipcfhal-config"><span class="section-number">1.10.2.3.3. </span>hb_ipcfhal_config<a class="headerlink" href="#hb-ipcfhal-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_config(ipcfhal_chan_t</span> <span class="pre">*channel);</span></code></p>
 <p>[Parameter Description]</p>
@@ -846,7 +867,7 @@
 <p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_ipcfhal_init IPCFHAL Initialization</span></a>.</p>
 </section>
 <section id="hb-ipcfhal-send">
-<h3 id="hb-ipcfhal-send"><span class="section-number">1.9.2.3.4. </span>hb_ipcfhal_send<a class="headerlink" href="#hb-ipcfhal-send" title="Link to this heading">¶</a></h3>
+<h3 id="hb-ipcfhal-send"><span class="section-number">1.10.2.3.4. </span>hb_ipcfhal_send<a class="headerlink" href="#hb-ipcfhal-send" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_send(const</span> <span class="pre">uint8_t</span> <span class="pre">*data,</span> <span class="pre">uint32_t</span> <span class="pre">length,</span> <span class="pre">ipcfhal_chan_t</span> <span class="pre">*channel);</span></code></p>
 <p>[Parameter Description]</p>
@@ -866,7 +887,7 @@
 <p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_ipcfhal_init IPCFHAL Initialization</span></a>.</p>
 </section>
 <section id="hb-ipcfhal-recv">
-<h3 id="hb-ipcfhal-recv"><span class="section-number">1.9.2.3.5. </span>hb_ipcfhal_recv<a class="headerlink" href="#hb-ipcfhal-recv" title="Link to this heading">¶</a></h3>
+<h3 id="hb-ipcfhal-recv"><span class="section-number">1.10.2.3.5. </span>hb_ipcfhal_recv<a class="headerlink" href="#hb-ipcfhal-recv" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_recv(uint8_t</span> <span class="pre">*data,</span> <span class="pre">uint32_t</span> <span class="pre">length,</span> <span class="pre">int32_t</span> <span class="pre">timeout,</span> <span class="pre">ipcfhal_chan_t</span> <span class="pre">*channel);</span></code></p>
 <p>[Parameter Description]</p>
@@ -887,7 +908,7 @@
 <p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_ipcfhal_init IPCFHAL Initialization</span></a>.</p>
 </section>
 <section id="hb-ipcfhal-deinit">
-<h3 id="hb-ipcfhal-deinit"><span class="section-number">1.9.2.3.6. </span>hb_ipcfhal_deinit<a class="headerlink" href="#hb-ipcfhal-deinit" title="Link to this heading">¶</a></h3>
+<h3 id="hb-ipcfhal-deinit"><span class="section-number">1.10.2.3.6. </span>hb_ipcfhal_deinit<a class="headerlink" href="#hb-ipcfhal-deinit" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_deinit(ipcfhal_chan_t</span> <span class="pre">*channel);</span></code></p>
 <p>[Parameter Description]</p>
@@ -896,8 +917,8 @@
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
-<li><p>Success: 0.</p></li>
-<li><p>Failure: !0, Refer to <a class="reference internal" href="#ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
+<li><p>success: =0.</p></li>
+<li><p>Failure: !=0, Refer to <a class="reference internal" href="#ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Deinitialize the IPCFHAL.</p>
@@ -905,7 +926,7 @@
 <p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_ipcfhal_init IPCFHAL Initialization</span></a>.</p>
 </section>
 <section id="hb-ipcfhal-trans-err">
-<h3 id="hb-ipcfhal-trans-err"><span class="section-number">1.9.2.3.7. </span>hb_ipcfhal_trans_err<a class="headerlink" href="#hb-ipcfhal-trans-err" title="Link to this heading">¶</a></h3>
+<h3 id="hb-ipcfhal-trans-err"><span class="section-number">1.10.2.3.7. </span>hb_ipcfhal_trans_err<a class="headerlink" href="#hb-ipcfhal-trans-err" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_trans_err(int32_t</span> <span class="pre">err_code,</span> <span class="pre">char</span> <span class="pre">**err_str);</span></code></p>
 <p>[Parameter Description]</p>
@@ -915,8 +936,8 @@
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
-<li><p>Success: 0.</p></li>
-<li><p>Failure: !0, Refer to <a class="reference internal" href="#ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
+<li><p>success: =0.</p></li>
+<li><p>Failure: !=0, Refer to <a class="reference internal" href="#ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Convert IPCFHAL error code into an error string.</p>
@@ -924,7 +945,7 @@
 <p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_ipcfhal_init IPCFHAL Initialization</span></a>.</p>
 </section>
 <section id="hb-ipcfhal-get-version">
-<h3 id="hb-ipcfhal-get-version"><span class="section-number">1.9.2.3.8. </span>hb_ipcfhal_get_version<a class="headerlink" href="#hb-ipcfhal-get-version" title="Link to this heading">¶</a></h3>
+<h3 id="hb-ipcfhal-get-version"><span class="section-number">1.10.2.3.8. </span>hb_ipcfhal_get_version<a class="headerlink" href="#hb-ipcfhal-get-version" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_get_version(uint32_t</span> <span class="pre">*major,</span> <span class="pre">uint32_t</span> <span class="pre">*minor,</span> <span class="pre">uint32_t</span> <span class="pre">*patch);</span></code></p>
 <p>[Parameter Description]</p>
@@ -935,8 +956,8 @@
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
-<li><p>Success: 0.</p></li>
-<li><p>Failure: !0, Refer to <a class="reference internal" href="#ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
+<li><p>success: =0.</p></li>
+<li><p>Failure: !=0, Refer to <a class="reference internal" href="#ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Get the version of the IPCFHAL library.</p>
@@ -944,7 +965,7 @@
 <p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_ipcfhal_init IPCFHAL Initialization</span></a>.</p>
 </section>
 <section id="horizonhal-ipcf-init">
-<h3 id="horizonhal-ipcf-init"><span class="section-number">1.9.2.3.9. </span>HorizonHal_IPCF_Init<a class="headerlink" href="#horizonhal-ipcf-init" title="Link to this heading">¶</a></h3>
+<h3 id="horizonhal-ipcf-init"><span class="section-number">1.10.2.3.9. </span>HorizonHal_IPCF_Init<a class="headerlink" href="#horizonhal-ipcf-init" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">HorizonHal_IPCF_Init(IPCFHAL_Channel</span> <span class="pre">*channel);</span></code></p>
 <p>[Parameter Description]</p>
@@ -953,8 +974,8 @@
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
-<li><p>Success: 0.</p></li>
-<li><p>Failure: !0, Refer to <a class="reference internal" href="#ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
+<li><p>success: =0.</p></li>
+<li><p>Failure: !=0, Refer to <a class="reference internal" href="#ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Initialize IPCF HorizonHal.</p>
@@ -1218,7 +1239,7 @@
 </div>
 </section>
 <section id="horizonhal-ipcf-getchannelbyjson">
-<h3 id="horizonhal-ipcf-getchannelbyjson"><span class="section-number">1.9.2.3.10. </span>HorizonHal_IPCF_GetChannelbyJson<a class="headerlink" href="#horizonhal-ipcf-getchannelbyjson" title="Link to this heading">¶</a></h3>
+<h3 id="horizonhal-ipcf-getchannelbyjson"><span class="section-number">1.10.2.3.10. </span>HorizonHal_IPCF_GetChannelbyJson<a class="headerlink" href="#horizonhal-ipcf-getchannelbyjson" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">HorizonHal_IPCF_GetChannelbyJson(const</span> <span class="pre">char</span> <span class="pre">*name,</span> <span class="pre">IPCFHAL_Channel</span> <span class="pre">*channel,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*json_file);</span></code></p>
 <p>[Parameter Description]</p>
@@ -1238,7 +1259,7 @@
 <p>Refer to <a class="reference internal" href="#hb-ipcf-horizonhal-init"><span class="std std-ref">HorizonHal_IPCF_Init IPCF HorizonHal Initialization</span></a>.</p>
 </section>
 <section id="horizonhal-ipcf-config">
-<h3 id="horizonhal-ipcf-config"><span class="section-number">1.9.2.3.11. </span>HorizonHal_IPCF_Config<a class="headerlink" href="#horizonhal-ipcf-config" title="Link to this heading">¶</a></h3>
+<h3 id="horizonhal-ipcf-config"><span class="section-number">1.10.2.3.11. </span>HorizonHal_IPCF_Config<a class="headerlink" href="#horizonhal-ipcf-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">HorizonHal_IPCF_Config(IPCFHAL_Channel</span> <span class="pre">*channel);</span></code></p>
 <p>[Parameter Description]</p>
@@ -1256,7 +1277,7 @@
 <p>Refer to <a class="reference internal" href="#hb-ipcf-horizonhal-init"><span class="std std-ref">HorizonHal_IPCF_Init IPCF HorizonHal Initialization</span></a>.</p>
 </section>
 <section id="horizonhal-ipcf-send">
-<h3 id="horizonhal-ipcf-send"><span class="section-number">1.9.2.3.12. </span>HorizonHal_IPCF_Send<a class="headerlink" href="#horizonhal-ipcf-send" title="Link to this heading">¶</a></h3>
+<h3 id="horizonhal-ipcf-send"><span class="section-number">1.10.2.3.12. </span>HorizonHal_IPCF_Send<a class="headerlink" href="#horizonhal-ipcf-send" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">HorizonHal_IPCF_Send(const</span> <span class="pre">uint8_t</span> <span class="pre">*data,</span> <span class="pre">uint32_t</span> <span class="pre">length,</span> <span class="pre">IPCFHAL_Channel</span> <span class="pre">*channel);</span></code></p>
 <p>[Parameter Description]</p>
@@ -1276,7 +1297,7 @@
 <p>Refer to <a class="reference internal" href="#hb-ipcf-horizonhal-init"><span class="std std-ref">HorizonHal_IPCF_Init IPCF HorizonHal Initialization</span></a>.</p>
 </section>
 <section id="horizonhal-ipcf-recv">
-<h3 id="horizonhal-ipcf-recv"><span class="section-number">1.9.2.3.13. </span>HorizonHal_IPCF_Recv<a class="headerlink" href="#horizonhal-ipcf-recv" title="Link to this heading">¶</a></h3>
+<h3 id="horizonhal-ipcf-recv"><span class="section-number">1.10.2.3.13. </span>HorizonHal_IPCF_Recv<a class="headerlink" href="#horizonhal-ipcf-recv" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">HorizonHal_IPCF_Recv(uint8_t</span> <span class="pre">*data,</span> <span class="pre">uint32_t</span> <span class="pre">length,</span> <span class="pre">int32_t</span> <span class="pre">timeout,</span> <span class="pre">IPCFHAL_Channel</span> <span class="pre">*channel);</span></code></p>
 <p>[Parameter Description]</p>
@@ -1297,7 +1318,7 @@
 <p>Refer to <a class="reference internal" href="#hb-ipcf-horizonhal-init"><span class="std std-ref">HorizonHal_IPCF_Init IPCF HorizonHal Initialization</span></a>.</p>
 </section>
 <section id="horizonhal-ipcf-deinit">
-<h3 id="horizonhal-ipcf-deinit"><span class="section-number">1.9.2.3.14. </span>HorizonHal_IPCF_Deinit<a class="headerlink" href="#horizonhal-ipcf-deinit" title="Link to this heading">¶</a></h3>
+<h3 id="horizonhal-ipcf-deinit"><span class="section-number">1.10.2.3.14. </span>HorizonHal_IPCF_Deinit<a class="headerlink" href="#horizonhal-ipcf-deinit" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">HorizonHal_IPCF_Deinit(IPCFHAL_Channel</span> <span class="pre">*channel);</span></code></p>
 <p>[Parameter Description]</p>
@@ -1306,8 +1327,8 @@
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
-<li><p>Success: 0.</p></li>
-<li><p>Failure: !0, Refer to <a class="reference internal" href="#ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
+<li><p>success: =0.</p></li>
+<li><p>Failure: !=0, Refer to <a class="reference internal" href="#ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Deinitialize IPCF HorizonHal.</p>
@@ -1315,7 +1336,7 @@
 <p>Refer to <a class="reference internal" href="#hb-ipcf-horizonhal-init"><span class="std std-ref">HorizonHal_IPCF_Init IPCF HorizonHal Initialization</span></a>.</p>
 </section>
 <section id="hb-ipcfhal-request-channel-tovdsp">
-<h3 id="hb-ipcfhal-request-channel-tovdsp"><span class="section-number">1.9.2.3.15. </span>hb_ipcfhal_request_channel_tovdsp<a class="headerlink" href="#hb-ipcfhal-request-channel-tovdsp" title="Link to this heading">¶</a></h3>
+<h3 id="hb-ipcfhal-request-channel-tovdsp"><span class="section-number">1.10.2.3.15. </span>hb_ipcfhal_request_channel_tovdsp<a class="headerlink" href="#hb-ipcfhal-request-channel-tovdsp" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_request_channel_tovdsp(int32_t</span> <span class="pre">dsp_id,</span> <span class="pre">ipcfhal_chan_t</span> <span class="pre">*channel);</span></code></p>
 <p>[Parameter Description]</p>
@@ -1360,7 +1381,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="inter-core_communication_rpmsg_interface_en.html" title="1.9.1. Inter-core Communication RPMSG Interface"
+            <a href="inter-core_communication_rpmsg_interface_en.html" title="1.10.1. Inter-core Communication RPMSG Interface"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -1369,17 +1390,17 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.9.1. </span>Inter-core Communication RPMSG Interface </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.10.1. </span>Inter-core Communication RPMSG Interface </span>
               </div>
             </a>
           
           
-            <a href="../../media_api/index.html" title="2. Media Interface"
+            <a href="../api_basic_diagnosis_en.html" title="1.11. Diagnostic API"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">2. </span>Media Interface </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.11. </span>Diagnostic API </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -1397,7 +1418,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

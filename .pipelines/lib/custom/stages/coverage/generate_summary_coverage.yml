@@ -40,7 +40,7 @@ stages:
     - coverage_${{ variant.name }}
   # condition: succeeded()
   variables:
-    - template: ../../../../vars/global_variables.yml
+    - template: /.pipelines/vars/global_variables.yml
 
   jobs:
     - job: generate_summary_coverage_reports
@@ -52,6 +52,6 @@ stages:
 
       steps:
       - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-      - template: ../../jobs/coverage/generate_summary_coverage.yml
+      - template: /.pipelines/lib/custom/jobs/coverage/generate_summary_coverage.yml
         parameters:
           VARIANTS: ${{ parameters.VARIANTS }}

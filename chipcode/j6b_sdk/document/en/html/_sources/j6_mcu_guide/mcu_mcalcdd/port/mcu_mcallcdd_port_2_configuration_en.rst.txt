@@ -1903,7 +1903,7 @@ Parameter: PortPowerGroup12
 | **Dependency**   | None                                         |     |                     |
 +------------------+----------------------------------------------+-----+---------------------+
 
-Container: CommonPublishedInfomation
+Container: CommonPublishedInformation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Ar Release Major Version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

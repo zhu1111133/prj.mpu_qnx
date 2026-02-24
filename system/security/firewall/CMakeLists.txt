@@ -17,6 +17,10 @@ if(NOT DEFINED CUSTOMER_VARIANT OR CUSTOMER_VARIANT STREQUAL "")
     set(CUSTOMER_VARIANT "ppj_fvg4")  # Default to ppj_fvg4
 endif()
 
+#setting QNX install path for firewall activation file
+set(QNX_INSTALL_PATH "$ENV{HR_TOP_DIR}/install/etc/init.d")
+set(FIREWALL_ACTIVATION_FILE "${CMAKE_CURRENT_SOURCE_DIR}/firewall.sh")
+
 message(STATUS "Security firewall config for QNX - Customer: ${CUSTOMER_VARIANT}")
 
 # Determine which firewall configuration to use based on customer
@@ -51,6 +55,15 @@ elseif(CUSTOMER_VARIANT STREQUAL "cpj_isuzu")
         message(STATUS "Customer firewall not found for ${CUSTOMER_VARIANT}, using platform firewall")
         add_subdirectory(platform)
     endif()
+elseif(CUSTOMER_VARIANT STREQUAL "cpj_byd")
+    # Check if customer-specific firewall exists
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/customer/cpj_byd/CMakeLists.txt")
+        message(STATUS "Using customer-specific firewall configuration for ${CUSTOMER_VARIANT}")
+        add_subdirectory(customer/cpj_byd)
+    else()
+        message(STATUS "Customer firewall not found for ${CUSTOMER_VARIANT}, using platform firewall")
+        add_subdirectory(platform)
+    endif()
 elseif(CUSTOMER_VARIANT STREQUAL "cpj_ghac")
     # Check if customer-specific firewall exists
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/customer/cpj_ghac/CMakeLists.txt")
@@ -60,6 +73,33 @@ elseif(CUSTOMER_VARIANT STREQUAL "cpj_ghac")
         message(STATUS "Customer firewall not found for ${CUSTOMER_VARIANT}, using platform firewall")
         add_subdirectory(platform)
     endif()
+elseif(CUSTOMER_VARIANT STREQUAL "cpj_gwm")
+    # Check if customer-specific firewall exists
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/customer/cpj_gwm/CMakeLists.txt")
+        message(STATUS "Using customer-specific firewall configuration for ${CUSTOMER_VARIANT}")
+        add_subdirectory(customer/cpj_gwm)
+    else()
+        message(STATUS "Customer firewall not found for ${CUSTOMER_VARIANT}, using platform firewall")
+        add_subdirectory(platform)
+    endif()
+elseif(CUSTOMER_VARIANT STREQUAL "cpj_jetour")
+    # Check if customer-specific firewall exists
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/customer/cpj_jetour/CMakeLists.txt")
+        message(STATUS "Using customer-specific firewall configuration for ${CUSTOMER_VARIANT}")
+        add_subdirectory(customer/cpj_jetour)
+    else()
+        message(STATUS "Customer firewall not found for ${CUSTOMER_VARIANT}, using platform firewall")
+        add_subdirectory(platform)
+    endif()
+elseif(CUSTOMER_VARIANT STREQUAL "cpj_chery")
+    # Check if customer-specific firewall exists
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/customer/cpj_chery/CMakeLists.txt")
+        message(STATUS "Using customer-specific firewall configuration for ${CUSTOMER_VARIANT}")
+        add_subdirectory(customer/cpj_chery)
+    else()
+        message(STATUS "Customer firewall not found for ${CUSTOMER_VARIANT}, using platform firewall")
+        add_subdirectory(platform)
+    endif()    
 else()
     # Generic customer handling
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/customer/${CUSTOMER_VARIANT}/CMakeLists.txt")
@@ -70,3 +110,9 @@ else()
         add_subdirectory(platform)
     endif()
 endif()
+
+add_custom_target(
+    copy_firewall_activation_shell ALL
+    COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_ACTIVATION_FILE} ${QNX_INSTALL_PATH}/firewall.sh
+    COMMENT "Copying firewall.sh to ${QNX_INSTALL_PATH}/firewall.sh"
+)

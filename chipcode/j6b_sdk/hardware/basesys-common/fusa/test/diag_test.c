@@ -371,6 +371,46 @@ static int32_t diag_stl_inject_cb(void *dev, struct diag_cb_info* cb_info)
     return 0;
 }
 
+
+static int32_t diag_stl_clear_irq_strom(void *dev, struct diag_cb_info* cb_info)
+{
+    struct fchm_info finfo;
+    uint32_t value;
+
+    finfo.fchm_err_code = cb_info->fchm_err.fchm_err_code;
+    finfo.fchm_id = cb_info->fchm_err.fchm_id;
+    finfo.fchm_fault_sequence = cb_info->fchm_err.fchm_fault_sequence;
+    osal_pr_info("[%s, %d] magic1_id:%d, magic2_id:%d\n", __func__, __LINE__,
+            finfo.fchm_id, finfo.fchm_err_code);
+    if (finfo.fchm_err_code == 2) {
+        value = l2_fchm_clear_ncf_debug_port(finfo.fchm_id);
+        if (value != 0) {
+            osal_pr_info("[%s, %d]clear error failed! magic1_id:%d, magic2_id:%d, value:%d\n",
+                __func__, __LINE__, finfo.fchm_id, finfo.fchm_err_code, value);
+            return -1;
+        }
+        osal_pr_info("[%s, %d]clear error success! magic1_id:%d, magic2_id:%d\n",
+            __func__, __LINE__, finfo.fchm_id, finfo.fchm_err_code);
+        diag_fchm_detect_storm_judge(finfo.fchm_id, finfo.fchm_err_code, FCHM_INT_ON);
+    }
+    return 1;
+}
+
+static int32_t diag_stl_selfcheck_irq_strom(void *dev, struct diag_cb_info* cb_info)
+{
+    uint16_t fchm_id;
+
+    osal_pr_info("begin diag_stl_selfcheck_irq_strom\n");
+
+    fchm_id = 1;
+    for (int32_t i = 0; i < 10; i++) {
+        l2_fchm_ncf_debug_port(fchm_id);
+    }
+    osal_msleep(100);
+    return 0;
+}
+
+
 static int32_t diag_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
 {
     uint16_t fchm_id;
@@ -420,13 +460,44 @@ static int32_t diag_stl_periodic_check_cb(void *dev, struct diag_cb_info* cb_inf
     return 0;
 }
 
+static int32_t diag_test_selfcheck_irq_storm(void)
+{
+    struct diag_fusa_register *register_info = NULL;
+    int32_t ret;
+
+    (void)diag_set_stl_location(ModuleId_AcoreDiag0, KERNEL_SPACE_STL);
+    register_info = (struct diag_fusa_register *)osal_kzalloc((size_t)sizeof(struct diag_fusa_register),
+        OSAL_KMALLOC_KERNEL);
+    register_info->module_id = ModuleId_AcoreDiag0;
+    register_info->fusa_handler_cb = diag_stl_fusa_handler_cb;
+    register_info->inject_cb = diag_stl_inject_cb;
+    register_info->selfcheck_cb = diag_stl_selfcheck_irq_strom;
+    register_info->clear_cb = diag_stl_clear_irq_strom;
+    register_info->periodic_check_cb = diag_stl_periodic_check_cb;
+    ret = diag_fusa_func_register(register_info);
+    if (ret) {
+        osal_pr_err("diag_fusa_func_register fail, ret:%d.\n", ret);
+        osal_kfree(register_info);
+        register_info = NULL;
+        return ret;
+    }
+    osal_msleep(10);
+    osal_pr_info("diag selfcheck irq strom done, start unregister\n");
+    diag_fusa_func_unregister(ModuleId_AcoreDiag0);
+    osal_pr_info("diag_test_selfcheck_irq_storm done.\n");
+    osal_kfree(register_info);
+    register_info = NULL;
+
+    return ret;
+}
+
 static int32_t diag_register_test(void)
 {
     struct diag_fusa_register *register_info = NULL;
     int32_t ret;
 
     (void)diag_set_stl_location(ModuleId_AcoreDiag0, KERNEL_SPACE_STL);
-    register_info = (struct diag_fusa_register *)osal_kmalloc((size_t)sizeof(struct diag_fusa_register),
+    register_info = (struct diag_fusa_register *)osal_kzalloc((size_t)sizeof(struct diag_fusa_register),
         OSAL_KMALLOC_KERNEL);
     register_info->module_id = ModuleId_AcoreDiag0;
     register_info->fusa_handler_cb = diag_stl_fusa_handler_cb;
@@ -1464,6 +1535,24 @@ static ssize_t diag_store(struct kobject *kobj, struct kobj_attribute *attr, con
                 break;
             }
             osal_pr_info("DIAG_TEST(92) failed!\n");
+            break;
+        // diag register selfcheck irq-strom test
+        case 93:
+            ret = diag_test_selfcheck_irq_storm();
+            if (ret != 0) {
+                osal_pr_info("DIAG_TEST(93) failed!\n");
+                break;
+            }
+            osal_pr_info("DIAG_TEST(93) succ!\n");
+            break;
+        // Trigger an unregistered interrupt
+        case 94:
+            ret = l2_fchm_ncf_debug_port(1);
+            if (ret != 0) {
+                osal_pr_info("DIAG_TEST(94) failed!\n");
+                break;
+            }
+            osal_pr_info("DIAG_TEST(94) succ!\n");
             break;
         case 100:
             osal_pr_info("unregister diag test!!\n");

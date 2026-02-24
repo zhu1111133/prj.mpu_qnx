@@ -24,7 +24,7 @@
 #include "hobot_vdsp.h"
 #include "hobot_vdsp_qnx.h"
 
-#define VDSP_RM_ATTR_MAX_MSG_SIZE  (2048)
+#define VDSP_RM_ATTR_MAX_MSG_SIZE  (4120)
 
 #if defined pr_fmt
 #undef pr_fmt
@@ -105,6 +105,10 @@ struct vdsp_ocb_data {
 	struct file filp;
 	struct vdsp_dev *vdsp_dev;
 };
+
+struct vdsp_file_open_pdata;
+
+extern uint32_t vdsp_get_cid_from_open_pdata(struct vdsp_file_open_pdata *open_pdata);
 
 static struct smmu_client* vdsp_smmu_client_create()
 {
@@ -368,6 +372,39 @@ static int32_t vdsp_cdev_release(
 	return 0;
 }
 
+static uint32_t vdsp_cdev_get_cid_from_ocb(RESMGR_OCB_T *ocb)
+{
+	struct vdsp_ocb_data *ocb_data = (struct vdsp_ocb_data *)ocb->reserved;
+	return vdsp_get_cid_from_open_pdata((struct vdsp_file_open_pdata *)ocb_data->filp.private_data);
+}
+
+static int32_t vdsp_cdev_unblock(resmgr_context_t *ctp, io_pulse_t *msg, RESMGR_OCB_T *ocb)
+{
+	int rc = 0;
+	struct vdsp_ocb_data *ocb_data = (struct vdsp_ocb_data *)ocb->reserved;
+	struct vdsp_dev *vdsp_dev = ocb_data->vdsp_dev;
+	uint32_t cid = vdsp_cdev_get_cid_from_ocb(ocb);
+
+	rc = iofunc_unblock_default(ctp, msg, ocb);
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	if (rc != _RESMGR_DEFAULT) {
+		return rc;
+	}
+
+	if (cid == VDSP_MSG_INVALID_CID) {
+		return 0;
+	}
+
+	pr_info("vdsp%d cid:%d cdev unblock rc:%d\n", vdsp_dev->id, cid, rc);
+	rc = vdsp_msg_recv_abort(vdsp_dev->id, cid);
+	if (rc != 0) {
+		pr_err("vdsp%d cid:%d recv abort fail with rc:%d\n", vdsp_dev->id, cid, rc);
+	}
+	pr_info("vdsp%d cid:%d abort recv done\n", vdsp_dev->id, cid);
+
+	return EOK;
+}
+
 static int32_t vdsp_cdev_write(
 	resmgr_context_t *ctp, io_write_t *msg, RESMGR_OCB_T *ocb)
 {
@@ -415,6 +452,9 @@ static int32_t vdsp_cdev_ioctl(
 	int32_t retval = 0;
 	uint16_t d_size;
 	struct vdsp_ocb_data *ocb_data = (struct vdsp_ocb_data *)ocb->reserved;
+	struct vdsp_dev *vdsp_dev = ocb_data->vdsp_dev;
+	uint8_t stack_buf[VDSP_RM_ATTR_MAX_MSG_SIZE] = {0};
+	void *arg = NULL;
 
 	retval = iofunc_devctl_default(ctp, msg, ocb);
 	if (retval != _RESMGR_DEFAULT) {
@@ -422,12 +462,26 @@ static int32_t vdsp_cdev_ioctl(
 		return retval;
 	}
 
-	retval = vdsp_fops_get(ocb)->unlocked_ioctl(&ocb_data->filp, msg->i.dcmd, (uint64_t)_DEVCTL_DATA(msg->i));
+	if (msg->i.nbytes > ctp->msg_max_size) {
+		pr_err("%s cdev: iofunc data(size=%d) is larger than msg buffer(size=%ld)\n",
+			__func__, msg->i.nbytes, ctp->msg_max_size);
+		return ENOMEM;
+	}
+
+	arg = stack_buf;
+	memcpy(arg, (void *)_DEVCTL_DATA(msg->i), msg->i.nbytes);
+	iofunc_attr_unlock(&vdsp_dev->attr_base);
+	retval = vdsp_fops_get(ocb)->unlocked_ioctl(&ocb_data->filp, msg->i.dcmd, arg);
+	iofunc_attr_lock(&vdsp_dev->attr_base);
 	if (retval < 0) {
 		return -retval;
 	}
+	memcpy((void *)_DEVCTL_DATA(msg->i), arg, msg->i.nbytes);
 
 	d_size = _IOC_SIZE(msg->i.dcmd);
+	if (VDSP_IOCTL_MSG_RECV == msg->i.dcmd) {
+		d_size += ((struct vdsp_msg_hdr*)_DEVCTL_DATA(msg->i))->payload_size;
+	}
 	memset(&msg->o, 0, sizeof(msg->o));
 	msg->o.ret_val = retval;
 	msg->o.nbytes = d_size;
@@ -482,6 +536,7 @@ static int32_t vdsp_dev_init(struct vdsp_dev *vdsp_dev)
 	vdsp_dev->io_funcs.devctl = vdsp_cdev_ioctl;
 	vdsp_dev->io_funcs.notify = vdsp_dev_notify;
 	vdsp_dev->io_funcs.close_ocb = vdsp_cdev_release;
+	vdsp_dev->io_funcs.unblock = vdsp_cdev_unblock;
 
 	snprintf(dev_path, sizeof(dev_path), "/dev/%s", dev_name);
 

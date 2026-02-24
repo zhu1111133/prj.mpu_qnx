@@ -365,40 +365,7 @@ static int j6_setup_cma_size(void *blob)
 	return 0;
 }
 
-static int j6_fdt_get_sram_base(void *blob, int32_t *sram_node, uintptr_t *sram_base)
-{
-	fdt32_t *reg_prop;
-	int sram_nodeoff, parent_nodeoff, addr_cells;
-
-	sram_nodeoff = fdt_path_offset(blob, "mcu_sram");
-	if (sram_nodeoff < 0) {
-		sram_nodeoff = fdt_path_offset(blob, "/soc/mcu_sram");
-		if (sram_nodeoff < 0) {
-			pr_err("Failed to get mcu_sram node:%d\n", sram_nodeoff);
-			return sram_nodeoff;
-		}
-	}
-	*sram_node = sram_nodeoff;
-
-	parent_nodeoff = fdt_parent_offset(blob, sram_nodeoff);
-	if (parent_nodeoff < 0) {
-		pr_err("Failed to get soc node:%d\n", parent_nodeoff);
-		return parent_nodeoff;
-	}
-	fdt_support_default_count_cells(blob, parent_nodeoff, &addr_cells, NULL);
-
-
-	reg_prop = (fdt32_t *)fdt_getprop(blob, sram_nodeoff, "reg", 0);
-	if (reg_prop == NULL) {
-		pr_err("Failed to get reg property for mcu_sram node\n");
-		return -EINVAL;
-	}
-	*sram_base = fdt_read_number(reg_prop, addr_cells);
-
-	return 0;
-}
-
-static int j6_fdt_setup_scmi_tx_info(void *blob, int32_t sram_node, uintptr_t sram_base,
+static int j6_fdt_setup_scmi_tx_info(void *blob, int32_t sram_node,
 		uint32_t scmi_shm_addr, uint32_t scmi_shm_size)
 {
 	int ret;
@@ -411,14 +378,14 @@ static int j6_fdt_setup_scmi_tx_info(void *blob, int32_t sram_node, uintptr_t sr
 		return nodeoff;
 	}
 
-	ret = fdt_setprop_u32(blob, nodeoff, "reg",
-		scmi_shm_addr + scmi_shm_size - sram_base);
+	ret = fdt_setprop_u64(blob, nodeoff, "reg",
+		scmi_shm_addr + scmi_shm_size);
 	if (ret) {
-		pr_err("Failed to set SCMI TX shared memory size:%d\n", ret);
+		pr_err("Failed to set SCMI TX shared memory base:%d\n", ret);
 		return ret;
 	}
 
-	ret = fdt_appendprop_u32(blob, nodeoff,
+	ret = fdt_appendprop_u64(blob, nodeoff,
 						"reg", scmi_shm_size);
 	if (ret)
 		pr_err("Failed to set SCMI TX shared memory size:%d\n", ret);
@@ -426,7 +393,7 @@ static int j6_fdt_setup_scmi_tx_info(void *blob, int32_t sram_node, uintptr_t sr
 	return ret;
 }
 
-static int j6_fdt_setup_scmi_rx_info(void *blob, int32_t sram_node, uintptr_t sram_base,
+static int j6_fdt_setup_scmi_rx_info(void *blob, int32_t sram_node,
 		uint32_t scmi_shm_addr, uint32_t scmi_shm_size)
 {
 	int ret;
@@ -438,14 +405,14 @@ static int j6_fdt_setup_scmi_rx_info(void *blob, int32_t sram_node, uintptr_t sr
 		return nodeoff;
 	}
 
-	ret = fdt_setprop_u32(blob, nodeoff, "reg",
-		scmi_shm_addr + 2 * scmi_shm_size - sram_base);
+	ret = fdt_setprop_u64(blob, nodeoff, "reg",
+		scmi_shm_addr + 2 * scmi_shm_size);
 	if (ret) {
-		pr_err("Failed to set SCMI RX shared memory size:%d\n", ret);
+		pr_err("Failed to set SCMI RX shared memory base:%d\n", ret);
 		return ret;
 	}
 
-	ret = fdt_appendprop_u32(blob, nodeoff,
+	ret = fdt_appendprop_u64(blob, nodeoff,
 						"reg", scmi_shm_size);
 	if (ret) {
 		pr_err("Failed to set SCMI RX shared memory size:%d\n", ret);
@@ -459,7 +426,6 @@ int j6_setup_scmi_info(void *blob)
 	int ret;
 	uint32_t scmi_shm_addr;
 	uint32_t scmi_shm_size;
-	uintptr_t sram_base;
 	uint64_t magic;
 	int32_t sram_node;
 
@@ -480,18 +446,16 @@ int j6_setup_scmi_info(void *blob)
 		return ret;
 	}
 
-	ret = j6_fdt_get_sram_base(blob, &sram_node, &sram_base);
-	if (ret) {
-		pr_err("Failed to get SRAM base address:%d\n", ret);
-		return ret;
+	sram_node = fdt_path_offset(blob, "/firmware");
+	if (sram_node < 0) {
+		pr_err("Failed to get firmware base with status %d\n", sram_node);
 	}
-
-	ret = j6_fdt_setup_scmi_tx_info(blob, sram_node, sram_base, scmi_shm_addr, scmi_shm_size);
+	ret = j6_fdt_setup_scmi_tx_info(blob, sram_node, scmi_shm_addr, scmi_shm_size);
 	if (ret) {
 		pr_err("Failed to set SCMI tx info:%d\n", ret);
 		return ret;
 	}
-	ret = j6_fdt_setup_scmi_rx_info(blob, sram_node, sram_base, scmi_shm_addr, scmi_shm_size);
+	ret = j6_fdt_setup_scmi_rx_info(blob, sram_node, scmi_shm_addr, scmi_shm_size);
 	if (ret) {
 		pr_err("Failed to set SCMI rx info:%d\n", ret);
 	}
@@ -622,37 +586,6 @@ static int j6_setup_pcie_rule(void *blob)
 	return 0;
 }
 
-int j6_early_setup_scmi_info(void *blob)
-{
-	int ret;
-	uint32_t scmi_shm_addr;
-	uint32_t scmi_shm_size;
-	uint64_t magic;
-	uintptr_t sram_base;
-	int32_t sram_node;
-
-	magic = readq(SCI_BOOT_FLAGS_BASE + HOBOT_SCI_MAGIC);
-	if (!J6X_FIELD_EXISTS(magic, HOBOT_SCI_SCMI_SHM_BASE))
-		return 0;
-
-	scmi_shm_addr = readl(SCI_BOOT_FLAGS_BASE + HOBOT_SCI_SCMI_SHM_BASE);
-	scmi_shm_size = readl(SCI_BOOT_FLAGS_BASE + HOBOT_SCI_SCMI_SHM_SIZE);
-
-	ret = j6_fdt_get_sram_base(blob, &sram_node, &sram_base);
-	if (ret) {
-		pr_err("Failed to get SRAM base address:%d\n", ret);
-		return ret;
-	}
-
-	ret = j6_fdt_setup_scmi_tx_info(blob, sram_node, sram_base,
-		scmi_shm_addr, scmi_shm_size);
-	if (ret) {
-		pr_err("Failed to set SCMI tx info:%d\n", ret);
-	}
-
-	return ret;
-}
-
 static void reserved_uboot_memory(void *blob)
 {
 	ulong bss_start, bss_end;
@@ -689,8 +622,12 @@ int ft_board_setup(void *blob, struct bd_info *bd)
 	console_tables.end = (u64)(gd->console_out.start) + CONFIG_CONSOLE_RECORD_OUT_SIZE - 1;
 	fdtdec_add_reserved_memory(blob, "bootloader-recoder", &console_tables, NULL, 0, NULL, 0);
 #else
+#if defined(CONFIG_HOBOT_CONSOLE_RECORD) && (CONFIG_CONSOLE_RECORD_OUT_ADDR > 0)
+	debug("Kernel dts to reserve this region\n");
+#else
 	fdt_add_mem_rsv(blob, (uintptr_t) gd->console_out.start,
 	                (uint64_t)CONFIG_CONSOLE_RECORD_OUT_SIZE);
+#endif
 #endif
 #endif
 #if defined(CONFIG_FDT_FIXUP_PARTITIONS)

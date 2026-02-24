@@ -395,6 +395,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -423,6 +444,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
       
     
     </li>
@@ -568,11 +596,11 @@
 <ul class="simple">
 <li><p>容量管控：</p>
 <ul>
-<li><p>在hobot-log脚本中配置了各个模块的日志文件大小和数量限制，这些限制会通过入参传递给各个模块日志进程。每个模块日志文件限制说明见: <a class="reference internal" href="j6_sysdev_log_system_partition_plan_zh_CN_qnx.html#log-partition"><span class="std std-ref">log分区</span></a></p></li>
+<li><p>在hobot-log脚本中配置了各个模块的日志文件大小和数量限制，这些限制会通过入参传递给各个模块日志进程。每个模块日志文件限制说明见： <a class="reference internal" href="j6_sysdev_log_system_partition_plan_zh_CN_qnx.html#log-partition"><span class="std std-ref">log分区</span></a></p></li>
 <li><p>各个模块的进程管理各自的日志文件大小和数量限制，超过限制后会删除产生时间比较早的文件</p></li>
 </ul>
 </li>
-<li><p>log文件重命名归档:</p>
+<li><p>log文件重命名归档：</p>
 <ul>
 <li><p>启动时，转存uboot，命名格式如下：</p>
 <ul>
@@ -587,9 +615,9 @@
 <li><p>示例：J6X_Kernel-0003-2025_05_06_08_01_00_131599.Log</p></li>
 <li><p>命名说明：[board]_[module]-[count]-[time]_&lt;inode&gt;.Log</p>
 <ul>
-<li><p>board: J6X</p></li>
-<li><p>module: Kernel，Uboot等首字母大写</p></li>
-<li><p>count: 4位数字，0000到9999，示例中代表第3次重启</p></li>
+<li><p>board：J6X</p></li>
+<li><p>module：Kernel，Uboot等首字母大写</p></li>
+<li><p>count：4位数字，0000到9999，示例中代表第3次重启</p></li>
 <li><p>time：如2025_05_06_08_01_00</p></li>
 <li><p>inode：如131599，但正常情况下没有，只有当出现同一秒转存多个文件命名存在重合时，加入inode号来做区分</p></li>
 </ul>

@@ -23,6 +23,9 @@
 parameters:
   - name: VARIANT
     type: object
+  - name: SW_RELEASE_VERSION
+    type: string
+    default: ""
 
 stages:
   - stage: build_${{ parameters.VARIANT.name }}
@@ -39,6 +42,7 @@ stages:
 
         steps:
           - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-          - template: ../../jobs/build/build.yml
+          - template: /.pipelines/lib/custom/jobs/build/build.yml
             parameters:
               VARIANT: ${{ parameters.VARIANT }}
+              SW_RELEASE_VERSION: ${{ parameters.SW_RELEASE_VERSION }}

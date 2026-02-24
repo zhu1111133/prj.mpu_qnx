@@ -352,7 +352,7 @@ int64_t hb_st_file_encrypt(hb_key_meta_data *file_data, unsigned char **buffer, 
     const unsigned char iv[16] = "1234567890123456";
     int iv_len = 0;
     uint32_t algo = 0;
-	uint32_t block_size = 0;
+	uint32_t block_size = 64;
 	/* unsigned char 	key[64] = {0}; */
 
 	if (file_data->cipher >= SUPPORT_CIPHER_NUM || file_data->hash >= SUPPORT_HASH_NUM) {
@@ -379,6 +379,9 @@ int64_t hb_st_file_encrypt(hb_key_meta_data *file_data, unsigned char **buffer, 
 			break;
 		default:
 		    ALOGE("%s:%d hash sha1 is not support!\n", __func__, __LINE__);
+			retVal = HBST_ERR_ENCRYPT;
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto err_exit;
 	}
 
     if (file_data->digest_len < digest_len) {
@@ -479,7 +482,7 @@ int64_t hb_st_file_decrypt(unsigned char *buffer, size_t buflen, const hb_key_me
     const unsigned char iv[16] = "1234567890123456";
     int iv_len = 0;
     uint32_t algo = 0;
-	uint32_t block_size = 0;
+	uint32_t block_size = 64;
 
 	keyid = (key_serial_t)file_data->keyid;
     temp_data = (hb_key_meta_data *)buffer;
@@ -540,6 +543,9 @@ int64_t hb_st_file_decrypt(unsigned char *buffer, size_t buflen, const hb_key_me
 			break;
 		default:
 		    ALOGE("%s:%d hash sha1 is not support!\n", __func__, __LINE__);
+			retVal = HBST_ERR_ENCRYPT;
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto err_exit;
 	}
 
     ret = hb_hash_hsm_crypto(algo, buffer, sizeof(hb_key_meta_data) + temp_data->keydata_len,

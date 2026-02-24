@@ -12,10 +12,12 @@ In NotUsedPortPin, you can configure the pull-up/down, direction, and voltage le
 
 In PortPps, you can configure whether PPS is enabled and select the PPS source.
 
-In PortPinPower, you can configure the operating voltage for certain pins, with options of 1.8V and 3.3V. Configuration is only supported for a group of pins, and the pins included in each group are explained in the interface. 
+In PortPinPower, you can configure the operating voltage for certain pins, with options of 1.8V and 3.3V. Configuration is only supported for a group of pins, and the pins included in each group are explained in the interface.
 
 .. image:: media_en/image2.png
     :align: center
+
+.. _section-port_integration:
 
 Example: Step to configure a pin
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

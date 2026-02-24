@@ -15,23 +15,40 @@ project(${PROJECT_NAME} LANGUAGES CXX)
 
 set(HB_IPCFHAL_JSON_CONFIG ${CMAKE_CURRENT_SOURCE_DIR}/EvM_ipcfhal_config.json)
 
+# --- SDK Path and Platform Configuration ---
+set(DIAG_APP_BASE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+set(J6B_SDK_PATH "${DIAG_APP_BASE_DIR}/../../chipcode/j6b_sdk")
+get_filename_component(J6B_SDK_PATH "${J6B_SDK_PATH}" ABSOLUTE)
+
+# Confirmed location for HR-specific and common libraries after SDK compilation
+set(HR_SDK_BUILT_LIBS_DIR "${J6B_SDK_PATH}/install/aarch64le/lib")
+set(HR_SDK_BUILT_INCLUDES_DIR "${J6B_SDK_PATH}/install/usr/include")
+
+# Detect QNX environment for conditional compilation and linking
+if (CMAKE_SYSTEM_NAME MATCHES "QNX" OR EXISTS "$ENV{QNX_TARGET}")
+    set(QNX TRUE)
+    add_definitions(-DQNX_AARCH64)
+else()
+    set(QNX FALSE)
+endif()
+# --- End SDK Configuration ---
+
+
 ###### Find needed packages ######
 # ARA::EXEC
 find_package(exm-executionclient-lib CONFIG REQUIRED)
 
 # ARA::DIA
 find_package(dia-diagnostic-manager CONFIG REQUIRED)
-
 #find_package(ara-core REQUIRED)
 #find_package(ara-log REQUIRED)
-
 
 
 include(vrteb_fs_cli)
 set(ARXML_FILES
     # Component Specific
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/DiagApp.arxml
-    #${RB_CFG_PATH}/j6e_single_machine/executable/DiagApp/Components/DEXT_DiagnosticDescription.arxml
+	#${RB_CFG_PATH}/j6e_single_machine/executable/DiagApp/Components/DEXT_DiagnosticDescription.arxml
     # someip interfaces
     #${ROOT_PROJECT_PATH}/com/vrte/interfaces/DiagApp_interface.arxml
 )
@@ -51,10 +68,15 @@ add_custom_target(generate_sources ALL
 )
 
 # Main application
-add_executable(${PROJECT_NAME} 
+add_executable(${PROJECT_NAME}
     ${EXE_APP_NAME}.cpp
     diag_app_read.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
+    # Local implementations for EcuReset handlers (located in 0x11)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_hard_reset.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_soft_reset.cpp
+    # Local implementations for SecurityAccess handlers (located in 0x27)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x27/diag_app_secure_access.cpp
 )
 
 add_dependencies(${PROJECT_NAME} generate_sources)
@@ -63,11 +85,29 @@ target_include_directories(${PROJECT_NAME}
     PUBLIC
     $ENV{HR_TOP_DIR}/hbre/libipc/libipcfhal/include/
     $ENV{HR_TOP_DIR}/external/liblog/include/
+
+    ${J6B_SDK_PATH}/hbre/libipc/libipcfhal/include/
+    ${J6B_SDK_PATH}/out/debug-qnx-64/hbrootfs/include/
+    ${J6B_SDK_PATH}/out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/
+    ${J6B_SDK_PATH}/out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/aarch64-linux-gnu/
+   
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
+	${CMAKE_CURRENT_SOURCE_DIR}/0x11
+        ${CMAKE_CURRENT_SOURCE_DIR}/0x27
         ${CMAKE_BINARY_DIR}/gen
         ${dia_diagnostic_manager_INCLUDE_DIRS}
 )
+
+# Conditional QNX specific include paths
+if(QNX)
+    target_include_directories(${PROJECT_NAME} PUBLIC
+        ${HR_SDK_BUILT_INCLUDES_DIR} 
+        $ENV{QNX_TARGET}/aarch64le/usr/include
+        ${J6B_SDK_PATH}/install/usr/include 
+    )
+
+endif(QNX)
 
 TARGET_LINK_DIRECTORIES(
         ${PROJECT_NAME}
@@ -76,7 +116,16 @@ TARGET_LINK_DIRECTORIES(
         $ENV{SRC_INSTALL_DIR}/lib
         $ENV{QNX_TARGET}/aarch64le/lib
         $ENV{QNX_TARGET}/aarch64le/usr/lib
+)
+
+# Conditional QNX specific linker search paths
+if(QNX)
+    TARGET_LINK_DIRECTORIES(${PROJECT_NAME} PUBLIC
+        ${HR_SDK_BUILT_LIBS_DIR}
+        ${J6B_SDK_PATH}/install/aarch64le/lib 
     )
+
+endif(QNX)
 
 add_library(acl INTERFACE)
 target_link_libraries(acl
@@ -87,17 +136,30 @@ target_link_libraries(acl
 # Socket and network libraries required for ioctl functionality
 find_library(SOCKET_LIB socket)
 
+# Link the libraries.
 target_link_libraries(${PROJECT_NAME}
-     PUBLIC
-        jsoncpp
-        hbipcfhal
-        alog
-        socket
     PRIVATE
         dia-diagnostic-manager::rb-diag
+        ${EXM_EXECUTIONCLIENT_LIB_LIBRARIES}
         ${SOCKET_LIB}
-	    ${EXM_EXECUTIONCLIENT_LIB_LIBRARIES}
 )
+
+# Conditional QNX specific direct library links
+if(QNX)
+    target_link_libraries(${PROJECT_NAME} PRIVATE
+        # Core HR-specific libraries explicitly requested
+        "${HR_SDK_BUILT_LIBS_DIR}/libjsoncpp.so"
+        "${HR_SDK_BUILT_LIBS_DIR}/libalog.so"
+        "${HR_SDK_BUILT_LIBS_DIR}/libhbipcfhal.so"
+    )
+else() 
+    target_link_libraries(${PROJECT_NAME} PRIVATE
+        alog
+        jsoncpp
+        hbipcfhal
+    )
+endif()
+
 
 # install the binary
 vrteb_strip_debug(TARGET_NAME ${PROJECT_NAME} INSTALL_STRIPPED_DIR /${INSTALL_PATH}/opt/app/diag_app/bin)

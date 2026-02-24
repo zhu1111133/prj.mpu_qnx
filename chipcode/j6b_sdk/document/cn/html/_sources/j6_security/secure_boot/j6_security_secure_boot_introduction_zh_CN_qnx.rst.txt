@@ -145,6 +145,8 @@ Provision后，在启动第二阶段，HSM解密keyimage时分为两种情况：
 
 启动第三阶段，解密SBL的密钥从keyimage中获取，此阶段与Provision前一致。
 
+.. _SBL安全启动介绍:
+
 SBL安全启动介绍
 ===============
 

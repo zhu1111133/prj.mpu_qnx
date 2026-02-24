@@ -176,7 +176,7 @@ static inline int32_t osal_thread_init(osal_thread_t *thread,
 static inline int32_t osal_thread_start(osal_thread_t *th)
 {
 	if (th == NULL) {
-		osal_pr_err("osal_thread start failed\n");
+		osal_pr_err("osal_thread_start thread is NULL\n");
 		return -EINVAL;
 	}
 

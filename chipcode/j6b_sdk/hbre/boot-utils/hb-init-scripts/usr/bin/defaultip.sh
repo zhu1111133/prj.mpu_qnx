@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/ksh
 
 dec2hex(){
 	printf "0x%x" $1
@@ -9,11 +9,11 @@ for net in $netlist; do
 	if [ -e /sys/class/net/$net ]; then
 		echo 1 > /sys/class/net/$net/threaded
 		macaddr=`hrut_mac g $net`
-		if [ "$macaddr" == "ff:ff:ff:ff:ff:ff" ];then
+		if [[ "$macaddr" == "ff:ff:ff:ff:ff:ff" ]];then
 			hrut_mac c $net
 			macaddr=`hrut_mac g $net`
 		fi
-		if [ "$macaddr" == "00:00:00:00:00:00" ];then
+		if [[ "$macaddr" == "00:00:00:00:00:00" ]];then
 			addr=$(dd if=/dev/urandom bs=1024 count=1 2>/dev/null|md5sum|sed 's/^\(..\)\(..\)\(..\)\(..\)\(..\).*$/\1:\2:\3:\4:\5/')
 			addr_0=$(dd if=/dev/urandom bs=1024 count=1 2>/dev/null|md5sum|sed 's/^\(..\).*$/\1/')
 			addr_0=`printf '%d\n' 0x$addr_0`

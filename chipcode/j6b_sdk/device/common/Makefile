@@ -33,8 +33,8 @@ ifeq (${HR_TARGET_MODE},debug)
 	CFLAGS += -g -O0
 	CXXFLAGS += -g -O0
 else ifeq (${HR_TARGET_MODE},release)
-	CFLAGS += -O2
-	CXXFLAGS += -O2
+	CFLAGS += -O2 -s
+	CXXFLAGS += -O2 -s
 	CFLAGS += -fstack-protector-strong -z noexecstack -z relro -z now -D_FORTIFY_SOURCE=1
 	CXXFLAGS += -fstack-protector-strong -z noexecstack -z relro -z now -D_FORTIFY_SOURCE=1
 	CFLAGS_EXEC += -pie -fPIE

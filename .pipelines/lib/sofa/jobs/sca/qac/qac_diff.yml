@@ -35,36 +35,45 @@ parameters:
 
 steps:
 
-
 - ${{ if ne(parameters.VARIANT.qac.setup_env, 'none') }}:
   - template: ${{ parameters.VARIANT.qac.setup_env }}
     parameters:
       VARIANT: ${{ parameters.VARIANT }}
 
-- ${{ if eq(parameters.USE_BUILD_ARTIFACTS, 'true') }}:
-  - template: ../../utils/download_and_prepare_build_artifacts.yml
+- ${{ if eq(parameters.USE_BUILD_ARTIFACTS, true) }}:
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
+      ITEM_PATTERN: "compile_commands_combined.json"
+
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_build_artifacts.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+      ITEM_PATTERN: "out.zip"
 
 
 - bash: |
     set -exo pipefail
     echo Helix QAC diff check for ${{ parameters.QAC_VARIANT }}
-    if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
-      QAC_TARGETBRANCH=develop
-    else
-      QAC_TARGETBRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
-    fi
-
-    if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
-    # changes in submodules are excluded from diff comparison. Hence excluding any recursive submodules form being fetched
-      git fetch origin $QAC_TARGETBRANCH --unshallow --no-recurse-submodules
-    else
-      git fetch origin $QAC_TARGETBRANCH --no-recurse-submodules
-    fi
+    # Activate qnx compiler
+    conan install $(Build.Repository.LocalPath) -pr:h $(Build.Repository.LocalPath)/tools/conan/profiles/neutrino_armv8_qcc122_debug -of $(Build.Repository.LocalPath)/_build
+    ls -R $(Build.Repository.LocalPath)/_build
+    export FLEXLM_TIMEOUT=3000000
+    source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
     source /opt/python/sofa-cli/bin/activate
-    $(cli_command) qac diff ${{ parameters.QAC_VARIANT }} --cli-config-path $(cli_config_path) --target-branch origin/$QAC_TARGETBRANCH --use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
+    # Replace placeholder for .conan2 folder for whitelisting
+    sed -i "s|AGENT_HOME_DIR|$HOME|g" $(Build.Repository.LocalPath)/.std_tools_config/sca/qac/qac_config_common.json
+    if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
+        TARGET_BRANCH=develop
+    else
+        TARGET_BRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
+    fi
+    if ! $(cli_command) qac diff ${{ parameters.QAC_VARIANT }} --cli-config-path $(cli_config_path) --target-branch origin/$TARGET_BRANCH --use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}; then
+      echo "##[warning]QAC diff check failed for ${{ parameters.QAC_VARIANT }}"
+      echo "##vso[task.setvariable variable=DIFF_CHECK_FAILED]true"
+    fi
   displayName: QAC diff check ${{ parameters.QAC_VARIANT }}
   continueOnError: true
   env:
@@ -90,8 +99,15 @@ steps:
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.QAC_VARIANT }}/sca_tools.zip'
     replaceExistingArchive: true
 
-- template: ../../utils/publish_artifacts.yml
+- template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
   parameters:
     artifact_name: qac_diff_${{parameters.QAC_VARIANT}}
     path: $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
     publish_on_fail: true
+
+- bash: |
+    set -xo pipefail
+    echo -e "\033[1;33mQAC diff check failed, maybe new compiler warning introduced, please check the report in the pipeline artifact.\033[0m"
+    exit 1
+  displayName: 'Fail job if qac diff check failed'
+  condition: eq(variables['DIFF_CHECK_FAILED'], 'true')

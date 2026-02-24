@@ -15,7 +15,7 @@ PC 需配备支持以下两种通讯方式的软件，以实现与开发板的�
 
 - 通过网口以 SSH 协议与开发板通讯。
 
-当使用Windows通过串口连接J6X Matrix板时，需要注意如下事项：
+当使用Windows通过串口连接J6X开发板时，需要注意如下事项：
 
 1. 安装对应驱动，驱动下载链接：\ http://www.ftdichip.cn/Drivers/VCP.htm\。
 
@@ -78,7 +78,7 @@ Linux TFTP服务器
 板端通过TFTP下载
 ^^^^^^^^^^^^^^^^^^^
 
-Uboot内
+Uboot命令行
 """""""""""
 
 .. code:: shell
@@ -103,7 +103,7 @@ NFS服务器建立及文件传输
 Windows NFS服务器
 ^^^^^^^^^^^^^^^^^^^^
 
-在PC内配置nfs服务器，使用任意NFS服务器程序即可。
+可以在PC内使用任意NFS服务程序。
 
 Linux NFS服务器
 ^^^^^^^^^^^^^^^^^^
@@ -178,8 +178,6 @@ Main域：
 
 - 支持4路I2C接口
 
-- 支持2路SPI master接口
-
 - 支持1路UART接口
 
 - 支持2路1Gb Ethernet接口，支持TSN（时间敏感网络）
@@ -196,7 +194,7 @@ MCU域：
 
 - 支持2路SPI master接口
 
-- 支持6路CANF-FD接口
+- 支持6路CAN-FD接口
 
 - 支持2路I2C接口
 

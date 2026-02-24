@@ -5,13 +5,13 @@ Assumptions and Limitations
 ---------------------------------------------------------------------
 None
 
-Denpendencies
+Dependencies
 ---------------------------------------------------------------------
 - BDISO: Used for cross-domain access. 
 - DET: The DET module enables development error detection using the API function `Det_ReportError()`. Activation or deactivation of development error detection can be configured through `PVT_DEV_ERROR_DETECT` macro.
 - RESOURCE: The RESOURCE module is used to select microcontroller derivatives.
 - RTE: The RTE module manages private regions within the PVT driver.
-- Operating System: The operating system module is responsible for system configuration. RTD modules require the OS to retrieve application information.
+- Operating System: The operating system module is responsible for system configuration. PVT modules require the OS to retrieve application information.
 - MCU: The MCU driver provides services such as basic microcontroller initialization, shutdown functionality, reset, and microcontroller-specific features required by each driver modules. Before using the PVT driver, it is necessary to initialize the clock and power on/off the CMN and BPU resources for PVT.
 - POWER: The implementation of PVT module sensor monitoring function relies on the normal operation of POWER module.
 
@@ -36,11 +36,10 @@ File List
 
 Descriptions
 ---------------------------------------------------------------------
-The PVT subsystem is classified as a CDD module. It provides the following features:
+The PVT subsystem is classified as a CDD module, which can acquire temperature and voltage at different points within the SoC, horizon robotics' current PVT subsystem provides:
 
 - Temperature and voltage sensor data acquisition
-- Threshold configuration
-- Software and hardware alarms
+- Partial sensor threshold configuration, including software alarm and hardware alarm
 
 
 
@@ -50,7 +49,7 @@ The PVT subsystem is classified as a CDD module. It provides the following featu
 
 
 
-Sensor
+Sensor illustration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Temperature unit: Millidegree Celsius
@@ -129,7 +128,8 @@ MCU-Side Example
 
 
 Acore-Side Example
-The Acore side retrieves the latest data from the MCU via SCMI. If not explicitly triggered by a command, the data is updated every 10 minutes. 
+
+Note: The Acore side retrieves the latest data from the MCU via SCMI. If not explicitly triggered by a command, the data is updated every 10 minutes. 
 
 .. code:: shell
 
@@ -138,18 +138,14 @@ The Acore side retrieves the latest data from the MCU via SCMI. If not explicitl
 
 Hardware Alarm
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Hardware alarm means that when the hardware automatically detects that the actual temperature or voltage changes beyond the theoretical working range of the chip,
-
-it will immediately trigger an interrupt and report it to the FCHM module for subsequent processing.
-
-Configuration:
+Hardware alarm means that when the hardware automatically detects that the actual temperature or voltage changes beyond the theoretical working range of the chip, it will immediately trigger an interrupt and report it to the FCHM module for subsequent processing.
 
 - Set `HighAlarm > HighHyst` to enable **Rising Alarm** mode (high temperature/voltage).
 - Set `LowAlarm < LowHyst` to enable **Falling Alarm** mode (low temperature/voltage).
 
 Note: 
 
-- Example values for `HighHyst` and `LowHyst` are provided in the EB project.
+- For HighHyst and LowHyst, Horizon provides default values ​​in EB projects.
 - The actual monitoring mechanism (such as Rising Alarm) can trigger the hardware alarm only when the temperature value changes from less than **HighHyst** to more than HighAlarm.
 
 .. image:: ./media_en/image1.png
@@ -166,41 +162,37 @@ The MCU side will check the temperature and voltage in a cycle Task. See the int
 
 Voltage Threshold Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Base represents the theoretical voltage value of the monitoring node, and the voltage threshold is the offset percentage. Including:
 
-1. **HighAlarm** is generally the maximum voltage up deflection that the chip can withstand under normal operation. **HighHyst** represents the maximum up deflection anti shake wire;
+- Base              (theoretical voltage value of monitoring node)
+- HighAlarm         (hardware maximum voltage alarm deviation percentage)
+- HighHyst          (Percentage of maximum hardware voltage alarm anti shake)
+- LowAlarm          (Hardware minimum voltage alarm deviation percentage)
+- LowHyst           (Hardware minimum voltage alarm anti shake percentage)
+- HighSoft          (software maximum voltage alarm deviation percentage)
+- LowSoft           (Minimum deviation percentage of software voltage alarm)
 
-    The lower bias corresponding to **LowAlarm** and **LowHyst** is the same.
+1. **HighAlarm** is generally the maximum voltage up deflection that the chip can withstand under normal operation. **HighHyst** represents the maximum up deflection anti shake wire. The lower bias corresponding to **LowAlarm** and **LowHyst** is the same.
 
     Generally, **HighHyst** is 3%~4% lower than **HighAlarm** , and **LowHyst** is 3%~4% higher than **LowAlarm** to achieve hardware anti-shake.
 
 2.  **HighSoft** and **LowSoft** are the up and down deviation of software alarm, and only print alarm is actually triggered.
 
-    Generally, **HighSoft** is 3%~4% lower than **HighAlarm** , and **LowSoft** is 3%~4% higher than **LowAlarm** to realize early warning (close to anti-shake line).
-
-- Base
-- HighAlarm
-- HighHyst
-- LowAlarm
-- LowHyst
-- HighSoft
-- LowSoft
+        Generally, **HighSoft** is 3%~4% lower than **HighAlarm** , and **LowSoft** is 3%~4% higher than **LowAlarm** to realize early warning (close to anti-shake line).
 
 Temperature Threshold Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1. **HighAlarm** is generally the upper temperature limit that the chip can withstand under normal operation. **HighHyst** represents the upper temperature limit alarm anti shake line.
 
-    The low temperature corresponding to **LowAlarm** and **LowHyst** is the same.
+- HighAlarm         (Hardware maximum temperature alarm value)
+- HighHyst          (Hardware maximum temperature alarm anti shake value)
+- LowAlarm          (Hardware minimum temperature alarm value)
+- LowHyst           (Hardware minimum temperature alarm anti shake value)
+- HighSoft          (software maximum temperature alarm value)
+- LowSoft           (Minimum temperature alarm value of software)
+
+1. **HighAlarm** is generally the upper temperature limit that the chip can withstand under normal operation. **HighHyst** represents the upper temperature limit alarm anti shake line. The low temperature corresponding to **LowAlarm** and **LowHyst** is the same.
 
     Generally, **HighHyst** is 5~10 ℃ lower than **HighAlarm** and **LowHyst** is 5~10 ℃ higher than **LowAlarm** to achieve hardware anti-shake.
 
 2. **HighSoft**  and **LowSoft** are the upper and lower limits of software alarm, and only print alarm is actually triggered.
 
     Generally, **HighSoft**  is 5~10 ℃ lower than **HighAlarm** and **LowSoft** is 5~10 ℃ higher than **LowAlarm** to realize early warning (close to anti-shake line).
-
-- HighAlarm
-- HighHyst
-- LowAlarm
-- LowHyst
-- HighSoft 
-- LowSoft

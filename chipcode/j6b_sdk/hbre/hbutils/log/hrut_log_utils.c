@@ -102,7 +102,7 @@ static int has_resetcount(const char *filename)
 	}
 
 	/* scan from start */
-	lseek(fd, 0, SEEK_SET);
+	(void)lseek(fd, 0, SEEK_SET);
 	bytes_read = read(fd, buffer, BUFFER_SIZE - 1);
 	if (bytes_read > 0) {
 		buffer[bytes_read] = '\0';

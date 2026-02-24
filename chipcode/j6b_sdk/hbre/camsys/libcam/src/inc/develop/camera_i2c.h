@@ -79,7 +79,7 @@ struct i2c_client_info {
  * @def CAMERA_I2C_TRY_LOCK_TIMEOUT_STEP
  * i2c bus try lock timeout step ms for sleep wait
  */
-#define CAMERA_I2C_TRY_LOCK_TIMEOUT_STEP	(20)
+#define CAMERA_I2C_TRY_LOCK_TIMEOUT_STEP	(5)
 
 /**
  * @def CAMERA_I2C_TRY_LOCK_TIMEOUT_DEFAULT

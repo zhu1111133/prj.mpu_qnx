@@ -382,7 +382,7 @@ static void nr2d_sw_update(u32 enable, struct hobot_2dnr_channel_dynamic_config_
 {
 	u32 *p;
 	u32 i;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
 	cfg->en_ctrl.bites.enable = enable;
 	p = info->ch_nr2d_y_sigma_lut_thd_o;
 	for (i = 0u; i < 8u; i++) {
@@ -408,9 +408,9 @@ static void nr2d_sw_update(u32 enable, struct hobot_2dnr_channel_dynamic_config_
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason  SYSSW_V_18.4_03
 		p = p + 2;
 	}
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
 	cfg->dist_thd.bites.uv_match_dist_thd = info->ch_nr2d_uv_match_dist_thd;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
 	cfg->dist_thd.bites.y_match_dist_thd = info->ch_nr2d_y_match_dist_thd;
 }
 
@@ -433,23 +433,23 @@ static void nr2d_sw_update(u32 enable, struct hobot_2dnr_channel_dynamic_config_
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void nr3d_sw_update(u32 enable, struct hobot_3dnr_channel_dynamic_config_data *info, struct nr3d_config *cfg)
 {
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
 	cfg->en_ctrl.bites.enable = enable;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
 	cfg->en_ctrl.bites.pix_blk_en = info->ch_nr3d_pix_blk_en;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
 	cfg->en_ctrl.bites.blk_uvd_en = info->ch_nr3d_blk_uvd_en;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
 	cfg->md_ctrl.bites.md_mode = info->ch_nr3d_md_mode;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
 	cfg->md_ctrl.bites.md_blk_strength = info->ch_nr3d_md_blk_strength;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
 	cfg->md_ctrl.bites.md_pix_strength = info->ch_nr3d_md_pix_strength;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
 	cfg->mr_ctrl.bites.mr_blend_wgt = info->ch_nr3d_mr_blend_wgt;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
 	cfg->mr_ctrl.bites.mr_thd_h = info->ch_nr3d_mr_thd_h;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
 	cfg->mr_ctrl.bites.mr_thd_l = info->ch_nr3d_mr_thd_l;
 	cfg->lut_ctrl[0] = (info->ch_nr3d_motion_lut_slope[0] << 16u) |
 			(info->ch_nr3d_motion_lut_thd_o[0] << 8u) | (info->ch_nr3d_motion_lut_thd_i[0]);

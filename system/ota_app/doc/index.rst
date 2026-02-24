@@ -1,12 +1,61 @@
 SYSTEM::OTA documentation
 =========================
+This is the documentation for the OTA component. It contains the following:
 
-Complete documentation of the SYSTEM::OTA component.
-
-1. Software Requirements
+Platform FV::IF
+---------------
 
 .. toctree::
-    :maxdepth: 2
-    :caption: Content
+   :maxdepth: 2
+   :caption: FV::IF
 
-    sw_requirements/ota_sw_req.rst
+   platform/index.rst
+
+Reference project PPJ_FVG4
+--------------------------
+
+.. toctree::
+   :maxdepth: 2
+   :caption: PPJ_FVG4
+
+   ppj_fvg4/index.rst
+
+Customer project CPJ_BYD
+--------------------------
+
+.. toctree::
+   :maxdepth: 2
+   :caption: CPJ_BYD
+
+   cpj_byd/index.rst
+
+Customer project CPJ_CHERY
+--------------------------
+
+.. toctree::
+   :maxdepth: 2
+   :caption: CPJ_CHERY
+
+   cpj_chery/index.rst
+
+Customer project CPJ_GHAC
+--------------------------
+
+.. toctree::
+   :maxdepth: 2
+   :caption: CPJ_GHAC
+
+   cpj_ghac/index.rst
+
+Customer project CPJ_NISSAN
+--------------------------
+
+.. toctree::
+   :maxdepth: 2
+   :caption: CPJ_NISSAN
+
+   cpj_nissan/index.rst
+
+
+
+

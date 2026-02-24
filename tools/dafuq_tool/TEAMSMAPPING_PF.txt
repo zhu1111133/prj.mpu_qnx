@@ -1,0 +1,21 @@
+# The purpose of this file is to annotate with files with Teams so the test coordinator can do a more detailed reporting.
+# This File will be used to map a column "Team" via the script csv_mapper.py
+# If a line starts with # it's a Comment.
+# If a line starts with ###, the string following the ### will be applied to all the following lines as comment until there is an empty line.
+# A should accept relative path to the project root and regex
+# It handles empty lines
+
+### DIAG_APP
+system/diag_app/.*
+
+### OTA_APP
+system/ota_app/.*
+
+### PDM
+system/persistency_manager/.*
+
+### QNX_BSP
+system/qnx_bsp/.*
+
+### SECURITY
+system/security/.*

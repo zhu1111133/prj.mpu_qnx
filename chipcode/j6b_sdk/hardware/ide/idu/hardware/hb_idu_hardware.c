@@ -1973,7 +1973,7 @@ int32_t idu_hw_config_rd_maxosnum(uint32_t idu_index, enum idu_input_channel cha
 	uint32_t value = 0;
 	enum idu_reg_name target_reg = 0;
 
-	if (idu_index >= IDU_DEV_NUM || (uint32_t)channel_id >= (uint32_t)IDU_CHANNEL_NUM || NULL == maxosnum) {
+	if (idu_index >= IDU_DEV_NUM || NULL == maxosnum) {
 		IDU_ERR("[P%d] invalid arguments!", idu_index);
 		return -EINVAL;
 	}

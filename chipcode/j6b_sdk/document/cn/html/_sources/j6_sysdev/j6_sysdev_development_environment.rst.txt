@@ -71,6 +71,7 @@ python环境需要python3.8以上，所需要的库如下：
 
     $ cat requirements.txt
     cffi==1.15.1
+    cryptography=42.0.8
     progressbar==2.5
     pycparser==2.21
     pyelftools==0.29
@@ -79,8 +80,10 @@ python环境需要python3.8以上，所需要的库如下：
     GitPython==3.1.41
     sel4-deps==0.3.1
     cmake==3.24.3
-    fastecdsa==2.3.1
+    fastecdsa==2.3.2
     pyOpenSSL==24.2.1
+    zstandard==0.23.0
+    bitstruct==8.21.0
     docutils
 
 服务器上建议管理员弄一个编译环境后，普通用户直接引用，管理员操作如下：

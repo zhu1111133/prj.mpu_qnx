@@ -289,7 +289,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_ota_upgrade_part_en.html" class="md-nav__link">6.6. J6X OTA Upgrade Client Introduction</a>
+      <a href="j6_sysdev_ota_upgrade_part_en.html" class="md-nav__link">6.6. J6X OTA Upgrade Endpoint Introduction</a>
       
     
     </li></ul>
@@ -340,7 +340,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
       
     
     </li>
@@ -378,6 +378,27 @@
       <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
     </li></ul>
     
     </li>
@@ -406,6 +427,13 @@
     
     
       <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -475,43 +503,70 @@
             
   <section id="system-partitions">
 <h1 id="j6-sysdev-ota-j6-sysdev-ota-partition-table-en--page-root"><span class="section-number">6.2. </span>System Partitions<a class="headerlink" href="#j6-sysdev-ota-j6-sysdev-ota-partition-table-en--page-root" title="Link to this heading">¶</a></h1>
-<p>In J6X, Flash uses FPT, and eMMC/UFS uses GPT to organize partitions and manage data.
-During OTA, the target partition is updated on a per-partition basis. J6X categorizes these partitions into the following types:</p>
-<table>
+<p>In J6X, Flash uses FPT, while EMMC/UFS uses GPT to organize partitions and manage data.
+During OTA updates, target partitions are updated on a per-partition basis. J6X categorizes these partitions into different types as follows:</p>
+<table id="id1">
+<caption><span class="caption-text">Partition Types and Attributes</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 20.0%"/>
+<col style="width: 40.0%"/>
+<col style="width: 25.0%"/>
+<col style="width: 15.0%"/>
+</colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Partition Type</p></th>
 <th class="head"><p>Attributes</p></th>
-<th class="head"><p>Upgrade Method</p></th>
-<th class="head"><p>Example</p></th>
+<th class="head"><p>Update Method</p></th>
+<th class="head"><p>Examples</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Single
-Partition</p></td>
-<td><p>Persistent partitions: Generally store configuration files and parameters required for system runtime.
-Examples include partitions such as ubootenv and veeprom in the partition table.
-User partitions: Partitions unrelated to system startup, typically mounted after system boot, e.g., userdata.</p></td>
-<td><p>Single partitions usually do not have images.
-Partition data must be preserved long-term and does not support OTA upgrade.</p></td>
-<td><p>ubootenv, veeprom,
-misc, userdata,
-backhaul, map</p></td>
+<tr class="row-even"><td><p>Single Partition</p></td>
+<td><ul class="simple">
+<li><p><strong>Persistent partitions</strong>: typically store configuration files and parameters required during system runtime, such as <code class="docutils literal notranslate"><span class="pre">ubootenv</span></code> and <code class="docutils literal notranslate"><span class="pre">veeprom</span></code> in the partition table.</p></li>
+<li><p><strong>User partitions</strong>: refer to partitions unrelated to system boot. Usually mounted only after system startup, such as the <code class="docutils literal notranslate"><span class="pre">userdata</span></code> partition.</p></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li><p>Single partitions generally do not have images.</p></li>
+<li><p>Partition data must be preserved long-term.</p></li>
+<li><p>Do not support OTA updates.</p></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ubootenv</span></code>, <code class="docutils literal notranslate"><span class="pre">veeprom</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">misc</span></code>, <code class="docutils literal notranslate"><span class="pre">userdata</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">backhaul</span></code>, <code class="docutils literal notranslate"><span class="pre">map</span></code></p></li>
+</ul>
+</td>
 </tr>
 <tr class="row-odd"><td><p>AB Partition</p></td>
-<td><p>Partitions with the same prefix and suffixes _a and _b.</p></td>
-<td><p>AB partitions are upgraded alternately.</p></td>
-<td><p>boot_a, boot_b</p></td>
+<td><p>Partitions with the same prefix and suffixes <code class="docutils literal notranslate"><span class="pre">_a</span></code> and <code class="docutils literal notranslate"><span class="pre">_b</span></code> are called AB partitions.</p></td>
+<td><p>AB partitions are updated alternately.</p></td>
+<td><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">boot_a</span></code>, <code class="docutils literal notranslate"><span class="pre">boot_b</span></code></p></li>
+</ul>
+</td>
 </tr>
-<tr class="row-even"><td><p>BACK
-Partition</p></td>
-<td><p>Partitions with the same prefix and a _bak suffix, mainly referring to HSM partitions in the J6X system.
-They consist of one primary partition and several backup partitions.</p></td>
-<td><p>Only the primary partition is upgraded. After successful verification,
-the primary partition’s content is synchronized to the backup partition.</p></td>
-<td><p>HSM_FW, HSM_FW_bak</p></td>
+<tr class="row-even"><td><p>BACK Partition</p></td>
+<td><ul class="simple">
+<li><p>Partitions with the same prefix and suffix <code class="docutils literal notranslate"><span class="pre">_bak</span></code> are called back partitions.</p></li>
+<li><p>In J6X systems, these mainly refer to HSM partitions, consisting primarily of one main partition and several backup partitions.</p></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li><p>Only the primary partition is updated.</p></li>
+<li><p>After successful update and verification of the primary partition, its content is synchronized to the backup partition.</p></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">HSM_FW</span></code>, <code class="docutils literal notranslate"><span class="pre">HSM_FW_bak</span></code></p></li>
+</ul>
+</td>
 </tr>
 </tbody>
 </table>
+<p>For detailed partition table configuration, please refer to: <a class="reference internal" href="../build/j6_sysdev_build_qnx_en.html#image-partition-configuration"><span class="std std-ref">Image Partition Configuration</span></a></p>
 </section>
 
 
@@ -561,7 +616,7 @@ the primary partition’s content is synchronized to the backup partition.</p></
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

@@ -20,8 +20,8 @@
 extern "C" {
 #endif
 
-#define CAM_I2C_RETRY_MAX	10
-#define CAM_I2C_RETRY_SLEEP_MS	20
+#define CAM_I2C_RETRY_MAX	20
+#define CAM_I2C_RETRY_SLEEP_MS	10
 
 #define DELAY_FLAG              (0xFFFFU)
 

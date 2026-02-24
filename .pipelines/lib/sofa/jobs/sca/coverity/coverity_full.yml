@@ -32,6 +32,9 @@ parameters:
 - name: ARTIFACTORY_UPLOAD
   type: boolean
   default: false
+- name: RELEASE_VERSION
+  type: string
+  default: 'none'
 
 steps:
 
@@ -43,13 +46,13 @@ steps:
       ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
 
 - ${{ if and(not(parameters.ARTIFACTORY_UPLOAD), eq(parameters.USE_BUILD_ARTIFACTS, true)) }}:
-  - template: ../../utils/download_and_prepare_build_artifacts.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
       ITEM_PATTERN: "compile_commands_combined.json"
 
-  - template: ../../utils/download_and_prepare_build_artifacts.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
@@ -64,12 +67,13 @@ steps:
     displayName: Install QNX toolchain conan package
     continueOnError: false
 
-  - template: ../../utils/download_and_prepare_release_artifacts.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_release_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
       ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
       USE_BUILD_ARTIFACTS: true # <-- to download build artifacts from artifactory
+      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
 
 - bash: |
     set -eo pipefail
@@ -83,7 +87,7 @@ steps:
   target: ${{ parameters.VARIANT.coverity.docker_image }}
   displayName: Coverity full check ${{ parameters.VARIANT.name }}
   continueOnError: true
-  condition: and(eq(${{ parameters.VARIANT.coverity.artifactory_upload }}, true), eq(${{ parameters.VARIANT.coverity.enabled }}, true))
+  condition: and(eq(${{ parameters.VARIANT.coverity.artifactory_upload }}, false), eq(${{ parameters.VARIANT.coverity.enabled }}, true))
 
 - bash: |
     set -eo pipefail
@@ -92,6 +96,8 @@ steps:
     ls -R $(Build.Repository.LocalPath)/_build
     export FLEXLM_TIMEOUT=3000000
     source $(Build.Repository.LocalPath)/_build/qnxsdp_setup.sh
+    export QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-cap.de.bosch.com
+    export QNX_SHARED_LICENSE_FILE=~/.qnx/license/licenses
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) coverity full ${{ parameters.VARIANT.name }} --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   workingDirectory: $(Build.Repository.LocalPath)
@@ -122,9 +128,9 @@ steps:
     replaceExistingArchive: true
 
 - ${{ if and(parameters.VARIANT.coverity.splunk_upload, not(parameters.ARTIFACTORY_UPLOAD)) }}:
-  - template: ../../utils/splunk_hec_uploader.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/splunk_hec_uploader.yml
     parameters:
-      condition: "or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))"
+      condition: "and(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule')))"
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       csv_paths: "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/coverity-export-for-splunk.csv"
       index: "mpc4_hw_bsw_coverity"
@@ -135,14 +141,14 @@ steps:
       custom_fields: >
         {\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}
 
-- template: ../../utils/publish_artifacts.yml
+- template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
   parameters:
     artifact_name: coverity_full_${{ parameters.VARIANT.name }}
     path:  $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     publish_on_fail: true
 
 - ${{ if eq(parameters.VARIANT.coverity.artifactory_upload, true) }}:
-  - template: ../../utils/publish_artifacts_to_artifactory.yml
+  - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts_to_artifactory.yml
     parameters:
       source_file_pattern: "${{ parameters.VARIANT.name }}/**"
-      target_repo_path: $(artifactory_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/coverity/
+      target_repo_path: $(artifactory_dev_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/coverity/

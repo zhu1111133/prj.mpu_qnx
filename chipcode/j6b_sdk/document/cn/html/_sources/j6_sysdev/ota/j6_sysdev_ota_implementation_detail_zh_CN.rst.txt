@@ -252,7 +252,7 @@ OTA版本校验
 -  OTA 升级包中的版本：OTA配置文件data.json中包含版本信息字段sys_version。
 -  升级设备的version版本号：目标板子上含有/etc/version文件，通过解析这个文件得到当前系统的version版本。
 
-注：如果用户拥有root权限，可通过修改 echo 20200101-000000 > /userdata/version来临时解锁降级的能力。，该文件为启动过程中从/etc/version复制而来。
+注：如果用户拥有root权限，可通过修改 `echo 20200101-000000 > /userdata/version` 来临时解锁降级的能力。，该文件为启动过程中从/etc/version复制而来。
 
 
 分区校验

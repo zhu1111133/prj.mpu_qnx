@@ -10,7 +10,7 @@ static int bootloader_log_probe_qnx(struct platform_device *pdev)
 	struct device_node *np = pdev->dev.of_node;
 	struct device *dev = &pdev->dev;
 	struct log_mem_buf *lmb = NULL;
-	int32_t common_fd, ret;
+	int32_t ret;
 	int32_t map_flags = 0, map_prot = 0;
 
 	if (np == NULL) {
@@ -44,27 +44,21 @@ static int bootloader_log_probe_qnx(struct platform_device *pdev)
 		return -ENOENT;
 	}
 
-	common_fd = posix_typed_mem_open("/memory", O_RDWR, POSIX_TYPED_MEM_MAP_ALLOCATABLE);
-	if (common_fd <= 0) {
-		dev_err(dev, "open /memory failed\n");
-		ret = errno;
-		return ret;
-	}
-	uint32_t type_flags = (uint32_t)MAP_SHARED | (uint32_t)MAP_BELOW;
+	uint32_t type_flags = (uint32_t)MAP_SHARED | (uint32_t)MAP_PHYS | (uint32_t)MAP_BELOW;
 	map_flags = (int32_t)type_flags;
 	uint32_t type_prot = (uint32_t)PROT_READ | (uint32_t)PROT_WRITE | (uint32_t)PROT_NOCACHE;
 	map_prot = (int32_t)type_prot;
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-	lmb->vaddr = (void *)mmap((void*)((uint64_t)1 << 32), lmb->size, map_prot, map_flags, common_fd, (off_t)lmb->paddr);
+	lmb->vaddr = (void *)mmap((void*)((uint64_t)1 << 32), lmb->size, map_prot, map_flags, NOFD, (off_t)lmb->paddr);
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_04
 	if (lmb->vaddr  == MAP_FAILED) {
 		ret = errno;
 		dev_err(dev, "mmap failed %d\n", ret);
-		(void)close(common_fd);
 		return -1;
 	}
+
 	lmb->start = lmb->vaddr;
 
 	dev_info(dev, "log stored in 0x%llx, size 0x%llx\n", lmb->paddr, lmb->size);

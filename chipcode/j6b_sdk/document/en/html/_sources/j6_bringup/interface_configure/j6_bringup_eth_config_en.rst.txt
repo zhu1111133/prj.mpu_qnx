@@ -1,10 +1,11 @@
 ETH Configuration
-********************
-Note: Acore ETH support RGMII mode
+*****************
+Note: Acore ETH supports RGMII mode.
 
-pinctrl
+PINCTRL
 ==============
-The dts configuration is as follows:
+
+The DTS path is hbbin/qnxdts/hobot-pinctrl-j6b.dtsi, configured as follows:
 
 
 .. code:: shell
@@ -33,20 +34,21 @@ The dts configuration is as follows:
 	};
 
 
-pinmux: Configure pinmux for pin;
+pinmux: Configures pin multiplexing;
 
-pinconf: Configure the electrical properties, mainly focusing on drive-strength, which indicates the drive capability and needs to be determined in conjunction with the signal quality test;
+pinconf: Configures electrical properties, with main focus on drive-strength, which indicates driving capability and should be determined based on signal quality testing.
 
-low-power-enable: Means the voltage of the pin is configured to 1.8V;
+low-power-enable: Indicates the pin voltage is configured to 1.8V;
 
-bias-disable: Means the pin is neither pulled up nor pulled down;
+bias-disable: Indicates the pin is neither pulled high nor pulled low.
 
-Phy
+PHY
 ==============
+DTS configuration as follows:
 
-Ensure that the reset has been completed and is in the unreset state before phy use.
+Ensure the PHY has been reset and is in deasserted state before use.
 
-The uboot dts configuration is as follows:
+Boot DTS path is uboot/arch/arm/dts/hobot-j6b-evm.dts, configured as follows:
 
 .. code:: shell
 
@@ -69,52 +71,60 @@ The uboot dts configuration is as follows:
 		};
 	};
 
-phy-mode: phy interface mode;
+phy-mode: PHY interface mode;
 
-pinctrl-names: the name of the configuration group selected by pinctrl, here it means the default configuration is used;
+pinctrl-names: Configuration group name selected by PINCTRL, here indicating default configuration;
 
-pinctrl-0: reference node of pinctrl;
+pinctrl-0: Reference node for PINCTRL;
 
-phy-reset-gpios： phy hardware reset gpio pin;
+phy-handle: Selected PHY device node;
 
-compatible: match type of phy, supports C22/C45;
-
-reg: the mdio address of the phy;
+phy-reset-gpios: GPIO pin for PHY hardware reset;
 
 
-The kernel dts are configured as follows:
+compatible: PHY matching type, supports C22/C45;
+
+reg: MDIO address of the PHY.
+
+Kernel DTS is located at hbbin/qnxdts/hobot-j6b-soc.dtsi, configured as follows:
 
 .. code:: shell
 
-	ethernet2: ethernet2@0x23560000 {
-		status = "disabled";
-		compatible = "hobot,hobot_gmac";
-		phy-mode = "rgmii";
-		phy-handle = <&phy0>;
-		};
-		mdio {
-			compatible = "snps,dwmac-mdio";
-			#address-cells = <1>;
-			#size-cells = <0>;
-			phy0: ethernet-phy@0 {
-				reg = <0x1>; //phy num
+		ethernet1: ethernet@0x25014000 {
+			status = "okay";
+			compatible = "hobot,hobot_gmac";
+			reg = <0 0x25014000 0 0x2000>;
+			phy-mode = "rgmii";
+			phy-handle = <&phy1>;
+			phy-reset = <479>;
+			index = <1>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_emac1>;
+			mdio {
+				compatible = "snps,dwmac-mdio";
+				#address-cells = <1>;
+				#size-cells = <0>;
+				phy1: ethernet-phy@1 {
+					reg = <0x1>; //phy num
+				};
 			};
 		};
-	};
 
-phy-mode: phy interface mode;
+phy-mode: PHY interface mode;
 
-phy-reset: phy hardware reset gpio pin;
+phy-handle: Selected PHY device node;
 
-index: eth index used to match the corresponding pinctrl function;
+phy-reset: GPIO pin for PHY hardware reset;
+
+index: Ethernet interface number, used to match the corresponding PINCTRL function;
 
 
-pinctrl-names: configuration group names selected by pinctrl, here it means use default configuration;
+pinctrl-names: Configuration group name selected by PINCTRL, here indicating default configuration;
 
-pinctrl-0: reference node of pinctrl;
+pinctrl-0: Reference node for PINCTRL;
 
-compatible: match type of phy, supports C22/C45;
 
-reg: the mdio address of the phy;
+compatible: PHY matching type, supports C22/C45;
 
+reg: MDIO address of the PHY.
 

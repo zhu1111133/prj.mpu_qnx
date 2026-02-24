@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.1. </span>ADC User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -294,7 +294,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#adc-page" class="md-nav__link">3.1.5.1.1. ADC Page</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#config-variant-post-build-variant-used" class="md-nav__link">3.1.5.1.1.1. Config Variant & Post Build Variant Used</a>
+        <li class="md-nav__item"><a href="#config-variant" class="md-nav__link">3.1.5.1.1.1. Config Variant</a>
         </li>
         <li class="md-nav__item"><a href="#adcgeneral" class="md-nav__link">3.1.5.1.1.2. AdcGeneral</a>
         </li>
@@ -361,8 +361,6 @@
         <li class="md-nav__item"><a href="#interface-call-flow-description" class="md-nav__link">3.1.5.6.3. Interface Call Flow Description</a>
         </li></ul>
             </nav>
-        </li>
-        <li class="md-nav__item"><a href="#others" class="md-nav__link">3.1.5.7. Others</a>
         </li></ul>
             </nav>
         </li>
@@ -481,7 +479,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -537,7 +535,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -551,7 +549,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -563,6 +561,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -628,7 +633,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#adc-page" class="md-nav__link">3.1.5.1.1. ADC Page</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#config-variant-post-build-variant-used" class="md-nav__link">3.1.5.1.1.1. Config Variant & Post Build Variant Used</a>
+        <li class="md-nav__item"><a href="#config-variant" class="md-nav__link">3.1.5.1.1.1. Config Variant</a>
         </li>
         <li class="md-nav__item"><a href="#adcgeneral" class="md-nav__link">3.1.5.1.1.2. AdcGeneral</a>
         </li>
@@ -695,8 +700,6 @@
         <li class="md-nav__item"><a href="#interface-call-flow-description" class="md-nav__link">3.1.5.6.3. Interface Call Flow Description</a>
         </li></ul>
             </nav>
-        </li>
-        <li class="md-nav__item"><a href="#others" class="md-nav__link">3.1.5.7. Others</a>
         </li></ul>
             </nav>
         </li>
@@ -716,19 +719,12 @@
 <p>The J6X ADC has one ADC hardware unit, which includes 9 channels (0-8).</p>
 <section id="adc-page">
 <h3 id="adc-page"><span class="section-number">3.1.5.1.1. </span>ADC Page<a class="headerlink" href="#adc-page" title="Link to this heading">¶</a></h3>
-<section id="config-variant-post-build-variant-used">
-<h4 id="config-variant-post-build-variant-used"><span class="section-number">3.1.5.1.1.1. </span>Config Variant &amp; Post Build Variant Used<a class="headerlink" href="#config-variant-post-build-variant-used" title="Link to this heading">¶</a></h4>
-<ul class="simple">
-<li><p>It indicates whether the configuration file is generated during pre-compilation, linking, or post-compilation. Available configuration options:</p></li>
-</ul>
-<ul class="simple">
-<li><p>VariantLinkTime</p></li>
-<li><p>Post Build Variant Used</p></li>
-</ul>
-<ul class="simple">
-<li><p>As an example of the following figure:</p></li>
-</ul>
+<section id="config-variant">
+<h4 id="config-variant"><span class="section-number">3.1.5.1.1.1. </span>Config Variant<a class="headerlink" href="#config-variant" title="Link to this heading">¶</a></h4>
 <img alt="../../../_images/EB_013.png" class="align-center" src="../../../_images/EB_013.png"/>
+<ul class="simple">
+<li><p>Config Variant: Indicates when the configuration file is generated; configuration is not supported.</p></li>
+</ul>
 </section>
 <section id="adcgeneral">
 <h4 id="adcgeneral"><span class="section-number">3.1.5.1.1.2. </span>AdcGeneral<a class="headerlink" href="#adcgeneral" title="Link to this heading">¶</a></h4>
@@ -740,10 +736,10 @@
 <li><p>Adc Development Error Detection: Enables or disables ADC error detection.</p></li>
 <li><p>Adc_VersionInfo API: Enables or disables ADC version information retrieval.</p></li>
 <li><p>Adc Enable Limit Check: Enables or disables upper limit comparison for ADC sampling results.</p></li>
-<li><p>Adc_DeInit API: Enables or disables the ADC de-initialization functionality.</p></li>
+<li><p>Adc_DeInit API: Enables or disables the ADC reinitialization functionality.</p></li>
 <li><p>Adc Low Power States Support: Enables or disables ADC low power mode (currently not supported).</p></li>
 <li><p>Adc Result Alignment: Aligns ADC sampling results.</p></li>
-<li><p>Adc Priority Mechanism: Sets ADC priority; currently supports only Inject preempting Normal (ADC_PRIORITY_NONE).</p></li>
+<li><p>Adc Priority Mechanism: Sets ADC priority; currently supports only inject preempting Normal (ADC_PRIORITY_NONE).</p></li>
 <li><p>Adc Max Queue Depth: Defines ADC queue depth (currently not supported, default value used).</p></li>
 <li><p>Adc Notification Capability: Enables or disables ADC notifications.</p></li>
 <li><p>AdcKernelEcucPartitionRef: Related to ADC ECUC Partition (not currently considered).</p></li>
@@ -770,7 +766,7 @@
 <li><p>Adc Enable Calibration API: Enables or disables ADC calibration functionality.</p></li>
 <li><p>Adc Enable Self Test API: Enables or disables ADC self-test functionality.</p></li>
 <li><p>Adc Channel Indexes Symbolic Names: Allows independent naming of ADC groups (not supported).</p></li>
-<li><p>Adc Multicore Support: Enables or disables ADC multicore support (not supported).</p></li>
+<li><p>Adc Multicore Support: The J6X ADC module has only one IP and does not support simultaneous ADC operation on multiple cores.</p></li>
 <li><p>Adc Set Channel API: Sets ADC channel API (not currently used).</p></li>
 <li><p>Adc Sar Dev Error Detect: Not in use.</p></li>
 </ul>
@@ -800,7 +796,7 @@
 <ul class="simple">
 <li><p>Adc Hardware Unit: Defines the ADC hardware unit.</p></li>
 <li><p>Adc Logical Unit ID: Specifies the ADC logical ID.</p></li>
-<li><p>Adc Core operating Id: MCU Core ID where the ADC is running.</p></li>
+<li><p>Adc Core operating ID: MCU Core ID where the ADC is running.</p></li>
 <li><p>Adc Transfer Type: Defines ADC transfer type (Interrupt or DMA; currently only Interrupt is supported).</p></li>
 <li><p>Adc Source Clock: Specifies the ADC clock source.</p></li>
 <li><p>Adc Result Overwrite Enable: Enables or disables ADC result overwriting.</p></li>
@@ -816,18 +812,18 @@
 <h5 id="id1"><span class="section-number">3.1.5.1.2.2.1. </span>General<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h5>
 <img alt="../../../_images/EB_082.png" class="align-center" src="../../../_images/EB_082.png"/>
 <ul class="simple">
-<li><p>Adc Group Id: Defines the ADC group ID.</p></li>
+<li><p>Adc Group ID: Defines the ADC group ID.</p></li>
 <li><p>Adc Group Conversion Type: Specifies the ADC group conversion type (Normal or Injected).</p></li>
 <li><p>Adc Group Trigger Source: Defines the ADC group trigger source (Software or Hardware).</p></li>
 <li><p>Adc Group Hardware Trigger Source: Specifies the hardware trigger source for hardware-triggered ADC (PWM0-11, Timer0-Timer5).</p></li>
 <li><p>Adc Group Access Mode: Defines the storage mode of ADC sampling result (Single or Streaming; currently only Single is supported).</p></li>
 <li><p>Adc Group Streaming Buffer Mode: Specifies the buffer type for streaming mode (Linear or Circular).</p></li>
 <li><p>Adc Group Without Interrupts: Defines whether ADC operates without interrupts.</p></li>
-<li><p>Adc Group Without Dma: Defines whether ADC operates without DMA (currently DMA is not supported).</p></li>
+<li><p>Adc Group Without DMA: Defines whether ADC operates without DMA (currently, DMA is not supported).</p></li>
 <li><p>Adc Group Streaming Number Samples: Defines the number of samples in ADC streaming mode.</p></li>
 <li><p>Adc Group Streaming Results Reorder: Records ADC streaming results.</p></li>
 <li><p>Adc Group Notification: Defines the ADC group sampling completion notification callback function.</p></li>
-<li><p>Adc Group Conversion Mode: Specifies ADC group conversion mode (Oneshot or Continuous).</p></li>
+<li><p>Adc Group Conversion Mode: Specifies ADC group conversion mode (Only Oneshot, currently continuous is not supported).</p></li>
 <li><p>Adc Group Enable/Disable channels: Enables or disables ADC group channels.</p></li>
 <li><p>Adc Group Priority: Defines ADC group priority (not supported).</p></li>
 <li><p>Adc Group Hardware Trigger Signal: Configures ADC hardware trigger edge settings (not configurable).</p></li>
@@ -899,8 +895,9 @@
 </ul>
 <img alt="../../../_images/EB_17.png" class="align-center" src="../../../_images/EB_17.png"/>
 <ul class="simple">
-<li><p>Adc Group Hardware Trigger Source: Selects hardware trigger source (PWM0-11, Timer0-Timer5) for hardware trigger.</p></li>
+<li><p>Adc Group Hardware Trigger Source: Selects hardware trigger source (PWM1-2, Timer0-Timer3) for hardware trigger.</p></li>
 </ul>
+<p>Some Timer hardware resources are occupied by system modules, see <a class="reference internal" href="../gpt/mcu_mcallcdd_gpt_1_overview_en.html#id1"><span class="std std-ref">Description</span></a>.</p>
 </section>
 <section id="adcecucpartitionref">
 <h3 id="adcecucpartitionref"><span class="section-number">3.1.5.1.4. </span>AdcEcucPartitionRef<a class="headerlink" href="#adcecucpartitionref" title="Link to this heading">¶</a></h3>
@@ -1032,12 +1029,9 @@ every reset.</p></td>
 </section>
 <section id="interface-call-flow-description">
 <h3 id="interface-call-flow-description"><span class="section-number">3.1.5.6.3. </span>Interface Call Flow Description<a class="headerlink" href="#interface-call-flow-description" title="Link to this heading">¶</a></h3>
-<p>When ADC operates in polling mode, a reference API call flow is illustrated below:</p>
+<p>When the ADC is running in polling mode, a sample interface call flow is shown in the diagram below. If the user enables “Adc Development Error Detection”, note that the Adc_SetupResultBuffer interface should be called after the Adc_Init interface.</p>
 <img alt="../../../_images/Adc_polling2.png" class="align-center" src="../../../_images/Adc_polling2.png"/>
 </section>
-</section>
-<section id="others">
-<h2 id="others"><span class="section-number">3.1.5.7. </span>Others<a class="headerlink" href="#others" title="Link to this heading">¶</a></h2>
 </section>
 </section>
 
@@ -1088,7 +1082,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

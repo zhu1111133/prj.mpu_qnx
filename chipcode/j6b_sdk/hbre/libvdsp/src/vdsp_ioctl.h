@@ -34,6 +34,15 @@ extern "C" {
 #define VDSP_IOCTL_MMU_MAP				_IOWR(VDSP_IOCTL_MAGIC, 9U, struct libvdsp_info_smmu_data)
 #define VDSP_IOCTL_MMU_UNMAP				_IOWR(VDSP_IOCTL_MAGIC, 10U, struct libvdsp_info_smmu_data)
 #define VDSP_IOCTL_GET_VERSION_INFO			_IOWR(VDSP_IOCTL_MAGIC, 11U, struct libvdsp_info_version_data)
+#ifdef CONFIG_HOBOT_VDSP_STL
+#define VDSP_IOCTL_STL_RESET_VDSP			_IOWR(VDSP_IOCTL_MAGIC, 12U, struct vdsp_stl_info_ctl)
+#endif
+#define VDSP_IOCTL_START_VDSP_WITH_MSG_MODE		_IOWR(VDSP_IOCTL_MAGIC, 13U, struct libvdsp_info_ctl)
+#define VDSP_IOCTL_MSG_STATUS_GET			_IOWR(VDSP_IOCTL_MAGIC, 14U, int32_t)
+#define VDSP_IOCTL_MSG_CONNECTION_CREATE		_IOWR(VDSP_IOCTL_MAGIC, 15U, int32_t)
+#define VDSP_IOCTL_MSG_CONNECTION_DESTROY		_IOWR(VDSP_IOCTL_MAGIC, 16U, int32_t)
+#define VDSP_IOCTL_MSG_SEND				_IOWR(VDSP_IOCTL_MAGIC, 17U, struct vdsp_msg_hdr)
+#define VDSP_IOCTL_MSG_RECV				_IOWR(VDSP_IOCTL_MAGIC, 18U, struct vdsp_msg_hdr)
 
 /**
  * @struct libvdsp_info_version_data
@@ -73,6 +82,23 @@ struct libvdsp_info_smmu_data {
 	uint64_t va;			/* hbmem buffer virtual address */
 	uint64_t size;			/* hbmem buffer size */
 	uint64_t smmuiova;			/* smmu map buffer virtual address */
+};
+
+struct vdsp_msg_hdr {
+	union {
+		uint32_t header[6];
+		struct {
+			uint32_t vdsp_id;
+			uint32_t cid;
+			uint32_t seq;
+			uint32_t payload_size;
+			int32_t timeout;
+			union {
+				uint32_t flags;
+			};
+		};
+	};
+	uint8_t payload[0];
 };
 
 #ifdef __cplusplus

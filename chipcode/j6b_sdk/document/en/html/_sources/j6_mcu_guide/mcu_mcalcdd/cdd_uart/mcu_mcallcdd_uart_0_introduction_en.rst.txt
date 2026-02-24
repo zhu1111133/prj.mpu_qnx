@@ -11,7 +11,7 @@ This document focuses on the following aspects of the UART implementation:
 - J6X chip peripherals related to UART.
 - File structure of UART driver.
 - Configuration of UART driver parameters.
-- API descriptions of UART diver.
+- API descriptions of UART driver.
 - Integration guide.
 
 Abbreviations

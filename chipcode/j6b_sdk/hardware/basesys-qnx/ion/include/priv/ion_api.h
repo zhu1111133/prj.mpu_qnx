@@ -513,6 +513,8 @@ struct ion_import_buf_group_data {
 	int64_t flags[ION_MAX_BUFFER_NUM];
 };
 
+#define ION_LABEL_LEN	16U
+
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_permission_data {
 	ion_share_handle_t share_id;		/**< share handle id*/
@@ -533,6 +535,20 @@ struct ion_gid_data {
 struct ion_heap_info_data {
 	uint64_t heap_size[MAX_ION_HEAP_NUM];
 	int32_t num;
+};
+
+#define ION_MAX_SG_NUM	2U
+
+struct ion_scatter_allocation_data {
+	char label[ION_LABEL_LEN];			/**< buffer label*/
+	size_t len[ION_MAX_SG_NUM];			/**< size of the allocation */
+	size_t align;						/**< required alignment of the allocation */
+	uint32_t heap_mask[ION_MAX_SG_NUM];	/**< mask of heap ids to allocate from */
+	uint32_t flags;						/**< flags passed to heap */
+	ion_user_handle_t handle;			/**< pointer that will be populated with a cookie to use to refer to this allocation */
+	ion_share_handle_t sh_handle;		/**< pointer that will be populated with a cookie to use to refer to share buffer */
+	uint32_t num;						/**< scatter list num*/
+	bool shared;						/**< alloc buffer used for sharing*/
 };
 
 #define ION_CUSTOM_OPEN (4)			/**< the open custom cmd.*/
@@ -683,5 +699,7 @@ struct ion_heap_info_data {
 #define ION_IOC_GID_SET				_IOWR(ION_IOC_MAGIC, 43U, struct ion_gid_data)
 
 #define ION_IOC_HEAP_INFO_GET		_IOWR(ION_IOC_MAGIC, 44U, struct ion_heap_info_data)
+
+#define ION_IOC_SCATTER_ALLOC		_IOWR(ION_IOC_MAGIC, 45U, struct ion_scatter_allocation_data)
 
 #endif /* _UAPI_LINUX_ION_H */

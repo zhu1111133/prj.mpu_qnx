@@ -29,7 +29,7 @@ static pthread_mutex_t isp_hbmems_lock = PTHREAD_MUTEX_INITIALIZER;
 * Range: hbn_api_isp.c
 * Attention: NA
 */
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static const char LIB_VERSION[] = "hobot_j6x_isp_bsp_v0.1.01";
 
 #if 0
@@ -47,7 +47,7 @@ const char LIB_INFO[] = "libisp version: 0.2.2 (2021-07-12 16:40)";
 * Range: hbn_api_isp.c
 * Attention: NA
 */
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static const uint16_t  crc16_table[256] = {
 	0x0000, 0xC0C1, 0xC181, 0x0140, 0xC301, 0x03C0, 0x0280, 0xC241, 0xC601, 0x06C0, 0x0780, 0xC741, 0x0500, 0xC5C1,
 	0xC481, 0x0440, 0xCC01, 0x0CC0, 0x0D80, 0xCD41, 0x0F00, 0xCFC1, 0xCE81, 0x0E40, 0x0A00, 0xCAC1, 0xCB81, 0x0B40,
@@ -76,7 +76,7 @@ static const uint16_t  crc16_table[256] = {
 * Range: hbn_api_isp.c
 * Attention: NA
 */
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static const struct calibration_data_s calibration_value[] = {
 	{0x00, "CALIBRATION_LIGHT_SRC"},
 	{0x01, "CALIBRATION_RG_POS"},
@@ -348,7 +348,7 @@ static isp_reg_t hist_thresh_info[] = {
 * Range: hbn_api_isp.c
 * Attention: NA
 */
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static isp_reg_t zone_info[] = {
 	{ 0x0EC90, 0 }, // ae_5bin_zone
 	// {0x1b720, 0},		// af_zone
@@ -735,7 +735,7 @@ static int32_t filled_isp_context_hbmem(isp_context_info_t *p_isp_context_info, 
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_get_version(hbn_vnode_handle_t vnode_fd, char *isp_ver, char *algo_ver, char *calib_ver)
 {
@@ -841,7 +841,7 @@ int32_t hbn_isp_get_version(hbn_vnode_handle_t vnode_fd, char *isp_ver, char *al
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hbn_isp_set_algo(hbn_vnode_handle_t vnode_fd, isp_algo_type_e algo_type, opt_mode_e opt_mode)
 {
 	int32_t ret;
@@ -893,7 +893,7 @@ int32_t hbn_isp_set_algo(hbn_vnode_handle_t vnode_fd, isp_algo_type_e algo_type,
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hbn_isp_get_algo(hbn_vnode_handle_t vnode_fd, isp_algo_type_e algo_type, opt_mode_e *opt_mode)
 {
 	int32_t ret;
@@ -946,7 +946,7 @@ int32_t hbn_isp_get_algo(hbn_vnode_handle_t vnode_fd, isp_algo_type_e algo_type,
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hbn_isp_set_module_control(hbn_vnode_handle_t vnode_fd, isp_module_ctrl_u *mod_ctrl)
 {
 	int32_t ret;
@@ -997,7 +997,7 @@ int32_t hbn_isp_set_module_control(hbn_vnode_handle_t vnode_fd, isp_module_ctrl_
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hbn_isp_get_module_control(hbn_vnode_handle_t vnode_fd, isp_module_ctrl_u *mod_ctrl)
 {
 	int32_t ret;
@@ -1050,7 +1050,7 @@ int32_t hbn_isp_get_module_control(hbn_vnode_handle_t vnode_fd, isp_module_ctrl_
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_get_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t *ae_statistics, int32_t time_out)
 {
@@ -1151,7 +1151,7 @@ int32_t hbn_isp_get_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t 
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_release_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t *ae_statistics)
 {
@@ -1240,7 +1240,7 @@ int32_t hbn_isp_release_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistic
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_get_awb_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t *awb_statistics, int32_t time_out)
 {
@@ -1335,7 +1335,7 @@ int32_t hbn_isp_get_awb_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_release_awb_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t *awb_statistics)
 {
@@ -1423,7 +1423,7 @@ int32_t hbn_isp_release_awb_statistics(hbn_vnode_handle_t vnode_fd, isp_statisti
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hbn_isp_command(hbn_vnode_handle_t vnode_fd, isp_cmd_api_t *cmd_api)
 {
 	int32_t ret;
@@ -1476,7 +1476,7 @@ int32_t hbn_isp_command(hbn_vnode_handle_t vnode_fd, isp_cmd_api_t *cmd_api)
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_set_context(hbn_vnode_handle_t vnode_fd, const isp_context_t *ptx)
 {
@@ -1583,7 +1583,7 @@ int32_t hbn_isp_set_context(hbn_vnode_handle_t vnode_fd, const isp_context_t *pt
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hbn_isp_get_context(hbn_vnode_handle_t vnode_fd, isp_context_t *ptx)
 {
 	int32_t ret;
@@ -1654,7 +1654,7 @@ int32_t hbn_isp_get_context(hbn_vnode_handle_t vnode_fd, isp_context_t *ptx)
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hbn_isp_set_ae_info(hbn_vnode_handle_t vnode_fd, ae_info_t *ae_info)
 {
 	int32_t ret;
@@ -1705,7 +1705,7 @@ int32_t hbn_isp_set_ae_info(hbn_vnode_handle_t vnode_fd, ae_info_t *ae_info)
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hbn_isp_get_ae_info(hbn_vnode_handle_t vnode_fd, ae_info_t *ae_info)
 {
 	int32_t ret;
@@ -1759,7 +1759,7 @@ int32_t hbn_isp_get_ae_info(hbn_vnode_handle_t vnode_fd, ae_info_t *ae_info)
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hbn_isp_set_awb_info(hbn_vnode_handle_t vnode_fd, awb_info_t *awb_info)
 {
 	int32_t ret;
@@ -1810,7 +1810,7 @@ int32_t hbn_isp_set_awb_info(hbn_vnode_handle_t vnode_fd, awb_info_t *awb_info)
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hbn_isp_get_awb_info(hbn_vnode_handle_t vnode_fd, awb_info_t *awb_info)
 {
 	int32_t ret;
@@ -1863,7 +1863,7 @@ int32_t hbn_isp_get_awb_info(hbn_vnode_handle_t vnode_fd, awb_info_t *awb_info)
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_get_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t *isp_ae5bin_stats, int32_t time_out)
 {
@@ -1958,7 +1958,7 @@ int32_t hbn_isp_get_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_statistic
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_release_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t *isp_ae5bin_stats)
 {
@@ -2039,7 +2039,7 @@ int32_t hbn_isp_release_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_stati
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_get_2a_info(hbn_vnode_handle_t vnode_fd, isp_info_t *isp_info, int time_out)
@@ -2172,7 +2172,7 @@ int32_t hbn_isp_get_2a_info(hbn_vnode_handle_t vnode_fd, isp_info_t *isp_info, i
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_set_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thresh_info_t *isp_hist_thresh_info)
 {
@@ -2290,7 +2290,7 @@ int32_t hbn_isp_set_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_get_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thresh_info_t *isp_hist_thresh_info)
 {
@@ -2395,7 +2395,7 @@ int32_t hbn_isp_get_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_get_zone_info(hbn_vnode_handle_t vnode_fd, isp_info_type_e type, isp_zone_info_t *zoneinfo)
 {
@@ -2508,7 +2508,7 @@ static int32_t hbn_isp_calibration_to_id(const char *name, uint32_t *id)
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_set_calibration_param(hbn_vnode_handle_t vnode_fd, const char *name, uint32_t param_type,
 				      uint32_t param_size, void *ptr)
@@ -2601,13 +2601,13 @@ int32_t hbn_isp_set_calibration_param(hbn_vnode_handle_t vnode_fd, const char *n
 	calib_api->ptr = ptr;
 
 	calib_api->dir = ISP_CMD_DIR_SET;
-	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
 	calib_api->width = (isp_calib_lut_type_e)data_width;
 	calib_api->len = data_len;
 	calib_api->size = param_size;
 
 	memcpy((void*)calib_api->data, (void*)ptr, data_len);
-	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
 	ext_data.data_size = (int32_t)sizeof(isp_calib_lut_t) + (int32_t)data_len;
 
 	ext_data.id = (uint32_t)supply_id_calibration_param;
@@ -2646,7 +2646,7 @@ int32_t hbn_isp_set_calibration_param(hbn_vnode_handle_t vnode_fd, const char *n
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_get_calibration_param(hbn_vnode_handle_t vnode_fd, const char *name, uint32_t param_type,
 				      uint32_t param_size, void *ptr)
@@ -2738,7 +2738,7 @@ int32_t hbn_isp_get_calibration_param(hbn_vnode_handle_t vnode_fd, const char *n
 	calib_api->ptr = ptr;
 
 	calib_api->dir = ISP_CMD_DIR_GET;
-	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
 	calib_api->width = (isp_calib_lut_type_e)data_width;
 	calib_api->len = data_len;
 	calib_api->size = param_size;
@@ -2825,7 +2825,7 @@ static int32_t hbn_isp_cmd_info(uint32_t section, uint32_t command, uint32_t *mi
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hbn_isp_set_command_param(hbn_vnode_handle_t vnode_fd, uint32_t section, uint32_t command, uint32_t data)
 {
 	int32_t ret = 0;
@@ -2860,9 +2860,9 @@ int32_t hbn_isp_set_command_param(hbn_vnode_handle_t vnode_fd, uint32_t section,
 		return -HBN_STATUS_ISP_INVALID_PARAMETER;
 	}
 
-	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
 	cmd_api.cmd_type = (isp_cmd_type_e)section;
-	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
 	cmd_api.cmd = (isp_cmd_e)command;
 	cmd_api.set_value = data;
 	cmd_api.dir = ISP_CMD_DIR_SET;
@@ -2895,7 +2895,7 @@ int32_t hbn_isp_set_command_param(hbn_vnode_handle_t vnode_fd, uint32_t section,
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_get_command_param(hbn_vnode_handle_t vnode_fd, uint32_t section, uint32_t command, uint32_t *data)
 {
@@ -2930,9 +2930,9 @@ int32_t hbn_isp_get_command_param(hbn_vnode_handle_t vnode_fd, uint32_t section,
 		return -HBN_STATUS_ISP_INVALID_PARAMETER;
 	}
 
-	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
 	cmd_api.cmd_type = (isp_cmd_type_e)section;
-	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
 	cmd_api.cmd = (isp_cmd_e)command;
 	cmd_api.set_value = *data;
 	cmd_api.dir = ISP_CMD_DIR_GET;
@@ -2968,7 +2968,7 @@ int32_t hbn_isp_get_command_param(hbn_vnode_handle_t vnode_fd, uint32_t section,
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hbn_isp_get_command_range(hbn_vnode_handle_t vnode_fd, uint32_t section, uint32_t command, uint32_t *max, uint32_t *min)
 {
 	int32_t ret = 0;
@@ -3069,7 +3069,7 @@ static int32_t hbn_isp_hardware_to_addr(const char *name, uint32_t *addr, uint32
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_get_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name, uint32_t param_size, uint32_t *ptr)
 {
@@ -3226,7 +3226,7 @@ int32_t hbn_isp_get_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_set_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name, uint32_t param_size, uint32_t *ptr)
@@ -3388,7 +3388,7 @@ int32_t hbn_isp_set_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hbn_isp_get_hardware_range(hbn_vnode_handle_t vnode_fd, const char *name, uint32_t *max, uint32_t *min)
 {
 	int32_t ret = 0;
@@ -3447,7 +3447,7 @@ int32_t hbn_isp_get_hardware_range(hbn_vnode_handle_t vnode_fd, const char *name
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_get_pixel_consistency(hbn_vnode_handle_t vnode_fd, isp_statistics_t *pixel_consistency,
 					      int32_t time_out)
@@ -3537,7 +3537,7 @@ int32_t hbn_isp_get_pixel_consistency(hbn_vnode_handle_t vnode_fd, isp_statistic
  * @callergraph
  * @design
  */
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_release_pixel_consistency(hbn_vnode_handle_t vnode_fd, isp_statistics_t *pixel_consistency)
 {

@@ -35,3 +35,7 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/helper/
 
 #reset
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../osal/linux_compat/
+
+ifeq ($(HR_TARGET_PROJECT),j6b)
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/libhb_powman/include
+endif

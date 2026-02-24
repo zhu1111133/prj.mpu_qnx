@@ -44,6 +44,11 @@ config SIGIE
 	help
 		Support Sigiriya-E Platform
 
+config SIGIB
+	bool "Sigi-B"
+	help
+		Support Sigiriya-B Platform
+
 endchoice
 endif
 

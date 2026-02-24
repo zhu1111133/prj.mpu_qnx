@@ -386,6 +386,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -510,7 +517,7 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
 <section id="sbl-build">
 <h4 id="sbl-build"><span class="section-number">1.9.2.2.2. </span>SBL Build相关文件修改<a class="headerlink" href="#sbl-build" title="Link to this heading">¶</a></h4>
 <p>修改mcu/Build/Autosar/build_config/J6B/boot.yaml中的Bin_StartAddr为新地址：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Bin_StartAddr:<span class="w"> </span>0x0CD97400
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Bin_StartAddr:<span class="w"> </span>0x3FE00000
 </pre></div>
 </div>
 <p>修改mcu/Build/Autosar/package_tools/boot/pack_flash_img_j6b.py中的load_address、entry_address为新地址：</p>
@@ -521,7 +528,7 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
 </pre></div>
 </div>
 <p>修改mcu/Build/Autosar/package_tools/boot/sbl_hpack_j6b.py中的entry_address为新地址：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">entry_address</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0cd97400
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">entry_address</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FE00000
 </pre></div>
 </div>
 </section>
@@ -536,7 +543,7 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
 <section id="id5">
 <h4 id="id5"><span class="section-number">1.9.2.3.1. </span>Log代码修改<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
 <p>修改mcu/Service/Log/Common/inc/Log_Acore.h中的MCU_LOG_ADDR宏定义地址为新地址：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCU_LOG_ADDR (0x0CDD7400)</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCU_LOG_ADDR (0x3FFE6000U)</span>
 </pre></div>
 </div>
 </section>

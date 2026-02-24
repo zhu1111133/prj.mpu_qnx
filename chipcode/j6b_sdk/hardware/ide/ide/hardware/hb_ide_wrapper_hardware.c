@@ -16,6 +16,7 @@
 #define IDE_CLK_BYPASS_ALL 0xFFFF
 
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern int32_t hb_reset_notify(uint32_t id, uint32_t event);
 static osal_raw_spinlock_t ide_hw_lock;	//lock for ide hw access
 static void *g_reg_base = NULL;	//ide reg base, used by ide driver or ide stl

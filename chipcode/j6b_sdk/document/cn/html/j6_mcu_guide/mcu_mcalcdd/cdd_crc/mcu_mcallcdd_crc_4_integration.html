@@ -442,7 +442,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#general" class="md-nav__link">3.22.5.1.1. General 页面</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#config-variant-post-build-variant-used" class="md-nav__link">3.22.5.1.1.1. Config Variant & Post Build Variant Used</a>
+        <li class="md-nav__item"><a href="#config-variant" class="md-nav__link">3.22.5.1.1.1. Config Variant</a>
         </li>
         <li class="md-nav__item"><a href="#generalconfiguration" class="md-nav__link">3.22.5.1.1.2. GeneralConfiguration</a>
         </li></ul>
@@ -469,8 +469,6 @@
         <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.22.5.4. Memmap</a>
         </li>
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.22.5.5. 多核支持</a>
-        </li>
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.22.5.6. 其它</a>
         </li></ul>
             </nav>
         </li>
@@ -530,6 +528,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -582,7 +587,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#general" class="md-nav__link">3.22.5.1.1. General 页面</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#config-variant-post-build-variant-used" class="md-nav__link">3.22.5.1.1.1. Config Variant & Post Build Variant Used</a>
+        <li class="md-nav__item"><a href="#config-variant" class="md-nav__link">3.22.5.1.1.1. Config Variant</a>
         </li>
         <li class="md-nav__item"><a href="#generalconfiguration" class="md-nav__link">3.22.5.1.1.2. GeneralConfiguration</a>
         </li></ul>
@@ -609,8 +614,6 @@
         <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.22.5.4. Memmap</a>
         </li>
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.22.5.5. 多核支持</a>
-        </li>
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.22.5.6. 其它</a>
         </li></ul>
             </nav>
         </li>
@@ -629,41 +632,34 @@
 <h2 id="eb"><span class="section-number">3.22.5.1. </span>EB 配置<a class="headerlink" href="#eb" title="Link to this heading">¶</a></h2>
 <section id="general">
 <h3 id="general"><span class="section-number">3.22.5.1.1. </span>General 页面<a class="headerlink" href="#general" title="Link to this heading">¶</a></h3>
-<section id="config-variant-post-build-variant-used">
-<h4 id="config-variant-post-build-variant-used"><span class="section-number">3.22.5.1.1.1. </span>Config Variant &amp; Post Build Variant Used<a class="headerlink" href="#config-variant-post-build-variant-used" title="Link to this heading">¶</a></h4>
+<section id="config-variant">
+<h4 id="config-variant"><span class="section-number">3.22.5.1.1.1. </span>Config Variant<a class="headerlink" href="#config-variant" title="Link to this heading">¶</a></h4>
+<img alt="../../../_images/EB_01.png" class="align-center" src="../../../_images/EB_01.png"/>
 <ul class="simple">
-<li><p>指示配置文件生成的时机是预编译生成、链接时生成还是编译后生成。有效配置项：</p></li>
+<li><p>Config Variant：指示配置文件生成的时机，不支持配置</p></li>
 </ul>
-<ul class="simple">
-<li><p>Post Build Variant Used</p></li>
-<li><p>VariantLinkTime</p></li>
-</ul>
-<ul class="simple">
-<li><p>如下图示例:</p></li>
-</ul>
-<img alt="../../../_images/EB_012.png" class="align-center" src="../../../_images/EB_012.png"/>
 </section>
 <section id="generalconfiguration">
 <h4 id="generalconfiguration"><span class="section-number">3.22.5.1.1.2. </span>GeneralConfiguration<a class="headerlink" href="#generalconfiguration" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/EB_022.png" class="align-center" src="../../../_images/EB_022.png"/>
+<img alt="../../../_images/EB_02.png" class="align-center" src="../../../_images/EB_02.png"/>
 <ul class="simple">
 <li><p>CRC User Mode Support: 使能用户模式（预留宏）</p></li>
 <li><p>CRC Multicore Enable: 多核支持</p></li>
 <li><p>CRC Development Error Detection: 错误检测支持</p></li>
-<li><p>CRC Version lnfo Api: 是否提供CRC version Api</p></li>
+<li><p>CRC Version Info API: 是否提供CRC version Api</p></li>
 </ul>
 </section>
 </section>
 <section id="crcecucpartitionref">
 <h3 id="crcecucpartitionref"><span class="section-number">3.22.5.1.2. </span>CrcEcucPartitionRef 页面<a class="headerlink" href="#crcecucpartitionref" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_032.png" class="align-center" src="../../../_images/EB_032.png"/>
+<img alt="../../../_images/EB_03.png" class="align-center" src="../../../_images/EB_03.png"/>
 <ul class="simple">
 <li><p>CrcEcucPartitionRef：Partition相关，暂时不关注</p></li>
 </ul>
 </section>
 <section id="crcchannel">
 <h3 id="crcchannel"><span class="section-number">3.22.5.1.3. </span>CrcChannel 页面<a class="headerlink" href="#crcchannel" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_042.png" class="align-center" src="../../../_images/EB_042.png"/>
+<img alt="../../../_images/EB_04.png" class="align-center" src="../../../_images/EB_04.png"/>
 <ul class="simple">
 <li><p>Name : 名称</p></li>
 <li><p>Calculation Type: 计算类型（查表、软件或硬件计算）</p></li>
@@ -677,7 +673,7 @@
 </section>
 <section id="publishedinformation">
 <h3 id="publishedinformation"><span class="section-number">3.22.5.1.4. </span>PublishedInformation 页面<a class="headerlink" href="#publishedinformation" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_052.png" class="align-center" src="../../../_images/EB_052.png"/>
+<img alt="../../../_images/EB_05.png" class="align-center" src="../../../_images/EB_05.png"/>
 <ul class="simple">
 <li><p>Crc版本信息相关描述</p></li>
 </ul>
@@ -697,11 +693,11 @@
 <p>下图显示了Crc任务时序。</p>
 <section id="crc">
 <h3 id="crc"><span class="section-number">3.22.5.3.1. </span>Crc任务序列<a class="headerlink" href="#crc" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_062.png" class="align-center" src="../../../_images/EB_062.png"/>
+<img alt="../../../_images/EB_06.png" class="align-center" src="../../../_images/EB_06.png"/>
 </section>
 <section id="id4">
 <h3 id="id4"><span class="section-number">3.22.5.3.2. </span>计算任务时序<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_072.png" class="align-center" src="../../../_images/EB_072.png"/>
+<img alt="../../../_images/EB_07.png" class="align-center" src="../../../_images/EB_07.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -776,10 +772,6 @@ every reset.</p></td>
 <section id="id5">
 <h2 id="id5"><span class="section-number">3.22.5.5. </span>多核支持<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>CRC可支持多核运行，但当前仅有一个硬件CRC IP，因此客户在多核运行CRC时需注意做好同步。</p>
-</section>
-<section id="id6">
-<h2 id="id6"><span class="section-number">3.22.5.6. </span>其它<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<p>无</p>
 </section>
 </section>
 

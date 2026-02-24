@@ -108,6 +108,8 @@ struct ipcf_rxinfo_t {
 	uint32_t pkg_num;/**< package count in data*/
 #ifdef __QNX__
 	char data[0];
+#else
+	uint64_t valid_size;/**< recv valid data size*/
 #endif
 };
 

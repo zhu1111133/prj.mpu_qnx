@@ -19,8 +19,9 @@
 /* ============== interface definition ============== */
 
 /**********user stl func**************/
-#define STL_ON_SELFCHECK 1
-#define STL_OFF_SELFCHECK 2
+#define STL_ON_SELFCHECK    1
+#define STL_OFF_SELFCHECK   2
+#define STL_END_CLEAR_CB    13
 #define IOCS_GET_PERMIT_INFO                            _IOWR(FUSA_DEV_MAGIC, 0x40, int)
 #define IOCS_GET_STL_RUN                                _IOWR(FUSA_DEV_MAGIC, 0x58, int)
 
@@ -41,6 +42,16 @@
 #define USER_STL_MAX 25
 #endif
 #endif
+
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define STL_SLEFCHECK_SLEEP_TIME    20000
+#else
+#define STL_SLEFCHECK_SLEEP_TIME    5000
+#endif
+
+/* It will sleep for a period of time in each iteration
+ * and make a maximum of 6 attempts. */
+#define STL_GET_STL_TIMES       6
 
 
 struct stl_permit_info {

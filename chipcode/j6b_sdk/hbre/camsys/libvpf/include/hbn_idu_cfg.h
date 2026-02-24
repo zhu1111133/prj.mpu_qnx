@@ -20,9 +20,9 @@
 #define PORT_MAX 		(2)
 #define NAME_MAX_LENGTH		(16)
 #define PIN_CTRL_MAX_NUM	(8)
-//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 typedef float float32_t;
-//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS]
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 typedef double float64_t;
 
 #define HB_DISP_INVALID_CHN_FMT (10004)
@@ -84,7 +84,8 @@ typedef double float64_t;
 #define MAX_FRAME_BUF_SIZE (MAX_FRAME_WIDTH * MAX_FRAME_HEIGHT * 4u)
 #define MIM_IDU_PCLK	(70000000)
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
-#define MAX_IDU_PCLK	(400000000)
+#define MAX_IDU_PCLK		(400000000)
+#define MAX_PLUS_IDU_PCLK	(450000000)
 #elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #define MAX_IDU_PCLK	(625000000)
 #else
@@ -171,6 +172,7 @@ typedef enum {
 	DISPLAY_EXT_GET_DONE_FLAG = 0x1000U,
 	DISPLAY_EXT_GET_WAIT_VSYNC = 0x1001U,
 	DISPLAY_EXT_GET_CAPTURE_CRC = 0x1002U,
+	DISPLAY_EXT_GET_DPICLK = 0x1003U,
 } disp_ext_command_e;
 
 typedef enum {

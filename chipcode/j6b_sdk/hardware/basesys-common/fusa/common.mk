@@ -9,7 +9,7 @@ define PINFO
 PINFO DESCRIPTION=J5 VIO driver
 endef
 
-LIBS+=drvr regmap qh slog2 of miscfs
+LIBS+=drvr regmap qh slog2 of miscfs hb_powman
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 WARNING_SET = -Wno-unused-but-set-variable -Wno-unusedd-function -Wno-unused-variable -Wno-pointer-sign -Wno-format
@@ -17,6 +17,7 @@ CCFLAGS+= -g -DIPC_QNX $(WARNING_SET)
 CCFLAGS+= -DCONFIG_PREEMPT_RT
 CCFLAGS+= -DENABLE_OSAL_PR_SLOG2
 CCFLAGS+= -DQH_LOG_USER_CONTEXT_NAME="\"fusa\""
+CCFLAGS+= -DCONFIG_PM_SLEEP
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

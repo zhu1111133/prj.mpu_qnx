@@ -41,48 +41,63 @@ parameters:
 - name: ARTIFACTORY_UPLOAD
   type: boolean
   default: false
+- name: RELEASE_VERSION
+  type: string
+  default: 'none'
 
 steps:
-
-  - ${{ if ne(parameters.VARIANT.unittests.setup_env, 'none') }}:
-    - template: ${{ parameters.VARIANT.unittests.setup_env }}
-
-  - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
-    - template: ../../../sofa/jobs/utils/download_and_prepare_release_artifacts.yml
-      parameters:
-        USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
-        VARIANT: ${{ parameters.VARIANT }}
-        ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
-        USE_BUILD_ARTIFACTS: ${{ parameters.USE_BUILD_ARTIFACTS }}
-
-  - bash: |
-      set -exo pipefail
-      echo Unittest for ${{parameters.UNITTEST_VARIANT}}
-      conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.UNITTEST_VARIANT }} --build=missing
-      cmake --preset ${{parameters.UNITTEST_VARIANT}}
-      cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target mpc4_mcu_app_all_unit_tests
-      cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target test | tee $(Build.Repository.LocalPath)/_build/${{parameters.UNITTEST_VARIANT}}/unit_test.log
-    displayName: Build and run unittest for ${{ parameters.UNITTEST_VARIANT }}
-    target: ${{ parameters.VARIANT.unittests.docker_image }}
-
-  - task: CopyFiles@2
-    displayName: Copy unittest artifacts for ${{ parameters.UNITTEST_VARIANT }}
-    inputs:
-      SourceFolder: $(Build.Repository.LocalPath)/_build/${{parameters.UNITTEST_VARIANT}}
-      Contents: |
-        test_output/**
-        unit_test.log
-      TargetFolder: $(Build.ArtifactStagingDirectory)/${{parameters.UNITTEST_VARIANT}}
-      preserveTimestamp: true
-
-  - template: ../../../sofa/jobs/utils/publish_artifacts.yml
+# By default, if setup_env is not defined, use the default setup_env_unittest.yml
+- ${{ if parameters.VARIANT.unittests.setup_env }}:
+  - template: ${{ parameters.VARIANT.unittests.setup_env }}
     parameters:
-      artifact_name: unittest_${{parameters.UNITTEST_VARIANT}}
-      path: $(Build.ArtifactStagingDirectory)/${{parameters.UNITTEST_VARIANT}}
-      publish_on_fail: true
+      VARIANT: ${{ parameters.VARIANT }}
 
-  - ${{ if eq(parameters.VARIANT.unittests.artifactory_upload, true) }}:
-    - template: ../../../sofa/jobs/utils/publish_artifacts_to_artifactory.yml
-      parameters:
-        source_file_pattern: "${{ parameters.UNITTEST_VARIANT }}/**"
-        target_repo_path: $(artifactory_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/unittests/
+- ${{ else }}:
+  - bash: |
+      echo "##[section]Unittest setup environment"
+      echo "Setup environment step for unittest jobs is not defined; default setup environment will be used"
+    displayName: Unittest default setup environment
+  - template: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+    parameters:
+      VARIANT: ${{ parameters.VARIANT }}
+
+- ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
+  - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_release_artifacts.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+      ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
+      USE_BUILD_ARTIFACTS: ${{ parameters.USE_BUILD_ARTIFACTS }}
+      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
+
+- bash: |
+    set -exo pipefail
+    echo Unittest for ${{parameters.UNITTEST_VARIANT}}
+    conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.UNITTEST_VARIANT }} --build=missing
+    cmake --preset ${{parameters.UNITTEST_VARIANT}}
+    cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target mpc4_mcu_app_all_unit_tests
+    cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target test | tee $(Build.Repository.LocalPath)/_build/${{parameters.UNITTEST_VARIANT}}/unit_test.log
+  displayName: Build and run unittest for ${{ parameters.UNITTEST_VARIANT }}
+  target: ${{ parameters.VARIANT.unittests.docker_image }}
+
+- task: CopyFiles@2
+  displayName: Copy unittest artifacts for ${{ parameters.UNITTEST_VARIANT }}
+  inputs:
+    SourceFolder: $(Build.Repository.LocalPath)/_build/${{parameters.UNITTEST_VARIANT}}
+    Contents: |
+      test_output/**
+      unit_test.log
+    TargetFolder: $(Build.ArtifactStagingDirectory)/${{parameters.UNITTEST_VARIANT}}
+    preserveTimestamp: true
+
+- template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
+  parameters:
+    artifact_name: unittest_${{parameters.UNITTEST_VARIANT}}
+    path: $(Build.ArtifactStagingDirectory)/${{parameters.UNITTEST_VARIANT}}
+    publish_on_fail: true
+
+- ${{ if eq(parameters.VARIANT.unittests.artifactory_upload, true) }}:
+  - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts_to_artifactory.yml
+    parameters:
+      source_file_pattern: "${{ parameters.UNITTEST_VARIANT }}/**"
+      target_repo_path: $(artifactory_dev_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/unittests/

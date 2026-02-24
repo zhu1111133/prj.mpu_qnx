@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
       </ul>
     </div>
   </nav>
@@ -240,7 +240,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -387,7 +387,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -443,7 +443,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -457,7 +457,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -469,6 +469,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -558,21 +565,18 @@
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#attrindex">3.14.2.1.6. AttrIndex</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-dump-type">3.14.2.1.7. MPU_Dump_Type</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#dumpdata">3.14.2.1.8. DumpData</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#function-definitions">3.14.2.2. Function Definitions</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-init">3.14.2.2.1. MPU_Init</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-deinit">3.14.2.2.2. MPU_Deinit</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-enablecontroller">3.14.2.2.3. MPU_EnableController</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-disablecontroller">3.14.2.2.4. MPU_DisableController</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-enableregion">3.14.2.2.5. MPU_EnableRegion</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-disableregion">3.14.2.2.6. MPU_DisableRegion</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-setregionaddr">3.14.2.2.7. MPU_SetRegionAddr</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-setregionaccesspermission">3.14.2.2.8. MPU_SetRegionAccessPermission</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-selectregiontattr">3.14.2.2.9. MPU_SelectRegiontAttr</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-setregionshareability">3.14.2.2.10. MPU_SetRegionShareability</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-setregionexecutable">3.14.2.2.11. MPU_SetRegionExecutable</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-dump">3.14.2.2.12. MPU_Dump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-init">3.14.2.1.9. MPU_Init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-deinit">3.14.2.1.10. MPU_Deinit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-enablecontroller">3.14.2.1.11. MPU_EnableController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-disablecontroller">3.14.2.1.12. MPU_DisableController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-enableregion">3.14.2.1.13. MPU_EnableRegion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-disableregion">3.14.2.1.14. MPU_DisableRegion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-setregionaddr">3.14.2.1.15. MPU_SetRegionAddr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-setregionaccesspermission">3.14.2.1.16. MPU_SetRegionAccessPermission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-selectregiontattr">3.14.2.1.17. MPU_SelectRegiontAttr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-setregionshareability">3.14.2.1.18. MPU_SetRegionShareability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-setregionexecutable">3.14.2.1.19. MPU_SetRegionExecutable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mpu_api_en.html#mpu-dump">3.14.2.1.20. MPU_Dump</a></li>
 </ul>
 </li>
 </ul>
@@ -633,7 +637,7 @@
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

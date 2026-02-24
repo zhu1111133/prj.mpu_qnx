@@ -30,6 +30,9 @@
 parameters:
 - name: VARIANT
   type: object
+- name: RELEASE_VERSION
+  type: string
+  default: 'none'
 
 stages:
 - stage: unittests_${{ parameters.VARIANT.name }}
@@ -40,7 +43,7 @@ stages:
   ${{ else }}:
     condition: always()
   variables:
-    - template: ../../../../vars/global_variables.yml
+    - template: /.pipelines/vars/global_variables.yml
 
   jobs:
   - ${{ each unittest_variant in parameters.VARIANT.unittests.unittest_variants }}:
@@ -54,8 +57,9 @@ stages:
 
       steps:
       - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-      - template: ../../jobs/unittest/unittest.yml
+      - template: /.pipelines/lib/custom/jobs/unittest/unittest.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           UNITTEST_VARIANT: ${{ unittest_variant }}
           ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.unittests.artifactory_upload }}
+          RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}

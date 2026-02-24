@@ -62,7 +62,7 @@ static struct auto_test_st auto_test_items[] = {
 	{"xosloading", .fptr.test_cb = cpuload_tc},
 	{"xosinterrupt", .fptr.test_cb = xos_interrupt_test},
 	{"xosexception", .fptr.test_cb = exception_test_entry},
-	{"xosclk", .fptr.test_cb = thread_clkfreq_tc},
+	{"xosclk", .fptr.test_cb_wp = thread_clkfreq_tc},
 	{"xosthreadprio", .fptr.test_cb = thread_priority_tc},
 	{"xosthreadsta", .fptr.test_cb = thread_state_tc},
 	{"xosthreadid", .fptr.test_cb = thread_id_tc},
@@ -125,6 +125,8 @@ static struct auto_test_st auto_test_items[] = {
 	{"fpMatrixMultiply128x128_F32_Q8_test", .fptr.test_cb_wp = fpMatrixMultiply128x128_F32_test},
 	{"fpMatrixMultiply128x128_F32_test", .fptr.test_cb_wp = fpMatrixMultiply128x128_F32_test},
 	{"Vdsptracetest", .fptr.test_cb_wp = hb_trace_test_func},
+	{"vdsp_msg", .fptr.test_cb_wp = hb_vdsp_msg_test},
+	{"Vdspmsgapitest", .fptr.test_cb_wp = hb_msg_vdsp_api_test_func},
 };
 
 int32_t exec_auto_test(rpmsg_handle *handle_test, int8_t *buffer, int32_t *param)
@@ -264,8 +266,6 @@ Parameter meaning of the test case:
 		if (ret < 0) {
 			DSP_ERR("rpmsg_send error !!!!!!!!!!!!!!!!!!!!!!!!!!![[[%d]]]\n", ret);
 		}
-
-		DSP_INFO("\n");
 	}
 }
 

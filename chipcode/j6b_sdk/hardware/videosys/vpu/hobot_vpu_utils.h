@@ -186,6 +186,8 @@ typedef struct hb_vpu_dev {
 	uint64_t vpu_freq;
 
 	hb_vpu_drv_firmware_t bit_fm_info[MAX_NUM_VPU_CORE];
+	int32_t reload_fw_request;
+	hb_vpu_drv_buffer_t old_common_memory;
 
 	u32 vpu_reg_store[MAX_NUM_VPU_CORE][64];
 	osal_sem_t vpu_sem;

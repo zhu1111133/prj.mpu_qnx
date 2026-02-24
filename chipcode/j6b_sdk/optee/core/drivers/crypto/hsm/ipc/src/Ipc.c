@@ -83,10 +83,10 @@
  * @brief  channel status
  */
 // coverity[misra_c_2012_rule_8_4_violation]], ## violation reason SYSSW_V_8.4_01
-// coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason extern Api
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 volatile Ipc_InstanceStatusType Ipc_InstanceStatus[IPC_MAX_INSTANCE_NUM];
 // coverity[misra_c_2012_rule_8_4_violation]], ## violation reason SYSSW_V_8.4_01
-// coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason extern Api
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 volatile Ipc_InstanceConfigType *Ipc_InstanceCfgArray[IPC_MAX_INSTANCE_NUM];
 /*======================================================================================================================
  *                                                 PRIVATE CONSTANTS
@@ -624,7 +624,7 @@ void Ipc_Init(Ipc_InstanceConfigType *ConfigPtr, uint32 InstanceId)
  * @callergraph
  * @design
  */
-/*coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] SYSSW_V_8.7_02*/
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void Ipc_DeInit(uint32 InstanceId)
 {
 #if(STD_ON == IPC_DEV_ERROR_DETECT)
@@ -894,7 +894,7 @@ Std_ReturnType Ipc_FreeRemoteBuffs(uint32 InstanceId, uint32 ChanId, const void 
  * @callergraph
  * @design
  */
-// coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason extern Api
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 Std_ReturnType Ipc_PollMsg
 (
     uint32 InstanceId
@@ -982,7 +982,7 @@ Std_ReturnType Ipc_OpenInstance(uint32 InstanceId)
  * @callergraph
  * @design
  */
-/*coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] SYSSW_V_8.7_02*/
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 Std_ReturnType Ipc_CloseInstance(uint32 InstanceId)
 {
     Std_ReturnType RetVal = E_OK;
@@ -1018,7 +1018,7 @@ Std_ReturnType Ipc_CloseInstance(uint32 InstanceId)
  * @callergraph
  * @design
  */
-// coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason extern Api
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 Std_ReturnType Ipc_CheckInstanceState(uint32 InstanceId)
 {
     Std_ReturnType RetVal = E_NOT_OK;

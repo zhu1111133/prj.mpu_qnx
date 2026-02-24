@@ -33,6 +33,18 @@
 #ifdef CONFIG_HOBOT_VDSP_STL
 #define VDSP_IOCTL_STL_RESET_VDSP			_IOWR(VDSP_IOCTL_MAGIC, 12U, struct vdsp_stl_info_ctl)
 #endif
+#define VDSP_IOCTL_START_VDSP_WITH_MSG_MODE		_IOWR(VDSP_IOCTL_MAGIC, 13U, struct vdsp_info_ctl)
+#define VDSP_IOCTL_MSG_STATUS_GET			_IOWR(VDSP_IOCTL_MAGIC, 14U, int32_t)
+#define VDSP_IOCTL_MSG_CONNECTION_CREATE		_IOWR(VDSP_IOCTL_MAGIC, 15U, int32_t)
+#define VDSP_IOCTL_MSG_CONNECTION_DESTROY		_IOWR(VDSP_IOCTL_MAGIC, 16U, int32_t)
+#define VDSP_IOCTL_MSG_SEND				_IOWR(VDSP_IOCTL_MAGIC, 17U, struct vdsp_msg_hdr)
+#define VDSP_IOCTL_MSG_RECV				_IOWR(VDSP_IOCTL_MAGIC, 18U, struct vdsp_msg_hdr)
+
+enum vdsp_msg_status {
+	VDSP_MSG_DISABLED = 0,
+	VDSP_MSG_IDLE = 1,
+	VDSP_MSG_BUSY = 2,
+};
 
 /**
  * @struct vdsp_info_version_data

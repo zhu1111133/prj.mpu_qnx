@@ -227,6 +227,12 @@ static int32_t max96716_gmsl_speed_init(deserial_info_t *deserial_if)
 			vin_err("read max96716 gmsl speed reg 0x%x fail!!!\n", gmsl_reg[i]);
 			return -1;
 		}
+
+		if ((i == 0u) && (ret & GMSL_LOCAL_CC) != 0u) {  // here only check reg1, disable local cc is not allow
+			vin_err("max96716 gmsl local cc disable reg 0x%x, ret = 0x%x\n", gmsl_reg[i], ret);
+			return -1;
+		}
+
 		val = ret & SHIFT_8BIT;
 		if ((val & GMSL_MASK) == gmsl_val) {  // The current speed is the same as the speed to be set
 			vin_info("The rate has already been configured\n");
@@ -1137,6 +1143,11 @@ static int32_t deserializer_reset(const deserial_info_t *max96716_info)
 }
 
 #ifdef CAM_DIAG
+
+#ifdef CAMERA_FRAMEWORK_HBN
+#include "poc_diag.h"
+#endif
+
 #if 0
 typedef struct node_info_s {
 	uint8_t subid;
@@ -1391,6 +1402,9 @@ static int32_t test_idle_fault_inject(struct diag_node_info_s * node, int32_t in
 			switch (i) {
 			case 2:
 				sen = (sensor_info_t*)des_info->sensor_info[0];
+				break;
+			case 6:
+				sen = (sensor_info_t*)des_info->sensor_info[1];
 				break;
 			default:
 				sen = NULL;
@@ -1962,6 +1976,12 @@ static int32_t deserializer_diag_nodes_init(deserial_info_t *max96716_info)
 	}
 	linka_lock_diag_init(max96716_info, parent_node1);
 	linkb_lock_diag_init(max96716_info, parent_node1);
+
+#ifdef CAMERA_FRAMEWORK_HBN
+	if (max96716_info->poc_info == NULL)
+		max_poc_diag_init(max96716_info);
+#endif
+
 	vin_info("diag init end\n");
 	return ret;
 }

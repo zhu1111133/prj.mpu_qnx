@@ -878,6 +878,11 @@ static int32_t ufs_hobot_init(struct ufs_hba *hba)
 		dev_info(dev, "mphy tx equalization use default value\n");
 	}
 
+	ret = ufs_hobot_io_config(host);
+	if (ret != 0) {
+		dev_err(dev, "ufs hobot io config failed\n");
+	}
+
 #ifdef BRING_UP
 	host->sys_base = (void *)devfdt_get_addr_index(dev, 1);
 	host->sys_clk_base = (void *)devfdt_get_addr_index(dev, 2);

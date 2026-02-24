@@ -512,6 +512,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
       
     
@@ -752,7 +759,7 @@ Name</strong></p></td>
 <section id="amcu-ota">
 <h2 id="amcu-ota"><span class="section-number">3.26.4.2. </span>A核控制MCU OTA流程<a class="headerlink" href="#amcu-ota" title="Link to this heading">¶</a></h2>
 <p>整体的A核控制MCU OTA流程如下：</p>
-<img alt="../../../_images/image5.png" class="align-center" src="../../../_images/image5.png"/>
+<img alt="../../../_images/image51.png" class="align-center" src="../../../_images/image51.png"/>
 <ul class="simple">
 <li><p>当开始OTA时，A核会发送start_ota的cmd给MCU，MCU侧会调用 start_ota_callback。</p></li>
 <li><p>当OTA过程中出现异常，A核收到异常返回包，会发送abandon_ota的cmd给MCU，MCU侧会调用 abandon_ota_callback。</p></li>
@@ -765,7 +772,7 @@ Name</strong></p></td>
 <p>用户自定义的功能只需在上述的callback函数中做相应的功能实现即可，对应的代码文件位于Service/HouseKeeping/OtaFlash/src/OtaFlash_UserFun.c 文件中。</p>
 <ul class="simple">
 <li><p>对于同步的操作，callback函数中执行完，直接返回执行结果即可。</p></li>
-<li><p>对于异步的操作，callback函数也是支持的，下面的示例代码中，以异步的Fls_Read操作为例，当Fls_Read操作没有执行完，可直接返回E_Ret_Pending状态，在下一次的周期性task调用OtaFlash_MainFunction时，callback会被再次调用，直至callback函数调用返回 E_Ret_Success或者E_Ret_Fail</p></li>
+<li><p>对于异步的操作，callback函数也是支持的，下面的示例代码中，以异步的Fls_Read操作为例，当Fls_Read操作没有执行完，可直接返回E_Ret_Pending状态，在下一次的周期性task调用OtaFlash_MainFunction时，callback会被再次调用，直至callback函数调用返回 E_Ret_Success或者E_Ret_Fail。</p></li>
 </ul>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">Ota_ReturnType</span><span class="w"> </span><span class="nf">post_ota_callback</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>

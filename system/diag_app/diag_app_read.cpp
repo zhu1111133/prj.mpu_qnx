@@ -1,6 +1,12 @@
 #include "diag_app_read.h"
+#include "diag_app_ipc.h"
+#include <ara/core/error_code.h>
+#include "ara/diag/diag_uds_nrc_error_domain.h"
+
+
 #include <iostream>
 #include <cstdint>
+
 
 namespace diagapp {
 
@@ -22,14 +28,41 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     std::ignore = meta_info;
     std::ignore = cancellation_handler;
 
-    std::cout << "[INFO] Read operation called" << std::endl;
+    
 
-    DataIdentifier_MyPort::Output output;
-    output.value = 0x04;
+   DataIdentifier_MyPort::Output output;
+  
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
-    promise.set_value(output);
 
-    std::cout << "[INFO] Returning value: " << static_cast<int>(output.value) << std::endl;
+    if (!g_ipc_is_ready) {
+       
+         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    
+     const uint16_t did_to_request = MPU_DID;
+    std::vector<uint8_t> request_msg;
+    request_msg.push_back(SID_READ_DID); // SID
+    request_msg.push_back(static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE));   
+    request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    int result = ipc_request_response(request_msg, response_msg);
+
+
+   
+
+    
+     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
+        
+        output.value = response_msg[ARRAY_INDEX_3]; 
+        promise.set_value(output);
+    } else {
+       
+         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+    
     
     return promise.get_future();
 }

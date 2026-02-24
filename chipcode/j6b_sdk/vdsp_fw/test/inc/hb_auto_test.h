@@ -109,6 +109,7 @@ int32_t hb_mem_vdsp_acore_rpmsg_test4_func(rpmsg_handle *handle_test, int32_t *p
 int32_t hb_mem_rpmsg_vdsp_api_test_func(rpmsg_handle *handle_test, int32_t *param);
 int32_t hb_libipc_vdsp_api_test_func(rpmsg_handle *handle_test, int32_t *param);
 int32_t hb_libipcfhal_vdsp_api_test_func(rpmsg_handle *handle_test, int32_t *param);
+int32_t hb_msg_vdsp_api_test_func(rpmsg_handle *handle_test, int32_t *param);
 int32_t hb_libipcfhal_multi_thread_test_func(rpmsg_handle *handle_test, int32_t *param);
 int32_t hb_hwlock_test_func(rpmsg_handle *handle_test, int32_t *param);
 int32_t hb_trace_test_func(rpmsg_handle *handle_test, int32_t *param);
@@ -132,7 +133,7 @@ int32_t thread_priority_tc();
 int32_t cpuload_tc();
 int32_t thread_state_tc();
 int32_t thread_id_tc();
-int32_t thread_clkfreq_tc(void);
+int32_t thread_clkfreq_tc(rpmsg_handle *handle_test, int32_t *param);
 int32_t xos_interrupt_test(void);
 
 int32_t timer_basic_tc();
@@ -190,7 +191,7 @@ int32_t hb_litemmu_test();
 int32_t hb_bpu_test();
 int32_t idma_test();
 int32_t vdsp_idma_test();
-
+int32_t hb_vdsp_msg_test(rpmsg_handle *handle_test, int32_t *param);
 int32_t fpMatrixMultiply128x128_F32_test();
 
 static inline void writel(uint32_t value, uint32_t addr)

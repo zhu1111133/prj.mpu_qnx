@@ -4,11 +4,14 @@ initialize_parameters()
     LIST=false
     BUILD_TYPE="debug"
     CUSTOMER="ppj_fvg4"
+    PROJECT_VARIANT=""
     MODULE_TYPE="all"
     TARGET_ARCHITECTURE="aarch64"
     BUILD_MODULES_ONLY=false
     DV_VARIANT=false
     SW_VERSION="develop"
+    BUILD_HR_OTAPKG=false
+    OTA_COMPRESS_TYPE="zip"
 }
 
 init_early_variables()
@@ -20,13 +23,16 @@ init_early_variables()
 print_early_parameters()
 {
     echo "========================== Parameters =========================="
-    echo "BUILD_TYPE    = $BUILD_TYPE"
-    echo "CUSTOMER      = $CUSTOMER"
-    echo "MODULE_TYPE   = $MODULE_TYPE"
-    echo "TARGET        = $TARGET_ARCHITECTURE"
-    echo "BUILD_MODULES_ONLY = $BUILD_MODULES_ONLY"
-    echo "DV_VARIANT = $DV_VARIANT"
-    echo "SW_VERSION = $SW_VERSION"
+    echo "BUILD_TYPE            = $BUILD_TYPE"
+    echo "CUSTOMER              = $CUSTOMER"
+    echo "PROJECT_VARIANT       = $PROJECT_VARIANT"
+    echo "MODULE_TYPE           = $MODULE_TYPE"
+    echo "TARGET                = $TARGET_ARCHITECTURE"
+    echo "BUILD_MODULES_ONLY    = $BUILD_MODULES_ONLY"
+    echo "DV_VARIANT            = $DV_VARIANT"
+    echo "SW_VERSION            = $SW_VERSION"
+    echo "BUILD_HR_OTAPKG       = $BUILD_HR_OTAPKG"
+    echo "OTA_COMPRESS_TYPE     = $OTA_COMPRESS_TYPE"
     echo "================================================================"
 }
 

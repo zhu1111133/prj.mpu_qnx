@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.18. </span>Ipc User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -358,7 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -523,7 +523,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -537,7 +537,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -549,6 +549,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -694,11 +701,11 @@
 <td><p>Imported Type</p></td>
 </tr>
 <tr class="row-even"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 </tbody>
@@ -720,7 +727,7 @@
 <tr class="row-odd"><td><p>Element:</p></td>
 <td><p>boolean</p></td>
 <td><p>ReInit</p></td>
-<td><p>Driver Private param, User Do not need to care</p></td>
+<td><p>Driver’s private parameters. User need not care.</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>boolean</p></td>
@@ -1323,7 +1330,7 @@ Instance is not open</p></td>
 <td></td>
 <td><p>IPC_E_NO_DATA_TO_RECEIVE_ER
 ROR:
-No data to be recvived</p></td>
+No data to be received</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>poll message If the Instance does not
@@ -1510,7 +1517,7 @@ uint8** Buf)</p></td>
 ChanId
 Size</p></td>
 <td><p>Instance id
-Chanel Id
+Channel Id
 buf size</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
@@ -1589,7 +1596,7 @@ const void* Buf)</p></td>
 ChanId
 const void* Buf</p></td>
 <td><p>Instance id
-Chanel Id
+Channel id
 buf addr</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
@@ -1696,7 +1703,7 @@ param err.</p></td>
 <thead>
 <tr class="row-odd"><th class="head"><p>Type or error</p></th>
 <th class="head"><p>Related error code</p></th>
-<th class="head"><p>Rele vance</p></th>
+<th class="head"><p>Relevance</p></th>
 <th class="head"><p>Value[hex]</p></th>
 </tr>
 </thead>
@@ -1783,7 +1790,7 @@ param err.</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

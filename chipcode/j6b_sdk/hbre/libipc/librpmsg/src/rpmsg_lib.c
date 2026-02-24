@@ -160,6 +160,7 @@ struct rpmsg_info_s {
 	int32_t len;/** data length*/
 	int32_t timeout;/** timeout in block transfer mode in milliseconds*/
 	uint32_t use_def_timeout;/** !0: use default timeout, 0: use new timeout*/
+	uint64_t valid_size;/**< recv valid data size*/
 };
 #endif
 
@@ -621,6 +622,7 @@ static int32_t send_write_frame(const struct rpmsg_handle *handle, struct rpmsg_
 	ret = (int32_t)write(handle->fd, (const void *)buf, (size_t)len);
 #else
 	ret = (int32_t)write(handle->fd, (const void *)pinfo, sizeof(*pinfo));
+	ret = (ret >= 0) ? pinfo->len : ret;
 #endif
 	if (ret < 0) {
 		error_no = errno;
@@ -673,7 +675,7 @@ int32_t hb_rpmsg_send(const struct rpmsg_handle *handle, const char *buf, int32_
 {
 	int32_t ret = 0;
 #ifdef __linux__
-	struct rpmsg_info_s param_info;
+	struct rpmsg_info_s param_info = {0, };
 #endif
 
 	// parameter check
@@ -708,7 +710,7 @@ int32_t hb_rpmsg_send_timeout(const struct rpmsg_handle *handle, const char *buf
 {
 	int32_t ret = 0, err_msg_index = 0;
 #ifdef __linux__
-	struct rpmsg_info_s param_info;
+	struct rpmsg_info_s param_info = {0, };
 #endif
 
 	// parameter check
@@ -795,6 +797,7 @@ int32_t hb_rpmsg_recv(const struct rpmsg_handle *handle, char *buf, int32_t len)
 	int32_t error_no = 0;
 #ifdef __linux__
 	struct rpmsg_info_s param_info;
+	int32_t valid_size = 0;
 #endif
 
 	// parameter check
@@ -812,10 +815,13 @@ int32_t hb_rpmsg_recv(const struct rpmsg_handle *handle, char *buf, int32_t len)
 	param_info.len = len;
 	param_info.timeout = 0;
 	param_info.use_def_timeout = 1u;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	param_info.valid_size = (uint64_t)&valid_size;
 
 	errno = 0;
 	// receive frame
 	ret = (int32_t)read(handle->fd, (void *)&param_info, sizeof(param_info));
+	ret = (ret >= 0) ? valid_size : ret;
 #endif
 	if (ret < 0) {
 		error_no = errno;
@@ -876,6 +882,7 @@ int32_t hb_rpmsg_recv_timeout(const struct rpmsg_handle *handle, char *buf, int3
 	int32_t error_no = 0;
 #ifdef __linux__
 	struct rpmsg_info_s param_info;
+	int32_t valid_size = 0;
 #endif
 
 	// parameter check
@@ -910,10 +917,13 @@ int32_t hb_rpmsg_recv_timeout(const struct rpmsg_handle *handle, char *buf, int3
 	param_info.len = len;
 	param_info.timeout = timeout;
 	param_info.use_def_timeout = 0u;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	param_info.valid_size = (uint64_t)&valid_size;
 
 	errno = 0;
 	// receive frame
 	ret = (int32_t)read(handle->fd, (void *)&param_info, sizeof(param_info));
+	ret = (ret >= 0) ? valid_size : ret;
 #endif
 	if (ret < 0) {
 		error_no = errno;

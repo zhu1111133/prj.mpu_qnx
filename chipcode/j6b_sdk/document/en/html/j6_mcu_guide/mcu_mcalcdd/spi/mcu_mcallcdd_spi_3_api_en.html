@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.12. </span>SPI User Manual</a></li>
       </ul>
     </div>
@@ -241,7 +241,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD Development Manual</a>
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -434,9 +434,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#interrupt-handlings" class="md-nav__link">3.12.4.5. Interrupt Handlings</a>
-        </li>
-        <li class="md-nav__item"><a href="#exclusive-zones" class="md-nav__link">3.12.4.6. Exclusive Zones</a>
+        <li class="md-nav__item"><a href="#exclusive-zones" class="md-nav__link">3.12.4.5. Exclusive Zones</a>
         </li></ul>
             </nav>
         </li>
@@ -485,7 +483,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. pvt</a>
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
       
     
     </li>
@@ -541,7 +539,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management Manual</a>
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
       
     
     </li>
@@ -555,7 +553,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../log/log_en.html" class="md-nav__link">3.27. MCU Log System</a>
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
       
     
     </li></ul>
@@ -567,6 +565,13 @@
     
     
       <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
       
     
     </li>
@@ -702,9 +707,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#interrupt-handlings" class="md-nav__link">3.12.4.5. Interrupt Handlings</a>
-        </li>
-        <li class="md-nav__item"><a href="#exclusive-zones" class="md-nav__link">3.12.4.6. Exclusive Zones</a>
+        <li class="md-nav__item"><a href="#exclusive-zones" class="md-nav__link">3.12.4.5. Exclusive Zones</a>
         </li></ul>
             </nav>
         </li>
@@ -739,10 +742,10 @@
 <td><p>Dem_EventStatusType</p></td>
 </tr>
 <tr class="row-even"><td rowspan="2"><p>Std_Types</p></td>
-<td><p>StandardTypes.h</p></td>
+<td><p>Std_Types.h</p></td>
 <td><p>Std_ReturnType</p></td>
 </tr>
-<tr class="row-odd"><td><p>StandardTypes.h</p></td>
+<tr class="row-odd"><td><p>Std_Types.h</p></td>
 <td><p>Std_VersionInfoType</p></td>
 </tr>
 </tbody>
@@ -877,7 +880,7 @@ data for the SPI Handler/Driver.</p></td>
 </tr>
 <tr class="row-even"><td><p>SPI_SEQ_CANCELED</p></td>
 <td><p>–</p></td>
-<td colspan="2"><p>The last transmission of the Sequence has been canceledby user.</p></td>
+<td colspan="2"><p>The last transmission of the Sequence has been canceled by user.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="4"><p>This type defines a range of specific Sequences status for SPI Handler/Driver.</p></td>
@@ -2055,38 +2058,8 @@ transmission state machine.</p></td>
 </table>
 </section>
 </section>
-<section id="interrupt-handlings">
-<h2 id="interrupt-handlings"><span class="section-number">3.12.4.5. </span>Interrupt Handlings<a class="headerlink" href="#interrupt-handlings" title="Link to this heading">¶</a></h2>
-<table>
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>ISR Name</strong></p></th>
-<th class="head"><p><strong>Hardware Interrupt Vector</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Spi0_Isr</p></td>
-<td><p>171</p></td>
-</tr>
-<tr class="row-odd"><td><p>Spi1_Isr</p></td>
-<td><p>172</p></td>
-</tr>
-<tr class="row-even"><td><p>Spi2_Isr</p></td>
-<td><p>173</p></td>
-</tr>
-<tr class="row-odd"><td><p>Spi3_Isr</p></td>
-<td><p>174</p></td>
-</tr>
-<tr class="row-even"><td><p>Spi4_Isr</p></td>
-<td><p>175</p></td>
-</tr>
-<tr class="row-odd"><td><p>Spi5_Isr</p></td>
-<td><p>176</p></td>
-</tr>
-</tbody>
-</table>
-</section>
 <section id="exclusive-zones">
-<h2 id="exclusive-zones"><span class="section-number">3.12.4.6. </span>Exclusive Zones<a class="headerlink" href="#exclusive-zones" title="Link to this heading">¶</a></h2>
+<h2 id="exclusive-zones"><span class="section-number">3.12.4.5. </span>Exclusive Zones<a class="headerlink" href="#exclusive-zones" title="Link to this heading">¶</a></h2>
 <p>The SPI driver requires the user to handle exclusive zones based on the actual application deployment. The functions for this have already been called in the driver, and the handling method is to be defined by the user.
 <strong>SchM_Enter_Spi_ExclusiveZone_00</strong></p>
 <p><strong>SchM_Exit_Spi_ExclusiveZone_00</strong></p>
@@ -2142,7 +2115,7 @@ transmission state machine.</p></td>
               
           </div>
             Last updated on
-              Oct 14, 2025.
+              Dec 02, 2025.
             <br/>
         </div>
       </div>

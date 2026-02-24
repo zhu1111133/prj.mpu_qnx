@@ -22,6 +22,8 @@
 
 #define IMX623_MODE_SEL		0x8a00
 #define IMX623_DEFAULT_MODE	0x1d
+#define IMX623_MIPI_FRMNUM_MAX 0x1ae0
+
 
 #define IMX623_SP1          (0x9C08)    /* SP1 exposure time [31:0] */
 #define IMX623_SP2          (0x9C10)    /* SP2 exposure time [31:0] */

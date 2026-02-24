@@ -82,18 +82,13 @@ static long posix_clock_ioctl(struct file *fp,
 	case PTP_CLOCK_GETTIME:
         if (ptp_clk->ops.clock_gettime != NULL) {
             err = ptp_clk->ops.clock_gettime(ptp_clk, &ts);
-            if (copy_to_user(uarg, (void *)&ts, sizeof(struct timespec)) != 0) {
-                err = -EFAULT;
-            }
+            (void)copy_to_user(uarg, (void *)&ts, sizeof(struct timespec));
         } else {
             err = -EOPNOTSUPP;
         }
         return err;
 	case PTP_CLOCK_SETTIME:
-        if (copy_from_user((void *)&ts, uarg, sizeof(struct timespec)) != 0) {
-            err = -EFAULT;
-			return err;
-        }
+        (void)copy_from_user((void *)&ts, uarg, sizeof(struct timespec));
         if (ptp_clk->ops.clock_settime != NULL) {
             err = ptp_clk->ops.clock_settime(ptp_clk, &ts);
         } else {
@@ -101,15 +96,10 @@ static long posix_clock_ioctl(struct file *fp,
         }
         return err;
 	case PTP_CLOCK_ADJTIME:
-        if (copy_from_user((void *)&tx, uarg, sizeof(struct __kernel_timex)) != 0) {
-            err = -EFAULT;
-			return err;
-        }
+        (void)copy_from_user((void *)&tx, uarg, sizeof(struct __kernel_timex));
         if (ptp_clk->ops.clock_adjtime != NULL) {
             err = ptp_clk->ops.clock_adjtime(ptp_clk, &tx);
-            if (copy_to_user(uarg, (void *)&tx, sizeof(struct __kernel_timex)) != 0) {
-                err = -EFAULT;
-            }
+            (void)copy_to_user(uarg, (void *)&tx, sizeof(struct __kernel_timex));
         } else {
             err = -EOPNOTSUPP;
         }
@@ -144,18 +134,13 @@ static long posix_clock_compat_ioctl(struct file *fp,
 	case PTP_CLOCK_GETTIME:
         if (ptp_clk->ops.clock_gettime != NULL) {
             err = ptp_clk->ops.clock_gettime(ptp_clk, &ts);
-            if (copy_to_user(uarg, (void *)&ts, sizeof(struct timespec)) != 0) {
-                err = -EFAULT;
-            }
+            (void)copy_to_user(uarg, (void *)&ts, sizeof(struct timespec));
         } else {
             err = -EOPNOTSUPP;
         }
         return err;
 	case PTP_CLOCK_SETTIME:
-        if (copy_from_user((void *)&ts, uarg, sizeof(struct timespec)) != 0) {
-            err = -EFAULT;
-			return err;
-        }
+        (void)copy_from_user((void *)&ts, uarg, sizeof(struct timespec));
         if (ptp_clk->ops.clock_settime != NULL) {
             err = ptp_clk->ops.clock_settime(ptp_clk, &ts);
         } else {
@@ -163,15 +148,10 @@ static long posix_clock_compat_ioctl(struct file *fp,
         }
         return err;
 	case PTP_CLOCK_ADJTIME:
-        if (copy_from_user((void *)&tx, uarg, sizeof(struct __kernel_timex)) != 0) {
-            err = -EFAULT;
-			return err;
-        }
+        (void)copy_from_user((void *)&tx, uarg, sizeof(struct __kernel_timex));
         if (ptp_clk->ops.clock_adjtime != NULL) {
             err = ptp_clk->ops.clock_adjtime(ptp_clk, &tx);
-            if (copy_to_user(uarg, (void *)&tx, sizeof(struct __kernel_timex)) != 0) {
-                err = -EFAULT;
-            }
+            (void)copy_to_user(uarg, (void *)&tx, sizeof(struct __kernel_timex));
         } else {
             err = -EOPNOTSUPP;
         }

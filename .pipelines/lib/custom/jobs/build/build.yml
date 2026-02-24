@@ -26,6 +26,9 @@ parameters:
 - name: PUBLISH
   type: boolean
   default: True
+- name: SW_RELEASE_VERSION
+  type: string
+  default: ""
 
 steps:
 - ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
@@ -34,15 +37,24 @@ steps:
 - bash: |
     set -exo pipefail
     DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
+
+    # Use parameter if provided, otherwise use Build.BuildNumber
+    SW_RELEASE_VERSION="${{ parameters.SW_RELEASE_VERSION }}"
+    
+    if [ -z "$SW_RELEASE_VERSION" ]; then
+      SW_RELEASE_VERSION="$(Build.BuildNumber)"
+      echo "SW_RELEASE_VERSION not provided, using Build.BuildNumber: $SW_RELEASE_VERSION"
+    fi
+
     if [ "$DV_VARIANT" = "true" ]; then
-      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $(Build.BuildNumber)
+      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $SW_RELEASE_VERSION
     else
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
       VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
       if [ -n "${VARIANT_name_suffix}" ]; then
-        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -v ${VARIANT_name_suffix} -s $(Build.BuildNumber)
+        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -v ${VARIANT_name_suffix} -s $SW_RELEASE_VERSION
       else
-        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s $(Build.BuildNumber)
+        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s $SW_RELEASE_VERSION
       fi
     fi
   displayName: Build ${{ parameters.VARIANT.name }}
@@ -158,12 +170,91 @@ steps:
       log/**/*
       build/boschadpter/packages/**/*.json
       build/boschadpter/packages/**/*.log
+      target/deploy/opt/version
     TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     preserveTimestamp: true
   condition: eq(variables.BUILD_LOG_EXISTS, 'true')
 
-- template: ../../../sofa/jobs/utils/publish_artifacts.yml
+- template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
   parameters:
     artifact_name: BUILD_${{ parameters.VARIANT.name }}
     path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     publish_on_fail: true
+
+# upload build artifacts to artifactory for ppj_fvg4 variant.
+- ${{ if eq(parameters.VARIANT.name, 'ppj_fvg4') }}:
+  - bash: |
+      set -euo pipefail
+
+      STAGING_DIR="$(Build.ArtifactStagingDirectory)"
+      VARIANT="${{ parameters.VARIANT.name }}"
+      TAR_NAME="${VARIANT}_build_artifact.tar.gz"
+      OUTPUT_DIR="$STAGING_DIR/$VARIANT"
+      TAR_PATH="$STAGING_DIR/$TAR_NAME"
+
+      echo "Staging dir : $STAGING_DIR"
+      echo "Output dir  : $OUTPUT_DIR"
+      echo "Tar name    : $TAR_NAME"
+
+      if [ ! -d "$OUTPUT_DIR" ]; then
+        echo "##vso[task.logissue type=error]Output directory not found: $OUTPUT_DIR"
+        exit 1
+      fi
+
+      tar --warning=no-file-changed -czf "$TAR_PATH" -C "$OUTPUT_DIR" .
+
+      if [ ! -f "$TAR_PATH" ]; then
+        echo "##vso[task.logissue type=error]Failed to create archive: $TAR_PATH"
+        exit 1
+      fi
+
+      echo "Archive created successfully: $TAR_PATH"
+    displayName: Archive full artifact staging directory
+    condition: |
+      and(
+        succeeded(),
+        eq(variables['Build.SourceBranch'], 'refs/heads/develop'),
+        or(
+          eq(variables['Build.Reason'], 'Manual'),
+          eq(variables['Build.Reason'], 'Schedule')
+        )
+      )
+
+  - bash: |
+      set -euo pipefail
+
+      export CI=true   # disables interactive prompt
+
+      STAGING_DIR="$(Build.ArtifactStagingDirectory)"
+      VARIANT="${{ parameters.VARIANT.name }}"
+      TAR_NAME="${VARIANT}_build_artifact.tar.gz"
+      TAR_PATH="$STAGING_DIR/$TAR_NAME"
+
+      ARTIFACTORY_SERVER_URL="$(artifactory_server_url)"
+      ARTIFACT_PATH="$(artifactory_temp_base_path)/nightly/$TAR_NAME"
+
+      if [ ! -f "$TAR_PATH" ]; then
+        echo "##vso[task.logissue type=error]Artifact not found: $TAR_PATH"
+        exit 1
+      fi
+
+      echo "Uploading artifact to: $ARTIFACT_PATH"
+
+      jf rt upload "$TAR_PATH" "$ARTIFACT_PATH" \
+        --url="$ARTIFACTORY_SERVER_URL" \
+        --user="$(technical-user-name-artifactory-02)" \
+        --password="$(technical-user-token-bdc-artifactory-02)" \
+        --flat=true \
+        --fail-no-op=true
+
+      echo "Upload completed successfully."
+    displayName: Publish artifacts to Artifactory
+    condition: |
+      and(
+        succeeded(),
+        eq(variables['Build.SourceBranch'], 'refs/heads/develop'),
+        or(
+          eq(variables['Build.Reason'], 'Manual'),
+          eq(variables['Build.Reason'], 'Schedule')
+        )
+      )
