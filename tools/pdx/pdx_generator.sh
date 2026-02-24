@@ -110,7 +110,7 @@ rm "$pdxToolInputFolder/$PDX_NAME.zip"
 
 # notify success
 
-echo "Created output PDX file: $pdxToolOutputFolder"
+echo "Created output PDX file: $PDX_NAME.pdx"
 echo "PDX generation completed successfully. Output is in the '$currentWorkingDirectory/$pdxToolOutputFolder/' folder."
 
 exit 0

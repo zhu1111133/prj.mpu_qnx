@@ -1,7 +1,7 @@
 
 import hashlib
 
-digestSize = 256
+digestSize = 256 * 2
 
 def sha256(path, chunk_size=1024 * 1024):  # 1MB/chunk
     h = hashlib.sha256()
