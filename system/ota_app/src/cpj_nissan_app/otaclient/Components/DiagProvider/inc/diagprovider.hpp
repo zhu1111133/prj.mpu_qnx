@@ -126,7 +126,7 @@ public:
     void diagRid02A0FotaStatus02Res(const Message& msg);
 
     Future<RID_02A2_SwitchAbBank_StartAck> diagRid02A2SwitchAbBankStart(const Vector<UInt8>& payload);
-    void diagRid02A2SwitchAbBankRes(const Message& msg);
+    void diagRid02A2SwitchAbBankRes(Message& msg);
 
     Future<RID_FF06_SelfCheck_StartAck> diagRidFF06SelfCheckStart(const Vector<UInt8>& payload);
     void diagRidFF06SelfCheckRes(const Message& msg);
