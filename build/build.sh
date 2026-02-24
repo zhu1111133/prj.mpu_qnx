@@ -4,6 +4,11 @@ export ROOT_PATH=$(pwd)
 export ROOT_BUILD_PATH=${ROOT_PATH}/build
 export SERIES
 
+# trigger conan step
+conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build --build=*ippc*
+source _build/qnxsdp_setup.sh
+source _build/vrte_setup.sh
+
 source ${ROOT_BUILD_PATH}/core/early_common_init.sh
 
 init_early_variables
