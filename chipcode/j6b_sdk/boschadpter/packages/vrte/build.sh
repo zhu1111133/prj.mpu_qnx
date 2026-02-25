@@ -59,7 +59,17 @@ function install_package()
         cp -f arch/$TARGET_ARCHITECTURE/init_$RB_CUSTOMER_NAME.sh ${RB_INSTALL_PATH}/opt/init.sh
     else
         cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
-    fi  
+    fi
+
+    # if ip_config override files available?
+    if [ -d "ip_config_override/$RB_CUSTOMER_NAME" ]; then
+        cp ip_config_override/$RB_CUSTOMER_NAME/* ${RB_INSTALL_PATH}/opt/
+    fi
+
+    # copy "ip_config_override.txt" as how to
+    if [ -f "ip_config_override/ip_config_override.txt" ]; then
+        cp -f ip_config_override/ip_config_override.txt ${RB_INSTALL_PATH}/opt/ip_config_override.txt
+    fi
 
     #DV_ test variant overrides the init.sh
     if [ "$DV_TEST" = "y" ]; then
