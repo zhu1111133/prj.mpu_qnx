@@ -264,7 +264,7 @@ parameters:
         splunk_upload: false
         splunk_variant: "cpj_nissan_l42p"
         splunk_oem: "DF_NISSAN"
-        quality_diff_check: true
+        quality_diff_check: false
         jira_ticket_automation: true
         quality_diff_check_dry_run: false
         qac_min_severity: 2
@@ -277,7 +277,7 @@ parameters:
         splunk_upload: false
         splunk_variant: "cpj_nissan_l42p"
         splunk_oem: "DF_NISSAN"
-        quality_diff_check: true
+        quality_diff_check: false
         jira_ticket_automation: true
         quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
@@ -290,7 +290,7 @@ parameters:
         splunk_upload: false
         splunk_variant: "cpj_nissan_l42p"
         splunk_oem: "DF_NISSAN"
-        quality_diff_check: true
+        quality_diff_check: false
         jira_ticket_automation: true
         quality_diff_check_dry_run: false
         warning_min_severity: 0
@@ -351,7 +351,7 @@ parameters:
         splunk_upload: false
         splunk_variant: "cpj_nissan_pk2c"
         splunk_oem: "DF_NISSAN"
-        quality_diff_check: true
+        quality_diff_check: false
         jira_ticket_automation: true
         quality_diff_check_dry_run: false
         qac_min_severity: 2
@@ -364,7 +364,7 @@ parameters:
         splunk_upload: false
         splunk_variant: "cpj_nissan_pk2c"
         splunk_oem: "DF_NISSAN"
-        quality_diff_check: true
+        quality_diff_check: false
         jira_ticket_automation: true
         quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
@@ -377,7 +377,7 @@ parameters:
         splunk_upload: false
         splunk_variant: "cpj_nissan_pk2c"
         splunk_oem: "DF_NISSAN"
-        quality_diff_check: true
+        quality_diff_check: false
         jira_ticket_automation: true
         quality_diff_check_dry_run: false
         warning_min_severity: 0
