@@ -125,7 +125,7 @@ PDM patches were provided in this PR:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/736
 
 ```sh
-git apply --directory=chipcode/j6b_sdk sdk_patches/pdm_patches/supplier_memory_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk chipcode/j6b_sdk/boschadpter/packages/emmcdvtestapp/pdm_patches/supplier_memory_changes.patch --whitespace=nowarn
 ```
 ## ota patches
 ota patches were provided in this PR:<br>
