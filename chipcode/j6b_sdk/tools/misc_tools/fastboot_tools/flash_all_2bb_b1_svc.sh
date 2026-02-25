@@ -453,10 +453,10 @@ fastboot_set_mode() {
 	else
 		if [[ -n $soc_name ]] && [[ -n $hw_name ]] && [[ -n $version ]];then
 			if [ x"${security_mode}" == x"true" ];then
-				mcu_img="MCU_${soc_name}_${hw_name}_${version}_svc.img"
-				mcu_img_ohp="MCU_${soc_name}_${hw_name}_${version}_svc_ohp.img"
+				mcu_img="MCU_${soc_name}_${hw_name}_SVC_${version}.img"
+				mcu_img_ohp="MCU_${soc_name}_${hw_name}_SVC_${version}_ohp.img"
 			else
-				mcu_img="MCU_${soc_name}_${hw_name}_${version}_nose_svc.img"
+				mcu_img="MCU_${soc_name}_${hw_name}_SVC_${version}_nose.img"
 			fi
 		else
 			echo "warining: could not dectect board type!!!"
@@ -483,11 +483,11 @@ fastboot_set_mode() {
 	##set disk img ##
 	if [[ -n $soc_name ]] && [[ -n $hw_name ]] && [[ -n $version ]];then
 		if [ x"${security_mode}" == x"true" ];then
-			disk_img="flash_disk_${soc_name}_${hw_name}_${version}_svc.img"
-			flash_recovery_img="flash_disk_recovery_${soc_name}_${hw_name}_${version}_svc.img"
+			disk_img="flash_disk_${soc_name}_${hw_name}_SVC_${version}.img"
+			flash_recovery_img="flash_disk_recovery_${soc_name}_${hw_name}_SVC_${version}.img"
 		else
 			disk_img="flash_disk_${soc_name}_${hw_name}_${version}_nonsec.img"
-			flash_recovery_img="flash_disk_recovery_${soc_name}_${hw_name}_${version}_nonsec_svc.img"
+			flash_recovery_img="flash_disk_recovery_${soc_name}_${hw_name}_SVC_${version}_nonsec.img"
 		fi
 	else
 		echo "warining: could not dectect board type!!!"
