@@ -16,62 +16,6 @@
 
 #include "stil_routine.hpp"
 
-
-/// @brief Initialize the slogger2 buffer set for this routine
-static void slog2_init()
-{   
-    slog2_buffer_set_config_t buffer_config;
-
-    buffer_config.buffer_set_name = "stil_routine";
-    buffer_config.num_buffers = 1;
-    buffer_config.verbosity_level = SLOG2_DEBUG1;
-    buffer_config.buffer_config[0].buffer_name = "debug_info";
-    buffer_config.buffer_config[0].num_pages = 8;
-
-    if (slog2_register(&buffer_config, &slog2_buff, 0) == -1) {
-        pr_info("Error registering slogger2 buffer set!\n");
-    }
-}
-
-timespec get_time() {
-    timespec ts = {0, 0};
-    clock_gettime(CLOCK_REALTIME, &ts);
-    return ts;
-}
-
-timespec get_future_time(uint32_t timeout_ms) {
-    timespec ts = {0, 0};
-    clock_gettime(CLOCK_REALTIME, &ts);
-    ts.tv_sec += timeout_ms / 1000;
-    ts.tv_nsec += (timeout_ms % 1000) * 1000000;
-    // Handle overflow
-    ts.tv_sec += ts.tv_nsec / 1000000000;
-    ts.tv_nsec %= 1000000000;
-    return ts;
-}
-
-/// @brief Get the shared memory buffer address by name
-/// @param name  The name of the shared memory buffer
-/// @param size  The size of the shared memory buffer
-/// @return  The pointer to the shared memory buffer, or nullptr if failed
-uint8_t* get_shm_buff(const char* name, size_t size) {
-    
-    uint8_t* ptr = nullptr;
-    // init shared memory with the given name and size
-    SharedMemory shm(name, size);
-    
-    // open the shared memory
-    if (!shm.open()) {
-        pr_info("failed to open shared memory: %s\n", name);
-        return nullptr;
-    }
-    ptr = (uint8_t*)shm.get_address();
-    
-    // Closed and unlinked by the creator of the shared memory, do not close or unlink here to keep the data available
-    return ptr;
-}
-
-
 StilRequest::StilRequest() {}
 
 void StilRequest::init(uint8_t* buffer, uint32_t buffer_len) {    
@@ -103,6 +47,8 @@ void StilResponse::init(uint8_t* buffer, uint32_t buffer_len) {
         rawData = buffer;
         rawDataLen = 1; // reserve 1 byte for status code, the actual response data will be appended after the status code
         rawDataMaxLen = buffer_len;
+        params.len = 0;
+        params.data = rawData + sizeof(uint32_t);
     }
     else{
         pr_slog2_err("Invalid response buffer! Buffer is null or too small to initialize.");
@@ -119,15 +65,94 @@ void StilResponse::set_status_code(StilGlobalErrors statusCode){
     }
 }
 
-void StilResponse::append_params(buffer params) {
-    if(rawData != nullptr && rawDataMaxLen >= rawDataLen + params.len) {
-        memcpy((rawData + (sizeof(uint32_t) + rawDataLen)), params.data, params.len); // copy the new parameters to the response buffer after the existing data
-        rawDataLen += params.len;   // increase response length by the length of the added parameters
+void StilResponse::append_params(buffer newParams) {
+    if(rawData != nullptr && rawDataMaxLen >= rawDataLen + newParams.len) {
+        memcpy((rawData + (sizeof(uint32_t) + rawDataLen)), newParams.data, newParams.len); // copy the new parameters to the response buffer after the existing data
+        rawDataLen += newParams.len;   // increase response length by the length of the added parameters
+        params.len += newParams.len;
         memcpy(rawData, &rawDataLen, sizeof(uint32_t));    // update the length in the first 4 bytes of the response buffer
     }
     else{
         pr_slog2_err("Invalid response buffer! Buffer is null or too small to set params.");
     }
+}
+
+// template <typename reqType>
+// bool StilService::getReqParams(reqType* reqParams, const StilRequest* req, buffer* rawData) {
+//     if(req == nullptr) {
+//         pr_slog2_err("Invalid request!");
+//         return false;
+//     }
+//     if(req->params.len > sizeof(reqType)){
+//         pr_slog2_err("Invalid request parameters! Length is too small.");
+//         return false;
+//     }
+//     // Ensure that reqParams is a standard layout type for safe use with memcpy
+//     static_assert(std::is_standard_layout<reqType>::value, "ReqParams must be a standard layout type for memcpy to work correctly.");
+//     // Copy the fixed-size parameters from the request buffer to the reqParams structure
+//     memcpy(reqParams, req->params.data, sizeof(reqType));
+//     // Get remained data
+//     if(rawData != nullptr) {
+//         rawData->data = req->params.data + sizeof(reqType);
+//         rawData->len = req->params.len - sizeof(reqType);
+//     }
+//     return true;
+// }
+
+// template <typename resType>
+// bool StilService::setResParams(resType* resParams, StilResponse* res, buffer* rawData) {
+//     if(res == nullptr) {
+//         pr_slog2_err("Invalid response!");
+//         return false;
+//     }
+//     // Ensure that resParams is a standard layout type for safe use with memcpy
+//     static_assert(std::is_standard_layout<resType>::value, "ResParams must be a standard layout type for memcpy to work correctly.");
+    
+//     // Copy the fixed-size parameters from the resParams structure to the response buffer
+//     res->append_params({(uint8_t*)resParams, sizeof(resType)});
+    
+//     if(rawData != nullptr && rawData->len > 0) {
+//         res->append_params({rawData->data, rawData->len}); // update response length to include extended data
+//     }
+//     return true;
+// }
+
+#pragma pack(push, 1)
+    struct sidxx_req_t{
+        uint32_t dataLen;
+        uint8_t data[1];
+    };
+
+    struct sidxx_res_t{
+        uint32_t dataLen;
+        uint8_t data[1];
+    };
+#pragma pack(pop)
+
+// Sidxx implementation
+void StilService::processing(const StilRequest* req, StilResponse* res) {
+    pr_slog2_info("Service xx called with request parameter length: %d", req->params.len);
+
+    sidxx_req_t reqParams;
+    sidxx_res_t resParams;
+    
+    if(getReqParams<sidxx_req_t>(&reqParams, req)){
+        // process the request and prepare response parameters
+        resParams.dataLen = reqParams.dataLen;
+        resParams.data[0] = reqParams.data[0];
+        // additional data
+        uint8_t extData[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+        buffer extDataBuf = {extData, sizeof(extData)};
+        if(!setResParams<sidxx_res_t>(&resParams, res, &extDataBuf)) {
+            res->set_status_code(STIL_GLOBAL_ERROR_INVALID_LENGTH);   
+        } 
+    }
+    else{
+        res->set_status_code(STIL_GLOBAL_ERROR_INVALID_LENGTH);
+    }
+    
+    pr_slog2_info("Service xx executed with response parameter length: %d", res->params.len);
+    res->set_status_code(STIL_GLOBAL_OK);
 }
 
 // Static variables init
@@ -140,31 +165,18 @@ StilRoutine::StilRoutine() {
     // Set the global instance pointer
     routine_instance = this; 
     
-    // Initialize services
-    StilService routine_info_service = {
-        .id = 0x01,
-        .description = "Routine Info Service"
-    };
+    // // Initialize services
+    // StilService routine_info_service;
+    // routine_info_service.id = 0x01;
+    // routine_info_service.description = "Routine info service";
 
-    services.push_back(routine_info_service);
+    // services.push_back(routine_info_service);
 }
 
 // Static signal handler
 void StilRoutine::signal_handler(int signum) {
     std::cout << "Interrupt signal (" << signum << ") arrived. Shutting down..." << std::endl;
     keep_running = false;
-}
-
-// Static service wrapper for pthread
-void* StilRoutine::service_wrapper(void* arg) {
-    struct thread_args* args = static_cast<struct thread_args*>(arg);
-    
-    // Check if all pointers are valid
-    if (args && args->service_ptr) {
-        // Call the member function pointer on the correct instance
-        (args->service_ptr->run)(args->req, args->res);
-    }
-    return nullptr;
 }
 
 // Helper functions implementation
@@ -247,6 +259,17 @@ bool StilRoutine::parse_options(int32_t argc, char *argv[]) {
     return true;
 }
 
+// Static service wrapper for pthread
+void* StilRoutine::service_wrapper(void* arg) {
+    struct thread_args* args = static_cast<struct thread_args*>(arg);
+    
+    // Check if all pointers are valid
+    if (args && args->servicePtr) {
+        // Call the member function pointer on the correct instance
+        (args->servicePtr->processing)(args->request, args->response);
+    }
+    return nullptr;
+}
 
 // The main run method
 int StilRoutine::run(int argc, char *argv[]) {
@@ -269,29 +292,29 @@ int StilRoutine::run(int argc, char *argv[]) {
     // Init service thread
     pthread_t service_thread;
     struct thread_args args;
-    args.service_ptr = nullptr;
-    args.req = &request;
-    args.res = &response;
+    args.servicePtr = nullptr;
+    args.request = &request;
+    args.response = &response;
     
     // Select service
 	switch(request.serviceId) {
 		case 0x01:	// routine info service
-			args.service_ptr = &services[0];
-            pr_slog2_info("Selected service: 0x%02X.", services[0].id);
+			args.servicePtr = services[0];
+            pr_slog2_info("Selected service: 0x%02X.", services[0]->id);
 			break;
 
 		default:    // other services
 			for(uint32_t i = 0; i < (uint32_t)services.size(); i++)
 			{
-				if(services[i].id == request.serviceId)
+				if(services[i]->id == request.serviceId)
 				{
-					args.service_ptr = &services[i];
-                    pr_slog2_info("Selected service: 0x%02X.", services[i].id);
+					args.servicePtr = services[i];
+                    pr_slog2_info("Selected service: 0x%02X.", services[i]->id);
 					break;
 				}
 			}
 
-            if(args.service_ptr == nullptr)
+            if(args.servicePtr == nullptr)
             {
                 // if id does not match
                 pr_slog2_warn("Service ID 0x%02X not found!", request.serviceId);
@@ -336,95 +359,3 @@ int StilRoutine::run(int argc, char *argv[]) {
 
     return 0;
 }
-
-
-// The program's entry point
- int main(int argc, char *argv[]) {
-
-    StilRoutine newRoutine;
-    
-    newRoutine.name = "new_routine";
-    newRoutine.id = 0x10;
-    newRoutine.version.major = 1;
-    newRoutine.version.minor = 0;
-    newRoutine.version.patch = 0;
-    newRoutine.version.commit_id = "abc123def";
-
-    //newRoutine.services.push_back({0x02, "Another Service", sid0x02}); // Adding another service
-    //newRoutine.services.push_back({0x03, "Shared Memory Service", sid0x03}); // Adding another service
-
-    return newRoutine.run(argc, argv);
-}
-
-
-bool StilService::getReqParams(const StilRequest* req, buffer* rawData) {
-
-    if(req == nullptr) {
-        pr_slog2_err("Invalid request!");
-        return false;
-    }
-    if(req->params.len < sizeof(reqParams)){
-        pr_slog2_err("Invalid request parameters! Length is too small.");
-        return false;
-    }
-    // Ensure that reqParams is a standard layout type for safe use with memcpy
-    static_assert(std::is_standard_layout<reqParams_t>::value, "ReqParams must be a standard layout type for memcpy to work correctly.");
-
-    // Copy the fixed-size parameters from the request buffer to the reqParams structure
-    memcpy(&reqParams, req->params.data, sizeof(reqParams));
-
-    // Get remained data
-    if(rawData != nullptr) {
-        rawData->data = req->params.data + sizeof(reqParams);
-        rawData->len = req->params.len - sizeof(reqParams);
-    }
-
-    return true;
-}
-
-bool StilService::setResParams(StilResponse* res, buffer* rawData) {
-
-    if(res == nullptr) {
-        pr_slog2_err("Invalid response!");
-        return false;
-    }
-
-    // Ensure that resParams is a standard layout type for safe use with memcpy
-    static_assert(std::is_standard_layout<resParams_t>::value, "ResParams must be a standard layout type for memcpy to work correctly.");
-    
-    // Copy the fixed-size parameters from the resParams structure to the response buffer
-    res->append_params({(uint8_t*)&resParams, sizeof(resParams)});
-    
-    if(rawData != nullptr && rawData->len > 0) {
-        res->append_params({rawData->data, rawData->len}); // update response length to include extended data
-    }
-    return true;
-}
-
-// Sid01 implementation
-void StilService::run(const StilRequest* req, StilResponse* res) {
-    pr_slog2_info("Service 0xXX called with request parameter length: %d\n", req->params.len);
-
-    if(getReqParams(req)){
-
-        // process the request and prepare response parameters
-        resParams.dataLen = reqParams.dataLen;
-        resParams.data[0] = reqParams.data[0];
-
-        // additional data
-        uint8_t extData[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
-        buffer extDataBuf = {extData, sizeof(extData)};
-
-        if(!setResParams(res, &extDataBuf)) {
-            res->set_status_code(STIL_GLOBAL_ERROR_INVALID_LENGTH);
-        } 
-    }
-    else{
-        res->set_status_code(STIL_GLOBAL_ERROR_INVALID_LENGTH);
-    }
-    
-    pr_slog2_info("Service 0xXX executed with response parameter length: %d\n", res->params.len);
-    res->set_status_code(STIL_GLOBAL_OK);
-}
-
-

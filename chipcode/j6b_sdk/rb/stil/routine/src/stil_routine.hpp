@@ -20,8 +20,8 @@
 #ifndef STIL_ROUTINE_HPP
 #define STIL_ROUTINE_HPP
 
+#include "stil_global.hpp"
 #include "stil_global_errors.hpp"
-#include "shared_memory.hpp"
 
 #include <iostream>
 #include <vector>
@@ -37,49 +37,12 @@
 #include <signal.h>
 #include <stdint.h>
 #include <stdlib.h>
-#include <sys/slog2.h>
 
 #define DEFAULT_SHM_REQ_BUFFER_NAME "/stil_req_buffer"
 #define DEFAULT_SHM_RES_BUFFER_NAME "/stil_res_buffer"
 #define DEFAULT_SHM_BUFFER_SIZE (size_t)1024*5  // 5kB
 #define DEFAULT_TIMEOUT_MS 5000  // 5 seconds
 
-// Print macros
-#define pr_fmt(fmt)         "[stil_routine] " fmt
-#define pr_raw(fmt, ...)	fprintf(stdout, fmt, ##__VA_ARGS__)
-#define pr_info(fmt, ...)	fprintf(stdout, pr_fmt(fmt), ##__VA_ARGS__)
-
-
-// Slog2 macros
-slog2_buffer_t slog2_buff;  // slogger2 buffer 
-#define SLOG2_BUFFER_SIZE 1024
-#define pr_slog(code, sev, fmt, ...) \
-    do { \
-        char __buf[SLOG2_BUFFER_SIZE]; \
-        snprintf(__buf, SLOG2_BUFFER_SIZE, pr_fmt(fmt), ##__VA_ARGS__); \
-        slog2f(slog2_buff, code, sev, __buf); \
-    } while (0)
-
-#define pr_slog2_info(fmt, ...)	pr_slog(0, SLOG2_INFO, fmt, ##__VA_ARGS__)
-#define pr_slog2_err(fmt, ...)	pr_slog(0, SLOG2_ERROR, fmt, ##__VA_ARGS__)
-#define pr_slog2_warn(fmt, ...)	pr_slog(0, SLOG2_WARNING, fmt, ##__VA_ARGS__)
-#define pr_slog2_debug(fmt, ...)	pr_slog(0, SLOG2_DEBUG1, fmt, ##__VA_ARGS__)
-
-timespec get_future_time(uint32_t timeout_ms);
-timespec get_time();
-uint8_t* get_shm_buff(const char* name, size_t size);
-
-struct buffer{
-    uint8_t* data;
-    uint32_t len; 
-};
-
-struct version_info {
-    uint8_t major;
-    uint8_t minor;
-    uint8_t patch;
-    std::string commit_id;
-};
 
 class StilRequest {
 public:
@@ -97,7 +60,7 @@ public:
     StilResponse();
     void init(uint8_t* buffer, uint32_t buffer_len = DEFAULT_SHM_BUFFER_SIZE);    
     void set_status_code(StilGlobalErrors code);
-    void append_params(buffer params);
+    void append_params(buffer newParams);
     StilGlobalErrors statusCode;
     buffer      params;
 private:
@@ -110,44 +73,69 @@ private:
 class StilService {
 public:    
 
-    #pragma pack(push, 1)
-    struct reqParams_t{
-        uint32_t dataLen;
-        uint8_t data[1];
-    } reqParams;
-
-    struct resParams_t{
-        uint32_t dataLen;
-        uint8_t data[1];
-    } resParams;
-    #pragma pack(pop)
-
     uint8_t id;   
     std::string description;
     StilGlobalErrors statusCode;
-    
-    void run(const StilRequest* req, StilResponse* res);
+    virtual void processing(const StilRequest* req, StilResponse* res);
 
-private:
-    bool getReqParams(const StilRequest* req, buffer* rawData = nullptr);
-    bool setResParams(StilResponse* res, buffer* pr_raw = nullptr);
-};
+    // template functions
+    template <typename reqType>
+    bool getReqParams(reqType* reqParams, const StilRequest* req, buffer* rawData = nullptr) {
+        if(req == nullptr) {
+            pr_slog2_err("Invalid request!");
+            return false;
+        }
+        if(req->params.len > sizeof(reqType)){
+            pr_slog2_err("Invalid request parameters! Length is too small.");
+            return false;
+        }
+        // Ensure that reqParams is a standard layout type for safe use with memcpy
+        static_assert(std::is_standard_layout<reqType>::value, "ReqParams must be a standard layout type for memcpy to work correctly.");
+        // Copy the fixed-size parameters from the request buffer to the reqParams structure
+        memcpy(reqParams, req->params.data, sizeof(reqType));
+        // Get remained data
+        if(rawData != nullptr) {
+            rawData->data = req->params.data + sizeof(reqType);
+            rawData->len = req->params.len - sizeof(reqType);
+        }
+        return true;
+    }
 
-// Thread argument structure
-struct thread_args {
-    StilService* service_ptr;
-    StilRequest* req;
-    StilResponse* res;
-};
+    template <typename resType>
+    bool setResParams(resType* resParams, StilResponse* res, buffer* rawData = nullptr) {
+        if(res == nullptr) {
+            pr_slog2_err("Invalid response!");
+            return false;
+        }
+        // Ensure that resParams is a standard layout type for safe use with memcpy
+        static_assert(std::is_standard_layout<resType>::value, "ResParams must be a standard layout type for memcpy to work correctly.");
+        
+        // Copy the fixed-size parameters from the resParams structure to the response buffer
+        res->append_params({(uint8_t*)resParams, sizeof(resType)});
+        
+        
+        if(rawData != nullptr && rawData->len > 0) {
+            res->append_params({rawData->data, rawData->len}); // update response length to include extended data
+        }
+        return true;
+    }
+};              
 
 
 // StilRoutine class
 class StilRoutine {
 
 public:
+    struct thread_args {
+        StilService* servicePtr;
+        StilRequest* request;
+        StilResponse* response;
+    };
+
     StilRoutine();
     int run(int argc, char* argv[]);
-    std::vector<StilService> services;
+    //std::vector<StilService> services;
+    std::vector<StilService*> services;
 
     // Parameters
     std::string name = "<routine name>";

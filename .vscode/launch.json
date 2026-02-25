@@ -25,8 +25,8 @@
       "upload": true,
       "stopAtEntry": true,
       //"preLaunchTask": "stil_main_service_task",
-      //"args": ["-r", "01", "-l", "1"], // Example argument to pass to the program
-      "args": ["-t", "00000008000000"], // Example argument to pass to the program
+      "args": ["-r", "01"], // Example argument to pass to the program
+      //"args": ["-t", "01 28 00 01 0000 08000000"], // Example argument to pass to the program
     },
     {
       "type": "qnx-gdb",
@@ -39,7 +39,7 @@
       "upload": true,
       "stopAtEntry": true,
       //"preLaunchTask": "stil_routine_task",
-      //"args": ["-l", "16"], // Example argument to pass to the program
+      "args": ["-l", "16"], // Example argument to pass to the program
     }
   ]
 }
