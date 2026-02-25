@@ -1466,7 +1466,7 @@
                                 <SD GID="priority">3</SD>
                                 <SD GID="sourceAddress">3841</SD>
                               </SDG>
-                              <SDG>
+                              <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
                                   <SHORT-NAME>GenericTpConnection_4</SHORT-NAME>
                                 </SDG-CAPTION>
@@ -1496,6 +1496,11 @@
                         </DO-IP-NETWORK-CONFIGURATION>
                       </NETWORK-INTERFACES>
                       <REQUEST-CONFIGURATIONS>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>1024</END-ADDRESS>
+                          <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
+                          <START-ADDRESS>1024</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
                         <DO-IP-REQUEST-CONFIGURATION>
                           <END-ADDRESS>58368</END-ADDRESS>
                           <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
