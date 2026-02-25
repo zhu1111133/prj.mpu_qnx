@@ -28,6 +28,7 @@ class ManualTestRunner(ManualRunnerABC):
     def _set_parameters_runner(self, parameters: dict[str, Any]) -> None:
         """Set the parameters for the runner."""
         _ = parameters
+        self.test_object_version = parameters.get("test_object_version", "")
 
     def _filter_runner(self, dataframe: pd.DataFrame) -> pd.DataFrame:
         """Filter the dataframe based on the filter string and values."""
