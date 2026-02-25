@@ -147,7 +147,7 @@ jobs:
         env:
           JF_URL: "https://artifactory-02.boschdevcloud.com/artifactory/"
           JF_USER: ${{ secrets.ARTIFACTORY02_USER }}
-          JF_API_KEY: ${{ secrets.ARTIFACTORY02_TOKEN }}
+          JF_PASSWORD: ${{ secrets.ARTIFACTORY02_TOKEN }}
 
       - name: Upload needs artifacts to Artifactory
         shell: bash
