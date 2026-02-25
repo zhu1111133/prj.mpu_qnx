@@ -593,7 +593,7 @@ Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySigna
 
     const SeqId id = m_event.setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
-    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+    m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
     f.wait();
 
     return f;

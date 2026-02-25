@@ -43,7 +43,7 @@ SecRequester::SecRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create SecRequester";
-    //registerEventCallback(MsgId::kFuncGetActiveBootChain, std::bind(&SecRequester::SignatureVerification, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagVerifyCheck, std::bind(&SecRequester::SignatureVerification, this, std::placeholders::_1));
  }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -51,9 +51,7 @@ void SecRequester::start()
 {
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
-    sleep(10);
-    SignatureVerification();
-
+  
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -64,7 +62,7 @@ void SecRequester::stop()
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void SecRequester::SignatureVerification() 
+void SecRequester::SignatureVerification(Message& msg) 
 {
 
     //Dummy testing code. It shall be removed once original code updated
@@ -87,12 +85,17 @@ void SecRequester::SignatureVerification()
     Log_Debug(m_paraRef.log) <<"verify signature return value"<<uint8_t(SignatureVerifyResult);
 
     const auto startTime_decrypt = std::chrono::steady_clock::now();
-    auto DecryptResult = Otacontainer_Decrypt(m_paraRef, update_encrypted_file_path, "/ota/update_decrypted.zip", iv, container_hash);
-    const auto endTime_decrypt = std::chrono::steady_clock::now();
-    const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
+    AesDecryptResult DecryptResult = AesDecryptResult::E_KEY_INIT_FAIL;
+    if((uint8_t)SignatureVerifyResult == 0 ){
+        DecryptResult = Otacontainer_Decrypt(m_paraRef, update_encrypted_file_path, "/ota/update_decrypted.zip", iv, container_hash);
+        const auto endTime_decrypt = std::chrono::steady_clock::now();
+        const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
         endTime_decrypt - startTime_decrypt);
-    Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
-    Log_Debug(m_paraRef.log) <<"decrypt file return value"<<uint8_t(DecryptResult);
+        Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
+        Log_Debug(m_paraRef.log) <<"decrypt file return value"<<uint8_t(DecryptResult);
+    }
+    auto msgPtr = std::make_unique<DiagVerifyRes>(bool(uint8_t(DecryptResult) == 0));
+    m_event.sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
 }
 
 }  // namespace otaclient
