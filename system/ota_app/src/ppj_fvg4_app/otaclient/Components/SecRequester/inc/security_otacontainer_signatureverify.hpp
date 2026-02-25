@@ -1,8 +1,15 @@
 // Declaration for signature_verify function
+#ifndef SECURITY_OTACONTAINER_SIGNATUREVERIFY_HPP
+#define SECURITY_OTACONTAINER_SIGNATUREVERIFY_HPP
+
 #include <string>
 #include "diagdownloadrid.hpp"
 #include "diagprovider.hpp"
 #include "typesdefine.hpp"
+namespace bosch {
+namespace bsw {
+namespace otaclient {
+
 // Define constants for better code maintainability
 constexpr size_t E_CONST_VALUE_THREE = 3;
 constexpr size_t E_CONST_VALUE_FIVE = 5;
@@ -39,4 +46,10 @@ enum class EcdsaVerifyResult : uint8_t {
     E_VERIFY_FAIL
 };
 
-SignatureVerifyResult Otacontainer_Signature_Verify(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, std::string package_file_path, std::string ecdsa_file_path);
+SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef& m_paraRef, std::string package_file_path, std::string ecdsa_file_path);
+
+}  // namespace otaclient
+}  // namespace bsw
+}  // namespace bosch
+
+#endif  // SECURITY_OTACONTAINER_SIGNATUREVERIFY_HPP

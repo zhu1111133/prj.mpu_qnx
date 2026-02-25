@@ -11,29 +11,28 @@
 
 #define FILE_BUFFER_SIZE 9437184 /* 1024*1024*9 */
 
-uint8_t aes_ctr_key[32] = {0xF5, 0x3B, 0x91, 0x77, 0xD5, 0x14, 0x79, 0xC9, 0x52, 0x3D, 0xAE, 0x46, 0x17, 0xAA, 0x41, 0x27,
+namespace bosch {
+namespace bsw {
+namespace otaclient {
+
+static constexpr uint8_t aes_ctr_key[32] = {0xF5, 0x3B, 0x91, 0x77, 0xD5, 0x14, 0x79, 0xC9, 0x52, 0x3D, 0xAE, 0x46, 0x17, 0xAA, 0x41, 0x27,
     0xEF, 0xB5, 0x63, 0x5E, 0x50, 0xA2, 0xFE, 0x21, 0x17, 0xD8, 0x4E, 0xDA, 0xE1, 0x01, 0x4B, 0xC6};
 
-AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef,
-                                     const std::string& encrypted_file_path,
-                                     const std::string& decrypted_file_path,
-                                     const uint8_t* aes_iv,
-                                     const uint8_t* expected_hash) {
-    Log_Debug(m_paraRef.log) << "Starting AES CTR decryption for file: " << encrypted_file_path << std::endl;
-    
-    // Use hardcoded key and passed IV
-    const uint8_t* aes_key = aes_ctr_key;
-    const size_t keylen = sizeof(aes_ctr_key);
-    const size_t ivlen = 16;  // IV is always 16 bytes for AES
-    
-    Log_Debug(m_paraRef.log) << "Using hardcoded key (" << keylen << " bytes) and passed IV (" << ivlen << " bytes)" << std::endl;
-    
-    // Validate input parameters
+// ---------------------------------------------------------------------------
+// validateInputs
+//   Checks empty file paths, null pointers, and that the encrypted file is
+//   readable.  Mirrors the original early-return guard block exactly.
+// ---------------------------------------------------------------------------
+static AesDecryptResult validateInputs(ComponentParameterRef& m_paraRef,
+                                       const std::string& encrypted_file_path,
+                                       const std::string& decrypted_file_path,
+                                       const uint8_t* aes_iv,
+                                       const uint8_t* expected_hash) {
     if (encrypted_file_path.empty() || decrypted_file_path.empty() || aes_iv == nullptr || expected_hash == nullptr) {
         Log_Debug(m_paraRef.log) << "Invalid parameters: empty file paths or null pointers" << std::endl;
         return AesDecryptResult::E_INVALID_PARAMETERS;
     }
-    
+
     // Check if input file exists
     std::ifstream test_file(encrypted_file_path, std::ios::binary);
     if (!test_file.good()) {
@@ -42,15 +41,24 @@ AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterR
     }
     test_file.close();
     Log_Debug(m_paraRef.log) << "Input file exists and is readable" << std::endl;
-    
-    // Import the AES key into HSM and get key ID
-    int64_t key_id = -1;
+    return AesDecryptResult::E_SUCCESS;
+}
+
+// ---------------------------------------------------------------------------
+// initAndImportKey
+//   Initialises secure storage, allocates + fills key metadata, stores the
+//   key, and imports it to obtain a key_id.  All error paths clean up exactly
+//   as the original code did at each failure point.
+// ---------------------------------------------------------------------------
+static AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
+                                         const size_t keylen,
+                                         const int dig_len,
+                                         char* key_path,
+                                         char* key_name,
+                                         hb_key_meta_data*& key_meta_data,
+                                         int64_t& key_id) {
     int64_t hb_res = HBST_OK;
-    hb_key_meta_data *key_meta_data = nullptr;
-    char key_path[] = "/storage/secure/temp_aes_decrypt_file_key";
-    char key_name[] = "temp_aes_decrypt_file_key";
-    int dig_len = 0;
-    
+
     Log_Debug(m_paraRef.log) << "Initializing secure storage for key management" << std::endl;
     // Initialize secure storage
     hb_res = hb_st_key_init(nullptr, nullptr);
@@ -59,7 +67,7 @@ AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterR
         return AesDecryptResult::E_KEY_INIT_FAIL;
     }
     Log_Debug(m_paraRef.log) << "Secure storage initialized successfully" << std::endl;
-    
+
     // Store the AES key first
     Log_Debug(m_paraRef.log) << "Allocating memory for key metadata (" << (sizeof(hb_key_meta_data) + keylen + dig_len) << " bytes)" << std::endl;
     key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + keylen + dig_len);
@@ -68,7 +76,7 @@ AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterR
         hb_st_key_deinit();
         return AesDecryptResult::E_KEY_INIT_FAIL;
     }
-    
+
     // Setup key metadata for AES key storage
     memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
     key_meta_data->version = 0xbadbeef;
@@ -80,10 +88,10 @@ AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterR
     key_meta_data->keydata_len = keylen;
     key_meta_data->digest_len = 0;
     key_meta_data->store_mode = 0;  // RPMB
-    
+
     // Copy key data to metadata
-    memcpy(key_meta_data->payload, aes_key, keylen);
-    
+    memcpy(key_meta_data->payload, aes_ctr_key, keylen);
+
     // Store the key
     Log_Debug(m_paraRef.log) << "Storing AES key to secure storage at path: " << key_path << std::endl;
     hb_res = hb_st_key_store(key_path, key_meta_data);
@@ -96,11 +104,11 @@ AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterR
         return AesDecryptResult::E_KEY_STORE_FAIL;
     }
     Log_Debug(m_paraRef.log) << "AES key stored successfully" << std::endl;
-    
+
     // Import key and get key ID
     Log_Debug(m_paraRef.log) << "Importing AES key and getting key ID" << std::endl;
     key_id = hb_st_keydesc_import(key_path, key_meta_data, key_name);
-    
+
     if (key_id < 0) {
         Log_Debug(m_paraRef.log) << "Failed to import AES key, error code: 0x" << std::hex << key_id << std::endl;
         // Clear sensitive data before freeing
@@ -110,13 +118,27 @@ AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterR
         return AesDecryptResult::E_KEY_IMPORT_FAIL;
     }
     Log_Debug(m_paraRef.log) << "Successfully imported AES key with ID: " << std::dec << key_id << std::endl;
-    
-    struct hb_crypto_st context;
-    hb_skcipher_config cipher_config;
-    
+    return AesDecryptResult::E_SUCCESS;
+}
+
+// ---------------------------------------------------------------------------
+// initCipher
+//   Configures hb_skcipher_config and calls hb_skcipher_init.  On failure
+//   the key is invalidated/deleted and metadata freed, matching the original.
+// ---------------------------------------------------------------------------
+static AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
+                                   const uint8_t* aes_iv,
+                                   const size_t ivlen,
+                                   int64_t& key_id,
+                                   const size_t keylen,
+                                   const int dig_len,
+                                   char* key_path,
+                                   hb_key_meta_data* key_meta_data,
+                                   struct hb_crypto_st& context,
+                                   hb_skcipher_config& cipher_config) {
     memset(&context, 0, sizeof(context));
     memset(&cipher_config, 0, sizeof(cipher_config));
-    
+
     // Configure for AES CTR 256 decryption using key ID
     cipher_config.algo = TA_ALGO_AES_CTR;
     cipher_config.mode = EN_MODE_DECRYPT;
@@ -124,7 +146,7 @@ AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterR
     cipher_config.keylen = (uint32_t)sizeof(key_id);
     cipher_config.iv = aes_iv;
     cipher_config.ivlen = ivlen;
-    
+
     // Initialize HSM crypto context
     Log_Debug(m_paraRef.log) << "Initializing HSM crypto context for AES CTR decryption" << std::endl;
     TEEC_Result ret = hb_skcipher_init(&context, &cipher_config);
@@ -139,9 +161,24 @@ AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterR
         return AesDecryptResult::E_SKCIPHER_INIT_FAIL;
     }
     Log_Debug(m_paraRef.log) << "HSM crypto context initialized successfully" << std::endl;
+    return AesDecryptResult::E_SUCCESS;
+}
 
+// ---------------------------------------------------------------------------
+// initHashContext
+//   Creates the EVP_MD_CTX and initialises a SHA-256 digest.  On failure the
+//   cipher and key resources are cleaned up just as the original code did.
+// ---------------------------------------------------------------------------
+static AesDecryptResult initHashContext(ComponentParameterRef& m_paraRef,
+                                        int64_t& key_id,
+                                        const size_t keylen,
+                                        const int dig_len,
+                                        char* key_path,
+                                        hb_key_meta_data* key_meta_data,
+                                        struct hb_crypto_st& context,
+                                        EVP_MD_CTX*& hash_context) {
     // Initialize OpenSSL hash context for decrypted data
-    EVP_MD_CTX *hash_context = EVP_MD_CTX_new();
+    hash_context = EVP_MD_CTX_new();
     if (hash_context == nullptr) {
         Log_Debug(m_paraRef.log) << "Failed to create EVP MD context" << std::endl;
         hb_skcipher_destroy(&context);
@@ -152,7 +189,7 @@ AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterR
         hb_st_key_deinit();
         return AesDecryptResult::E_HASH_INIT_FAIL;
     }
-    
+
     Log_Debug(m_paraRef.log) << "Initializing hash context for decrypted data verification" << std::endl;
     if (EVP_DigestInit_ex(hash_context, EVP_sha256(), nullptr) != 1) {
         Log_Debug(m_paraRef.log) << "Failed to initialize SHA256 digest" << std::endl;
@@ -166,66 +203,57 @@ AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterR
         return AesDecryptResult::E_HASH_INIT_FAIL;
     }
     Log_Debug(m_paraRef.log) << "Hash context initialized successfully" << std::endl;
-    
-    // Open input and output files
-    Log_Debug(m_paraRef.log) << "Opening input file: " << encrypted_file_path << std::endl;
-    Log_Debug(m_paraRef.log) << "Opening output file: " << decrypted_file_path << std::endl;
-    std::ifstream input_file(encrypted_file_path, std::ios::binary);
-    std::ofstream output_file(decrypted_file_path, std::ios::binary);
-    
-    if (!input_file.is_open() || !output_file.is_open()) {
-        Log_Debug(m_paraRef.log) << "Failed to open files - input: " << (input_file.is_open() ? "OK" : "FAIL") 
-                  << ", output: " << (output_file.is_open() ? "OK" : "FAIL") << std::endl;
-        if (input_file.is_open()) input_file.close();
-        if (output_file.is_open()) output_file.close();
-        
-        EVP_MD_CTX_free(hash_context);
-        hb_skcipher_destroy(&context);
-        hb_st_key_invalidate(key_id);
-        hb_st_key_delete(key_path, key_meta_data);
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
-        free(key_meta_data);
-        hb_st_key_deinit();
-        return AesDecryptResult::E_INVALID_PARAMETERS;
-    }
-    Log_Debug(m_paraRef.log) << "Files opened successfully" << std::endl;
-    
+    return AesDecryptResult::E_SUCCESS;
+}
+
+// ---------------------------------------------------------------------------
+// processFileChunks
+//   Reads the encrypted file in chunks, decrypts each chunk via
+//   hb_skcipher_update, hashes and writes the decrypted output.  After the
+//   loop, flushes any remaining cipher bytes with hb_skcipher_final.
+//   All error codes and log messages are identical to the original.
+// ---------------------------------------------------------------------------
+static AesDecryptResult processFileChunks(ComponentParameterRef& m_paraRef,
+                                          struct hb_crypto_st& context,
+                                          EVP_MD_CTX* hash_context,
+                                          std::ifstream& input_file,
+                                          std::ofstream& output_file) {
     // Process file in chunks using same buffer size as ota_verify.cpp
     const size_t bufferSize = FILE_BUFFER_SIZE;
     std::vector<uint8_t> input_buffer(bufferSize);
     std::vector<uint8_t> output_buffer(bufferSize);
-    
+
     Log_Debug(m_paraRef.log) << "Starting decryption process with buffer size: " << bufferSize << " bytes" << std::endl;
-    
+
     AesDecryptResult final_result = AesDecryptResult::E_SUCCESS;
     size_t total_bytes_processed = 0;
-    
+
     // Process file in chunks, handling both full buffers and final partial read
     while (input_file.read(reinterpret_cast<char*>(input_buffer.data()), bufferSize) || input_file.gcount() > 0) {
         std::streamsize bytes_read = input_file.gcount();
         if (bytes_read == 0) {
             break;
         }
-        
+
         size_t output_length = output_buffer.size();
-        
+
         // Decrypt chunk
-        ret = hb_skcipher_update(&context, input_buffer.data(), static_cast<size_t>(bytes_read),
-                                output_buffer.data(), &output_length);
-        
+        TEEC_Result ret = hb_skcipher_update(&context, input_buffer.data(), static_cast<size_t>(bytes_read),
+                                             output_buffer.data(), &output_length);
+
         if (ret != TEEC_SUCCESS) {
             Log_Debug(m_paraRef.log) << "HSM cipher update failed, error code: 0x" << std::hex << ret << std::endl;
             final_result = AesDecryptResult::E_SKCIPHER_UPDATE_FAIL;
             break;
         }
-        
+
         // Hash the decrypted data
         if (EVP_DigestUpdate(hash_context, output_buffer.data(), output_length) != 1) {
             Log_Debug(m_paraRef.log) << "Hash update failed" << std::endl;
             final_result = AesDecryptResult::E_HASH_UPDATE_FAIL;
             break;
         }
-        
+
         // Write decrypted data to output file
         output_file.write(reinterpret_cast<const char*>(output_buffer.data()), output_length);
         if (!output_file.good()) {
@@ -233,31 +261,31 @@ AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterR
             final_result = AesDecryptResult::E_FILE_WRITE_FAIL;
             break;
         }
-        
+
         total_bytes_processed += bytes_read;
         if (total_bytes_processed % (bufferSize * 10) == 0) {
             Log_Debug(m_paraRef.log) << "Processed " << std::dec << total_bytes_processed << " bytes so far" << std::endl;
         }
     }
-    
+
     Log_Debug(m_paraRef.log) << "Completed processing " << std::dec << total_bytes_processed << " bytes total" << std::endl;
-    
+
     // Finalize the cipher operation to get any remaining buffered data
     if (final_result == AesDecryptResult::E_SUCCESS) {
         Log_Debug(m_paraRef.log) << "Finalizing cipher operation" << std::endl;
-        
+
         // Use existing output buffer for final output
         size_t final_len = output_buffer.size();
-        
+
         // Flush remaining decrypted bytes
-        ret = hb_skcipher_final(&context, NULL, 0, output_buffer.data(), &final_len);
-        
+        TEEC_Result ret = hb_skcipher_final(&context, NULL, 0, output_buffer.data(), &final_len);
+
         if (ret != TEEC_SUCCESS) {
             Log_Debug(m_paraRef.log) << "Failed to finalize cipher operation, error code: 0x" << std::hex << ret << std::endl;
             final_result = AesDecryptResult::E_SKCIPHER_FINAL_FAIL;
         } else {
             Log_Debug(m_paraRef.log) << "Cipher finalized successfully, produced " << final_len << " final bytes" << std::endl;
-            
+
             // Process any remaining output from finalization
             if (final_len > 0) {
                 // Hash the final decrypted data
@@ -275,64 +303,162 @@ AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterR
             }
         }
     }
-    
-    // Finalize hash computation
-    uint8_t computed_hash[32];
-    unsigned int hash_len = 0;
-    if (final_result == AesDecryptResult::E_SUCCESS) {
-        Log_Debug(m_paraRef.log) << "Finalizing hash computation" << std::endl;
-        if (EVP_DigestFinal_ex(hash_context, computed_hash, &hash_len) != 1) {
-            Log_Debug(m_paraRef.log) << "Failed to finalize hash computation" << std::endl;
-            final_result = AesDecryptResult::E_HASH_FINAL_FAIL;
-        } else {
-            Log_Debug(m_paraRef.log) << "Hash computation completed successfully, hash length: " << hash_len << " bytes" << std::endl;
-        }
-    }
 
-    //Compare the calculated hash with the expected container hash
-    if (final_result == AesDecryptResult::E_SUCCESS) {
-        if (hash_len != 32 || memcmp(computed_hash, expected_hash, 32) != 0) {
-            Log_Debug(m_paraRef.log) << "Decrypted file hash does not match expected container hash" << std::endl;
-            final_result = AesDecryptResult::E_HASH_MISMATCH;
-        } else {
-            Log_Debug(m_paraRef.log) << "Decrypted file hash matches expected container hash" << std::endl;
-        }
-    }
-    
-    // Close files
-    input_file.close();
-    output_file.close();
-    
     // Clear buffers containing potentially sensitive data
     memset(input_buffer.data(), 0, bufferSize);
     memset(output_buffer.data(), 0, bufferSize);
-    
-    // Always cleanup resources
-    Log_Debug(m_paraRef.log) << "Starting cleanup operations" << std::endl;
-    
+    return final_result;
+}
+
+// ---------------------------------------------------------------------------
+// finalizeAndVerifyHash
+//   Calls EVP_DigestFinal_ex and compares the result to expected_hash using
+//   the same hash_len == 32 guard and memcmp as the original.
+// ---------------------------------------------------------------------------
+static AesDecryptResult finalizeAndVerifyHash(ComponentParameterRef& m_paraRef,
+                                              EVP_MD_CTX* hash_context,
+                                              const uint8_t* expected_hash) {
+    // Finalize hash computation
+    uint8_t computed_hash[32];
+    unsigned int hash_len = 0;
+
+    Log_Debug(m_paraRef.log) << "Finalizing hash computation" << std::endl;
+    if (EVP_DigestFinal_ex(hash_context, computed_hash, &hash_len) != 1) {
+        Log_Debug(m_paraRef.log) << "Failed to finalize hash computation" << std::endl;
+        memset(computed_hash, 0, sizeof(computed_hash));
+        return AesDecryptResult::E_HASH_FINAL_FAIL;
+    }
+    Log_Debug(m_paraRef.log) << "Hash computation completed successfully, hash length: " << hash_len << " bytes" << std::endl;
+
+    //Compare the calculated hash with the expected container hash
+    AesDecryptResult result;
+    if (hash_len != 32 || memcmp(computed_hash, expected_hash, 32) != 0) {
+        Log_Debug(m_paraRef.log) << "Decrypted file hash does not match expected container hash" << std::endl;
+        result = AesDecryptResult::E_HASH_MISMATCH;
+    } else {
+        Log_Debug(m_paraRef.log) << "Decrypted file hash matches expected container hash" << std::endl;
+        result = AesDecryptResult::E_SUCCESS;
+    }
+
     // Clear computed hash before cleanup
     memset(computed_hash, 0, sizeof(computed_hash));
-    
+    return result;
+}
+
+// ---------------------------------------------------------------------------
+// Otacontainer_Decrypt – public entry point
+//   Orchestrates all phases in the same order as the original monolithic
+//   function.  All log messages, error codes, and cleanup sequences are
+//   preserved identically.
+// ---------------------------------------------------------------------------
+AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
+                                     const std::string& encrypted_file_path,
+                                     const std::string& decrypted_file_path,
+                                     const uint8_t* aes_iv,
+                                     const uint8_t* expected_hash) {
+    Log_Debug(m_paraRef.log) << "Starting AES CTR decryption for file: " << encrypted_file_path << std::endl;
+
+    // Use hardcoded key and passed IV
+    const size_t keylen = sizeof(aes_ctr_key);
+    const size_t ivlen = 16;  // IV is always 16 bytes for AES
+
+    Log_Debug(m_paraRef.log) << "Using hardcoded key (" << keylen << " bytes) and passed IV (" << ivlen << " bytes)" << std::endl;
+
+    // Phase 1: Validate input parameters
+    AesDecryptResult result = validateInputs(m_paraRef, encrypted_file_path, decrypted_file_path, aes_iv, expected_hash);
+    if (result != AesDecryptResult::E_SUCCESS) {
+        return result;
+    }
+
+    // Phase 2: Import the AES key into HSM and get key ID
+    int64_t key_id = -1;
+    hb_key_meta_data *key_meta_data = nullptr;
+    char key_path[] = "/storage/secure/temp_aes_decrypt_file_key";
+    char key_name[] = "temp_aes_decrypt_file_key";
+    int dig_len = 0;
+
+    result = initAndImportKey(m_paraRef, keylen, dig_len, key_path, key_name, key_meta_data, key_id);
+    if (result != AesDecryptResult::E_SUCCESS) {
+        return result;
+    }
+
+    // Phase 3: Initialize HSM cipher context
+    struct hb_crypto_st context;
+    hb_skcipher_config cipher_config;
+
+    result = initCipher(m_paraRef, aes_iv, ivlen, key_id, keylen, dig_len, key_path, key_meta_data, context, cipher_config);
+    if (result != AesDecryptResult::E_SUCCESS) {
+        return result;
+    }
+
+    // Phase 4: Initialize OpenSSL hash context
+    EVP_MD_CTX *hash_context = nullptr;
+    result = initHashContext(m_paraRef, key_id, keylen, dig_len, key_path, key_meta_data, context, hash_context);
+    if (result != AesDecryptResult::E_SUCCESS) {
+        return result;
+    }
+
+    // Phase 5: Open files and process chunks
+    Log_Debug(m_paraRef.log) << "Opening input file: " << encrypted_file_path << std::endl;
+    Log_Debug(m_paraRef.log) << "Opening output file: " << decrypted_file_path << std::endl;
+    std::ifstream input_file(encrypted_file_path, std::ios::binary);
+    std::ofstream output_file(decrypted_file_path, std::ios::binary);
+
+    if (!input_file.is_open() || !output_file.is_open()) {
+        Log_Debug(m_paraRef.log) << "Failed to open files - input: " << (input_file.is_open() ? "OK" : "FAIL")
+                  << ", output: " << (output_file.is_open() ? "OK" : "FAIL") << std::endl;
+        if (input_file.is_open()) input_file.close();
+        if (output_file.is_open()) output_file.close();
+
+        EVP_MD_CTX_free(hash_context);
+        hb_skcipher_destroy(&context);
+        hb_st_key_invalidate(key_id);
+        hb_st_key_delete(key_path, key_meta_data);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
+        free(key_meta_data);
+        hb_st_key_deinit();
+        return AesDecryptResult::E_INVALID_PARAMETERS;
+    }
+    Log_Debug(m_paraRef.log) << "Files opened successfully" << std::endl;
+
+    AesDecryptResult final_result = processFileChunks(m_paraRef, context, hash_context, input_file, output_file);
+
+    // Close files
+    input_file.close();
+    output_file.close();
+
+    // Phase 6: Finalize and verify hash (only when processing succeeded)
+    if (final_result == AesDecryptResult::E_SUCCESS) {
+        final_result = finalizeAndVerifyHash(m_paraRef, hash_context, expected_hash);
+    }
+
+    // Always cleanup resources
+    Log_Debug(m_paraRef.log) << "Starting cleanup operations" << std::endl;
+
     EVP_MD_CTX_free(hash_context);
     hb_skcipher_destroy(&context);
-    
+
     // Cleanup key like in ota_verify.cpp
     hb_st_key_invalidate(key_id);
     hb_st_key_delete(key_path, key_meta_data);
-    
+
     // Clear sensitive data before freeing
     memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
     free(key_meta_data);
     hb_st_key_deinit();
-    
+
     // Clear cipher config that contained key ID reference
     memset(&cipher_config, 0, sizeof(cipher_config));
-    
+
     if (final_result == AesDecryptResult::E_SUCCESS) {
         Log_Debug(m_paraRef.log) << "AES CTR decryption completed successfully for: " << decrypted_file_path << std::endl;
     } else {
         Log_Debug(m_paraRef.log) << "AES CTR decryption failed with result code: " << static_cast<int>(final_result) << std::endl;
     }
-    
+
     return final_result;
 }
+
+}  // namespace otaclient
+}  // namespace bsw
+}  // namespace bosch

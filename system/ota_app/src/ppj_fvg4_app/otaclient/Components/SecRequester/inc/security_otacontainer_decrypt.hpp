@@ -1,6 +1,15 @@
+#ifndef SECURITY_OTACONTAINER_DECRYPT_HPP
+#define SECURITY_OTACONTAINER_DECRYPT_HPP
+
+#include <cstdint>
+#include <string>
 #include "diagdownloadrid.hpp"
 #include "diagprovider.hpp"
 #include "typesdefine.hpp"
+
+namespace bosch {
+namespace bsw {
+namespace otaclient {
 
 enum class AesDecryptResult : uint8_t {
     E_SUCCESS = 0,
@@ -18,5 +27,11 @@ enum class AesDecryptResult : uint8_t {
     E_SKCIPHER_FINAL_FAIL
 };
 
-AesDecryptResult Otacontainer_Decrypt(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, const std::string& encrypted_file_path,
+AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef, const std::string& encrypted_file_path,
                                      const std::string& decrypted_file_path, const uint8_t* aes_iv, const uint8_t* expected_hash);
+
+}  // namespace otaclient
+}  // namespace bsw
+}  // namespace bosch
+
+#endif  // SECURITY_OTACONTAINER_DECRYPT_HPP

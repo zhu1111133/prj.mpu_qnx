@@ -74,6 +74,9 @@ void SecRequester::SignatureVerification(Message& msg)
     uint8_t container_hash[32] = {0x28, 0x67, 0xc8, 0xb5, 0xbc, 0xdc, 0xa4, 0xea, 0x6c, 0x40, 0x65, 0xf8, 0x48, 0x7f, 0xbf, 0x8a,
         0xe5, 0xcb, 0x73, 0xb4, 0x4f, 0xc8, 0x7a, 0x1a, 0x30, 0x19, 0x66, 0x34, 0xd7, 0xf9, 0x97, 0x27};
 
+    // auto msgPtr = std::make_unique<DiagVerifyRes>(bool(uint8_t(0)));
+    // m_event.sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
+
     //ComponentParameterRef& m_paraRef;
     const auto startTime_sign = std::chrono::steady_clock::now();
     auto SignatureVerifyResult = Otacontainer_Signature_Verify(m_paraRef, update_encrypted_file_path, ecdsa_file_path);
@@ -94,8 +97,7 @@ void SecRequester::SignatureVerification(Message& msg)
         Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
         Log_Debug(m_paraRef.log) <<"decrypt file return value"<<uint8_t(DecryptResult);
     }
-    auto msgPtr = std::make_unique<DiagVerifyRes>(bool(uint8_t(DecryptResult) == 0));
-    m_event.sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
+
 }
 
 }  // namespace otaclient

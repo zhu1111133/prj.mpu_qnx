@@ -19,7 +19,11 @@
 
 #define FILE_BUFFER_SIZE 10485760 /* 1024*1024*10 */
 
-uint8_t g_rootPubKey[178] = {0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0x47, 0x49, 0x4E, 0x20, 0x50, 0x55, 0x42,
+namespace bosch {
+namespace bsw {
+namespace otaclient {
+
+static constexpr uint8_t rootPubKey[178] = {0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0x47, 0x49, 0x4E, 0x20, 0x50, 0x55, 0x42,
         0x4C, 0x49, 0x43, 0x20, 0x4B, 0x45, 0x59, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x0A, 0x4D, 0x46, 0x6B, 0x77, 0x45,
         0x77, 0x59, 0x48, 0x4B, 0x6F, 0x5A, 0x49, 0x7A, 0x6A, 0x30, 0x43, 0x41, 0x51, 0x59, 0x49, 0x4B, 0x6F, 0x5A, 0x49,
          0x7A, 0x6A, 0x30, 0x44, 0x41, 0x51, 0x63, 0x44, 0x51, 0x67, 0x41, 0x45, 0x50, 0x67, 0x73, 0x31, 0x39, 0x5A, 0x71,
@@ -31,7 +35,7 @@ uint8_t g_rootPubKey[178] = {0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0x47, 0x4
             0x4C, 0x49, 0x43, 0x20, 0x4B, 0x45, 0x59, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x0A};
 
 // Function to convert 65-byte raw ECDSA public key to PEM format
-std::vector<uint8_t> convert_raw_ecdsa_to_pem(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, 
+std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef, 
                                               const std::vector<uint8_t>& raw_key_65bytes) {
     std::vector<uint8_t> pem_vector;
     
@@ -140,7 +144,7 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(bosch::bsw::otaclient::ComponentPa
     return pem_vector;
 }
 
-static std::vector<uint8_t> read_file_data(bosch::bsw::otaclient::ComponentParameterRef &m_paraRef, const std::string &file_path)
+static std::vector<uint8_t> read_file_data(ComponentParameterRef &m_paraRef, const std::string &file_path)
 {
     std::vector<uint8_t> buffer;
 
@@ -190,7 +194,7 @@ static std::vector<uint8_t> read_file_data(bosch::bsw::otaclient::ComponentParam
     return buffer;
 }
 
-EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, const unsigned char *sig, size_t siglen,
+EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef, const unsigned char *sig, size_t siglen,
                                    const unsigned char *tbs, size_t tbslen,
                                    const uint8_t *key, size_t keylen) {
     // Validate input parameters
@@ -312,7 +316,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(bosch::bsw::otaclient::ComponentP
 // Unified function that can handle both file path and array data
 // For file: pass file_path, leave arrayData=nullptr (default)
 // For array: pass empty string for file_path, set arrayData and arraySize
-uint8_t calculateHash(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, const std::string &file_path, const EVP_MD *hashFunction,
+uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_path, const EVP_MD *hashFunction,
                       std::vector<uint8_t> &hash_str, 
                       const uint8_t* arrayData = nullptr, 
                       size_t arraySize = 0) {
@@ -438,7 +442,7 @@ uint8_t calculateHash(bosch::bsw::otaclient::ComponentParameterRef& m_paraRef, c
 }
 
 
-SignatureVerifyResult Otacontainer_Signature_Verify(bosch::bsw::otaclient::ComponentParameterRef & m_paraRef,
+SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_paraRef,
                          std::string package_file_path,
                          std::string ecdsa_file_path) {
    // m_paraRef =m_paraRef1;
@@ -493,8 +497,8 @@ SignatureVerifyResult Otacontainer_Signature_Verify(bosch::bsw::otaclient::Compo
         cert_signature_buffer.size(),
         reinterpret_cast<const unsigned char *>(user_cert_hash.data()),
         user_cert_hash.size(),
-        g_rootPubKey,
-        (sizeof(g_rootPubKey)));
+        rootPubKey,
+        sizeof(rootPubKey));
 
     // Step 5: If certificate signature is verified, extract public key and verify container
     if (verify_result == EcdsaVerifyResult::E_SUCCESS) {
@@ -550,3 +554,7 @@ SignatureVerifyResult Otacontainer_Signature_Verify(bosch::bsw::otaclient::Compo
         return SignatureVerifyResult::E_CERT_SIGNATURE_VERIFY_FAIL;
     }
 }
+
+}  // namespace otaclient
+}  // namespace bsw
+}  // namespace bosch
