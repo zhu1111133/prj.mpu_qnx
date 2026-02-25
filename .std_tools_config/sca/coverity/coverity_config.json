@@ -40,6 +40,24 @@
       "COVERITY_COMMIT_STREAM": "cpj_nissan",
       "COVERITY_PROJECT_PATH": "./build/cpj_nissan/coverity"
     },
+  "cpj_nissan_pk2c": {
+      "COMPILE_COMMANDS_JSON": "./build/cpj_nissan_pk2c/compile_commands_combined.json",
+      "USE_COMPILE_COMMANDS_JSON": "true",
+      "COMPILER_LIST": [
+        "--compiler qcc --comptype qnxcc --template"
+      ],
+      "COVERITY_COMMIT_STREAM": "cpj_nissan_pk2c",
+      "COVERITY_PROJECT_PATH": "./build/cpj_nissan_pk2c/coverity"
+    },
+  "cpj_nissan_l42p": {
+      "COMPILE_COMMANDS_JSON": "./build/cpj_nissan_l42p/compile_commands_combined.json",
+      "USE_COMPILE_COMMANDS_JSON": "true",
+      "COMPILER_LIST": [
+        "--compiler qcc --comptype qnxcc --template"
+      ],
+      "COVERITY_COMMIT_STREAM": "cpj_nissan_l42p",
+      "COVERITY_PROJECT_PATH": "./build/cpj_nissan_l42p/coverity"
+    },
   "cpj_gwm": {
       "COMPILE_COMMANDS_JSON": "./build/cpj_gwm/compile_commands_combined.json",
       "USE_COMPILE_COMMANDS_JSON": "true",
