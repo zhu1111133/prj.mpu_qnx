@@ -27,6 +27,8 @@ copy_rpu_bin () {
         if [ "$CUSTOMER" = "ppj_fvg4" ]; then
             SOURCE_RPU_APP_BIN_1BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1bb_b2.bin"
             SOURCE_RPU_APP_BIN_2BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b2.bin"
+            SOURCE_RPU_APP_BIN_2B_B_B1_SVC="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b1_svc.bin"
+            SOURCE_RPU_APP_BIN_2B_B_B2_SVC="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b2_svc.bin"            
         elif [ "$CUSTOMER" = "cpj_jetour" ]; then
             SOURCE_RPU_APP_BIN_1BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1bb_b2.bin"
         fi
@@ -46,6 +48,8 @@ copy_rpu_bin () {
     TARGET_RPU_APP_BIN_2B=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2B_B0_V1.0.bin
     TARGET_RPU_APP_BIN_1BB2=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_1BB_B2_V1.0.bin
     TARGET_RPU_APP_BIN_2BB2=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2BB_B2_V1.0.bin
+    TARGET_RPU_APP_BIN_2B_B_B1_SVC=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2B_B1_SVC_V1.0.bin
+    TARGET_RPU_APP_BIN_2B_B_B2_SVC=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2BB_B2_SVC_V1.0.bin    
     TARGET_RPU_APP_RECOVERY_BIN=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6E_Midtrim_A_recovery.bin
     TARGET_RPU_SBL_BIN=${PF_SDK_ROOT}/hbbin/mcubin/sbl/${BUILD_TYPE}/J6_BootLoader_DEBUG.bin
     TARGET_RPU_SBL_PKG=${PF_SDK_ROOT}/hbbin/mcubin/sbl/${BUILD_TYPE}/sbl.pkg
@@ -68,6 +72,8 @@ copy_rpu_bin () {
     if [ "$CUSTOMER" = "ppj_fvg4" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
         copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
+        copy_bin ${SOURCE_RPU_APP_BIN_2B_B_B1_SVC} ${TARGET_RPU_APP_BIN_2B_B_B1_SVC}
+        copy_bin ${SOURCE_RPU_APP_BIN_2B_B_B2_SVC} ${TARGET_RPU_APP_BIN_2B_B_B2_SVC}        
     elif [ "$CUSTOMER" = "cpj_jetour" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
     fi
