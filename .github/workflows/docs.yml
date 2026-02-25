@@ -155,7 +155,7 @@ jobs:
         run: |
           NEEDS_JSON_PATH="${{ inputs.docs_build_dir }}/needs.json"
           ALL_NEEDS_JSON_PATH="${{ inputs.docs_build_dir }}/all_needs.tgz"
-          BACKLINKS_JSON_PATH="${{ inputs.docs_build_dir }}/cb_backlinks.tgz}"
+          BACKLINKS_JSON_PATH="${{ inputs.docs_build_dir }}/cb_backlinks.tgz"
 
           ARTIFACTORY02_SERVER_URL="https://artifactory-02.boschdevcloud.com/artifactory/"
           ARTIFACTORY02_USER="${{ secrets.ARTIFACTORY02_USER }}"
