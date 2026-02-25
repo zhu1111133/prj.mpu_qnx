@@ -139,6 +139,7 @@ jobs:
           root-strategy: unzip:develop
           upload-tags-on-push-enabled: true
           upload-previews-on-pr-enabled: false
+          
       # ------------------------------------------------------------
       # Upload Sphinx-Needs artifacts to Artifactory
       # ------------------------------------------------------------
@@ -193,5 +194,4 @@ jobs:
           else
             echo "File not found: $NEEDS_JSON_PATH"
           fi
-
-          
+  
