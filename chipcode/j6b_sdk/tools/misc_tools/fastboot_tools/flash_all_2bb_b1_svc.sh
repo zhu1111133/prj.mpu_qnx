@@ -486,7 +486,7 @@ fastboot_set_mode() {
 			disk_img="flash_disk_${soc_name}_${hw_name}_SVC_${version}.img"
 			flash_recovery_img="flash_disk_recovery_${soc_name}_${hw_name}_SVC_${version}.img"
 		else
-			disk_img="flash_disk_${soc_name}_${hw_name}_${version}_nonsec.img"
+			disk_img="flash_disk_${soc_name}_${hw_name}_SVC_${version}_nonsec.img"
 			flash_recovery_img="flash_disk_recovery_${soc_name}_${hw_name}_SVC_${version}_nonsec.img"
 		fi
 	else
