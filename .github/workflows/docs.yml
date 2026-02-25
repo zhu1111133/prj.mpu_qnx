@@ -146,6 +146,12 @@ jobs:
         shell: bash
         continue-on-error: true
         run: |
+          echo "========== DEBUG START =========="
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Ref Name: $GITHUB_REF_NAME"
+          echo "Current Directory: $(pwd)"
+          echo ""
+
           NEEDS_JSON_PATH="${{ inputs.docs_build_dir }}/needs.json"
           ALL_NEEDS_PATH="${{ inputs.docs_build_dir }}/all_needs.tgz"
           BACKLINKS_PATH="${{ inputs.docs_build_dir }}/cb_backlinks.tgz"
@@ -159,14 +165,18 @@ jobs:
 
           echo "📁 Repo: $REPO_NAME"
           echo "🌱 Branch: $BRANCH_NAME"
+          echo ""
 
-          # # Skip PR builds
-          # if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
-          #   echo "🧪 PR build detected — skipping Artifactory upload."
-          #   exit 0
-          # fi
+          for FILE in "$NEEDS_JSON_PATH" "$ALL_NEEDS_PATH" "$BACKLINKS_PATH"; do
+            if [[ -f "$FILE" ]]; then
+              echo "✅ Found: $FILE"
+              ls -lh "$FILE"
+            else
+              echo "❌ Missing: $FILE"
+            fi
+          done
+          echo ""
 
-          # Determine target repository path
           if [[ "$BRANCH_NAME" == "develop" || "$GITHUB_EVENT_NAME" == "schedule" ]]; then
             ARTIFACT_PATH="mpc4-generic-develop-local/$REPO_NAME/docs-as-code/develop/"
           elif [[ "$BRANCH_NAME" == release/* || "$GITHUB_EVENT_NAME" == "release" || "$GITHUB_REF" == refs/tags/* ]]; then
@@ -177,18 +187,19 @@ jobs:
           fi
 
           echo "📦 Upload path: $ARTIFACT_PATH"
+          echo ""
 
           FILES=("$NEEDS_JSON_PATH" "$ALL_NEEDS_PATH" "$BACKLINKS_PATH")
 
           for FILE in "${FILES[@]}"; do
             if [[ -f "$FILE" ]]; then
-              echo "Uploading $FILE"
+              echo "🚀 Uploading $FILE"
               jf rt upload "$FILE" "$ARTIFACT_PATH" \
                 --url="$ARTIFACTORY_SERVER" \
                 --user="$ARTIFACTORY_USER" \
                 --password="$ARTIFACTORY_TOKEN" \
                 --flat=true
             else
-              echo "⚠️ $FILE not found — skipping."
+              echo "⚠️ Skipping missing file: $FILE"
             fi
           done
