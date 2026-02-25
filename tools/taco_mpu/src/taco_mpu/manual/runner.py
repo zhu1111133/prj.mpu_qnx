@@ -52,6 +52,7 @@ class ManualRunnerABC(taco.das.DASRunnerABC):
         context_info = {
             "project": "mpc4-mpu-qnx",
             "executedOnVariant": self.variant,
+            "testObjectVersion": self.test_object_version,
         }
         prov_info: dict[str, Any] = {}
         test_outcome_info: dict[str, Any] = {}
