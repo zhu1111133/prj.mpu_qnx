@@ -139,3 +139,54 @@ jobs:
           root-strategy: unzip:develop
           upload-tags-on-push-enabled: true
           upload-previews-on-pr-enabled: false
+      # ------------------------------------------------------------
+      # Upload Sphinx-Needs artifacts to Artifactory
+      # ------------------------------------------------------------
+      - name: Setup JFrog CLI
+        uses: jfrog/setup-jfrog-cli@v3
+        env:
+          JF_URL: "https://artifactory-02.boschdevcloud.com/artifactory/"
+          JF_USER: ${{ secrets.ARTIFACTORY02_USER }}
+          JF_API_KEY: ${{ secrets.ARTIFACTORY02_TOKEN }}
+
+      - name: Upload needs artifacts to Artifactory
+        shell: bash
+        continue-on-error: true
+        run: |
+          NEEDS_JSON_PATH="${{ inputs.docs_build_dir }}/needs.json"
+          ALL_NEEDS_PATH="${{ inputs.docs_build_dir }}/all_needs.tgz"
+          BACKLINKS_PATH="${{ inputs.docs_build_dir }}/cb_backlinks.tgz"
+
+          REPO_NAME="${GITHUB_REPOSITORY##*/}"
+          BRANCH_NAME="${GITHUB_REF#refs/heads/}"
+
+          echo "📁 Repo: $REPO_NAME"
+          echo "🌱 Branch: $BRANCH_NAME"
+
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            echo "🧪 PR build detected — skipping Artifactory upload."
+            exit 0
+          fi
+
+          # Determine Artifactory target path
+          if [[ "$BRANCH_NAME" == "develop" || "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            ARTIFACT_PATH="mpc4-generic-develop-local/$REPO_NAME/docs-as-code/develop/"
+          elif [[ "$BRANCH_NAME" == release/* || "$GITHUB_EVENT_NAME" == "release" || "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG_NAME="${GITHUB_REF#refs/tags/}"
+            ARTIFACT_PATH="mpc4-generic-release-local/$REPO_NAME/docs-as-code/release/$TAG_NAME/"
+          else
+            ARTIFACT_PATH="mpc4-generic-temp-local/$REPO_NAME/docs-as-code/TEMP/"
+          fi
+
+          echo "📦 Upload path: $ARTIFACT_PATH"
+
+          FILES=("$NEEDS_JSON_PATH" "$ALL_NEEDS_PATH" "$BACKLINKS_PATH")
+
+          for FILE in "${FILES[@]}"; do
+            if [[ -f "$FILE" ]]; then
+              echo "Uploading $FILE"
+              jf rt upload "$FILE" "$ARTIFACT_PATH" --flat=true
+            else
+              echo "⚠️ $FILE not found — skipping."
+            fi
+          done
