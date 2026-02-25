@@ -146,8 +146,8 @@ jobs:
         uses: jfrog/setup-jfrog-cli@v3.2.0
         env:
           JF_URL: "https://artifactory-02.boschdevcloud.com/artifactory/"
-          JF_USER: ${{ secrets.ARTIFACTORY02_USER }}
-          JF_API_KEY: ${{ secrets.ARTIFACTORY02_TOKEN }}
+          JF_USER: ${{ secrets.ARTIFACTORY_USER }}
+          JF_API_KEY: ${{ secrets.ARTIFACTORY_TOKEN }}
 
       - name: Upload needs file
         shell: bash
@@ -158,8 +158,8 @@ jobs:
           BACKLINKS_JSON_PATH="${{ inputs.docs_build_dir }}/cb_backlinks.tgz"
 
           ARTIFACTORY02_SERVER_URL="https://artifactory-02.boschdevcloud.com/artifactory/"
-          ARTIFACTORY02_USER="${{ secrets.ARTIFACTORY02_USER }}"
-          ARTIFACTORY02_TOKEN="${{ secrets.ARTIFACTORY02_TOKEN }}"
+          ARTIFACTORY02_USER="${{ secrets.ARTIFACTORY_USER }}"
+          ARTIFACTORY02_TOKEN="${{ secrets.ARTIFACTORY_TOKEN }}"
 
           REPO_NAME="${GITHUB_REPOSITORY##*/}"
           BRANCH_NAME="${GITHUB_REF#refs/heads/}"
