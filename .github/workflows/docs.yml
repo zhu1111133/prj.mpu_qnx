@@ -160,11 +160,11 @@ jobs:
           echo "📁 Repo: $REPO_NAME"
           echo "🌱 Branch: $BRANCH_NAME"
 
-          # Skip PR builds
-          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
-            echo "🧪 PR build detected — skipping Artifactory upload."
-            exit 0
-          fi
+          # # Skip PR builds
+          # if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+          #   echo "🧪 PR build detected — skipping Artifactory upload."
+          #   exit 0
+          # fi
 
           # Determine target repository path
           if [[ "$BRANCH_NAME" == "develop" || "$GITHUB_EVENT_NAME" == "schedule" ]]; then
