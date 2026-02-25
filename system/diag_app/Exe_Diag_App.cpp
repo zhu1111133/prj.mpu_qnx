@@ -146,10 +146,10 @@ static void PrintBuffer(void* pBuff, unsigned int len, int num)
 
 static void write_int32(uint8_t * s, int num)
 {
-    s[0] = static_cast<uint8_t>((num >> 0) & 0xFF);
-    s[1] = static_cast<uint8_t>((num >> 8) & 0xFF);
-    s[2] = static_cast<uint8_t>((num >> 16) & 0xFF);
-    s[3] = static_cast<uint8_t>((num >> 24) & 0xFF);
+    s[0] = (num >> 0) & 0xFF;
+    s[1] = (num >> 8) & 0xFF;
+    s[2] = (num >> 16) & 0xFF;
+    s[3] = (num >> 24) & 0xFF;
 }
 
 static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
@@ -194,8 +194,7 @@ static int set_test_mode(int fd, uint8_t current_request)
             break;
         case 8:
             ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
-            break;
-        default:
+        Default:
             ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
             break;
     }
