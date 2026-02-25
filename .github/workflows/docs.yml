@@ -142,40 +142,35 @@ jobs:
       # ------------------------------------------------------------
       # Upload Sphinx-Needs artifacts to Artifactory
       # ------------------------------------------------------------
-      - name: Upload needs artifacts to Artifactory
+      - name: Setup JFrog CLI
+        uses: jfrog/setup-jfrog-cli@v3.2.0
+        env:
+          JF_URL: "https://artifactory-02.boschdevcloud.com/artifactory/"
+          JF_USER: ${{ secrets.ARTIFACTORY02_USER }}
+          JF_API_KEY: ${{ secrets.ARTIFACTORY02_TOKEN }}
+
+      - name: Upload needs file
         shell: bash
         continue-on-error: true
         run: |
-          echo "========== DEBUG START =========="
-          echo "Event: $GITHUB_EVENT_NAME"
-          echo "Ref Name: $GITHUB_REF_NAME"
-          echo "Current Directory: $(pwd)"
-          echo ""
-
           NEEDS_JSON_PATH="${{ inputs.docs_build_dir }}/needs.json"
-          ALL_NEEDS_PATH="${{ inputs.docs_build_dir }}/all_needs.tgz"
-          BACKLINKS_PATH="${{ inputs.docs_build_dir }}/cb_backlinks.tgz"
+          ALL_NEEDS_JSON_PATH="${{ inputs.docs_build_dir }}/all_needs.tgz"
+          BACKLINKS_JSON_PATH="${{ inputs.docs_build_dir }}/cb_backlinks.tgz}"
 
-          ARTIFACTORY_SERVER="https://artifactory-02.boschdevcloud.com/artifactory/"
-          ARTIFACTORY_USER="${{ secrets.ARTIFACTORY_USER }}"
-          ARTIFACTORY_TOKEN="${{ secrets.ARTIFACTORY_TOKEN }}"
+          ARTIFACTORY02_SERVER_URL="https://artifactory-02.boschdevcloud.com/artifactory/"
+          ARTIFACTORY02_USER="${{ secrets.ARTIFACTORY02_USER }}"
+          ARTIFACTORY02_TOKEN="${{ secrets.ARTIFACTORY02_TOKEN }}"
 
           REPO_NAME="${GITHUB_REPOSITORY##*/}"
-          BRANCH_NAME="${GITHUB_REF_NAME}"
+          BRANCH_NAME="${GITHUB_REF#refs/heads/}"
 
-          echo "📁 Repo: $REPO_NAME"
-          echo "🌱 Branch: $BRANCH_NAME"
-          echo ""
+          echo "Repo: $REPO_NAME"
+          echo "Branch: $BRANCH_NAME"
 
-          for FILE in "$NEEDS_JSON_PATH" "$ALL_NEEDS_PATH" "$BACKLINKS_PATH"; do
-            if [[ -f "$FILE" ]]; then
-              echo "✅ Found: $FILE"
-              ls -lh "$FILE"
-            else
-              echo "❌ Missing: $FILE"
-            fi
-          done
-          echo ""
+          # if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+          #   echo "PR detected — skipping Artifactory upload"
+          #   exit 0
+          # fi
 
           if [[ "$BRANCH_NAME" == "develop" || "$GITHUB_EVENT_NAME" == "schedule" ]]; then
             ARTIFACT_PATH="mpc4-generic-develop-local/$REPO_NAME/docs-as-code/develop/"
@@ -186,20 +181,37 @@ jobs:
             ARTIFACT_PATH="mpc4-generic-temp-local/$REPO_NAME/docs-as-code/TEMP/"
           fi
 
-          echo "📦 Upload path: $ARTIFACT_PATH"
-          echo ""
+          echo "Destination path: $ARTIFACT_PATH"
 
-          FILES=("$NEEDS_JSON_PATH" "$ALL_NEEDS_PATH" "$BACKLINKS_PATH")
+          # Upload needs.json
+          if [[ -f "$NEEDS_JSON_PATH" ]]; then
+            jf rt upload "$NEEDS_JSON_PATH" "$ARTIFACT_PATH" \
+              --url="$ARTIFACTORY02_SERVER_URL" \
+              --user="$ARTIFACTORY02_USER" \
+              --password="$ARTIFACTORY02_TOKEN" \
+              --flat=true
+          else
+            echo "File not found: $NEEDS_JSON_PATH"
+          fi
 
-          for FILE in "${FILES[@]}"; do
-            if [[ -f "$FILE" ]]; then
-              echo "🚀 Uploading $FILE"
-              jf rt upload "$FILE" "$ARTIFACT_PATH" \
-                --url="$ARTIFACTORY_SERVER" \
-                --user="$ARTIFACTORY_USER" \
-                --password="$ARTIFACTORY_TOKEN" \
-                --flat=true
-            else
-              echo "⚠️ Skipping missing file: $FILE"
-            fi
-          done
+          # Upload all_needs.tgz
+          if [[ -f "$ALL_NEEDS_JSON_PATH" ]]; then
+            jf rt upload "$ALL_NEEDS_JSON_PATH" "$ARTIFACT_PATH" \
+              --url="$ARTIFACTORY02_SERVER_URL" \
+              --user="$ARTIFACTORY02_USER" \
+              --password="$ARTIFACTORY02_TOKEN" \
+              --flat=true
+          else
+            echo "File not found: $ALL_NEEDS_JSON_PATH"
+          fi
+
+          # Upload cb_backlinks.tgz
+          if [[ -f "$BACKLINKS_JSON_PATH" ]]; then
+            jf rt upload "$BACKLINKS_JSON_PATH" "$ARTIFACT_PATH" \
+              --url="$ARTIFACTORY02_SERVER_URL" \
+              --user="$ARTIFACTORY02_USER" \
+              --password="$ARTIFACTORY02_TOKEN" \
+              --flat=true
+          else
+            echo "File not found: $BACKLINKS_JSON_PATH"
+          fi
