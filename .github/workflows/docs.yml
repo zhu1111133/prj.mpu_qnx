@@ -167,10 +167,10 @@ jobs:
           echo "Repo: $REPO_NAME"
           echo "Branch: $BRANCH_NAME"
 
-          # if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
-          #   echo "PR detected — skipping Artifactory upload"
-          #   exit 0
-          # fi
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            echo "PR detected — skipping Artifactory upload"
+            exit 0
+          fi
 
           if [[ "$BRANCH_NAME" == "develop" || "$GITHUB_EVENT_NAME" == "schedule" ]]; then
             ARTIFACT_PATH="mpc4-generic-develop-local/$REPO_NAME/docs-as-code/develop/"
