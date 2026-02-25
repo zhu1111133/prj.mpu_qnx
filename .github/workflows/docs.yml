@@ -194,24 +194,4 @@ jobs:
             echo "File not found: $NEEDS_JSON_PATH"
           fi
 
-          # Upload all_needs.tgz
-          if [[ -f "$ALL_NEEDS_JSON_PATH" ]]; then
-            jf rt upload "$ALL_NEEDS_JSON_PATH" "$ARTIFACT_PATH" \
-              --url="$ARTIFACTORY02_SERVER_URL" \
-              --user="$ARTIFACTORY02_USER" \
-              --password="$ARTIFACTORY02_TOKEN" \
-              --flat=true
-          else
-            echo "File not found: $ALL_NEEDS_JSON_PATH"
-          fi
-
-          # Upload cb_backlinks.tgz
-          if [[ -f "$BACKLINKS_JSON_PATH" ]]; then
-            jf rt upload "$BACKLINKS_JSON_PATH" "$ARTIFACT_PATH" \
-              --url="$ARTIFACTORY02_SERVER_URL" \
-              --user="$ARTIFACTORY02_USER" \
-              --password="$ARTIFACTORY02_TOKEN" \
-              --flat=true
-          else
-            echo "File not found: $BACKLINKS_JSON_PATH"
-          fi
+          
