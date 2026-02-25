@@ -2,8 +2,8 @@
 	"spl_recovery": {
 		"components":[],
 		"post_cmd":[
-			"cp ${PRODUCT_IMAGE_DIR}/spl.img ${PRODUCT_IMAGE_DIR}/recovery_img/spl_r.img",
-			"cp ${PRODUCT_IMAGE_DIR}/spl_nose.img ${PRODUCT_IMAGE_DIR}/recovery_img/spl_r_nose.img"
+			"cp ${PRODUCT_IMAGE_DIR}/spl.bin ${PRODUCT_IMAGE_DIR}/recovery_img/spl_r.bin",
+			"cp ${PRODUCT_IMAGE_DIR}/spl_nose.bin ${PRODUCT_IMAGE_DIR}/recovery_img/spl_r_nose.bin"
 		],
 		"depends": ["spl_a"],
 		"medium": "nor",

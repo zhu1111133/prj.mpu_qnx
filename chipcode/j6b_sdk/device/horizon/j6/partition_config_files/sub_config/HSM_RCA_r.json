@@ -2,7 +2,7 @@
 	"HSM_RCA_recovery": {
 		"components":[],
 		"post_cmd":[
-			"cp ${PRODUCT_IMAGE_DIR}/HSM_RCA.img ${PRODUCT_IMAGE_DIR}/recovery_img/HSM_RCA_r.img"
+			"cp ${PRODUCT_IMAGE_DIR}/HSM_RCA.bin ${PRODUCT_IMAGE_DIR}/recovery_img/HSM_RCA_r.bin"
 		],
 		"depends": ["HSM_RCA"],
 		"fs_type": null,

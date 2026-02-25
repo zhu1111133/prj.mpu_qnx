@@ -7,7 +7,7 @@
 			"[ ! -d ${SRC_INSTALL_DIR}/utils ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/utils/* ${DEPLOY_APP_DIR}/utils",
 			"[ ! -d ${SRC_INSTALL_DIR}/app/bin ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/app/bin ${DEPLOY_APP_DIR}/bin",
 			"[ ! -d ${SRC_INSTALL_DIR}/app/lib ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/app/lib ${DEPLOY_APP_DIR}/lib",
-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/app.build ${DEPLOY_APP_DIR} ${PRODUCT_IMAGE_DIR}/app.img"
+			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/app.build ${DEPLOY_APP_DIR} ${PRODUCT_IMAGE_DIR}/app.bin"
 		],
 		"depends": ["boot_a"],
 		"medium": "emmc",

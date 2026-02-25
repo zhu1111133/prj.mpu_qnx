@@ -9,20 +9,20 @@
 				"normal": {
 					"type": "image",
 					"status": "y",
-					"boot": "${PRODUCT_IMAGE_DIR}/gpt_main.img",
+					"boot": "${PRODUCT_IMAGE_DIR}/gpt_main.bin",
 					"out": [
-						"${PRODUCT_IMAGE_DIR}/gpt_main.img",
-						"${PRODUCT_IMAGE_DIR}/gpt_backup.img"
+						"${PRODUCT_IMAGE_DIR}/gpt_main.bin",
+						"${PRODUCT_IMAGE_DIR}/gpt_backup.bin"
 					],
 					"post_cmd": []
 				},
 				"recovery": {
 					"type": "image",
 					"status": "${PART_RECOVERY_ENABLE}",
-					"boot": "${PRODUCT_IMAGE_DIR}/recovery_img/gpt_recovery_emmc.img",
+					"boot": "${PRODUCT_IMAGE_DIR}/recovery_img/gpt_recovery_emmc.bin",
 					"out": [
-						"${PRODUCT_IMAGE_DIR}/recovery_img/gpt_recovery_emmc.img",
-						"${PRODUCT_IMAGE_DIR}/recovery_img/gpt_recovery_emmc_backup.img"
+						"${PRODUCT_IMAGE_DIR}/recovery_img/gpt_recovery_emmc.bin",
+						"${PRODUCT_IMAGE_DIR}/recovery_img/gpt_recovery_emmc_backup.bin"
 					],
 					"post_cmd": []
 				}
@@ -69,14 +69,14 @@
 					"type": "image",
 					"status": "y",
 					"boot": "fpt",
-					"out": "${PRODUCT_IMAGE_DIR}/disk/flash_disk.img",
+					"out": "${PRODUCT_IMAGE_DIR}/disk/flash_disk.bin",
 					"post_cmd": []
 				},
 				"recovery": {
 					"type": "image",
 					"status": "${PART_RECOVERY_ENABLE}",
 					"boot": "fpt",
-					"out": "${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery.img",
+					"out": "${PRODUCT_IMAGE_DIR}/recovery_img/flash_disk_recovery.bin",
 					"post_cmd": []
 				}
 			},
@@ -86,14 +86,14 @@
 					"type": "image",
 					"status": "y",
 					"boot": "gpt",
-					"out": "${PRODUCT_IMAGE_DIR}/disk/emmc_disk.img",
+					"out": "${PRODUCT_IMAGE_DIR}/disk/emmc_disk.bin",
 					"post_cmd": []
 				},
 				"recovery": {
 					"type": "image",
 					"status": "${PART_RECOVERY_ENABLE}",
 					"boot": "gpt",
-					"out": "${PRODUCT_IMAGE_DIR}/recovery_img/emmc_recovery.img",
+					"out": "${PRODUCT_IMAGE_DIR}/recovery_img/emmc_recovery.bin",
 					"post_cmd": []
 				}
 			}
@@ -108,7 +108,7 @@
 		},
 		"img": {
 			"type": "link",
-			"link": ".disk.img",
+			"link": ".disk.bin",
 			"link_diff": {
 				"img.emmc.recovery.status": "n"
 			}
@@ -152,7 +152,7 @@
 		},
 		"img": {
 			"type": "link",
-			"link": ".disk.img",
+			"link": ".disk.bin",
 			"link_diff": {
 				"img.emmc.normal.status": "n"
 			}
@@ -179,7 +179,7 @@
 		"base": "disk",
 		"img": {
 			"type": "link",
-			"link": ".disk.img",
+			"link": ".disk.bin",
 			"link_diff": {
 				"img.nor.recovery.status": "n",
 				"img.emmc.recovery.status": "n"
@@ -190,9 +190,9 @@
 	"post": {
 		"type": "cmd",
 		"rm_img_list": [
-			"${PRODUCT_IMAGE_DIR}/disk/flash_disk_nose.img",
-			"${PRODUCT_IMAGE_DIR}/disk/flash_disk.img",
-			"${PRODUCT_IMAGE_DIR}/MCU.img"
+			"${PRODUCT_IMAGE_DIR}/disk/flash_disk_nose.bin",
+			"${PRODUCT_IMAGE_DIR}/disk/flash_disk.bin",
+			"${PRODUCT_IMAGE_DIR}/MCU.bin"
 		],
 		"ota_files": [
 			"${SRC_CORE_SCRIPTS_DIR}/paral_build.py",

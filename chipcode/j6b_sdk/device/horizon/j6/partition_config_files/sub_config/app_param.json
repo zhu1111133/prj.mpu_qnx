@@ -2,7 +2,7 @@
 	"app_param_common": {
 		"pre_cmd": [
 			"[ -d ${TARGET_DEPLOY_DIR}/app_param ] || mkdir -p ${TARGET_DEPLOY_DIR}/app_param",
-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/app_param.build ${TARGET_DEPLOY_DIR}/app_param ${PRODUCT_IMAGE_DIR}/app_param.img"
+			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/app_param.build ${TARGET_DEPLOY_DIR}/app_param ${PRODUCT_IMAGE_DIR}/app_param.bin"
 		],
 		"depends": ["boot_a"],
 		"medium": "emmc",

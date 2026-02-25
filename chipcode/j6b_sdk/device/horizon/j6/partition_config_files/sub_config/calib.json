@@ -3,7 +3,7 @@
 		"pre_cmd": [
 			"[ -d ${DEPLOY_CALIB_DIR}/ ] || mkdir -p ${DEPLOY_CALIB_DIR}/",
 			"[ ! -d ${SRC_INSTALL_DIR}/calib ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/calib/. ${DEPLOY_CALIB_DIR}",
-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/calib.build ${DEPLOY_CALIB_DIR} ${PRODUCT_IMAGE_DIR}/calib.img"
+			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/calib.build ${DEPLOY_CALIB_DIR} ${PRODUCT_IMAGE_DIR}/calib.bin"
 		],
 		"components":[],
 		"is_rootfs": true,

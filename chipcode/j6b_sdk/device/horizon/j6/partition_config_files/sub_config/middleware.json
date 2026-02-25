@@ -2,7 +2,7 @@
 	"middleware_common": {
 		"pre_cmd": [
 			"[ -d ${DEPLOY_MIDDLEWARE_DIR}/ ] || mkdir -p ${DEPLOY_MIDDLEWARE_DIR}/",
-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/middleware.build ${DEPLOY_MIDDLEWARE_DIR} ${PRODUCT_IMAGE_DIR}/middleware.img"
+			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/middleware.build ${DEPLOY_MIDDLEWARE_DIR} ${PRODUCT_IMAGE_DIR}/middleware.bin"
 		],
 		"depends": ["boot_a"],
 		"medium": "emmc",

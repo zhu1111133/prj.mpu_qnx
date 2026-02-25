@@ -3,7 +3,7 @@
 		"components":[],
 		"depends": ["HSM_FW_a"],
 		"post_cmd":[
-			"cp -f ${PRODUCT_IMAGE_DIR}/HSM_FW${LIFE_LEVEL:+_$LIFE_LEVEL}.img ${PRODUCT_IMAGE_DIR}/recovery_img/HSM_FW_r.img"
+			"cp -f ${PRODUCT_IMAGE_DIR}/HSM_FW${LIFE_LEVEL:+_$LIFE_LEVEL}.bin ${PRODUCT_IMAGE_DIR}/recovery_img/HSM_FW_r.bin"
 		],
 		"fs_type": null,
 		"medium": "nor",
