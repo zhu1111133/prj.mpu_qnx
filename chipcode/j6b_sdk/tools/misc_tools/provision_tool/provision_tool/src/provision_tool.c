@@ -261,7 +261,7 @@ enum image_tag_t {
         TAG_SPL,
 };
 
-static int prov_img_recovery(enum image_tag_t tag, uint32_t img_len)
+/* static int prov_img_recovery(enum image_tag_t tag, uint32_t img_len)
 {
 	uint8_t * buffer = NULL;
 	uint32_t offset = 0;
@@ -345,7 +345,7 @@ static int prov_img_recovery(enum image_tag_t tag, uint32_t img_len)
 	close(fd);
 	free(buffer);
 	return 0;
-}
+} */
 
 static int prov_imgs()
 {
@@ -366,11 +366,11 @@ static int prov_imgs()
 			goto end;
 		}
 
-		res = prov_img_recovery(TAG_HSMFW, HSMFW_LEN_BYTE);
-		if (res == FAILD) {
-			printf("hsmfw_r re-encrypt failed\n");
-			goto end;
-		}
+		// res = prov_img_recovery(TAG_HSMFW, HSMFW_LEN_BYTE);
+		// if (res == FAILD) {
+		// 	printf("hsmfw_r re-encrypt failed\n");
+		// 	goto end;
+		// }
 
 		res = prov_img(FPT_PATH, NULL, FPT_LEN_BYTE);
 		if (res == FAILD) {
@@ -404,29 +404,29 @@ static int prov_imgs()
 			goto end;
 		}
 
-		res = prov_img_recovery(TAG_KIMG, KEYIMAGE_LEN_BYTE);
-		if (res == FAILD) {
-			printf("keyimage_r re-encrypt failed\n");
-			goto end;
-		}
+		// res = prov_img_recovery(TAG_KIMG, KEYIMAGE_LEN_BYTE);
+		// if (res == FAILD) {
+		// 	printf("keyimage_r re-encrypt failed\n");
+		// 	goto end;
+		// }
 
-		res = prov_img_recovery(TAG_SBL, SBL_LEN_BYTE);
-		if (res == FAILD) {
-			printf("sbl_r re-encrypt failed\n");
-			goto end;
-		}
+		// res = prov_img_recovery(TAG_SBL, SBL_LEN_BYTE);
+		// if (res == FAILD) {
+		// 	printf("sbl_r re-encrypt failed\n");
+		// 	goto end;
+		// }
 
-		res = prov_img_recovery(TAG_SPL, SPL_LEN_BYTE);
-		if (res == FAILD) {
-			printf("spl_r re-encrypt failed\n");
-			goto end;
-		}
+		// res = prov_img_recovery(TAG_SPL, SPL_LEN_BYTE);
+		// if (res == FAILD) {
+		// 	printf("spl_r re-encrypt failed\n");
+		// 	goto end;
+		// }
 
-		res = prov_img_recovery(TAG_MCU, MCU_LEN_BYTE);
-		if (res == FAILD) {
-			printf("mcu_r re-encrypt failed\n");
-			goto end;
-		}
+		// res = prov_img_recovery(TAG_MCU, MCU_LEN_BYTE);
+		// if (res == FAILD) {
+		// 	printf("mcu_r re-encrypt failed\n");
+		// 	goto end;
+		// }
 	}
 
 end:
