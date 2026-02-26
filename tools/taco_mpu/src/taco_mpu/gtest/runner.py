@@ -31,6 +31,7 @@ class GTestRunner(RunnerABC):
     def _set_parameters_runner(self, parameters: dict[str, Any]) -> None:
         """Set the parameters for the runner."""
         self.preset = parameters.get("preset", "")
+        self.test_object_version = parameters.get("test_object_version", "")
 
     def _filter_runner(self, dataframe: pd.DataFrame) -> pd.DataFrame:
         """Filter the dataframe based on the filter string and values."""

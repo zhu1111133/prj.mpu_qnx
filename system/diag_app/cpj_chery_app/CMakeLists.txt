@@ -75,6 +75,8 @@ add_executable(${PROJECT_NAME}
     # Local implementations for EcuReset handlers (located in 0x11)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_hard_reset.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_soft_reset.cpp
+    # Local implementations for SecurityAccess handlers (located in 0x27)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x27/diag_app_secure_access.cpp
 )
 
 add_dependencies(${PROJECT_NAME} generate_sources)
@@ -91,7 +93,8 @@ target_include_directories(${PROJECT_NAME}
    
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
-        ${CMAKE_CURRENT_SOURCE_DIR}/0x11
+	${CMAKE_CURRENT_SOURCE_DIR}/0x11
+        ${CMAKE_CURRENT_SOURCE_DIR}/0x27
         ${CMAKE_BINARY_DIR}/gen
         ${dia_diagnostic_manager_INCLUDE_DIRS}
 )

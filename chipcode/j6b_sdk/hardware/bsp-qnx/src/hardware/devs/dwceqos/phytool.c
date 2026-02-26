@@ -13,8 +13,9 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 	if (strcmp(ifd->ifd_name, ifp->if_xname) != 0)
 		return EINVAL;
 
-	int ret = 0;
 	uint64_t ipackets = 0;
+
+	int ret = 0;
 
 	switch (ifd->ifd_cmd) {
 #ifdef DV_TEST
@@ -27,7 +28,7 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 		case DWCEQOS_CMD_EXITTESTMODE:
 			ret = tja11xx_disable_test_mode(sc);
 			break;
-#else
+#endif
 		case DWCEQOS_CMD_LINKSTATUS:
 			ret = tja11xx_get_link_status(sc, ifd);
 			break;
@@ -72,8 +73,8 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 		default:
 			ret = EOPNOTSUPP;
 			break;
-	}
+}
 
-	return ret;
-#endif
+return ret;
+
 }

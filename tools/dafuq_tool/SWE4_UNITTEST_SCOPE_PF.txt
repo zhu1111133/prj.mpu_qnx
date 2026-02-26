@@ -36,7 +36,7 @@ customers/cpj_gwm/.*
 
 ### Unittest is not required on externals
 3rdparty/.*
-chipcode
+chipcode/.*
 
 ### built-in_quality files are not in scope of Unitttest
 built-in_quality/.*
