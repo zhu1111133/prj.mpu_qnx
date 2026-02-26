@@ -1480,6 +1480,7 @@
                       </ADMIN-DATA>
                       <EID>2548291338251</EID>
                       <GID>0</GID>
+                      <GID-INVALIDITY-PATTERN>0</GID-INVALIDITY-PATTERN>
                       <LOGICAL-ADDRESS>1024</LOGICAL-ADDRESS>
                       <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
@@ -1507,6 +1508,7 @@
                           <START-ADDRESS>58368</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                       </REQUEST-CONFIGURATIONS>
+                      <VIN-INVALIDITY-PATTERN>0</VIN-INVALIDITY-PATTERN>
                     </DO-IP-INSTANTIATION>
                   </MODULE-INSTANTIATIONS>
                 </MACHINE>
@@ -1725,7 +1727,7 @@
                               <SHORT-NAME>FlexibleSafety_MD_NetworkEndpoint</SHORT-NAME>
                               <NETWORK-ENDPOINT-ADDRESSES>
                                 <IPV-4-CONFIGURATION>
-                                  <IPV-4-ADDRESS>192.169.69.11</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS>192.168.69.11</IPV-4-ADDRESS>
                                   <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
                                   <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
                                 </IPV-4-CONFIGURATION>
