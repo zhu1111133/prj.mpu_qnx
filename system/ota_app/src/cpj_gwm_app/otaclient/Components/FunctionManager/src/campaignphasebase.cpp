@@ -89,6 +89,7 @@ void CampaignPhaseBase::notifyProgress() const
     m_event.sendEvent(swupdate::com::kNewSeqId, EventId::EventDaProvider, std::make_unique<DaGetResultInd>(daResult, detailInfo, errorCode, m_paraRef.dataMgr->getUpgradeResult(), progress, notify));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseBase::getCampaignHistoryRes(Message& msg) const
 {
     if (!msg.isError()) {
