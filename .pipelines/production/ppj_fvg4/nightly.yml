@@ -261,11 +261,11 @@ parameters:
         docker_image: default_image
         pool: default_pool
         qac_variants: ["cpj_nissan_l42p_CPP"]
-        splunk_upload: false
+        splunk_upload: true
         splunk_variant: "cpj_nissan_l42p"
         splunk_oem: "DF_NISSAN"
         quality_diff_check: false
-        jira_ticket_automation: true
+        jira_ticket_automation: false
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
@@ -274,11 +274,11 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
-        splunk_upload: false
+        splunk_upload: true
         splunk_variant: "cpj_nissan_l42p"
         splunk_oem: "DF_NISSAN"
         quality_diff_check: false
-        jira_ticket_automation: true
+        jira_ticket_automation: false
         quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
@@ -287,11 +287,11 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
-        splunk_upload: false
+        splunk_upload: true
         splunk_variant: "cpj_nissan_l42p"
         splunk_oem: "DF_NISSAN"
         quality_diff_check: false
-        jira_ticket_automation: true
+        jira_ticket_automation: false
         quality_diff_check_dry_run: false
         warning_min_severity: 0
         artifactory_upload: false
@@ -348,11 +348,11 @@ parameters:
         docker_image: default_image
         pool: default_pool
         qac_variants: ["cpj_nissan_pk2c_CPP"]
-        splunk_upload: false
+        splunk_upload: true
         splunk_variant: "cpj_nissan_pk2c"
         splunk_oem: "DF_NISSAN"
         quality_diff_check: false
-        jira_ticket_automation: true
+        jira_ticket_automation: false
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
@@ -361,11 +361,11 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
-        splunk_upload: false
+        splunk_upload: true
         splunk_variant: "cpj_nissan_pk2c"
         splunk_oem: "DF_NISSAN"
         quality_diff_check: false
-        jira_ticket_automation: true
+        jira_ticket_automation: false
         quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
@@ -374,11 +374,11 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
-        splunk_upload: false
+        splunk_upload: true
         splunk_variant: "cpj_nissan_pk2c"
         splunk_oem: "DF_NISSAN"
         quality_diff_check: false
-        jira_ticket_automation: true
+        jira_ticket_automation: false
         quality_diff_check_dry_run: false
         warning_min_severity: 0
         artifactory_upload: false
