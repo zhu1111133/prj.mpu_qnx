@@ -39,6 +39,7 @@ class FAST_Distributed_Runner(RunnerABC):
         self.is_fetch = parameters.get("is_fetch", False)
         self.run_id = parameters.get("run_id", "")
         self.config = parameters.get("config", "")
+        self.test_object_version = parameters.get("test_object_version", "")
 
     def _filter_runner(self, dataframe: pd.DataFrame) -> pd.DataFrame:
         """Filter the dataframe based on the filter string and values."""
