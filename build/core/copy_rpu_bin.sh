@@ -31,6 +31,8 @@ copy_rpu_bin () {
             SOURCE_RPU_APP_BIN_2B_B_B2_SVC="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b2_svc.bin"            
         elif [ "$CUSTOMER" = "cpj_jetour" ]; then
             SOURCE_RPU_APP_BIN_1BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1bb_b2.bin"
+        elif [ "$CUSTOMER" = "cpj_gwm" ]; then
+            SOURCE_RPU_APP_BIN_1BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1bb_b2.bin"
         fi
     elif [ "$hw_variant" = "1b" ]; then # customer hardware 1 box
         SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_${project_variant}.bin"
@@ -75,6 +77,8 @@ copy_rpu_bin () {
         copy_bin ${SOURCE_RPU_APP_BIN_2B_B_B1_SVC} ${TARGET_RPU_APP_BIN_2B_B_B1_SVC}
         copy_bin ${SOURCE_RPU_APP_BIN_2B_B_B2_SVC} ${TARGET_RPU_APP_BIN_2B_B_B2_SVC}        
     elif [ "$CUSTOMER" = "cpj_jetour" ]; then
+        copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
+    elif [ "$CUSTOMER" = "cpj_gwm" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
     fi
     
