@@ -13,7 +13,7 @@
   "CLEANUP_ON_CREATE": "true",
   "INPUT_FILE_MATCHING_PATTERNS": ".std_tools_config/sca/coverity/file_matching_patterns.txt",
   "BLACKLIST_PATTERN": ".std_tools_config/sca/coverity/find_includes_blacklist.txt",
-  "TRANSLATION_UNITS_BLACKLIST": [".*/.conan2/.*",".*/build/.*"],
+  "TRANSLATION_UNITS_BLACKLIST": [".*/.conan2/.*",".*/build/.*",".*/system/ota_app/3rdparty/.*"],
   "COV_EXPORT_BLACKLIST": "\".*build/.*|.*.conan2/.*\"",
   "COVERITY_WITH_NATIVE_HTML_REPORT": true,
   "INCLUDE_TRIAGE_HISTORY": "true",
