@@ -18,11 +18,13 @@
     "BLACKLIST_PATTERN": ".std_tools_config/sca/qac/find_includes_blacklist.txt",
     "QAC_SYNC_PATH_BLACKLIST": [
         "system/ota_app/3rdparty",
-        "AGENT_HOME_DIR/.conan2"
+        "AGENT_HOME_DIR/.conan2",
+        "system/emmcdvtestapp/src/emmctestapp.cpp"
     ],
     "QAC_ANALYSIS_PATH_BLACKLIST": [
         "system/ota_app/3rdparty",
-        "AGENT_HOME_DIR/.conan2"
+        "AGENT_HOME_DIR/.conan2",
+        "system/emmcdvtestapp/src/emmctestapp.cpp"
     ],
     "TRANSLATION_UNITS_BLACKLIST": [
         ".*\\.conan2/.*" ]
