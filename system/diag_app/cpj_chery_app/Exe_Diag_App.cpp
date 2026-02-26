@@ -40,8 +40,12 @@
 #endif
 
 #define MODULE_NAME         "Exe_Diag_App"
+#define SMP_SLEEP_1S		(1u)/**< sample sleep 1s*/
 
 #define RES_TIMEOUT_VAL      (1800)/**< recv timeout value*/
+#define SMP_4KB_LEN         (1024*4)/**< sample send and recv data length*/
+
+#define SMP_CFG_FILE        "/opt/app/diag_app/etc/EvM_ipcfhal_config.json" 
 
 // definition for the global IPC status flag.
 // It is declared with 'extern' in diag_app_ipc.h to be made visible to other source files.
@@ -49,6 +53,39 @@ std::atomic<bool> g_ipc_is_ready{false};
 
 // De-initializes the global IPC channels(Rx and Tx) before the application exits.
 static void cleanup_ipc();
+
+struct service_context_t {
+    uint32_t package_size; /* Max package size*/
+    const char* ipcfhal_config; /* ipcfhal json config file */
+};
+
+static struct service_context_t g_ctx {
+    .package_size=SMP_4KB_LEN,
+    .ipcfhal_config=SMP_CFG_FILE,
+};
+
+static bool flag_initialized_tx = false;
+static bool flag_initialized = false;
+static ipcfhal_chan_t ipcf_generic_ch;
+static ipcfhal_chan_t ipcf_generic_ch_tx;
+
+static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
+{
+    int retry_count = 5;
+
+    while((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
+    {
+        sleep(SMP_SLEEP_1S);
+    }
+
+    if (retry_count == 0)
+    {
+        printf("ipcfhal_send fail!\n");
+        return -1;
+    }
+
+    return 0;
+}
 
 namespace Executable
 {

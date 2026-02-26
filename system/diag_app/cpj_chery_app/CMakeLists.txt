@@ -15,6 +15,25 @@ project(${PROJECT_NAME} LANGUAGES CXX)
 
 set(HB_IPCFHAL_JSON_CONFIG ${CMAKE_CURRENT_SOURCE_DIR}/EvM_ipcfhal_config.json)
 
+# --- SDK Path and Platform Configuration ---
+set(DIAG_APP_BASE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+set(J6B_SDK_PATH "${DIAG_APP_BASE_DIR}/../../chipcode/j6b_sdk")
+get_filename_component(J6B_SDK_PATH "${J6B_SDK_PATH}" ABSOLUTE)
+
+# Confirmed location for HR-specific and common libraries after SDK compilation
+set(HR_SDK_BUILT_LIBS_DIR "${J6B_SDK_PATH}/install/aarch64le/lib")
+set(HR_SDK_BUILT_INCLUDES_DIR "${J6B_SDK_PATH}/install/usr/include")
+
+# Detect QNX environment for conditional compilation and linking
+if (CMAKE_SYSTEM_NAME MATCHES "QNX" OR EXISTS "$ENV{QNX_TARGET}")
+    set(QNX TRUE)
+    add_definitions(-DQNX_AARCH64)
+else()
+    set(QNX FALSE)
+endif()
+# --- End SDK Configuration ---
+
+
 ###### Find needed packages ######
 # ARA::EXEC
 find_package(exm-executionclient-lib CONFIG REQUIRED)
