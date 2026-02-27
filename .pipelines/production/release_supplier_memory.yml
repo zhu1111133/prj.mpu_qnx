@@ -62,7 +62,8 @@ parameters:
           setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
           docker_image: default_image
           pool: default_pool
-          svc: true
+          dv: true
+          smt: true
         qac:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
