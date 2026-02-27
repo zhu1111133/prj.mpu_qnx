@@ -141,9 +141,11 @@ function qtd_enable
 
 function check_build_type
 {
-	if [ "${RB_BUILD_TYPE}" != "Debug" ]; then
+	if [ "${RB_BUILD_TYPE}" != "debug" ]; then
+	 	echo "Build is not debug"
 		return 1
 	else
+		echo "Build is not debug"
 		return 0
 	fi
 }
