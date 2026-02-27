@@ -210,9 +210,12 @@ void DiagDownloadHandler::diagRequestingtoTransferFileRes(Message& msg)
     if (!msg.isError()) {
         
         const DiagRequestFileRes* const diagRequestFileRes = dynamic_cast<DiagRequestFileRes*>(&msg);
-        //std::ignore = diagRequestFileRes;
-        udsRequestingtoTransferFileAck.workmode = static_cast<WorkMode>(diagRequestFileRes->workmode());
-        udsRequestingtoTransferFileAck.dataFormat = diagRequestFileRes->dataformat();
+        if (!diagRequestFileRes) {
+            Log_Error(m_paraRef.log) << "Failed to cast Message to DiagRequestFileRes in diagRequestingtoTransferFileRes";
+        } else {
+            udsRequestingtoTransferFileAck.workmode = static_cast<WorkMode>(diagRequestFileRes->workmode());
+            udsRequestingtoTransferFileAck.dataFormat = diagRequestFileRes->dataformat();
+        }
         
     }
     else {
