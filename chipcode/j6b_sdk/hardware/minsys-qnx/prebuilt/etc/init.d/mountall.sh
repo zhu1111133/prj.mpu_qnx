@@ -139,24 +139,13 @@ function qtd_enable
 	fi
 }
 
-function check_build_type
-{
-	if [ "${RB_BUILD_TYPE}" != "debug" ]; then
-	 	echo "Build is not debug"
-		return 1
-	else
-		echo "Build is not debug"
-		return 0
-	fi
-}
-
 function mount_all
 {
 	qtd_enable
 	qtd_enable_ret=$?
 
 	get_slot_suffix
-	if [ "$qtd_enable_ret" -eq 1 ] && [ "$build_type_ret" -eq 1 ];then
+	if [ "$qtd_enable_ret" -eq 1 ]; then
 		mount_part system"$slot_suffix" qtd
 		mount_part bsw"$slot_suffix" qtd
 	else
