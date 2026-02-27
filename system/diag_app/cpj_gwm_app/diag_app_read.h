@@ -1,0 +1,19 @@
+#ifndef SRC_DIAG_APP_READ_H_
+#define SRC_DIAG_APP_READ_H_
+
+#include <diagapp/dataidentifier_myport.h>
+
+namespace diagapp {
+
+class MyReadWrite : public DataIdentifier_MyPort {
+public:
+     MyReadWrite(const ara::core::StringView& root_ctx);
+    
+    ara::core::Future<DataIdentifier_MyPort::Output> Read(
+        const ara::diag::MetaInfo& meta_info,
+        ara::diag::CancellationHandler cancellation_handler) override;
+};
+
+} // namespace diagapp
+
+#endif
