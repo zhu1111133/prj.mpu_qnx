@@ -143,7 +143,7 @@ variants:
       datastore_target_diff: cpj_nissan_l42p_CPP_diff
       input_folder: build/cpj_nissan_l42p/
 
-    cpj_nissan_pk2c:
+  cpj_nissan_pk2c:
     compiler_warnings:
       datastore_path: .std_tools_config/sca/warnings/warnings_config.json
       datastore_target_full: cpj_nissan_pk2c_full
