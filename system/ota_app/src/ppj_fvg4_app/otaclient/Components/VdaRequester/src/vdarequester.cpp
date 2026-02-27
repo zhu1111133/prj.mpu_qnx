@@ -395,7 +395,7 @@ void VdaRequester::notifyProgress()
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     
     getEvent().sendEvent(swupdate::com::kNewSeqId, swupdate::com::EventId::EventDiagProvider, std::make_unique<DiagGetResultInd>(diagResult, progress));
-    getEvent().sendEvent(swupdate::com::kNewSeqId, swupdate::com::EventId::EventMcuCanFlash, std::make_unique<DaGetResultInd>(daResult, detailInfo, errorCode, m_paraRef.dataMgr->getUpgradeResult(), progress, notify));
+    getEvent().sendEvent(swupdate::com::kNewSeqId, swupdate::com::EventId::EventMcuCanFlash, std::make_unique<DiagGetResultInd>(diagResult, progress));
 }
 
 }  // namespace otaclient
