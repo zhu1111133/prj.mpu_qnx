@@ -2,7 +2,7 @@
 	"map_common": {
 		"pre_cmd": [
 			"[ -d ${TARGET_DEPLOY_DIR}/map ] || mkdir -p ${TARGET_DEPLOY_DIR}/map",
-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/map.build ${TARGET_DEPLOY_DIR}/map ${PRODUCT_IMAGE_DIR}/map.bin"
+			"${QNX_HOST}/usr/img/mkqnx6fsimg ${SRC_BLD_DIR}/map.build ${TARGET_DEPLOY_DIR}/map ${PRODUCT_IMAGE_DIR}/map.img"
 		],
 		"depends": ["boot_a"],
 		"medium": "emmc",

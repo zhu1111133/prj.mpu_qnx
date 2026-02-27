@@ -2,7 +2,7 @@
 	"scp_recovery": {
 		"components":[],
 		"post_cmd":[
-			"cp ${PRODUCT_IMAGE_DIR}/scp.bin ${PRODUCT_IMAGE_DIR}/recovery_img/scp_r.bin"
+			"cp ${PRODUCT_IMAGE_DIR}/scp.img ${PRODUCT_IMAGE_DIR}/recovery_img/scp_r.img"
 		],
 		"depends": ["scp_a"],
 		"medium": "nor",
