@@ -12,6 +12,7 @@
 #include "diag_app_ipc.h"
 #include "diag_app_hard_reset.h"
 #include "diag_app_soft_reset.h"
+#include "diag_app_secure_access.h"
 
 // QNX logging includes
 #include <sys/slog.h>
@@ -60,6 +61,9 @@
 #define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
 #define RES_TIMEOUT_VAL      (1800)/**< recv timeout value*/
 
+#pragma clang diagnostic push             //PRQA S 1040
+#pragma clang diagnostic ignored "-Wconversion"  //PRQA S 1040
+
 // Define the custom ioctl commands
 #define DWCEQOS_CMD_TESTMODE1       1000  // write command
 #define DWCEQOS_CMD_TESTMODE2       1001
@@ -70,6 +74,9 @@
 #define DWCEQOS_CMD_SQI 1007 // write command
 
 static bool g_thread_running = false;
+static char g_link_status; //PRQA S 2300,2313 //Dv test
+static char g_SQI_status;  //PRQA S 2300,2313 //Dv test
+static uint32_t g_test_mode_value;  //PRQA S 2300,2313 //Dv test
 static std::atomic<std::uint8_t> g_send_requested{0};
 
 // definition for the global IPC status flag.
@@ -122,7 +129,7 @@ static void PrintBuffer(void* pBuff, unsigned int len, int num)
             memset(szHex, 0, sizeof(szHex));
         }
 
-        snprintf(&szHex[idx], 4, "%02x ", p[i]);
+        snprintf(&szHex[idx], 4, "%02x ", p[i]);  //PRQA S 2840,2845,3803 //Dv test
 
         if (0 == ((i+1) % nBytePerLine))
         {
@@ -164,7 +171,8 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 }
 
 // Function to set test mode
-static int set_test_mode(int fd, uint32_t test_mode_value,uint8_t current_request)
+//PRQA S 2000,2314,2427 ++ 
+static int set_test_mode(int fd, uint8_t current_request) 
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
@@ -191,38 +199,43 @@ static int set_test_mode(int fd, uint32_t test_mode_value,uint8_t current_reques
             break;
     }
     ifd.ifd_len = sizeof(uint32_t);
-    ifd.ifd_data = &test_mode_value;
+    ifd.ifd_data = &g_test_mode_value;
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
+	//PRQA S 2000,2314,2427 --
 }
 
 // Function to read link status
-static int read_link_status(int fd, char link_status)
+//PRQA S 2000,2314,2427 ++ 
+static int read_link_status(int fd)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_LINKSTATUS;
     ifd.ifd_len = sizeof(char);
-    ifd.ifd_data = &link_status;
+    ifd.ifd_data = &g_link_status;
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
+	//PRQA S 2000,2314,2427 --
 }
 
 // Function to read SQI status
-static int read_SQI_status(int fd, char SQI_status)
+//PRQA S 2000,2314,2427 ++ 
+static int read_SQI_status(int fd)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_SQI;
     ifd.ifd_len = sizeof(char);
-    ifd.ifd_data = &SQI_status;
+    ifd.ifd_data = &g_SQI_status;
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
+	//PRQA S 2000,2314,2427 --
 }
 
 
@@ -367,9 +380,9 @@ static void *ipc_tx_pthread(void *argv)
     const char *json_path = g_ctx.ipcfhal_config;
     th_arg_t* arg = (th_arg_t*)argv;
     uint8_t tx_data[30] = {0};
-    uint32_t test_mode_value = 1; // test mode value
-    char link_status;
-    char SQI_status;
+    // uint32_t test_mode_value = 1; // test mode value
+    // char link_status;
+    // char SQI_status;
     uint32_t fail_cnt = 0u;
     
     // Timeout configuration
@@ -451,44 +464,44 @@ static void *ipc_tx_pthread(void *argv)
 
         if (current_request == 0x01) {
             //link status
-            uint8_t link_status_ret = read_link_status(fd, link_status);
+            uint8_t link_status_ret = read_link_status(fd); //PRQA S 4117,3000,3010   //DV test
             if (link_status_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "LF:%d", link_status_ret);
                 printf("Thread[%d] Link status read failed: %d\n", arg->num, link_status_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "LP:%u", link_status);
-                printf("Thread[%d] Link status read successfully: %u\n", arg->num, link_status);
+                snprintf((char*)tx_data, sizeof(tx_data), "LP:%u", g_link_status);  //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] Link status read successfully: %u\n", arg->num, g_link_status); //PRQA S 5228,3804   //DV test
             }
             
         } else if (current_request == 0x02) {
             //test mode
-            int set_ret = set_test_mode(fd, test_mode_value, current_request);
+            int set_ret = set_test_mode(fd, current_request); //PRQA S 2427,4117   //DV test
             if (set_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
                 printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", test_mode_value);
-                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, test_mode_value);
+                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_test_mode_value); //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, g_test_mode_value); //PRQA S 5228,3804   //DV test
             }
         }else if (current_request == 0x03) {
             //SQI mode
-            uint8_t set_ret = read_SQI_status(fd, SQI_status);
+            uint8_t set_ret = read_SQI_status(fd); //PRQA S 4117,3000,3010   //DV test
             if (set_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "SF:%d", set_ret);
                 printf("Thread[%d] Failed to set SQI_status mode: %d\n", arg->num, set_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "SP:%u", SQI_status);
-                printf("Thread[%d] SQI_status mode set successfully to: %u\n", arg->num, SQI_status);
+                snprintf((char*)tx_data, sizeof(tx_data), "SP:%u", g_SQI_status);  //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] SQI_status mode set successfully to: %u\n", arg->num, g_SQI_status);   //PRQA S 5228,3804   //DV test
             }
         } else if (current_request >= 0x04) {
             //test mode
-            int set_ret = set_test_mode(fd, test_mode_value, current_request);
+            int set_ret = set_test_mode(fd, current_request); //PRQA S 4117,3000,3010,2427   //DV test
             if (set_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
                 printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", test_mode_value);
-                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, test_mode_value);
+                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_test_mode_value); //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, g_test_mode_value); //PRQA S 5228,3804   //DV test
             }
         }
         else{
@@ -564,7 +577,7 @@ namespace Executable
     class App
     {
     public:
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx), mEcuResetHandlerSoft(root_ctx)
+        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx})
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -575,6 +588,7 @@ namespace Executable
             mMyReadWrite.Offer();
             mEcuResetHandlerHard.Offer();
             mEcuResetHandlerSoft.Offer();
+			mSecurityAccessAppl.Offer();
             printf("[INFO] Service offered\n");
         }
 
@@ -586,6 +600,7 @@ namespace Executable
         diagapp::MyReadWrite mMyReadWrite;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
+		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
     };
 
     static void signalHandler(std::int32_t signal)
@@ -814,7 +829,6 @@ int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
     buf.resize(recv_ret);
     return recv_ret;
 }
-
 void cleanup_ipc()
 {
     printf("Cleaning up IPC channels.\n");
@@ -828,6 +842,7 @@ void cleanup_ipc()
     }
 }
 
+#pragma clang diagnostic pop //PRQA S 1040
 
 #ifndef DV_TEST
 int main(int argc, char **argv)
@@ -839,7 +854,7 @@ int main(int argc, char **argv)
     if (rt.HasValue() == false)
     {
         fprintf(stderr, "[ERROR] Failed to initialize AUTOSAR middleware\n");
-        ara::core::ErrorCode ec{rt.Error()};
+        ara::core::ErrorCode ec{rt.Error()}; //PRQA S 4038,3803,4117  # Behavior is intended and safe 
         return EXIT_FAILURE;
     }
 
