@@ -131,7 +131,7 @@ class Service31_res{
     uint8_t results;// 0- Sucessful or other than failure
 };
 
-class ServiceDefualt_res{
+class ServiceDefault_res{
     public:
     uint8_t sid_res =0x7f;
     uint8_t SubID=0x1;

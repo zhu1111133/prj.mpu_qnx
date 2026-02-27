@@ -208,9 +208,9 @@ void McuCanFlash::McuDecodeUDSMsg(){
        McuProcessDID();
        break; 
     default :   
-        ServiceDefualt_res l_ServiceDefualt_res;
-        l_ServiceDefualt_res.sid_res=McuUDSpayload[0];
-        ipc_Mcu_response((uint8_t*) &l_ServiceDefualt_res, sizeof(l_ServiceDefualt_res));
+        ServiceDefault_res l_ServiceDefault_res;
+        l_ServiceDefault_res.sid_res=McuUDSpayload[0];
+        ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
         break;
     }
     Log_Warn(m_paraRef.log) << "exit test_diag ";   
@@ -331,10 +331,10 @@ void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
         m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
     }
     else{           
-        ServiceDefualt_res l_ServiceDefualt_res;
-        l_ServiceDefualt_res.sid_res=McuUDSpayload[0];
-        l_ServiceDefualt_res.results=0x22;
-        ipc_Mcu_response((uint8_t*) &l_ServiceDefualt_res, sizeof(l_ServiceDefualt_res));
+        ServiceDefault_res l_ServiceDefault_res;
+        l_ServiceDefault_res.sid_res=McuUDSpayload[0];
+        l_ServiceDefault_res.results=0x22;
+        ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
     }
     
  }
@@ -351,10 +351,10 @@ void McuCanFlash::McuProcessDID(void){
     Service22_req l_Service22_req; 
     memcpy(&l_Service22_req,&McuUDSpayload[0],sizeof(l_Service22_req));
     if(l_Service22_req.did != 0xf0f2){  
-        ServiceDefualt_res l_ServiceDefualt_res;
-        l_ServiceDefualt_res.sid_res=McuUDSpayload[0];
-        l_ServiceDefualt_res.results=0x22;
-        ipc_Mcu_response((uint8_t*) &l_ServiceDefualt_res, sizeof(l_ServiceDefualt_res));  
+        ServiceDefault_res l_ServiceDefault_res;
+        l_ServiceDefault_res.sid_res=McuUDSpayload[0];
+        l_ServiceDefault_res.results=0x22;
+        ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));  
     }
     else{
         if (installProgress != static_cast<UInt32>(m_installProgress)) {
