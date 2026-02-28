@@ -162,14 +162,14 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     std::ignore = dataIdentifier;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
-
+    Log_Debug(m_paraRef.log) << "Start() did is " << dataIdentifier;
     //    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read, sid: " << std::hex << Int32(dataIdentifier);
     ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput, ara::core::ErrorCode> promise;
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::diag::GenericDataIdentifier::OperationOutput operationOutput{};
     // Response data of positive respone message
     switch (dataIdentifier) {
-    case DID_SOFTWARE_FINGERPRINT: {
+    case DID_SOFTWARE_FINGERPRINT_gwm: {
         UInt8 readSupplier = 0;
         UInt8 readYear = 0;
         UInt8 readMonth = 0;
@@ -217,7 +217,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
-    case DID_SW_VERSION: {
+    case DID_SW_VERSION_gwm: {
         String strData{""};
         handleSwVersionRead(strData);
         Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: " << strData;
@@ -287,8 +287,9 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
-    case DID_INSTALLATION_PROGRESS: {
+    case DID_INSTALLATION_PROGRESS_gwm: {
         if (nullptr != m_providerPtr) {
+            Log_Warn(m_paraRef.log) << "Start() DID_INSTALLATION_PROGRESS";
             auto installProgressObtaining = m_providerPtr->diagInstallationProgressandResultObtaining().get(); /*PRQA S 0469 ++*/
 
             Vector<UInt8> data{installProgressObtaining.getPayload()};
@@ -304,6 +305,53 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
+    case DID_HW_VERSION: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_HW_VERSION AB";
+                data.push_back('A'); /*PRQA S 3715 EOF*/
+                data.push_back('B');
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    case DID_DIAGmod_VERSION: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_DIAGmod_VERSION";
+                data.push_back('C'); /*PRQA S 3715 EOF*/
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    case DID_ECULOG_GET: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_ECULOG_GET";
+                data.push_back('D'); /*PRQA S 3715 EOF*/
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    
     case DID_NUMBER_OF_PROGRAM_SUCCESS: {
         UInt32 installSuccessCounter{0};
         installSuccessCounter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, installSuccessCounter);

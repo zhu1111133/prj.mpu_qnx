@@ -28,6 +28,7 @@
 #include "diagdownloadrequester.hpp"
 #include "diagdownloaddid.hpp"
 #include "diagdownloadrid.hpp"
+#include "diagsecureaccess.hpp"
 #include "udsmessage.hpp"
 #include "ridmessage.hpp"
 #include "didmessage.hpp"
@@ -131,6 +132,7 @@ private:
     UInt8 m_transferDataRetryCounter;
     Vector<DiagDownloadRid::Ptr> m_diagDownloadRidVector{};
     Vector<DiagDownloadDid::Ptr> m_diagDownloadDidVector{};
+    Vector<DiagSecLevel31::Ptr> m_diagSecureAccessVector{};
 
     DiagGetResultInd::DiagGetResultDef m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     UInt8 m_installProgress{0};

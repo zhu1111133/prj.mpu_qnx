@@ -35,6 +35,12 @@
             <L-2 L="FOR-ALL">doip update Rid interface</L-2>
           </DESC>
         </DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE>
+        <DIAGNOSTIC-SECURITY-LEVEL-INTERFACE>
+          <SHORT-NAME>Svi_Diag_Security</SHORT-NAME>
+          <DESC>
+            <L-2 L="FOR-ALL">doip update SecureAccess interface</L-2>
+          </DESC>
+        </DIAGNOSTIC-SECURITY-LEVEL-INTERFACE>
         <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
           <SHORT-NAME>Diag_SWC</SHORT-NAME>
           <PORTS>
@@ -107,6 +113,20 @@
                 <L-2 L="FOR-ALL">Port for Version installation rid DD03</L-2>
               </DESC>
               <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_SecurityLevel01</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for sevice 2701</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/ota_app/Svi_Diag_Security</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_SecurityLevel35</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for sevice 2735</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/ota_app/Svi_Diag_Security</PROVIDED-INTERFACE-TREF>
             </P-PORT-PROTOTYPE>
           </PORTS>
         </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
