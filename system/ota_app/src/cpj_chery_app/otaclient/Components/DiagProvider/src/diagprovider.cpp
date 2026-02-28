@@ -182,6 +182,12 @@ void DiagProvider::startServer()
 
     auto versionInstallationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Insatllation"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(versionInstallationPtr));
+
+    auto preventPartitionSwitchPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Prevent_Partition_Switch"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(preventPartitionSwitchPtr));
+
+    auto versionSwitchoverPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Switchover"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(versionSwitchoverPtr));
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
         std::ignore = diagDownloadRid->Offer();
     }
@@ -523,6 +529,38 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+}
+
+Future<RID_DD0F_PreventPartitionSwitchStartAck> DiagProvider::diagPreventPartitionSwitch(const Vector<UInt8>& payload)
+{
+    RID_DD0F_PreventPartitionSwitchStart ridDd0fPreventPartitionSwitchStart{};
+    std::ignore = ridDd0fPreventPartitionSwitchStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "diagPreventPartitionSwitch";
+
+    Promise<RID_DD0F_PreventPartitionSwitchStartAck> p;
+    Future<RID_DD0F_PreventPartitionSwitchStartAck> f = p.get_future();
+
+    const RID_DD0F_PreventPartitionSwitchStartAck ridDd0fPreventPartitionSwitchStartAck{RID_DD0F_PreventPartitionSwitchStartAck::IndicatesType::Successful};
+
+    p.set_value(ridDd0fPreventPartitionSwitchStartAck);
+
+    return f;
+}
+
+Future<RID_DD04_VersionSwitchoverStartAck> DiagProvider::diagVersionSwitchover(const Vector<UInt8>& payload)
+{
+    RID_DD04_VersionSwitchoverStart ridDd04VersionSwitchoverStart{};
+    std::ignore = ridDd04VersionSwitchoverStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "diagVersionSwitchover";
+
+    Promise<RID_DD04_VersionSwitchoverStartAck> p;
+    Future<RID_DD04_VersionSwitchoverStartAck> f = p.get_future();
+
+    const RID_DD04_VersionSwitchoverStartAck ridDd04VersionSwitchoverStartAck{RID_DD04_VersionSwitchoverStartAck::IndicatesType::Successful};
+
+    p.set_value(ridDd04VersionSwitchoverStartAck);
+
+    return f;
 }
 
 Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationProgressandResultObtaining()

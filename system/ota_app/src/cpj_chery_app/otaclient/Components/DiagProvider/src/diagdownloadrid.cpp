@@ -121,6 +121,36 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         break;
  
     }
+    case RID_PREVENT_PARTITION_SWITCH: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Prevent partition switch";
+
+        auto diagPreventPartitionSwitchAck = m_providerPtr->diagPreventPartitionSwitch(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{diagPreventPartitionSwitchAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Prevent partition switch end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+ 
+    }
+    case RID_VERSION_SWITCHOVER: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Version switchover";
+
+        auto diagVersionSwitchoverAck = m_providerPtr->diagVersionSwitchover(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{diagVersionSwitchoverAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Version switchover end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+ 
+    }
     
     default: {
         break;
