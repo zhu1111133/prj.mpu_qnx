@@ -96,7 +96,7 @@ class RID_DD03_VersionInstallationStart : public RID_MessageBaseStart
 {
 public:
     RID_DD03_VersionInstallationStart()
-        : RID_MessageBaseStart{RID_VERSION_INSTALLATION}
+        : RID_MessageBaseStart{RID_VERSION_INSTALLATION_gwm}
     {
     }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -118,7 +118,7 @@ public:
         Failure = 0x01,
     };
     explicit RID_DD03_VersionInstallationStartAck(IndicatesType indicates)
-        : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION}
+        : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION_gwm}
         , m_indicates{indicates}
     {
     }
@@ -143,7 +143,7 @@ class RID_DD02_SecuritySignatureVerifyStart : public RID_MessageBaseStart
 {
 public:
     RID_DD02_SecuritySignatureVerifyStart()
-        : RID_MessageBaseStart{RID_SECURITY_SIGNATURE_VERIFY}
+        : RID_MessageBaseStart{RID_SECURITY_SIGNATURE_VERIFY_gwm}
     {
     }
 
@@ -183,7 +183,7 @@ public:
     };
 
     explicit RID_DD02_SecuritySignatureVerifyStartAck(IndicatesType indicates)
-        : RID_MessageBaseStartAck{RID_SECURITY_SIGNATURE_VERIFY}
+        : RID_MessageBaseStartAck{RID_SECURITY_SIGNATURE_VERIFY_gwm}
         , m_indicates{indicates}
     {
     }
@@ -208,7 +208,7 @@ class RID_FF01_ProgramDepedenceCheckStart : public RID_MessageBaseStart
 {
 public:
     RID_FF01_ProgramDepedenceCheckStart()
-        : RID_MessageBaseStart{RID_PROGRAM_DEPENDENCY_CHECK}
+        : RID_MessageBaseStart{RID_PROGRAM_DEPENDENCY_CHECK_gwm}
     {
     }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -231,7 +231,7 @@ public:
         ProgramCounterFail = 0x02,
     };
     explicit RID_FF01_ProgramDepedenceCheckStartAck(IndicatesType indicates)
-        : RID_MessageBaseStartAck{RID_PROGRAM_DEPENDENCY_CHECK}
+        : RID_MessageBaseStartAck{RID_PROGRAM_DEPENDENCY_CHECK_gwm}
         , m_indicates{indicates}
     {
     }

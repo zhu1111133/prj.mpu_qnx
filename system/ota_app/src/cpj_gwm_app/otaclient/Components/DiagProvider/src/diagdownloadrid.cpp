@@ -73,7 +73,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
     //    std::vector<uint8_t> data(requestData.begin(), requestData.end());
     switch (routineId) {
-    case RID_PROGRAM_DEPENDENCY_CHECK: {
+    case RID_PROGRAM_DEPENDENCY_CHECK_gwm: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Programming Dependency check";
@@ -87,7 +87,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
-    case RID_SECURITY_SIGNATURE_VERIFY: {
+    case RID_SECURITY_SIGNATURE_VERIFY_gwm: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
        // Temporary solution, since we don't have verify function        
@@ -106,7 +106,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
-    case RID_VERSION_INSTALLATION: {
+    case RID_VERSION_INSTALLATION_gwm: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";

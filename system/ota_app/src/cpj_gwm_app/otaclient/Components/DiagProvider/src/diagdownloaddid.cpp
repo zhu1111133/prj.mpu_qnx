@@ -448,7 +448,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
 
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
 
-    if (dataIdentifier == DID_SOFTWARE_FINGERPRINT) {
+    if (dataIdentifier == DID_SOFTWARE_FINGERPRINT_gwm) {
         const UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
         if (counter == 3000) {
             Log_Error(m_paraRef.log) << "Max Programming Attempts Counter";
