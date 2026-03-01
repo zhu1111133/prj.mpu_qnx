@@ -7,8 +7,6 @@
 #include <openssl/ec.h>
 #include <openssl/pem.h>
 #include <openssl/bio.h>
-#include <unistd.h>
-#include <fcntl.h>
 #include <fstream>
 #include <chrono>
 #include <iomanip>
@@ -16,14 +14,18 @@
 #include <hsm_crypto_interface.h>
 #include "security_otacontainer_signatureverify.hpp"
 
-
 #define FILE_BUFFER_SIZE 10485760 /* 1024*1024*10 */
+
+// PRQA S 2442, 5003, 5225 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// 5225 # QNX can handle dynamic memory allocation
 
 namespace bosch {
 namespace bsw {
 namespace otaclient {
 
-static constexpr uint8_t rootPubKey[178] = {0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0x47, 0x49, 0x4E, 0x20, 0x50, 0x55, 0x42,
+constexpr uint8_t rootPubKey[178] = {0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0x47, 0x49, 0x4E, 0x20, 0x50, 0x55, 0x42,
         0x4C, 0x49, 0x43, 0x20, 0x4B, 0x45, 0x59, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x0A, 0x4D, 0x46, 0x6B, 0x77, 0x45,
         0x77, 0x59, 0x48, 0x4B, 0x6F, 0x5A, 0x49, 0x7A, 0x6A, 0x30, 0x43, 0x41, 0x51, 0x59, 0x49, 0x4B, 0x6F, 0x5A, 0x49,
          0x7A, 0x6A, 0x30, 0x44, 0x41, 0x51, 0x63, 0x44, 0x51, 0x67, 0x41, 0x45, 0x50, 0x67, 0x73, 0x31, 0x39, 0x5A, 0x71,
@@ -53,16 +55,16 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
     }
     
     // Create EC_KEY with secp256r1 curve
-    EC_KEY *ec_key = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);
+    EC_KEY * const ec_key = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);
     if (!ec_key) {
         Log_Debug(m_paraRef.log) << "Failed to create EC_KEY\n";
         return pem_vector;
     }
     
-    const EC_GROUP *group = EC_KEY_get0_group(ec_key);
+    const EC_GROUP * const group = EC_KEY_get0_group(ec_key);
     
     // Create EC_POINT from the 65-byte raw data
-    EC_POINT *pub_point = EC_POINT_new(group);
+    EC_POINT * const pub_point = EC_POINT_new(group);
     if (!pub_point) {
         Log_Debug(m_paraRef.log) << "Failed to create EC_POINT\n";
         EC_KEY_free(ec_key);
@@ -70,7 +72,7 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
     }
     
     // Set the point from the raw bytes (65 bytes including 0x04 prefix)
-    if (!EC_POINT_oct2point(group, pub_point, raw_key_65bytes.data(), 65, NULL)) {
+    if (EC_POINT_oct2point(group, pub_point, raw_key_65bytes.data(), 65, nullptr) == 0) {
         Log_Debug(m_paraRef.log) << "Failed to set EC_POINT from raw data\n";
         EC_POINT_free(pub_point);
         EC_KEY_free(ec_key);
@@ -78,7 +80,7 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
     }
     
     // Set public key
-    if (!EC_KEY_set_public_key(ec_key, pub_point)) {
+    if (EC_KEY_set_public_key(ec_key, pub_point) == 0) {
         Log_Debug(m_paraRef.log) << "Failed to set public key\n";
         EC_POINT_free(pub_point);
         EC_KEY_free(ec_key);
@@ -86,7 +88,7 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
     }
     
     // Verify the key is valid
-    if (!EC_KEY_check_key(ec_key)) {
+    if (EC_KEY_check_key(ec_key) == 0) {
         Log_Debug(m_paraRef.log) << "Invalid EC key\n";
         EC_POINT_free(pub_point);
         EC_KEY_free(ec_key);
@@ -94,10 +96,12 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
     }
     
     // Create EVP_PKEY
-    EVP_PKEY *pkey = EVP_PKEY_new();
-    if (!pkey || !EVP_PKEY_assign_EC_KEY(pkey, ec_key)) {
+    EVP_PKEY * const pkey = EVP_PKEY_new();
+    if ((pkey == nullptr) || (EVP_PKEY_assign_EC_KEY(pkey, ec_key) == 0)) {
         Log_Debug(m_paraRef.log) << "Failed to create EVP_PKEY\n";
-        if (pkey) EVP_PKEY_free(pkey);
+        if (pkey) {
+            EVP_PKEY_free(pkey);
+        }
         EC_POINT_free(pub_point);
         EC_KEY_free(ec_key);
         return pem_vector;
@@ -107,14 +111,14 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
     // ec_key is now owned by pkey, don't free it
     
     // Convert EVP_PKEY to PEM format
-    BIO *bio = BIO_new(BIO_s_mem());
+    BIO * const bio = BIO_new(BIO_s_mem());
     if (!bio) {
         Log_Debug(m_paraRef.log) << "Error creating BIO\n";
         EVP_PKEY_free(pkey);
         return pem_vector;
     }
     
-    if (!PEM_write_bio_PUBKEY(bio, pkey)) {
+    if (PEM_write_bio_PUBKEY(bio, pkey) == 0) {
         Log_Debug(m_paraRef.log) << "Error writing pkey to PEM\n";
         BIO_free(bio);
         EVP_PKEY_free(pkey);
@@ -123,7 +127,7 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
     
     // Get PEM data from BIO
     char *pem_data = nullptr;
-    long pem_len = BIO_get_mem_data(bio, &pem_data);
+    const long pem_len = BIO_get_mem_data(bio, &pem_data);
     if (pem_len <= 0 || !pem_data) {
         Log_Debug(m_paraRef.log) << "Failed to get PEM data from BIO\n";
         BIO_free(bio);
@@ -144,53 +148,50 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
     return pem_vector;
 }
 
-static std::vector<uint8_t> read_file_data(ComponentParameterRef &m_paraRef, const std::string &file_path)
+std::vector<uint8_t> read_file_data(ComponentParameterRef &m_paraRef, const std::string &file_path)
 {
     std::vector<uint8_t> buffer;
 
-    FILE *fp = fopen(file_path.c_str(), "rb");
-    if (fp == NULL) {
+    std::ifstream fp(file_path, std::ios::binary);
+    if (!fp.is_open()) {
         Log_Debug(m_paraRef.log) << "Cannot open file: " << file_path << " (check if file exists and is readable)" << std::endl;
         return buffer;
     }
 
     // Get file size with error checking
-    if (fseek(fp, 0, SEEK_END) != 0) {
+    fp.seekg(0, std::ios::end);
+    if (!fp.good()) {
         Log_Debug(m_paraRef.log) << "Failed to seek to end of file: " << file_path << std::endl;
-        fclose(fp);
         return buffer;
     }
-    
-    long file_size = ftell(fp);
+
+    const std::streampos file_size = fp.tellg();
     if (file_size < 0) {
         Log_Debug(m_paraRef.log) << "Failed to get file size: " << file_path << std::endl;
-        fclose(fp);
         return buffer;
     }
-    
+
     // Handle zero-size files explicitly
     if (file_size == 0) {
         Log_Debug(m_paraRef.log) << "File is empty: " << file_path << std::endl;
-        fclose(fp);
         return buffer; // Return empty vector for empty files
     }
-    
-    if (fseek(fp, 0, SEEK_SET) != 0) {
+
+    fp.seekg(0, std::ios::beg);
+    if (!fp.good()) {
         Log_Debug(m_paraRef.log) << "Failed to seek to start of file: " << file_path << std::endl;
-        fclose(fp);
         return buffer;
     }
 
     buffer.resize(static_cast<size_t>(file_size));
-    size_t bytes_read = fread(buffer.data(), 1, static_cast<size_t>(file_size), fp);
-    
-    if (bytes_read != static_cast<size_t>(file_size)) {
+    fp.read(reinterpret_cast<char*>(buffer.data()), file_size);
+    const std::streamsize bytes_read = fp.gcount();
+
+    if (bytes_read != file_size) {
         Log_Debug(m_paraRef.log) << "Warning: Expected " << file_size << " bytes, read " << bytes_read << " bytes from " << file_path << std::endl;
-        // Could also check for ferror(fp) here to distinguish between EOF and read error
     }
-    
-    buffer.resize(bytes_read); // Resize to actual bytes read
-    fclose(fp);
+
+    buffer.resize(static_cast<size_t>(bytes_read)); // Resize to actual bytes read
     return buffer;
 }
 
@@ -207,9 +208,9 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     int64_t key_id = -1;
     int64_t hb_res = HBST_OK;
     hb_key_meta_data *key_meta_data = nullptr;
-    char key_path[] = "/storage/secure/temp_ecdsa_verify_key";
-    char key_name[] = "temp_ecdsa_verify_key";
-    int dig_len = 0;  // Add digest length variable like in test.cpp
+    const char key_path[] = "/storage/secure/temp_ecdsa_verify_key";
+    const char key_name[] = "temp_ecdsa_verify_key";
+    const int dig_len = 0;  // Add digest length variable like in test.cpp
     
     // Initialize secure storage
     hb_res = hb_st_key_init(nullptr, nullptr);
@@ -231,7 +232,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     key_meta_data->version = 0xbadbeef;
     key_meta_data->key_src = 0;
     key_meta_data->export_type = 0;
-    key_meta_data->key_st_type = 0b00000;  // Plain key
+    key_meta_data->key_st_type = 0;  // Plain key
     key_meta_data->key_type = TEE_TYPE_ECDSA_PUBLIC_KEY;
     key_meta_data->keysize = 256;  // P256 curve
     key_meta_data->keydata_len = keylen;
@@ -242,7 +243,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     memcpy(key_meta_data->payload, key, keylen);
     
     // Store the key
-    hb_res = hb_st_key_store(key_path, key_meta_data);
+    hb_res = hb_st_key_store(&key_path[0], key_meta_data);
     if (hb_res < 0) {
         Log_Debug(m_paraRef.log) << "Failed to store ECDSA key, error code: 0x" << std::hex << hb_res << "\n";
         free(key_meta_data);
@@ -252,7 +253,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     
     // Step 2: Import the stored key using the same metadata structure
     // Import key and get key ID
-    key_id = hb_st_keydesc_import(key_path, key_meta_data, key_name);
+    key_id = hb_st_keydesc_import(&key_path[0], key_meta_data, &key_name[0]);
     
     if (key_id < 0) {
         Log_Debug(m_paraRef.log) << "Failed to import ECDSA key, error code: 0x" << std::hex << key_id << "\n";
@@ -267,7 +268,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     hb_akcipher_config akcipher_config;
     struct hb_akcipher_params akcipher_param;
     struct hb_crypto_st context;
-    TEEC_Result ret;
+    TEEC_Result ret = TEEC_ERROR_BUSY; // Initialize with an error code to ensure it's set by hb_akcipher_init
 
     memset(&akcipher_config, 0, sizeof(hb_akcipher_config));
     
@@ -281,7 +282,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     if (ret != TEEC_SUCCESS) {
         Log_Debug(m_paraRef.log)  << "ECDSA P256 init fail with error code 0x" << std::hex << ret << "\n";
         hb_st_key_invalidate(key_id);
-        hb_st_key_delete(key_path, key_meta_data);
+        hb_st_key_delete(&key_path[0], key_meta_data);
         free(key_meta_data);
         hb_st_key_deinit();
         return EcdsaVerifyResult::E_AKCIPHER_INIT_FAIL;
@@ -298,7 +299,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     
     // Cleanup key like in test.cpp
     hb_st_key_invalidate(key_id);
-    hb_st_key_delete(key_path, key_meta_data);
+    hb_st_key_delete(&key_path[0], key_meta_data);
     
     free(key_meta_data);
     hb_st_key_deinit();
@@ -336,7 +337,7 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
     
     hash_str.resize(hashLength);
     
-    bool isFileMode = (arrayData == nullptr);
+    const bool isFileMode = (arrayData == nullptr);
     
     // Validate mode consistency
     if (!isFileMode && arraySize == 0) {
@@ -349,13 +350,13 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
     }
     const auto startTime = std::chrono::steady_clock::now();
     
-    EVP_MD_CTX *ctx = EVP_MD_CTX_new();
+    EVP_MD_CTX * const ctx = EVP_MD_CTX_new();
     if (ctx == nullptr) {
         Log_Debug(m_paraRef.log)  << "Create ctx failed\n";
         return rv;
     }
     
-    if (EVP_DigestInit_ex(ctx, hashFunction, NULL) != 1) {
+    if (EVP_DigestInit_ex(ctx, hashFunction, nullptr) != 1) {
         Log_Debug(m_paraRef.log)  << "Failed to do EVP_DigestInit_ex.\n";
         EVP_MD_CTX_free(ctx);
         return rv;
@@ -397,7 +398,7 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
             return rv;
         }
         
-        std::streamsize remainingBytes = file.gcount();
+        const std::streamsize remainingBytes = file.gcount();
         if (remainingBytes > 0) {
             if (EVP_DigestUpdate(ctx, buffer.data(), remainingBytes) != 1) {
                 Log_Debug(m_paraRef.log)  << "EVP_DigestUpdate failed.\n";
@@ -484,7 +485,7 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
 
     // Step 3: Calculate hash of user certificate without signature
     std::vector<uint8_t> user_cert_hash;
-    uint8_t hash_result = calculateHash(m_paraRef,"", EVP_sha256(), user_cert_hash, 
+    const uint8_t hash_result = calculateHash(m_paraRef,"", EVP_sha256(), user_cert_hash, 
                                        user_cert_buffer.data(), user_cert_buffer.size());
     if (hash_result != 0) {
         Log_Debug(m_paraRef.log)  << "Failed to calculate user certificate hash\n";
@@ -492,12 +493,12 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
     }
 
     // Step 4: Verify certificate signature using hardcodedroot public key
-    EcdsaVerifyResult verify_result = hsm_engine_pkey_ecdsa_verify(m_paraRef,
+    const EcdsaVerifyResult verify_result = hsm_engine_pkey_ecdsa_verify(m_paraRef,
         reinterpret_cast<const unsigned char *>(cert_signature_buffer.data()),
         cert_signature_buffer.size(),
         reinterpret_cast<const unsigned char *>(user_cert_hash.data()),
         user_cert_hash.size(),
-        rootPubKey,
+        &rootPubKey[0],
         sizeof(rootPubKey));
 
     // Step 5: If certificate signature is verified, extract public key and verify container
@@ -520,7 +521,7 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
         
         // Step 6: Calculate hash of the container/package file
         std::vector<uint8_t> hash_str_container;
-        uint8_t container_hash = calculateHash(m_paraRef,package_file_path, EVP_sha256(), hash_str_container);
+        const uint8_t container_hash = calculateHash(m_paraRef,package_file_path, EVP_sha256(), hash_str_container);
         if (container_hash != 0) {
             Log_Debug(m_paraRef.log)  << "Failed to calculate container file hash\n";
             return SignatureVerifyResult::E_CONTAINER_HASH_FAIL;
@@ -534,7 +535,7 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
         Log_Debug(m_paraRef.log) << "Extracted container signature (" << container_signature_buffer.size() << " bytes): ";
         
         // Step 8: Verify container signature using extracted public key
-        EcdsaVerifyResult verify_result_container = hsm_engine_pkey_ecdsa_verify(m_paraRef,
+        const EcdsaVerifyResult verify_result_container = hsm_engine_pkey_ecdsa_verify(m_paraRef,
             reinterpret_cast<const unsigned char *>(container_signature_buffer.data()),
             container_signature_buffer.size(),
             reinterpret_cast<const unsigned char *>(hash_str_container.data()),

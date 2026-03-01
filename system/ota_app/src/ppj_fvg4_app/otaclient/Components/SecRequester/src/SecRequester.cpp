@@ -23,7 +23,9 @@
 #include "message_da.hpp"
 #include "message_diag.hpp"
 
-
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -66,12 +68,12 @@ void SecRequester::SignatureVerification(Message& msg)
 {
 
     //Dummy testing code. It shall be removed once original code updated
-    std::string package_file_path ="/ota/update.zip";
-    std::string update_encrypted_file_path ="/ota/update_encrypted.zip";
-    std::string ecdsa_file_path ="/ota/update.ecdsa";
-    uint8_t iv[16] = {0x3A, 0xA7, 0xD4, 0xE3, 0xE9, 0x9F, 0xA0, 0x0C, 0x2E, 0xC8, 0xBE, 0x8A, 0x62, 0x01, 0xA4, 0x55};
+    const std::string package_file_path ="/ota/update.zip";
+    const std::string update_encrypted_file_path ="/ota/update_encrypted.zip";
+    const std::string ecdsa_file_path ="/ota/update.ecdsa";
+    const uint8_t iv[16] = {0x3A, 0xA7, 0xD4, 0xE3, 0xE9, 0x9F, 0xA0, 0x0C, 0x2E, 0xC8, 0xBE, 0x8A, 0x62, 0x01, 0xA4, 0x55};
 
-    uint8_t container_hash[32] = {0x28, 0x67, 0xc8, 0xb5, 0xbc, 0xdc, 0xa4, 0xea, 0x6c, 0x40, 0x65, 0xf8, 0x48, 0x7f, 0xbf, 0x8a,
+    const uint8_t container_hash[32] = {0x28, 0x67, 0xc8, 0xb5, 0xbc, 0xdc, 0xa4, 0xea, 0x6c, 0x40, 0x65, 0xf8, 0x48, 0x7f, 0xbf, 0x8a,
         0xe5, 0xcb, 0x73, 0xb4, 0x4f, 0xc8, 0x7a, 0x1a, 0x30, 0x19, 0x66, 0x34, 0xd7, 0xf9, 0x97, 0x27};
 
     // auto msgPtr = std::make_unique<DiagVerifyRes>(bool(uint8_t(0)));
@@ -90,7 +92,7 @@ void SecRequester::SignatureVerification(Message& msg)
     const auto startTime_decrypt = std::chrono::steady_clock::now();
     AesDecryptResult DecryptResult = AesDecryptResult::E_KEY_INIT_FAIL;
     if((uint8_t)SignatureVerifyResult == 0 ){
-        DecryptResult = Otacontainer_Decrypt(m_paraRef, update_encrypted_file_path, "/ota/update_decrypted.zip", iv, container_hash);
+        DecryptResult = Otacontainer_Decrypt(m_paraRef, update_encrypted_file_path, "/ota/update_decrypted.zip", &iv[0], &container_hash[0]);
         const auto endTime_decrypt = std::chrono::steady_clock::now();
         const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
         endTime_decrypt - startTime_decrypt);
