@@ -201,6 +201,7 @@ private:
     Service22_res m_Service22_res;
     McuDiagHanderRequestSequence m_diagRequestSeq{McuDiagHanderRequestSequence::kStateInit};
     McuDiagGetResultDef m_installStatus{McuDiagGetResultDef::kInstalling};
+    ErrorCode m_errorIntsallation;
     uint8_t m_installProgress{0};
     Vector<UInt8> data;
   

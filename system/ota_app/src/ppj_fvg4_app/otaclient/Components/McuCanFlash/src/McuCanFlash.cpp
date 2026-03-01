@@ -329,6 +329,8 @@ void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
         Log_Debug(m_paraRef.log) << "diagVersionInstallation";
         auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
         m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+        m_errorIntsallation =0;
+
     }
     else{           
         ServiceDefault_res l_ServiceDefault_res;
@@ -364,32 +366,42 @@ void McuCanFlash::McuProcessDID(void){
              installProgress = static_cast<UInt32>(m_installProgress);
 		
         }
-    Log_Debug(m_paraRef.log) << "McuResponseRID";
-    m_Service22_res.progress = m_installProgress;
-    m_Service22_res.status = (uint8_t)m_installStatus;
-    ipc_Mcu_response((uint8_t *) &m_Service22_res, sizeof(m_Service22_res));  
+        Log_Debug(m_paraRef.log) << "McuResponseRID";
+        if(m_errorIntsallation ==0){
+            m_Service22_res.progress = m_installProgress;
+            m_Service22_res.status = (uint8_t)m_installStatus;            
+        }
+        else{
+            m_Service22_res.progress = m_errorIntsallation;           
+            m_Service22_res.status = uint8_t(McuDiagGetResultDef::kOtherFailures);
+        }
+        ipc_Mcu_response((uint8_t *) &m_Service22_res, sizeof(m_Service22_res));  
     }
 }
 
 void McuCanFlash:: McuResponseDID(Message& msg){
-  if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagGetResultInd* const diagGetResultInd = dynamic_cast<DiagGetResultInd*>(&msg);
-        if (diagGetResultInd != nullptr) {
-            m_installProgress = diagGetResultInd->installProgress();
-            m_installStatus =McuDiagGetResultDef(diagGetResultInd->installStatus());
-            Log_Trace(m_paraRef.log) << "Progress:" << std::hex << static_cast<UInt32>(m_installProgress);
-            Log_Trace(m_paraRef.log) << "Status:" << uint8_t(m_installStatus);
+  
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const DiagGetResultInd* const diagGetResultInd = dynamic_cast<DiagGetResultInd*>(&msg);
+    if (diagGetResultInd != nullptr) {
+        m_installProgress = diagGetResultInd->installProgress();
+        m_installStatus =McuDiagGetResultDef(diagGetResultInd->installStatus());
+        if(diagGetResultInd->isError() == true){
+
+            m_errorIntsallation = (diagGetResultInd->getErrCode());
+        }
+
+        Log_Debug(m_paraRef.log) << "Progress:" << static_cast<UInt32>(m_installProgress);
+        Log_Debug(m_paraRef.log) << "Status:" << int(m_installStatus);
+        Log_Debug(m_paraRef.log) << "ErrorCode:" << int(m_errorIntsallation);
+
         }
         else {
             Log_Warn(m_paraRef.log) << "not DiagGetResultInd msg";
         }
-    }
-    else {
-        Log_Error(m_paraRef.log) << "msg error";
-    }
+    }  
 
-}
+
 
 Bool McuCanFlash::initialize_ipc()
 {

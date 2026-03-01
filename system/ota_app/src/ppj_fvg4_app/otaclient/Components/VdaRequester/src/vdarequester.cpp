@@ -369,7 +369,7 @@ void VdaRequester::getSwProcessProgress()
             // Do not notifyProgress to diag in case that for DOIP scenario diag trigger mcu hard reset system when sw progress comes to 100%, but ucmmrequester does not get kInstallSucceed.
             // As a result ucmm does not have chance to request mcu to back to normal state.
             // we only set progress to datamgr here, and only call notifyProgress() in ucmm requester.
-            // notifyProgress();
+            notifyProgress();
         }
         // UCMM return 0xFF when progress is not valid
         if (currentPercent >= 100 && currentPercent != 0xFF) {
@@ -393,9 +393,10 @@ void VdaRequester::notifyProgress()
     Bool notify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
 
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
-    
+    auto msgPtr = std::make_unique<DiagGetResultInd>(diagResult, progress);
+    msgPtr->setErrCode(errorCode);
     getEvent().sendEvent(swupdate::com::kNewSeqId, swupdate::com::EventId::EventDiagProvider, std::make_unique<DiagGetResultInd>(diagResult, progress));
-    getEvent().sendEvent(swupdate::com::kNewSeqId, swupdate::com::EventId::EventMcuCanFlash, std::make_unique<DiagGetResultInd>(diagResult, progress));
+    getEvent().sendEvent(swupdate::com::kNewSeqId, swupdate::com::EventId::EventMcuCanFlash, std::move(msgPtr));
 }
 
 }  // namespace otaclient
