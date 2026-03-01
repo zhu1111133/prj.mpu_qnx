@@ -329,7 +329,7 @@ void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
         Log_Debug(m_paraRef.log) << "diagVersionInstallation";
         auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
         m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-        m_errorIntsallation =0;
+        m_errorIntsallation = ErrorCode::Ok;
 
     }
     else{           
@@ -367,12 +367,12 @@ void McuCanFlash::McuProcessDID(void){
 		
         }
         Log_Debug(m_paraRef.log) << "McuResponseRID";
-        if(m_errorIntsallation ==0){
+        if(m_errorIntsallation ==ErrorCode::Ok){
             m_Service22_res.progress = m_installProgress;
             m_Service22_res.status = (uint8_t)m_installStatus;            
         }
         else{
-            m_Service22_res.progress = m_errorIntsallation;           
+            m_Service22_res.progress =(uint8_t) m_errorIntsallation;           
             m_Service22_res.status = uint8_t(McuDiagGetResultDef::kOtherFailures);
         }
         ipc_Mcu_response((uint8_t *) &m_Service22_res, sizeof(m_Service22_res));  
