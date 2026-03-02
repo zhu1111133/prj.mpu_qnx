@@ -57,6 +57,7 @@ function install_package()
     
     if [ -f "arch/$TARGET_ARCHITECTURE/init_$RB_CUSTOMER_NAME.sh" ]; then
         cp -f arch/$TARGET_ARCHITECTURE/init_$RB_CUSTOMER_NAME.sh ${RB_INSTALL_PATH}/opt/init.sh
+        chmod +x ${RB_INSTALL_PATH}/opt/init.sh
     else
         cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
     fi

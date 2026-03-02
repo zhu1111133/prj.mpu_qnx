@@ -65,7 +65,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
     static std::uint8_t up_file_kd =3;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
-    //    Log_Info(m_paraRef.log) << "[DiagDownloadRequester] message received sid = " << std::hex << UInt32(sid);
+        Log_Info(m_paraRef.log) << "[DiagDownloadRequester] message received sid = " << std::hex << UInt32(sid);
     //    Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request data size = " << requestData.size();
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
