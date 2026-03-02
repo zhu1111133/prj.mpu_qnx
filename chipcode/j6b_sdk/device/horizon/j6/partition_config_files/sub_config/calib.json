@@ -5,7 +5,7 @@
 			"[ ! -d ${SRC_INSTALL_DIR}/calib ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/calib/eMMC*.bin ${DEPLOY_CALIB_DIR}",
 			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/calib.build ${DEPLOY_CALIB_DIR} ${PRODUCT_IMAGE_DIR}/static.img",
 			"[ ! -d ${SRC_INSTALL_DIR}/calib ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/calib/MPC4_OneBoxIntrinsicCalibration.bin ${DEPLOY_CALIB_DIR}",
-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/calib.build ${DEPLOY_CALIB_DIR} ${PRODUCT_IMAGE_DIR}/calib_static.img"			
+			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/calib.build ${DEPLOY_CALIB_DIR} ${PRODUCT_IMAGE_DIR}/calib_static.img"				
 		],
 		"components":[],
 		"is_rootfs": true,

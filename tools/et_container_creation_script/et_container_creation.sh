@@ -210,7 +210,7 @@ dd if="${TMP_PATH}/bsw.img" of="${FLASHED_OUT_IMG_PATH}/emmc_flash.dataio" bs=51
 set -x
 ls ${TMP_PATH}/
 if [[ "$FLASH_TYPE_ENABLE" == "1Box" ]]; then 
-    dd if="${TMP_PATH}/calib.img" of="${FLASHED_OUT_IMG_PATH}/emmc_flash.dataio" bs=512 seek=14361600 conv=fsync
+    dd if="${TMP_PATH}/calib_static.img" of="${FLASHED_OUT_IMG_PATH}/emmc_flash.dataio" bs=512 seek=14361600 conv=fsync
     echo "Only for 1Box calib is required, for 2Box don't add calib part"
 elif [[ "$FLASH_TYPE_ENABLE" == "2Box" ]]; then
     echo "Only for 1Box calib is required, for 2Box don't add calib part"
