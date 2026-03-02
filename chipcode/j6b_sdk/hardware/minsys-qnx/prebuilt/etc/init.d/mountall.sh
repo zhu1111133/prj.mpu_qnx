@@ -58,7 +58,7 @@ function mount_part
 	if [ -e /dev/$dev_name ]; then
 		if [ "$2" != "qtd" ]; then
         if [ "$mount_part_name" == "calib" ]; then
-            mount -t qnx6 -o ro,noatime /dev/$dev_name /$mount_part_name
+            mount -t qnx6 -o ro,noatime /dev/$dev_name /calib
         else
             mount -t qnx6 -o noatime /dev/$dev_name /$mount_part_name
         fi
@@ -157,7 +157,7 @@ function mount_all
 	mount_part basesystem"$slot_suffix"
 	mount_part ota
 	mount_part userdata
-	mount_part calib
+	mount_part calib_static
 	mount_part dataset"$slot_suffix"	
 	mount_part reserved
 	#mount -ur /app
