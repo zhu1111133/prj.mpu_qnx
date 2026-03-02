@@ -44,20 +44,20 @@ openssl pkeyutl \
   -sign \
   -in "$HASHFILE" \
   -inkey "${QTD_KEY_PATH}/ec_private_key.pem" \
-  -out "$DER_SIG" \
+  -out "$SIGFILE" \
   -pkeyopt digest:sha256
 
 # Extract r (32 bytes) and s (32 bytes) from DER
 # DER Layout verified from ECDSA signature analysis: 
 # r starts at offset 4, s at offset 38 for 32-byte integers.
-dd if="$DER_SIG" of="${SCRIPT_DIR}/r.bin" bs=1 skip=4 count=32 status=none
-dd if="$DER_SIG" of="${SCRIPT_DIR}/s.bin" bs=1 skip=38 count=32 status=none
+#dd if="$DER_SIG" of="${SCRIPT_DIR}/r.bin" bs=1 skip=4 count=32 status=none
+#dd if="$DER_SIG" of="${SCRIPT_DIR}/s.bin" bs=1 skip=38 count=32 status=none
 
 # Produce raw signature (64 bytes)
-cat "${SCRIPT_DIR}/r.bin" "${SCRIPT_DIR}/s.bin" > "$SIGFILE"
+#cat "${SCRIPT_DIR}/r.bin" "${SCRIPT_DIR}/s.bin" > "$SIGFILE"
 
 # Cleanup
-rm -f "$DER_SIG" "${SCRIPT_DIR}/r.bin" "${SCRIPT_DIR}/s.bin"
+#rm -f "$DER_SIG" "${SCRIPT_DIR}/r.bin" "${SCRIPT_DIR}/s.bin"
 
 exit 0
-``
+```
