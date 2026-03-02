@@ -33,6 +33,13 @@ ComponentsManager::ComponentsManager(std::unique_ptr<ara::exec::ExecutionClient>
 {
     Log_Debug(m_paraRef.log) << "create ComponentsManager";
 }
+
+void ComponentsManager::startNissan(NissanStateMachine::Ptr nissanStateManager)
+{
+    m_nissanStateMechine = std::move(nissanStateManager);
+    m_nissanStateMechine->start();
+}
+
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
 void ComponentsManager::start(FunctionManager::Ptr functionManager,
                               DiagProvider::Ptr diagProvider,

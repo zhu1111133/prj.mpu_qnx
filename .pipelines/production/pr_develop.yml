@@ -136,7 +136,7 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
-        qac_variants: ["cpj_nissan_CPP"]
+        qac_variants: ["cpj_nissan_l42p_CPP"]
         splunk_upload: false
         splunk_variant: "cpj_nissan_l42p"
         splunk_oem: "DF_NISSAN"
@@ -185,15 +185,15 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-          enabled: true
-          setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
-          docker_image: default_image
-          pool: default_pool
-          qac_variants: ["cpj_nissan_CPP"]
-          splunk_upload: false
-          splunk_variant: "cpj_nissan_pk2c"
-          splunk_oem: "DF_NISSAN"
-          artifactory_upload: false
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
+        docker_image: default_image
+        pool: default_pool
+        qac_variants: ["cpj_nissan_pk2c_CPP"]
+        splunk_upload: false
+        splunk_variant: "cpj_nissan_pk2c"
+        splunk_oem: "DF_NISSAN"
+        artifactory_upload: false
       coverity:
         enabled: false # temporary
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
