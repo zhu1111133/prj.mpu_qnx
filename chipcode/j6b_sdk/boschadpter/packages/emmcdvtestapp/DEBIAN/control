@@ -1,0 +1,6 @@
+Package: PKG_NAME
+Version: PKG_VERSION
+Depends: PKG_DEPEND
+Architecture: PKG_ARCH
+Maintainer: devarajan.vimalraj@in.bosch.com
+Description: Contains emmcdvtestapp. It contains the device validation test code as per the requirement.
