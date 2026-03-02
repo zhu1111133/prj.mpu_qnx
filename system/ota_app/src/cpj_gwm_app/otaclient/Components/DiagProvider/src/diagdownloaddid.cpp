@@ -25,7 +25,7 @@
 #include <memory>
 #include <cctype>
 #include <fstream>
-
+#include <sys/stat.h>
 #include "didmessage.hpp"
 
 #ifdef __cplusplus
@@ -153,6 +153,22 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
     }
     
     Log_Info(m_paraRef.log) << "[DiagDownloadDid] Final SW version (size=" << data.size() << "): " << data;
+}
+
+static bool execCpCmd(const std::string& src, const std::string& dst) {
+    std::string cmd = "cp " + src + " " + dst;
+    int ret = system(cmd.c_str());
+    // if (ret != 0) Log_Error(m_paraRef.log) << "cp failed: " << src << " -> " << dst;
+    return ret == 0;
+}
+
+static UInt32 getFileSize(const std::string& filePath) {
+    struct stat st;
+    if (stat(filePath.c_str(), &st) != 0) {
+        // Log_Error(m_paraRef.log) << "get size failed: " << filePath;
+        return 0;
+    }
+    return static_cast<UInt32>(st.st_size);
 }
 
 ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput>
@@ -336,14 +352,44 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         }
         break;
     }
-    case DID_ECULOG_GET: {
+    case DID_LOGFILE_INFORMATION: {
         {
             Vector<UInt8> data{};
             if (m_providerPtr) {
-                Log_Info(m_paraRef.log) << "Start() DID_ECULOG_GET";
-                data.push_back('D'); /*PRQA S 3715 EOF*/
+                Log_Info(m_paraRef.log) << "Start() DID_LOGFILE_INFORMATION 1";
+
+                Vector<SingleLogFileInfo> logFiles = {
+                    // otaclient.log: 151KB=154624字节
+                    {0x2A2F, 0x00000000,0, "otaclien.log", 0x2F2A},
+                    // pkg_manager.log: 30KB=30720字节
+                    {0x2A2F, 0x00010000,0, "pkg_manage.log", 0x2F2A},
+                    // vpkg_manager.log: 34KB=34816字节
+                    {0x2A2F, 0x00020000,0, "vpkg_manage.log", 0x2F2A}
+                };
+                Vector<std::string> log1Paths = {
+                    "/ota/bsw/log/otaclient.log1",
+                    "/ota/bsw/log/pkg_manager.log1",
+                    "/ota/bsw/log/vpkg_manager.log1"
+                };
+                execCpCmd("/ota/bsw/log/otaclient.log", log1Paths[0]);
+                execCpCmd("/ota/bsw/log/pkg_manager.log", log1Paths[1]);
+                execCpCmd("/ota/bsw/log/vpkg_manager.log", log1Paths[2]);
+
+                for (size_t i = 0; i < logFiles.size(); ++i) {
+                    UInt32 actualSize = getFileSize(log1Paths[i]);
+                    if (actualSize > 0) {
+                        logFiles[i].memorySize = actualSize;
+                    }
+                }
+                DID_F1BB_SwVersionReadingAck logAck(std::move(logFiles));
+                data = logAck.getPayload();
+                Log_Info(m_paraRef.log) << "data.size"<<data.size();;
                 operationOutput.responseData.assign(data.begin(), data.end());
                 promise.set_value(operationOutput);
+                Log_Trace(m_paraRef.log) << toString(data);
+                // data.push_back('D'); /*PRQA S 3715 EOF*/
+                // operationOutput.responseData.assign(data.begin(), data.end());
+                // promise.set_value(operationOutput);
             }
             else {
                 Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";

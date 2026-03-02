@@ -51,7 +51,7 @@ static constexpr UInt16 DID_INSTALLATION_PROGRESS_gwm = 0xF1BA; //0xF0F2
 static constexpr UInt16 DID_SW_VERSION_gwm = 0xF1BC;
 static constexpr UInt16 DID_HW_VERSION = 0xF1BD;
 static constexpr UInt16 DID_DIAGmod_VERSION = 0xF1EF;
-static constexpr UInt16 DID_ECULOG_GET = 0xF1BB;
+static constexpr UInt16 DID_LOGFILE_INFORMATION = 0xF1BB;
 
 // File paths
 static constexpr Char SW_VERSION_FILE_PATH[] = "/opt/version";

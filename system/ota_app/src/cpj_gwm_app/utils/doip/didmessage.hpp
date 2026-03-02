@@ -326,6 +326,91 @@ public:
 public:
     Vector<UInt8> data{};
 };
+struct SingleLogFileInfo {
+    UInt16   start{0};          // 2字节（MSB+LSB）
+    UInt32   memoryAddress{0};  // 4字节（MSB~LSB）
+    UInt32   memorySize{0};     // 4字节（MSB~LSB）
+    std::string name{};         // 原始文件名（任意长度）
+    UInt16   stop{0};           // 2字节（MSB+LSB）
+ 
+    // 序列化单个文件为字节流（固定文件名长度 = 16 字节）
+    Vector<UInt8> serializeSingleFile() const {
+        Vector<UInt8> singleFileBuffer;
+ 
+        // 1. 序列化固定字段
+        Serialzers::setValue2Vec(singleFileBuffer, start);
+        Serialzers::setValue2Vec(singleFileBuffer, memoryAddress);
+        Serialzers::setValue2Vec(singleFileBuffer, memorySize);
+ 
+        // 2. 处理文件名：固定 16 字节，右填充 '\0'
+        Vector<UInt8> nameBytes(16, 0); // 初始化为16个0
+        size_t copyLen = std::min(name.size(), static_cast<size_t>(16));
+        std::copy(name.begin(), name.begin() + copyLen, nameBytes.begin());
+        singleFileBuffer.insert(singleFileBuffer.end(), nameBytes.begin(), nameBytes.end());
+ 
+        // 3. 序列化 stop
+        Serialzers::setValue2Vec(singleFileBuffer, stop);
+ 
+        return singleFileBuffer;
+    }
+};
+ 
+// ========== 核心：模仿DID_198D_SwVersionReadingAck风格实现 ==========
+
+class DID_F1BB_SwVersionReadingAck : public DID_MessageBaseReadAck
+{
+public:
+    // 禁用默认构造，仅保留带参数构造（和目标类一致）
+    DID_F1BB_SwVersionReadingAck() = delete;
+ 
+    // 构造函数：传入多文件信息列表
+    explicit DID_F1BB_SwVersionReadingAck(Vector<SingleLogFileInfo> inLogFiles)
+        : DID_MessageBaseReadAck{DID_LOGFILE_INFORMATION}
+        , logFiles(std::move(inLogFiles))
+    {
+        // 计算总文件数（对应报文字节#3）
+        totalFileCount = static_cast<UInt8>(logFiles.size());
+    }
+ 
+    // ========== 模仿目标类：重写serialzeMsg ==========
+    Vector<UInt8> serialzeMsg() override
+    {
+        // 1. 先序列化基类的DID（0xF1BB）
+        DID_MessageBaseReadAck::serialzeMsg();
+ 
+        // 2. 序列化总文件数（#3字节）
+        std::ignore = setValue(totalFileCount);
+ 
+        // 3. 循环序列化每个文件的信息（模仿setValue(data)的写法）
+        for (const auto& file : logFiles) {
+            Vector<UInt8> singleFileData = file.serializeSingleFile();
+            std::ignore = setValue(singleFileData); // 和目标类std::ignore = setValue(data)对齐
+        }
+ 
+        // 4. 返回序列化后的字节流（和目标类逻辑一致）
+        return Serialzers::serialzeMsg();
+    }
+ 
+    // ========== 模仿目标类：重写getPayload ==========
+    Vector<UInt8> getPayload() override
+    {
+        // 核心逻辑和serialzeMsg对齐，和目标类getPayload写法一致
+        // 先序列化DID+总文件数+所有文件信息
+        std::ignore = setValue(totalFileCount);
+        for (const auto& file : logFiles) {
+            Vector<UInt8> singleFileData = file.serializeSingleFile();
+            std::ignore = setValue(singleFileData);
+        }
+ 
+        // 调用UDSMessage的getPayload返回结果（和目标类一致）
+        return UDSMessage::getPayload();
+    }
+ 
+public:
+    // 公开成员变量（和目标类的data成员对齐）
+    UInt8 totalFileCount{0};                      // 总文件数（对应报文字节#3）
+    Vector<SingleLogFileInfo> logFiles{};         // 多日志文件信息列表
+};
 
 }  // namespace otaclient
 }  // namespace bsw
