@@ -184,7 +184,7 @@ std::vector<uint8_t> read_file_data(ComponentParameterRef &m_paraRef, const std:
     }
 
     buffer.resize(static_cast<size_t>(file_size));
-    fp.read(reinterpret_cast<char*>(buffer.data()), file_size);
+    fp.read(reinterpret_cast<char*>(buffer.data()), file_size); // PRQA S 3030 1 # std::ifstream::read requires char* but we use uint8_t for binary data - safe cast
     const std::streamsize bytes_read = fp.gcount();
 
     if (bytes_read != file_size) {
@@ -218,6 +218,13 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
         return EcdsaVerifyResult::E_KEY_INIT_FAIL;
     }
     
+    // Validate key length before allocation
+    if (keylen == 0) {
+        Log_Debug(m_paraRef.log) << "Invalid key length: keylen cannot be zero\n";
+        hb_st_key_deinit();
+        return EcdsaVerifyResult::E_INVALID_PARAMETERS;
+    }
+    
     // Step 1: Store the key first
     key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + keylen);
     if (key_meta_data == nullptr) {
@@ -239,8 +246,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     key_meta_data->store_mode = 0;  // RPMB
     
     // Copy key data to metadata
-    // PRQA S 2840 1 # Caller guarantees key buffer contains keylen bytes (PEM/raw key data)
-    memcpy(&key_meta_data->payload[0], key, keylen);
+    memcpy(&key_meta_data->payload[0], key, keylen);// PRQA S 2840,2849, 4884  # Caller guarantees key buffer contains keylen bytes (PEM/raw key data)
     
     // Store the key
     hb_res = hb_st_key_store(&key_path[0], key_meta_data);
@@ -268,13 +274,13 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     hb_akcipher_config akcipher_config;
     struct hb_akcipher_params akcipher_param;
     struct hb_crypto_st context;
-    TEEC_Result ret = TEEC_ERROR_BUSY; // Initialize with an error code to ensure it's set by hb_akcipher_init
+    TEEC_Result ret = static_cast<TEEC_Result>(TEEC_ERROR_BUSY);
 
     memset(&akcipher_config, 0, sizeof(hb_akcipher_config));
     
     // Use the key ID instead of raw key data
-    akcipher_config.key = (uint8_t *)&key_id;
-    akcipher_config.keylen = (uint32_t)sizeof(key_id);
+    akcipher_config.key = reinterpret_cast<uint8_t*>(&key_id);
+    akcipher_config.keylen = static_cast<uint32_t>(sizeof(key_id));
     akcipher_config.mode = EN_MODE_VERIFY;
     akcipher_config.algo = TA_ALGO_ECDSA_P256;
     
@@ -394,6 +400,9 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
             }
         }
         
+        // Capture gcount() immediately after read loop to avoid accessing partially initialized object
+        const std::streamsize remainingBytes = file.gcount();
+        
         if (!file.eof()) {
             Log_Debug(m_paraRef.log)  << "Failed to read file.\n";
             file.close();
@@ -401,7 +410,6 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
             return rv;
         }
         
-        const std::streamsize remainingBytes = file.gcount();
         if (remainingBytes > 0) {
             if (EVP_DigestUpdate(ctx, buffer.data(), remainingBytes) != 1) {
                 Log_Debug(m_paraRef.log)  << "EVP_DigestUpdate failed.\n";
@@ -430,6 +438,14 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
     // Finalize hash calculation
     if (EVP_DigestFinal_ex(ctx, hash_str.data(), &hashLength) != 1) {
         Log_Debug(m_paraRef.log)  << "Failed to finalize EVP_DigestFinal_ex.\n";
+        EVP_MD_CTX_free(ctx);
+        return rv;
+    }
+    
+    // Validate the returned hash length
+    if (hashLength == 0 || hashLength > hash_str.size()) {
+        Log_Debug(m_paraRef.log)  << "Invalid hash length returned: " << hashLength 
+                  << ", expected max: " << hash_str.size() << "\n";
         EVP_MD_CTX_free(ctx);
         return rv;
     }

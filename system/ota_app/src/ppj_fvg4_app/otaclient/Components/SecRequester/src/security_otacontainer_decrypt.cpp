@@ -72,6 +72,13 @@ AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
     }
     Log_Debug(m_paraRef.log) << "Secure storage initialized successfully" << std::endl;
 
+    // Validate key length before allocation
+    if (keylen == 0) {
+        Log_Debug(m_paraRef.log) << "Invalid key length: keylen cannot be zero" << std::endl;
+        hb_st_key_deinit();
+        return AesDecryptResult::E_KEY_INIT_FAIL;
+    }
+
     // Store the AES key first
     Log_Debug(m_paraRef.log) << "Allocating memory for key metadata (" << (sizeof(hb_key_meta_data) + keylen) << " bytes)" << std::endl;
     key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + keylen);
@@ -94,7 +101,7 @@ AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
     key_meta_data->store_mode = 0;  // RPMB
 
     // Copy key data to metadata with bounds check
-    if (keylen > sizeof(aes_ctr_key)) {
+    if (keylen > sizeof(aes_ctr_key) || keylen == 0) {
         Log_Debug(m_paraRef.log) << "Invalid key length: " << keylen << " > " << sizeof(aes_ctr_key) << std::endl;
         return AesDecryptResult::E_KEY_INIT_FAIL;
     }
@@ -155,8 +162,8 @@ AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
     // Configure for AES CTR 256 decryption using key ID
     cipher_config.algo = TA_ALGO_AES_CTR;
     cipher_config.mode = EN_MODE_DECRYPT;
-    cipher_config.key = (uint8_t *)&key_id;
-    cipher_config.keylen = (uint32_t)sizeof(key_id);
+    cipher_config.key = reinterpret_cast<uint8_t*>(&key_id);
+    cipher_config.keylen = static_cast<uint32_t>(sizeof(key_id));
     cipher_config.iv = aes_iv;
     cipher_config.ivlen = ivlen;
 
@@ -231,11 +238,14 @@ AesDecryptResult initHashContext(ComponentParameterRef& m_paraRef,
 //   loop, flushes any remaining cipher bytes with hb_skcipher_final.
 //   All error codes and log messages are identical to the original.
 // ---------------------------------------------------------------------------
+// PRQA S 2642 ++
+// 2642 # The container size is large so the time of function dataflow analysis takes time.
 AesDecryptResult processFileChunks(ComponentParameterRef& m_paraRef,
                                           struct hb_crypto_st& context,
                                           EVP_MD_CTX* hash_context,
                                           std::ifstream& input_file,
                                           std::ofstream& output_file) {
+    // PRQA S 2642 --                                        
     // Process file in chunks using same buffer size as ota_verify.cpp
     const size_t bufferSize = FILE_BUFFER_SIZE;
     std::vector<uint8_t> input_buffer(bufferSize);
@@ -247,6 +257,7 @@ AesDecryptResult processFileChunks(ComponentParameterRef& m_paraRef,
     size_t total_bytes_processed = 0;
 
     // Process file in chunks, handling both full buffers and final partial read
+    // PRQA S 3030 1 # std::ifstream::read requires char* but we use uint8_t for binary data - safe cast
     while (input_file.read(reinterpret_cast<char*>(input_buffer.data()), bufferSize) || input_file.gcount() > 0) {
         const std::streamsize bytes_read = input_file.gcount();
         if (bytes_read == 0) {
@@ -273,6 +284,7 @@ AesDecryptResult processFileChunks(ComponentParameterRef& m_paraRef,
         }
 
         // Write decrypted data to output file
+        // PRQA S 3030 1 # std::ofstream::write requires const char* but we use uint8_t for binary data - safe cast
         output_file.write(reinterpret_cast<const char*>(output_buffer.data()), output_length);
         if (!output_file.good()) {
             Log_Debug(m_paraRef.log) << "Failed to write decrypted data to output file" << std::endl;
@@ -312,6 +324,7 @@ AesDecryptResult processFileChunks(ComponentParameterRef& m_paraRef,
                     final_result = AesDecryptResult::E_HASH_UPDATE_FAIL;
                 } else {
                     // Write final decrypted data
+                    // PRQA S 3030 1 # std::ofstream::write requires const char* but we use uint8_t for binary data - safe cast
                     output_file.write(reinterpret_cast<const char*>(output_buffer.data()), final_len);
                     if (!output_file.good()) {
                         Log_Debug(m_paraRef.log) << "Failed to write final decrypted data" << std::endl;
