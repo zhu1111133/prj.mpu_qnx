@@ -69,6 +69,7 @@ void CampaignPhaseBase::notifyProgress() const
     Log_Trace(m_paraRef.log) << "notifyProgress";
 
     DiagGetResultInd::DiagGetResultDef diagResult = upgradeResultType2DiagResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
+    DiagFOTAStatus::DiagFOTAStatusDef diagFOTAStatusConverted = upgradeResultType2DiagFOTAStatus(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
     Percent progress = m_paraRef.dataMgr->getProgress();
     DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
     String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
@@ -77,6 +78,7 @@ void CampaignPhaseBase::notifyProgress() const
 
     std::stringstream ss;
     ss << "[diag:" << DiagGetResultInd::str(diagResult) << "]";
+    ss << "[CampaignPhaseBase..diagFOTAStatusConverted:" << DiagFOTAStatus::str(diagFOTAStatusConverted) << "]";
     ss << " [da: " << DaGetResultInd::str(daResult) << "]";
     ss << " notify " << notify;
     ss << " " << static_cast<UInt32>(progress) << "% ";
@@ -86,6 +88,7 @@ void CampaignPhaseBase::notifyProgress() const
 
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     m_event.sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagGetResultInd>(diagResult, progress));
+    m_event.sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagFOTAStatus>(diagFOTAStatusConverted));
     m_event.sendEvent(swupdate::com::kNewSeqId, EventId::EventDaProvider, std::make_unique<DaGetResultInd>(daResult, detailInfo, errorCode, m_paraRef.dataMgr->getUpgradeResult(), progress, notify));
 }
 

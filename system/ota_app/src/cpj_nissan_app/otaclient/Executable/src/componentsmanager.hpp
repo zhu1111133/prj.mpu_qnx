@@ -38,6 +38,8 @@
 //#include "securityrequester.hpp"
 #include "bootchainprovider.hpp"
 
+#include "nissanstatemanager.hpp"
+
 
 namespace bosch
 {
@@ -81,6 +83,7 @@ public:
         //SecurityRequester::Ptr securityRequester,
         BootChainProvider::Ptr bootChainProvider
         );
+    void startNissan(NissanStateMachine::Ptr nissanStateManager);
 
     void stop() const;
 
@@ -103,6 +106,7 @@ private:
     //DiagRequester::Ptr m_diagRequester{nullptr};
     //SecurityRequester::Ptr m_securityRequester{nullptr};
     BootChainProvider::Ptr m_bootChainProvider{nullptr};
+    NissanStateMachine::Ptr m_nissanStateMechine{nullptr};
 };
 
 }  // namespace otaclient
