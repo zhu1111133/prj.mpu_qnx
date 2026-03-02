@@ -305,12 +305,24 @@ fastboot_flash_app() {
 	if [ x"${slot_b}" == x"true" ];then
 		fastboot flash -S 32M dataset_b "${img_dir}/dataset.img"
 	fi		
+
+}
+
+fastboot_flash_static() {
+	if [ x"${mode_static}" == x"false" ];then
+		return
+	fi
+	echo "this will flash static configuration image"
+	fastboot oem interface:blk
+
+	fastboot flash -S 32M calib_static "${img_dir}/static.img"
 }
 
 mode_disk=" "
 mode_mtd=" "
 mode_blk=" "
 mode_app=" "
+mode_static=" "
 slot_a=" "
 slot_b=" "
 
@@ -358,6 +370,7 @@ case $flash_mode in
 		mode_mtd="true"
 		mode_blk="true"
 		mode_app="true"
+		mode_static="false"		
 		mode_recovery="true"
 		;;
 	"mtd")
@@ -366,6 +379,7 @@ case $flash_mode in
 		mode_mtd="true"
 		mode_blk="false"
 		mode_app="false"
+		mode_static="false"
 		mode_recovery="false"
 		;;
 	"blk")
@@ -374,6 +388,7 @@ case $flash_mode in
 		mode_mtd="false"
 		mode_blk="blk"
 		mode_app="false"
+		mode_static="false"
 		mode_recovery="false"
 		;;
 	"app")
@@ -382,6 +397,7 @@ case $flash_mode in
 		mode_mtd="false"
 		mode_blk="false"
 		mode_app="true"
+		mode_static="false"
 		mode_recovery="false"
         ;;
 	"disk")
@@ -390,6 +406,7 @@ case $flash_mode in
 		mode_mtd="false"
 		mode_blk="true"
 		mode_app="false"
+		mode_static="true"
 		mode_recovery="true"
         ;;
 	*)
@@ -398,6 +415,7 @@ case $flash_mode in
 		mode_mtd="true"
 		mode_blk="true"
 		mode_app="false"
+		mode_static="false"		
 		mode_recovery="true"
         ;;
 esac
@@ -502,6 +520,7 @@ fastboot_flash_disk
 fastboot_flash_mtd
 fastboot_flash_blk
 fastboot_flash_app
+fastboot_flash_static
 fastboot_flash_recovery
 
 
