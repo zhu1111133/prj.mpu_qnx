@@ -1,3 +1,5 @@
+def debug_log(msg):
+    print(f"[DEBUG] {msg}", file=sys.stderr)
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
@@ -156,58 +158,60 @@ class IMAGE_HEADER(object):
         self.imgsec = nor_img_sec()
 
         # Check if KMS mode is enabled
-        is_kms_enabled = os.getenv("PART_BUILD_WITH_KMS_KEYS", "n")
-        
+        is_kms_enabled = os.getenv("PART_BUILD_WITH_KMS_KEYS", "n").lower() == "y"
+        debug_log(f"[KMS CHECK] PART_BUILD_WITH_KMS_KEYS={os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n')}, KMS_AVAILABLE={KMS_AVAILABLE}")
         if header_key_file is not None:
-            if is_kms_enabled == "y" and KMS_AVAILABLE:
-                # KMS mode - derive encryption key from HSM
-                logging.info("[KMS] Fetching encryption key from KMS for partition: %s", conf["base_name"])
-                
-                # Map partition base_name to KMS key use case
-                partition_to_kms_key = {
-                    "sbl": "sbl_encrypt",
-                    "sbl_r": "sbl_r_encrypt",
-                    "spl": "spl_encrypt",
-                    "mcu": "mcu_encrypt",
-                    "mcuos": "mcu_encrypt",
-                    "keyimage": "keyimg_encrypt",
-                    "fpt": "fpt_encrypt",
-                    "hsm": "hsm_fw_encrypt",
-                    "ivf": "ivf_encrypt",
-                    "keystorage": "keystore_encrypt",
-                    # Uppercase variants
-                    "SBL": "sbl_encrypt",
-                    "SPL": "spl_encrypt",
-                    "MCU": "mcu_encrypt",
-                    "HSM_FW": "hsm_fw_encrypt",
-                    "IVF": "ivf_encrypt",
-                }
-                
-                kms_key_id = partition_to_kms_key.get(conf["base_name"])
-                
-                if kms_key_id:
-                    try:
-                        self.header_key = do_key_deriving_kms(kms_key_id)
-                        logging.info("[KMS] Successfully retrieved encryption key from KMS for %s", conf["base_name"])
-                    except Exception as e:
-                        logging.error("[KMS] Failed to derive key from KMS: %s", e)
-                        logging.warning("[KMS] Falling back to local key file")
-                        with open(header_key_file, "r") as f:
-                            self.header_key = f.read()
+            self.encryption_status = None
+            if is_kms_enabled:
+                if KMS_AVAILABLE:
+                    debug_log(f"[KMS ON] Using KMS for encryption: partition={conf['base_name']}")
+                    partition_to_kms_key = {
+                        "sbl": "sbl_encrypt",
+                        "sbl_r": "sbl_r_encrypt",
+                        "spl": "spl_encrypt",
+                        "mcu": "mcu_encrypt",
+                        "mcuos": "mcu_encrypt",
+                        "keyimage": "keyimg_encrypt",
+                        "fpt": "fpt_encrypt",
+                        "hsm": "hsm_fw_encrypt",
+                        "ivf": "ivf_encrypt",
+                        "keystorage": "keystore_encrypt",
+                        # Uppercase variants
+                        "SBL": "sbl_encrypt",
+                        "SPL": "spl_encrypt",
+                        "MCU": "mcu_encrypt",
+                        "HSM_FW": "hsm_fw_encrypt",
+                        "IVF": "ivf_encrypt",
+                    }
+                    kms_key_id = partition_to_kms_key.get(conf["base_name"])
+                    if kms_key_id:
+                        debug_log(f"[KMS] Deriving key for {conf['base_name']} with kms_key_id={kms_key_id}")
+                        try:
+                            # Actually derive the key using do_key_deriving_kms
+                            self.header_key = do_key_deriving_kms(kms_key_id)
+                            debug_log(f"[KMS] Key derived for {conf['base_name']} (kms_key_id={kms_key_id})")
+                        except Exception as e:
+                            debug_log(f"[KMS ERROR] Failed to derive key for {conf['base_name']}: {e}")
+                            raise HBImgError(f"KMS key derivation failed for {conf['base_name']}: {e}")
+                    else:
+                        debug_log(f"[KMS ERROR] No KMS key mapping for partition: {conf['base_name']}")
+                        raise HBImgError(f"No KMS key mapping for partition: {conf['base_name']}")
                 else:
-                    logging.warning("[KMS] No KMS key mapping for partition '%s', using local key", conf["base_name"])
-                    with open(header_key_file, "r") as f:
-                        self.header_key = f.read()
+                    debug_log(f"[KMS ON] KMS Python module not available! Failing build.")
+                    raise HBImgError("KMS mode enabled but KMS Python module not available. Check kms_keyderive_mcu import and environment.")
             else:
-                # KMS OFF mode or KMS not available - use local keys
-                if is_kms_enabled == "y" and not KMS_AVAILABLE:
-                    logging.warning("[KMS] KMS mode requested but KMS module not available, using local keys")
-                with open(header_key_file, "r") as f:
-                    self.header_key = f.read()
-        # with open(part_key_file, "rb") as f:
-        #     part_key = f.read()
-        #     self.part_key = \
-        #         serialization.load_pem_private_key(part_key, password=None)
+                debug_log(f"[KMS OFF] Using local key for partition: {conf['base_name']}")
+                try:
+                    with open(header_key_file, "rb") as f:
+                        self.header_key = f.read()
+                    debug_log(f"[KMS OFF] Local key loaded from {header_key_file}")
+                except Exception as e:
+                    debug_log(f"[KMS OFF ERROR] Failed to load local key from {header_key_file}: {e}")
+                    raise HBImgError(f"Local key loading failed for {conf['base_name']}: {e}")
+    # with open(part_key_file, "rb") as f:
+    #     part_key = f.read()
+    #     self.part_key = \
+    #         serialization.load_pem_private_key(part_key, password=None)
 
     def encrypt_img(self, input_file,
                     file_len, algorithm,
@@ -461,6 +465,7 @@ class HBImgTool(object):
                                 required=True)
 
     def __call__(self, argv):
+        debug_log("pack_flash_img.py: Script started")
         parser = argparse.ArgumentParser(description='HB image generate')
         subparsers = parser.add_subparsers(title='subcommands')
 
@@ -486,13 +491,18 @@ of the image")
         self._add_common_args(sub_parser)
         sub_parser.set_defaults(func=self.align_img)
         args = parser.parse_args(argv[1:])
+        debug_log(f"Arguments: {argv}")
+        debug_log(f"Parsed args: {args}")
 
         try:
             self.hb_img = HBImg(args.part_file)
+            debug_log("HBImg object created")
             args.func(args)
+            debug_log("Subcommand executed successfully")
         except HBImgError as e:
             sys.stderr.write('{}: {}\n'.format(argv[0], e.message))
             sys.exit(1)
+        debug_log("Script finished without error")
 
     def add_header(self, args):
         if g_env["nor_img_header_support"]:

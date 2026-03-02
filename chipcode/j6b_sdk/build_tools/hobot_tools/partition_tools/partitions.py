@@ -107,11 +107,13 @@ class pack_img(paral):
         # Skip pre_cmd signing for bootloader images when KMS signing is enabled
         # KMS integration already signs these images in hbbin/build.sh
         kms_enabled = os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n') == 'y'
-        kms_signed_partitions = ['bl31', 'bl31_r', 'optee', 'optee_r', 
-                                  'uboot', 'uboot_r', 'acore_cfg', 'acore_cfg_r',
-                                  'vbmeta', 'vbmeta_r']
+        # kms_signed_partitions = ['bl31', 'bl31_r', 'optee', 'optee_r', 
+        #                           'uboot', 'uboot_r', 'acore_cfg', 'acore_cfg_r',
+        #                           'vbmeta', 'vbmeta_r']
+        kms_signed_partitions = ['bl31', 'optee', 'uboot', 'acore_cfg', 'vbmeta']
         
-        if kms_enabled and mod.get("name") in kms_signed_partitions:
+        # if kms_enabled and mod.get("name") in kms_signed_partitions:
+        if kms_enabled and getattr(mod, "name", None) in kms_signed_partitions:
             mod.info("Skipping pre_cmd for {} - using KMS-signed image".format(mod["name"]))
             return
 

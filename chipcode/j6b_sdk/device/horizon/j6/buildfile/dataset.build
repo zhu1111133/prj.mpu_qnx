@@ -1,0 +1,4 @@
+# Buildfile for mkqnx6fsimg - dataset partition
+# Creates a minimal QNX6 filesystem image for the dataset partition (128m).
+[num_sectors=32k]
+[sector_size=4096]

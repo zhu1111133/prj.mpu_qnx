@@ -58,10 +58,26 @@ function mk_misc
 
 function mk_acore_cfg
 {
+	echo "[DEBUG] mk_acore_cfg: OUTPUT_BUILD_DIR=$OUTPUT_BUILD_DIR"
+	echo "[DEBUG] mk_acore_cfg: HR_TARGET_PROJECT=$HR_TARGET_PROJECT"
+	echo "[DEBUG] mk_acore_cfg: HR_TOP_DIR=$HR_TOP_DIR"
 	${SRC_HBBIN_DIR}/boot/${HR_TARGET_PROJECT}/bl31-dts/build.sh all
 
 	mkdir -p ${TARGET_DEPLOY_DIR}/acore_cfg/
-	cp ${OUTPUT_BUILD_DIR}/${HB_PKG_HBBIN_PATH}/boot/${HR_TARGET_PROJECT}/bl31-dts/hobot-${HR_TARGET_PROJECT}-bl31.dtb ${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.dtb
+	DTB_SRC="${OUTPUT_BUILD_DIR}/${HB_PKG_HBBIN_PATH}/boot/${HR_TARGET_PROJECT}/bl31-dts/hobot-${HR_TARGET_PROJECT}-bl31.dtb"
+	DTB_DST="${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.dtb"
+	echo "[DEBUG] mk_acore_cfg: DTB_SRC=$DTB_SRC"
+	echo "[DEBUG] mk_acore_cfg: DTB_DST=$DTB_DST"
+	if [ ! -f "$DTB_SRC" ]; then
+		echo "ERROR: DTB source file not found: $DTB_SRC"
+		exit 1
+	fi
+	cp "$DTB_SRC" "$DTB_DST"
+	if [ ! -f "$DTB_DST" ]; then
+		echo "ERROR: Failed to copy DTB to $DTB_DST"
+		exit 1
+	fi
+	echo "[INFO] hobot-j6x-bl31.dtb generated at $DTB_DST"
 }
 
 function mk_hsm
@@ -118,7 +134,61 @@ function mk_qnxdtb
 }
 
 function all
+	# --- KMS ON: Ensure j6b-gpt.json is present in img_packages before pre_cmd and boot.img/boot_r.img generation ---
+	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
+		PRODUCT_IMAGE_DIR="${TARGET_PRODUCT_DIR:-${SRC_HBBIN_DIR}/../out/${HR_TARGET_MODE:-debug}-qnx-64/target/product}"
+		IMG_PACKAGES_DIR="${PRODUCT_IMAGE_DIR}/img_packages"
+		PRODUCT_GPT_JSON="${PRODUCT_IMAGE_DIR}/j6b-gpt.json"
+		PARTITION_GPT_JSON="${SRC_TOP_DIR}/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/j6b-gpt.json"
+		IMG_PACKAGES_GPT_JSON="${IMG_PACKAGES_DIR}/j6b-gpt.json"
+		# Ensure img_packages directory exists
+		mkdir -p "$IMG_PACKAGES_DIR"
+		# If j6b-gpt.json is missing in img_packages, try to copy from product dir, then from partition_config_files
+		if [ ! -f "$IMG_PACKAGES_GPT_JSON" ]; then
+			if [ -f "$PRODUCT_GPT_JSON" ]; then
+				echo "[KMS ON][PATCH] Copying j6b-gpt.json from product to img_packages..."
+				cp -f "$PRODUCT_GPT_JSON" "$IMG_PACKAGES_GPT_JSON"
+				if [ -f "$IMG_PACKAGES_GPT_JSON" ]; then
+					echo "[KMS ON][PATCH] Copied j6b-gpt.json to img_packages."
+				else
+					echo "[KMS ON][PATCH][ERROR] Failed to copy j6b-gpt.json to img_packages!"
+					exit 1
+				fi
+			elif [ -f "$PARTITION_GPT_JSON" ]; then
+				echo "[KMS ON][PATCH] Copying j6b-gpt.json from partition_config_files to img_packages..."
+				cp -f "$PARTITION_GPT_JSON" "$IMG_PACKAGES_GPT_JSON"
+				if [ -f "$IMG_PACKAGES_GPT_JSON" ]; then
+					echo "[KMS ON][PATCH] Copied j6b-gpt.json to img_packages from partition_config_files."
+				else
+					echo "[KMS ON][PATCH][ERROR] Failed to copy j6b-gpt.json from partition_config_files!"
+					exit 1
+				fi
+			else
+				echo "[KMS ON][PATCH][ERROR] j6b-gpt.json missing in product, img_packages, and partition_config_files!"
+				exit 1
+			fi
+		else
+			echo "[KMS ON][PATCH] j6b-gpt.json already present in img_packages."
+		fi
+	fi
+	# ...existing code...
 {
+	# Ensure libhb_powman.so.1 is available for ifs-hobot-j6b-r.bin build
+	mkdir -p ${TARGET_DEPLOY_DIR}/rootfs/lib
+	LIBPOWMAN_SRC="${SRC_TOP_DIR}/chipcode/j6b_sdk/install/aarch64le/lib/libhb_powman.so.1"
+	echo "[DEBUG] Checking for libhb_powman.so.1 at: $LIBPOWMAN_SRC"
+	if [ -f "$LIBPOWMAN_SRC" ]; then
+		echo "[DEBUG] libhb_powman.so.1 exists, copying to ${TARGET_DEPLOY_DIR}/rootfs/lib/"
+		cp "$LIBPOWMAN_SRC" "${TARGET_DEPLOY_DIR}/rootfs/lib/"
+		if [ -f "${TARGET_DEPLOY_DIR}/rootfs/lib/libhb_powman.so.1" ]; then
+			echo "[DEBUG] libhb_powman.so.1 successfully copied to ${TARGET_DEPLOY_DIR}/rootfs/lib/"
+		else
+			echo "[ERROR] Copy failed: libhb_powman.so.1 not found at ${TARGET_DEPLOY_DIR}/rootfs/lib/ after copy!"
+		fi
+	else
+		echo "[WARN] libhb_powman.so.1 not found at $LIBPOWMAN_SRC, skipping copy"
+	fi
+
 	mk_mcubin
 
 	mk_fpt
@@ -132,6 +202,77 @@ function all
 	mk_r52stl
 	mk_static_indicator_benchmark
 	mk_qnxdtb
+
+	# --- Begin: Ensure all required images/dirs exist for signing ---
+	# 1. Ensure hobot-j6b-bl31.dtb exists (copy from hobot-j6x-bl31.dtb if needed)
+	if [ ! -f "${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6b-bl31.dtb" ] && [ -f "${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.dtb" ]; then
+		cp "${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.dtb" "${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6b-bl31.dtb"
+		echo "[INFO] Copied hobot-j6x-bl31.dtb to hobot-j6b-bl31.dtb"
+	fi
+
+	# 2. Ensure optee/debug/tee-pager_v2.bin exists (copy from release if needed)
+	if [ ! -f "${TARGET_DEPLOY_DIR}/optee/debug/tee-pager_v2.bin" ] && [ -f "${TARGET_DEPLOY_DIR}/optee/release/tee-pager_v2.bin" ]; then
+		mkdir -p "${TARGET_DEPLOY_DIR}/optee/debug"
+		cp "${TARGET_DEPLOY_DIR}/optee/release/tee-pager_v2.bin" "${TARGET_DEPLOY_DIR}/optee/debug/tee-pager_v2.bin"
+		echo "[INFO] Copied optee/release/tee-pager_v2.bin to optee/debug/tee-pager_v2.bin"
+	fi
+
+	# 3. Ensure j6b-gpt.json and j6b-gpt-recovery.json are present in product dir AND in the exact path expected by pack_avb_img.sh
+	AVB_PACK_SCRIPT="${SRC_HBBIN_DIR}/../build_tools/hobot_tools/core/pack_avb_img.sh"
+	PRODUCT_IMAGE_DIR="${TARGET_PRODUCT_DIR:-${SRC_HBBIN_DIR}/../out/${HR_TARGET_MODE:-debug}-qnx-64/target/product}"
+	IMG_PACKAGES_DIR="${PRODUCT_IMAGE_DIR}/img_packages"
+	PRODUCT_GPT_JSON="${PRODUCT_IMAGE_DIR}/j6b-gpt.json"
+	PRODUCT_GPT_RECOVERY_JSON="${PRODUCT_IMAGE_DIR}/j6b-gpt-recovery.json"
+	IMG_PACKAGES_GPT_JSON="${IMG_PACKAGES_DIR}/j6b-gpt.json"
+	IMG_PACKAGES_GPT_RECOVERY_JSON="${IMG_PACKAGES_DIR}/j6b-gpt-recovery.json"
+	PARTITION_GPT_JSON="${SRC_TOP_DIR}/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/j6b-gpt.json"
+	PARTITION_GPT_RECOVERY_JSON="${SRC_TOP_DIR}/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/j6b-gpt-recovery.json"
+	# Path expected by pack_avb_img.sh
+	AVB_EXPECTED_GPT_JSON="${OUTPUT_BUILD_DIR}/../../target/product/j6b-gpt.json"
+	AVB_EXPECTED_GPT_RECOVERY_JSON="${OUTPUT_BUILD_DIR}/../../target/product/j6b-gpt-recovery.json"
+	mkdir -p "$(dirname "$PRODUCT_GPT_JSON")"
+	mkdir -p "$(dirname "$PRODUCT_GPT_RECOVERY_JSON")"
+	mkdir -p "$(dirname "$AVB_EXPECTED_GPT_JSON")"
+	mkdir -p "$(dirname "$AVB_EXPECTED_GPT_RECOVERY_JSON")"
+	# Source selection logic for j6b-gpt.json
+	if [ -f "$IMG_PACKAGES_GPT_JSON" ]; then
+		echo "[PATCH] Copying $IMG_PACKAGES_GPT_JSON to $PRODUCT_GPT_JSON and $AVB_EXPECTED_GPT_JSON (for AVB pack)"
+		cp -f "$IMG_PACKAGES_GPT_JSON" "$PRODUCT_GPT_JSON"
+		cp -f "$IMG_PACKAGES_GPT_JSON" "$AVB_EXPECTED_GPT_JSON"
+	elif [ -f "$PARTITION_GPT_JSON" ]; then
+		echo "[PATCH] Copying $PARTITION_GPT_JSON to $PRODUCT_GPT_JSON and $AVB_EXPECTED_GPT_JSON (for AVB pack)"
+		cp -f "$PARTITION_GPT_JSON" "$PRODUCT_GPT_JSON"
+		cp -f "$PARTITION_GPT_JSON" "$AVB_EXPECTED_GPT_JSON"
+	else
+		echo "[FATAL] j6b-gpt.json not found in img_packages or partition_config_files!"
+		exit 1
+	fi
+	# Source selection logic for j6b-gpt-recovery.json
+	if [ -f "$IMG_PACKAGES_GPT_RECOVERY_JSON" ]; then
+		echo "[PATCH] Copying $IMG_PACKAGES_GPT_RECOVERY_JSON to $PRODUCT_GPT_RECOVERY_JSON and $AVB_EXPECTED_GPT_RECOVERY_JSON (for AVB pack)"
+		cp -f "$IMG_PACKAGES_GPT_RECOVERY_JSON" "$PRODUCT_GPT_RECOVERY_JSON"
+		cp -f "$IMG_PACKAGES_GPT_RECOVERY_JSON" "$AVB_EXPECTED_GPT_RECOVERY_JSON"
+	elif [ -f "$PARTITION_GPT_RECOVERY_JSON" ]; then
+		echo "[PATCH] Copying $PARTITION_GPT_RECOVERY_JSON to $PRODUCT_GPT_RECOVERY_JSON and $AVB_EXPECTED_GPT_RECOVERY_JSON (for AVB pack)"
+		cp -f "$PARTITION_GPT_RECOVERY_JSON" "$PRODUCT_GPT_RECOVERY_JSON"
+		cp -f "$PARTITION_GPT_RECOVERY_JSON" "$AVB_EXPECTED_GPT_RECOVERY_JSON"
+	else
+		echo "[FATAL] j6b-gpt-recovery.json not found in img_packages or partition_config_files!"
+		exit 1
+	fi
+	# 4. Ensure boot_r.img is copied to deploy/boot_r if it exists (do not generate here; let partition config post_cmd handle it)
+	if [ -f "${PRODUCT_IMAGE_DIR}/boot_r.img" ]; then
+		# If deploy/boot_r exists as a file, remove it
+		if [ -f "${TARGET_DEPLOY_DIR}/boot_r" ]; then
+			rm -f "${TARGET_DEPLOY_DIR}/boot_r"
+		fi
+		mkdir -p "${TARGET_DEPLOY_DIR}/boot_r"
+		cp -f "${PRODUCT_IMAGE_DIR}/boot_r.img" "${TARGET_DEPLOY_DIR}/boot_r/boot_r.img"
+		echo "[KMS ON] Copied boot_r.img to deploy/boot_r/boot_r.img"
+	else
+		echo "[KMS ON][INFO] boot_r.img not present yet; will be generated by partition config post_cmd."
+	fi
+
 }
 
 function clean
@@ -177,10 +318,9 @@ function sign_secure_boot_images
 	# using KMS smartcard signing when PART_BUILD_WITH_KMS_KEYS=y
 	
 	# Skip signing entirely if KMS mode is not enabled
-	# This maintains backward compatibility with develop branch behavior
 	if [ "${PART_BUILD_WITH_KMS_KEYS}" != "y" ]; then
 		echo "=== Secure Boot Signing: DISABLED (KMS mode not enabled) ==="
-		echo "Images will NOT be signed (same as develop branch behavior)"
+		echo "Images will NOT be signed"
 		return 0
 	fi
 	
@@ -196,11 +336,11 @@ function sign_secure_boot_images
 	PARTITION_TOOLS_DIR="${SRC_HBBIN_DIR}/../build_tools/hobot_tools/partition_tools"
 	SIGNING_SCRIPT="${PARTITION_TOOLS_DIR}/sign_secure_boot_images.sh"
 	
-	if [ ! -f "${SIGNING_SCRIPT}" ]; then
-		echo "WARNING: Signing script not found: ${SIGNING_SCRIPT}"
-		echo "Skipping secure boot signing. Images will NOT be signed."
-		return 0
-	fi
+	# if [ ! -f "${SIGNING_SCRIPT}" ]; then
+	# 	echo "WARNING: Signing script not found: ${SIGNING_SCRIPT}"
+	# 	echo "Skipping secure boot signing. Images will NOT be signed."
+	# 	return 0
+	# fi
 	
 	# Set RB_CUSTOMER_NAME from CUSTOMER environment variable or use default
 	RB_CUSTOMER_NAME="${CUSTOMER:-${RB_CUSTOMER_NAME:-ppj_fvg4}}"
@@ -211,8 +351,10 @@ function sign_secure_boot_images
 	export TARGET_PRODUCT_DIR
 	export RB_CUSTOMER_NAME
 
+	# Pre-signing checks for all required images are now handled in pack_avb_img.sh for both KMS ON and OFF for consistency.
+
 	echo "Executing signing script: ${SIGNING_SCRIPT}"
-	
+    
 	if bash "${SIGNING_SCRIPT}"; then
 		echo "=== Secure Boot Image Signing Completed Successfully ==="
 		return 0
@@ -286,6 +428,27 @@ function sign_secure_boot_images
 	fi
 }
 
+
+# Auto-detect SRC_TOP_DIR if not set
+# hbbin/build.sh is at: <ws>/chipcode/j6b_sdk/hbbin/build.sh
+# SRC_TOP_DIR = workspace root = 3 levels up from hbbin/
+if [ -z "${SRC_TOP_DIR}" ]; then
+    # First try: derive from HR_TOP_DIR if set (HR_TOP_DIR = <ws>/chipcode/j6b_sdk)
+    if [ -n "${HR_TOP_DIR}" ]; then
+        export SRC_TOP_DIR="$(cd "${HR_TOP_DIR}/../.." && pwd)"
+        echo "[INFO] Auto-detected SRC_TOP_DIR from HR_TOP_DIR: $SRC_TOP_DIR"
+    else
+        # Fallback: 3 levels up from hbbin/ dir (hbbin -> j6b_sdk -> chipcode -> ws)
+        export SRC_TOP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/../../.." && pwd)"
+        echo "[INFO] Auto-detected SRC_TOP_DIR (relative fallback): $SRC_TOP_DIR"
+    fi
+fi
+# Validate: system/security/kms must exist under SRC_TOP_DIR
+if [ ! -d "${SRC_TOP_DIR}/system/security/kms" ]; then
+    echo "[WARN] SRC_TOP_DIR=${SRC_TOP_DIR} does not contain system/security/kms. KMS scripts may not be found."
+fi
+echo "[INFO] SRC_TOP_DIR resolved to: ${SRC_TOP_DIR}"
+
 # Initialize SRC_HBBIN_DIR if not set by parent script
 if [ -z "${SRC_HBBIN_DIR}" ]; then
 	SCRIPT_SOURCE="${BASH_SOURCE[0]:-$0}"
@@ -301,13 +464,12 @@ cmd=$1
 
 if [ "$cmd" = "clean" ]
 then
-    echo "start to clean"
-    clean
+	echo "start to clean"
+	clean
 else
-    # start to build
-    echo "start to make hbbin:"
-    all
-    
-    # Sign secure boot images after build completes (non-fatal)
-    sign_secure_boot_images
+	# start to build
+	echo "start to make hbbin:"
+	all
+	# Sign secure boot images after build completes
+	sign_secure_boot_images
 fi

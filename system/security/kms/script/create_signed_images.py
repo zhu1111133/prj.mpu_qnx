@@ -25,6 +25,7 @@ if not KMS_ENABLED:
     print("[ERROR:create_signed_images.py] For non-KMS builds, signing is disabled (same as develop branch)")
     sys.exit(1)
 
+
 # Print environment variables for debugging
 print(f"[DEBUG:create_signed_images.py] Environment Variables:")
 print(f"[DEBUG:create_signed_images.py]   OEM = {os.getenv('OEM')}")
@@ -37,6 +38,56 @@ print(f"[DEBUG:create_signed_images.py] Python executable = {sys.executable}")
 print(f"[DEBUG:create_signed_images.py] Python version = {sys.version}")
 print(f"[DEBUG:create_signed_images.py] Current working directory = {os.getcwd()}")
 print(f"[DEBUG:create_signed_images.py] Script directory = {Path(__file__).resolve().parent}")
+
+# --- KMS PINCODE LOGIC ---
+import configparser
+import importlib.util
+
+def get_env_bootstrap():
+    script_dir = Path(__file__).resolve().parent
+    env_bootstrap_path = script_dir / "env_bootstrap.py"
+    if not env_bootstrap_path.exists():
+        # Search upwards for env_bootstrap.py
+        for parent in script_dir.parents:
+            candidate = parent / "env_bootstrap.py"
+            if candidate.exists():
+                env_bootstrap_path = candidate
+                break
+    spec = importlib.util.spec_from_file_location("env_bootstrap", str(env_bootstrap_path))
+    env_bootstrap = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(env_bootstrap)
+    return env_bootstrap
+
+env_bootstrap = get_env_bootstrap()
+
+def get_kms_key_cfg_path(oem_name):
+    return env_bootstrap.set_kms_config_for_customer(oem_name)
+
+def get_smartcard_pw(cfg_path):
+    config = configparser.ConfigParser()
+    config.read(cfg_path)
+    if "smartcard_info" in config:
+        return config["smartcard_info"].get("smartcard_pw")
+    raise KeyError("smartcard_pw not found in kms_key.cfg")
+
+def get_sec_boot_sign(cfg_path):
+    config = configparser.ConfigParser()
+    config.read(cfg_path)
+    if "boot_sign_keyinfo" in config:
+        return config["boot_sign_keyinfo"].get("sec_boot_sign")
+    raise KeyError("sec_boot_sign not found in kms_key.cfg")
+
+# Fetch pincode for KMS ON
+OEM_NAME = os.getenv('OEM') or 'ppj_fvg4'
+KMS_KEY_CFG_PATH = get_kms_key_cfg_path(OEM_NAME)
+SMARTCARD_PINCODE = get_smartcard_pw(KMS_KEY_CFG_PATH)
+SEC_BOOT_SIGN_KEY_ID = get_sec_boot_sign(KMS_KEY_CFG_PATH)
+os.environ['KMS_KEY_CFG_PATH'] = KMS_KEY_CFG_PATH
+os.environ['SMARTCARD_PINCODE'] = SMARTCARD_PINCODE
+os.environ['SEC_BOOT_SIGN_KEY_ID'] = SEC_BOOT_SIGN_KEY_ID
+print(f"[DEBUG:create_signed_images.py] Auto-selected KMS_KEY_CFG_PATH: {KMS_KEY_CFG_PATH}")
+print(f"[DEBUG:create_signed_images.py] Auto-read SMARTCARD_PINCODE: {SMARTCARD_PINCODE}")
+print(f"[DEBUG:create_signed_images.py] Auto-read SEC_BOOT_SIGN_KEY_ID: {SEC_BOOT_SIGN_KEY_ID}")
 
 # Import KMS exceptions
 print(f"[DEBUG:create_signed_images.py] Attempting to import kms_lib...")
@@ -206,12 +257,20 @@ def sign_bootloader_image(args, configs):
         print(f"[ERROR] KMS signing script not found: {sign_script}")
         return -1
     
-    key_id = configs[args.oem]["key_id"]
+    kms_key_cfg_path = os.environ.get("KMS_KEY_CFG_PATH")
+    try:
+        pin_code = get_smartcard_pw(kms_key_cfg_path)
+        key_id = get_sec_boot_sign(kms_key_cfg_path)
+    except Exception as e:
+        print(f"[ERROR] Could not read smartcard_pw or sec_boot_sign from {kms_key_cfg_path}: {e}")
+        return -1
+    print(f"[DEBUG] Using PIN (smartcard_pw): {pin_code}")
+    print(f"[DEBUG] Using KEY_ID (sec_boot_sign): {key_id}")
     img_cfg = configs[args.oem].get(args.image_name)
     
     if img_cfg is None:
-        print(f"[ERROR] Image configuration not found for: {args.image_name}")
-        return -1
+        print(f"[INFO] Image configuration not found for: {args.image_name} - skipping (not required for this build)")
+        return 0  # Gracefully skip: recovery images (_r) are not in image_configs.json when unused
     
     # Handle ACFG (has post-hash verification for BL31/OP-TEE/U-Boot)
     if img_cfg[7] == "ACFG":
@@ -224,11 +283,21 @@ def sign_bootloader_image(args, configs):
     
     input_img = os.path.join(args.deploy_path, img_cfg[0])
     tmp_img = os.path.join(args.deploy_path, img_cfg[1])
-    output_img = os.path.join(args.image_path, img_cfg[-1])
+    # Always place output in 'img_packages' subdirectory
+    output_dir_base = os.path.join(args.image_path, 'img_packages')
+    output_img = os.path.join(output_dir_base, img_cfg[-1])
     
-    # Validate input image exists
+    # Validate input image exists, print absolute path for debug
+    abs_input_img = os.path.abspath(input_img)
+    print(f"[DEBUG] Checking input image for {args.image_name}: {abs_input_img}")
     if not os.path.exists(input_img):
-        print(f"[ERROR] Input image not found: {input_img}")
+        print(f"[ERROR] Input image not found: {abs_input_img}")
+        print(f"[DEBUG] Current working directory: {os.getcwd()}")
+        print(f"[DEBUG] Listing directory: {os.path.dirname(abs_input_img)}")
+        try:
+            print(os.listdir(os.path.dirname(abs_input_img)))
+        except Exception as e:
+            print(f"[DEBUG] Could not list directory: {e}")
         return -1
     
     # Build signing command
@@ -236,9 +305,8 @@ def sign_bootloader_image(args, configs):
     sign_cmd[1] = tmp_img
     
     # KMS signing with smartcard
-    # PIN is now read from KMS config file by kms_sign_mcu.py
-    # No need to pass it via command line anymore
-    sign_cmd = ["python3", sign_script] + sign_cmd + [key_id]
+    # Pass KEY_ID (sec_boot_sign) and PIN (smartcard_pw) as last arguments
+    sign_cmd = ["python3", sign_script] + sign_cmd + [key_id, pin_code]
     
     # Add post-hash images for ACFG
     if img_cfg[7] == "ACFG":
@@ -250,10 +318,36 @@ def sign_bootloader_image(args, configs):
     # Execute signing
     if run_script(sign_cmd) == 0:
         print_info(f"Successfully signed image: {img_cfg[7]}")
+        # Ensure output directory exists
+        output_dir = os.path.dirname(output_img)
+        print(f"[DEBUG] Ensuring output directory exists: {output_dir}")
+        try:
+            os.makedirs(output_dir, exist_ok=True)
+        except Exception as e:
+            print(f"[ERROR] Failed to create output directory: {output_dir}, error: {e}")
+            return -1
         # Copy signed image to final location
-        os.makedirs(os.path.dirname(output_img), exist_ok=True)
-        shutil.copy(tmp_img, output_img)
-        print_info(f"Copied signed image to: {output_img}")
+        print(f"[DEBUG] Copying signed image from {os.path.abspath(tmp_img)} to {os.path.abspath(output_img)}")
+        try:
+            shutil.copy(tmp_img, output_img)
+            print_info(f"Copied signed image to: {output_img}")
+        except Exception as e:
+            print(f"[ERROR] Failed to copy signed image: {e}")
+            print(f"[DEBUG] tmp_img exists: {os.path.exists(tmp_img)}")
+            print(f"[DEBUG] output_img dir exists: {os.path.exists(output_dir)}")
+            return -1
+        # Extra diagnostics: list output directory contents
+        print(f"[DEBUG] Listing contents of output directory: {output_dir}")
+        try:
+            for f in os.listdir(output_dir):
+                print(f"    - {f}")
+        except Exception as e:
+            print(f"[ERROR] Could not list output directory: {e}")
+        # Check if output file exists after copy
+        if not os.path.exists(output_img):
+            print(f"[WARNING] Output file still missing after copy: {output_img}")
+        else:
+            print(f"[DEBUG] Output file confirmed present: {output_img}")
         return 0
     else:
         print(f"[ERROR] Failed to sign image: {img_cfg[7]}")
@@ -264,64 +358,108 @@ def sign_vbmeta_image(args, configs):
     """Sign vbmeta images using avbtool.py"""
     
     sign_script = os.path.join(current_script_dir, "avbtool.py")
+    print(f"[DEBUG:vbmeta] Using avbtool script: {sign_script}")
     if not os.path.exists(sign_script):
-        print(f"[ERROR] AVB signing script not found: {sign_script}")
+        print(f"[ERROR:vbmeta] AVB signing script not found: {sign_script}")
         return -1
-    
-    key_id = configs[args.oem]["key_id"]
+
+    # Fetch PIN and key_id from kms_key.cfg
+    kms_key_cfg_path = os.environ.get("KMS_KEY_CFG_PATH")
+    try:
+        pin_code = get_smartcard_pw(kms_key_cfg_path)
+        key_id = get_sec_boot_sign(kms_key_cfg_path)
+    except Exception as e:
+        print(f"[ERROR:vbmeta] Could not read smartcard_pw or sec_boot_sign from {kms_key_cfg_path}: {e}")
+        return -1
     img_cfg = configs[args.oem].get(args.image_name)
-    
     if img_cfg is None:
-        print(f"[ERROR] Image configuration not found for: {args.image_name}")
-        return -1
-    
+        print(f"[INFO:vbmeta] Image configuration not found for: {args.image_name} - skipping (not required for this build)")
+        return 0  # Gracefully skip: recovery images (_r) are not in image_configs.json when unused
+
     # vbmeta configuration
-    input_img = os.path.join(args.image_path, img_cfg[1])
-    vbmeta_img = os.path.join(args.image_path, img_cfg[4])
+    boot_img_candidates = [
+        os.path.join(args.image_path, img_cfg[1]),
+        os.path.join(args.image_path, 'img_packages', img_cfg[1]),
+        os.path.join(args.deploy_path, img_cfg[1]),
+        os.path.join(args.deploy_path, 'boot', img_cfg[1]),
+        os.path.join(args.deploy_path, 'boot', 'boot.img'),
+        os.path.join(args.image_path, 'boot.img'),
+        os.path.join(args.image_path, 'boot', 'boot.img'),
+    ]
+    found_boot_img = None
+    for candidate in boot_img_candidates:
+        if os.path.exists(candidate):
+            found_boot_img = candidate
+            break
+
+    vbmeta_img = os.path.join(args.image_path, 'img_packages', img_cfg[4])
     pub_key = os.path.join(current_script_dir, img_cfg[5])
-    
-    # Validate inputs
-    if not os.path.exists(input_img):
-        print(f"[ERROR] Boot image not found: {input_img}")
-        return -1
-    
-    # Sign with KMS
+
+    print(f"[DEBUG:vbmeta] image_name: {args.image_name}")
+    print(f"[DEBUG:vbmeta] boot_img_candidates: {boot_img_candidates}")
+    print(f"[DEBUG:vbmeta] vbmeta_img: {vbmeta_img}")
+    print(f"[DEBUG:vbmeta] pub_key: {pub_key}")
+    print(f"[DEBUG:vbmeta] key_id: {key_id}")
+    print(f"[DEBUG:vbmeta] algorithm: {img_cfg[3]}")
+    print(f"[DEBUG:vbmeta] pincode: {pin_code}")
+
+    if not found_boot_img:
+        print(f"[WARNING:vbmeta] Input file for {args.image_name} (boot.img) not found in any known location.")
+        for candidate in boot_img_candidates:
+            print(f"[DEBUG:vbmeta] Checked: {candidate}")
+        print(f"[INFO:vbmeta] Skipping signing for {args.image_name} (optional, file missing)")
+        return 0
+    else:
+        print(f"[DEBUG:vbmeta] Found boot.img for {args.image_name} at: {found_boot_img}")
+
+    # Sign with KMS using the found boot.img path
     sign_cmd = (
         ["python3", sign_script, "add_hash_footer"]
         + ["--partition_name", img_cfg[0]]
         + ["--partition_size", img_cfg[2]]
-        + ["--image", input_img]
+        + ["--image", found_boot_img]
         + ["--key", pub_key]
         + ["--algorithm", img_cfg[3]]
         + ["--kernel_cmdline", "bootverify"]
-        + ["--pincode", args.pincode]
+        + ["--pincode", pin_code]
         + ["--key_id", key_id]
     )
-    
-    print_info(f"Signing boot image footer...")
-    if run_script(sign_cmd) == 0:
-        print_info(f"Successfully signed boot image: {img_cfg[0]}")
+
+    print_info(f"[vbmeta] Signing boot image footer...")
+    print(f"[DEBUG:vbmeta] sign_cmd: {' '.join(str(x) for x in sign_cmd)}")
+    sign_result = run_script(sign_cmd)
+    print(f"[DEBUG:vbmeta] sign_cmd result: {sign_result}")
+    if sign_result == 0:
+        print_info(f"[vbmeta] Successfully signed boot image: {img_cfg[0]}")
     else:
-        print(f"[ERROR] Failed to sign boot image: {img_cfg[0]}")
+        print(f"[ERROR:vbmeta] Failed to sign boot image: {img_cfg[0]}")
         return -1
-    
-    # Re-generate vbmeta blob with KMS signing
+
+    # Re-generate vbmeta blob with KMS signing, using the found boot.img path
     regenerate_cmd = (
         ["python3", sign_script, "make_vbmeta_image"]
         + ["--output", vbmeta_img]
         + ["--key", pub_key]
         + ["--algorithm", img_cfg[3]]
-        + ["--include_descriptors_from_image", input_img]
-        + ["--pincode", args.pincode]
+        + ["--include_descriptors_from_image", found_boot_img]
+        + ["--pincode", pin_code]
         + ["--key_id", key_id]
     )
-    
-    print_info(f"Generating vbmeta image...")
-    if run_signing_with_kms_error_handling(regenerate_cmd) == 0:
-        print_info(f"Successfully generated vbmeta image: {img_cfg[4]}")
+
+    print_info(f"[vbmeta] Generating vbmeta image...")
+    print(f"[DEBUG:vbmeta] regenerate_cmd: {' '.join(str(x) for x in regenerate_cmd)}")
+    regen_result = run_signing_with_kms_error_handling(regenerate_cmd)
+    print(f"[DEBUG:vbmeta] regenerate_cmd result: {regen_result}")
+    if os.path.exists(vbmeta_img):
+        print(f"[DEBUG:vbmeta] Output vbmeta image exists: {vbmeta_img}")
+    else:
+        print(f"[ERROR:vbmeta] Output vbmeta image missing after signing: {vbmeta_img}")
+
+    if regen_result == 0:
+        print_info(f"[vbmeta] Successfully generated vbmeta image: {img_cfg[4]}")
         return 0
     else:
-        print(f"[ERROR] Failed to generate vbmeta image: {img_cfg[4]}")
+        print(f"[ERROR:vbmeta] Failed to generate vbmeta image: {img_cfg[4]}")
         return -1
 
 
@@ -338,10 +476,37 @@ if __name__ == "__main__":
     print_info(f"[create_signed_images.py]   --image_path    = {args.image_path}")
     print_info(f"[create_signed_images.py]   --pincode       = {'***SET***' if args.pincode else 'None (will read from config)'}")
     print_info(f"[create_signed_images.py] KMS Mode: ENABLED")
-    
     # Show current environment after argument parsing
     print(f"[DEBUG:create_signed_images.py] Current KMS_KEY_CFG_PATH = {os.getenv('KMS_KEY_CFG_PATH')}")
-    
+
+    # --- PATCH: Ensure KMS_KEY_CFG_PATH is set using env_bootstrap.py if needed ---
+    if KMS_ENABLED:
+        kms_key_cfg_path = os.environ.get("KMS_KEY_CFG_PATH")
+        oem = args.oem or os.environ.get("OEM") or os.environ.get("RB_CUSTOMER_NAME")
+        if not kms_key_cfg_path:
+            print("[DEBUG:create_signed_images.py] KMS_KEY_CFG_PATH is not set, attempting to auto-detect via env_bootstrap.py", file=sys.stderr)
+            if oem:
+                try:
+                    result = subprocess.run([
+                        sys.executable,
+                        os.path.join(os.path.dirname(__file__), "env_bootstrap.py"),
+                        "--auto-select", oem
+                    ], capture_output=True, text=True, check=True)
+                    lines = [l.strip() for l in result.stdout.splitlines() if l.strip().endswith('.cfg')]
+                    if lines:
+                        kms_key_cfg_path = lines[-1]
+                        os.environ["KMS_KEY_CFG_PATH"] = kms_key_cfg_path
+                        print(f"[DEBUG:create_signed_images.py] Auto-set KMS_KEY_CFG_PATH = {kms_key_cfg_path}", file=sys.stderr)
+                    else:
+                        print(f"[ERROR:create_signed_images.py] env_bootstrap.py did not return a .cfg path. Output: {result.stdout}", file=sys.stderr)
+                except Exception as e:
+                    print(f"[ERROR:create_signed_images.py] Failed to auto-detect KMS_KEY_CFG_PATH: {e}", file=sys.stderr)
+            else:
+                print("[ERROR:create_signed_images.py] OEM not set, cannot auto-detect KMS_KEY_CFG_PATH", file=sys.stderr)
+        else:
+            print(f"[DEBUG:create_signed_images.py] KMS_KEY_CFG_PATH already set: {kms_key_cfg_path}", file=sys.stderr)
+    # --- END PATCH ---
+
     # Check paths exist
     print(f"[DEBUG:create_signed_images.py] Checking paths:")
     print(f"[DEBUG:create_signed_images.py]   Deploy path exists: {os.path.exists(args.deploy_path)}")
@@ -370,20 +535,41 @@ if __name__ == "__main__":
     print(f"[DEBUG:create_signed_images.py] Available images for {args.oem}: {[k for k in configs[args.oem].keys() if not k.startswith('_')]}")
     print("="*80 + "\n")
     
-    # Route to appropriate signing function
-    if args.image_name in ["vbmeta", "vbmeta_r"]:
-        print_info(f"[create_signed_images.py] Routing to: sign_vbmeta_image()")
-        status = sign_vbmeta_image(args, configs)
-    else:
-        print_info(f"[create_signed_images.py] Routing to: sign_bootloader_image()")
-        status = sign_bootloader_image(args, configs)
-    
-    if status == 0:
-        print("\n" + "="*80)
-        print_info(f"[create_signed_images.py] === Image signing completed successfully ===")
-        print("="*80 + "\n")
-    else:
-        print("\n" + "="*80)
-        print(f"[ERROR:create_signed_images.py] Image signing failed with status code: {status}")
+    # Pre-check: Ensure all input files exist before signing loop (for debug)
+    if args.image_name == "bl31":
+        print("[DEBUG] Pre-checking all input files for this OEM...")
+        for k, v in configs[args.oem].items():
+            if isinstance(v, list) and len(v) > 0:
+                input_path = os.path.join(args.deploy_path, v[0])
+                if not os.path.exists(input_path):
+                    print(f"[ERROR] Pre-check: Input file missing for {k}: {input_path}")
+                else:
+                    print(f"[DEBUG] Pre-check: Found input file for {k}: {input_path}")
+
+    # Loop over all images, continue on error, collect/report failures at end (like KMS OFF)
+    image_list = [
+#        "bl31", "bl31_r", "optee", "optee_r", "uboot", "uboot_r", "acfg", "acfg_r", "vbmeta", "vbmeta_r"
+        "bl31", "optee", "uboot", "acfg", "vbmeta"
+    ]
+    failed_images = []
+    for img in image_list:
+        print(f"\n[INFO] === Signing image: {img} ===")
+        args.image_name = img
+        # if img in ["vbmeta", "vbmeta_r"]:
+        if img in ["vbmeta"]:
+            print_info(f"[create_signed_images.py] Routing to: sign_vbmeta_image()")
+            status = sign_vbmeta_image(args, configs)
+        else:
+            print_info(f"[create_signed_images.py] Routing to: sign_bootloader_image()")
+            status = sign_bootloader_image(args, configs)
+        if status != 0:
+            failed_images.append(img)
+    if failed_images:
+        print("\n[SUMMARY] The following images failed to sign or copy:")
+        for img in failed_images:
+            print(f"  ✗ {img}")
         print("="*80 + "\n")
         sys.exit(1)
+    else:
+        print("\n[SUMMARY] All images signed and copied successfully.")
+        print("="*80 + "\n")

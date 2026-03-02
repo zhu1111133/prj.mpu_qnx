@@ -457,12 +457,21 @@ class RSAPublicKey(object):
                      .format(self.num_bits, algorithm.signature_num_bytes * 8,
                              algorithm_name))
 
-    # Hashes the data.
-    hasher = hashlib.new(algorithm.hash_name)
-    hasher.update(data_to_sign)
-    digest = hasher.digest()
+    # # Hashes the data.
+    # hasher = hashlib.new(algorithm.hash_name)
+    # hasher.update(data_to_sign)
+    # digest = hasher.digest()
 
-    signature = sign_with_kms(data_to_sign, pincode, key_id)
+    # For KMS, ensure only the hash digest is sent for vbmeta signing
+
+    if algorithm_name.startswith("SHA256_RSA") and len(data_to_sign) != 32:
+      print("[DEBUG:avbtool.py] Hashing data_to_sign for KMS (vbmeta)")
+      hasher = hashlib.new("sha256")
+      hasher.update(data_to_sign)
+      digest = hasher.digest()
+      signature = sign_with_kms(digest, pincode, key_id)
+    else:
+      signature = sign_with_kms(data_to_sign, pincode, key_id)
     # # Calculates the signature.
     # padding_and_hash = algorithm.padding + digest
     # p = None
@@ -3171,6 +3180,10 @@ class Avb(object):
       if not key_path:
         raise AvbError('Key is required for algorithm {}'.format(
             algorithm_name))
+      # If key_path is not absolute, resolve it relative to script dir
+      if not os.path.isabs(key_path):
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        key_path = os.path.abspath(os.path.join(script_dir, key_path))
       encoded_key = RSAPublicKey(key_path).encode()
       if len(encoded_key) != alg.public_key_num_bytes:
         raise AvbError('Key is wrong size for algorithm {}'.format(

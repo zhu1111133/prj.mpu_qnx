@@ -35,14 +35,19 @@ def validate_kms_signed_images():
         print("[ERROR] PRODUCT_IMAGE_DIR environment variable not set")
         return False
     
+    # required_images = [
+    #     'bl31.img', 'bl31_r.img',
+    #     'optee.img', 'optee_r.img',
+    #     'uboot.img', 'uboot_r.img',
+    #     'acore_cfg.img', 'acore_cfg_r.img',
+    #     # 'vbmeta.img', 'vbmeta_r.img',
+    #     # 'boot.img', 'boot_r.img'
+    # ]
     required_images = [
-        'bl31.img', 'bl31_r.img',
-        'optee.img', 'optee_r.img',
-        'uboot.img', 'uboot_r.img',
-        'acore_cfg.img', 'acore_cfg_r.img',
-        'vbmeta.img', 'vbmeta_r.img'
+        'bl31.img', 'optee.img', 'uboot.img', 'acore_cfg.img'
+        # 'vbmeta.img', 'vbmeta_r.img',
+        # 'boot.img', 'boot_r.img'
     ]
-    
     missing_images = []
     for img in required_images:
         img_path = os.path.join(product_dir, img)

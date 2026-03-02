@@ -1,0 +1,43 @@
+{
+    "name": "boot",
+    "type": "image",
+    "pre_cmd": [
+        "make -Chardware/minsys-qnx/images",
+        "echo '[PRE_CMD][KMS ON][MARKER] sub_config_kms/boot.json: pre_cmd running at $(date)'",
+        "echo '[PRE_CMD][KMS ON][MARKER] Listing img_packages and product directories before any copy/check:'",
+        "[ -d ${TARGET_DEPLOY_DIR}/boot ] || mkdir -p ${TARGET_DEPLOY_DIR}/boot",
+        "cp ${SRC_HARDWARE_DIR}/minsys-qnx/images/ifs-hobot-j6b.bin ${TARGET_DEPLOY_DIR}/boot/",
+        "if [ -f ${OUTPUT_BUILD_DIR}/../product/boot.img ]; then mkdir -p ${TARGET_DEPLOY_DIR}/boot; cp ${OUTPUT_BUILD_DIR}/../product/boot.img ${TARGET_DEPLOY_DIR}/boot/boot.img; fi",
+        "[ -d ${TARGET_DEPLOY_DIR}/boot/hobot ] || mkdir -p ${TARGET_DEPLOY_DIR}/boot/hobot",
+        "cp ${OUTPUT_BUILD_DIR}/hbbin/qnxdts/* ${TARGET_DEPLOY_DIR}/boot/hobot",
+        "cp -r ${HR_TOP_DIR}/device/horizon/j6/extlinux/ ${TARGET_DEPLOY_DIR}/boot/",
+            "ls -l ${OUTPUT_BUILD_DIR}/../product/img_packages/ || true",
+            "ls -l ${OUTPUT_BUILD_DIR}/../product/ || true",
+            "ls -l ${OUTPUT_BUILD_DIR}/../product/img_packages/ || true",
+            "ls -l ${OUTPUT_BUILD_DIR}/../product/ || true",
+            "if [ -d ${SRC_HARDWARE_DIR}/minsys-qnx/images ]; then make -C ${SRC_HARDWARE_DIR}/minsys-qnx/images; fi",
+            "echo '[PRE_CMD][KMS ON] Checking for j6b-gpt.json at: ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt.json'",
+            "ls -l ${OUTPUT_BUILD_DIR}/../product/img_packages/ || true",
+            "if [ ! -f ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt.json ]; then echo '[PRE_CMD][KMS ON] ERROR: j6b-gpt.json missing in img_packages!'; exit 1; fi",
+            "echo '[PRE_CMD][KMS ON] Copying j6b-gpt.json to product directory...'",
+            "cp ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt.json ${OUTPUT_BUILD_DIR}/../product/j6b-gpt.json || { echo '[PRE_CMD][KMS ON] ERROR: Failed to copy j6b-gpt.json'; exit 1; }",
+            "ls -l ${OUTPUT_BUILD_DIR}/../product/ || true",
+            "if [ ! -f ${OUTPUT_BUILD_DIR}/../product/j6b-gpt.json ]; then echo '[PRE_CMD][KMS ON] ERROR: j6b-gpt.json still missing after copy!'; exit 1; fi",
+            "echo '[PRE_CMD][KMS ON] Copied j6b-gpt.json to: ${OUTPUT_BUILD_DIR}/../product/j6b-gpt.json'",
+        "echo '[PRE_CMD][KMS ON][MARKER] Copying j6b-gpt.json and j6b-gpt-recovery.json to product dir'",
+        "cp ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt.json ${OUTPUT_BUILD_DIR}/../product/j6b-gpt.json || { echo '[PRE_CMD][KMS ON] ERROR: Failed to copy j6b-gpt.json'; exit 1; }",
+        "cp ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt-recovery.json ${OUTPUT_BUILD_DIR}/../product/j6b-gpt-recovery.json || { echo '[PRE_CMD][KMS ON] ERROR: Failed to copy j6b-gpt-recovery.json'; exit 1; }",
+        "if [ ! -d ${TARGET_DEPLOY_DIR}/boot ]; then mkdir -p ${TARGET_DEPLOY_DIR}/boot; fi",
+        "if [ -f ${OUTPUT_BUILD_DIR}/../product/boot.img ]; then cp ${OUTPUT_BUILD_DIR}/../product/boot.img ${TARGET_DEPLOY_DIR}/boot/boot.img; fi"
+    ],
+    "post_cmd": [
+			"${AVB_PACK_SCRIPT} boot boot"
+		],
+		"fs_type": "ext4",
+		"medium": "emmc",
+		"ota_is_update": true,
+		"ota_update_mode": "image",
+		"part_type": "AB",
+		"part_type_guid": "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
+		"size": "60m"
+}

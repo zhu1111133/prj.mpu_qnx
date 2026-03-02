@@ -682,8 +682,29 @@ function build_all
 	# print compile warning
 	print_warning
 
+
+
+	# Debug: Print and set PRODUCT_IMAGE_DIR if unset
+	if [ -z "$PRODUCT_IMAGE_DIR" ]; then
+		# Fallback to default path if not set
+		PRODUCT_IMAGE_DIR="${HR_TOP_DIR}/chipcode/j6b_sdk/out/${HR_TARGET_MODE:-debug}-qnx-64/target/product"
+		export PRODUCT_IMAGE_DIR
+		echo "[WARN] PRODUCT_IMAGE_DIR was unset. Defaulting to: $PRODUCT_IMAGE_DIR"
+	else
+		echo "[DEBUG] PRODUCT_IMAGE_DIR is set to: $PRODUCT_IMAGE_DIR"
+	fi
+	echo "[DEBUG] Starting partition build: checking for boot.img generation"
+
 	# make all img
 	build_img all
+
+	# Debug: Print after partition build
+	if [ -f "${PRODUCT_IMAGE_DIR}/boot.img" ]; then
+		echo "[DEBUG] boot.img exists after partition build."
+	else
+		echo "[ERROR] boot.img missing after partition build!"
+		ls -l "${PRODUCT_IMAGE_DIR}"
+	fi
 
 	# package symbols
 	build_symbols

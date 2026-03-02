@@ -14,7 +14,6 @@ import kms_lib.logging.logging_util as log
 from kms_lib.kms.kms_exceptions import KmsError, KmsLoginError
 from lib_pbdp_client import PbdpClient
 
-setup_logging()
 logger = logging.getLogger(__name__)
 
 
@@ -27,10 +26,14 @@ except Exception as e:
     logger.warning("Could not auto-set KMS config for '%s': %s", customer_name, e)
     logger.info("Falling back to KMS_KEY_CFG_PATH environment variable")
 
+# setup_logging() called AFTER set_kms_config_for_customer() so that
+# CUSTOMER_NAME and KMS_WORKSPACE_ROOT are already set in the environment
+setup_logging()
+
 
 
 current_file_path = os.path.abspath(__file__)
-for _ in range(6):
+for _ in range(5):  # 5 levels up: script->kms->security->system->ws_root
     current_file_path = os.path.dirname(current_file_path)
 prj_root_dir=current_file_path
 logger.info("kms keyderive prj_root_dir=%s", prj_root_dir)
@@ -228,6 +231,49 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
         else:
             logger.error("Unsupported kms_service '%s' for ivf_encrypt. Only PBDP is supported.", kms_service)
             sys.exit("kms service not supported for encryption")
+
+    elif key_use_case_id == "keyimg_encrypt":
+        try:
+            keyinfo = get_key_values("keyimgencrypt_keyinfo")
+            kms_service = keyinfo["kms_service"]
+            slot_name = keyinfo["slot_name"]
+            context = keyinfo["context"]
+            logger.info("keyimgencry_slot_name: %s", slot_name)
+            smcard_cfg = get_key_values("smartcard_info")
+            smart_card_pin = smcard_cfg["smartcard_pw"]
+        except (KeyError, FileNotFoundError) as e:
+            logger.error("%s", e)
+            sys.exit("key Cfg file error")
+        keyimg_encrypt_type = os.getenv('PART_MISC_ENC_MODE')
+        derivedkey_len = 32 if keyimg_encrypt_type == "fips" else 16
+        if kms_service == "PBDP":
+            return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
+        else:
+            logger.error("Unsupported kms_service '%s' for keyimg_encrypt. Only PBDP is supported.", kms_service)
+            sys.exit("kms service not supported for encryption")
+
+    elif key_use_case_id == "keystore_encrypt":
+        try:
+            keyinfo = get_key_values("keystore_keyinfo")
+            kms_service = keyinfo["kms_service"]
+            slot_name = keyinfo.get("slot_name", keyinfo.get("label", ""))
+            context = keyinfo["context"]
+            logger.info("keystoreencry_slot_name: %s", slot_name)
+            smcard_cfg = get_key_values("smartcard_info")
+            smart_card_pin = smcard_cfg["smartcard_pw"]
+        except (KeyError, FileNotFoundError) as e:
+            logger.error("%s", e)
+            sys.exit("key Cfg file error")
+        derivedkey_len = 32  # keystore always uses AES-256
+        if kms_service == "PBDP":
+            return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
+        else:
+            logger.error("Unsupported kms_service '%s' for keystore_encrypt. Only PBDP is supported.", kms_service)
+            sys.exit("kms service not supported for encryption")
+
+    else:
+        logger.error("Unknown key_use_case_id '%s'. Cannot derive key.", key_use_case_id)
+        sys.exit("key derivation use case id out of range")
 
     # # ...existing code for other key_use_case_id...
     # return key_hex
