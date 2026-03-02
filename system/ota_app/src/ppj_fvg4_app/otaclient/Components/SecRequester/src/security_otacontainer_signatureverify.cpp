@@ -210,7 +210,6 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     hb_key_meta_data *key_meta_data = nullptr;
     const char key_path[] = "/storage/secure/temp_ecdsa_verify_key";
     const char key_name[] = "temp_ecdsa_verify_key";
-    const int dig_len = 0;  // Add digest length variable like in test.cpp
     
     // Initialize secure storage
     hb_res = hb_st_key_init(nullptr, nullptr);
@@ -220,7 +219,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     }
     
     // Step 1: Store the key first
-    key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + keylen + dig_len);
+    key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + keylen);
     if (key_meta_data == nullptr) {
         Log_Debug(m_paraRef.log) << "Failed to allocate memory for key metadata\n";
         hb_st_key_deinit();
@@ -228,7 +227,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     }
     
     // Setup key metadata for ECDSA public key storage
-    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
+    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
     key_meta_data->version = 0xbadbeef;
     key_meta_data->key_src = 0;
     key_meta_data->export_type = 0;
@@ -240,7 +239,8 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     key_meta_data->store_mode = 0;  // RPMB
     
     // Copy key data to metadata
-    memcpy(key_meta_data->payload, key, keylen);
+    // PRQA S 2840 1 # Caller guarantees key buffer contains keylen bytes (PEM/raw key data)
+    memcpy(&key_meta_data->payload[0], key, keylen);
     
     // Store the key
     hb_res = hb_st_key_store(&key_path[0], key_meta_data);
@@ -317,10 +317,13 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
 // Unified function that can handle both file path and array data
 // For file: pass file_path, leave arrayData=nullptr (default)
 // For array: pass empty string for file_path, set arrayData and arraySize
+// PRQA S 2642 ++
+// 2642 # Default parameters used for optional array processing mode
 uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_path, const EVP_MD *hashFunction,
                       std::vector<uint8_t> &hash_str, 
                       const uint8_t* arrayData = nullptr, 
-                      size_t arraySize = 0) {
+                      size_t arraySize = 0) { 
+    // PRQA S 2642 --
     uint8_t rv = 1;
     
     // Input validation

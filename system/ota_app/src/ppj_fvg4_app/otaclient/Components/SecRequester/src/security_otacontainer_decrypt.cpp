@@ -57,7 +57,6 @@ AesDecryptResult validateInputs(ComponentParameterRef& m_paraRef,
 // ---------------------------------------------------------------------------
 AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
                                          const size_t keylen,
-                                         const int dig_len,
                                          char* key_path,
                                          char* key_name,
                                          hb_key_meta_data*& key_meta_data,
@@ -74,8 +73,8 @@ AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
     Log_Debug(m_paraRef.log) << "Secure storage initialized successfully" << std::endl;
 
     // Store the AES key first
-    Log_Debug(m_paraRef.log) << "Allocating memory for key metadata (" << (sizeof(hb_key_meta_data) + keylen + dig_len) << " bytes)" << std::endl;
-    key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + keylen + dig_len);
+    Log_Debug(m_paraRef.log) << "Allocating memory for key metadata (" << (sizeof(hb_key_meta_data) + keylen) << " bytes)" << std::endl;
+    key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + keylen);
     if (key_meta_data == nullptr) {
         Log_Debug(m_paraRef.log) << "Failed to allocate memory for key metadata" << std::endl;
         hb_st_key_deinit();
@@ -83,7 +82,7 @@ AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
     }
 
     // Setup key metadata for AES key storage
-    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
+    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
     key_meta_data->version = 0xbadbeef;
     key_meta_data->key_src = 0;
     key_meta_data->export_type = 0;
@@ -94,8 +93,12 @@ AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
     key_meta_data->digest_len = 0;
     key_meta_data->store_mode = 0;  // RPMB
 
-    // Copy key data to metadata
-    memcpy(key_meta_data->payload, &aes_ctr_key[0], keylen);
+    // Copy key data to metadata with bounds check
+    if (keylen > sizeof(aes_ctr_key)) {
+        Log_Debug(m_paraRef.log) << "Invalid key length: " << keylen << " > " << sizeof(aes_ctr_key) << std::endl;
+        return AesDecryptResult::E_KEY_INIT_FAIL;
+    }
+    memcpy(&key_meta_data->payload[0], &aes_ctr_key[0], keylen); // PRQA S 2840 # Caller guarantees key buffer contains keylen bytes (PEM/raw key data)
 
     // Store the key
     Log_Debug(m_paraRef.log) << "Storing AES key to secure storage at path: " << key_path << std::endl;
@@ -103,7 +106,7 @@ AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
     if (hb_res < 0) {
         Log_Debug(m_paraRef.log) << "Failed to store AES key, error code: 0x" << std::hex << hb_res << std::endl;
         // Clear sensitive data before freeing
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
         free(key_meta_data);
         hb_st_key_deinit();
         return AesDecryptResult::E_KEY_STORE_FAIL;
@@ -117,7 +120,7 @@ AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
     if (key_id < 0) {
         Log_Debug(m_paraRef.log) << "Failed to import AES key, error code: 0x" << std::hex << key_id << std::endl;
         // Clear sensitive data before freeing
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
         free(key_meta_data);
         hb_st_key_deinit();
         return AesDecryptResult::E_KEY_IMPORT_FAIL;
@@ -136,11 +139,16 @@ AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
                                    const size_t ivlen,
                                    int64_t& key_id,
                                    const size_t keylen,
-                                   const int dig_len,
                                    char* key_path,
                                    hb_key_meta_data* key_meta_data,
                                    struct hb_crypto_st& context,
                                    hb_skcipher_config& cipher_config) {
+    // Guard against null pointer
+    if (key_meta_data == nullptr) {
+        Log_Debug(m_paraRef.log) << "Invalid key_meta_data pointer" << std::endl;
+        return AesDecryptResult::E_INVALID_PARAMETERS;
+    }
+    
     memset(&context, 0, sizeof(context));
     memset(&cipher_config, 0, sizeof(cipher_config));
 
@@ -160,7 +168,7 @@ AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
         hb_st_key_invalidate(key_id);
         hb_st_key_delete(key_path, key_meta_data);
         // Clear sensitive data before freeing
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
         free(key_meta_data);
         hb_st_key_deinit();
         return AesDecryptResult::E_SKCIPHER_INIT_FAIL;
@@ -177,11 +185,16 @@ AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
 AesDecryptResult initHashContext(ComponentParameterRef& m_paraRef,
                                         int64_t& key_id,
                                         const size_t keylen,
-                                        const int dig_len,
                                         char* key_path,
                                         hb_key_meta_data* key_meta_data,
                                         struct hb_crypto_st& context,
                                         EVP_MD_CTX*& hash_context) {
+    // Guard against null pointer
+    if (key_meta_data == nullptr) {
+        Log_Debug(m_paraRef.log) << "Invalid key_meta_data pointer" << std::endl;
+        return AesDecryptResult::E_INVALID_PARAMETERS;
+    }
+    
     // Initialize OpenSSL hash context for decrypted data
     hash_context = EVP_MD_CTX_new();
     if (hash_context == nullptr) {
@@ -189,7 +202,7 @@ AesDecryptResult initHashContext(ComponentParameterRef& m_paraRef,
         hb_skcipher_destroy(&context);
         hb_st_key_invalidate(key_id);
         hb_st_key_delete(key_path, key_meta_data);
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
         free(key_meta_data);
         hb_st_key_deinit();
         return AesDecryptResult::E_HASH_INIT_FAIL;
@@ -202,7 +215,7 @@ AesDecryptResult initHashContext(ComponentParameterRef& m_paraRef,
         hb_skcipher_destroy(&context);
         hb_st_key_invalidate(key_id);
         hb_st_key_delete(key_path, key_meta_data);
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
         free(key_meta_data);
         hb_st_key_deinit();
         return AesDecryptResult::E_HASH_INIT_FAIL;
@@ -324,7 +337,7 @@ AesDecryptResult finalizeAndVerifyHash(ComponentParameterRef& m_paraRef,
                                               EVP_MD_CTX* hash_context,
                                               const uint8_t* expected_hash) {
     // Finalize hash computation
-    uint8_t computed_hash[32];
+    uint8_t computed_hash[32] = {0};  // SHA-256 produces a 32-byte hash
     unsigned int hash_len = 0;
 
     Log_Debug(m_paraRef.log) << "Finalizing hash computation" << std::endl;
@@ -380,9 +393,8 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
     hb_key_meta_data *key_meta_data = nullptr;
     char key_path[] = "/storage/secure/temp_aes_decrypt_file_key";
     char key_name[] = "temp_aes_decrypt_file_key";
-    const int dig_len = 0;
 
-    result = initAndImportKey(m_paraRef, keylen, dig_len, &key_path[0], &key_name[0], key_meta_data, key_id);
+    result = initAndImportKey(m_paraRef, keylen, &key_path[0], &key_name[0], key_meta_data, key_id);
     if (result != AesDecryptResult::E_SUCCESS) {
         return result;
     }
@@ -391,14 +403,14 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
     struct hb_crypto_st context;
     hb_skcipher_config cipher_config;
 
-    result = initCipher(m_paraRef, aes_iv, ivlen, key_id, keylen, dig_len, &key_path[0], key_meta_data, context, cipher_config);
+    result = initCipher(m_paraRef, aes_iv, ivlen, key_id, keylen, &key_path[0], key_meta_data, context, cipher_config);
     if (result != AesDecryptResult::E_SUCCESS) {
         return result;
     }
 
     // Phase 4: Initialize OpenSSL hash context
     EVP_MD_CTX *hash_context = nullptr;
-    result = initHashContext(m_paraRef, key_id, keylen, dig_len, &key_path[0], key_meta_data, context, hash_context);
+    result = initHashContext(m_paraRef, key_id, keylen, &key_path[0], key_meta_data, context, hash_context);
     if (result != AesDecryptResult::E_SUCCESS) {
         return result;
     }
@@ -423,7 +435,7 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
         hb_skcipher_destroy(&context);
         hb_st_key_invalidate(key_id);
         hb_st_key_delete(&key_path[0], key_meta_data);
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
         free(key_meta_data);
         hb_st_key_deinit();
         return AesDecryptResult::E_INVALID_PARAMETERS;
@@ -452,7 +464,7 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
     hb_st_key_delete(&key_path[0], key_meta_data);
 
     // Clear sensitive data before freeing
-    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + dig_len);
+    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
     free(key_meta_data);
     hb_st_key_deinit();
 
