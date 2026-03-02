@@ -62,7 +62,7 @@ OPTIONS:
 EXAMPLES: where input/img_packages.tar.gz
     And is side we have 
     -input/img_packages/HSM_FW.img                        input/img_packages/MCU_J6B_MPC4_2B_B0_V1.0_nose.img  input/img_packages/bsw.img           input/img_packages/optee.img
-    -input/img_packages/HSM_FW_L0.img                     input/img_packages/SBL.img                           input/img_packages/calib.img         input/img_packages/spl.img
+    -input/img_packages/HSM_FW_L0.img                     input/img_packages/SBL.img                           input/img_packages/spl.img
     -input/img_packages/IVF.img                           input/img_packages/SBL_nose.img                      input/img_packages/fpt.img           input/img_packages/spl_nose.img
     -input/img_packages/IVF_L0.img                        input/img_packages/SBL_ohp.img                       input/img_packages/fpt_L0.img        input/img_packages/system.img
     -input/img_packages/IVF_nose.img                      input/img_packages/acore_cfg.img                     input/img_packages/fpt_nose.img      input/img_packages/system_verity.img

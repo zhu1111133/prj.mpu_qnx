@@ -42,7 +42,7 @@
 	"ota": "ota_common",
 	"log": "log_common",
 	"userdata": "userdata_common",
-	"calib": "calib_common",
+	"calib_static": "calib_static_common",
 	"dataset": "dataset_common",	
 	"reserved": "reserved_common"
 }
