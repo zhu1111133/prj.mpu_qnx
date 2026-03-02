@@ -6,7 +6,7 @@
       <SHORT-NAME>AllFiles</SHORT-NAME>
       <FILES>
         <FILE MIME-TYPE="application/x-asam.odx.odx-f">ECUHWNUM.odx-f</FILE>
-        <FILE MIME-TYPE="binary/octet-stream">update.zip</FILE>
+        <FILE MIME-TYPE="binary/octet-stream">update.bin</FILE>
       </FILES>
     </ABLOCK>
   </ABLOCKS>

@@ -8,11 +8,11 @@ class pdx:
     def __init__(self):
         pass
 
-    def generate(self, configValuePathFile, inputPath, indexXmlFile, odxXmlFile):
-        print(f"Generating PDX files from {inputPath} using config {configValuePathFile}")
+    def generate(self, configValuePathFile, odxFilePath, indexXmlFile, odxXmlFile):
+        print(f"Generating PDX files from {odxFilePath} using config {configValuePathFile}")
 
-        #find the OTA package file with the .zip extension from the inputPath
-        ota_zip_path = self.findOtaPackage(inputPath)
+        #find the OTA package file with the .zip extension from the odxFilePath
+        ota_zip_path = self.findOtaPackage(odxFilePath)
 
         # calculate sha256 checksum of the ota_zip_path
         checksumValue = checksum.sha256(ota_zip_path)
@@ -22,27 +22,27 @@ class pdx:
         total_uncomp, total_comp = self.getZipSizes(ota_zip_path)
 
         # parse the xml configuration file
-        configData = parseXml(configValuePathFile, checksumValue, total_comp, total_uncomp, inputPath)
-        configData.parseIndexFile(inputPath + '/' + indexXmlFile)
-        configData.parseOdxFile(inputPath + '/' + odxXmlFile)
+        configData = parseXml(configValuePathFile, checksumValue, total_comp, total_uncomp, odxFilePath)
+        configData.getObjectInstance().parseIndexFile(indexXmlFile)
+        configData.getObjectInstance().parseOdxFile(odxXmlFile)
 
-    def findOtaPackage(self, inputPath):
+    def findOtaPackage(self, odxFilePath):
         # Implementation for finding OTA package
         try:
-            entries = os.listdir(inputPath)
+            entries = os.listdir(odxFilePath)
         except FileNotFoundError:
-            raise FileNotFoundError(f"Input path not found: {inputPath}")
+            raise FileNotFoundError(f"Input path not found: {odxFilePath}")
         except NotADirectoryError:
-            raise NotADirectoryError(f"Input path is not a directory: {inputPath}")
+            raise NotADirectoryError(f"Input path is not a directory: {odxFilePath}")
 
         zip_files = [
-            os.path.join(inputPath, name)
+            os.path.join(odxFilePath, name)
             for name in entries
-            if name.lower().endswith(".zip") and os.path.isfile(os.path.join(inputPath, name))
+            if name.lower().endswith(".zip") and os.path.isfile(os.path.join(odxFilePath, name))
         ]
 
         if not zip_files:
-            raise FileNotFoundError(f"No .zip OTA package found in: {inputPath}")
+            raise FileNotFoundError(f"No .zip OTA package found in: {odxFilePath}")
         if len(zip_files) > 1:
             raise RuntimeError(
                 "Multiple .zip files found; expecting exactly one:\n" + "\n".join(zip_files)
@@ -63,21 +63,24 @@ class pdx:
                     continue
                 # print(f"{info.filename}: uncompressed={info.file_size} bytes, compressed={info.compress_size} bytes")
             total_uncomp = sum(i.file_size for i in z.infolist() if not i.is_dir())
-            total_comp = sum(i.compress_size for i in z.infolist() if not i.is_dir())
+            # total_comp = sum(i.compress_size for i in z.infolist() if not i.is_dir())
             print(f"TOTAL: uncompressed={total_uncomp} bytes, compressed={total_comp} bytes")
 
-        return total_uncomp, total_comp
+        # customer requires to export the compres size on window
+        total_comp_explorer = os.path.getsize(zip_path)
+
+        return total_uncomp, total_comp_explorer
     
 if __name__ == "__main__":
     if len(sys.argv) != 5:
-        print("Usage: pdx.py <configValuePathFile> <inputPath> <indexXmlFile> <odxXmlFile>")
+        print("Usage: pdx.py <configValuePathFile> <odxFilePath> <indexXmlFile> <odxXmlFile>")
         sys.exit(1)
 
     configValuePathFile = sys.argv[1]
-    inputPath = sys.argv[2]
+    odxFilePath = sys.argv[2]
     indexXmlFile = sys.argv[3]
     odxXmlFile = sys.argv[4]
 
     pdx_generator = pdx()
-    pdx_generator.generate(configValuePathFile, inputPath, indexXmlFile, odxXmlFile)
+    pdx_generator.generate(configValuePathFile, odxFilePath, indexXmlFile, odxXmlFile)
 

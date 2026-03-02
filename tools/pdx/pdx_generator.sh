@@ -3,7 +3,6 @@ projectVariant="$1"
 pdxToolInputFolder="input"
 pdxToolOutputFolder="output"
 indexTemplateFileName="index"
-odxTemplateFileName="ECUHWNUM"
 #get the current working directory
 currentWorkingDirectory=$(pwd)
 
@@ -14,15 +13,16 @@ if [ -z "$projectVariant" ]; then
 fi
 
 case "$projectVariant" in
-  "L42P") configValuePathFile="cfg/config_values_L42P.txt" ;;
-  "PK2C") configValuePathFile="cfg/config_values_PK2C.txt" ;;
+  "L42P") configValuePathFile="cfg/config_values_DFL_L42P.txt" ;;
+  "PK2C") configValuePathFile="cfg/config_values_DFL_PK2C.txt" ;;
 esac
 
-# extract OTA_PACKAGE_PATH, OTA_PACKAGE_NAME, OTA_PACKAGE_FULL_PATH and DID_F012_OperationalReference from the config values file
+# extract OTA_PACKAGE_PATH, OTA_PACKAGE_NAME, OTA_PACKAGE_FULL_PATH and DID_F012_OperationalReference, PDX_FORMAT from the config values file
 OTA_PACKAGE_PATH=$(grep -oP '(?<=^OTA_PACKAGE_PATH=).+' "$configValuePathFile")
 OTA_PACKAGE_NAME=$(grep -oP '(?<=^OTA_PACKAGE_NAME=).+' "$configValuePathFile")
 OTA_PACKAGE_FULL_PATH="$OTA_PACKAGE_PATH/$OTA_PACKAGE_NAME"
 PDX_NAME=$(grep -oP '(?<=^DID_F012_OperationalReference=).+' "$configValuePathFile")
+PDX_PROJECT_FORMAT=$(grep -oP '(?<=^PDX_FORMAT=).+' "$configValuePathFile")
 #echo "$OTA_PACKAGE_FULL_PATH"
 
 # copy the OTA package to the pdx tool input folder
@@ -41,20 +41,12 @@ if ! rm -rf "$pdxToolInputFolder"/*; then
 fi
 echo "Cleaned input folder: $pdxToolInputFolder"
 
-# copy the OTA package to the pdx tool input folder (fail-fast)
-echo "Copying OTA package to $pdxToolInputFolder ..."
-if [ ! -f "$OTA_PACKAGE_FULL_PATH" ]; then
-  echo "Error: OTA package not found: $OTA_PACKAGE_FULL_PATH" >&2
-  exit 1
-fi
-if ! cp -- "$OTA_PACKAGE_FULL_PATH" "$pdxToolInputFolder"; then
-  echo "Error: Failed to copy OTA package to $pdxToolInputFolder" >&2
-  exit 1
-fi
-echo "Copied $OTA_PACKAGE_FULL_PATH to $pdxToolInputFolder"
-
 #copy all the template files from template folder to the pdx tool input folder
-templateFilePath="template/"
+case "$PDX_PROJECT_FORMAT" in
+  "NISSAN") templateFilePath="template/nissan" ; odxFilePath="$pdxToolInputFolder" ; odxTemplateFileName="ECUHWNUM" ;;
+  "DFL") templateFilePath="template/dfl" ; odxFilePath="$pdxToolInputFolder/ODX_Data" ; odxTemplateFileName="ECUname";
+esac
+
 echo "Copying template files to $pdxToolInputFolder ..."
 set -- "$templateFilePath"/*
 if [ -e "$1" ]; then
@@ -67,19 +59,31 @@ else
   echo "Warning: No template files found in $templateFilePath" >&2
 fi
 
+# copy the OTA package to the pdx tool input folder (fail-fast)
+echo "Copying OTA package to $odxFilePath ..."
+if [ ! -f "$OTA_PACKAGE_FULL_PATH" ]; then
+  echo "Error: OTA package not found: $OTA_PACKAGE_FULL_PATH" >&2
+  exit 1
+fi
+if ! cp -- "$OTA_PACKAGE_FULL_PATH" "$odxFilePath/$OTA_PACKAGE_NAME"; then
+  echo "Error: Failed to copy OTA package to $odxFilePath" >&2
+  exit 1
+fi
+echo "Copied $OTA_PACKAGE_FULL_PATH to $odxFilePath"
+
 # change the format odx-f to xml file
-mv "$pdxToolInputFolder/$odxTemplateFileName.odx-f" "$pdxToolInputFolder/$odxTemplateFileName.xml"
+mv "$odxFilePath/$odxTemplateFileName.odx-f" "$odxFilePath/$odxTemplateFileName.xml"
 
 # call the pdx generator tool
 echo "Running pdx generator ..."
 pdxGeneratorToolPath="api/pdx.py"
-if ! python3 "$pdxGeneratorToolPath" "$configValuePathFile" "$pdxToolInputFolder" "$indexTemplateFileName.xml" "$odxTemplateFileName.xml"; then
+if ! python3 "$pdxGeneratorToolPath" "$configValuePathFile" "$odxFilePath" "$pdxToolInputFolder/$indexTemplateFileName.xml" "$odxFilePath/$odxTemplateFileName.xml"; then
   echo "Error: PDX generation failed" >&2
   exit 1
 fi
 
 # clean up the old xml of odf file in the input folder
-rm "$pdxToolInputFolder/$odxTemplateFileName.xml"
+rm "$odxFilePath/$odxTemplateFileName.xml"
 
 # get the output pdx file name from config values file
 outputPdxFileName=$(grep -oP '(?<=^DID_F012_OperationalReference=).+' "$configValuePathFile")
@@ -96,12 +100,22 @@ if ! rm -rf "$pdxToolOutputFolder"/*; then
   exit 1
 fi
 echo "Cleaned output folder: $pdxToolOutputFolder"
+
+# change the ota package format file from .zip to .bin
+cp "$odxFilePath/$OTA_PACKAGE_NAME" "$odxFilePath/${OTA_PACKAGE_NAME%.zip}.bin"
+
+#clean up the old ota package .zip file
+rm "$odxFilePath/$OTA_PACKAGE_NAME"
+
 # zip the contents of the input folder
 echo "Creating output PDX file: $pdxToolOutputFolder ..."
-if ! zip -j -r "$pdxToolInputFolder/$PDX_NAME.zip" "$pdxToolInputFolder"/*; then
+cd "$pdxToolInputFolder" || exit 1
+if ! zip -r "$PDX_NAME.zip" ./*; then
   echo "Error: Failed to create output PDX file: $pdxToolOutputFolder" >&2
   exit 1
 fi
+# back to root folder
+cd ..
 
 # move and rename the zip file to output folder with .pdx extension
 cp "$pdxToolInputFolder/$PDX_NAME.zip" "$pdxToolOutputFolder/$PDX_NAME.pdx"

@@ -96,8 +96,8 @@
               <LONG-NAME />
               <SIZE-LENGTH>32</SIZE-LENGTH>
               <ADDRESS-LENGTH>32</ADDRESS-LENGTH>
-              <DATAFORMAT SELECTION="ZIP" />
-              <DATAFILE LATEBOUND-DATAFILE="false">update.zip</DATAFILE>
+              <DATAFORMAT SELECTION="BINARY" />
+              <DATAFILE LATEBOUND-DATAFILE="false">update.bin</DATAFILE>
             </FLASHDATA>
           </FLASHDATAS>
         </MEM>
