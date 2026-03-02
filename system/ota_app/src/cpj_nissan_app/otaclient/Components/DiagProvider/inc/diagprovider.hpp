@@ -70,6 +70,7 @@ public:
         Promise<RID_02A0_FotaStatus_StartAck>,
         Promise<RID_02A2_SwitchAbBank_StartAck>,
         Promise<RID_FF06_SelfCheck_StartAck>,
+        Promise<DID_F0A0_FotaStatusReadAck>,
         Promise<void>>;  /// using ara::core::Variant
 
     /// Explicit parameterized constructor
@@ -97,14 +98,18 @@ public:
     UDS_37_RequestingtoExitDownloadingModeAck handlerDiagRequestingtoExitDownloadingMode(UInt64 size) const;
 
     Future<RID_DD03_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
+    Future<RID_DD03_VersionInstallationStartAck> STMdiagVersionInstallation(const Vector<UInt8> &payload);
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
+    Future<DID_F0A0_FotaStatusReadAck> f_diagF0A0Read();
 
     void diagVersionInstallationRes(const Message& msg);
+    void STMdiagVersionInstallationRes(const Message &msg);
     void diagSecuritySignatureVerifyRes(Message& msg);
 
     void resetTransferDataCounter();
     void diagInstallationProgressandResultObtainingInd(Message& msg);
+    void diagF0A0ReadCallback(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
 
@@ -118,7 +123,7 @@ public:
     void diag_RID_C002_Res(const Message& msg);
 
     Future<RID_02A0_FotaStatus_StartAck> diagRid02A0FotaStatusStart(const Vector<UInt8>& payload);
-    void diagRid02A0FotaStatusRes(const Message& msg);
+    void diagRid02A0FotaStatus02Res(const Message& msg);
 
     Future<RID_02A2_SwitchAbBank_StartAck> diagRid02A2SwitchAbBankStart(const Vector<UInt8>& payload);
     void diagRid02A2SwitchAbBankRes(const Message& msg);
@@ -127,6 +132,10 @@ public:
     void diagRidFF06SelfCheckRes(const Message& msg);
 
     UInt8 getInstallProgress() const;
+
+    void kDiagUpgradeStartCallback(const Message& msg);
+    enum class SrcReqType : UInt8 {RID_DD03, RID_C001, RID_02A0_02};
+    std::map<SeqId, SrcReqType> seqidToSrcReqMap{};
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
@@ -157,6 +166,8 @@ private:
 
     DiagGetResultInd::DiagGetResultDef m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     UInt8 m_installProgress{0};
+
+    DiagFOTAStatus::DiagFOTAStatusDef m_DiagProviderFOTAStatus{DiagFOTAStatus::DiagFOTAStatusDef::kIdle};
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};

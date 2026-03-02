@@ -399,6 +399,17 @@ public:
 private:
 };
 
+class STMDiagUpgradeStartRes : public MessageDiag
+{
+public:
+    STMDiagUpgradeStartRes()
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kStmEnterUpdateMode)}
+    {
+    }
+
+private:
+};
+
 class DiagGetResultInd : public MessageDiag
 {
 public:
@@ -463,6 +474,77 @@ public:
 private:
     DiagGetResultDef m_installStatus{DiagGetResultDef::kInvalid};
     UInt8 m_installProgress{0xFF};
+};
+
+class DiagFOTAStatus  : public MessageDiag
+{
+public:
+    using DiagFOTAStatusDef = enum class DiagFOTAStatusDef : UInt8  /// install status
+    {
+        kIdle = 0x00,
+        kInstallationInProgress = 0x01,
+        kCopyingInProgress = 0x02,
+        kVehicleConditionCheckInProgress = 0x03,
+        kReadyForActivation = 0x04,
+        kSwitchInProgress = 0x05,
+        kRebootInProgress = 0x06,
+        kComponentVersionCheckInProgress = 0x07,
+        kConfigurationInstallInProgress = 0x0A,
+        kActivationComplete = 0x0B,
+        kErrorDetected = 0x80,
+        kCancelInProgress = 0x81,
+        kUpdateErrorDetected = 0x82,
+        kRollBackInProgress = 0x83,
+        kRollbackComplete = 0x84
+    };
+    DiagFOTAStatus(DiagFOTAStatusDef FOTAStatus)
+        : MessageDiag{MessageInfo(MsgType::kEvtInd, MsgId::kGetFOTAStatus)}
+        , m_FOTAStatus{FOTAStatus}
+    {
+    }
+    static String str(DiagFOTAStatusDef result)
+    {
+        std::stringstream out;
+        /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
+        static Map<DiagFOTAStatusDef, String> resultStrMap{
+            {DiagFOTAStatusDef::kIdle                           , "kIdle"                           },
+            {DiagFOTAStatusDef::kInstallationInProgress         , "kInstallationInProgress"         },
+            {DiagFOTAStatusDef::kCopyingInProgress              , "kCopyingInProgress"              },
+            {DiagFOTAStatusDef::kVehicleConditionCheckInProgress, "kVehicleConditionCheckInProgress"},
+            {DiagFOTAStatusDef::kReadyForActivation             , "kReadyForActivation"             },
+            {DiagFOTAStatusDef::kSwitchInProgress               , "kSwitchInProgress"               },
+            {DiagFOTAStatusDef::kRebootInProgress               , "kRebootInProgress"               },
+            {DiagFOTAStatusDef::kComponentVersionCheckInProgress, "kComponentVersionCheckInProgress"},
+            {DiagFOTAStatusDef::kConfigurationInstallInProgress , "kConfigurationInstallInProgress" },
+            {DiagFOTAStatusDef::kActivationComplete             , "kActivationComplete"             },
+            {DiagFOTAStatusDef::kErrorDetected                  , "kErrorDetected"                  },
+            {DiagFOTAStatusDef::kCancelInProgress               , "kCancelInProgress"               },
+            {DiagFOTAStatusDef::kUpdateErrorDetected            , "kUpdateErrorDetected"            },
+            {DiagFOTAStatusDef::kRollBackInProgress             , "kRollBackInProgress"             },
+            {DiagFOTAStatusDef::kRollbackComplete               , "kRollbackComplete"               },
+        };
+
+        if (resultStrMap.count(result) != 0) {
+            out << resultStrMap[result];
+        }
+        else {
+            out << "need defined in " << __builtin_FILE();
+        }
+        /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
+        return out.str();
+    }
+
+    DiagFOTAStatusDef getFOTAStatus() const
+    {
+        return m_FOTAStatus;
+    }
+    void setFOTAStatus(DiagFOTAStatusDef FOTAStatus)
+    {
+        DiagFOTAStatus::m_FOTAStatus = FOTAStatus;
+    }
+
+private:
+    DiagFOTAStatusDef m_FOTAStatus{DiagFOTAStatusDef::kIdle};
 };
 
 class DiagVerifyReq : public MessageDiag
