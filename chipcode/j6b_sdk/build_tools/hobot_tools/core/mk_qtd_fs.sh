@@ -7,15 +7,15 @@ PARTITION_SIZE=$3
 echo "Partition size is $PARTITION_SIZE"
 echo "Build type is $RB_BUILD_TYPE"
 
-#if [ "$RB_BUILD_TYPE" = "release" ]; then
-#	echo "Build type is release: forcing QTD enabled"
-#	QTD_ENABLE="yes"
-#elif [ "$RB_BUILD_TYPE" = "debug" ]; then
-#	echo "Build type is debug: forcing QTD disabled"
-#	QTD_ENABLE="no"
-#else
-#	echo "Warning: BUILD_TYPE='${RB_BUILD_TYPE}' is unrecognised, falling back to QTD_ENABLE='${QTD_ENABLE}'"
-#fi
+if [ "$RB_BUILD_TYPE" = "release" ]; then
+	echo "Build type is release: forcing QTD enabled"
+	QTD_ENABLE="yes"
+elif [ "$RB_BUILD_TYPE" = "debug" ]; then
+	echo "Build type is debug: forcing QTD disabled"
+	QTD_ENABLE="no"
+else
+	echo "Warning: BUILD_TYPE='${RB_BUILD_TYPE}' is unrecognised, falling back to QTD_ENABLE='${QTD_ENABLE}'"
+fi
 
 if [ "$QTD_ENABLE" = "yes" ]; then
 	echo "******QTD enable*******"
