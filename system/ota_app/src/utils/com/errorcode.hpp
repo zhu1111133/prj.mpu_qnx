@@ -35,7 +35,7 @@ namespace com
 enum class ErrorCode : std::uint16_t
 {
     // UCMErrorDomainErrc, keep these error code match with ucm-aap-vpkgmanager ucmerrordomain_error_domain.h
-   Ok = 0x0000,
+    Ok = 0x0000,
     InsufficientMemory = 1,
     IncorrectBlock = 2,
     IncorrectSize = 3,

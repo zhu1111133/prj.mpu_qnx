@@ -397,7 +397,6 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     const DiagRequestDownloadReq* const diagRequestDownloadReq = dynamic_cast<DiagRequestDownloadReq*>(&msg);
     if (diagRequestDownloadReq == nullptr) {
         Log_Error(m_paraRef.log) << "not DiagRequestDownloadReq message";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::WrongMessageType));
         auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
         msgPtr->setErrCode(ErrorCode::WrongMessageType);
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
@@ -408,7 +407,6 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     String destDir{fileGetDir(filePath)};
     if (filePath.empty()) {
         Log_Error(m_paraRef.log) << "file path is empty";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::FilePathInvalid));
         auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
         msgPtr->setErrCode(ErrorCode::FilePathInvalid);
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
@@ -430,7 +428,6 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
         }
         else {
             Log_Error(m_paraRef.log) << "Can't create Folder";
-            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestDownload), ErrorCode::CreateFolderFailed));
             auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
             msgPtr->setErrCode(ErrorCode::CreateFolderFailed);
             m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
@@ -449,7 +446,6 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
      }
 
     if (bError) {
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::FileNotOpen));
         auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
         msgPtr->setErrCode(ErrorCode::FileNotOpen);
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
