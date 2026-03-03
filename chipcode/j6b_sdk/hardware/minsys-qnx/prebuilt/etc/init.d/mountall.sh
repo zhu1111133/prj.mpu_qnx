@@ -58,7 +58,7 @@ function mount_part
 	if [ -e /dev/$dev_name ]; then
 		if [ "$2" != "qtd" ]; then
         if [ "$mount_part_name" == "calib" ]; then
-            mount -t qnx6 -o ro,noatime /dev/$dev_name /calib
+            mount -t qnx6 -o ro,noatime /dev/$dev_name /calib # Hardcoding mount point to calib, since intrinsic calib is using this mount point
         else
             mount -t qnx6 -o noatime /dev/$dev_name /$mount_part_name
         fi

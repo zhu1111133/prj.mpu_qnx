@@ -315,7 +315,7 @@ fastboot_flash_static() {
 	echo "this will flash static configuration image"
 	fastboot oem interface:blk
 
-	fastboot flash -S 32M calib_static "${img_dir}/static.img"
+	fastboot flash -S 32M calib_static "${img_dir}/static_2b.img"
 }
 
 mode_disk=" "
