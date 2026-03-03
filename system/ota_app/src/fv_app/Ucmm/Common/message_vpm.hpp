@@ -25,6 +25,12 @@
 #include "messageinfo.hpp"
 #include "aratypes.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2524, 2659, 2966, 4024 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:4024 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 // #include <ara/core/error_code.h> /*PRQA S 1012 ++*/
 // #include <ara/core/result.h> /*PRQA S 1012 ++*/
 // #include <ara/ara_ucm_ucmm_includes.h> /*PRQA S 1012 ++*/

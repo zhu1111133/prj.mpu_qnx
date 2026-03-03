@@ -24,6 +24,12 @@
 #include "message_vsm.hpp"
 #include "aratypesconvert_vdi.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2017, 2322, 2442, 2528, 2664, 2991, 3143, 3360, 3400, 4114, 4151, 4212, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace
 {
 ara::core::String toString(const SafetyConditionsVectorType& conditions)

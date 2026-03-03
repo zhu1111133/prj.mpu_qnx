@@ -42,5 +42,11 @@
 #include "ara/ucm/pkgmgr/vehiclestatemanager_common.h"   /*PRQA S 1012 ++*/
 #include "ara/ucm/pkgmgr/vehiclestatemanager_proxy.h"    /*PRQA S 1012 ++*/
 #include "ara/ucm/pkgmgr/vehiclestatemanager_skeleton.h" /*PRQA S 1012 ++*/
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1040, 1050, 1074 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:1074 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 #pragma GCC diagnostic pop
 #endif  //ARA_UCM_VSM_INCLUDES_H

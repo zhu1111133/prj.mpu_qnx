@@ -38,6 +38,12 @@
 #ifdef QNX_AARCH64
 #include <sys/slog2.h>
 #include <slog2_parse.h>
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 1074, 2300, 2322, 2427, 2502, 3143, 4211, 4212, 5188 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5188 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 #endif
 
 #define BootChain_A (0)

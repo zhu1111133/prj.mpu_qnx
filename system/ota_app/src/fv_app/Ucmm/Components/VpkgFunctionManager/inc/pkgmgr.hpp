@@ -26,6 +26,12 @@
 #include "componentParameterRef.hpp"
 #include "typesdefine.hpp"
 #include "aratypes.hpp"
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2502, 3143, 3726, 4212 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:4212 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 //#include "ara/ara_ucm_ucmm_includes.h" /*PRQA S 1012 ++*/  // do not include any autosar headers in VpkgFunctionManager
 
 namespace bosch

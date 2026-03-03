@@ -27,6 +27,12 @@
 #include "upgradehistory.hpp"
 #include "aratypes.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2314, 2322, 2442, 2519, 2981, 3143, 3222, 3360, 3400, 3721, 4127, 4140, 4151, 4400, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

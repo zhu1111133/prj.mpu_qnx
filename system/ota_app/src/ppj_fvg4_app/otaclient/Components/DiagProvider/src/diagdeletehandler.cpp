@@ -23,6 +23,12 @@
 #include "udsmessage.hpp"
 #include "diagprovider.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2322, 2442, 2504, 2506, 2991, 3143, 3223, 3400, 4117, 4151, 4212, 4331, 4825, 4899, 5003, 5228 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5228 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

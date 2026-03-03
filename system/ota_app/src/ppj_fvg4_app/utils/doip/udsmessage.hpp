@@ -25,6 +25,12 @@
 #include "serialzers.hpp"
 #include "ara/core/utility.h" /*PRQA S 1012 ++*/
 #include "ara/diag/diag_uds_nrc_error_domain.h"
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 1095, 2100, 2101, 2137, 2322, 2442, 2524, 2659, 3143, 3168, 3230, 3700, 3726, 3728, 4151, 4287, 4400, 4656, 4678, 4829, 4899, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

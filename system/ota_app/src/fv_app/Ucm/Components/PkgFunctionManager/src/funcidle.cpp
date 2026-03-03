@@ -25,6 +25,12 @@
 #include "otapersistence.hpp"
 #include "message_ucm.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2322, 4212 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:4212 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

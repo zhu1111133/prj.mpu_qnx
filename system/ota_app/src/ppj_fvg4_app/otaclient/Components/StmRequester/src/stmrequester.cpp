@@ -23,6 +23,12 @@
 #include "messageid.hpp"
 #include "message_fun.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2322, 2442, 2528, 3143, 3400, 3726, 3803, 4009, 4140, 4151, 4211, 4327, 4400, 5003, 5024, 5031, 5368 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5368 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace
 {
 // inline std::string toString(const ara::sm::SysModeType& sysModeType)

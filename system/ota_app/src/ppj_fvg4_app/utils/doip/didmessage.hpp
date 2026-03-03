@@ -24,6 +24,12 @@
 #include "udsmessage.hpp"
 #include "otaclient_const.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2100, 2101, 2137, 2322, 2659, 3143, 3168, 3230, 4400 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:4400 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

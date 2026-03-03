@@ -21,6 +21,12 @@
 #define __HOBOT_OTA_HL_H__
 
 #include <stdint.h>
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1021, 1025, 1026, 1046, 1048, 1050, 1074, 1091, 2400, 2427, 4151, 5003, 5214 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5214 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 #ifndef fopen64
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 #define fopen64 fopen

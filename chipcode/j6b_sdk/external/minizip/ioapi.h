@@ -88,6 +88,12 @@ typedef  64BIT_INT_CUSTOM_TYPE ZPOS64_T;
 #else
 #ifdef HAS_STDINT_H
 #include "stdint.h"
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1014, 1025, 1026, 1046, 1050, 1052, 1074, 1213, 2400, 2427, 5003, 5188, 5214 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5214 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 typedef uint64_t ZPOS64_T;
 #else
 

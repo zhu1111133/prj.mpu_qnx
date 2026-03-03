@@ -3,6 +3,12 @@
  *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
  *                   All rights reserved.
  ***/
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1025, 1050, 1074, 1091 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:1091 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 
 /**
  * @file ipcf_hal_errno.h

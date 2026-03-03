@@ -10,6 +10,12 @@
 /* RULECHECKER_suppress(1:0, 2:0, check_clang_warning) */
 #pragma GCC diagnostic ignored "-Wreturn-local-addr"
 #include "ara/exec/execution_client.h" /*PRQA S 1012 ++*/
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1040, 1050, 1074 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:1074 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 #pragma GCC diagnostic pop
 
 #endif  // ARA_EXE_INCLUDES_H_

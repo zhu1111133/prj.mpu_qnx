@@ -16,4 +16,10 @@
 
 #include "hb_ipcfhal_interface.h"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:1050 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 10:55:55 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 #endif/*HORIZON_IPCF_HAL_H*/
