@@ -13,7 +13,7 @@
   "CLEANUP_ON_CREATE": "true",
   "INPUT_FILE_MATCHING_PATTERNS": ".std_tools_config/sca/coverity/file_matching_patterns.txt",
   "BLACKLIST_PATTERN": ".std_tools_config/sca/coverity/find_includes_blacklist.txt",
-  "TRANSLATION_UNITS_BLACKLIST": [".*/.conan2/.*",".*/build/.*"],
+  "TRANSLATION_UNITS_BLACKLIST": [".*/.conan2/.*",".*/build/.*",".*/system/ota_app/3rdparty/.*"],
   "COV_EXPORT_BLACKLIST": "\".*build/.*|.*.conan2/.*\"",
   "COVERITY_WITH_NATIVE_HTML_REPORT": true,
   "INCLUDE_TRIAGE_HISTORY": "true",
@@ -39,6 +39,24 @@
       ],
       "COVERITY_COMMIT_STREAM": "cpj_nissan",
       "COVERITY_PROJECT_PATH": "./build/cpj_nissan/coverity"
+    },
+  "cpj_nissan_pk2c": {
+      "COMPILE_COMMANDS_JSON": "./build/cpj_nissan_pk2c/compile_commands_combined.json",
+      "USE_COMPILE_COMMANDS_JSON": "true",
+      "COMPILER_LIST": [
+        "--compiler qcc --comptype qnxcc --template"
+      ],
+      "COVERITY_COMMIT_STREAM": "cpj_nissan_pk2c",
+      "COVERITY_PROJECT_PATH": "./build/cpj_nissan_pk2c/coverity"
+    },
+  "cpj_nissan_l42p": {
+      "COMPILE_COMMANDS_JSON": "./build/cpj_nissan_l42p/compile_commands_combined.json",
+      "USE_COMPILE_COMMANDS_JSON": "true",
+      "COMPILER_LIST": [
+        "--compiler qcc --comptype qnxcc --template"
+      ],
+      "COVERITY_COMMIT_STREAM": "cpj_nissan_l42p",
+      "COVERITY_PROJECT_PATH": "./build/cpj_nissan_l42p/coverity"
     },
   "cpj_gwm": {
       "COMPILE_COMMANDS_JSON": "./build/cpj_gwm/compile_commands_combined.json",
