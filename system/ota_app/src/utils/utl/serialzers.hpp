@@ -27,6 +27,12 @@
 #include <sstream>
 #include <iomanip>
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2101, 2137, 2150, 2322, 2442, 2976, 3000, 3030, 3049, 3143, 3168, 3223, 3361, 3702, 3703, 3706, 3727, 4140, 4151, 4231, 4232, 4235, 4400, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

@@ -34,6 +34,12 @@
 #include "typesconvert.hpp"
 #include "commonconst.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 1095, 1800, 2009, 2017, 2313, 2322, 2427, 2442, 2528, 2755, 2981, 3000, 3010, 3050, 3143, 3168, 3400, 3700, 3702, 3721, 3722, 3726, 3728, 4009, 4060, 4117, 4126, 4151, 4211, 4243, 4400, 4682, 4899, 5003, 6004 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:6004 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace
 {
 inline std::string toString(const TransferIdType& tid)

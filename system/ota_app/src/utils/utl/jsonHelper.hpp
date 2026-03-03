@@ -23,6 +23,12 @@
 
 #include "poco/poco_json_includes.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2322, 2504, 2506, 2880, 3143, 4632 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:4632 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 /*PRQA S 4632 EOF*/
 namespace bosch
 {

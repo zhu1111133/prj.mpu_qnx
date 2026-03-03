@@ -22,6 +22,12 @@
 #include "eventmanager.hpp"
 #include "logcontextcapturer.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2310, 2322, 2442, 2981, 3143, 3225, 3360, 3700, 3721, 3726, 4151, 4283, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

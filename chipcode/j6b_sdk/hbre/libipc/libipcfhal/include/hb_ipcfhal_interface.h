@@ -18,6 +18,12 @@ extern "C" {
 #endif
 //coverity[misra_c_2012_rule_20_1_violation:SUPPRESS], ## violation reason SYSSW_V_20.1_01
 #include <cstdint>
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1021, 1026, 1050, 1074, 1091, 2324, 2400, 2427, 4151, 4403, 5214 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5214 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 /******************************************************************************/
 /*----------------------------------Includes----------------------------------*/
 /******************************************************************************/

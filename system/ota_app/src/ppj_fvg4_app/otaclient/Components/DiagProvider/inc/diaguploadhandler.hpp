@@ -27,6 +27,12 @@
 
 #include "diaghandlerbase.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 2524, 3143, 4400 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:4400 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

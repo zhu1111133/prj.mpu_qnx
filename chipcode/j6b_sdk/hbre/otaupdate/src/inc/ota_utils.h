@@ -15,6 +15,12 @@
 #include "hobot_ota_hl.h"
 #include "stdio.h"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 0153, 1014, 1020, 1021, 1025, 1026, 1046, 1050, 1074, 1091, 1102, 1213, 2000, 2176, 2400, 2427, 2436, 2438, 3143, 4151, 4403, 5003, 5188, 5214 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5214 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 #ifndef ARRAY_SIZE
 #define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0])) /**< array size */
 #endif

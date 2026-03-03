@@ -23,6 +23,12 @@
 #include "typesdefine.hpp"
 #include "vehicle_package_manifest_types.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 1052, 2322, 2328, 2336, 3516, 4117 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:4117 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

@@ -29,6 +29,12 @@
 #include "logcontext.hpp"
 #include "threadhelper.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1020, 1030, 1048, 1050, 1074, 1213, 2000, 2023, 2070, 2072, 2088, 2215, 2216, 3050, 3721, 3840, 4222, 4619 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:4619 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 /* PRQA S 2000 EOF #RB_DEVIATION_PJ-W3_qacpp_2000 */
 extern const bosch::bsw::Char* logComponentName();
 

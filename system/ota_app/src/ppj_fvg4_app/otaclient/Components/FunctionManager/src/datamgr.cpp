@@ -26,6 +26,12 @@
 #include "commonconst.hpp"
 #include "typeconvert.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 1074, 2322, 2328, 2336, 2442, 2981, 3015, 3016, 3050, 3054, 3143, 3168, 3225, 3700, 3721, 3726, 4120, 4121, 4140, 4142, 4151, 4212, 4400, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

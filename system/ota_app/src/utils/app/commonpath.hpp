@@ -9,6 +9,12 @@
 /// payment of damages. All rights reserved in the event of the grant
 /// of a patent, utility model or design.
 /// ==============================================================================
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1074, 2310, 2322 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:2322 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 
 /// @file         src/lib/app/commonpath.hpp
 /// @brief

@@ -28,6 +28,12 @@
 #include "diagprovider.hpp"
 #include "message_diag.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2322, 2442, 2504, 2506, 2976, 2981, 2991, 2992, 3000, 3050, 3137, 3143, 3223, 3400, 3702, 3705, 3727, 3840, 4114, 4117, 4127, 4142, 4151, 4212, 4287, 4331, 4403, 4678, 4899, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

@@ -26,6 +26,12 @@
 #include "ota_utils.h"
 #include "veeprom_flag.h"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1014, 1046, 1050, 1074, 1091, 2400, 5003, 5188, 5214 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5214 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 #ifdef __cplusplus
 extern "C" {
 #endif

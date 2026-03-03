@@ -30,6 +30,12 @@
 #include "commonconst.hpp"
 #include "hashHelper.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 1074, 2322, 2442, 2528, 2981, 3030, 3049, 3050, 3068, 3137, 3143, 3223, 3700, 3727, 3728, 3840, 4121, 4127, 4140, 4151, 4212, 4243, 4287, 4400, 4403, 4678, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

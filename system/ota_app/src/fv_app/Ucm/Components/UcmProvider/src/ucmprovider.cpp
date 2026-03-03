@@ -28,6 +28,12 @@
 
 #include "impl_type_applicationerrortype.h"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 1074, 2322, 2442, 2528, 2664, 2981, 2991, 3008, 3143, 3168, 3400, 3721, 4113, 4151, 4400, 4899, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

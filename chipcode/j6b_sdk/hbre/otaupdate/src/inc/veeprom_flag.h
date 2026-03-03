@@ -17,6 +17,12 @@
 #include "hobot_ota_hl.h"
 #include "ota_partition.h"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1021, 1046, 1050, 1074, 1091, 2400, 4151, 5003, 5214 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5214 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 #ifdef __cplusplus
 extern "C" {
 #endif

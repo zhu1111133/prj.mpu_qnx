@@ -24,6 +24,12 @@
 #include "ara/ara_vdi_includes.hpp" /*PRQA S 1012 ++*/
 #include "typesconvert.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2981 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:2981 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

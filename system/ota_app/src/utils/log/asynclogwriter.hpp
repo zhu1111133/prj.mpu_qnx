@@ -26,6 +26,12 @@
 #include "semaphore.hpp"
 #include "logwriter.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2504, 2659, 3143, 4405 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:4405 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

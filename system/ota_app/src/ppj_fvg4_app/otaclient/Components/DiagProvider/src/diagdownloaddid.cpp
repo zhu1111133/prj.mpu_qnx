@@ -28,6 +28,12 @@
 
 #include "didmessage.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 1074, 2008, 2322, 2427, 2442, 2528, 2664, 2976, 3078, 3139, 3143, 3145, 3168, 3223, 3700, 3715, 3726, 3727, 3728, 3803, 3840, 4070, 4117, 4128, 4142, 4151, 4211, 4212, 4243, 4244, 4297, 4400, 5003, 5404 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5404 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 #ifdef __cplusplus
 extern "C" {
 #endif

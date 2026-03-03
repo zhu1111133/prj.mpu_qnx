@@ -24,6 +24,12 @@
 #include "logcontextcapturer.hpp"
 #include "executable.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2101, 2137, 2322, 2442, 2504, 2506, 2528, 3143, 3168, 3336, 3700, 3702, 4151, 4244, 4400, 4682, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw

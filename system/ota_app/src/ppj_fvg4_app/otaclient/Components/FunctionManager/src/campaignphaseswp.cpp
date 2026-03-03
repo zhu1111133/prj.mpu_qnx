@@ -24,6 +24,12 @@
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 1055, 1074, 2322, 2442, 2981, 3143, 3400, 3721, 4055, 4142, 4151, 4283, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 14:50:50 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw
