@@ -154,6 +154,13 @@
           <SECURITY-DELAY-TIME>10.0</SECURITY-DELAY-TIME>
           <SEED-SIZE>16</SEED-SIZE>
         </DIAGNOSTIC-SECURITY-LEVEL>
+        <DIAGNOSTIC-SECURITY-LEVEL>
+          <SHORT-NAME>SECA_LEV_11_SecurityAccess</SHORT-NAME>
+          <KEY-SIZE>16</KEY-SIZE>
+          <NUM-FAILED-SECURITY-ACCESS>3</NUM-FAILED-SECURITY-ACCESS>
+          <SECURITY-DELAY-TIME>10.0</SECURITY-DELAY-TIME>
+          <SEED-SIZE>16</SEED-SIZE>
+        </DIAGNOSTIC-SECURITY-LEVEL>
       </ELEMENTS>
       <AR-PACKAGES>
         <AR-PACKAGE UUID="64b017e1-3f34-4881-8f89-69b3dc16dae3">
@@ -187,6 +194,7 @@
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostic_Description/DCM/UDS/ServiceInstances/Hard</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SECURITY-ACCESS">/Diagnostic_Description/DCM/UDS/ServiceInstances/SECA_LEV_1_SecurityAccess_Service</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_515</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SECURITY-ACCESS">/Diagnostic_Description/DCM/UDS/ServiceInstances/SECA_LEV_11_SecurityAccess_Service</SERVICE-INSTANCE-REF>
               </SERVICE-INSTANCE-REFS>
             </DIAGNOSTIC-SERVICE-TABLE>
             <DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING>
@@ -198,6 +206,16 @@
               </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
               <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
               <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_1_SecurityAccess</SECURITY-LEVEL-REF>
+            </DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING>
+            <DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING>
+              <SHORT-NAME>DiagnosticSecurityLevelPortMapping_Lev11</SHORT-NAME>
+              <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_SecaLvl11</TARGET-P-PORT-PROTOTYPE-REF>
+              </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+              <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+              <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_11_SecurityAccess</SECURITY-LEVEL-REF>
             </DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING>
           </ELEMENTS>
         </AR-PACKAGE>
@@ -256,7 +274,7 @@
                     </DIAGNOSTIC-SESSION-CONTROL>
                     <DIAGNOSTIC-SESSION-CONTROL>
                       <SHORT-NAME>DiagnosticSession_Programming</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_02</ACCESS-PERMISSION-REF>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming_Extended</ACCESS-PERMISSION-REF>
                       <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Programming</DIAGNOSTIC-SESSION-REF>
                       <SESSION-CONTROL-CLASS-REF DEST="DIAGNOSTIC-SESSION-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SessionControlClass</SESSION-CONTROL-CLASS-REF>
                     </DIAGNOSTIC-SESSION-CONTROL>
@@ -273,6 +291,14 @@
                       <SECURITY-ACCESS-CLASS-REF DEST="DIAGNOSTIC-SECURITY-ACCESS-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SecurityAccessClass_0</SECURITY-ACCESS-CLASS-REF>
                       <SECURITY-DELAY-TIME-ON-BOOT>0.0</SECURITY-DELAY-TIME-ON-BOOT>
                       <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_1_SecurityAccess</SECURITY-LEVEL-REF>
+                    </DIAGNOSTIC-SECURITY-ACCESS>
+                    <DIAGNOSTIC-SECURITY-ACCESS>
+                      <SHORT-NAME>SECA_LEV_11_SecurityAccess_Service</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming</ACCESS-PERMISSION-REF>
+                      <REQUEST-SEED-ID>11</REQUEST-SEED-ID>
+                      <SECURITY-ACCESS-CLASS-REF DEST="DIAGNOSTIC-SECURITY-ACCESS-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SecurityAccessClass_0</SECURITY-ACCESS-CLASS-REF>
+                      <SECURITY-DELAY-TIME-ON-BOOT>0.0</SECURITY-DELAY-TIME-ON-BOOT>
+                      <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_11_SecurityAccess</SECURITY-LEVEL-REF>
                     </DIAGNOSTIC-SECURITY-ACCESS>
                   </ELEMENTS>
                 </AR-PACKAGE>
@@ -333,6 +359,13 @@
                   <SHORT-NAME>AP_Default_Extended</SHORT-NAME>
                   <DIAGNOSTIC-SESSION-REFS>
                     <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Default</DIAGNOSTIC-SESSION-REF>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Extended</DIAGNOSTIC-SESSION-REF>
+                  </DIAGNOSTIC-SESSION-REFS>
+                </DIAGNOSTIC-ACCESS-PERMISSION>
+                <DIAGNOSTIC-ACCESS-PERMISSION>
+                  <SHORT-NAME>AP_Programming_Extended</SHORT-NAME>
+                  <DIAGNOSTIC-SESSION-REFS>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Programming</DIAGNOSTIC-SESSION-REF>
                     <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Extended</DIAGNOSTIC-SESSION-REF>
                   </DIAGNOSTIC-SESSION-REFS>
                 </DIAGNOSTIC-ACCESS-PERMISSION>
