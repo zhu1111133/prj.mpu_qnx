@@ -29,7 +29,7 @@ ara::core::Future<DiagnosticRoutineInterface::StartOutput> Diag_RoutineControl_0
     std::cout << "[INFO] Routine Control 0203 called" << std::endl;
 
     DiagnosticRoutineInterface::StartOutput startOutput;
-    startOutput.value = 0x04;
+    startOutput.value = 0x00;
 
     ara::core::Promise<DiagnosticRoutineInterface::StartOutput> promise;
     promise.set_value(startOutput);
