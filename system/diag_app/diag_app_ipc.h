@@ -21,6 +21,9 @@
  //Service identifier for Read DID service
  constexpr uint8_t SID_READ_DID = 0x22;
 
+  //Service identifier for clear dtcservice
+ constexpr uint8_t SID_CLEAR_DTC = 0x14;
+
  //Service identifier for Read DID service
  constexpr uint8_t SID_ECU_RESET = 0x11;
 
@@ -41,6 +44,9 @@ constexpr uint8_t SID_ACK = 0xA0u;
 
   //POSITIVE RESPONSE for SECURITY ACCESS
   constexpr uint8_t POS_RESP_SECURITY_ACCESS = 0x67;
+
+   //POSITIVE RESPONSE for CLEAR DTC
+   constexpr uint8_t POS_RESP_CLEAR_DTC = 0x54;
 
  //Maximum Response buffer size
  constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
