@@ -73,7 +73,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
     //    std::vector<uint8_t> data(requestData.begin(), requestData.end());
     switch (routineId) {
-    case RID_PROGRAM_DEPENDENCY_CHECK: {
+    case RID_PROGRAM_DEPENDENCY_CHECK_gwm: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Programming Dependency check";
@@ -87,7 +87,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
-    case RID_SECURITY_SIGNATURE_VERIFY: {
+    case RID_SECURITY_SIGNATURE_VERIFY_gwm: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
        // Temporary solution, since we don't have verify function        
@@ -106,7 +106,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
-    case RID_VERSION_INSTALLATION: {
+    case RID_VERSION_INSTALLATION_gwm: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";
@@ -120,6 +120,55 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Trace(m_paraRef.log) << toString(data);
         break;
  
+    }
+    case RID_MD5_CKECK:
+    {
+        //response failed
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        RID_0210_Md5CheckAck md5checkack{RID_0210_Md5CheckAck::IndicatesType::Failure};
+        Vector<UInt8> data{md5checkack.getPayload()};
+ 
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() md5 check end";
+        Log_Trace(m_paraRef.log) << toString(data);        
+        break;
+    }
+    case RID_CRC_CKECK:
+    {
+        //response failed
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Successful};
+        Vector<UInt8> data{crccheckack.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() crc check end";
+        Log_Trace(m_paraRef.log) << toString(data); 
+        break;
+    }
+    case RID_OTASts_CKECK:
+    {
+        //response failed
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        RID_0213_CheckOTAStsAck otastscheckack{RID_0213_CheckOTAStsAck::IndicatesType::Successful};
+        Vector<UInt8> data{otastscheckack.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() ota sts 213 check end";
+        Log_Trace(m_paraRef.log) << toString(data); 
+        break;
+    }
+    case RID_OTASts1_CKECK:
+    {
+        //response failed
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        RID_0214_CheckOTAStsAck otastscheckack{RID_0214_CheckOTAStsAck::IndicatesType::Successful};
+        Vector<UInt8> data{otastscheckack.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() ota sts 214 check end";
+        Log_Trace(m_paraRef.log) << toString(data); 
+        break;
     }
     
     default: {

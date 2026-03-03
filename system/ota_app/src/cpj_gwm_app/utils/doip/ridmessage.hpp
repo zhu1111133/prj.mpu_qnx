@@ -42,7 +42,13 @@ constexpr UInt8 SID_RID_31_ACK = 0x71;
 constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
 constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
 constexpr UInt16 RID_VERSION_INSTALLATION = 0xDD03;
-
+constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK_gwm = 0x202;
+constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY_gwm = 0x212;//DD02
+constexpr UInt16 RID_VERSION_INSTALLATION_gwm = 0x208;//0xDD03
+constexpr UInt16 RID_MD5_CKECK = 0x0210;
+constexpr UInt16 RID_CRC_CKECK = 0x0211;
+constexpr UInt16 RID_OTASts_CKECK = 0x0213;
+constexpr UInt16 RID_OTASts1_CKECK = 0x0214;
 // RoutineControl
 
 class RID_MessageBaseStart : public UDSMessage
@@ -90,7 +96,7 @@ class RID_DD03_VersionInstallationStart : public RID_MessageBaseStart
 {
 public:
     RID_DD03_VersionInstallationStart()
-        : RID_MessageBaseStart{RID_VERSION_INSTALLATION}
+        : RID_MessageBaseStart{RID_VERSION_INSTALLATION_gwm}
     {
     }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -112,7 +118,7 @@ public:
         Failure = 0x01,
     };
     explicit RID_DD03_VersionInstallationStartAck(IndicatesType indicates)
-        : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION}
+        : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION_gwm}
         , m_indicates{indicates}
     {
     }
@@ -137,7 +143,7 @@ class RID_DD02_SecuritySignatureVerifyStart : public RID_MessageBaseStart
 {
 public:
     RID_DD02_SecuritySignatureVerifyStart()
-        : RID_MessageBaseStart{RID_SECURITY_SIGNATURE_VERIFY}
+        : RID_MessageBaseStart{RID_SECURITY_SIGNATURE_VERIFY_gwm}
     {
     }
 
@@ -177,7 +183,7 @@ public:
     };
 
     explicit RID_DD02_SecuritySignatureVerifyStartAck(IndicatesType indicates)
-        : RID_MessageBaseStartAck{RID_SECURITY_SIGNATURE_VERIFY}
+        : RID_MessageBaseStartAck{RID_SECURITY_SIGNATURE_VERIFY_gwm}
         , m_indicates{indicates}
     {
     }
@@ -202,7 +208,7 @@ class RID_FF01_ProgramDepedenceCheckStart : public RID_MessageBaseStart
 {
 public:
     RID_FF01_ProgramDepedenceCheckStart()
-        : RID_MessageBaseStart{RID_PROGRAM_DEPENDENCY_CHECK}
+        : RID_MessageBaseStart{RID_PROGRAM_DEPENDENCY_CHECK_gwm}
     {
     }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -225,7 +231,7 @@ public:
         ProgramCounterFail = 0x02,
     };
     explicit RID_FF01_ProgramDepedenceCheckStartAck(IndicatesType indicates)
-        : RID_MessageBaseStartAck{RID_PROGRAM_DEPENDENCY_CHECK}
+        : RID_MessageBaseStartAck{RID_PROGRAM_DEPENDENCY_CHECK_gwm}
         , m_indicates{indicates}
     {
     }
@@ -236,13 +242,125 @@ public:
         return Serialzers::serialzeMsg();
     }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(m_indicates);
         return UDSMessage::getPayload();
     }
 
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+
+class RID_0210_Md5CheckAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_0210_Md5CheckAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_MD5_CKECK}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+ 
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_0211_CRCCheckAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_0211_CRCCheckAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_CRC_CKECK}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+ 
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_0213_CheckOTAStsAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_0213_CheckOTAStsAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_OTASts_CKECK}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+ 
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_0214_CheckOTAStsAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_0214_CheckOTAStsAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_OTASts1_CKECK}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+ 
 private:
     IndicatesType m_indicates{IndicatesType::Successful};
 };

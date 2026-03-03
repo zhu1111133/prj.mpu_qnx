@@ -1450,9 +1450,6 @@
                     <DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS>
                       <SHORT-NAME>WriteDataByIdentifierClass_0</SHORT-NAME>
                     </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS>
-                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS>
-                      <SHORT-NAME>ReadDataByIdentifierClass</SHORT-NAME>
-                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS>
                   </ELEMENTS>
                 </AR-PACKAGE>
               </AR-PACKAGES>

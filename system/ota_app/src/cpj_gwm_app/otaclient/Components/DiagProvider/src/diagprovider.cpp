@@ -551,6 +551,24 @@ Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationP
 
     DID_F0F2_InstallProgressObtainingReadAck didF0F2InstallProgressObtainingReadAck{};
     didF0F2InstallProgressObtainingReadAck.installProgress = m_installProgress;
+
+    switch (m_installStatus)
+    {
+        case DiagGetResultInd::DiagGetResultDef::kInstallFailed:  // 0x04
+            m_installStatus = DiagGetResultInd::DiagGetResultDef::kOtherFailures;
+            break;
+        case DiagGetResultInd::DiagGetResultDef::kVerifyFailed:   // 0x05
+            m_installStatus = DiagGetResultInd::DiagGetResultDef::kOtherFailures;
+            break;
+        case DiagGetResultInd::DiagGetResultDef::kVerifying:      // 0x03
+            m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
+            break;
+        case DiagGetResultInd::DiagGetResultDef::kInvalid:        // 0xFF
+            m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
+            break;
+        default:
+            break;
+    }
     didF0F2InstallProgressObtainingReadAck.installStatus = static_cast<UInt8>(m_installStatus);
     p.set_value(didF0F2InstallProgressObtainingReadAck);
 
