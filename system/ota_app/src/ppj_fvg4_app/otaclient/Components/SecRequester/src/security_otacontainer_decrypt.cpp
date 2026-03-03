@@ -269,8 +269,7 @@ AesDecryptResult processFileChunks(ComponentParameterRef& m_paraRef,
     size_t total_bytes_processed = 0;
 
     // Process file in chunks, handling both full buffers and final partial read
-    // PRQA S 3030, 1 # std::ifstream::read requires char* but we use uint8_t for binary data - safe cast
-    while (input_file.read(reinterpret_cast<char*>(input_buffer.data()), bufferSize) || input_file.gcount() > 0) {
+    while (input_file.read(reinterpret_cast<char*>(input_buffer.data()), bufferSize) || input_file.gcount() > 0) { // PRQA S 3030 # requires char* but we use uint8_t for binary data so safe cast
         const std::streamsize bytes_read = input_file.gcount();
         if (bytes_read == 0) {
             break;

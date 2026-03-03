@@ -7,6 +7,8 @@
 #include <openssl/ec.h>
 #include <openssl/pem.h>
 #include <openssl/bio.h>
+#include <openssl/param_build.h>
+#include <openssl/core_names.h>
 #include <fstream>
 #include <chrono>
 #include <iomanip>
@@ -57,61 +59,77 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
         return pem_vector;
     }
     
-    // Create EC_KEY with secp256r1 curve
-    EC_KEY * const ec_key = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);
-    if (!ec_key) {
-        Log_Debug(m_paraRef.log) << "Failed to create EC_KEY\n";
+    // Build OSSL_PARAM array for EC public key using OpenSSL 3.0 API
+    OSSL_PARAM_BLD * const param_bld = OSSL_PARAM_BLD_new();
+    if (!param_bld) {
+        Log_Debug(m_paraRef.log) << "Failed to create OSSL_PARAM_BLD\n";
         return pem_vector;
     }
     
-    const EC_GROUP * const group = EC_KEY_get0_group(ec_key);
-    
-    // Create EC_POINT from the 65-byte raw data
-    EC_POINT * const pub_point = EC_POINT_new(group);
-    if (!pub_point) {
-        Log_Debug(m_paraRef.log) << "Failed to create EC_POINT\n";
-        EC_KEY_free(ec_key);
+    // Set the curve name (secp256r1 / prime256v1)
+    if (OSSL_PARAM_BLD_push_utf8_string(param_bld, OSSL_PKEY_PARAM_GROUP_NAME, 
+                                         "prime256v1", 0) == 0) {
+        Log_Debug(m_paraRef.log) << "Failed to set curve name\n";
+        OSSL_PARAM_BLD_free(param_bld);
         return pem_vector;
     }
     
-    // Set the point from the raw bytes (65 bytes including 0x04 prefix)
-    if (EC_POINT_oct2point(group, pub_point, raw_key_65bytes.data(), 65, nullptr) == 0) {
-        Log_Debug(m_paraRef.log) << "Failed to set EC_POINT from raw data\n";
-        EC_POINT_free(pub_point);
-        EC_KEY_free(ec_key);
+    // Set the public key as uncompressed octet string (65 bytes with 0x04 prefix)
+    if (OSSL_PARAM_BLD_push_octet_string(param_bld, OSSL_PKEY_PARAM_PUB_KEY, 
+                                          raw_key_65bytes.data(), raw_key_65bytes.size()) == 0) {
+        Log_Debug(m_paraRef.log) << "Failed to set public key data\n";
+        OSSL_PARAM_BLD_free(param_bld);
         return pem_vector;
     }
     
-    // Set public key
-    if (EC_KEY_set_public_key(ec_key, pub_point) == 0) {
-        Log_Debug(m_paraRef.log) << "Failed to set public key\n";
-        EC_POINT_free(pub_point);
-        EC_KEY_free(ec_key);
+    OSSL_PARAM * const params = OSSL_PARAM_BLD_to_param(param_bld);
+    OSSL_PARAM_BLD_free(param_bld);
+    if (!params) {
+        Log_Debug(m_paraRef.log) << "Failed to build OSSL_PARAM\n";
         return pem_vector;
     }
     
-    // Verify the key is valid
-    if (EC_KEY_check_key(ec_key) == 0) {
+    // Create EVP_PKEY from parameters using EVP_PKEY_fromdata
+    EVP_PKEY_CTX * const pkey_ctx = EVP_PKEY_CTX_new_from_name(nullptr, "EC", nullptr);
+    if (!pkey_ctx) {
+        Log_Debug(m_paraRef.log) << "Failed to create EVP_PKEY_CTX\n";
+        OSSL_PARAM_free(params);
+        return pem_vector;
+    }
+    
+    if (EVP_PKEY_fromdata_init(pkey_ctx) <= 0) {
+        Log_Debug(m_paraRef.log) << "Failed to init EVP_PKEY_fromdata\n";
+        EVP_PKEY_CTX_free(pkey_ctx);
+        OSSL_PARAM_free(params);
+        return pem_vector;
+    }
+    
+    EVP_PKEY *pkey = nullptr;
+    if (EVP_PKEY_fromdata(pkey_ctx, &pkey, EVP_PKEY_PUBLIC_KEY, params) <= 0) {
+        Log_Debug(m_paraRef.log) << "Failed to create EVP_PKEY from data\n";
+        EVP_PKEY_CTX_free(pkey_ctx);
+        OSSL_PARAM_free(params);
+        return pem_vector;
+    }
+    
+    EVP_PKEY_CTX_free(pkey_ctx);
+    OSSL_PARAM_free(params);
+    
+    // Verify the key is valid by checking key parameters
+    EVP_PKEY_CTX * const check_ctx = EVP_PKEY_CTX_new(pkey, nullptr);
+    if (!check_ctx) {
+        Log_Debug(m_paraRef.log) << "Failed to create check context\n";
+        EVP_PKEY_free(pkey);
+        return pem_vector;
+    }
+    
+    if (EVP_PKEY_public_check(check_ctx) <= 0) {
         Log_Debug(m_paraRef.log) << "Invalid EC key\n";
-        EC_POINT_free(pub_point);
-        EC_KEY_free(ec_key);
+        EVP_PKEY_CTX_free(check_ctx);
+        EVP_PKEY_free(pkey);
         return pem_vector;
     }
-    
-    // Create EVP_PKEY
-    EVP_PKEY * const pkey = EVP_PKEY_new();
-    if ((pkey == nullptr) || (EVP_PKEY_assign_EC_KEY(pkey, ec_key) == 0)) {
-        Log_Debug(m_paraRef.log) << "Failed to create EVP_PKEY\n";
-        if (pkey) {
-            EVP_PKEY_free(pkey);
-        }
-        EC_POINT_free(pub_point);
-        EC_KEY_free(ec_key);
-        return pem_vector;
-    }
-    
-    EC_POINT_free(pub_point);
-    // ec_key is now owned by pkey, don't free it
+    EVP_PKEY_CTX_free(check_ctx);
     
     // Convert EVP_PKEY to PEM format
     BIO * const bio = BIO_new(BIO_s_mem());
@@ -334,7 +352,7 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
         return rv;
     }
     
-    unsigned int hashLength = EVP_MD_size(hashFunction); // PRQA S 2427, 3000 fundamental type is used as needed by openssl API
+    unsigned int hashLength = EVP_MD_size(hashFunction); // PRQA S 2427, 3000 # fundamental type is used as needed by openssl API
     if (hashLength <= 0) {
         Log_Debug(m_paraRef.log)  << "Invalid hash length from hash function\n";
         return rv;

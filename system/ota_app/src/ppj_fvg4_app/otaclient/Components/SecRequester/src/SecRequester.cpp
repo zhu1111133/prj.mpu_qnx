@@ -64,7 +64,7 @@ void SecRequester::stop()
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void SecRequester::SignatureVerification(const Message& msg) // PRQA S 4327 # This is a test code and will be adapted in upcoming implementation.
+void SecRequester::SignatureVerification([[maybe_unused]]const Message& msg) // PRQA S 4327 # This is a test code and will be adapted in upcoming implementation.
 {
 
     //Dummy testing code. It shall be removed once original code updated
