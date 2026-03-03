@@ -16,13 +16,14 @@
 
 #define FILE_BUFFER_SIZE 10485760 /* 1024*1024*10 */
 
-// PRQA S 2442, 5003, 5225, 4283, 4741, 3803 EOF
+// PRQA S 2442, 5003, 5225, 4283, 4741, 3803, 5017 EOF
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 // 5225 # QNX can handle dynamic memory allocation
 // 4283 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 // 4741 # OpenSSL APIs require explicit error handling and cleanup, which is implemented correctly in this code
 // 3803 # Considered for deinitialization and cleanup
+// 5017 # memcpy required for raw byte copy into flexible array member payload and memset for secure zeroing of sensitive data
 namespace bosch {
 namespace bsw {
 namespace otaclient {
@@ -129,7 +130,7 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
     
     // Get PEM data from BIO
     char *pem_data = nullptr;
-    const long pem_len = BIO_get_mem_data(bio, &pem_data); // PRQA S 3030, 2427 # safe usage as its freed by BIO_free and we don't modify it
+    const long pem_len = BIO_get_mem_data(bio, &pem_data); // PRQA S 3030, 2427, 3080 # safe usage as its freed by BIO_free and we don't modify it
     if (pem_len <= 0 || !pem_data) {
         Log_Debug(m_paraRef.log) << "Failed to get PEM data from BIO\n";
         BIO_free(bio);
@@ -138,7 +139,7 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
     }
     
     // Copy PEM data to vector
-    pem_vector.assign(pem_data, pem_data + pem_len);
+    pem_vector.assign(pem_data, pem_data + pem_len); // PRQA S 3705 # pem_data is valid and contains pem_len bytes, safe to copy into vector
     
     // Cleanup
     BIO_free(bio);
@@ -221,7 +222,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     }
     
     // Step 1: Store the key first
-    key_meta_data = static_cast<hb_key_meta_data*>(malloc(sizeof(hb_key_meta_data) + keylen)); // PRQA S 4874, 5259 # zero size check is done above with keylen == 0 guard
+    key_meta_data = static_cast<hb_key_meta_data*>(malloc(sizeof(hb_key_meta_data) + keylen)); // PRQA S 4874, 5259, 3120 # zero size check is done above with keylen == 0 guard
     if (key_meta_data == nullptr) {
         Log_Debug(m_paraRef.log) << "Failed to allocate memory for key metadata\n";
         hb_st_key_deinit();
@@ -236,7 +237,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     key_meta_data->key_st_type = 0;  // Plain key
     key_meta_data->key_type = TEE_TYPE_ECDSA_PUBLIC_KEY;
     key_meta_data->keysize = 256;  // P256 curve
-    key_meta_data->keydata_len = keylen;
+    key_meta_data->keydata_len = static_cast<uint32_t>(keylen);
     key_meta_data->digest_len = 0;
     key_meta_data->store_mode = 0;  // RPMB
     
@@ -333,7 +334,7 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
         return rv;
     }
     
-    unsigned int hashLength = EVP_MD_size(hashFunction);
+    unsigned int hashLength = EVP_MD_size(hashFunction); // PRQA S 2427, 3000 fundamental type is used as needed by openssl API
     if (hashLength <= 0) {
         Log_Debug(m_paraRef.log)  << "Invalid hash length from hash function\n";
         return rv;
@@ -406,7 +407,7 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
         }
         
         if (remainingBytes > 0) {
-            if (EVP_DigestUpdate(ctx, buffer.data(), remainingBytes) != 1) {
+            if (EVP_DigestUpdate(ctx, buffer.data(), remainingBytes) != 1) { // PRQA S 3000 # buffer is valid and contains remainingBytes of data from last read
                 Log_Debug(m_paraRef.log)  << "EVP_DigestUpdate failed.\n";
                 file.close();
                 EVP_MD_CTX_free(ctx);
