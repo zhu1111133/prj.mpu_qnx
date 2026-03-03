@@ -64,7 +64,6 @@
 #define SMP_CFG_FILE         "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"  // need to be checked 
 #define RES_TIMEOUT_VAL      (1000)/**< recv timeout value*/
 
-static bool g_thread_running = false;
 static std::atomic<std::uint8_t> g_reply_received{0};
 //Maximum Response buffer size
 constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
@@ -86,12 +85,10 @@ struct service_context_t {
 };
 
 static struct service_context_t g_ctx {
-    .package_size=SMP_4KB_LEN,
-    .ipcfhal_config=SMP_CFG_FILE,
+    SMP_4KB_LEN,
+    SMP_CFG_FILE,
 };
 
-static th_arg_t g_thread_arg[SMP_THREAD_NUM_MAX];
-static pthread_t g_thread_tid[SMP_THREAD_NUM_IPC];
 static ipcfhal_chan_t ipcf_generic_ch;
 static bool flag_initialized = false;
 static ipcfhal_chan_t ipcf_generic_ch_tx;
@@ -148,7 +145,7 @@ void McuCanFlash::ReadIPCdataPerEachcycle(void){
         if(return_value >0){
             Log_Debug(m_paraRef.log) << "IPC data Received";
             Log_Debug(m_paraRef.log) << "Length of IPC data"<<return_value;
-            IPCRecivedDataLength = return_value;
+            IPCRecivedDataLength = uint16_t( return_value);
             McuDecodeUDSMsg();
         } 
     }
@@ -346,7 +343,7 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode){
     
  }
 
-void McuCanFlash::McuResponseRID(Message& msg){ 
+void McuCanFlash::McuResponseRID([[maybe_unused]] Message& msg){ 
     Log_Debug(m_paraRef.log) << "McuResponseRID";
     m_Service31_res.results =0;
     m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
@@ -536,13 +533,6 @@ Int32 McuCanFlash::ipc_Mcu_response(UInt8*request_msg , uint8_t size) {
     return send_ret; // Return the result 
 }
 
-void McuCanFlash::write_int32(UInt8 * s, int num)
-{
-    s[0] = (num >> 0) & 0xFF;
-    s[1] = (num >> 8) & 0xFF;
-    s[2] = (num >> 16) & 0xFF;
-    s[3] = (num >> 24) & 0xFF;
-}
 
 Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len)
 {

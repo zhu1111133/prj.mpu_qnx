@@ -177,7 +177,6 @@ private:
     // De-initializes the global IPC channels(Rx and Tx) before the application exits.
     void cleanup_ipc();
     Int32 ipc_request_response(uint8_t data[]);
-    void write_int32(UInt8 * s, int num);
     Int32 ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
