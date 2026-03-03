@@ -23,6 +23,8 @@
 parameters:
 - name: VARIANT
   type: object
+- name: SW_RELEASE_VERSION
+  type: string
 
 stages:
   - stage: collect_file_scan_for_${{ parameters.VARIANT.name }}
