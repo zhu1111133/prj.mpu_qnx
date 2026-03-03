@@ -211,6 +211,7 @@ private:
     ErrorCode m_errorIntsallation;
     uint8_t m_installProgress{0};
     Vector<UInt8> data;
+    uint8_t ConvertToCustomerError(ErrorCode errorCode);
   
 private:
     //using Lock = std::lock_guard<std::mutex>;// not required, shall be check with Xiangyu
