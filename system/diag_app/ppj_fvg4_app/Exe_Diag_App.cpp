@@ -70,8 +70,10 @@
 #define DWCEQOS_CMD_TESTMODE4       1003
 #define DWCEQOS_CMD_TESTMODE5       1004
 #define DWCEQOS_CMD_EXITTESTMODE    1005
-#define DWCEQOS_CMD_LINKSTATUS 1006  // write command
-#define DWCEQOS_CMD_SQI 1007 // write command
+#define DWCEQOS_CMD_LINKSTATUS      1006  // write command
+#define DWCEQOS_CMD_TESTMODE6_1120  1125
+#define DWCEQOS_CMD_TESTMODE7_1120  1126
+#define DWCEQOS_CMD_SQI             1007 // write command
 
 static bool g_thread_running = false;
 static char g_link_status; //PRQA S 2300,2313 //Dv test
@@ -192,9 +194,13 @@ static int set_test_mode(int fd, uint8_t current_request)
         case 7:
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE5;
             break;
-        case 8:
-            ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
-        Default:
+        case 8:  
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE6_1120;
+            break;
+        case 9:
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE7_1120;
+            break;
+        default:
             ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
             break;
     }
@@ -339,6 +345,10 @@ static void *ipc_rx_pthread(void *argv)
             }
             else if (mcu_flag == 0x08){
                 g_send_requested = 0x08;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x09){
+                g_send_requested = 0x09;
                 printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
             }
             else
