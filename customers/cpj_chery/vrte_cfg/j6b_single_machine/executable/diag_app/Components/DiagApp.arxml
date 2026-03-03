@@ -49,7 +49,7 @@
                   <ARGUMENT-DATA-PROTOTYPE>
                     <SHORT-NAME>value</SHORT-NAME>
                     <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
-                    <DIRECTION>INOUT</DIRECTION>
+                    <DIRECTION>OUT</DIRECTION>
                   </ARGUMENT-DATA-PROTOTYPE>
                 </ARGUMENTS>
               </START>

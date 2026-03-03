@@ -13,6 +13,7 @@
 #include "diag_app_hard_reset.h"
 #include "diag_app_soft_reset.h"
 #include "diag_app_secure_access.h"
+#include "diag_app_routine_control.h"
 
 // QNX logging includes
 #include <sys/slog.h>
@@ -97,7 +98,11 @@ namespace Executable
     class App
     {
     public:
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx})
+        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),
+            mEcuResetHandlerHard(root_ctx),
+            mEcuResetHandlerSoft(root_ctx),
+            mSecurityAccessAppl(ara::core::String{root_ctx}),
+            mDiag_RoutineControl_0203(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -109,6 +114,7 @@ namespace Executable
             mEcuResetHandlerHard.Offer();
             mEcuResetHandlerSoft.Offer();
 			mSecurityAccessAppl.Offer();
+            mDiag_RoutineControl_0203.Offer();
             printf("[INFO] Service offered\n");
         }
 
@@ -121,6 +127,7 @@ namespace Executable
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
+        diagapp::Diag_RoutineControl_0203 mDiag_RoutineControl_0203;
     };
 
     static void signalHandler(std::int32_t signal)

@@ -14,6 +14,9 @@
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_515</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_0203</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
           </ELEMENTS>
         </DIAGNOSTIC-CONTRIBUTION-SET>
       </ELEMENTS>
@@ -32,7 +35,6 @@
                   <ELEMENTS>
                     <DIAGNOSTIC-ROUTINE-CONTROL>
                       <SHORT-NAME>RoutineControl_Routine_515</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended</ACCESS-PERMISSION-REF>
                       <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
                       <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_0203</ROUTINE-REF>
                     </DIAGNOSTIC-ROUTINE-CONTROL>
@@ -41,10 +43,29 @@
                 <AR-PACKAGE>
                   <SHORT-NAME>Routines</SHORT-NAME>
                   <ELEMENTS>
-                    <DIAGNOSTIC-ROUTINE/>
                     <DIAGNOSTIC-ROUTINE>
                       <SHORT-NAME>Routine_0203</SHORT-NAME>
                       <ID>515</ID>
+                      <START>
+                        <SHORT-NAME>Routine_0203_Start</SHORT-NAME>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_0203_Start_Res_DDE_0</SHORT-NAME>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </START>
                     </DIAGNOSTIC-ROUTINE>
                   </ELEMENTS>
                 </AR-PACKAGE>

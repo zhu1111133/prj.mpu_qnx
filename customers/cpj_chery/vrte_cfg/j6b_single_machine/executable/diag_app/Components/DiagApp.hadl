@@ -9,7 +9,7 @@ package RB.DiagApp namespace DiagApp {
 
     interface<DiagnosticRoutineInterface> DiagnosticRoutineInterface 
     {
-        start(value of uint8_t)
+        start(out value of uint8_t)
     }
 
     interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
