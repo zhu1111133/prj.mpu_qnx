@@ -20,14 +20,13 @@
 
 slog2_buffer_t slog2_buff = nullptr;
 /// @brief Initialize the slogger2 buffer set for this routine
-void slog2_init()
+void slog2Init()
 {   
     slog2_buffer_set_config_t buffer_config;
-
-    buffer_config.buffer_set_name = "stil_routine";
+    buffer_config.buffer_set_name = "stil";
     buffer_config.num_buffers = 1;
     buffer_config.verbosity_level = SLOG2_DEBUG1;
-    buffer_config.buffer_config[0].buffer_name = "debug_info";
+    buffer_config.buffer_config[0].buffer_name = "stil";
     buffer_config.buffer_config[0].num_pages = 8;
 
     if (slog2_register(&buffer_config, &slog2_buff, 0) == -1) {
@@ -35,13 +34,13 @@ void slog2_init()
     }
 }
 
-timespec get_time() {
+timespec getTime() {
     timespec ts = {0, 0};
     clock_gettime(CLOCK_REALTIME, &ts);
     return ts;
 }
 
-timespec get_future_time(uint32_t timeout_ms) {
+timespec getFutureTime(uint32_t timeout_ms) {
     timespec ts = {0, 0};
     clock_gettime(CLOCK_REALTIME, &ts);
     ts.tv_sec += timeout_ms / 1000;
@@ -52,11 +51,7 @@ timespec get_future_time(uint32_t timeout_ms) {
     return ts;
 }
 
-/// @brief Get the shared memory buffer address by name
-/// @param name  The name of the shared memory buffer
-/// @param size  The size of the shared memory buffer
-/// @return  The pointer to the shared memory buffer, or nullptr if failed
-uint8_t* get_shm_buff(const char* name, size_t size) {
+uint8_t* getShmBuff(const char* name, size_t size) {
     
     uint8_t* ptr = nullptr;
     // init shared memory with the given name and size

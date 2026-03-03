@@ -55,7 +55,7 @@ void StilResponse::init(uint8_t* buffer, uint32_t buffer_len) {
     }
 }
 
-void StilResponse::set_status_code(StilGlobalErrors statusCode){
+void StilResponse::setStatusCode(StilGlobalErrors statusCode){
     if(rawData != nullptr && rawDataMaxLen >= rawDataLen) {
         rawData[sizeof(uint32_t)] = (uint8_t)statusCode;    // set status code in the response buffer after the length field
         memcpy(rawData, &rawDataLen, sizeof(uint32_t));    // update the length in the first 4 bytes of the response buffer
@@ -65,7 +65,7 @@ void StilResponse::set_status_code(StilGlobalErrors statusCode){
     }
 }
 
-void StilResponse::append_params(buffer newParams) {
+void StilResponse::appendParams(buffer newParams) {
     if(rawData != nullptr && rawDataMaxLen >= rawDataLen + newParams.len) {
         memcpy((rawData + (sizeof(uint32_t) + rawDataLen)), newParams.data, newParams.len); // copy the new parameters to the response buffer after the existing data
         rawDataLen += newParams.len;   // increase response length by the length of the added parameters
@@ -77,46 +77,9 @@ void StilResponse::append_params(buffer newParams) {
     }
 }
 
-// template <typename reqType>
-// bool StilService::getReqParams(reqType* reqParams, const StilRequest* req, buffer* rawData) {
-//     if(req == nullptr) {
-//         pr_slog2_err("Invalid request!");
-//         return false;
-//     }
-//     if(req->params.len > sizeof(reqType)){
-//         pr_slog2_err("Invalid request parameters! Length is too small.");
-//         return false;
-//     }
-//     // Ensure that reqParams is a standard layout type for safe use with memcpy
-//     static_assert(std::is_standard_layout<reqType>::value, "ReqParams must be a standard layout type for memcpy to work correctly.");
-//     // Copy the fixed-size parameters from the request buffer to the reqParams structure
-//     memcpy(reqParams, req->params.data, sizeof(reqType));
-//     // Get remained data
-//     if(rawData != nullptr) {
-//         rawData->data = req->params.data + sizeof(reqType);
-//         rawData->len = req->params.len - sizeof(reqType);
-//     }
-//     return true;
-// }
+StilService::StilService() {}
 
-// template <typename resType>
-// bool StilService::setResParams(resType* resParams, StilResponse* res, buffer* rawData) {
-//     if(res == nullptr) {
-//         pr_slog2_err("Invalid response!");
-//         return false;
-//     }
-//     // Ensure that resParams is a standard layout type for safe use with memcpy
-//     static_assert(std::is_standard_layout<resType>::value, "ResParams must be a standard layout type for memcpy to work correctly.");
-    
-//     // Copy the fixed-size parameters from the resParams structure to the response buffer
-//     res->append_params({(uint8_t*)resParams, sizeof(resType)});
-    
-//     if(rawData != nullptr && rawData->len > 0) {
-//         res->append_params({rawData->data, rawData->len}); // update response length to include extended data
-//     }
-//     return true;
-// }
-
+// Sidxx req/res structs implementation
 #pragma pack(push, 1)
     struct sidxx_req_t{
         uint32_t dataLen;
@@ -137,22 +100,24 @@ void StilService::processing(const StilRequest* req, StilResponse* res) {
     sidxx_res_t resParams;
     
     if(getReqParams<sidxx_req_t>(&reqParams, req)){
+        
         // process the request and prepare response parameters
         resParams.dataLen = reqParams.dataLen;
         resParams.data[0] = reqParams.data[0];
         // additional data
         uint8_t extData[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
         buffer extDataBuf = {extData, sizeof(extData)};
+            
         if(!setResParams<sidxx_res_t>(&resParams, res, &extDataBuf)) {
-            res->set_status_code(STIL_GLOBAL_ERROR_INVALID_LENGTH);   
+            res->setStatusCode(STIL_GLOBAL_ERROR_INVALID_LENGTH);   
         } 
     }
     else{
-        res->set_status_code(STIL_GLOBAL_ERROR_INVALID_LENGTH);
+        res->setStatusCode(STIL_GLOBAL_ERROR_INVALID_LENGTH);
     }
     
     pr_slog2_info("Service xx executed with response parameter length: %d", res->params.len);
-    res->set_status_code(STIL_GLOBAL_OK);
+    res->setStatusCode(STIL_GLOBAL_OK);
 }
 
 // Static variables init
@@ -164,23 +129,16 @@ StilRoutine::StilRoutine() {
     
     // Set the global instance pointer
     routine_instance = this; 
-    
-    // // Initialize services
-    // StilService routine_info_service;
-    // routine_info_service.id = 0x01;
-    // routine_info_service.description = "Routine info service";
-
-    // services.push_back(routine_info_service);
 }
 
 // Static signal handler
-void StilRoutine::signal_handler(int signum) {
+void StilRoutine::signalHandler(int signum) {
     std::cout << "Interrupt signal (" << signum << ") arrived. Shutting down..." << std::endl;
     keep_running = false;
 }
 
 // Helper functions implementation
-void StilRoutine::print_usage() {
+void StilRoutine::printUsage() {
     pr_info("usage: %s [-R/-r/-L/-l/-v/-h]\n", name.c_str());
     pr_info("\t-R\trequest buffer name (default: %s)\n", req_buff_name);
     pr_info("\t-r\tresponse buffer name (default: %s)\n, ", res_buff_name);
@@ -190,14 +148,14 @@ void StilRoutine::print_usage() {
     pr_info("\t-h\tthis help\n");
 }
 
-void StilRoutine::print_version_info() {
+void StilRoutine::printVersionInfo() {
     pr_info("id:\t\t0x%02x\n", id);
     pr_info("version:\t\t%02d.%02d.%02d\n", version.major, version.minor, version.patch);
-    pr_info("commit id:\t%s\n", version.commit_id.c_str());
-    pr_info("build date:\t%s %s\n", __DATE__, __TIME__);
+    pr_info("commit id:\t%s\n", version.commitId.c_str());
+    pr_info("build date:\t%s\n", version.compileDate.c_str());
 }
 
-bool StilRoutine::parse_options(int32_t argc, char *argv[]) {
+bool StilRoutine::parseOptions(int32_t argc, char *argv[]) {
     
     int32_t cmd_ret;
 
@@ -248,7 +206,7 @@ bool StilRoutine::parse_options(int32_t argc, char *argv[]) {
                 break;
 
             case 'v':
-                print_version_info();
+                printVersionInfo();
                 return false;
 
             case 'h':
@@ -259,8 +217,27 @@ bool StilRoutine::parse_options(int32_t argc, char *argv[]) {
     return true;
 }
 
+void StilRoutine::versionInfoService(StilResponse* res){
+    
+    // id
+    res->appendParams({&id, 1});
+    // version
+    res->appendParams({&version.major, 1});
+    res->appendParams({&version.minor, 1});
+    res->appendParams({&version.patch, 1});
+    // commit id
+    res->appendParams({(uint8_t*)version.commitId.c_str(), (uint32_t)version.commitId.length()});
+    // compile date
+    res->appendParams({(uint8_t*)version.compileDate.c_str(), (uint32_t)version.compileDate.length()});
+    // variant
+    res->appendParams({(uint8_t*)variant.hardware.c_str(), (uint32_t)variant.hardware.length()});
+    res->appendParams({(uint8_t*)variant.soc.c_str(), (uint32_t)variant.soc.length()});
+    // status code
+    res->setStatusCode(STIL_GLOBAL_OK);
+}
+
 // Static service wrapper for pthread
-void* StilRoutine::service_wrapper(void* arg) {
+void* StilRoutine::serviceWrapper(void* arg) {
     struct thread_args* args = static_cast<struct thread_args*>(arg);
     
     // Check if all pointers are valid
@@ -274,20 +251,20 @@ void* StilRoutine::service_wrapper(void* arg) {
 // The main run method
 int StilRoutine::run(int argc, char *argv[]) {
     
-    signal(SIGINT, signal_handler);
-    signal(SIGTERM, signal_handler);
+    signal(SIGINT, signalHandler);
+    signal(SIGTERM, signalHandler);
 
     // Init slog2
-    slog2_init();
+    slog2Init();
 
     // Parse arguments 
-    parse_options(argc, argv);
+    parseOptions(argc, argv);
 
     // Init request from shared memory
-    request.init(get_shm_buff(req_buff_name, req_buff_size));
+    request.init(getShmBuff(req_buff_name, req_buff_size));
 
     // Init response from shared memory
-    response.init(get_shm_buff(res_buff_name, res_buff_size));
+    response.init(getShmBuff(res_buff_name, res_buff_size));
 
     // Init service thread
     pthread_t service_thread;
@@ -299,63 +276,60 @@ int StilRoutine::run(int argc, char *argv[]) {
     // Select service
 	switch(request.serviceId) {
 		case 0x01:	// routine info service
-			args.servicePtr = services[0];
-            pr_slog2_info("Selected service: 0x%02X.", services[0]->id);
+            pr_slog2_info("Selected service: 0x%02X.", 0x01);
+            // execute routine_info
+            versionInfoService(&response);
 			break;
 
 		default:    // other services
-			for(uint32_t i = 0; i < (uint32_t)services.size(); i++)
-			{
-				if(services[i]->id == request.serviceId)
-				{
+			for(uint32_t i = 0; i < (uint32_t)services.size(); i++){
+				if(services[i]->id == request.serviceId){
 					args.servicePtr = services[i];
                     pr_slog2_info("Selected service: 0x%02X.", services[i]->id);
 					break;
 				}
 			}
 
-            if(args.servicePtr == nullptr)
-            {
+            if(args.servicePtr == nullptr){
                 // if id does not match
                 pr_slog2_warn("Service ID 0x%02X not found!", request.serviceId);
                 
                 // init response with error code and empty buffer
-                response.set_status_code(STIL_GLOBAL_ERROR_INVALID_SERVICE_ID);
-                response.append_params({nullptr, 0});
+                response.setStatusCode(STIL_GLOBAL_ERROR_INVALID_SERVICE_ID);
+                response.appendParams({nullptr, 0});
+            }
+            else{
+                // Create service thread
+                if (pthread_create(&service_thread, NULL, serviceWrapper, &args) == EOK) {
 
-                return 0;
-            }       
+                    // Wait for the service thread to complete or for a signal to interrupt.
+                    timespec routine_timeout = getFutureTime(timeout_ms);
+                    while (keep_running && routine_timeout.tv_sec > getTime().tv_sec) {
+
+                        // check thread with timeout
+                        timespec join_timeout = getFutureTime(10);
+                        int join_result = pthread_timedjoin(service_thread, NULL, &join_timeout);
+                        if (join_result == EOK) {
+                            // Thread finished successfully
+                            // Log success and set response status code
+                            pr_slog2_info("Service thread completed successfully.");
+                            break;
+                        } 
+                        else if (join_result == ETIMEDOUT) {
+                            // Timeout, loop again to check keep_running
+                            continue;
+                        } else {
+                            // Another error occurred during join
+                            // Log the error and set response status code
+                            pr_slog2_err("Error joining service thread: %d.", join_result);
+                            response.setStatusCode(STIL_GLOBAL_ERROR_UNKNOWN);
+                            response.appendParams({nullptr, 0});
+                            break;
+                        }
+                    }
+                }
+            }
+            break;
 	}
- 
-    // Create service thread
-	if (pthread_create(&service_thread, NULL, service_wrapper, &args) == EOK) {
-
-		// Wait for the service thread to complete or for a signal to interrupt.
-		timespec routine_timeout = get_future_time(timeout_ms);
-		while (keep_running && routine_timeout.tv_sec > get_time().tv_sec) {
-
-			// check thread with timeout
-			timespec join_timeout = get_future_time(10);
-			int join_result = pthread_timedjoin(service_thread, NULL, &join_timeout);
-			if (join_result == EOK) {
-				// Thread finished successfully
-                // Log success and set response status code
-                pr_slog2_info("Service thread completed successfully.");
-				break;
-			} 
-			else if (join_result == ETIMEDOUT) {
-				// Timeout, loop again to check keep_running
-				continue;
-			} else {
-				// Another error occurred during join
-                // Log the error and set response status code
-                pr_slog2_err("Error joining service thread: %d.", join_result);
-                response.set_status_code(STIL_GLOBAL_ERROR_UNKNOWN);
-                response.append_params({nullptr, 0});
-				break;
-			}
-		}
-	}
-
     return 0;
 }

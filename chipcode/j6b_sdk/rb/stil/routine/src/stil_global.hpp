@@ -27,6 +27,10 @@
 #include <string>
 #include "shared_memory.hpp"
 
+#define DEFAULT_SHM_REQ_BUFFER_NAME "/stil_req_buffer"
+#define DEFAULT_SHM_RES_BUFFER_NAME "/stil_res_buffer"
+#define DEFAULT_SHM_BUFFER_SIZE (size_t)1024*5  // 5kB
+
 // Print macros
 #define pr_fmt(fmt)         "[stil_routine] " fmt
 #define pr_raw(fmt, ...)	fprintf(stdout, fmt, ##__VA_ARGS__)
@@ -47,21 +51,26 @@ extern slog2_buffer_t slog2_buff;  // slogger2 buffer declared in the cpp
 #define pr_slog2_warn(fmt, ...)	pr_slog(0, SLOG2_WARNING, fmt, ##__VA_ARGS__)
 #define pr_slog2_debug(fmt, ...)	pr_slog(0, SLOG2_DEBUG1, fmt, ##__VA_ARGS__)
 
-void slog2_init();
-timespec get_future_time(uint32_t timeout_ms);
-timespec get_time();
-uint8_t* get_shm_buff(const char* name, size_t size);
+void slog2Init();
+timespec getFutureTime(uint32_t timeout_ms);
+timespec getTime();
+uint8_t* getShmBuff(const char* name, size_t size);
 
 struct buffer{
     uint8_t* data;
     uint32_t len; 
 };
 
-struct version_info {
+struct version_info{
     uint8_t major;
     uint8_t minor;
     uint8_t patch;
-    std::string commit_id;
+    std::string commitId;
+    std::string compileDate;
 };
 
+struct variant_info{
+    std::string hardware;
+    std::string soc;
+};
 #endif // STIL_GLOBAL_HPP

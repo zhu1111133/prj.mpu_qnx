@@ -38,11 +38,17 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-#define DEFAULT_SHM_REQ_BUFFER_NAME "/stil_req_buffer"
-#define DEFAULT_SHM_RES_BUFFER_NAME "/stil_res_buffer"
-#define DEFAULT_SHM_BUFFER_SIZE (size_t)1024*5  // 5kB
-#define DEFAULT_TIMEOUT_MS 5000  // 5 seconds
+#define DEFAULT_TIMEOUT_MS  5000  // 5 seconds
 
+#define ROUTINE_ID          0x01
+#define ROUTINE_NAME        "routine_name"
+#define ROUTINE_VER_MAJOR   0x00
+#define ROUTINE_VER_MINOR   0x00
+#define ROUTINE_VER_PATCH   0x00
+#define ROUTINE_COMMIT_ID   "0123456789"
+#define ROUTINE_COMP_DATE   __DATE__
+#define ROUTINE_VAR_HW      "xBBy____"
+#define ROUTINE_VAR_SOC     "J6B_"
 
 class StilRequest {
 public:
@@ -59,8 +65,8 @@ class StilResponse {
 public:
     StilResponse();
     void init(uint8_t* buffer, uint32_t buffer_len = DEFAULT_SHM_BUFFER_SIZE);    
-    void set_status_code(StilGlobalErrors code);
-    void append_params(buffer newParams);
+    void setStatusCode(StilGlobalErrors code);
+    void appendParams(buffer newParams);
     StilGlobalErrors statusCode;
     buffer      params;
 private:
@@ -71,8 +77,8 @@ private:
 
 // Service object
 class StilService {
-public:    
-
+public:
+    StilService();
     uint8_t id;   
     std::string description;
     StilGlobalErrors statusCode;
@@ -85,10 +91,11 @@ public:
             pr_slog2_err("Invalid request!");
             return false;
         }
-        if(req->params.len > sizeof(reqType)){
-            pr_slog2_err("Invalid request parameters! Length is too small.");
+        if(req->params.len != sizeof(reqType)){
+            pr_slog2_err("Invalid request parameters length!");
             return false;
         }
+
         // Ensure that reqParams is a standard layout type for safe use with memcpy
         static_assert(std::is_standard_layout<reqType>::value, "ReqParams must be a standard layout type for memcpy to work correctly.");
         // Copy the fixed-size parameters from the request buffer to the reqParams structure
@@ -111,20 +118,18 @@ public:
         static_assert(std::is_standard_layout<resType>::value, "ResParams must be a standard layout type for memcpy to work correctly.");
         
         // Copy the fixed-size parameters from the resParams structure to the response buffer
-        res->append_params({(uint8_t*)resParams, sizeof(resType)});
+        res->appendParams({(uint8_t*)resParams, sizeof(resType)});
         
         
         if(rawData != nullptr && rawData->len > 0) {
-            res->append_params({rawData->data, rawData->len}); // update response length to include extended data
+            res->appendParams({rawData->data, rawData->len}); // update response length to include extended data
         }
         return true;
     }
 };              
 
-
 // StilRoutine class
 class StilRoutine {
-
 public:
     struct thread_args {
         StilService* servicePtr;
@@ -134,26 +139,27 @@ public:
 
     StilRoutine();
     int run(int argc, char* argv[]);
-    //std::vector<StilService> services;
     std::vector<StilService*> services;
 
     // Parameters
-    std::string name = "<routine name>";
-    uint8_t id = 0x00;
-    version_info version = {0, 0, 0, "<commit id>"};
+    std::string name = ROUTINE_NAME;
+    uint8_t id = ROUTINE_ID;
+    version_info version = {ROUTINE_VER_MAJOR, ROUTINE_VER_MINOR, ROUTINE_VER_PATCH, ROUTINE_COMMIT_ID, ROUTINE_COMP_DATE};
+    variant_info variant = {ROUTINE_VAR_HW, ROUTINE_VAR_SOC};
     uint32_t timeout_ms = DEFAULT_TIMEOUT_MS;
     StilRequest request;
     StilResponse response;
-    
+
 private:
     // Base methods
-    void print_usage();
-    void print_version_info();
-    bool parse_options(int32_t argc, char *argv[]);
+    void printUsage();
+    void printVersionInfo();
+    bool parseOptions(int32_t argc, char *argv[]);
+    void versionInfoService(StilResponse* res);
 
     // Static callback methods
-    static void signal_handler(int signum);
-    static void* service_wrapper(void* arg);
+    static void signalHandler(int signum);
+    static void* serviceWrapper(void* arg);
 
     // Variables
     const char* req_buff_name = DEFAULT_SHM_REQ_BUFFER_NAME;
