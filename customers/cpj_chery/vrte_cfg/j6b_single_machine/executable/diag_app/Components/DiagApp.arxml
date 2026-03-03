@@ -91,10 +91,6 @@
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ECU-RESET-INTERFACE">/RB/DiagApp/DiagnosticEcuResetInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>PPortPrototype_EcuSoftReset</SHORT-NAME>
-                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ECU-RESET-INTERFACE">/RB/DiagApp/DiagnosticEcuResetInterface</PROVIDED-INTERFACE-TREF>
-                </P-PORT-PROTOTYPE>
-                <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_SecaLvl1</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/RB/DiagApp/DiagnosticSecurityLevelInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>

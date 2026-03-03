@@ -48,6 +48,7 @@
                       <ID>515</ID>
                       <START>
                         <SHORT-NAME>Routine_0203_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended</ACCESS-PERMISSION-REF>
                         <RESPONSES>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
