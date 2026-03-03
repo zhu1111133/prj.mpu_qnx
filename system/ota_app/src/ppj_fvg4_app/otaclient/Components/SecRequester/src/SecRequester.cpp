@@ -64,7 +64,7 @@ void SecRequester::stop()
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void SecRequester::SignatureVerification(Message& msg) // PRQA S 4327 # This is a test code and will be adapted in upcoming implementation.
+void SecRequester::SignatureVerification(const Message& msg) // PRQA S 4327 # This is a test code and will be adapted in upcoming implementation.
 {
 
     //Dummy testing code. It shall be removed once original code updated
@@ -88,17 +88,17 @@ void SecRequester::SignatureVerification(Message& msg) // PRQA S 4327 # This is 
         endTime_sign - startTime_sign);
     Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration_sign.count()
             << " milliseconds\n";
-    Log_Debug(m_paraRef.log) <<"verify signature return value"<<uint8_t(sign_result);
+    Log_Debug(m_paraRef.log) <<"verify signature return value"<<static_cast<uint8_t>(sign_result);
 
     const auto startTime_decrypt = std::chrono::steady_clock::now();
     AesDecryptResult DecryptResult = AesDecryptResult::E_KEY_INIT_FAIL;
-    if((uint8_t)sign_result == 0 ){
+    if(static_cast<uint8_t>(sign_result) == 0U){
         DecryptResult = Otacontainer_Decrypt(m_paraRef, update_encrypted_file_path, "/ota/update_decrypted.zip", &iv[0], &container_hash[0]);
         const auto endTime_decrypt = std::chrono::steady_clock::now();
         const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
         endTime_decrypt - startTime_decrypt);
         Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
-        Log_Debug(m_paraRef.log) <<"decrypt file return value"<<uint8_t(DecryptResult);
+        Log_Debug(m_paraRef.log) <<"decrypt file return value"<<static_cast<uint8_t>(DecryptResult);
     }
 
 }

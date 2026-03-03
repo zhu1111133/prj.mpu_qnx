@@ -56,13 +56,13 @@ std::vector<uint8_t> read_file_data(ComponentParameterRef& m_paraRef,
                                     const std::string& file_path);
 
 EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
-                                               const unsigned char* sig, size_t siglen,
-                                               const unsigned char* tbs, size_t tbslen,
+                                               const uint8_t* sig, size_t siglen,
+                                               const uint8_t* tbs, size_t tbslen,
                                                const uint8_t* key, size_t keylen);
 
 SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef& m_paraRef,
-                                                    std::string package_file_path,
-                                                    std::string ecdsa_file_path);
+                                                    const std::string& package_file_path,
+                                                    const std::string& ecdsa_file_path);
 
 }  // namespace otaclient
 }  // namespace bsw
