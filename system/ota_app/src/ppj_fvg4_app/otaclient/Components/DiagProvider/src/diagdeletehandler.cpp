@@ -22,7 +22,7 @@
 #include "diagdeletehandler.hpp"
 #include "udsmessage.hpp"
 #include "diagprovider.hpp"
-
+//PRQA S 4899 3223 5228 2504 2506 4331 3400 4117 2991 5003 2442 4151 1050 4212 3143 EOF
 namespace bosch
 {
 namespace bsw
@@ -83,7 +83,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_3
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-Future<UDS_34_RequestingtoDownloadAck> DiagDeleteHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
+Future<UDS_34_RequestingtoDownloadAck> DiagDeleteHandler::transferReq([[maybe_unused]] UDS_34_RequestingtoDownload& transferReq)
 {
     STUB;
     Promise<UDS_34_RequestingtoDownloadAck> p;

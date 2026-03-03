@@ -30,6 +30,8 @@
 #include "ucmmrequester.hpp"
 //#include "variantrequester.hpp"
 #include "vehicledatarequester.hpp"
+#include "McuCanFlash.hpp"
+
 #include "vdarequester.hpp"
 #include "vsmrequester.hpp"
 //#include "diagrequester.hpp"
@@ -75,11 +77,13 @@ public:
         UCMMRequester::Ptr ucmmRequester,
         //VariantRequester::Ptr variantRequester,
         VehicleDataRequester::Ptr vehicleDataRequester,
+        
         VdaRequester::Ptr vdaRequester,
         VsmRequester::Ptr vsmRequester,
         //DiagRequester::Ptr diagRequester,
         //SecurityRequester::Ptr securityRequester,
-        BootChainProvider::Ptr bootChainProvider
+        BootChainProvider::Ptr bootChainProvider,
+         McuCanFlash::Ptr McuCanFlash
         );
 
     void stop() const;
@@ -98,11 +102,13 @@ private:
     UCMMRequester::Ptr m_ucmmRequester{nullptr};
     //VariantRequester::Ptr m_variantRequester{nullptr};
     VehicleDataRequester::Ptr m_vehicleDataRequester{nullptr};
+    
     VdaRequester::Ptr m_vdaRequester{nullptr};
     VsmRequester::Ptr m_vsmRequester{nullptr};
     //DiagRequester::Ptr m_diagRequester{nullptr};
     //SecurityRequester::Ptr m_securityRequester{nullptr};
     BootChainProvider::Ptr m_bootChainProvider{nullptr};
+     McuCanFlash::Ptr m_McuCanFlash{nullptr};
 };
 
 }  // namespace otaclient
