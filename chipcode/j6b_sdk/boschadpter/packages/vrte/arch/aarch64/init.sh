@@ -10,9 +10,16 @@ else
 	echo "APP: start not found"
 fi
 
-#echo "BSW: App initialization"
+echo "BSW: App initialization"
 
 # Temporary remount to rw : to be fixed
+touch system/bin/trial.txt
+if [ -f system/bin/trial.txt ]; then
+    echo "VRTE: trial.txt was successfully created"
+else
+    echo "VRTE: ERROR - trial.txt was NOT created"
+fi
+
 mount -o remount,rw /opt/ /opt/
 
 #if [ -f /opt/vrte/etc/startup.sh ]; then

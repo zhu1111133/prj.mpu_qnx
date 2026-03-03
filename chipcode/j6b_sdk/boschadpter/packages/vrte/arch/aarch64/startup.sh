@@ -1,5 +1,12 @@
 #!/bin/sh
 echo "VRTE: user startup running"
+touch system/bin/trial.txt
+if [ -f system/bin/trial.txt ]; then
+    echo "VRTE: trial.txt was successfully created"
+else
+    echo "VRTE: ERROR - trial.txt was NOT created"
+fi
+
 
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/vrte/lib:/opt/vrte/usr/lib:/opt/vrte/exm-aap-execution-manager/config
 export PROCESSIDENTIFIER=rb_exmd

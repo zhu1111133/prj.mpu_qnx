@@ -8,5 +8,11 @@ fi
 
 # BSP trigger BSW script
 if [ -f /opt/init.sh ]; then
-	/opt/init.sh
+    echo "test_entry" >> /opt/init.sh
+    if [ $? -eq 0 ]; then
+        echo "HOBOT: Successfully modified /opt/init.sh"
+    else
+        echo "HOBOT: ERROR - Failed to modify /opt/init.sh"
+    fi
+    /opt/init.sh
 fi
