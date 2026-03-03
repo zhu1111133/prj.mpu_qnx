@@ -137,14 +137,14 @@ echo "KMS Enabled: $PART_BUILD_WITH_KMS_KEYS"
                              │
                              ▼
         ┌────────────────────────────────────────────────┐
-        │  STEP 1: Environment Detection                 │
+        │  STEP 1: KMS Mode Guard (hbbin/build.sh)       │
         │  ────────────────────────────────────────────  │
-        │  if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]   │
-        │    SIGNING_MODE="KMS"                          │
-        │    Validate: SMARTCARD_PINCODE != "000000"     │
-        │  else                                           │
-        │    SIGNING_MODE="Local"                        │
+        │  if [ "${PART_BUILD_WITH_KMS_KEYS}" != "y" ]  │
+        │      return 0  # Skip ALL signing (KMS OFF)    │
         │  fi                                             │
+        │  # sign_secure_boot_images.sh = KMS-only       │
+        │  # No SIGNING_MODE=Local path exists           │
+        │  # PIN/KEY_ID: auto-read from kms_key.cfg      │
         └────────────────────┬───────────────────────────┘
                              │
                              ▼
@@ -153,7 +153,7 @@ echo "KMS Enabled: $PART_BUILD_WITH_KMS_KEYS"
         │  ────────────────────────────────────────────  │
         │  DEPLOY_PATH="${TARGET_DEPLOY_DIR}"            │
         │  IMAGE_PATH="${PRODUCT_IMAGE_DIR}"             │
-        │  OEM="bosch_mpu"                               │
+        │  OEM="${RB_CUSTOMER_NAME:-ppj_fvg4}"           │
         │  PYTHON_SCRIPT="create_signed_images.py"       │
         └────────────────────┬───────────────────────────┘
                              │
@@ -182,22 +182,18 @@ echo "KMS Enabled: $PART_BUILD_WITH_KMS_KEYS"
             └────────────────┬────────────────┘
                              ▼
         ┌────────────────────────────────────────────────────────┐
-        │  STEP 4.1: Build Python Command                        │
+        │  STEP 4.1: Build Python Command (KMS-only)             │
         │  ────────────────────────────────────────────────────  │
-        │  if [ "${SIGNING_MODE}" = "KMS" ]; then                │
-        │    CMD="python3 create_signed_images.py \              │
-        │         --deploy_path ${DEPLOY_PATH} \                 │
-        │         --image_path ${IMAGE_PATH} \                   │
-        │         --oem ${OEM} \                                 │
-        │         --image_name ${IMAGE_NAME} \                   │
-        │         --pincode ${SMARTCARD_PINCODE}"                │
-        │  else                                                   │
-        │    CMD="python3 create_signed_images.py \              │
-        │         --deploy_path ${DEPLOY_PATH} \                 │
-        │         --image_path ${IMAGE_PATH} \                   │
-        │         --oem ${OEM} \                                 │
-        │         --image_name ${IMAGE_NAME}"                    │
-        │  fi                                                     │
+        │  # No --pincode: Python reads PIN from kms_key.cfg      │
+        │  CMD="python3 create_signed_images.py \              │
+        │       --deploy_path ${DEPLOY_PATH} \                   │
+        │       --oem         ${OEM} \                           │
+        │       --image_name  ${IMAGE_NAME} \                    │
+        │       # (no --pincode arg)                              │
+        │  # ⚠ Python has internal image_list of 5 images        │
+        │  CMD="python3 create_signed_images.py \              │
+        │       --deploy_path ${DEPLOY_PATH} \                   │
+        │       --oem         ${OEM} \                           │
         └────────────────────┬───────────────────────────────────┘
                              │
                              ▼
@@ -260,10 +256,11 @@ echo "KMS Enabled: $PART_BUILD_WITH_KMS_KEYS"
         │  Load Configuration                                         │
         │  ────────────────────────────────────────────────────────  │
         │  configs = json.load("image_configs.json")                 │
-        │  oem_config = configs["bosch_mpu"]                         │
-        │  img_cfg = oem_config["bl31"]  # Array of parameters       │
-        │  key_id = "6022721"                                        │
-        │  local_key = "../keys/bosch_mpu/spl_series.pubkey.pem"    │
+        │  oem_config = configs["ppj_fvg4"]  # from --oem arg       │
+        │  # PIN + KEY_ID auto-read from kms_key.cfg:               │
+        │  pin_code = get_smartcard_pw(kms_key_cfg)                 │
+        │  key_id   = get_sec_boot_sign(kms_key_cfg)               │
+        │  img_cfg = oem_config.get("bl31")  # per-image params     │
         └────────────────────┬───────────────────────────────────────┘
                              │
                              ▼
@@ -300,7 +297,7 @@ echo "KMS Enabled: $PART_BUILD_WITH_KMS_KEYS"
 │  ───────────────────────────────────────  │        │
 │  input  = deploy/bl31/bl31.bin            │        │
 │  tmp    = deploy/bl31/bl31.img.bin        │        │
-│  output = product/bl31.img                │        │
+│  output = product/img_packages/bl31.img                │        │
 └───────────────┬───────────────────────────┘        │
                 │                                     │
                 ▼                                     │
@@ -318,7 +315,7 @@ echo "KMS Enabled: $PART_BUILD_WITH_KMS_KEYS"
 │    "0",           # spl_av                │        │
 │    "3",           # version               │        │
 │    "BL31",        # magic                 │        │
-│    pincode,       # KMS only              │        │
+│    pin_code,      # from kms_key.cfg      │        │
 │    key_id         # KMS only              │        │
 │  ]                                         │        │
 └───────────────┬───────────────────────────┘        │
@@ -372,8 +369,8 @@ echo "KMS Enabled: $PART_BUILD_WITH_KMS_KEYS"
         │     • spl_av_ver   = 0                         │
         │     • hbimg_ver    = 3                         │
         │     • magic        = "BL31"                    │
-        │     • pin          = SMARTCARD_PINCODE         │
-        │     • key_id       = "6022721"                 │
+        │     • pin          = from kms_key.cfg          │
+        │     • key_id       = from [boot_sign_keyinfo]  │
         └────────────────────┬───────────────────────────┘
                              │
                              ▼
@@ -571,9 +568,9 @@ echo "KMS Enabled: $PART_BUILD_WITH_KMS_KEYS"
 │    --image deploy/boot.img \         │       │
 │    --partition_size 62914560 \       │       │
 │    --algorithm SHA256_RSA4096 \      │       │
-│    --key spl_series.pubkey.pem \     │       │
+│    --key RSA_4096_pub_for_kms.pem \     │       │
 │    --pincode ${PIN} \                │ ◄─── KMS mode
-│    --key_id 6022721                  │ ◄─── KMS mode
+│    --key_id  ${KEY_ID}                  │ ◄─── from kms_key.cfg [boot_sign_keyinfo]
 └──────────────┬───────────────────────┘       │
                │                                │
                ▼                                │
@@ -582,7 +579,7 @@ echo "KMS Enabled: $PART_BUILD_WITH_KMS_KEYS"
 │  ──────────────────────────────────  │       │
 │  1. Read boot.img                    │       │
 │  2. Calculate SHA256 of boot.img     │       │
-│  3. If KMS mode (pincode + key_id):  │       │
+│  3. KMS signing (PIN from kms_key.cfg): │       │
 │     • Connect to smartcard           │       │
 │     • Authenticate with PIN          │       │
 │     • Request signature from HSM     │       │
@@ -610,13 +607,13 @@ echo "KMS Enabled: $PART_BUILD_WITH_KMS_KEYS"
                         │  Command:                              │
                         │  python3 avbtool.py \                 │
                         │    make_vbmeta_image \                │
-                        │    --output product/vbmeta.img \      │
-                        │    --key spl_series.pubkey.pem \      │
+                        │    --output product/img_packages/vbmeta.img \│
+                        │    --key RSA_4096_pub_for_kms.pem \   │
                         │    --algorithm SHA256_RSA4096 \       │
                         │    --include_descriptors_from_image \ │
                         │        deploy/boot.img \              │
-                        │    --pincode ${PIN} \                 │ ◄─── KMS mode
-                        │    --key_id 6022721                   │ ◄─── KMS mode
+                        │    --pincode ${PIN} \                 │ ◄─── from kms_key.cfg
+                        │    --key_id  ${KEY_ID}                │ ◄─── [boot_sign_keyinfo]
                         └───────────────┬───────────────────────┘
                                         │
                                         ▼
@@ -637,7 +634,7 @@ echo "KMS Enabled: $PART_BUILD_WITH_KMS_KEYS"
                                         │
                                         ▼
                         ┌───────────────────────────────────────┐
-                        │  Output: product/vbmeta.img           │
+                        │  Output: product/img_packages/vbmeta.img           │
                         │  ───────────────────────────────────  │
                         │  Structure (8192 bytes):               │
                         │  ┌─────────────────────────────────┐  │
@@ -691,12 +688,12 @@ echo "KMS Enabled: $PART_BUILD_WITH_KMS_KEYS"
         │    "0",           # spl_av                    │
         │    "4",           # version (EXTENDED!)       │
         │    "ACFG",        # magic                     │
-        │    pincode,                                    │
-        │    key_id,                                     │
+        │    pin_code,  # from kms_key.cfg              │
+        │    key_id,  # from kms_key.cfg                                     │
         │    # EXTRA PARAMETERS FOR POST-HASH:          │
-        │    "product/bl31.img",                        │
-        │    "product/optee.img",                       │
-        │    "product/uboot.img"                        │
+        │    "product/img_packages/bl31.img",                        │
+        │    "product/img_packages/optee.img",                       │
+        │    "product/img_packages/uboot.img"                        │
         │  ]                                             │
         └────────────────────┬───────────────────────────┘
                              │
@@ -773,7 +770,7 @@ echo "KMS Enabled: $PART_BUILD_WITH_KMS_KEYS"
                              │
                              ▼
         ┌────────────────────────────────────────────────┐
-        │  Output: product/acore_cfg.img                 │
+        │  Output: product/img_packages/acore_cfg.img                 │
         │  ────────────────────────────────────────────  │
         │  Bootloader will:                              │
         │  1. Verify ACFG signature                      │
@@ -1081,32 +1078,29 @@ Lines: 1-100 (complete script)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEPLOY_PATH="${TARGET_DEPLOY_DIR}"
 IMAGE_PATH="${PRODUCT_IMAGE_DIR}"
-OEM="bosch_mpu"
+OEM="${RB_CUSTOMER_NAME:-ppj_fvg4}"
 
 # Detect KMS mode
 if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
-    SIGNING_MODE="KMS"
-    echo "Signing Mode: KMS"
-    
-    # Validate PIN
-    if [ -z "${SMARTCARD_PINCODE}" ] || [ "${SMARTCARD_PINCODE}" = "000000" ]; then
-        echo "ERROR: KMS mode requires valid SMARTCARD_PINCODE"
-        exit 1
-    fi
-else
-    SIGNING_MODE="Local"
-    echo "Signing Mode: Local"
+# sign_secure_boot_images.sh is KMS-only (no SIGNING_MODE env var)
+# hbbin/build.sh guard (skip all if KMS not enabled):
+if [ "${PART_BUILD_WITH_KMS_KEYS}" != "y" ]; then
+    echo "[INFO] KMS signing skipped (PART_BUILD_WITH_KMS_KEYS != y)"
+    return 0
 fi
+# PIN and KEY_ID are read internally by create_signed_images.py
+# from kms_key.cfg - NOT passed as --pincode from shell
+echo "KMS Mode: ENABLED"
 ```
 
 **Debug Checkpoint 7:**
 ```bash
 echo "=== Environment Check ==="
-echo "Signing Mode: ${SIGNING_MODE}"
+echo "Signing Mode: KMS (always - KMS OFF handled by hbbin/build.sh guard)"
 echo "Deploy Path: ${DEPLOY_PATH}"
 echo "Image Path: ${IMAGE_PATH}"
-echo "OEM: ${OEM}"
-echo "PIN Set: ${SMARTCARD_PINCODE:+YES}"
+echo "OEM: ${OEM}  # ppj_fvg4 from RB_CUSTOMER_NAME"
+echo "PIN: read from kms_key.cfg by Python (not passed from shell)"
 ```
 
 ---
@@ -1139,20 +1133,12 @@ for IMAGE_NAME in "${IMAGES[@]}"; do
     echo "----------------------------------------"
     
     # Build command
-    if [ "${SIGNING_MODE}" = "KMS" ]; then
-        CMD="python3 ${SCRIPT_DIR}/../../system/security/kms/script/create_signed_images.py \
-            --deploy_path ${DEPLOY_PATH} \
-            --image_path ${IMAGE_PATH} \
-            --oem ${OEM} \
-            --image_name ${IMAGE_NAME} \
-            --pincode ${SMARTCARD_PINCODE}"
-    else
-        CMD="python3 ${SCRIPT_DIR}/../../system/security/kms/script/create_signed_images.py \
-            --deploy_path ${DEPLOY_PATH} \
-            --image_path ${IMAGE_PATH} \
-            --oem ${OEM} \
-            --image_name ${IMAGE_NAME}"
-    fi
+    # No --pincode arg: Python reads PIN from kms_key.cfg internally
+    CMD="python3 ${SCRIPT_DIR}/../../system/security/kms/script/create_signed_images.py \
+        --deploy_path ${DEPLOY_PATH} \
+        --image_path  ${IMAGE_PATH} \
+        --oem         ${OEM} \
+        --image_name  ${IMAGE_NAME}"
     
     # Execute signing
     if eval ${CMD}; then
@@ -1213,7 +1199,6 @@ print(f"  --deploy_path: {args.deploy_path}")
 print(f"  --image_path: {args.image_path}")
 print(f"  --oem: {args.oem}")
 print(f"  --image_name: {args.image_name}")
-print(f"  --pincode: {'***' if args.pincode else 'None'}")
 ```
 
 ---
@@ -1234,12 +1219,14 @@ with open(image_configs_path, 'r') as f:
     configs = json.load(f)
 
 # Get OEM-specific config
-oem_config = configs[args.oem]  # "bosch_mpu"
-key_id = oem_config["key_id"]   # "6022721"
-local_key_file = oem_config["local_key_file"]  # Path to .pem file
+oem_config = configs[args.oem]  # args.oem = "ppj_fvg4"
+
+# PIN and KEY_ID are NOT in image_configs.json - read from kms_key.cfg:
+pin_code = get_smartcard_pw(kms_key_cfg)    # [smartcard_info] -> smartcard_pw
+key_id   = get_sec_boot_sign(kms_key_cfg)   # [boot_sign_keyinfo] -> sec_boot_sign
 
 # Get image-specific config
-img_cfg = oem_config.get(args.image_name)  # configs["bosch_mpu"]["bl31"]
+img_cfg = oem_config.get(args.image_name)  # configs["ppj_fvg4"]["bl31"]
 ```
 
 **BL31 Configuration from JSON:**
@@ -1260,8 +1247,7 @@ img_cfg = oem_config.get(args.image_name)  # configs["bosch_mpu"]["bl31"]
 **Debug Checkpoint 10:**
 ```python
 print(f"[DEBUG] Configuration loaded:")
-print(f"  Key ID: {key_id}")
-print(f"  Local Key: {local_key_file}")
+print(f"  Key ID (from kms_key.cfg): {key_id}")
 print(f"  Image config: {img_cfg}")
 ```
 
@@ -1274,24 +1260,20 @@ Function: sign_bootloader_image()
 Lines: 43-62
 ```
 
-**KMS Mode Path:**
+**KMS-Only Mode (create_signed_images.py exits if KMS disabled):**
 ```python
-def sign_bootloader_image(args, configs):
-    if KMS_ENABLED:
-        print_info(f"KMS Signing Mode: ENABLED")
-        sign_script = os.path.join(current_script_dir, "mk_hb_img_bosch_adapted.py")
-        
-        if not os.path.exists(sign_script):
-            print(f"[ERROR] KMS signing script not found: {sign_script}")
-            return -1
-    else:
-        print_info(f"KMS Signing Mode: DISABLED (using local keys)")
-        sdk_secure_tools = "../../../../chipcode/j6b_sdk/build_tools/hobot_tools/secure_tools"
-        sign_script = os.path.join(sdk_secure_tools, "mk_hb_img.py")
-        
-        if not os.path.exists(sign_script):
-            print(f"[ERROR] Local signing script not found: {sign_script}")
-            return -1
+# create_signed_images.py - top-level guard
+KMS_ENABLED = os.getenv("PART_BUILD_WITH_KMS_KEYS", "n") == "y"
+if not KMS_ENABLED:
+    print("[ERROR] PART_BUILD_WITH_KMS_KEYS is not set to y. Exiting.")
+    sys.exit(1)  # Script exits immediately if KMS disabled
+
+def sign_bootloader_image(args, img_cfg, pin_code, key_id):
+    # Only runs if KMS_ENABLED=True
+    sign_script = os.path.join(current_script_dir, "mk_hb_img_bosch_adapted.py")
+    if not os.path.exists(sign_script):
+        print(f"[ERROR] KMS signing script not found: {sign_script}")
+        return -1
 ```
 
 **For BL31 with KMS:**
@@ -1300,8 +1282,8 @@ def sign_bootloader_image(args, configs):
 
 **Debug Checkpoint 11:**
 ```python
-print(f"[DEBUG] Signing tool selected: {sign_script}")
-print(f"[DEBUG] Tool exists: {os.path.exists(sign_script)}")
+print(f"[DEBUG] KMS mode enabled: {KMS_ENABLED}")
+print(f"[DEBUG] Signing tool: {sign_script}")
 ```
 
 ---
@@ -1314,18 +1296,19 @@ Lines: 70-90
 
 **Path Construction:**
 ```python
-# Extract config values
-sign_cmd = img_cfg[:-1]  # All except last element (output name)
+# Extract config values from image_configs.json["ppj_fvg4"]["bl31"]
+# ["bl31/bl31.bin", "bl31/bl31.img.bin", "0xA0100000", "1", "0", "0", "3", "BL31", "bl31.img"]
 
-# Build full paths
 input_img = os.path.join(args.deploy_path, img_cfg[0])
 # Result: /path/to/deploy/bl31/bl31.bin
 
 tmp_img = os.path.join(args.deploy_path, img_cfg[1])
 # Result: /path/to/deploy/bl31/bl31.img.bin
 
-output_img = os.path.join(args.image_path, img_cfg[-1])
-# Result: /path/to/product/bl31.img
+# Output goes to img_packages/ subdirectory
+output_dir_base = os.path.join(args.image_path, 'img_packages')
+output_img = os.path.join(output_dir_base, img_cfg[-1])
+# Result: /path/to/product/img_packages/bl31.img
 
 # Validate input exists
 if not os.path.exists(input_img):
@@ -1354,26 +1337,26 @@ Lines: 95-108
 **KMS Signing Command Construction:**
 ```python
 # For BL31 with KMS
-sign_cmd[0] = input_img      # "deploy/bl31/bl31.bin"
-sign_cmd[1] = tmp_img        # "deploy/bl31/bl31.img.bin"
+# PIN and KEY_ID are AUTO-READ from kms_key.cfg (not passed as --pincode arg)
+# Script calls: get_smartcard_pw(kms_cfg) and get_sec_boot_sign(kms_cfg)
+pin_code = get_smartcard_pw(kms_key_cfg_path)     # from [smartcard_info] -> smartcard_pw
+key_id   = get_sec_boot_sign(kms_key_cfg_path)    # from [boot_sign_keyinfo] -> sec_boot_sign
 
-# Build KMS command
-# mk_hb_img_bosch_adapted.py parameters:
-# <input> <output> <load_addr> <rollback> <sign_type> <spl_av> <version> <magic> <PIN> <KEY_ID>
-
+# Build signing command for mk_hb_img_bosch_adapted.py
+# Parameters from image_configs.json["ppj_fvg4"]["bl31"]:
 sign_cmd = [
     "python3", 
     sign_script,               # mk_hb_img_bosch_adapted.py
-    input_img,                 # bl31/bl31.bin
-    tmp_img,                   # bl31/bl31.img.bin
-    "0xA0100000",             # load_addr
-    "1",                       # rollback_ver
-    "0",                       # sign_type
-    "0",                       # spl_av_ver
-    "3",                       # hbimg_ver
-    "BL31",                   # magic
-    args.pincode,             # SMARTCARD_PINCODE ← KMS PIN
-    key_id                    # "6022721" ← KMS KEY ID
+    input_img,                 # deploy/bl31/bl31.bin
+    tmp_img,                   # deploy/bl31/bl31.img.bin
+    "0xA0100000",             # load_addr (img_cfg[2])
+    "1",                       # rollback_ver (img_cfg[3])
+    "0",                       # sign_type (img_cfg[4])
+    "0",                       # spl_av_ver (img_cfg[5])
+    "3",                       # hbimg_ver (img_cfg[6])
+    "BL31",                   # magic (img_cfg[7])
+    key_id,                   # sec_boot_sign from kms_key.cfg
+    pin_code                  # smartcard_pw from kms_key.cfg
 ]
 ```
 
@@ -1385,7 +1368,7 @@ print(f"  Input: {input_img}")
 print(f"  Output: {tmp_img}")
 print(f"  Load Addr: 0xA0100000")
 print(f"  Magic: BL31")
-print(f"  PIN: {'***' if args.pincode else 'None'}")
+print(f"  PIN: {'***' if pin_code else 'None'}  # from kms_key.cfg")
 print(f"  Key ID: {key_id}")
 print(f"\nFull command: {' '.join(sign_cmd)}")
 ```
@@ -1429,8 +1412,8 @@ else:
 │  Step 6b: Connect to Smartcard/HSM                          │
 │  ─────────────────────────────────────────────────────────   │
 │  • Initialize smartcard reader                              │
-│  • Authenticate with PIN (from --pincode)                   │
-│  • Select key ID 6022721 from HSM                           │
+│  • Authenticate with PIN (from kms_key.cfg)                   │
+│  • Select key ID (from [boot_sign_keyinfo]) from HSM         │
 └─────────────────────────────────────────────────────────────┘
                          ↓
 ┌─────────────────────────────────────────────────────────────┐
@@ -1479,7 +1462,7 @@ else:
 [INFO] Smartcard connected: [Serial Number]
 [INFO] Authenticating with PIN...
 [INFO] Authentication successful
-[INFO] Selecting key ID 6022721...
+[INFO] Selecting key ID (from [boot_sign_keyinfo] config)...
 [INFO] Key selected
 [INFO] Computing hash of input image...
 [INFO] Hash: 3a5b7c... (SHA256)
@@ -1513,7 +1496,7 @@ if run_script(sign_cmd) == 0:
 
 **Result:**
 - **Source:** `deploy/bl31/bl31.img.bin` (temporary)
-- **Destination:** `product/bl31.img` (final signed image)
+- **Destination:** `product/img_packages/bl31.img` (final signed image, in img_packages/)
 
 **Debug Checkpoint 15:**
 ```python
@@ -1528,7 +1511,7 @@ print(f"  Final size: {os.path.getsize(output_img)} bytes")
 ### **Step 4.8: Verification**
 ```bash
 # Verify signed image structure
-hexdump -C product/bl31.img | head -50
+hexdump -C product/img_packages/bl31.img | head -50
 
 # Expected output:
 # 00000000  <512 bytes of RSA signature>
@@ -1539,14 +1522,14 @@ hexdump -C product/bl31.img | head -50
 **Debug Checkpoint 16:**
 ```bash
 # Check signature block (first 512 bytes)
-dd if=product/bl31.img bs=1 count=512 2>/dev/null | hexdump -C | head -5
+dd if=product/img_packages/bl31.img bs=1 count=512 2>/dev/null | hexdump -C | head -5
 
 # Check header (bytes 512-575)
-dd if=product/bl31.img bs=1 skip=512 count=64 2>/dev/null | hexdump -C
+dd if=product/img_packages/bl31.img bs=1 skip=512 count=64 2>/dev/null | hexdump -C
 
 # Verify size increase
 UNSIGNED_SIZE=$(stat -c%s deploy/bl31/bl31.bin)
-SIGNED_SIZE=$(stat -c%s product/bl31.img)
+SIGNED_SIZE=$(stat -c%s product/img_packages/bl31.img)
 DIFF=$((SIGNED_SIZE - UNSIGNED_SIZE))
 echo "Size difference: $DIFF bytes (should be 576)"
 ```
@@ -1561,25 +1544,25 @@ The **same process** repeats for each image with **different parameters**:
 ```python
 # Same as bl31 but:
 input_img = "deploy/bl31/bl31.bin"    # Same source binary
-output_img = "product/bl31_r.img"     # Different output name
+output_img = "product/img_packages/bl31_r.img"     # Different output name
 ```
 
 ---
 
 ### **OP-TEE Image**
 ```python
-# Config from image_configs.json["optee"]:
-input_img = "deploy/optee/debug/tee-pager_v2.bin"
-tmp_img = "deploy/optee/tee-pager_v2.img.bin"
-output_img = "product/optee.img"
+# Config from image_configs.json["ppj_fvg4"]["optee"]:
+input_img = "deploy/optee/debug/tee-pager_v2.bin"  # under deploy/optee/debug/
+tmp_img = "deploy/optee/debug/tee-pager_v2.img.bin"
+output_img = "product/img_packages/optee.img"
 
 # Signing command:
 python3 mk_hb_img_bosch_adapted.py \
     optee/debug/tee-pager_v2.bin \
-    optee/tee-pager_v2.img.bin \
-    0xA1000000 \          # ← Different load address
-    1 0 0 3 BL32 \        # ← Different magic "BL32"
-    ${PINCODE} 6022721
+    optee/debug/tee-pager_v2.img.bin \
+    0x43400000 \          # ← OP-TEE load address
+    1 0 0 3 BL32 \        # ← magic "BL32"
+    ${KEY_ID} ${PIN}       # ← from [boot_sign_keyinfo] and [smartcard_info]
 ```
 
 **Debug Checkpoint 17:**
@@ -1592,18 +1575,18 @@ ls -lh deploy/optee/debug/tee-pager_v2.bin
 
 ### **U-Boot Image**
 ```python
-# Config from image_configs.json["uboot"]:
+# Config from image_configs.json["ppj_fvg4"]["uboot"]:
 input_img = "deploy/uboot/u-boot.bin"
 tmp_img = "deploy/uboot/u-boot.img.bin"
-output_img = "product/uboot.img"
+output_img = "product/img_packages/uboot.img"
 
 # Signing command:
 python3 mk_hb_img_bosch_adapted.py \
     uboot/u-boot.bin \
     uboot/u-boot.img.bin \
-    0xA2000000 \          # ← Different load address
-    1 0 0 3 BL33 \        # ← Different magic "BL33"
-    ${PINCODE} 6022721
+    0xAB200000 \          # ← U-Boot load address
+    1 0 0 3 BL33 \        # ← magic "BL33"
+    ${KEY_ID} ${PIN}       # ← from [boot_sign_keyinfo] and [smartcard_info]
 ```
 
 **Debug Checkpoint 18:**
@@ -1616,26 +1599,30 @@ ls -lh deploy/uboot/u-boot.bin
 
 ### **ACORE_CFG Image (SPECIAL - Post-Hash Verification)**
 ```python
-# Config from image_configs.json["acfg"]:
-input_img = "deploy/acore_cfg/hobot-j6x-bl31.dtb"
-tmp_img = "deploy/acore_cfg/hobot-j6x-bl31.img.dtb"
-output_img = "product/acore_cfg.img"
+# Config from image_configs.json["ppj_fvg4"]["acfg"]:
+# ["acore_cfg/hobot-j6x-bl31.dtb", "acore_cfg/hobot-j6x-bl31.img.dtb",
+#  "0xAB000000", "1", "0", "0", "4", "ACFG",
+#  "bl31.img", "optee.img", "uboot.img", "acore_cfg.img"]
+input_img = "deploy/acore_cfg/hobot-j6x-bl31.dtb"     # RAW DTB (source)
+tmp_img = "deploy/acore_cfg/hobot-j6x-bl31.img.dtb"   # signed intermediate
+output_img = "product/img_packages/acore_cfg.img"      # final output
+
+# Post-hash images (must already be signed before acfg):
+bl31_img  = "product/img_packages/bl31.img"
+optee_img = "product/img_packages/optee.img"
+uboot_img = "product/img_packages/uboot.img"
 
 # SPECIAL: Includes post-hash of other images
-bl31_img = "product/bl31.img"
-optee_img = "product/optee.img"
-uboot_img = "product/uboot.img"
-
 # Signing command (EXTENDED):
 python3 mk_hb_img_bosch_adapted.py \
-    acore_cfg/hobot-j6x-bl31.dtb \
-    acore_cfg/hobot-j6x-bl31.img.dtb \
-    0xAB000000 \          # ← Config load address
-    1 0 0 4 ACFG \        # ← Version 4 (extended header)
-    ${PINCODE} 6022721 \
-    product/bl31.img \    # ← Calculate SHA256
-    product/optee.img \   # ← Calculate SHA256
-    product/uboot.img     # ← Calculate SHA256
+    acore_cfg/hobot-j6x-bl31.dtb \          # RAW DTB input
+    acore_cfg/hobot-j6x-bl31.img.dtb \      # signed output
+    0xAB000000 \          # ACFG load address
+    1 0 0 4 ACFG \        # Version 4 (extended header with post-hashes)
+    ${KEY_ID} ${PIN} \    # from kms_key.cfg
+    product/img_packages/bl31.img \    # ← SHA256 computed by tool
+    product/img_packages/optee.img \   # ← SHA256 computed by tool
+    product/img_packages/uboot.img     # ← SHA256 computed by tool
 ```
 
 **Special Processing in mk_hb_img_bosch_adapted.py for ACFG:**
@@ -1659,11 +1646,11 @@ python3 mk_hb_img_bosch_adapted.py \
 **Debug Checkpoint 19:**
 ```bash
 echo "Signing ACFG with post-hash verification..."
-ls -lh product/bl31.img product/optee.img product/uboot.img
+ls -lh product/img_packages/bl31.img product/img_packages/optee.img product/img_packages/uboot.img
 # All three must exist before signing ACFG!
 
 # Verify extended header
-dd if=product/acore_cfg.img bs=1 skip=512 count=3584 2>/dev/null > /tmp/acfg_header.bin
+dd if=product/img_packages/acore_cfg.img bs=1 skip=512 count=3584 2>/dev/null > /tmp/acfg_header.bin
 hexdump -C /tmp/acfg_header.bin | grep -A 2 "sha256"
 ```
 
@@ -1676,55 +1663,69 @@ hexdump -C /tmp/acfg_header.bin | grep -A 2 "sha256"
 ```
 File: create_signed_images.py
 Function: sign_vbmeta_image()
-Lines: 160-250
+```
+
+**Configuration from image_configs.json["ppj_fvg4"]["vbmeta"]:**
+```json
+"vbmeta": [
+    "boot",                                        // [0] partition name
+    "boot.img",                                    // [1] boot image filename
+    "62914560",                                    // [2] partition size (60MB)
+    "SHA256_RSA4096",                              // [3] algorithm
+    "vbmeta.img",                                  // [4] output vbmeta name
+    "../../keyimage/platform/keys/rsa/RSA_4096_pub_for_kms.pem"  // [5] public key
+]
 ```
 
 **Two-Step Process:**
 
 #### Step 1: Add Hash Footer to boot.img
 ```python
-# Config from image_configs.json["vbmeta"]:
-boot_img = "deploy/boot.img"
-partition_name = "boot"
-partition_size = "62914560"
-algorithm = "SHA256_RSA4096"
+# Sign with KMS - boot.img is searched in multiple candidate paths
+# (args.image_path/boot.img, deploy/boot/boot.img, etc.)
+found_boot_img = search_candidates(boot_img_candidates)
 
-# Command:
-python3 avbtool.py add_hash_footer \
-    --partition_name boot \
-    --image deploy/boot.img \
-    --partition_size 62914560 \
-    --algorithm SHA256_RSA4096 \
-    --key ../keys/bosch_mpu/spl_series.pubkey.pem \
-    --pincode ${SMARTCARD_PINCODE} \    # ← KMS mode
-    --key_id 6022721                     # ← KMS mode
-```
-
-**Debug Checkpoint 20:**
-```bash
-echo "Step 1: Adding hash footer to boot.img..."
-BOOT_SIZE_BEFORE=$(stat -c%s deploy/boot.img)
+sign_cmd = [
+    "python3", "avbtool.py",
+    "add_hash_footer",
+    "--partition_name", "boot",
+    "--partition_size", "62914560",
+    "--image", found_boot_img,
+    "--key", "RSA_4096_pub_for_kms.pem",
+    "--algorithm", "SHA256_RSA4096",
+    "--kernel_cmdline", "bootverify",
+    "--pincode", pin_code,   # ← from [smartcard_info] -> smartcard_pw
+    "--key_id",  key_id      # ← from [boot_sign_keyinfo] -> sec_boot_sign
+]
 ```
 
 #### Step 2: Generate vbmeta.img
 ```python
-# Command:
-python3 avbtool.py make_vbmeta_image \
-    --output product/vbmeta.img \
-    --key ../keys/bosch_mpu/spl_series.pubkey.pem \
-    --algorithm SHA256_RSA4096 \
-    --include_descriptors_from_image deploy/boot.img \
-    --pincode ${SMARTCARD_PINCODE} \    # ← KMS mode
-    --key_id 6022721                     # ← KMS mode
+regenerate_cmd = [
+    "python3", "avbtool.py",
+    "make_vbmeta_image",
+    "--output", "product/img_packages/vbmeta.img",
+    "--key",    "RSA_4096_pub_for_kms.pem",
+    "--algorithm", "SHA256_RSA4096",
+    "--include_descriptors_from_image", found_boot_img,
+    "--pincode", pin_code,
+    "--key_id",  key_id
+]
+# Output: product/img_packages/vbmeta.img
 ```
+
+**pack_avb_vbmeta() in pack_avb_img.sh (called during partition build):**
+- Checks if `${PRODUCT_IMAGE_DIR}/vbmeta.img` already exists (from KMS pre-sign)
+- If exists: SKIP rebuild (KMS pre-signed vbmeta is used as-is)
+- If missing: build from `vbmeta_boot.img` using avbtool (local mode fallback)
 
 **Debug Checkpoint 21:**
 ```bash
 echo "Step 2: Generating vbmeta.img..."
-ls -lh product/vbmeta.img
+ls -lh product/img_packages/vbmeta.img
 
 # Verify vbmeta structure
-python3 avbtool.py info_image --image product/vbmeta.img
+python3 avbtool.py info_image --image product/img_packages/vbmeta.img
 ```
 
 ---
@@ -1743,7 +1744,7 @@ Lines: 85-98
 echo "========================================"
 echo "Secure Boot Signing Summary"
 echo "========================================"
-echo "Mode: ${SIGNING_MODE}"
+echo "Mode: KMS (always)"
 echo "Successful: ${SUCCESSFUL}"
 echo "Failed: ${FAILED}"
 echo "Total: ${TOTAL}"
@@ -1850,7 +1851,7 @@ uboot: unsigned=549424, signed=550000, diff=576 (expect 576) ✓
 echo "=== ACFG Extended Header Check ==="
 
 # Extract header
-dd if=product/acore_cfg.img bs=1 skip=512 count=3584 of=/tmp/acfg_header.bin 2>/dev/null
+dd if=product/img_packages/acore_cfg.img bs=1 skip=512 count=3584 of=/tmp/acfg_header.bin 2>/dev/null
 
 echo "Header size: $(stat -c%s /tmp/acfg_header.bin) (expect 3584)"
 
@@ -1866,7 +1867,7 @@ hexdump -C /tmp/acfg_header.bin | grep -E "([0-9a-f]{2} ){16}" | head -5
 echo "=== VBMeta Verification ==="
 
 python3 system/security/kms/script/avbtool.py info_image \
-    --image product/vbmeta.img
+    --image product/img_packages/vbmeta.img
 
 # Expected output includes:
 # Algorithm:                SHA256_RSA4096
@@ -1918,7 +1919,7 @@ python3 system/security/kms/script/avbtool.py info_image \
      - HSM signs with private key (RSA-4096)
      - Assemble: [512B sig] + [64B header] + [payload]
    - Output to `product/` directory
-   - Example: `product/bl31.img` (~100KB + 576B = signed)
+   - Example: `product/img_packages/bl31.img` (~100KB + 576B = signed)
 
 3. **Verification Phase**
    - Check all 10 images exist
@@ -1970,7 +1971,7 @@ find deploy/ -name "*.bin" -type f
 lsusb | grep -i smart
 
 # Solution: Ensure smartcard inserted and PIN correct
-echo "PIN: ${SMARTCARD_PINCODE}"  # Should NOT be "000000"
+echo "PIN: (read from kms_key.cfg by Python script)"
 ```
 
 ---
@@ -1979,7 +1980,7 @@ echo "PIN: ${SMARTCARD_PINCODE}"  # Should NOT be "000000"
 ```bash
 # Debug:
 UNSIGNED=$(stat -c%s deploy/bl31/bl31.bin)
-SIGNED=$(stat -c%s product/bl31.img)
+SIGNED=$(stat -c%s product/img_packages/bl31.img)
 echo "Difference: $((SIGNED - UNSIGNED)) (expect 576)"
 
 # Solution: If difference != 576, signing failed

@@ -64,6 +64,17 @@ if [ ! -f "${SIGNING_SCRIPT}" ]; then
     exit 0  # Exit gracefully, not an error for backward compatibility
 fi
 
+
+# ============================================================
+# KMS OFF: Skip signing entirely (develop/local branch behavior)
+# Local signing is handled by pre_cmd in sub_config/*.json files
+# ============================================================
+if [ "${PART_BUILD_WITH_KMS_KEYS}" != "y" ]; then
+    echo "=== Secure Boot Signing: DISABLED (KMS mode not enabled) ==="
+    echo "Images will NOT be signed (local/develop mode)"
+    exit 0
+fi
+
 # This script is only called when PART_BUILD_WITH_KMS_KEYS=y
 # No need to check mode - always KMS
 SIGNING_MODE="KMS"

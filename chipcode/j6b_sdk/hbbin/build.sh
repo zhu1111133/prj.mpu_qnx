@@ -134,6 +134,7 @@ function mk_qnxdtb
 }
 
 function all
+{
 	# --- KMS ON: Ensure j6b-gpt.json is present in img_packages before pre_cmd and boot.img/boot_r.img generation ---
 	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
 		PRODUCT_IMAGE_DIR="${TARGET_PRODUCT_DIR:-${SRC_HBBIN_DIR}/../out/${HR_TARGET_MODE:-debug}-qnx-64/target/product}"
@@ -171,8 +172,6 @@ function all
 			echo "[KMS ON][PATCH] j6b-gpt.json already present in img_packages."
 		fi
 	fi
-	# ...existing code...
-{
 	# Ensure libhb_powman.so.1 is available for ifs-hobot-j6b-r.bin build
 	mkdir -p ${TARGET_DEPLOY_DIR}/rootfs/lib
 	LIBPOWMAN_SRC="${SRC_TOP_DIR}/chipcode/j6b_sdk/install/aarch64le/lib/libhb_powman.so.1"

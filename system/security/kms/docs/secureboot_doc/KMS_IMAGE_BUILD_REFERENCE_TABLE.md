@@ -41,16 +41,16 @@
 
 | Image | Build Function | Unsigned Binary | Signing Tool (KMS) | Signing Tool (Local) | Signature | Key Config | Output Path | Notes |
 |-------|----------------|-----------------|-------------------|---------------------|-----------|------------|-------------|-------|
-| **bl31.img** | `mk_bl31()` | `deploy/bl31/bl31.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/bl31.img` | ARM Trusted Firmware BL31 |
-| **bl31_r.img** | `mk_bl31()` | `deploy/bl31/bl31.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/bl31_r.img` | Recovery BL31 |
-| **optee.img** | `mk_optee()` | `deploy/optee/tee-pager_v2.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/optee.img` | OP-TEE OS |
-| **optee_r.img** | `mk_optee()` | `deploy/optee/tee-pager_v2.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/optee_r.img` | Recovery OP-TEE |
-| **uboot.img** | `mk_uboot()` | `deploy/uboot/u-boot.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/uboot.img` | U-Boot bootloader |
-| **uboot_r.img** | `mk_uboot()` | `deploy/uboot/u-boot.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/uboot_r.img` | Recovery U-Boot |
-| **acore_cfg.img** | `mk_acore_cfg()` | `deploy/acore_cfg/*.dtb` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/acore_cfg.img` | Device Tree Blob |
-| **acore_cfg_r.img** | `mk_acore_cfg()` | `deploy/acore_cfg/*.dtb` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/acore_cfg_r.img` | Recovery DTB |
-| **vbmeta.img** | Generated | N/A | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/vbmeta.img` | Verification metadata |
-| **vbmeta_r.img** | Generated | N/A | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/vbmeta_r.img` | Recovery metadata |
+| **bl31.img** | `mk_bl31()` | `deploy/bl31/bl31.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/img_packages/bl31.img` | ARM Trusted Firmware BL31 |
+| **bl31_r.img** | `mk_bl31()` | `deploy/bl31/bl31.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/bl31_r.img` | Recovery BL31; **KMS: SKIPPED** (not in create_signed_images.py internal list) |
+| **optee.img** | `mk_optee()` | `deploy/optee/debug/tee-pager_v2.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/img_packages/optee.img` | OP-TEE OS |
+| **optee_r.img** | `mk_optee()` | `deploy/optee/debug/tee-pager_v2.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/optee_r.img` | Recovery OP-TEE; **KMS: SKIPPED** (not in create_signed_images.py internal list) |
+| **uboot.img** | `mk_uboot()` | `deploy/uboot/u-boot.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/img_packages/uboot.img` | U-Boot bootloader |
+| **uboot_r.img** | `mk_uboot()` | `deploy/uboot/u-boot.bin` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/uboot_r.img` | Recovery U-Boot; **KMS: SKIPPED** (not in create_signed_images.py internal list) |
+| **acore_cfg.img** | `mk_acore_cfg()` | `deploy/acore_cfg/hobot-j6x-bl31.dtb` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/img_packages/acore_cfg.img` | Device Tree Blob |
+| **acore_cfg_r.img** | `mk_acore_cfg()` | `deploy/acore_cfg/hobot-j6x-bl31.dtb` | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/acore_cfg_r.img` | Recovery DTB; **KMS: SKIPPED** (not in create_signed_images.py internal list) |
+| **vbmeta.img** | Generated | N/A | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/img_packages/vbmeta.img` | Verification metadata |
+| **vbmeta_r.img** | Generated | N/A | `mk_hb_img_bosch_adapted.py` | `mk_hb_img.py` | RSA-4096 PKCS#1 v1.5 (512 bytes) | `[boot_sign_keyinfo]` | `out/debug-qnx-64/target/product/vbmeta_r.img` | Recovery metadata; **KMS: SKIPPED** (not in create_signed_images.py internal list) |
 
 **Signing Method**:
 - **KMS Mode** (`PART_BUILD_WITH_KMS_KEYS=y`): `kms_sign_mcu.py::get_signature_by_swsigningclient()` - SHA2-256 + RSA-4096 PKCS#1 v1.5 via ESCRYPT SW Signing Client
@@ -111,17 +111,15 @@ Component Build Phase (Sequential)
 │
 ├── Unsigned Bootloader Binaries → deploy/
 │   ├── bl31/bl31.bin
-│   ├── optee/tee-pager_v2.bin
+│   ├── optee/debug/tee-pager_v2.bin
 │   ├── uboot/u-boot.bin
-│   └── acore_cfg/*.dtb
+│   └── acore_cfg/hobot-j6x-bl31.dtb
 │
 Signing Phase (After Component Build)
-├── Signed Bootloader Images → target/product/
-│   ├── bl31.img, bl31_r.img
-│   ├── optee.img, optee_r.img
-│   ├── uboot.img, uboot_r.img
-│   ├── acore_cfg.img, acore_cfg_r.img
-│   └── vbmeta.img, vbmeta_r.img
+├── Signed Bootloader Images (KMS → target/product/img_packages/; Local → target/product/)
+│   ├── KMS (img_packages/): bl31.img, optee.img, uboot.img, acore_cfg.img, vbmeta.img
+│   └── Local (product/):    bl31.img, bl31_r.img, optee.img, optee_r.img, uboot.img,
+│                        uboot_r.img, acore_cfg.img, acore_cfg_r.img, vbmeta.img, vbmeta_r.img
 │
 GPT Creation Phase
 ├── AVB Signed Partitions → target/product/
@@ -142,7 +140,7 @@ GPT Creation Phase
 | Category | Count | Process | Output Location | Key Type |
 |----------|-------|---------|-----------------|----------|
 | Encrypted Firmware | 7 images | Encryption (SM4-GCM/AES-256-GCM) | `deploy/` | Encryption keys |
-| Signed Bootloaders | 10 images | RSA-PSS Signing | `target/product/` | RSA signing keys |
+| Signed Bootloaders | 5 (KMS) / 10 (Local) | RSA-4096 PKCS#1 v1.5 | KMS: `target/product/img_packages/`; Local: `target/product/` | RSA signing keys |
 | AVB Partitions | 3 images | AVB Hash/HashTree | `target/product/` | AVB signing keys |
 | **Total** | **20 images** | Mixed | Multiple paths | Multiple key types |
 

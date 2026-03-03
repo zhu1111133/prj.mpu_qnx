@@ -346,7 +346,8 @@ function pack_avb_system()
     fi
 }
 ### DEBUG PATCH: Add step-by-step debug output for KMS_KEY_CFG_PATH auto-selection
-if [ -z "$KMS_KEY_CFG_PATH" ]; then
+# Only run in KMS ON mode - KMS_KEY_CFG_PATH is intentionally empty in KMS OFF mode
+if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ] && [ -z "$KMS_KEY_CFG_PATH" ]; then
     echo "[DEBUG] Entering KMS_KEY_CFG_PATH auto-selection block"
     echo "[DEBUG] OEM env: $OEM"
     OEM_NAME="${OEM:-}"

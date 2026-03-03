@@ -59,9 +59,13 @@ KEY INTEGRATION POINTS & CHANGES:
    → Always delegates to: chipcode/j6b_sdk/build_tools/hobot_tools/partition_tools/partitions.py
 
 5. **AVB Signing** (boot/system partitions)
-   → Script: chipcode/j6b_sdk/build_tools/hobot_tools/partition_tools/pack_avb_img.sh
+   → Script: chipcode/j6b_sdk/build_tools/hobot_tools/core/pack_avb_img.sh
    → KMS Mode: system/security/kms/script/avbtool.py (custom KMS integration)
    → Local Mode: chipcode/j6b_sdk/build_tools/hobot_tools/secure_tools/avbtool (SDK default)
+   → Functions: pack_avb_boot(), pack_avb_fs(), pack_avb_system(), pack_avb_vbmeta()
+   → pack_avb_vbmeta(): checks if vbmeta.img already exists (from KMS pre-sign)
+     • If yes → skips rebuild (KMS pre-sign already created it in img_packages/)
+     • If no  → builds from vbmeta_boot.img using avbtool (local mode fallback)
 
 ═══════════════════════════════════════════════════════════════════
 KEY CONFIGURATION:
@@ -71,8 +75,12 @@ KEY CONFIGURATION:
   - Customer-specific: system/security/kms/keys/customer/kms_key_<customer>.cfg
 
 • Config sections for SIGNING:
-  [boot_sign_keyinfo]  → RSA key for bootloader signing (bl31, optee, uboot)
-  [ota_sign_keyinfo]   → ECDSA key for OTA container signing
+  [boot_sign_keyinfo]  → RSA key for bootloader signing (bl31, optee, uboot, acfg, vbmeta)
+    - sec_boot_sign    → Key ID for smartcard-based RSA signing
+  [smartcard_info]     → Smartcard authentication
+    - smartcard_pw     → Smartcard PIN (auto-read by create_signed_images.py)
+  [ota_sign_keyinfo]   → ECDSA key for OTA container signing (OTA flow only)
+  [ota_container_sign] → OTA container key ID
 
 • Config sections for ENCRYPTION (NEW):
   [sblencrypt_keyinfo]     → SBL header encryption key (SM4-GCM default, 16/32 bytes)
@@ -322,8 +330,12 @@ KEY CONFIGURATION:
                         │  sign_secure_boot_images()            │
                         │  (chipcode/j6b_sdk/hbbin/build.sh)    │
                         │                                       │
-                        │  ⚠️ Signs ONLY bootloader images:     │
-                        │     BL31, OPTEE, UBOOT, ACFG, VBMETA  │
+                        │  ✅ ONLY called when KMS=y:           │
+                        │  if [ "${PART_BUILD_WITH_KMS_KEYS}"  │
+                        │       != "y" ]; then return 0; fi     │
+                        │                                       │
+                        │  Signs: BL31, OPTEE, UBOOT, ACFG,    │
+                        │         VBMETA (via KMS smartcard)    │
                         │                                       │
                         │  Does NOT sign encrypted firmware:    │
                         │  MCU, FPT, HSM_FW, keyimage, SBL, SPL │
@@ -334,23 +346,45 @@ KEY CONFIGURATION:
                         │  sign_secure_boot_images.sh                               │
                         │  (chipcode/j6b_sdk/build_tools/hobot_tools/              │
                         │   partition_tools/sign_secure_boot_images.sh)             │
-                        │  • Bash orchestrator with error handling                  │
-                        │  • Strict mode: set -e (if PART_BUILD_WITH_KMS_KEYS=y)   │
+                        │  • Bash orchestrator: always KMS mode (hardcoded)         │
+                        │  • Checks kms_lib available (Docker build required)       │
+                        │  • PIN auto-read from kms_key.cfg (no manual export)      │
+                        │  • OEM from ${RB_CUSTOMER_NAME:-ppj_fvg4}                 │
                         └───────────────┬───────────────────────────────────────────┘
                                         │
-                        ┌───────────────┴───────────────┐
-                        │  Loop: 10 images              │
-                        │  • bl31, bl31_r               │
-                        │  • optee, optee_r             │
-                        │  • uboot, uboot_r             │
-                        │  • acfg, acfg_r               │
-                        │  • vbmeta, vbmeta_r           │
-                        └───────────────┬───────────────┘
+                        ┌───────────────┴──────────────────────────┐
+                        │  Shell loops through 10 image names:     │
+                        │  • bl31, bl31_r, optee, optee_r           │
+                        │  • uboot, uboot_r, acfg, acfg_r          │
+                        │  • vbmeta, vbmeta_r                       │
+                        │                                           │
+                        │  Each iteration calls:                    │
+                        │  python3 create_signed_images.py          │
+                        │    --deploy_path <deploy>                 │
+                        │    --image_path <product>                 │
+                        │    --oem ppj_fvg4                         │
+                        │    --image_name <image>  (ignored by py!) │
+                        │                                           │
+                        │  ⚠️ IMPORTANT BEHAVIOR:                  │
+                        │  create_signed_images.py has its OWN     │
+                        │  internal image_list and IGNORES the      │
+                        │  --image_name arg:                        │
+                        │  image_list = ["bl31","optee","uboot",  │
+                        │               "acfg","vbmeta"]           │
+                        │  → _r variants receive img_cfg=None      │
+                        │    → Gracefully skipped (return 0)       │
+                        └───────────────┬──────────────────────────┘
                                         │
                         ┌───────────────┴───────────────────────┐
-                        │ Per Image: create_signed_images.py    │
+                        │ create_signed_images.py               │
                         │ (system/security/kms/script/          │
                         │  create_signed_images.py)             │
+                        │ • Exits code 1 if KMS_ENABLED=False   │
+                        │ • Auto-reads PIN from kms_key.cfg     │
+                        │   [smartcard_info] → smartcard_pw     │
+                        │ • Auto-reads KEY_ID from kms_key.cfg  │
+                        │   [boot_sign_keyinfo] → sec_boot_sign │
+                        │ • Uses env_bootstrap.py for config    │
                         └───────────────┬───────────────────────┘
                                         │
                         ┌───────────────┴───────────────────────────────────────────┐
@@ -383,14 +417,18 @@ KEY CONFIGURATION:
                                             ▼
                             ┌───────────────────────────────────────────┐
                             │  Intermediate Output:                     │
-                            │  Secure Boot Images                       │
+                            │  Secure Boot Images (KMS pre-signed)      │
                             │  chipcode/j6b_sdk/out/debug-qnx-64/       │
-                            │  target/product/                          │
-                            │  • bl31.img, bl31_r.img (512B RSA sig)    │
-                            │  • optee.img, optee_r.img (512B RSA sig)  │
-                            │  • uboot.img, uboot_r.img (512B RSA sig)  │
-                            │  • acore_cfg.img, acore_cfg_r.img (512B)  │
-                            │  • vbmeta.img, vbmeta_r.img (AVB meta)    │
+                            │  target/product/img_packages/             │
+                            │  • bl31.img    (512B RSA sig, BL31)       │
+                            │  • optee.img   (512B RSA sig, BL32)       │
+                            │  • uboot.img   (512B RSA sig, BL33)       │
+                            │  • acore_cfg.img (ext header + hashes)    │
+                            │  • vbmeta.img  (AVB meta, SHA256_RSA4096) │
+                            │                                           │
+                            │  ⚠️ Note: _r variants NOT separately      │
+                            │  created - gracefully skipped (None       │
+                            │  config → return 0) by Python script      │
                             └───────────────┬───────────────────────────┘
                                             │
                                             │ These signed images
@@ -538,17 +576,23 @@ KEY CONFIGURATION:
 
                             ┌───────────────────────────────────────────────────────┐
                             │  PATH 2: chipcode/j6b_sdk/out/debug-qnx-64/           │◄─┘
-                            │          target/product/                              │
-                            │  (Signed Bootloader Images)                           │
+                            │          target/product/img_packages/                 │
+                            │  (Signed Bootloader Images - KMS Pre-sign Output)     │
                             │                                                       │
-                            │  • bl31.img, bl31_r.img (512B RSA signature)          │
-                            │  • optee.img, optee_r.img (512B RSA signature)        │
-                            │  • uboot.img, uboot_r.img (512B RSA signature)        │
-                            │  • acore_cfg.img, acore_cfg_r.img (512B RSA sig)      │
-                            │  • vbmeta.img, vbmeta_r.img (AVB metadata)            │
+                            │  KMS Mode (PART_BUILD_WITH_KMS_KEYS=y):               │
+                            │  • bl31.img       (512B RSA sig + header + bl31.bin)  │
+                            │  • optee.img      (512B RSA sig + tee-pager_v2.bin)   │
+                            │  • uboot.img      (512B RSA sig + u-boot.bin)         │
+                            │  • acore_cfg.img  (512B sig + ext 3584B hdr + dtb)    │
+                            │  • vbmeta.img     (SHA256_RSA4096 AVB metadata)        │
+                            │                                                       │
+                            │  Local Mode (PART_BUILD_WITH_KMS_KEYS=n):             │
+                            │  • Signed during partition build via pre_cmd           │
+                            │  • Output to target/product/ directly                 │
                             │                                                       │
                             │  Note: These are signed but NOT encrypted             │
-                            │        Signing key: From KMS HSM or local .pem        │
+                            │        KMS: key from [boot_sign_keyinfo]→sec_boot_sign│
+                            │        Local: from secure_keys_files/*.pem             │
                             │  ⬆ FROM: Intermediate Output (signing phase)          │
                             └───────────────────────────────────────────────────────┘
 
