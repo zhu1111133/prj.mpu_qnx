@@ -162,14 +162,14 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     std::ignore = dataIdentifier;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
-
+    Log_Debug(m_paraRef.log) << "Start() did is " << dataIdentifier;
     //    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read, sid: " << std::hex << Int32(dataIdentifier);
     ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput, ara::core::ErrorCode> promise;
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::diag::GenericDataIdentifier::OperationOutput operationOutput{};
     // Response data of positive respone message
     switch (dataIdentifier) {
-    case DID_SOFTWARE_FINGERPRINT: {
+    case DID_SOFTWARE_FINGERPRINT_gwm: {
         UInt8 readSupplier = 0;
         UInt8 readYear = 0;
         UInt8 readMonth = 0;
@@ -217,20 +217,78 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
-    case DID_SW_VERSION: {
-        String strData{""};
-        handleSwVersionRead(strData);
-        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: " << strData;
-        Vector<UInt8> vData(strData.begin(), strData.end());
-        DID_198D_SwVersionReadingAck swVersionReading(std::move(vData));
-        Vector<UInt8> data{swVersionReading.getPayload()};
-        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: return data size: " << data.size();
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        Log_Trace(m_paraRef.log) << toString(data);
-
-        break;
+case DID_SW_VERSION_gwm: {
+    String strData{""};
+    handleSwVersionRead(strData);
+    const UInt8 fixedHeader[] = {
+        0x2A, 0x2F, 0x01, 0x71,
+        0x52, 0x42, 0x5F, 0x41, 0x55, 0x54, 0x4F
+    };
+    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: " << strData;
+    Vector<UInt8> customData{};
+    customData.push_back(0x02);
+    customData.insert(customData.end(), std::begin(fixedHeader), std::end(fixedHeader));
+    //Node Address
+    for (int i = 0; i < 9; ++i) {
+        customData.push_back('0');
     }
+    //SWID
+    const char* swid = "S019A04XKN71-FW";
+    for (int i = 0; i < 15; ++i) {
+        customData.push_back(swid[i]);
+    }
+    customData.push_back(0x2F);
+    customData.push_back(0x2F);
+    // Tool Version 
+    for (int i = 0; i < 8; ++i) {
+        customData.push_back('0');
+    }
+    // SW Version
+    if (strData.length() == 15) {
+        for (char c : strData) {
+            customData.push_back(static_cast<UInt8>(c));
+        }
+    }
+    // Stop (2字节：0x2F=/ 0x2A=* → "/*")
+    customData.push_back(0x2F);
+    customData.push_back(0x2A);
+    Vector<UInt8> customData{};
+    customData.insert(customData.end(), std::begin(fixedHeader), std::end(fixedHeader));
+    // NodeAddress
+    for (int i = 0; i < 9; ++i) {
+        customData.push_back('0');
+    }
+    // SWID
+    for (int i = 0; i < 15; ++i) {
+        customData.push_back(swid[i]);
+    }
+    // End
+    customData.push_back(0x2F);
+    customData.push_back(0x2F);
+    // Tool Version
+    for (int i = 0; i < 8; ++i) {
+        customData.push_back('0');
+    }
+    // SW Version 
+    if (strData.length() == 15) {
+        for (char c : strData) {
+            customData.push_back(static_cast<UInt8>(c));
+        }
+    }
+    customData.push_back(0x2F);
+    customData.push_back(0x2A);
+
+    // 3. 保留原有封装逻辑：适配DID_198D_SwVersionReadingAck
+    DID_198D_SwVersionReadingAck swVersionReading(std::move(customData));
+    Vector<UInt8> data{swVersionReading.getPayload()};
+    
+    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: return data size: " << data.size();
+    operationOutput.responseData.assign(data.begin(), data.end());
+    promise.set_value(operationOutput);
+    Log_Trace(m_paraRef.log) << toString(data);
+
+    break;
+}
     case DID_CURRENT_RUNNING_PATITION_INFO: {
         // this is workaroud for bootchain read by otaclient
         {
@@ -287,8 +345,9 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
-    case DID_INSTALLATION_PROGRESS: {
+    case DID_INSTALLATION_PROGRESS_gwm: {
         if (nullptr != m_providerPtr) {
+            Log_Warn(m_paraRef.log) << "Start() DID_INSTALLATION_PROGRESS";
             auto installProgressObtaining = m_providerPtr->diagInstallationProgressandResultObtaining().get(); /*PRQA S 0469 ++*/
 
             Vector<UInt8> data{installProgressObtaining.getPayload()};
@@ -304,6 +363,69 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
+    case DID_HW_VERSION: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_HW_VERSION AB";
+                data.push_back(0x01); /*PRQA S 3715 EOF*/
+                data.push_back(0x2A);
+                data.push_back(0x2F);
+                for (int i = 0; i < 9; ++i) {
+                    data.push_back('0');
+                }
+                const char* partNumber = "3609104XKN71A";
+                for (int i = 0; i < 13; ++i) {
+                    data.push_back(partNumber[i]);
+                }
+                data.push_back(0x2F);
+                data.push_back(0x2F);
+                const char* serialNumber = "260306FFFF";
+                for (int i = 0; i < 10; ++i) {
+                    data.push_back(serialNumber[i]);
+                }
+                data.push_back(0x2F);
+                data.push_back(0x2A);
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    case DID_DIAGmod_VERSION: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_DIAGmod_VERSION";
+                data.push_back('0'); /*PRQA S 3715 EOF*/
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    case DID_ECULOG_GET: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_ECULOG_GET";
+                data.push_back('D'); /*PRQA S 3715 EOF*/
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    
     case DID_NUMBER_OF_PROGRAM_SUCCESS: {
         UInt32 installSuccessCounter{0};
         installSuccessCounter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, installSuccessCounter);
@@ -400,7 +522,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
 
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
 
-    if (dataIdentifier == DID_SOFTWARE_FINGERPRINT) {
+    if (dataIdentifier == DID_SOFTWARE_FINGERPRINT_gwm) {
         const UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
         if (counter == 3000) {
             Log_Error(m_paraRef.log) << "Max Programming Attempts Counter";
