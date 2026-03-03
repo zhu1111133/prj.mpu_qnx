@@ -290,7 +290,7 @@ void McuCanFlash::McudiagRequestingtoDownloadRes( Message& msg){
     Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes";     
    
     if(diagRequestDownloadRes->isError() == true){        
-       m_Service34_res.nrc =uint8_t(diagRequestDownloadRes->getErrCode());
+       m_Service34_res.nrc =ConvertToCustomerError(diagRequestDownloadRes->getErrCode());
        Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes NRC error code ="<<int(m_Service34_res.nrc);
        m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;        
 
@@ -303,8 +303,7 @@ void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
     m_Service36_res.blockSize = diagTransferDataRes->blockCounter();    
     Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes Block Number ="<<int(m_Service36_res.blockSize);
     if(diagTransferDataRes->isError() == true){
-       m_Service36_res.nrc = uint8_t(diagTransferDataRes->getErrCode());
-       m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
+       m_Service36_res.nrc = ConvertToCustomerError(diagTransferDataRes->getErrCode());
        Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes NRC error code ="<<int(m_Service36_res.nrc);
     }    
     ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
@@ -315,10 +314,16 @@ void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
 	Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes";
     const DiagTransferExitRes* const diagTransferExitRes = dynamic_cast<DiagTransferExitRes*>(&msg);
     if(diagTransferExitRes->isError() == true){        
-       m_Service37_res.nrc =uint8_t(diagTransferExitRes->getErrCode());
+       m_Service37_res.nrc = ConvertToCustomerError (diagTransferExitRes->getErrCode());
+
        Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes NRC error code ="<<int(m_Service37_res.nrc);
     }
     ipc_Mcu_response((uint8_t *) &m_Service37_res, sizeof(m_Service37_res));   
+}
+
+uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode){
+
+    return uint8_t((uint16_t(errorCode)%1000) +0x81);
 }
 
 //================testing RID DDO3==================================
@@ -344,6 +349,7 @@ void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
 void McuCanFlash::McuResponseRID(Message& msg){ 
     Log_Debug(m_paraRef.log) << "McuResponseRID";
     m_Service31_res.results =0;
+    m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
     ipc_Mcu_response((uint8_t *) &m_Service31_res, sizeof(m_Service31_res));  
 }
 
@@ -372,7 +378,7 @@ void McuCanFlash::McuProcessDID(void){
             m_Service22_res.status = (uint8_t)m_installStatus;            
         }
         else{
-            m_Service22_res.progress =(uint8_t) m_errorIntsallation;           
+            m_Service22_res.progress =ConvertToCustomerError(m_errorIntsallation);           
             m_Service22_res.status = uint8_t(McuDiagGetResultDef::kOtherFailures);
         }
         ipc_Mcu_response((uint8_t *) &m_Service22_res, sizeof(m_Service22_res));  
@@ -388,7 +394,8 @@ void McuCanFlash:: McuResponseDID(Message& msg){
         m_installStatus =McuDiagGetResultDef(diagGetResultInd->installStatus());
         if(diagGetResultInd->isError() == true){
 
-            m_errorIntsallation = (diagGetResultInd->getErrCode());
+            m_errorIntsallation = diagGetResultInd->getErrCode();
+            
         }
 
         Log_Debug(m_paraRef.log) << "Progress:" << static_cast<UInt32>(m_installProgress);
@@ -525,6 +532,7 @@ Int32 McuCanFlash::ipc_Mcu_response(UInt8*request_msg , uint8_t size) {
         Log_Debug(m_paraRef.log) << " send to MCU failed!";
         return -1; 
     }
+
     return send_ret; // Return the result 
 }
 

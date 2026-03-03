@@ -58,12 +58,19 @@ enum class McuDiagHanderRequestSequence : UInt8
 };
     using McuDiagGetResultDef = enum class McuDiagGetResultDef : uint8_t  /// install status
     {
-        kInstallSucceed = 0x00,  // install successed
-        kOtherFailures = 0x01,   // other failures
-        kInstalling = 0x02,      // is installing
-        kVerifying = 0x03,       // is being verified
-        kInstallFailed = 0x04,   // install failed
+        kUpdateSucceed = 0x00,
+        kInstalling = 0x01,      
+        kInstallFailed = 0x02,  
+        kInstallSucceed = 0x03,  
+        kVerifying = 0x04,
         kVerifyFailed = 0x05,
+        kPartitionSyncing = 0x06,
+        kPartitionSyncFailed = 0x07,
+        kPartitionSyncSucceed = 0x08,
+        kReverting = 0x09,
+        kRevertFailed = 0x0A,
+        kRevertSucceed = 0x0B,
+        kOtherFailures = 0xFE,   // other failures
         kInvalid = 0xFF,  // invalid value
     };
 
