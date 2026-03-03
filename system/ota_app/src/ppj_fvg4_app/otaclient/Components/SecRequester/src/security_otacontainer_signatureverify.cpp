@@ -42,8 +42,11 @@ constexpr uint8_t rootPubKey[178] = {0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0
             0x4C, 0x49, 0x43, 0x20, 0x4B, 0x45, 0x59, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x0A};
 
 // Function to convert 65-byte raw ECDSA public key to PEM format
+// PRQA S 6005 ++
+// 6005 # High execution path count is inherent to the deterministic parsing logic of this function.
 std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef, 
                                               const std::vector<uint8_t>& raw_key_65bytes) {
+    // PRQA S 6005 --                                            
     std::vector<uint8_t> pem_vector;
     
     // Validate input
@@ -105,7 +108,10 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
     }
     
     EVP_PKEY *pkey = nullptr;
-    if (EVP_PKEY_fromdata(pkey_ctx, &pkey, EVP_PKEY_PUBLIC_KEY, params) <= 0) {
+    // PRQA S 3008 ++
+    // 3008 # EVP_PKEY_PUBLIC_KEY is signed integer constant required by OpenSSL API, safe to use as is
+    if (EVP_PKEY_fromdata(pkey_ctx, &pkey, EVP_PKEY_PUBLIC_KEY, params) <= 0) { 
+        // PRQA S 3008 --
         Log_Debug(m_paraRef.log) << "Failed to create EVP_PKEY from data\n";
         EVP_PKEY_CTX_free(pkey_ctx);
         OSSL_PARAM_free(params);
@@ -248,7 +254,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     }
     
     // Setup key metadata for ECDSA public key storage
-    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
+    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
     key_meta_data->version = 0xbadbeef;
     key_meta_data->key_src = 0;
     key_meta_data->export_type = 0;
