@@ -190,6 +190,39 @@ function all
 
 	mk_mcubin
 
+	# --- KMS ON ONLY: Ensure j6b-gpt.json is in PRODUCT_IMAGE_DIR before mk_fpt ---
+	# gen_fpt.py reads j6b-gpt.json from PRODUCT_IMAGE_DIR (env var).
+	# In KMS ON builds, the file may not yet exist there at this point.
+	# KMS OFF builds already have it present; no change needed for KMS OFF.
+	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
+		_EARLYGPT_PDIR="${TARGET_PRODUCT_DIR:-${SRC_HBBIN_DIR}/../out/${HR_TARGET_MODE:-debug}-qnx-64/target/product}"
+		_EARLYGPT_PKGS="${_EARLYGPT_PDIR}/img_packages/j6b-gpt.json"
+		_EARLYGPT_SRC="${SRC_TOP_DIR}/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/j6b-gpt.json"
+		_EARLYGPT_RSRC="${SRC_TOP_DIR}/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/j6b-gpt-recovery.json"
+		mkdir -p "${_EARLYGPT_PDIR}"
+		if [ ! -f "${_EARLYGPT_PDIR}/j6b-gpt.json" ]; then
+			if [ -f "${_EARLYGPT_PKGS}" ]; then
+				cp -f "${_EARLYGPT_PKGS}" "${_EARLYGPT_PDIR}/j6b-gpt.json"
+				echo "[KMS ON] Copied j6b-gpt.json from img_packages (pre-mk_fpt)"
+			elif [ -f "${_EARLYGPT_SRC}" ]; then
+				cp -f "${_EARLYGPT_SRC}" "${_EARLYGPT_PDIR}/j6b-gpt.json"
+				echo "[KMS ON] Copied j6b-gpt.json from partition_config_files (pre-mk_fpt)"
+			else
+				echo "[KMS ON][FATAL] j6b-gpt.json not found before mk_fpt!"
+				exit 1
+			fi
+		fi
+		if [ ! -f "${_EARLYGPT_PDIR}/j6b-gpt-recovery.json" ]; then
+			_EARLYGPT_RPKGS="${_EARLYGPT_PDIR}/img_packages/j6b-gpt-recovery.json"
+			if [ -f "${_EARLYGPT_RPKGS}" ]; then
+				cp -f "${_EARLYGPT_RPKGS}" "${_EARLYGPT_PDIR}/j6b-gpt-recovery.json"
+				echo "[KMS ON] Copied j6b-gpt-recovery.json from img_packages (pre-mk_fpt)"
+			elif [ -f "${_EARLYGPT_RSRC}" ]; then
+				cp -f "${_EARLYGPT_RSRC}" "${_EARLYGPT_PDIR}/j6b-gpt-recovery.json"
+				echo "[KMS ON] Copied j6b-gpt-recovery.json from partition_config_files (pre-mk_fpt)"
+			fi
+		fi
+	fi
 	mk_fpt
 	mk_bl31
 	mk_acore_cfg
