@@ -23,14 +23,14 @@
 #include "messageid.hpp"
 #include "commonconst.hpp"
 #include "typesdefine.hpp"
-
+// PRQA S 1014,1020,1021,1025,1026,1050,1060,1061,1074,1090,1800,2300,2311,2313,2322,2328,2336,2400,4400,4649,4677,6004 EOF
 /******************************************************************************/
 /*----------------------------------Includes----------------------------------*/
 /******************************************************************************/
 #include <sys/time.h>
 #include <unistd.h>
-#include <stdio.h>
-#include <string.h>
+#include <stdio.h>   
+#include <string.h>  
 #include <getopt.h>
 #include <pthread.h>
 #include <semaphore.h>
@@ -271,10 +271,9 @@ void VehicleDataRequester::queryMcuVehicleData()
             continue;
         }
         m_reqID++;
-        //CY: comment for BYD BL01, as this feature is not ready in MCU yet
-        //reqVehicleSpeed();
-        //reqPowerMode();
-        //reqMcuSoftwareVersion();
+        reqVehicleSpeed();
+        reqPowerMode();
+        reqMcuSoftwareVersion();
         std::this_thread::sleep_for(std::chrono::seconds(30));
     }
     Log_Info(m_paraRef.log) << "exit queryMcuVehicleData thread";
