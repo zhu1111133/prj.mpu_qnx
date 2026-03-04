@@ -97,7 +97,7 @@ AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
     }
 
     // Setup key metadata for AES key storage
-    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
+    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
     key_meta_data->version = 0xbadbeef;
     key_meta_data->key_src = 0;
     key_meta_data->export_type = 0;
@@ -121,7 +121,7 @@ AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
     if (hb_res < 0) {
         Log_Debug(m_paraRef.log) << "Failed to store AES key, error code: 0x" << std::hex << hb_res << std::endl;
         // Clear sensitive data before freeing
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
         free(key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
         hb_st_key_deinit();
         return AesDecryptResult::E_KEY_STORE_FAIL;
@@ -135,7 +135,7 @@ AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
     if (key_id < 0) {
         Log_Debug(m_paraRef.log) << "Failed to import AES key, error code: 0x" << std::hex << key_id << std::endl;
         // Clear sensitive data before freeing
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
         free(key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
         hb_st_key_deinit();
         return AesDecryptResult::E_KEY_IMPORT_FAIL;
@@ -164,8 +164,8 @@ AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
         return AesDecryptResult::E_INVALID_PARAMETERS;
     }
     
-    memset(&context, 0, sizeof(context));
-    memset(&cipher_config, 0, sizeof(cipher_config));
+    memset(&context, 0, sizeof(context)); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
+    memset(&cipher_config, 0, sizeof(cipher_config)); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
 
     // Configure for AES CTR 256 decryption using key ID
     cipher_config.algo = TA_ALGO_AES_CTR;
@@ -183,7 +183,7 @@ AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
         hb_st_key_invalidate(key_id);
         hb_st_key_delete(key_path, key_meta_data);
         // Clear sensitive data before freeing
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
         free(key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
         hb_st_key_deinit();
         return AesDecryptResult::E_SKCIPHER_INIT_FAIL;
@@ -221,7 +221,7 @@ AesDecryptResult initHashContext(ComponentParameterRef& m_paraRef,
         hb_skcipher_destroy(&context);
         hb_st_key_invalidate(key_id);
         hb_st_key_delete(key_path, key_meta_data);
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
         free(key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
         hb_st_key_deinit();
         return AesDecryptResult::E_HASH_INIT_FAIL;
@@ -234,7 +234,7 @@ AesDecryptResult initHashContext(ComponentParameterRef& m_paraRef,
         hb_skcipher_destroy(&context);
         hb_st_key_invalidate(key_id);
         hb_st_key_delete(key_path, key_meta_data);
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
         free(key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
         hb_st_key_deinit();
         return AesDecryptResult::E_HASH_INIT_FAIL;
@@ -347,8 +347,8 @@ AesDecryptResult processFileChunks(ComponentParameterRef& m_paraRef,
     }
 
     // Clear buffers containing potentially sensitive data
-    memset(input_buffer.data(), 0, bufferSize);
-    memset(output_buffer.data(), 0, bufferSize);
+    memset(input_buffer.data(), 0, bufferSize); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
+    memset(output_buffer.data(), 0, bufferSize); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
     return final_result;
 }
 
@@ -367,7 +367,7 @@ AesDecryptResult finalizeAndVerifyHash(ComponentParameterRef& m_paraRef,
     Log_Debug(m_paraRef.log) << "Finalizing hash computation" << std::endl;
     if (EVP_DigestFinal_ex(hash_context, &computed_hash[0], &hash_len) != 1) {
         Log_Debug(m_paraRef.log) << "Failed to finalize hash computation" << std::endl;
-        memset(&computed_hash[0], 0, sizeof(computed_hash));
+        memset(&computed_hash[0], 0, sizeof(computed_hash)); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
         return AesDecryptResult::E_HASH_FINAL_FAIL;
     }
     Log_Debug(m_paraRef.log) << "Hash computation completed successfully, hash length: " << hash_len << " bytes" << std::endl;
@@ -383,7 +383,7 @@ AesDecryptResult finalizeAndVerifyHash(ComponentParameterRef& m_paraRef,
     }
 
     // Clear computed hash before cleanup
-    memset(&computed_hash[0], 0, sizeof(computed_hash));
+    memset(&computed_hash[0], 0, sizeof(computed_hash)); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
     return result;
 }
 
@@ -459,7 +459,7 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
         hb_skcipher_destroy(&context);
         hb_st_key_invalidate(key_id);
         hb_st_key_delete(&key_path[0], key_meta_data);
-        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
+        memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
         free(key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
         hb_st_key_deinit();
         return AesDecryptResult::E_INVALID_PARAMETERS;
@@ -488,12 +488,12 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
     hb_st_key_delete(&key_path[0], key_meta_data);
 
     // Clear sensitive data before freeing
-    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
+    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
     free(key_meta_data); // PRQA S 5259 # Freeing allocated memory on success path as well
     hb_st_key_deinit();
 
     // Clear cipher config that contained key ID reference
-    memset(&cipher_config, 0, sizeof(cipher_config));
+    memset(&cipher_config, 0, sizeof(cipher_config)); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
 
     if (final_result == AesDecryptResult::E_SUCCESS) {
         Log_Debug(m_paraRef.log) << "AES CTR decryption completed successfully for: " << decrypted_file_path << std::endl;

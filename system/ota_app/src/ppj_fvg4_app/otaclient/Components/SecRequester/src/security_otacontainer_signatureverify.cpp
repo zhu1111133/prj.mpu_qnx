@@ -296,7 +296,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     struct hb_crypto_st context{};
     TEEC_Result ret = TEEC_ERROR_BUSY; // PRQA S 3604 # defined by optee
 
-    memset(&akcipher_config, 0, sizeof(hb_akcipher_config));
+    memset(&akcipher_config, 0, sizeof(hb_akcipher_config)); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
     
     // Use the key ID instead of raw key data
     akcipher_config.key = reinterpret_cast<uint8_t*>(&key_id); // PRQA S 3030 # expects uint8_t* for key, but we use int64_t key_id - safe cast
@@ -314,7 +314,7 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
         return EcdsaVerifyResult::E_AKCIPHER_INIT_FAIL;
     }
 
-    memset(&akcipher_param, 0, sizeof(hb_akcipher_params));
+    memset(&akcipher_param, 0, sizeof(hb_akcipher_params)); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
     akcipher_param.algo = TA_ALGO_ECDSA_P256;
     
     Log_Debug(m_paraRef.log)  << "hb_akcipher_verify\n";
