@@ -14,14 +14,14 @@ namespace swc1 {
 
 SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
    : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1"))
+   , m_OEMSeed{}
+   ,m_OEMKey{}
 {
    m_getSeedCalled = 0U;
    std::cout << "[INFO] SecurityAccessAppl constructor called" << std::endl;
 }
 
-SecurityAccessAppl::~SecurityAccessAppl()
-{
-}
+SecurityAccessAppl::~SecurityAccessAppl() = default;
 
 ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
                                                                               const ara::diag::MetaInfo&          meta_info,
@@ -38,7 +38,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
 
    m_OEMSeed = std::vector<uint8_t>(16, 0);
 
-   ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
+   const ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
 
    promise.set_value(getSeed_output);
 
@@ -63,9 +63,6 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
    else
    {
       // Unlocking the server
-      const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;
-      std::vector<uint8_t> request_msg;
-      std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
       std::cout << "[INFO] SecurityAccessAppl CompareKey response kKeyValid" << std::endl;
       promise.set_value( KeyCompareResultType::kKeyValid );
@@ -79,14 +76,14 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
 
 SecurityAccessProg::SecurityAccessProg( ara::core::String context )
    : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl3"))
+   , m_OEMSeed_Lev3{}
+   ,m_OEMKey_Lev3{}
 {
    std::cout << "[INFO] SecurityAccessProg constructor called" << std::endl;
    m_getSeedCalled_Lev3 = 0U;
 }
 
-SecurityAccessProg::~SecurityAccessProg()
-{
-}
+SecurityAccessProg::~SecurityAccessProg() = default;
 
 ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessProg::GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
                                                                               const ara::diag::MetaInfo&          meta_info,
@@ -102,7 +99,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessProg::GetSeed( ar
 
    m_OEMSeed_Lev3 = std::vector<uint8_t>(16, 0);
 
-   ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed_Lev3.data(), m_OEMSeed_Lev3.size() );
+   const ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed_Lev3.data(), m_OEMSeed_Lev3.size() );
 
    promise.set_value(getSeed_output);
 

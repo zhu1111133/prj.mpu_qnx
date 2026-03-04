@@ -18,7 +18,6 @@ Diag_RoutineControl_0203::Diag_RoutineControl_0203(const ara::core::StringView& 
     std::cout << "[INFO] Diag_RoutineControl_0203 constructor called" << std::endl;
 }
 
-
 ara::core::Future<DiagnosticRoutineInterface::StartOutput> Diag_RoutineControl_0203::Start(
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)

@@ -7,11 +7,11 @@ namespace diagapp {
 
 class Diag_RoutineControl_0203 : public DiagnosticRoutineInterface {
 public:
-     Diag_RoutineControl_0203(const ara::core::StringView& root_ctx);
+    Diag_RoutineControl_0203(const ara::core::StringView& root_ctx);
 
     ara::core::Future<DiagnosticRoutineInterface::StartOutput> Start(
         const ara::diag::MetaInfo& metaInfo,
-        ara::diag::CancellationHandler cancellationHandler) override;
+        ara::diag::CancellationHandler cancellation_handler) override;
 };
 
 } // namespace diagapp

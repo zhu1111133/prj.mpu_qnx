@@ -8,7 +8,7 @@ And response is send back to mpu and then to doip tester.
    :da_req_category: req
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: reviewed with CHEN Qingyang
+   :da_general_comment: reviewed with tester team
    :da_test_platform: BSW_HoL
    :da_feature_name: Routine Control
    :da_safety_relevance: NO
