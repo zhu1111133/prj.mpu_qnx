@@ -194,10 +194,13 @@ static int set_test_mode(int fd, uint8_t current_request)
         case 7:
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE5;
             break;
-        case 8:  
+        case 8:
+            ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
+            break;
+        case 9:  
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE6_1120;
             break;
-        case 9:
+        case 10:
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE7_1120;
             break;
         default:
@@ -349,6 +352,10 @@ static void *ipc_rx_pthread(void *argv)
             }
             else if (mcu_flag == 0x09){
                 g_send_requested = 0x09;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x0A){
+                g_send_requested = 0x0A;
                 printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
             }
             else
