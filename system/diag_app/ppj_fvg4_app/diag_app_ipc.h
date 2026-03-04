@@ -21,6 +21,12 @@
  //Service identifier for Read DID service
  constexpr uint8_t SID_READ_DID = 0x22;
 
+   //Service identifier for clear dtcservice
+ constexpr uint8_t SID_CLEAR_DTC = 0x14;
+
+   //POSITIVE RESPONSE for CLEAR DTC
+   constexpr uint8_t POS_RESP_CLEAR_DTC = 0x54;
+
  //Service identifier for Read DID service
  constexpr uint8_t SID_ECU_RESET = 0x11;
 

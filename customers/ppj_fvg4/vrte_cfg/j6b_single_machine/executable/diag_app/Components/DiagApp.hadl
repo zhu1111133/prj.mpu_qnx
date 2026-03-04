@@ -9,13 +9,16 @@ package RB.DiagApp namespace DiagApp {
     
     interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
     interface<DiagnosticSecurityLevelInterface> DiagnosticSecurityLevelInterface
+    interface<DiagnosticGenericUdsInterface> DiagnosticGenericUdsInterface
     
     component DiagApp {
 
         provide pMyPort for DataIdentifier_MyPort
-	provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
+	    provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
         provide PPortPrototype_EcuSoftReset for DiagnosticEcuResetInterface
         provide PPortPrototype_SecaLvl1 for DiagnosticSecurityLevelInterface
+        provide PPortPrototype_CustomService_0x19 for DiagnosticGenericUdsInterface
+        provide PPortPrototype_CustomService_0x14 for DiagnosticGenericUdsInterface
     }
 }
 
