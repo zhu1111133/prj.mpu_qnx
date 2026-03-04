@@ -84,7 +84,7 @@ public:
     using Ptr = std::unique_ptr<CampaignPhaseBase>;
 
     /// constructor
-    CampaignPhaseBase(ComponentParameterRef& paraRef, PhaseId phaseId, Event& event, PkgMgr::Ptr& pkgMgr);
+    CampaignPhaseBase(const ComponentParameterRef& paraRef, PhaseId phaseId, Event& event, PkgMgr::Ptr& pkgMgr);
 
     /// Copy Semantics
     CampaignPhaseBase(const CampaignPhaseBase&) = delete;
@@ -113,7 +113,7 @@ protected:
     void logEcusProcess() const;
 
 protected:
-    ComponentParameterRef& m_paraRef;
+    const ComponentParameterRef& m_paraRef;
     OtaPersistence::UCM_State m_lastUcmState{OtaPersistence::UCM_State::kIdle};
     Event& m_event;
     PkgMgr::Ptr m_pkgMgr;  /// package manager object
