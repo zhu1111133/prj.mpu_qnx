@@ -276,3 +276,56 @@ The following chapter describes all requirements for `OTA dia upload download se
             LFID  - lengthFormatIdentifier
             MNROB - maxNumberOfBlockLength
             FPOS  - filePosition
+
+
+.. req-sw:: Functionality of diagprovider - diagnostic service - Request file transfer mode read file
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_08
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send 38 04 with fixed format (details in below)
+                              d)Positive response is expected
+
+   The software shall support the $38 service 06 mode to handle the Resume file request.
+
+   The request and response message format is as below:
+   
+   .. code-block:: text
+      
+      e.g: 
+      file path: /ota/bsw/log/otaclient.log
+      uncompressed, no encryption
+      uncompressed file size: 10MB - 10485760 bytes, 0x00A00000
+
+      Request code: 
+         | RFT | MOOP |  FPL  |                                        FP                                     |  DFI |
+         | 38  |  04  | 00 1A | 2F 6F 74 61 2F 62 73 77 2F 6C 6F 67 2F 6F 74 61 63 6C 69 65 6E 74 2E 6C 6F 67 |  00  |
+         
+         Byte Description:
+            RFT  - RequestFileTransfer Request SID
+            MOOP - modeOfOperation
+            FPL  - filePathAndNameLength
+            FP   - filePathAndName
+
+      Response code : 
+         | RRFT | MOOP | LFID |    MNROB     |  DFI  | FSL |          FSUC           |           FSC           |
+         |  78  |  04  |  04  |  00 01 00 02 |  00   | 08  | 00 00 00 00 00 0A 00 00 | 00 00 00 00 00 0A 00 00 |
+
+         Byte Description:
+            RRFT  - RequestFileTransfer Response SID
+            MOOP  - modeOfOperation
+            LFID  - lengthFormatIdentifier
+            MNROB - maxNumberOfBlockLength
+            DFI   - dataFormatIdentifier
+            FSL   - fileSizeParameterLength
+            FSUC  - fileSizeUnCompressed
+            FSC   - fileSizeCompressed

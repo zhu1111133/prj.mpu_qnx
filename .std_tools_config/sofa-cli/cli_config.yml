@@ -62,7 +62,7 @@ variants:
       datastore_target_diff: cpj_nissan_diff
       artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
       artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/cpj_nissan/compiler_warning/baseline/
-      local_baseline_folder: baseline
+      local_baseline_folder: build/cpj_nissan/warnings/baseline
       threshold_file: THRESHOLDS
       output_folder: build/cpj_nissan/warnings
     coverity:
@@ -99,6 +99,94 @@ variants:
       datastore_target_diff: cpj_nissan_CPP_diff
       input_folder: build/cpj_nissan/   
 
+  cpj_nissan_l42p:
+    compiler_warnings:
+      datastore_path: .std_tools_config/sca/warnings/warnings_config.json
+      datastore_target_full: cpj_nissan_l42p_full
+      datastore_target_diff: cpj_nissan_l42p_diff
+      artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/cpj_nissan_l42p/compiler_warning/baseline/
+      local_baseline_folder: build/cpj_nissan_l42p/warnings/baseline
+      threshold_file: THRESHOLDS
+      output_folder: build/cpj_nissan_l42p/warnings
+    coverity:
+      config_path: .std_tools_config/sca/coverity/coverity_config.json
+      target_branch: origin/develop
+      enable_filter_result: true
+
+  cpj_nissan_l42p_C:
+    helix:
+      datastore_path: ".std_tools_config/sca/qac/qac_config_common.json,
+                       .std_tools_config/sca/qac/qac_config_cpj_nissan_l42p.json,
+                       .std_tools_config/sca/qac/qac_config_cct_QNX_C.json,
+                       .std_tools_config/sca/qac/qac_config_ruleset_C.json"
+      merge_base: origin/develop
+      artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/cpj_nissan_l42p_C/helix/baseline/
+      local_baseline_folder: build/baselines/qac/cpj_nissan_l42p_C
+      datastore_target_full: cpj_nissan_l42p_C_full
+      datastore_target_diff: cpj_nissan_l42p_C_diff
+      input_folder: build/cpj_nissan_l42p/
+
+
+  cpj_nissan_l42p_CPP: 
+    helix:
+      datastore_path: ".std_tools_config/sca/qac/qac_config_common.json,
+                       .std_tools_config/sca/qac/qac_config_cpj_nissan_l42p.json,
+                       .std_tools_config/sca/qac/qac_config_cct_QNX8_CPP.json,
+                       .std_tools_config/sca/qac/qac_config_ruleset_CPP.json"
+      merge_base: origin/develop
+      artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/cpj_nissan_l42p_CPP/helix/baseline/
+      local_baseline_folder: build/baselines/qac/cpj_nissan_l42p_CPP
+      datastore_target_full: cpj_nissan_l42p_CPP_full
+      datastore_target_diff: cpj_nissan_l42p_CPP_diff
+      input_folder: build/cpj_nissan_l42p/
+
+  cpj_nissan_pk2c:
+    compiler_warnings:
+      datastore_path: .std_tools_config/sca/warnings/warnings_config.json
+      datastore_target_full: cpj_nissan_pk2c_full
+      datastore_target_diff: cpj_nissan_pk2c_diff
+      artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/cpj_nissan_pk2c/compiler_warning/baseline/
+      local_baseline_folder: build/cpj_nissan_pk2c/warnings/baseline
+      threshold_file: THRESHOLDS
+      output_folder: build/cpj_nissan_pk2c/warnings
+    coverity:
+      config_path: .std_tools_config/sca/coverity/coverity_config.json
+      target_branch: origin/develop
+      enable_filter_result: true
+
+  cpj_nissan_pk2c_C:
+    helix:
+      datastore_path: ".std_tools_config/sca/qac/qac_config_common.json,
+                       .std_tools_config/sca/qac/qac_config_cpj_nissan_pk2c.json,
+                       .std_tools_config/sca/qac/qac_config_cct_QNX_C.json,
+                       .std_tools_config/sca/qac/qac_config_ruleset_C.json"
+      merge_base: origin/develop
+      artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/cpj_nissan_pk2c_C/helix/baseline/
+      local_baseline_folder: build/baselines/qac/cpj_nissan_pk2c_C
+      datastore_target_full: cpj_nissan_pk2c_C_full
+      datastore_target_diff: cpj_nissan_pk2c_C_diff
+      input_folder: build/cpj_nissan_pk2c/
+
+
+  cpj_nissan_pk2c_CPP: 
+    helix:
+      datastore_path: ".std_tools_config/sca/qac/qac_config_common.json,
+                       .std_tools_config/sca/qac/qac_config_cpj_nissan_pk2c.json,
+                       .std_tools_config/sca/qac/qac_config_cct_QNX8_CPP.json,
+                       .std_tools_config/sca/qac/qac_config_ruleset_CPP.json"
+      merge_base: origin/develop
+      artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/cpj_nissan_pk2c_CPP/helix/baseline/
+      local_baseline_folder: build/baselines/qac/cpj_nissan_pk2c_CPP
+      datastore_target_full: cpj_nissan_pk2c_CPP_full
+      datastore_target_diff: cpj_nissan_pk2c_CPP_diff
+      input_folder: build/cpj_nissan_pk2c/     
+
   cpj_gwm_CPP: 
     helix:
       datastore_path: ".std_tools_config/sca/qac/qac_config_common.json,
@@ -120,7 +208,7 @@ variants:
       datastore_target_diff: cpj_gwm_diff
       artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
       artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/cpj_gwm/compiler_warning/baseline/
-      local_baseline_folder: baseline
+      local_baseline_folder: build/cpj_gwm/warnings/baseline
       threshold_file: THRESHOLDS
       output_folder: build/cpj_gwm/warnings
     coverity:

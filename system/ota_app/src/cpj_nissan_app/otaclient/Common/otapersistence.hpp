@@ -396,7 +396,7 @@ public:
         const String FLAG{"NeedNotifyResult"};
         return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
     }
-    
+
     // - add for resume feature for 38 service - file download flag
     // - File download start, set to true
     // - File download finished, set to false
@@ -422,6 +422,47 @@ public:
     static UInt64 getFileDownloadedSize(const Persistence::Ptr& per, UInt64 defaultValue)
     {
         const String FLAG{"FileDownloadedSize"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+
+    static void setNissanStateFlag(const Persistence::Ptr& per, const String& value)
+    {
+        const String FLAG{"NissanState"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+    static String getNissanStateFlag(const Persistence::Ptr& per, const String& defaultValue)
+    {
+        const String FLAG{"NissanState"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+    static void setResetFromDiagToolFlag(const Persistence::Ptr& per, Bool value)
+    {
+        const String FLAG{"ResetFromDiagTool"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+    static Bool getResetFromDiagToolFlag(const Persistence::Ptr& per, Bool defaultValue)
+    {
+        const String FLAG{"ResetFromDiagTool"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+    static void setStartupMgrUpdateFlag(const Persistence::Ptr& per, Bool value)
+    {
+        const String FLAG{"StartupMgrUpdate"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+    static Bool getStartupMgrUpdateFlag(const Persistence::Ptr& per, Bool defaultValue)
+    {
+        const String FLAG{"StartupMgrUpdate"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+    static void setCancelCounter(const Persistence::Ptr& per, UInt32 value)
+    {
+        const String FLAG{"CancelCounter"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+    static UInt32 getCancelCounter(const Persistence::Ptr& per, UInt32 defaultValue)
+    {
+        const String FLAG{"CancelCounter"};
         return per->GetValue(FLAG, defaultValue);
     }
 
