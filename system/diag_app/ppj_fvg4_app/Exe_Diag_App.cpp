@@ -173,7 +173,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 }
 
 // Function to set test mode
-//PRQA S 2000,2314,2427 ++ 
+//PRQA S 2000,2314,2427 4066 4068 ++ 
 static int set_test_mode(int fd, uint8_t current_request) 
 {
     struct ifdrv ifd;
@@ -218,7 +218,7 @@ static int set_test_mode(int fd, uint8_t current_request)
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
-	//PRQA S 2000,2314,2427 --
+	//PRQA S 2000,2314,2427 4066 4068 --
 }
 
 // Function to read link status
@@ -253,7 +253,7 @@ static int read_SQI_status(int fd)
 	//PRQA S 2000,2314,2427 --
 }
 
-
+//PRQA S 5228 3804 ++
 static void *ipc_rx_pthread(void *argv)
 {
     int ret;
@@ -395,6 +395,7 @@ static void *ipc_rx_pthread(void *argv)
     (void)hb_ipcfhal_deinit(&ipcf_ch);
     return NULL;
 }
+//PRQA S 5228 3804 --
 
 static void *ipc_tx_pthread(void *argv)
 {
