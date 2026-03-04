@@ -34,6 +34,10 @@
 #include "typesconvert.hpp"
 #include "commonconst.hpp"
 
+// PRQA S 5003, 2442 EOF 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace
 {
 inline std::string toString(const TransferIdType& tid)
@@ -404,7 +408,10 @@ void UCMMRequester::executeFinishInBackground(UInt32 seqId)
             Percent percent = 51;
             while (!m_finishDone.load()) {
                 std::this_thread::sleep_for(std::chrono::seconds(10));
-                if (m_finishDone.load()) break;
+                if (m_finishDone.load())
+                {
+                    break;
+                }
                 // increase 1 per 10 seconds, if reach 99, stop
                 percent += 1;
                 if(percent == 99)
@@ -851,7 +858,10 @@ void UCMMRequester::executeRevertInBackground(UInt32 seqId)
             Percent percent = 51;
             while (!m_revertDone.load()) {
                 std::this_thread::sleep_for(std::chrono::seconds(8));
-                if (m_revertDone.load()) break;
+                if (m_revertDone.load())
+                {
+                    break;
+                }
                 // increase 1 per 8 seconds, if reach 90, stop
                 percent += 1;
                 if(percent == 99)
@@ -1153,8 +1163,8 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             // For OTA, should request reboot system by ourself
             //const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
             //if (shouldReboot) {
-                Log_Info(m_paraRef.log) << "reboot system after sw install, reset to post steps";
-                getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+            Log_Info(m_paraRef.log) << "reboot system after sw install, reset to post steps";
+            getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
 
             //}
             break;

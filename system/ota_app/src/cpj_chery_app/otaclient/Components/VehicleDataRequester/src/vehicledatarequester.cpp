@@ -93,7 +93,10 @@ static bool flag_initialized = false;
 static ipcfhal_chan_t ipcf_generic_ch_tx;
 static bool flag_initialized_tx = false;
 
-
+// PRQA S 5003, 2442 EOF 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace
 {
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -282,7 +285,7 @@ void VehicleDataRequester::queryMcuVehicleData()
         
         const ActualGearEnum actualGear = static_cast<ActualGearEnum>(reqPowerMode());
         //Log_Debug(m_paraRef.log) << "[resp] Power Mode: " << std::hex << static_cast<int>(actualGear) << std::dec;
-        static Map<ActualGearEnum, String> sActualGearMap{
+        Map<ActualGearEnum, String> sActualGearMap{
             {ActualGearEnum::GearP, "P"},
             {ActualGearEnum::GearR, "R"},
             {ActualGearEnum::GearN, "N"},
@@ -308,12 +311,12 @@ UInt32 VehicleDataRequester::reqVehicleSpeed()
     request_msg.push_back(static_cast<UInt8>(IPCRequesID::VehicleSpeed));
     Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
 
-    Int32 result = ipc_request_response(request_msg, response_msg);
+    const Int32 result = ipc_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::VehicleSpeed)) {
         UInt8 resp_length = response_msg[1];
         if(resp_length == 4) {
-            UInt32 l_vehicleSpeedRaw = ((static_cast<UInt32>(response_msg[2]) << 24) |
+            const UInt32 l_vehicleSpeedRaw = ((static_cast<UInt32>(response_msg[2]) << 24) |
                                          (static_cast<UInt32>(response_msg[3]) << 16) |
                                          (static_cast<UInt32>(response_msg[4]) << 8)  |
                                          (static_cast<UInt32>(response_msg[5])));      
@@ -335,12 +338,12 @@ UInt8 VehicleDataRequester::reqPowerMode()
     request_msg.push_back(static_cast<UInt8>(IPCRequesID::PowerMode));
     Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
 
-    Int32 result = ipc_request_response(request_msg, response_msg);
+    const Int32 result = ipc_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::PowerMode)) {
         UInt8 resp_length = response_msg[1];
         if(resp_length == 1) {
-            UInt8 l_PowerMode = static_cast<UInt8>(response_msg[2]);
+            const UInt8 l_PowerMode = static_cast<UInt8>(response_msg[2]);
             return l_PowerMode;
         } else {
             Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
@@ -360,7 +363,7 @@ void VehicleDataRequester::reqMcuSoftwareVersion()
     request_msg.push_back(static_cast<UInt8>(IPCRequesID::McuSoftwareVersion));
     Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
 
-    Int32 result = ipc_request_response(request_msg, response_msg);
+    const Int32 result = ipc_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::McuSoftwareVersion)) {
         UInt8 resp_length = response_msg[1];
@@ -375,7 +378,7 @@ void VehicleDataRequester::reqMcuSoftwareVersion()
     }
 }
 
-void VehicleDataRequester::funcGetVehicleStatusReq(Message& msg)
+void VehicleDataRequester::funcGetVehicleStatusReq(Message& msg) // PRQA S 4327 EOF 
 {
     //VectorVehicleData vectorVehicleData{};
     ///* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -496,7 +499,7 @@ Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& reque
     }
 
     // 2. Wait for the response from MCU
-    Int32 timeout_ms = RES_TIMEOUT_VAL;
+    const Int32 timeout_ms = RES_TIMEOUT_VAL;
     Int32 recv_ret = hb_ipcfhal_recv(response_msg.data(), response_msg.size(), timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
