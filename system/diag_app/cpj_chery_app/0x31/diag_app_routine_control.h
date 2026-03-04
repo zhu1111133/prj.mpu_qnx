@@ -10,7 +10,7 @@ public:
     Diag_RoutineControl_0203(const ara::core::StringView& root_ctx);
 
     ara::core::Future<DiagnosticRoutineInterface::StartOutput> Start(
-        const ara::diag::MetaInfo& metaInfo,
+        const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;
 };
 

@@ -49,6 +49,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
                                                                         const ara::diag::MetaInfo&          meta_info,
                                                                         ara::diag::CancellationHandler      cancellation_handler )
 {
+   std::ignore = key;
    std::ignore = meta_info;
    std::ignore = cancellation_handler;
 
@@ -110,6 +111,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessProg::CompareKey( ara::cor
                                                                         const ara::diag::MetaInfo&          meta_info,
                                                                         ara::diag::CancellationHandler      cancellation_handler )
 {
+   std::ignore = key;
    std::ignore = meta_info;
    std::ignore = cancellation_handler;
 
