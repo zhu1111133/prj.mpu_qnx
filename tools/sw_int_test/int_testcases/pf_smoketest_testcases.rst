@@ -327,7 +327,7 @@
    :verifies: REQ_SW_SMOKE_TEST_010
    :da_safety_integrity: QM
    :da_safety_relevance: NO
-   :da_feature_name: FEATURE_samoketest_startup_time
+   :da_feature_name: FEATURE_smoketest_startup_time
    :test_level: Software qualification test level
    :test_category: Communication testing
    :da_test_platform: BSW_HoL
@@ -393,3 +393,38 @@
     1. Flash the complete SW [MPU+MCU]. Make sure that camera is error free.
     2. Send Request in physical addressing: 22 19 8D and Expected Positive Response is 62 19 8D + Releae ID (hex)
     3. Compare the received Release ID with the current Release ID (the one expected for the flashed software) If they match, the verification is successful
+
+.. test-case:: TEST_CASE_PF_INT_MPC4_ValIn_Test_012
+   :id: TEST_CASE_PF_INT_MPC4_ValIn_Test_012
+   :testcase_name: TEST_CASE_PF_INT_MPC4_ValIn_Test_012
+   :da_status: In review
+   :tags: Integration
+   :verifies: REQ_SW_SMOKE_TEST_012
+   :da_safety_integrity: QM
+   :da_safety_relevance: NO
+   :da_feature_name: FEATURE_smoketest_ValIn_Test
+   :test_level: Software qualification test level
+   :test_category: Communication testing
+   :da_test_platform: BSW_HoL
+   :test_env: CANoe
+   :automation: Automated testing
+   :test_regression: CAT2
+   :test_design_technique: Requirements-based testing
+   :precondition:
+            1.ECU is powered up to 12v.
+            2.Complete Flash of the MCU and MPU.
+            3.System in error free state.
+   :instruction: ECU is connected to the test machine and Canoe version 18 is installed in the test bench.
+   :expected_result: PASS
+   :postcondition: Perform ECU Hardreset. Ensure that camera is in operational state.
+   :test_input: Coresi
+   :owner: Renuka G (MS/ESF1-XC)
+   :external_tool_test_case_id: 853d728a-4c07-4883-8674-d0d5592ccfe0
+   :external_tool_test_unit: mpc4-smoketest(mpc4-smoketest.vtuexe)
+
+    **Test Steps**:
+
+    1. Flash the complete SW [MPU+MCU]. Make sure that camera is error free.
+    2. sh start.sh - #connecting the bridge between AOS and MPU via VRTE . enabling VRTE to enable netcom gateway MCU and MPU
+    3. ota/target_dir/ - sh start_mat_recording.sh #recod inside camera memory
+    4. ota/target_dir/ - sh start_eta_recording.sh #record in PC location

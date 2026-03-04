@@ -49,12 +49,17 @@ Smoke test Features Details
 
     Feature of Smoke test startup verification.
 
-.. feature:: FEATURE_samoketest_startup_time_name
-    :id: FEATURE_samoketest_startup_time
+.. feature:: FEATURE_smoketest_startup_time_name
+    :id: FEATURE_smoketest_startup_time
 
     Feature of Smoke test startup verification.
 
 .. feature:: FEATURE_Diagnostic_Release_ID_Verification
     :id: FEATURE_Diagnostic_Release_ID_Verification
+
+    Feature of Smoke test startup verification.
+
+.. feature:: FEATURE_smoketest_ValIn_Test
+    :id: FEATURE_smoketest_ValIn_Test
 
     Feature of Smoke test startup verification.

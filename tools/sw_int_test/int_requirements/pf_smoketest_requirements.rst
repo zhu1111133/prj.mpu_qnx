@@ -180,7 +180,7 @@
    :derives:
    :da_general_comment:
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_samoketest_startup_time
+   :da_feature_name: FEATURE_smoketest_startup_time
    :da_security_relevance: No
    :da_status: Draft
    :da_verification_criteria: a)Make sure IO port is enabled in canoe. Go to Hardware > Vector I/O > Device > Add and select VN1630/40 I/O
@@ -233,6 +233,22 @@
    :da_general_comment:
    :da_safety_relevance: No
    :da_feature_name: FEATURE_Diagnostic_Release_ID_Verification
+   :da_security_relevance: No
+   :da_status: Draft
+   :da_verification_criteria: a)Request 22198D and Expected Response is 62198D+ReleaseID(Hex)
+   :da_cfr_index: Low
+
+   The SW shall send positive response.
+   Request 22198D and Expected Response is 62198D+Release ID
+   Compare the received Release ID with the current Release ID (the one expected for the flashed software) If they match, the verification is successful
+
+.. req-sw:: ValIn_Test
+   :id: REQ_SW_SMOKE_TEST_012
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_safety_relevance: No
+   :da_feature_name: FEATURE_smoketest_ValIn_Test
    :da_security_relevance: No
    :da_status: Draft
    :da_verification_criteria: a)Request 22198D and Expected Response is 62198D+ReleaseID(Hex)
