@@ -14,6 +14,12 @@ fi
 
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
+# if [ -x /opt/bin/keyinject_app ]; then
+# 	echo "KEYINJECT_APP: Found and executable, starting..."
+# 	nohup /opt/bin/keyinject_app > /dev/slog2/stdout 2>&1 &
+# else
+# 	echo "KEYINJECT_APP: Not found or not executable, skipping."
+# fi
 
 #if [ -f /opt/vrte/etc/startup.sh ]; then
 #	echo "VRTE: startup found, executing..."
