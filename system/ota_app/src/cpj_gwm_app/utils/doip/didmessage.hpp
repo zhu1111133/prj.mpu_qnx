@@ -326,6 +326,78 @@ public:
 public:
     Vector<UInt8> data{};
 };
+struct SingleLogFileInfo {
+    UInt16   start{0};          // 2字节（MSB+LSB）
+    UInt32   memoryAddress{0};  // 4字节（MSB~LSB）
+    UInt32   memorySize{0};     // 4字节（MSB~LSB）
+    std::string name{};         // 原始文件名（任意长度）
+    UInt16   stop{0};           // 2字节（MSB+LSB）
+ 
+    // 序列化单个文件为字节流（固定文件名长度 = 16 字节）
+    Vector<UInt8> serializeSingleFile() const {
+        Vector<UInt8> singleFileBuffer;
+ 
+        
+        Serialzers::setValue2Vec(singleFileBuffer, start);
+        Serialzers::setValue2Vec(singleFileBuffer, memoryAddress);
+        Serialzers::setValue2Vec(singleFileBuffer, memorySize);
+ 
+        // 处理文件名：固定 16 字节，右填充 '\0'
+        Vector<UInt8> nameBytes(16, 0); 
+        size_t copyLen = std::min(name.size(), static_cast<size_t>(16));
+        std::copy(name.begin(), name.begin() + copyLen, nameBytes.begin());
+        singleFileBuffer.insert(singleFileBuffer.end(), nameBytes.begin(), nameBytes.end());
+ 
+        
+        Serialzers::setValue2Vec(singleFileBuffer, stop);
+ 
+        return singleFileBuffer;
+    }
+};
+ 
+
+
+class DID_F1BB_SwVersionReadingAck : public DID_MessageBaseReadAck
+{
+public:
+   
+    DID_F1BB_SwVersionReadingAck() = delete;
+ 
+    
+    explicit DID_F1BB_SwVersionReadingAck(Vector<SingleLogFileInfo> inLogFiles)
+        : DID_MessageBaseReadAck{DID_LOGFILE_INFORMATION}
+        , logFiles(std::move(inLogFiles))
+    {
+        totalFileCount = static_cast<UInt8>(logFiles.size());
+    }
+ 
+    Vector<UInt8> serialzeMsg() override
+    {
+        DID_MessageBaseReadAck::serialzeMsg();
+        std::ignore = setValue(totalFileCount);
+ 
+        for (const auto& file : logFiles) {
+            Vector<UInt8> singleFileData = file.serializeSingleFile();
+            std::ignore = setValue(singleFileData);
+        }
+ 
+        return Serialzers::serialzeMsg();
+    }
+ 
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(totalFileCount);
+        for (const auto& file : logFiles) {
+            Vector<UInt8> singleFileData = file.serializeSingleFile();
+            std::ignore = setValue(singleFileData);
+        }
+        return UDSMessage::getPayload();
+    }
+ 
+public:
+    UInt8 totalFileCount{0};                      
+    Vector<SingleLogFileInfo> logFiles{};        
+};
 
 }  // namespace otaclient
 }  // namespace bsw
