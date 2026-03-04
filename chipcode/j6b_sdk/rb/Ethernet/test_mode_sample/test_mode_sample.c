@@ -13,8 +13,15 @@
 #define DWCEQOS_CMD_TESTMODE4    1003
 #define DWCEQOS_CMD_TESTMODE5    1004
 #define DWCEQOS_CMD_EXITTESTMODE    1005
+#define DWCEQOS_CMD_TESTMODE6_1120    1125
+#define DWCEQOS_CMD_TESTMODE7_1120    1126
 
-int main() {
+int main(int argc, char *argv[]) {
+    if (argc < 2)
+    {
+        printf("usage: %s 1000/1001...\n", argv[0]);
+        return -1;
+    }
     int fd;
     struct ifdrv ifd;
 
@@ -26,7 +33,7 @@ int main() {
 
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ); 
-    ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE1;          
+    ifd.ifd_cmd = atoi(argv[1]);          
     ifd.ifd_len = 0;                             
     ifd.ifd_data = NULL;
 

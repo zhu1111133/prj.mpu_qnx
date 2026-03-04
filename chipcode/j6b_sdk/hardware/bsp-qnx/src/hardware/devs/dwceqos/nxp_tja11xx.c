@@ -523,7 +523,7 @@ void tja11xxphy_c45_soft_reset(struct mii_softc *phy)
 
 // 	return ret;
 // }
-#ifdef DV_TEST 
+
 int tja11xx_enable_test_mode(struct dwceqos_softc *sc, unsigned long cmd){
 
 	printf("enter phy testmode%lu\n", cmd);
@@ -535,15 +535,39 @@ int tja11xx_enable_test_mode(struct dwceqos_softc *sc, unsigned long cmd){
 		return ENODEV;
 	}
 
-	int val = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG);
+	int val = 0;
 
-	val &= ~(0x7 << 13); 
+	if(phy->mii_mpd_model == MII_MODEL_xxNXP_1103)
+	{
+		if(cmd <= 5)
+		{
+			val = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG);
 
-	val |= (cmd << 13);
+			val &= ~(0x7 << 13); 
 
-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 1<<1);//0x8108, enable test mode
+			val |= (cmd << 13);
 
-	PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG, val);
+			phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 1<<1);//0x8108, enable test mode
+
+			PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG, val);
+		}
+		else
+		{
+			return EOPNOTSUPP;
+		}
+	}
+	else
+	{
+		val = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG_1120);
+
+		val &= ~(0x7 << 13); 
+
+		val |= (cmd << 13);
+
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 1<<1);//0x8108, enable test mode
+
+		PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG_1120, val);
+	}
 
 	return 0;
 }
@@ -561,9 +585,64 @@ int tja11xx_disable_test_mode(struct dwceqos_softc *sc){
 
 	phy_clear_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 1<<1);//0x8108, diable test mode
 
+	int val = 0;
+
+	if(phy->mii_mpd_model == MII_MODEL_xxNXP_1103)
+	{
+		val = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG);
+
+		val &= ~(0x7 << 13); 
+
+		PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG, val);
+	}
+	else
+	{
+		val = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG_1120);
+
+		val &= ~(0x7 << 13); 
+
+		PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG_1120, val);
+	}
+
 	return 0;
 }
-#endif
+
+int tja11xx_read_test_mode(struct dwceqos_softc *sc, struct ifdrv *ifd){
+
+	printf("read phy testmode\n");
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(char)){
+		return ENOBUFS;
+	}
+
+	int val = 0;
+
+	if(phy->mii_mpd_model == MII_MODEL_xxNXP_1103)
+	{
+		val = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG);
+	}	
+	else
+	{
+		val = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG_1120);
+	}
+
+	printf("test mode status value is 0x%X\n", val);
+
+	char retval = (val & (0x7<<13)) >> 13;
+
+	if (copyout(&retval, ifd->ifd_data, sizeof(char))){
+		return EFAULT;
+	}
+
+	return 0;
+}
 
 int tja11xx_get_link_status(struct dwceqos_softc *sc, struct ifdrv *ifd){
 
@@ -707,6 +786,34 @@ int tja11xx_set_master_slave(struct dwceqos_softc *sc, struct ifdrv *ifd){
 	value = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_CONTROL_REG);
 
 	printf("master slave value is 0x%X\n", value);
+
+	return 0;
+}
+
+int tja11xx_read_master_slave(struct dwceqos_softc *sc, struct ifdrv *ifd){
+
+	printf("read master slave\n");
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(char)){
+		return ENOBUFS;
+	}
+
+	int value = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_CONTROL_REG);
+
+	printf("master slave value is 0x%X\n", value);
+
+	char retval = (value & (0x1<<14)) >> 14;
+
+	if (copyout(&retval, ifd->ifd_data, sizeof(char))){
+		return EFAULT;
+	}
 
 	return 0;
 }
