@@ -23,6 +23,8 @@
 parameters:
 - name: VARIANT
   type: object
+- name: SW_RELEASE_VERSION
+  type: string
 
 stages:
   - stage: collect_file_scan_for_${{ parameters.VARIANT.name }}
@@ -44,7 +46,27 @@ stages:
 
           - bash: |
               set -exo pipefail
-              $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
+              DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
+
+              # Use parameter if provided, otherwise use Build.BuildNumber
+              SW_RELEASE_VERSION="${{ parameters.SW_RELEASE_VERSION }}"
+
+              if [ -z "$SW_RELEASE_VERSION" ]; then
+                SW_RELEASE_VERSION="$(Build.BuildNumber)"
+                echo "SW_RELEASE_VERSION not provided, using Build.BuildNumber: $SW_RELEASE_VERSION"
+              fi
+
+              if [ "$DV_VARIANT" = "true" ]; then
+                $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $SW_RELEASE_VERSION
+              else
+                VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
+                VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
+                if [ -n "${VARIANT_name_suffix}" ]; then
+                  $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -v ${VARIANT_name_suffix} -s $SW_RELEASE_VERSION
+                else
+                  $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s $SW_RELEASE_VERSION
+                fi
+              fi
             displayName: Build ${{ parameters.VARIANT.name }}
             env:
               TERM: xterm-256color

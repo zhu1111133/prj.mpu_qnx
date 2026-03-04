@@ -41,6 +41,9 @@ resources:
 
 
 parameters:
+    - name: SW_RELEASE_VERSION
+      type: string
+      default: ""
     - name: VARIANTS
       displayName: Stage Configuration of Variants
       type: object
@@ -84,4 +87,5 @@ stages:
 - ${{ each variant in parameters.VARIANTS }}:
   - template: /.pipelines/lib/custom/stages/utils/collect_files_for_oss_scan.yml
     parameters:
+      SW_RELEASE_VERSION: ${{parameters.SW_RELEASE_VERSION}}
       VARIANT: ${{ variant }}
