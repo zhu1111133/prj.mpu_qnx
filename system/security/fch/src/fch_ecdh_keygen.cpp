@@ -40,11 +40,11 @@ int SA_FCH_GenerateECDHKeypair(uint8_t *pubkey_out) {
         return -1;
     }
 
-    // Export the public key (assume API: hb_st_key_export_pub)
-    int ret = hb_st_key_export_pub(id, pubkey_out, 64);
-    if (ret != 0) {
+    // Export the public key (returns number of bytes read on success, negative on error)
+    int64_t ret = hb_st_pubkey_read(id, (char *)pubkey_out, 64);
+    if (ret < 0) {
         fprintf(stderr, "[FCH ERROR] Failed to export ECDH public key (id: %ld)\n", (long)id);
-        hb_st_key_delete(id); // Clean up key if export fails
+        hb_st_key_invalidate(id); // Clean up key if export fails
         return -1;
     }
 
