@@ -61,8 +61,8 @@
 #define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
 #define RES_TIMEOUT_VAL      (1800)/**< recv timeout value*/
 
-#pragma clang diagnostic push             //PRQA S 1040
-#pragma clang diagnostic ignored "-Wconversion"  //PRQA S 1040
+#pragma gcc diagnostic push                    //PRQA S 1040
+#pragma gcc diagnostic ignored "-Wconversion"  //PRQA S 1040
 
 // Define the custom ioctl commands
 #define DWCEQOS_CMD_TESTMODE1       1000  // write command
@@ -188,24 +188,30 @@ static int set_test_mode(int fd, uint8_t current_request)
         case 5:
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE2;
             break;
-        case 6:  
+        case 6:  {
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE4;
             break;
-        case 7:
+        }
+        case 7: {
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE5;
             break;
-        case 8:
+        }
+        case 8: {
             ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
             break;
-        case 9:  
+        }
+        case 9:  {
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE6_1120;
             break;
-        case 10:
+        }
+        case 10: {
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE7_1120;
             break;
-        default:
+        }
+        default: {
             ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
             break;
+        }
     }
     ifd.ifd_len = sizeof(uint32_t);
     ifd.ifd_data = &g_test_mode_value;
@@ -348,11 +354,11 @@ static void *ipc_rx_pthread(void *argv)
             }
             else if (mcu_flag == 0x08){
                 g_send_requested = 0x08;
-                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num); //PRQA S 5228
             }
             else if (mcu_flag == 0x09){
                 g_send_requested = 0x09;
-                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num); //PRQA S 3804, 5228
             }
             else if (mcu_flag == 0x0A){
                 g_send_requested = 0x0A;
@@ -859,7 +865,7 @@ void cleanup_ipc()
     }
 }
 
-#pragma clang diagnostic pop //PRQA S 1040
+#pragma gcc diagnostic pop //PRQA S 1040
 
 #ifndef DV_TEST
 int main(int argc, char **argv)
