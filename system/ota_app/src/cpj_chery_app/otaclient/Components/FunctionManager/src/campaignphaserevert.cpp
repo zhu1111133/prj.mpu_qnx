@@ -22,7 +22,10 @@
 #include "campaignphaserevert.hpp"
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
-
+// PRQA S 5003, 2442 EOF 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw

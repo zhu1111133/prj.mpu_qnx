@@ -60,7 +60,7 @@
 #define SMP_CFG_FILE         "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"  // need to be checked 
 #define RES_TIMEOUT_VAL      (1000)/**< recv timeout value*/
 
-static bool g_thread_running = false;
+//static bool g_thread_running = false;
 static std::atomic<std::uint8_t> g_reply_received{0};
 //Maximum Response buffer size
 constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
@@ -82,12 +82,12 @@ struct service_context_t {
 };
 
 static struct service_context_t g_ctx {
-    .package_size=SMP_4KB_LEN,
-    .ipcfhal_config=SMP_CFG_FILE,
+    SMP_4KB_LEN,
+    SMP_CFG_FILE,
 };
 
-static th_arg_t g_thread_arg[SMP_THREAD_NUM_MAX];
-static pthread_t g_thread_tid[SMP_THREAD_NUM_IPC];
+//static th_arg_t g_thread_arg[SMP_THREAD_NUM_MAX];
+//static pthread_t g_thread_tid[SMP_THREAD_NUM_IPC];
 static ipcfhal_chan_t ipcf_generic_ch;
 static bool flag_initialized = false;
 static ipcfhal_chan_t ipcf_generic_ch_tx;
@@ -125,7 +125,7 @@ VehicleDataRequester::VehicleDataRequester(ComponentParameterRef& paraRef, Event
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create VehicleDataRequester";
-    registerEventCallback(MsgId::kFuncGetVehicleStatus, std::bind(&VehicleDataRequester::funcGetVehicleStatusReq, this, std::placeholders::_1));
+    //registerEventCallback(MsgId::kFuncGetVehicleStatus, std::bind(&VehicleDataRequester::funcGetVehicleStatusReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStartQueryVehicleStatus, std::bind(&VehicleDataRequester::startQueryReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStopQueryVehicleStatus, std::bind(&VehicleDataRequester::stopQueryReq, this, std::placeholders::_1));
 }
@@ -172,7 +172,7 @@ void VehicleDataRequester::init()
     Log_Info(m_paraRef.log) << "End Init().";
 }
 
-void VehicleDataRequester::processVehicleData(const Vector<UInt8>& data)
+void VehicleDataRequester::processVehicleData()
 {
 //    if (data.size() < sizeof(st_McuVehicle_type)) {
 //        Log_Error(m_paraRef.log) << "invalid data size " << data.size();
@@ -378,7 +378,7 @@ void VehicleDataRequester::reqMcuSoftwareVersion()
     }
 }
 
-void VehicleDataRequester::funcGetVehicleStatusReq(Message& msg) // PRQA S 4327 EOF 
+void VehicleDataRequester::funcGetVehicleStatusReq() // PRQA S 4327 EOF 
 {
     //VectorVehicleData vectorVehicleData{};
     ///* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -492,7 +492,7 @@ void VehicleDataRequester::cleanup_ipc()
 Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& request_msg, std::vector<UInt8>& response_msg) {
     
     // 1. Send the request to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), request_msg.size());
+    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<Int32>(request_msg.size()));
     if (send_ret < 0) {
         Log_Debug(m_paraRef.log) << " send to MCU failed!";
         return -1; 
@@ -500,7 +500,7 @@ Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& reque
 
     // 2. Wait for the response from MCU
     const Int32 timeout_ms = RES_TIMEOUT_VAL;
-    Int32 recv_ret = hb_ipcfhal_recv(response_msg.data(), response_msg.size(), timeout_ms, &ipcf_generic_ch);
+    Int32 recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<UInt32>(response_msg.size()), timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
     {
@@ -521,10 +521,10 @@ Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& reque
 
 void VehicleDataRequester::write_int32(UInt8 * s, int num)
 {
-    s[0] = (num >> 0) & 0xFF;
-    s[1] = (num >> 8) & 0xFF;
-    s[2] = (num >> 16) & 0xFF;
-    s[3] = (num >> 24) & 0xFF;
+    s[0] = static_cast<UInt8>((num >> 0) & 0xFF);
+    s[1] = static_cast<UInt8>((num >> 8) & 0xFF);
+    s[2] = static_cast<UInt8>((num >> 16) & 0xFF);
+    s[3] = static_cast<UInt8>((num >> 24) & 0xFF);
 }
 
 Int32 VehicleDataRequester::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len)

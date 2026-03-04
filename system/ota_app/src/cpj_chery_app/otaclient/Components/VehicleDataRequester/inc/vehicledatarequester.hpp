@@ -103,7 +103,7 @@ private:
     UInt32 reqVehicleSpeed();
     UInt8 reqPowerMode();
     void reqMcuSoftwareVersion();
-    void processVehicleData(const Vector<UInt8>& data);
+    void processVehicleData();
 
     // Initialize IPC channel
     Bool initialize_ipc();
@@ -115,7 +115,7 @@ private:
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "VehicleReq"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
-    void funcGetVehicleStatusReq(Message& msg);
+    void funcGetVehicleStatusReq();
     void stopQueryReq(const Message& msg);
     void startQueryReq(const Message& msg);
     void startQueryThread();

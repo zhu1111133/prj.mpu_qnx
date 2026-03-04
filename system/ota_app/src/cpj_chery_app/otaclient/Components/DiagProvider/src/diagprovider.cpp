@@ -470,7 +470,7 @@ void DiagProvider::diagGetVehicleStatusRes(Message& msg)
 
             const RID_FF01_ProgramDepedenceCheckStartAck ff01ProgramDepedenceCheckStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
-            auto* p = &ara::core::get<ara::core::Promise<RID_FF01_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  
+            auto* p = &ara::core::get<ara::core::Promise<RID_FF01_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  /*PRQA S 4117 ++*/
             if (nullptr != p) {
                 p->set_value(ff01ProgramDepedenceCheckStartAck);
                 safeMapErase(msg.getSeqId());

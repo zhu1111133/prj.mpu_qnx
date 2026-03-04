@@ -109,8 +109,8 @@ private:
     void logCnt();
     void stopQueryThread();
 
-    void executeFinishInBackground(UInt32 seqId);
-    void executeRevertInBackground(UInt32 seqId);
+    void executeFinishInBackground(swupdate::com::SeqId seqId);
+    void executeRevertInBackground(swupdate::com::SeqId seqId);
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "UCMMRequester"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
