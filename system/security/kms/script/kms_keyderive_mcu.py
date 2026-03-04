@@ -83,7 +83,11 @@ def _derived_key_length_from_env(default_len: int) -> int:
         return 32
     return default_len
 
-def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
+def do_key_deriving_kms(key_use_case_id:Key_use_case_id, key_variant:str=None) -> str:
+    # key_variant: the key mode string from part_conf["keys"][0]
+    #   "ohp"  -> OHP image -> 16-byte key from KMS
+    #   "fips" -> FIPS image -> 32-byte key from KMS
+    #   None   -> fall back to PART_MISC_ENC_MODE env var
 
 
 
@@ -127,8 +131,8 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
         except (KeyError, FileNotFoundError) as e:
             logger.error("%s", e)
             sys.exit("key Cfg file error")
-        sbl_encrypt_type = os.getenv('PART_MISC_ENC_MODE')
-        derivedkey_len = 32 if sbl_encrypt_type == "fips" else 16
+        sbl_encrypt_type = key_variant if key_variant else os.getenv('PART_MISC_ENC_MODE')
+        derivedkey_len = 16 if sbl_encrypt_type == "ohp" else (32 if sbl_encrypt_type == "fips" else 16)
         if kms_service == "PBDP":
             return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
@@ -147,8 +151,8 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
         except (KeyError, FileNotFoundError) as e:
             logger.error("%s", e)
             sys.exit("key Cfg file error")
-        spl_encrypt_type = os.getenv('PART_MISC_ENC_MODE')
-        derivedkey_len = 32 if spl_encrypt_type == "fips" else 16
+        spl_encrypt_type = key_variant if key_variant else os.getenv('PART_MISC_ENC_MODE')
+        derivedkey_len = 16 if spl_encrypt_type == "ohp" else (32 if spl_encrypt_type == "fips" else 16)
         if kms_service == "PBDP":
             return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
@@ -167,8 +171,8 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
         except (KeyError, FileNotFoundError) as e:
             logger.error("%s", e)
             sys.exit("key Cfg file error")
-        mcu_encrypt_type = os.getenv('PART_MISC_ENC_MODE')
-        derivedkey_len = 32 if mcu_encrypt_type == "fips" else 16
+        mcu_encrypt_type = key_variant if key_variant else os.getenv('PART_MISC_ENC_MODE')
+        derivedkey_len = 16 if mcu_encrypt_type == "ohp" else (32 if mcu_encrypt_type == "fips" else 16)
         if kms_service == "PBDP":
             return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
@@ -187,7 +191,7 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
         except (KeyError, FileNotFoundError) as e:
             logger.error("%s", e)
             sys.exit("key Cfg file error")
-        derivedkey_len = 32
+        derivedkey_len = 16
         if kms_service == "PBDP":
             return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
@@ -206,7 +210,7 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
         except (KeyError, FileNotFoundError) as e:
             logger.error("%s", e)
             sys.exit("key Cfg file error")
-        derivedkey_len = 32
+        derivedkey_len = 16  # HCK slot uses AES-128 (16 bytes), not AES-256
         if kms_service == "PBDP":
             return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
@@ -225,7 +229,7 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
         except (KeyError, FileNotFoundError) as e:
             logger.error("%s", e)
             sys.exit("key Cfg file error")
-        derivedkey_len = 32
+        derivedkey_len = 16
         if kms_service == "PBDP":
             return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
@@ -244,8 +248,8 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
         except (KeyError, FileNotFoundError) as e:
             logger.error("%s", e)
             sys.exit("key Cfg file error")
-        keyimg_encrypt_type = os.getenv('PART_MISC_ENC_MODE')
-        derivedkey_len = 32 if keyimg_encrypt_type == "fips" else 16
+        keyimg_encrypt_type = key_variant if key_variant else os.getenv('PART_MISC_ENC_MODE')
+        derivedkey_len = 16 if keyimg_encrypt_type == "ohp" else (32 if keyimg_encrypt_type == "fips" else 16)
         if kms_service == "PBDP":
             return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
@@ -264,7 +268,7 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
         except (KeyError, FileNotFoundError) as e:
             logger.error("%s", e)
             sys.exit("key Cfg file error")
-        derivedkey_len = 32  # keystore always uses AES-256
+        derivedkey_len = 16  # keystorage uses AES-128 (16 bytes) from KMS HCK slot
         if kms_service == "PBDP":
             return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
