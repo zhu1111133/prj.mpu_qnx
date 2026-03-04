@@ -21,7 +21,7 @@ echo "board id: $board_id"
 
 case "$board_id" in
     0x7|0x17)
-		echo "1-Box configuartion, Enable vRTE"
+		echo "1-Box configuration, Enable vRTE"
 		if [ -f /opt/vrte/etc/startup.sh ]; then
 			echo "VRTE: startup found, executing..."
 			/opt/vrte/etc/startup.sh
@@ -30,6 +30,6 @@ case "$board_id" in
 		fi
 		;;
 	*)
-        echo "1-Box configuartion, Do Not Enable vRTE"
+        echo "2-Box configuration, Do Not Enable vRTE"
 		;;
 esac
