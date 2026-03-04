@@ -95,7 +95,7 @@
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/RB/DiagApp/DiagnosticSecurityLevelInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>PPortPrototype_SecaLvl11</SHORT-NAME>
+                  <SHORT-NAME>PPortPrototype_SecaLvl3</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/RB/DiagApp/DiagnosticSecurityLevelInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
               </PORTS>

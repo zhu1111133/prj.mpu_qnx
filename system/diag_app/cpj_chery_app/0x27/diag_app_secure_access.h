@@ -66,10 +66,10 @@ public:
 
 private:
 
-   std::vector<uint8_t> m_OEMSeed_Lev11;
-   std::vector<uint8_t> m_OEMKey_Lev11;
+   std::vector<uint8_t> m_OEMSeed_Lev3;
+   std::vector<uint8_t> m_OEMKey_Lev3;
 
-   uint16_t m_getSeedCalled_Lev11;
+   uint16_t m_getSeedCalled_Lev3;
 };
 
 } // namespace swc1

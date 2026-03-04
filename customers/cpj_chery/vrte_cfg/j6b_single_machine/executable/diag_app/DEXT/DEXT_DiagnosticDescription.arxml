@@ -155,7 +155,7 @@
           <SEED-SIZE>16</SEED-SIZE>
         </DIAGNOSTIC-SECURITY-LEVEL>
         <DIAGNOSTIC-SECURITY-LEVEL>
-          <SHORT-NAME>SECA_LEV_11_SecurityAccess</SHORT-NAME>
+          <SHORT-NAME>SECA_LEV_3_SecurityAccess</SHORT-NAME>
           <KEY-SIZE>16</KEY-SIZE>
           <NUM-FAILED-SECURITY-ACCESS>3</NUM-FAILED-SECURITY-ACCESS>
           <SECURITY-DELAY-TIME>10.0</SECURITY-DELAY-TIME>
@@ -194,7 +194,7 @@
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostic_Description/DCM/UDS/ServiceInstances/Hard</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SECURITY-ACCESS">/Diagnostic_Description/DCM/UDS/ServiceInstances/SECA_LEV_1_SecurityAccess_Service</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_515</SERVICE-INSTANCE-REF>
-                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SECURITY-ACCESS">/Diagnostic_Description/DCM/UDS/ServiceInstances/SECA_LEV_11_SecurityAccess_Service</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SECURITY-ACCESS">/Diagnostic_Description/DCM/UDS/ServiceInstances/SECA_LEV_3_SecurityAccess_Service</SERVICE-INSTANCE-REF>
               </SERVICE-INSTANCE-REFS>
             </DIAGNOSTIC-SERVICE-TABLE>
             <DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING>
@@ -208,14 +208,14 @@
               <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_1_SecurityAccess</SECURITY-LEVEL-REF>
             </DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING>
             <DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING>
-              <SHORT-NAME>DiagnosticSecurityLevelPortMapping_Lev11</SHORT-NAME>
+              <SHORT-NAME>DiagnosticSecurityLevelPortMapping_Lev3</SHORT-NAME>
               <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                 <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
                 <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
-                <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_SecaLvl11</TARGET-P-PORT-PROTOTYPE-REF>
+                <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_SecaLvl3</TARGET-P-PORT-PROTOTYPE-REF>
               </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
               <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
-              <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_11_SecurityAccess</SECURITY-LEVEL-REF>
+              <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_3_SecurityAccess</SECURITY-LEVEL-REF>
             </DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING>
           </ELEMENTS>
         </AR-PACKAGE>
@@ -293,12 +293,12 @@
                       <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_1_SecurityAccess</SECURITY-LEVEL-REF>
                     </DIAGNOSTIC-SECURITY-ACCESS>
                     <DIAGNOSTIC-SECURITY-ACCESS>
-                      <SHORT-NAME>SECA_LEV_11_SecurityAccess_Service</SHORT-NAME>
+                      <SHORT-NAME>SECA_LEV_3_SecurityAccess_Service</SHORT-NAME>
                       <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming</ACCESS-PERMISSION-REF>
-                      <REQUEST-SEED-ID>11</REQUEST-SEED-ID>
+                      <REQUEST-SEED-ID>17</REQUEST-SEED-ID>
                       <SECURITY-ACCESS-CLASS-REF DEST="DIAGNOSTIC-SECURITY-ACCESS-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SecurityAccessClass_0</SECURITY-ACCESS-CLASS-REF>
                       <SECURITY-DELAY-TIME-ON-BOOT>0.0</SECURITY-DELAY-TIME-ON-BOOT>
-                      <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_11_SecurityAccess</SECURITY-LEVEL-REF>
+                      <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_3_SecurityAccess</SECURITY-LEVEL-REF>
                     </DIAGNOSTIC-SECURITY-ACCESS>
                   </ELEMENTS>
                 </AR-PACKAGE>
