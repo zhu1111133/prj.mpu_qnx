@@ -13,9 +13,22 @@ namespace diag {
 namespace swc1 {
 
 SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
-   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1"))
+   : SecurityAccessAppl(context,
+                        "PPortPrototype_SecaLvl1",
+                        SEC_LEVEL1_SUBFUN_01,
+                        SEC_LEVEL1_SUBFUN_02)
+{
+}
+
+SecurityAccessAppl::SecurityAccessAppl( ara::core::String context,
+                                        ara::core::String port_prototype,
+                                        uint8_t get_seed_subfunc,
+                                        uint8_t compare_key_subfunc )
+   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/" + port_prototype))
 {
    m_getSeedCalled = 0U;
+   m_getSeedSubfunc = get_seed_subfunc;
+   m_compareKeySubfunc = compare_key_subfunc;
 }
 
 SecurityAccessAppl::~SecurityAccessAppl()
@@ -34,7 +47,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
 
    m_getSeedCalled = 1U;
 
-   const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_01;
+   const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_01;//= m_getSeedSubfunc;
    std::vector<uint8_t> request_msg;
    
    request_msg.push_back(SID_SECURITY_ACCESS);
@@ -76,7 +89,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
    else
    {
       // Unlocking the server
-      const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;
+      const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;//= m_compareKeySubfunc;
       std::vector<uint8_t> request_msg;
       std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
