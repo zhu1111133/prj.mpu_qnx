@@ -18,6 +18,10 @@
  //Diagnostic Identifier (DID) for the specific data being requested.
  constexpr uint16_t MPU_DID = 0x0458;
 
+ // customer DIDs
+ constexpr uint16_t DID_F194 = 0xF194;
+ constexpr uint16_t DID_F194 = 0xF195;
+
  //Service identifier for Read DID service
  constexpr uint8_t SID_READ_DID = 0x22;
 
