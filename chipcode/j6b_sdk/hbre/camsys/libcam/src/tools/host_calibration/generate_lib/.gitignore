@@ -1,0 +1,5 @@
+lib_*.so
+*.c
+*.o
+*_lib.tar.gz
+j2cf
