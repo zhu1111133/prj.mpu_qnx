@@ -388,16 +388,19 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         Log_Info(m_paraRef.log) << "Read F0A2";
 
         DID_F0A2_FlashMemoryBankNumberReadAck l_DID_F0A2_FlashMemoryBankNumberReadAck{};
-        Vector<UInt8> data{l_DID_F0A2_FlashMemoryBankNumberReadAck.getPayload()};
+        // Vector<UInt8> data{l_DID_F0A2_FlashMemoryBankNumberReadAck.getPayload()};
+        Vector<UInt8> data{};
         if (m_providerPtr) {
             const DiagGetActiveBootChainOutput out = m_providerPtr->diagGetActiveBootChainReq().get();
             if (!out.bootchain.empty()) {
                 if (out.bootchain == "A") {
+                    Log_Debug(m_paraRef.log) << "out.bootchain A";
                     data.push_back(DID_F0A2_BANK_A); /*PRQA S 3715 EOF*/
                     operationOutput.responseData.assign(data.begin(), data.end());
                     promise.set_value(operationOutput);
                 }
                 else if (out.bootchain == "B") {
+                    Log_Debug(m_paraRef.log) << "out.bootchain B";
                     data.push_back(DID_F0A2_BANK_B);
                     operationOutput.responseData.assign(data.begin(), data.end());
                     promise.set_value(operationOutput);
