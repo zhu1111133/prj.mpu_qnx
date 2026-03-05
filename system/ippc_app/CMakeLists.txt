@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.12)
 
 project (ippc_app CXX C ASM)
 
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE BOTH)
 find_package(ippc REQUIRED)
 find_package(ippc_cfg_mpc REQUIRED)
 find_package(ippcinterfacetypes REQUIRED)
