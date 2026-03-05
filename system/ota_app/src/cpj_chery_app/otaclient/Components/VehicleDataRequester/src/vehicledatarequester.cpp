@@ -492,7 +492,7 @@ void VehicleDataRequester::cleanup_ipc()
 Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& request_msg, std::vector<UInt8>& response_msg) {
     
     // 1. Send the request to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<Int32>(request_msg.size()));
+    const int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<Int32>(request_msg.size()));
     if (send_ret < 0) {
         Log_Debug(m_paraRef.log) << " send to MCU failed!";
         return -1; 
@@ -518,7 +518,7 @@ Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& reque
 
     return recv_ret; // Return the result 
 }
-
+// PRQA S 3135, 3008 EOF 
 void VehicleDataRequester::write_int32(UInt8 * s, int num)
 {
     s[0] = static_cast<UInt8>((num >> 0) & 0xFF);
