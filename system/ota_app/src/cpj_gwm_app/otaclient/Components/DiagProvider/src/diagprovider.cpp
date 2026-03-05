@@ -22,6 +22,7 @@
 #include "diagprovider.hpp"
 #include "udsmessage.hpp"
 #include "message_diag.hpp"
+#include "message_fun.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
 
@@ -108,6 +109,14 @@ void DiagProvider::stop()
 
     EventService::stop();
     Log_Debug(m_paraRef.log) << "stop";
+}
+
+void DiagProvider::requestSystemReboot()
+{
+    Log_Info(m_paraRef.log) << "[requestSystemReboot] =========request system reboot, sent progress 98%.";
+    getEvent().sendEvent(swupdate::com::kNewSeqId,
+                         EventId::EventStmRequester,
+                         std::make_unique<FuncSystemRebootReq>());
 }
 
 DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
@@ -625,7 +634,9 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     Promise<RID_DD03_VersionInstallationStartAck> p;
     Future<RID_DD03_VersionInstallationStartAck> f = p.get_future();
 
-    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+    //auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+    // disable reboot, because rebooted called by install progress.
+    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SW_PACKAGE_PATH);
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
@@ -685,24 +696,51 @@ Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationP
     DID_F0F2_InstallProgressObtainingReadAck didF0F2InstallProgressObtainingReadAck{};
     didF0F2InstallProgressObtainingReadAck.installProgress = m_installProgress;
 
-    switch (m_installStatus)
-    {
-        case DiagGetResultInd::DiagGetResultDef::kInstallFailed:  // 0x04
-            m_installStatus = DiagGetResultInd::DiagGetResultDef::kOtherFailures;
+    //switch (m_installStatus)
+    //{
+    //    case DiagGetResultInd::DiagGetResultDef::kInstallFailed:  // 0x04
+    //        m_installStatus = DiagGetResultInd::DiagGetResultDef::kOtherFailures;
+    //        break;
+    //    case DiagGetResultInd::DiagGetResultDef::kVerifyFailed:   // 0x05
+    //        m_installStatus = DiagGetResultInd::DiagGetResultDef::kOtherFailures;
+    //        break;
+    //    case DiagGetResultInd::DiagGetResultDef::kVerifying:      // 0x03
+    //        m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
+    //        break;
+    //    case DiagGetResultInd::DiagGetResultDef::kInvalid:        // 0xFF
+    //        m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
+    //        break;
+    //    default:
+    //        break;
+    //}
+    UInt8 mappedStatus = 0x03;  // 0x03 = No Flash Req (default)
+    switch (m_installStatus) {
+        case DiagGetResultInd::DiagGetResultDef::kInstallSucceed:
+        case DiagGetResultInd::DiagGetResultDef::kUpdateSucceed:
+        case DiagGetResultInd::DiagGetResultDef::kPartitionSyncSucceed:
+        case DiagGetResultInd::DiagGetResultDef::kRevertSucceed:
+            mappedStatus = 0x00;  // Installation Success
             break;
-        case DiagGetResultInd::DiagGetResultDef::kVerifyFailed:   // 0x05
-            m_installStatus = DiagGetResultInd::DiagGetResultDef::kOtherFailures;
+        case DiagGetResultInd::DiagGetResultDef::kInstallFailed:
+        case DiagGetResultInd::DiagGetResultDef::kVerifyFailed:
+        case DiagGetResultInd::DiagGetResultDef::kPartitionSyncFailed:
+        case DiagGetResultInd::DiagGetResultDef::kRevertFailed:
+        case DiagGetResultInd::DiagGetResultDef::kOtherFailures:
+            mappedStatus = 0x01;  // Installation Failed
             break;
-        case DiagGetResultInd::DiagGetResultDef::kVerifying:      // 0x03
-            m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
+        case DiagGetResultInd::DiagGetResultDef::kInstalling:
+        case DiagGetResultInd::DiagGetResultDef::kVerifying:
+        case DiagGetResultInd::DiagGetResultDef::kPartitionSyncing:
+        case DiagGetResultInd::DiagGetResultDef::kReverting:
+            mappedStatus = 0x02;  // Flashing Data
             break;
-        case DiagGetResultInd::DiagGetResultDef::kInvalid:        // 0xFF
-            m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
-            break;
+        case DiagGetResultInd::DiagGetResultDef::kInvalid:
         default:
+            mappedStatus = 0x03;  // No Flash Req
             break;
     }
-    didF0F2InstallProgressObtainingReadAck.installStatus = static_cast<UInt8>(m_installStatus);
+
+    didF0F2InstallProgressObtainingReadAck.installStatus = mappedStatus;
     p.set_value(didF0F2InstallProgressObtainingReadAck);
 
     return f;
