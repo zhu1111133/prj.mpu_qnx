@@ -138,8 +138,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagVehicleStatusCheck,
-                          std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
+    // registerEventCallback(MsgId::kDiagVehicleStatusCheck,
+    //                       std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -436,57 +436,28 @@ Future<RID_FF01_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenc
     Promise<RID_FF01_ProgramDepedenceCheckStartAck> p;
     Future<RID_FF01_ProgramDepedenceCheckStartAck> f = p.get_future();
 
-    auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
-    const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
-    safeMapEmplace(id, std::move(p));
-    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+    const RID_FF01_ProgramDepedenceCheckStartAck ff01ProgramDepedenceCheckStartAck{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
 
-    f.wait();
+    p.set_value(ff01ProgramDepedenceCheckStartAck);
+
     return f;
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void DiagProvider::diagGetVehicleStatusRes(Message& msg)
-{
-    STUB;
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagGetVehicleStatusRes* const diagGetVehicleStatusRes = dynamic_cast<DiagGetVehicleStatusRes*>(&msg);
-        if (diagGetVehicleStatusRes != nullptr) {
-            const RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType type{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
-
-            // if (false == diagGetVehicleStatusRes->getVehicleStatus()) 
-            // {
-            //     type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::VehicleStatusFail;
-            // }
-            // else if (3000 <= OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00))
-            // {
-            //     type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::ProgramCounterFail; 
-            // }
-            // else 
-            // {    
-            //     type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful;
-            // }
-
-            const RID_FF01_ProgramDepedenceCheckStartAck ff01ProgramDepedenceCheckStartAck{type};
-            auto pr = safeMapAt(msg.getSeqId());
-            auto* p = &ara::core::get<ara::core::Promise<RID_FF01_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  /*PRQA S 4117 ++*/
-            if (nullptr != p) {
-                p->set_value(ff01ProgramDepedenceCheckStartAck);
-                safeMapErase(msg.getSeqId());
-            }
-            else {
-                Log_Error(m_paraRef.log) << "This error will block the Response";
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not DiagGetVehicleStatusRes msg";
-        }
-    }
-    else {
-        Log_Error(m_paraRef.log) << "msg error";
-    }
-}
+// void DiagProvider::diagGetVehicleStatusRes(Message& msg)
+// {
+//     STUB;
+//     const RID_FF01_ProgramDepedenceCheckStartAck ff01ProgramDepedenceCheckStartAck{type};
+//     auto pr = safeMapAt(msg.getSeqId());
+//     auto* p = &ara::core::get<ara::core::Promise<RID_FF01_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  /*PRQA S 4117 ++*/
+//     if (nullptr != p) {
+//         p->set_value(ff01ProgramDepedenceCheckStartAck);
+//         safeMapErase(msg.getSeqId());
+//     }
+//     else {
+//         Log_Error(m_paraRef.log) << "This error will block the Response";
+//     }
+// }
 
 Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallation(const Vector<UInt8>& payload)
 {
