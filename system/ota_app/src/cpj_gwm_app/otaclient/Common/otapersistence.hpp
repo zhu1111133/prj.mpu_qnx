@@ -333,6 +333,18 @@ public:
         std::ignore = per->StoreValue(FINGERPRINT, value);
     }
 
+    static String getFingerprintDataF0FF(const Persistence::Ptr& per, const String& defaultValue)
+    {
+        const String FINGERPRINT{"DID_F0FF_FingerPrintDataField"};
+        return per->GetValue(FINGERPRINT, defaultValue);
+    }
+
+    static void setFingerprintDataF0FF(const Persistence::Ptr& per, const String& value)
+    {
+        const String FINGERPRINT{"DID_F0FF_FingerPrintDataField"};
+        std::ignore = per->StoreValue(FINGERPRINT, value);
+    }
+
     static String getPackageHashTemp(const Persistence::Ptr& per, const String& defaultValue)
     {
         const String FLAG{"PackageHashTempField"};
@@ -444,6 +456,18 @@ public:
         return per->GetValue(FLAG, defaultValue);
     }
 
+    // install progress read flow: 100 -> 98 -> reboot -> 100
+    static Bool getInstallProgressRebootedFlag(const Persistence::Ptr& per, Bool defaultValue)
+    {
+        const String FLAG{"InstallProgressRebootedFlagField"};
+        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+    }
+
+    static void setInstallProgressRebootedFlag(const Persistence::Ptr& per, Bool value)
+    {
+        const String FLAG{"InstallProgressRebootedFlagField"};
+        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
+    }
 
 };
 
