@@ -88,6 +88,26 @@
                       </ENVIRONMENT-VARIABLES>
                       <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>1</SCHEDULING-PRIORITY>
+                      <PROCESS-ARGUMENTS>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>-logmode</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>on</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>-loglevel</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>debug</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>-log2file</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>/tmp/rb_dm.log</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                      </PROCESS-ARGUMENTS>
                       <TIMEOUT>
                         <ENTER-TIMEOUT-VALUE>50.0</ENTER-TIMEOUT-VALUE>
                         <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>
