@@ -16,7 +16,7 @@ source "../../boschadpter/packages/ota/Kconfig"
 
 source "../../boschadpter/packages/secmanager/Kconfig"
 
-source "../../boschadpter/packages/ippctestapp/Kconfig"
+source "../../boschadpter/packages/ippc_app/Kconfig"
 
 endmenu
 
