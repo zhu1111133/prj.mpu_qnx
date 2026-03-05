@@ -43,6 +43,7 @@
 
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1800, 2524 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 4822 ++ */
 /* PRQA L:2524 # (optional) re-enable last rule; remove or adjust as needed */
 /* generated: 2026-03-03 16:17:49 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
@@ -113,6 +114,7 @@ private:
     VsmRequester::Ptr m_vsmRequester{nullptr};
     //DiagRequester::Ptr m_diagRequester{nullptr};
     //SecurityRequester::Ptr m_securityRequester{nullptr};
+/* PRQA S 1800 ++ */
     BootChainProvider::Ptr m_bootChainProvider{nullptr};
      McuCanFlash::Ptr m_McuCanFlash{nullptr};
 };

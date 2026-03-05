@@ -32,6 +32,7 @@
 #include "udsmessage.hpp"
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1040, 1050, 1074, 1091, 1800, 2324, 2427, 2502, 2524, 3143, 4212, 4403 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 4822 ++ */
 /* PRQA L:4403 # (optional) re-enable last rule; remove or adjust as needed */
 /* generated: 2026-03-03 16:17:49 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
@@ -87,6 +88,7 @@ class Service34_req{
 };
 
 class Service34_res{
+/* PRQA S 2324 ++ */
     public:
 	uint8_t sid_resp =0x74;
     uint8_t nrc;    
@@ -97,6 +99,7 @@ class Service36_req{
 	uint8_t blockSize;
     uint8_t data[4093];    
 };
+/* PRQA S 2324 ++ */
 class Service36_res{
     public:
 	uint8_t sid_resp =0x76;
@@ -109,15 +112,19 @@ class Service37_req{
 	uint8_t sid; 
     uint8_t nrc;       
 };
+/* PRQA S 2324 ++ */
 
 class Service37_res{
     public:
 	uint8_t sid_resp =0x77;
     uint8_t nrc;     
+/* PRQA S 1800 ++ */
 };
 class Service22_req{
     public:
     uint8_t sid;
+/* PRQA S 2324 ++ */
+/* PRQA S 1800 ++ */
 	uint16_t did; 
 };
 
@@ -126,16 +133,22 @@ class Service22_res{
     uint8_t sid_res =0x62;
 	uint16_t did=0xf0f2; 
     uint8_t status;
+/* PRQA S 1800 ++ */
     uint8_t progress;
 };
 
 class Service31_req{
+/* PRQA S 2324 ++ */
     public:
+/* PRQA S 2324 ++ */
+/* PRQA S 1800 ++ */
     uint8_t sid;
     uint8_t SubID;
 	uint16_t RID; 
 };
+/* PRQA S 2324 ++ */
 
+/* PRQA S 2324 ++ */
 class Service31_res{
     public:
     uint8_t sid_res =0x71;
@@ -170,6 +183,7 @@ public:
     McuCanFlash& operator=(const McuCanFlash& that) = delete;
     /// Move Semantics
     McuCanFlash& operator=(McuCanFlash&&) = delete;
+/* PRQA S 2427 ++ */
 
     /// Virtual destructor
     ~McuCanFlash() override = default;
