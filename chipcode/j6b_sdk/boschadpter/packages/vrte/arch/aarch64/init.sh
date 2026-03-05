@@ -30,7 +30,7 @@ case "$board_id" in
 		echo "1-Box configuration, Enable vRTE"
 		if [ -f /opt/vrte/etc/startup.sh ]; then
 			echo "VRTE: startup found, auto executing ..."
-			/opt/vrte/etc/startup.sh
+			nohup /opt/vrte/etc/startup.sh > /opt/vrte/etc/start.log 2>&1 &
 		else
 			echo "VRTE: startup not found"
 		fi
