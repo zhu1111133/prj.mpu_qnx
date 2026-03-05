@@ -423,9 +423,10 @@ bool StmRequester::isNormalMode()
 // }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void StmRequester::funcSystemRebootReq()
+void StmRequester::funcSystemRebootReq(const Message& msg)
 {
     STUB;
+    std::ignore = msg;
     // if (nullptr == m_ecu_resetProxy) {
     //     init();
     //     if (nullptr == m_ecu_resetProxy) {
