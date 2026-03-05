@@ -81,37 +81,9 @@ class Mpc4MpuConanfile(ConanFile):
             self.default_build_options = { "ra6_btc/*:coco": self.coco_build }
 
     def generate(self):
-        if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
-            ### QNX toolchain integration ###
-            # Get the path to the qnx_toolchain package
-            qnx_dep = self.dependencies["qnx_build_tools_arm"]
-            qnx_package_path = os.path.join(qnx_dep.package_folder, "qos802")
-            
-            # Generate script qnxsdp_setup.sh
-            qnxsdp_env_path = os.path.join(qnx_package_path, "qnxsdp-env.sh")
-            with open("qnxsdp_setup.sh", "w") as f:
-                f.write(f"#!/bin/bash\n")
-                f.write(f"# QNX toolchain setup\n")
-                f.write(f"export QNX_TOOLCHAIN_PATH=\"{qnx_package_path}\"\n")
-                f.write(f"# Source QNX SDP environment\n")
-                f.write(f"source {qnxsdp_env_path}\n")
+        tc = CMakeToolchain(self)
 
-            ### VRTE integration ###
-            vrte_tool_path = self.dependencies["vrteb-conan2"].package_folder + "/tools"
-            vrte_sdk_path = self.dependencies["prp-class1-sdk-package-conan2"].package_folder
-            vrte_target_path = self.dependencies["prp-class1-target-package-conan2"].package_folder
-            with open("vrte_setup.sh", "w") as f:
-                f.write(f"#!/bin/bash\n")
-                f.write(f"# VRTE environment setup\n")
-                f.write(f"export VRTE_SDK_PATH=\"{vrte_sdk_path}\"\n")
-                f.write(f"export VRTE_TOOL_ROOT=\"{vrte_tool_path}\"\n")
-                f.write(f"export VRTE_TARGET_ROOT=\"{vrte_target_path}\"\n")
-
-
-        # rabit toolchain quality builds
-        else:
-            tc = CMakeToolchain(self)
-
+        if not self.conf.get("user.mpc4_mpu:target_build_enabled", False):
             self.rabbit_cmake_toolchain_base_setup(tc)
 
             if self.coco_build:

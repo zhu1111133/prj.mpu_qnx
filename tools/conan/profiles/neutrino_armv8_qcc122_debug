@@ -6,3 +6,9 @@ build_type=Debug
 
 [conf]
 user.mpc4_mpu:target_build_enabled=True
+
+[buildenv]
+CC=$QNX_HOST/usr/bin/qcc
+CXX=$QNX_HOST/usr/bin/q++
+CFLAGS=-Vgcc_ntoaarch64le
+CXXFLAGS=-Vgcc_ntoaarch64le
