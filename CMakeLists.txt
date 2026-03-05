@@ -11,8 +11,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 if(MPC4_MPU_UNIT_TEST_ENABLED)
     enable_testing()
     add_subdirectory(cmake/unit_test)
-
     add_subdirectory(system/diag_app/ppj_fvg4_app/test)
+    add_subdirectory(system/persistency_manager/test/unit_test)
 endif()
 
 #activate CCache
