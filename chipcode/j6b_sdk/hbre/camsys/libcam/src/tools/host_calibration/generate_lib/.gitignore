@@ -1,5 +1,6 @@
 lib_*.so
 *.c
 *.o
-*_lib.tar.gz
+*.tar.gz
 j2cf
+*.json
