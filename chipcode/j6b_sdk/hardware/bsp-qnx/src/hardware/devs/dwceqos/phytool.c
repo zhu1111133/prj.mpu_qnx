@@ -25,6 +25,10 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 		case DWCEQOS_CMD_TESTMODE5:
 			ret = tja11xx_enable_test_mode(sc, ifd->ifd_cmd - DWCEQOS_CMD_TESTMODE1 + 1);
 			break;
+		case DWCEQOS_CMD_TESTMODE6_1120:
+		case DWCEQOS_CMD_TESTMODE7_1120:
+			ret = tja11xx_enable_test_mode(sc, ifd->ifd_cmd - DWCEQOS_CMD_TESTMODE1_1120 + 1);
+			break;
 		case DWCEQOS_CMD_EXITTESTMODE:
 			ret = tja11xx_disable_test_mode(sc);
 			break;
