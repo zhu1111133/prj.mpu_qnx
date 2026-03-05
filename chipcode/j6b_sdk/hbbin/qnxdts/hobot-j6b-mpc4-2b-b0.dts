@@ -21,7 +21,7 @@
 
 		ion_reserved: ion_reserved@400000000 {
 			compatible = "ion-pool";
-			reg = <0x0 0xC0000000 0x0 0x0EC00000>;
+			reg = <0x0 0xC0000000 0x0 0x10000000>;
 			status = "okay";
 		};
 
