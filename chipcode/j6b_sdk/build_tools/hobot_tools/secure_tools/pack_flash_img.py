@@ -202,7 +202,7 @@ class IMAGE_HEADER(object):
             else:
                 debug_log(f"[KMS OFF] Using local key for partition: {conf['base_name']}")
                 try:
-                    with open(header_key_file, "rb") as f:
+                    with open(header_key_file, "r") as f:
                         self.header_key = f.read().strip()
                     debug_log(f"[KMS OFF] Local key loaded from {header_key_file}")
                 except Exception as e:

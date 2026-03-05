@@ -17,6 +17,55 @@ function mk_clean_mcubin
 	${SRC_HBBIN_DIR}/mcubin/build.sh clean
 }
 
+# --- KMS ON: pre-encrypt HSM_FW/fpt/IVF with KMS-derived HCK root key ---
+# Mirror of KMS OFF flow: instead of reading efuse_hck.key from local project
+# folders, the 16-byte AES-128 HCK root key is derived on-the-fly from KMS:
+#   HCK (16-byte AES-128): do_key_deriving_kms("hsm_fw_encrypt")
+#     -> [hsmfwencrypt_keyinfo] -> slot AES_FVG4_TESTING_1_HCK_V01,
+#        context HSM_GEN_ENCRYPTION_KEY
+#     -> hb_pack.py CMAC-KDF: HCK root -> hck4 (fpt/ivf MAC L2)
+#                              HCK root -> hck6 (HSM_FW NOR header L2/L4)
+# NOTE: hb_pack.py also reads efuse_hrk.key and derives hrk1-4 internally,
+# but hrk1-4 are NOT referenced in any hsm/fpt/ivf image key config -- they
+# are derived but unused for these images. A 32-byte zero dummy satisfies the
+# file read without any security impact.
+# L0 zero-key variants (hck4_0/hck6_0) always derive from all-zeros root key
+# -- unchanged regardless of KMS ON/OFF.
+function mk_kms_preencrypt
+{
+	echo "[KMS ON] Deriving HCK root key from KMS for HSM_FW/fpt/IVF pre-encryption..."
+	KMS_SCRIPT_DIR="${SRC_TOP_DIR}/system/security/kms/script"
+	KMS_HPACK_TEMP=$(mktemp -d)
+	mkdir -p "${KMS_HPACK_TEMP}/keys/efusekey"
+
+	# Derive 16-byte AES-128 HCK root key from KMS -> efuse_hck.key replacement
+	python3 "${SRC_HBBIN_DIR}/kms_hck_derive.py" \
+		"${KMS_SCRIPT_DIR}" \
+		"hsm_fw_encrypt" \
+		"${KMS_HPACK_TEMP}/keys/efusekey/efuse_hck.key"
+	if [ $? -ne 0 ]; then
+		rm -rf "${KMS_HPACK_TEMP}"
+		echo "[KMS ON][ERROR] Failed to derive HCK key from KMS"
+		exit 1
+	fi
+
+	# efuse_hrk.key: required by hb_pack.py file read but hrk-derived keys are
+	# unused in hsm/fpt/ivf image configs -- write a 32-byte zero dummy.
+	python3 -c "open('${KMS_HPACK_TEMP}/keys/efusekey/efuse_hrk.key','wb').write(b'\\x00'*32)"
+
+	export KMS_HPACK_KEY_PATH="${KMS_HPACK_TEMP}"
+	echo "[KMS ON] KMS HCK key ready in temp dir (not stored in project): ${KMS_HPACK_KEY_PATH}"
+}
+
+function mk_kms_cleanup
+{
+	if [ -n "${KMS_HPACK_KEY_PATH}" ] && [ -d "${KMS_HPACK_KEY_PATH}" ]; then
+		echo "[KMS ON] Cleaning up KMS temp key directory: ${KMS_HPACK_KEY_PATH}"
+		rm -rf "${KMS_HPACK_KEY_PATH}"
+		unset KMS_HPACK_KEY_PATH
+	fi
+}
+
 function mk_fpt
 {
 	mkdir -p ${TARGET_DEPLOY_DIR}/fpt
@@ -33,7 +82,12 @@ function mk_fpt
 	cd -
 
 	cd ${SRC_HBBIN_DIR}/fpt/hpack/
-	export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
+	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ] && [ -n "${KMS_HPACK_KEY_PATH}" ]; then
+		export HPACK_KEY_PATH="${KMS_HPACK_KEY_PATH}"
+		echo "[KMS ON] Using KMS-derived HCK key for fpt/fpt_L0 add_mac"
+	else
+		export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
+	fi
 	python3 scripts/hb_pack.py add_mac:L2:fpt ${TARGET_DEPLOY_DIR}/fpt/fpt.bin configs/fpt_gd25.json
 	python3 scripts/hb_pack.py add_mac:L0:fpt ${TARGET_DEPLOY_DIR}/fpt/fpt_L0.bin configs/fpt_gd25.json
 	cd -
@@ -222,11 +276,16 @@ function all
 				echo "[KMS ON] Copied j6b-gpt-recovery.json from partition_config_files (pre-mk_fpt)"
 			fi
 		fi
+		# KMS ON: Pre-derive HCK root key from KMS before hb_pack.py runs
+		mk_kms_preencrypt
 	fi
 	mk_fpt
 	mk_bl31
 	mk_acore_cfg
 	mk_hsm
+	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
+		mk_kms_cleanup
+	fi
 	mk_keyimage
 	mk_ddr
 	mk_misc
