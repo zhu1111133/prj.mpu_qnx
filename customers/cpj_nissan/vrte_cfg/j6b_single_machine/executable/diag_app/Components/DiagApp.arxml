@@ -1,14 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
-  <FILE-INFO-COMMENT>
-    <SDGS>
-      <SDG GID="xAAP">
-        <SD GID="GENERATED">TRUE</SD>
-        <SD GID="GENERATOR">Hadl2Arxml</SD>
-        <SD GID="SOURCE">DiagApp.hadl</SD>
-      </SDG>
-    </SDGS>
-  </FILE-INFO-COMMENT>
   <AR-PACKAGES>
     <AR-PACKAGE>
       <SHORT-NAME>RB</SHORT-NAME>
@@ -16,6 +7,40 @@
         <AR-PACKAGE>
           <SHORT-NAME>DiagApp</SHORT-NAME>
           <ELEMENTS>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>DiagApp</SHORT-NAME>
+              <PORTS>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>pMyPort</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_MyPort</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_DID_F012</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F012</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_DID_F194</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F194</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_DID_F195</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F195</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_SecaLvl1</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/RB/DiagApp/DiagnosticSecurityLevelInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+            <DIAGNOSTIC-SECURITY-LEVEL-INTERFACE>
+              <SHORT-NAME>DiagnosticSecurityLevelInterface</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+            </DIAGNOSTIC-SECURITY-LEVEL-INTERFACE>
             <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
               <SHORT-NAME>DataIdentifier_MyPort</SHORT-NAME>
               <NAMESPACES>
@@ -35,28 +60,418 @@
                 </ARGUMENTS>
               </READ>
             </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
-            <DIAGNOSTIC-SECURITY-LEVEL-INTERFACE>
-              <SHORT-NAME>DiagnosticSecurityLevelInterface</SHORT-NAME>
+            <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+              <SHORT-NAME>DataIdentifier_F012</SHORT-NAME>
               <NAMESPACES>
                 <SYMBOL-PROPS>
                   <SHORT-NAME>DiagApp_1</SHORT-NAME>
                   <SYMBOL>DiagApp</SYMBOL>
                 </SYMBOL-PROPS>
               </NAMESPACES>
-            </DIAGNOSTIC-SECURITY-LEVEL-INTERFACE>
-            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
-              <SHORT-NAME>DiagApp</SHORT-NAME>
-              <PORTS>
-                <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>pMyPort</SHORT-NAME>
-                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_MyPort</PROVIDED-INTERFACE-TREF>
-                </P-PORT-PROTOTYPE>
-                <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>PPortPrototype_SecaLvl1</SHORT-NAME>
-                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/RB/DiagApp/DiagnosticSecurityLevelInterface</PROVIDED-INTERFACE-TREF>
-                </P-PORT-PROTOTYPE>
-              </PORTS>
-            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <READ>
+                <SHORT-NAME>read</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value1</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value2</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value3</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value4</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value5</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value6</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value7</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value8</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value9</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value10</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </READ>
+            </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+            <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+              <SHORT-NAME>DataIdentifier_F194</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <READ>
+                <SHORT-NAME>read</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value1</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value2</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value3</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value4</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value5</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value6</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value7</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value8</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value9</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value10</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value11</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value12</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value13</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value14</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value15</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value16</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value17</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value18</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value19</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value20</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value21</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value22</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value23</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value24</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value25</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value26</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value27</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value28</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value29</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value30</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value31</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value32</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </READ>
+            </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+            <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+              <SHORT-NAME>DataIdentifier_F195</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <READ>
+                <SHORT-NAME>read</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value1</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value2</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value3</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value4</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value5</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value6</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value7</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value8</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value9</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value10</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value11</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value12</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value13</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value14</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value15</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value16</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value17</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value18</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value19</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value20</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value21</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value22</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value23</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value24</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value25</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value26</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value27</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value28</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value29</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value30</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value31</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value32</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </READ>
+            </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
           </ELEMENTS>
         </AR-PACKAGE>
       </AR-PACKAGES>

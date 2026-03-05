@@ -97,7 +97,7 @@ namespace Executable
     class App
     {
     public:
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx})
+        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mDidF012(root_ctx),mDidF194(root_ctx),mDidF195(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx})
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -106,6 +106,9 @@ namespace Executable
         {
             printf("[INFO] Initializing application\n");
             mMyReadWrite.Offer();
+            mDidF012.Offer();
+            mDidF194.Offer();
+            mDidF195.Offer();
             mEcuResetHandlerHard.Offer();
             mEcuResetHandlerSoft.Offer();
 			mSecurityAccessAppl.Offer();
@@ -118,6 +121,9 @@ namespace Executable
 
     private:
         diagapp::MyReadWrite mMyReadWrite;
+        diagapp::DID_F012 mDidF012;
+        diagapp::DID_F194 mDidF194;
+        diagapp::DID_F195 mDidF195;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
