@@ -22,9 +22,7 @@ endmenu
 
 source "boschadpter/packages/secmanager/Kconfig"
 
-source "boschadpter/packages/ippctestapp/Kconfig"
-
-endmenu
+source "boschadpter/packages/ippc_app/Kconfig"
 
 menu "dbg"
 
