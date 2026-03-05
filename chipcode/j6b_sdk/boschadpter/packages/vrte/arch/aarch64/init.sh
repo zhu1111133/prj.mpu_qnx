@@ -10,8 +10,6 @@ else
 	echo "APP: start not found"
 fi
 
-#echo "BSW: App initialization"
-
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
 # if [ -x /opt/bin/keyinject_app ]; then
@@ -21,9 +19,23 @@ mount -o remount,rw /opt/ /opt/
 # 	echo "KEYINJECT_APP: Not found or not executable, skipping."
 # fi
 
-#if [ -f /opt/vrte/etc/startup.sh ]; then
-#	echo "VRTE: startup found, executing..."
-#	/opt/vrte/etc/startup.sh
-#else
-#	echo "VRTE: startup not found"
-#fi
+echo "BSW: App initialization"
+
+# Get the boardid
+board_id=$(cat /sys/class/boardinfo/adc_boardid | tr -d ' \n')
+echo "board id: $board_id"
+
+case "$board_id" in
+    0x7|0x17)
+		echo "1-Box configuration, Enable vRTE"
+		if [ -f /opt/vrte/etc/startup.sh ]; then
+			echo "VRTE: startup found, but temporarily not allowed to auto executing ..."
+			#/opt/vrte/etc/startup.sh
+		else
+			echo "VRTE: startup not found"
+		fi
+		;;
+	*)
+        echo "2-Box configuration, Do Not Enable vRTE"
+		;;
+esac
