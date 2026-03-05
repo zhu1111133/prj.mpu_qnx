@@ -312,7 +312,7 @@
                     </DIAGNOSTIC-SECURITY-ACCESS>
                     <DIAGNOSTIC-SECURITY-ACCESS>
                       <SHORT-NAME>SECA_LEV_35_SecurityAccess_Service</SHORT-NAME>
-                      <REQUEST-SEED-ID>1</REQUEST-SEED-ID>
+                      <REQUEST-SEED-ID>53</REQUEST-SEED-ID>
                       <SECURITY-ACCESS-CLASS-REF DEST="DIAGNOSTIC-SECURITY-ACCESS-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SecurityAccessClass_0</SECURITY-ACCESS-CLASS-REF>
                       <SECURITY-DELAY-TIME-ON-BOOT>1.0</SECURITY-DELAY-TIME-ON-BOOT>
                       <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_35_SecurityAccess</SECURITY-LEVEL-REF>
