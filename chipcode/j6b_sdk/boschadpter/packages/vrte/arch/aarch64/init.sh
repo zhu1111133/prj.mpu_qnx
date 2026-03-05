@@ -29,7 +29,7 @@ case "$board_id" in
     0x7|0x17)
 		echo "1-Box configuration, Enable vRTE"
 		if [ -f /opt/vrte/etc/startup.sh ]; then
-			echo "VRTE: startup found, but temporarily not allowed to auto executing ..."
+			echo "VRTE: startup found, auto executing ..."
 			/opt/vrte/etc/startup.sh
 		else
 			echo "VRTE: startup not found"
