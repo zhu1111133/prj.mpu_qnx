@@ -12,8 +12,14 @@
 #include <iostream>
 #include <chrono> 
 #include <thread> 
-#define NRC_78 0x78
-#define POS_RESP_CLEAR_DTC 0x54
+
+using diagapp::SID_CLEAR_DTC;
+using diagapp::POS_RESP_CLEAR_DTC;
+using diagapp::ARRAY_INDEX_0;
+using diagapp::MAX_RESP_BUFFER_SIZE;
+using diagapp::NRC_78;
+
+
 
 namespace diagapp { 
 

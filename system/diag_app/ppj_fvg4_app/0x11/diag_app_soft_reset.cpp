@@ -13,6 +13,10 @@
 #include <chrono> 
 #include <thread> 
 
+using diagapp::SID_ECU_RESET;
+using diagapp::POS_RESP_ECU_RESET;
+using diagapp::ARRAY_INDEX_0;
+using diagapp::MAX_RESP_BUFFER_SIZE;
 
 namespace diagapp { 
 
