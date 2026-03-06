@@ -15,16 +15,29 @@ typedef long key_serial_t;
 #include <sys/types.h>
 #endif
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
- * @brief Generate a new ECDH P-256 key pair using HSM and return the public key.
+ * @brief Generate a P-256 ECDH key pair in HSM and return the public key.
  *
- * The private key is securely stored in the HSM and never exposed. The public key is returned
- * in uncompressed 64-byte format (X || Y, big-endian).
+ * The keypair is generated via hb_st_key_add() inside the Horizon HSM.
+ * Only the public key (64 bytes, X[32]||Y[32]) is returned to the caller.
+ * The private key never leaves the Security Component.
  *
- * @param[out] pubkey_out Output buffer for public key (64 bytes)
- * @return 0 on success, non-zero on failure
+ * When built with BUILD_FCH_TEST=ON, both keys are printed to stdout
+ * for diagnostics and SSK derivation traceability.
+ *
+ * @param[out] pubkey_out  Caller-allocated buffer >= SA_FCH_ECDH_PUBKEY_SIZE (64) bytes.
+ * @return 0 on success, -1 on failure.
+ *
+ * @req REQ_SW_SECMANAGER_SECURITY_FCH_04
  */
 int SA_FCH_GenerateECDHKeypair(uint8_t *pubkey_out);
+
+#ifdef __cplusplus
+} /* extern "C" */
+#endif
 
 #endif // FCH_ECDH_KEYGEN_HPP

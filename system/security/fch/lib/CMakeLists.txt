@@ -36,6 +36,8 @@ target_include_directories(${EXE_LIB_NAME} PUBLIC ${J6B_SDK_PATH}/hbre/secure_st
 target_include_directories(${EXE_LIB_NAME} PUBLIC ${J6B_SDK_PATH}/hbre/openssl-engine/hsm_crypto/include)
 target_include_directories(${EXE_LIB_NAME} PUBLIC ${J6B_SDK_PATH}/hbre/openssl-engine/hsm_engine/include)
 target_include_directories(${EXE_LIB_NAME} PUBLIC ${J6B_SDK_PATH}/external/optee_client/public)
+# hb_crypto.h: provides hb_get_hwrng() hardware TRNG used by fch_nonce_iv.cpp
+target_include_directories(${EXE_LIB_NAME} PUBLIC ${J6B_SDK_PATH}/hbre/libhb_crypto/include)
 
 target_include_directories(${EXE_LIB_NAME} 
         PUBLIC 
@@ -43,14 +45,24 @@ target_include_directories(${EXE_LIB_NAME}
 )
 
 # Link libraries by name (CMake will find them in the link directories)
-# Required for ECDSA P-256 verification with OmniVision certificates
 target_link_libraries(${EXE_LIB_NAME} PUBLIC 
        hsm_crypto
        teec
        secure_storage
        alog
        crypto
+       hb_crypto
      )
+
+# Propagate BUILD_FCH_TEST into source as a preprocessor define.
+# When ON: key print helpers are compiled and both pub/priv keys are logged.
+# When OFF (default/production): all diagnostic prints are excluded.
+if(BUILD_FCH_TEST)
+  target_compile_definitions(${EXE_LIB_NAME} PRIVATE BUILD_FCH_TEST)
+  message(STATUS ">>>> FCH: BUILD_FCH_TEST=ON — key diagnostics enabled in library")
+else()
+  message(STATUS ">>>> FCH: BUILD_FCH_TEST=OFF — no key print in production build")
+endif()
   
 install(
   TARGETS ${EXE_LIB_NAME}
