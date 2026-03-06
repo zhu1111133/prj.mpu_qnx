@@ -69,7 +69,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -83,7 +83,7 @@ parameters:
         qac_min_severity: 2
         artifactory_upload: false
       coverity:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
@@ -96,7 +96,7 @@ parameters:
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
@@ -109,7 +109,7 @@ parameters:
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/doxygen/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
