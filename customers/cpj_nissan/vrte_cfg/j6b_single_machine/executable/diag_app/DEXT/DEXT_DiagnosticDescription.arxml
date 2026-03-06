@@ -192,6 +192,8 @@
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_02A2</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_FF06</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SECURITY-ACCESS">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSecurityAccess_Level1</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostic_Description/DCM/UDS/ServiceInstances/Hard</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostic_Description/DCM/UDS/ServiceInstances/KeyOffOn</SERVICE-INSTANCE-REF>
               </SERVICE-INSTANCE-REFS>
             </DIAGNOSTIC-SERVICE-TABLE>
           </ELEMENTS>
