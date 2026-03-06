@@ -130,19 +130,46 @@ OEM_NAME="${RB_CUSTOMER_NAME:-ppj_fvg4}"
 # This eliminates the need for manual KMS_KEY_CFG_PATH export
 export OEM="${OEM_NAME}"
 
-# List of images to sign (normal and recovery variants)
+# List of images to sign (KMS ON does not generate recovery variants)
 IMAGES_TO_SIGN=(
     "bl31"
-    "bl31_r"
     "optee"
-    "optee_r"
     "uboot"
-    "uboot_r"
     "acfg"
-    "acfg_r"
     "vbmeta"
-    "vbmeta_r"
 )
+
+# Wait for optee binary to be available before starting the signing loop.
+# optee is built by a separate module that may still be running in parallel.
+# The build system copies optee/release/ -> optee/debug/ when debug mode is active.
+OPTEE_DEBUG_BIN="${DEPLOY_PATH}/optee/debug/tee-pager_v2.bin"
+OPTEE_RELEASE_BIN="${DEPLOY_PATH}/optee/release/tee-pager_v2.bin"
+MAX_WAIT_SECONDS=300
+WAIT_INTERVAL=10
+WAITED=0
+echo "[INFO] Checking optee binary availability before signing..."
+while true; do
+    if [ -f "${OPTEE_DEBUG_BIN}" ]; then
+        echo "[INFO] optee/debug binary ready: ${OPTEE_DEBUG_BIN}"
+        break
+    elif [ -f "${OPTEE_RELEASE_BIN}" ]; then
+        echo "[INFO] optee/release binary found, copying to debug/..."
+        mkdir -p "$(dirname "${OPTEE_DEBUG_BIN}")"
+        cp "${OPTEE_RELEASE_BIN}" "${OPTEE_DEBUG_BIN}"
+        echo "[INFO] Copied optee release -> debug binary"
+        break
+    fi
+    if [ ${WAITED} -ge ${MAX_WAIT_SECONDS} ]; then
+        echo "[ERROR] optee binary not found after waiting ${MAX_WAIT_SECONDS}s"
+        echo "[ERROR] Expected at: ${OPTEE_DEBUG_BIN}"
+        echo "[ERROR] Or at:       ${OPTEE_RELEASE_BIN}"
+        echo "[ERROR] Ensure the optee module is built before hbbin signing."
+        exit 1
+    fi
+    echo "[INFO] Waiting for optee binary... (${WAITED}/${MAX_WAIT_SECONDS}s elapsed)"
+    sleep ${WAIT_INTERVAL}
+    WAITED=$((WAITED + WAIT_INTERVAL))
+done
 
 # Sign each image
 SIGN_SUCCESS=0
@@ -166,12 +193,12 @@ for image in "${IMAGES_TO_SIGN[@]}"; do
     if eval ${CMD}; then
         set +x
         echo "[SUCCESS] Signed ${image} (index: $image_idx)"
-        ((SIGN_SUCCESS++))
+        SIGN_SUCCESS=$((SIGN_SUCCESS+1))
     else
+        EXIT_CODE=$?   # capture BEFORE set +x overwrites $?
         set +x
-        EXIT_CODE=$?
         echo "[FAILED] Failed to sign ${image} (exit code: ${EXIT_CODE}, index: $image_idx)"
-        ((SIGN_FAILED++))
+        SIGN_FAILED=$((SIGN_FAILED+1))
         # Print KMS-specific error block, but do not exit immediately
         if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
             echo ""
@@ -194,7 +221,7 @@ for image in "${IMAGES_TO_SIGN[@]}"; do
     fi
     echo "[TRACE] Finished signing ${image} (index: $image_idx)"
     echo ""
-    ((image_idx++))
+    image_idx=$((image_idx+1))
 done
 echo "[TRACE] Exited image signing loop."
 

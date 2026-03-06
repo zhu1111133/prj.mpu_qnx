@@ -44,9 +44,9 @@
             "0",
             "4",
             "ACFG",
-            "bl31.img",
-            "optee.img",
-            "uboot.img",
+            "img_packages/bl31.img",
+            "img_packages/optee.img",
+            "img_packages/uboot.img",
             "acore_cfg.img"
         ],
         "vbmeta": [

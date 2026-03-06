@@ -535,41 +535,35 @@ if __name__ == "__main__":
     print(f"[DEBUG:create_signed_images.py] Available images for {args.oem}: {[k for k in configs[args.oem].keys() if not k.startswith('_')]}")
     print("="*80 + "\n")
     
-    # Pre-check: Ensure all input files exist before signing loop (for debug)
+    # Pre-check: Diagnostic only - does NOT block signing.
+    # Prints [WARNING] (not [ERROR]) because other images (e.g. optee) may still
+    # be building in parallel; they will be ready when their own signing call runs.
     if args.image_name == "bl31":
         print("[DEBUG] Pre-checking all input files for this OEM...")
         for k, v in configs[args.oem].items():
             if isinstance(v, list) and len(v) > 0:
                 input_path = os.path.join(args.deploy_path, v[0])
                 if not os.path.exists(input_path):
-                    print(f"[ERROR] Pre-check: Input file missing for {k}: {input_path}")
+                    print(f"[WARNING] Pre-check: Input file not yet available for {k}: {input_path}")
                 else:
                     print(f"[DEBUG] Pre-check: Found input file for {k}: {input_path}")
 
-    # Loop over all images, continue on error, collect/report failures at end (like KMS OFF)
-    image_list = [
-#        "bl31", "bl31_r", "optee", "optee_r", "uboot", "uboot_r", "acfg", "acfg_r", "vbmeta", "vbmeta_r"
-        "bl31", "optee", "uboot", "acfg", "vbmeta"
-    ]
-    failed_images = []
-    for img in image_list:
-        print(f"\n[INFO] === Signing image: {img} ===")
-        args.image_name = img
-        # if img in ["vbmeta", "vbmeta_r"]:
-        if img in ["vbmeta"]:
-            print_info(f"[create_signed_images.py] Routing to: sign_vbmeta_image()")
-            status = sign_vbmeta_image(args, configs)
-        else:
-            print_info(f"[create_signed_images.py] Routing to: sign_bootloader_image()")
-            status = sign_bootloader_image(args, configs)
-        if status != 0:
-            failed_images.append(img)
-    if failed_images:
+    # Sign ONLY the image requested via --image_name.
+    # sign_secure_boot_images.sh already iterates over each image individually;
+    # do NOT loop internally or it will fail on images not yet built.
+    print(f"\n[INFO] === Signing image: {args.image_name} ===")
+    if args.image_name in ["vbmeta", "vbmeta_r"]:
+        print_info("[create_signed_images.py] Routing to: sign_vbmeta_image()")
+        status = sign_vbmeta_image(args, configs)
+    else:
+        print_info("[create_signed_images.py] Routing to: sign_bootloader_image()")
+        status = sign_bootloader_image(args, configs)
+
+    if status != 0:
         print("\n[SUMMARY] The following images failed to sign or copy:")
-        for img in failed_images:
-            print(f"  ✗ {img}")
-        print("="*80 + "\n")
+        print(f"  ✗ {args.image_name}")
+        print("=" * 80 + "\n")
         sys.exit(1)
     else:
         print("\n[SUMMARY] All images signed and copied successfully.")
-        print("="*80 + "\n")
+        print("=" * 80 + "\n")
