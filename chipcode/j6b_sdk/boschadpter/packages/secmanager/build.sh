@@ -98,6 +98,13 @@ function post_build() {
     else
         echo "Skipping bin copy - no test executable built (BUILD_FCH_TEST=OFF)"
     fi
+    
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
+
+    # Copy binaries
+    echo "Failing after this"
+    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
+
 
     mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type runtime \
@@ -115,6 +122,12 @@ function post_build() {
     else
         echo "Skipping bin copy for dev package - no test executable built (BUILD_FCH_TEST=OFF)"
     fi
+    
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
+
+    # Copy binaries
+    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/bin/"*  "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
+
 
     mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type dev \

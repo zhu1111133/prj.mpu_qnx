@@ -34,6 +34,10 @@
 #include "typesconvert.hpp"
 #include "commonconst.hpp"
 
+// PRQA S 5003, 2442 EOF 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace
 {
 inline std::string toString(const TransferIdType& tid)
@@ -391,6 +395,91 @@ void UCMMRequester::activateReq(Message& msg) /*PRQA S 2755 EOF*/
     }
 }
 
+void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
+{
+    try {
+        // Step 1: call VRTE proxy to trigger Finish step
+        auto future = m_araproxy->Finish(); // move into local scope
+
+        // Step 2: start a background thread to report fake progress 
+        std::thread fakeProgressThread([this]() {
+            // temp solution
+            // in normal case, partition sync need 180s
+            Percent percent = 51;
+            while (!m_finishDone.load()) {
+                std::this_thread::sleep_for(std::chrono::seconds(10));
+                if (m_finishDone.load())
+                {
+                    break;
+                }
+                // increase 1 per 10 seconds, if reach 99, stop
+                percent += 1;
+                if(percent == 99)
+                {
+                    percent = 98;
+                }
+                
+                Log_Info(m_paraRef.log) << "Fake clone state report~";
+                m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(percent));
+
+                notifyProgress();
+            }
+        });
+        fakeProgressThread.detach();
+
+        // Step 3: wait for the real timeout
+        const auto timeoutDur = std::chrono::seconds(30 * 60);
+        auto status = future.wait_for(timeoutDur);
+
+        // Step 4: got result, stop fake thread
+        m_finishDone.store(true);
+        std::this_thread::sleep_for(std::chrono::milliseconds(100)); // make sure thread stopped
+
+        // Step 5: hanld the result
+        swupdate::com::ErrorCode resCode = swupdate::com::ErrorCode::Ok;
+
+        if (status == ara::core::future_status::timeout) {
+            Log_Error(m_paraRef.log) << __func__ << " Timeout(30 minutes)";
+            m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneFailed);
+            // for time out case, set error code directly, not get it from ucm
+            m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::CloneFailed);
+            notifyProgress();
+            getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<UcmmUpdateFinishReq>(false));
+        } else {
+            auto result = future.GetResult();
+            if (!result.HasValue()) {
+                const ara::core::ErrorCode& error = result.Error();
+                Log_Error(m_paraRef.log) << "Finish no value error: " << error;
+                resCode = static_cast<swupdate::com::ErrorCode>(error.Value());
+            } else {
+                const auto& out = result.Value();
+                if (out.error_code != ApplicationErrorType::Ok) {
+                    resCode = static_cast<swupdate::com::ErrorCode>(out.error_code);
+                    Log_Error(m_paraRef.log) << "Finish application error: " << static_cast<int>(out.error_code);
+                }
+            }
+        }
+
+        if (resCode != swupdate::com::ErrorCode::Ok) {
+            Log_Error(m_paraRef.log) << "Finish error: " << resCode;
+            getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<FuncFinishRes>(FuncFinishRes::FinishResult::kFailed));
+        } else {
+
+            getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<FuncFinishRes>(FuncFinishRes::FinishResult::kSucceed));   
+        }
+
+    } catch (const std::exception& e) {
+        Log_Error(m_paraRef.log) << "Exception in finish thread: " << e.what();
+        m_finishDone.store(true);
+    } catch (...) {
+        Log_Error(m_paraRef.log) << "Unknown Exception in finish thread ";
+        m_finishDone.store(true);
+    } 
+
+    // clear status
+    m_finishActive.store(false);
+}
+
 void UCMMRequester::finishReq(Message& msg) /*PRQA S 2755 EOF*/
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -405,40 +494,22 @@ void UCMMRequester::finishReq(Message& msg) /*PRQA S 2755 EOF*/
         return;
     }
     Log_Info(m_paraRef.log) << "Use ServiceInterface Finish().";
-    // There is no UCMM::Finish() in AP standard doc, we add it in UCMM
-    ara::core::Future<ara::ucm::vpkgmgr::OutputFinish> future = m_araproxy->Finish();
-    // wait_for will return immediately once future is ready
-    if (future.wait_for(std::chrono::seconds(30 * 60)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << __func__ << " Timeout(30 minutes)";
-        m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneFailed);
-        // for time out case, set error code directly, not get it from ucm
-        m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::CloneFailed);
-        notifyProgress();
-        getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmmUpdateFinishReq>(false));
+
+    if (m_finishActive.exchange(true)) {
+        Log_Warn(m_paraRef.log) << "Finish already in progress";
         return;
     }
-    const ara::core::Result<ara::ucm::vpkgmgr::OutputFinish, ara::core::ErrorCode> result = future.GetResult();
-    swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
-    if (!result.HasValue()) {
-        // this would terminate the process if it is not an Error
-        const ara::core::ErrorCode& error = result.Error();
-        Log_Error(m_paraRef.log) << "Finish no value error: " << error;
-        resCode = static_cast<swupdate::com::ErrorCode>(error.Value());
-    }
-    else {
-        const ara::ucm::vpkgmgr::OutputFinish& out = result.Value();
-        if (out.error_code != ApplicationErrorType::Ok) {
-            Log_Error(m_paraRef.log) << __func__ << " Finish error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
-            resCode = static_cast<swupdate::com::ErrorCode>(out.error_code);
-        }
-    }
-    if (resCode != swupdate::com::ErrorCode::Ok) {
-        Log_Error(m_paraRef.log) << "Finish error: " << resCode;
-        getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncFinishRes>(FuncFinishRes::FinishResult::kFailed));
-    }
-    else {
-        getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncFinishRes>(FuncFinishRes::FinishResult::kSucceed));
-    }
+    Log_Info(m_paraRef.log) << "Starting UCMM Finish in background thread";
+    // set init status
+    m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloning);
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(50));
+    notifyProgress();
+
+    // start thread
+    std::thread finishThread([this, seqId = msg.getSeqId()]() {
+        executeFinishInBackground(seqId);
+    });
+    finishThread.detach();
 }
 
 //
@@ -773,6 +844,92 @@ void UCMMRequester::resetInd(const Message& msg)
     m_endCheckCampaignFlag = true;
 }
 
+void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
+{
+    Log_Info(m_paraRef.log) << "Use ServiceInterface Revert()";
+    try {
+        // Step 1: call VRTE proxy to trigger Finish step
+        auto future = m_araproxy->Revert(); // move into local scope
+    
+        // Step 2: start a background thread to report fake progress 
+        std::thread fakeProgressThread([this]() {
+            // temp solution
+            // in normal case, partition sync need 180s
+            Percent percent = 51;
+            while (!m_revertDone.load()) {
+                std::this_thread::sleep_for(std::chrono::seconds(8));
+                if (m_revertDone.load())
+                {
+                    break;
+                }
+                // increase 1 per 8 seconds, if reach 90, stop
+                percent += 1;
+                if(percent == 99)
+                {
+                    percent = 98;
+                }
+                
+                Log_Info(m_paraRef.log) << "Fake revert state report~";
+                m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(percent));
+
+                notifyProgress();
+            }
+        });
+        fakeProgressThread.detach();
+
+        // Step 3: wait for the real timeout
+        const auto timeoutDur = std::chrono::seconds(30 * 60);
+        auto status = future.wait_for(timeoutDur);
+
+        // Step 4: got result, stop fake thread
+        m_revertDone.store(true);
+        std::this_thread::sleep_for(std::chrono::milliseconds(100)); // make sure thread stopped
+
+        // Step 5: hanld the result
+        swupdate::com::ErrorCode resCode = swupdate::com::ErrorCode::Ok;
+
+        if (status == ara::core::future_status::timeout) {
+            Log_Error(m_paraRef.log) << __func__ << " Timeout(30 minutes)";
+            m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRevertFailed);
+            // for time out case, set error code directly, not get it from ucm
+            m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::RevertFailed);
+            notifyProgress();
+            getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<UcmmUpdateFinishReq>(false));
+        } else {
+            auto result = future.GetResult();
+            if (!result.HasValue()) {
+                const ara::core::ErrorCode& error = result.Error();
+                Log_Error(m_paraRef.log) << "Finish no value error: " << error;
+                resCode = static_cast<swupdate::com::ErrorCode>(error.Value());
+            } else {
+                const auto& out = result.Value();
+                if (out.error_code != ApplicationErrorType::Ok) {
+                    resCode = static_cast<swupdate::com::ErrorCode>(out.error_code);
+                    Log_Error(m_paraRef.log) << "Finish application error: " << static_cast<int>(out.error_code);
+                }
+            }
+        }
+
+        if (resCode != swupdate::com::ErrorCode::Ok) {
+            Log_Error(m_paraRef.log) << "Revert error: " << resCode;
+            m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRevertFailed);
+        } else {
+            m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRevertSucceed);
+            m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::RevertSucceed);       
+        }
+        getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<FuncCancelAsRevertRes>(resCode == swupdate::com::ErrorCode::Ok));
+    } catch (const std::exception& e) {
+        Log_Error(m_paraRef.log) << "Exception in finish thread: " << e.what();
+        m_revertDone.store(true);
+    } catch (...) {
+        Log_Error(m_paraRef.log) << "Unknown Exception in finish thread ";
+        m_revertDone.store(true);
+    } 
+
+    // clear status
+    m_finishRevert.store(false);
+}
+
 void UCMMRequester::cancelAsRevertReq(Message& msg)
 {
     STUB;
@@ -788,45 +945,22 @@ void UCMMRequester::cancelAsRevertReq(Message& msg)
         return;
     }
 
-    Log_Info(m_paraRef.log) << "Use ServiceInterface Revert()";
-    ara::core::Future<ara::ucm::vpkgmgr::OutputRevert> future = m_araproxy->Revert();
-    // wait_for will return immediately once future is ready
-    if (future.wait_for(std::chrono::seconds(30 * 60)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << __func__ << " Timeout(30 minutes)";
-        getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmmUpdateFinishReq>(false));
-        m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRevertFailed);
-        // for time out case, set error code directly, not get it from ucm
-        m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::RevertFailed);
-        notifyProgress();
+    if (m_finishRevert.exchange(true)) {
+        Log_Warn(m_paraRef.log) << "Finish already in progress";
         return;
     }
-    const ara::core::Result<ara::ucm::vpkgmgr::OutputRevert, ara::core::ErrorCode> result = future.GetResult();
-    swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
-    if (result.HasValue()) {
-        const ara::ucm::vpkgmgr::OutputRevert& out = result.Value();
-        if (out.error_code != ApplicationErrorType::Ok) {
-            Log_Error(m_paraRef.log) << __func__ << " Revert error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
-            resCode = static_cast<swupdate::com::ErrorCode>(out.error_code);
-        }
-    }
-    else {
-        // this would terminate the process if it is not an Error
-        const ara::core::ErrorCode& error = result.Error();
-        Log_Error(m_paraRef.log) << "Revert no value error: " << error;
-        resCode = static_cast<swupdate::com::ErrorCode>(error.Value());
-    }
-    if (resCode == swupdate::com::ErrorCode::Ok) {
-        m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRevertSucceed);
-        m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::RevertSucceed);
-    }
-    else {
-        m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRevertFailed);
-        // let's get error code from ucm when revert failed
-        //m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::RevertFailed);
-    }
+
+    Log_Info(m_paraRef.log) << "Starting UCMM Revert in background thread";
+    // set init status
+    m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kReverting);
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(50));
     notifyProgress();
 
-    getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncCancelAsRevertRes>(resCode == swupdate::com::ErrorCode::Ok));
+    // start thread
+    std::thread revertThread([this, seqId = msg.getSeqId()]() {
+        executeRevertInBackground(seqId);
+    });
+    revertThread.detach();
 }
 
 void UCMMRequester::cancelAsRollbackReq(Message& msg)
@@ -1012,8 +1146,11 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             // std::ignore = sleep(2);
             // need to set flag to distinguish StartUpdate/StartRevert/StartActivate phase as we do activate in Update mode now
             OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);
-            //Disable the active flag
-            //OtaPersistence::setStartActivateFlag(m_paraRef.persistence, true);
+            //Enable the active flag
+            OtaPersistence::setStartActivateFlag(m_paraRef.persistence, true);
+            //Increase the programming counter
+            const UInt32 counter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00);
+            OtaPersistence::setProgrammingDependencyCheckCounter(m_paraRef.persistence, counter + 1);
 
             // For doip, the reboot action is triggered by tester, the tester send 11 01 when the Progress = 100 and Result is succeed.
             m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
@@ -1024,12 +1161,12 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             notifyProgress();
 
             // For OTA, should request reboot system by ourself
-            const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
-            if (shouldReboot) {
-                Log_Info(m_paraRef.log) << "reboot system for OTA";
-                getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+            //const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
+            //if (shouldReboot) {
+            Log_Info(m_paraRef.log) << "reboot system after sw install, reset to post steps";
+            getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
 
-            }
+            //}
             break;
         }
         else if (upgradeRs == swupdate::com::UpgradeResultType::kPreInstallFailed) {
