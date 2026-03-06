@@ -1,5 +1,5 @@
-#ifndef DIAG_APP_SOFT_RESET_H
-#define DIAG_APP_SOFT_RESET_H
+#ifndef DIAG_APP_KEY_OFF_ON_RESET_H
+#define DIAG_APP_KEY_OFF_ON_RESET_H
 
 
 #include <ara/diag/ecu_reset_request.h>
@@ -11,15 +11,15 @@
 
 namespace diagapp { 
 
-class EcuResetSoftResetHandler 
+class EcuResetKeyOffOnResetHandler 
    : public ara::diag::EcuResetRequest
 {
 public:
    
-   EcuResetSoftResetHandler( const ara::core::StringView& root_ctx );
+   EcuResetKeyOffOnResetHandler( const ara::core::StringView& root_ctx );
 
  
-   ~EcuResetSoftResetHandler() override;
+   ~EcuResetKeyOffOnResetHandler() override;
 
    
    ara::core::Future<void> EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler ) override;
