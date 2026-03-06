@@ -45,25 +45,18 @@ ara::core::Future<void> EcuResetKeyOffOnResetHandler::EnableRapidShutdown( bool 
 ara::core::Future<void> EcuResetKeyOffOnResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
-  
-     std::cout << "[INFO] EcuResetKeyOffOnResetHandler::RequestReset called, resetType: "
+    std::cout << "[INFO] EcuResetKeyOffOnResetHandler::RequestReset called, resetType: "
               << static_cast<uint32_t>(resetType) << ", id: ";
-
-  
-
 
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
 
     ara::core::Promise<void, ara::core::ErrorCode> promise;
-    
 
-      
     // UDS ECU Reset request (SID + subfunction)
     std::vector<uint8_t> request_msg;
     request_msg.push_back(SID_ECU_RESET); // Service ID for ECU Reset
     request_msg.push_back(SUBFUNC_KEYOFFON_RESET); // KeyOffOn-reset subfunction
- 
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
     // Send request over IPC and wait for the response buffer to be filled
@@ -84,8 +77,7 @@ ara::core::Future<void> EcuResetKeyOffOnResetHandler::RequestReset( ara::diag::R
         
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
     }
-    
-    
+
     return promise.get_future();
 }
 
@@ -101,7 +93,6 @@ void EcuResetKeyOffOnResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaI
     ipc_send_msg(ack_msg);
 
     std::cout << "[INFO] Soft reset trigger on MCU via IPC." << std::endl;
-    
 }
 
 
