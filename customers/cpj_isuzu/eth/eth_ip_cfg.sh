@@ -1,6 +1,6 @@
 #!/bin/ksh
 
-#---for cpj_isuzu proj---
+#---for  ppj_fvg4 proj---
 
 io-sock -m fdt -m phy_fdt -d dwceqos  -o bootverbose
 ##io-sock -m fdt -m phy_fdt -d eqos -m switch_phy -o bootverbose

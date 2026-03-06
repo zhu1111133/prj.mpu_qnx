@@ -1,6 +1,6 @@
 #!/bin/bash
 
-#---for cpj_isuzu proj---
+#---for  ppj_fvg4 proj---
 
 dec2hex(){
 	printf "0x%x" $1
