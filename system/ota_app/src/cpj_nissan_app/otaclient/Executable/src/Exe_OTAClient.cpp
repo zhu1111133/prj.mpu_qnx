@@ -84,6 +84,7 @@ using bosch::bsw::otaclient::UCMMRequester;
 using bosch::bsw::otaclient::VdaRequester;
 using bosch::bsw::otaclient::VehicleDataRequester;
 using bosch::bsw::otaclient::VsmRequester;
+using bosch::bsw::otaclient::NissanStateMachine;
 using bosch::bsw::swupdate::com::Event;
 using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::log::AralogChannel;
@@ -188,6 +189,8 @@ int main(int argc, char* argv[])
                 //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
                 std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))
                 );
+
+            componentsManager->startNissan(std::make_unique<NissanStateMachine>(parameterRef, std::make_unique<Event>(EventId::EventNissanStateManager)));
 
             std::ignore = sleep(3);
 
