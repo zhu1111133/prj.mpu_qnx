@@ -1,0 +1,204 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+
+schedules:
+  # Running at 01:00:00 AM on Mon-Fri
+  - cron: "0 0 * * 1-5"
+    displayName: Nightly Build
+    branches:
+      include:
+        - develop
+    always: true
+
+trigger: none
+
+pr: none
+
+variables:
+  - group: technical-user-credentials
+  - group: kafka-credentials
+  - template: /.pipelines/vars/global_variables.yml
+  - template: /.pipelines/vars/containers.yml
+
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+
+  repositories:
+    - repository: FASTPipelineTemplates
+      type: githubenterprise
+      name: FASTDX/fast-az-pipelines-templates
+      endpoint: bdc-github
+      ref: refs/heads/feature/taco-inline
+
+parameters:
+  - name: VARIANTS
+    displayName: Stage Configuration of Variants
+    type: object
+    default:
+    - name: cpj_isuzu
+      build:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
+        docker_image: default_image
+        pool: default_pool
+      qac:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
+        docker_image: default_image
+        pool: default_pool
+        qac_variants: ["cpj_isuzu_CPP"]
+        splunk_upload: false
+        splunk_variant: "cpj_isuzu"
+        splunk_oem: "Platform"
+        quality_diff_check: false
+        jira_ticket_automation: false
+        quality_diff_check_dry_run: false
+        qac_min_severity: 2
+        artifactory_upload: false
+      coverity:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
+        docker_image: default_image
+        pool: onprem_pool
+        splunk_upload: false
+        splunk_variant: "cpj_isuzu"
+        splunk_oem: "Platform"
+        quality_diff_check: false
+        jira_ticket_automation: false
+        quality_diff_check_dry_run: false
+        coverity_min_impact: "Medium" # for quality diff check tool
+        artifactory_upload: false
+      compiler_warnings:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+        docker_image: default_image
+        pool: default_pool
+        splunk_upload: false
+        splunk_variant: "cpj_isuzu"
+        splunk_oem: "Platform"
+        quality_diff_check: false
+        jira_ticket_automation: false
+        quality_diff_check_dry_run: false
+        warning_min_severity: 0
+        artifactory_upload: false
+      doxygen:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/doxygen/setup_env_doxygen.yml
+        docker_image: default_image
+        pool: default_pool
+        doxygen_variants: ["doxygen_cpj_isuzu"]
+        splunk_upload: false
+        artifactory_upload: false
+      coverage:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
+        docker_image: default_image
+        pool: default_pool
+        coverage_variants: ["coco_gcc_cpj_isuzu"]
+        splunk_coverage_variants: ["coco_gcc_cpj_isuzu"]
+        splunk_upload: false
+        splunk_variant: "cpj_isuzu"
+        splunk_oem: "Platform"
+        artifactory_upload: false
+      unittests:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+        docker_image: default_image
+        pool: default_pool
+        unittest_variants: ["ut_gcc_cpj_isuzu"]
+        splunk_upload: false
+        artifactory_upload: false
+      taco:
+        enabled: false
+        docker_image: default_image
+        pool: default_pool
+        variant: mpc4_base
+        test_selection: test/test_management/platform/test_selections/sw_int_test/test_selections/nightly/testselection_nightly.tl.yaml
+        test_suite: test/test_management/platform/test_suites/sw_int_test/test_suites/smoke-tests
+        needs_upload: false
+        smoketest_upload: false
+        gtest:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+          preset: ut_gcc_cpj_isuzu
+          target: mpc4_mcu_app_all_unit_tests
+        fast:
+          enabled: false
+          ctConfPaths: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configfolders:68a59c8194408844b2d00d2b:remote:latest
+          ciParams:
+            COMPONENT: int_smoke
+            STATUS: WILL_BE_ADDED_FROM_FAST_VARIANTS
+            HW_VERSION: EV5.0
+            SW_VERSION: nightly_develop
+          fastPoolName: "pfint_testbench"
+          fast_variants: ["nightly_1box_mcu_mpu", "nightly_2box_mcu_mpu"]
+      dafuq:
+        enabled: false
+        artifactory_upload: false
+
+stages:
+- template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
+
+- ${{ each variant in parameters.VARIANTS }}:
+  - template: /.pipelines/lib/custom/stages/build/build.yml
+    parameters:
+      VARIANT: ${{ variant }}
+
+  - template: /.pipelines/lib/sofa/stages/sca/sca_full.yml
+    parameters:
+      VARIANT: ${{ variant }}
+
+  - template: /.pipelines/lib/sofa/stages/sca/sca_baseline.yml
+    parameters:
+      VARIANT: ${{ variant }}
+
+  - template: /.pipelines/lib/custom/stages/unittest/unittest.yml
+    parameters:
+      VARIANT: ${{ variant }}
+
+  - template: /.pipelines/lib/custom/stages/coverage/coverage_full.yml
+    parameters:
+      VARIANT: ${{ variant }}
+
+  - ${{ if eq(variant.taco.enabled, 'true') }}:
+    - template: /.pipelines/lib/custom/stages/taco/taco.yml
+      parameters:
+        VARIANT: ${{ variant }}
+
+  - template: /.pipelines/lib/custom/stages/doxygen/doxygen.yml
+    parameters:
+      VARIANT: ${{ variant }}
+  - template: /.pipelines/lib/sofa/stages/dafuq/dafuq.yml
+    parameters:
+      VARIANT: ${{ variant }}
+
+- template: /.pipelines/lib/custom/stages/utils/trigger_fast_system_test_pipeline.yml
+  parameters:
+    VARIANT: ${{ parameters.VARIANTS }}
