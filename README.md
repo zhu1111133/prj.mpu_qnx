@@ -207,6 +207,13 @@ Compile in devcontainer and build SW from root
 ./build.sh -P cpj_isuzu
 ```
 
+#### Build cpj_isuzu DV_TEST variant
+To build cpj_isuzu DV_TEST variant add option **-d true** to the build commands. Refer below as example
+
+```sh
+./build.sh -P cpj_isuzu -d true
+```
+
 # How to switch to conan1 version in MPU:
 
 By Default Conan2 is available as part of MPU Dev-container, if Conan1 is needed then use below command to switch the version
