@@ -61,8 +61,8 @@
 #define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
 #define RES_TIMEOUT_VAL      (1800)/**< recv timeout value*/
 
-#pragma gcc diagnostic push                    //PRQA S 1040
-#pragma gcc diagnostic ignored "-Wconversion"  //PRQA S 1040
+#pragma clang diagnostic push                    //PRQA S 1040
+#pragma clang diagnostic ignored "-Wconversion"  //PRQA S 1040
 
 // Define the custom ioctl commands
 #define DWCEQOS_CMD_TESTMODE1       1000  // write command
@@ -866,7 +866,7 @@ void cleanup_ipc()
     }
 }
 
-#pragma gcc diagnostic pop //PRQA S 1040
+#pragma clang diagnostic pop //PRQA S 1040
 
 #ifndef DV_TEST
 int main(int argc, char **argv)
