@@ -35,6 +35,18 @@
                 </ARGUMENTS>
               </READ>
             </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+            <DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE>
+              <SHORT-NAME>DataIdentifierInterface</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">doip customer did interface</L-2>
+              </DESC>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+            </DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE>
             <DIAGNOSTIC-ROUTINE-INTERFACE>
               <SHORT-NAME>DiagnosticRoutineInterface</SHORT-NAME>
               <NAMESPACES>
@@ -78,6 +90,13 @@
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>pMyPort</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_MyPort</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_VehicleManufacturerCalibPN_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Vehicle Manufacturer Calibration Data Part Number DID F031</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_Routine0203</SHORT-NAME>

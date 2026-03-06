@@ -6,6 +6,9 @@ package RB.DiagApp namespace DiagApp {
     {
         read(value of uint8_t)
     }
+    
+    /* doip customer did interface */
+    interface <DiagnosticDataIdentifierGenericInterface> DataIdentifierInterface
 
     interface<DiagnosticRoutineInterface> DiagnosticRoutineInterface 
     {
@@ -18,6 +21,9 @@ package RB.DiagApp namespace DiagApp {
     component DiagApp {
 
         provide pMyPort for DataIdentifier_MyPort
+
+        /*Port for Vehicle Manufacturer Calibration Data Part Number DID F031*/
+        provide PP_VehicleManufacturerCalibPN_Data for DataIdentifierInterface
 
         /*Port for check programming preconditions rid 0203*/
         provide PPortPrototype_Routine0203 for DiagnosticRoutineInterface
