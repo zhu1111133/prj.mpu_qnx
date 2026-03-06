@@ -9,7 +9,11 @@ find_package(ippcinterfacetypes REQUIRED)
 
 
 add_executable(ippc_app
-        ${CMAKE_CURRENT_SOURCE_DIR}/receiver.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/receiver.cpp
+)
+
+target_include_directories(ippc_app PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/inc
 )
 
 # target_include_directories(ippc_app
