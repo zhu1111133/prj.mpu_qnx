@@ -29,7 +29,10 @@
 #include "otaclientpath.hpp"
 #include "otaclient_const.hpp"
 #include "timehelper.hpp"
-
+// PRQA S 5003, 2442 EOF 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -361,7 +364,13 @@ PhaseId CampaignPhaseCheck::verifyCheckReq(Message& msg)
         // ToDo use the securityRequester to verify the signature vaule
         const String sigPath = ota_paths::SIGNATURE_PATH;
 
-        std::fstream fs{sigPath.c_str(), std::ofstream::binary | std::ofstream::out};
+        std::fstream fs;
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+        fs.open(sigPath.c_str(), std::ofstream::binary | std::ofstream::out);
+        if(!fs.is_open()){
+            Log_Error(m_paraRef.log) << "Failed to open signature file";
+            return changeSts(StsId::kIdle);
+        }
         /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
         std::ignore = fs.write(reinterpret_cast<char*>(diagVerifyReq->getSecuritySignatureValue().data()), static_cast<std::streamsize>(diagVerifyReq->getSecuritySignatureValue().size()));
         fs.close();
