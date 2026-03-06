@@ -469,6 +469,17 @@ public:
         std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
     }
 
+    static void setUpdateMD5Data(const Persistence::Ptr& per, const String& value)
+    {
+        const String FLAG{"RID_210_MD5DataField"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+
+    static String getUpdateMD5Data(const Persistence::Ptr& per, const String& defaultValue)
+    {
+        const String FLAG{"RID_210_MD5DataField"};
+        return per->GetValue(FLAG, defaultValue);
+    }
 };
 
 }  // namespace otaclient
