@@ -28,6 +28,9 @@
 #include <unistd.h>
 #include <sys/socket.h>
 
+// Add for STM state request
+#include "sm_manager.hpp"
+
 // Define logging macros if not already defined
 #ifndef pr_debug_with_tag
 #define pr_debug_with_tag(tag, fmt, ...) printf("[DEBUG] " tag ": " fmt, ##__VA_ARGS__)
@@ -885,6 +888,16 @@ int main(int argc, char **argv)
     {
         fprintf(stderr, "[ERROR] Failed to register SIGTERM handler\n");
         return EXIT_FAILURE;
+    }
+
+    // Add for STM state request
+    printf("[SM] Initializing State Machine Proxy...\n");
+    SMManager::Instance().Initialize();
+    
+    if (!SMManager::Instance().IsReady()) {
+        fprintf(stderr, "[MAIN] WARNING: State Machine Manager failed to connect! DID 0x0458 will log errors.\n");
+    } else {
+        printf("[MAIN] State Machine Manager is READY.\n");
     }
 
     Executable::App app(Executable::COMPONENT_CONTEXT);

@@ -1,0 +1,39 @@
+#include <string>
+#include <memory>
+#include <cstdint>
+#include <chrono>
+
+// ARA COM Generated Headers
+#include "ara/sm/triggerout_statemachine_proxy.h"
+#include "ara/sm/statemachineservice_proxy.h"
+
+// Utility functions
+#include "aracomutils.hpp"
+
+class StateMachineInOutProxy
+{
+    using smsProxy_t = ara::sm::proxy::StateMachineServiceProxy;
+    using tOutProxy_t = ara::sm::proxy::TriggerOut_StateMachineProxy;
+
+    std::unique_ptr<smsProxy_t> m_smsProxy;
+    std::unique_ptr<tOutProxy_t> m_toProxy;
+    std::string m_name;
+    bool m_isConnected;
+
+public:   
+    StateMachineInOutProxy(const std::string& f_name, 
+                           const std::string& f_smsID, 
+                           const std::string& f_toID);
+    
+    ~StateMachineInOutProxy();
+
+    // Disable copy
+    StateMachineInOutProxy(const StateMachineInOutProxy&) = delete;
+    StateMachineInOutProxy& operator=(const StateMachineInOutProxy&) = delete;
+
+    // Core API
+    bool setState(uint32_t f_targetState, std::chrono::milliseconds timeout = std::chrono::seconds(5));
+    bool getState(std::string& out_state, bool& out_inTransition);
+    
+    bool isConnected() const { return m_isConnected; }
+};
