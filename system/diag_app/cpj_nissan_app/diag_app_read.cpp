@@ -1,4 +1,11 @@
 #include "diag_app_read.h"
+#include "diag_app_ipc.h"
+#include <ara/core/error_code.h>
+#include "ara/diag/diag_uds_nrc_error_domain.h"
+
+
+#include <iostream>
+#include <cstdint>
 #include <cstring>
 
 namespace diagapp {

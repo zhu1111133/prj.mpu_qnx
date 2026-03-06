@@ -36,6 +36,9 @@
  //subfunction for soft reset
  constexpr uint8_t SUBFUNC_SOFT_RESET = 0x03;
 
+   //subfunction for key off on reset
+ constexpr uint8_t SUBFUNC_KEYOFFON_RESET = 0x02;
+
   //subfunction for hard reset
  constexpr uint8_t SUBFUNC_HARD_RESET = 0x01;
 

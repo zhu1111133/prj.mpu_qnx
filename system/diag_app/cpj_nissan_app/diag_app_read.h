@@ -5,13 +5,6 @@
 #include <diagapp/dataidentifier_f012.h>
 #include <diagapp/dataidentifier_f194.h>
 #include <diagapp/dataidentifier_f195.h>
-#include "diag_app_ipc.h"
-#include <ara/core/error_code.h>
-#include "ara/diag/diag_uds_nrc_error_domain.h"
-
-
-#include <iostream>
-#include <cstdint>
 
 
 namespace diagapp {

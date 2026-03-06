@@ -11,7 +11,7 @@
 #include "diag_app_read.h"
 #include "diag_app_ipc.h"
 #include "diag_app_hard_reset.h"
-#include "diag_app_soft_reset.h"
+#include "diag_app_keyoffon_reset.h"
 #include "diag_app_secure_access.h"
 
 // QNX logging includes
@@ -97,7 +97,7 @@ namespace Executable
     class App
     {
     public:
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mDidF012(root_ctx),mDidF194(root_ctx),mDidF195(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx})
+        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mDidF012(root_ctx),mDidF194(root_ctx),mDidF195(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerKeyOffOn(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx})
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -110,7 +110,7 @@ namespace Executable
             mDidF194.Offer();
             mDidF195.Offer();
             mEcuResetHandlerHard.Offer();
-            mEcuResetHandlerSoft.Offer();
+            mEcuResetHandlerKeyOffOn.Offer();
 			mSecurityAccessAppl.Offer();
             printf("[INFO] Service offered\n");
         }
@@ -125,7 +125,7 @@ namespace Executable
         diagapp::DID_F194 mDidF194;
         diagapp::DID_F195 mDidF195;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
-        diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
+        diagapp::EcuResetKeyOffOnResetHandler mEcuResetHandlerKeyOffOn;
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
     };
 

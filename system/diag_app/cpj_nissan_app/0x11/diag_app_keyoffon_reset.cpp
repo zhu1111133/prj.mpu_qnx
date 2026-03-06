@@ -1,4 +1,4 @@
-#include "diag_app_soft_reset.h" 
+#include "diag_app_keyoffon_reset.h" 
 #include "diag_app_ipc.h"
 
 #include "ara/diag/diag_error_domain.h"
@@ -17,24 +17,24 @@
 namespace diagapp { 
 
 
-EcuResetSoftResetHandler::EcuResetSoftResetHandler( const ara::core::StringView& root_ctx )
+EcuResetKeyOffOnResetHandler::EcuResetKeyOffOnResetHandler( const ara::core::StringView& root_ctx )
   
    : ara::diag::EcuResetRequest(
         ara::core::InstanceSpecifier(
-            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_EcuSoftReset")
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_EcuKeyOffOnReset")
      )
 {
     
-    std::cout << "[INFO] EcuResetSoftResetHandler constructor called" << std::endl;
+    std::cout << "[INFO] EcuResetKeyOffOnResetHandler constructor called" << std::endl;
 }
 
-EcuResetSoftResetHandler::~EcuResetSoftResetHandler()
+EcuResetKeyOffOnResetHandler::~EcuResetKeyOffOnResetHandler()
 {
-    std::cout << "[INFO] EcuResetSoftResetHandler destructor called" << std::endl;
+    std::cout << "[INFO] EcuResetKeyOffOnResetHandler destructor called" << std::endl;
  
 }
 
-ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
+ara::core::Future<void> EcuResetKeyOffOnResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
     std::cout << "EnableRapidShutdown called (dummy success)." << std::endl;
     ara::core::Promise<void> promise;
@@ -42,11 +42,11 @@ ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enab
     return promise.get_future();
 }
 
-ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
+ara::core::Future<void> EcuResetKeyOffOnResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
   
-     std::cout << "[INFO] EcuResetSoftResetHandler::RequestReset called, resetType: "
+     std::cout << "[INFO] EcuResetKeyOffOnResetHandler::RequestReset called, resetType: "
               << static_cast<uint32_t>(resetType) << ", id: ";
 
   
@@ -62,7 +62,7 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
     // UDS ECU Reset request (SID + subfunction)
     std::vector<uint8_t> request_msg;
     request_msg.push_back(SID_ECU_RESET); // Service ID for ECU Reset
-    request_msg.push_back(SUBFUNC_SOFT_RESET); // Soft-reset subfunction
+    request_msg.push_back(SUBFUNC_KEYOFFON_RESET); // KeyOffOn-reset subfunction
  
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
@@ -90,8 +90,8 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
 }
 
 
-void EcuResetSoftResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo) {
-    std::cout << "[INFO] EcuResetSoftResetHandler::ExecuteReset called." << std::endl;
+void EcuResetKeyOffOnResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo) {
+    std::cout << "[INFO] EcuResetKeyOffOnResetHandler::ExecuteReset called." << std::endl;
     std::ignore = metaInfo;
     // Send back the same tx_id received earlier(in RequestReset method) so the MCU can match this ACK to the original request.
     std::vector<uint8_t> ack_msg;
