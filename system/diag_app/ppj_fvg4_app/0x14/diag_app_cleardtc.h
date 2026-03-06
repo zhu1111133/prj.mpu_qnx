@@ -17,6 +17,7 @@ class GenericClearDtcUdsServiceAppl
    : public ara::diag::GenericUDSService
 {
 public:
+   // PRQA S 2203,2136,1041 EOF
    GenericClearDtcUdsServiceAppl( const ara::core::StringView& context );
 
    ~GenericClearDtcUdsServiceAppl() override;

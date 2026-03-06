@@ -66,6 +66,9 @@ constexpr uint8_t SID_ACK = 0xA0u;
 
  constexpr uint8_t SEC_LEVEL1_SUBFUN_02 = 0x02;
 
+// Error response code for pending request
+constexpr uint8_t NRC_78 = 0x78;
+
 } // namespace diagapp
 
 // Initialize IPC channel

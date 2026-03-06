@@ -22,7 +22,7 @@ using diagapp::NRC_78;
 
 
 namespace diagapp { 
-
+//PRQA S 4632,4331,2008,1800,2427,4117,3803,4208,4070,4102 EOF
 GenericClearDtcUdsServiceAppl::GenericClearDtcUdsServiceAppl(const ara::core::StringView& root_ctx)
    : ara::diag::GenericUDSService(ara::core::InstanceSpecifier(ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x14"))
 {

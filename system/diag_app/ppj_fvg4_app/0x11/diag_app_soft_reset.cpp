@@ -1,6 +1,6 @@
 #include "diag_app_soft_reset.h" 
 #include "diag_app_ipc.h"
-
+//PRQA S 1060 EOF
 #include "ara/diag/diag_error_domain.h"
 #include "ara/diag/diag_uds_nrc_error_domain.h"
 

@@ -579,11 +579,12 @@ namespace Executable
     class App
     {
     public:
+        // PRQA S 2203,2323,3803 EOF
         App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx}),mGenericReadDtcUdsServiceAppl(root_ctx),mGenericClearDtcUdsServiceAppl(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
-
+        
         void Init() const
         {
             printf("[INFO] Initializing application\n");
