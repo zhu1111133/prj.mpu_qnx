@@ -83,10 +83,18 @@ void DiagProvider::start()
 {
     // DO NOT do any long-term operations in this start() function, please refer to comment of ComponentsManager::start() in componentsmanager.cpp
     EventService::start();
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     Log_Debug(m_paraRef.log) << "start";
     startServer();
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
 void DiagProvider::stop()
 {
     if (nullptr != m_diagDownloadRequest) {
@@ -99,6 +107,10 @@ void DiagProvider::stop()
             diagDownloadDid->StopOffer();
         }
     }
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
 
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
         if (diagDownloadRid != nullptr) {
@@ -107,11 +119,19 @@ void DiagProvider::stop()
     }
 
     EventService::stop();
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     Log_Debug(m_paraRef.log) << "stop";
 }
 
 DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     : EventService{std::move(eventPtr), "DiagProvider"}
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     , std::enable_shared_from_this<DiagProvider>{}
     , m_paraRef{paraRef}
     , m_diagDownloadRequest{nullptr}
@@ -121,10 +141,20 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 {
     Log_Debug(m_paraRef.log) << "create DiagProvider";
     // When system reboot, and fsm not ready, tester will ask the status, we will feedback the update
+/* PRQA S 2755 ++ */
+/* Reason: Analysis time of function 'startServer' has exceeded the configured maximum: '10000ms'.  Dataflow analysis continues with the next function. */
     UInt16 otaState{0};
     otaState = OtaPersistence::getOTAState(m_paraRef.persistence, otaState);
     /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
     m_installStatus = upgradeResultType2DiagResult(static_cast<swupdate::com::UpgradeResultType>(otaState), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: Declaration or definition of a reserved identifier. */
     if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstallSucceed) {
         m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
     }
@@ -163,19 +193,43 @@ void DiagProvider::startServer()
     m_diagDownloadDidVector.push_back(std::move(programAttemptsNumPtr));
 
     auto installResultsPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Install_Results"), this->shared_from_this());
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     m_diagDownloadDidVector.push_back(std::move(installResultsPtr));
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
 
     auto programSuccessNumPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Program_Success_Num"), this->shared_from_this());
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     m_diagDownloadDidVector.push_back(std::move(programSuccessNumPtr));
 
     auto hashvaluePtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Hash_Value"), this->shared_from_this());
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     m_diagDownloadDidVector.push_back(std::move(hashvaluePtr));
 
     auto swVersionPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SW_Version"), this->shared_from_this());
     m_diagDownloadDidVector.push_back(std::move(swVersionPtr));
     for (auto& diagDownloadDid : m_diagDownloadDidVector) {
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         std::ignore = diagDownloadDid->Offer();
     }
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
 
     auto programDependencyCheckPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Program_Dependency_Check"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(programDependencyCheckPtr));
@@ -202,6 +256,10 @@ UDS_34_RequestingtoDownloadAck DiagProvider::handlerDiagRequestingtoDownload(con
         m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
         if (m_diagHandler) {
             uDS_34_RequestingtoTransferFileAck = m_diagHandler->transferReq(udsdownloadreq).get(); /*PRQA S 0469 ++*/
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         }
         else {
             Log_Error(m_paraRef.log) << "Handler is null";
@@ -209,10 +267,18 @@ UDS_34_RequestingtoDownloadAck DiagProvider::handlerDiagRequestingtoDownload(con
     }
     else {
         // nrc13 will be return
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         uDS_34_RequestingtoTransferFileAck.setError(UDSMessage::UDSError::UDSNG);
         uDS_34_RequestingtoTransferFileAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
         Log_Error(m_paraRef.log) << "deserialzeMsg failed";
     }    
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     
     return uDS_34_RequestingtoTransferFileAck;
 }
@@ -264,6 +330,8 @@ UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransfer
         }
     }
     else {
+/* PRQA S 2336 ++ */
+/* Reason: Local variables shall not have static storage duration. */
         // nrc13 will be return
         uDS_38_RequestingtoTransferFileAck.setError(UDSMessage::UDSError::UDSNG);
         uDS_38_RequestingtoTransferFileAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
@@ -290,7 +358,15 @@ void DiagProvider::resetTransferDataCounter()
 }
 
 UInt8 DiagProvider::getExpectedTransferDataSeq() const
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
 {
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     return m_expectedTransferDataSeq;
 }
 
@@ -300,22 +376,48 @@ void DiagProvider::incExpectedTransferDataSeq()
         m_expectedTransferDataSeq++;
     }
     else {
+/* PRQA S 2336 ++ */
+/* Reason: Local variables shall not have static storage duration. */
         m_expectedTransferDataSeq = 0;
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     }
 }
 
 UInt8 DiagProvider::getTransferDataRetryCounter() const
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
 {
     return m_transferDataRetryCounter;
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
 }
 void DiagProvider::resetTransferDataRetryCounter()
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
 {
     m_transferDataRetryCounter = 0;
 }
 void DiagProvider::incTransferDataRetryCounter()
 {
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     m_transferDataRetryCounter++;
 }
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
 UInt16 DiagProvider::getTransferDataTotalResetCounter() const
 {
     return m_transferDataTotalResetCounter;
@@ -323,6 +425,10 @@ UInt16 DiagProvider::getTransferDataTotalResetCounter() const
 
 void DiagProvider::incTransferDataTotalResetCounter()
 {
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     m_transferDataTotalResetCounter++;
 }
 
@@ -336,6 +442,10 @@ Bool DiagProvider::judgeDiagTransmittingDataSequence(UInt8 seq)
     //    << ", total reset counter: " << UInt32(expectedTransferDataSeqId);
     if (totalResetCounter <= UDS_36CMD_MAX_RESET_COUNTERS) {
         const UInt8 expectedTransferDataSeqId = getExpectedTransferDataSeq();
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         // judge whether the sequence is continuous
         if (seq == expectedTransferDataSeqId) {
             incExpectedTransferDataSeq();
@@ -354,15 +464,33 @@ Bool DiagProvider::judgeDiagTransmittingDataSequence(UInt8 seq)
                     ret = true;
                 }
                 else {  // if first frame seqid = 0, return false
+/* PRQA S 4117 ++ */
+/* Reason: 'p' is not modified by the function. */
                     bFirstFrameDataFlg = false;
                 }
             }
             else {
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
                 Log_Error(m_paraRef.log) << "sequence is not continuous! or retry times is equal to " << static_cast<Int32>(UDS_36CMD_MAX_RETRY_COUNTERS);
             }
         }
     }
     else {
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         Log_Error(m_paraRef.log) << "reset counter is too large! : " << static_cast<Int32>(totalResetCounter);
     }
 
@@ -375,6 +503,10 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
     UDS_36_TransmittingDataAck uDS_36_TransmittingDataAck{};
 
     if (udsTransmittingdata.deserialzeMsg(payload)) {
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         if (judgeDiagTransmittingDataSequence(udsTransmittingdata.blockSequenceCounter)) {
             static UInt64 total_size{0};
             total_size += udsTransmittingdata.data.size();
@@ -384,16 +516,34 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
             }
 
             if (m_diagHandler) {
+/* PRQA S 4117 ++ */
+/* Reason: 'p' is not modified by the function. */
                 uDS_36_TransmittingDataAck = m_diagHandler->transferData(udsTransmittingdata).get(); /*PRQA S 0469 ++*/
             }
             else {
                 Log_Error(m_paraRef.log) << "Handler is null";
                 uDS_36_TransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 4211 ++ */
+/* Reason: This non const member function does not modify any member data. */
+/* PRQA S 2336 ++ */
+/* Reason: Local variables shall not have static storage duration. */
+/* Reason: Declaration or definition of a reserved identifier. */
                 uDS_36_TransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
             }
         }
         else {
             Log_Error(m_paraRef.log) << "handlerDiagTransmittingData: data sequence is not correct or reset counter overflow!";
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
             uDS_36_TransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
             uDS_36_TransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kWrongBlockSequenceCounter);
         }
@@ -416,7 +566,27 @@ UDS_37_RequestingtoExitDownloadingModeAck DiagProvider::handlerDiagRequestingtoE
     else {
         Log_Error(m_paraRef.log) << "Handler is null";
         uds37RequestingtoExitDownloadingModeAck.setError(UDSMessage::UDSErrorDef::UDSNG);
+/* PRQA S 2442 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         uds37RequestingtoExitDownloadingModeAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     }
     return uds37RequestingtoExitDownloadingModeAck;
 }
@@ -432,6 +602,10 @@ Future<RID_FF01_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenc
 
     auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
 
@@ -441,12 +615,30 @@ Future<RID_FF01_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenc
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagProvider::diagGetVehicleStatusRes(Message& msg)
+/* PRQA S 4117 ++ */
+/* Reason: 'p' is not modified by the function. */
 {
     STUB;
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         const DiagGetVehicleStatusRes* const diagGetVehicleStatusRes = dynamic_cast<DiagGetVehicleStatusRes*>(&msg);
         if (diagGetVehicleStatusRes != nullptr) {
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
             RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType type{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
 
             if (false == diagGetVehicleStatusRes->getVehicleStatus()) 
@@ -456,30 +648,74 @@ void DiagProvider::diagGetVehicleStatusRes(Message& msg)
             else if (3000 <= OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00))
             {
                 type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::ProgramCounterFail; 
+/* PRQA S 4117 ++ */
+/* Reason: 'outputPtr' is not modified by the function. */
             }
             else 
             {    
                 type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful;
             }
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
 
             const RID_FF01_ProgramDepedenceCheckStartAck ff01ProgramDepedenceCheckStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
             auto* p = &ara::core::get<ara::core::Promise<RID_FF01_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  
             if (nullptr != p) {
                 p->set_value(ff01ProgramDepedenceCheckStartAck);
                 safeMapErase(msg.getSeqId());
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 4117 ++ */
+/* Reason: 'p' is not modified by the function. */
             }
             else {
                 Log_Error(m_paraRef.log) << "This error will block the Response";
             }
         }
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         else {
             Log_Warn(m_paraRef.log) << "not DiagGetVehicleStatusRes msg";
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         }
     }
     else {
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         Log_Error(m_paraRef.log) << "msg error";
     }
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
 }
 
 

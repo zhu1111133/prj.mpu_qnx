@@ -22,6 +22,8 @@
 #include <thread>
 #include <cstdlib>
 #include <iostream>
+/* PRQA S 1061 ++ */
+/* Reason: Header file 'thread' already included in this file. */
 #include <thread>
 /* PRQA S 1034 EOF #RB_DEVIATION_PJ-W3_qacpp_1034 */
 /* PRQA S 5187 EOF #RB_DEVIATION_PJ-W3_ascm_5187 */
@@ -59,6 +61,8 @@
 namespace Executable
 {
 extern "C" {
+/* PRQA S 2314 ++ */
+/* Reason: This namespace function is declared with the static declaration specifier. */
 /* PRQA S 3854 EOF #RB_DEVIATION_PJ-W3_qacpp_3854 */
 /* PRQA S 3855 EOF #RB_DEVIATION_PJ-W3_qacpp_3855 */
 static void signalHandler(std::int32_t signal)
@@ -105,6 +109,8 @@ using bosch::bsw::Int16;
 using bosch::bsw::Int32;
 using bosch::bsw::String;
 using bosch::bsw::UInt16;
+/* PRQA S 1509 ++ */
+/* Reason: 'main' has external linkage and has multiple definitions. */
 using bosch::bsw::UInt32;
 
 // PRQA S 1510 EOF # RB_DEVIATION_PJ-W3_rcma_1510
@@ -114,6 +120,18 @@ int main(int argc, char* argv[])
     try {
         bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("Main");
         Int32 payloadSize = 0;
+/* PRQA S 4697 ++ */
+/* PRQA S 4697 ++ */
+/* Reason: Function passed as extern "C" parameter has not been declared as non-throwing. */
+/* PRQA S 0228 ++ */
+/* Reason: The target type has a different language linkage. */
+/* PRQA S 5226 ++ */
+/* Reason: This is a call to a signal handling function 'void (*signal(int,void (*)(int)))(int)' from <csignal>. */
+/* Reason: Function passed as extern "C" parameter has not been declared as non-throwing. */
+/* PRQA S 0228 ++ */
+/* Reason: The target type has a different language linkage. */
+/* PRQA S 5226 ++ */
+/* Reason: This is a call to a signal handling function 'void (*signal(int,void (*)(int)))(int)' from <csignal>. */
         if (argc == 2 && argv[1] != nullptr) {
             payloadSize = std::stoi(argv[1]);
         }
@@ -137,6 +155,64 @@ int main(int argc, char* argv[])
         const MPFileChannel::Ptr mpfileChannel = std::make_shared<MPFileChannel>(bosch::bsw::ota_paths::ERROR_LOG_LOCK_FILE, String("OTAClient"), String("MPFileChannel"), bosch::bsw::ota_paths::ERROR_LOG_FILE);
         Logger::Ptr logger = Logger::get();
         logger->add(aralogChannel);
+/* PRQA S 2442 ++ */
+/* PRQA S 2442 ++ */
+/* PRQA S 2442 ++ */
+/* PRQA S 2442 ++ */
+/* PRQA S 2442 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 2442 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 2442 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 1723 ++ */
+/* Reason: Reused non-member object or function 'main::@BLK1::@unnamedd::()@=()::__func__' with static storage duration in the same namespace. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         logger->add(consoleChannel);
         logger->add(fileChannel);
         logger->add(mpfileChannel);

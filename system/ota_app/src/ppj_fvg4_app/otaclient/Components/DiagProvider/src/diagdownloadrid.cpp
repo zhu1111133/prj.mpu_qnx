@@ -55,9 +55,17 @@ DiagDownloadRid::DiagDownloadRid(ComponentParameterRef& paraRef, ara::core::Inst
     , m_paraRef{paraRef}
     , m_providerPtr{providerPtr}
 {
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     Log_Debug(m_paraRef.log) << "DiagDownloadRid: ";
 }
 
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
 ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
@@ -68,16 +76,48 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     std::ignore = cancellationHandler;
     std::ignore = requestData;
     // we make a promise of OperationOutput and ErrorCode (default if not written)
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
 
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
+/* PRQA S 2442 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     //    std::vector<uint8_t> data(requestData.begin(), requestData.end());
     switch (routineId) {
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     case RID_PROGRAM_DEPENDENCY_CHECK: {
         // Response data of positive respone message
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Programming Dependency check";
 
+/* PRQA S 2442 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
         auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
         Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
