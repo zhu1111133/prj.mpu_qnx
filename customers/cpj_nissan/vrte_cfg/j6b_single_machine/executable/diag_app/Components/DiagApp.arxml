@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <FILE-INFO-COMMENT>
+    <SDGS>
+      <SDG GID="xAAP">
+        <SD GID="GENERATED">TRUE</SD>
+        <SD GID="GENERATOR">Hadl2Arxml</SD>
+        <SD GID="SOURCE">DiagApp.hadl</SD>
+      </SDG>
+    </SDGS>
+  </FILE-INFO-COMMENT>
   <AR-PACKAGES>
     <AR-PACKAGE>
       <SHORT-NAME>RB</SHORT-NAME>
