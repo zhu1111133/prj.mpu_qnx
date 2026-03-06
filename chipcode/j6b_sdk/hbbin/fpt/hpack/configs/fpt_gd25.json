@@ -97,9 +97,9 @@
 				"tag": "TAG_IVF",
 				"version": 1,
 				"jump_flag": "0x32ce6559",
-				"slot_a_validity": "0x32ce6559",
-				"slot_b_validity": "0x32ce6559",
-				"slot_r_validity": "0x32ce6559",
+				"slot_a_validity": "0xcd319aa6",
+				"slot_b_validity": "0xcd319aa6",
+				"slot_r_validity": "0xcd319aa6",
 				"retry_limit": "0x04"
 			}
 		},
