@@ -123,9 +123,37 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     }
     case RID_MD5_CKECK:
     {
-        //response failed
+        String savedMd5Data{""};
+        String sendMd5Data{""};
+        RID_0210_Md5CheckAck::IndicatesType ret = RID_0210_Md5CheckAck::IndicatesType::Failure;
+        if (reqData.size() >= 21) {
+            sendMd5Data.assign(reqData.begin() + 5, reqData.begin() + 21);
+            savedMd5Data = OtaPersistence::getUpdateMD5Data(m_paraRef.persistence, savedMd5Data);
+            if(sendMd5Data.empty())
+            {
+                Log_Info(m_paraRef.log) << "[DiagDownloadrid] sendMd5Data empty, return 1";
+            }
+            else if(savedMd5Data.empty())
+            {
+                OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data);
+                Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data empty, update to: " << sendMd5Data;
+            }
+            else
+            {
+                Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data: " << savedMd5Data;
+                if (savedMd5Data != sendMd5Data) {
+                    OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data);
+                    Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 mismatch, update to: " << sendMd5Data;
+                }
+                else
+                {
+                    Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 is same return 0";
+                    ret = RID_0210_Md5CheckAck::IndicatesType::Successful;
+                }
+            }
+        }
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        RID_0210_Md5CheckAck md5checkack{RID_0210_Md5CheckAck::IndicatesType::Failure};
+        RID_0210_Md5CheckAck md5checkack{ret};
         Vector<UInt8> data{md5checkack.getPayload()};
  
         operationOutput.responseData.assign(data.begin(), data.end());
