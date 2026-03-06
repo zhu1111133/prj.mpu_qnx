@@ -131,6 +131,7 @@ echo -e "${C_GREEN}Archive created successfully.${C_RESET}"
 mkdir -p "$NEW_VERSION_DIR"
 mv "$ARCHIVE_NAME" "$NEW_VERSION_DIR/"
 echo -e "${C_GREEN}Moved $ARCHIVE_NAME to $NEW_VERSION_DIR/${C_RESET}"
+sha256sum "${NEW_VERSION_DIR}/${ARCHIVE_NAME}"
 
 # --- 5. Upload the archive ---
 echo -e "${C_CYAN}-----------------------------------${C_RESET}"

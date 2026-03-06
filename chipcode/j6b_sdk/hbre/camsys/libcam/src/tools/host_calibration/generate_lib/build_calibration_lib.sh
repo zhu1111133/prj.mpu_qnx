@@ -6,7 +6,8 @@ CURRENT_DIR=$(pwd)
 DOWNLOAD_DIR_NAME="mpc4_omnivision_ox08d_isp_configs"
 CONFIG_NAME="mpc4_omnivision_ox08d_pwl2_v04.1"
 ARCHIVE_NAME="$CONFIG_NAME.tar.gz"
-ARTIFACTORY_URL_IN="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-develop-local/viper/teams/imp/isp/arm_mali_c78ae/configs/$ARCHIVE_NAME"
+
+ARTIFACTORY_URL_IN="https://artifactory-02.boschdevcloud.com/artifactory/rbadas-shared-generic-dev-local/viper/teams/imp/isp/arm_mali_c78ae/configs/$ARCHIVE_NAME"
 GENERATE_DIR=$(dirname "$(readlink -f "$0")")
 ROOT_DIR=${GENERATE_DIR}/../../../../../../../../../
 DOWNLOAD_DIR=${GENERATE_DIR}/${DOWNLOAD_DIR_NAME}
@@ -14,7 +15,7 @@ CONFIG_LIBRARY_NAME="lib_$CONFIG_NAME.so"
 ARTIFACTORY_URL_OUT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-develop-local/prj.mpu_qnx/isp_configs/$CONFIG_LIBRARY_NAME"
 
 # download json config files
-DOWNLOAD_ENABLED=false
+DOWNLOAD_ENABLED=true
 if [ "$DOWNLOAD_ENABLED" = true ] ; then
     echo "Downloading ISP config files for MPC4 Omnivision OX08D from Artifactory to ${DOWNLOAD_DIR}"
     mkdir -p $DOWNLOAD_DIR
