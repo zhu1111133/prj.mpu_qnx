@@ -33,6 +33,10 @@ package ota_app {
 			provide PP_Security_Signature_Verify for Update_Diag_RID
 			/*Port for Version installation rid DD03*/
 			provide PP_Version_Insatllation for Update_Diag_RID
+			/*Port for Prevent Partition Switch rid DD0F*/
+			provide PP_Prevent_Partition_Switch for Update_Diag_RID
+			/*Port for Version Switchover rid DD04*/
+			provide PP_Version_Switchover for Update_Diag_RID
 
 			}
     

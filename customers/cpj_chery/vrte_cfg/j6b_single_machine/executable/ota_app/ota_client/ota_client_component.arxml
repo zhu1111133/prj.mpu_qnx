@@ -108,6 +108,20 @@
               </DESC>
               <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
             </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_Prevent_Partition_Switch</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for Prevent Partition Switch rid DD0F</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_Version_Switchover</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for Version Switchover rid DD04</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
           </PORTS>
         </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
         <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
