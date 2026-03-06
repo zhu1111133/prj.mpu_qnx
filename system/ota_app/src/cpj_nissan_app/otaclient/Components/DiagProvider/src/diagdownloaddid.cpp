@@ -324,39 +324,6 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
-    case DID_F194: {
-        Log_Info(m_paraRef.log) << "F194 dummy logic";
-
-        DID_F194_ReadAck m_DID_F194_ReadAck{0};
-        Vector<UInt8> data{m_DID_F194_ReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        
-        Log_Trace(m_paraRef.log) << toString(data);
-        break;
-    }
-    case DID_F195: {
-        Log_Info(m_paraRef.log) << "F195 dummy logic";
-
-        DID_F195_ReadAck m_DID_F195_ReadAck{0};
-        Vector<UInt8> data{m_DID_F195_ReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        
-        Log_Trace(m_paraRef.log) << toString(data);
-        break;
-    }
-    case DID_F012_VEHICLE_MANUFACTURER_SPARE_PART_NUMBER_N: {
-        Log_Info(m_paraRef.log) << "F012 dummy logic";
-
-        DID_F012_VehicleManufacturerSparePartNumberNissanReadAck l_DID_F012_VehicleManufacturerSparePartNumberNissanReadAck{};
-        Vector<UInt8> data{l_DID_F012_VehicleManufacturerSparePartNumberNissanReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        
-        Log_Trace(m_paraRef.log) << toString(data);
-        break;
-    }
     case DID_F0A0_FOTA_STATUS: {
         Log_Info(m_paraRef.log) << "Read F0A0";
         if (nullptr != m_providerPtr) {
