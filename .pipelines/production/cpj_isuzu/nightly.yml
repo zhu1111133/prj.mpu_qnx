@@ -198,7 +198,3 @@ stages:
   - template: /.pipelines/lib/sofa/stages/dafuq/dafuq.yml
     parameters:
       VARIANT: ${{ variant }}
-
-- template: /.pipelines/lib/custom/stages/utils/trigger_fast_system_test_pipeline.yml
-  parameters:
-    VARIANT: ${{ parameters.VARIANTS }}
