@@ -4,6 +4,16 @@ echo "QTD build"
 PRIKEY_QTD=${QTD_KEY_PATH}/ec_private_key.pem
 echo "$2"
 
+if [ "$RB_BUILD_TYPE" = "release" ]; then
+	echo "Build type is release: forcing QTD enabled"
+	QTD_ENABLE="yes"
+elif [ "$RB_BUILD_TYPE" = "debug" ]; then
+	echo "Build type is debug: forcing QTD disabled"
+	QTD_ENABLE="no"
+else
+	echo "Warning: BUILD_TYPE='${RB_BUILD_TYPE}' is unrecognised, falling back to QTD_ENABLE='${QTD_ENABLE}'"
+fi
+
 if [ "$QTD_ENABLE" = "yes" ]; then
 	echo "******QTD enable*******"
 	if [ "$2" == "system" ]; then

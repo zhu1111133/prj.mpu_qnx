@@ -132,7 +132,7 @@ function qtd_enable
 {
 	local cmdline=`cat $cmdline`
 	#echo "cmdline=$cmdline"
-	if echo $cmdline | grep -q "qtd_enable=yes"; then
+	if echo $cmdline | grep -q "qtd_enable=yes" && grep -wq "release" /etc/version; then
 		echo "qtd was enabled"
 		return 1
 	else
