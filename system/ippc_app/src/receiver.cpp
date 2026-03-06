@@ -46,13 +46,12 @@ extern "C"
     #include <unistd.h>
     #include <sched.h>
     #include "ippc/ippc_receiver.h"
-    #include "ippc_cfg_mpc.h"
-    #include "rbdytestapptypes.h"
+    #include "ippc_cfg_mpc.hpp"
+    #include "ippcinterfacetypes.hpp"
     #include "ippc_shm/ippc_shm.h"
     #include "ippc/ippc_error_buffer.h"
     #include "ippc/ippc_status.h"
     #include "ippc_hw/ippc_hw.h"
-    #include "ippc_cfg.h"
 }
 
 static SIppcErrorBuffer g_ippc_cfg_error_buffer;
@@ -97,7 +96,7 @@ static mpu_ReceiveStatus_ten IsReceiverAttachDone(void)
                                             &ReceiverObject_st,
                                             IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MCU_TO_MPU,
                                             IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MCU_TO_MPU_RECEIVER_RBDYMPURECEIVER,
-                                            sizeof(rbdytestappIppc_Reqbuffer_tst),
+                                            sizeof(ippcInterface_RadarSensorHealthInfoBuffer_tst),
                                             E_IPPC_RECEIVER_DISCARD_PAST);
         if(E_IPPC_OK == status)
         {
@@ -191,8 +190,8 @@ static mpu_ReceiveStatus_ten mpu_ReceiveRequest(void)
                         msgbuff_meta = ippc_receiver_get_meta(&ReceiverObject_st, receive_idx);
 
                         ippcInterface_RadarSensorHealthInfoBuffer_tst *receivedData = (ippcInterface_RadarSensorHealthInfoBuffer_tst *)msgBuff;
-                        printf("Received data: num1:0x%x,num2:0x%x,num3:0x%x \n",receivedData->num1,receivedData->num2,receivedData->num3);
-                        printf("Received data: num4:0x%x,num5:0x%x \n",receivedData->num4,receivedData->num5);
+                        //printf("Received data: num1:0x%x,num2:0x%x,num3:0x%x \n",receivedData->num1,receivedData->num2,receivedData->num3);
+                        //printf("Received data: num4:0x%x,num5:0x%x \n",receivedData->num4,receivedData->num5);
                     }
                     else
                     {
@@ -305,8 +304,8 @@ void ippcReceiver_task(union sigval sv) {
     ippcTstData_st.num3 = 0x5555DDDD;
     ippcTstData_st.num4 = 0xBB;
     ippcTstData_st.num5 = 0xEDCB;
-    mpuSendSts_e = mpu_SendRequest(&ippcTstData_st,sizeof(ippcTstData_st));
-    printf("mpuSendSts_e:0x%x \n",mpuSendSts_e);
+    //mpuSendSts_e = mpu_SendRequest(&ippcTstData_st,sizeof(ippcTstData_st));
+    //printf("mpuSendSts_e:0x%x \n",mpuSendSts_e);
 }
 
 int main(void) {
