@@ -32,6 +32,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
 {
+   std::ignore = sid;
    std::ignore = meta_info;
    std::ignore = cancellation_handler;
 

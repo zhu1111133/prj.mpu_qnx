@@ -40,6 +40,9 @@ EcuResetSoftResetHandler::~EcuResetSoftResetHandler()
 
 ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
+    std::ignore = enable;
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
     std::cout << "EnableRapidShutdown called (dummy success)." << std::endl;
     ara::core::Promise<void> promise;
     promise.set_value();
@@ -54,8 +57,7 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
               << static_cast<uint32_t>(resetType) << ", id: ";
 
   
-
-
+    std::ignore = id;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
 

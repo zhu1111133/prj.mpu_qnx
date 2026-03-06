@@ -40,6 +40,8 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
 {
+   std::ignore = sid;
+   std::ignore = request_data;
    std::ignore = meta_info;
    std::ignore = cancellation_handler;
 
@@ -97,6 +99,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
         poll_msg.push_back(0x14);
         poll_msg.push_back(txid);
         int poll_result = ipc_request_response(poll_msg, poll_response);
+        std::ignore = poll_result;
         if (poll_response[0] == NRC_78) {
             // Still pending
             std::this_thread::sleep_for(std::chrono::milliseconds(10));
