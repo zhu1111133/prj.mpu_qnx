@@ -2,8 +2,8 @@
     "SBL_recovery": {
 		"components":[],
 		"post_cmd":[
-			"cp ${PRODUCT_IMAGE_DIR}/SBL.img ${PRODUCT_IMAGE_DIR}/recovery_img/SBL_r.img",
-			"cp ${PRODUCT_IMAGE_DIR}/SBL_nose.img ${PRODUCT_IMAGE_DIR}/recovery_img/SBL_r_nose.img"
+			"cp ${PRODUCT_IMAGE_DIR}/SBL.bin ${PRODUCT_IMAGE_DIR}/recovery_img/SBL_r.bin",
+			"cp ${PRODUCT_IMAGE_DIR}/SBL_nose.bin ${PRODUCT_IMAGE_DIR}/recovery_img/SBL_r_nose.bin"
 		],
 		"depends": ["SBL_a"],
         "medium": "nor",
