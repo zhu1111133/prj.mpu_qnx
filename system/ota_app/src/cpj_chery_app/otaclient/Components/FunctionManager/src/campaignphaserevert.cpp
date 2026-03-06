@@ -22,7 +22,10 @@
 #include "campaignphaserevert.hpp"
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
-
+// PRQA S 5003, 2442 EOF 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -38,11 +41,12 @@ CampaignPhaseRevert::CampaignPhaseRevert(ComponentParameterRef& paraRef, Event& 
     , m_pkgMgr{pkgMgr}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseRevert";
-    // Keep the original progress when reverting, in case progress rollback, such as 90%->55%->100%
-    // m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
-    // m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
-    // m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(50));
-    // notifyProgress();
+    //Keep the original progress when reverting, in case progress rollback, such as 90%->55%->100%
+    m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kReverting);
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(50));
+    notifyProgress();
 }
 PhaseId CampaignPhaseRevert::proc(Message& msg)
 {
@@ -182,6 +186,9 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
         // request enter normal mode
         Log_Info(m_paraRef.log) << "UCMMRequester request system mode change --> normal";
         m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kNormal));
+        OtaPersistence::setReportFinalSucceedFlag(m_paraRef.persistence, true);
+        Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode.";
+
         // For OTA, should request reboot system by ourself
         const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
         if (shouldReboot) {
@@ -189,6 +196,8 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
             m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
         }
     }
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
+    notifyProgress();
     stsId = finishResult(false, !result, msg.getSeqId());
 
     return changeSts(stsId);
