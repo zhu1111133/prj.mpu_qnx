@@ -146,7 +146,9 @@ UInt64 FuncDownload::getFileSize(const String& filePath) {
         return 0;
     }
 
-    std::ifstream localFs(filePath.c_str(), std::ios::binary | std::ios::ate);
+    std::ifstream localFs;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    localFs.open(filePath.c_str(), std::ios::binary | std::ios::ate);
     
     if (!localFs.is_open()) {
         Log_Error(m_paraRef.log) << "Failed to open file for size query: " << filePath;
@@ -194,7 +196,7 @@ FuncId FuncDownload::diagFileResume(Message& msg)
     const Bool fileExistsFlag = fileExists(filePath);
 
     Bool fileSizeMatchFlag = false;
-    const UInt64 fileSizeInPersistence = OtaPersistence::getFileDownloadedSize(m_paraRef.persistence, fileSizeInPersistence);
+    const UInt64 fileSizeInPersistence = OtaPersistence::getFileDownloadedSize(m_paraRef.persistence, 0U);
 
     Log_Debug(m_paraRef.log) << "Resume Flag: " << resumeFlagSet << ", File Exists: " << fileExistsFlag << ", File Size: " << fileSizeInPersistence;
 
