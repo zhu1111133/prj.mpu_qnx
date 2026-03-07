@@ -69,27 +69,27 @@
 /* PRQA S 2427 ++ */
 /******************************************************************************/
 /* PRQA S 1800 ++ */
-#define SMP_1KB_LEN		     (1024)/**< sample send and recv data length*/
-#define SMP_4KB_LEN          (1024*4)/**< sample send and recv data length*/
+#define SMP_1KB_LEN		     (1024)/**< sample send and recv data length*/    /* PRQA S 1026 ++ */
+#define SMP_4KB_LEN          (1024*4)/**< sample send and recv data length*/  /* PRQA S 1026 ++ */
 /* PRQA S 2400 ++ */
 #define PAYLOAD_LENGTH       4
-#define SMP_TIMEOUT_VAL		 (1000)/**< sample recv timeout value*/
+#define SMP_TIMEOUT_VAL		 (1000)/**< sample recv timeout value*/ /* PRQA S 1026 ++ */
 #define SMP_SLEEP_1S		 (1u)/**< sample sleep 1s*/
-#define SMP_SLEEP_10S        (10u)/**< sample sleep 10s*/
+#define SMP_SLEEP_10S        (10u)/**< sample sleep 10s*/  /* PRQA S 1026 ++ */
 /* PRQA S 2313 ++ */
 /* PRQA S 2300 ++ */
-#define SMP_100CNT           (100u)/**< sample 100 counts*/
-#define SMP_CHAN_NUM         (2)/**< sample channel number*/
-#define SMP_THREAD_NUM_IPC   (2)/**< sample thread number*/
+#define SMP_100CNT           (100u)/**< sample 100 counts*/  /* PRQA S 1026 ++ */
+#define SMP_CHAN_NUM         (2)/**< sample channel number*/  /* PRQA S 1026 ++ */
+#define SMP_THREAD_NUM_IPC   (2)/**< sample thread number*/   /* PRQA S 1026 ++ */
 /* PRQA S 4102 ++ */
 /* PRQA S 2313 ++ */
 /* PRQA S 4102 ++ */
 /* PRQA S 2313 ++ */
 /* PRQA S 2300 ++ */
 #define SMP_THREAD_NUM_MAX   (2)/**< sample thread number*/
-#define SMP_ROLL_POS		 (4)/**< sample rolling count position*/
+#define SMP_ROLL_POS		 (4)/**< sample rolling count position*/ /* PRQA S 1026 ++ */
 #define SMP_CFG_FILE         "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"  // need to be checked 
-#define RES_TIMEOUT_VAL      (1000)/**< recv timeout value*/
+#define RES_TIMEOUT_VAL      (1000)/**< recv timeout value*/  /* PRQA S 1026 ++ */
 
 static std::atomic<std::uint8_t> g_reply_received{0};
 //Maximum Response buffer size
