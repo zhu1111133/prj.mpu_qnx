@@ -137,6 +137,8 @@ public:
     enum class SrcReqType : UInt8 {RID_DD03, RID_C001, RID_02A0_02};
     std::map<SeqId, SrcReqType> seqidToSrcReqMap{};
 
+    // Bool trySetBootChain(UInt8 bootChain) const;
+
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "DiagProvider"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724

@@ -23,6 +23,8 @@
 #include "message_Nissan.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
+// #include "bootchainprovider.hpp"
+// #include <unistd.h>
 
 namespace
 {
@@ -164,8 +166,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::kDiagUpgradeStartCallback, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diag_RID_C002_Res, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagSetActiveBootChain,
-                          std::bind(&DiagProvider::diagRid02A2SwitchAbBankRes, this, std::placeholders::_1));
+    // registerEventCallback(MsgId::kDiagSetActiveBootChain,
+    //                       std::bind(&DiagProvider::diagRid02A2SwitchAbBankRes, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diagRidFF06SelfCheckRes, this, std::placeholders::_1));
 }
@@ -991,11 +993,41 @@ Future<RID_02A2_SwitchAbBank_StartAck> DiagProvider::diagRid02A2SwitchAbBankStar
     Promise<RID_02A2_SwitchAbBank_StartAck> p;
     Future<RID_02A2_SwitchAbBank_StartAck> f = p.get_future();
 
-    auto msgPtr = std::make_unique<DiagSetActiveBootChainReq>(payload[0]);
-    const SeqId id = m_event.setMsgId(*msgPtr.get());
-    safeMapEmplace(id, std::move(p));
-    m_event.sendEvent(EventId::EventBootChainProvider, std::move(msgPtr));
-    Log_Debug(m_paraRef.log) << "m_event.sendEvent msgPtr DiagSetActiveBootChainReq";
+    // auto msgPtr = std::make_unique<DiagSetActiveBootChainReq>(payload[0]);
+    // const SeqId id = m_event.setMsgId(*msgPtr.get());
+    // safeMapEmplace(id, std::move(p));
+    // m_event.sendEvent(EventId::EventBootChainProvider, std::move(msgPtr));
+    // Log_Debug(m_paraRef.log) << "m_event.sendEvent msgPtr DiagSetActiveBootChainReq";
+
+    // Workaround solution for DFL_L42P_MPC4_2BOX_BL02V3 
+    // Must be updated to messsage-base later 
+    Log_Debug(m_paraRef.log) << "payload[0]: " << toString(payload[0]);
+    Bool setret = false;
+    // convert from Nissan input to Horizon input
+    UInt8 toSetValue = (payload[0] == 0x02 ? 0x01 : 0x00);
+    // setret = trySetBootChain(toSetValue);
+    char cmd[64];
+    snprintf(cmd, sizeof(cmd), "ota_tool -s %d", toSetValue);
+    Log_Info(m_paraRef.log) << "Try to set active boot chain: " << cmd;
+    int sysret = system(cmd);
+    Log_Error(m_paraRef.log) << "sysret: " << sysret;
+    setret = (sysret == 0)? true : false;
+    // sleep(5);
+
+    auto l_indicate = setret ? 
+        RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful : 
+        RID_02A2_SwitchAbBank_StartAck::IndicatesType::Failure;
+    auto l_bankNum = toSetValue == 0x00 ? 
+        RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA:
+        RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankB;
+
+    const RID_02A2_SwitchAbBank_StartAck l_diagRid02A2SwitchAbBankStartAck{l_indicate, l_bankNum};
+    p.set_value(l_diagRid02A2SwitchAbBankStartAck);
+    // p.set_value(RID_02A2_SwitchAbBank_StartAck{RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful,
+    //                                            RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA});
+    Log_Info(m_paraRef.log) << "diagRid02A2SwitchAbBankStart() done";
+    // Workaround end 
+
     return f;
 
 }
@@ -1136,6 +1168,16 @@ void DiagProvider::kDiagUpgradeStartCallback(const Message& msg)
     }
 }
 
+// // Workaround solution for DFL_L42P_MPC4_2BOX_BL02V3 
+// // Must be updated to messsage-base later 
+// Bool DiagProvider::trySetBootChain(UInt8 bootChain) const
+// {
+//     std::shared_ptr<BootChainProvider> prov =
+//         std::make_shared<BootChainProvider>(DiagProvider::m_paraRef, std::make_unique<Event>(EventId::EventBootChainProvider));
+
+//     prov->trySetBootChain(bootChain);
+// }
+// // Workaround end 
 
 }  // namespace otaclient
 }  // namespace bsw
