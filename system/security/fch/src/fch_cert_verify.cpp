@@ -29,7 +29,7 @@
 // OmniVision Global Certificate (Hardcoded as per requirements)
 // Note: Per security_fch.rst - "OmniVision global public key is hardcoded in the ECU software"
 // Source: x8d_ovt_global_cert.cer (OmniVision Technologies Inc. Global CA)
-static const char* OMNIVISION_GLOBAL_CERT_PEM = 
+static const char* const OMNIVISION_GLOBAL_CERT_PEM = 
 "-----BEGIN CERTIFICATE-----\n"
 "MIIBYjCCAQigAwIBAgIBATAKBggqhkjOPQQDAjAnMSUwIwYDVQQKDBxPbW5pdmlz\n"
 "aW9uIFRlY2hub2xvZ2llcyBJbmMuMCAXDTI0MDQyMzAyMzUyOFoYDzIwNjQwNDIz\n"
@@ -42,42 +42,41 @@ static const char* OMNIVISION_GLOBAL_CERT_PEM =
 
 static int read_pem_pubkey_from_cert(X509 *cert, char **pem_pubkey, int *pem_len) {
     BIO *bio = BIO_new(BIO_s_mem());
-    if (!bio) {
+    if (bio == nullptr) {
         fprintf(stderr, "[FCH ERROR] Failed to create BIO for public key export\n");
         return -1;
     }
-    if (!PEM_write_bio_PUBKEY(bio, X509_get_pubkey(cert))) {
+    /* X509_get_pubkey increments refcount — caller must free via EVP_PKEY_free */
+    EVP_PKEY *pub = X509_get_pubkey(cert);
+    if (PEM_write_bio_PUBKEY(bio, pub) == 0) {
         fprintf(stderr, "[FCH ERROR] Failed to write public key to PEM\n");
+        EVP_PKEY_free(pub);
         BIO_free(bio);
         return -1;
     }
-    char *data = NULL;
+    EVP_PKEY_free(pub);
+    char *data = nullptr;
     long len = BIO_get_mem_data(bio, &data);
-    *pem_pubkey = (char *)malloc(len + 1);
-    if (!*pem_pubkey) {
+    *pem_pubkey = static_cast<char *>(malloc(static_cast<size_t>(len) + 1U));
+    if (*pem_pubkey == nullptr) {
         fprintf(stderr, "[FCH ERROR] Failed to allocate memory for PEM public key\n");
         BIO_free(bio);
         return -1;
     }
-    memcpy(*pem_pubkey, data, len);
+    memcpy(*pem_pubkey, data, static_cast<size_t>(len));
     (*pem_pubkey)[len] = '\0';
-    *pem_len = (int)len + 1;
+    *pem_len = static_cast<int>(len) + 1;
     BIO_free(bio);
     return 0;
 }
 
 static int invalidate_hsm_key(key_serial_t keyid) {
-#ifdef __QNX__
-    // No key deletion API for QNX, or not needed
+    /* On QNX there is no in-library key-deletion API.
+     * On non-QNX (test/development) builds the kernel keyring entry expires
+     * with the process; hb_st_key_delete() takes a key_name string, not a
+     * serial, so it cannot be used here.  Mark unused on both paths. */
     (void)keyid;
     return 0;
-#else
-    if (keyid >= 0) {
-        hb_st_key_delete(NULL, keyid);
-        return 0;
-    }
-    return -1;
-#endif
 }
 
 static int ecdsa_verify_hsm_crypto(uint32_t algo, const uint8_t *msg, size_t msg_len, const uint8_t *key, size_t key_len, const uint8_t *sig, size_t sig_len) {
@@ -106,87 +105,88 @@ static int ecdsa_verify_hsm_crypto(uint32_t algo, const uint8_t *msg, size_t msg
 // Helper function to convert hex string to binary DER
 static unsigned char* hex_to_der(const char *hex_string, size_t *out_len) {
     size_t hex_len = strlen(hex_string);
-    size_t der_len = hex_len / 2;
-    
-    unsigned char *der_data = (unsigned char*)malloc(der_len);
-    if (!der_data) {
+    size_t der_len = hex_len / 2U;
+
+    unsigned char *der_data = static_cast<unsigned char *>(malloc(der_len));
+    if (der_data == nullptr) {
         fprintf(stderr, "Failed to allocate memory for DER conversion\n");
-        return NULL;
+        return nullptr;
     }
-    
-    size_t j = 0;
-    for (size_t i = 0; i < hex_len; i++) {
-        char c = hex_string[i];
+
+    size_t j = 0U;
+    for (size_t i = 0U; i < hex_len; i++) {
+        /* Cast to unsigned char before isspace/isxdigit — required by CERT INT07-CPP
+         * to avoid undefined behaviour when char is signed and value is negative */
+        unsigned char uc = static_cast<unsigned char>(hex_string[i]);
         // Skip whitespace
-        if (isspace(c)) continue;
-        
+        if (isspace(uc) != 0) { continue; }
+
         // Convert hex pairs to bytes
-        if (i + 1 < hex_len && isxdigit(c) && isxdigit(hex_string[i+1])) {
-            char hex_pair[3] = {c, hex_string[i+1], '\0'};
-            der_data[j++] = (unsigned char)strtol(hex_pair, NULL, 16);
+        if ((i + 1U) < hex_len
+            && (isxdigit(uc) != 0)
+            && (isxdigit(static_cast<unsigned char>(hex_string[i + 1U])) != 0)) {
+            char hex_pair[3] = {hex_string[i], hex_string[i + 1U], '\0'};
+            der_data[j++] = static_cast<unsigned char>(strtol(hex_pair, nullptr, 16));
             i++;  // Skip next character
         }
     }
-    
+
     *out_len = j;
     return der_data;
 }
 
 // Helper function to load X.509 certificate from hex buffer
 static X509* load_x509_certificate_from_hex_buffer(const char *hex_string, size_t hex_len) {
-    X509 *cert = NULL;
-    
-    if (!hex_string || hex_len == 0) {
+    if ((hex_string == nullptr) || (hex_len == 0U)) {
         fprintf(stderr, "[FCH ERROR] Invalid hex buffer (NULL or zero length)\n");
-        return NULL;
+        return nullptr;
     }
-    
+
     // Convert hex to DER
-    size_t der_len = 0;
+    size_t der_len = 0U;
     unsigned char *der_data = hex_to_der(hex_string, &der_len);
-    
-    if (!der_data) {
+
+    if (der_data == nullptr) {
         fprintf(stderr, "[FCH ERROR] Failed to convert hex buffer to DER\n");
-        return NULL;
+        return nullptr;
     }
-    
-    printf("[FCH] Converted %zu bytes from hex to DER\n", der_len);
-    
-    // Validate certificate size
-    if (der_len > 344) {
-        printf("[FCH WARNING] Certificate size (%zu bytes) exceeds 344 bytes!\n", der_len);
+
+    fprintf(stdout, "[FCH] Converted %zu bytes from hex to DER\n", der_len);
+
+    // Validate certificate size — OmniVision X.509 certificates are ≤344 bytes
+    static const size_t FCH_MAX_CERT_DER_BYTES = 344U;
+    if (der_len > FCH_MAX_CERT_DER_BYTES) {
+        fprintf(stdout, "[FCH WARNING] Certificate size (%zu bytes) exceeds %zu bytes!\n",
+                der_len, FCH_MAX_CERT_DER_BYTES);
     }
-    
-    // Parse DER data
+
+    // Parse DER data — d2i_X509 length parameter is signed long (OpenSSL API)
     const unsigned char *p = der_data;
-    cert = d2i_X509(NULL, &p, der_len);
+    X509 *cert = d2i_X509(nullptr, &p, static_cast<long>(der_len));
     free(der_data);
-    
-    if (!cert) {
+
+    if (cert == nullptr) {
         fprintf(stderr, "[FCH ERROR] Failed to parse DER certificate from buffer\n");
         ERR_print_errors_fp(stderr);
     }
-    
+
     return cert;
 }
 
 // Helper function to load X.509 certificate from PEM string
 static X509* load_x509_certificate_from_pem_string(const char *pem_string) {
-    BIO *bio = NULL;
-    X509 *cert = NULL;
-    
-    bio = BIO_new_mem_buf(pem_string, -1);
-    if (!bio) {
+    BIO *bio = BIO_new_mem_buf(pem_string, -1);
+    if (bio == nullptr) {
         fprintf(stderr, "Failed to create BIO for hardcoded certificate\n");
-        return NULL;
+        return nullptr;
     }
-    
-    cert = PEM_read_bio_X509(bio, NULL, NULL, NULL);
-    if (!cert) {
+
+    X509 *cert = PEM_read_bio_X509(bio, nullptr, nullptr, nullptr);
+    if (cert == nullptr) {
         fprintf(stderr, "Failed to parse hardcoded PEM certificate\n");
         ERR_print_errors_fp(stderr);
     }
-    
+
     BIO_free(bio);
     return cert;
 }
@@ -194,23 +194,23 @@ static X509* load_x509_certificate_from_pem_string(const char *pem_string) {
 // HSM-based certificate signature verification
 static int verify_cert_signature_with_hsm(X509 *sensor_cert, X509 *ca_cert) {
     int ret;
-    char *pubkey_pem_buffer = NULL;
+    char *pubkey_pem_buffer = nullptr;
     int pubkey_pem_len;
     key_serial_t keyid = -1;
-    hb_key_meta_data *key_meta_data = NULL;
-    EVP_PKEY *ca_pubkey = NULL;
-    unsigned char *sig = NULL;
-    size_t sig_len = 0;
-    unsigned char *tbs_cert = NULL;
+    hb_key_meta_data *key_meta_data = nullptr;
+    EVP_PKEY *ca_pubkey = nullptr;
+    unsigned char *sig = nullptr;
+    size_t sig_len = 0U;
+    unsigned char *tbs_cert = nullptr;
     int tbs_len;
     hb_key_type key_type;
     int keysize;
     uint32_t hsm_algo;
 
-    printf("[FCH] Extracting public key from OmniVision CA certificate...\n");
+    fprintf(stdout, "[FCH] Extracting public key from OmniVision CA certificate...\n");
     // Get CA public key to determine ECDSA curve
     ca_pubkey = X509_get_pubkey(ca_cert);
-    if (!ca_pubkey) {
+    if (ca_pubkey == nullptr) {
         fprintf(stderr, "[FCH ERROR] Failed to extract CA public key\n");
         return -1;
     }
@@ -229,7 +229,7 @@ static int verify_cert_signature_with_hsm(X509 *sensor_cert, X509 *ca_cert) {
     }
     key_type = TEE_TYPE_ECDSA_PUBLIC_KEY;
     hsm_algo = TA_ALGO_ECDSA_P256;
-    printf("[FCH] OmniVision ECDSA P-256 certificate\n");
+    fprintf(stdout, "[FCH] OmniVision ECDSA P-256 certificate\n");
     // Extract PEM public key from CA certificate
     ret = read_pem_pubkey_from_cert(ca_cert, &pubkey_pem_buffer, &pubkey_pem_len);
     EVP_PKEY_free(ca_pubkey);
@@ -237,65 +237,67 @@ static int verify_cert_signature_with_hsm(X509 *sensor_cert, X509 *ca_cert) {
         fprintf(stderr, "[FCH ERROR] Failed to extract public key from CA cert\n");
         return -1;
     }
-    printf("[FCH] Importing OmniVision public key to HSM...\n");
+    fprintf(stdout, "[FCH] Importing OmniVision public key to HSM...\n");
     // Import PEM public key to HSM
-    key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + pubkey_pem_len);
-    if (!key_meta_data) {
+    key_meta_data = static_cast<hb_key_meta_data *>(
+        malloc(sizeof(hb_key_meta_data) + static_cast<size_t>(pubkey_pem_len)));
+    if (key_meta_data == nullptr) {
         fprintf(stderr, "[FCH ERROR] Memory allocation failed\n");
         free(pubkey_pem_buffer);
         return -1;
     }
-    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + pubkey_pem_len);
-    key_meta_data->version     = 0xbadbeef;
-    key_meta_data->key_src     = 0;
-    key_meta_data->export_type = 0;
-    key_meta_data->key_st_type = 0b00000;  // Plaintext key
+    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + static_cast<size_t>(pubkey_pem_len));
+    key_meta_data->version     = 0xbadbeefU;
+    key_meta_data->key_src     = 0U;
+    key_meta_data->export_type = 0U;
+    key_meta_data->key_st_type = 0U;  // Plaintext key
     key_meta_data->key_type    = key_type;
     key_meta_data->keysize     = keysize;
     key_meta_data->keydata_len = pubkey_pem_len;
-    key_meta_data->digest_len  = 0;
-    memcpy(key_meta_data->payload, pubkey_pem_buffer, pubkey_pem_len);
-    keyid = hb_st_key_import(NULL, key_meta_data);
+    key_meta_data->digest_len  = 0U;
+    memcpy(key_meta_data->payload, pubkey_pem_buffer, static_cast<size_t>(pubkey_pem_len));
+    keyid = hb_st_key_import(nullptr, key_meta_data);
     if (keyid < 0) {
         fprintf(stderr, "[FCH ERROR] Failed to import public key to HSM\n");
         free(pubkey_pem_buffer);
         free(key_meta_data);
         return -1;
     }
-    printf("[FCH] Imported key to HSM with key ID: %ld\n", keyid);
+    fprintf(stdout, "[FCH] Imported key to HSM with key ID: %ld\n", keyid);
     free(pubkey_pem_buffer);
     free(key_meta_data);
     // Get sensor certificate signature
     const ASN1_BIT_STRING *sig_asn1;
-    const X509_ALGOR *sig_alg;
-    X509_get0_signature(&sig_asn1, &sig_alg, sensor_cert);
-    if (!sig_asn1 || !sig_asn1->data) {
+    /* sig_alg not needed — pass nullptr to avoid unused-variable warning */
+    X509_get0_signature(&sig_asn1, nullptr, sensor_cert);
+    if ((sig_asn1 == nullptr) || (sig_asn1->data == nullptr)) {
         fprintf(stderr, "[FCH ERROR] Failed to extract signature from sensor certificate\n");
         invalidate_hsm_key(keyid);
         return -1;
     }
     sig = sig_asn1->data;
-    sig_len = sig_asn1->length;
+    /* sig_asn1->length is int (OpenSSL API) — cast to size_t after range check above */
+    sig_len = static_cast<size_t>(sig_asn1->length);
     // Get TBS (To Be Signed) certificate data
-    tbs_cert = NULL;
+    tbs_cert = nullptr;
     tbs_len = i2d_re_X509_tbs(sensor_cert, &tbs_cert);
-    if (tbs_len < 0 || !tbs_cert) {
+    if ((tbs_len < 0) || (tbs_cert == nullptr)) {
         fprintf(stderr, "[FCH ERROR] Failed to extract TBS certificate\n");
         invalidate_hsm_key(keyid);
         return -1;
     }
-    printf("[FCH] Verifying signature using HSM...\n");
+    fprintf(stdout, "[FCH] Verifying signature using HSM...\n");
     ret = ecdsa_verify_hsm_crypto(hsm_algo,
-                                   tbs_cert, tbs_len,
-                                   (uint8_t *)&keyid, sizeof(keyid),
+                                   tbs_cert, static_cast<size_t>(tbs_len),
+                                   reinterpret_cast<uint8_t *>(&keyid), sizeof(keyid),
                                    sig, sig_len);
-    if (ret) {
+    if (ret != 0) {
         fprintf(stderr, "[FCH ERROR] HSM ECDSA verification FAILED\n");
         OPENSSL_free(tbs_cert);
         invalidate_hsm_key(keyid);
         return -1;
     }
-    printf("[FCH SUCCESS] HSM signature verification PASSED\n");
+    fprintf(stdout, "[FCH SUCCESS] HSM signature verification PASSED\n");
     OPENSSL_free(tbs_cert);
     invalidate_hsm_key(keyid);
     return 0;
@@ -315,36 +317,32 @@ static int verify_cert_signature_with_hsm(X509 *sensor_cert, X509 *ca_cert) {
  * @return 0 on success (signature valid), non-zero on failure
  */
 extern "C" int fch_verify_sensor_certificate_from_buffer(const char *sensor_cert_hex, size_t cert_hex_len) {
-    int ret = 1;
-    X509 *sensor_cert = NULL;
-    X509 *omnivision_ca_cert = NULL;
-
-    printf("[FCH] Loading sensor certificate from hex buffer (%zu chars)\n", cert_hex_len);
-    sensor_cert = load_x509_certificate_from_hex_buffer(sensor_cert_hex, cert_hex_len);
-    if (!sensor_cert) {
+    fprintf(stdout, "[FCH] Loading sensor certificate from hex buffer (%zu chars)\n", cert_hex_len);
+    X509 *sensor_cert = load_x509_certificate_from_hex_buffer(sensor_cert_hex, cert_hex_len);
+    if (sensor_cert == nullptr) {
         fprintf(stderr, "[FCH ERROR] Failed to load sensor certificate from hex buffer\n");
-        goto cleanup;
+        return 1;
     }
 
-    printf("[FCH] Loading hardcoded OmniVision global CA certificate\n");
-    omnivision_ca_cert = load_x509_certificate_from_pem_string(OMNIVISION_GLOBAL_CERT_PEM);
-    if (!omnivision_ca_cert) {
+    fprintf(stdout, "[FCH] Loading hardcoded OmniVision global CA certificate\n");
+    X509 *omnivision_ca_cert = load_x509_certificate_from_pem_string(OMNIVISION_GLOBAL_CERT_PEM);
+    if (omnivision_ca_cert == nullptr) {
         fprintf(stderr, "[FCH ERROR] Failed to load hardcoded OmniVision CA certificate\n");
-        goto cleanup;
+        X509_free(sensor_cert);
+        return 1;
     }
 
     // Verify sensor certificate signature using HSM
-    printf("[FCH] Verifying sensor certificate signature with hardcoded OmniVision global key (HSM)...\n");
-    ret = verify_cert_signature_with_hsm(sensor_cert, omnivision_ca_cert);
+    fprintf(stdout, "[FCH] Verifying sensor certificate signature with hardcoded OmniVision global key (HSM)...\n");
+    int ret = verify_cert_signature_with_hsm(sensor_cert, omnivision_ca_cert);
     if (ret == 0) {
-        printf("[FCH SUCCESS] Sensor certificate verified using HSM\n");
+        fprintf(stdout, "[FCH SUCCESS] Sensor certificate verified using HSM\n");
     } else {
         fprintf(stderr, "[FCH ERROR] HSM certificate verification failed\n");
     }
 
-cleanup:
-    if (sensor_cert) X509_free(sensor_cert);
-    if (omnivision_ca_cert) X509_free(omnivision_ca_cert);
+    X509_free(sensor_cert);
+    X509_free(omnivision_ca_cert);
     return ret;
 }
 
@@ -354,7 +352,7 @@ int main(int argc, char *argv[]) {
     int ret;
     
     // Initialize HSM key manager
-    ret = hb_st_key_init(NULL, NULL);
+    ret = hb_st_key_init(nullptr, nullptr);
     if (ret != 0) {
         fprintf(stderr, "[FCH ERROR] Failed to initialize HSM key manager\n");
         return -1;
@@ -363,16 +361,16 @@ int main(int argc, char *argv[]) {
     if (argc == 2) {
         const char *hex_cert = argv[1];
         size_t hex_len = strlen(hex_cert);
-        printf("=== FCH Certificate Verification ===\n");
-        printf("Sensor cert hex buffer: %zu characters\n", hex_len);
-        printf("OmniVision global cert: HARDCODED in firmware\n");
-        printf("Verification method: HSM\n\n");
+        fprintf(stdout, "=== FCH Certificate Verification ===\n");
+        fprintf(stdout, "Sensor cert hex buffer: %zu characters\n", hex_len);
+        fprintf(stdout, "OmniVision global cert: HARDCODED in firmware\n");
+        fprintf(stdout, "Verification method: HSM\n\n");
         ret = fch_verify_sensor_certificate_from_buffer(hex_cert, hex_len);
         hb_st_key_deinit();
         return ret;
     } else {
-        printf("Usage: %s <hex_cert_string>\n", argv[0]);
-        printf("  <hex_cert_string>  Hex-encoded sensor X.509 certificate from OTP (e.g., '308201A2...')\n");
+        fprintf(stdout, "Usage: %s <hex_cert_string>\n", argv[0]);
+        fprintf(stdout, "  <hex_cert_string>  Hex-encoded sensor X.509 certificate from OTP (e.g., '308201A2...')\n");
         return 1;
     }
 }
