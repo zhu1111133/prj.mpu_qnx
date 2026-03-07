@@ -900,25 +900,14 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
     Log_Debug(m_paraRef.log) << "diagRid02A0FotaStatusStart()";
     Log_Debug(m_paraRef.log) << "payload: " << toString(payload);
 
-    RID_02A0_FotaStatus_StartAck::FotaStatusType status = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(payload[0]);
+    RID_02A0_FotaStatus_StartAck::FotaStatusChangeType changeRequest = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusChangeType>(payload[0]);
 
-    switch (status) {
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::CopyingInProgress: {
-            Log_Info(m_paraRef.log) << "case CopyingInProgress";
-            m_DiagProviderFOTAStatus = static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(status);
-            Promise<RID_02A0_FotaStatus_StartAck> p;
-            Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
-            
-            auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
-            const SeqId id = m_event.setMsgId(*msgPtr.get());
-            seqidToSrcReqMap[id] = SrcReqType::RID_02A0_02;
-            safeMapEmplace(id, std::move(p));
-            m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-            Log_Debug(m_paraRef.log) << "m_event.sendEvent msgPtr DiagUpgradeStartReq";
-            return f;
-        }
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ActivationComplete: {
-            m_DiagProviderFOTAStatus = static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(status);
+    switch (changeRequest) 
+    {
+        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::BackToIdle: 
+        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::CancelFOTASequence: 
+        {
+            m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
             Log_Info(m_paraRef.log) << "Trigger ....";
             // msgPtr =  std::make_unique<....>();
 
@@ -930,21 +919,30 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
                                                      static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
             return f;
         }
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::InstallationInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::VehicleConditionCheckInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ReadyForActivation:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::SwitchInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::RebootInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ComponentVersionCheckInpPogress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ConfigurationInstallInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ErrorDetected:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::CancelInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::UpdateErrorDetected:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::RollBackInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::RollbackComplete:{
-            m_DiagProviderFOTAStatus = static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(status);
-            Log_Warn(m_paraRef.log) << "No specified logic for this status";
+        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromInstallationInProgress: 
+        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromIdle: 
+        {
+            Log_Info(m_paraRef.log) << "case CopyingInProgress";
+            m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress;
+            Promise<RID_02A0_FotaStatus_StartAck> p;
+            Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+            
+            auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+            const SeqId id = m_event.setMsgId(*msgPtr.get());
+            seqidToSrcReqMap[id] = SrcReqType::RID_02A0_02;
+            safeMapEmplace(id, std::move(p));
+            m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+            Log_Debug(m_paraRef.log) << "m_event.sendEvent msgPtr DiagUpgradeStartReq";
+            return f;
+        }
+        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToActivationComplete: 
+        {
+            m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kActivationComplete;
+            Log_Info(m_paraRef.log) << "Trigger ....";
+            // msgPtr =  std::make_unique<....>();
+
+            // dummy set_value 
+            // will be replaced when real msgPtr later 
             Promise<RID_02A0_FotaStatus_StartAck> p;
             Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
             p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
