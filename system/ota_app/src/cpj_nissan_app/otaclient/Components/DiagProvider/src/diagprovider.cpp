@@ -1133,7 +1133,14 @@ void DiagProvider::safeMapErase(SeqId seqId)
 
 UInt8 DiagProvider::getInstallProgress() const
 {
-    return m_installProgress;
+    if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kIdle)
+    {
+        return 0;
+    }
+    else
+    {
+        return m_installProgress;
+    }
 }
 
 void DiagProvider::kDiagUpgradeStartCallback(const Message& msg)
