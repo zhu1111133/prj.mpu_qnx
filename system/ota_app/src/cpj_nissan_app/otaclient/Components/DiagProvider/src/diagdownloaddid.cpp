@@ -352,13 +352,39 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         break;
     }
     case DID_F0A2_FLASH_MEMORY_BANK_NUMBER: {
-        Log_Info(m_paraRef.log) << "F0A2 dummy logic";
+        Log_Info(m_paraRef.log) << "Read F0A2";
 
         DID_F0A2_FlashMemoryBankNumberReadAck l_DID_F0A2_FlashMemoryBankNumberReadAck{};
-        Vector<UInt8> data{l_DID_F0A2_FlashMemoryBankNumberReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        
+        // Vector<UInt8> data{l_DID_F0A2_FlashMemoryBankNumberReadAck.getPayload()};
+        Vector<UInt8> data{};
+        if (m_providerPtr) {
+            const DiagGetActiveBootChainOutput out = m_providerPtr->diagGetActiveBootChainReq().get();
+            if (!out.bootchain.empty()) {
+                if (out.bootchain == "A") {
+                    Log_Debug(m_paraRef.log) << "out.bootchain A";
+                    data.push_back(DID_F0A2_BANK_A); /*PRQA S 3715 EOF*/
+                    operationOutput.responseData.assign(data.begin(), data.end());
+                    promise.set_value(operationOutput);
+                }
+                else if (out.bootchain == "B") {
+                    Log_Debug(m_paraRef.log) << "out.bootchain B";
+                    data.push_back(DID_F0A2_BANK_B);
+                    operationOutput.responseData.assign(data.begin(), data.end());
+                    promise.set_value(operationOutput);
+                }
+                else {
+                    Log_Error(m_paraRef.log) << "can't get active bootchain";
+                    promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+                }
+            }
+            else {
+                Log_Error(m_paraRef.log) << "get current active bootchain error";
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            }
+        }
+        else {
+            Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+        }
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }

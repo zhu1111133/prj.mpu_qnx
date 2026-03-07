@@ -23,6 +23,8 @@
 #include "message_Nissan.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
+// #include "bootchainprovider.hpp"
+// #include <unistd.h>
 
 namespace
 {
@@ -164,7 +166,7 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::kDiagUpgradeStartCallback, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diag_RID_C002_Res, this, std::placeholders::_1));
-    // registerEventCallback(MsgId::kDiagUpgradeStart,
+    // registerEventCallback(MsgId::kDiagSetActiveBootChain,
     //                       std::bind(&DiagProvider::diagRid02A2SwitchAbBankRes, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diagRidFF06SelfCheckRes, this, std::placeholders::_1));
@@ -889,25 +891,14 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
     Log_Debug(m_paraRef.log) << "diagRid02A0FotaStatusStart()";
     Log_Debug(m_paraRef.log) << "payload: " << toString(payload);
 
-    RID_02A0_FotaStatus_StartAck::FotaStatusType status = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(payload[0]);
+    RID_02A0_FotaStatus_StartAck::FotaStatusChangeType changeRequest = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusChangeType>(payload[0]);
 
-    switch (status) {
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::CopyingInProgress: {
-            Log_Info(m_paraRef.log) << "case CopyingInProgress";
-            m_DiagProviderFOTAStatus = static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(status);
-            Promise<RID_02A0_FotaStatus_StartAck> p;
-            Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
-            
-            auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
-            const SeqId id = m_event.setMsgId(*msgPtr.get());
-            seqidToSrcReqMap[id] = SrcReqType::RID_02A0_02;
-            safeMapEmplace(id, std::move(p));
-            m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-            Log_Debug(m_paraRef.log) << "m_event.sendEvent msgPtr DiagUpgradeStartReq";
-            return f;
-        }
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ActivationComplete: {
-            m_DiagProviderFOTAStatus = static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(status);
+    switch (changeRequest) 
+    {
+        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::BackToIdle: 
+        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::CancelFOTASequence: 
+        {
+            m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
             Log_Info(m_paraRef.log) << "Trigger ....";
             // msgPtr =  std::make_unique<....>();
 
@@ -919,21 +910,30 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
                                                      static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
             return f;
         }
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::InstallationInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::VehicleConditionCheckInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ReadyForActivation:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::SwitchInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::RebootInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ComponentVersionCheckInpPogress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ConfigurationInstallInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::ErrorDetected:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::CancelInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::UpdateErrorDetected:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::RollBackInProgress:
-        case RID_02A0_FotaStatus_StartAck::FotaStatusType::RollbackComplete:{
-            m_DiagProviderFOTAStatus = static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(status);
-            Log_Warn(m_paraRef.log) << "No specified logic for this status";
+        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromInstallationInProgress: 
+        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromIdle: 
+        {
+            Log_Info(m_paraRef.log) << "case CopyingInProgress";
+            m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress;
+            Promise<RID_02A0_FotaStatus_StartAck> p;
+            Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+            
+            auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+            const SeqId id = m_event.setMsgId(*msgPtr.get());
+            seqidToSrcReqMap[id] = SrcReqType::RID_02A0_02;
+            safeMapEmplace(id, std::move(p));
+            m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+            Log_Debug(m_paraRef.log) << "m_event.sendEvent msgPtr DiagUpgradeStartReq";
+            return f;
+        }
+        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToActivationComplete: 
+        {
+            m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kActivationComplete;
+            Log_Info(m_paraRef.log) << "Trigger ....";
+            // msgPtr =  std::make_unique<....>();
+
+            // dummy set_value 
+            // will be replaced when real msgPtr later 
             Promise<RID_02A0_FotaStatus_StartAck> p;
             Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
             p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
@@ -982,35 +982,82 @@ Future<RID_02A2_SwitchAbBank_StartAck> DiagProvider::diagRid02A2SwitchAbBankStar
     Promise<RID_02A2_SwitchAbBank_StartAck> p;
     Future<RID_02A2_SwitchAbBank_StartAck> f = p.get_future();
 
-    // do something here then wait() 
-    // f.wait();
+    // auto msgPtr = std::make_unique<DiagSetActiveBootChainReq>(payload[0]);
+    // const SeqId id = m_event.setMsgId(*msgPtr.get());
+    // safeMapEmplace(id, std::move(p));
+    // m_event.sendEvent(EventId::EventBootChainProvider, std::move(msgPtr));
+    // Log_Debug(m_paraRef.log) << "m_event.sendEvent msgPtr DiagSetActiveBootChainReq";
 
-    // dummy set_value to ignore wait()
-    p.set_value(RID_02A2_SwitchAbBank_StartAck{RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful,
-                                               RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA});
+    // Workaround solution for DFL_L42P_MPC4_2BOX_BL02V3 
+    // Must be updated to messsage-base later 
+    Log_Debug(m_paraRef.log) << "payload[0]: " << toString(payload[0]);
+    Bool setret = false;
+    // convert from Nissan input to Horizon input
+    UInt8 toSetValue = (payload[0] == 0x02 ? 0x01 : 0x00);
+    // setret = trySetBootChain(toSetValue);
+    char cmd[64];
+    snprintf(cmd, sizeof(cmd), "ota_tool -s %d", toSetValue);
+    Log_Info(m_paraRef.log) << "Try to set active boot chain: " << cmd;
+    int sysret = system(cmd);
+    Log_Error(m_paraRef.log) << "sysret: " << sysret;
+    setret = (sysret == 0)? true : false;
+    // sleep(5);
+
+    auto l_indicate = setret ? 
+        RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful : 
+        RID_02A2_SwitchAbBank_StartAck::IndicatesType::Failure;
+    auto l_bankNum = toSetValue == 0x00 ? 
+        RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA:
+        RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankB;
+
+    const RID_02A2_SwitchAbBank_StartAck l_diagRid02A2SwitchAbBankStartAck{l_indicate, l_bankNum};
+    p.set_value(l_diagRid02A2SwitchAbBankStartAck);
+    // p.set_value(RID_02A2_SwitchAbBank_StartAck{RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful,
+    //                                            RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA});
+    Log_Info(m_paraRef.log) << "diagRid02A2SwitchAbBankStart() done";
+    // Workaround end 
 
     return f;
+
 }
 
-void DiagProvider::diagRid02A2SwitchAbBankRes(const Message& msg)
+void DiagProvider::diagRid02A2SwitchAbBankRes(Message& msg)
 {
+    Log_Debug(m_paraRef.log) << "diagRid02A2SwitchAbBankRes()";
     STUB;
-    // initialize status and progress of installing
-    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
-    m_installProgress = 0;
-    const RID_02A2_SwitchAbBank_StartAck l_diagRid02A2SwitchAbBankStartAck{RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful,
-                                                                           RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA};
-    auto pr = safeMapAt(msg.getSeqId());
-    auto* p = &ara::core::get<ara::core::Promise<RID_02A2_SwitchAbBank_StartAck, ara::core::ErrorCode>>(pr);  
 
-    if (nullptr != p) {
-        p->set_value(l_diagRid02A2SwitchAbBankStartAck);
-        safeMapErase(msg.getSeqId());
-        Log_Info(m_paraRef.log) << "diagRid02A2SwitchAbBankRes() done";
+    if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const DiagSetActiveBootChainRes* const diagSetActiveBootChainRes = dynamic_cast<DiagSetActiveBootChainRes*>(&msg);
+        if (diagSetActiveBootChainRes != nullptr) {
+
+            auto l_indicate = diagSetActiveBootChainRes->getResult() ? 
+                RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful : 
+                RID_02A2_SwitchAbBank_StartAck::IndicatesType::Failure;
+            auto l_bankNum = diagSetActiveBootChainRes->getActiveBank() == 0x00 ? 
+                RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA : 
+                RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankB;
+            const RID_02A2_SwitchAbBank_StartAck l_diagRid02A2SwitchAbBankStartAck{l_indicate, l_bankNum};
+            auto pr = safeMapAt(msg.getSeqId());
+            auto* p = &ara::core::get<ara::core::Promise<RID_02A2_SwitchAbBank_StartAck, ara::core::ErrorCode>>(pr);  
+
+            if (nullptr != p) {
+                p->set_value(l_diagRid02A2SwitchAbBankStartAck);
+                safeMapErase(msg.getSeqId());
+                Log_Info(m_paraRef.log) << "diagRid02A2SwitchAbBankRes() done";
+            }
+            else {
+                Log_Error(m_paraRef.log) << "Promise error";
+            }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagSetActiveBootChainRes msg";
+        }
     }
     else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
+        Log_Error(m_paraRef.log) << "msg error";
     }
+
 }
 
 Future<RID_FF06_SelfCheck_StartAck> DiagProvider::diagRidFF06SelfCheckStart(const Vector<UInt8>& payload)
@@ -1075,7 +1122,14 @@ void DiagProvider::safeMapErase(SeqId seqId)
 
 UInt8 DiagProvider::getInstallProgress() const
 {
-    return m_installProgress;
+    if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kIdle)
+    {
+        return 0;
+    }
+    else
+    {
+        return m_installProgress;
+    }
 }
 
 void DiagProvider::kDiagUpgradeStartCallback(const Message& msg)
@@ -1110,6 +1164,16 @@ void DiagProvider::kDiagUpgradeStartCallback(const Message& msg)
     }
 }
 
+// // Workaround solution for DFL_L42P_MPC4_2BOX_BL02V3 
+// // Must be updated to messsage-base later 
+// Bool DiagProvider::trySetBootChain(UInt8 bootChain) const
+// {
+//     std::shared_ptr<BootChainProvider> prov =
+//         std::make_shared<BootChainProvider>(DiagProvider::m_paraRef, std::make_unique<Event>(EventId::EventBootChainProvider));
+
+//     prov->trySetBootChain(bootChain);
+// }
+// // Workaround end 
 
 }  // namespace otaclient
 }  // namespace bsw
