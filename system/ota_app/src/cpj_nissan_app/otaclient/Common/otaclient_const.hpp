@@ -63,6 +63,11 @@ static constexpr UInt8 DID_F0A0_SIZE = 1;
 static constexpr UInt8 DID_F0A1_SIZE = 18;
 static constexpr UInt8 DID_F0A2_SIZE = 1;
 static constexpr UInt16 DID_FD01_SIZE = 256;
+
+// Value tables
+constexpr UInt8 DID_F0A2_BANK_A = 0x01;
+constexpr UInt8 DID_F0A2_BANK_B = 0x02;
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
