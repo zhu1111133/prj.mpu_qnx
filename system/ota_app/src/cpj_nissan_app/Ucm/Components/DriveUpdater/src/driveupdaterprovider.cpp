@@ -138,15 +138,16 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
                         resCode = swupdate::com::ErrorCode::SetNextBootChainFailed;
                     }
                     else {
-                        ret = m_driveUpdate.setNextBootChain(DriveUpdate::BootChainType::kSetInactive);
-                        if (ret) {
-                            Log_Info(m_paraRef.log) << "set next boot chain succeed";
-                            m_driveUpdate.storeDeployChain();
-                        }
-                        else {
-                            Log_Error(m_paraRef.log) << "set next boot chain failed";
-                            resCode = swupdate::com::ErrorCode::SetNextBootChainFailed;
-                        }
+                        // ret = m_driveUpdate.setNextBootChain(DriveUpdate::BootChainType::kSetInactive);
+                        Log_Debug(m_paraRef.log) << "Ignored setNextBootChain()";
+                        // if (ret) {
+                        //     Log_Info(m_paraRef.log) << "set next boot chain succeed";
+                        //     m_driveUpdate.storeDeployChain();
+                        // }
+                        // else {
+                        //     Log_Error(m_paraRef.log) << "set next boot chain failed";
+                        //     resCode = swupdate::com::ErrorCode::SetNextBootChainFailed;
+                        // }
                     }
                 }
                 else {
