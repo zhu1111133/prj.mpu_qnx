@@ -46,8 +46,26 @@ copy_rpu_bin () {
     SOURCE_RPU_SBL_BIN="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_sbl.bin"
     SOURCE_RPU_SBL_PKG="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/sbl.pkg"
 
-    SOURCE_STATIC_BIN="${ROOT_RPU_BIN_PATH}/NOR_static_config.bin"
-    TARGET_STATIC_BIN="${PF_SDK_ROOT}/hbbin/mcubin/NOR_static_config.img"
+    SOURCE_STATIC_BIN_1B="${ROOT_RPU_BIN_PATH}/static_config_1b.bin"
+    TARGET_STATIC_BIN_1B="${PF_SDK_ROOT}/hbbin/static_config/static_config_1b.bin"
+
+    SOURCE_STATIC_BIN_2B="${ROOT_RPU_BIN_PATH}/static_config_2b.bin"
+    TARGET_STATIC_BIN_2B="${PF_SDK_ROOT}/hbbin/static_config/static_config_2b.bin"  
+
+    SOURCE_STATIC_BIN_1BB_B2="${ROOT_RPU_BIN_PATH}/static_config_1bb_b2.bin"
+    TARGET_STATIC_BIN_1BB_B2="${PF_SDK_ROOT}/hbbin/static_config/static_config_1bb_b2.bin"
+
+    SOURCE_STATIC_BIN_2B_B1="${ROOT_RPU_BIN_PATH}/static_config_2b_b1.bin"
+    TARGET_STATIC_BIN_2B_B1="${PF_SDK_ROOT}/hbbin/static_config/static_config_2b_b1.bin"  
+
+    SOURCE_STATIC_BIN_2BB_B2="${ROOT_RPU_BIN_PATH}/static_config_2bb_b2.bin"
+    TARGET_STATIC_BIN_2BB_B2="${PF_SDK_ROOT}/hbbin/static_config/static_config_2bb_b2.bin"     
+
+    SOURCE_STATIC_BIN_2BB_B2_SVC="${ROOT_RPU_BIN_PATH}/static_config_2bb_b2_svc.bin"
+    TARGET_STATIC_BIN_2BB_B2_SVC="${PF_SDK_ROOT}/hbbin/static_config/static_config_2bb_b2_svc.bin"
+
+    SOURCE_STATIC_BIN_2BB_B1_SVC="${ROOT_RPU_BIN_PATH}/static_config_2bb_b1_svc.bin"
+    TARGET_STATIC_BIN_2BB_B1_SVC="${PF_SDK_ROOT}/hbbin/static_config/static_config_2bb_b1_svc.bin"          
 
     TARGET_RPU_APP_BIN_1B=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_1B_B0_V1.0.bin
     TARGET_RPU_APP_BIN_2B=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2B_B0_V1.0.bin
@@ -75,7 +93,16 @@ copy_rpu_bin () {
     copy_bin ${SOURCE_RPU_APP_BIN_2B} ${TARGET_RPU_APP_BIN_2B}
     copy_bin ${SOURCE_RPU_APP_BIN_2B} ${TARGET_CUST_APP_BIN_2B}
 
-    copy_bin ${SOURCE_STATIC_BIN} ${TARGET_STATIC_BIN}
+    copy_bin ${SOURCE_STATIC_BIN_1B} ${TARGET_STATIC_BIN_1B}
+    copy_bin ${SOURCE_STATIC_BIN_2B} ${TARGET_STATIC_BIN_2B}
+
+    copy_bin ${SOURCE_STATIC_BIN_1BB_B2} ${TARGET_STATIC_BIN_1BB_B2}
+    copy_bin ${SOURCE_STATIC_BIN_2BB_B2} ${TARGET_STATIC_BIN_2BB_B2}    
+
+    copy_bin ${SOURCE_STATIC_BIN_2BB_B1_SVC} ${TARGET_STATIC_BIN_2BB_B1_SVC}
+    copy_bin ${SOURCE_STATIC_BIN_2BB_B2_SVC} ${TARGET_STATIC_BIN_2BB_B2_SVC}
+
+    copy_bin ${SOURCE_STATIC_BIN_2B_B1} ${TARGET_STATIC_BIN_2B_B1}
 
     if [ "$CUSTOMER" = "ppj_fvg4" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}

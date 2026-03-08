@@ -59,7 +59,7 @@ function mk_misc
 
 function mk_static_bin
 {
-	cpfiles ${SRC_HBBIN_DIR}/mcubin/NOR_static_config.img ${TARGET_DEPLOY_DIR}/static_config/
+	cpfiles ${SRC_HBBIN_DIR}/static_config/ ${TARGET_DEPLOY_DIR}/
 }
 
 function mk_acore_cfg
