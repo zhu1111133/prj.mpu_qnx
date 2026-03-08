@@ -290,6 +290,7 @@ namespace Executable
 	}
 } // namespace Executable
 
+#ifndef UNIT_TEST
 int main(int argc, char *argv[])
 {
 
@@ -350,3 +351,5 @@ int main(int argc, char *argv[])
 
 	return EXIT_SUCCESS;
 }
+
+#endif // UNIT_TEST
