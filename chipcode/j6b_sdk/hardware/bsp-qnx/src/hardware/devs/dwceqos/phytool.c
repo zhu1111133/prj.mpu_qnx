@@ -13,9 +13,7 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 	if (strcmp(ifd->ifd_name, ifp->if_xname) != 0)
 		return EINVAL;
 
-#ifndef DV_TEST
 	uint64_t ipackets = 0;
-#endif	
 
 	int ret = 0;
 
@@ -27,10 +25,14 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 		case DWCEQOS_CMD_TESTMODE5:
 			ret = tja11xx_enable_test_mode(sc, ifd->ifd_cmd - DWCEQOS_CMD_TESTMODE1 + 1);
 			break;
+		case DWCEQOS_CMD_TESTMODE6_1120:
+		case DWCEQOS_CMD_TESTMODE7_1120:
+			ret = tja11xx_enable_test_mode(sc, ifd->ifd_cmd - DWCEQOS_CMD_TESTMODE1_1120 + 1);
+			break;
 		case DWCEQOS_CMD_EXITTESTMODE:
 			ret = tja11xx_disable_test_mode(sc);
 			break;
-#else
+#endif
 		case DWCEQOS_CMD_LINKSTATUS:
 			ret = tja11xx_get_link_status(sc, ifd);
 			break;
@@ -72,7 +74,6 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 			ipackets = ifp->if_get_counter(ifp, IFCOUNTER_IQDROPS);
 			ret = copyout(&ipackets, ifd->ifd_data, sizeof(ipackets));
 			break;
-#endif			
 		default:
 			ret = EOPNOTSUPP;
 			break;

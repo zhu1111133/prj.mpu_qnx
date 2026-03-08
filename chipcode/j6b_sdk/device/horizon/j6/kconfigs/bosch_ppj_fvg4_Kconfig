@@ -22,6 +22,8 @@ endmenu
 
 source "boschadpter/packages/secmanager/Kconfig"
 
+source "boschadpter/packages/emmcdvtestapp/Kconfig"
+
 menu "dbg"
 
 config HB_COMP_DBG

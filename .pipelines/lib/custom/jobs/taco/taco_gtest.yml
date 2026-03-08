@@ -50,7 +50,8 @@ steps:
       tools/taco_mpu/src/taco_mpu/scripts/taco.sh gtest \
         --test-selection ${{ coalesce(replace(parameters.VARIANT.taco.test_selection, '\', '/'), '""') }} \
         --test-suite ${{ coalesce(replace(parameters.VARIANT.taco.test_suite, '\', '/'), '""') }} \
-        --preset ${{ parameters.VARIANT.taco.gtest.preset }}
+        --preset ${{ parameters.VARIANT.taco.gtest.preset }} \
+        --test-object-version ${{ parameters.VARIANT.name }}
     displayName: Run Taco gTest for ${{ parameters.VARIANT.taco.variant }}
     target: ${{ parameters.VARIANT.taco.docker_image }}
     env:

@@ -34,6 +34,19 @@ steps:
 - ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
   - template: ${{ parameters.VARIANT.build.setup_env }}
 
+
+- ${{ if eq(parameters.VARIANT.build.smt, true) }}:
+  - bash: |
+      echo "Applying SDK patch for variant: ${{ parameters.VARIANT.name }}"
+      git apply --directory=chipcode/j6b_sdk chipcode/j6b_sdk/boschadpter/packages/emmcdvtestapp/patches/supplier_memory_changes.patch --whitespace=nowarn
+      echo "Patch applied successfully."
+    displayName: "Apply PDM Patch"
+  - bash: |
+      echo "Patch verification: Checking modified files..."
+      git status --short
+    displayName: "Verify Patch Applied"
+
+
 - bash: |
     set -exo pipefail
     DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')

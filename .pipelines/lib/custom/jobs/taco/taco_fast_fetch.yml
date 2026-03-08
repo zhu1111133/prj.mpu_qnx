@@ -40,7 +40,8 @@ steps:
         --test-selection ${{ coalesce(replace(parameters.VARIANT.taco.test_selection, '\', '/'), '""') }} \
         --test-suite ${{ coalesce(replace(parameters.VARIANT.taco.test_suite, '\', '/'), '""') }} \
         --run-id $(Build.BuildNumber) \
-        --config ${{ parameters.FAST_VARIANT }}
+        --config ${{ parameters.FAST_VARIANT }} \
+        --test-object-version ${{ parameters.VARIANT.name }}
     displayName: Run Taco FAST for ${{ parameters.VARIANT.taco.variant }}
     target: ${{ parameters.VARIANT.taco.docker_image }}
     env:

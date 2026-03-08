@@ -61,6 +61,7 @@ class RunnerABC(taco.das.DASRunnerABC):
         context_info = {
             "project": "mpc4-mpu-qnx",
             "executedOnVariant": self.variant,
+            "testObjectVersion": self.test_object_version,
         }
 
         if taco_parameters.get("rbs_commit_id", ""):

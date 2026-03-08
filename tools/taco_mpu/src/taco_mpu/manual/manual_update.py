@@ -28,6 +28,7 @@ class ManualUpdateRunner(ManualRunnerABC):
         """Set the parameters for the runner."""
         filter_str = parameters.get("filter_str")
         filter_values = parameters.get("filter_values")
+        self.test_object_version = parameters.get("test_object_version", "")
         if (not filter_str or filter_str == "{}") and not filter_values:
             raise taco.errors.FilterError("The filter parameter cannot be empty")
 

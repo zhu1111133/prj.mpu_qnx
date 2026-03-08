@@ -147,6 +147,20 @@
           </ECU-INSTANCE-REFS>
           <OBD-SUPPORT>NO-OBD-SUPPORT</OBD-SUPPORT>
         </DIAGNOSTIC-ECU-INSTANCE-PROPS>
+        <DIAGNOSTIC-SECURITY-LEVEL>
+          <SHORT-NAME>SECA_LEV_1_SecurityAccess</SHORT-NAME>
+          <KEY-SIZE>16</KEY-SIZE>
+          <NUM-FAILED-SECURITY-ACCESS>3</NUM-FAILED-SECURITY-ACCESS>
+          <SECURITY-DELAY-TIME>10.0</SECURITY-DELAY-TIME>
+          <SEED-SIZE>16</SEED-SIZE>
+        </DIAGNOSTIC-SECURITY-LEVEL>
+        <DIAGNOSTIC-SECURITY-LEVEL>
+          <SHORT-NAME>SECA_LEV_3_SecurityAccess</SHORT-NAME>
+          <KEY-SIZE>16</KEY-SIZE>
+          <NUM-FAILED-SECURITY-ACCESS>3</NUM-FAILED-SECURITY-ACCESS>
+          <SECURITY-DELAY-TIME>10.0</SECURITY-DELAY-TIME>
+          <SEED-SIZE>16</SEED-SIZE>
+        </DIAGNOSTIC-SECURITY-LEVEL>
       </ELEMENTS>
       <AR-PACKAGES>
         <AR-PACKAGE UUID="64b017e1-3f34-4881-8f89-69b3dc16dae3">
@@ -172,13 +186,39 @@
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_198D</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_FF01</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_DD02</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_DD0F</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_DD04</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-REQUEST-DOWNLOAD">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_34</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-DATA-TRANSFER">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_36</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-TRANSFER-EXIT">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_37</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SESSION-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/DiagnosticSession_FOTA</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-REQUEST-FILE-TRANSFER">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_38</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostic_Description/DCM/UDS/ServiceInstances/Hard</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SECURITY-ACCESS">/Diagnostic_Description/DCM/UDS/ServiceInstances/SECA_LEV_1_SecurityAccess_Service</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_515</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-SECURITY-ACCESS">/Diagnostic_Description/DCM/UDS/ServiceInstances/SECA_LEV_3_SecurityAccess_Service</SERVICE-INSTANCE-REF>
               </SERVICE-INSTANCE-REFS>
             </DIAGNOSTIC-SERVICE-TABLE>
+            <DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING>
+              <SHORT-NAME>DiagnosticSecurityLevelPortMapping_1</SHORT-NAME>
+              <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_SecaLvl1</TARGET-P-PORT-PROTOTYPE-REF>
+              </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+              <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+              <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_1_SecurityAccess</SECURITY-LEVEL-REF>
+            </DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING>
+            <DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING>
+              <SHORT-NAME>DiagnosticSecurityLevelPortMapping_Lev3</SHORT-NAME>
+              <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_SecaLvl3</TARGET-P-PORT-PROTOTYPE-REF>
+              </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+              <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+              <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_3_SecurityAccess</SECURITY-LEVEL-REF>
+            </DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING>
           </ELEMENTS>
         </AR-PACKAGE>
         <AR-PACKAGE>
@@ -201,7 +241,7 @@
                     </DIAGNOSTIC-SESSION-CONTROL-CLASS>
                     <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS>
                       <SHORT-NAME>ReadDataByIdentifierClass</SHORT-NAME>
-                      <MAX-DID-TO-READ>10</MAX-DID-TO-READ>
+                      <MAX-DID-TO-READ>5</MAX-DID-TO-READ>
                     </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS>
                     <DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS>
                       <SHORT-NAME>WriteDataByIdentifierClass</SHORT-NAME>
@@ -209,6 +249,9 @@
                     <DIAGNOSTIC-REQUEST-FILE-TRANSFER-CLASS>
                       <SHORT-NAME>RequestFileTransferClass_0</SHORT-NAME>
                     </DIAGNOSTIC-REQUEST-FILE-TRANSFER-CLASS>
+                    <DIAGNOSTIC-SECURITY-ACCESS-CLASS>
+                      <SHORT-NAME>SecurityAccessClass_0</SHORT-NAME>
+                    </DIAGNOSTIC-SECURITY-ACCESS-CLASS>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -216,13 +259,13 @@
                   <ELEMENTS>
                     <DIAGNOSTIC-CLEAR-DIAGNOSTIC-INFORMATION>
                       <SHORT-NAME>ClearDTC</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Default_Extended</ACCESS-PERMISSION-REF>
                       <CLEAR-DIAGNOSTIC-INFORMATION-CLASS-REF DEST="DIAGNOSTIC-CLEAR-DIAGNOSTIC-INFORMATION-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ClearDiagnosticInformationClass</CLEAR-DIAGNOSTIC-INFORMATION-CLASS-REF>
                     </DIAGNOSTIC-CLEAR-DIAGNOSTIC-INFORMATION>
                     <DIAGNOSTIC-READ-DTC-INFORMATION>
                       <SHORT-NAME>ReadDTC</SHORT-NAME>
                       <CATEGORY>REPORT_DTC_BY_STATUS_MASK</CATEGORY>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Default_Extended</ACCESS-PERMISSION-REF>
                       <READ-DTC-INFORMATION-CLASS-REF DEST="DIAGNOSTIC-READ-DTC-INFORMATION-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDTCInformationClass</READ-DTC-INFORMATION-CLASS-REF>
                     </DIAGNOSTIC-READ-DTC-INFORMATION>
                     <DIAGNOSTIC-SESSION-CONTROL>
@@ -233,7 +276,7 @@
                     </DIAGNOSTIC-SESSION-CONTROL>
                     <DIAGNOSTIC-SESSION-CONTROL>
                       <SHORT-NAME>DiagnosticSession_Programming</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming_Extended</ACCESS-PERMISSION-REF>
                       <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Programming</DIAGNOSTIC-SESSION-REF>
                       <SESSION-CONTROL-CLASS-REF DEST="DIAGNOSTIC-SESSION-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SessionControlClass</SESSION-CONTROL-CLASS-REF>
                     </DIAGNOSTIC-SESSION-CONTROL>
@@ -243,6 +286,22 @@
                       <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Extended</DIAGNOSTIC-SESSION-REF>
                       <SESSION-CONTROL-CLASS-REF DEST="DIAGNOSTIC-SESSION-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SessionControlClass</SESSION-CONTROL-CLASS-REF>
                     </DIAGNOSTIC-SESSION-CONTROL>
+                    <DIAGNOSTIC-SECURITY-ACCESS>
+                      <SHORT-NAME>SECA_LEV_1_SecurityAccess_Service</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended</ACCESS-PERMISSION-REF>
+                      <REQUEST-SEED-ID>1</REQUEST-SEED-ID>
+                      <SECURITY-ACCESS-CLASS-REF DEST="DIAGNOSTIC-SECURITY-ACCESS-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SecurityAccessClass_0</SECURITY-ACCESS-CLASS-REF>
+                      <SECURITY-DELAY-TIME-ON-BOOT>0.0</SECURITY-DELAY-TIME-ON-BOOT>
+                      <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_1_SecurityAccess</SECURITY-LEVEL-REF>
+                    </DIAGNOSTIC-SECURITY-ACCESS>
+                    <DIAGNOSTIC-SECURITY-ACCESS>
+                      <SHORT-NAME>SECA_LEV_3_SecurityAccess_Service</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming</ACCESS-PERMISSION-REF>
+                      <REQUEST-SEED-ID>17</REQUEST-SEED-ID>
+                      <SECURITY-ACCESS-CLASS-REF DEST="DIAGNOSTIC-SECURITY-ACCESS-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SecurityAccessClass_0</SECURITY-ACCESS-CLASS-REF>
+                      <SECURITY-DELAY-TIME-ON-BOOT>0.0</SECURITY-DELAY-TIME-ON-BOOT>
+                      <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_3_SecurityAccess</SECURITY-LEVEL-REF>
+                    </DIAGNOSTIC-SECURITY-ACCESS>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -278,6 +337,40 @@
                     <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Programming</DIAGNOSTIC-SESSION-REF>
                   </DIAGNOSTIC-SESSION-REFS>
                 </DIAGNOSTIC-ACCESS-PERMISSION>
+                <DIAGNOSTIC-ACCESS-PERMISSION>
+                  <SHORT-NAME>AP_ALL</SHORT-NAME>
+                  <DIAGNOSTIC-SESSION-REFS>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Default</DIAGNOSTIC-SESSION-REF>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Extended</DIAGNOSTIC-SESSION-REF>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Programming</DIAGNOSTIC-SESSION-REF>
+                  </DIAGNOSTIC-SESSION-REFS>
+                </DIAGNOSTIC-ACCESS-PERMISSION>
+                <DIAGNOSTIC-ACCESS-PERMISSION>
+                  <SHORT-NAME>AP_Extended</SHORT-NAME>
+                  <DIAGNOSTIC-SESSION-REFS>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Extended</DIAGNOSTIC-SESSION-REF>
+                  </DIAGNOSTIC-SESSION-REFS>
+                </DIAGNOSTIC-ACCESS-PERMISSION>
+                <DIAGNOSTIC-ACCESS-PERMISSION>
+                  <SHORT-NAME>AP_Programming</SHORT-NAME>
+                  <DIAGNOSTIC-SESSION-REFS>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Programming</DIAGNOSTIC-SESSION-REF>
+                  </DIAGNOSTIC-SESSION-REFS>
+                </DIAGNOSTIC-ACCESS-PERMISSION>
+                <DIAGNOSTIC-ACCESS-PERMISSION>
+                  <SHORT-NAME>AP_Default_Extended</SHORT-NAME>
+                  <DIAGNOSTIC-SESSION-REFS>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Default</DIAGNOSTIC-SESSION-REF>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Extended</DIAGNOSTIC-SESSION-REF>
+                  </DIAGNOSTIC-SESSION-REFS>
+                </DIAGNOSTIC-ACCESS-PERMISSION>
+                <DIAGNOSTIC-ACCESS-PERMISSION>
+                  <SHORT-NAME>AP_Programming_Extended</SHORT-NAME>
+                  <DIAGNOSTIC-SESSION-REFS>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Programming</DIAGNOSTIC-SESSION-REF>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Extended</DIAGNOSTIC-SESSION-REF>
+                  </DIAGNOSTIC-SESSION-REFS>
+                </DIAGNOSTIC-ACCESS-PERMISSION>
               </ELEMENTS>
               <AR-PACKAGES>
                 <AR-PACKAGE>
@@ -297,19 +390,19 @@
                       <SHORT-NAME>Default</SHORT-NAME>
                       <ID>1</ID>
                       <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
-                      <P-2-STAR-SERVER-MAX>2.0</P-2-STAR-SERVER-MAX>
+                      <P-2-STAR-SERVER-MAX>5.0</P-2-STAR-SERVER-MAX>
                     </DIAGNOSTIC-SESSION>
                     <DIAGNOSTIC-SESSION>
                       <SHORT-NAME>Programming</SHORT-NAME>
                       <ID>2</ID>
                       <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
-                      <P-2-STAR-SERVER-MAX>2.0</P-2-STAR-SERVER-MAX>
+                      <P-2-STAR-SERVER-MAX>5.0</P-2-STAR-SERVER-MAX>
                     </DIAGNOSTIC-SESSION>
                     <DIAGNOSTIC-SESSION>
                       <SHORT-NAME>Extended</SHORT-NAME>
                       <ID>3</ID>
                       <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
-                      <P-2-STAR-SERVER-MAX>2.0</P-2-STAR-SERVER-MAX>
+                      <P-2-STAR-SERVER-MAX>5.0</P-2-STAR-SERVER-MAX>
                     </DIAGNOSTIC-SESSION>
                   </ELEMENTS>
                 </AR-PACKAGE>

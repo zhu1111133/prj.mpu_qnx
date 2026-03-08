@@ -1,0 +1,186 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+trigger: none
+
+pr: none
+
+variables:
+  - group: technical-user-credentials
+  - group: kafka-credentials
+  - template: /.pipelines/vars/global_variables.yml
+  - template: /.pipelines/vars/containers.yml
+
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+
+  repositories:
+    - repository: FASTPipelineTemplates
+      type: githubenterprise
+      name: FASTDX/fast-az-pipelines-templates
+      endpoint: bdc-github
+      ref: refs/heads/feature/taco-inline
+
+parameters:
+  - name: sw_release_version
+    type: string
+    default: 'FVG4_2503'
+  
+  - name: VARIANTS
+    displayName: Stage Configuration of Variants
+    type: object
+    default:
+      - name: ppj_fvg4
+        build:
+          enabled: true
+          setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
+          docker_image: default_image
+          pool: default_pool
+          dv: true
+          smt: true
+        qac:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
+          docker_image: default_image
+          pool: default_pool
+          qac_variants: ["ppj_fvg4_CPP"]
+          splunk_upload: true
+          splunk_variant: "ppj_fvg4"
+          splunk_oem: "Platform"
+          artifactory_upload: false
+        coverity:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
+          docker_image: default_image
+          pool: onprem_pool
+          splunk_upload: true
+          splunk_variant: "ppj_fvg4"
+          splunk_oem: "Platform"
+          artifactory_upload: false
+        compiler_warnings:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+          docker_image: default_image
+          pool: default_pool
+          splunk_upload: true
+          splunk_variant: "ppj_fvg4"
+          splunk_oem: "Platform"
+          artifactory_upload: false
+        doxygen:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
+          docker_image: default_image
+          pool: default_pool
+        coverage:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
+          docker_image: default_image
+          pool: default_pool
+          coverage_variants: ["coco_gcc_ppj_fvg4"]
+          splunk_coverage_variants: ["coco_gcc_ppj_fvg4"]
+          splunk_upload: true
+          splunk_variant: "ppj_fvg4"
+          splunk_oem: "Platform"
+          artifactory_upload: false
+        unittests:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+          docker_image: default_image
+          pool: default_pool
+          unittest_variants: ["ut_gcc_ppj_fvg4"]
+          splunk_upload: true
+          artifactory_upload: false
+        taco:
+          enabled: true
+          docker_image: default_image
+          pool: default_pool
+          variant: mpc4_base
+          test_selection: test/test_management/platform/test_selections/sw_int_test/test_selections/nightly/testselection_nightly.tl.yaml
+          test_suite: test/test_management/platform/test_suites/sw_int_test/test_suites/smoke-tests
+          needs_upload: true
+          smoketest_upload: true
+          gtest:
+            enabled: false
+            setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+            preset: ut_gcc_ppj_fvg4
+            target: mpc4_mcu_app_all_unit_tests
+          fast:
+            enabled: false
+            ctConfPaths: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configfolders:68a59c8194408844b2d00d2b:remote:latest
+            ciParams:
+              COMPONENT: int_smoke
+              STATUS: WILL_BE_ADDED_FROM_FAST_VARIANTS
+              HW_VERSION: EV5.0
+              SW_VERSION: release_develop
+            fastPoolName: "pfint_testbench"
+            fast_variants: ["release_1box", "release_2box"]
+
+stages:
+  - stage: upload_release_version
+    displayName: 'Store and Publish Release Version'
+    jobs:
+      - job: archive_tag
+        displayName: 'Archive Release Version'
+        pool: $(small_pool)
+        container: default_image
+        steps:
+          - checkout: none
+          - script: |
+              echo "${{ parameters.sw_release_version }}" > $(Build.ArtifactStagingDirectory)/version.txt
+            displayName: 'Store Release Version'
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish Version Artifact'
+            inputs:
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)/version.txt'
+              ArtifactName: 'VersionInfo'
+              publishLocation: 'Container'
+
+  - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
+
+  - ${{ each variant in parameters.VARIANTS }}:
+    - ${{ if eq(variant.build.enabled, true) }}:
+        template: /.pipelines/lib/custom/stages/build/build.yml
+        parameters:
+          VARIANT: ${{ variant }}
+          SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
+
+    - ${{ if eq(variant.taco.enabled, 'true') }}:
+      - template: /.pipelines/lib/custom/stages/taco/taco.yml
+        parameters:
+          VARIANT: ${{ variant }}
+
+  - template: /.pipelines/lib/custom/stages/upload/upload_artifactory.yml
+    parameters:
+      VARIANTS: ${{ parameters.VARIANTS }}
+      ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
+      ${{ if or(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')) }}:
+        ARTIFACT_PATH: $(artifactory_dev_base_path)
+      ${{ else }}:
+        ARTIFACT_PATH: $(artifactory_temp_base_path)
+      SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}

@@ -31,7 +31,7 @@ on:
       docker_image:
         type: string
         required: false
-        default: "artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-01-23.155726-base"
+        default: "artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-02-13.103617-base"
       ref:
         type: string
         required: false
@@ -139,3 +139,59 @@ jobs:
           root-strategy: unzip:develop
           upload-tags-on-push-enabled: true
           upload-previews-on-pr-enabled: false
+          
+      # ------------------------------------------------------------
+      # Upload Sphinx-Needs artifacts to Artifactory
+      # ------------------------------------------------------------
+      - name: Setup JFrog CLI
+        uses: jfrog/setup-jfrog-cli@v3.2.0
+        env:
+          JF_URL: "https://artifactory-02.boschdevcloud.com/artifactory/"
+          JF_USER: ${{ secrets.ARTIFACTORY_USER }}
+          JF_API_KEY: ${{ secrets.ARTIFACTORY_TOKEN }}
+
+      - name: Upload needs file
+        shell: bash
+        continue-on-error: true
+        run: |
+          NEEDS_JSON_PATH="${{ inputs.docs_build_dir }}/needs.json"
+          ALL_NEEDS_JSON_PATH="${{ inputs.docs_build_dir }}/all_needs.tgz"
+          BACKLINKS_JSON_PATH="${{ inputs.docs_build_dir }}/cb_backlinks.tgz"
+
+          ARTIFACTORY02_SERVER_URL="https://artifactory-02.boschdevcloud.com/artifactory/"
+          ARTIFACTORY02_USER="${{ secrets.ARTIFACTORY_USER }}"
+          ARTIFACTORY02_TOKEN="${{ secrets.ARTIFACTORY_TOKEN }}"
+
+          REPO_NAME="${GITHUB_REPOSITORY##*/}"
+          BRANCH_NAME="${GITHUB_REF#refs/heads/}"
+
+          echo "Repo: $REPO_NAME"
+          echo "Branch: $BRANCH_NAME"
+
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            echo "PR detected — skipping Artifactory upload"
+            exit 0
+          fi
+
+          if [[ "$BRANCH_NAME" == "develop" || "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            ARTIFACT_PATH="mpc4-generic-develop-local/$REPO_NAME/docs-as-code/develop/"
+          elif [[ "$BRANCH_NAME" == release/* || "$GITHUB_EVENT_NAME" == "release" || "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG_NAME="${GITHUB_REF#refs/tags/}"
+            ARTIFACT_PATH="mpc4-generic-release-local/$REPO_NAME/docs-as-code/release/$TAG_NAME/"
+          else
+            ARTIFACT_PATH="mpc4-generic-temp-local/$REPO_NAME/docs-as-code/TEMP/"
+          fi
+
+          echo "Destination path: $ARTIFACT_PATH"
+
+          # Upload needs.json
+          if [[ -f "$NEEDS_JSON_PATH" ]]; then
+            jf rt upload "$NEEDS_JSON_PATH" "$ARTIFACT_PATH" \
+              --url="$ARTIFACTORY02_SERVER_URL" \
+              --user="$ARTIFACTORY02_USER" \
+              --password="$ARTIFACTORY02_TOKEN" \
+              --flat=true
+          else
+            echo "File not found: $NEEDS_JSON_PATH"
+          fi
+  

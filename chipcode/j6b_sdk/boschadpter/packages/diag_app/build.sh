@@ -4,7 +4,7 @@ echo "Build diag_app package..."
 
 . core-utils.sh
 
-TARGET_COMP_DIR="../../system/diag_app"
+TARGET_COMP_DIR="../../system/diag_app/${CUSTOMER_VARIANT}_app/"
 
 
 function setup_env() {

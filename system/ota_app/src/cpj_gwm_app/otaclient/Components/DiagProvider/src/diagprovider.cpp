@@ -56,6 +56,7 @@ inline std::string toString(const bosch::bsw::otaclient::UDS_34_RequestingtoDown
 }
 
 /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 inline std::string toString(const bosch::bsw::otaclient::UDS_36_TransmittingData& transmittingData)
 {
     std::ostringstream out;
@@ -77,6 +78,7 @@ namespace otaclient
 using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::SeqId;
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagProvider::start()
 {
     // DO NOT do any long-term operations in this start() function, please refer to comment of ComponentsManager::start() in componentsmanager.cpp
@@ -84,6 +86,7 @@ void DiagProvider::start()
     Log_Debug(m_paraRef.log) << "start";
     startServer();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagProvider::stop()
 {
     if (nullptr != m_diagDownloadRequest) {
@@ -135,6 +138,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagVehicleStatusCheck,
+                          std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -416,6 +421,68 @@ UDS_37_RequestingtoExitDownloadingModeAck DiagProvider::handlerDiagRequestingtoE
     return uds37RequestingtoExitDownloadingModeAck;
 }
 
+Future<RID_FF01_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenceCheck(const Vector<UInt8>& payload)
+{
+    RID_FF01_ProgramDepedenceCheckStart ridFf01ProgramDepedenceCheckStart{};
+    std::ignore = ridFf01ProgramDepedenceCheckStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "DiagVehicleStatusCheck";
+
+    Promise<RID_FF01_ProgramDepedenceCheckStartAck> p;
+    Future<RID_FF01_ProgramDepedenceCheckStartAck> f = p.get_future();
+
+    auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
+    const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+
+    f.wait();
+    return f;
+}
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+void DiagProvider::diagGetVehicleStatusRes(Message& msg)
+{
+    STUB;
+    if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const DiagGetVehicleStatusRes* const diagGetVehicleStatusRes = dynamic_cast<DiagGetVehicleStatusRes*>(&msg);
+        if (diagGetVehicleStatusRes != nullptr) {
+            RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType type{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
+
+            if (false == diagGetVehicleStatusRes->getVehicleStatus()) 
+            {
+                type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::VehicleStatusFail;
+            }
+            else if (3000 <= OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00))
+            {
+                type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::ProgramCounterFail; 
+            }
+            else 
+            {    
+                type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful;
+            }
+
+            const RID_FF01_ProgramDepedenceCheckStartAck ff01ProgramDepedenceCheckStartAck{type};
+            auto pr = safeMapAt(msg.getSeqId());
+            auto* p = &ara::core::get<ara::core::Promise<RID_FF01_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  
+            if (nullptr != p) {
+                p->set_value(ff01ProgramDepedenceCheckStartAck);
+                safeMapErase(msg.getSeqId());
+            }
+            else {
+                Log_Error(m_paraRef.log) << "This error will block the Response";
+            }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagGetVehicleStatusRes msg";
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "msg error";
+    }
+}
+
+
 Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallation(const Vector<UInt8>& payload)
 {
     RID_DD03_VersionInstallationStart ridDd03VersionInstallationStart{};
@@ -433,6 +500,7 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagProvider::diagVersionInstallationRes(const Message& msg)
 {
     STUB;
@@ -467,9 +535,9 @@ Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationP
     static UInt32 installProgress{0};
 
     // 100 would case vflash/tester stop, should report kInstallSucceed and 100 at the same time
-    if (m_installStatus != DiagGetResultInd::DiagGetResultDef::kInstallSucceed && m_installProgress == 100) {
-        m_installProgress = 99;
-    }
+    // if (m_installStatus != DiagGetResultInd::DiagGetResultDef::kInstallSucceed && m_installProgress == 100) {
+    //     m_installProgress = 99;
+    // }
 
     if (installProgress != static_cast<UInt32>(m_installProgress)) {
         Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
@@ -489,6 +557,7 @@ Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationP
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
 {
     if (!msg.isError()) {
@@ -509,6 +578,7 @@ void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySignatureVerify(const Vector<UInt8>& payload)
 {
     RID_DD02_SecuritySignatureVerifyStart ridDd02SecuritySignatureVerifyStart{};
@@ -529,6 +599,7 @@ Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySigna
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
 {
     STUB;
@@ -592,6 +663,7 @@ Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagProvider::diagGetActiveBootChainRes(Message& msg)
 {
     STUB;

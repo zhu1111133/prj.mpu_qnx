@@ -30,11 +30,11 @@ namespace bsw
 {
 namespace otaclient
 {
-static constexpr UInt8 SID_DID_22_READ = 0x22;
-static constexpr UInt8 SID_DID_22_READ_ACK = 0x62;
+constexpr UInt8 SID_DID_22_READ = 0x22;
+constexpr UInt8 SID_DID_22_READ_ACK = 0x62;
 
-static constexpr UInt8 SID_DID_2E_WRITE = 0x2E;
-static constexpr UInt8 SID_DID_2E_WRITE_ACK = 0x6E;
+constexpr UInt8 SID_DID_2E_WRITE = 0x2E;
+constexpr UInt8 SID_DID_2E_WRITE_ACK = 0x6E;
 
 class DID_MessageBaseRead : public UDSMessage
 {
