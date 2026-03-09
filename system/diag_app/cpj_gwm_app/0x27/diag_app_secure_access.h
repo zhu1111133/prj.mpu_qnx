@@ -16,6 +16,11 @@ class SecurityAccessAppl
 public:
    SecurityAccessAppl( ara::core::String context );
 
+   SecurityAccessAppl( ara::core::String context,
+                       ara::core::String port_prototype,
+                       uint8_t get_seed_subfunc,
+                       uint8_t compare_key_subfunc );
+
    ~SecurityAccessAppl() override;
 
    virtual ara::core::Future<ara::core::Span<std::uint8_t>> GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
@@ -40,6 +45,9 @@ private:
    // Those variables will be set and defined in constructor
    std::vector<uint8_t> m_OEMSeed;
    std::vector<uint8_t> m_OEMKey;
+
+   uint8_t m_getSeedSubfunc;
+   uint8_t m_compareKeySubfunc;
 
    /*
     * Used to track if the method getSeed has been successfully called.
