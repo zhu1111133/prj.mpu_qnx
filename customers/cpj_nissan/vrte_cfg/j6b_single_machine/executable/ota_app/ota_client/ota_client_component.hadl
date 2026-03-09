@@ -27,12 +27,6 @@ package ota_app {
 			provide PP_Program_Success_Num for Update_Diag_DID
 			/*Port for SW version did 198D*/
 			provide PP_SW_Version for Update_Diag_DID
-			/*Port for DID F194*/
-			provide PP_DID_F194 for Update_Diag_DID
-			/*Port for DID F195*/
-			provide PP_DID_F195 for Update_Diag_DID
-			/*Port for DID F012*/
-			provide PP_DID_F012 for Update_Diag_DID
 			/*Port for DID F0A0*/
 			provide PP_DID_F0A0 for Update_Diag_DID
 			/*Port for DID F0A1*/

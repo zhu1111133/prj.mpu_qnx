@@ -29,7 +29,10 @@
 #include "diagprovider.hpp"
 #include "message_diag.hpp"
 #include "otaclientpath.hpp"
-
+// PRQA S 5003, 2442 EOF 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -204,15 +207,17 @@ void DiagDownloadHandler::diagRequestingtoDownloadRes(const Message& msg)
 void DiagDownloadHandler::diagRequestingtoTransferFileRes(Message& msg)
 {
     STUB;
-    UInt16 servicemode = 0;
     UDS_38_RequestingtoTransferFileAck udsRequestingtoTransferFileAck{};
 
     if (!msg.isError()) {
         
         const DiagRequestFileRes* const diagRequestFileRes = dynamic_cast<DiagRequestFileRes*>(&msg);
-        //std::ignore = diagRequestFileRes;
-        udsRequestingtoTransferFileAck.workmode = static_cast<WorkMode>(diagRequestFileRes->workmode());
-        udsRequestingtoTransferFileAck.dataFormat = diagRequestFileRes->dataformat();
+        if (!diagRequestFileRes) {
+            Log_Error(m_paraRef.log) << "Failed to cast Message to DiagRequestFileRes in diagRequestingtoTransferFileRes";
+        } else {
+            udsRequestingtoTransferFileAck.workmode = static_cast<WorkMode>(diagRequestFileRes->workmode());
+            udsRequestingtoTransferFileAck.dataFormat = diagRequestFileRes->dataformat();
+        }
         
     }
     else {
