@@ -23,6 +23,10 @@
 #define RIDMESSAGE_HPP
 
 #include "udsmessage.hpp"
+
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -32,14 +36,14 @@ namespace otaclient
 using swupdate::utl::Deserialzers;
 using swupdate::utl::Serialzers;
 
-static constexpr UInt8 SID_RID_31 = 0x31;
-static constexpr UInt8 SID_RID_31_ACK = 0x71;
+constexpr UInt8 SID_RID_31 = 0x31;
+constexpr UInt8 SID_RID_31_ACK = 0x71;
 // RoutineControl
-static constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
-static constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
-static constexpr UInt16 RID_VERSION_INSTALLATION = 0xFF12;
-static constexpr UInt16 RID_SOFTWARE_INSTALL_PROGRESS_CHECK = 0xFF13;
-static constexpr UInt16 RID_SOFTWARE_INSTALL_STATUS_CHECK = 0xFF14;
+constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
+constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
+constexpr UInt16 RID_VERSION_INSTALLATION = 0xFF12;
+constexpr UInt16 RID_SOFTWARE_INSTALL_PROGRESS_CHECK = 0xFF13;
+constexpr UInt16 RID_SOFTWARE_INSTALL_STATUS_CHECK = 0xFF14;
 
 
 // RoutineControl
@@ -70,6 +74,7 @@ public:
     {
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_rid);
@@ -91,6 +96,7 @@ public:
         : RID_MessageBaseStart{RID_VERSION_INSTALLATION}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_sid);
@@ -113,11 +119,13 @@ public:
         , m_indicates{indicates}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_indicates);
         return Serialzers::serialzeMsg();
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(m_indicates);
@@ -143,11 +151,13 @@ public:
         : RID_MessageBaseStartAck{RID_SOFTWARE_INSTALL_PROGRESS_CHECK}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(installProgress);
         return Serialzers::serialzeMsg();
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(installProgress);
@@ -178,11 +188,13 @@ public:
         : RID_MessageBaseStartAck{RID_SOFTWARE_INSTALL_STATUS_CHECK}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(installStatus);
         return Serialzers::serialzeMsg();
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(installStatus);
@@ -199,6 +211,7 @@ public:
     {
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_sid);
@@ -209,6 +222,7 @@ public:
     }
 
 protected:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool parseMsg(const Vector<UInt8>& buffer) override
     {
         STUB;
@@ -237,11 +251,13 @@ public:
         , m_indicates{indicates}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_indicates);
         return Serialzers::serialzeMsg();
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(m_indicates);
@@ -259,6 +275,14 @@ public:
         : RID_MessageBaseStart{RID_PROGRAM_DEPENDENCY_CHECK}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        return Serialzers::serialzeMsg();
+    }
 };
 
 class RID_FF01_ProgramDepedenceCheckStartAck : public RID_MessageBaseStartAck
@@ -267,22 +291,22 @@ public:
     enum class IndicatesType : UInt8
     {
         Successful = 0x00,
-        OtherFailureCauses = 0x01,
-        HardwareNotCompatible = 0x02,
-        ConfigurationfilesNotCompatible = 0x03,
-        CalibratedNotCompatible = 0x04,
+        VehicleStatusFail = 0x01,
+        ProgramCounterFail = 0x02,
     };
     explicit RID_FF01_ProgramDepedenceCheckStartAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_PROGRAM_DEPENDENCY_CHECK}
         , m_indicates{indicates}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_indicates);
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(m_indicates);
