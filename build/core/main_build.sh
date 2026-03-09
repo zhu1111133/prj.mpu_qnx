@@ -57,6 +57,15 @@ main_build()
             t_variant=""
         fi
 
+    elif [ "$customer" = "cpj_chery" ]; then
+        if [ "$project_variant" = "e0va" ]; then
+            t_variant="2b_e0va"
+        elif [ "$project_variant" = "t18d" ]; then
+            t_variant="2b_t18d"
+        else #keep old minset
+            t_variant=""
+        fi
+
     # elif [ "$customer" = "cpj_jetour" ]; then
     #     if [ "$project_variant" = "b1" ]; then
     #         t_variant="1b_b1"
