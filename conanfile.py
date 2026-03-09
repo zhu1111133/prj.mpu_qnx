@@ -73,7 +73,7 @@ class Mpc4MpuConanfile(ConanFile):
             self.requires("vrteb-conan2/r26-01@vrte-ci-prj13/tools")
             self.requires("ippc/0.1.2@ippc/testing")
             self.requires("ippc_cfg_mpc/0.1.2@ippc_cfg_mpc/testing")
-            self.requires("ippcinterfacetypes/0.1.0@ippcinterfacetypes/testing")
+            self.requires("ippcinterfacetypes/0.1.2@ippcinterfacetypes/testing")
 
             # integrate MCU binaries
             customer = self.conf.get("user.mpc4_mpu:customer", "")
