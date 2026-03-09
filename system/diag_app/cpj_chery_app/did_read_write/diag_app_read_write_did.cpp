@@ -11,8 +11,8 @@ namespace diagapp {
 
 void DiagCustomerDid::handle_VehicleManufacturerCalibPN_F031_Read(ara::core::String& data)
 {
-    ara::core::String VehicleManufacturerCalibPN_0xF031_T18D{"S0000050531"};
- 
+    const ara::core::String VehicleManufacturerCalibPN_0xF031_T18D{"S0000050531"};
+
     if (data.empty())
     {
         data = VehicleManufacturerCalibPN_0xF031_T18D;
@@ -29,12 +29,16 @@ void DiagCustomerDid::handle_VehicleManufacturerCalibPN_F031_Read(ara::core::Str
         // Truncate if too long
         data.resize(DID_LENGTH_F031);
     }
+    else
+    {
+        // do nothing
+    }
 }
 
 void DiagCustomerDid::handle_VehicleManufacturerCalibVersion_F032_Read(ara::core::String& data)
 {
-    ara::core::String VehicleManufacturerCalibVersionNumber_0xF032{"01.01.01"};
- 
+    const ara::core::String VehicleManufacturerCalibVersionNumber_0xF032{"01.01.01"};
+
     if (data.empty())
     {
         data = VehicleManufacturerCalibVersionNumber_0xF032;
@@ -51,12 +55,16 @@ void DiagCustomerDid::handle_VehicleManufacturerCalibVersion_F032_Read(ara::core
         // Truncate if too long
         data.resize(DID_LENGTH_F032);
     }
+    else
+    {
+        // do nothing
+    }
 }
 
 void DiagCustomerDid::handle_VehicleManufacturerECUSWVersion_F189_Read(ara::core::String& data)
 {
-    ara::core::String VehicleManufacturerECUSWVersionNumber_0xF189{"00.01.01"};
- 
+    const ara::core::String VehicleManufacturerECUSWVersionNumber_0xF189{"00.01.01"};
+
     if (data.empty())
     {
         data = VehicleManufacturerECUSWVersionNumber_0xF189;
@@ -73,12 +81,16 @@ void DiagCustomerDid::handle_VehicleManufacturerECUSWVersion_F189_Read(ara::core
         // Truncate if too long
         data.resize(DID_LENGTH_F189);
     }
+    else
+    {
+        // do nothing
+    }
 }
 
 void DiagCustomerDid::handle_VehicleManufacturerLogisticSWPN_F013_Read(ara::core::String& data)
 {
-    ara::core::String VehicleManufacturerLogisticSWPN_0xF013_T18D{"S0000050530"};
- 
+    const ara::core::String VehicleManufacturerLogisticSWPN_0xF013_T18D{"S0000050530"};
+
     if (data.empty())
     {
         data = VehicleManufacturerLogisticSWPN_0xF013_T18D;
@@ -95,12 +107,16 @@ void DiagCustomerDid::handle_VehicleManufacturerLogisticSWPN_F013_Read(ara::core
         // Truncate if too long
         data.resize(DID_LENGTH_F013);
     }
+    else
+    {
+        // do nothing
+    }
 }
 
 void DiagCustomerDid::handle_SystemSupplierECUHWVersion_F193_Read(ara::core::String& data)
 {
-    ara::core::String Chery_MPC4_HWVersion_0xF193{"HW01"};
- 
+    const ara::core::String Chery_MPC4_HWVersion_0xF193{"HW01"};
+
     if (data.empty())
     {
         data = Chery_MPC4_HWVersion_0xF193;
@@ -117,12 +133,16 @@ void DiagCustomerDid::handle_SystemSupplierECUHWVersion_F193_Read(ara::core::Str
         // Truncate if too long
         data.resize(DID_LENGTH_F193);
     }
+    else
+    {
+        // do nothing
+    }
 }
 
 void DiagCustomerDid::handle_SystemSupplierECUSWVersion_F195_Read(ara::core::String& data)
 {
-    ara::core::String Chery_MPC4_SWVersion_0xF195{"BL01V1"};
- 
+    const ara::core::String Chery_MPC4_SWVersion_0xF195{"BL01V1"};
+
     if (data.empty())
     {
         data = Chery_MPC4_SWVersion_0xF195;
@@ -138,6 +158,10 @@ void DiagCustomerDid::handle_SystemSupplierECUSWVersion_F195_Read(ara::core::Str
     {
         // Truncate if too long
         data.resize(DID_LENGTH_F195);
+    }
+    else
+    {
+        // do nothing
     }
 }
 
@@ -444,7 +468,7 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
 
             const ara::core::Vector<std::uint8_t> reqData{requestData.begin(), requestData.end()};
 
-            for (auto byte : reqData)
+            for (const auto byte : reqData)
             {
                 if (byte > 0x7F)
                 {
@@ -470,7 +494,7 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
         {
             std::cout << "[INFO] DID 4005 write" << std::endl;
 
-            std::uint8_t byte = requestData[0];
+            const std::uint8_t byte = requestData[0];
 
             if ((byte != 0x00) && (byte != 0x01))
             {
