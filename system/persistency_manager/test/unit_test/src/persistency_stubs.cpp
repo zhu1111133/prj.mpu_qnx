@@ -125,3 +125,30 @@ Serde<std::uint64_t>::Deserialize(ara::core::Span<const unsigned char> buf,
 
 }  // namespace per
 }  // namespace apext
+
+// ---------------------------------------------------------------------------
+// ara::log::LogStream stubs
+//
+// Inline free-function operators in ara/log/log_stream.h (e.g. operator<<
+// for std::string and InstanceSpecifier) call these non-inline LogStream
+// member functions.  When -fkeep-inline-functions is applied to
+// persistency.cpp, those inline wrappers are emitted as out-of-line symbols
+// and their dependencies must be satisfied by the test build.
+// ---------------------------------------------------------------------------
+#include <ara/log/log_stream.h>
+
+namespace ara {
+namespace log {
+
+LogStream& LogStream::operator<<(const char* const /*value*/) noexcept
+{
+    return *this;
+}
+
+LogStream& LogStream::operator<<(const ara::core::StringView /*value*/) noexcept
+{
+    return *this;
+}
+
+}  // namespace log
+}  // namespace ara

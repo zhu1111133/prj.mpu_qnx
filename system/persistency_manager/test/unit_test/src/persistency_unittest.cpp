@@ -43,6 +43,11 @@ bool ReadFromDatabase(const ara::core::StringView database,
                       ara::core::StringView key);
 
 // ---------------------------------------------------------------------------
+// PersistencyApp class declaration (header shared with persistency.cpp)
+// ---------------------------------------------------------------------------
+#include "persistency_app.h"
+
+// ---------------------------------------------------------------------------
 // Mock for ara::per::KeyValueStorage (abstract class)
 // ---------------------------------------------------------------------------
 class MockKeyValueStorage : public ara::per::KeyValueStorage
@@ -883,4 +888,313 @@ TEST_F(ReadFromDatabaseTest, UnknownDatabaseNameFailsReturnsFalse)
     bool result = ReadFromDatabase("UNKNOWN_DB_PORT", "test_key");
 
     EXPECT_FALSE(result);
+}
+
+// ===========================================================================
+// Tests for Executable::PersistencyApp
+//
+// PersistencyApp orchestrates all four persistence operations:
+//
+//   PersistencyApp(ctx)  — constructor (logs the context string)
+//   Init()               — logs an initialisation message (no return value)
+//   Run()                — calls WriteToDatabase → ReadFromDatabase →
+//                          UpdateSparePartNumber → WriteToFile in sequence;
+//                          aborts the sequence on any failure.
+//
+// All underlying persistence calls are intercepted via the existing global
+// mock pointers (g_mock_kvs / g_mock_fs).  A NiceMock is used so that
+// unexpected calls on mocks that are not the focus of a test do not fail.
+// ===========================================================================
+
+class PersistencyAppTest : public ::testing::Test
+{
+protected:
+    NiceMock<MockKeyValueStorage> mock_kvs_;
+    NiceMock<MockFileStorage>     mock_fs_;
+
+    void SetUp() override
+    {
+        ara::per::g_mock_kvs = &mock_kvs_;
+        ara::per::g_mock_fs  = &mock_fs_;
+        ON_CALL(mock_kvs_, IsWritable()).WillByDefault(Return(true));
+    }
+
+    void TearDown() override
+    {
+        ara::per::g_mock_kvs = nullptr;
+        ara::per::g_mock_fs  = nullptr;
+    }
+
+    static ara::core::Result<void> VoidOk()
+    {
+        return ara::core::Result<void>{};
+    }
+
+    static ara::core::Result<void> VoidErr(ara::per::PerErrc errc)
+    {
+        return ara::core::Result<void>::FromError(
+            ara::per::MakeErrorCode(errc, 0));
+    }
+
+    // Build serialised bytes for GetValue<String> via FetchValueFromRamtable
+    static ara::core::Result<ara::core::Vector<uint8_t>>
+    FetchOk(const std::string& value)
+    {
+        return ara::core::Result<ara::core::Vector<uint8_t>>{
+            SerializeString(value)};
+    }
+
+    // Set up full happy-path expectations for WriteToDatabase
+    void ExpectWriteToDatabaseSuccess()
+    {
+        EXPECT_CALL(mock_kvs_, RemoveAllKeys()).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, SyncToStorage()).WillOnce(Return(VoidOk()));
+    }
+
+    // Set up full happy-path expectations for ReadFromDatabase
+    void ExpectReadFromDatabaseSuccess()
+    {
+        EXPECT_CALL(mock_kvs_, FetchValueFromRamtable(_, _))
+            .WillOnce(Return(FetchOk("Hello This is persistency app")));
+    }
+
+    // Set up full happy-path expectations for UpdateSparePartNumber
+    void ExpectUpdateSparePartNumberSuccess()
+    {
+        EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, SyncToStorage()).WillOnce(Return(VoidOk()));
+    }
+
+    // Set up full happy-path expectations for WriteToFile
+    MockReadWriteAccessor* ExpectWriteToFileSuccess()
+    {
+        auto* rw = new NiceMock<MockReadWriteAccessor>();
+        EXPECT_CALL(mock_fs_, OpenFileReadWrite(
+                ::testing::An<ara::core::StringView>(),
+                ::testing::An<ara::per::OpenMode>()))
+            .WillOnce([rw](ara::core::StringView, ara::per::OpenMode) {
+                return ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>{
+                    MakeAccessorHandle(rw)};
+            });
+        EXPECT_CALL(*rw, WriteText(_)).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(*rw, SyncToFile()).WillOnce(Return(VoidOk()));
+        return rw;
+    }
+};
+
+// ---------------------------------------------------------------------------
+// TC-01: Constructor — object can be created without crash
+// ---------------------------------------------------------------------------
+TEST_F(PersistencyAppTest, ConstructorDoesNotCrash)
+{
+    EXPECT_NO_THROW(Executable::PersistencyApp app(
+        ara::core::StringView("persistency_manager/app")));
+}
+
+// ---------------------------------------------------------------------------
+// TC-02: Init() — can be called without crash
+// ---------------------------------------------------------------------------
+TEST_F(PersistencyAppTest, InitDoesNotCrash)
+{
+    Executable::PersistencyApp app(
+        ara::core::StringView("persistency_manager/app"));
+    EXPECT_NO_THROW(app.Init());
+}
+
+// ---------------------------------------------------------------------------
+// TC-03: Run() — all steps succeed → full pipeline executes without crash
+// ---------------------------------------------------------------------------
+TEST_F(PersistencyAppTest, RunAllStepsSucceedNoException)
+{
+    // WriteToDatabase: RemoveAllKeys + SetValue + SyncToStorage
+    EXPECT_CALL(mock_kvs_, RemoveAllKeys()).WillOnce(Return(VoidOk()));
+    // ReadFromDatabase and UpdateSparePartNumber also call SetValueAny/Sync;
+    // use InSequence to separate the two KVS sessions.
+    {
+        ::testing::InSequence seq;
+        // WriteToDatabase — SetValue + SyncToStorage
+        EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, SyncToStorage()).WillOnce(Return(VoidOk()));
+        // ReadFromDatabase — GetValue<String>
+        EXPECT_CALL(mock_kvs_, FetchValueFromRamtable(_, _))
+            .WillOnce(Return(FetchOk("Hello This is persistency app")));
+        // UpdateSparePartNumber — SetValue + SyncToStorage
+        EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, SyncToStorage()).WillOnce(Return(VoidOk()));
+    }
+    // WriteToFile
+    ExpectWriteToFileSuccess();
+
+    Executable::PersistencyApp app(
+        ara::core::StringView("persistency_manager/app"));
+    app.Run();
+}
+
+// ---------------------------------------------------------------------------
+// TC-04: Run() — WriteToDatabase fails → ReadFromDatabase is never called
+// ---------------------------------------------------------------------------
+TEST_F(PersistencyAppTest, RunWriteToDatabaseFailsAbortsSequence)
+{
+    // OpenKeyValueStorage fails for WriteToDatabase
+    ara::per::g_mock_kvs = nullptr;
+
+    // ReadFromDatabase, UpdateSparePartNumber, WriteToFile must NOT be called
+    EXPECT_CALL(mock_fs_, OpenFileReadWrite(_, _)).Times(0);
+
+    Executable::PersistencyApp app(
+        ara::core::StringView("persistency_manager/app"));
+    app.Run();
+
+    // Restore mock for TearDown
+    ara::per::g_mock_kvs = &mock_kvs_;
+}
+
+// ---------------------------------------------------------------------------
+// TC-05: Run() — WriteToDatabase succeeds but ReadFromDatabase
+//         GetValue fails → ReadFromDatabase still returns true,
+//         so UpdateSparePartNumber and WriteToFile are still reached
+// ---------------------------------------------------------------------------
+TEST_F(PersistencyAppTest, RunReadFromDatabaseFailsAbortsSequence)
+{
+    EXPECT_CALL(mock_kvs_, RemoveAllKeys()).WillOnce(Return(VoidOk()));
+    {
+        ::testing::InSequence seq;
+        // WriteToDatabase: SetValue + SyncToStorage
+        EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, SyncToStorage()).WillOnce(Return(VoidOk()));
+        // ReadFromDatabase: FetchValueFromRamtable fails
+        // ReadFromDatabase logs "GetValue failure" but still returns true
+        EXPECT_CALL(mock_kvs_, FetchValueFromRamtable(_, _))
+            .WillOnce(Return(
+                ara::core::Result<ara::core::Vector<uint8_t>>::FromError(
+                    ara::per::MakeErrorCode(ara::per::PerErrc::kKeyNotFound, 0))));
+        // UpdateSparePartNumber is still called (ReadFromDatabase returned true)
+        EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, SyncToStorage()).WillOnce(Return(VoidOk()));
+    }
+    ExpectWriteToFileSuccess();
+
+    Executable::PersistencyApp app(
+        ara::core::StringView("persistency_manager/app"));
+    app.Run();
+}
+
+// ---------------------------------------------------------------------------
+// TC-06: Run() — UpdateSparePartNumber fails → WriteToFile is never called
+// ---------------------------------------------------------------------------
+TEST_F(PersistencyAppTest, RunUpdateSparePartNumberFailsAbortsSequence)
+{
+    // WriteToDatabase succeeds
+    EXPECT_CALL(mock_kvs_, RemoveAllKeys()).WillOnce(Return(VoidOk()));
+    {
+        ::testing::InSequence seq;
+        EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, SyncToStorage()).WillOnce(Return(VoidOk()));
+        // ReadFromDatabase succeeds
+        EXPECT_CALL(mock_kvs_, FetchValueFromRamtable(_, _))
+            .WillOnce(Return(FetchOk("Hello This is persistency app")));
+        // UpdateSparePartNumber: SetValue fails
+        EXPECT_CALL(mock_kvs_, SetValueAny(_, _))
+            .WillOnce(Return(VoidErr(ara::per::PerErrc::kPhysicalStorageFailure)));
+    }
+    // WriteToFile must NOT be called
+    EXPECT_CALL(mock_fs_, OpenFileReadWrite(_, _)).Times(0);
+
+    Executable::PersistencyApp app(
+        ara::core::StringView("persistency_manager/app"));
+    app.Run();
+}
+
+// ---------------------------------------------------------------------------
+// TC-07: Run() executes the full pipeline on every invocation
+//        (firstRun is a local variable — it resets to true each call)
+// ---------------------------------------------------------------------------
+TEST_F(PersistencyAppTest, RunSecondCallAlsoExecutesFullPipeline)
+{
+    // Both Run() calls must execute the full pipeline.
+    // Two full happy-path cycles expected.
+    EXPECT_CALL(mock_kvs_, RemoveAllKeys())
+        .Times(2)
+        .WillRepeatedly(Return(VoidOk()));
+    {
+        ::testing::InSequence seq;
+        // ---- first Run() ----
+        EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, SyncToStorage()).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, FetchValueFromRamtable(_, _))
+            .WillOnce(Return(FetchOk("Hello This is persistency app")));
+        EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, SyncToStorage()).WillOnce(Return(VoidOk()));
+        // ---- second Run() ----
+        EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, SyncToStorage()).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, FetchValueFromRamtable(_, _))
+            .WillOnce(Return(FetchOk("Hello This is persistency app")));
+        EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
+        EXPECT_CALL(mock_kvs_, SyncToStorage()).WillOnce(Return(VoidOk()));
+    }
+
+    // WriteToFile is called twice — set up two accessor mocks.
+    // Each OpenFileReadWrite call consumes one WillOnce in sequence.
+    auto* rw1 = new NiceMock<MockReadWriteAccessor>();
+    auto* rw2 = new NiceMock<MockReadWriteAccessor>();
+    {
+        ::testing::InSequence seq;
+        EXPECT_CALL(mock_fs_, OpenFileReadWrite(
+                ::testing::An<ara::core::StringView>(),
+                ::testing::An<ara::per::OpenMode>()))
+            .WillOnce([rw1](ara::core::StringView, ara::per::OpenMode) {
+                return ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>{
+                    MakeAccessorHandle(rw1)};
+            });
+        EXPECT_CALL(mock_fs_, OpenFileReadWrite(
+                ::testing::An<ara::core::StringView>(),
+                ::testing::An<ara::per::OpenMode>()))
+            .WillOnce([rw2](ara::core::StringView, ara::per::OpenMode) {
+                return ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>{
+                    MakeAccessorHandle(rw2)};
+            });
+    }
+    EXPECT_CALL(*rw1, WriteText(_)).WillOnce(Return(VoidOk()));
+    EXPECT_CALL(*rw1, SyncToFile()).WillOnce(Return(VoidOk()));
+    EXPECT_CALL(*rw2, WriteText(_)).WillOnce(Return(VoidOk()));
+    EXPECT_CALL(*rw2, SyncToFile()).WillOnce(Return(VoidOk()));
+
+    Executable::PersistencyApp app(
+        ara::core::StringView("persistency_manager/app"));
+    app.Run();
+    app.Run();
+}
+// ---------------------------------------------------------------------------
+// TC-08: Run() — WriteToDatabase succeeds, but OpenKeyValueStorage fails
+//        inside ReadFromDatabase → ReadFromDatabase returns false →
+//        the else branch (lines 266-267) is reached and Run() returns early.
+//
+// Strategy: on WriteToDatabase's SyncToStorage call, use a side-effect lambda
+// to set g_mock_kvs = nullptr.  The very next OpenKeyValueStorage call
+// (inside ReadFromDatabase) then returns kStorageNotFound, making
+// ReadFromDatabase return false and triggering the target else branch.
+// ---------------------------------------------------------------------------
+TEST_F(PersistencyAppTest, RunReadFromDatabaseReturnsFalseAbortsSequence)
+{
+    // WriteToDatabase succeeds fully
+    EXPECT_CALL(mock_kvs_, RemoveAllKeys()).WillOnce(Return(VoidOk()));
+    {
+        ::testing::InSequence seq;
+        EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
+        // After SyncToStorage, nullify g_mock_kvs so the next
+        // OpenKeyValueStorage call (inside ReadFromDatabase) returns an error.
+        EXPECT_CALL(mock_kvs_, SyncToStorage())
+            .WillOnce([this]() -> ara::core::Result<void> {
+                ara::per::g_mock_kvs = nullptr;
+                return VoidOk();
+            });
+    }
+    // UpdateSparePartNumber and WriteToFile must NOT be called
+    EXPECT_CALL(mock_fs_, OpenFileReadWrite(_, _)).Times(0);
+
+    Executable::PersistencyApp app(
+        ara::core::StringView("persistency_manager/app"));
+    app.Run();
 }
