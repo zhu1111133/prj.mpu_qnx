@@ -24,8 +24,8 @@ class Mpc4MpuConanfile(ConanFile):
     def requirements(self):
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
             self.requires("ippc/0.1.2@ippc/testing")
-            #self.requires("ippc_cfg_mpc/0.1.2@ippc_cfg_mpc/testing")
-            #self.requires("ippcinterfacetypes/0.1.0@ippcinterfacetypes/testing")
+            self.requires("ippc_cfg_mpc/0.1.2@ippc_cfg_mpc/testing")
+            self.requires("ippcinterfacetypes/0.1.2@ippcinterfacetypes/testing")
 
     def generate(self):
         # Generate script ippc_setup.sh
