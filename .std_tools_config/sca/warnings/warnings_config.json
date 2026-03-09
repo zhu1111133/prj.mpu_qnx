@@ -164,36 +164,69 @@
         "COMPILER_FOR_FILES": "build/cpj_gwm/compiler_for_files.txt"
     },
 
-   "cpj_chery_full": {
+   "cpj_chery_e0va_full": {
        "PARSE_LOG_COMPILER_NAME": "qcc",
-       "PARSE_LOG_COMPILER_LOG_FILE": "build/cpj_chery/compiler_warning_boschadpter.log",
+       "PARSE_LOG_COMPILER_LOG_FILE": "build/cpj_chery_e0va/compiler_warning_boschadpter.log",
        "PARSE_LOG_USE_RELATIVE_PATHS": true,
-       "COMPILER_REPORT_DIR": "build/cpj_chery/warnings/full",
+       "COMPILER_REPORT_DIR": "build/cpj_chery_e0va/warnings/full",
        "EXPORT_FORMATS": "all",
-       "HELPER_LOGS_PATH": "build/cpj_chery/warnings/warnings_report/",
+       "HELPER_LOGS_PATH": "build/cpj_chery_e0va/warnings/warnings_report/",
        "CODEOWNERS_FILE": "CODEOWNERS",
        "MAPPING_COLUMN" : "File path",
        "EXCLUDE_PATH_REGEXP": [
        ]
    },
   
-    "cpj_chery_diff": {
+    "cpj_chery_e0va_diff": {
         "PARSE_LOG_COMPILER_NAME": "qcc",
-        "PARSE_LOG_COMPILER_LOG_FILE": "build/cpj_chery/compiler_warning_boschadpter.log",
+        "PARSE_LOG_COMPILER_LOG_FILE": "build/cpj_chery_e0va/compiler_warning_boschadpter.log",
         "PARSE_LOG_USE_RELATIVE_PATHS": true,
         "EXPORT_FORMATS": "all",
-        "HELPER_LOGS_PATH": "build/cpj_chery/warnings/diff/",
+        "HELPER_LOGS_PATH": "build/cpj_chery_e0va/warnings/diff/",
         "CODEOWNERS_FILE": "CODEOWNERS",
         "MAPPING_COLUMN": "File path",
-        "DIFF_REPORTS_COMMIT_ID": "build/cpj_chery/warnings/diff/compiler_warnings_qcc.commit_id",
-        "DIFF_REPORTS_NEW": "build/cpj_chery/warnings/diff/compiler_warnings_qcc.json",
-        "DIFF_REPORTS_OLD": "build/cpj_chery/warnings/baseline/compiler_warnings_qcc.json",
+        "DIFF_REPORTS_COMMIT_ID": "build/cpj_chery_e0va/warnings/diff/compiler_warnings_qcc.commit_id",
+        "DIFF_REPORTS_NEW": "build/cpj_chery_e0va/warnings/diff/compiler_warnings_qcc.json",
+        "DIFF_REPORTS_OLD": "build/cpj_chery_e0va/warnings/baseline/compiler_warnings_qcc.json",
         "DIFF_REPORTS_FAIL_IF_NEW" : "true",
-        "DIFF_REPORTS_BUILD_VARIANT": "cpj_chery",
+        "DIFF_REPORTS_BUILD_VARIANT": "cpj_chery_e0va",
         "DIFF_REPORTS_WITH_WARNINGS": true,
         "DIFF_REPORTS_WITH_SUMMARY": true,
-        "ANALYZE_LIST": "build/cpj_chery/warnings/diff/find_include.txt",
-        "OUTPUT_FILE": "build/cpj_chery/warnings/diff/find_include.txt",
-        "COMPILER_FOR_FILES": "build/cpj_chery/compiler_for_files.txt"
+        "ANALYZE_LIST": "build/cpj_chery_e0va/warnings/diff/find_include.txt",
+        "OUTPUT_FILE": "build/cpj_chery_e0va/warnings/diff/find_include.txt",
+        "COMPILER_FOR_FILES": "build/cpj_chery_e0va/compiler_for_files.txt"
+    },
+    
+   "cpj_chery_t18d_full": {
+       "PARSE_LOG_COMPILER_NAME": "qcc",
+       "PARSE_LOG_COMPILER_LOG_FILE": "build/cpj_chery_t18d/compiler_warning_boschadpter.log",
+       "PARSE_LOG_USE_RELATIVE_PATHS": true,
+       "COMPILER_REPORT_DIR": "build/cpj_chery_t18d/warnings/full",
+       "EXPORT_FORMATS": "all",
+       "HELPER_LOGS_PATH": "build/cpj_chery_t18d/warnings/warnings_report/",
+       "CODEOWNERS_FILE": "CODEOWNERS",
+       "MAPPING_COLUMN" : "File path",
+       "EXCLUDE_PATH_REGEXP": [
+       ]
+   },
+  
+    "cpj_chery_t18d_diff": {
+        "PARSE_LOG_COMPILER_NAME": "qcc",
+        "PARSE_LOG_COMPILER_LOG_FILE": "build/cpj_cher_t18dy/compiler_warning_boschadpter.log",
+        "PARSE_LOG_USE_RELATIVE_PATHS": true,
+        "EXPORT_FORMATS": "all",
+        "HELPER_LOGS_PATH": "build/cpj_chery_t18d/warnings/diff/",
+        "CODEOWNERS_FILE": "CODEOWNERS",
+        "MAPPING_COLUMN": "File path",
+        "DIFF_REPORTS_COMMIT_ID": "build/cpj_chery_t18d/warnings/diff/compiler_warnings_qcc.commit_id",
+        "DIFF_REPORTS_NEW": "build/cpj_chery_t18d/warnings/diff/compiler_warnings_qcc.json",
+        "DIFF_REPORTS_OLD": "build/cpj_chery_t18d/warnings/baseline/compiler_warnings_qcc.json",
+        "DIFF_REPORTS_FAIL_IF_NEW" : "true",
+        "DIFF_REPORTS_BUILD_VARIANT": "cpj_chery_t18d",
+        "DIFF_REPORTS_WITH_WARNINGS": true,
+        "DIFF_REPORTS_WITH_SUMMARY": true,
+        "ANALYZE_LIST": "build/cpj_chery_t18d/warnings/diff/find_include.txt",
+        "OUTPUT_FILE": "build/cpj_chery_t18d/warnings/diff/find_include.txt",
+        "COMPILER_FOR_FILES": "build/cpj_chery_t18d/compiler_for_files.txt"
     }    
 }
