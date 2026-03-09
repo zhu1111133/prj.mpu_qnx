@@ -411,7 +411,16 @@ public:
         RollBackInProgress = 0x83,
         RollbackComplete = 0x84
     };
-    
+
+    enum class FotaStatusChangeType : UInt8
+    {
+        BackToIdle = 0x00,
+        CancelFOTASequence = 0x01,
+        ChangeToCopyingInProgressFromInstallationInProgress = 0x02,
+        ChangeToActivationComplete = 0x03,
+        ChangeToCopyingInProgressFromIdle = 0x04
+    };
+
     explicit RID_02A0_FotaStatus_StartAck(IndicatesType indicates, FotaStatusType fotaStatus)
         : RID_MessageBaseStartAck{RID_02A0_FOTA_STATUS}
         , m_indicates{indicates}
