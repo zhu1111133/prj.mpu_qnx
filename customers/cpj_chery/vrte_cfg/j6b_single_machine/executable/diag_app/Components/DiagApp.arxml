@@ -141,6 +141,104 @@
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_ADCCParamConfig1_4000_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for ADCC parameter configuration1 DID 4000</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_ADCCParamConfig2_4080_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for ADCC parameter configuration2 DID 4080</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_BatteryVoltage_4001_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Battery Voltage DID 4001</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_VehicleSpeed_4002_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Vehicle Speed DID 4002</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_Odometer_4003_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Odometer DID 4003</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_GlobalRealTime_4004_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Global Real Time DID 4004</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_ProductionMode_4005_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Production Mode DID 4005</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_ETHPortLinkStatus_4008_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for ETH Port Link Status DID 4008</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_ETHPortMinSQI_4009_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Minimum SQI of the Ethernet Port DID 4009</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_CurrentPortSQI_400B_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Current Port SQI DID 400B</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_MasterSlaveStatus_400C_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Master/Slave Status DID 400C</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_TestModeStatus_400D_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Test Mode Status DID 400D</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_SystemSupplierECUHWVersion_F193_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for System Supplier ECU Hardware Version Number DID F193</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_SystemSupplierECUSWVersion_F195_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for System Supplier ECU Software Version Number DID F195</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_Routine0203</SHORT-NAME>
                   <DESC>
                     <L-2 L="FOR-ALL">Port for check programming preconditions rid 0203</L-2>

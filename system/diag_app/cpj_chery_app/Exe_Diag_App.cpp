@@ -130,6 +130,34 @@ namespace Executable
             m_diagCustomerDidVector.push_back(std::move(VehicleConfigurationPtr));
             auto ActiveDiagnosticSessionPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ActiveDiagnosticSession_F186_Data"));
             m_diagCustomerDidVector.push_back(std::move(ActiveDiagnosticSessionPtr));
+            auto ADCCParamConfig1Ptr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ADCCParamConfig1_4000_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ADCCParamConfig1Ptr));
+            auto ADCCParamConfig2Ptr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ADCCParamConfig2_4080_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ADCCParamConfig2Ptr));
+            auto BatteryVoltagePtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_BatteryVoltage_4001_Data"));
+            m_diagCustomerDidVector.push_back(std::move(BatteryVoltagePtr));
+            auto VehicleSpeedPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleSpeed_4002_Data"));
+            m_diagCustomerDidVector.push_back(std::move(VehicleSpeedPtr));
+            auto OdometerPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_Odometer_4003_Data"));
+            m_diagCustomerDidVector.push_back(std::move(OdometerPtr));
+            auto GlobalRealTimePtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_GlobalRealTime_4004_Data"));
+            m_diagCustomerDidVector.push_back(std::move(GlobalRealTimePtr));
+            auto ProductionModePtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ProductionMode_4005_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ProductionModePtr));
+            auto ETHPortLinkStatusPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ETHPortLinkStatus_4008_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ETHPortLinkStatusPtr));
+            auto ETHPortMinSQIPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ETHPortMinSQI_4009_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ETHPortMinSQIPtr));
+            auto CurrentPortSQIPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_CurrentPortSQI_400B_Data"));
+            m_diagCustomerDidVector.push_back(std::move(CurrentPortSQIPtr));
+            auto MasterSlaveStatusPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_MasterSlaveStatus_400C_Data"));
+            m_diagCustomerDidVector.push_back(std::move(MasterSlaveStatusPtr));
+            auto TestModeStatusPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_TestModeStatus_400D_Data"));
+            m_diagCustomerDidVector.push_back(std::move(TestModeStatusPtr));
+            auto SystemSupplierECUHWVersionPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_SystemSupplierECUHWVersion_F193_Data"));
+            m_diagCustomerDidVector.push_back(std::move(SystemSupplierECUHWVersionPtr));
+            auto SystemSupplierECUSWVersionPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_SystemSupplierECUSWVersion_F195_Data"));
+            m_diagCustomerDidVector.push_back(std::move(SystemSupplierECUSWVersionPtr));
             for (auto& diagCustomerDid : m_diagCustomerDidVector)
             {
                 std::ignore = diagCustomerDid->Offer();

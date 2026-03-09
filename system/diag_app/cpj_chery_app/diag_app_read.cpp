@@ -34,6 +34,10 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
   
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
+    /// TBD clean for chery
+    promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
+    return promise.get_future();
+
     if (!g_ipc_is_ready) {
        
          promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));

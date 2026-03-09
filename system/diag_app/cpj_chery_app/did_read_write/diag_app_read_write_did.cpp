@@ -97,6 +97,49 @@ void DiagCustomerDid::handle_VehicleManufacturerLogisticSWPN_F013_Read(ara::core
     }
 }
 
+void DiagCustomerDid::handle_SystemSupplierECUHWVersion_F193_Read(ara::core::String& data)
+{
+    ara::core::String Chery_MPC4_HWVersion_0xF193{"HW01"};
+ 
+    if (data.empty())
+    {
+        data = Chery_MPC4_HWVersion_0xF193;
+    }
+    
+    // Ensure data is exactly 9 bytes to match ARXML DID-SIZE
+    if (data.size() < DID_LENGTH_F193)
+    {
+        // Pad with spaces if too short
+        data.resize(DID_LENGTH_F193, ' ');
+    }
+    else if (data.size() > DID_LENGTH_F193) 
+    {
+        // Truncate if too long
+        data.resize(DID_LENGTH_F193);
+    }
+}
+
+void DiagCustomerDid::handle_SystemSupplierECUSWVersion_F195_Read(ara::core::String& data)
+{
+    ara::core::String Chery_MPC4_SWVersion_0xF195{"BL01V1"};
+ 
+    if (data.empty())
+    {
+        data = Chery_MPC4_SWVersion_0xF195;
+    }
+    
+    // Ensure data is exactly 9 bytes to match ARXML DID-SIZE
+    if (data.size() < DID_LENGTH_F195)
+    {
+        // Pad with spaces if too short
+        data.resize(DID_LENGTH_F195, ' ');
+    }
+    else if (data.size() > DID_LENGTH_F195) 
+    {
+        // Truncate if too long
+        data.resize(DID_LENGTH_F195);
+    }
+}
 
 DiagCustomerDid::DiagCustomerDid(ara::core::InstanceSpecifier insSpecifier)
     : ara::diag::GenericDataIdentifier{std::move(insSpecifier)}
@@ -214,7 +257,166 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
             break;
         }
+        case DID_4000:
+        {
+            std::cout << "[INFO] DID 4000 read" << std::endl;
 
+            std::vector<std::uint8_t> Data{0xF9, 0xB8, 0x00, 0x00};
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_4080:
+        {
+            std::cout << "[INFO] DID 4080 read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_4080, 0x00);
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_4001:
+        {
+            std::cout << "[INFO] DID 4001 read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_4001, 0x00);
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_4002:
+        {
+            std::cout << "[INFO] DID 4002 read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_4002, 0x00);
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_4003:
+        {
+            std::cout << "[INFO] DID 4003 read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_4003, 0x00);
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_4004:
+        {
+            std::cout << "[INFO] DID 4004 read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_4004, 0x00);
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_4005:
+        {
+            std::cout << "[INFO] DID 4005 read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_4005, 0x00);
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_4008:
+        {
+            std::cout << "[INFO] DID 4008 read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_4008, 0x00);
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_4009:
+        {
+            std::cout << "[INFO] DID 4009 read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_4009, 0x00);
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_400B:
+        {
+            std::cout << "[INFO] DID 400B read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_400B, 0x00);
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_400C:
+        {
+            std::cout << "[INFO] DID 400C read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_400C, 0x00);
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_400D:
+        {
+            std::cout << "[INFO] DID 400D read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_400D, 0x00);
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_F193:
+        {
+            std::cout << "[INFO] DID F193 read" << std::endl;
+
+            ara::core::String strData{""};
+            handle_SystemSupplierECUHWVersion_F193_Read(strData);
+
+            std::vector<std::uint8_t> Data(strData.begin(), strData.end());
+
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_F195:
+        {
+            std::cout << "[INFO] DID F195 read" << std::endl;
+
+            ara::core::String strData{""};
+            handle_SystemSupplierECUSWVersion_F195_Read(strData);
+
+            std::vector<std::uint8_t> Data(strData.begin(), strData.end());
+
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+            promise.set_value(operationOutput);
+
+            break;
+        }
         default:
         {
             std::cout << "[INFO] Unsupported DID:" << std::hex << dataIdentifier << std::endl;
@@ -259,6 +461,22 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
         case DID_F011:
         {
             std::cout << "[INFO] DID F011 write" << std::endl;
+            /// TBD route to MCU to store value into NVM
+            promise.set_value();
+
+            break;
+        }
+        case DID_4005:
+        {
+            std::cout << "[INFO] DID 4005 write" << std::endl;
+
+            std::uint8_t byte = requestData[0];
+
+            if ((byte != 0x00) && (byte != 0x01))
+            {
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+                return promise.get_future();
+            }
             /// TBD route to MCU to store value into NVM
             promise.set_value();
 
