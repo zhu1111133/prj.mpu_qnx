@@ -179,8 +179,5 @@ stages:
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
-      ${{ if or(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')) }}:
-        ARTIFACT_PATH: $(artifactory_dev_base_path)
-      ${{ else }}:
-        ARTIFACT_PATH: $(artifactory_temp_base_path)
+      ARTIFACT_PATH: $(artifactory_dev_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
