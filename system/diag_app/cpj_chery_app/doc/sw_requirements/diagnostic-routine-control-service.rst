@@ -4,7 +4,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
 And response is send back to mpu and then to doip tester.
 
 .. req-sw:: CPJ_CHERY RoutineControl service for RID 0203 - StartRoutine
-   :id: REQ_SW_CPJ_CHERY_OV_DIA_ROUTINE_CONTROL_01
+   :id: REQ_SW_CPJ_CHERY_DIAG_ROUTINE_CONTROL_01
    :da_req_category: req
    :da_safety_integrity: QM
    :derives:
