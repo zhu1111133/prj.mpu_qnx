@@ -35,42 +35,12 @@
                 </ARGUMENTS>
               </READ>
             </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
-            <DIAGNOSTIC-ECU-RESET-INTERFACE>
-              <SHORT-NAME>DiagnosticEcuResetInterface</SHORT-NAME>
-              <NAMESPACES>
-                <SYMBOL-PROPS>
-                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
-                  <SYMBOL>DiagApp</SYMBOL>
-                </SYMBOL-PROPS>
-              </NAMESPACES>
-            </DIAGNOSTIC-ECU-RESET-INTERFACE>
-            <DIAGNOSTIC-SECURITY-LEVEL-INTERFACE>
-              <SHORT-NAME>DiagnosticSecurityLevelInterface</SHORT-NAME>
-              <NAMESPACES>
-                <SYMBOL-PROPS>
-                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
-                  <SYMBOL>DiagApp</SYMBOL>
-                </SYMBOL-PROPS>
-              </NAMESPACES>
-            </DIAGNOSTIC-SECURITY-LEVEL-INTERFACE>
             <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
               <SHORT-NAME>DiagApp</SHORT-NAME>
               <PORTS>
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>pMyPort</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_MyPort</PROVIDED-INTERFACE-TREF>
-                </P-PORT-PROTOTYPE>
-                <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>PPortPrototype_EcuHardReset</SHORT-NAME>
-                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ECU-RESET-INTERFACE">/RB/DiagApp/DiagnosticEcuResetInterface</PROVIDED-INTERFACE-TREF>
-                </P-PORT-PROTOTYPE>
-                <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>PPortPrototype_EcuSoftReset</SHORT-NAME>
-                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ECU-RESET-INTERFACE">/RB/DiagApp/DiagnosticEcuResetInterface</PROVIDED-INTERFACE-TREF>
-                </P-PORT-PROTOTYPE>
-                <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>PPortPrototype_SecaLvl1</SHORT-NAME>
-                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/RB/DiagApp/DiagnosticSecurityLevelInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
               </PORTS>
             </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
