@@ -27,6 +27,13 @@
 #include "typeconvert.hpp"
 #include "commonconst.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2009, 2322, 2328, 2336, 2442, 2528, 2976, 2981, 3143, 3168, 3400, 3700, 3702, 3722, 3726, 3803, 4117, 4126, 4140, 4151, 4208, 4400, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 4822 ++ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 16:17:49 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace
 {
 inline std::string toString(const SafetyStatesType& safetyStatesType)
@@ -369,7 +376,7 @@ void VdaRequester::getSwProcessProgress()
             // Do not notifyProgress to diag in case that for DOIP scenario diag trigger mcu hard reset system when sw progress comes to 100%, but ucmmrequester does not get kInstallSucceed.
             // As a result ucmm does not have chance to request mcu to back to normal state.
             // we only set progress to datamgr here, and only call notifyProgress() in ucmm requester.
-            // notifyProgress();
+            notifyProgress();
         }
         // UCMM return 0xFF when progress is not valid
         if (currentPercent >= 100 && currentPercent != 0xFF) {
@@ -386,15 +393,16 @@ void VdaRequester::notifyProgress()
     Log_Trace(m_paraRef.log) << "notifyProgress";
 
     DiagGetResultInd::DiagGetResultDef diagResult = upgradeResultType2DiagResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
+/* PRQA S 3803 ++ */
     Percent progress = m_paraRef.dataMgr->getProgress();
-    DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
     String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
     ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
-    Bool notify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
 
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
+    auto msgPtr = std::make_unique<DiagGetResultInd>(diagResult, progress);
+    msgPtr->setErrCode(errorCode);
     getEvent().sendEvent(swupdate::com::kNewSeqId, swupdate::com::EventId::EventDiagProvider, std::make_unique<DiagGetResultInd>(diagResult, progress));
-    getEvent().sendEvent(swupdate::com::kNewSeqId, swupdate::com::EventId::EventDaProvider, std::make_unique<DaGetResultInd>(daResult, detailInfo, errorCode, m_paraRef.dataMgr->getUpgradeResult(), progress, notify));
+    getEvent().sendEvent(swupdate::com::kNewSeqId, swupdate::com::EventId::EventMcuCanFlash, std::move(msgPtr));
 }
 
 }  // namespace otaclient

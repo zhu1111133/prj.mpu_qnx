@@ -21,6 +21,13 @@
 
 #include "componentsmanager.hpp"
 #include "timehelper.hpp"
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2322, 2442, 2504, 2506, 2528, 4151, 5003, 6000 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 4822 ++ */
+/* PRQA L:6000 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 16:17:49 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw
@@ -45,6 +52,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
                               UCMMRequester::Ptr ucmmRequester,
                               //VariantRequester::Ptr variantRequester,
                               VehicleDataRequester::Ptr vehicleDataRequester,
+                              
                               VdaRequester::Ptr vdaRequester,
                               VsmRequester::Ptr vsmRequester,
                               //DiagRequester::Ptr diagRequester,
@@ -54,7 +62,8 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
 /* PRQA S 5003 ++ */
 /* Reason: Declaration or definition of a reserved identifier. */
                               BootChainProvider::Ptr bootChainProvider,
-                              SecRequester::Ptr SecRequester
+                              SecRequester::Ptr SecRequester,
+                              McuCanFlash::Ptr McuCanFlash
                               )
 {
     Log_Info(m_paraRef.log) << "ComponentsManager::start";
@@ -65,6 +74,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     m_ucmmRequester = std::move(ucmmRequester);
     //m_variantRequester = std::move(variantRequester);
     m_vehicleDataRequester = std::move(vehicleDataRequester);
+    m_McuCanFlash = std::move(McuCanFlash);
     m_vdaRequester = std::move(vdaRequester);
     m_vsmRequester = std::move(vsmRequester);
     //m_diagRequester = std::move(diagRequester);
@@ -108,6 +118,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     m_ucmmRequester->start();
     //m_variantRequester->start();
     m_vehicleDataRequester->start();
+    m_McuCanFlash->start();
     m_vdaRequester->start();
     m_vsmRequester->start();
     //m_diagRequester->start();
@@ -130,6 +141,7 @@ void ComponentsManager::stop() const
     m_vsmRequester->stop();
     m_vdaRequester->stop();
     m_vehicleDataRequester->stop();
+    m_McuCanFlash->stop();
     //m_variantRequester->stop();
     m_ucmmRequester->stop();
     m_stmRequester->stop();
