@@ -92,9 +92,51 @@
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_MyPort</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>PP_VehicleManufacturerCalibPN_Data</SHORT-NAME>
+                  <SHORT-NAME>PP_VehicleManufacturerCalibPN_F031_Data</SHORT-NAME>
                   <DESC>
                     <L-2 L="FOR-ALL">Port for Vehicle Manufacturer Calibration Data Part Number DID F031</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_VehicleManufacturerCalibVersion_F032_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Vehicle Manufacturer Calibration Version Number DID F032</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_VehicleManufacturerECUSWVersion_F189_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Vehicle Manufacturer ECU Software Version Number DID F189</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_VehicleManufacturerLogisticSWPN_F013_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Vehicle Manufacturer Logistic Software Part Number DID F013</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_VIN_F190_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for VIV DID F190</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_VehicleConfiguration_F011_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Vehicle Configuration DID F011</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_ActiveDiagnosticSession_F186_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Active Diagnostic Session DID F186</L-2>
                   </DESC>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>

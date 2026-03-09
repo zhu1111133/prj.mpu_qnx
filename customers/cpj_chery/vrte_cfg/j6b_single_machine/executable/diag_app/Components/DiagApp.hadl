@@ -23,7 +23,19 @@ package RB.DiagApp namespace DiagApp {
         provide pMyPort for DataIdentifier_MyPort
 
         /*Port for Vehicle Manufacturer Calibration Data Part Number DID F031*/
-        provide PP_VehicleManufacturerCalibPN_Data for DataIdentifierInterface
+        provide PP_VehicleManufacturerCalibPN_F031_Data for DataIdentifierInterface
+        /*Port for Vehicle Manufacturer Calibration Version Number DID F032*/
+        provide PP_VehicleManufacturerCalibVersion_F032_Data for DataIdentifierInterface
+        /*Port for Vehicle Manufacturer ECU Software Version Number DID F189*/
+        provide PP_VehicleManufacturerECUSWVersion_F189_Data for DataIdentifierInterface
+        /*Port for Vehicle Manufacturer Logistic Software Part Number DID F013*/
+        provide PP_VehicleManufacturerLogisticSWPN_F013_Data for DataIdentifierInterface
+        /*Port for VIV DID F190*/
+        provide PP_VIN_F190_Data for DataIdentifierInterface
+        /*Port for Vehicle Configuration DID F011*/
+        provide PP_VehicleConfiguration_F011_Data for DataIdentifierInterface
+        /*Port for Active Diagnostic Session DID F186*/
+        provide PP_ActiveDiagnosticSession_F186_Data for DataIdentifierInterface
 
         /*Port for check programming preconditions rid 0203*/
         provide PPortPrototype_Routine0203 for DiagnosticRoutineInterface

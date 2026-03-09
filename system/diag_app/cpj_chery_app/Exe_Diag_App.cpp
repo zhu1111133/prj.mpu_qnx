@@ -116,8 +116,20 @@ namespace Executable
             mSecurityAccessProg.Offer();
             mDiag_RoutineControl_0203.Offer();
 
-            auto VehicleManufacturerCalibPNPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleManufacturerCalibPN_Data"));
+            auto VehicleManufacturerCalibPNPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleManufacturerCalibPN_F031_Data"));
             m_diagCustomerDidVector.push_back(std::move(VehicleManufacturerCalibPNPtr));
+            auto VehicleManufacturerCalibVersionPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleManufacturerCalibVersion_F032_Data"));
+            m_diagCustomerDidVector.push_back(std::move(VehicleManufacturerCalibVersionPtr));
+            auto VehicleManufacturerECUSWVersionPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleManufacturerECUSWVersion_F189_Data"));
+            m_diagCustomerDidVector.push_back(std::move(VehicleManufacturerECUSWVersionPtr));
+            auto VehicleManufacturerLogisticSWPNPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleManufacturerLogisticSWPN_F013_Data"));
+            m_diagCustomerDidVector.push_back(std::move(VehicleManufacturerLogisticSWPNPtr));
+            auto VINPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VIN_F190_Data"));
+            m_diagCustomerDidVector.push_back(std::move(VINPtr));
+            auto VehicleConfigurationPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleConfiguration_F011_Data"));
+            m_diagCustomerDidVector.push_back(std::move(VehicleConfigurationPtr));
+            auto ActiveDiagnosticSessionPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ActiveDiagnosticSession_F186_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ActiveDiagnosticSessionPtr));
             for (auto& diagCustomerDid : m_diagCustomerDidVector)
             {
                 std::ignore = diagCustomerDid->Offer();
