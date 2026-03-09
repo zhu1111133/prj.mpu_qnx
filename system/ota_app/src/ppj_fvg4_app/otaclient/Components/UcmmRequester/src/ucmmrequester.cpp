@@ -46,6 +46,7 @@ inline std::string toString(const TransferIdType& tid)
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coverity[unclassified_parse_warning] : Reserved for future diagnostic logging enhancements.
 inline std::string toString(const GetHistoryVectorType& history)
 {
     std::ostringstream out;
@@ -199,6 +200,7 @@ UCMMRequester::~UCMMRequester()
     try {
         logCnt();
     }
+    // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
     }

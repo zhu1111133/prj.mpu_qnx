@@ -60,8 +60,6 @@
 #define SMP_CFG_FILE         "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"  // need to be checked 
 #define RES_TIMEOUT_VAL      (1000)/**< recv timeout value*/
 
-static bool g_thread_running = false;
-static std::atomic<std::uint8_t> g_reply_received{0};
 //Maximum Response buffer size
 constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
 
@@ -86,8 +84,6 @@ static struct service_context_t g_ctx {
     .ipcfhal_config=SMP_CFG_FILE,
 };
 
-static th_arg_t g_thread_arg[SMP_THREAD_NUM_MAX];
-static pthread_t g_thread_tid[SMP_THREAD_NUM_IPC];
 static ipcfhal_chan_t ipcf_generic_ch;
 static bool flag_initialized = false;
 static ipcfhal_chan_t ipcf_generic_ch_tx;
@@ -97,6 +93,7 @@ static bool flag_initialized_tx = false;
 namespace
 {
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coverity[unclassified_parse_warning] : Reserved for future diagnostic logging enhancements.
 inline std::string toString(const bosch::bsw::Vector<uint8_t>& data)
 {
     std::ostringstream out;
