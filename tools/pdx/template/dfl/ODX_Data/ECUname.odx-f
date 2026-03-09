@@ -60,7 +60,7 @@
             <FLASHDATA ID="FL.PrototypeEcu.EM.Prototype.FD.Flashdata_FD01" xsi:type="EXTERN-FLASHDATA">
               <SHORT-NAME>Flashdata_FD01</SHORT-NAME>
               <LONG-NAME>Flashdata FD01</LONG-NAME>
-              <SIZE-LENGTH>256</SIZE-LENGTH>
+              <SIZE-LENGTH>32</SIZE-LENGTH>
               <ADDRESS-LENGTH>32</ADDRESS-LENGTH>
               <DATAFORMAT SELECTION="BINARY" />
               <ENCRYPT-COMPRESS-METHOD TYPE="A_BYTEFIELD">00</ENCRYPT-COMPRESS-METHOD>
