@@ -53,7 +53,7 @@ namespace Executable
                         {
                                 std::cout << "Entering subfunction 1" << std::endl;
                                 // Perform key injection of the root public key
-                                retVal = KeyInjectHandle_o.security_app_subfunc01(g_rootPubKey);
+                                retVal = KeyInjectHandle_o.security_app_subfunc01(aes_key);
                                 std::cout << "Key injection result: " << retVal << std::endl;
                                 // Move to subfunction 3 to get key injection status
                                 subfunction = 3;

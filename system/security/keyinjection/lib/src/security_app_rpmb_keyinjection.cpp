@@ -81,14 +81,13 @@ int KeyInjectHandle::InitKeyInjection(uint8_t* f_key_payload) {
         std::cout << "hb_st_key_init not ok" << std::endl;
         return static_cast<int>(E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR);
     }
-
-    // No need to copy the payload to a global buffer, just pass pointer offset
     return static_cast<int>(E_rpmb_keyinject_ret_value::E_RESP_OK);
 }
 
 // Inject key into RPMB secure storage
 int KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size) {
     std::cout << "Entering InjectKeyIntoRPMB" << std::endl;
+    int64_t hb_res = 0x00u;
     // Compose key file name using key id
     std::string key_file_name = STORAGE_PREFIX + std::to_string(keyid);
     KeyInjectHandle::E_rpmb_keyinject_ret_value retVal = E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR;
@@ -96,44 +95,92 @@ int KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_si
     if (!f_key_payload) {
         return static_cast<int>(retVal);
     }
-
-    // Allocate buffer for key metadata and payload
+    //Import the external plaintext key directly into TEE.
     hb_key_meta_data *key_meta_data = (hb_key_meta_data*)malloc(sizeof(hb_key_meta_data) + f_key_size);
     if (!key_meta_data) {
         return static_cast<int>(E_rpmb_keyinject_ret_value::E_RPMB_ERR_MALLOC);
     }
     memset(key_meta_data, 0, sizeof(hb_key_meta_data) + f_key_size);
-    // Fill key metadata fields
-    key_meta_data->version = 0xbadbeef;
-    key_meta_data->key_src = 0;
-    key_meta_data->export_type = 0;
-    key_meta_data->key_workspace = 0; // HSM
-    key_meta_data->keydata_len = f_key_size;
-    key_meta_data->data_type = 0;
-    key_meta_data->key_type = std::get<0>(KeyList.at(keyid));
-    key_meta_data->keysize = std::get<2>(KeyList.at(keyid));
-    key_meta_data->digest_len = 0;
-    key_meta_data->store_mode = SECURE_STORAGE_PRIVATE_RPMB;
-    key_meta_data->key_st_type = (TEE_TYPE_AES == key_meta_data->key_type) ? 0b00001 : 0b00000;
-    // Copy key payload
-    memcpy(key_meta_data->payload, f_key_payload, f_key_size);
+    if( TEE_TYPE_AES == std::get<0>( KeyList.at(keyid)))
+    {
+        key_meta_data->version     = 0xbadbeef;
+        key_meta_data->key_src     = 0;
+        key_meta_data->export_type = 0;
+        key_meta_data->key_st_type = 0; // plaintext key
+        key_meta_data->key_type    = std::get<0>(KeyList.at(keyid));
+        key_meta_data->keysize     = std::get<2>(KeyList.at(keyid));
+        key_meta_data->keydata_len = f_key_size;
+        key_meta_data->digest_len  = 0;
+        memcpy(key_meta_data->payload, f_key_payload, f_key_size);
 
-    // Store key in secure storage
-    int64_t hb_res = hb_st_key_store(key_file_name.c_str(), key_meta_data);
+        int64_t key_ser = hb_st_key_import(NULL, key_meta_data);
+        free(key_meta_data);
+        if (key_ser < 0) {
+            std::cout << "hb_st_key_import (plaintext) failed: " << key_ser << std::endl;
+            hb_st_key_deinit();
+            return static_cast<int>(E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR);
+        }
+
+        // Step 2: Read the device-KEK-encrypted blob out of TEE via hb_st_skey_read.
+        char read_buf[512];
+        long enc_len = hb_st_skey_read(key_ser, read_buf, sizeof(read_buf));
+        if (enc_len < 0) {
+            std::cout << "hb_st_skey_read failed: " << enc_len << std::endl;
+            hb_st_key_deinit();
+            return static_cast<int>(E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR);
+        }
+
+        // Step 3: Store the device-KEK-encrypted blob to RPMB.
+        // key_st_type=0b1: payload is now encrypted by device KEK.E
+        hb_key_meta_data *enc_meta_data = (hb_key_meta_data*)malloc(sizeof(hb_key_meta_data) + enc_len);
+        if (!enc_meta_data) {
+            hb_st_key_invalidate(key_ser);
+            hb_st_key_deinit();
+            return static_cast<int>(E_rpmb_keyinject_ret_value::E_RPMB_ERR_MALLOC);
+        }
+        memset(enc_meta_data, 0, sizeof(hb_key_meta_data) + enc_len);
+        enc_meta_data->version     = 0xbadbeef;
+        enc_meta_data->key_src     = 0;
+        enc_meta_data->export_type = 0;
+        enc_meta_data->key_st_type = 0b1; // device-KEK-encrypted blob
+        enc_meta_data->key_type    = std::get<0>(KeyList.at(keyid));
+        enc_meta_data->keysize     = std::get<2>(KeyList.at(keyid));
+        enc_meta_data->keydata_len = static_cast<uint16_t>(enc_len);
+        enc_meta_data->store_mode  = SECURE_STORAGE_PRIVATE_RPMB;
+        memcpy(enc_meta_data->payload, read_buf, enc_len);
+
+        hb_res = hb_st_key_store(key_file_name.c_str(), enc_meta_data);
+        free(key_meta_data);
+    }
+    else{
+    // Fill key metadata fields
+        key_meta_data->version = 0xbadbeef;
+        key_meta_data->key_src = 0;
+        key_meta_data->export_type = 0;
+        key_meta_data->key_workspace = 0; // HSM
+        key_meta_data->keydata_len = f_key_size;
+        key_meta_data->data_type = 0;
+        key_meta_data->key_type = std::get<0>(KeyList.at(keyid));
+        key_meta_data->keysize = std::get<2>(KeyList.at(keyid));
+        key_meta_data->digest_len = 0;
+        key_meta_data->store_mode = SECURE_STORAGE_PRIVATE_RPMB;
+        key_meta_data->key_st_type = 0b00000;
+        // Copy key payload
+        memcpy(key_meta_data->payload, f_key_payload, f_key_size);
+        hb_res = hb_st_key_store(key_file_name.c_str(), key_meta_data);
+        free(key_meta_data);
+
+    }
+    hb_st_key_deinit();
     retVal = InjectKeyResult(hb_res);
     g_respRPMB = retVal;
-    free(key_meta_data);
-
-    // Deinitialize key store
-    hb_st_key_deinit();
-
-    // Only import key if store succeeded
     if (retVal == E_rpmb_keyinject_ret_value::E_RESP_OK) {
         hb_st_key_init(NULL, NULL);
         int64_t key_id_new = hb_st_key_import(key_file_name.c_str(), nullptr);
         std::cout << "key_id_new is " << key_id_new << std::endl;
         hb_st_key_deinit();
     }
+   
 
     std::cout << " InjectKeyIntoRPMB retVal is " << static_cast<int>(retVal) << std::endl;
     return static_cast<int>(retVal);
