@@ -548,7 +548,7 @@ Flags参数的使用（使用位操作符）:
             printf("rpmsg get version failed\n");
             return ret;
         } else {
-            printf("rpmsg verion: %u.%u.%u\n", major, minor, patch);
+            printf("rpmsg version: %u.%u.%u\n", major, minor, patch);
         }
         reconnect:
         ret = hb_rpmsg_connect_server(argv[1], RPMSG_F_BLOCK, timeout,
@@ -951,7 +951,7 @@ const char\* hb_rpmsg_error_message(int32_t error_code);
 	#define IPCF_HAL_E_BUFFER_OVERFLOW	9/**< Source address or destination address Buffer overflow*/
 	#define IPCF_HAL_E_ALLOC_FAIL		10/**< Source alloc fail*/
 	#define IPCF_HAL_E_TIMEOUT		11/**< Expired the time out*/
-	#define IPCF_HAL_E_REINIT		12/**< Re initilize*/
+	#define IPCF_HAL_E_REINIT		12/**< Re initialize*/
 	#define IPCF_HAL_E_BUSY			13/**< Busy*/
 	#define IPCF_HAL_E_CHANNEL_INVALID	14/**< Channel is invalid*/
 
@@ -1005,7 +1005,7 @@ IPCFHAL初始化
 		if (ret < 0) {
 			return ret;
 		} else {
-			printf("ipcfhal verion: %u.%u.%u\n", major, minor, patch);
+			printf("ipcfhal version: %u.%u.%u\n", major, minor, patch);
 		}
 
 		printf("hb_libipchal_loopback_thread start\n");
@@ -1183,7 +1183,9 @@ int32_t hb_ipcfhal_recv(uint8_t \*data, int16_t length, int32_t timeout, ipcfhal
 
 IPCFHAL接收消息
 
+【说明】
 
+同一个通道不支持多线程接收。
 
 【示例代码】
 
@@ -1510,7 +1512,9 @@ int32_t HorizonHal_IPCF_Recv(uint8_t \*data, int16_t length, int32_t timeout, IP
 
 IPCF HorizonHal接收消息
 
+【说明】
 
+同一个通道不支持多线程接收。
 
 【示例代码】
 
@@ -2819,7 +2823,7 @@ hb_vdsp_mmu_map
 
 【函数声明】
 
-int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t \*iova);
+int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t \*vdspiova);
 
 【参数描述】
 
@@ -2829,7 +2833,7 @@ int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t \*i
 
 - [IN] size：待映射的内存大小
 
-- [OUT] iova：映射成的vdsp设备地址
+- [OUT] vdspiova：映射成的vdsp设备地址
 
 ..
 
@@ -3055,7 +3059,7 @@ int32_t hb_vdsp_msg_callback_register(hb_vdsp_msg_callback cb, void \*user_data)
 
 - [IN] cb: msg recv handler
 
-- [IN] user_data: handler private uesr data
+- [IN] user_data: handler private user data
 
 
 ..
@@ -3101,13 +3105,13 @@ register or unregister user msg recv callback.
     #include "hb_auto_test.h"
 
     static void hb_vdsp_msg_callback_test_worker(
-        unit64_t vch_id, const uint8_t *msg_data, uint32_t msg_size, void *userdata)
+        uint64_t vch_id, const uint8_t *msg_data, uint32_t msg_size, void *userdata)
     {
         QueuePush(&g_task_worker_thread_ctx->q, vch_id, msg_data, msg_size, E_REQTYPE_NORMAL);
     }
 
     static void hb_vdsp_event_callback_test(
-        unit64_t vch_id, const struct hb_vdsp_event *event, void *userdata)
+        uint64_t vch_id, const struct hb_vdsp_event *event, void *userdata)
     {
         struct task_worker_thread_ctx_s *ctx = userdata;
         Queue *q = &ctx->q;
@@ -3180,7 +3184,7 @@ int32_t hb_vdsp_event_callback_register(hb_vdsp_event_callback cb, void \*user_d
 
 - [IN] cb: event recv handler
 
-- [IN] user_data: handler private uesr data
+- [IN] user_data: handler private user data
 
 
 ..
@@ -3278,7 +3282,7 @@ int32_t hb_vdsp_start_with_msg_mode(int32_t dsp_id, int32_t timeout, const char*
 
 - [IN] timeout: timeout
 
-- [IN] pathname: vdsp image path(length<256) & name(length<256)，  NULL: use default path & name
+- [IN] pathname: VDSP image path(length<256) & name(length<256)，  NULL: use default path & name
 
 ..
 
@@ -3305,7 +3309,7 @@ timeout参数的使用:
 
 【功能描述】
 
-start vdsp with enable msg mode
+start VDSP with enable msg mode
 
 
 
@@ -3512,7 +3516,7 @@ int32_t hb_vdsp_msg_send(int32_t dsp_id, const struct hb_vdsp_user_msg \*user_ms
 
 【功能描述】
 
-send msg to vdsp core
+send msg to VDSP core
 
 
 
@@ -3552,7 +3556,7 @@ int32_t hb_vdsp_msg_recv(int32_t dsp_id, struct hb_vdsp_user_msg \*user_msg, siz
 
 【功能描述】
 
-recv msg reply from vdsp core
+recv msg reply from VDSP core
 
 
 【示例代码】

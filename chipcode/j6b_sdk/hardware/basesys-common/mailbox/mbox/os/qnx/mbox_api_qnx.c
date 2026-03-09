@@ -315,6 +315,7 @@ void mbox_free_channel(struct mbox_chan *chan)
 	if ((chan == NULL) || (chan->cl == NULL))
 		return;
 
+	(void)mbox_chan_irq_unregister(chan);
 	if (chan->mbox->ops->shutdown != NULL)
 		chan->mbox->ops->shutdown(chan);
 

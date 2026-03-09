@@ -9,7 +9,7 @@ Resource Configurations
 
 
 
-ResourceSubdrivative information will be obtained by some modules, and any mismatch will result in an error:
+ResourceSubderivative information will be obtained by some modules, and any mismatch will result in an error:
 
 .. image:: media_en/image3.png
     :align: center

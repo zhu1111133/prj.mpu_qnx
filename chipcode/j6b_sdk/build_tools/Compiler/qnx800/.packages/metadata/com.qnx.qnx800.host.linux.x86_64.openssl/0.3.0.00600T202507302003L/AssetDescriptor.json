@@ -1,0 +1,36 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "host",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.openssl/0.3.0.00600T202507302003L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1033",
+      "digestSHA512": "/UoC4HQaDAsCJXA7XU2TdU+D/iU9d7QU+BtLM3gZyDxelyCg3sX+BMsmiRFbQn8firsNzTgernrAmqJ4ASUQfQ=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.openssl/0.3.0.00600T202507302003L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "74",
+      "digestSHA512": "47+dWxo6oXvY/kSOVf1cS5T8L/Yqjcc5d4z1DaK8TKuFcHMrdVCK3hIlieibUO5uNr9bqpizyXd8RcYsnsfFcg=="
+    },
+    {
+      "name": "host/linux/x86_64/usr/bin/openssl",
+      "runtime": "false",
+      "size": "7018776",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "CsYbc6OZe/zWXVe4xBf9+4xXMmgUuYuQsJB3sJfCQGMg28EeVvF89BFqR25uVeDNEUDwOaC5JGMcAlbSz7YM+g==",
+      "arch": "x86_64"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.openssl/0.3.0.00600T202507302003L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "3636",
+      "digestSHA512": "SwnoRtq0kQCJrKuweGzNrhugkZDYxRlB1MwwPN2UxUiCy56I4QTSscb45pVnpqP9Fcsc68aUJIWujnke7AJwSQ=="
+    }
+  ]
+}

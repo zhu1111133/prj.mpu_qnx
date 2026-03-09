@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.3. Secure模式MCU镜像烧写指南" href="j6_sysdev_mcu_1_1_img_secure_download.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -263,6 +263,16 @@
             </nav>
         </li>
         <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.2.2. 使用密钥注入功能后，烧写的注意事项</a>
+        </li>
+        <li class="md-nav__item"><a href="#lauterbachnorflash" class="md-nav__link">1.2.3. 使用Lauterbach调试器烧写镜像到NorFlash中</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.2.3.1. 工具使用命令说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.2.3.2. 工作模式详细说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.2.3.3. 常用使用场景说明</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li>
@@ -280,6 +290,13 @@
     
     
       <a href="#id4" class="md-nav__link">1.2.2. 使用密钥注入功能后，烧写的注意事项</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#lauterbachnorflash" class="md-nav__link">1.2.3. 使用Lauterbach调试器烧写镜像到NorFlash中</a>
       
     
     </li></ul>
@@ -363,6 +380,13 @@
       <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -415,6 +439,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -444,6 +482,16 @@
             </nav>
         </li>
         <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.2.2. 使用密钥注入功能后，烧写的注意事项</a>
+        </li>
+        <li class="md-nav__item"><a href="#lauterbachnorflash" class="md-nav__link">1.2.3. 使用Lauterbach调试器烧写镜像到NorFlash中</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.2.3.1. 工具使用命令说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.2.3.2. 工作模式详细说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.2.3.3. 常用使用场景说明</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li>
@@ -470,15 +518,16 @@
 <li><p>上述流程执行完，从Acore的串口就可以看到uboot启动，在Acore串口 <cite>CTRL+C</cite> 可以进入命令行。</p></li>
 <li><p>在Acore串口命令行中输入：</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dcache<span class="w"> </span>off
-fastboot<span class="w"> </span><span class="m">0</span>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>udp
 </pre></div>
 </div>
 </div></blockquote>
 </li>
 <li><p>在发布镜像包的img_packages目录中执行以下命令：</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ANDROID_SERIAL</span><span class="o">=</span>udp:xx.xx.xx.xx:5554
+<span class="c1"># Windows 环境使用 Git Bash 执行相关命令</span>
+fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
 <span class="c1"># NonSecure模式下烧写A分区SBL.img</span>
 fastboot<span class="w"> </span>flash<span class="w"> </span>SBL_a<span class="w"> </span>SBL_nose.img
 <span class="c1"># NonSecure模式下烧写B分区SBL.img</span>
@@ -536,6 +585,173 @@ SBL镜像会由HSM进行解密与验签，密钥存放在KeyImage中。MCU镜像
 <section id="id4">
 <h2 id="id4"><span class="section-number">1.2.2. </span>使用密钥注入功能后，烧写的注意事项<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p>使用密钥注入功能后，keystore分区中保存了注入的密钥。在烧写镜像时不可以直接烧写flash_disk.img，需要按分区进行镜像升级，否则keystore分区内的数据将会被擦除。</p>
+</section>
+<section id="lauterbachnorflash">
+<h2 id="lauterbachnorflash"><span class="section-number">1.2.3. </span>使用Lauterbach调试器烧写镜像到NorFlash中<a class="headerlink" href="#lauterbachnorflash" title="Link to this heading">¶</a></h2>
+<p>该功能依赖于地平线 MCU 软件包中提供的 Lauterbach Flash 下载工具，工具路径如下：</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mcu</span><span class="o">/</span><span class="n">Tools</span><span class="o">/</span><span class="n">Lauterbach_Fls_Tool</span><span class="o">/</span><span class="n">J6B_FlashDownloadTool</span><span class="o">.</span><span class="n">bin</span>
+<span class="n">mcu</span><span class="o">/</span><span class="n">Tools</span><span class="o">/</span><span class="n">Lauterbach_Fls_Tool</span><span class="o">/</span><span class="n">j6b_flash_tool</span><span class="o">.</span><span class="n">cmm</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>该工具可在serial/flash启动模式下使用。</p>
+<p>工具加载过程中若出现如下提示：</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">error</span> <span class="n">occurred</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s1">'.EMU_ERRDEBUG'</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>属于正常现象，不影响工具的正常使用。</p>
+<p>工具正常运行时，可以直接通过调试器访问flash内的数据，flash的起始地址0x0被映射为0x1800_0000，支持读取和将数据由1写为0，但不支持在data.dump窗口擦除数据。</p>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>使用本工具时，若系统中包含 <strong>外置看门狗</strong>，需在使用前手动关闭看门狗。否则在板子断电或调试过程中，因无法喂狗会触发系统硬复位，系统将恢复 Flash 启动流程，重新给所有模块上电，并强制退出工具。</p>
+</div>
+<p>工具共包含3种工作模式：</p>
+<ol class="arabic">
+<li><p>MCU 镜像下载模式</p>
+<blockquote>
+<div><p>将 MCU 镜像（最大 5.5MB）分别烧写至 SlotA 和 SlotB。</p>
+</div></blockquote>
+</li>
+<li><p>指定地址镜像下载模式</p>
+<blockquote>
+<div><p>将指定大小的镜像下载至 NorFlash 的指定地址。</p>
+</div></blockquote>
+</li>
+<li><p>Flash 数据读取模式</p>
+<blockquote>
+<div><p>从 Flash 的指定地址读取固定长度的数据并保存为本地二进制文件。</p>
+</div></blockquote>
+</li>
+</ol>
+<section id="id5">
+<h3 id="id5"><span class="section-number">1.2.3.1. </span>工具使用命令说明<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>共包含6个指令：</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[option1]: mode..........工作模式（1/2/3），默认为模式1
+[option2]: toolpath......工具路径，默认为C:\J6B_FlashDownloadTool.bin
+[option3]: imgpath.......镜像路径，默认为C:\Ready.img
+[option4]: flsoffset.....需要下载/读取的Flash起始地址，需输入16进制数据，默认为mcu a分区镜像地址0X338000
+[option5]: img_size......镜像大小，需输入16进制数据，单位KB，默认为0x1600（5MB）
+[option6]: reload_tool...是否重新加载工具，默认不加载，加载时指令为 "reload"
+</pre></div>
+</div>
+</div></blockquote>
+<p>使用命令参数使用规则说明：</p>
+<blockquote>
+<div><p>若最后一个有效参数之后仍有参数，可直接省略，系统将使用默认值</p>
+<p>若需跳过中间参数并使用默认值，需显式填写 default</p>
+<p>例如，以下两条命令是等价的：</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">DO</span> <span class="n">D</span><span class="p">:</span>\<span class="n">j6b_flash_tool</span><span class="o">.</span><span class="n">cmm</span> <span class="mi">1</span> <span class="n">D</span><span class="p">:</span>\<span class="n">J6B_FlashDownloadTool</span><span class="o">.</span><span class="n">bin</span> <span class="n">D</span><span class="p">:</span>\<span class="n">MCU_J6B_EVM_PLUS_V1</span><span class="mf">.0</span><span class="o">.</span><span class="n">img</span> <span class="n">default</span> <span class="mh">0x560</span> <span class="n">default</span>
+<span class="n">DO</span> <span class="n">D</span><span class="p">:</span>\<span class="n">j6b_flash_tool</span><span class="o">.</span><span class="n">cmm</span> <span class="mi">1</span> <span class="n">D</span><span class="p">:</span>\<span class="n">J6B_FlashDownloadTool</span><span class="o">.</span><span class="n">bin</span> <span class="n">D</span><span class="p">:</span>\<span class="n">MCU_J6B_EVM_PLUS_V1</span><span class="mf">.0</span><span class="o">.</span><span class="n">img</span> <span class="n">default</span> <span class="mh">0x560</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>上述命令含义为：</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>工作模式：1（MCU 镜像下载）</p></li>
+<li><p>工具路径：D:\J6B_FlashDownloadTool.bin</p></li>
+<li><p>镜像路径：D:\MCU_J6B_EVM_PLUS_V1.0.img</p></li>
+<li><p>Flash 起始地址：默认值 0x338000</p></li>
+<li><p>镜像大小：0x560 KB</p></li>
+<li><p>不重新加载工具</p></li>
+</ul>
+</div></blockquote>
+</div></blockquote>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>在打开一个trace32窗口时，首次执行cmm脚本，就会默认加载工具到mcu中，因此只要mcu不复位，都无需重新加载工具。如果mcu复位，必须重新加载工具，即添加reload选项，或者重新打开trace32界面运行cmm脚本。</p>
+</div>
+</section>
+<section id="id6">
+<h3 id="id6"><span class="section-number">1.2.3.2. </span>工作模式详细说明<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>mcu镜像下载模式</p></li>
+</ol>
+<p>该模式会自动将镜像分别烧写至MCU的A分区和B分区， <strong>不建议在该模式下手动指定 Flash 起始地址</strong>。</p>
+<p>命令示例：</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">DO</span> <span class="n">D</span><span class="p">:</span>\<span class="n">J6B_FlashDownloadTool</span><span class="o">.</span><span class="n">cmm</span>
+<span class="c1"># 该命令所有参数都使用默认值，将C:\Ready.img镜像下载到Flash中mcu对应的a&amp;b分区中，烧写5MB的数据，多余的数据由0填充。</span>
+
+<span class="n">DO</span> <span class="n">D</span><span class="p">:</span>\<span class="n">j6b_flash_tool</span><span class="o">.</span><span class="n">cmm</span> <span class="mi">1</span> <span class="n">D</span><span class="p">:</span>\<span class="n">J6B_FlashDownloadTool</span><span class="o">.</span><span class="n">bin</span> <span class="n">D</span><span class="p">:</span>\<span class="n">MCU_J6B_EVM_PLUS_V1</span><span class="mf">.0</span><span class="o">.</span><span class="n">img</span> <span class="n">default</span> <span class="mh">0x560</span>
+<span class="c1"># 该命令将D:\MCU_J6B_EVM_PLUS_V1.0.img镜像下载到Flash中mcu对应的a&amp;b分区中，烧写0x560KB的数据，并在使用时重新加载工具到mcu中。</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>现象说明：</p>
+<blockquote>
+<div><img alt="../../_images/J6BLauterbachDownMCU.png" src="../../_images/J6BLauterbachDownMCU.png"/>
+<p>上图中为Trace32在该模式下正常工作时的完整log输出。</p>
+<img alt="../../_images/J6BLauterbachDownMCU_Uart.png" src="../../_images/J6BLauterbachDownMCU_Uart.png"/>
+<p>若mcu接了串口，在终端可以看到如上图中所示的log输出。</p>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li><p>指定地址镜像下载模式</p></li>
+</ol>
+<p>该模式将指定大小的镜像烧写至Flash的指定地址， <strong>flash起始地址需要为4KB的整数倍</strong>。</p>
+<p>命令示例：</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">DO</span> <span class="n">D</span><span class="p">:</span>\<span class="n">j6b_flash_tool</span><span class="o">.</span><span class="n">cmm</span> <span class="mi">2</span> <span class="n">D</span><span class="p">:</span>\<span class="n">J6B_FlashDownloadTool</span><span class="o">.</span><span class="n">bin</span> <span class="n">D</span><span class="p">:</span>\<span class="n">flash_disk_J6B_EVM_PLUS_V1</span><span class="mf">.0</span><span class="o">.</span><span class="n">img</span> <span class="mi">0</span> <span class="mh">0x5C20</span> <span class="n">reload</span>
+<span class="c1"># 该命令将D:\flash_disk_J6B_EVM_PLUS_V1.0.img镜像下载到0开始的Flash地址中，将烧写0x5C20KB大小的镜像数据，并在使用时重新加载工具到mcu中。</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>现象说明：</p>
+<blockquote>
+<div><img alt="../../_images/J6BLauterbachDownDisk.png" src="../../_images/J6BLauterbachDownDisk.png"/>
+<p>上图中为Trace32在该模式下正常工作时的完整log输出，其中error occurred, id=’.LOAD_OVERLAP’为正常现象，不影响使用。</p>
+<img alt="../../_images/J6BLauterbachDownDisk_Uart.png" src="../../_images/J6BLauterbachDownDisk_Uart.png"/>
+<p>若mcu接了串口，在终端可以看到如上图中所示的log输出。</p>
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li><p>Flash数据读取模式</p></li>
+</ol>
+<p>该模式将从Flash的指定地址读取固定长度的二进制数据保存到本地，地址读取范围需符合flash实际大小， <strong>flash起始地址需要为4KB的整数倍</strong>。</p>
+<p>命令示例：</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">DO</span> <span class="n">D</span><span class="p">:</span>\<span class="n">j6b_flash_tool</span><span class="o">.</span><span class="n">cmm</span> <span class="mi">3</span> <span class="n">D</span><span class="p">:</span>\<span class="n">J6B_FlashDownloadTool</span><span class="o">.</span><span class="n">bin</span> <span class="n">D</span><span class="p">:</span>\<span class="n">disk</span><span class="o">.</span><span class="n">img</span> <span class="mi">0</span> <span class="mh">0x5C20</span>
+<span class="c1"># 该命令将Flash以0起始的地址读取0x5C20KB数据下载保存为D:\disk.img文件。</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>现象说明：</p>
+<blockquote>
+<div><img alt="../../_images/J6BLauterbachRead.png" src="../../_images/J6BLauterbachRead.png"/>
+<p>上图中为trace32在该模式下正常工作时的完整log输出。</p>
+<p>该功能串口终端不会打印log。</p>
+</div></blockquote>
+</section>
+<section id="id7">
+<h3 id="id7"><span class="section-number">1.2.3.3. </span>常用使用场景说明<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>单独烧写mcu镜像：</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">DO</span> <span class="n">D</span><span class="p">:</span>\<span class="n">j6b_flash_tool</span><span class="o">.</span><span class="n">cmm</span> <span class="mi">1</span> <span class="n">D</span><span class="p">:</span>\<span class="n">J6B_FlashDownloadTool</span><span class="o">.</span><span class="n">bin</span> <span class="n">D</span><span class="p">:</span>\<span class="n">MCU_J6B_EVM_PLUS_V1</span><span class="mf">.0</span><span class="o">.</span><span class="n">img</span> <span class="n">default</span> <span class="mh">0x560</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>烧写完整的flash_disk镜像：</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">DO</span> <span class="n">D</span><span class="p">:</span>\<span class="n">j6b_flash_tool</span><span class="o">.</span><span class="n">cmm</span> <span class="mi">2</span> <span class="n">D</span><span class="p">:</span>\<span class="n">J6B_FlashDownloadTool</span><span class="o">.</span><span class="n">bin</span> <span class="n">D</span><span class="p">:</span>\<span class="n">flash_disk_J6B_EVM_PLUS_V1</span><span class="mf">.0</span><span class="o">.</span><span class="n">img</span> <span class="mi">0</span> <span class="mh">0x5C20</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>提取Flash中已有的镜像：</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">DO</span> <span class="n">D</span><span class="p">:</span>\<span class="n">j6b_flash_tool</span><span class="o">.</span><span class="n">cmm</span> <span class="mi">3</span> <span class="n">D</span><span class="p">:</span>\<span class="n">J6B_FlashDownloadTool</span><span class="o">.</span><span class="n">bin</span> <span class="n">D</span><span class="p">:</span>\<span class="n">disk</span><span class="o">.</span><span class="n">img</span> <span class="mi">0</span> <span class="mh">0x5C20</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+</section>
 </section>
 </section>
 

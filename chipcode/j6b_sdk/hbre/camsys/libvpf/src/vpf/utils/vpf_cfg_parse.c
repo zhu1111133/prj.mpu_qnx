@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
 /**
  * @file: vpf_cfg_parse.c
  * @
@@ -77,8 +83,10 @@ char *vpf_combine_json_name(char *dst_name, char *src_name)
 	char *name;
 
 	if (src_name[0] != '/') {
-		memcpy(dst_name, g_json_dir, JSON_DIR_SIZE);
-		strncat(dst_name, src_name, (size_t)JSON_DIR_SIZE - strlen(dst_name));
+		memcpy(dst_name, g_json_dir, JSON_DIR_SIZE-1u);
+		dst_name[JSON_DIR_SIZE-1u] = '\0';
+		strncat(dst_name, src_name, JSON_DIR_SIZE - strlen(dst_name));
+
 		name = dst_name;
 	} else {
 		name = src_name;
@@ -210,7 +218,7 @@ int32_t vpf_get_json_value_default(const cJSON *node, const char *json_string, i
  * @callergraph
  * @design
  */
-osal_static  void vpf_parse_node_root(vflow_json_t *vflow_json, cJSON *root, int32_t config_id)
+osal_static  void vpf_parse_node_root(vflow_json_t *vflow_json, cJSON *root, uint32_t config_id)
 {
 	uint32_t i;
 	uint32_t size, module_id;
@@ -224,7 +232,7 @@ osal_static  void vpf_parse_node_root(vflow_json_t *vflow_json, cJSON *root, int
 		if (vnode_module == NULL)
 			continue;
 		module_id = (uint32_t)vnode_type_cov_module_id(support_list[i]);
-		snprintf(name, sizeof(name), "%s%u", vnode_module->node_name, config_id);
+		(void)snprintf(name, sizeof(name), "%s%u", vnode_module->node_name, config_id);
 		vflow_json->vnode_json[module_id].vnode_root[config_id] = cJSON_GetObjectItem(root, name);
 	}
 }
@@ -304,6 +312,12 @@ int32_t vflow_pipeline_json_parse(const char *cfg_file, vflow_pipeline_json_t *v
 	memset(filebuf, 0, ((size_t)statbuf.st_size + 1u));
 
 	fread_ret = (int32_t)fread(filebuf, (size_t)statbuf.st_size, 1, vio_fp);
+	if (fread_ret < 1) {
+		vpf_err("fread json failed."); /*PRQA S 1036,4423,1035*/
+		ret = -HBN_STATUS_JSON_PARSE_FAIL;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+		goto err2;
+	}
 	vpf_dbg("filebuf read size : %d\n", fread_ret);
 
 	node = cJSON_Parse((const char *)filebuf);
@@ -316,7 +330,7 @@ int32_t vflow_pipeline_json_parse(const char *cfg_file, vflow_pipeline_json_t *v
 
 	vpf_store_cfg_directory(cfg_file);
 	for (i = 0; i < HBN_VFLOW_PIPELINE_MAX; i++) {
-		snprintf(name, sizeof(name), "pipeline%u", i);
+		(void)snprintf(name, sizeof(name), "pipeline%u", i);
 		vflow_pipeline_json->pipeline[i] = cJSON_GetObjectItem(vflow_pipeline_json->root, name);
 		if (vflow_pipeline_json->pipeline[i] != NULL) {
 			pipeline_parse = 1;
@@ -325,7 +339,7 @@ int32_t vflow_pipeline_json_parse(const char *cfg_file, vflow_pipeline_json_t *v
 			vpf_dbg("Pipeline %d config found.\n", i);
 			for (j = 0; j < HBN_MAX_VNODE_CONFIG; j++)
 				vpf_parse_node_root(&vflow_pipeline_json->vflow_json[i],
-						    vflow_pipeline_json->pipeline[i], (int32_t)j);
+						    vflow_pipeline_json->pipeline[i], j);
 		}
 	}
 	vpf_log("vflow pipeline parse done.\n");
@@ -339,7 +353,7 @@ err2:
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(filebuf);
 err1:
-	fclose(vio_fp);
+	(void)fclose(vio_fp);
 err:
 	return ret;
 }
@@ -380,7 +394,7 @@ osal_static  int32_t json_parse_src_bind_cfg(hbn_vflow_handle_t vflow_fd, int32_
 		vnode_module = vnode_find_module(support_list[i]);
 		if (vnode_module == NULL)
 			continue;
-		snprintf(name, sizeof(name), "%s%u", vnode_module->node_name, config_id);
+		(void)snprintf(name, sizeof(name), "%s%u", vnode_module->node_name, config_id);
 		if (strcmp(node->valuestring, name) == 0) {
 			bind_ctrl->src_vnode_fd = hbn_vflow_get_vnode_handle(vflow_fd, support_list[i], (uint32_t)config_id);
 			ret = 0;
@@ -427,7 +441,7 @@ osal_static  int32_t json_parse_dst_bind_cfg(hbn_vflow_handle_t vflow_fd, int32_
 		vnode_module = vnode_find_module(support_list[i]);
 		if (vnode_module == NULL)
 			continue;
-		snprintf(name, sizeof(name), "%s%u", vnode_module->node_name, config_id);
+		(void)snprintf(name, sizeof(name), "%s%u", vnode_module->node_name, config_id);
 		if (strcmp(node->valuestring, name) == 0) {
 			bind_ctrl->dst_vnode_fd = hbn_vflow_get_vnode_handle(vflow_fd, support_list[i], (uint32_t)config_id);
 			ret = 0;

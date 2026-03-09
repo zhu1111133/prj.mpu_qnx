@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="8.2. UART" href="../uart/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -396,7 +396,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -440,7 +440,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -475,14 +475,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -551,12 +558,12 @@
 <li><p>7-bit addressing mode is supported</p></li>
 </ul>
 <p><strong>Code Path</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hardware/basesys-qnx/i2c/devctl.c  #QNX i2c-master driver interface registration.
-hardware/basesys-qnx/i2c/options.c #QNX i2c-master driver parameter parsing.
-hardware/basesys-qnx/i2c/wait.c    #QNX i2c-master interrupt handling.
-hardware/basesys-qnx/i2c/hobot-j6i2c.c        #I2C initialization and interface definitions.
-hardware/basesys-qnx/i2c/hobot-j6i2c-common.c #Common I2C interfaces.
-hardware/basesys-qnx/i2c/hobot-j6i2c-master.c #I2C master control code.
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hardware/basesys-qnx/i2c/j6/devctl.c  #QNX i2c-master driver interface registration.
+hardware/basesys-qnx/i2c/j6/options.c #QNX i2c-master driver parameter parsing.
+hardware/basesys-qnx/i2c/j6/wait.c    #QNX i2c-master interrupt handling.
+hardware/basesys-qnx/i2c/j6/hobot-j6i2c.c        #I2C initialization and interface definitions.
+hardware/basesys-qnx/i2c/j6/hobot-j6i2c-common.c #Common I2C interfaces.
+hardware/basesys-qnx/i2c/j6/hobot-j6i2c-master.c #I2C master control code.
 </pre></div>
 </div>
 <p><strong>DTS Device Node Configuration</strong></p>
@@ -567,16 +574,17 @@ hardware/basesys-qnx/i2c/hobot-j6i2c-master.c #I2C master control code.
       #address-cells = &lt;1&gt;;
       #size-cells = &lt;0&gt;;
       reg = &lt;0x0 0x25001000 0x0 0x1000&gt;;
-      interrupts = &lt;0 94 4&gt;;
-      clocks = &lt;&amp;clk_18m&gt;, &lt;&amp;clk_18m&gt;;
-      clock-names = "i2c", "pclk";
-      clock-frequency = &lt;100000&gt;;
+      interrupts = &lt;GIC_SPI PERISYS_I2C_INTR_0 PERISYS_I2C_INTR_0_TRIG_TYPE&gt;;
+      clocks = &lt;&amp;scmi_smc_clk CLK_IDX_I2C_CLK&gt;;
+      clock-names = "apb_pclk";
+      clock-frequency = &lt;400000&gt;;
       pinctrl-names = "default", "gpio";
       pinctrl-0 = &lt;&amp;peri_i2c0&gt;;
       pinctrl-1 = &lt;&amp;peri_i2c0_gpio&gt;;
       scl-gpios = &lt;&amp;peri_gpio0 3 GPIO_ACTIVE_HIGH&gt;;
       sda-gpios = &lt;&amp;peri_gpio0 4 GPIO_ACTIVE_HIGH&gt;;
       i2c-gpios = &lt;483 484&gt;;
+      module-id = &lt;ModuleId_I2c0&gt;;
       //i2c-sda-hold-time-ns = &lt;300&gt;;
    };
 </pre></div>
@@ -852,7 +860,7 @@ whitelist: 01 02
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

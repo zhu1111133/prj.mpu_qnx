@@ -995,7 +995,7 @@ static struct vcon_device_s* vcon_by_flow(int32_t flow_id, struct vcon_ctx_s **p
 
 	if ((uint32_t)flow_id >= VCON_FLOW_MAX_NUM)
 		return NULL;
-	ctx = g_vcon.ctx_flow[flow_id];
+	ctx = g_vcon.ctx_flow[(uint32_t)flow_id];
 	if (pctx != NULL)
 		*pctx = ctx;
 	if ((ctx != NULL) && (ctx->vcon_id < VCON_DEV_MAX_NUM))
@@ -2279,7 +2279,7 @@ int32_t vcon_device_attr_parse(struct vcon_device_s *vcon)
 				return -ERANGE;
 			}
 			vcon->rx_index = info->rx_phy_index;
-			g_vcon.vcon_rx[vcon->rx_index] = vcon;
+			g_vcon.vcon_rx[(uint32_t)vcon->rx_index] = vcon;
 		} else if (info->tx_phy_mode > 0) {
 			if (info->tx_phy_index >= (int32_t)VCON_DEV_MAX_NUM) {
 				vcon_err(dev, "attr tx_phy_index %d over %d error\n",
@@ -2287,7 +2287,7 @@ int32_t vcon_device_attr_parse(struct vcon_device_s *vcon)
 				return -ERANGE;
 			}
 			vcon->tx_index = info->tx_phy_index;
-			g_vcon.vcon_tx[vcon->tx_index] = vcon;
+			g_vcon.vcon_tx[(uint32_t)vcon->tx_index] = vcon;
 		} else {
 			/* do nothing if no mipi */
 			;
@@ -2331,7 +2331,7 @@ void vcon_device_attr_show(struct vcon_device_s *vcon)
 	vcon_attr_show(vcon, info);
 
 	vcon_info(dev, "%s %s%d attr 0x%x %s %d probe\n",
-		vcon_dev_type_names[info->vcon_type],
+		vcon_dev_type_names[(uint32_t)info->vcon_type],
 		(info->rx_phy_mode > 0) ? "rx" : ((info->tx_phy_mode > 0) ? "tx" : "no"),
 		(info->rx_phy_mode > 0) ? info->rx_phy_index : ((info->tx_phy_mode > 0) ? info->tx_phy_index : -1),
 		vcon->info.attr_valid,

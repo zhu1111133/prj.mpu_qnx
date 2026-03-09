@@ -73,8 +73,8 @@
 			no-map;
 		};
 
-		optee_shm@42A10000 {
-			reg = <0x0 0x42A10000 0x0 0x001E00000>;
+		optee_shm@42010000 {
+			reg = <0x0 0x42010000 0x0 0x009F0000>;
 			no-map;
 		};
 
@@ -89,8 +89,13 @@
 		};
 
 		bpu_region@A0000000 {
-			reg = <0x0 0xAC000000 0x0 0x03000000>;
+			reg = <0x0 0xAC000000 0x0 0x02A00000>;
 			status = "okay";
+		};
+
+		kdump_region@B0000000 {
+			reg = <0x0 0xB0000000 0x0 0x02000000>;
+			status = "disabled";
 		};
 
 		dsp0_ddr_reserved: dsp0_ddr_reserved@B2400000 {
@@ -232,9 +237,9 @@
 			clocks = <&scmi_smc_clk CLK_IDX_I2C_CLK>;
 			clock-names = "apb_pclk";
 			clock-frequency = <400000>;
-			// pinctrl-names = "default", "gpio";
-			// pinctrl-0 = <&peri_i2c0>;
-			// pinctrl-1 = <&peri_i2c0_gpio>;
+			pinctrl-names = "default", "gpio";
+			pinctrl-0 = <&peri_i2c0>;
+			pinctrl-1 = <&peri_i2c0_gpio>;
 			scl-gpios = <&peri_gpio0 3 GPIO_ACTIVE_HIGH>;
 			sda-gpios = <&peri_gpio0 4 GPIO_ACTIVE_HIGH>;
 			i2c-gpios = <483 484>;
@@ -253,9 +258,9 @@
 			clock-names = "apb_pclk";
 			clock-frequency = <400000>;
 			//i2c-sda-hold-time-ns = <300>;
-			// pinctrl-names = "default", "gpio";
-			// pinctrl-0 = <&peri_i2c1>;
-			// pinctrl-1 = <&peri_i2c1_gpio>;
+			pinctrl-names = "default", "gpio";
+			pinctrl-0 = <&peri_i2c1>;
+			pinctrl-1 = <&peri_i2c1_gpio>;
 			scl-gpios = <&peri_gpio0 5 GPIO_ACTIVE_HIGH>;
 			sda-gpios = <&peri_gpio0 6 GPIO_ACTIVE_HIGH>;
 			i2c-gpios = <485 486>;
@@ -273,9 +278,9 @@
 			clock-names = "apb_pclk";
 			clock-frequency = <400000>;
 			//i2c-sda-hold-time-ns = <300>;
-			// pinctrl-names = "default", "gpio";
-			// pinctrl-0 = <&peri_i2c2>;
-			// pinctrl-1 = <&peri_i2c2_gpio>;
+			pinctrl-names = "default", "gpio";
+			pinctrl-0 = <&peri_i2c2>;
+			pinctrl-1 = <&peri_i2c2_gpio>;
 			scl-gpios = <&peri_gpio0 1 GPIO_ACTIVE_HIGH>;
 			sda-gpios = <&peri_gpio0 2 GPIO_ACTIVE_HIGH>;
 			i2c-gpios = <481 482>;
@@ -451,54 +456,7 @@
 				regmap-reg = <&cpu_cluster_sys_reg>;
 		};
 
-		ethernet0: ethernet@0x25014000 {
-			status = "okay";
-			compatible = "hobot,hobot_gmac";
-			reg = <0 0x25014000 0 0x2000>;
-			interrupts = <GIC_SPI PERISYS_ETH1_SBD_INTR PERISYS_ETH1_SBD_INTR_TRIG_TYPE>;
-			clocks = <&clk_6m>, <&scmi_smc_clk CLK_IDX_ETH1_MAC_TX_CLK>, <&clk_250m>, <&clk_25m>;
-			clock-names = "eth_bus_clk", "eth_tx_clk", "eth_ptp_clk", "eth_mac_clk";
-			phy-mode = "rgmii";
-			phy-handle = <&phy1>;
-			phy-reset = <479>;
-			index = <1>;
-			// pinctrl-names = "default";
-			// pinctrl-0 = <&peri_emac1>;
-			//local-mac-address = [ 00 11 22 33 44 00 ];
-			hobot,write-requests = <8>;
-			hobot,read-requests = <8>;
-			hobot,txpbl = <4>;
-			hobot,rxpbl = <4>;
-			hobot,clk_csr = <2>;
-			hobot,pps = <1>;
-			hobot,tso = <1>;
-			hobot,vlan_ins = <1>;
-			//resets = <&rst_safty 0x0 2>;
-			hobot,force_sf_dma_mode = <1>;
-			hobot,mtl-rx-config {
-					hobot,rx-queues-to-use = <1>;
-					hobot,rx-sched-sp;
-					queue0 {
-							hobot,dcb-algorithm;
-					};
-			};
-			hobot,mtl-tx-config {
-					hobot,tx-queues-to-use = <1>;
-					queue0 {
-							hobot,dcb-algorithm;
-					};
-			};
-			mdio {
-				compatible = "snps,dwmac-mdio";
-				#address-cells = <1>;
-				#size-cells = <0>;
-				phy1: ethernet-phy@1 {
-					reg = <0x1>; //phy num
-				};
-			};
-		};
-		
-		ethernet1: ethernet@0x25012000 {
+		ethernet0: ethernet@0x25012000 {
 			status = "okay";
 			compatible = "hobot,hobot_gmac";
 			reg = <0 0x25012000 0 0x2000>;
@@ -508,9 +466,10 @@
 			phy-mode = "rgmii";
 			phy-handle = <&phy0>;
 			phy-reset = <488>;
+			phy-reset-delay = <15>;
 			index = <0>;
-			// pinctrl-names = "default";
-			// pinctrl-0 = <&peri_emac0>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_emac0>;
 			//local-mac-address = [ 00 11 22 33 44 00 ];
 			hobot,write-requests = <8>;
 			hobot,read-requests = <8>;
@@ -540,6 +499,54 @@
 				#address-cells = <1>;
 				#size-cells = <0>;
 				phy0: ethernet-phy@0 {
+					reg = <0x1>; //phy num
+				};
+			};
+		};
+
+		ethernet1: ethernet@0x25014000 {
+			status = "okay";
+			compatible = "hobot,hobot_gmac";
+			reg = <0 0x25014000 0 0x2000>;
+			interrupts = <GIC_SPI PERISYS_ETH1_SBD_INTR PERISYS_ETH1_SBD_INTR_TRIG_TYPE>;
+			clocks = <&clk_6m>, <&scmi_smc_clk CLK_IDX_ETH1_MAC_TX_CLK>, <&clk_250m>, <&clk_25m>;
+			clock-names = "eth_bus_clk", "eth_tx_clk", "eth_ptp_clk", "eth_mac_clk";
+			phy-mode = "rgmii";
+			phy-handle = <&phy1>;
+			phy-reset = <479>;
+			phy-reset-delay = <15>;
+			index = <1>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_emac1>;
+			//local-mac-address = [ 00 11 22 33 44 00 ];
+			hobot,write-requests = <8>;
+			hobot,read-requests = <8>;
+			hobot,txpbl = <4>;
+			hobot,rxpbl = <4>;
+			hobot,clk_csr = <2>;
+			hobot,pps = <1>;
+			hobot,tso = <1>;
+			hobot,vlan_ins = <1>;
+			//resets = <&rst_safty 0x0 2>;
+			hobot,force_sf_dma_mode = <1>;
+			hobot,mtl-rx-config {
+					hobot,rx-queues-to-use = <1>;
+					hobot,rx-sched-sp;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			hobot,mtl-tx-config {
+					hobot,tx-queues-to-use = <1>;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			mdio {
+				compatible = "snps,dwmac-mdio";
+				#address-cells = <1>;
+				#size-cells = <0>;
+				phy1: ethernet-phy@1 {
 					reg = <0x1>; //phy num
 				};
 			};
@@ -642,16 +649,16 @@
 			clock-names = "vdsp0_clk";
 			resets = <&smc_reset RST_IDX_VDSP_VDSP0>;
 			reset-names = "vdsp0_reset";
-			clock_max_freq = <800000000>;
+			clock_low_freq = <25000000>;
 			interrupt-parent = <&gic>;
 			interrupts = <GIC_SPI VDSPSYS_WWDT_EARLYRESETREQ_INTR VDSPSYS_WWDT_EARLYRESETREQ_INTR_TRIG_TYPE>,
 					<GIC_SPI 1 4>, // unused
 					<GIC_SPI NOC_ROUTER_VM_SW_0 VDSPSYS_WWDT_EARLYRESETREQ_INTR_TRIG_TYPE>;
 			mboxes = <&mailbox1 7 15 7>, <&mailbox1 6 14 6>, <&mailbox1 5 13 5>;
 			fix-map-mode = <2>;
-			vdsp_iram0_map_addr = <0x23000000 0x80000>;// compat with q8 tcm layout
-			vdsp_dram0_map_addr = <0x23080000 0x40000>;
-			vdsp_dram1_map_addr = <0x230C0000 0x40000>;
+			vdsp_iram0_map_addr = <0x23000000 0x1000>;// compat with q8 tcm layout, v130 no iram, ignore it
+			vdsp_dram0_map_addr = <0x23000000 0x80000>;
+			vdsp_dram1_map_addr = <0x23080000 0x80000>;
 			vdsp_ddr_addr = <0xB2400000 0x1C00000>;
 			log-addr = <0xB3FEE000 0x2000>;
 			ipc-rpmsg-addr = <0xB3FDE000 0x10000>;

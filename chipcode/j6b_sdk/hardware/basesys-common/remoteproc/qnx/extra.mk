@@ -20,7 +20,7 @@ EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx/libof/src
 EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx/libregmap/include
 EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx/interrupt
 EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx
-EXTRA_INCVPATH += $(HARDWARE_DIR)/basesys-qnx/libhb_powman/include
+EXTRA_INCVPATH += $(HARDWARE_DIR)/../install/usr/include/
 
 EXTRA_SRCVPATH += $(PROJECT_ROOT)
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/..
@@ -52,3 +52,6 @@ EXTRA_SRCVPATH += $(VDSP_PROJECT_ROOT)
 EXTRA_SRCVPATH += $(VDSP_PROJECT_ROOT)/qnx
 EXTRA_SRCVPATH += $(VDSP_PROJECT_ROOT)/qnx/compat/lib
 EXTRA_SRCVPATH += $(HARDWARE_DIR)/basesys-qnx/helper
+
+EXTRA_MK_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
+include $(EXTRA_MK_DIR)/../../../basesys-qnx/dynamic_debug/mk/dynamic_debug_extra.mk

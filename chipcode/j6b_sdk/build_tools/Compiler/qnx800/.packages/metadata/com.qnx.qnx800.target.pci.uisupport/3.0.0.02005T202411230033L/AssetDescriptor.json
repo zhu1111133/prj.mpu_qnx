@@ -1,0 +1,94 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.uisupport/3.0.0.02005T202411230033L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1348",
+      "digestSHA512": "7QfJQuL8CojcNNkjYQJe3zBtoZwOxPBO6gct7vo194aWEQe+BICUa1gwxeTUR5gRI+qsG6xhhmls3QFWXhOTIA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.uisupport/3.0.0.02005T202411230033L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "451",
+      "digestSHA512": "eIe8NerkwtoXXXIv4YfAkV92IddvzqOVS6uPgtkNixEysYfcA0EkcIoMojERal7F5hLUL5Dyu3lIuV/Yn4dc7g=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/pci/pci_strings.so.3.0.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "60352",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "F12mW9rROEgdVEhX+Mdy+dhh+t9OTf7cK1L9GJT5/Oy9LTI/RtsGD3rCB7xBp7GJe5AGuEgnPrgnQJo2s5XTUg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/pci/pci_strings.so.3.0",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "26168",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lTxN8vdH9dKLU8BaudoJP+9UlzFPrvJvF/gONOL710w8qCHMhDQmdjBG/iVjjB9yXzK+arxw984v214+rOZAMA==",
+      "buildID": "88484801f2ae632953aed51083fc6057",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_strings.so.3.0.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "65368",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "OMaSKkwvg/uRVZn//5PBgGaI7thzFUSvNhbvQQJaGTmKdyZnwqbG+8R/xP2h5acvCwID+2Za9UeN5MH6hLkltQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_strings.so.3.0",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "31576",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "aTjRQSBAHs5mhlcp19PEyXkKKSBsoFzG43rafvGP18y1JHl0f9K/0w36Xv8RlGHTke+KRYjFH//8FseYnmSrvA==",
+      "buildID": "f086e0a2dc18d286f8b94a187ec18005",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/pci/pci_strings.h",
+      "runtime": "false",
+      "size": "2930",
+      "digestSHA512": "IrAzbUzlHPxLLNWx9NXyeCiVV7WpBRWSc8+eK6OYjIKydYXZ6ADuI6CYCDH80RB759kOo3QHiZ70xKfyf69Hpw=="
+    },
+    {
+      "name": "target/qnx/etc/system/config/pci/pcidatabase.com-tab_delimited.txt",
+      "runtime": "true",
+      "size": "319457",
+      "digestSHA512": "A0gXOoskrxJPx8qdFwVClPMm/BlwjUXOjJ5WuLcr3wb2UDyxtfXa6Y8D1nJJRcinkQWf5DG7lyznWlpp3fEZ6A=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.uisupport/3.0.0.02005T202411230033L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4302",
+      "digestSHA512": "38kqJrrmaIHBpXiwSzbozUQIe9467SLp8LHGe3yGySORUvZ/Ld/9YgjMgKmIqZAab3Fr56UCkeQdLjet5tK7JA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/pci/pci_strings.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "26096",
+      "linkto": "pci_strings.so.3.0",
+      "digestSHA512": "+svLmQzrEQmvHLr5U/Ect8xE0EQUhpQ+SWSABKYo22zNi4txGnB8CLh4rjBGw2i322byNONxoJBlDNLjELbayA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_strings.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "31504",
+      "linkto": "pci_strings.so.3.0",
+      "digestSHA512": "+svLmQzrEQmvHLr5U/Ect8xE0EQUhpQ+SWSABKYo22zNi4txGnB8CLh4rjBGw2i322byNONxoJBlDNLjELbayA=="
+    }
+  ]
+}

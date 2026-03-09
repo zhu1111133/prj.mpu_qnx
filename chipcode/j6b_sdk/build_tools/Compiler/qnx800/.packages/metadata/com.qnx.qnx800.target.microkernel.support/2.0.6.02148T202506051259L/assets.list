@@ -1,0 +1,4 @@
+AssetDescriptor.json
+target/qnx/x86_64/lib/libc-no_fpu.a
+target/qnx/aarch64le/lib/libc-no_fpu.a
+META-INF/buildinfo

@@ -17,11 +17,11 @@ In the reference schematic below, one side of the `DDR_Type` signal is connected
 
 The DDR driver cares about the following three pieces of information:
 
-- **DDR Type**: The DDR device type: LPDDR4, LPDDR4X, or LPDDR5.
+- **DDR Type**: The DDR device type: LPDDR5.
 - **Rank**: The rank configuration of the DDR device: Single Rank or Dual Rank.
-- **Swap**: The pin mapping between the SoC and the DDR device. DDR signals can be wired flexibly to the DDR controller, but for software unification Horizon provides one or more reference pinout schemes. Currently there is at most 2 such schemes (and only 1 is in use). `Swap` indicates which reference pinout scheme is used.
+- **Swap**: The pin mapping between the SOC and the DDR device. DDR signals can be wired flexibly to the DDR controller, but for software unification Horizon provides one or more reference pinout schemes. Currently there is at most 2 such schemes (and only 1 is in use). `Swap` indicates which reference pinout scheme is used.
 
-There are 3 DDR Types, 2 Rank options, and 2 Swap options. LPDDR4/LPDDR4X only supports Single Rank, so there are at most 8 valid combinations. Horizon divides the 1.8 V range into 8 voltage windows, each window encoding one specific DDR configuration.
+There are 2 Rank options and 2 Swap options for LPDDR5, resulting in 4 valid combinations. Horizon divides the 1.8 V range into 8 voltage windows; codes 0x0–0x3 map to supported LPDDR5 configurations, while the remaining windows are Reserved.
 
 The mapping between ADC voltage and DDR configuration is shown below:
 
@@ -31,15 +31,15 @@ The mapping between ADC voltage and DDR configuration is shown below:
 |   181~360   | 0x1  |  LPDDR5  |        Dual Rank         |  Swap0   |
 |   361~560   | 0x2  |  LPDDR5  |       Single Rank        |  Swap1   |
 |   561~780   | 0x3  |  LPDDR5  |        Dual Rank         |  Swap1   |
-|   781~1010  | 0x4  |  LPDDR4X |       Single Rank        |  Swap0   |
-|   1011~1250 | 0x5  |  LPDDR4X |       Single Rank        |  Swap1   |
-|   1251~1490 | 0x6  |  LPDDR4  |       Single Rank        |  Swap0   |
-|   1491~1800 | 0x7  |  LPDDR4  |       Single Rank        |  Swap1   |
+|   781~1010  | 0x4  | Reserved |         Reserved         | Reserved |
+|   1011~1250 | 0x5  | Reserved |         Reserved         | Reserved |
+|   1251~1490 | 0x6  | Reserved |         Reserved         | Reserved |
+|   1491~1800 | 0x7  | Reserved |         Reserved         | Reserved |
 
 ## Using MR5-MR8 to Automatically Detect RANK Information Without ADC
 
 1. SBL Modification: `mcu/BootLoader/Src/j6b_ddr_config.c` file:
-- **Note**: `ddr type` and `swap`, `rank` information are hardcoded in the `DDR_Read_Adc` function of the SBL image. The encoded information has been added to the function comments.
+- **Note**: DDR type, swap, and rank information are hardcoded in the `DDR_Read_Adc` function of the SBL image. The encoded information has been added to the function comments.
   - When `single rank` is passed in, dynamic detection of `single/dual rank` information is supported via the `uint32` composed of MR5, MR6, MR7, and MR8 registers; if `dual rank` is passed in, `dual rank` initialization is used directly.
 - Customers can store ddr type and swap information in a custom partition, modify the SBL logic to retrieve this information from the flash, and pass it to the ddr driver.
 
@@ -63,17 +63,15 @@ The DDR image (DDR driver) consists of two logical parts:
 
 ## DDRC
 
-The DDR control logic is called **DDRC**. It controls the DDR controller and DDR PHY, and obtains the required parameters from the DDR parameter image to perform DDR initialization and suspend/resume operations.
+The DDR control logic is called **DDRC**. It controls the DDR controller and DDR PHY, and obtains the required parameters from the DDR parameter image to perform DDR initialization.
 
 The DDRC image is provided as a binary file in the SDK:
 
 - `hbbin/ddr/ddrc_bin/j6b/ddrc_init_r52.bin`
 
-Its source code is closed.
-
 ## DDRP
 
-The DDR parameter data is called **DDRP**. DDRP contains all the parameters required by the DDR controller and DDR PHY during initialization and during low‑power suspend/resume flows.
+The DDR parameter data is called **DDRP**. DDRP contains all the parameters required by the DDR controller and DDR PHY during initialization flows.
 
 The DDRP source code resides under:
 
@@ -139,9 +137,9 @@ Lines starting with `DDRC` are printed by DDRC, and lines starting with `DDRP` a
 
 - **BOOT DATARATE**: DDR initialization data rate.
 
-- **DDR Type**: DDR type (LPDDR5, LPDDR4X, LPDDR4). Currently only LPDDR5 is supported by software.
+- **DDR Type**: DDR type (LPDDR5). Currently only LPDDR5 is supported by software.
 
-- **Swap Type**: Pin‑swap scheme between the SoC and the DDR device. Currently only `swap0` is supported.
+- **Swap Type**: Pin‑swap scheme between the SOC and the DDR device. Currently only `swap0` is supported.
 
 - **Board ID**: Board information passed in by the DDR driver caller.
 
@@ -173,83 +171,112 @@ The manufacturer ID follows the JEDEC JEP106 (JEP166E) standard, as shown below:
 
 # DDR Quickboot
 
-## Flow
+During DDR initialization, the DDR PHY needs to execute a series of training steps to obtain a stable sampling window and timing parameters. Especially at LPDDR5 speeds up to 6400 Mbps, to ensure signal quality, LPDDR5 introduces more training/calibration stages than LPDDR4, resulting in longer time for the first initialization.
 
-During DDR initialization, the DDR PHY performs multiple training steps. At high LPDDR5 data rates (up to 6400 Mbps), additional procedures are required to ensure signal integrity compared with LPDDR4, which makes LPDDR5 initialization slower.
+To shorten boot time, the DDR driver provides the Quickboot mechanism:
 
-The DDR driver uses a **Quickboot** mechanism to speed up boot. The basic idea is that the driver reuses the training results from the first full (“Normalboot”) initialization to accelerate subsequent DDR training. The Quickboot flow is as follows:
+- First normal boot (Normalboot): Perform full training and save the key training results.
 
-1. On every DDR initialization, the caller (e.g. SBL) must read the saved Quickboot data from Flash and copy it into SRAM. The data format is defined in `hbbin/ddr/scripts/parser_ddr_log/parser_raw_bin.c`:
+- Subsequent boots (Quickboot): Under the premise that consistency checks pass, reuse the saved training results and skip/compress some time-consuming steps, thereby significantly accelerating DDR initialization.
 
-   ```c
-   struct ddr_quickboot_save_buffer_head
-   {
-   	uint32_t magic;
-   	uint32_t valid;
-   	uint32_t ddrc_version;
-   	uint32_t ddrp_version;
-   	uint32_t board_id;
-   	uint32_t crc;
-   	uint32_t reserved[32];
-   };
+## Quickboot Overall Flow
 
-   struct ddr_quickboot_save_buffer
-   {
-   	struct ddr_quickboot_save_buffer_head head;
-   	struct ddr_quickboot_save_buffer_data data[0];
-   };
-   ```
+### Caller prepares Quickboot data
 
-   The Quickboot data consists of a **Head + Data** structure. The `head` fields are:
+1. Before each DDR initialization, the caller reads Quickboot data from Flash (data generated by the last Normalboot).
 
-   - **magic**: Magic value. `0xdeadbeef` is written on initialization; when reading, the driver checks that the magic matches.
+2. Place the Quickboot data into SRAM, and pass the SRAM address to the DDR driver initialization interface.
 
-   - **valid**: Validity flag. Set to 1 on initialization; when reading, the driver checks that this field equals 1.
+### DDR driver internal decision: Quickboot or Normalboot
 
-   - **ddrc_version**: Version of the Quickboot logic in DDRC. Written at initialization; when reading, it must match the DDRC Quickboot logic version.
+The DDR driver performs integrity and consistency checks on the Quickboot data.
 
-     If the DDRC Quickboot logic changes, this check will fail and DDRC will treat the Quickboot data as invalid.
+- If any field check fails, it enters Normalboot (full training).
+- If all checks pass, it enters Quickboot (fast boot).
 
-   - **ddrp_version**: Version of the Quickboot data format in DDRP. Written at initialization; when reading, it must match the DDRP Quickboot data version.
+1. Normalboot (full training)
 
-     If the DDRP Quickboot data format changes, this check will fail and DDRC will treat the Quickboot data as invalid.
+- Execute the complete DDR training flow;
 
-   - **board_id**: Board ID to which this Quickboot data belongs. Written at initialization; when reading, it must match the current `board_id`.
+- After training succeeds, write the training results/parameters required by Quickboot back to the SRAM buffer provided by the caller, and update the header information (such as version, counter, CRC, etc.).
 
-     Quickboot data for different DDR configurations is not compatible. This field prevents failures after a DDR device is changed on the board.
+- When returning, the driver informs the caller: the updated Quickboot data needs to be written to Flash (for use on the next boot).
 
-   - **crc**: CRC checksum over the entire `head + data` region. Written at initialization; when reading, the driver recomputes the CRC and compares it with the stored value.
+2. Quickboot (fast boot)
 
-   - **reserved**: Reserved for future use.
+- Use the training results saved in Quickboot to accelerate initialization.
 
-2. The caller invokes the DDR driver to initialize DDR and passes the SRAM address where the Quickboot data is stored.
+- Necessary "recalibration/compensation" steps are still performed, typically including:
 
-   DDRC validates every field in the Quickboot header. If any check fails, DDRC falls back to the **Normalboot** flow.
+  - Recalibration of internal PHY PLL/DLL, etc. (to ensure loop stability after power-up).
 
-   If all checks pass, the Quickboot data is considered valid and DDRC enters the **Quickboot** flow.
+  - Offset calibration or compensation for voltage/temperature changes.
 
-   - **Normalboot flow**:
+3. Caller decides whether to write back to Flash
 
-     The DDR driver performs a full DDR training sequence. After successful training, it updates the Quickboot data at the SRAM address provided by the caller and updates the header fields.
+The caller determines whether Flash needs to be updated based on the DDR driver return status:
 
-     Upon return, the DDR driver informs the caller that the Quickboot data has been updated and must be written back to Flash.
+- If this boot is Normalboot (or Quickboot data is updated/rebuilt), write back to Flash.
 
-   - **Quickboot flow**:
+- If this boot is Quickboot and no update is needed, it may skip the write-back to reduce Flash erase/program cycles.
 
-     The DDR driver uses the Quickboot data to speed up initialization. During this fast path, it still performs essential steps such as recalibrating the PHY’s internal PLL and DLL and compensating for voltage and temperature drift.
+## Configuration Items (DDRP)
 
-3. The caller must decide, based on the DDR driver’s return value, whether to write the updated Quickboot data back to Flash.
+The DDRP configuration file includes the following Quickboot-related options:
 
+- CONFIG_QUICKBOOT: Master enable switch for the Quickboot feature
 
-## Configuration
+  - Enabled: Allow the Quickboot decision flow; if checks pass, use fast boot.
+  - Disabled: Always use Normalboot (full training).
 
-The DDRP configuration file provides several options related to Quickboot:
+- CONFIG_QUICKBOOT_VERSION: Quickboot data format/policy version (DDRP side)
 
-- `CONFIG_QUICKBOOT`: Global enable for the Quickboot feature.
-  - If enabled, the Quickboot flow is active.
-  - If disabled, every DDR initialization will go through the full Normalboot sequence.
-- `CONFIG_QUICKBOOT_VERSION`: Quickboot version number in DDRP.
-  - If the Quickboot data format changes, this version must be incremented so that the DDR image discards old Quickboot data.
+  - When the Quickboot data structure, parameter meaning, or generation rules change, this version number needs to be incremented.
+
+  - A version mismatch will cause the old data to be abandoned and switch to Normalboot, to avoid misusing old training results.
+
+## Full Training Re-run Logic
+
+### Principle
+
+The prerequisite of Quickboot is that the training results are reusable and applicable to the current environment. Therefore, if any of the following conditions occurs, the system must abandon Quickboot, perform full training (Normalboot), and regenerate/update the Quickboot data.
+
+### Decision Order
+
+During DDR initialization, Quickboot data is typically checked in the following order:
+
+1. Basic integrity check
+
+- Whether the Magic Number matches.
+
+- Whether the CRC matches (to prevent Flash/SRAM data corruption).
+
+  If any fails, proceed with the Normalboot flow.
+
+2. Version and counter consistency check
+
+- Whether the DDRC-side Quickboot parameter calculation logic counter is consistent
+
+  If a DDRC logic change causes the counter to increment, and the counter saved in Flash does not match what the current driver expects, Normalboot will be performed.
+
+- Whether the DDRP-side CONFIG_QUICKBOOT_VERSION is consistent
+
+  If the version number saved in Flash does not match the current image configuration, Normalboot will be performed.
+
+### Recommended Actions After DRAM Replacement/Hardware Change
+
+When the board is reworked with a different DRAM device while Flash still contains Quickboot parameters from the old device, a Normalboot must be forced once. Recommended methods:
+
+- Increment CONFIG_QUICKBOOT_VERSION
+
+  1. Increase CONFIG_QUICKBOOT_VERSION by 1 and program the image.
+
+  2. Power on and boot; a version mismatch automatically triggers Normalboot, generates new Quickboot data, and writes it to Flash.
+
+  3. If you want to restore the original versioning policy, you can roll back the version number after confirming that the new data has been generated.
+
+- Corrupt/clear the Quickboot data block in Flash
+  Erase the Quickboot data so that the check fails; boot will automatically enter Normalboot and rebuild the data.
 
 # DDR System Address Map and Interleaving
 
@@ -762,7 +789,7 @@ This test issues MRW (Mode Register Write) commands to program a given Mode Regi
 
 This test issues MRR (Mode Register Read) commands to read a given Mode Register (MR) on specific ranks and channels.
 
-1. Configuration option: `CONFIG_MR_RAED` (typo in the original option name; the actual option in code may be `CONFIG_MR_READ`).
+1. Configuration option: `CONFIG_MR_READ`.
 
 2. Detailed configuration:
     File: `hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c`
@@ -790,27 +817,24 @@ This test issues MRR (Mode Register Read) commands to read a given Mode Register
 
 ### Configuration File Example
 
-The following example shows how to modify the configuration file so that diagnostics are globally enabled, but `CONFIG_MR_RAED` is disabled. All other diagnostic options remain enabled.
+The following example shows how to modify the configuration file so that diagnostics are globally enabled, but `CONFIG_MR_READ` is disabled. All other diagnostic options remain enabled.
 
 ```text
 ...
 CONFIG_DIAGNOSTIC=y
-# CONFIG_MR_RAED is not set
+# CONFIG_MR_READ is not set
 ```
 
 ### Notes and Usage Considerations
 
-- Diagnostic messages are printed directly to the MCU UART. Make sure the MCU UART is connected, and compile a **Debug** build to enable these logs.
-- Once the diagnostic logic has completed, DDR is left in a state where it cannot be used for normal operation. You must reboot the device.
-- To **skip** diagnostics on the next boot, hold the `'o'` key on the MCU UART during power‑on so that the diagnostic logic is bypassed and the system can boot normally.
-- After testing is complete, flash an image with `CONFIG_DIAGNOSTIC` disabled to return to the normal boot flow.
+The diagnostic information is output directly to the serial port, so you need to connect to the MCU serial port, and you must select the Debug build when compiling the firmware.
 
-Below is an English translation with some light polishing for technical style and clarity.
+After the diagnostic logic finishes running, DDR becomes unusable. Therefore, the device needs to be rebooted, and before powering on, you should press and hold the 'o' key on the keyboard via the MCU serial console to skip the diagnostic logic and prevent the device from failing to boot. After testing is completed, flash an image with the CONFIG_DIAGNOSTIC option disabled to return to the normal boot flow.
 
 
 # DDR Spread Spectrum
 
-**Spread Spectrum (SS, or Spread-Spectrum Clocking)** is commonly applied to periodic clock signals. In simple terms, it slightly modulates the clock frequency over time. Any electronic component that generates a periodic signal is a potential source of electromagnetic interference (EMI), which can affect normal system operation. Spread Spectrum is a technique to reduce EMI.
+**Spread Spectrum (SS, or Spread-Spectrum Clocking)** is commonly applied to periodic clock signals. It slightly modulates the clock frequency over time. Any electronic component that generates a periodic signal is a potential source of electromagnetic interference (EMI), which can affect normal system operation. Spread Spectrum is a technique to reduce EMI.
 
 Because enabling Spread Spectrum introduces additional jitter to the DDR clock and reduces its stability, DDR stability must be thoroughly stress‑tested after Spread Spectrum is enabled.
 
@@ -821,7 +845,7 @@ Horizon provides two methods to enable DDR Spread Spectrum:
 
 On the target board, you can configure Spread Spectrum parameters using the `hrut_ddr_ssmod` tool. This tool is typically used to find suitable Spread Spectrum parameters during bring‑up and tuning. Its source code is located in the SDK at:
 
-- `hbre/hbutils/hrut_ddr/hrut_ddr_ssmod.c`
+- `hbre/hbutils/hrut_ddr_ecc/hrut_ddr_ssmod.c`
 
 Usage:
 
@@ -830,13 +854,16 @@ Usage:  hrut_ddr_ssmod [OPTIONS] <target> <value>
 Example:
     hrut_ddr_ssmod g
     hrut_ddr_ssmod s on|off|invalid
+    hrut_ddr_ssmod s down 0
+    hrut_ddr_ssmod s div 1
+    hrut_ddr_ssmod s spread 1
 Options:
     g   Get ddr ssmod config
     s   Set ddr ssmod config
     h   Display this help text
 Target:
     [ on|off|invalid]  Enable or disable or invalid downspread function, default off
-    [ downspread ]  DDR downspread option
+    [ down ]  DDR downspread option
             0 : Center spread
             1 : Down spread
     [ div ]  Define Modulation Rate(MR), Max val is 0x3F.

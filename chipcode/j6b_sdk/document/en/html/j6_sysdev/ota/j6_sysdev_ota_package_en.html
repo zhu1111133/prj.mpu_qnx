@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="6.5. J6X OTA Implementation Details" href="j6_sysdev_ota_implementation_detail_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -277,7 +277,7 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-sysdev-ota-j6-sysdev-ota-package-en--page-root" class="md-nav__link">6.4. OTA Upgrade Package Introduction</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#upgrade-package-structure" class="md-nav__link">6.4.1. Upgrade Package Structure</a>
+        <li class="md-nav__item"><a href="#upgrade-package-structure-example" class="md-nav__link">6.4.1. Upgrade Package Structure Example</a>
         </li>
         <li class="md-nav__item"><a href="#upgrade-package-types" class="md-nav__link">6.4.2. Upgrade Package Types</a>
         </li>
@@ -291,7 +291,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#upgrade-package-structure" class="md-nav__link">6.4.1. Upgrade Package Structure</a>
+      <a href="#upgrade-package-structure-example" class="md-nav__link">6.4.1. Upgrade Package Structure Example</a>
       
     
     </li>
@@ -330,7 +330,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -421,7 +421,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -465,7 +465,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -500,14 +500,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -527,7 +534,7 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-sysdev-ota-j6-sysdev-ota-package-en--page-root" class="md-nav__link">6.4. OTA Upgrade Package Introduction</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#upgrade-package-structure" class="md-nav__link">6.4.1. Upgrade Package Structure</a>
+        <li class="md-nav__item"><a href="#upgrade-package-structure-example" class="md-nav__link">6.4.1. Upgrade Package Structure Example</a>
         </li>
         <li class="md-nav__item"><a href="#upgrade-package-types" class="md-nav__link">6.4.2. Upgrade Package Types</a>
         </li>
@@ -546,8 +553,9 @@
             
   <section id="ota-upgrade-package-introduction">
 <h1 id="j6-sysdev-ota-j6-sysdev-ota-package-en--page-root"><span class="section-number">6.4. </span>OTA Upgrade Package Introduction<a class="headerlink" href="#j6-sysdev-ota-j6-sysdev-ota-package-en--page-root" title="Link to this heading">¶</a></h1>
-<section id="upgrade-package-structure">
-<h2 id="upgrade-package-structure"><span class="section-number">6.4.1. </span>Upgrade Package Structure<a class="headerlink" href="#upgrade-package-structure" title="Link to this heading">¶</a></h2>
+<section id="upgrade-package-structure-example">
+<h2 id="upgrade-package-structure-example"><span class="section-number">6.4.1. </span>Upgrade Package Structure Example<a class="headerlink" href="#upgrade-package-structure-example" title="Link to this heading">¶</a></h2>
+<p>Subject to the actual content and attributes included.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>all_in_one_full_signed.zip
 acore_cfg.img
 app.img
@@ -939,7 +947,7 @@ vbmeta.img
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

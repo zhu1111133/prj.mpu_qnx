@@ -14,7 +14,7 @@
 | Can_GeneralTypes | Can_GeneralTypes.h |                         |
 +------------------+--------------------+-------------------------+
 |                  |                    | Can_ErrorStateType      |
-|                  | Can_GenralTypes.h  |                         |
+|                  | Can_GeneralTypes.h |                         |
 +------------------+--------------------+-------------------------+
 |                  |                    | Can_HwHandleType        |
 |                  | Can_GeneralTypes.h |                         |
@@ -29,13 +29,13 @@
 |                  | Can_GeneralTypes.h |                         |
 +------------------+--------------------+-------------------------+
 |                  |                    | IcomConfigIdType        |
-| ComStack_Types   | ComStackTypes.h    |                         |
+| ComStack_Types   | ComStack_Types.h   |                         |
 +------------------+--------------------+-------------------------+
 |                  |                    | PduIdType               |
-|                  | ComStackTypes.h    |                         |
+|                  | ComStack_Types.h   |                         |
 +------------------+--------------------+-------------------------+
 |                  |                    | PduInfoType             |
-|                  | ComStackTypes.h    |                         |
+|                  | ComStack_Types.h   |                         |
 +------------------+--------------------+-------------------------+
 | Std_Types        |                    | Std_ReturnType          |
 |                  | Std_Types.h        |                         |
@@ -82,7 +82,7 @@ Can_PduType
 +------------------+--------------------+-------------+-----+
 |                  | Can_IdType         | id          | --  |
 +------------------+--------------------+-------------+-----+
-|                  | uint8\*            | sdu         | --  |
+|                  | uint8 \*           | sdu         | --  |
 +------------------+--------------------+-------------+-----+
 |                  | This type                              |
 | **Description:** | unites                                 |
@@ -200,7 +200,7 @@ Can_HwType
 |                  |                    | Hoh   | ID of the corresponding Hardware |
 |                  | Can_HwHandleType   |       | Object Range                     |
 +------------------+--------------------+-------+----------------------------------+
-|                  | uint8\*            | Co    | ControllerId provided by CanIf   |
+|                  | uint8 \*           | Co    | ControllerId provided by CanIf   |
 |                  |                    | ntrol | clearly                          |
 |                  |                    | lerId |                                  |
 |                  |                    |       | identify the corresponding       |
@@ -212,7 +212,7 @@ Can_HwType
 |                  | structure                                                     |
 |                  | which                                                         |
 |                  | clearly                                                       |
-|                  | provides an                                                   |
+|                  | provides a                                                    |
 |                  | Hardware                                                      |
 |                  | Object                                                        |
 |                  | Handle                                                        |
@@ -328,7 +328,7 @@ Can_Init
 | **Syntax**      | void                                                |
 |                 | Can_Init(                                           |
 |                 | const                                               |
-|                 | Can_ConfigType\*                                    |
+|                 | Can_ConfigType \*                                   |
 |                 | Config                                              |
 |                 | )                                                   |
 +-----------------+------------------+----------------------------------+
@@ -372,7 +372,7 @@ Can_GetVersionInfo
 +=================+=======================+=======================================+
 | **Syntax**      | void                                                          |
 |                 | Can_GetVersionInfo(                                           |
-|                 | Std_VersionInfoType\*                                         |
+|                 | Std_VersionInfoType \*                                        |
 |                 | versioninfo                                                   |
 |                 | )                                                             |
 +-----------------+-----------------------+---------------------------------------+
@@ -613,7 +613,7 @@ Can_GetControllerErrorState
 |                 | Std_ReturnTypeCan_GetControllerErrorState(                                         |
 |                 | uint8                                                                              |
 |                 | ControllerId,                                                                      |
-|                 | Can_ErrorStateType\*                                                               |
+|                 | Can_ErrorStateType \*                                                              |
 |                 | ErrorStatePtr                                                                      |
 |                 | )                                                                                  |
 +-----------------+--------------------------------------------+---------------------------------------+
@@ -668,7 +668,7 @@ Can_GetControllerMode
 |                 | Can_GetControllerMode(                                            |
 |                 | uint8                                                             |
 |                 | Controller,                                                       |
-|                 | Can_ControllerStateType\*                                         |
+|                 | Can_ControllerStateType \*                                        |
 |                 | ControllerModePtr                                                 |
 |                 | )                                                                 |
 +-----------------+---------------------------+---------------------------------------+
@@ -725,7 +725,7 @@ Can_GetControllerRxErrorCounter
 |                 | Can_GetControllerRxErrorCounter(                                       |
 |                 | uint8                                                                  |
 |                 | ControllerId,                                                          |
-|                 | uint8\*                                                                |
+|                 | uint8 \*                                                               |
 |                 | RxErrorCounterPtr                                                      |
 |                 | )                                                                      |
 +-----------------+----------------------------------+-------------------------------------+
@@ -815,7 +815,7 @@ Can_GetControllerTxErrorCounter
 |                 | Can_GetControllerTxErrorCounter(                                       |
 |                 | uint8                                                                  |
 |                 | ControllerId,                                                          |
-|                 | uint8\*                                                                |
+|                 | uint8 \*                                                               |
 |                 | TxErrorCounterPtr                                                      |
 |                 | )                                                                      |
 +-----------------+----------------------------------+-------------------------------------+
@@ -906,7 +906,7 @@ Can_Write
 |                 | Can_HwHandleType                                                   |
 |                 | Hth,                                                               |
 |                 | const                                                              |
-|                 | Can_PduType\*                                                      |
+|                 | Can_PduType \*                                                     |
 |                 | PduInfo                                                            |
 |                 | )                                                                  |
 +-----------------+--------------------------+-----------------------------------------+
@@ -957,8 +957,8 @@ Can_Write
 |                 | message                                                            |
 |                 | to CanDrv                                                          |
 |                 | for                                                                |
-|                 | tran                                                               |
-|                 | smission.                                                          |
+|                 | transmission.                                                      |
+|                 |                                                                    |
 +-----------------+--------------------------+-----------------------------------------+
 | **Available     | Can.h                    |                                         |
 | via**           |                          |                                         |
@@ -966,7 +966,7 @@ Can_Write
 
 回调通知
 ---------------------------------------------------------------------
-本章列出了 CAN 模块向更低层提供的所有功能。
+本章列出了 CAN 模块向更底层提供的所有功能。
 CAN 模块提供如下回调通知函数。
 
 +-----------------+---------------------+-----+
@@ -978,7 +978,7 @@ CAN 模块提供如下回调通知函数。
 |                 | uint8 Hrh,                |
 |                 | Can_IdType CanId,         |
 |                 | uint8 CanDataLegth,       |
-|                 | const uint8\*             |
+|                 | const uint8 \*            |
 |                 | CanSduPtr                 |
 |                 | )                         |
 +-----------------+---------------------+-----+
@@ -1029,7 +1029,7 @@ CAN 模块提供如下回调通知函数。
 +=================+=========================+=====+
 | **Syntax**      | void                          |
 |                 | Can_MainFunction_Write(       |
-|                 | Void                          |
+|                 | void                          |
 |                 | )                             |
 +-----------------+-------------------------+-----+
 | **Service       | 0x01                    |     |
@@ -1053,7 +1053,7 @@ CAN 模块提供如下回调通知函数。
 +=================+========================+=====+
 | **Syntax**      | void                         |
 |                 | Can_MainFunction_Read(       |
-|                 | Void                         |
+|                 | void                         |
 |                 | )                            |
 +-----------------+------------------------+-----+
 | **Service       | 0x08                   |     |
@@ -1063,7 +1063,7 @@ CAN 模块提供如下回调通知函数。
 +-----------------+------------------------+-----+
 |                 | Returns the value of         |
 | **Description** | the specified CAN            |
-|                 | channel.This function        |
+|                 | channel. This function       |
 |                 | performs the polling         |
 |                 | of RX indications when       |
 |                 | CAN_RX_PROCESSING is         |
@@ -1079,7 +1079,7 @@ CAN 模块提供如下回调通知函数。
 +=================+==========================+=====+
 | **Syntax**      | void                           |
 |                 | Can_MainFunction_BusOff(       |
-|                 | Void                           |
+|                 | void                           |
 |                 | )                              |
 +-----------------+--------------------------+-----+
 | **Service       | 0x09                     |     |
@@ -1103,7 +1103,7 @@ CAN 模块提供如下回调通知函数。
 +=================+========================+=====+
 | **Syntax**      | void                         |
 |                 | Can_MainFunction_Mode(       |
-|                 | Void                         |
+|                 | void                         |
 |                 | )                            |
 +-----------------+------------------------+-----+
 | **Service       | 0x0c                   |     |

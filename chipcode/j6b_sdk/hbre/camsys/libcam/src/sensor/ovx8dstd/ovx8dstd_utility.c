@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics.
@@ -20,6 +21,9 @@
 #include "inc/ov_common_setting.h"
 #include "sensorstd_common.h"
 #include "./serial/max_serial.h"
+#ifdef RLC_SERDES_SUPPORT
+#include "./serial/rlc_serial.h"
+#endif
 
 #define TUNING_LUT
 #define DEFAULT_SENSOR_ADDR     (0x36)
@@ -60,7 +64,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 	},
 	[LCE_M24F121D12_S1R0T8E6] = {
 		.serial_addr = 0x40,		// serial i2c addr
-		.sensor_addr = 0x10,		// sensor i2c addr
+		.sensor_addr = 0x36,		// sensor i2c addr
 		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
@@ -81,7 +85,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 	},
 	[OFILM_M24F120D12] = {
 		.serial_addr = 0,			// no serial i2c addr
-		.sensor_addr = 0x10,		// sensor i2c addr
+		.sensor_addr = 0x36,		// sensor i2c addr
 		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
@@ -100,6 +104,22 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
+#ifdef RLC_SERDES_SUPPORT
+	[JGET_M24F120D12_K2S4R0T8E6] = {
+		.serial_addr = 0x40,		// serial i2c addr
+		.sensor_addr = 0x36,		// sensor i2c addr
+		.eeprom_addr = 0x50,		// eeprom i2c addr
+		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
+		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
+	},
+	[LCELOWSPEED_M24F121D12_K2S1R0T8E6] = {
+		.serial_addr = 0x40,            // serial i2c addr
+		.sensor_addr = 0x36,            // sensor i2c addr
+		.eeprom_addr = 0x50,            // eeprom i2c addr
+		.serial_rclk_out = 0,           // 0: serial rclk disabl, 1: serial_rclk enable
+		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
+	},
+#endif
 };
 
 static emb_pos_attr_t ovx8d_emb_pos_fcnt_mode = {
@@ -163,6 +183,10 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(OFILM_M24F120D12, "0.0.1", "lib_CO_OX8DGB_A120_055_M.so", "0.24.01.24", &emode_data[OFILM_M24F120D12]),
 	SENSOR_EMADD(BSR1B_M25F120D12B3_S1R0T1E7, "0.0.1", "lib_CB_OX8DGB_A120_065_L.so", "0.25.01.17", &emode_data[BSR1B_M25F120D12B3_S1R0T1E7]),
 	SENSOR_EMADD(BS_M25F120D12B3_S1R0T1E7, "0.0.1", "lib_CB_OX8DGB_A120_065_L.so", "0.25.01.17", &emode_data[BS_M25F120D12B3_S1R0T1E7]),
+#ifdef RLC_SERDES_SUPPORT
+	SENSOR_EMADD(JGET_M24F120D12_K2S4R0T8E6, "0.0.1", "lib_CO_OX8DGB_A120_055_M.so", "0.25.01.17", &emode_data[JGET_M24F120D12_K2S4R0T8E6]),
+	SENSOR_EMADD(LCELOWSPEED_M24F121D12_K2S1R0T8E6, "0.0.1", "lib_CO_OX8DGB_A120_055_M.so", "0.25.01.17", &emode_data[LCELOWSPEED_M24F121D12_K2S1R0T8E6]),
+#endif
 	SENSOR_EMEND(),
 };
 
@@ -452,7 +476,14 @@ static int32_t sensor_config_index_trig_mode(sensor_info_t *sensor_info)
 			vin_err("%s mfp trig config fail!!!\n", deserial_if->deserial_name);
 			return ret;
 		}
-		ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
+#ifdef RLC_SERDES_SUPPORT
+		ret = vin_sensor_emode_parse(sensor_info, 'K');
+		if (ret == 2) //Use rmesi serdes
+			ret = rlc_serial_mfp_config(sensor_info->bus_num, serial_addr,
+					ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
+		else
+#endif
+			ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
 					ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
 		if (ret < 0) {
 			vin_err("serial mfp config fail\n");
@@ -517,7 +548,15 @@ static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
 			vin_err("%s mfp trig config fail!!!\n", deserial_if->deserial_name);
 			return ret;
 		}
-		ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
+#ifdef RLC_SERDES_SUPPORT
+		int32_t ser_model;
+		ser_model = vin_sensor_emode_parse(sensor_info, 'S');
+		if ((vin_sensor_emode_parse(sensor_info, 'K') == 2) && (ser_model != MAX96717))
+			ret = rlc_serial_mfp_config(sensor_info->bus_num, serial_addr,
+				ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
+		else
+#endif
+			ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
 					ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
 		if (ret < 0) {
 			vin_err("serial mfp config fail\n");
@@ -883,6 +922,19 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 				vin_err("ovx8d_hdr_4exp_30fps_init_setting_r1b_bs_25m error\n");
 				return ret;
 			}
+#if RLC_SERDES_SUPPORT
+		} else if ((sensor_info->extra_mode == JGET_M24F120D12_K2S4R0T8E6) ||
+			(sensor_info->extra_mode == LCELOWSPEED_M24F121D12_K2S1R0T8E6)) {
+			setting_size = sizeof(ovx8d_hdr_4exp_20fps_632mbps_init_setting_r1d)/sizeof(uint32_t)/2;
+			vin_info("port[%d] write ovx8d_hdr_4exp_20fps_632mbps_init_setting_r1d setting_size = %d\n",
+				sensor_info->port, setting_size);
+			ret = vin_write_array(bus, sensor_addr, REG16_VAL8, setting_size,
+							ovx8d_hdr_4exp_20fps_632mbps_init_setting_r1d);
+			if (ret < 0) {
+				vin_err("ovx8d_hdr_4exp_20fps_632mbps_init_setting_r1d error\n");
+				return ret;
+			}
+#endif
 		} else {
 			vin_err("sensor%d %s extra_mode %d not support\n", sensor_info->port,
 				sensor_info->sensor_name, sensor_info->extra_mode);
@@ -895,7 +947,7 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 
 	if (deserial_if != NULL) {
 		if (deserial_if->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
-			vc = deserial_if->sensor_vc[sensor_info->deserial_port];
+			vc = DES_LINK_MAP_VC(deserial_if->link_map, sensor_info->deserial_port);
 			val = hb_vin_i2c_read_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, OVX8D_MIPI_CTRL13_VC);
 			if (vc != -1 && ((val & 0x3) != vc)) {
 				ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, OVX8D_MIPI_CTRL13_VC, vc);
@@ -914,46 +966,53 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 
 	// fps modify
 	if (((sensor_info->fps >= 1) && (sensor_info->fps < 30))) {
-#ifdef FPS_HTS
-		char init_d[3];
-		uint32_t hts_v, hts_vs, hts_s, vs_fine, target_fps = sensor_info->fps;
-
-		ret = hb_vin_i2c_read_block_reg16(sensor_info->bus_num, (uint8_t)sensor_info->sensor_addr,
-				OV_HTS_DCG, init_d, 2);
-		hts_v = (init_d[0] << 8) | init_d[1];
-		ret = hb_vin_i2c_read_block_reg16(sensor_info->bus_num, (uint8_t)sensor_info->sensor_addr,
-				OV_HTS_VS, init_d, 2);
-		hts_vs = (init_d[0] << 8) | init_d[1];
-		if (target_fps == 12) /* 12 as 12.5 fps */
-			hts_s = ((hts_v + hts_vs) * 60 / (target_fps * 2 + 1)) - hts_v;
-		else
-			hts_s = ((hts_v + hts_vs) * 30 / target_fps) - hts_v;
-		vs_fine = (uint32_t)((uint32_t)(981 * 16 / (hts_v + hts_s)) * 16.2);
-		vin_info("sensor%d %s %dfps setting, hts vs %d to %d fine %d!\n",
-			sensor_info->port, sensor_info->sensor_name, target_fps, hts_vs, hts_s, vs_fine);
-		ret = hb_vin_i2c_write_reg16_data16(sensor_info->bus_num, sensor_info->sensor_addr,
-				OV_HTS_VS, hts_s);
-		if (ret >= 0)
-			ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr,
-				OV_VS_EXPO_FINE, vs_fine);
-#else
-		char init_d[3];
-		uint32_t vts_v, vts_s, target_fps = sensor_info->fps;
-
-		ret = hb_vin_i2c_read_block_reg16(sensor_info->bus_num, (uint8_t)sensor_info->sensor_addr,
-				OV_VTS, init_d, 2);
-		vts_v = (init_d[0] << 8) | init_d[1];
-		if (target_fps == 12) /* 12 as 12.5 fps */
-			vts_s = vts_v * 60 / (target_fps * 2 + 1);
-		else
-			vts_s = vts_v * 30 / target_fps;
-		vin_info("sensor%d %s %dfps setting, vts %d to %d!\n",
-			sensor_info->port, sensor_info->sensor_name, target_fps, vts_v, vts_s);
-		ret = hb_vin_i2c_write_reg16_data16(sensor_info->bus_num, sensor_info->sensor_addr,
-				OV_VTS, vts_s);
+#ifdef RLC_SERDES_SUPPORT
+		if ((sensor_info->extra_mode != JGET_M24F120D12_K2S4R0T8E6) &&
+			(sensor_info->extra_mode != LCELOWSPEED_M24F121D12_K2S1R0T8E6)) {
 #endif
-		if (ret < 0)
-			vin_err("write register error\n");
+#ifdef FPS_HTS
+			char init_d[3];
+			uint32_t hts_v, hts_vs, hts_s, vs_fine, target_fps = sensor_info->fps;
+
+			ret = hb_vin_i2c_read_block_reg16(sensor_info->bus_num, (uint8_t)sensor_info->sensor_addr,
+					OV_HTS_DCG, init_d, 2);
+			hts_v = (init_d[0] << 8) | init_d[1];
+			ret = hb_vin_i2c_read_block_reg16(sensor_info->bus_num, (uint8_t)sensor_info->sensor_addr,
+					OV_HTS_VS, init_d, 2);
+			hts_vs = (init_d[0] << 8) | init_d[1];
+			if (target_fps == 12) /* 12 as 12.5 fps */
+				hts_s = ((hts_v + hts_vs) * 60 / (target_fps * 2 + 1)) - hts_v;
+			else
+				hts_s = ((hts_v + hts_vs) * 30 / target_fps) - hts_v;
+			vs_fine = (uint32_t)((uint32_t)(981 * 16 / (hts_v + hts_s)) * 16.2);
+			vin_info("sensor%d %s %dfps setting, hts vs %d to %d fine %d!\n",
+					sensor_info->port, sensor_info->sensor_name, target_fps, hts_vs, hts_s, vs_fine);
+			ret = hb_vin_i2c_write_reg16_data16(sensor_info->bus_num, sensor_info->sensor_addr,
+					OV_HTS_VS, hts_s);
+			if (ret >= 0)
+				ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr,
+						OV_VS_EXPO_FINE, vs_fine);
+#else
+			char init_d[3];
+			uint32_t vts_v, vts_s, target_fps = sensor_info->fps;
+
+			ret = hb_vin_i2c_read_block_reg16(sensor_info->bus_num, (uint8_t)sensor_info->sensor_addr,
+					OV_VTS, init_d, 2);
+			vts_v = (init_d[0] << 8) | init_d[1];
+			if (target_fps == 12) /* 12 as 12.5 fps */
+				vts_s = vts_v * 60 / (target_fps * 2 + 1);
+			else
+				vts_s = vts_v * 30 / target_fps;
+			vin_info("sensor%d %s %dfps setting, vts %d to %d!\n",
+					sensor_info->port, sensor_info->sensor_name, target_fps, vts_v, vts_s);
+			ret = hb_vin_i2c_write_reg16_data16(sensor_info->bus_num, sensor_info->sensor_addr,
+					OV_VTS, vts_s);
+#endif
+			if (ret < 0)
+				vin_err("write register error\n");
+#ifdef RLC_SERDES_SUPPORT
+		}
+#endif
 	} else if (sensor_info->fps != 30) {
 		vin_err("sensor%d %s %dfps not support\n",
 			sensor_info->port, sensor_info->sensor_name, sensor_info->fps);
@@ -1170,9 +1229,14 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 {
 	int32_t req, ret = RET_OK;
 	int32_t setting_size = 0, i;
-
 	if (sensor_info->deserial_info != NULL) {
-		ret = max_serial_init(sensor_info);
+		deserial_info_t *deserial_if = sensor_info->deserial_info;
+#ifdef RLC_SERDES_SUPPORT
+		if (vin_sensor_emode_parse(sensor_info, 'K') == 2)
+			ret = rlc_serial_init(sensor_info);
+		else
+#endif
+			ret = max_serial_init(sensor_info);
 		if (ret < 0) {
 			vin_err("max serial init fail!\n");
 			return ret;
@@ -1516,6 +1580,87 @@ static int32_t get_intrinsic_params(sensor_info_t *si,
 			return ret;
 		if ((ret = hb_e2prom_read_double(i2c_num, K6_ADDR_2, e2prom_i2c_addr, &sip->k6)) < 0)
 			return ret;
+#ifdef RLC_SERDES_SUPPORT
+	} else if (si->extra_mode == JGET_M24F120D12_K2S4R0T8E6) {
+		if ((ret = hb_e2prom_read_img_info(i2c_num, 0xa0a9, e2prom_i2c_addr, &data)) < 0) //IMG_WIDTH_ADDR
+			return ret;
+		sip->image_width = (uint16_t)data;
+
+		if ((ret = hb_e2prom_read_img_info(i2c_num, 0xa0a7, e2prom_i2c_addr, &data)) < 0) //IMG_HEIGHT_ADDR
+			return ret;
+		sip->image_height = (uint16_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, 0xa0ab, e2prom_i2c_addr, &data)) < 0) //MAJOR_VERSION_ADDR
+			return ret;
+		sip->major_version = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, 0xa0ac, e2prom_i2c_addr, &data)) < 0) //MINOR_VERSION_ADDR
+			return ret;
+		sip->minor_version = (uint8_t)data;
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, 0xa004, e2prom_i2c_addr, &data)) < 0) //VENDOR_ID_ADDR
+			return ret;
+		sip->vendor_id = (uint16_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 4, 0xa01b, e2prom_i2c_addr, &data)) < 0) //MODULE_SERIAL_ADDR 4bytes
+			return ret;
+		sip->module_serial = (uint32_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, 0xa003, e2prom_i2c_addr, &data)) < 0) //CAM_TYPE_ADDR
+			return ret;
+		sip->cam_type = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, 0xa009, e2prom_i2c_addr, &data)) < 0) //DISTORTION_FLAG_ADDR
+			return ret;
+		sip->distortion_flag = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 2, 0xa0fe, e2prom_i2c_addr, &data)) < 0) //CRC32_1_ADDR
+			return ret;
+		sip->crc32_1 = (uint32_t)data;
+
+		if ((ret = hb_e2prom_read_array(i2c_num, 21, 0xa00a, e2prom_i2c_addr, sip->serial_num)) < 0) //SERIAL_NUMBER_ADDR
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, 0xa02f, e2prom_i2c_addr, &sip->center_u)) < 0) //COD_X_ADDR
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, 0xa037, e2prom_i2c_addr, &sip->center_v)) < 0) //COD_Y_ADDR
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, 0xa01f, e2prom_i2c_addr, &sip->focal_u)) < 0) //EFL_X_ADDR
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, 0xa027, e2prom_i2c_addr, &sip->focal_v)) < 0) //EFL_Y_ADDR
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, 0xa0ad, e2prom_i2c_addr, &sip->hfov)) < 0) //FOV_ADDR
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, 0xa03f, e2prom_i2c_addr, &sip->k1)) < 0) //K1_ADDR
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, 0xa047, e2prom_i2c_addr, &sip->k2)) < 0) //K2_ADDR
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, 0xa05f, e2prom_i2c_addr, &sip->p1)) < 0) //P1_ADDR
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, 0xa067, e2prom_i2c_addr, &sip->p2)) < 0) //P2_ADDR
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, 0xa04f, e2prom_i2c_addr, &sip->k3)) < 0) //K3_ADDR
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, 0xa057, e2prom_i2c_addr, &sip->k4)) < 0) //K4_ADDR
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, 0xa06f, e2prom_i2c_addr, &sip->k5)) < 0) //K5_ADDR
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, 0xa077, e2prom_i2c_addr, &sip->k6)) < 0) //K6_ADDR
+			return ret;
+
+		uint32_t i,sum32 = 0;
+		// 简单校验和：取32位累加和的低16位作为校验和
+		for (i = 0; i <= 0xfd; i++) {
+			if ((ret = hb_e2prom_read_data(i2c_num, 1, 0xa000 + i, e2prom_i2c_addr, &data)) < 0)
+				return ret;
+			sum32 += (uint8_t)(data & 0xff);
+		}
+		if ((sum32 & 0xFFFF) != sip->crc32_1) {
+			vin_err("checksum err: cal=0x%x, val_16=0x%x, crc_reg=0x%x\n",
+				sum32, (sum32 & 0xFFFF), sip->crc32_1);
+		} else {
+			vin_info("checksum pass: cal=0x%x, val_16=0x%x, crc_reg=0x%x\n",
+				sum32, (sum32 & 0xFFFF), sip->crc32_1);
+		}
+#endif
 	} else {
 		if ((ret = hb_e2prom_read_img_info(i2c_num, IMG_WIDTH_ADDR, e2prom_i2c_addr, &data)) < 0)
 			return ret;
@@ -1821,8 +1966,8 @@ static int write_ae_reg(hal_control_info_t *info)
 	ret = ov_write_awb_ae_block_with_valid(info, valid_reg_array,
 					       ae_reg_array[info->port], setting_size);
 	if (ret < 0) {
-		vin_err("%s info->port [%d] ae reg array write failed!\n",
-			__func__, info->port);
+		vin_warn("%s info->port [%d] ae reg array write, ret%d\n",
+			__func__, info->port, ret);
 		return ret;
 	}
 	memcpy(bak_ae_reg_array[info->port], ae_reg_array[info->port],
@@ -1980,8 +2125,8 @@ static int write_awb_reg(hal_control_info_t *info)
 	ret = ov_write_awb_ae_block_with_valid(info, valid_reg_array,
 					       awb_reg_array[info->port], setting_size);
 	if (ret < 0) {
-		vin_err("%s info->port [%d] awb reg array write failed!\n",
-			__func__, info->port);
+		vin_warn("%s info->port [%d] awb reg array write, ret %d\n",
+			__func__, info->port, ret);
 		return ret;
 	}
 	memcpy(bak_awb_reg_array[info->port], awb_reg_array[info->port],
@@ -2095,7 +2240,7 @@ static int32_t sensor_awb_cct_control(hal_control_info_t *info, uint32_t mode, u
 	set_awb_reg(info, rgain, bgain, grgain, gbgain, color_temper);
 	ret = write_awb_reg(info);
 	if (ret < 0) {
-		vin_err("port [%d] write_awb_reg failed\n", info->port);
+		vin_warn("port [%d] write_awb_reg, ret%d\n", info->port, ret);
 		return ret;
 	}
 
@@ -2384,7 +2529,7 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 
 		ret = write_ae_reg(info);
 		if (ret < 0) {
-			vin_err("port [%d] write_awb_reg failed\n", info->port);
+			vin_warn("port [%d] write_awb_reg, ret%d\n", info->port, ret);
 			return ret;
 		}
 	}

@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.19. UART用户手册" href="../cdd_uart/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -412,7 +412,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#eb" class="md-nav__link">3.18.5.1. EB 配置</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#ipcgenral" class="md-nav__link">3.18.5.1.1. 示例：IpcGenral</a>
+        <li class="md-nav__item"><a href="#ipcgeneral" class="md-nav__link">3.18.5.1.1. 示例：IpcGeneral</a>
         </li>
         <li class="md-nav__item"><a href="#ipcinstance" class="md-nav__link">3.18.5.1.2. 示例：IpcInstance</a>
         </li>
@@ -543,6 +543,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -595,6 +602,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -613,7 +634,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#eb" class="md-nav__link">3.18.5.1. EB 配置</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#ipcgenral" class="md-nav__link">3.18.5.1.1. 示例：IpcGenral</a>
+        <li class="md-nav__item"><a href="#ipcgeneral" class="md-nav__link">3.18.5.1.1. 示例：IpcGeneral</a>
         </li>
         <li class="md-nav__item"><a href="#ipcinstance" class="md-nav__link">3.18.5.1.2. 示例：IpcInstance</a>
         </li>
@@ -687,7 +708,7 @@
 <p>MCU Ipc_ShmCfgInstances0 - Ipc_ShmCfgInstances10对用户开放, 可以通过EB工具配置, 其余Instance MCU系统服务使用, 不对用户开放，用户如果使用需要修改相关代码。</p>
 <table>
 <thead>
-<tr class="row-odd"><th class="head"><p>MCU Ipc instance</p></th>
+<tr class="row-odd"><th class="head"><p>MCU ipc instance</p></th>
 <th class="head"><p>EB configurable</p></th>
 <th class="head"><p>Using modules</p></th>
 <th class="head"><p>Interrupt Handling Function</p></th>
@@ -722,19 +743,19 @@
 <tr class="row-even"><td><p>Ipc_PrivShmCfgInstance3</p></td>
 <td><p>No</p></td>
 <td><p>QGA</p></td>
-<td><p>ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch12Isr): Ipc_Driver_CpuIpc0Ch12()</p></td>
 <td><p>acore qga</p></td>
 </tr>
 <tr class="row-odd"><td><p>Ipc_PrivShmCfgInstance4</p></td>
 <td><p>No</p></td>
 <td><p>Safetylib</p></td>
-<td><p>ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch13Isr): Ipc_Driver_CpuIpc0Ch13()</p></td>
 <td><p>acore stl</p></td>
 </tr>
 <tr class="row-even"><td><p>Ipc_PrivShmCfgInstance5</p></td>
 <td><p>No</p></td>
 <td><p>Safetylib</p></td>
-<td><p>ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch14Isr): Ipc_Driver_CpuIpc0Ch14()</p></td>
 <td><p>acore stl</p></td>
 </tr>
 <tr class="row-odd"><td><p>Housekeeping</p></td>
@@ -747,10 +768,10 @@
 </table>
 <section id="eb">
 <h2 id="eb"><span class="section-number">3.18.5.1. </span>EB 配置<a class="headerlink" href="#eb" title="Link to this heading">¶</a></h2>
-<p>每个channel的bufnum不能超过8个，buffer size 大小不能超过8K。</p>
-<section id="ipcgenral">
-<h3 id="ipcgenral"><span class="section-number">3.18.5.1.1. </span>示例：IpcGenral<a class="headerlink" href="#ipcgenral" title="Link to this heading">¶</a></h3>
-<p>通过勾选IpcGenral中相应功能与否，决定对应的功能是否在Ipc驱动中开启。</p>
+<p>每个channel的bufnum不能超过8个，buffer size 不能超过32K。</p>
+<section id="ipcgeneral">
+<h3 id="ipcgeneral"><span class="section-number">3.18.5.1.1. </span>示例：IpcGeneral<a class="headerlink" href="#ipcgeneral" title="Link to this heading">¶</a></h3>
+<p>通过勾选IpcGeneral中相应功能与否，决定对应的功能是否在Ipc驱动中开启。</p>
 <img alt="../../../_images/IpcGeneral_J6b.png" class="align-center" src="../../../_images/IpcGeneral_J6b.png"/>
 <ul class="simple">
 <li><p>Ipc Development Error Detection : 表示是否开启DET报错功能。</p></li>
@@ -764,12 +785,12 @@
 <p>通过设置IpcInstance中的各项参数，确定当前Instance的各项功能。</p>
 <img alt="../../../_images/IpcInstance_General_J6b.png" class="align-center" src="../../../_images/IpcInstance_General_J6b.png"/>
 <img alt="../../../_images/IpcInstance_Detail_J6b.png" class="align-center" src="../../../_images/IpcInstance_Detail_J6b.png"/>
-<p>在IpcInstance中需要根据需求设置“ChannelNum”、“Use Receive Irq”、“Async Send”等配置项。</p>
+<p>在IpcInstance中需要根据需求设置“Use Receive Irq”、“Async Send”等配置项。</p>
 <ul class="simple">
 <li><p>HardwareId : Instance使用的硬件通道号。</p></li>
 <li><p>instance usage : 标签, 用于用户备注Instance用途。</p></li>
-<li><p>Use Receive Irq : 表示是否开启Ipc统计信息。</p></li>
-<li><p>Async Send : 表示是否提供查询version接口。</p></li>
+<li><p>Use Receive Irq : 表示是否使用中断。</p></li>
+<li><p>Async Send : 表示是否异步发送。</p></li>
 <li><p>ReceiveCoreid : 多核场景下, 表示此Instance所在的core id。</p></li>
 <li><p>TotalBufNum :  消耗的buffer数量, 根据用户配置的buf num自动计算。</p></li>
 <li><p>TotalBufMemSize : 消耗的数据区域大小, 根据用户的buf配置自动计算。</p></li>
@@ -985,10 +1006,10 @@ Ipc模块没有需要调度的功能。</p>
 <h2 id="ipc-buffer"><span class="section-number">3.18.5.6. </span>Ipc Buffer管理介绍<a class="headerlink" href="#ipc-buffer" title="Link to this heading">¶</a></h2>
 <section id="id9">
 <h3 id="id9"><span class="section-number">3.18.5.6.1. </span>数据结构<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
-<p>buffer通过BufferHandler和BufferRing管理，二者关系如下:</p>
+<p>buffer通过BufHandler和BufRing管理，二者关系如下:</p>
 <blockquote>
 <div><p>BufHandler表示一个Buffer。</p>
-<p>BufferRing用于管理Buffer。</p>
+<p>BufRing用于管理Buffer。</p>
 </div></blockquote>
 <img alt="../../../_images/Ipc_Append0.png" class="align-center" src="../../../_images/Ipc_Append0.png"/>
 <p>BufHandler的数据结构如下，表示一个Buffer。</p>

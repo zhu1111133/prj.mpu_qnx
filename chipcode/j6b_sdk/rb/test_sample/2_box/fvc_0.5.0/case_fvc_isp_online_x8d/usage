@@ -1,2 +1,0 @@
-# for SDK0.5.0, we use extra_mode 5 for x8d camera and use extra_mode 2 for SDK 0.6.0
-./camera_sample -c hb_j6dev.json -v vpm_config.json -r 10000 -t b11 -s 1

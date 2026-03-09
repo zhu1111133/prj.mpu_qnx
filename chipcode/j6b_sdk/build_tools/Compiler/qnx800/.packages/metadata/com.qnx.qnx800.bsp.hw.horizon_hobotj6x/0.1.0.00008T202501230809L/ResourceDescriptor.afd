@@ -1,0 +1,42 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "bsp",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.bsp.hw.horizon_hobotj6x",
+  "name": "QNX® SDP 8.0 BSP for Horizon Hobotj6x",
+  "description": "This package contains the source and build files for targeting QNX RTOS on the Horizon hobotj6x board.",
+  "version": "0.1.0.00008T202501230809L",
+  "locale": "en",
+  "properties": {
+    "com.qnx.category": "BSP & Drivers",
+    "f.subsystem": "BSP & Drivers",
+    "f.swtype": "I",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 8 - January 23, 2025",
+    "com.qnx.buildTag": "jenkins-BSP_horizon-hobotj6x_be-800-8",
+    "com.qnx.buildNumber": "8",
+    "com.qnx.buildTimestamp": "202501230809",
+    "product": "QNX Software Development Platform",
+    "f.support": "Full"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "filter": "(qnx.target.aarch64le=true)",
+  "provides": [
+    "buildversion: com.qnx.qnx800.bsp.hw.horizon_hobotj6x (8.0.8)",
+    "primary: com.qnx.qnx800.bsp.hw.horizon_hobotj6x (0.1.0.08202501230809)"
+  ],
+  "requires": [
+    "package: com.qnx.qnx800.target.microkernel.core (>= 2.0.2)",
+    "package: com.qnx.qnx800.target.screen.device_input_screen (>= 4.0.1.00106)",
+    "package: com.qnx.qnx800.target.screen.img_codecs (>= 0.0.1.00022)",
+    "package: com.qnx.qnx800.target.screen.fonts.engine (>= 0.0.1.00020)",
+    "package: com.qnx.qnx800.target.screen.notify_fd (>= 4.1.0.00333)",
+    "package: com.qnx.qnx800.target.screen.base (>= 4.1.0.00385)",
+    "package: com.qnx.qnx800.target.screen.board.hobot.j6e (>= 4.1.0.00385)",
+    "eula: qdl (0.4)"
+  ]
+}

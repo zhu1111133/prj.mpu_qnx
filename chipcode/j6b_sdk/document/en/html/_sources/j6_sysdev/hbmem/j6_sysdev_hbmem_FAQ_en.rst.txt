@@ -4,9 +4,9 @@ FAQ
 FAQ001: Memory Concept
 --------------------------------------------------------------------------------
 
-**Question: For the types of ION-reserved memory, what are the purposes of the other two memory types (CMA-reserved and carveout)?**
+**Question: For the types of ION reserved memory, what are the purposes of the other two memory types (cma_reserved and carveout)?**
 
-**Answer: These two types essentially belong to carveout memory. They are distinguished because one carveout is mainly used for memory allocation by BPU and codec, while modules in VIO allocate from another carveout.**
+**Answer: These two types essentially belong to carveout memory. They are distinguished because one carveout is mainly used for memory allocation by BPU, while modules in VIO and codec allocate from another cma_reserved.**
 
 **Question: Is Hbmem used because some IPs require contiguous physical memory?**
 
@@ -30,7 +30,7 @@ FAQ002: Structure Description
 
 **Question: Does the offset need to be set manually? Is it the base address when applying for memory?**
 
-**Answer: Yes, it needs to be set manually. For example, if you obtain a buffer and want to pass an offset address to another process, you can set the offset here. This offset will then be passed along with the buffer and transparently transmitted to the receiving process. All newly allocated buffers start with offset zero. The offset is used as auxiliary information during inter-process transmission to indicate the offset address within the buffer.**
+**Answer: Yes, it needs to be set manually. For example, if you obtain a buffer and want to pass an offset address to another process, you can set the offset here. This offset will then be passed along with the buffer and transparently transmitted to the receiving process. All newly allocated buffers start with offset zero. The offset is used as auxiliary information during inter process transmission to indicate the offset address within the buffer.**
 
 **Question: Why was graph_buf introduced if com_buf already exists?**
 
@@ -41,27 +41,24 @@ FAQ003: Operational Consideration
 
 **Question: Does each process need to call module_open? Is it equivalent to one more operation for the user? Can it be opened multiple times? Is it protected internally?**
 
-**Answer: Yes, each process needs to call module_open. Since each process is developed by a different engineer, each one must perform a separate module_open operation.
-Within a single process, it is not recommended to call open multiple times, nor is it necessary. Every open should have a corresponding close.
-Normally, if memory is not explicitly freed, it will be released during module_close. However, if the corresponding close is missing, the memory may not be freed.
-That said, when a process is destroyed, all ION-allocated memory will be automatically freed.**
+**Answer: Yes, Each process needs to perform the `module_open` operation. It is not recommended to repeatedly call `open` within a single process, and each `open` operation must be paired with a corresponding `close` operation; otherwise, it may lead to memory leaks. When a process is destroyed, the system will automatically release all ION memory.**
 
 **Question: Can FD limits be increased using ulimit?**
 
-**Answer: Yes. However, FD exhaustion is often caused by misuse rather than an actual lack of FDs.**
+**Answer: The number of file descriptors (fds) can be increased using ulimit -n. In some scenarios, the issue isn't that there aren't enough FDs, but rather that incorrect operations on certain interfaces lead to FD leaks.**
 
 FAQ004: Function Interface
 ----------------------------------------------------------------------------------------------------
 
-**Question: Are these API functions just driver-layer wrappers?**
+**Question: Are these API functions just driver layer wrappers?**
 
 **Answer: Not just wrappers. Hbmem buffers are shared across modules, and all related information can be accessed via virtual addresses. For example, a buffer obtained from the VIO module can be converted into a com_buf and then passed to another module, such as the BPU, for use.**
 
 **Question: Can buffer information be obtained via get_buffer_info?**
 
-**Answer: Yes, or use `hb_mem_get_com_buffer_info_with_vaddr` to get com_buf information using a virtual address.**
+**Answer: Yes, or use hb_mem_get_com_buffer_info_with_vaddr to get com_buf information using a virtual address.**
 
-**Question: Is `invalid` a blocking interface? Can it cause deadlock between two processes? What happens on timeout?**
+**Question: Is invalid a blocking interface? Can it cause deadlock between two processes? What happens on timeout?**
 
 **Answer: It is blocking. No deadlock can occur as the function handles it internally. There is no timeout, as the function will only return after the operation completes.**
 
@@ -72,11 +69,11 @@ FAQ005: Memory Allocation
 
 **Answer: Depends on the heap. The memory allocated by the heaps corresponding to CMA and carveout are physically continuous. You can select the heap through parameters.**
 
-**Question: Are the provided APIs essentially general-purpose interfaces with the added capability of inter-process memory sharing? If no inter-process sharing is needed, can malloc be used instead?**
+**Question: Are the provided APIs essentially general purpose interfaces with the added capability of inter process memory sharing? If no inter process sharing is needed, can malloc be used instead?**
 
 **Answer: If malloc is used, the allocated memory is not physically contiguous.**
 
-**Question: Is allocated memory general-purpose across interfaces?**
+**Question: Is allocated memory general purpose across interfaces?**
 
 **Answer: Yes.**
 
@@ -93,15 +90,15 @@ FAQ005: Memory Allocation
 
 **Question: If the allocated memory is only accessed by the CPUs of processes A and B, should it be cacheable for performance reasons? If it is cacheable and process B only reads, does it need to perform invalidate?**
 
-**Answer: If it's only used between CPUs, it is recommended to allocate cacheable memory. Enabling the cacheable significantly increases access speed—by as much as 1000+ times. When used only between CPUs, invalid and flush operations are not needed. The cache consistency is maintained by the CPU’s MESI protocol.**
+**Answer: If it's only used between CPUs, it is recommended to allocate cacheable memory. Enabling cacheable memory access can significantly improve memory access speed (typically by several orders of magnitude), with the specific performance depending on the hardware configuration. When used only between CPUs, invalid and flush operations are not needed. The cache consistency is maintained by the CPU’s MESI protocol.**
 
 **Question: If the memory is used for running an IP, such as GDC/Codec, and process B's CPU does not access it, can the physical address be passed directly, or must it go through a buffer?**
 
 **Answer: If you use a physical address directly instead of a buffer allocated via ION, there's no guarantee that the memory segment will be used exclusively. It may be reallocated to other users. Therefore, when a buffer is used by hardware or software, it is necessary to ensure that the usage stays within the buffer’s lifecycle.**
 
-**Question: When allocating YUV memory, why convert the virtual address to `uint8_t*`?**
+**Question: When allocating YUV memory, why convert the virtual address to uint8_t*?**
 
-**Answer: Storing the virtual address in a `uint8_t*` pointer is for compatibility reasons. Some systems are 32-bit, while others are 64-bit.**
+**Answer: Storing the virtual address in a uint8_t* pointer is for compatibility reasons. Some systems are 32bits, while others are 64bits.**
 
 **Question: What’s the purpose of the offset in com_buf and graph_buf?**
 
@@ -113,11 +110,11 @@ FAQ005: Memory Allocation
 
 **Question: Are there any memory allocation requirements for using hbmem_dmacpy, such as whether to allocate memory via hb_mem_alloc_com_buf or hbmem_alloc?**
 
-**Answer: For memory allocated via Hbmem, you can directly use the associated virtual address. For memory not allocated via Hbmem, use the `memcopy` interface for copying.**
+**Answer: For memory allocated via Hbmem, you can directly use the associated virtual address. For memory not allocated via Hbmem, use the memcopy interface for copying.**
 
 **Question: How to check the memory attributes?**
 
-**Answer: If you have a buffer struct, common buffer or graphic buffer, check its flags. Otherwise, retrieve the corresponding flags by using the `hb_mem_get_buf_info` interface with the virtual address.**
+**Answer: If you have a buffer struct, common buffer or graphic buffer, check its flags. Otherwise, retrieve the corresponding flags by using the hb_mem_get_buf_info interface with the virtual address.**
 
 **Question: Currently, the system supports automatically allocating memory from another heap when a certain heap cannot be allocated. Why is there still a situation where memory cannot be allocated?**
 
@@ -126,7 +123,7 @@ FAQ005: Memory Allocation
 FAQ006: Memory Sharing
 ----------------------------------------------------------------------------------------------------
 
-**Question: What information is passed during inter-process memory sharing?**
+**Question: What information is passed during inter process memory sharing?**
 
 **Answer: The complete com_buf or graph_buf struct.**
 
@@ -134,15 +131,15 @@ FAQ006: Memory Sharing
 
 **Answer: Yes.**
 
-**Question: Does the import have a corresponding free operation?**
+**Question: Does the import have a corresponding free operation interface?**
 
-**Answer: Yes. Otherwise, FD count may grow uncontrollably beyond 1024.**
+**Answer: Yes. Otherwise, FD count may grow uncontrollably beyond 1000.**
 
 **Question: Do different hardware modules use different memory APIs? Can the memory between them be converted to each other? And can other hardware modules access it?**
 
-**Answer: Yes, and they are cross-compatible.**
+**Answer: Yes.**
 
-**Question: For multi-process memory sharing, how can Process A know whether Process B has freed the buffer after importing it? Can this be checked using hb_mem_get_share_info?**
+**Question: For multi process memory sharing, how can Process A know whether Process B has freed the buffer after importing it? Can this be checked using hb_mem_get_share_info?**
 
 **Answer: You can use the hb_mem_wait_share_status interface to wait until the client count returns to the value before the import. Alternatively, you can use the hb_mem_get_share_info interface before the import to check the current client count.**
 
@@ -152,7 +149,7 @@ FAQ006: Memory Sharing
 
 **Question: Why does DMA copy use memcopy instead of dmacopy for memory smaller than PAGE_SIZE?**
 
-**Answer: Previously, DMA copy had limitations on the size of memory it could handle, so memcopy was used for memory smaller than PAGE_SIZE. Now, DMA copy supports memory sizes as small as 1 byte.**
+**Answer: Previously, DMA copy had limitations on the size of memory it could handle, so memcopy was used for memory smaller than PAGE_SIZE. Currently, DMA copy has no limitations on memory size; the minimum supported size is 1 byte.**
 
 **Question: Why does a buffer need to be freed even if it's no longer used after the import?**
 
@@ -162,18 +159,18 @@ FAQ006: Memory Sharing
 
 **Answer: In some use cases, a thread or process needs to check the validity of a buffer. If it’s invalid, a new buffer should be requested.
 For threads within the same process, the hb_mem_get_com_buf or hb_mem_get_graph_buf interfaces can be used to retrieve buffer info from libhbmem, and validity can be determined by comparing attributes.
-For inter-process shared buffers, since libhbmem information is isolated per process, there is no way to verify buffer validity through libhbmem.**
+For inter process shared buffers, since libhbmem information is isolated per process, there is no way to verify buffer validity through libhbmem.**
 
 **Question: How to share only part of a buffer between processes?**
 
-**Answer: If process A allocates an 8KB buffer but wants to share only the last 4KB with process B, it can set the physical address to PA + 4KB and the size to 4KB in the buffer it passes.
+**Answer: If process A allocates an 8KB buffer but wants to share only the last 4KB with process B, it can set the physical address to PA (Physical Address) + 4KB and the size to 4KB in the buffer it passes.
 After the import, process B will receive a virtual address corresponding to the starting virtual address plus 4KB (offset).
 Note: Setting offset alone will not achieve this. After the import, the buffer’s virtual address will still be the mmap starting address.**
 
-**Question: If the type of buffer (common or graphic) is unknown, how to get its ID? Is calling import required for inter-process sharing?**
+**Question: If the type of buffer (common or graphic) is unknown, how to get its ID? Is calling import required for inter process sharing?**
 
 **Answer: You can call the interface hb_mem_get_buf_type_and_buf_with_vaddr to determine the buffer type and retrieve its structure using the virtual address, from which the share ID can be obtained.
-The import operation is required for sharing buffers across processes. Otherwise, the buffer cannot be safely used during its lifecycle. Additionally, virtual addresses from different processes cannot be directly accessed and require re-generation through import.**
+The import operation is required for sharing buffers across processes. Otherwise, the buffer cannot be safely used during its lifecycle. Additionally, virtual addresses from different processes cannot be directly accessed and require re generation through import.**
 
 **Question: In scenarios with multiple addresses, and it's unclear whether they're allocated as common/graphic buffers or individually, how should they be handled?**
 
@@ -186,20 +183,20 @@ The import operation is required for sharing buffers across processes. Otherwise
 FAQ007: Memory Queue Management
 --------------------------------------------------------------------------------------------------------
 
-**Question: Earlier it was mentioned that memory queues are single-process, but shared memory can be used for inter-process communication. How is memory queue management different from memory sharing?**
+**Question: Earlier it was mentioned that memory queues are single process, but shared memory can be used for inter process communication. How is memory queue management different from memory sharing?**
 
 **Answer: Memory sharing and memory queue management are two distinct features.
 Memory sharing means a buffer obtained by one IP can be passed to another process, which can then access it via the import interface.
-Memory queue management involves managing memory within a process. For example, a server can create a buffer queue, enqueue buffers, and a client can dequeue them—similar to message queues. The queue isn't limited to buffers; other data types can also be stored.**
+Memory queue management involves managing memory within a process. For example, a server can create a buffer queue, enqueue buffers, and a client can dequeue them similar to message queues. The queue isn't limited to buffers; other data types can also be stored.**
 
 FAQ008: Memory Pool
 --------------------------------------------------------------------------------------------------
 
 **Question: What’s the benefit of allocating a large block of memory first and then manage it with a custom queue?**
 
-**Answer: Higher efficiency. A memory pool allocates a large block of memory from a heap first. This memory can then be reused/allocated repeatedly without entering the driver context, making it more efficient than repeatedly calling API interfaces. Freeing returns memory to the pool. After use, the pool can be destroyed. If multiple buffers are allocated from the pool, you can be managed manually or via the queue manager provided by Horizon.**
+**Answer: Higher efficiency. A memory pool allocates a large block of memory from a heap first. This memory can then be allocated repeatedly without entering the driver context, making it more efficient than repeatedly calling API interfaces. Freeing returns memory to the pool. After use, the pool can be destroyed. If multiple buffers are allocated from the pool, you can be managed manually or via the queue manager provided by Horizon.**
 
-**Question: Should required memory size be estimated beforehand and reserve it at the application layer?**
+**Question: Should require memory size be estimated beforehand and reserve it at the application layer?**
 
 **Answer: Yes.**
 
@@ -216,7 +213,7 @@ FAQ009: Software Performance
 
 **Question: How is Hbmem stability ensured?**
 
-**Answer: Hbmem is implemented based on ION. We conduct exception cases, long-duration stability, and stress test on both ION and Hbmem interfaces to ensure their functionality. In addition, we validate the allocation features in modules such as VIO, BPU, and codec.**
+**Answer: Hbmem is implemented based on ION. We conduct exception cases, long duration stability, and stress test on both ION and Hbmem interfaces to ensure their functionality. In addition, we validate the allocation features in modules such as VIO, BPU, and codec.**
 
 **Question: How is Hbmem stability ensured if a user doesn't free their allocated memory?**
 
@@ -227,7 +224,7 @@ FAQ010: Memory Leak
 
 **Question: Will process termination result in memory leaks?**
 
-**Answer: No, all memory is reclaimed when a process exits. However, in one case—if process A allocates memory and shares it with process B, this increases the reference count. If process A then exits, its memory isn't freed but remains valid in process B and is only freed when process B exits.**
+**Answer: No, all memory is reclaimed when a process exits. However, in one case if process A allocates memory and shares it with process B, this increases the reference count. If process A then exits, its memory isn't freed but remains valid in process B and is only freed when process B exits.**
 
 FAQ011: Software Debug
 ----------------------------------------------------------------------------------------------------
@@ -267,4 +264,4 @@ FAQ012: Module Usage
 
 **Question: Should the hbmem_alloc API in hbmem.h be avoided?**
 
-**Answer: Yes, it’s deprecated. Retained only for compatibility. If you already have code based on it, you can continue using this interface. Otherwise, switch to the newer interfaces.**
+**Answer: Yes, not recommended. Retained only for compatibility. If you already have code based on it, you can continue using this interface. Otherwise, switch to the newer interfaces.**

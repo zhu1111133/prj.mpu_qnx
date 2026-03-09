@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="2. Configurations of Key External Components and Interfaces" href="../interface_configure/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -231,21 +231,21 @@
     <li class="md-nav__item">
     
     
-      <a href="uboot_dts_config_en.html" class="md-nav__link">1.3. Uboot DTS Definition And Adaptation</a>
+      <a href="uboot_dts_config_en.html" class="md-nav__link">1.3. U-Boot DTS Definition And Adaptation</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="uboot_defconfig_en.html" class="md-nav__link">1.4. Uboot Configuration Definitions</a>
+      <a href="uboot_defconfig_en.html" class="md-nav__link">1.4. U-Boot Config Definition</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="kernel_dts_config_en.html" class="md-nav__link">1.5. Definition And Adaptation Of System DTS</a>
+      <a href="kernel_dts_config_en.html" class="md-nav__link">1.5. Definition And Adaptation Of OS DTS</a>
       
     
     </li>
@@ -314,7 +314,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -349,14 +349,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -384,17 +391,17 @@
             
   <section id="boot-strap-check">
 <h1 id="j6-bringup-board-configure-boot-strap-check-en--page-root"><span class="section-number">1.7. </span>Boot Strap Check<a class="headerlink" href="#j6-bringup-board-configure-boot-strap-check-en--page-root" title="Link to this heading">¶</a></h1>
-<p>The corresponding functions of the J6B’s strap pin are defined below:</p>
-<p>bit[11-13]:&lt;Reserved&gt;</p>
-<p>bit[10]:&lt;Log_Control&gt;:This pin controls the log level in BootROM [1’b0: Log info is on, 1’b1: Log info is off]</p>
-<p>bit[9]:&lt;Serial_Speed&gt;:Determine the UART1 and CAN1 speed in BootROM [1’b0: UART1 115200, CAN1 500K, 1’b1: UART1 921600, CAN1 1M]</p>
-<p>bit[8]:&lt;CPU_Speed&gt;: Determine the CPU and NOC speed in BootROM [1’b0: R52/NOC 40MHz APB 20MHz, 1’b1: R52/NOC 1GHz APB 500MHz]</p>
-<p>bit[7]:&lt;HSM_NS_Boot&gt;: Determine whether secure or non-secure boot for bootmode1.x [1’b0: HSM secure boot, 1’b1; HSM non-secure boot]</p>
-<p>bit[6]:&lt;Flash_Reset_Type&gt;: Nor flash reset type [1’b0: Flash SW reset, 1’b1; Flash HW reset]</p>
-<p>bit[5]:&lt;Reserved&gt;</p>
-<p>bit[4-3]:&lt;Boot_Mode&gt;: Determine the boot mode [2’b00: Bootmode1.x, 2’b01: Bootmode1.x, 2’b10: Bootmode3.x, 2’b11: Bootmode0.x]</p>
-<p>bit[2:1]:&lt;Boot_Device&gt;: Determine the device from which the BootROM loads the next image [2’b00: Nor Flash, 2’b01: Serial, 2’b10: eMMC, 2’b11: Nand Flash]</p>
-<p>bit[0]:&lt;Serial_Device&gt;: Determine the default serial device for image download [1’b0: UART1, 1’b1: CAN1]</p>
+<p>J6B Strap Pin function definitions are as follows:</p>
+<p>bit[13-12]: &lt;reserved&gt;</p>
+<p>bit[11]: &lt;reserved&gt;, this pin must be pulled down.</p>
+<p>bit[10]: &lt;Log_Control&gt;: ROM code print output [1’b0: Log info is on, 1’b1: Log info is off]</p>
+<p>bit[9]: &lt;Serial_Speed&gt;: ROM code UART1/CAN1 speed config [1’b0: UART1 115200, CAN1 500K, 1’b1: UART1 921600, CAN1 1M]</p>
+<p>bit[8-7]: &lt;reserved&gt;</p>
+<p>bit[6]: &lt;Flash_Reset_Type&gt;: NOR Flash reset type [1’b0: Flash SW reset, 1’b1: Flash HW reset]</p>
+<p>bit[5]: &lt;reserved&gt;</p>
+<p>bit[4-3]: &lt;Boot_Mode&gt;: boot mode [2’b0x: Bootmode1.x, 2’b10: Bootmode3.x, 2’b11: invalid]</p>
+<p>bit[2:1]: &lt;Boot_Device&gt;: boot device [2’b00: NOR Flash, 2’b01: Serial, 2’b10: eMMC, 2’b11: Nand Flash]</p>
+<p>bit[0]: &lt;Serial_Device&gt;: interface when Serial boot [1’b0: UART1, 1’b1: CAN1]</p>
 </section>
 
 
@@ -444,7 +451,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

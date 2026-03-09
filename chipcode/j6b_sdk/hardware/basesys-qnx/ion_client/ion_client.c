@@ -140,14 +140,18 @@ static int32_t hobot_ion_get_heap_info(struct device_node *rnode, char *heap_nam
 		if ((status == NULL) || (strcmp(status, "okay") == 0)
 				|| (strcmp(status, "ok") == 0)) {
 			if (of_address_to_resource(hb_node, 0, &ion_pool_reserved) == 0) {
+				//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 				g_hobot_heaps[heap_id].base
 					= ion_pool_reserved.start;
+				//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 				g_hobot_heaps[heap_id].size
 					= resource_size(&ion_pool_reserved);
+				//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 				MEMLOG(INFO, "%s <%s:%d> Reserverd %s MEM start 0x%lx, size 0x%lx\n",
 							CDTAG, __FUNCTION__, __LINE__, heap_name,
 							g_hobot_heaps[heap_id].base,
 							g_hobot_heaps[heap_id].size);
+				//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 				ret = hobot_client_check_heap_valid(g_hobot_heaps[heap_id].base,
 						g_hobot_heaps[heap_id].base + g_hobot_heaps[heap_id].size);
 				if (ret < 0) {
@@ -158,6 +162,7 @@ static int32_t hobot_ion_get_heap_info(struct device_node *rnode, char *heap_nam
 				}
 			}
 		} else {
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			g_hobot_heaps[heap_id].size = default_size;
 		}
 		of_node_put(hb_node);
@@ -1197,7 +1202,7 @@ struct ion_client *ion_client_create(struct ion_device *dev,
 	memset(p_ion_client, 0, sizeof(struct ion_client));
 
 	p_ion_client->dev = dev;
-	snprintf(p_ion_client->name, MAX_STR_LEN, "%s", name);
+	(void)snprintf(p_ion_client->name, sizeof(p_ion_client->name), "%s", name);
 	//p_ion_client->handles = RB_ROOT;
 	//idr_init(&p_ion_client->handle_idr);
 	osal_mutex_init(&p_ion_client->lock);
@@ -2819,7 +2824,7 @@ struct smmu_client *smmu_client_create(uint64_t client_dev_info[][2], uint32_t d
 	pthread_mutex_unlock(&g_smmu_init_mutex);
 #endif
 
-	snprintf(smmu_dir_name, sizeof(smmu_dir_name), "%s-0x%lx",
+	(void)snprintf(smmu_dir_name, sizeof(smmu_dir_name), "%s-0x%lx",
 		"smmu", client_dev_info[0][0]);
 
 	p_smmu_client->debugfs_root = debugfs_create_dir(smmu_dir_name, NULL);

@@ -61,11 +61,11 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.7. Boot Strap Check" href="boot_strap_check_en.html" />
-    <link rel="prev" title="1.5. Definition And Adaptation Of System DTS" href="kernel_dts_config_en.html" />
+    <link rel="prev" title="1.5. Definition And Adaptation Of OS DTS" href="kernel_dts_config_en.html" />
   
    
 
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -231,21 +231,21 @@
     <li class="md-nav__item">
     
     
-      <a href="uboot_dts_config_en.html" class="md-nav__link">1.3. Uboot DTS Definition And Adaptation</a>
+      <a href="uboot_dts_config_en.html" class="md-nav__link">1.3. U-Boot DTS Definition And Adaptation</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="uboot_defconfig_en.html" class="md-nav__link">1.4. Uboot Configuration Definitions</a>
+      <a href="uboot_defconfig_en.html" class="md-nav__link">1.4. U-Boot Config Definition</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="kernel_dts_config_en.html" class="md-nav__link">1.5. Definition And Adaptation Of System DTS</a>
+      <a href="kernel_dts_config_en.html" class="md-nav__link">1.5. Definition And Adaptation Of OS DTS</a>
       
     
     </li>
@@ -337,7 +337,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -372,14 +372,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -418,7 +425,7 @@
 <h1 id="j6-bringup-board-configure-build-system-config-qnx-en--page-root"><span class="section-number">1.6. </span>Build System Definition And Adaptation<a class="headerlink" href="#j6-bringup-board-configure-build-system-config-qnx-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="adaptation-of-rootfs-and-slm">
 <h2 id="adaptation-of-rootfs-and-slm"><span class="section-number">1.6.1. </span>Adaptation Of Rootfs And Slm<a class="headerlink" href="#adaptation-of-rootfs-and-slm" title="Link to this heading">¶</a></h2>
-<p>The boot entry is loaded as initrc, and newly created boot management entries can be added to hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc, which, in the case of i2c, reads as follows:</p>
+<p>The boot entry is loaded as initrc, and newly created boot management entries can be added to <code class="docutils literal notranslate"><span class="pre">hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc</span></code>, which, in the case of I2C, reads as follows:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>service<span class="w"> </span>i2c0<span class="w"> </span>/system/sbin/i2c-j6<span class="w"> </span>-I0<span class="w"> </span>--u0<span class="w"> </span>-v5
 depend<span class="w"> </span>service<span class="w"> </span>pinctrl
 depend<span class="w"> </span>service<span class="w"> </span>scmi
@@ -430,7 +437,7 @@ id<span class="w"> </span><span class="m">1001</span><span class="w"> </span><sp
 </section>
 <section id="modifications-to-the-partition-table">
 <span id="modification-partition-tables"></span><h2 id="modifications-to-the-partition-table"><span class="section-number">1.6.2. </span>Modifications To The Partition Table<a class="headerlink" href="#modifications-to-the-partition-table" title="Link to this heading">¶</a></h2>
-<p>The partition table configuration file, determined by the make lunch compile option GPT_CONFIG, is as follows:</p>
+<p>The partition table configuration file, determined by the <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lunch</span></code> compile option <code class="docutils literal notranslate"><span class="pre">GPT_CONFIG</span></code>, is as follows:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># partition</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">SRC_GPT_CONFIG_DIR</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SRC_DEVICE_CONFIG_DIR</span><span class="si">}</span><span class="s2">/partition_config_files"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">GPT_CONFIG</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SRC_GPT_CONFIG_DIR</span><span class="si">}</span><span class="s2">/j6b-gpt.json"</span>
@@ -450,7 +457,7 @@ id<span class="w"> </span><span class="m">1001</span><span class="w"> </span><sp
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="kernel_dts_config_en.html" title="1.5. Definition And Adaptation Of System DTS"
+            <a href="kernel_dts_config_en.html" title="1.5. Definition And Adaptation Of OS DTS"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -459,7 +466,7 @@ id<span class="w"> </span><span class="m">1001</span><span class="w"> </span><sp
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.5. </span>Definition And Adaptation Of System DTS </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.5. </span>Definition And Adaptation Of OS DTS </span>
               </div>
             </a>
           
@@ -487,7 +494,7 @@ id<span class="w"> </span><span class="m">1001</span><span class="w"> </span><sp
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

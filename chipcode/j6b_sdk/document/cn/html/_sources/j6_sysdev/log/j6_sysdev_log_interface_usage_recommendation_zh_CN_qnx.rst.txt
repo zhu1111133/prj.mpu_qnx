@@ -1,12 +1,12 @@
-log接口使用推荐
+Log接口使用推荐
 ==================
 
-kernel
+Kernel
 ---------
 
-1. 在驱动中推荐使用如下接口dev_err, dev_warn, dev_info, dev_dbg。
+1. 在驱动中推荐使用如下接口dev_err、dev_warn、dev_info、dev_dbg。
 
-2. 没有设备结构的场合使用如下接口osal_pr_error, osal_pr_warn, osal_pr_info, osal_pr_debug。
+2. 没有设备结构的场合使用如下接口osal_pr_error、osal_pr_warn、osal_pr_info、osal_pr_debug。
 
 应用程序
 -----------
@@ -14,7 +14,7 @@ kernel
 1. 推荐使用pr的接口，对应的打印级别有pr_verbose、pr_debug、pr_info、pr_warn、pr_err、pr_fatal、pr_verbose_with_tag、pr_debug_with_tag、pr_info_with_tag、pr_warn_with_tag、pr_err_with_tag、pr_fatal_with_tag。
 
 2. 使用pr\*
-   接口时，各个模块在输出Log时，可以通过定义LOG_TAG宏来打印自身模块名。其可通过Makefile传入，如：DLOG_TAG=camera；或者在代码开头声明。
+   接口时，各个模块在输出Log时，可以通过定义LOG_TAG宏来打印自身模块名。其可通过Makefile传入，如：-DLOG_TAG=camera；或者在代码开头声明。
 
 3. 使用pr\*
    _tag接口时，各个模块在输出Log时，可以通过第一个参数来打印自身模块名。

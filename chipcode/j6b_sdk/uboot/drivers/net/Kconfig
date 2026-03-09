@@ -200,6 +200,14 @@ config DWC_ETH_QOS
 	  Of Service) IP block. The IP supports many options for bus type,
 	  clocking/reset structure, and feature list.
 
+config HOBOT_CANFD_ETH
+	bool "Hobot virtual Ethernet over CAN FD for fastboot"
+	depends on DM_ETH
+	default yes
+	help
+	  Enable a virtual Ethernet (UCLASS_ETH) driver that transports
+	  Ethernet frames and fastboot UDP payloads over FlexCAN-FD on J6B.
+
 config HOBOT_J6_GMAC
 	bool "Horizon robotics J6 Gmac device support"
 	depends on DM_ETH

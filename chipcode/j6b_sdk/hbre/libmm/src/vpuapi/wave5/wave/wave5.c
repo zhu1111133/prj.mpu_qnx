@@ -2108,7 +2108,8 @@ RetCode Wave5VpuReset(Uint32 coreIdx, SWResetMode resetMode)
         }
     }
 
-    switch (resetMode) {
+    val = W5_RST_BLOCK_ALL;
+    /*switch (resetMode) {
     case SW_RESET_ON_BOOT:
     case SW_RESET_FORCE:
     case SW_RESET_SAFETY:
@@ -2116,7 +2117,7 @@ RetCode Wave5VpuReset(Uint32 coreIdx, SWResetMode resetMode)
         break;
     default:
         return RETCODE_INVALID_PARAM;
-    }
+    }*/
 
 #if defined(SUPPORT_SW_UART) || defined(SUPPORT_SW_UART_V2)
         regSwUartStatus = VpuReadReg(coreIdx, W5_SW_UART_STATUS);

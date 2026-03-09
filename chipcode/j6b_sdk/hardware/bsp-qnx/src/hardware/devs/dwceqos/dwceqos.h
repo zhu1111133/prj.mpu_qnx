@@ -64,6 +64,8 @@ extern int32_t	debug_reg_dump;
  #define GMAC_MII_CLK_35_60M_DIV26	0x3
  #define GMAC_MII_CLK_150_250M_DIV102	0x4
  #define GMAC_MII_CLK_250_300M_DIV124	0x5
+ #define GMAC_MII_CLK_300_500M_DIV204	0x6
+ #define GMAC_MII_CLK_500_800M_DIV324	0x7
  #define GMAC_MII_CLK_DIV4		0x8
  #define GMAC_MII_CLK_DIV6		0x9
  #define GMAC_MII_CLK_DIV8		0xa
@@ -1825,8 +1827,6 @@ extern int32_t	debug_reg_dump;
 #define	FXOSC_CLOCK		40000000	/* 40 MHz */
 
 #define J6_PTP_CLK		250000000  /* 250 MHz */
-
-#define MAX_SRC_MAC_FILTERS 8
 
 struct dwceqos_mmc_counters {
 	uint32_t tx_octet_count_gb;

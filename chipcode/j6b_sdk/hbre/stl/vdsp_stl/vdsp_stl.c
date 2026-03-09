@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*************************************************************************
  *                     COPYRIGHT NOTICE
  *            Copyright (C) 2020-2023, Horizon Robotics Co., Ltd.
@@ -986,7 +987,7 @@ static int32_t vdsp_stl_inject_wwdt(struct user_stl_func *stl_info, struct vdsp_
 		/* depend on vdsp testcase */
 		{false,"echo stop > /sys/class/remoteproc/remoteproc%d/state", rproc_id, },
 		{true, "echo -n /app/testcase/S05_VDSP/testsuite > /sys/module/firmware_class/parameters/path", },
-		{true, "echo q8sample > /sys/class/remoteproc/remoteproc%d/firmware", rproc_id, },
+		{true, "echo vdsp0 > /sys/class/remoteproc/remoteproc%d/firmware", rproc_id, },
 		{true, "echo start > /sys/class/remoteproc/remoteproc%d/state", rproc_id, },
 		{true, "echo 1 > /sys/devices/virtual/misc/vdsp%d/vdsp_ctrl/wwdt_inject", dsp_id, },
 		{true, "sleep 3", },

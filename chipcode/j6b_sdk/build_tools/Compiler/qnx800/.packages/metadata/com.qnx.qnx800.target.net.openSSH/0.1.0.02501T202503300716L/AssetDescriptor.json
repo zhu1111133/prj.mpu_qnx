@@ -1,0 +1,546 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.openSSH/0.1.0.02501T202503300716L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1937",
+      "digestSHA512": "sBx3PG7ev2b2HaqNcM8nLYFYu+MfhOnMlChehjdl/x6KEghKdbDDc0Z5u66QuhXWzxL2p5wto0PFeKQ43Vfv9w=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.openSSH/0.1.0.02501T202503300716L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "2292",
+      "digestSHA512": "SiMujPsq6M3KZ9V7Iw6hsnF370NIGayCxIhSXIZ5XR1AJOzAKb4rYdY/GQItqxTs59EWTpkLrNIWlU4nHdSS3Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/scp.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "762240",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Le0ZV5+qaKIM7n6IMUi5zuzhyobQmQ6MRClvBfeONJJ0Kl7TvAj5vQaQ6tHNsSWUSV0TLsKYlcW1Z3Zqm1xtEw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/scp",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "243552",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "siWQQXzRG8l/QGiEOHRuw0iLpTgt76hzfL2VmCgtsruaGRN6WIP/obLGIRp+GtD2ul0aVc30GCeUsZ02wkgqHg==",
+      "buildID": "18d8ab31f6dca526a1ecca927ce89645",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/scp.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "882712",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "2933wjPP3I2E852moiScle86Xyg+asjsLQrrUarXE/sR9YzwUyXA9kYDBAMQBhmTUO2T/xFGruqt6vrIUL9o/w=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/scp",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "273184",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "j2Vpyx0uhfuCBVFluqp2gaMsSHAOqTe6mghpo3bO3X+ZH40otAcwB01wKgziHU88KuvMdC5OMZz7fLPbtdKo8A==",
+      "buildID": "71abf3e99dc20cedd323ea1172380159",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/sftp.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "834016",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "h5OkTpLqkxT9vVSQ8iQchnPLQshay6EM6iJ8CX9S3VgwnaUJnotHHHP9TC1q0vjE4dzTrosTV8I18vIp+ZoZ5w=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/sftp",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "265312",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "wEhsz9m0HK0Z417BjMqP/yO0K8MVnh9QKYlYnBCoYuq/nuyImqRmOpNYtkVjm1kmReSNurBw0zBFw4n8U0ygyQ==",
+      "buildID": "0d2f68e82448f57df6c550c2f18a0261",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/sftp.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "954744",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "jbAl4U3pi/sds+btNne6QuouOtjALHvm9acEd7WoDrYxTN0WnbMa4Sqv1nkQdpLAHipZ000WAjbEirQNHNyfpg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/sftp",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "295128",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+tGplPNPAutEAQwFf77be2LGE1oZLeERGu7L02aWxSICOtEiLSzvPjxKz94fyFB5upF3TnoQAJUhXd3uxj6MxA==",
+      "buildID": "0d2d29d55ca4ca2f0f80b6541612422e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/ssh.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "3054488",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "JOW5BkqGWxV5FFHWtSU+H+hHTt+Ws5YKiz+0mkToTSL1JAuj4jO5oBIGhX3GV2aDO3CbSErr3UaWPaGDpHSPAw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/ssh",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "1040096",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "GKi29apmogiyNFxNRvEqg/xxjgcFUprvjHhKBCTS+iKEGtnT/TdNBMf0ZTTPNdlTNkE8KxVMJrKG/2PizsNTQg==",
+      "buildID": "53f10d95bafdbc5e190a80e8584804e6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/ssh.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "3207920",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "INgicKWeB6FdZMTqaz53zHnqruveQxjsB3HuPsbsIMubwUQF8U7Mhbyr0byeSKoeJ5skjMD//Opk8z2PpzKtWQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/ssh",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "1067320",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "r0Gjed0STacpUjl8ExlXK7Kq8WsFh/xxTOxnvp8kxX/yjN1TlhVdnU3X+1i/z9a+fHEugU3Sq7CyxGfkEnk2hA==",
+      "buildID": "5e8bc3326b0a4c6423a0273630f82def",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/ssh-add.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1353632",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Rc9CQjvuP/l6wHk4mrX8godYCV4W0xBk87KYC1u8B8IGVF1XBGCiqW8lodhWSvlC0y5XrFoh8zJ+w4+6DxTxEg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/ssh-add",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "473600",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ECYYdnAYSQ+MAXTCbwGamJjPmetSueA7xRbXIVaZHx3+J0gsp7vrlW3G8GAynBA6+UWZ/w1XATLN6JKOuJvXLQ==",
+      "buildID": "e760f589683069a10988f6f4dde9daae",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/ssh-add.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1470144",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "f5sW12TTGhumQmlMzEFXrDK0G3fI04A4FxFkTIuq+ZtlRrctn1EXe+C7AGqKo5jZXnaN3Xw+0By3uqWKP+6xyA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/ssh-add",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "505264",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "TNWnqFu3Tp8Mz5FdCKDS3nsrmQojzZ9aZfrp3Qjqpl7Axjw9zUHfL0Q9tVulhxMNpFSdy49UrBJdpqIWXPIkPw==",
+      "buildID": "d0576f6028bce5e1d03314729f835783",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/ssh-agent.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1224624",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "3JvF77mHBZFTJVt49dnMqBLE3IlHS3/umPlUAKAWxo3vBobf9JLe6pMmSZ6UpmMsz6sI9eu8bVJP6NJtqZ0DUw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/ssh-agent",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "448344",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Go0eImIrvWIlz3QQCIQb0fbjm7oL66bPAUrEq/0/LsG2C5hf5udpmUF0J4fQrndvi3m3Yld9iTrCTU/zqBQaNQ==",
+      "buildID": "ecb73c25cd330d4978b837609be4cf44",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/ssh-agent.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1338632",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fbq77mla7NgJqAKHojJtdqatdtK9LOHOU7SeWp2933qM1qsiT/wS3EAx3n40tjxy4BnCpVq/09uRjE0NMVihdQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/ssh-agent",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "475328",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1i0ri+nyFaNCkHpk9YeXJvFRdzo8wDoGJFPUx3tJT0mpmiuhXCun9Ok6+pYw7ZMmY6gcAuU3B2d1bZN9+4RHRA==",
+      "buildID": "944b4509366e18a1332dfdfc556da350",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/ssh-keygen.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1795736",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "3928JqIwBinN6J4hR9p/tmqX7PdB60EaLCSWqOvJowNR6cVjXWxh4vxkmDnggltsOat6lB7he6Vq3Q5KWt4lxg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/ssh-keygen",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "633968",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mCxAke3h4iH1/lNdX7rZoyGQhnJTayfradPprEVG5kuOLm3cXoWW5LBOaFEpNwexmDZaLMIzD8lOXMoWeyKdSg==",
+      "buildID": "140c45229913055123f8ab6c2bc533b8",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/ssh-keygen.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1900536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "WO193lFc8uAY/eC3BYt8El6qtlfSPMq1FM6/HbOu1i/w4Y5gWST/XVGFgcVziZs/YmMZjYCCzjqiDxn6tFcCJw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/ssh-keygen",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "666272",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "xJE8/04C/ClIGYPERgrUs1uxHFbfnYcQRcRYeJCNBg9lgtMuauFMV7zxNhQ+i21JaUQw1jNmYuGb1HZFcm/w2Q==",
+      "buildID": "0304a21bc3d62293943b475b10a8f55f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/ssh-keyscan.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1670344",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "W7U8hLzqqkC4XEg5EWPDZjXQ+WrlTIj4C/yPdSCxCgd/NJnowPiWmgidqOme7cdoe571RkzOJiZVhYLHOpO8Dg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/ssh-keyscan",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "562048",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "blH/kitZZ8uOpqdgsn2hPx2wZXq2gbC6OlshXZLjvk2WxAu+vMakx7sq5yC4Fy0H63YCk58y42UC7+ymH+yjcA==",
+      "buildID": "d4484e9fb070ff495c94a852381f8672",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/ssh-keyscan.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1792040",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6yi1DLQtYdqNo3UBbHji6IjWdGXJlJv2b3tKrcGoQJTSfbRuM43lxxJH67xOgr9M4rEk+yYHhhGTCZqr/43/dw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/ssh-keyscan",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "595392",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "286YGki8CNIXd4Sm3v/ITzJay4ymL7qXViBaWBQpc3iCql/RhyAZT3lanX0JkKboM+Ex90M/SrPbA+l5dTuasg==",
+      "buildID": "493472faab69a0e08172fe9911951f9c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/libexec/sftp-server.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "550544",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "u+6u0btykpqYm0AVbmnzgXPW+eu+ruZk73ZBwyqajETLHJvDVzrMjtHx8kfp2WmU1e3RKW/CnQGtJng71oJiKg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/libexec/sftp-server",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "172928",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "u38m7dIbvYOJCmdPw0sERi30cT4D5r+nBM6pKudyv1TnZ6natwiiR1llQUMuO6To8Q6Qq3XFdRZD9v3SJhTLZw==",
+      "buildID": "4192a2f405482d4ded73e4b97c2ced3f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/libexec/sftp-server.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "668408",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "KnxIrtfnFdI/AZ3/TCHBOU4xYjUmCqvwa2zVRGOlnbHqTrZ+sWiek5Msk4VI2bMppCqzq9bI0EwdHE81nWP04Q=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/libexec/sftp-server",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "202280",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "KMcL7lUReaOYf1MuLdCEfGWfdafVg0KeM9n+cC4Dt64457weNEWowB6uh/L9lxCn+6c2P3QRIS+WiknLamoLxQ==",
+      "buildID": "0c742f26861c5b97943cba0299405add",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/libexec/sshd-session.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "3358392",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6whMjufcqHEPFtSgW8K3SfZPK6rjMBEsxgeql2wKssfxUKtRQGEU0+MzZmgPHbcLS6k4o/Wl74fw1x/bwpxGzw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/libexec/sshd-session",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "1063952",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Wnte9I4Qc2SfrglYFSWyc64Aae65lZkvIt/T4p5IyUrWUg32fZUeKGKlaRKt5QvwMMnl3PWXA0I2tXSC7XCbyg==",
+      "buildID": "73678bffa872be038827b8c72916a459",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/libexec/sshd-session.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "3509312",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "vmIerL2gPshhO3+xvxehueCrnuqa4oMFDTnN+kPSSomV9CZpQdMVgQk6Azd5DoMW5TBWGGJgWkoR6MVAp0Dk5w=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/libexec/sshd-session",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "1098408",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Eshv5RrgxZwnM44W9/+zI8UNZ/7AWgGf33tZxMPEl84z8TewPcRLW8NpDAOITtf8H9eVGQsK9yxRTACXtA+BZA==",
+      "buildID": "b1a6429cbe25153c50850f6382a9d99e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/libexec/ssh-keysign.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1537352",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "TaLWsEWPLUsImzU7e6Vi3/CbbvyYJQiJRfNfuZwRYybsZ4+1hlYfI/UgfTcmESn3C0thbJWMmsCtQ1dtDEgw1g=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/libexec/ssh-keysign",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "525608",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "cmClvhzM1AhHUFlK0T5vU+bu/Nc47gh8wie4Rx/PmFF0lGml+MeRJIy4OnHl6DPvwEyCsDWbEEM3tVa3F+fy9w==",
+      "buildID": "2cefdf1e35a559172411d2a9b5c9db52",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/libexec/ssh-keysign.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1650952",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0JYM+3YnXp4C5bOQax54zlMsrTW5aziVpaxvjqdtlmgazyqaawAS8HCziKISAOTah7efxrmrjD5muQW8/KLwWg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/libexec/ssh-keysign",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "553672",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "SyjjlXEPWJZi85tX5gSqiSsco4zJX7W1hbfJhdWbinIJJw2kQCdErwa7G+c+xI+1K53YEwtU7bYDkzXzLTPP3A==",
+      "buildID": "fe0a09f5aa45f549947452f331db127d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/libexec/ssh-pkcs11-helper.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1164680",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "9NNidYvOXn6l7Q14T3JMFL+ml8q+tAX2ZWe5AxB9ruSwGiaWzYJgQHXQF1kZsb4oLUdGYVBaE3saQ5aQpsqVEw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/libexec/ssh-pkcs11-helper",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "420664",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fcjbYrlkaqc3NOlAC/fb5dbh58z4nP/XJfmlFBRtcnnA41m7FZ6LvNuoKWMvHomOpbPq7g+sFh9EmOujq2Bfyg==",
+      "buildID": "0e49cad41f32778c176555bf61506ea8",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/libexec/ssh-pkcs11-helper.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1275936",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dxnGAH5lPQUorjhoLKdxGh1Dw3CnrcNKLxKExt0fVYIcNgTU4x6522wEmaIroq3c5/FOksTfKXzKxogTcs/M7g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/libexec/ssh-pkcs11-helper",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "447544",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "kypRRoas57DD8A4wOKINO0lGmz51pAtJXwEl0bu5hIA6LiAmcEYuhzQmqlNGHrZb2cyfU0Hw1DHV7tO1cwWFKA==",
+      "buildID": "4520eae5aadf5815461165f1601aa6ef",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/libexec/ssh-sk-helper.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1051776",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "pdiTReA9j/akWxdBMx3t92BXGA7YheVcZ5F3nGXiUSJocAKhaLvgMHPlfKMj1+QztfkfyTvB92yROtzgpyTrtg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/libexec/ssh-sk-helper",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "387904",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yAtso2cib26218mAIZhIM2mxUti9T7poslmA2aqqkuHtGww6H2lBPSCrGDjmoMTjyXb2OvTImLSyZqyi7DYjlQ==",
+      "buildID": "8934db5a769b07fdd624b07dcba646fe",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/libexec/ssh-sk-helper.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1161712",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "J80eRNxJ3rBGPZTsR2Yq2FmtcVyggFYObDqVl6ELdlwBLGoGTaW42JS6IYw/eYEOH5eMXXqSp6cS85BziDg7fA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/libexec/ssh-sk-helper",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "414256",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "GuWeRLPLHXppl0X5jeAsR8j8nNGJufMJwLX50DVjiIqqI/fhlj7Itjkat+se6v8xRqS4CLAAGsaYO0pXZtJUIg==",
+      "buildID": "1e4c3c05c00d846b21f0f2455fe94ad5",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/sshd.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1753328",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "pLCUPXKnkQ0j9USbXhPswnnOVG5Kpcr7Vo//UjRGl33o7gL0MHzhsMPvgAdDgFW16rEItbWlk5u2Du148wtXLg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/sshd",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "617656",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "wDyxdSNr1O6VMIGyLjDdtEQK1/+mBtanub17TEIITHq+VdF1tdCl2VCGiw6xIY6Gm63Uw3GrWcJKkiMr5N5WVg==",
+      "buildID": "2195f326ef1b98969d2afad8ade0188f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/sshd.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1869112",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "SCsygZSrfRM3dBMHPeX+gIrKrv0Ss+O5C4In8DjHJnPBcWCSRmMZrwFYH3lHKqK275FmdkwGPkHPEAPs93iBww=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/sshd",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "642472",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "auqcsWZ0S0hluU4hcEfb/HteP+0owvp2pQdmc1DGegS66eEvwVMxhFKo8nphoMSt9Ap29ZsHmWeUMveRWOBS6A==",
+      "buildID": "1a67519fb74cd1083aa21f323c280765",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/etc/ssh/moduli",
+      "runtime": "true",
+      "size": "541716",
+      "digestSHA512": "tzMf1mNtHsX8aEryiO7FSQe1R+6dHtQiPDSxTzdVKoJIAcbBm95nI538X0N8OFDKBCqMpYBQcG76siB0a+7/9w=="
+    },
+    {
+      "name": "target/qnx/etc/ssh/ssh_config",
+      "runtime": "true",
+      "size": "1526",
+      "digestSHA512": "c7rA1vM1yeH/io9Bx7iu0sR3LxPH/Waj7AyJ7YGtzNI7ykYrRMWDo6bz1afc7r/VvCxugU6gwKaHjbR8vLvHaQ=="
+    },
+    {
+      "name": "target/qnx/etc/ssh/sshd_config",
+      "runtime": "true",
+      "size": "3116",
+      "digestSHA512": "MQADHsHKev+BxJsoHVYU0rRskGJpvUEneioqMA3sHLUc/DjibPw0tQLMJH24riJZ5+jFWzgOVTn/hauqPdRKCA=="
+    },
+    {
+      "name": "target/qnx/etc/ssh/ssh_known_hosts",
+      "runtime": "true",
+      "size": "0",
+      "digestSHA512": "z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.openSSH/0.1.0.02501T202503300716L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4303",
+      "digestSHA512": "C5bpqR4Xl+FWA9nKxBC2nP6yOK2OKmujUaeJeN8iP84nVpjlrSMsPZYVeCf2Szwz73F/f8bQH/nG6NPZPvtYkw=="
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+AssetDescriptor.json
+host/linux/x86_64/usr/bin/lmutil
+host/win64/x86_64/usr/bin/lmutil.exe
+host/win64/x86_64/usr/bin/lmtools.exe
+host/darwin/x86_64/usr/bin/lmutil
+docs/enduser.pdf
+META-INF/buildinfo

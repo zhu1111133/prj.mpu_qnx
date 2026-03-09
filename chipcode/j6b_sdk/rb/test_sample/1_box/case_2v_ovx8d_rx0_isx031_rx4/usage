@@ -1,4 +1,0 @@
-copy camera_sample and all the config files into userdata in mpc4 board, chmod 777 camera_sample and then run blow command
-
-cd /userdata/2v_ovx8d_rx0_isx031_rx4
-/userdata/camera_sample -v ./vpm_config.json -c ./hb_j6dev.json -r 10000 -t b22 -s 1

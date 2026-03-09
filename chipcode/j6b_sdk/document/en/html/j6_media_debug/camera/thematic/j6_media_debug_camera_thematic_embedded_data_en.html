@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="1.6.3. Camera Topic: Multi-Camera Synchronization" href="j6_media_debug_camera_thematic_synchronization_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -465,7 +465,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -500,14 +500,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -612,9 +619,9 @@
 <h2 id="overview"><span class="section-number">1.6.2.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <p>For certain sensors, in addition to the output of video stream data, they generally also support the EMB data output. This feature allows sending the AE/AWB and diagnosis-related information of the current frame to the SOC for further use.</p>
 <p>The concept of EMB data mentioned here actually refers to the embedded data format specified in the MIPI CSI protocol: 0x12.</p>
-<p><a class="reference internal" href="../../../_images/image1115.png"><img alt="image10" src="../../../_images/image1115.png" style="width: 5.90625in; height: 1.22917in;"/></a></p>
+<p><img alt="image10" src="../../../_images/image112.png"/></p>
 <p>This typically refers to the 0x12 type of the N (≥0) line data embedded in the header or footer of the data lines in the MIPI protocol, as shown below:</p>
-<p><a class="reference internal" href="../../../_images/image1211.png"><img alt="image11" src="../../../_images/image1211.png" style="width: 5.90625in; height: 4.95833in;"/></a></p>
+<p><img alt="image11" src="../../../_images/image122.png"/></p>
 <p>Apart from the original meaning of EMB data mentioned above, it also extends to EMB data embedded within image data. The difference is that these few lines of data do not use the 0x12 format but instead use the same format as the image data (e.g., RAW12-0x2C, YUV422-0x1E). This type of data can be treated as image data input (with a few extra lines of resolution) and then analyzed accordingly.</p>
 <p>For ease of description and differentiation, the original EMB data (separated from the image format, 0x12) will be referred to as <strong>EEMB</strong> (Extra Embedded data), and the embedded EMB data (using the same format as image data) will be referred to as <strong>IEMB</strong> (Internal Embedded data).</p>
 <p>In scenarios where J6 needs to connect to EMB data, the CIM module can directly support the connection of the native 0x12 type EEMB. For IEMB that is embedded within image data, certain cropping configurations are required.</p>
@@ -629,9 +636,9 @@
 <section id="emb-support-within-mipi-ipi">
 <h4 id="emb-support-within-mipi-ipi"><span class="section-number">1.6.2.2.1.1. </span>EMB Support within MIPI IPI<a class="headerlink" href="#emb-support-within-mipi-ipi" title="Link to this heading">¶</a></h4>
 <p>The MIPI RX module inherently supports both IPI-embedded data and EMB data. There is a dedicated pin, <cite>ipi_embedded</cite>, used to indicate whether the data being transmitted includes EEMB (0x12) type data, as shown below:</p>
-<p><a class="reference internal" href="../../../_images/image155.png"><img alt="image15" src="../../../_images/image155.png" style="width: 5.90625in; height: 3.26042in;"/></a></p>
+<p><img alt="image15" src="../../../_images/image151.png"/></p>
 <p>For the IPI configuration of RX, it can be enabled via the bit8 of the datatype register, as shown below:</p>
-<p><a class="reference internal" href="../../../_images/image165.png"><img alt="image16" src="../../../_images/image165.png" style="width: 5.90625in; height: 4.97917in;"/></a></p>
+<p><img alt="image16" src="../../../_images/image161.png"/></p>
 <p>Once the above configuration is enabled (datatype.bit8=1), the MIPI RX will parse the 0x12 data type and output it from the designated IPI channel to the next CIM module for connection.</p>
 <p>The next CIM module handles different data types differently, with distinct processing for receiving EEMB.</p>
 </section>
@@ -734,22 +741,22 @@ RAW&amp;EMB</p></td>
 <h4 id="eemb-connection"><span class="section-number">1.6.2.3.1.1. </span>EEMB Connection<a class="headerlink" href="#eemb-connection" title="Link to this heading">¶</a></h4>
 <p>For the native 0x12 EEMB data type, it directly configures the MIPI RX to enable the <cite>embedded_data</cite>. The EMB data is then retrieved from CIM for use.</p>
 <p>For RAW + EMB:</p>
-<p><a class="reference internal" href="../../../_images/image19.jpeg"><img alt="image19" src="../../../_images/image19.jpeg" style="width: 5.90625in; height: 1.48958in;"/></a></p>
+<p><img alt="image19" src="../../../_images/image19.jpeg"/></p>
 <p>For YUV + EMB: An additional IPI is required for connection.</p>
-<p><a class="reference internal" href="../../../_images/image20.jpeg"><img alt="image20" src="../../../_images/image20.jpeg" style="width: 5.90625in; height: 1.47917in;"/></a></p>
+<p><img alt="image20" src="../../../_images/image20.jpeg"/></p>
 <p>The EEMB (0x12) data channel connection is as follows: The EMB data frame is eventually obtained from CIM using the ioctl method.</p>
-<p><a class="reference internal" href="../../../_images/image2111.png"><img alt="image21" src="../../../_images/image2111.png" style="width: 5.90625in; height: 4in;"/></a></p>
+<p><img alt="image21" src="../../../_images/image212.png"/></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>For EEMB connection, it can only be implemented by integrating with CIM through RX and cannot be used by default through RX0/RX1.</p>
+<p>For the EEMB method, access can be achieved via the RX interface to CIM’s EMB channel and can be used through each RX interface.</p>
 </div>
 </section>
 <section id="iemb-connection">
 <h4 id="iemb-connection"><span class="section-number">1.6.2.3.1.2. </span>IEMB Connection<a class="headerlink" href="#iemb-connection" title="Link to this heading">¶</a></h4>
 <p>For IEMB data embedded within the image data, the connection channel is as follows:</p>
-<p><a class="reference internal" href="../../../_images/image22.jpeg"><img alt="image22" src="../../../_images/image22.jpeg" style="width: 5.90625in; height: 1.25in;"/></a></p>
+<p><img alt="image22" src="../../../_images/image22.jpeg"/></p>
 <p>When connecting this type of data, it is considered as valid data input. Therefore, the CIM module must parse and extract the data, and copy the specified lines as EMB data. After that, the buffer management module provides an interface for further use.</p>
-<p><a class="reference internal" href="../../../_images/image233.png"><img alt="image23" src="../../../_images/image233.png" style="width: 5.90625in; height: 4in;"/></a></p>
+<p><img alt="image23" src="../../../_images/image231.png"/></p>
 <section id="emb-data-dt-0x2c">
 <h5 id="emb-data-dt-0x2c"><span class="section-number">1.6.2.3.1.2.1. </span>EMB Data DT: 0x2C<a class="headerlink" href="#emb-data-dt-0x2c" title="Link to this heading">¶</a></h5>
 <p>For RAW data containing embedded EMB information, the RAW data can be directly obtained from DDR through CIM, making it theoretically possible to extract and compose EMB data for unified interface use.</p>
@@ -759,7 +766,7 @@ RAW&amp;EMB</p></td>
 <h5 id="iemb-data-dt-0x1e"><span class="section-number">1.6.2.3.1.2.2. </span>IEMB Data DT: 0x1E<a class="headerlink" href="#iemb-data-dt-0x1e" title="Link to this heading">¶</a></h5>
 <p>This IEMB data type is 0x1E and is connected as image data.</p>
 <p>When connecting through <strong>RX</strong>, it can only be processed by <strong>CIM</strong>. For YUV data, CIM’s processing is as follows:</p>
-<p><a class="reference internal" href="../../../_images/image244.png"><img alt="image24" src="../../../_images/image244.png" style="width: 5.90625in; height: 2.53125in;"/></a></p>
+<p><img alt="image24" src="../../../_images/image241.png"/></p>
 <ul class="simple">
 <li><p>The surround-view camera YUV422 input to RX/CIM has become YUV420SP in DDR, with <strong>original UV information is lost</strong>.</p></li>
 <li><p>IEMB is transmitted with UYVU arrangement, and some information is stored in the UV, which means <strong>some information may be lost</strong>.</p></li>
@@ -847,9 +854,7 @@ RAW&amp;EMB</p></td>
 The data is output from the sensor (through SerDes) to MIPI and finally to DDR via CIM. The EMB frame is obtained via the ioctl method.</p>
 <p>Parsing:
 The EMB source data is retrieved from CIM’s buffer management, and the sensor’s custom parsing function is then called to obtain structured data.</p>
-<p><a class="reference internal" href="../../../_images/image251.jpeg"><img alt="image25" src="../../../_images/image251.jpeg" style="width: 5.90625in; height: 2.10417in;"/></a></p>
 <p>Since both reception and analysis are implemented within the VIO library and the user ultimately cares about the parsed structured data, the above two steps can be combined into one operation. By adding the EMB_STRUCT type to <cite>hb_cam_get_data</cite>, you can directly implement the retrieval of structured data.</p>
-<p><a class="reference internal" href="../../../_images/image26.jpeg"><img alt="image26" src="../../../_images/image26.jpeg" style="width: 5.90625in; height: 2.15625in;"/></a></p>
 </section>
 <section id="api-description">
 <h3 id="api-description"><span class="section-number">1.6.2.3.4. </span>API Description<a class="headerlink" href="#api-description" title="Link to this heading">¶</a></h3>
@@ -894,7 +899,7 @@ The EMB source data is retrieved from CIM’s buffer management, and the sensor�
 <span class="n">ret</span> <span class="o">=</span> <span class="n">hb_cam_get_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">HB_CAM_EMB_INFO</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">embed_info</span><span class="p">);</span>
 <span class="k">if</span> <span class="p">(</span><span class="n">ret</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
 <span class="p">{</span>
-    <span class="n">prinf</span><span class="p">(</span><span class="s2">"hb_cam_get_data pipe</span><span class="si">%d</span><span class="s2"> EMB INFO failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
+    <span class="n">printf</span><span class="p">(</span><span class="s2">"hb_cam_get_data pipe</span><span class="si">%d</span><span class="s2"> EMB INFO failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
     <span class="k">return</span> <span class="n">ret</span><span class="p">;</span>
 <span class="p">}</span>
 <span class="o">/*</span> <span class="n">use</span> <span class="n">emb</span> <span class="n">info</span> <span class="o">*/</span>
@@ -925,7 +930,7 @@ The EMB source data is retrieved from CIM’s buffer management, and the sensor�
 <span class="n">ret</span> <span class="o">=</span> <span class="n">hb_cam_get_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">HB_CAM_EMB_DATA</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">embed_data</span><span class="p">);</span>
 <span class="k">if</span> <span class="p">(</span><span class="n">ret</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
 <span class="p">{</span>
-    <span class="n">prinf</span><span class="p">(</span><span class="s2">"hb_cam_get_data pipe</span><span class="si">%d</span><span class="s2"> EMB data failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
+    <span class="n">printf</span><span class="p">(</span><span class="s2">"hb_cam_get_data pipe</span><span class="si">%d</span><span class="s2"> EMB data failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
     <span class="k">return</span> <span class="n">ret</span><span class="p">;</span>
 <span class="p">}</span>
 <span class="o">/*</span> <span class="k">if</span> <span class="n">need</span> <span class="n">emb</span> <span class="n">cust</span> <span class="n">info</span><span class="p">:</span> <span class="n">isx021</span> <span class="o">*/</span>
@@ -936,7 +941,7 @@ The EMB source data is retrieved from CIM’s buffer management, and the sensor�
 <span class="n">ret</span> <span class="o">=</span> <span class="n">hb_cam_parse_embed_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">embed_data</span><span class="o">.</span><span class="n">img_addr</span><span class="o">.</span><span class="n">addr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">&amp;</span><span class="n">embed_info</span><span class="p">);</span>
 <span class="k">if</span> <span class="p">(</span><span class="n">ret</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
 <span class="p">{</span>
-    <span class="n">prinf</span><span class="p">(</span><span class="s2">"hb_cam_parse_embed_data pipe</span><span class="si">%d</span><span class="s2"> EMB INFO failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
+    <span class="n">printf</span><span class="p">(</span><span class="s2">"hb_cam_parse_embed_data pipe</span><span class="si">%d</span><span class="s2"> EMB INFO failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
     <span class="n">hb_cam_free_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">HB_CAM_EMB_DATA</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">embed_data</span><span class="p">);</span>
     <span class="k">return</span> <span class="n">ret</span><span class="p">;</span>
 <span class="p">}</span>
@@ -967,9 +972,9 @@ The EMB source data is retrieved from CIM’s buffer management, and the sensor�
 <section id="eemb-ar0820-raw12">
 <h3 id="eemb-ar0820-raw12"><span class="section-number">1.6.2.4.1. </span>EEMB: AR0820 RAW12<a class="headerlink" href="#eemb-ar0820-raw12" title="Link to this heading">¶</a></h3>
 <p>For the AR0820, the EMB data is described as follows:</p>
-<p><a class="reference internal" href="../../../_images/image273.png"><img alt="image27" src="../../../_images/image273.png" style="width: 5.90625in; height: 3.14583in;"/></a></p>
+<p><img alt="image27" src="../../../_images/image272.png"/></p>
 <p>The structure of the EMB data is as follows:</p>
-<p><a class="reference internal" href="../../../_images/image284.png"><img alt="image28" src="../../../_images/image284.png" style="width: 5.90625in; height: 5.42708in;"/></a></p>
+<p><img alt="image28" src="../../../_images/image282.png"/></p>
 <p>The sensor-side configuration is as follows:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">See</span> <span class="n">utility</span><span class="o">/</span><span class="n">sensor</span><span class="o">/</span><span class="n">inc</span><span class="o">/</span><span class="n">ar0820_setting</span><span class="o">.</span><span class="n">h</span>
 <span class="n">uint8_t</span> <span class="n">ar0820_enalbe_embedded</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
@@ -984,7 +989,7 @@ The EMB source data is retrieved from CIM’s buffer management, and the sensor�
 </pre></div>
 </div>
 <p>For different data formats, the arrangement of EMB data varies depending on the output data type:</p>
-<p><a class="reference internal" href="../../../_images/image294.png"><img alt="image29" src="../../../_images/image294.png" style="width: 5.90625in; height: 1.04167in;"/></a></p>
+<p><img alt="image29" src="../../../_images/image293.png"/></p>
 <p>For this type of EEMB (Extra Embedded data) connection method, there is an independent EMB (0x12) data type. When configuring SerDes, note the following:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">See</span> <span class="n">sensor</span><span class="o">/</span><span class="n">ar0820</span><span class="o">/</span><span class="n">inc</span><span class="o">/</span><span class="n">ar0820_setting</span><span class="o">.</span><span class="n">h</span>
 <span class="n">uint8_t</span> <span class="n">weisen_max9296_max9295_init_setting_raw12_emb</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
@@ -1035,7 +1040,7 @@ The EMB source data is retrieved from CIM’s buffer management, and the sensor�
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x23</span><span class="p">,</span> <span class="mh">0x2c</span><span class="p">,</span> <span class="o">//</span> <span class="n">PortB</span><span class="p">:</span> <span class="mf">1.2</span><span class="n">G</span>
     <span class="o">//</span> <span class="n">y</span> <span class="nb">map</span> <span class="n">to</span> <span class="n">vc0</span> <span class="n">of</span> <span class="n">PortA</span><span class="o">.</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x4B</span><span class="p">,</span> <span class="mh">0x07</span><span class="p">,</span> <span class="o">//</span> <span class="n">Enable</span> <span class="mi">3</span> <span class="n">Mappings</span>
-    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x6D</span><span class="p">,</span> <span class="mh">0x15</span><span class="p">,</span> <span class="o">//</span> <span class="n">Destionation</span> <span class="n">Controller</span> <span class="o">=</span> <span class="n">Controller</span> <span class="mf">1.</span> <span class="n">Controller</span> <span class="mi">1</span> <span class="n">sends</span> <span class="n">data</span> <span class="n">to</span> <span class="n">MIPI</span> <span class="n">Port</span> <span class="n">A</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x6D</span><span class="p">,</span> <span class="mh">0x15</span><span class="p">,</span> <span class="o">//</span> <span class="n">Destination</span> <span class="n">Controller</span> <span class="o">=</span> <span class="n">Controller</span> <span class="mf">1.</span> <span class="n">Controller</span> <span class="mi">1</span> <span class="n">sends</span> <span class="n">data</span> <span class="n">to</span> <span class="n">MIPI</span> <span class="n">Port</span> <span class="n">A</span>
     <span class="o">//</span> <span class="n">For</span> <span class="n">the</span> <span class="n">following</span> <span class="n">MSB</span> <span class="mi">2</span> <span class="n">bits</span> <span class="o">=</span> <span class="n">VC</span><span class="p">,</span> <span class="n">LSB</span> <span class="mi">6</span> <span class="n">bits</span> <span class="o">=</span><span class="n">DT</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x4D</span><span class="p">,</span> <span class="mh">0x2c</span><span class="p">,</span> <span class="o">//</span> <span class="n">SRC</span> <span class="mb">0b00101100</span><span class="p">,</span> <span class="n">DT</span> <span class="o">=</span> <span class="mh">0x2C</span> <span class="n">VC</span><span class="o">=</span><span class="mi">0</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x4E</span><span class="p">,</span> <span class="mh">0x2c</span><span class="p">,</span> <span class="o">//</span> <span class="n">DEST</span> <span class="mb">0b00101100</span><span class="p">,</span> <span class="n">DT</span> <span class="o">=</span> <span class="mh">0x2C</span> <span class="n">VC</span><span class="o">=</span><span class="mi">0</span>
@@ -1045,7 +1050,7 @@ The EMB source data is retrieved from CIM’s buffer management, and the sensor�
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x52</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">DEST</span> <span class="n">DT</span> <span class="o">=</span> <span class="n">Frame</span> <span class="n">End</span>
     <span class="o">//</span> <span class="n">z</span> <span class="nb">map</span> <span class="n">to</span> <span class="n">vc0</span> <span class="n">of</span> <span class="n">PortA</span><span class="o">.</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x8B</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">Enable</span> <span class="mi">1</span> <span class="n">Mappings</span>
-    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xAD</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">Destionation</span> <span class="n">Controller</span> <span class="o">=</span> <span class="n">Controller</span> <span class="mf">1.</span> <span class="n">Controller</span> <span class="mi">2</span> <span class="n">sends</span> <span class="n">data</span> <span class="n">to</span> <span class="n">MIPI</span> <span class="n">Port</span> <span class="n">A</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xAD</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">Destination</span> <span class="n">Controller</span> <span class="o">=</span> <span class="n">Controller</span> <span class="mf">1.</span> <span class="n">Controller</span> <span class="mi">2</span> <span class="n">sends</span> <span class="n">data</span> <span class="n">to</span> <span class="n">MIPI</span> <span class="n">Port</span> <span class="n">A</span>
     <span class="o">//</span> <span class="n">For</span> <span class="n">the</span> <span class="n">following</span> <span class="n">MSB</span> <span class="mi">2</span> <span class="n">bits</span> <span class="o">=</span> <span class="n">VC</span><span class="p">,</span> <span class="n">LSB</span> <span class="mi">6</span> <span class="n">bits</span> <span class="o">=</span> <span class="n">DT</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x8D</span><span class="p">,</span> <span class="mh">0x52</span><span class="p">,</span> <span class="o">//</span> <span class="n">SRC</span> <span class="mb">0b01010010</span><span class="p">,</span> <span class="n">DT</span> <span class="o">=</span> <span class="mh">0x12</span> <span class="n">VC</span><span class="o">=</span><span class="mi">1</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x8E</span><span class="p">,</span> <span class="mh">0x12</span><span class="p">,</span> <span class="o">//</span> <span class="n">DEST</span> <span class="mb">0b00010010</span><span class="p">,</span> <span class="n">DT</span> <span class="o">=</span> <span class="mh">0x12</span> <span class="n">VC</span><span class="o">=</span><span class="mi">0</span>
@@ -1088,7 +1093,7 @@ The EMB source data is retrieved from CIM’s buffer management, and the sensor�
 <section id="iemb-isx021-bypass-yuv422">
 <h3 id="iemb-isx021-bypass-yuv422"><span class="section-number">1.6.2.4.2. </span>IEMB: ISX021(bypass) YUV422<a class="headerlink" href="#iemb-isx021-bypass-yuv422" title="Link to this heading">¶</a></h3>
 <p>For the following connection scenario, where the bypassed ISX021 is connected, the image resolution is 1920x1280, and the data type is YUV422 (0x1E), with one line of EMB data embedded with the same image data type. This means the YUV422 (0x1E) image type data has a resolution of 1920x1281.</p>
-<p><a class="reference internal" href="../../../_images/image302.png"><img alt="image30" src="../../../_images/image302.png" style="width: 5.90625in; height: 2.1875in;"/></a></p>
+<p><img alt="image30" src="../../../_images/image301.png"/></p>
 <p>In this case, the entire 1920x1281 line of data needs to be connected. The first line containing IEMB data should be extracted as EMB DATA for further parsing.</p>
 <section id="iemb-data-content">
 <h4 id="iemb-data-content"><span class="section-number">1.6.2.4.2.1. </span>IEMB Data Content<a class="headerlink" href="#iemb-data-content" title="Link to this heading">¶</a></h4>
@@ -1174,9 +1179,14 @@ The EMB source data is retrieved from CIM’s buffer management, and the sensor�
 <p>Receiving and parsing the EMB DATA information output by the sensor involves the following tasks:</p>
 <ul>
 <li><p>Hardware design and connection: Connect the sensor through RX and receive EMB data through CIM.</p></li>
-<li><p>Confirm the type of EMB to be received: IEMB or EEMB?</p></li>
+<li><p>Confirm the type of EMB to be received: IEMB or EEMB?</p>
+<blockquote>
+<div><ul class="simple">
 <li><p>IEMB: EMB of embedded in the image data type.</p></li>
 <li><p>EEMB: EMB of native data type (0x12).</p></li>
+</ul>
+</div></blockquote>
+</li>
 <li><p>Bring-up configuration, enable EMB connection:</p>
 <blockquote>
 <div><ul class="simple">
@@ -1241,7 +1251,7 @@ The EMB source data is retrieved from CIM’s buffer management, and the sensor�
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

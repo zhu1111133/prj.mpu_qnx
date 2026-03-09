@@ -639,7 +639,7 @@ static Int32 setup_task_component(MCTaskContext * task,
 		hb_vpu_ctx_info_t vpu_ctx = {0, };
 		task->config.bitcode = task->appCtx->fmAddr;
 		task->config.sizeOfBitcodeInWord = task->appCtx->fmSizeInWord;
-		snprintf(task->config.fwPath, sizeof(task->config.fwPath),
+		(void)snprintf(task->config.fwPath, sizeof(task->config.fwPath),
 			"%s", task->appCtx->fwPath);
 		if (context->encoder) {
 			ret = mc_video_setup_videoenc_params(context,

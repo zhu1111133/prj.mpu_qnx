@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="8.4. IDU配置" href="j6_media_debug_vio_config_video_scenario_idu.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -428,6 +428,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -491,7 +505,7 @@
             
   <section id="vpm">
 <h1 id="j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vpm--page-root"><span class="section-number">8.3. </span>VPM配置<a class="headerlink" href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vpm--page-root" title="Link to this heading">¶</a></h1>
-<p id="vio-scenario-config">视频通路主要由VIN/VPM（包含ISP数据功能）模块覆盖，VIN配置已经在上一章节做介绍，本章节描述VPM部分的硬件配置，主要包含ISP（数据功能），PYM，GDC等模块。</p>
+<p id="vio-scenario-config">视频通路主要由VIN/VPM（包含ISP数据功能）模块覆盖，VIN配置已经在上一章节做介绍，本章节描述VPM部分的硬件配置，主要包含ISP，PYM，GDC等模块。</p>
 <section id="j5">
 <h2 id="j5"><span class="section-number">8.3.1. </span>与J5配置框架对比<a class="headerlink" href="#j5" title="Link to this heading">¶</a></h2>
 <section id="id1">
@@ -554,9 +568,6 @@
 <span class="w">      </span><span class="nt">"isp_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">         </span><span class="s2">"..."</span>
 <span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"ynr_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">         </span><span class="s2">"..."</span>
-<span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"pym_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">         </span><span class="s2">"..."</span>
 <span class="w">      </span><span class="p">},</span>
@@ -567,7 +578,7 @@
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>通路中的各个模块，以node体现，有vin，isp，ynr，pym，gdc等node。</p>
+<p>通路中的各个模块，以node体现，有vin，isp，pym，gdc等node。</p>
 <p>如需要node与node之间bind，需要在bind配置里面描述。bind的作用是指明模块之间的强连接关系，如果模块之间是offline连接，则用户层看不到它们的buffer。</p>
 </section>
 </section>
@@ -580,10 +591,10 @@
 <li><p>vpm配置主入口，模块内isp，pym以及gdc模块都基于此配置文件完成配置。</p></li>
 </ul>
 </li>
-<li><p>pipeline配置，用于指定配置特定数据pipeline#，内部包含isp，pym，ynr以及gdc等模块配置；多路数据通道配置接入则使用多个pipeline#配置，需使用不同pipe id。</p></li>
+<li><p>pipeline配置，用于指定配置特定数据pipeline#，内部包含isp，pym以及gdc等模块配置；多路数据通道配置接入则使用多个pipeline#配置，需使用不同pipe id。</p></li>
 </ul>
 <p>以下给出示例配置。</p>
-<p>通路为cim-&gt;online-&gt;isp-&gt;online-&gt;ynr-&gt;online-&gt;pym：</p>
+<p>通路为cim-&gt;online-&gt;isp-&gt;online-&gt;pym：</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"pipeline0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"bind"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">                           </span><span class="c1">// 定义pipeline下面各个模块的数据绑定关系</span>
@@ -597,18 +608,12 @@
 <span class="w">            </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">        </span><span class="c1">// 要绑定的目标节点的输入通道，目前都是0</span>
 <span class="w">         </span><span class="p">},</span>
 <span class="w">         </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isp_node0"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"src_out_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ynr_node0"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
-<span class="w">         </span><span class="p">},</span>
-<span class="w">         </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ynr_node0"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"src_out_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pym_node0"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">             </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isp_node0"</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"src_out_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pym_node0"</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
 <span class="w">         </span><span class="p">}</span>
-<span class="w">      </span><span class="p">],</span><span class="w">                                  </span><span class="c1">// pipeline0用vflow数据流运行：cim-&gt;online-&gt;isp-&gt;online-&gt;ynr-&gt;online-&gt;pym</span>
+<span class="w">      </span><span class="p">],</span><span class="w">                                  </span><span class="c1">// pipeline0 runs with vflow data stream: cim-&gt;online-&gt;isp-&gt;online-&gt;pym.</span>
 <span class="w">      </span><span class="nt">"vin_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="c1">// cim模块的配置</span>
 <span class="w">         </span><span class="nt">"cim"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                    </span><span class="c1">// 输入配置，有两种输入，一种是mipi，另外是ddr回灌</span>
@@ -617,7 +622,8 @@
 <span class="w">                  </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">           </span><span class="c1">// 图像宽</span>
 <span class="w">                  </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">          </span><span class="c1">// 图像高</span>
 <span class="w">                  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">44</span><span class="p">,</span><span class="w">           </span><span class="c1">// 图像输入格式，44代表raw格式，30代表yuv格式</span>
-<span class="w">                  </span><span class="nt">"vc_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// cim的虚拟通道，ipi索引（0 ~ 3）</span>
+<span class="w">                  </span><span class="nt">"vc_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// cim的虚拟通道，CIM0 ipi索引（0 ~ 1）, CIM4 ipi索引（0 ~ 3）</span>
+<span class="w">                  </span><span class="nt">"rx_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// cim的硬件ID，CPE0为0，CPELite为4</span>
 <span class="w">                  </span><span class="nt">"y_uv_swap"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// y,uv翻转格式</span>
 <span class="w">                  </span><span class="nt">"function"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                     </span><span class="nt">"enable_frame_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">   </span><span class="c1">// 使能frame id控制计数，1：使能，0：不使能；当前frameid默认使能</span>
@@ -639,7 +645,7 @@
 <span class="w">            </span><span class="nt">"output"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                   </span><span class="c1">// 输出配置，可输出到ddr，isp，pym</span>
 <span class="w">               </span><span class="nt">"cim_isp"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">               </span><span class="c1">// ddr主通路配置</span>
 <span class="w">                  </span><span class="nt">"cim_isp_flyby"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">     </span><span class="c1">// 是否直连到isp，1：cim online 到 isp，0：ddr到isp</span>
-<span class="w">                  </span><span class="nt">"ddr_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">        </span><span class="c1">// 是否下ddr到isp，1：ddr到isp</span>
+<span class="w">                  </span><span class="nt">"ddr_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">        </span><span class="c1">// 是否下ddr到isp，1：ddr到isp; J6B CIM0 IPI0（其他IPI可以）主通道无法下DDR, 可以使用ROI通道下DDR</span>
 <span class="w">                  </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">           </span><span class="c1">// 输出buffer数量</span>
 <span class="w">                  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">44</span><span class="p">,</span><span class="w">           </span><span class="c1">// 图像输出格式，例：44代表raw12格式，30代表yuv-8b格式</span>
 <span class="w">                  </span><span class="nt">"wstride"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">         </span><span class="c1">// 输出图像stride（置0内部自动计算16对齐，若绑定isp，需要配置32对齐）</span>
@@ -661,7 +667,7 @@
 <span class="w">               </span><span class="p">},</span>
 <span class="w">               </span><span class="nt">"roi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="c1">// roi通路配置，如果需要</span>
 <span class="w">                  </span><span class="nt">"roi_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">               </span><span class="c1">// roi数据使能，0：不使能，1：使能</span>
-<span class="w">                  </span><span class="nt">"roi_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">               </span><span class="c1">// roi输出Crop起始行坐标</span>
+<span class="w">                  </span><span class="nt">"roi_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">               </span><span class="c1">// roi输出Crop起始行坐标（4对齐）</span>
 <span class="w">                  </span><span class="nt">"roi_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">               </span><span class="c1">// roi输出Crop起始列坐标</span>
 <span class="w">                  </span><span class="nt">"roi_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">          </span><span class="c1">// roi输出宽度</span>
 <span class="w">                  </span><span class="nt">"roi_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">         </span><span class="c1">// roi输出高度</span>
@@ -669,7 +675,7 @@
 <span class="w">                  </span><span class="nt">"wstride"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">            </span><span class="c1">// emb roi stride（建议不配置或者置0，内部自动计算）</span>
 <span class="w">                  </span><span class="nt">"pack_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">            </span><span class="c1">// pack使能，不配置默认pack</span>
 <span class="w">               </span><span class="p">},</span>
-<span class="w">               </span><span class="nt">"emb"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="c1">// embeded数据配置，如果需要</span>
+<span class="w">               </span><span class="nt">"emb"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="c1">// embedded数据配置，如果需要</span>
 <span class="w">                  </span><span class="nt">"roi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                     </span><span class="nt">"roi_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">            </span><span class="c1">// emb roi使能，0：不使能，1：使能</span>
 <span class="w">                     </span><span class="nt">"roi_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">           </span><span class="c1">// emb roi输出Crop起始行坐标</span>
@@ -677,18 +683,21 @@
 <span class="w">                     </span><span class="nt">"roi_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">       </span><span class="c1">// emb roi输出宽度</span>
 <span class="w">                     </span><span class="nt">"roi_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="w">       </span><span class="c1">// emb roi输出高度</span>
 <span class="w">                  </span><span class="p">},</span>
-<span class="w">                  </span><span class="nt">"emb_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">               </span><span class="c1">// embeded数据使能，0：不使能，1：使能</span>
+<span class="w">                  </span><span class="nt">"emb_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">               </span><span class="c1">// embedded数据使能，0：不使能，1：使能</span>
 <span class="w">                  </span><span class="nt">"embeded_dependence"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">   </span><span class="c1">// 控制emb是嵌入在图像里的emb还是独立mipi通道的，1：嵌入图像，0：独立mipi通道</span>
-<span class="w">                  </span><span class="nt">"embeded_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">      </span><span class="c1">// embeded数据宽度</span>
-<span class="w">                  </span><span class="nt">"embeded_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">       </span><span class="c1">// embeded数据高度</span>
-<span class="w">                  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">              </span><span class="c1">// embeded数据格式，例：44代表raw12格式，30代表yuv-8b格式</span>
-<span class="w">                  </span><span class="nt">"wstride"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">            </span><span class="c1">// embeded数据stride（建议不配置或者置0，内部自动计算）</span>
+<span class="w">                  </span><span class="nt">"embeded_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">      </span><span class="c1">// embedded数据宽度</span>
+<span class="w">                  </span><span class="nt">"embeded_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">       </span><span class="c1">// embedded数据高度</span>
+<span class="w">                  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">              </span><span class="c1">// embedded数据格式，例：44代表raw12格式，30代表yuv-8b格式</span>
+<span class="w">                  </span><span class="nt">"wstride"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">            </span><span class="c1">// embedded数据stride（建议不配置或者置0，内部自动计算）</span>
 <span class="w">                  </span><span class="nt">"pack_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">            </span><span class="c1">// pack使能，不配置默认pack</span>
 <span class="w">               </span><span class="p">}</span>
 <span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="nt">"vcon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/app/testcase/S09_VPS/testsuite/cfg/j6x_cfg/1v_cpe0_tp_cim0_ddr_roi_4k/vcon.json"</span><span class="p">,</span><span class="w"> </span><span class="c1">// 当文件名长度少于256字符时，可使用相对位置，软件会补全主json文件目录位置.</span>
+<span class="w">            </span><span class="nt">"lpwm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/app/testcase/S09_VPS/testsuite/cfg/j6x_cfg/1v_cpe0_tp_cim0_ddr_roi_4k/lpwm.json"</span><span class="w">  </span><span class="c1">// 当文件名长度少于256字符时，可使用相对位置，软件会补全主json文件目录位置.</span>
 <span class="w">         </span><span class="p">}</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"isp_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                      </span><span class="c1">// ISP硬件模块ID：J6B (0)</span>
 <span class="w">         </span><span class="nt">"slot_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// ISP硬件通道id，范围：</span>
 <span class="w">                                                </span><span class="c1">// 在sched_mode配置为1的情况下：CIM online ISP（0 ~ 3）与cim vc_index一一对应，CIM ddr ISP（4 ~ 11）</span>
 <span class="w">                                                </span><span class="c1">// 在sched_mode配置为2的情况下：slot_id 固定为0，cim vc_index可视sensor实际接入情况设置为0 ~ 3</span>
@@ -697,6 +706,8 @@
 <span class="w">                                                </span><span class="c1">// 1：manual模式（多路输入需要isp manual mode）</span>
 <span class="w">                                                </span><span class="c1">// 2：passthrugh模式（only 单路 cim 输入可用）</span>
 <span class="w">         </span><span class="nt">"hdr_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                   </span><span class="c1">// HDR模式使能：0：linear，1：native，即pwl</span>
+<span class="w">         </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">                    </span><span class="c1">// ISP输入宽度</span>
+<span class="w">         </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">                   </span><span class="c1">// ISP输入高度</span>
 <span class="w">         </span><span class="nt">"frame_rate"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">                </span><span class="c1">// sensor预期帧率，用于isp 的proc信息debug</span>
 <span class="w">         </span><span class="nt">"input_crop_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// ISP输入Crop使能</span>
 <span class="w">         </span><span class="nt">"input_crop_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">               </span><span class="c1">// ISP输入Crop起始行坐标</span>
@@ -709,13 +720,24 @@
 <span class="w">         </span><span class="nt">"output_crop_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// ISP输出Crop宽度</span>
 <span class="w">         </span><span class="nt">"output_crop_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// ISP输出Crop高度</span>
 <span class="w">         </span><span class="nt">"in_buf_noclean"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">              </span><span class="c1">// 默认值是1；0：模块输入buf内部会执行flush cache操作；1：模块输入buf内部不会执行flush cache操作</span>
-<span class="w">         </span><span class="nt">"out_buf_noinvalid"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">           </span><span class="c1">// 默认值是1；0：模块输出buf内部会执行invaild cache操作；1：模块输出buf内部不会执行invaild cache操作</span>
+<span class="w">         </span><span class="nt">"out_buf_noinvalid"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">           </span><span class="c1">// 默认值是1；0：模块输出buf内部会执行invalid cache操作；1：模块输出buf内部不会执行invalid cache操作</span>
 <span class="w">         </span><span class="nt">"out_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">           </span><span class="c1">// 默认值是0；0：模块输出buf不使能non-cache内存分配，实际类型为cache；1：模块输出buf使能non-cache内存分配，实际类型为non-cache</span>
 <span class="w">         </span><span class="nt">"in_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">            </span><span class="c1">// 默认值是0；0：模块输入buf（一般回灌buf）不使能non-cache内存分配，实际类型为cache；1：模块输出buf使能non-cache内存分配，实际类型为non-cache）</span>
+<span class="w">         </span><span class="nt">"isp_stream_output"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">          </span><span class="c1">// ISP online输出使能online到pym（j5对应的名字为isp_stream_output_format）：</span>
+<span class="w">                                                </span><span class="c1">// 0：disable，不online到pym</span>
+<span class="w">                                               </span><span class="c1">// 1：online到pym（hw0：输出格式yuv422；hw1：输出格式yuv420）</span>
+<span class="w">         </span><span class="nt">"isp_dma_output_format"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">      </span><span class="c1">// ISP DMA输出格式，详见下文ISP输出格式章节</span>
+<span class="w">                                             </span><span class="c1">// isp_stream_output enable后，</span>
+<span class="w">                                             </span><span class="c1">// isp_dma_output_format yuv格式要与online到pym一一对应，</span>
+<span class="w">                                             </span><span class="c1">// 即hw0只能输出yuv422，hw1只能输出yuv420，不影响raw数据的输出</span>
 <span class="w">         </span><span class="nt">"isp_algo_state"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">             </span><span class="c1">// ISP 2A算法是否使能，1：使能，0：不使能</span>
 <span class="w">         </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// ISP dma输出buffer数量，isp_dma_output_format不为0的时候要配置buf的个数，一般建议6个</span>
 <span class="w">         </span><span class="nt">"fb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// 隐藏属性，默认值为3，回灌场景下的ISP输入buffer数量，只有slot_id&gt;=4时有效</span>
-<span class="w">         </span><span class="nt">"isp_sw_ctrl"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">                </span><span class="c1">// 隐藏属性，默认值为3，bit0-ae_stat_buf_en，bit1-awb_stat_buf_en，bit2-ae5bin_stat_buf_en，bit3-ctx_buf_en</span>
+<span class="w">         </span><span class="nt">"isp_sw_ctrl"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">                </span><span class="c1">// 隐藏属性，默认值为7，bit0-ae_stat_buf_en，bit1-awb_stat_buf_en，bit2-ae5bin_stat_buf_en，bit3-ctx_buf_en</span>
+<span class="w">         </span><span class="nt">"ae_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                 </span><span class="c1">// 隐藏属性，默认值为4，有效范围为2-64，需要isp_sw_ctrl对应位使能才生效</span>
+<span class="w">         </span><span class="nt">"awb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                </span><span class="c1">// 隐藏属性，默认值为4，有效范围为2-64，需要isp_sw_ctrl对应位使能才生效</span>
+<span class="w">         </span><span class="nt">"ae5bin_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">             </span><span class="c1">// 隐藏属性，默认值为4，有效范围为2-64，需要isp_sw_ctrl对应位使能才生效</span>
+<span class="w">         </span><span class="nt">"ctx_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">               </span><span class="c1">// 隐藏属性，默认值为12，有效范围为2-64，需要isp_sw_ctrl对应位使能才生效</span>
 <span class="w">         </span><span class="nt">"output_raw_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">           </span><span class="c1">// 隐藏属性，默认值为0，需要结合output格式进行配置选择raw输出的位置，位置不同bit位宽不同</span>
 <span class="w">         </span><span class="nt">"work_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                  </span><span class="c1">// ISP工作模式，隐藏属性，默认为0：</span>
 <span class="w">                                                </span><span class="c1">// 0：normal模式，sensor场景、ISP回灌场景、dummy sensor场景使用</span>
@@ -731,22 +753,17 @@
 <span class="w">                                             </span><span class="c1">// 当isp_combine_mode=1，"isp_bind_hw_id"和"isp_bind_slot_id"表示从设备的hw_id、slot_id</span>
 <span class="w">                                             </span><span class="c1">// 当isp_combine_mode=2，"isp_bind_hw_id"和"isp_bind_slot_id"表示主设备的hw_id、slot_id</span>
 <span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"ynr_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">         </span><span class="nt">"config"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"nr2d_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                </span><span class="c1">// 2d降噪开关</span>
-<span class="w">            </span><span class="nt">"nr3d_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                </span><span class="c1">// 3d降噪开关</span>
-<span class="w">         </span><span class="p">}</span>
-<span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"pym_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">         </span><span class="nt">"common"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// PYM硬件模块ID：J6B（0、4）</span>
 <span class="w">            </span><span class="nt">"pym_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">                </span><span class="c1">// PYM工作模式，</span>
 <span class="w">                                                </span><span class="c1">// 1：Manual模式，online链接，前级模块是sw trigger；</span>
 <span class="w">                                                </span><span class="c1">// 2：单路Online（前级-PYM硬件直连）模式；</span>
 <span class="w">                                                </span><span class="c1">// 3：离线模式（输入:YUV420SP，输出:YUV420SP）</span>
-<span class="w">            </span><span class="nt">"slot_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// PYM硬件通道id [0-7]</span>
+<span class="w">            </span><span class="nt">"slot_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// PYM硬件通道id [0-7] ，如果是TDMF模式，需要和ISP slot id保持一致,其他模式可以不配，但目前不支持TDMF模式。</span>
 <span class="w">            </span><span class="nt">"output_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">          </span><span class="c1">// 输出buf数目，当PYM离线模式时，回灌buf数目按照该数目默认分配</span>
 <span class="w">            </span><span class="nt">"in_buf_noclean"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// 默认值是1；0：模块输入buf内部会执行flush cache操作；1：模块输入buf内部不会执行flush cache操作</span>
-<span class="w">            </span><span class="nt">"out_buf_noinvalid"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">       </span><span class="c1">// 默认值是1；0：模块输出buf内部会执行invaild cache操作；1：模块输出buf内部不会执行invaild cache操作</span>
+<span class="w">            </span><span class="nt">"out_buf_noinvalid"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">       </span><span class="c1">// 默认值是1；0：模块输出buf内部会执行invalid cache操作；1：模块输出buf内部不会执行invalid cache操作</span>
 <span class="w">            </span><span class="nt">"out_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">       </span><span class="c1">// 默认值是0；0：模块输出buf不使能non-cache内存分配，实际类型为cache；1：模块输出buf使能non-cache内存分配，实际类型为non-cache</span>
 <span class="w">            </span><span class="nt">"in_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">        </span><span class="c1">// 默认值是0；0：模块输入buf（一般回灌buf）不使能non-cache内存分配，实际类型为cache；1：模块输出buf使能non-cache内存分配，实际类型为non-cache</span>
 <span class="w">            </span><span class="nt">"pingpong_ring"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">           </span><span class="c1">// 默认值是0；0：表示底层不保留buffer，用完了就会暂停输出；1：表示底层保留2块buffer用来轮转</span>
@@ -754,14 +771,22 @@
 <span class="w">            </span><span class="nt">"timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="w">               </span><span class="c1">// 获取PYM数据的超时时间，单位ms，不配置的话，默认是4000ms</span>
 <span class="w">         </span><span class="p">},</span>
 <span class="w">         </span><span class="nt">"chn"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"src_in_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">         </span><span class="c1">// 输入宽度（Min 32），偶数要求，以下尺寸都有该要求</span>
+<span class="w">            </span><span class="nt">"src_in_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span><span class="w">        </span><span class="c1">// 原图输入高度（Min 32）</span>
+<span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                  </span><span class="c1">// PYM 图层format，默认为0</span>
+<span class="w">                                          </span><span class="c1">// 0 yuv_8bit,</span>
+<span class="w">                                          </span><span class="c1">// 1 yuv_10bit,</span>
+<span class="w">                                          </span><span class="c1">// 2 yuv_12bit; 配置为1 or 2时，注意输入和输出的y_stride 要为width的两倍以上。</span>
 <span class="w">            </span><span class="nt">"src_in_stride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">      </span><span class="c1">// 输入stride，要求16对齐</span>
 <span class="w">            </span><span class="nt">"src_in_stride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">     </span><span class="c1">// 输入stride，要求16对齐</span>
 <span class="w">            </span><span class="nt">"bl_max_layer_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">         </span><span class="c1">// DS选择BL层时，该数值必须大于DS选择的层数</span>
+<span class="w">                                          </span><span class="c1">// pym0: 4层bl，5个ds</span>
+<span class="w">                                          </span><span class="c1">// pym4：3层bl，3个ds</span>
 <span class="w">            </span><span class="nt">"ds_roi_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span><span class="w">              </span><span class="c1">// ds层输出使能，总共6层，按bit位使能</span>
 <span class="w">            </span><span class="nt">"ds_roi_uv_bypass"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">        </span><span class="c1">// ds层uv plane输出bypass使能，按bit位使能</span>
 <span class="w">            </span><span class="nt">"ds_roi"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">               </span><span class="p">{</span>
-<span class="w">                  </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// 选择source层时，只能设置0，选择BL层时，可以选择0~4层</span>
+<span class="w">                  </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// 选择source层时，只能设置0，选择BL层时，pym0可以选择0~3层</span>
 <span class="w">                  </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">           </span><span class="c1">// 选择源图层数据来源：0代表source层，1代表BL层</span>
 <span class="w">                  </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">     </span><span class="c1">// 限制为所选输入层最大宽度</span>
 <span class="w">                  </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">// 限制为所选输入层最大高度</span>
@@ -836,10 +861,15 @@
 <span class="w">         </span><span class="p">}</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"gdc_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                      </span><span class="c1">// GDC硬件模块ID, 默认为 0</span>
 <span class="w">         </span><span class="nt">"input_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">              </span><span class="c1">// GDC输入图像宽，需要16 bit对齐</span>
 <span class="w">         </span><span class="nt">"input_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">             </span><span class="c1">// GDC输入图像高</span>
 <span class="w">         </span><span class="nt">"output_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">             </span><span class="c1">// GDC输出图像宽</span>
 <span class="w">         </span><span class="nt">"output_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">            </span><span class="c1">// GDC输出图像高</span>
+<span class="w">          </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// GDC 图像format，默认为0</span>
+<span class="w">                                          </span><span class="c1">// 0 yuv_8bit,</span>
+<span class="w">                                          </span><span class="c1">// 1 yuv_10bit,</span>
+<span class="w">                                          </span><span class="c1">// 2 yuv_12bit;</span>
 <span class="w">         </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">                    </span><span class="c1">// GDC输出buffer数量</span>
 <span class="w">         </span><span class="nt">"fb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="w">                  </span><span class="c1">// GDC输入buffer数量</span>
 <span class="w">      </span><span class="p">}</span>
@@ -850,7 +880,7 @@
 <div class="admonition note">
 <p class="admonition-title">备注</p>
 <p>CIM json中的vc_index和vin配置文件hb_j6dev.json的port节点中deserial_port存在如下的映射关系：</p>
-<p>1、当单个rx解满4路时，vc_index需与deserial_port一一对应。</p>
+<p>1、当单个rx接满4路时，vc_index需与deserial_port一一对应。</p>
 <p>2、当单个rx没有接满4路时，vc_index必现从0开始顺序递增，比如只接两路时，vc_index则是0，1，此时如果deserial_port不是连续的，则需要进行映射，映射关系按照顺序递增对齐，比如deserial_port为2和3，则vc index是0和1，映射关系为0-2，1-3。</p>
 </div>
 <p>通路为GDC两路输出绑定IDU两个YUV图层输入：</p>
@@ -923,17 +953,10 @@
 </tr>
 <tr class="row-even"><td rowspan="2"><p>ISP</p></td>
 <td><p>online</p></td>
-<td><p>YNR/PYM</p></td>
-</tr>
-<tr class="row-odd"><td><p>offline</p></td>
-<td><p>PYM/GDC</p></td>
-</tr>
-<tr class="row-even"><td rowspan="2"><p>YNR</p></td>
-<td><p>online</p></td>
 <td><p>PYM</p></td>
 </tr>
 <tr class="row-odd"><td><p>offline</p></td>
-<td><p>NA</p></td>
+<td><p>PYM/GDC</p></td>
 </tr>
 <tr class="row-even"><td rowspan="2"><p>PYM</p></td>
 <td><p>online</p></td>
@@ -959,6 +982,21 @@
 </section>
 <section id="ispid">
 <h4 id="ispid"><span class="section-number">8.3.2.1.2. </span>ISP模块ID<a class="headerlink" href="#ispid" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>ISP 模块参数</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>硬件模块ID（”hw_id”）</p></td>
+<td><p>ISP硬件模块ID：J6B （0）</p></td>
+</tr>
+<tr class="row-odd"><td><p>软件模块ID（”slot_id”）</p></td>
+<td><p>ISP 通道ID：CIM online ISP（0 ~ 3），CIM ddr ISP（4 ~ 11）</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="isp">
 <h4 id="isp"><span class="section-number">8.3.2.1.3. </span>ISP调度模式<a class="headerlink" href="#isp" title="Link to this heading">¶</a></h4>
@@ -1032,6 +1070,21 @@
 <h4 id="id7"><span class="section-number">8.3.2.1.6. </span>ISP输出格式<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h4>
 <table>
 <thead>
+<tr class="row-odd"><th class="head"><p>ISP 后级硬件直连使能（”isp_stream_output”）</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0（STREAM_OUTPUT_MODE_DISABLE）</p></td>
+<td><p>关闭硬件后级直连输出（下ddr）</p></td>
+</tr>
+<tr class="row-odd"><td><p>1（STREAM_OUTPUT_MODE_ENABLE）</p></td>
+<td><p>硬件后级直连输出（OTF），开启后影响ddr输出，只能输出YUV422系列</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
 <tr class="row-odd"><th class="head"><p>isp_dma_output_format</p></th>
 <th class="head"><p>说明</p></th>
 </tr>
@@ -1068,7 +1121,7 @@
 <td><p>输出YUV420数据</p></td>
 </tr>
 <tr class="row-even"><td><p>10（AXI_OUTPUT_MODE_IR8）</p></td>
-<td><p>输出IR8数据 (注：VPS暂不支持该类型获取)</p></td>
+<td><p>输出IR8数据（注：VPS暂不支持该类型获取）</p></td>
 </tr>
 <tr class="row-odd"><td><p>11（AXI_OUTPUT_MODE_YUV420_RAW12）</p></td>
 <td><p>同时输出YUV420+RAW12数据（RAW数据放在buf结构最后一个plane，见buf结构信息）</p></td>
@@ -1090,6 +1143,18 @@
 </tr>
 <tr class="row-odd"><td><p>17（AXI_OUTPUT_MODE_YUV422_RAW16_LSB）</p></td>
 <td><p>同时输出YUV422和RAW16，其中RAW16数据格式为高位补零，有效数据低位对齐</p></td>
+</tr>
+<tr class="row-even"><td><p>18 (AXI_OUTPUT_MODE_YUV420_10_8_8)</p></td>
+<td><p>输出YUV420_10_8_8数据</p></td>
+</tr>
+<tr class="row-odd"><td><p>19 (AXI_OUTPUT_MODE_YUV420_12_8_8)</p></td>
+<td><p>输出YUV420_12_8_8数据</p></td>
+</tr>
+<tr class="row-even"><td><p>20 (AXI_OUTPUT_MODE_YUV422_10_8_8)</p></td>
+<td><p>输出YUV422_10_8_8数据</p></td>
+</tr>
+<tr class="row-odd"><td><p>21 (AXI_OUTPUT_MODE_YUV422_12_8_8)</p></td>
+<td><p>输出YUV422_12_8_8数据</p></td>
 </tr>
 </tbody>
 </table>
@@ -1129,7 +1194,7 @@
 <td><p>单路Online（ISP-PYM硬件直连）模式（只能在单路ISP PASS_THRU模式或者CIM直连PYM使用）</p></td>
 </tr>
 <tr class="row-even"><td><p>3（PYM_M2M_MODE）</p></td>
-<td><p>离线模式（输入:YUV420SP，输出:YUV420SP）</p></td>
+<td><p>离线模式（输入：YUV420SP，输出：YUV420SP）</p></td>
 </tr>
 </tbody>
 </table>

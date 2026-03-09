@@ -1,0 +1,42 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.net.devs.ffec",
+  "name": "QNX® SDP 8.0 Networking - io-sock ffec Drivers",
+  "description": "ffec Drivers for io-sock",
+  "version": "0.3.0.00600T202507302003L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "com.qnx.category": "Networking",
+    "f.subsystem": "Networking",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 600 - July 30, 2025",
+    "com.qnx.buildTag": "jenkins-QNXOS_803-600",
+    "com.qnx.buildNumber": "600",
+    "com.qnx.buildTimestamp": "202507302003",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.net.devs.ffec (8.0.600)",
+    "library: devs_ffec.so (0.3.0.0600202507302003)",
+    "library: devs_ffec_diag.so (0.3.0.0600202507302003)",
+    "primary: com.qnx.qnx800.target.net.devs.ffec (0.3.0.0600202507302003)"
+  ],
+  "requires": [
+    "removed: devs_ffec.so",
+    "removed: devs_ffec_diag.so",
+    "api: iosock (1.0.2)",
+    "eula: qdl (0.4)",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1"
+  ]
+}

@@ -5,9 +5,7 @@
 [uid=0 gid=0 perms=755] /bin/valgrind-di-server=${DEPLOY_ROOTFS_DIR}/bin/valgrind-di-server
 [uid=0 gid=0 perms=755] /bin/record_timestamp=${DEPLOY_ROOTFS_DIR}/bin/record_timestamp
 [uid=0 gid=0 perms=755] /bin/setfacl=${DEPLOY_ROOTFS_DIR}/bin/setfacl
-[uid=0 gid=0 perms=755] /bin/loglevel_util=${DEPLOY_ROOTFS_DIR}/bin/loglevel_util
 [uid=0 gid=0 perms=755] /bin/devmem=${DEPLOY_ROOTFS_DIR}/bin/devmem
-[uid=0 gid=0 perms=755] /bin/osal_qnx_test=${DEPLOY_ROOTFS_DIR}/bin/osal_qnx_test
 [uid=0 gid=0 perms=755] /bin/slmctl=${DEPLOY_ROOTFS_DIR}/bin/slmctl
 [uid=0 gid=0 perms=755] /bin/boottime=${DEPLOY_ROOTFS_DIR}/bin/boottime
 [uid=0 gid=0 perms=755] /bin/hrut_ddr_ecc=${DEPLOY_ROOTFS_DIR}/bin/hrut_ddr_ecc
@@ -18,13 +16,12 @@
 [uid=0 gid=0 perms=644] /bin/userlist.txt=${DEPLOY_ROOTFS_DIR}/bin/userlist.txt
 [uid=0 gid=0 perms=755] /bin/ota_tool=${DEPLOY_ROOTFS_DIR}/bin/ota_tool
 [uid=0 gid=0 perms=755] /bin/getfacl=${DEPLOY_ROOTFS_DIR}/bin/getfacl
-[uid=0 gid=0 perms=755] /bin/bash=${DEPLOY_ROOTFS_DIR}/bin/bash
 [uid=0 gid=0 perms=755] /bin/i2cdump=${DEPLOY_ROOTFS_DIR}/bin/i2cdump
 [uid=0 gid=0 perms=755] /bin/memtester=${DEPLOY_ROOTFS_DIR}/bin/memtester
 [uid=0 gid=0 perms=755] /bin/login=${DEPLOY_ROOTFS_DIR}/bin/login
 [uid=0 gid=0 perms=755] /bin/renice=${QNX_TARGET}/aarch64le/usr/bin/renice
 [uid=0 gid=0 perms=755] /bin/hobot-log=${DEPLOY_ROOTFS_DIR}/bin/hobot-log
-[uid=0 gid=0 perms=755] /bin/timestamp=${QNX_TARGET}/aarch64le/usr/bin/timestamp
+[uid=0 gid=0 perms=755] /bin/timestamp=${DEPLOY_ROOTFS_DIR}/bin/timestamp
 [uid=0 gid=0 perms=755] /bin/hrut_ipfull=${DEPLOY_ROOTFS_DIR}/bin/hrut_ipfull
 [uid=0 gid=0 perms=755] /bin/hrut_boardid=${DEPLOY_ROOTFS_DIR}/bin/hrut_boardid
 [uid=0 gid=0 perms=755] /bin/hrut_remoteproc_timesync=${DEPLOY_ROOTFS_DIR}/bin/hrut_remoteproc_timesync
@@ -33,13 +30,10 @@
 [uid=0 gid=0 perms=755] /bin/defaultip.sh=${DEPLOY_ROOTFS_DIR}/bin/defaultip.sh
 [uid=0 gid=0 perms=755] /bin/i2ctransfer=${DEPLOY_ROOTFS_DIR}/bin/i2ctransfer
 [uid=0 gid=0 perms=755] /bin/wdtkick=${DEPLOY_ROOTFS_DIR}/bin/wdtkick
-[uid=0 gid=0 perms=755] /bin/low_memory_monitor.sh=${DEPLOY_ROOTFS_DIR}/bin/low_memory_monitor.sh
 [uid=0 gid=0 perms=755] /bin/low_memory_handle.sh=${DEPLOY_ROOTFS_DIR}/bin/low_memory_handle.sh
-[uid=0 gid=0 perms=755] /bin/proc_count_monitor.sh=${DEPLOY_ROOTFS_DIR}/bin/proc_count_monitor.sh
 [uid=0 gid=0 perms=755] /bin/hrut_ddr=${DEPLOY_ROOTFS_DIR}/bin/hrut_ddr
 [uid=0 gid=0 perms=755] /bin/hrut_remoteproc_log=${DEPLOY_ROOTFS_DIR}/bin/hrut_remoteproc_log
 [uid=0 gid=0 perms=755] /bin/hobot-log-start=${DEPLOY_ROOTFS_DIR}/bin/hobot-log-start
-[uid=0 gid=0 perms=755] /bin/dhcpcd-run-hooks=${DEPLOY_ROOTFS_DIR}/bin/dhcpcd-run-hooks
 [uid=0 gid=0 perms=755] /bin/hrut_socuid=${DEPLOY_ROOTFS_DIR}/bin/hrut_socuid
 [uid=0 gid=0 perms=755] /bin/irq_stat=${DEPLOY_ROOTFS_DIR}/bin/irq_stat
 [uid=0 gid=0 perms=755] /bin/hrut_mac=${DEPLOY_ROOTFS_DIR}/bin/hrut_mac
@@ -48,15 +42,12 @@
 [uid=0 gid=0 perms=755] /bin/mem-dumper=${DEPLOY_ROOTFS_DIR}/bin/mem-dumper
 [uid=0 gid=0 perms=755] /bin/i2ctool=${DEPLOY_ROOTFS_DIR}/bin/i2ctool
 [uid=0 gid=0 perms=755] /bin/i2cset=${DEPLOY_ROOTFS_DIR}/bin/i2cset
-[uid=0 gid=0 perms=755] /bin/tftp_client=${DEPLOY_ROOTFS_DIR}/bin/tftp_client
-[uid=0 gid=0 perms=755] /bin/hogs=${DEPLOY_ROOTFS_DIR}/bin/hogs
+[uid=0 gid=0 perms=755] /bin/hogs=${QNX_TARGET}/aarch64le/usr/bin/hogs
 [uid=0 gid=0 perms=755] /bin/hobot-init-hb_hsm_log_server.sh=${DEPLOY_ROOTFS_DIR}/bin/hobot-init-hb_hsm_log_server.sh
 [uid=0 gid=0 perms=755] /bin/valgrind-listener=${DEPLOY_ROOTFS_DIR}/bin/valgrind-listener
 [uid=0 gid=0 perms=755] /bin/valgrind=${DEPLOY_ROOTFS_DIR}/bin/valgrind
 [uid=0 gid=0 perms=755] /bin/hsm_log=${DEPLOY_ROOTFS_DIR}/bin/hsm_log
 [uid=0 gid=0 perms=755] /bin/optee_log=${DEPLOY_ROOTFS_DIR}/bin/optee_log
-[uid=0 gid=0 perms=755] /bin/phc_ctl=${DEPLOY_ROOTFS_DIR}/bin/phc_ctl
-[uid=0 gid=0 perms=755] /bin/eth_pps_conf=${DEPLOY_ROOTFS_DIR}/bin/eth_pps_conf
 [uid=0 gid=0 perms=755] /bin/hrut_somstatus=${DEPLOY_ROOTFS_DIR}/bin/hrut_somstatus
 [uid=0 gid=0 perms=755] /bin/hobot-qnx-kdump=${DEPLOY_ROOTFS_DIR}/bin/hobot-qnx-kdump
 [type=link] /lib/libgtest.so=libnewgtest.so
@@ -99,7 +90,7 @@
 [type=link] /lib/libhpatchz.so=libhpatchz.so.1
 [uid=0 gid=0 perms=644] /lib/chagall.bin=${DEPLOY_ROOTFS_DIR}/lib/chagall.bin
 [type=link] /lib/libsecure_storage.so=libsecure_storage.so.1
-[uid=0 gid=0 perms=755] /lib/optee_armtz/b689f2a7-8adf-477a-9f99-32e90c0ad0a2.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta
+[uid=0 gid=0 perms=755] /lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta
 [uid=0 gid=0 perms=755] /lib/optee_armtz/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta
 [uid=0 gid=0 perms=755] /lib/optee_armtz/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta
 [uid=0 gid=0 perms=755] /lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta
@@ -149,9 +140,10 @@
 [type=link] /lib/libmultimedia.so=libmultimedia.so.1
 [uid=0 gid=0 perms=644] /lib/libisp_algo.so.1=${DEPLOY_ROOTFS_DIR}/lib/libisp_algo.so.1
 [uid=0 gid=0 perms=644] /lib/libptpclock.so.1=${DEPLOY_ROOTFS_DIR}/lib/libptpclock.so.1
+[uid=0 gid=0 perms=644] /lib/librtcclock.so.1=${DEPLOY_ROOTFS_DIR}/lib/librtcclock.so.1
 [uid=0 gid=0 perms=644] /lib/libof.so.1=${DEPLOY_ROOTFS_DIR}/lib/libof.so.1
 [type=link] /lib/libidu.so=libidu.so.1
-[type=link] /lib/libptpclock.so=libptpclock.so.1
+[type=link] /lib/librtcclock.so=librtcclock.so.1
 [type=link] /lib/libalog.so=libalog.so.1
 [uid=0 gid=0 perms=644] /lib/libidu.so.1=${DEPLOY_ROOTFS_DIR}/lib/libidu.so.1
 [uid=0 gid=0 perms=644] /lib/libmdma_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libmdma_stl.so.1
@@ -162,7 +154,6 @@
 [uid=0 gid=0 perms=644] /lib/libmax9295.so.1=${DEPLOY_ROOTFS_DIR}/lib/libmax9295.so.1
 [type=link] /lib/libcamera.so=libcamera.so.1
 [uid=0 gid=0 perms=644] /lib/libvpf.so.1=${DEPLOY_ROOTFS_DIR}/lib/libvpf.so.1
-[uid=0 gid=0 perms=644] /lib/libmemcpy.so=${DEPLOY_ROOTFS_DIR}/lib/libmemcpy.so
 [type=link] /lib/libautosense.so=libautosense.so.1
 [uid=0 gid=0 perms=644] /lib/libglobaltime.so.1=${DEPLOY_ROOTFS_DIR}/lib/libglobaltime.so.1
 [type=link] /lib/libswscale.so=libswscale.so.6
@@ -189,7 +180,6 @@
 [uid=0 gid=0 perms=644] /lib/libarmce.so.1=${DEPLOY_ROOTFS_DIR}/lib/libarmce.so.1
 [uid=0 gid=0 perms=644] /lib/libavdevice.so.59=${DEPLOY_ROOTFS_DIR}/lib/libavdevice.so.59
 [uid=0 gid=0 perms=644] /lib/libsecure_storage.so.1=${DEPLOY_ROOTFS_DIR}/lib/libsecure_storage.so.1
-[uid=0 gid=0 perms=644] /lib/libeventfd.so.1=${DEPLOY_ROOTFS_DIR}/lib/libeventfd.so.1
 [type=link] /lib/libvdsp_stl.so.1=libvdsp_stl.so
 [type=link] /lib/libisp_algo.so=libisp_algo.so.1
 [type=link] /lib/libcamsys.so=libcamsys.so.1
@@ -214,7 +204,6 @@
 [uid=0 gid=0 perms=644] /lib/libion-client.so=${DEPLOY_ROOTFS_DIR}/lib/libion-client.so
 [type=link] /lib/libmiscfs.so=libmiscfs.so.1
 [type=link] /lib/libavutil.so=libavutil.so.57
-[uid=0 gid=0 perms=755] /lib/mods-realtek.so=${DEPLOY_ROOTFS_DIR}/lib/mods-realtek.so
 [uid=0 gid=0 perms=644] /lib/libbpu_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libbpu_stl.so.1
 [type=link] /lib/libi2c.so=libi2c.so.0
 [uid=0 gid=0 perms=644] /lib/libswresample.so.4=${DEPLOY_ROOTFS_DIR}/lib/libswresample.so.4
@@ -385,7 +374,6 @@
 [uid=0 gid=0 perms=755] /sbin/watchdog=${DEPLOY_ROOTFS_DIR}/sbin/watchdog
 [uid=0 gid=0 perms=755] /sbin/bpu=${DEPLOY_ROOTFS_DIR}/sbin/bpu
 [uid=0 gid=0 perms=644] /lib/firmware/bpu_apm.bin=${DEPLOY_ROOTFS_DIR}/lib/firmware/bpu_apm.bin
-[uid=0 gid=0 perms=755] /sbin/io-usb-otg=${DEPLOY_ROOTFS_DIR}/sbin/io-usb-otg
 [uid=0 gid=0 perms=755] /sbin/route=${DEPLOY_ROOTFS_DIR}/sbin/route
 [uid=0 gid=0 perms=755] /sbin/stl_service=${DEPLOY_ROOTFS_DIR}/sbin/stl_service
 #[uid=0 gid=0 perms=755] /sbin/spixchng=${DEPLOY_ROOTFS_DIR}/sbin/spixchng
@@ -395,7 +383,6 @@
 [uid=0 gid=0 perms=755] /sbin/i2c-j6=${DEPLOY_ROOTFS_DIR}/sbin/i2c-j6
 [uid=0 gid=0 perms=755] /sbin/global_time=${DEPLOY_ROOTFS_DIR}/sbin/global_time
 [uid=0 gid=0 perms=755] /sbin/provision_tool=${DEPLOY_ROOTFS_DIR}/sbin/provision_tool
-[uid=0 gid=0 perms=755] /sbin/pci-server=${DEPLOY_ROOTFS_DIR}/sbin/pci-server
 [uid=0 gid=0 perms=755] /sbin/hb_st_server=${DEPLOY_ROOTFS_DIR}/sbin/hb_st_server
 [uid=0 gid=0 perms=755] /sbin/hb_mem_mgr=${DEPLOY_ROOTFS_DIR}/sbin/hb_mem_mgr
 [uid=0 gid=0 perms=755] /sbin/hobot_litemmu=${DEPLOY_ROOTFS_DIR}/sbin/hobot_litemmu
@@ -404,7 +391,6 @@
 [uid=0 gid=0 perms=755] /sbin/tee-supplicant-emu-rpmb=${DEPLOY_ROOTFS_DIR}/sbin/tee-supplicant-emu-rpmb
 [uid=0 gid=0 perms=755] /sbin/bl31_log=${DEPLOY_ROOTFS_DIR}/sbin/bl31_log
 [uid=0 gid=0 perms=755] /sbin/ddr_version=${DEPLOY_ROOTFS_DIR}/sbin/ddr_version
-[uid=0 gid=0 perms=755] /sbin/usb=${DEPLOY_ROOTFS_DIR}/sbin/usb
 [uid=0 gid=0 perms=755] /sbin/videosys=${DEPLOY_ROOTFS_DIR}/sbin/videosys
 [uid=0 gid=0 perms=755] /sbin/boardinfo=${DEPLOY_ROOTFS_DIR}/sbin/boardinfo
 [uid=0 gid=0 perms=755] /sbin/scmi=${DEPLOY_ROOTFS_DIR}/sbin/scmi
@@ -441,7 +427,6 @@
 [type=link] /sbin/poweroff=hb_reboot
 [uid=0 gid=0 perms=755] /sbin/io-sock=${DEPLOY_ROOTFS_DIR}/sbin/io-sock
 [uid=0 gid=0 perms=755] /sbin/ping=${DEPLOY_ROOTFS_DIR}/sbin/ping
-[uid=0 gid=0 perms=755] /sbin/dhcpcd=${DEPLOY_ROOTFS_DIR}/sbin/dhcpcd
 [uid=0 gid=0 perms=755] /sbin/reboot_ipc=${DEPLOY_ROOTFS_DIR}/sbin/reboot_ipc
 [type=link] /sbin/reboot=hb_reboot
 [uid=0 gid=0 perms=755] /sbin/devb-sdmmc-hobotj6x=${DEPLOY_ROOTFS_DIR}/sbin/devb-sdmmc-hobotj6x
@@ -452,6 +437,7 @@
 [uid=0 gid=0 perms=755] /sbin/optee=${DEPLOY_ROOTFS_DIR}/sbin/optee
 [uid=0 gid=0 perms=755] /sbin/sversion=${DEPLOY_ROOTFS_DIR}/sbin/sversion
 #[uid=0 gid=0 perms=755] /sbin/smmuman=${DEPLOY_ROOTFS_DIR}/sbin/smmuman
+[uid=0 gid=0 perms=755] /sbin/pwr_mgmt=${DEPLOY_ROOTFS_DIR}/sbin/pwr_mgmt
 [uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_a2b_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/other_a2b_cmd
 [uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_b2a_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/other_b2a_cmd
 #[uid=0 gid=0 perms=755] /usr/hobot/share/ota/hsm_m2b_cmd=${DEPLOY_ROOTFS_DIR}/usr/hobot/share/ota/hsm_m2b_cmd
@@ -491,7 +477,6 @@
 [uid=0 gid=0 perms=755] /usr/sbin/arp=${DEPLOY_ROOTFS_DIR}/usr/sbin/arp
 [uid=0 gid=0 perms=755] /usr/sbin/fs-nfs3=${DEPLOY_ROOTFS_DIR}/usr/sbin/fs-nfs3
 [uid=0 gid=0 perms=755] /usr/sbin/ndp=${DEPLOY_ROOTFS_DIR}/usr/sbin/ndp
-[uid=0 gid=0 perms=755] /usr/sbin/pci-tool=${DEPLOY_ROOTFS_DIR}/usr/sbin/pci-tool
 [uid=0 gid=0 perms=755] /usr/sbin/devinfo=${DEPLOY_ROOTFS_DIR}/usr/sbin/devinfo
 #[uid=0 gid=0 perms=644] /usr/lib/libscreen.so.1=${DEPLOY_ROOTFS_DIR}/usr/lib/libscreen.so.1
 #[uid=0 gid=0 perms=644] /usr/lib/libswblit.so=${DEPLOY_ROOTFS_DIR}/usr/lib/libswblit.so
@@ -513,6 +498,7 @@
 [uid=0 gid=0 perms=644] /lib/libboardinfo.so.1=${DEPLOY_ROOTFS_DIR}/lib/libboardinfo.so.1
 [uid=0 gid=0 perms=755] /bin/hobot-log-rename.py=${DEPLOY_ROOTFS_DIR}/bin/hobot-log-rename.py
 [uid=0 gid=0 perms=755] /bin/hobot-optee-reefs-reinit.sh=${DEPLOY_ROOTFS_DIR}/bin/hobot-optee-reefs-reinit.sh
+[uid=0 gid=0 perms=755] /bin/provision.sh=${DEPLOY_ROOTFS_DIR}/bin/provision.sh
 [uid=0 gid=0 perms=755] /bin/hrut_log_utils=${DEPLOY_ROOTFS_DIR}/bin/hrut_log_utils
 [type=link] /usr/bin/python3=python3.11
 [uid=0 gid=0 perms=755] /usr/bin/python3.11=${DEPLOY_ROOTFS_DIR}/usr/bin/python3.11
@@ -1455,3 +1441,7 @@
 [uid=0 gid=0 perms=644] /usr/lib/python3.11/fractions.py=${DEPLOY_ROOTFS_DIR}/usr/lib/python3.11/fractions.py
 [uid=0 gid=0 perms=644] /lib/libdevc_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libdevc_stl.so.1
 [uid=0 gid=0 perms=644] /lib/libtxser-adapter.so.1=${DEPLOY_ROOTFS_DIR}/lib/libtxser-adapter.so.1
+[uid=0 gid=0 perms=644] /lib/libpwr_mgmt.so.1=${DEPLOY_ROOTFS_DIR}/lib/libpwr_mgmt.so.1
+[type=link] /lib/libpwr_mgmt.so=libpwr_mgmt.so.1
+[uid=0 gid=0 perms=644] /lib/libdynamic_debug.so.1=${DEPLOY_ROOTFS_DIR}/lib/libdynamic_debug.so.1
+[type=link] /lib/libdynamic_debug.so=libdynamic_debug.so.1

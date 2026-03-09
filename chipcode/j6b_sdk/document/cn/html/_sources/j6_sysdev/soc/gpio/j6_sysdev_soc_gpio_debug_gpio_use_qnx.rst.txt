@@ -72,7 +72,8 @@ direction
 value
 ^^^^^^^^
 
-当设置dir为in时，value表示输入的值（0-低，1-高）。
+当设置dir为in时，返回值表示输入的值（0-低，1-高）。
+当设置dir为out时，value表示输入的值（0-低，1-高）。
 
 mode
 ^^^^^^^^
@@ -108,7 +109,13 @@ mode
 .. code:: shell
 
    root@hobot:/userdata# cat /sys/kernel/debug/gpio/request
-   gpio[503] request, Dir:[in], value:[0], irq:[enable], mode:[IRQF_TRIGGER_FALLING]
+
+以下示例为申请的GPIO存在时的打印
+
+.. code:: shell
+
+      root@hobot:/userdata# cat /sys/kernel/debug/gpio/request
+      gpio[503] request, Dir:[in], value:[0], irq:[enable], mode:[IRQF_TRIGGER_FALLING]
 
 
 GPIO测试工具
@@ -125,67 +132,20 @@ use gpio_debug查看gpio_debug的使用说明：
 
    root@hobot:/userdata# use gpio_debug
    GPIO Driver Debug App
-
-   Syntax
-   gpio_debug -l <name>|-g <gpio_num> [<direction> <value>]
-
-   Options:
-      -l:
-         name: peri0|peri1|camsys|video
-      -g:
-         gpio_num: GPIO number
-         direction: 0 (output), 1 (input) 2 (interrupt)
-         dinput/output:
-               value: 0 (low), 1 (high)
-         interrupt:
-               value: 1 (RISING), 2 (FALLING), 3 (both), 4 (HIGH), 8 (LOW)
-
-   Examples:
-      list:       ./gpio_debug -l peri0
-      read:       ./gpio_debug -g 503
-      write:      ./gpio_debug -g 503 0 0
-      interrupt:  ./gpio_debug -g 503 2 2 &
+   ...
 
 
 打印gpio的属性
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+示例
 
 .. code:: shell
 
    root@hobot:/userdata# gpio_debug -l peri0
    Num:[480], Group:[peri0], mux:[0x3], cfg:[0x32](lo), Dir:[out], value:[1]
    Num:[481], Group:[peri0], mux:[0x3], cfg:[0x32](lo), Dir:[in], value:[0], irq:[disable]
-   Num:[482], Group:[peri0], mux:[0x0], cfg:[0x58](hi)
-   Num:[483], Group:[peri0], mux:[0x0], cfg:[0x58](hi)
-   Num:[484], Group:[peri0], mux:[0x0], cfg:[0x58](hi)
-   Num:[485], Group:[peri0], mux:[0x0], cfg:[0x58](hi)
-   Num:[486], Group:[peri0], mux:[0x0], cfg:[0x58](hi)
-   Num:[487], Group:[peri0], mux:[0x0], cfg:[0x58](hi)
-   Num:[488], Group:[peri0], mux:[0x0], cfg:[0x58](hi)
-   Num:[489], Group:[peri0], mux:[0x0], cfg:[0x58](hi)
-   Num:[490], Group:[peri0], mux:[0x0], cfg:[0x58](hi)
-   Num:[491], Group:[peri0], mux:[0x0], cfg:[0x58](hi)
-   Num:[492], Group:[peri0], mux:[0x0], cfg:[0x18]()
-   Num:[493], Group:[peri0], mux:[0x3], cfg:[0x50](hi), Dir:[in], value:[0], irq:[disable]
-   Num:[494], Group:[peri0], mux:[0x0], cfg:[0x50](hi)
-   Num:[495], Group:[peri0], mux:[0x0], cfg:[0x32](lo)
-   Num:[496], Group:[peri0], mux:[0x0], cfg:[0x32](lo)
-   Num:[497], Group:[peri0], mux:[0x0], cfg:[0x40](hi)
-   Num:[498], Group:[peri0], mux:[0x0], cfg:[0x40](hi)
-   Num:[499], Group:[peri0], mux:[0x0], cfg:[0x40](hi)
-   Num:[500], Group:[peri0], mux:[0x0], cfg:[0x50](hi)
-   Num:[501], Group:[peri0], mux:[0x0], cfg:[0x40](hi)
-   Num:[502], Group:[peri0], mux:[0x0], cfg:[0x40](hi)
-   Num:[503], Group:[peri0], mux:[0x0], cfg:[0x40](hi)
-   Num:[504], Group:[peri0], mux:[0x0], cfg:[0x40](hi)
-   Num:[505], Group:[peri0], mux:[0x0], cfg:[0x50](hi)
-   Num:[506], Group:[peri0], mux:[0x0], cfg:[0x40](hi)
-   Num:[507], Group:[peri0], mux:[0x3], cfg:[0x32](lo), Dir:[in], value:[0], irq:[enable], mode:[both]
-   Num:[508], Group:[peri0], mux:[0x3], cfg:[0x32](lo), Dir:[in], value:[0], irq:[disable]
-   Num:[509], Group:[peri0], mux:[0x3], cfg:[0x32](lo), Dir:[in], value:[0], irq:[disable]
-   Num:[510], Group:[peri0], mux:[0x3], cfg:[0x32](lo), Dir:[in], value:[0], irq:[disable]
-   Num:[511], Group:[peri0], mux:[0x0], cfg:[0x32](lo)
-
+   ...
 
 **mux**
 

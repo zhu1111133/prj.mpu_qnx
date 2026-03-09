@@ -38,6 +38,7 @@ obj-y	+= j6b_board.o
 obj-y	+= j6b_fdt_setup.o
 obj-y	+= j6b_boot_info.o
 obj-y   += hb_memdump.o
+obj-y   += hobot_mmap.o
 endif
 
 ifdef CONFIG_HB_SEC_ENHANCE

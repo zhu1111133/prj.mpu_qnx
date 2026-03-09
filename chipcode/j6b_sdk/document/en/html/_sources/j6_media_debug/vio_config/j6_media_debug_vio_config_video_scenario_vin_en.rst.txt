@@ -9,9 +9,7 @@ This chapter provides a detailed introduction to the JSON configuration used by 
 
 Overview 
 --------------------------------
-The J6X platform has restructured the camera library to some extent and encapsulated support for the JSON configuration method used in the original VAPI. 
-
-.. The function :ref:`hb_cam_init <hb_cam_init>` remains available:
+The J6X platform has restructured the camera library to some extent and encapsulated support for the JSON configuration method used in the original VAPI. The function :ref:`hb_cam_init <hb_cam_init>` remains available:
 
 .. code:: c
 
@@ -56,7 +54,7 @@ Basic Structure: The main design inherits from J5 but with some modifications:
 
     |image4|
 
-Configuration File Structure: All the main configuration supports direct text `{}` configurations or specifying a ``.json path`` .
+Configuration File Structure: All the main configuration supports direct text `{}` configurations or specifying a `.json` path.
 
 .. code:: JSON
 
@@ -266,7 +264,7 @@ Camera Configuration
                 "CAM_DEBUG_LEVEL": "0",         // DEBUG feature configuration: numeric, use bitwise switches (0 - disabled, 1 - enabled), default value 1.
                 "CAM_DIAG_DISABLE": "0",        // Diagnostic disable switch: numeric, similar to diag_disable configuration.
                 "CAM_DIAG_DEBUG": "0",          // Diagnostic log level (within diag): numeric, enables or disables diagnostic logging.
-                "CAM_DIAG_REPORT": "0",         // Diagnostic report mode: numeric. Default as 0 - no send but callback, 1 - send and callback, 2 - no send and no callback, 3 - send and callback.
+                "CAM_DIAG_REPORT": "0",         // Diagnostic report mode: numeric. Default as 0 - no send but callback, 1 - send and callback, 2 - no send and no callback, 3 - send and no callback.
                 "CAM_CONFIG_NOCHECK": "0",      // Skip configuration content check: boolean.
                 "CAM_MODULE_NOCHECK": "0",      // Skip so library match check: boolean.
                 "CAM_CALVER_NOCHECK": "0",      // Skip effect library version match check: boolean.
@@ -365,7 +363,7 @@ In the general configuration settings, the values can be entered in both decimal
 
     "gpio_enable": 15,
 
-also
+It can also be configured as:
 
 .. code:: json
 
@@ -426,7 +424,7 @@ To accommodate a wider range of scenarios, new configuration options have been a
             "enable": 1,                 // 1 - enable, 0 - disable (ignored in operation. If 0, the following settings are ignored)
             "phy": 0,                    // PHY mode: 0 - DPHY, 1 - CPHY
             "lane": 4,                   // DPHY in 4-lane mode
-            "datatype": "0x2c",          // MIPI data type: 0x2C-RAW12 (more types detailed below)
+            "datatype": "0x2c",          // MIPI data type: 0x2C-RAW12
             "mclk": 24,                  // SENSOR_MCLK output: 24 - ignored ( useless on J6X, not necessary to configure)
             "mipiclk": 4800,             // Total MIPI transmission rate (all lanes): 4800Mbps -> per lane rate is mipiclk/lane
             "fps": 30,                   // Frames per second (for IPI configuration)
@@ -453,7 +451,7 @@ To accommodate a wider range of scenarios, new configuration options have been a
         "dev": {
             "enable": 1,                 // 0 - disable, 1 - enable TX0, 2 - enable TX1
             "lane": 4,                   // DPHY in 4-lane mode
-            "datatype": "0x2c",          // MIPI data type: 0x2C-RAW12 (more types detailed below)
+            "datatype": "0x2c",          // MIPI data type: 0x2C-RAW12
             "mclk": 24,                  // SENSOR_MCLK output: 24 - ignored (useless on J6X, not necessary to configure)
             "mipiclk": 4800,             // Total MIPI transmission rate (all lanes): 4800Mbps -> per lane rate is mipiclk/lane
             "fps": 30,                   // Frames per second (for IPI configuration)
@@ -626,23 +624,19 @@ Single-channel 4K ovx8d configuration:``case_evm_plus/1V_OVX8D_RX0/hb_j6dev.json
 Camera Support List
 ------------------------------
 
-See :ref:`supported modules list <hb_cam_list>`。
+See :ref:`Module list <hb_cam_list>`。
 
 
 Appendix
 ------------------------------
 
-For reference on VPS-related configuration file parameters on J6X, see :ref:`VPM config description <vps_config_description>`.
+For reference on VPS-related configuration file parameters on J6X, see  :doc:`VPM Configuration <./j6_media_debug_vio_config_video_scenario_vpm_en>`.
 
 .. |image1| image:: media_en/image2.png
-   :width: 6.69167in
-   :height: 3.13403in
+
 .. |image2| image:: media_en/image3.png
-   :width: 6.69167in
-   :height: 3.21944in
+
 .. |image3| image:: media_en/image4.png
-   :width: 11.50394in
-   :height: 7.74in
+
 .. |image4| image:: media_en/image5.png
-   :width: 11.50394in
-   :height: 6.559in
+

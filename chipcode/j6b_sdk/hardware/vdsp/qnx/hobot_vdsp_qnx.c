@@ -26,6 +26,8 @@
 
 #define VDSP_RM_ATTR_MAX_MSG_SIZE  (4120)
 
+#define VDSP_THREAD_STACK_SIZE (32 * 1024)
+
 #if defined pr_fmt
 #undef pr_fmt
 #define pr_fmt(fmt) "%s:%d " fmt, __func__, __LINE__
@@ -471,7 +473,7 @@ static int32_t vdsp_cdev_ioctl(
 	arg = stack_buf;
 	memcpy(arg, (void *)_DEVCTL_DATA(msg->i), msg->i.nbytes);
 	iofunc_attr_unlock(&vdsp_dev->attr_base);
-	retval = vdsp_fops_get(ocb)->unlocked_ioctl(&ocb_data->filp, msg->i.dcmd, arg);
+	retval = vdsp_fops_get(ocb)->unlocked_ioctl(&ocb_data->filp, msg->i.dcmd, (long unsigned int)arg);
 	iofunc_attr_lock(&vdsp_dev->attr_base);
 	if (retval < 0) {
 		return -retval;
@@ -513,6 +515,7 @@ static int32_t vdsp_dev_init(struct vdsp_dev *vdsp_dev)
 	char dev_name[16];
 	char dev_path[64];
 	thread_pool_attr_t pool_attr;
+	pthread_attr_t pattr;
 
 	(void)snprintf(dev_name, sizeof(dev_name), "vdsp%d", vdsp_dev->id);
 
@@ -566,6 +569,10 @@ static int32_t vdsp_dev_init(struct vdsp_dev *vdsp_dev)
 	pool_attr.increment = 1;
 	pool_attr.maximum = 50;
 	pool_attr.tid_name = "vdsp_rm_pool";
+	pool_attr.attr = &pattr;
+
+	pthread_attr_init(pool_attr.attr);
+	pthread_attr_setstacksize(pool_attr.attr, VDSP_THREAD_STACK_SIZE);
 
 	/* allocate a thread pool handle */
 	if ((vdsp_dev->tpp = thread_pool_create(&pool_attr, POOL_FLAG_USE_SELF)) == NULL) {

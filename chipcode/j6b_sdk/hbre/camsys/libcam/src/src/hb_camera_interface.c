@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -263,11 +264,11 @@ int32_t hbn_camera_destroy(camera_handle_t cam_fd)
 		cam_dbg("default : status\n");
 		break;
 	}
-	/* sensor lib post process */
-	camera_module_lib_post(&hcam->sensor_lib);
 	/* calib lib post process */
 	if (camera_sensor_config_calib_lname(hcam) != NULL)
 		camera_module_lib_post(&hcam->calib_lib);
+	/* sensor lib post process */
+	camera_module_lib_post(&hcam->sensor_lib);
 	/* show done */
 	cam_dbg("destroy %d: %s\n", hcam->head.id, hcam->cam_config.name);
 	camera_debug_hcall_rto(hcam, "destroy");
@@ -1545,7 +1546,7 @@ static void *camera_config_init_cam_func(void *arg)
 	cam_cfg = icam->cam_cfg;
 	gcfg = icam->gcfg;
 
-	snprintf(tname, sizeof(tname), "init:sen%d", camera_index);
+	(void)snprintf(tname, sizeof(tname), "init:sen%d", camera_index);
 	camera_prctl_setname(tname);
 
 	start_us = camera_sys_gettime_us();
@@ -1734,7 +1735,7 @@ static void *camera_config_init_des_func(void *arg)
 	des_cfg = ides->des_cfg;
 	gcfg = ides->gcfg;
 
-	snprintf(tname, sizeof(tname), "init:des%d", deserial_index);
+	(void)snprintf(tname, sizeof(tname), "init:des%d", deserial_index);
 	camera_prctl_setname(tname);
 	start_us = camera_sys_gettime_us();
 	cam_info("thread %s work\n", tname);
@@ -1916,7 +1917,7 @@ static void *camera_config_init_txs_func(void *arg)
 	txs_cfg = itxs->txs_cfg;
 	byp = itxs->byp;
 
-	snprintf(tname, sizeof(tname), "init:txs%d", txser_index);
+	(void)snprintf(tname, sizeof(tname), "init:txs%d", txser_index);
 	camera_prctl_setname(tname);
 
 	start_us = camera_sys_gettime_us();
@@ -1960,16 +1961,20 @@ static void *camera_config_init_txs_func(void *arg)
 				if (itxs->cam_vin_attached[i] == NULL) {
 					cam_attached_done |= ((uint32_t)0x1U << (uint32_t)i);
 				} else if (*itxs->cam_vin_attached[i] < 0) {
-					cam_err("init attach txser %d for csi %d camera error\n",
-						txser_index, i);
-					while (i > 0) {
-						i--;
-						if (itxs->vtx_hdl[i] > 0L)
-							//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
-							hbn_txser_detach_from_vin(itxs->txs_hdl, i);
+					if (itxs->gcfg->partial_enable != 0U) {
+						cam_warn("init attach txser %d for csi %d camera partial bad\n", txser_index, i);
+					} else {
+						cam_err("init attach txser %d for csi %d camera error\n",
+							txser_index, i);
+						while (i > 0) {
+							i--;
+							if (itxs->vtx_hdl[i] > 0L)
+								//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
+								hbn_txser_detach_from_vin(itxs->txs_hdl, i);
+						}
+						ret = -HBN_STATUS_CAM_NOT_BINDED;
+						break;
 					}
-					ret = -HBN_STATUS_CAM_NOT_BINDED;
-					break;
 				} else if (*(itxs->cam_vin_attached[i]) > 0) {
 					cam_dbg("init attach txser %d for csi %d camera ready\n",
 						txser_index, i);
@@ -2051,7 +2056,8 @@ static int32_t camera_config_init_mul(camera_json_cfg_t *jcfg)
 	camera_json_attach_t *att = jcfg->attach;
 	camera_json_bypass_t *byp = jcfg->bypass;
 	camera_global_config_t *gcfg = &jcfg->gconfig;
-	int32_t deserial_index, deserial_link;
+	int32_t deserial_index;
+	uint32_t deserial_link;
 	uint32_t bad_mask = 0U, good_mask = 0U;
 
 	/* scan all camera */
@@ -2064,8 +2070,8 @@ static int32_t camera_config_init_mul(camera_json_cfg_t *jcfg)
 		icam->gcfg = gcfg;
 		deserial_index = att[i].deserial_index;
 		if (deserial_index >= 0) {
-			deserial_link = att[i].deserial_link;
-			icam->deserial_link = deserial_link;
+			deserial_link = (uint32_t)att[i].deserial_link;
+			icam->deserial_link = (int32_t)deserial_link;
 			ides = &init_des[deserial_index];
 			ides->link_exist[deserial_link] = 1;
 			icam->des_hdl_ready = &ides->des_hdl_ready;
@@ -2399,7 +2405,7 @@ static void *camera_config_deinit_cam_func(void *arg)
 	th = &icam->th;
 	camera_index = icam->camera_index;
 
-	snprintf(tname, sizeof(tname), "deinit:sen%d", camera_index);
+	(void)snprintf(tname, sizeof(tname), "deinit:sen%d", camera_index);
 	camera_prctl_setname(tname);
 
 	start_us = camera_sys_gettime_us();
@@ -2486,7 +2492,7 @@ static void *camera_config_deinit_des_func(void *arg)
 	deserial_index = ides->deserial_index;
 	gcfg = ides->gcfg;
 
-	snprintf(tname, sizeof(tname), "deinit:des%d", deserial_index);
+	(void)snprintf(tname, sizeof(tname), "deinit:des%d", deserial_index);
 	camera_prctl_setname(tname);
 
 	start_us = camera_sys_gettime_us();
@@ -2585,7 +2591,7 @@ static void *camera_config_deinit_txs_func(void *arg)
 	txser_index = itxs->txser_index;
 	byp = itxs->byp;
 
-	snprintf(tname, sizeof(tname), "deinit:txs%d", txser_index);
+	(void)snprintf(tname, sizeof(tname), "deinit:txs%d", txser_index);
 	camera_prctl_setname(tname);
 
 	start_us = camera_sys_gettime_us();
@@ -2643,7 +2649,8 @@ static void camera_config_deinit_mul(camera_handle_t *tcam, camera_json_attach_t
 	camera_init_des_info_t *ides;
 	camera_init_txs_info_t *itxs;
 	camera_init_th_info_t *th;
-	int32_t deserial_index, deserial_link;
+	int32_t deserial_index;
+	uint32_t deserial_link;
 
 	/* scan all camera */
 	for (i = 0; i < (int32_t)CAM_CONFIG_CAMERA_MAX; i++) {
@@ -2655,8 +2662,8 @@ static void camera_config_deinit_mul(camera_handle_t *tcam, camera_json_attach_t
 		icam->gcfg = gcfg;
 		deserial_index = att[i].deserial_index;
 		if (deserial_index >= 0) {
-			deserial_link = att[i].deserial_link;
-			icam->deserial_link = deserial_link;
+			deserial_link = (uint32_t)att[i].deserial_link;
+			icam->deserial_link = (int32_t)deserial_link;
 			ides = &init_des[deserial_index];
 			ides->link_exist[deserial_link] = 1;
 			icam->des_link_ready = &ides->link_ready[deserial_link];

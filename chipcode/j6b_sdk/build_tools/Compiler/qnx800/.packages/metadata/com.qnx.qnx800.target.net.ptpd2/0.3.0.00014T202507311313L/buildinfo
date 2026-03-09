@@ -1,0 +1,6 @@
+JOB_NAME=OSR-ptpd-git_br-qnx-sdp8-master_be-800
+BUILD_NUMBER=14
+CODE LOCATION=git@gitlab.rim.net:qnx/osr/ptpd.git
+
+CODE REVISION=a626a40fc38edf19e846870ddec2193479c1fdf9
+

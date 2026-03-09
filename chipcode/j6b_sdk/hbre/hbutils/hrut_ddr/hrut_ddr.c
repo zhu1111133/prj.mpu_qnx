@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
+ *                   All rights reserved.
+ ***/
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -82,7 +88,7 @@ static void usage()
 
     printf("   -t, --type     The type of monitoring range.    Supported\n");
     printf("                  values for type are(case-insensitive)\n");
-    printf("                  when multiple type specified, Enclose in quotation marks \n");
+    printf("                  when multiple types are specified, Enclose in quotation marks \n");
     #if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
     printf("                  e.g. -t \"mcu cpu\"\n");
     #endif
@@ -90,14 +96,16 @@ static void usage()
     printf("                  e.g. -t \"cpu bpu\"\n");
     #endif
     printf("                  If the types exceeds 1, a RoundRobin method is used.\n");
-    printf("                       For accuracy, set as less types as possible\n");
+    printf("                       For accuracy, set as few types as possible\n");
     printf("                  e.g. In the first period the mcu data is read, second period the cpu data is read. \n");
-    printf("                  The elapsed time get averaged, and each type result in one round put into one table \n");
+    printf("                  The elapsed time gets averaged, and each type result in one round put into one table \n");
     printf("                     ");
     for (int idx_type = 0; idx_type < TYPE_CNT; idx_type++) {
         printf("%s  ", g_ports_name[idx_type]);
+	#if (TYPE_CNT > 7)
         if ((idx_type + 1) % 8 == 0)
             printf("\n                   ");
+	#endif
     }
     printf("\n");
     printf("                  cpu        only monitor the throughput of CPU master range\n");
@@ -133,7 +141,7 @@ static void usage()
     printf("   -n, --number   The sampling period times for monitored range before copying to userspace. (0~%d] default: 100\n",
            MAX_RECORD_CNT);
     printf("                  !!!When in roundrobin mode, this is forcely set to 1\n");
-    printf("   -N, --over_all Over_all read times. i.e. Approximately how much tables you get in commands line\n");
+    printf("   -N, --over_all Overall read times. i.e. Approximately how much tables you get in commands line\n");
     printf("   -f, --filename the csv output filename\n");
     printf("   -r, --raw      Output raw data, hexadecimal format, without conversion. Decimal by default\n");
     printf("   -c, --csv      Output csv format data\n");
@@ -511,7 +519,7 @@ uint64_t raw_to_MB_s(const uint64_t num, const int use_bl2,
  * Note: The calculation involves converting raw data to actual data volume and considering the burst transfer characteristics of the data.
  *       The conversion factor of "30.518" is used to convert raw data to MB/s, which is derived from specific hardware characteristics and conversion requirements.
  */
-uint64_t raw_to_MB_s(const uint64_t num, const int burst_len,
+uint64_t raw_to_MB_s(const uint64_t num, const double burst_len,
                      const uint32_t usecs)
 {
     /* one raddr 512 bits. except mcu 256 bits*/
@@ -881,11 +889,25 @@ static void fprintf_monitor_data_fd(FILE *fd, uint64_t elapsed_us,
 				} else {
 					burst_len = wr_bl;
 				}
-				num_u64 = raw_to_MB_s(*p_u32, burst_len, g_in_cfg.sample.period);
+				#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+					if (i >= ports_cnt - PORTS_FIXED_CNT)
+						num_u64 = raw_to_MB_s(*(p_u32+1), 1, g_in_cfg.sample.period) / 2 ;/* fixed ports*/
+					else
+						num_u64 = raw_to_MB_s(*p_u32, burst_len, g_in_cfg.sample.period);
+				#else
+					num_u64 = raw_to_MB_s(*p_u32, burst_len, g_in_cfg.sample.period);
+				#endif
 				fprintf(fd, ",%lu", num_u64);
 			} else if (2 == j || 7 == j){
 				/* for rdata_tx_num and wdata_tx_num, burst len set to 2 */
-				num_u64 = raw_to_MB_s(*p_u32, RW_DATA_BL, g_in_cfg.sample.period);
+				#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+					if (i >= ports_cnt - PORTS_FIXED_CNT)
+						num_u64 = raw_to_MB_s(*p_u32, 1, g_in_cfg.sample.period) / 2; /* fixed ports*/
+					else
+						num_u64 = raw_to_MB_s(*p_u32, burst_len, g_in_cfg.sample.period);
+				#else
+					num_u64 = raw_to_MB_s(*p_u32, RW_DATA_BL, g_in_cfg.sample.period);
+				#endif
 				fprintf(fd, ",%lu", num_u64);
 			}
 			else

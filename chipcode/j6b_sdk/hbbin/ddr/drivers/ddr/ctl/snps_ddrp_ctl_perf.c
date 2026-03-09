@@ -45,6 +45,7 @@ static uint32_t ddrctl_perf_reg_offset[] = {
  	DDRCTL_SCHED4_OFFSET,
 #elif defined(CONFIG_SIGIB)
 	DDRCTL_ADDRMAP12_OFFSET,
+	DDRCTL_SCHED5_OFFSET,
 #endif
 };
 
@@ -120,6 +121,7 @@ static struct ddrctl_perf_para ddrctl_perf_reg_val_dual = {
 };
 
 #elif defined(CONFIG_SIGIB)
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static struct ddrctl_perf_para ddrctl_perf_reg_val_single = {
 	.schedtmg0 = {
 		.bits.pageclose_timer = 0,
@@ -139,13 +141,18 @@ static struct ddrctl_perf_para ddrctl_perf_reg_val_single = {
 		.bits.lpddr5_opt_act_timing = 1,
 		.bits.lpr_num_entries = 0x3f,
 		.bits.lpddr4_opt_act_timing = 1,
-		.bits.lpddr5_opt_act_timing = 1,
 	},
 	.addrmap12 = {
 		.bits.bank_hash_en = 1,
 	},
+	.sched5 = {
+		.bits.wrecc_cam_lowthresh = 0x4,
+		.bits.wrecc_cam_highthresh = 0x2,
+		.bits.dis_opt_loaded_wrecc_cam_fill_level = 0x0,
+		.bits.dis_opt_valid_wrecc_cam_fill_level = 0x0,
+	},
 };
-
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static struct ddrctl_perf_para ddrctl_perf_reg_val_dual = {
 	.schedtmg0 = {
 		.bits.pageclose_timer = 0,
@@ -165,10 +172,15 @@ static struct ddrctl_perf_para ddrctl_perf_reg_val_dual = {
 		.bits.lpddr5_opt_act_timing = 1,
 		.bits.lpr_num_entries = 0x3f,
 		.bits.lpddr4_opt_act_timing = 1,
-		.bits.lpddr5_opt_act_timing = 1,
 	},
 	.addrmap12 = {
 		.bits.bank_hash_en = 1,
+	},
+	.sched5 = {
+		.bits.wrecc_cam_lowthresh = 0x4,
+		.bits.wrecc_cam_highthresh = 0x2,
+		.bits.dis_opt_loaded_wrecc_cam_fill_level = 0x0,
+		.bits.dis_opt_valid_wrecc_cam_fill_level = 0x0,
 	},
 };
 #endif

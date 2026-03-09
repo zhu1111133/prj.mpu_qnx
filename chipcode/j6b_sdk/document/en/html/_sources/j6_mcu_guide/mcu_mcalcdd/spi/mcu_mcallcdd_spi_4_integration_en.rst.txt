@@ -6,7 +6,7 @@ EB Configurations
 
 
 
-The J6X SPI EB configuration only covers MCU SPI configuration (for J6B, spi2–spi3 are MCU SPI; only MCU SPI is included in EB configuration, i.e., EB spi0 → J6X spi2, and so on).
+The J6X SPI EB configuration only covers MCU SPI configuration (for J6B, SPI2–SPI3 are MCU SPI; only MCU SPI is included in EB configuration, i.e., EB SPI0 match J6B SPI2, and so on).
 
 SPI Page
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -34,7 +34,7 @@ DemEvent
 
 SpiDriver
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-* SpiMaxChannel, SpiMaxSequence, and SpiMaxJob indicate the largest channnel, the largest sequence and the largest job. Keep the default settings without changes.
+* SpiMaxChannel, SpiMaxSequence, and SpiMaxJob indicate the largest channel, the largest sequence and the largest job. Keep the default settings without changes.
 
 * Use the default configuration. As shown in the figure below:
 
@@ -103,13 +103,13 @@ SpiExternalDevice
 * SpiShiftClockIdleLevel: The initial level state of the SPI clock, CPOL (polarity)
 * SpiDataShiftEdge: The edge on which SPI shifts data, CPHA (phase)
 * SpiCsIdentifier: The CS used by SPI
-* SpiBaudrate: SpiBaudrate: Configure the baud rate used for Spi transmission. The SPI clock source is 200 MHz. The SPI frequency divider coefficient must be an even number. Therefore, the result of 200 MHz / [Target Baud Rate] needs to be an even number. If it is not an even number, the system will round down to the nearest achievable baud rate that meets the condition. For example, if 11M is configured, the actual baud rate set will be 10M.
+* SpiBaudrate: Configure the baud rate used for SPI transmission. The SPI default clock source is 200 MHz. The SPI frequency divider coefficient must be an even number. Therefore, the result of 200 MHz / [Target Baud Rate] needs to be an even number. If it is not an even number, the system will round down to the nearest achievable baud rate that meets the condition. For example, if 11M is configured, the actual baud rate set will be 10M. (The Spi module's reference clock frequency is: :ref:`Reference Clock Frequency <Clock Config>`)
 * SpiHwUnit: The index number of the hardware SPI mapped
 * SpiEnableCs: Whether changes to the CS configuration can be made (IP does not support this), not focused on
 * SpiCsToggleEnable: After transmitting one frame, the CS pin is pulled high. Only TRAILING mode is supported and LEADING mode is not supported
 * SpiCsPolarity: The default initial level of SPI CS (IP does not support configuration), not focused on
 * SpiCsSelection: SPI CS selection (IP does not support configuration), not focused on
-* SpiTimeClk2Cs (0 -> 0.0001): Spi CS interval (IP does not support configuration), non-configurable, hardware fixed to 1.5 clock cycles.
+* SpiTimeClk2Cs (0 -> 0.0001): SPI CS interval (IP does not support configuration), non-configurable, hardware fixed to 1.5 clock cycles.
 
 
 SpiChannel Page
@@ -277,25 +277,25 @@ IRQ
 +----------------------------------+-----------+-------------------+
 |        **ISR Function**          |  **IRQ**  | **Description**   |
 +----------------------------------+-----------+-------------------+
-|       Spi_IrqHandler_0           |   119     |    Spi0 Irq       |
+|       Spi_IrqHandler_0           |   119     |    SPI0 Irq       |
 +----------------------------------+-----------+-------------------+
-|       Spi_IrqHandler_1           |   120     |    Spi1 Irq       |
+|       Spi_IrqHandler_1           |   120     |    SPI1 Irq       |
 +----------------------------------+-----------+-------------------+
-|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   138     |   Pdma Core0 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   138     |   PDMA Core0 Irq  |
 +----------------------------------+-----------+-------------------+
-|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   139     |   Pdma Core1 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   139     |   PDMA Core1 Irq  |
 +----------------------------------+-----------+-------------------+
-|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   140     |   Pdma Core2 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   140     |   PDMA Core2 Irq  |
 +----------------------------------+-----------+-------------------+
-|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   141     |   Pdma Core3 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   141     |   PDMA Core3 Irq  |
 +----------------------------------+-----------+-------------------+
-|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   142     |   Pdma Core4 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   142     |   PDMA Core4 Irq  |
 +----------------------------------+-----------+-------------------+
 
 
-Spi interrupt non-DMA mode: Only the Spi interrupt needs to be added.
+SPI interrupt non-DMA mode: Only the SPI interrupt needs to be added.
 
-Spi interrupt DMA mode: Both the Spi interrupt and the Pdma interrupt need to be added.
+SPI interrupt DMA mode: Both the SPI interrupt and the PDMA interrupt need to be added.
 
 Dma_IrqHandler(MCU_PDMA_SPIx) :Process the DMA interrupt for SPI peripheral x (e.g., SPI0, SPI1)
 
@@ -306,7 +306,7 @@ Multicore support
 Restrictive Description
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* Core0 calls spi_init to complete all SPI initialization.
+* Core0 calls Spi_Init to complete all SPI initialization.
 
 * The same SPI IP cannot be used across cores. Different cores must use different SPI IPs.
 
@@ -324,11 +324,11 @@ PDMA Interrupt Core Binding Method
 PDMA Interrupt Number Allocation
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-* SPI dma transmission on Core0 uses pdmach0_isr
+* SPI DMA transmission on Core0 uses pdmach0_isr
 
-* SPI dma transmission on Core1 uses pdmach1_isr
+* SPI DMA transmission on Core1 uses pdmach1_isr
 
-* SPI dma transmission on Core2 uses pdmach2_isr
+* SPI DMA transmission on Core2 uses pdmach2_isr
 
 .. image:: media_en/spi_muticore.png
     :align: center
@@ -337,6 +337,9 @@ PDMA Interrupt Number Allocation
 
     For other peripherals (PWM, UART, etc.), DMA transmission by default uses pdmach0_isr.
 
+.. attention::
+
+    The J6B supports only two SPI IPs and a maximum of two cores. The example below uses three SPIs and three cores solely to illustrate multi-core configuration; in actual applications, adjustments can be made by analogy according to the limitations on the number of cores and SPIs.
 
 PDMA Interrupt Number Core Binding
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -348,11 +351,11 @@ Use the OS configuration tool to configure PDMA interrupt core binding, as shown
 
 Example:
 
-* core0 uses spi0 dma transmission
+* core0 uses SPI0 DMA transmission
 
-* core1 uses spi1 dma transmission
+* core1 uses SPI1 DMA transmission
 
-* core2 uses spi3 dma transmission
+* core2 uses SPI3 DMA transmission
 
 .. image:: media_en/spi_muticore2.png
     :align: center
@@ -387,11 +390,11 @@ In HorizonISR.c, implement the corresponding interrupt handler functions.
 
 Example: HorizonISR.c:
 
-* core0 uses spi0
+* core0 uses SPI0
 
-* core1 uses spi1
+* core1 uses SPI1
 
-* core2 uses spi3
+* core2 uses SPI3
 
 .. code:: c
 
@@ -427,11 +430,11 @@ SPI Interrupt Number Core Binding
 
 Use the OS configuration tool to configure SPI interrupt core binding, for example:
 
-* core0 uses spi0
+* core0 uses SPI0
 
-* core1 uses spi1
+* core1 uses SPI1
 
-* core2 uses spi3
+* core2 uses SPI3
 
 .. image:: media_en/spi_muticore4.png
     :align: center
@@ -457,11 +460,11 @@ The SPI driver provides the interrupt handler functions corresponding to each SP
 
 Example: HorizonISR.c: Implement the corresponding SPI interrupt handler function
 
-* core0 uses spi0
+* core0 uses SPI0
 
-* core1 uses spi1
+* core1 uses SPI1
 
-* core2 uses spi3
+* core2 uses SPI3
 
 .. code:: c
 
@@ -510,19 +513,19 @@ Multicore Sample
 
 The sample content is as follows:
 
-* Core0 does not need to handle SPI interrupts, but other peripherals default to using pdmach0_isr and are on Core0 by default. Therefore, pdmach0_isr need be bound to Core0.
+* Core0 does not need to handle SPI interrupts, but other peripherals default to using pdmach0_isr and are on Core0 by default. Therefore, pdmach0_isr needs to be bound to Core0.
 
-* Core1 uses spi0 and spi1 with dma.
+* Core1 uses SPI0 and SPI1 with DMA.
 
-* Core2 uses spi3 with interrupt mode or synchronous mode.
+* Core2 uses SPI3 with interrupt mode or synchronous mode.
 
 Based on the above scenario, the interrupt allocation is as follows:
 
 * Core0 does not need to handle SPI interrupts.
 
-* Core1 needs to handle spi0 and spi interrupts, as well as pdmach1_isr.
+* Core1 needs to handle SPI0 and SPI interrupts, as well as pdmach1_isr.
 
-* Core2 needs to handle the spi interrupt of spi3, but does not need to handle the dma interrupt, as dma is not used in this mode.
+* Core2 needs to handle the SPI interrupt of SPI3, but does not need to handle the DMA interrupt, as DMA is not used in this mode.
 
 EB Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -643,8 +646,8 @@ Example of core1 sending the function:
         Spi_SetupEB(1u, TxChBuf1, RxChBuf1, 72);
 
         Spi_SetAsyncMode(SPI_INTERRUPT_MODE);
-        Spi_AsyncTransmit(SpiConf_SpiSequence_0);   /*core1 seq0 -> spi0 */
-        Spi_AsyncTransmit(SpiConf_SpiSequence_1);   /*core1 seq1 -> spi1 */
+        Spi_AsyncTransmit(SpiConf_SpiSequence_0);   /*core1 seq0 -> SPI0 */
+        Spi_AsyncTransmit(SpiConf_SpiSequence_1);   /*core1 seq1 -> SPI1 */
 
         while (SPI_SEQ_OK != Spi_GetSequenceResult(SpiConf_SpiSequence_0))
         {
@@ -668,12 +671,12 @@ Example of core2 sending the function:
         {
             if(testmode == 0)
             {
-                Spi_SyncTransmit(SpiConf_SpiSequence_2);   /*core2 seq2 -> spi3 */
+                Spi_SyncTransmit(SpiConf_SpiSequence_2);   /*core2 seq2 -> SPI3 */
             }
             else
             {
                 Spi_SetAsyncMode(SPI_INTERRUPT_MODE);
-                Spi_AsyncTransmit(SpiConf_SpiSequence_2);   /*core2 seq2 -> spi3 */
+                Spi_AsyncTransmit(SpiConf_SpiSequence_2);   /*core2 seq2 -> SPI3 */
             }
             while (SPI_SEQ_OK != Spi_GetSequenceResult(SpiConf_SpiSequence_2))
             {

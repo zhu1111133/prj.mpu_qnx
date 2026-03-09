@@ -5,6 +5,9 @@
 #define __OSAL_QNX_DEBUG_H__
 #include <stdio.h>
 #include <assert.h>
+#ifdef CONFIG_HB_DYNAMIC_DEBUG
+#include "../../basesys-qnx/dynamic_debug/dynamic_debug.h"
+#endif
 
 #ifdef ENABLE_OSAL_PR_SLOG2
 
@@ -13,8 +16,6 @@
 #endif
 
 #include <qh/log.h>
-
-#define OSAL_DISABLE_DEBUG_LOG 1
 
 /*
  * @brief print crit log
@@ -77,8 +78,11 @@
   */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
 #ifndef OSAL_DISABLE_DEBUG_LOG
-#define osal_pr_debug(fmt, ...)    \
-	qh_log_noloc_debug1(pr_fmt(fmt), ##__VA_ARGS__)
+#ifdef CONFIG_HB_DYNAMIC_DEBUG
+#define osal_pr_debug(fmt, ...) qnx_pr_debug(fmt, ##__VA_ARGS__)
+#else
+#define osal_pr_debug(fmt, ...) qh_log_noloc_debug1(pr_fmt(fmt), ##__VA_ARGS__)
+#endif
 #else
 #define osal_pr_debug(fmt, ...) 	((void)0)
 #endif
@@ -137,12 +141,15 @@
   *
   * @param[in] fmt log format
   */
-#define osal_pr_debug printf
-
+#ifdef CONFIG_HB_DYNAMIC_DEBUG
+	#define osal_pr_debug(fmt, ...) qnx_pr_debug(fmt, ##__VA_ARGS__)
+#else
+	#define osal_pr_debug printf
+#endif
  /**
   * @brief print debug log with default loglevel
   *
-  * @param[in] fmt log format
+  * @param[in] fmt log format`
   */
 #define osal_print printf
 #endif

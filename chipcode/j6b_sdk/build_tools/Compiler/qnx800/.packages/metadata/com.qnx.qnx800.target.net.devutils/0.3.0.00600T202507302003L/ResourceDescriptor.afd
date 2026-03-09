@@ -1,0 +1,54 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.net.devutils",
+  "name": "QNX® SDP 8.0 Networking - Development Utilities",
+  "description": "Development utilities for io-sock",
+  "version": "0.3.0.00600T202507302003L",
+  "locale": "en",
+  "properties": {
+    "f.support": "None",
+    "f.swtype": "N/A",
+    "f.engage": "A",
+    "com.qnx.category": "Networking",
+    "f.subsystem": "Networking",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 600 - July 30, 2025",
+    "com.qnx.buildTag": "jenkins-QNXOS_803-600",
+    "com.qnx.buildNumber": "600",
+    "com.qnx.buildTimestamp": "202507302003",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.net.devutils (8.0.600)",
+    "binary: ping (0.3.0.0600202507302003)",
+    "binary: setkey (0.3.0.0600202507302003)",
+    "binary: netstat (0.3.0.0600202507302003)",
+    "binary: sockstat (0.3.0.0600202507302003)",
+    "binary: vmstat (0.3.0.0600202507302003)",
+    "binary: devctl (0.3.0.0600202507302003)",
+    "binary: devinfo (0.3.0.0600202507302003)",
+    "binary: ifmcstat (0.3.0.0600202507302003)",
+    "binary: jls (0.3.0.0600202507302003)",
+    "binary: ndp (0.3.0.0600202507302003)",
+    "binary: traceroute (0.3.0.0600202507302003)",
+    "binary: traceroute6 (0.3.0.0600202507302003)",
+    "primary: com.qnx.qnx800.target.net.devutils (0.3.0.0600202507302003)"
+  ],
+  "requires": [
+    "package: com.qnx.qnx800.target.net.iosock (0.0.2)",
+    "eula: qdl (0.4)",
+    "library: libsocket.so.4",
+    "library: libm.so.3",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1",
+    "library: libxo.so.0",
+    "library: libjail.so.1"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.security.secpol",
+  "name": "QNX® SDP 8.0 Security - Security Policy - Core",
+  "version": "0.0.3.02148T202506051259L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "com.qnx.category": "OS Security",
+    "f.subsystem": "OS Security",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 2148 - June 5, 2025",
+    "com.qnx.buildTag": "jenkins-QNXOS_qos800-2148",
+    "com.qnx.buildNumber": "2148",
+    "com.qnx.buildTimestamp": "202506051259",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "removed: secpollaunch",
+    "removed: secpolcompile",
+    "buildversion: com.qnx.qnx800.target.security.secpol (8.0.2148)",
+    "library: libsecpol.so.1 (0.0.3.02148202506051259)",
+    "library: libsecpolev.so.1 (0.0.3.02148202506051259)",
+    "binary: secpolpush (0.0.3.02148202506051259)",
+    "primary: com.qnx.qnx800.target.security.secpol (0.0.3.02148202506051259)"
+  ],
+  "requires": [
+    "binary: secpollaunch",
+    "binary: secpolcompile",
+    "eula: qdl (0.4)",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1",
+    "library: libsecpol.so.1"
+  ]
+}

@@ -21,11 +21,11 @@ HB_WDT_START
    int flags = 0;
    ret = ioctl(fd, HB_WDT_START, &flags);
 
-【Function Description】
+[Function Description]
 
 Start the watchdog.
 
-【Parameter Description】
+[Parameter Description]
 
 -  [IN] fd: WDT file descriptor
 
@@ -33,13 +33,13 @@ Start the watchdog.
 
 -  [OUT] flags: flag information
 
-【Return Value】
+[Return Value]
 
 -  0: Success
 
 -  Less than 0: Failure
 
-【Compatibility】
+[Compatibility]
 
 Hardware: J6X
 
@@ -53,11 +53,11 @@ HB_WDT_RESTART
    int flags = 0;
    ret = ioctl(fd, HB_WDT_RESTART, &flags);
 
-【Function Description】
+[Function Description]
 
 Perform a watchdog feed operation.
 
-【Parameter Description】
+[Parameter Description]
 
 -  [IN] fd: WDT file descriptor
 
@@ -65,13 +65,13 @@ Perform a watchdog feed operation.
 
 -  [OUT] flags: flag information
 
-【Return Value】
+[Return Value]
 
 -  0: Success
 
 -  Less than 0: Failure
 
-【Compatibility】
+[Compatibility]
 
 Hardware: J6X
 
@@ -85,11 +85,11 @@ HB_WDT_PAUSE
    int flags = 0;
    ret = ioctl(fd, HB_WDT_PAUSE, &flags);
 
-【Function Description】
+[Function Description]
 
 Pause the watchdog.
 
-【Parameter Description】
+[Parameter Description]
 
 -  [IN] fd: WDT file descriptor
 
@@ -97,13 +97,13 @@ Pause the watchdog.
 
 -  [OUT] flags: flag information
 
-【Return Value】
+[Return Value]
 
 -  0: Success
 
 -  Less than 0: Failure
 
-【Compatibility】
+[Compatibility]
 
 Hardware: J6X
 
@@ -117,11 +117,11 @@ HB_WDT_PROCEED
    int flags = 0;
    ret = ioctl(fd, HB_WDT_PROCEED, &flags);
 
-【Function Description】
+[Function Description]
 
 Resume the watchdog after it has been paused.
 
-【Parameter Description】
+[Parameter Description]
 
 -  [IN] fd: WDT file descriptor
 
@@ -129,13 +129,13 @@ Resume the watchdog after it has been paused.
 
 -  [OUT] flags: flag information
 
-【Return Value】
+[Return Value]
 
 -  0: Success
 
 -  Less than 0: Failure
 
-【Compatibility】
+[Compatibility]
 
 Hardware: J6X
 
@@ -146,14 +146,14 @@ HB_WDT_SETTIMEOUT
 
 .. code::
 
-   int flags = 50; // 50 represents the timeout value to be set, in milliseconds
+   int flags = 50; // Input: timeout value in milliseconds (e.g., 50)
    ret = ioctl(fd, HB_WDT_SETTIMEOUT, &flags);
 
-【Function Description】
+[Function Description]
 
 Set the watchdog timeout value, in milliseconds.
 
-【Parameter Description】
+[Parameter Description]
 
 -  [IN] fd: WDT file descriptor
 
@@ -161,13 +161,13 @@ Set the watchdog timeout value, in milliseconds.
 
 -  [IN] flags: the timeout value to be set, in milliseconds
 
-【Return Value】
+[Return Value]
 
 -  0: Success
 
 -  Less than 0: Failure
 
-【Compatibility】
+[Compatibility]
 
 Hardware: J6X
 
@@ -181,11 +181,11 @@ HB_WDT_GETTIMEOUT
    int flags = 0;
    ret = ioctl(fd, HB_WDT_GETTIMEOUT, &flags);
 
-【Function Description】
+[Function Description]
 
 Get the watchdog timeout value, in milliseconds.
 
-【Parameter Description】
+[Parameter Description]
 
 -  [IN] fd: WDT file descriptor
 
@@ -193,13 +193,13 @@ Get the watchdog timeout value, in milliseconds.
 
 -  [OUT] flags: the obtained watchdog timeout value, in milliseconds
 
-【Return Value】
+[Return Value]
 
 -  0: Success
 
 -  Less than 0: Failure
 
-【Compatibility】
+[Compatibility]
 
 Hardware: J6X
 
@@ -213,11 +213,11 @@ HB_WDT_GETTIMELEFT
    int flags = 0;
    ret = ioctl(fd, HB_WDT_GETTIMELEFT, &flags);
 
-【Function Description】
+[Function Description]
 
 Get the remaining timeout time of the current watchdog feeding cycle, in milliseconds.
 
-【Parameter Description】
+[Parameter Description]
 
 -  [IN] fd: WDT file descriptor
 
@@ -225,13 +225,13 @@ Get the remaining timeout time of the current watchdog feeding cycle, in millise
 
 -  [OUT] flags: the remaining timeout time of the current watchdog feeding cycle, in milliseconds
 
-【Return Value】
+[Return Value]
 
 -  0: Success
 
 -  Less than 0: Failure
 
-【Compatibility】
+[Compatibility]
 
 Hardware: J6X
 

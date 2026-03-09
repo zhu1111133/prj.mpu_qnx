@@ -4816,7 +4816,7 @@ void SwUartHandler(void *context)
 
 #ifdef SUPPORT_SW_UART_ON_NONOS
 #else
-    VLOG(1, "%s enter %s \n", FILE_TAG, __FUNCTION__);
+    VLOG(WARN, "%s enter %s \n", FILE_TAG, __FUNCTION__);
 #endif
 #ifdef SUPPORT_SW_UART_ON_NONOS
 #else
@@ -4875,7 +4875,7 @@ void SwUartHandler(void *context)
 	}
 #ifdef SUPPORT_SW_UART_ON_NONOS
 #else
-    VLOG(1, "%s exit %s \n", FILE_TAG, __FUNCTION__);
+    VLOG(WARN, "%s exit %s \n", FILE_TAG, __FUNCTION__);
 #endif
 
 }
@@ -4898,7 +4898,7 @@ int create_sw_uart_thread(unsigned long coreIdx)
 
 #ifdef SUPPORT_SW_UART_ON_NONOS
     osal_memset(s_SwUartContext.uartTx, 0, sizeof(char)*1024);
-    VLOG(1, "%s enter %s \n", FILE_TAG, __FUNCTION__);
+    VLOG(WARN, "%s enter %s \n", FILE_TAG, __FUNCTION__);
 #else
 	ret = pthread_create(&s_SwUartContext.thread_id, NULL, (void*)SwUartHandler, &s_SwUartContext);
 
@@ -4942,7 +4942,7 @@ void destory_sw_uart_thread(unsigned long coreIdx)
 		vdi_write_register(coreIdx, W5_SW_UART_STATUS, 0); // disable SW UART. this will be checked by firmware to know SW UART enabled
 
 #ifdef SUPPORT_SW_UART_ON_NONOS
-        VLOG(1, "%s exit %s \n", FILE_TAG, __FUNCTION__);
+        VLOG(WARN, "%s exit %s \n", FILE_TAG, __FUNCTION__);
 #else
 		if (s_SwUartContext.thread_id)
 		{

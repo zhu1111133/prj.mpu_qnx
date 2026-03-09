@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="10.3. Software Description" href="j6_sysdev_hbmem_software_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -414,7 +414,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -458,7 +458,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -493,14 +493,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -539,11 +546,16 @@
             
   <section id="hardware-information">
 <h1 id="j6-sysdev-hbmem-j6-sysdev-hbmem-hardware-qnx-en--page-root"><span class="section-number">10.2. </span>Hardware Information<a class="headerlink" href="#j6-sysdev-hbmem-j6-sysdev-hbmem-hardware-qnx-en--page-root" title="Link to this heading">¶</a></h1>
-<p>You can change the configuration of all the heap sizes of Hbmem in dts, but you need to reserve enough memory for the system.</p>
-<p>When modifying the Hbmem reserved memory in the J6B-Plus EVM suite, please contact Horizon Robotics staff for assistance.</p>
+<p>You can config of all the heap sizes of Hbmem in dts, but you need to reserve enough memory for the system.</p>
+<p>When modifying the Hbmem reserved memory in the J6B-Plus EVM suite, please contact Horizon Robotics technical support team for assistance.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Due to the current use of firewall functionality, the BPU is only allowed to read/write the BPU firmware, ION cma and carveout area, and is only allowed to read the ION cma_reserved area.
+When modifying the ION reserved memory in the OS dts, a related modification with BL31 dts is required. Please contact Horizon Robotics technical support team for assistance.</p>
+</div>
 <section id="memory-size-and-modes-supported-by-j6b">
 <h2 id="memory-size-and-modes-supported-by-j6b"><span class="section-number">10.2.1. </span>Memory Size and Modes Supported by J6B<a class="headerlink" href="#memory-size-and-modes-supported-by-j6b" title="Link to this heading">¶</a></h2>
-<p>Currently, J6B supports 2GB memory size. The address space is shown as follows:</p>
+<p>Currently, J6B supports 2GB/4GB memory size. The address space is shown as follows:</p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p>model</p></td>
@@ -577,11 +589,11 @@
 <td><p>ION_HEAP_TYPE_DMA(cma)</p></td>
 </tr>
 <tr class="row-even"><td><p>2G</p></td>
-<td><p>0x0000000C0000000..
+<td><p>0x0000000C0000000~
 0x0000000CFFFFFFF(256M)</p></td>
-<td><p>0x0000000D0000000..
+<td><p>0x0000000D0000000~
 0x0000000DFFFFFFF(256M)</p></td>
-<td><p>0x0000000E0000000..
+<td><p>0x0000000E0000000~
 0x0000000EFFFFFFF(256M)</p></td>
 </tr>
 </tbody>
@@ -594,12 +606,12 @@
 <td><p>ION_HEAP_TYPE_DMA(cma)</p></td>
 </tr>
 <tr class="row-even"><td><p>4G</p></td>
-<td><p>0x000000280000000..
-0x00000029FFFFFFF(512M)</p></td>
-<td><p>0x0000002A0000000..
-0x0000002AFFFFFFF(256M)</p></td>
-<td><p>0x0000002C0000000..
+<td><p>0x0000002C0000000~
 0x0000002CFFFFFFF(256M)</p></td>
+<td><p>0x0000002A0000000~
+0x0000002AFFFFFFF(256M)</p></td>
+<td><p>0x000000280000000~
+0x00000029FFFFFFF(512M)</p></td>
 </tr>
 </tbody>
 </table>
@@ -608,6 +620,7 @@
 <h2 id="attention"><span class="section-number">10.2.3. </span>Attention<a class="headerlink" href="#attention" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>The last 256KB of each heap is reserved and will not be used for memory allocation.</p></li>
+<li><p>The BPU needs to specify that memory should be allocated from either the carveout heap or the CMA heap. When calling the memory allocation interface of libhbmem, the flags’s parameter must include HB_MEM_USAGE_PRIV_HEAP_RESERVERD.</p></li>
 </ol>
 </section>
 </section>
@@ -659,7 +672,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

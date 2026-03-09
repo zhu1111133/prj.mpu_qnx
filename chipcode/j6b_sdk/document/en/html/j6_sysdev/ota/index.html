@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="6.1. J6X OTA Introduction" href="j6_sysdev_ota_introduction_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -297,7 +297,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -388,7 +388,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -432,7 +432,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -467,14 +467,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -546,7 +553,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="j6_sysdev_ota_package_en.html">6.4. OTA Upgrade Package Introduction</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_package_en.html#upgrade-package-structure">6.4.1. Upgrade Package Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_package_en.html#upgrade-package-structure-example">6.4.1. Upgrade Package Structure Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_package_en.html#upgrade-package-types">6.4.2. Upgrade Package Types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_package_en.html#ota-configuration-file">6.4.3. OTA Configuration File</a></li>
 </ul>
@@ -563,7 +570,6 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_en.html#veeprom-region">6.5.2.4. veeprom Region</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_en.html#ota-region">6.5.2.4.1. OTA Region</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_en.html#anti-version-region">6.5.2.4.2. anti version Region</a></li>
 </ul>
 </li>
 </ul>
@@ -576,9 +582,8 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_en.html#j6x-ota-security-measures">6.5.6. J6X OTA Security Measures</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_en.html#image-anti-rollback-protection">6.5.6.1. Image Anti-Rollback Protection</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_en.html#ota-version-verification">6.5.6.2. OTA Version Verification</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_en.html#partition-verification">6.5.6.3. Partition Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_en.html#ota-version-verification">6.5.6.1. OTA Version Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_en.html#partition-verification">6.5.6.2. Partition Verification</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_en.html#typical-upgrade-flow">6.5.7. Typical Upgrade Flow</a></li>
@@ -589,6 +594,7 @@
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_en.html#ota-tool-implementation">6.6.2. ota_tool Implementation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_en.html#ota-update-all-img">6.6.2.1. ota_update_all_img</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_en.html#ota-boot-check">6.6.2.2. ota_boot_check</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_en.html#ota-abnormal-scenarios-such-as-power-loss-and-restart">6.6.2.3. OTA Abnormal Scenarios such as Power Loss and Restart</a></li>
 </ul>
 </li>
 </ul>
@@ -644,7 +650,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

@@ -143,6 +143,7 @@ struct sensor_user_s {
 	osal_waitqueue_t stop_wq;
 	osal_waitqueue_t ctrl_wq;
 	osal_waitqueue_t usr_info_wq;
+	osal_waitqueue_t gev_wq;
 	sensor_event_info_t *ev_info;
 	sensor_event_info_t ev_store;
 };
@@ -270,6 +271,7 @@ typedef enum sensor_ctrl_mode_e {
 #define SENSOR_PARAM_AE_EVENT_FLAG_DEFAULT	(SENSOR_FRAME_START)
 #define SENSOR_PARAM_CTRL_TIMEOOUT_MS_DEFAULT	(200)
 #define SENSOR_PARAM_EV_TIMEOOUT_MS_DEFAULT	(500)
+#define SENSOR_PARAM_GEV_TIMEOOUT_MS_DEFAULT	(100)
 #define SENSOR_PARAM_EV_RETRY_MAX_DEFAULT	(3)
 
 /**

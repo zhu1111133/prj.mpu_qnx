@@ -177,6 +177,7 @@ BOOL JpgSetupEncListenerContext(JpgEncListenerCtx * ctx,
 		len = read(fd, buf, sizeof(buf));
 		if (len > 0) {
 			errno = 0;
+			//coverity[cert_str32_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str32_01
 			ctx->performance = strtol(buf, &endptr, 10) != 0;
 			if (errno != 0) {
 				JLOG(ERR, "%s [ERROR] String env is not an invalid integer.\n", FILE_TAG);

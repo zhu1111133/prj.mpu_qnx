@@ -24,25 +24,18 @@ function mk_mcu
 	cpfiles ${SRC_HBBIN_DIR}/mcubin/mcu/ ${TARGET_DEPLOY_DIR}/
 	mkdir -p ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/
 	if [ "${HR_TARGET_MODE}" = "debug" ]; then
-		cp ${SRC_HBBIN_DIR}/mcubin/mcu_product_debug/* ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/
+		cp ${SRC_HBBIN_DIR}/mcubin/mcu_product_debug/J6_MCU.zip ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/
 	elif [ "${HR_TARGET_MODE}" = "release" ]; then
-		cp ${SRC_HBBIN_DIR}/mcubin/mcu_product_release/* ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/
+		cp ${SRC_HBBIN_DIR}/mcubin/mcu_product_release/J6_MCU.zip ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/
 	fi
-	#unzip -o ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6_MCU.zip -d ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/
+	unzip -o ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6_MCU.zip -d ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/
 }
 
-function mk_mcu_cfg
-{
-	${SRC_HBBIN_DIR}/mcubin/mcu_cfg/build.sh
-	mkdir -p ${TARGET_DEPLOY_DIR}/mcu_cfg/
-	cpfiles ${OUTPUT_BUILD_DIR}/hbbin/mcubin/mcu_cfg/PMCfg.bin ${TARGET_DEPLOY_DIR}/mcu_cfg/
-}
 
 function all
 {
 	mk_sbl
 	mk_mcu
-	mk_mcu_cfg
 }
 
 function clean
@@ -52,9 +45,6 @@ function clean
 	fi
 	if [ -d "${TARGET_DEPLOY_DIR}/mcu/" ]; then
 		rm -rf ${TARGET_DEPLOY_DIR}/mcu/
-	fi
-	if [ -d "${TARGET_DEPLOY_DIR}/mcu_cfg/" ]; then
-		rm -rf ${TARGET_DEPLOY_DIR}/mcu_cfg/
 	fi
 }
 

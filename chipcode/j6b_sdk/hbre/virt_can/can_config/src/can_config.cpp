@@ -1,3 +1,10 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*************************************************************************************
+ *                                COPYRIGHT NOTICE
+ *                 Copyright (C) 2022 -2024 Horizon Robotics, Inc.
+ *                                All rights reserved.
+ ************************************************************************************/
+
 /**
  * @file can_config.cpp
  * @author hongxiao.liang <hongxiao.liang@horizon.ai>
@@ -6,7 +13,6 @@
  * 
  * @version 1.0
  * @date 2023.07.26
- * @copyright Copyright 2023 Horizon Robotics, Inc.
  */
 /******************************************************************************/
 /*----------------------------------Includes----------------------------------*/

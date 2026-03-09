@@ -1,0 +1,6 @@
+JOB_NAME=OSR-libarchive-git_br-qnx-master_be-800
+BUILD_NUMBER=51
+CODE LOCATION=git@gitlab.rim.net:qnx/osr/libarchive.git
+
+CODE REVISION=8752bcbfeeaebf586bce286dea8aecda21563728
+

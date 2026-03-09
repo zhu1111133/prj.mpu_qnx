@@ -8,7 +8,7 @@ MCU Lite镜像分为两种：基于ETAS RTA-OS的编译方式，基于FreeRTOS�
 
 Lite镜像是地平线提供的参考编译工程。目的在于提供一个最基础（仅保证MCU与Main域正常上电启动）的项目工程，加快客户开发速度。
 
-客户可以根据自己的项目工程管理方式和镜像编译方式，基于Lite镜像做加法，进行功能添加，即在Lite版本上已有的基础功能上添加自己需要的功能，以提高开发的效率。
+客户可以根据自己的项目工程管理方式和镜像编译方式，基于Lite镜像进行功能添加，即在Lite版本上已有的基础功能上添加自己需要的功能，以提高开发的效率。
 
 .. attention::
 
@@ -61,7 +61,7 @@ Lite版本代码中包含MCU启动及运行，以及MCU启动Acore功能，涉�
     Ipc_Init(&Ipc_PrivShmCfgInstance0, IpcConf_Priv_IpcInstance_IpcInstance_0);
     Crypto_Init(NULL_PTR);
 
-这个是FreeRTOS中任务中有的模块初始化，因为部分模块初始化可能有依赖关系，建议不要变动顺序。
+以上是FreeRTOS任务中包含的模块初始化，部分模块初始化可能存在依赖关系，建议不要变动顺序。
 
 Firewall相关功能函数如下：
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -118,6 +118,12 @@ OTA相关功能函数如下：
     //初始化函数，放在初始化task中
     Fls_Init(NULL_PTR);
 
+    //功能函数，放在循环task中
+    OtaFlash_MainFunction();
+    while(MEMIF_IDLE != Fls_GetStatus())
+    {
+        Fls_MainFunction();
+    }
 
 
 MCU初始化相关函数如下：

@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>16.1. Introduction</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="17. Secure App Description" href="../secure_app/index.html" />
+    <link rel="prev" title="16. Secure Debug" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_security/secure_debug/j6_security_secure_debug_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 16.1. Introduction </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Information Security Guidance Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">16. </span>Secure Debug</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../security_intergration_en.html" class="md-nav__link">1. Security Feature Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cybersecurity/index.html" class="md-nav__link">2. Information Security overall</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../tee/index.html" class="md-nav__link">3. OP-TEE Development and User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_storage/index.html" class="md-nav__link">4. Secure Storage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fbe/index.html" class="md-nav__link">5. FBE File Encryption</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto_algo/index.html" class="md-nav__link">6. Cryptography Algorithm</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../Security_Policies/index.html" class="md-nav__link">7. Security Policy</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_boot/index.html" class="md-nav__link">8. Secure Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../efuse/index.html" class="md-nav__link">9. eFuse</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../provision/index.html" class="md-nav__link">10. provision_tool User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lifecycle/index.html" class="md-nav__link">11. Lifecycle</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../key_manager/index.html" class="md-nav__link">12. key manager</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_log/index.html" class="md-nav__link">13. HSM log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">14. OP-TEE log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">15. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">16. Secure Debug</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 16.1. Introduction </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">16.1. Introduction</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-security-secure-debug-j6-security-secure-debug-en--page-root" class="md-nav__link">16.1. Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">16.1.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#terms" class="md-nav__link">16.1.2. Terms</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#host-secure-debug-authentication" class="md-nav__link">16.2. Host Secure Debug Authentication</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#solution" class="md-nav__link">16.2.1. Solution</a>
+        </li>
+        <li class="md-nav__item"><a href="#lc-and-efuse-control-over-host-secure-debug" class="md-nav__link">16.2.2. LC and eFuse Control over Host Secure Debug</a>
+        </li>
+        <li class="md-nav__item"><a href="#introduction-to-auth-reg-and-auth-ram" class="md-nav__link">16.2.3. Introduction to auth_reg and auth_ram</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#auth-reg" class="md-nav__link">16.2.3.1. auth_reg</a>
+        </li>
+        <li class="md-nav__item"><a href="#auth-ram" class="md-nav__link">16.2.3.2. auth_ram</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#authentication-flow" class="md-nav__link">16.2.4. Authentication Flow</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#authenticating-with-password" class="md-nav__link">16.2.4.1. Authenticating with Password</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#operation-steps" class="md-nav__link">16.2.4.1.1. Operation Steps</a>
+        </li>
+        <li class="md-nav__item"><a href="#debug-content-changes" class="md-nav__link">16.2.4.1.2. Debug Content Changes</a>
+        </li>
+        <li class="md-nav__item"><a href="#content-summary" class="md-nav__link">16.2.4.1.3. Content Summary</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#authentication-using-non-certified-software" class="md-nav__link">16.2.4.2. Authentication Using Non-Certified Software</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#operation-method" class="md-nav__link">16.2.4.2.1. Operation Method</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">16.2.4.2.2. Content Summary</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#symmetric-authentication" class="md-nav__link">16.2.4.3. Symmetric Authentication</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">16.2.4.3.1. Operation Method</a>
+        </li>
+        <li class="md-nav__item"><a href="#changes-to-debug-content" class="md-nav__link">16.2.4.3.2. Changes to Debug Content</a>
+        </li>
+        <li class="md-nav__item"><a href="#workflow-diagram" class="md-nav__link">16.2.4.3.3. Workflow Diagram</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#asymmetric-authentication" class="md-nav__link">16.2.4.4. Asymmetric Authentication</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#operating-procedure" class="md-nav__link">16.2.4.4.1. Operating Procedure</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">16.2.4.4.2. Changes to Debug Content</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">16.2.4.4.3. Workflow Diagram</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#boot-debug" class="md-nav__link">16.3. Boot Debug</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overall-scheme" class="md-nav__link">16.3.1. Overall Scheme</a>
+        </li>
+        <li class="md-nav__item"><a href="#generating-hb-apdp" class="md-nav__link">16.3.2. Generating HB_APDP</a>
+        </li>
+        <li class="md-nav__item"><a href="#supported-permission-controls" class="md-nav__link">16.3.3. Supported Permission Controls</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#efuse-bits-used-for-debug" class="md-nav__link">16.4. eFuse Bits Used for Debug</a>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#overview" class="md-nav__link">16.1.1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#terms" class="md-nav__link">16.1.2. Terms</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#host-secure-debug-authentication" class="md-nav__link">16.2. Host Secure Debug Authentication</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#solution" class="md-nav__link">16.2.1. Solution</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#lc-and-efuse-control-over-host-secure-debug" class="md-nav__link">16.2.2. LC and eFuse Control over Host Secure Debug</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#introduction-to-auth-reg-and-auth-ram" class="md-nav__link">16.2.3. Introduction to auth_reg and auth_ram</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#authentication-flow" class="md-nav__link">16.2.4. Authentication Flow</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#boot-debug" class="md-nav__link">16.3. Boot Debug</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#overall-scheme" class="md-nav__link">16.3.1. Overall Scheme</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#generating-hb-apdp" class="md-nav__link">16.3.2. Generating HB_APDP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#supported-permission-controls" class="md-nav__link">16.3.3. Supported Permission Controls</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#efuse-bits-used-for-debug" class="md-nav__link">16.4. eFuse Bits Used for Debug</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_app/index.html" class="md-nav__link">17. Secure App Description</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-security-secure-debug-j6-security-secure-debug-en--page-root" class="md-nav__link">16.1. Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">16.1.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#terms" class="md-nav__link">16.1.2. Terms</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#host-secure-debug-authentication" class="md-nav__link">16.2. Host Secure Debug Authentication</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#solution" class="md-nav__link">16.2.1. Solution</a>
+        </li>
+        <li class="md-nav__item"><a href="#lc-and-efuse-control-over-host-secure-debug" class="md-nav__link">16.2.2. LC and eFuse Control over Host Secure Debug</a>
+        </li>
+        <li class="md-nav__item"><a href="#introduction-to-auth-reg-and-auth-ram" class="md-nav__link">16.2.3. Introduction to auth_reg and auth_ram</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#auth-reg" class="md-nav__link">16.2.3.1. auth_reg</a>
+        </li>
+        <li class="md-nav__item"><a href="#auth-ram" class="md-nav__link">16.2.3.2. auth_ram</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#authentication-flow" class="md-nav__link">16.2.4. Authentication Flow</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#authenticating-with-password" class="md-nav__link">16.2.4.1. Authenticating with Password</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#operation-steps" class="md-nav__link">16.2.4.1.1. Operation Steps</a>
+        </li>
+        <li class="md-nav__item"><a href="#debug-content-changes" class="md-nav__link">16.2.4.1.2. Debug Content Changes</a>
+        </li>
+        <li class="md-nav__item"><a href="#content-summary" class="md-nav__link">16.2.4.1.3. Content Summary</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#authentication-using-non-certified-software" class="md-nav__link">16.2.4.2. Authentication Using Non-Certified Software</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#operation-method" class="md-nav__link">16.2.4.2.1. Operation Method</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">16.2.4.2.2. Content Summary</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#symmetric-authentication" class="md-nav__link">16.2.4.3. Symmetric Authentication</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">16.2.4.3.1. Operation Method</a>
+        </li>
+        <li class="md-nav__item"><a href="#changes-to-debug-content" class="md-nav__link">16.2.4.3.2. Changes to Debug Content</a>
+        </li>
+        <li class="md-nav__item"><a href="#workflow-diagram" class="md-nav__link">16.2.4.3.3. Workflow Diagram</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#asymmetric-authentication" class="md-nav__link">16.2.4.4. Asymmetric Authentication</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#operating-procedure" class="md-nav__link">16.2.4.4.1. Operating Procedure</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">16.2.4.4.2. Changes to Debug Content</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">16.2.4.4.3. Workflow Diagram</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#boot-debug" class="md-nav__link">16.3. Boot Debug</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overall-scheme" class="md-nav__link">16.3.1. Overall Scheme</a>
+        </li>
+        <li class="md-nav__item"><a href="#generating-hb-apdp" class="md-nav__link">16.3.2. Generating HB_APDP</a>
+        </li>
+        <li class="md-nav__item"><a href="#supported-permission-controls" class="md-nav__link">16.3.3. Supported Permission Controls</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#efuse-bits-used-for-debug" class="md-nav__link">16.4. eFuse Bits Used for Debug</a>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="introduction">
+<h1 id="j6-security-secure-debug-j6-security-secure-debug-en--page-root"><span class="section-number">16.1. </span>Introduction<a class="headerlink" href="#j6-security-secure-debug-j6-security-secure-debug-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2 id="overview"><span class="section-number">16.1.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>This document describes how to use J6X Secure Debug, focusing on Host Secure Debug authentication, the Boot Debug flow, and the eFuse settings related to debugging.</p>
+</section>
+<section id="terms">
+<h2 id="terms"><span class="section-number">16.1.2. </span>Terms<a class="headerlink" href="#terms" title="Link to this heading">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Term/Acronym</p></th>
+<th class="head"><p>Definition &amp; Abbreviated Terms</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>JTAG</p></td>
+<td><p>Joint Test Action Group</p></td>
+</tr>
+<tr class="row-odd"><td><p>DAP</p></td>
+<td><p>Debug Adapter Protocol</p></td>
+</tr>
+<tr class="row-even"><td><p>LC</p></td>
+<td><p>LifeCycle</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="host-secure-debug-authentication">
+<h1 id="host-secure-debug-authentication"><span class="section-number">16.2. </span>Host Secure Debug Authentication<a class="headerlink" href="#host-secure-debug-authentication" title="Link to this heading">¶</a></h1>
+<section id="solution">
+<h2 id="solution"><span class="section-number">16.2.1. </span>Solution<a class="headerlink" href="#solution" title="Link to this heading">¶</a></h2>
+<img alt="" class="img-zoomable align-center" src="../../_images/image1_j6b.jpg"/>
+<p>JTAG can connect to three DAPs: HSM DAP, MCU DAP, and MAIN DAP.
+JTAG accesses the auth_reg (authentication register set) and auth_ram (authentication SRAM) through the HSM DAP to perform authentication.
+After Host-side authentication passes, JTAG can access the MCU DAP and MAIN DAP to debug cores and IPs.</p>
+</section>
+<section id="lc-and-efuse-control-over-host-secure-debug">
+<h2 id="lc-and-efuse-control-over-host-secure-debug"><span class="section-number">16.2.2. </span>LC and eFuse Control over Host Secure Debug<a class="headerlink" href="#lc-and-efuse-control-over-host-secure-debug" title="Link to this heading">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head" rowspan="3"><p>LC</p></th>
+<th class="head" colspan="3"><p>Password(Hardware Implementation)</p></th>
+<th class="head" colspan="3"><p>Software Authentication</p></th>
+</tr>
+<tr class="row-even"><th class="head" colspan="3"><p>Debug_Disable</p></th>
+<th class="head" colspan="3"><p>Debug_Disable</p></th>
+</tr>
+<tr class="row-odd"><th class="head"><p>2’b00</p></th>
+<th class="head"><p>2’b01</p></th>
+<th class="head"><p>2’b1x</p></th>
+<th class="head"><p>2’b00</p></th>
+<th class="head"><p>2’b01</p></th>
+<th class="head"><p>2’b1x</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ATE</p></td>
+<td><p>Enable</p></td>
+<td><p>Enable</p></td>
+<td><p>Disable</p></td>
+<td><p>Enable</p></td>
+<td><p>Enable</p></td>
+<td><p>Disable</p></td>
+</tr>
+<tr class="row-odd"><td><p>HKP</p></td>
+<td><p>Enable</p></td>
+<td><p>Enable</p></td>
+<td><p>Disable</p></td>
+<td><p>Enable</p></td>
+<td><p>Enable</p></td>
+<td><p>Disable</p></td>
+</tr>
+<tr class="row-even"><td><p>RKG</p></td>
+<td><p>Enable</p></td>
+<td><p>Enable</p></td>
+<td><p>Disable</p></td>
+<td><p>Enable</p></td>
+<td><p>Enable</p></td>
+<td><p>Disable</p></td>
+</tr>
+<tr class="row-odd"><td><p>HIP</p></td>
+<td><p>Enable</p></td>
+<td><p>Enable</p></td>
+<td><p>Disable</p></td>
+<td><p>Enable</p></td>
+<td><p>Enable</p></td>
+<td><p>Disable</p></td>
+</tr>
+<tr class="row-even"><td><p>OHP</p></td>
+<td><p>Enable</p></td>
+<td><p>Enable</p></td>
+<td><p>Disable</p></td>
+<td><p>Enable</p></td>
+<td><p>Enable</p></td>
+<td><p>Disable</p></td>
+</tr>
+<tr class="row-odd"><td><p>IFD</p></td>
+<td><p>Enable</p></td>
+<td><p>Debug Authentication Key</p></td>
+<td><p>Disable</p></td>
+<td><p>Enable</p></td>
+<td><p>Software Authentication</p></td>
+<td><p>Disable</p></td>
+</tr>
+<tr class="row-even"><td><p>RMA</p></td>
+<td><p>Enable</p></td>
+<td><p>Debug Authentication Key</p></td>
+<td><p>Disable</p></td>
+<td><p>Enable</p></td>
+<td><p>Software Authentication</p></td>
+<td><p>Disable</p></td>
+</tr>
+<tr class="row-odd"><td><p>RIP</p></td>
+<td><p>Disable</p></td>
+<td><p>Disable</p></td>
+<td><p>Disable</p></td>
+<td><p>Disable</p></td>
+<td><p>Disable</p></td>
+<td><p>Disable</p></td>
+</tr>
+</tbody>
+</table>
+<p>When Debug_Disable is 2’b1x, the debug path cannot be opened.
+When LC reaches RIP, the debug path cannot be opened either.
+When Debug_Disable is 2’b00, the debug path can be opened directly before LC reaches RIP without authentication.
+When Debug_Disable is 2’b01 and LC is at or before OHP, the debug path can be opened directly without authentication.
+When Debug_Disable is 2’b01 and LC is at IFD or RMA, the corresponding debug path can be opened through the relevant authentication method.</p>
+<p>In summary, if debugging is required only after authentication, LC must be advanced to IFD or RMA and Debug_Disable must be burned to 2’b01.
+If LC is not advanced and Debug_Disable is not burned, debugging can be performed without authentication, which may introduce security risks.</p>
+<p>To advance LC to IFD, refer to <a class="reference internal" href="../lifecycle/j6_lifecycle_op_en.html#lifecycleusage"><span class="std std-ref">Lifecycle Usage</span></a>.</p>
+<p>If the four eFuse bits dap_dbgen_disable, dap_niden_disable, dap_spiden_disable, and dap_spniden_disable are all set to 1, the Host Debug function will be permanently disabled.</p>
+</section>
+<section id="introduction-to-auth-reg-and-auth-ram">
+<h2 id="introduction-to-auth-reg-and-auth-ram"><span class="section-number">16.2.3. </span>Introduction to auth_reg and auth_ram<a class="headerlink" href="#introduction-to-auth-reg-and-auth-ram" title="Link to this heading">¶</a></h2>
+<section id="auth-reg">
+<h3 id="auth-reg"><span class="section-number">16.2.3.1. </span>auth_reg<a class="headerlink" href="#auth-reg" title="Link to this heading">¶</a></h3>
+<p>auth_reg is a set of registers used for Secure Debug, supporting both hardware and software authentication.
+The detailed flow is already encapsulated in the Secure Debug scripts; the following is for reference only.</p>
+<p>Function of each offset in auth_reg:</p>
+<p>020h-02Fh: Stores the UID obtained by hardware.</p>
+<p>030h-033h: Stores the CHIPID obtained by hardware.</p>
+<p>040h-04Fh: Used for the debugger to write the password (for hardware authentication) or cipher text (symmetric challenge-response) for the authentication module to verify identity.</p>
+<p>050h-05Fh: Used to Store the random number generated during software authentication for the debugger to read and then encrypt (symmetric challenge-response) or sign (asymmetric challenge-response). Also stores the UID obtained by software.</p>
+<p>060h: Stores the authentication command to be issued by the debugger.</p>
+<p> bit[9]: Command to obtain UID.</p>
+<p> bit[8]: Key type for symmetric authentication, 1 for AES key, 0 for SM4 key.</p>
+<p> bit[7:5]: Debug region to open. 3’b001 for Host Debug.</p>
+<p> bit[4:3]: Authentication method. 2’b00 for password, 2’b01 for symmetric challenge-response, 2’b10 for asymmetric challenge-response.</p>
+<p> bit[2:1]: Current instruction. 2’b00 for obtaining random number, 2’b01 for opening debug path, 2’b10 for closing debug path, 2’b11 for certificate authentication (valid only in asymmetric challenge-response).</p>
+<p>064h: Records current authentication status.</p>
+<p> bit[22]: Configuration error. The last issued command is illegal.</p>
+<p> bit[21]: Random-number result. 1 means obtaining random number failed.</p>
+<p> bit[20]: Certificate check result. 1 means certificate check passed.</p>
+<p> bit[18]: host debug result. 1 means host debug passed.</p>
+<p>068h: Debug command processing flag. 1 means the last command is still being processed.</p>
+<p>06Ch: Authentication trigger. Write 1 to start authentication.</p>
+<p>100h-10Fh: High 128-bit of host password authentication.</p>
+</section>
+<section id="auth-ram">
+<h3 id="auth-ram"><span class="section-number">16.2.3.2. </span>auth_ram<a class="headerlink" href="#auth-ram" title="Link to this heading">¶</a></h3>
+<p>auth_ram is an SRAM mainly used to hold long data generated during asymmetric authentication, including certificates, random numbers, and signatures.</p>
+</section>
+</section>
+<section id="authentication-flow">
+<h2 id="authentication-flow"><span class="section-number">16.2.4. </span>Authentication Flow<a class="headerlink" href="#authentication-flow" title="Link to this heading">¶</a></h2>
+<section id="authenticating-with-password">
+<h3 id="authenticating-with-password"><span class="section-number">16.2.4.1. </span>Authenticating with Password<a class="headerlink" href="#authenticating-with-password" title="Link to this heading">¶</a></h3>
+<section id="operation-steps">
+<h4 id="operation-steps"><span class="section-number">16.2.4.1.1. </span>Operation Steps<a class="headerlink" href="#operation-steps" title="Link to this heading">¶</a></h4>
+<p>Take Lauterbach as an example.</p>
+<p>Required tools are in {sdk_dir}/tools/debugger_tools/trace32/j6b.</p>
+<p>For the case where 0x20240084 has NOT been written with 0x40:</p>
+<p>First run j6b_hsm_auth.cmm to open Host debug permission control.</p>
+<p>To debug the MCU Domain, run j6b_attach_mcu.cmm to connect to the Host MCU core.</p>
+<p>To debug the Main Domain, set the software connection to system.down and execute in the MCU shell:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x20240084<span class="w"> </span>0x40
+</pre></div>
+</div>
+<p>Then run j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Note: When halting the Main Domain CPU, disable the watchdog first to avoid reset:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
+regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+</pre></div>
+</div>
+<p>For the case where 0x20240084 has already been written with 0x40:</p>
+<p>First run j6b_hsm_auth_3dap.cmm to open Host debug permission control.</p>
+<p>To debug the MCU Domain, run j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.</p>
+<p>To debug the Main Domain, run j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Note: When halting the Main Domain CPU, disable the watchdog first to avoid reset:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
+regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+</pre></div>
+</div>
+</section>
+<section id="debug-content-changes">
+<h4 id="debug-content-changes"><span class="section-number">16.2.4.1.2. </span>Debug Content Changes<a class="headerlink" href="#debug-content-changes" title="Link to this heading">¶</a></h4>
+<p>When LC enters IFD and RMA, key authentication is required to open the debug path. The j6b_hsm_auth.cmm script needs to be updated to write the pre-burned Debug Authentication Key from eFuse into the Password register before triggering hardware authentication. The format of the added key-related section after modification is as follows.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Data.Set<span class="w"> </span>APB3:0x20C15040<span class="w"> </span>%Long<span class="w"> </span>0x00000000
+Data.Set<span class="w"> </span>APB3:0x20C15044<span class="w"> </span>%Long<span class="w"> </span>0x00000000
+Data.Set<span class="w"> </span>APB3:0x20C15048<span class="w"> </span>%Long<span class="w"> </span>0x00000000
+Data.Set<span class="w"> </span>APB3:0x20C1504c<span class="w"> </span>%Long<span class="w"> </span>0x00000000
+
+Data.Set<span class="w"> </span>APB3:0x20C15060<span class="w"> </span>%Long<span class="w"> </span>0x00000022
+Data.Set<span class="w"> </span>APB3:0x20C1506c<span class="w"> </span>%Long<span class="w"> </span>0x1
+
+Data.Set<span class="w"> </span>APB3:0x20C15060<span class="w"> </span>%Long<span class="w"> </span>0x00000042
+Data.Set<span class="w"> </span>APB3:0x20C1506c<span class="w"> </span>%Long<span class="w"> </span>0x1
+</pre></div>
+</div>
+</section>
+<section id="content-summary">
+<h4 id="content-summary"><span class="section-number">16.2.4.1.3. </span>Content Summary<a class="headerlink" href="#content-summary" title="Link to this heading">¶</a></h4>
+<p>j6b_hsm_auth.cmm and j6b_hsm_auth_3dap.cmm are used to perform authentication by accessing auth_reg. When LC is at or before OHP, it writes the corresponding authentication command into the register, configures the command as Host passwd authentication, and then triggers hardware authentication.</p>
+<p>j6b_attach_mcu.cmm and j6b_mcu_attach_3dap.cmm are used to connect to the MCU Domain.</p>
+<p>j6b_a520_4core_attach.cmm is used to connect to the Main Domain.</p>
+</section>
+</section>
+<section id="authentication-using-non-certified-software">
+<h3 id="authentication-using-non-certified-software"><span class="section-number">16.2.4.2. </span>Authentication Using Non-Certified Software<a class="headerlink" href="#authentication-using-non-certified-software" title="Link to this heading">¶</a></h3>
+<p>For life cycles at or below OHP, when Debug_Method_Select in eFuse is non-zero, authentication can be performed using non-certified software.</p>
+<section id="operation-method">
+<h4 id="operation-method"><span class="section-number">16.2.4.2.1. </span>Operation Method<a class="headerlink" href="#operation-method" title="Link to this heading">¶</a></h4>
+<p>Take Lauterbach as an example.</p>
+<p>The required tools are located in {sdk_dir}/tools/debugger_tools/trace32/j6b.</p>
+<p>For cases where 0x40 has not been written to 0x20240084.</p>
+<p>First execute j6b_hsm_auth_soft.cmm to open debug permission control for the Host.</p>
+<p>Then, if debugging the MCU Domain, execute j6b_attach_mcu.cmm to connect to the Host MCU core.</p>
+<p>If debugging the Main Domain, set the software connection status to system.down and execute in the MCU shell.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x20240084<span class="w"> </span>0x40
+</pre></div>
+</div>
+<p>Execute j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Note: When debugging the Main Domain and pausing the CPU, first execute the following commands to disable the watchdog to avoid triggering a restart.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
+regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+</pre></div>
+</div>
+<p>For cases where 0x40 has been written to 0x20240084 in advance.</p>
+<p>First execute j6b_hsm_auth_soft_3dap.cmm to open debug permission control for the Host.</p>
+<p>Then, if debugging the MCU Domain, execute j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.</p>
+<p>If debugging the Main Domain, execute j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Note: When debugging the Main Domain and pausing the CPU, first execute the following commands to disable the watchdog to avoid triggering a restart.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
+regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+</pre></div>
+</div>
+</section>
+<section id="id1">
+<h4 id="id1"><span class="section-number">16.2.4.2.2. </span>Content Summary<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
+<p>j6b_hsm_auth_soft.cmm and j6b_hsm_auth_soft_3dap.cmm are used to perform authentication by accessing auth_reg. When LC is at or before OHP, it writes the corresponding authentication command into the register, writes the corresponding authentication command into the register, configures the command as Host software authentication, and then triggers software authentication.</p>
+<p>j6b_attach_mcu.cmm and j6b_mcu_attach_3dap.cmm are used to connect to the MCU Domain.</p>
+<p>j6b_a520_4core_attach.cmm is used to connect to the Main Domain.</p>
+</section>
+</section>
+<section id="symmetric-authentication">
+<h3 id="symmetric-authentication"><span class="section-number">16.2.4.3. </span>Symmetric Authentication<a class="headerlink" href="#symmetric-authentication" title="Link to this heading">¶</a></h3>
+<section id="id2">
+<h4 id="id2"><span class="section-number">16.2.4.3.1. </span>Operation Method<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h4>
+<p>Take the Windows TRACE32 debugger as an example.</p>
+<p>The required tools are located in {sdk_dir}/tools/debugger_tools/trace32/j6b.</p>
+<p>Replace the DLL path in ctypes.cdll.LoadLibrary(‘xxx/t32api64.dll’) inside sysdebug.py with your own path, usually under the TRACE32 installation.</p>
+<p>For the case where 0x40 has not been written to 0x20240084.</p>
+<p>First run sysdebug.py to enable Debug permission control for the Host.</p>
+<p>If debugging the MCU Domain, execute j6b_attach_mcu.cmm to connect to the Host MCU core.</p>
+<p>If debugging the Main Domain, set the software connection state to system.down and execute in the MCU shell:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x20240084<span class="w"> </span>0x40
+</pre></div>
+</div>
+<p>Then execute j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
+regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+</pre></div>
+</div>
+<p>For the case where 0x40 has already been written to 0x20240084 in advance.</p>
+<p>Modify the script executed in sysdebug.py from sysdebug_part1.cmm to sysdebug_part1_3dap.cmm.</p>
+<p>Run sysdebug.py to enable Debug permission control for the Host.</p>
+<p>If debugging the MCU Domain, execute j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.</p>
+<p>If debugging the Main Domain, execute j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
+regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+</pre></div>
+</div>
+</section>
+<section id="changes-to-debug-content">
+<h4 id="changes-to-debug-content"><span class="section-number">16.2.4.3.2. </span>Changes to Debug Content<a class="headerlink" href="#changes-to-debug-content" title="Link to this heading">¶</a></h4>
+<p>To ensure the correctness of the encryption result, the variable key in sysdebug.py must match the Debug Authentication Key stored on the board.</p>
+<p>To guarantee the security of the Debug Authentication Key, the encrypt function in sysdebug.py should be replaced by a program executed on a server isolated from the operator; the script should only exchange random numbers and ciphertext.</p>
+</section>
+<section id="workflow-diagram">
+<h4 id="workflow-diagram"><span class="section-number">16.2.4.3.3. </span>Workflow Diagram<a class="headerlink" href="#workflow-diagram" title="Link to this heading">¶</a></h4>
+<p>The symmetric authentication challenge-response flow is shown below.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image410.png"/>
+</section>
+</section>
+<section id="asymmetric-authentication">
+<h3 id="asymmetric-authentication"><span class="section-number">16.2.4.4. </span>Asymmetric Authentication<a class="headerlink" href="#asymmetric-authentication" title="Link to this heading">¶</a></h3>
+<section id="operating-procedure">
+<h4 id="operating-procedure"><span class="section-number">16.2.4.4.1. </span>Operating Procedure<a class="headerlink" href="#operating-procedure" title="Link to this heading">¶</a></h4>
+<p>Take the Windows TRACE32 debugger as an example.</p>
+<p>The required tools are located in {sdk_dir}/tools/debugger_tools/trace32/j6b.</p>
+<p>Replace the DLL path in ctypes.cdll.LoadLibrary(‘xxx/t32api64.dll’) inside asydebug.py with your own path, usually under the TRACE32 installation.</p>
+<p>For the case where 0x40 has not been written to 0x20240084.</p>
+<p>First run asydebug.py to enable Debug permission control for the Host.</p>
+<p>If debugging the MCU Domain, execute j6b_attach_mcu.cmm to connect to the Host MCU core.</p>
+<p>If debugging the Main Domain, set the software connection state to system.down and execute in the MCU shell:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x20240084<span class="w"> </span>0x40
+</pre></div>
+</div>
+<p>Then execute j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
+regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+</pre></div>
+</div>
+<p>For the case where 0x40 has already been written to 0x20240084 in advance.</p>
+<p>Modify the script executed in asydebug.py from asydebug_part1.cmm to asydebug_part1_3dap.cmm.</p>
+<p>Run asydebug.py to enable Debug permission control for the Host.</p>
+<p>If debugging the MCU Domain, execute j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.</p>
+<p>If debugging the Main Domain, execute j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
+regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h4 id="id3"><span class="section-number">16.2.4.4.2. </span>Changes to Debug Content<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h4>
+<p>At <cite>asydebug/ec_usercertificate.der</cite> in <cite>asydebug_part1.cmm</cite>, a DER-format certificate is required. This certificate is signed by the ecdsa-p256 certificate in keyimage. The private key used in the <cite>asydebug.py</cite> script is the one paired with this certificate.</p>
+<p>To keep the private key secure, the <cite>secure_debug_sign</cite> function in <cite>asydebug.py</cite> should be replaced by a program that runs on a server isolated from the operator; the script should exchange only the random number and the signature.</p>
+</section>
+<section id="id4">
+<h4 id="id4"><span class="section-number">16.2.4.4.3. </span>Workflow Diagram<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
+<p>The flow of the asymmetric authentication challenge-response is shown below.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image59.png"/>
+</section>
+</section>
+</section>
+</section>
+<section id="boot-debug">
+<h1 id="boot-debug"><span class="section-number">16.3. </span>Boot Debug<a class="headerlink" href="#boot-debug" title="Link to this heading">¶</a></h1>
+<section id="overall-scheme">
+<h2 id="overall-scheme"><span class="section-number">16.3.1. </span>Overall Scheme<a class="headerlink" href="#overall-scheme" title="Link to this heading">¶</a></h2>
+<p>J6X provides a mechanism to configure a debug switch that validates partitions. During boot, J6X reads the HB_APDP partition, verifies it with the ecdsa-p256 certificate in keyimage and the Unique ID. If verification passes, the debug-switch information in HB_APDP is read out so that later programs can check whether to enter debug mode.</p>
+</section>
+<section id="generating-hb-apdp">
+<span id="hb-apdp"></span><h2 id="generating-hb-apdp"><span class="section-number">16.3.2. </span>Generating HB_APDP<a class="headerlink" href="#generating-hb-apdp" title="Link to this heading">¶</a></h2>
+<img alt="" class="img-zoomable align-center" src="../../_images/image66.png"/>
+<p><cite>uidlist.txt</cite> lists every UID that the generated HB_APDP partition image supports for this run. <cite>perm</cite> stores permission information. Run the <cite>make_hb_apdp.sh</cite> script to produce the corresponding HB_APDP partition image. In addition, the private key paired with the ecdsa-p256 certificate in keyimage is required to sign the image for verification.</p>
+<p>Where:</p>
+<p><cite>perm</cite> is a 32-bit binary file; each bit represents the permission for a configurable feature. See <a class="reference internal" href="#support-apdp-perm"><span class="std std-ref">Supported Permission Controls</span></a> for details.</p>
+<p><cite>uidlist.txt</cite> is a list of UIDs to be supported; every UID is 16 bytes long. It can be obtained from <cite>/sys/class/boardinfo/soc_uid</cite> and converted to the format required by the packaging script as follows.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/class/boardinfo/soc_uid
+//<span class="w"> </span>obtain<span class="w"> </span>uid<span class="w"> </span>xxxxxxx
+<span class="nb">echo</span><span class="w"> </span>xxxxxxx<span class="w"> </span>&gt;&gt;<span class="w"> </span>uidlist.txt
+</pre></div>
+</div>
+</section>
+<section id="supported-permission-controls">
+<span id="support-apdp-perm"></span><h2 id="supported-permission-controls"><span class="section-number">16.3.3. </span>Supported Permission Controls<a class="headerlink" href="#supported-permission-controls" title="Link to this heading">¶</a></h2>
+<p>The software currently does not check HB_APDP permission information.</p>
+</section>
+</section>
+<section id="efuse-bits-used-for-debug">
+<h1 id="efuse-bits-used-for-debug"><span class="section-number">16.4. </span>eFuse Bits Used for Debug<a class="headerlink" href="#efuse-bits-used-for-debug" title="Link to this heading">¶</a></h1>
+<p>The following eFuse fields control secure-debug features; refer to <a class="reference internal" href="../efuse/j6_efuse_op_en.html"><span class="doc">J6X eFuse Overview</span></a> for usage.</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Bank number</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Region name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Bank37-Bank44</p></td>
+<td><p>HostDebug Key</p></td>
+<td><p>HostDebug_auth_passwd</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bank57</p></td>
+<td><p>[10:9]:Debug_Disable</p>
+<p>2’b00:enable debug without authentication</p>
+<p>2’b01:enable debug when authentication passed</p>
+<p>2’b1x:disable debug</p>
+<p>[11]:Debug_Method_Select</p>
+<p>1’b0:magic number password authentication</p>
+<p>1’b1:challenge-response authentication</p>
+<p>[12]:hsm_debug_disable</p>
+<p>1’b0:enable HSM debug</p>
+<p>1’b1:disable HSM debug</p>
+<p>[13]:ap_dbgen_disable</p>
+<p>1’b0:ap dbgen enable</p>
+<p>1’b1:ap dbgen disable</p>
+<p>[14]:ap_niden_disable</p>
+<p>1’b0:ap niden enable</p>
+<p>1’b1:ap niden disable</p>
+<p>[15]:ap_spiden_disable</p>
+<p>1’b0:ap spiden enable</p>
+<p>1’b1:ap spiden disable</p>
+<p>[16]:ap_spniden_disable</p>
+<p>1’b0:ap spniden enable</p>
+<p>1’b1:ap spniden disable</p>
+<p>[17]:dap_dbgen_disable</p>
+<p>1’b0:dap dbgen enable</p>
+<p>1’b1:dap dbgen disable</p>
+<p>[18]:dap_niden_disable</p>
+<p>1’b0:dap niden enable</p>
+<p>1’b1:dap niden disable</p>
+<p>[19]:dap_spiden_disable</p>
+<p>1’b0:dap spiden enable</p>
+<p>1’b1:dap spiden disable</p>
+<p>[20]:dap_spniden_disable</p>
+<p>1’b0:dap spniden enable</p>
+<p>1’b1:dap spniden disable</p>
+</td>
+<td><p>CustomerConfBank57</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="16. Secure Debug"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">16. </span>Secure Debug </span>
+              </div>
+            </a>
+          
+          
+            <a href="../secure_app/index.html" title="17. Secure App Description"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">17. </span>Secure App Description </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

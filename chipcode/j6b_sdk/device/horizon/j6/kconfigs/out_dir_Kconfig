@@ -70,21 +70,6 @@ config DEPLOY_APP_DIR
 	string "app output dir" if ADVANCE
 	default "${TARGET_DEPLOY_DIR}/app"
 
-config DEPLOY_ASW_DIR
-	string
-	string "asw output dir" if ADVANCE
-	default "${TARGET_DEPLOY_DIR}/app"
-
-config DEPLOY_CALIB_DIR
-	string
-	string "calib output dir" if ADVANCE
-	default "${TARGET_DEPLOY_DIR}/calib"
-
-config DEPLOY_BSW_DIR
-	string
-	string "bsw output dir" if ADVANCE
-	default "${TARGET_DEPLOY_DIR}/opt"
-
 config DEPLOY_ROOTFS_DIR
 	string
 	string "rootfs middle output dir" if ADVANCE

@@ -31,10 +31,14 @@
 #include <fdt_support.h>
 #include <console.h>
 #include <env.h>
+#include <command.h>
 #include <asm/arch/hb_fdt_setup.h>
 #include <linux/sizes.h>
 #include <hb_info.h>
+#include <hobot/hb_scmi_control.h>
 #include <exports.h>
+#include "mach/fdt_parse_delete.h"
+
 
 #define ION_CMA_NAME "ion_cma"
 #define ION_RESERVED_NAME "ion_reserved"
@@ -613,6 +617,23 @@ int ft_board_setup(void *blob, struct bd_info *bd)
 	j6_setup_pcie_rule(blob);
 
 	j6_setup_arch_platform(blob);
+#ifdef CONFIG_HOBOT_LOCKSTEP
+	{
+		uint32_t lockstep_conf = 0;
+		int ret;
+		ret = hb_scmi_variable_get("hb_lockstep_conf", &lockstep_conf);
+		if (ret) {
+			printf("get hb_lockstep_conf failed with status %d\n", ret);
+		} else {
+			process_autoremove_map(blob, "lockstep_map", lockstep_conf);
+		}
+	}
+#endif	
+
+	if (env_get_yesno("dump_fixup_dtbs") == 1U) {
+		set_working_fdt_addr((ulong)blob);
+		(void) run_command("fdt print", 0);
+	}
 
 	return 0;
 }

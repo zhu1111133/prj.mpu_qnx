@@ -13,7 +13,9 @@ config HB_PKG_BPU
     select HB_PKG_LIBOF
     select HB_PKG_LIBFUSA
     select HB_PKG_ION_CLIENT
-    select HB_PKG_LIBHB_POWMAN
+    select HB_PKG_LIBHBPOWERCTL
+    select HB_PKG_PWR_MGMT
+    select HB_PKG_DYNAMIC_DEBUG
     bool "Build bpu Driver"
     default y
 

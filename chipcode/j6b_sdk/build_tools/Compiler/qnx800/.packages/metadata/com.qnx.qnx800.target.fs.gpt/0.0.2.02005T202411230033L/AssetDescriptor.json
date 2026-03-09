@@ -1,0 +1,122 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.gpt/0.0.2.02005T202411230033L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1095",
+      "digestSHA512": "hLuPduz19OL3eAGj8Z5MhGU0HLCA840+JJDqidTxB64SNMOjPlMLsHo73ELNPqkHdpap+wzN9JdHidac825fCw=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.gpt/0.0.2.02005T202411230033L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "492",
+      "digestSHA512": "3XutSu6S4i96hfU3UvsMMgrkNjhClzn5yw59f0ILs+zLFRAxOczQJMfw01aK645IN73Uh8vs3cMWNcPNdTG0zw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libgpt.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "112612",
+      "digestSHA512": "QxaHp6HLZLze4TJISbT2mSYzjI/17cp20zdQuZnry1E8F5Fl7vL0vcg5Atg0hHY2SRet89aKSj6fReo2i5uCPw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libgpt.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "116300",
+      "digestSHA512": "0rZCHLLYgoiiZMvPrsVuVZLacIlfXfDzS1StXk0kSJFllwKg1rVMHdfCT5oU+MG5Wx48yXQD5iOhWCd9kq1+Vw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libgptS.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "111788",
+      "digestSHA512": "JL/eMzEFZ5GLj+fDqQ/0J6/1MWxxKV+HOkNs++PN9ePUQtZqLN3ERlH46cd/n4x96qI105mEweEvM95iuJMorA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libgptS.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "115916",
+      "digestSHA512": "97xEkqp2abBeX78Po7cZ75Z73Zqncjc7bXnGEskIVBShDgrUyxgAo0xB5/8DwiGpqBlUglrBy5T8Wv784QzCfg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libgpt.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "63880",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "2J0G2JtvZQiaQjB6RyGecsCHy+2ECHwkzDrUfIsjR218c80lRZuiBZV7FOxXZsrIKNe3Oh7zCdvI4+6yBU9m1A=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libgpt.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "28712",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "3WnLKLrxJyO7kgBbt3p8HQPLhm0LT0TgH1porXyZgNJc1P1zEvM8KucPS86TunTEhxU3LuU9ISCU9sfmMt+PWw==",
+      "buildID": "e0606aedb2c4810ac9482699a55f562e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libgpt.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "65776",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ekcej9rWmFFsR8Vt/ZkzKAVweQADQ0aWyntHCbpzoF85qgBkIAOSUsdRSxR3mWHkAC4HJL2InMJGrxI6I2ZVtg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libgpt.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "29912",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "xzXUKIViAPcdsimmy/3zKxMioHptPKAuvFVZCDze3LHc15bZqUJki5v10iO76ntZBjH7m3st9hDB+4cEpH662w==",
+      "buildID": "f00c7842350d1c26125850eb65192c41",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/gpt.h",
+      "runtime": "false",
+      "size": "11118",
+      "digestSHA512": "sw7hrSPsEgNQX/O26HOe9WCX8AerTpnKpq1JWbsyhli5Yuu/WuWEfi7Rkv9dgJPnGujlvyr8xVjXYs7nW2+hug=="
+    },
+    {
+      "name": "target/qnx/usr/include/gpt_guid.h",
+      "runtime": "false",
+      "size": "29484",
+      "digestSHA512": "EQC0WQNBUgvWXMVOYPk/xfLroNwXe+fLH/CfcYUuaP7QmyzJQENv2ZukOkre72s9id2Vbx3+2HTI7OkHXUjLQA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.gpt/0.0.2.02005T202411230033L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4302",
+      "digestSHA512": "38kqJrrmaIHBpXiwSzbozUQIe9467SLp8LHGe3yGySORUvZ/Ld/9YgjMgKmIqZAab3Fr56UCkeQdLjet5tK7JA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libgpt.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "28648",
+      "linkto": "libgpt.so.1",
+      "digestSHA512": "6OudZZ5rB9jlSvgi4lsSeQETFwHB9Vf0Ga5QqPoOq+DNYxcs1U1w28s0gL9kdoZbSLt2KSrP+bBjss7YMhIe5A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libgpt.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "29848",
+      "linkto": "libgpt.so.1",
+      "digestSHA512": "6OudZZ5rB9jlSvgi4lsSeQETFwHB9Vf0Ga5QqPoOq+DNYxcs1U1w28s0gL9kdoZbSLt2KSrP+bBjss7YMhIe5A=="
+    }
+  ]
+}

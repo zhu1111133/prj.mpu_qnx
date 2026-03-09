@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/ksh
 
 BOARD_NAME_FILE="/sys/class/boardinfo/board_name"
 TARGET_BOARD="J6B_EVM_PLUS_V1.0"
@@ -15,7 +15,12 @@ if [ "$current_board" = "J6B_EVM_PLUS_V1.0" ]; then
     exit 0
 fi
 
-DEVICE_NODE="/dev/io-sock/devs-dwceqos.so/dwceqos0"
+if [ "$current_board" = "J6B_LEMON_V1.0" ]; then
+    echo "J6B_LEMON_V1.0, Check eth ready"
+    exit 0
+fi
+
+DEVICE_NODE="/dev/io-sock/devs-dwceqos.so/dwceqos1"
 TIMEOUT=30000
 INTERVAL=200
 elapsed=0

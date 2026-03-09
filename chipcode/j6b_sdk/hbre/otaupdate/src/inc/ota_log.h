@@ -77,19 +77,19 @@ static inline int32_t check_debug_level(void)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define OTA_LOGERR(fmt, ...)                                            \
 	do {                                                            \
-		fprintf(stderr, L_ERROR "" pr_fmt(fmt), ##__VA_ARGS__); \
+		(void)fprintf(stderr, L_ERROR "" pr_fmt(fmt), ##__VA_ARGS__); \
 		ALOGE(L_ERROR "" fmt, ##__VA_ARGS__);                   \
 	} while (0); /**< OTA error information */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define OTA_LOGWARN(fmt, ...)                                             \
 	do {                                                              \
-		fprintf(stderr, L_WARNING "" pr_fmt(fmt), ##__VA_ARGS__); \
+		(void)fprintf(stderr, L_WARNING "" pr_fmt(fmt), ##__VA_ARGS__); \
 		ALOGW(L_WARNING "" fmt, ##__VA_ARGS__);                   \
 	} while (0); /**< OTA warn information */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define OTA_LOGINFO(fmt, ...)                                          \
 	do {                                                           \
-		fprintf(stdout, "\r\033[K" L_INFO "" pr_fmt(fmt), ##__VA_ARGS__); \
+		(void)fprintf(stdout, "\r\033[K" L_INFO "" pr_fmt(fmt), ##__VA_ARGS__); \
 		ALOGI(L_INFO "" fmt, ##__VA_ARGS__);                   \
 	} while (0); /**< OTA info information */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
@@ -97,7 +97,7 @@ static inline int32_t check_debug_level(void)
 	do {                                                    \
 		int loglevel = check_debug_level();             \
 		if (loglevel > 0)                               \
-			fprintf(stdout, "\r\033[K" L_DEBUG "" pr_fmt(fmt), \
+		(void)fprintf(stdout, "\r\033[K" L_DEBUG "" pr_fmt(fmt), \
 				##__VA_ARGS__);                 \
 		ALOGD(L_DEBUG "" fmt, ##__VA_ARGS__);           \
 	} while (0); /**< OTA debug information */

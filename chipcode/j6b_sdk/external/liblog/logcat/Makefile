@@ -12,7 +12,7 @@ all: install
 
 $(BIN_OBJECT):$(OBJS)
 	@echo CXX $@
-	@$(CXX) $(CXXFLAGS) $^ -o $@
+	@$(CXX) $(CXXFLAGS) $^ -o $@ ${CXXLDFLAGS}
 
 ${SUB_MODULE_OUT_DIR}/%.o:%.c
 	@echo CC $@

@@ -16,9 +16,9 @@ Abbreviations
 +--------------+-----------------------------------+
 | Term/Acronym |  Definition & Abbreviated Terms   |
 +==============+===================================+
-| IPC          | Inter-Processer  Communication    |
+| IPC          | Inter-Processor  Communication    |
 +--------------+-----------------------------------+
-| ECU          | Electric Control Unit             |
+| ECU          | Electronic Control Unit           |
 +--------------+-----------------------------------+
 | MCU          | Microcontroller Unit              |
 +--------------+-----------------------------------+

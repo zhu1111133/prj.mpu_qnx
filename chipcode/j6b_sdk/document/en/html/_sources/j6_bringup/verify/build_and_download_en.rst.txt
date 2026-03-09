@@ -11,7 +11,7 @@ Before building the QNX image, please follow the official QNX documentation to i
 	source envsetup.sh lunch
 	bdall
 
-The generated files are located in: $TOP/out/debug-qnx-64/target/product/img_packages/.
+The generated files are located in: ``$TOP/out/debug-qnx-64/target/product/img_packages/``.
 
 Flashing:
 

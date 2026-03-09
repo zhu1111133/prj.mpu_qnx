@@ -10,7 +10,7 @@ This document focuses on the following SPI implementations:
 - J6X chip peripherals related to SPI
 - The file structure of the SPI driver
 - Configuration of SPI driver parameters
-- Description of the SPI driven API
+- Description of the SPI driver API
 - Integration guidance
 
 Abbreviations
@@ -20,7 +20,7 @@ Abbreviations
 +===============+=======================================================+
 | SPI           | Serial Peripheral Interface                           |
 +---------------+-------------------------------------------------------+
-| ECU           | Electric Control Unit                                 |
+| ECU           | Electronic Control Unit                               |
 +---------------+-------------------------------------------------------+
 | MCU           | Microcontroller Unit                                  |
 +---------------+-------------------------------------------------------+
@@ -73,17 +73,17 @@ Abbreviations
 
 References
 ---------------------------------------------------------------------
-+-------+-----------------------------------+-----------+-----------+
-| No.   | Title                             | Author    | Version   |
-+=======+===================================+===========+===========+
-| 1     | List of Basic Software Modules    |           | R4.4.0    |
-|       | AUTOSAR_TR_BSWModuleList.pdf      |           |           |
-+-------+-----------------------------------+-----------+-----------+
-| 2     | Specification of SPI Driver,      |           | R4.4.0    |
-|       |                                   |           |           |
-|       | AUTOSAR_SWS_SPIHandlerDriver.pdf  |           |           |
-+-------+-----------------------------------+-----------+-----------+
-| 3     | Specification of Standard Types,  |           | R4.4.0    |
-|       |                                   |           |           |
-|       | AUTOSAR_SWS_StandardTypes.pdf     |           |           |
-+-------+-----------------------------------+-----------+-----------+   
++-------+-----------------------------------------------+-----------+
+| No.   | Title                                         | Version   |
++=======+===============================================+===========+
+| 1     | List of Basic Software Modules                | R4.4.0    |
+|       | AUTOSAR_TR_BSWModuleList.pdf                  |           |
++-------+-----------------------------------------------+-----------+
+| 2     | Specification of SPI Driver,                  | R4.4.0    |
+|       |                                               |           |
+|       | AUTOSAR_SWS_SPIHandlerDriver.pdf              |           |
++-------+-----------------------------------------------+-----------+
+| 3     | Specification of Standard Types,              | R4.4.0    |
+|       |                                               |           |
+|       | AUTOSAR_SWS_StandardTypes.pdf                 |           |
++-------+-----------------------------------------------+-----------+

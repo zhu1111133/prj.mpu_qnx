@@ -6,11 +6,11 @@ ISP Software System Overall Framework
 
 As shown in the figure below, the ISP software framework includes:
 
-- ISP driver: Implements hardware access, multi-channel scheduling management, interrupt handling, buffer management, calibration loading, sensor callbacks, FSM processing, tuning tool connection, ISP working threads, ISP data feedback and dump, functional safety, ISP debugging, etc.
+- ISP Driver: Implements hardware access, multi-channel scheduling management, interrupt handling, buffer management, Calibration loading, Sensor callbacks, FSM processing, tuning tool connection, ISP working threads, ISP data feedback and dump, functional safety, ISP debugging, etc.
 
-- ISP hal: Implements ISP API, 2A LIB, Calibration LIB, Tuning server, etc.
+- ISP HAL: Implements ISP API, 2A Lib, Calibration Lib, Tuning server, etc.
 
-- ISP user: Through the use of VPF LIB, enables user applications to call ISP APIs, providing users with control over ISP and data stream initialization.
+- ISP User: Through the use of VPF Lib, enables user applications to call ISP APIs, providing users with control over ISP and data stream initialization.
 
 - Tuning tool: Includes Control Tool, Calibration Tool, and Hobotplayer.
 
@@ -38,11 +38,11 @@ As shown in the figure below:
 
 - Data flow: Taking a single online data path as an example.
 
-  SENSOR->MIPI RX->CIM->ISP->PYM.
+  Sensor->MIPI RX->CIM->ISP->PYM.
 
 - Control flow:
 
-  - The Tuning Tool provides access to the sensor and ISP.
+  - The Tuning Tool provides access to the Sensor and ISP.
   - The ISP SW handles frame ID & timestamps transmission between CIM and PYM, and synchronizes parameter switching across multiple channels.
   - The ISP SW provides access interfaces for user applications.
 
@@ -98,17 +98,17 @@ The main JSON parameters are:
 	(1) Direct connection from CIM to ISP:
 		hw_id must correspond one-to-one with the rx_index of CIM.
 		When sched_mode is configured as 1, the CIM-side online ISP slot_id ranges from 0 to 3, corresponding one-to-one with the cim vc_index.
-		When sched_mode is configured as 2, slot_id is fixed at 0, and cim vc_index can be set from 0 to 3 depending on the actual sensor connection.
+		When sched_mode is configured as 2, slot_id is fixed at 0, and cim vc_index can be set from 0 to 3 depending on the actual Sensor connection.
 	(2) DDR connection from CIM to ISP:
-		hw_id has no restrictions and can be selected based on the actual sensor connection and project requirements.
+		hw_id has no restrictions and can be selected based on the actual Sensor connection and project requirements.
 		slot_id only needs to range from 4 to 11.
-		Note: In multi-channel stress scenarios using the CIM DDR connection method, high-resolution sensor paths should preferably be connected to ISP channels with smaller slot_id values to ensure real-time control over the sensor.
+		Note: In multi-channel stress scenarios using the CIM DDR connection method, high-resolution Sensor paths should preferably be connected to ISP channels with smaller slot_id values to ensure real-time control over the Sensor.
 
 - sched mode:
 	ISP operating mode, 1 indicates manual mode (software scheduling); 2 indicates passthru mode (fully online, ISP exclusively occupied).
 
 - width/height/frame_rate:
-	Should match the sensor output. The frame_rate parameter has no actual effect.
+	Should match the Sensor output. The frame_rate parameter has no actual effect.
 
 - input_crop_enable/input_crop_x/input_crop_y/input_crop_width/input_crop_height:
 	Input cropping is only supported for online input.
@@ -130,11 +130,11 @@ Support for Online Tuning
 Support for Tuning Parameter Deployment and Activation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Generates \*_dynamic.json and \*_static.json (calibrated by calibration_tool) parameters during tuning.
-- Compiles and generates a tuning parameter library as a \*.so file, placed on the board (usr/hobot/lib/sensor directory).
+- Generates \*_dynamic.json and \*_static.json (calibrated by Calibration_tool) parameters during tuning.
+- Compiles and generates a tuning parameter library as a \*.so file, placed on the board ``/usr/hobot/lib/sensor`` directory.
 - The camera driver automatically loads the corresponding tuning parameter library file for the module when starting the data stream.
 - If users wish to replace the parameter library, modify the corresponding configuration in the camera configuration file.
-- Users can view the tuning parameter libraries used by different flows via cat /sys/class/misc/ac_isp/param/calib_info.
+- Users can view the tuning parameter libraries used by different flows via ``cat /sys/class/misc/ac_isp/param/calib_info``.
 
 Support for 2A Image Function Adjustment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -148,7 +148,7 @@ Support for Auto/Manual 2A
 
 ISP provides two methods for manual 2A:
 
-- During tuning development, the Control Tool can be used to manually set 2A parameters and co-debug with the sensor via manual 2A.
+- During tuning development, the Control Tool can be used to manually set 2A parameters and co-debug with the Sensor via manual 2A.
 - During system development, adjustments can be made using API combinations:
     First, use hb_isp_pause_algo to disable ISP algorithm 2A updates.
 
@@ -177,9 +177,9 @@ Support for AE/AWB Info Setting and Retrieval
 		} ae_info_t;
 
   - isp_gain represents the digital gain of the ISP.
-  - sensor_again represents the analog gain of the sensor.
-  - sensor_dgain represents the digital gain of the sensor.
-  - ae_exposure represents the exposure time in microseconds, measured in microseconds;in the driver, it is adapted to convert the sensor into exposure lines.
+  - sensor_again represents the analog gain of the Sensor.
+  - sensor_dgain represents the digital gain of the Sensor.
+  - ae_exposure represents the exposure time in microseconds; in the driver, it is adapted to convert Sensor output values into exposure lines.
   - sys_exposure represents the system exposure, derived from internal conversion of gain and exposure.
   - status_info_exp_log2 represents the EV value.
   - cur_lux is the current illuminance, where lux is obtained based on a pre-calibrated relationship between EV and lux, providing illuminance information under current conditions (cur_lux supports only retrieval, not setting; the cur_lux value in manual 2A mode is unreliable).
@@ -197,7 +197,7 @@ Support for AE/AWB Info Setting and Retrieval
   - awb_red_gain represents rgain.
   - awb_blue_gain represents bgain.
   - awb_cct represents color temperature.
-  - Since simultaneously adjusting sensor and ISP parameters in AWB may cause anomalies, other tuning parameters will specify whether sensor AWB parameters or ISP AWB parameters are being adjusted.
+  - Since simultaneously adjusting Sensor and ISP parameters in AWB may cause anomalies, other tuning parameters will specify whether Sensor AWB parameters or ISP AWB parameters are being adjusted.
 
 Support for Raw Data Feedback
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -211,13 +211,16 @@ Support for Raw Data Feedback
 
 - AE info feedback:
 
-  - All sensor parameters are set, and 2A is set to Manual mode. Raw data and AE parameters are then continuously injected. After convergence, the scenario can be mostly restored, though not fully.
+  - All Sensor parameters are set, and 2A is set to Manual mode. Raw data and AE parameters are then continuously injected. After convergence, the scenario can be mostly restored, though not fully.
   - Advantage: High restoration accuracy, suitable for tuning, does not depend on the first frame.
   - Disadvantage: Cannot achieve full restoration, restoration accuracy is lower within the first 30 frames.
 
 - Context feedback:
 
-  - Does not rely on any 2A configuration or effect library. During capture, all ISP registers are dumped. After injecting context data, raw images are fed, achieving full restoration in a single frame.
+
+  - Does not rely on any 2A configuration or effect library. During capture, all ISP registers are dumped. After injecting context data, raw images are fed, achieving full restoration in a single frame(passthru mode does not guarantee MD5 hashes).
+
+
   - Advantage: Full restoration achievable with single-frame feedback, allows viewing sub-pipeline register states.
   - Disadvantage: Not suitable for tuning; CPU consumption is required during capture for context storage.
 
@@ -284,7 +287,7 @@ ISP Support for RAW Output Position Configuration
 	.. code:: c
 
 		typedef enum enum_isp_output_mode_e {
-			ISP_OUTPUT_RAW_LEVEL_SENSOR_DATA = 0, /* the raw data after companded sensor data, it means the unprocessed raw data from sensor */
+			ISP_OUTPUT_RAW_LEVEL_SENSOR_DATA = 0, /* the raw data after companded Sensor data, it means the unprocessed raw data from Sensor */
 			ISP_OUTPUT_RAW_LEVEL_FRAME_STITCH = 1, /* the raw data after frame stitch */
 			ISP_OUTPUT_RAW_LEVEL_GAMMA_FE = 2, /* the raw data after post gamma fe companding curve*/
 			ISP_OUTPUT_RAW_LEVEL_TONE_MAPPED = 3, /* the raw data after tone mapped*/
@@ -296,7 +299,7 @@ ISP Support for RAW Output Position Configuration
   - Due to hardware design limitations, ISP_OUTPUT_RAW_LEVEL_FRAME_STITCH is currently not supported.
   - According to the architecture diagram, the bit width at each point varies, so this function must be used together with isp_axi_output_mode_e. Incorrect parameter usage will result in interface errors, causing the program to fail to run.
 
-    - When isp_output_raw_level_e = 0, the size follows sensor support without validation.
+    - When isp_output_raw_level_e = 0, the size follows Sensor support without validation.
     - When isp_output_raw_level_e = 2/3, only 16-bit raw is supported, so isp_axi_output_mode_e must be set to parameters including raw16.
     - When isp_output_raw_level_e = 4/5, only 24-bit raw is supported, so isp_axi_output_mode_e must be set to parameters including raw24.
 
@@ -334,7 +337,7 @@ In addition to providing external APIs related to 2A, ISP also offers some funct
 - hb_isp_run_algo/hb_isp_pause_algo: ISP provides this interface for controlling the on/off of 2A algorithms, allowing users to switch between manual input control and automatic control of 2A parameters via this interface.
 - hb_isp_set_module_control/hb_isp_get_module_control: This set of interfaces is mainly used for debugging, enabling bypass operations on sub-modules of the ISP pipeline via the interface.
 - hb_isp_command: This interface enables functional scheduling of ISP; specific commands can be referenced in the code.
-- hb_isp_get_version: Used to obtain the versions of ISP driver, 2A, and calibration.
+- hb_isp_get_version: Used to obtain the versions of ISP driver, 2A, and Calibration.
 - hb_isp_set_hist_thresh_info/hb_isp_get_hist_thresh_info/hb_isp_get_zone_info: Configuration interfaces related to ae5bin.
 - hb_isp_set_calibration_param/hb_isp_get_calibration_param/hb_isp_set_command_param/hb_isp_get_command_param/
   hb_isp_get_command_range/hb_isp_get_hardware_param/hb_isp_set_hardware_param/hb_isp_get_hardware_range: Interfaces for automated tuning.
@@ -343,7 +346,7 @@ In addition to providing external APIs related to 2A, ISP also offers some funct
 Support for Dynamically Acquiring ISP Working Information
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- ISP provides rich debugging and debug capabilities, primarily through /proc/hb_isp to dynamically view ISP paths.
+- ISP provides rich debugging and debug capabilities, primarily through ``cat /proc/hb_isp`` to dynamically view ISP paths.
 - Device node information is as follows:
 - .. image:: media_en/ISP_IMAGE8.png
 - First, global information is displayed, including the currently active path, operating mode, and safety slot status.

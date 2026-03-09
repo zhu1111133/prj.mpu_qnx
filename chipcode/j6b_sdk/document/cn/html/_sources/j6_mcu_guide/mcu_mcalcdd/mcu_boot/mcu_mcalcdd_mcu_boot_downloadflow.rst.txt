@@ -2,6 +2,9 @@ MCU Boot 启动方式说明
 ========================
 
 MCU Boot 支持NonSecure/Secure 两种Boot模式，这两种Boot模式都支持Serial/Flash下载方式，Serial下载方式又可以细分为Uart/CAN两种。本章主要介绍各种启动方式所需镜像，以及具体步骤。
+
+CAN 下载可参考 :doc:`CAN <../../../j6_dvb_user/j6_dvb_user_image_burning/can>`
+
 Boot相关模式、下载方式可参考 :doc:`J6X Boot Mode <../../../j6_sysdev/boot/j6_sysdev_boot_bootmode>`
 
 镜像烧写流程可参考 :doc:`镜像烧写工具使用 <../../../j6_dvb_user/j6_dvb_user_image_burning/index>`
@@ -33,16 +36,16 @@ Flash NonSecure Boot
 
 将板子拨码设置Flash NonSecure Boot模式，重启之后就可以通过Flash NonSecure Boot模式启动。
 
-.. attention::
-
-	如果板子已经烧录ohp，使用cmd_load_hsmfw_ohp、hsmfw_se_ohp.pkg、cmd_exit_hsmfw_ohp、hsmrca_ohp.pkg替换
-	cmd_load_hsmfw、hsmfw_se.pkg、cmd_exit_hsmfw、hsmrca.pkg文件。
-
 
 .. _Serial Uart Secure Boot:
 
 Serial Uart Secure Boot
 ------------------------------
+
+.. attention::
+
+	如果板子已经烧录ohp，使用cmd_load_hsmfw_ohp、hsmfw_se_ohp.pkg、cmd_exit_hsmfw_ohp、hsmrca_ohp.pkg替换
+	cmd_load_hsmfw、hsmfw_se.pkg、cmd_exit_hsmfw、hsmrca.pkg文件。
 
 所需镜像：
 

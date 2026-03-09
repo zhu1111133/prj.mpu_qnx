@@ -30,7 +30,7 @@ int32_t  hobot_fusa_regmap_init(void) {
 
     osal_spin_init(&g_regmap_spinlock);
     osal_mutex_init(&g_regmap_ioctl_mutex);
-
+	//coverity[cert_err33_c_violation:SUPPRESS]
     snprintf(os_fusa_regmap.name, sizeof(os_fusa_regmap.name), "hb_regmap");
 	ret = qnx_drv_register_ops(&os_fusa_regmap.diag_cdev, os_fusa_regmap.name, 0, &hobot_regmap_dev_fops);
 	if (ret) {
