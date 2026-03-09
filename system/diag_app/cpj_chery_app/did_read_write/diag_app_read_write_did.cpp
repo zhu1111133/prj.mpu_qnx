@@ -225,7 +225,55 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     return promise.get_future();
 }
 
+ara::core::Future<void>
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
+{
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
 
+    ara::core::Promise<void> promise;
+
+    switch (dataIdentifier)
+    {
+        case DID_F190:
+        {
+            std::cout << "[INFO] DID F190 write" << std::endl;
+
+            const ara::core::Vector<std::uint8_t> reqData{requestData.begin(), requestData.end()};
+
+            for (auto byte : reqData)
+            {
+                if (byte > 0x7F)
+                {
+                    promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+                    return promise.get_future();
+                }
+            }
+
+            /// TBD route to MCU to store value into NVM
+            promise.set_value();
+
+            break;
+        }
+        case DID_F011:
+        {
+            std::cout << "[INFO] DID F011 write" << std::endl;
+            /// TBD route to MCU to store value into NVM
+            promise.set_value();
+
+            break;
+        }
+        default:
+        {
+            std::cout << "[INFO] Unsupported DID:" << std::hex << dataIdentifier << std::endl;
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+            break;
+        }
+    }
+
+    return promise.get_future();
+}
 
 
 
