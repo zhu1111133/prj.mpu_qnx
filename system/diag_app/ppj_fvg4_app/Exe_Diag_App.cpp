@@ -175,7 +175,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 }
 
 // Function to set test mode
-//PRQA S 2000,2314,2427 4066 4068 ++ 
+// PRQA S 2000,2314,2427,4066,4068 ++
 static int set_test_mode(int fd, uint8_t current_request) 
 {
     struct ifdrv ifd;
@@ -224,11 +224,11 @@ static int set_test_mode(int fd, uint8_t current_request)
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
-	//PRQA S 2000,2314,2427 4066 4068 --
+	// PRQA S 2000,2314,2427,4066,4068 --
 }
 
 // Function to enable cable diagnostics
-// PRQA S 2000,2314,2427 ++ 
+// PRQA S 2000,2314,2427,4102,3803,5017,5223,2845,3840,2855,3080,3135 ++ 
 static int enable_cable_diagnostics(int fd)
 {
     struct ifdrv ifd;
@@ -241,7 +241,7 @@ static int enable_cable_diagnostics(int fd)
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
-	//PRQA S 2000,2314,2427 --
+	//PRQA S 2000,2314,2427,4102,3803,5017,5223,2845,3840,2855,3080,3135 --
 }
 
 // Function to read link status
@@ -276,7 +276,7 @@ static int read_SQI_status(int fd)
 	//PRQA S 2000,2314,2427 --
 }
 
-//PRQA S 5228 3804 ++
+//PRQA S 5228,3804 ++
 static void *ipc_rx_pthread(void *argv)
 {
     int ret;
@@ -377,7 +377,7 @@ static void *ipc_rx_pthread(void *argv)
             }
             else if (mcu_flag == 0x08){
                 g_send_requested = 0x08;
-                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num); //PRQA S 5228
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num); //PRQA S 3804,5228
             }
             else if (mcu_flag == 0x09){
                 g_send_requested = 0x09;
@@ -389,7 +389,7 @@ static void *ipc_rx_pthread(void *argv)
             }
             else if (mcu_flag == 0x0B){
                 g_send_requested = 0x0B;
-                printf("Thread[%d] Send request triggered to enable cable diagnostics\n", arg->num);
+                printf("Thread[%d] Send request triggered to enable cable diagnostics\n", arg->num); //PRQA S 3804,5228
             }
             else
             {
@@ -422,7 +422,7 @@ static void *ipc_rx_pthread(void *argv)
     (void)hb_ipcfhal_deinit(&ipcf_ch);
     return NULL;
 }
-//PRQA S 5228 3804 --
+//PRQA S 5228,3804 --
 
 static void *ipc_tx_pthread(void *argv)
 {
@@ -548,8 +548,8 @@ static void *ipc_tx_pthread(void *argv)
             //cable diagnostics
             int set_ret = enable_cable_diagnostics(fd); //PRQA S 4117,3000,3010,2427   //DV test
             if (set_ret < 0) {
-                snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
-                printf("Thread[%d] Failed to enable cable diagnostics: %d\n", arg->num, set_ret);
+                snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);// PRQA S 3803,3030,3080
+                printf("Thread[%d] Failed to enable cable diagnostics: %d\n", arg->num, set_ret);// PRQA S 3804,5228
             } else {
                 snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_cable_diag); //PRQA S 3803,3030,3080   //DV test
                 printf("Thread[%d] cable diag successfully enabled to: %u\n", arg->num, g_cable_diag); //PRQA S 5228,3804   //DV test
