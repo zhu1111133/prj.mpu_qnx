@@ -88,6 +88,7 @@ using DstEventId = EventId;
 inline std::ostringstream& operator<<(std::ostringstream& out, const EventId& eventId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
+    /* PRQA S 2366 ++ */
     static Map<EventId, String> eventmap =
         {
             {EventId::EventError, "Error"},
