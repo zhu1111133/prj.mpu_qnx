@@ -18,45 +18,40 @@
 
 #include "stil_routine.hpp"
 
-#pragma pack(push, 1)
-    struct sid02_req_t{
-        uint32_t dataLen;
-        uint8_t data[1];
-    };
-
-    struct sid02_res_t{
-        uint32_t dataLen;
-        uint8_t data[1];
-    };
-#pragma pack(pop)
-
 // Services
 class sid02 : public StilService{
 
-    void processing(const StilRequest* req, StilResponse* res) override{
+#pragma pack(push, 1)
+    struct sid02_req_t{};
+    struct sid02_res_t{};
+#pragma pack(pop)
 
-        pr_slog2_info("Service 0x02 called with request parameter length: %d", req->params.len);
+    void processing(const StilRequest* req, StilResponse* res) override{
 
         sid02_req_t reqParams;
         sid02_res_t resParams;
-        
-        if(getReqParams<sid02_req_t>(&reqParams, req)){
+        buffer reqRawDataBuf;
+        buffer resRawDataBuf;
+
+        pr_slog2_info("Service 0x02 called with request parameter length: %d", req->params.len);
+
+        // get request parameters
+        if(getReqParams<sid02_req_t>(&reqParams, req, &reqRawDataBuf)){
+
             // process the request and prepare response parameters
-            resParams.dataLen = reqParams.dataLen;
-            resParams.data[0] = reqParams.data[0];
-            // additional data
-            uint8_t extData[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
-            buffer extDataBuf = {extData, sizeof(extData)};
-            if(!setResParams<sid02_res_t>(&resParams, res, &extDataBuf)) {
-                res->setStatusCode(STIL_GLOBAL_ERROR_INVALID_LENGTH);   
+            resRawDataBuf = reqRawDataBuf;
+
+            // set response parameters
+            if(!setResParams<sid02_res_t>(&resParams, res, &resRawDataBuf)) {
+                res->setStatusCode(STIL_GLOBAL_ERROR_INVALID_LENGTH);
             } 
+            pr_slog2_info("Service 0x02 executed with response parameter length: %d", res->params.len);
+            res->setStatusCode(STIL_GLOBAL_OK);
         }
         else{
+            pr_slog2_err("Service 0x02 request parsing error! Return with 0x%02X", STIL_GLOBAL_ERROR_INVALID_LENGTH);
             res->setStatusCode(STIL_GLOBAL_ERROR_INVALID_LENGTH);
-        }
-        
-        pr_slog2_info("Service 0x02 executed with response parameter length: %d", res->params.len);
-        res->setStatusCode(STIL_GLOBAL_OK);
+        }  
     }
 };
 
@@ -64,8 +59,12 @@ class sid02 : public StilService{
 int main(int argc, char *argv[]) {
 
     StilRoutine newRoutine;
+    newRoutine.id = 0x01;
+    newRoutine.name = "Test routine";
+    newRoutine.version = {1, 0, 0, "6789abcdef", ROUTINE_COMP_DATE, ROUTINE_COMP_TIME};
+    newRoutine.variant = {"1BB1____", "J6B_"};
     sid02 service02;
     service02.id = 0x02;
-    newRoutine.services.push_back(&service02); // Adding another service
+    newRoutine.services.push_back(&service02);
     return newRoutine.run(argc, argv);
 }

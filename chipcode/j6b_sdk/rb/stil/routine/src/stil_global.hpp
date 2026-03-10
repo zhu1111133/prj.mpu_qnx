@@ -66,7 +66,8 @@ struct version_info{
     uint8_t minor;
     uint8_t patch;
     std::string commitId;
-    std::string compileDate;
+    std::string compDate;
+    std::string compTime;
 };
 
 struct variant_info{

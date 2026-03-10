@@ -38,8 +38,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-#define DEFAULT_TIMEOUT_MS  5000  // 5 seconds
-
+#define ROUTINE_TIMEOUT_MS  5000
 #define ROUTINE_ID          0x01
 #define ROUTINE_NAME        "routine_name"
 #define ROUTINE_VER_MAJOR   0x00
@@ -47,8 +46,10 @@
 #define ROUTINE_VER_PATCH   0x00
 #define ROUTINE_COMMIT_ID   "0123456789"
 #define ROUTINE_COMP_DATE   __DATE__
+#define ROUTINE_COMP_TIME   __TIME__
 #define ROUTINE_VAR_HW      "xBBy____"
 #define ROUTINE_VAR_SOC     "J6B_"
+
 
 class StilRequest {
 public:
@@ -87,41 +88,53 @@ public:
     // template functions
     template <typename reqType>
     bool getReqParams(reqType* reqParams, const StilRequest* req, buffer* rawData = nullptr) {
+        
         if(req == nullptr) {
-            pr_slog2_err("Invalid request!");
+            pr_slog2_err("Request is null!");
             return false;
         }
-        if(req->params.len != sizeof(reqType)){
+
+        if(req->params.len < (std::is_empty_v<reqType> ? 0 : sizeof(reqType))){
             pr_slog2_err("Invalid request parameters length!");
             return false;
         }
 
-        // Ensure that reqParams is a standard layout type for safe use with memcpy
-        static_assert(std::is_standard_layout<reqType>::value, "ReqParams must be a standard layout type for memcpy to work correctly.");
-        // Copy the fixed-size parameters from the request buffer to the reqParams structure
-        memcpy(reqParams, req->params.data, sizeof(reqType));
-        // Get remained data
+        // Get parameters if request struct not empty
+        if(!std::is_empty_v<reqType>)
+        {
+            // Ensure that reqParams is a standard layout type for safe use with memcpy
+            static_assert(std::is_standard_layout<reqType>::value, "ReqParams must be a standard layout type to work correctly.");
+            // Copy the fixed-size parameters from the request buffer to the reqParams structure
+            memcpy(reqParams, req->params.data, sizeof(reqType));
+        }
+        
+        // Get remained data if any
         if(rawData != nullptr) {
-            rawData->data = req->params.data + sizeof(reqType);
-            rawData->len = req->params.len - sizeof(reqType);
+            rawData->data = req->params.data + (std::is_empty_v<reqType> ? 0 : sizeof(reqType));
+            rawData->len = req->params.len - (std::is_empty_v<reqType> ? 0 : sizeof(reqType));
         }
         return true;
     }
 
     template <typename resType>
     bool setResParams(resType* resParams, StilResponse* res, buffer* rawData = nullptr) {
+
         if(res == nullptr) {
-            pr_slog2_err("Invalid response!");
+            pr_slog2_err("Response is null!");
             return false;
         }
-        // Ensure that resParams is a standard layout type for safe use with memcpy
-        static_assert(std::is_standard_layout<resType>::value, "ResParams must be a standard layout type for memcpy to work correctly.");
+
+        // Set parameters if response struct not empty
+        if(!std::is_empty_v<resType>)
+        {
+            // Ensure that resParams is a standard layout type for safe use with memcpy
+            static_assert(std::is_standard_layout<resType>::value, "ResParams must be a standard layout type for memcpy to work correctly.");
+            // Copy the fixed-size parameters from the resParams structure to the response buffer
+            res->appendParams({(uint8_t*)resParams, sizeof(resType)});
+        }
         
-        // Copy the fixed-size parameters from the resParams structure to the response buffer
-        res->appendParams({(uint8_t*)resParams, sizeof(resType)});
-        
-        
-        if(rawData != nullptr && rawData->len > 0) {
+        // Set remained data if any
+        if(rawData != nullptr) {
             res->appendParams({rawData->data, rawData->len}); // update response length to include extended data
         }
         return true;
@@ -146,9 +159,7 @@ public:
     uint8_t id = ROUTINE_ID;
     version_info version = {ROUTINE_VER_MAJOR, ROUTINE_VER_MINOR, ROUTINE_VER_PATCH, ROUTINE_COMMIT_ID, ROUTINE_COMP_DATE};
     variant_info variant = {ROUTINE_VAR_HW, ROUTINE_VAR_SOC};
-    uint32_t timeout_ms = DEFAULT_TIMEOUT_MS;
-    StilRequest request;
-    StilResponse response;
+    uint32_t timeout_ms = ROUTINE_TIMEOUT_MS;
 
 private:
     // Base methods
@@ -162,6 +173,8 @@ private:
     static void* serviceWrapper(void* arg);
 
     // Variables
+    StilRequest request;
+    StilResponse response;
     const char* req_buff_name = DEFAULT_SHM_REQ_BUFFER_NAME;
     const char* res_buff_name = DEFAULT_SHM_RES_BUFFER_NAME;
     uint32_t req_buff_size = DEFAULT_SHM_BUFFER_SIZE;

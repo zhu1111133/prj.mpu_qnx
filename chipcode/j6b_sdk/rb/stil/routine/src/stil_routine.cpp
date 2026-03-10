@@ -81,43 +81,38 @@ StilService::StilService() {}
 
 // Sidxx req/res structs implementation
 #pragma pack(push, 1)
-    struct sidxx_req_t{
-        uint32_t dataLen;
-        uint8_t data[1];
-    };
-
-    struct sidxx_res_t{
-        uint32_t dataLen;
-        uint8_t data[1];
-    };
+    struct sidxx_req_t{};
+    struct sidxx_res_t{};
 #pragma pack(pop)
 
 // Sidxx implementation
 void StilService::processing(const StilRequest* req, StilResponse* res) {
-    pr_slog2_info("Service xx called with request parameter length: %d", req->params.len);
 
     sidxx_req_t reqParams;
     sidxx_res_t resParams;
-    
-    if(getReqParams<sidxx_req_t>(&reqParams, req)){
-        
+    buffer reqRawDataBuf;
+    buffer resRawDataBuf;
+
+    pr_slog2_info("Service xx called with request parameter length: %d", req->params.len);
+
+    // get request parameters
+    if(getReqParams<sidxx_req_t>(&reqParams, req, &reqRawDataBuf)){
+
         // process the request and prepare response parameters
-        resParams.dataLen = reqParams.dataLen;
-        resParams.data[0] = reqParams.data[0];
-        // additional data
-        uint8_t extData[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
-        buffer extDataBuf = {extData, sizeof(extData)};
-            
-        if(!setResParams<sidxx_res_t>(&resParams, res, &extDataBuf)) {
-            res->setStatusCode(STIL_GLOBAL_ERROR_INVALID_LENGTH);   
+        resRawDataBuf = reqRawDataBuf;
+
+        // set response parameters
+        if(!setResParams<sidxx_res_t>(&resParams, res, &resRawDataBuf)) {
+            pr_slog2_err("Service xx response preparation error! Return with 0x%02X.", STIL_GLOBAL_ERROR_INVALID_LENGTH);
+            res->setStatusCode(STIL_GLOBAL_ERROR_INVALID_LENGTH);
         } 
+        pr_slog2_info("Service xx executed with response parameter length: %d, Return with 0x%02X.", res->params.len, STIL_GLOBAL_OK);
+        res->setStatusCode(STIL_GLOBAL_OK);
     }
     else{
+        pr_slog2_err("Service xx request parsing error! Return with 0x%02X.", STIL_GLOBAL_ERROR_INVALID_LENGTH);
         res->setStatusCode(STIL_GLOBAL_ERROR_INVALID_LENGTH);
-    }
-    
-    pr_slog2_info("Service xx executed with response parameter length: %d", res->params.len);
-    res->setStatusCode(STIL_GLOBAL_OK);
+    }  
 }
 
 // Static variables init
@@ -152,7 +147,7 @@ void StilRoutine::printVersionInfo() {
     pr_info("id:\t\t0x%02x\n", id);
     pr_info("version:\t\t%02d.%02d.%02d\n", version.major, version.minor, version.patch);
     pr_info("commit id:\t%s\n", version.commitId.c_str());
-    pr_info("build date:\t%s\n", version.compileDate.c_str());
+    pr_info("build date:\t%s\n", version.compDate.c_str());
 }
 
 bool StilRoutine::parseOptions(int32_t argc, char *argv[]) {
@@ -228,7 +223,9 @@ void StilRoutine::versionInfoService(StilResponse* res){
     // commit id
     res->appendParams({(uint8_t*)version.commitId.c_str(), (uint32_t)version.commitId.length()});
     // compile date
-    res->appendParams({(uint8_t*)version.compileDate.c_str(), (uint32_t)version.compileDate.length()});
+    res->appendParams({(uint8_t*)version.compDate.c_str(), (uint32_t)version.compDate.length()});
+    // compile date
+    res->appendParams({(uint8_t*)version.compTime.c_str(), (uint32_t)version.compTime.length()});
     // variant
     res->appendParams({(uint8_t*)variant.hardware.c_str(), (uint32_t)variant.hardware.length()});
     res->appendParams({(uint8_t*)variant.soc.c_str(), (uint32_t)variant.soc.length()});
@@ -296,7 +293,6 @@ int StilRoutine::run(int argc, char *argv[]) {
                 
                 // init response with error code and empty buffer
                 response.setStatusCode(STIL_GLOBAL_ERROR_INVALID_SERVICE_ID);
-                response.appendParams({nullptr, 0});
             }
             else{
                 // Create service thread
@@ -323,7 +319,6 @@ int StilRoutine::run(int argc, char *argv[]) {
                             // Log the error and set response status code
                             pr_slog2_err("Error joining service thread: %d.", join_result);
                             response.setStatusCode(STIL_GLOBAL_ERROR_UNKNOWN);
-                            response.appendParams({nullptr, 0});
                             break;
                         }
                     }
