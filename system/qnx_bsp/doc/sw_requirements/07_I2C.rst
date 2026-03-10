@@ -5,17 +5,122 @@
 
 The following chapter describes all requirements for `I2C`.
 
-.. req-sw:: I2C XXX.
+.. req-sw:: I2C overview
    :id: REQ_SW_QNXBSP_I2C_01
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: draft
-   :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
+   :da_status: Submitted
+   :da_verification_criteria: start the system and wait 30 seconds; check using "pidin ar"
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
 
-   1.I2C XXX.
+   Driver name: i2c-j6
+   
+   I2C Driver for J6B From Horizon Robotics 
+   
+   The system shall  execute  /system/sbin/i2c-j6
 
-   2.I2C XXX.
+.. req-sw:: I2C detect
+   :id: REQ_SW_QNXBSP_I2C_02
+   :da_safety_integrity: QM    
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: start the system and wait 30 seconds; check using "/system/bin/i2cdetect -r -y 0", "/system/bin/i2cdetect -r -y 1" and "/system/bin/i2cdetect -r -y 2"
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+
+   Can detect devices on i2c bus
+
+.. req-sw:: Initialize i2c0
+   :id: REQ_SW_QNXBSP_I2C_03
+   :da_safety_integrity: QM    
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: i2c0 initialization can be verified by checking the process list (ps -A). i2c-j6 to be verified from the process list. -By checking the presence of "/dev/i2c0". -Check for error/warning with slog2info  for  i2c driver. "slog2info -S | grep -i i2c-j6"
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+
+   i2c-j6 shall initialize the interface i2c0 successfully. 
+
+.. req-sw:: i2c0 initialization parameters
+   :id: REQ_SW_QNXBSP_I2C_04
+   :da_safety_integrity: QM    
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: i2c0 initialization parameters can be checked using the qnx command "pidin -p i2c-j6 arg".
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+
+   i2c0 shall be initialized with the I2C interrupt <value> of I2C1_POINTRPEND_0 derived from TRM 
+   
+   info: Use '-i' argument to provide the I2C interrupt
+   
+   Value = 0
+
+.. req-sw:: Initialize i2c1
+   :id: REQ_SW_QNXBSP_I2C_05
+   :da_safety_integrity: QM    
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: i2c1 initialization can be verified by checking the process list (ps -A). i2c-j6 to be verified from the process list. -By checking the presence of "/dev/i2c1". -Check for error/warning with slog2info  for  i2c driver. "slog2info -S | grep -i i2c-j6"
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+
+   i2c-j6 shall initialize the interface i2c1 successfully. 
+
+.. req-sw:: i2c1 initialization parameters
+   :id: REQ_SW_QNXBSP_I2C_06
+   :da_safety_integrity: QM    
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: i2c1 initialization parameters can be checked using the qnx command "pidin -p i2c-j6 arg".
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+
+   i2c1 shall be initialized with the I2C interrupt <value> of I2C1_POINTRPEND_0 derived from TRM 
+   
+   info: Use '-i' argument to provide the I2C interrupt
+   
+   Value = 1
+
+.. req-sw:: Initialize i2c2
+   :id: REQ_SW_QNXBSP_I2C_07
+   :da_safety_integrity: QM    
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: i2c2 initialization can be verified by checking the process list (ps -A). i2c-j6 to be verified from the process list. -By checking the presence of "/dev/i2c2". -Check for error/warning with slog2info  for  i2c driver. "slog2info -S | grep -i i2c-j6"
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+
+   i2c-j6 shall initialize the interface i2c2 successfully. 
+
+.. req-sw:: i2c2 initialization parameters
+   :id: REQ_SW_QNXBSP_I2C_08
+   :da_safety_integrity: QM    
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: i2c2 initialization parameters can be checked using the qnx command "pidin -p i2c-j6 arg".
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+
+   i2c1 shall be initialized with the I2C interrupt <value> of I2C1_POINTRPEND_0 derived from TRM 
+   
+   info: Use '-i' argument to provide the I2C interrupt
+   
+   Value = 2

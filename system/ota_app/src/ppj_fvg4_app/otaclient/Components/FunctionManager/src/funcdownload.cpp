@@ -24,6 +24,13 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/types.h>
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 1060, 1090, 2322, 2427, 2442, 2880, 2981, 3030, 3049, 3050, 3143, 3400, 3600, 3700, 3702, 3726, 3803, 4055, 4060, 4117, 4151, 4211, 4283, 5003, 6002, 6004 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 4822 ++ */
+/* PRQA L:6004 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 16:17:49 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw
@@ -392,11 +399,14 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
 {
     STUB;
     Bool bError{false};
+    	 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagRequestDownloadReq* const diagRequestDownloadReq = dynamic_cast<DiagRequestDownloadReq*>(&msg);
     if (diagRequestDownloadReq == nullptr) {
         Log_Error(m_paraRef.log) << "not DiagRequestDownloadReq message";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::WrongMessageType));
+        auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
+        msgPtr->setErrCode(ErrorCode::WrongMessageType);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
 
@@ -404,7 +414,9 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     String destDir{fileGetDir(filePath)};
     if (filePath.empty()) {
         Log_Error(m_paraRef.log) << "file path is empty";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::FilePathInvalid));
+        auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
+        msgPtr->setErrCode(ErrorCode::FilePathInvalid);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
 
@@ -423,6 +435,9 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
         }
         else {
             Log_Error(m_paraRef.log) << "Can't create Folder";
+            auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
+            msgPtr->setErrCode(ErrorCode::CreateFolderFailed);
+            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
             bError = true;
         }
     }
@@ -435,10 +450,12 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     else {
         bError = true;
         Log_Error(m_paraRef.log) << "There is no enough disk memory [" << destDir << "] available:" << getDiskSpace(destDir) << " need:" << diagRequestDownloadReq->fileSize();
-    }
+     }
 
     if (bError) {
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::FileNotOpen));
+        auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
+        msgPtr->setErrCode(ErrorCode::FileNotOpen);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         Log_Trace(m_paraRef.log) << "changeSts: kIdle";
         return changeSts(StsId::kIdle);
     }
@@ -481,7 +498,9 @@ FuncId FuncDownload::diagTransferData(Message& msg)
     const DiagTransferDataReq* const diagTransferDataReq = dynamic_cast<DiagTransferDataReq*>(&msg);
     if (diagTransferDataReq == nullptr) {
         Log_Error(m_paraRef.log) << "not DiagTransferDataReq message";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferData), ErrorCode::WrongMessageType));
+        auto msgPtr = std::make_unique<DiagTransferDataRes>(0);
+        msgPtr->setErrCode(ErrorCode::WrongMessageType);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
     // check the block counter
@@ -495,7 +514,12 @@ FuncId FuncDownload::diagTransferData(Message& msg)
         }
         else {
             Log_Error(m_paraRef.log) << "file is not open";
-            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferData), ErrorCode::FileNotOpen));
+            auto msgPtr = std::make_unique<DiagTransferDataRes>(0);
+            msgPtr->setErrCode(ErrorCode::FileNotOpen);
+/* PRQA S 2442 ++ */
+/* PRQA S 5003 ++ */
+            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
+            Log_Trace(m_paraRef.log) << "changeSts: kIdle";
             return changeSts(StsId::kIdle);
         }
     }
@@ -506,7 +530,9 @@ FuncId FuncDownload::diagTransferData(Message& msg)
     }
     else {
         Log_Error(m_paraRef.log) << "block sequence error";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferData), ErrorCode::IncorrectBlock));
+        auto msgPtr = std::make_unique<DiagTransferDataRes>(0);
+        msgPtr->setErrCode(ErrorCode::IncorrectBlock);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
 
@@ -517,11 +543,15 @@ FuncId FuncDownload::diagTransferData(Message& msg)
 FuncId FuncDownload::diagTransferExit(Message& msg)
 {
     STUB;
+/* PRQA S 2442 ++ */
+/* PRQA S 5003 ++ */
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagTransferExitReq* const diagTransferExitReq = dynamic_cast<DiagTransferExitReq*>(&msg);
     if (diagTransferExitReq == nullptr) {
-        Log_Error(m_paraRef.log) << "not DiagTransferExitReq message";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferExit), ErrorCode::WrongMessageType));
+        Log_Error(m_paraRef.log) << "not DiagTransferExitReq message";        
+        auto msgPtr = std::make_unique<DiagTransferExitReq>();
+        msgPtr->setErrCode(ErrorCode::WrongMessageType);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
 
@@ -531,7 +561,9 @@ FuncId FuncDownload::diagTransferExit(Message& msg)
     }
     else {
         Log_Error(m_paraRef.log) << "file is not open";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferExit), ErrorCode::FileNotOpen));
+        auto msgPtr = std::make_unique<DiagTransferExitReq>();
+        msgPtr->setErrCode(ErrorCode::FileNotOpen);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
     

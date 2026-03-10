@@ -7,7 +7,7 @@
   "INPUT_REPORT": [
     "./build/coco_summary/summary_reports/mcdc/coco_mcdc.csv"
   ],
-  "TABLE_WHITELIST": ["Sources"],
+  "TABLE_WHITELIST": ["Sources","Functions"],
   "MAPPING_COLUMN": "Absolute Path",
   "ONLY_LAST_TEAM": true,
   "MERGE_CSV_FILES": false,

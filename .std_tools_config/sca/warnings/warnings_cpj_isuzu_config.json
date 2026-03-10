@@ -1,0 +1,34 @@
+{
+   "cpj_isuzu_full": {
+       "PARSE_LOG_COMPILER_NAME": "qcc",
+       "PARSE_LOG_COMPILER_LOG_FILE": "build/cpj_isuzu/compiler_warning_boschadpter.log",
+       "PARSE_LOG_USE_RELATIVE_PATHS": true,
+       "COMPILER_REPORT_DIR": "build/cpj_isuzu/warnings/full",
+       "EXPORT_FORMATS": "all",
+       "HELPER_LOGS_PATH": "build/cpj_isuzu/warnings/warnings_report/",
+       "CODEOWNERS_FILE": "CODEOWNERS",
+       "MAPPING_COLUMN" : "File path",
+       "EXCLUDE_PATH_REGEXP": [
+       ]
+   },
+  
+    "cpj_isuzu_diff": {
+        "PARSE_LOG_COMPILER_NAME": "qcc",
+        "PARSE_LOG_COMPILER_LOG_FILE": "build/cpj_isuzu/compiler_warning_boschadpter.log",
+        "PARSE_LOG_USE_RELATIVE_PATHS": true,
+        "EXPORT_FORMATS": "all",
+        "HELPER_LOGS_PATH": "build/cpj_isuzu/warnings/diff/",
+        "CODEOWNERS_FILE": "CODEOWNERS",
+        "MAPPING_COLUMN": "File path",
+        "DIFF_REPORTS_COMMIT_ID": "build/cpj_isuzu/warnings/diff/compiler_warnings_qcc.commit_id",
+        "DIFF_REPORTS_NEW": "build/cpj_isuzu/warnings/diff/compiler_warnings_qcc.json",
+        "DIFF_REPORTS_OLD": "build/cpj_isuzu/warnings/baseline/compiler_warnings_qcc.json",
+        "DIFF_REPORTS_FAIL_IF_NEW" : "true",
+        "DIFF_REPORTS_BUILD_VARIANT": "cpj_isuzu",
+        "DIFF_REPORTS_WITH_WARNINGS": true,
+        "DIFF_REPORTS_WITH_SUMMARY": true,
+        "ANALYZE_LIST": "build/cpj_isuzu/warnings/diff/find_include.txt",
+        "OUTPUT_FILE": "build/cpj_isuzu/warnings/diff/find_include.txt",
+        "COMPILER_FOR_FILES": "build/cpj_isuzu/compiler_for_files.txt"
+    }    
+}
