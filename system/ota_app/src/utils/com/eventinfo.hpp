@@ -128,7 +128,6 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const EventId& ev
             {EventId::EventParameterFunctionManager, "EventParameterFunctionManager"},
             {EventId::EventBootChainProvider, "EventBootChainProvider"},
             {EventId::EventMcuCanFlash, "EventMcuCanFlash"},
-	    {EventId::EventSecRequester, "EventSecRequester"},
         };
 
     if (eventmap.count(eventId) != 0) {

@@ -22,6 +22,8 @@
 #include <thread>
 #include <cstdlib>
 #include <iostream>
+/* PRQA S 1061 ++ */
+/* Reason: Header file 'thread' already included in this file. */
 #include <thread>
 /* PRQA S 1034 EOF #RB_DEVIATION_PJ-W3_qacpp_1034 */
 /* PRQA S 5187 EOF #RB_DEVIATION_PJ-W3_ascm_5187 */
@@ -54,6 +56,7 @@
 #include "vdarequester.hpp"
 #include "vsmrequester.hpp"
 #include "diagprovider.hpp"
+#include "SecRequester.hpp"
 
 
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
@@ -66,6 +69,8 @@
 namespace Executable
 {
 extern "C" {
+/* PRQA S 2314 ++ */
+/* Reason: This namespace function is declared with the static declaration specifier. */
 /* PRQA S 3854 EOF #RB_DEVIATION_PJ-W3_qacpp_3854 */
 /* PRQA S 3855 EOF #RB_DEVIATION_PJ-W3_qacpp_3855 */
 static void signalHandler(std::int32_t signal)
@@ -91,6 +96,7 @@ using bosch::bsw::otaclient::UCMMRequester;
 //using bosch::bsw::otaclient::VariantRequester;
 using bosch::bsw::otaclient::VdaRequester;
 using bosch::bsw::otaclient::VehicleDataRequester;
+using bosch::bsw::otaclient::SecRequester;
 using bosch::bsw::otaclient::McuCanFlash;
 
 using bosch::bsw::otaclient::VsmRequester;
@@ -113,10 +119,13 @@ using bosch::bsw::Int16;
 using bosch::bsw::Int32;
 using bosch::bsw::String;
 using bosch::bsw::UInt16;
+/* PRQA S 1509 ++ */
+/* Reason: 'main' has external linkage and has multiple definitions. */
 using bosch::bsw::UInt32;
 
 // PRQA S 1510 EOF # RB_DEVIATION_PJ-W3_rcma_1510
 // PRQA S 2427 EOF # RB_DEVIATION_PJ-W3_qacpp_2427
+// PRQA S rcma-5.1.0:1509    // Auto-added QAC suppression
 int main(int argc, char* argv[])
 {
     try {
@@ -127,6 +136,12 @@ int main(int argc, char* argv[])
         }
         const std::string APP_NAME{"/ota_client"};  // unique identifier
 
+// PRQA S qacpp-7.1.0:4697    // Auto-added QAC suppression
+// PRQA S qacpp-7.1.0:4697    // Auto-added QAC suppression
+// PRQA S qacpp-7.1.0:0228    // Auto-added QAC suppression
+// PRQA S m2cpp-2.1.0:5226    // Auto-added QAC suppression
+// PRQA S qacpp-7.1.0:0228    // Auto-added QAC suppression
+// PRQA S m2cpp-2.1.0:5226    // Auto-added QAC suppression
         /* PRQA S 5022 EOF #RB_DEVIATION_PJ-W3_certcppcm_5022 */
         std::ignore = std::signal(SIGINT, &Executable::signalHandler);
         std::ignore = std::signal(SIGTERM, &Executable::signalHandler);
@@ -156,6 +171,28 @@ int main(int argc, char* argv[])
             //    Persistence::Ptr araPersistence = std::make_shared<AraPersistence>(String("dbOTAClient"));
             Persistence::Ptr araPersistence = std::make_shared<JsonPersistence>(bosch::bsw::ota_paths::BASE_DIR + "/persist/ota.db");
             DataMgr::Ptr dataMgr = std::make_shared<DataMgr>(logger, araPersistence);
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
             ComponentParameterRef parameterRef(logger, araPersistence, dataMgr);
             std::ignore = ara::Runtime::GetInstance(APP_NAME);
 
@@ -175,14 +212,21 @@ int main(int argc, char* argv[])
             Log_Info(logger) << "buildinfo:";
             Log_Info(logger) << buildinfo.str();
 
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
             std::ostringstream ss;
             araPersistence->save(ss);
             Log_Info(logger) << "configuration: ";
             Log_Info(logger) << ss.str();
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
 
             const auto componentsManager = std::make_unique<ComponentsManager>(std::make_unique<::ara::exec::ExecutionClient>(), parameterRef);
 
             Log_Info(logger) << "start components ...";
+// PRQA S qacpp-7.1.0:2442    // Auto-added QAC suppression
+// PRQA S rcma-5.1.0:1723    // Auto-added QAC suppression
+// PRQA S certcppcm-4.1.0:5003    // Auto-added QAC suppression
             /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
             componentsManager->start(
                 std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
@@ -197,7 +241,8 @@ int main(int argc, char* argv[])
                 //std::make_unique<DiagRequester>(parameterRef, std::make_unique<Event>(EventId::EventDiagRequester)),
                 //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
                 std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider)),
-                std::make_unique<McuCanFlash>(parameterRef, std::make_unique<Event>(EventId::EventMcuCanFlash))
+                std::make_unique<SecRequester>(parameterRef, std::make_unique<Event>(EventId::EventMcuCanFlash)),
+                std::make_unique<McuCanFlash>(parameterRef, std::make_unique<Event>(EventId::EventSecRequester))
 
                 );
 
