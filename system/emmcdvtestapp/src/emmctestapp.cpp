@@ -290,7 +290,6 @@ static bool delete_file(const char* path)
     {
         return true;
     }
-    std::cout << "[eMMC Test] Failed to delete " << path << "\n";
     return false;
 }
 
