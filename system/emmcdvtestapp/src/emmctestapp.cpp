@@ -1,21 +1,17 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
+#include <cstdint>
+#include <cerrno>
 #include <cstring>
 #include <vector>
 #include <random>
 #include <iostream>
 #include <chrono>
 #include <thread>
-#include <fstream>
+#include "emmctestapp.hpp"
 
-//#include "emmctestapp.hpp"
 
-constexpr size_t MB = 1024 * 1024;
-constexpr size_t FILE_SIZE = 100 * MB;
-
-const char* FILE1_PATH = "/log/test_file_1.bin";
-const char* FILE2_PATH = "/log/test_file_2.bin";
 
 // Ensure /log exists
 static bool ensure_log_dir()
@@ -28,8 +24,8 @@ static bool ensure_log_dir()
     return false;
 }
 
-/*--------------------------------------------------*/
-bool write_pattern_file(const char* path)
+// --------------------------------------------------
+static bool write_pattern_file(const char* path)
 {
     int fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0644);
     if (fd < 0)
@@ -41,9 +37,9 @@ bool write_pattern_file(const char* path)
 
     const uint16_t pattern = 0x55AA;
     // Buffered writes (64KB per write)
-    std::vector<uint16_t> buf((64 * 1024) / sizeof(uint16_t), pattern);
+    std::vector<uint16_t> buf((64U * 1024U) / sizeof(uint16_t), pattern);
 
-    size_t written = 0;
+    size_t written = 0U;
     while (written < FILE_SIZE)
     {
         size_t remaining = FILE_SIZE - written;
@@ -64,8 +60,8 @@ bool write_pattern_file(const char* path)
     return true;
 }
 
-/*--------------------------------------------------*/
-bool write_random_file(const char* path)
+// --------------------------------------------------
+static bool write_random_file(const char* path)
 {
     int fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0644);
     if (fd < 0)
@@ -103,9 +99,9 @@ bool write_random_file(const char* path)
 }
 
 
-/*--------------------------------------------------*/
+// --------------------------------------------------
 // Faster verification using chunk-wise compare and odd-byte handling.
-bool verify_pattern_file(const char* path)
+static bool verify_pattern_file(const char* path)
 {
     int fd = open(path, O_RDONLY);
     if (fd < 0)
@@ -141,7 +137,7 @@ bool verify_pattern_file(const char* path)
     bool haveOdd = false; // leftover first byte from previous read
     size_t total_read = 0;
 
-    for (;;)
+    while(true)
     {
         ssize_t ret = read(fd, buf.data(), buf.size());
         if (ret < 0)
@@ -202,8 +198,8 @@ bool verify_pattern_file(const char* path)
     close(fd);
     return true;
 }
-/*--------------------------------------------------*/
-bool read_file_no_verify(const char* path)
+// --------------------------------------------------
+static bool read_file_no_verify(const char* path)
 {
     int fd = open(path, O_RDONLY);
     if (fd < 0)
@@ -214,7 +210,7 @@ bool read_file_no_verify(const char* path)
 #endif
 
     std::vector<uint8_t> buf(1 * MB);
-    for (;;)
+    while(true)
     {
         ssize_t ret = read(fd, buf.data(), buf.size());
         if (ret < 0)
@@ -229,12 +225,35 @@ bool read_file_no_verify(const char* path)
     close(fd);
     return true;
 }
+
+// Check whether a file exists
+static bool file_exists(const char* path)
+{
+    struct stat st {};
+    return (stat(path, &st) == 0);
+}
+
+// Delete a file; returns true on success or if already absent
+static bool delete_file(const char* path)
+{
+    if (unlink(path) == 0)
+    {
+        std::cout << "[eMMC Test] Deleted " << path << "\n";
+        return true;
+    }
+    if (errno == ENOENT)
+    {
+        return true;
+    }
+    std::cout << "[eMMC Test] Failed to delete " << path << "\n";
+    return false;
+}
+
 int main()
 {
-using clock = std::chrono::steady_clock;
+    using clock = std::chrono::steady_clock;
 
-    auto app_start = clock::now();
-    std::cout << "[eMMC Test] Start\n";
+    std::cout << "[eMMC Test] Start continuous mode\n";
 
     if (!ensure_log_dir())
     {
@@ -242,61 +261,88 @@ using clock = std::chrono::steady_clock;
         return 1;
     }
 
-    auto t0 = clock::now();
-    if (!write_pattern_file(FILE1_PATH))
+    std::uint64_t iteration = 0U;
+
+    while (true)
     {
-        std::cout << "[eMMC Test] Write test_file_1 FAILED\n";
-        return 1;
+        ++iteration;
+        const auto iter_start = clock::now();
+        std::cout << "\n[eMMC Test] ===== Iteration " << iteration << " =====\n";
+
+        // ---- Cleanup from previous cycle ----
+        if (!delete_file(FILE1_PATH) || !delete_file(FILE2_PATH))
+        {
+            std::cout << "[eMMC Test] Error: unable to delete test files\n";
+        }
+
+        // ---- Write phase ----
+        bool test_passed = true;
+        auto t0 = clock::now();
+        if (!write_pattern_file(FILE1_PATH))
+        {
+            std::cout << "[eMMC Test] Write test_file_1 FAILED\n";
+            test_passed = false;
+        }
+        auto t1 = clock::now();
+        const double s_write1 = std::chrono::duration<double>(t1 - t0).count();
+        std::cout << "[eMMC Test] Wrote test_file_1: " << s_write1 << " s, "
+                  << (static_cast<double>(FILE_SIZE) / (static_cast<double>(MB) * s_write1)) << " MB/s\n";
+
+        t0 = clock::now();
+        if (!write_random_file(FILE2_PATH))
+        {
+            std::cout << "[eMMC Test] Write test_file_2 FAILED\n";
+            test_passed = false;
+        }
+        t1 = clock::now();
+        const double s_write2 = std::chrono::duration<double>(t1 - t0).count();
+        std::cout << "[eMMC Test] Wrote test_file_2: " << s_write2 << " s, "
+                  << (static_cast<double>(FILE_SIZE) / (static_cast<double>(MB) * s_write2)) << " MB/s\n";
+
+        std::cout << "[eMMC Test] Write phase completed\n";
+
+        // Wait 5 seconds
+        std::this_thread::sleep_for(std::chrono::seconds(5));
+
+        // Read & verify
+        t0 = clock::now();
+        if (!verify_pattern_file(FILE1_PATH))
+        {
+            std::cout << "[eMMC Test] Verification FAILED\n";
+            test_passed = false;
+        }
+        t1 = clock::now();
+        const double s_verify = std::chrono::duration<double>(t1 - t0).count();
+        std::cout << "[eMMC Test] Verified test_file_1: " << s_verify << " s, "
+                  << (static_cast<double>(FILE_SIZE) / (static_cast<double>(MB) * s_verify)) << " MB/s\n";
+
+        // Read file 2 (no verification, full read)
+        t0 = clock::now();
+        if (!read_file_no_verify(FILE2_PATH))
+        {
+            std::cout << "[eMMC Test] Read test_file_2 FAILED\n";
+            test_passed = false;
+        }
+        t1 = clock::now();
+        const double s_read2 = std::chrono::duration<double>(t1 - t0).count();
+        std::cout << "[eMMC Test] Read test_file_2: " << s_read2 << " s, "
+                  << (static_cast<double>(FILE_SIZE) / (static_cast<double>(MB) * s_read2)) << " MB/s\n";
+
+        if (test_passed)
+        {
+            std::cout << "[eMMC Test] Verification PASSED\n";
+        }
+        else
+        {
+            std::cout << "[eMMC Test] Iteration FAILED\n";
+        }
+
+        const auto iter_end = clock::now();
+        const double s_iter = std::chrono::duration<double>(iter_end - iter_start).count();
+        std::cout << "[eMMC Test] Iteration " << iteration
+                  << " completed in " << s_iter << " s\n";
+
     }
-    auto t1 = clock::now();
-    double s_write1 = std::chrono::duration<double>(t1 - t0).count();
-    std::cout << "[eMMC Test] Wrote test_file_1: " << s_write1 << " s, "
-              << (FILE_SIZE / (MB * s_write1)) << " MB/s\n";
 
-    t0 = clock::now();
-    if (!write_random_file(FILE2_PATH))
-    {
-        std::cout << "[eMMC Test] Write test_file_2 FAILED\n";
-        return 1;
-    }
-    t1 = clock::now();
-    double s_write2 = std::chrono::duration<double>(t1 - t0).count();
-    std::cout << "[eMMC Test] Wrote test_file_2: " << s_write2 << " s, "
-              << (FILE_SIZE / (MB * s_write2)) << " MB/s\n";
-
-    std::cout << "[eMMC Test] Write phase completed\n";
-
-    /* Wait 5 seconds */
-    std::this_thread::sleep_for(std::chrono::seconds(5));
-
-    /* Read & verify */
-    t0 = clock::now();
-    if (!verify_pattern_file(FILE1_PATH))
-    {
-        std::cout << "[eMMC Test] Verification FAILED\n";
-        return 1;
-    }
-    t1 = clock::now();
-    double s_verify = std::chrono::duration<double>(t1 - t0).count();
-    std::cout << "[eMMC Test] Verified test_file_1: " << s_verify << " s, "
-              << (FILE_SIZE / (MB * s_verify)) << " MB/s\n";
-
-    /* Read file 2 (no verification, full read) */
-    t0 = clock::now();
-    if (!read_file_no_verify(FILE2_PATH))
-    {
-        std::cout << "[eMMC Test] Read test_file_2 FAILED\n";
-        return 1;
-    }
-    t1 = clock::now();
-    double s_read2 = std::chrono::duration<double>(t1 - t0).count();
-    std::cout << "[eMMC Test] Read test_file_2: " << s_read2 << " s, "
-              << (FILE_SIZE / (MB * s_read2)) << " MB/s\n";
-
-    std::cout << "[eMMC Test] Verification PASSED\n";
-
-    auto app_end = clock::now();
-    double s_total = std::chrono::duration<double>(app_end - app_start).count();
-    std::cout << "[eMMC Test] Completed successfully in " << s_total << " s\n";
-    return 0;
+    return EXIT_SUCCESS;
 }
