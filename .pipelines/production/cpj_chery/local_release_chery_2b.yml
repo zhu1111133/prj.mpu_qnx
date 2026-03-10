@@ -210,11 +210,10 @@ stages:
     - template: /.pipelines/lib/custom/stages/build/build.yml
       parameters:
         VARIANT: ${{ variant }}
-        SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
-  - ${{ each variant in parameters.VARIANTS }}:        
-    - template: /.pipelines/lib/custom/stages/upload/upload_artifactory.yml
-      parameters:
-        VARIANTS: ${{ parameters.VARIANTS }}
-        ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
-        ARTIFACT_PATH: $(artifactory_base_path)
-        SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
+        SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}     
+  - template: /.pipelines/lib/custom/stages/upload/upload_artifactory.yml
+    parameters:
+      VARIANTS: ${{ parameters.VARIANTS }}
+      ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
+      ARTIFACT_PATH: $(artifactory_base_path)
+      SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
