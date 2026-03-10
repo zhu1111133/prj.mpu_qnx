@@ -9,6 +9,7 @@
 #include <iostream>
 #include <chrono>
 #include <thread>
+#include <cstdlib>
 #include "emmctestapp.hpp"
 
 
@@ -18,9 +19,13 @@ static bool ensure_log_dir()
 {
     struct stat st {};
     if (stat("/log", &st) == 0)
+    {
         return S_ISDIR(st.st_mode);
+    }
     if (mkdir("/log", 0755) == 0)
+    {
         return true;
+    }
     return false;
 }
 
@@ -29,7 +34,9 @@ static bool write_pattern_file(const char* path)
 {
     int fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0644);
     if (fd < 0)
+    {
         return false;
+    }
 
 #ifdef POSIX_FADV_SEQUENTIAL
     posix_fadvise(fd, 0, 0, POSIX_FADV_SEQUENTIAL);
@@ -55,9 +62,7 @@ static bool write_pattern_file(const char* path)
         written += static_cast<size_t>(ret);
     }
 
-    fsync(fd);
-    close(fd);
-    return true;
+    return ((fsync(fd) == 0) & (close(fd) == 0));
 }
 
 // --------------------------------------------------
@@ -65,7 +70,9 @@ static bool write_random_file(const char* path)
 {
     int fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0644);
     if (fd < 0)
+    {
         return false;
+    }
 
 #ifdef POSIX_FADV_SEQUENTIAL
     posix_fadvise(fd, 0, 0, POSIX_FADV_SEQUENTIAL);
@@ -76,13 +83,15 @@ static bool write_random_file(const char* path)
     std::uniform_int_distribution<uint8_t> dist(0, 255);
 
     std::vector<uint8_t> buffer(1 * MB);
-    size_t written = 0;
+    size_t written = 0U;
 
     while (written < FILE_SIZE)
     {
         size_t to_write = std::min(buffer.size(), FILE_SIZE - written);
         for (size_t i = 0; i < to_write; ++i)
+        {
             buffer[i] = dist(gen);
+        }
 
         ssize_t ret = write(fd, buffer.data(), to_write);
         if (ret <= 0)
@@ -93,9 +102,7 @@ static bool write_random_file(const char* path)
         written += static_cast<size_t>(ret);
     }
 
-    fsync(fd);
-    close(fd);
-    return true;
+    return ((fsync(fd) == 0) & (close(fd) == 0));
 }
 
 
@@ -105,7 +112,9 @@ static bool verify_pattern_file(const char* path)
 {
     int fd = open(path, O_RDONLY);
     if (fd < 0)
+    {
         return false;
+    }
 
 #ifdef POSIX_FADV_SEQUENTIAL
     posix_fadvise(fd, 0, 0, POSIX_FADV_SEQUENTIAL);
@@ -195,15 +204,16 @@ static bool verify_pattern_file(const char* path)
     }
 
     std::cout << "[eMMC Test] Pattern file verification completed successfully..\n";
-    close(fd);
-    return true;
+    return (close(fd) == 0);
 }
 // --------------------------------------------------
 static bool read_file_no_verify(const char* path)
 {
     int fd = open(path, O_RDONLY);
     if (fd < 0)
+    {
         return false;
+    }
 
 #ifdef POSIX_FADV_SEQUENTIAL
     posix_fadvise(fd, 0, 0, POSIX_FADV_SEQUENTIAL);
@@ -258,7 +268,7 @@ int main()
     if (!ensure_log_dir())
     {
         std::cout << "[eMMC Test] Failed to ensure /log directory\n";
-        return 1;
+        return EXIT_FAILURE;
     }
 
     std::uint64_t iteration = 0U;
