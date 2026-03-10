@@ -123,9 +123,9 @@ using bosch::bsw::UInt16;
 /* Reason: 'main' has external linkage and has multiple definitions. */
 using bosch::bsw::UInt32;
 
-// PRQA S 1510 EOF # RB_DEVIATION_PJ-W3_rcma_1510
-// PRQA S 2427 EOF # RB_DEVIATION_PJ-W3_qacpp_2427
-// PRQA S 1509    ++ // Auto-added QAC suppression
+// PRQA S 1510 ++ // Auto-added QAC suppression
+// PRQA S 2427 ++ // Auto-added QAC suppression
+// PRQA S 1509 ++ // Auto-added QAC suppression
 int main(int argc, char* argv[])
 {
     try {
