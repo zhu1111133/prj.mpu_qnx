@@ -62,7 +62,7 @@ parameters:
         qac_variants: ["cpj_chery_e0va_CPP"]
         splunk_upload: false
         splunk_variant: "cpj_chery_e0va"
-        splunk_oem: "Chery"
+        splunk_oem: "CHERY"
         artifactory_upload: false
       coverity:
         enabled: false
@@ -126,7 +126,7 @@ parameters:
         qac_variants: ["cpj_chery_t18d_CPP"]
         splunk_upload: false
         splunk_variant: "cpj_chery_t18d"
-        splunk_oem: "Chery"
+        splunk_oem: "CHERY"
         artifactory_upload: false
       coverity:
         enabled: false

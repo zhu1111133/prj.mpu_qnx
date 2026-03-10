@@ -62,7 +62,7 @@ parameters:
         qac_variants: ["cpj_chery_e0va_CPP"]
         splunk_upload: false
         splunk_variant: "cpj_chery_e0va"
-        splunk_oem: "Chery"
+        splunk_oem: "CHERY"
         artifactory_upload: false
       coverity:
         enabled: true
@@ -71,7 +71,7 @@ parameters:
         pool: onprem_pool
         splunk_upload: false
         splunk_variant: "cpj_chery_e0va"
-        splunk_oem: "Chery"        
+        splunk_oem: "CHERY"        
         artifactory_upload: false
       compiler_warnings:
         enabled: true
@@ -80,7 +80,7 @@ parameters:
         pool: default_pool
         splunk_upload: false        
         splunk_variant: "cpj_chery_e0va"
-        splunk_oem: "Chery"        
+        splunk_oem: "CHERY"        
         artifactory_upload: false
       doxygen:
         enabled: false
@@ -96,7 +96,7 @@ parameters:
         splunk_coverage_variants: ["coco_gcc_cpj_chery_e0va"]
         splunk_upload: false
         splunk_variant: "cpj_chery_e0va"
-        splunk_oem: "Chery"        
+        splunk_oem: "CHERY"        
         artifactory_upload: false
       unittests:
         enabled: false
@@ -106,7 +106,7 @@ parameters:
         unittest_variants: ["ut_gcc_cpj_chery_e0va"]
         splunk_upload: false
         splunk_variant: "cpj_chery_e0va"
-        splunk_oem: "Chery"        
+        splunk_oem: "CHERY"        
         artifactory_upload: false
       taco:
         enabled: false
@@ -136,7 +136,7 @@ parameters:
         qac_variants: ["cpj_chery_t18d_CPP"]
         splunk_upload: false
         splunk_variant: "cpj_chery_t18d"
-        splunk_oem: "Chery"
+        splunk_oem: "CHERY"
         artifactory_upload: false
       coverity:
         enabled: true
@@ -145,7 +145,7 @@ parameters:
         pool: onprem_pool
         splunk_upload: false
         splunk_variant: "cpj_chery_t18d"
-        splunk_oem: "Chery"        
+        splunk_oem: "CHERY"        
         artifactory_upload: false
       compiler_warnings:
         enabled: true
@@ -154,7 +154,7 @@ parameters:
         pool: default_pool
         splunk_upload: false        
         splunk_variant: "cpj_chery_t18d"
-        splunk_oem: "Chery"        
+        splunk_oem: "CHERY"        
         artifactory_upload: false
       doxygen:
         enabled: false
@@ -170,7 +170,7 @@ parameters:
         splunk_coverage_variants: ["coco_gcc_cpj_chery_t18d"]
         splunk_upload: false
         splunk_variant: "cpj_chery_t18d"
-        splunk_oem: "Chery"        
+        splunk_oem: "CHERY"        
         artifactory_upload: false
       unittests:
         enabled: false
@@ -180,7 +180,7 @@ parameters:
         unittest_variants: ["ut_gcc_cpj_chery_t18d"]
         splunk_upload: false
         splunk_variant: "cpj_chery_t18d"
-        splunk_oem: "Chery"        
+        splunk_oem: "CHERY"        
         artifactory_upload: false
       taco:
         enabled: false
