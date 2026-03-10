@@ -958,23 +958,6 @@
                       <ID>515</ID>
                       <START>
                         <SHORT-NAME>Routine_203_Start</SHORT-NAME>
-                        <REQUESTS>
-                          <DIAGNOSTIC-PARAMETER>
-                            <BIT-OFFSET>0</BIT-OFFSET>
-                            <DATA-ELEMENTS>
-                              <DIAGNOSTIC-DATA-ELEMENT>
-                                <SHORT-NAME>Routine_203_Start_Req_DDE_0</SHORT-NAME>
-                                <SW-DATA-DEF-PROPS>
-                                  <SW-DATA-DEF-PROPS-VARIANTS>
-                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
-                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
-                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
-                                  </SW-DATA-DEF-PROPS-VARIANTS>
-                                </SW-DATA-DEF-PROPS>
-                              </DIAGNOSTIC-DATA-ELEMENT>
-                            </DATA-ELEMENTS>
-                          </DIAGNOSTIC-PARAMETER>
-                        </REQUESTS>
                         <RESPONSES>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
