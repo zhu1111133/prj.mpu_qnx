@@ -13,6 +13,7 @@
 #include "diag_app_hard_reset.h"
 #include "diag_app_secure_access.h"
 #include "diag_app_routine_control.h"
+#include "diag_app_read_write_did.h"
 
 // QNX logging includes
 #include <sys/slog.h>
@@ -62,8 +63,8 @@ struct service_context_t {
 };
 
 static struct service_context_t g_ctx {
-    .package_size=SMP_4KB_LEN,
-    .ipcfhal_config=SMP_CFG_FILE,
+    SMP_4KB_LEN,
+    SMP_CFG_FILE,
 };
 
 static bool flag_initialized_tx = false;
@@ -106,7 +107,7 @@ namespace Executable
             printf("[INFO] App constructor called\n");   
         }
 
-        void Init() const
+        void Init()
         {
             printf("[INFO] Initializing application\n");
             mMyReadWrite.Offer();
@@ -114,6 +115,53 @@ namespace Executable
             mSecurityAccessAppl.Offer();
             mSecurityAccessProg.Offer();
             mDiag_RoutineControl_0203.Offer();
+
+            auto VehicleManufacturerCalibPNPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleManufacturerCalibPN_F031_Data"));
+            m_diagCustomerDidVector.push_back(std::move(VehicleManufacturerCalibPNPtr));
+            auto VehicleManufacturerCalibVersionPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleManufacturerCalibVersion_F032_Data"));
+            m_diagCustomerDidVector.push_back(std::move(VehicleManufacturerCalibVersionPtr));
+            auto VehicleManufacturerECUSWVersionPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleManufacturerECUSWVersion_F189_Data"));
+            m_diagCustomerDidVector.push_back(std::move(VehicleManufacturerECUSWVersionPtr));
+            auto VehicleManufacturerLogisticSWPNPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleManufacturerLogisticSWPN_F013_Data"));
+            m_diagCustomerDidVector.push_back(std::move(VehicleManufacturerLogisticSWPNPtr));
+            auto VINPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VIN_F190_Data"));
+            m_diagCustomerDidVector.push_back(std::move(VINPtr));
+            auto VehicleConfigurationPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleConfiguration_F011_Data"));
+            m_diagCustomerDidVector.push_back(std::move(VehicleConfigurationPtr));
+            auto ActiveDiagnosticSessionPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ActiveDiagnosticSession_F186_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ActiveDiagnosticSessionPtr));
+            auto ADCCParamConfig1Ptr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ADCCParamConfig1_4000_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ADCCParamConfig1Ptr));
+            auto ADCCParamConfig2Ptr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ADCCParamConfig2_4080_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ADCCParamConfig2Ptr));
+            auto BatteryVoltagePtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_BatteryVoltage_4001_Data"));
+            m_diagCustomerDidVector.push_back(std::move(BatteryVoltagePtr));
+            auto VehicleSpeedPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleSpeed_4002_Data"));
+            m_diagCustomerDidVector.push_back(std::move(VehicleSpeedPtr));
+            auto OdometerPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_Odometer_4003_Data"));
+            m_diagCustomerDidVector.push_back(std::move(OdometerPtr));
+            auto GlobalRealTimePtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_GlobalRealTime_4004_Data"));
+            m_diagCustomerDidVector.push_back(std::move(GlobalRealTimePtr));
+            auto ProductionModePtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ProductionMode_4005_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ProductionModePtr));
+            auto ETHPortLinkStatusPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ETHPortLinkStatus_4008_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ETHPortLinkStatusPtr));
+            auto ETHPortMinSQIPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ETHPortMinSQI_4009_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ETHPortMinSQIPtr));
+            auto CurrentPortSQIPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_CurrentPortSQI_400B_Data"));
+            m_diagCustomerDidVector.push_back(std::move(CurrentPortSQIPtr));
+            auto MasterSlaveStatusPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_MasterSlaveStatus_400C_Data"));
+            m_diagCustomerDidVector.push_back(std::move(MasterSlaveStatusPtr));
+            auto TestModeStatusPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_TestModeStatus_400D_Data"));
+            m_diagCustomerDidVector.push_back(std::move(TestModeStatusPtr));
+            auto SystemSupplierECUHWVersionPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_SystemSupplierECUHWVersion_F193_Data"));
+            m_diagCustomerDidVector.push_back(std::move(SystemSupplierECUHWVersionPtr));
+            auto SystemSupplierECUSWVersionPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_SystemSupplierECUSWVersion_F195_Data"));
+            m_diagCustomerDidVector.push_back(std::move(SystemSupplierECUSWVersionPtr));
+            for (auto& diagCustomerDid : m_diagCustomerDidVector)
+            {
+                std::ignore = diagCustomerDid->Offer();
+            }
             printf("[INFO] Service offered\n");
         }
 
@@ -127,6 +175,7 @@ namespace Executable
         ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
         ara::diag::swc1::SecurityAccessProg mSecurityAccessProg;
         diagapp::Diag_RoutineControl_0203 mDiag_RoutineControl_0203;
+        std::vector<diagapp::DiagCustomerDid::Ptr> m_diagCustomerDidVector{};
     };
 
     static void signalHandler(std::int32_t signal)
@@ -224,7 +273,7 @@ bool initialize_ipc()
 int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
     
     // 1. Send the request to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), request_msg.size());
+    const int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<int>(request_msg.size()));
     if (send_ret < 0) {
         printf(" send to MCU failed!\n");
         return -1; 
@@ -232,7 +281,7 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<ui
 
     // 2. Wait for the response from MCU
     int32_t timeout_ms = RES_TIMEOUT_VAL;
-    int recv_ret = hb_ipcfhal_recv(response_msg.data(), response_msg.size(), timeout_ms, &ipcf_generic_ch);
+    const int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<uint32_t>(response_msg.size()), timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
      {
@@ -256,7 +305,7 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<ui
 int ipc_send_msg(const std::vector<uint8_t>& transmit_msg) 
 {
     // Send the message to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), transmit_msg.size());
+    const int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<int>(transmit_msg.size()));
     if (send_ret < 0) {
         printf(" send to MCU failed!\n");
         return -1; 
@@ -274,7 +323,7 @@ int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
     // Ensure buffer has the requested capacity
     buf.resize(max_len);
 
-    int recv_ret = hb_ipcfhal_recv(buf.data(), max_len, timeout_ms, &ipcf_generic_ch);
+    const int recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0) {
         printf("ipc_receive_msg: recv failed: %d\n", recv_ret);
        
