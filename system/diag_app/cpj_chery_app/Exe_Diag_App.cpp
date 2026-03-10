@@ -273,7 +273,7 @@ bool initialize_ipc()
 int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
     
     // 1. Send the request to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<int>(request_msg.size()));
+    const int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<int>(request_msg.size()));
     if (send_ret < 0) {
         printf(" send to MCU failed!\n");
         return -1; 
@@ -281,7 +281,7 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<ui
 
     // 2. Wait for the response from MCU
     int32_t timeout_ms = RES_TIMEOUT_VAL;
-    int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<uint32_t>(response_msg.size()), timeout_ms, &ipcf_generic_ch);
+    const int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<uint32_t>(response_msg.size()), timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
      {
@@ -305,7 +305,7 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<ui
 int ipc_send_msg(const std::vector<uint8_t>& transmit_msg) 
 {
     // Send the message to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<int>(transmit_msg.size()));
+    const int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<int>(transmit_msg.size()));
     if (send_ret < 0) {
         printf(" send to MCU failed!\n");
         return -1; 
@@ -323,7 +323,7 @@ int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
     // Ensure buffer has the requested capacity
     buf.resize(max_len);
 
-    int recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
+    const int recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0) {
         printf("ipc_receive_msg: recv failed: %d\n", recv_ret);
        
