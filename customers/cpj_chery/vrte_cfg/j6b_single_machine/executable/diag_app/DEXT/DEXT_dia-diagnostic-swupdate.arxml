@@ -129,6 +129,9 @@
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_38</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/WriteDataByIdentifierClass_0</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_DD0F</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
@@ -145,6 +148,9 @@
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_DD04</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/WDBI_F184</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
           </ELEMENTS>
           <SERVICE-TABLES>
@@ -184,7 +190,7 @@
                           </DATA-ELEMENTS>
                         </DIAGNOSTIC-PARAMETER>
                       </DATA-ELEMENTS>
-                      <DID-SIZE>1</DID-SIZE>
+                      <DID-SIZE>19</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
                     <DIAGNOSTIC-DATA-IDENTIFIER>
                       <SHORT-NAME>DID_F0F0</SHORT-NAME>
@@ -412,6 +418,11 @@
                       <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F184</DATA-IDENTIFIER-REF>
                       <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
                     </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>WDBI_F184</SHORT-NAME>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F184</DATA-IDENTIFIER-REF>
+                      <WRITE-CLASS-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/WriteDataByIdentifierClass_0</WRITE-CLASS-REF>
+                    </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
                     <DIAGNOSTIC-ROUTINE-CONTROL>
                       <SHORT-NAME>RoutineControl_Routine_DD03</SHORT-NAME>
                       <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
@@ -634,6 +645,28 @@
                           </DIAGNOSTIC-PARAMETER>
                         </RESPONSES>
                       </START>
+                      <REQUEST-RESULT>
+                        <SHORT-NAME>Routine_DD04_RequestRoutineResults</SHORT-NAME>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_DD04_RequestRoutineResults_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </REQUEST-RESULT>
                     </DIAGNOSTIC-ROUTINE>
                   </ELEMENTS>
                 </AR-PACKAGE>
@@ -807,6 +840,9 @@
                     <DIAGNOSTIC-TRANSFER-EXIT-CLASS>
                       <SHORT-NAME>TransferExitClass_0</SHORT-NAME>
                     </DIAGNOSTIC-TRANSFER-EXIT-CLASS>
+                    <DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS>
+                      <SHORT-NAME>WriteDataByIdentifierClass_0</SHORT-NAME>
+                    </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS>
                   </ELEMENTS>
                 </AR-PACKAGE>
               </AR-PACKAGES>
