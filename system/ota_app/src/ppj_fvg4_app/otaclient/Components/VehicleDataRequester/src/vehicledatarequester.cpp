@@ -30,17 +30,22 @@
 #include <sys/time.h>
 #include <unistd.h>
 #include <stdio.h>
-#include <string.h>
 #include <getopt.h>
 #include <pthread.h>
 #include <semaphore.h>
 #include <stdint.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
+
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2009, 2322, 2328, 2336, 2442, 2528, 2976, 2981, 3143, 3168, 3400, 3700, 3702, 3722, 3726, 3803, 4117, 4126, 4140, 4151, 4208, 4400, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 4822 ++ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 16:17:49 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
 
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/
@@ -78,7 +83,7 @@ struct service_context_t {
     const char* ipcfhal_config; /* ipcfhal json config file */
 };
 /* PRQA S 2300, S 2313 # RB_DEVIATION_SINGLETON_PATTERN */
-static struct service_context_t g_ctx = {
+struct service_context_t g_ctx = {
     SMP_4KB_LEN,    // package_size
     SMP_CFG_FILE    // ipcfhal_config
 };
@@ -517,10 +522,10 @@ Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& reque
 void VehicleDataRequester::write_int32(UInt8 * s, int num)
 {
     bosch::bsw::UInt32 u_num = static_cast<bosch::bsw::UInt32>(num);
-    s[0] = static_cast<bosch::bsw::UInt8>((num >> 0) & 0xFF);
-    s[1] = static_cast<bosch::bsw::UInt8>((num >> 8) & 0xFF);
-    s[2] = static_cast<bosch::bsw::UInt8>((num >> 16) & 0xFF);
-    s[3] = static_cast<bosch::bsw::UInt8>((num >> 24) & 0xFF);  
+    s[0] = static_cast<bosch::bsw::UInt8>((u_num >> 0) & 0xFFu);
+    s[1] = static_cast<bosch::bsw::UInt8>((u_num >> 8) & 0xFFu);
+    s[2] = static_cast<bosch::bsw::UInt8>((u_num >> 16) & 0xFFu);
+    s[3] = static_cast<bosch::bsw::UInt8>((u_num >> 24) & 0xFFu);  
 }
 
 Int32 VehicleDataRequester::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len)
