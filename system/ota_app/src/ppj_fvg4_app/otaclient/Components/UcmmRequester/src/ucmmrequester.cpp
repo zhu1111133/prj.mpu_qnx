@@ -402,7 +402,7 @@ void UCMMRequester::activateReq(Message& msg) /*PRQA S 2755 EOF*/
     }
 }
 
-void UCMMRequester::executeFinishInBackground(UInt32 seqId)
+void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
 {
     try {
         // Step 1: call VRTE proxy to trigger Finish step
@@ -853,7 +853,7 @@ void UCMMRequester::resetInd(const Message& msg)
     m_endCheckCampaignFlag = true;
 }
 
-void UCMMRequester::executeRevertInBackground(UInt32 seqId)
+void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
 {
     Log_Info(m_paraRef.log) << "Use ServiceInterface Revert()";
     try {
@@ -932,7 +932,6 @@ void UCMMRequester::executeRevertInBackground(UInt32 seqId)
         m_revertDone.store(true);
     } 
 
-    // 清理状态
     m_finishRevert.store(false);
 }
 

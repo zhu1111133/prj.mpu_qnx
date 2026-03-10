@@ -123,9 +123,13 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
 Future<UDS_34_RequestingtoDownloadAck> DiagUploadHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
 {
     STUB;
+    std::ignore = transferReq;
     Promise<UDS_34_RequestingtoDownloadAck> p;
-    Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
-    return f;
+    
+    UDS_34_RequestingtoDownloadAck defaultAck{}; 
+    p.set_value(defaultAck);
+
+    return p.get_future();
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_36_TransmittingDataAck> DiagUploadHandler::transferData(UDS_36_TransmittingData& transmittingData) /*PRQA S 2755 EOF*/

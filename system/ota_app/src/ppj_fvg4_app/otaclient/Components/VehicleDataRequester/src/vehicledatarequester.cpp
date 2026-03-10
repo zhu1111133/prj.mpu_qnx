@@ -34,7 +34,6 @@
 #include <getopt.h>
 #include <pthread.h>
 #include <semaphore.h>
-#include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -79,9 +78,9 @@ struct service_context_t {
     const char* ipcfhal_config; /* ipcfhal json config file */
 };
 
-static struct service_context_t g_ctx {
-    .package_size=SMP_4KB_LEN,
-    .ipcfhal_config=SMP_CFG_FILE,
+static struct service_context_t g_ctx = {
+    SMP_4KB_LEN,    // package_size
+    SMP_CFG_FILE    // ipcfhal_config
 };
 
 static ipcfhal_chan_t ipcf_generic_ch;
@@ -168,6 +167,7 @@ void VehicleDataRequester::init()
 
 void VehicleDataRequester::processVehicleData(const Vector<UInt8>& data)
 {
+    std::ignore = data;
 //    if (data.size() < sizeof(st_McuVehicle_type)) {
 //        Log_Error(m_paraRef.log) << "invalid data size " << data.size();
 //        return;
@@ -374,6 +374,7 @@ void VehicleDataRequester::reqMcuSoftwareVersion()
 
 void VehicleDataRequester::funcGetVehicleStatusReq(Message& msg)
 {
+    std::ignore = msg;
     //VectorVehicleData vectorVehicleData{};
     ///* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     //const FuncGetVehicleStatusReq* const reqMsg = dynamic_cast<FuncGetVehicleStatusReq*>(&msg);
@@ -486,7 +487,7 @@ void VehicleDataRequester::cleanup_ipc()
 Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& request_msg, std::vector<UInt8>& response_msg) {
     
     // 1. Send the request to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), request_msg.size());
+    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<int>(request_msg.size()));
     if (send_ret < 0) {
         Log_Debug(m_paraRef.log) << " send to MCU failed!";
         return -1; 
@@ -494,7 +495,7 @@ Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& reque
 
     // 2. Wait for the response from MCU
     Int32 timeout_ms = RES_TIMEOUT_VAL;
-    Int32 recv_ret = hb_ipcfhal_recv(response_msg.data(), response_msg.size(), timeout_ms, &ipcf_generic_ch);
+    Int32 recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<uint32_t>(response_msg.size()), timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
     {
@@ -515,10 +516,10 @@ Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& reque
 
 void VehicleDataRequester::write_int32(UInt8 * s, int num)
 {
-    s[0] = (num >> 0) & 0xFF;
-    s[1] = (num >> 8) & 0xFF;
-    s[2] = (num >> 16) & 0xFF;
-    s[3] = (num >> 24) & 0xFF;
+    s[0] = static_cast<bosch::bsw::UInt8>((num >> 0) & 0xFF);
+    s[1] = static_cast<bosch::bsw::UInt8>((num >> 8) & 0xFF);
+    s[2] = static_cast<bosch::bsw::UInt8>((num >> 16) & 0xFF);
+    s[3] = static_cast<bosch::bsw::UInt8>((num >> 24) & 0xFF);  
 }
 
 Int32 VehicleDataRequester::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len)
