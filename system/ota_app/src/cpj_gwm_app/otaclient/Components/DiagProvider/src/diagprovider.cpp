@@ -26,6 +26,11 @@
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
 
+// PRQA S 5003, 2442 EOF
+// PRQA S 2442, 5003 EOF
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace
 {
 inline std::string toString(const bosch::bsw::otaclient::UDS_38_RequestingtoTransferFile& requestingtoTransferFile)
@@ -339,7 +344,6 @@ void DiagProvider::incTransferDataTotalResetCounter()
 Bool DiagProvider::judgeDiagTransmittingDataSequence(UInt8 seq)
 {
     Bool ret{false};
-    static Bool bFirstFrameDataFlg{true};
     const UInt16 totalResetCounter = getTransferDataTotalResetCounter();
     //Log_Debug(m_paraRef.log) << "receive seq: " << UInt32(seq) << " current seq: " << UInt32(expectedTransferDataSeqId)
     //    << ", total reset counter: " << UInt32(expectedTransferDataSeqId);
@@ -358,12 +362,12 @@ Bool DiagProvider::judgeDiagTransmittingDataSequence(UInt8 seq)
             const UInt8 retryCounter = getTransferDataRetryCounter();
             const UInt8 lastSeq = (expectedTransferDataSeqId > 0 ? static_cast<UInt8>(expectedTransferDataSeqId - 1) : UDS_36CMD_MAX_SEQUENCE_ID);
             if (seq == lastSeq && retryCounter < UDS_36CMD_MAX_RETRY_COUNTERS) {
-                if (!bFirstFrameDataFlg) {
+                if (!m_firstFrameDataFlag) {
                     incTransferDataRetryCounter();
                     ret = true;
                 }
                 else {  // if first frame seqid = 0, return false
-                    bFirstFrameDataFlg = false;
+                    m_firstFrameDataFlag = false;
                 }
             }
             else {
@@ -385,11 +389,10 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
 
     if (udsTransmittingdata.deserialzeMsg(payload)) {
         if (judgeDiagTransmittingDataSequence(udsTransmittingdata.blockSequenceCounter)) {
-            static UInt64 total_size{0};
-            total_size += udsTransmittingdata.data.size();
-            if (total_size > 0x1400000) {
+            m_totalReceivedSize += udsTransmittingdata.data.size();
+            if (m_totalReceivedSize > 0x1400000) {
                 Log_Debug(m_paraRef.log) << "Received 20MB data..";
-                total_size = 0;
+                m_totalReceivedSize = 0;
             }
 
             if (m_diagHandler) {
@@ -416,13 +419,12 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
 }
 
 bool DiagProvider::judgecounter(UInt8 counter) {
-    static UInt8 expectedCounter = 1; 
-    if (counter == expectedCounter) {
-        expectedCounter++;
+    if (counter == m_expectedUploadCounter) {
+        m_expectedUploadCounter++;
         return true;
     }
     else if (counter == 1) {
-        expectedCounter = 2;
+        m_expectedUploadCounter = 2;
         return true;
     }
     else {
@@ -432,12 +434,10 @@ bool DiagProvider::judgecounter(UInt8 counter) {
 
 
 
-FileReadContext fileCtxs[3]; // 0:otaclient.log, 1:pkg_manager.log, 2:vpkg_manager.log
-
 void  DiagProvider::resetFileReadContext(UInt8 up_file_kd) {
     if (up_file_kd >= 0 && up_file_kd <= 2) {
-        fileCtxs[up_file_kd].readOffset = 0;
-        fileCtxs[up_file_kd].totalReadSize = 0;
+        m_fileCtxs[up_file_kd].readOffset = 0;
+        m_fileCtxs[up_file_kd].totalReadSize = 0;
     }
 }
 
@@ -504,23 +504,27 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingUploadData(const
             std::string filePath;
             FileReadContext* ctx = nullptr;
             switch (up_file_kd) {
-                case 0:
+                case 0: {
                     filePath = "/ota/bsw/log/otaclient.log1";
-                    ctx = &fileCtxs[0];
+                    ctx = &m_fileCtxs[0];
                     break;
-                case 1:
+                }
+                case 1: {
                     filePath = "/ota/bsw/log/pkg_manager.log1";
-                    ctx = &fileCtxs[1];
+                    ctx = &m_fileCtxs[1];
                     break;
-                case 2:
+                }
+                case 2: {
                     filePath = "/ota/bsw/log/vpkg_manager.log1";
-                    ctx = &fileCtxs[2];
+                    ctx = &m_fileCtxs[2];
                     break;
-                default:
+                }
+                default: {
                     Log_Error(m_paraRef.log) << "Invalid up_file_kd: " << (int)up_file_kd << std::endl;
                     uDS_36_TransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
                     uDS_36_TransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
                     return uDS_36_TransmittingDataAck;
+                }
             }
             Vector<UInt8> readData;
             if (!readFileData(filePath, *ctx, READ_LEN, readData)) {
@@ -676,18 +680,16 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
 
 Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationProgressandResultObtaining()
 {
-    static UInt32 installProgress{0};
-
     // 100 would case vflash/tester stop, should report kInstallSucceed and 100 at the same time
     // if (m_installStatus != DiagGetResultInd::DiagGetResultDef::kInstallSucceed && m_installProgress == 100) {
     //     m_installProgress = 99;
     // }
 
-    if (installProgress != static_cast<UInt32>(m_installProgress)) {
+    if (m_lastInstallProgress != static_cast<UInt32>(m_installProgress)) {
         Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
                                  << static_cast<UInt32>(m_installProgress) << "% "
                                  << DiagGetResultInd::str(m_installStatus);
-        installProgress = static_cast<UInt32>(m_installProgress);
+        m_lastInstallProgress = static_cast<UInt32>(m_installProgress);
     }
 
     Promise<DID_F0F2_InstallProgressObtainingReadAck> p;
@@ -718,26 +720,30 @@ Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationP
         case DiagGetResultInd::DiagGetResultDef::kInstallSucceed:
         case DiagGetResultInd::DiagGetResultDef::kUpdateSucceed:
         case DiagGetResultInd::DiagGetResultDef::kPartitionSyncSucceed:
-        case DiagGetResultInd::DiagGetResultDef::kRevertSucceed:
+        case DiagGetResultInd::DiagGetResultDef::kRevertSucceed: {
             mappedStatus = 0x00;  // Installation Success
             break;
+        }
         case DiagGetResultInd::DiagGetResultDef::kInstallFailed:
         case DiagGetResultInd::DiagGetResultDef::kVerifyFailed:
         case DiagGetResultInd::DiagGetResultDef::kPartitionSyncFailed:
         case DiagGetResultInd::DiagGetResultDef::kRevertFailed:
-        case DiagGetResultInd::DiagGetResultDef::kOtherFailures:
+        case DiagGetResultInd::DiagGetResultDef::kOtherFailures: {
             mappedStatus = 0x01;  // Installation Failed
             break;
+        }
         case DiagGetResultInd::DiagGetResultDef::kInstalling:
         case DiagGetResultInd::DiagGetResultDef::kVerifying:
         case DiagGetResultInd::DiagGetResultDef::kPartitionSyncing:
-        case DiagGetResultInd::DiagGetResultDef::kReverting:
+        case DiagGetResultInd::DiagGetResultDef::kReverting: {
             mappedStatus = 0x02;  // Flashing Data
             break;
+        }
         case DiagGetResultInd::DiagGetResultDef::kInvalid:
-        default:
+        default: {
             mappedStatus = 0x03;  // No Flash Req
             break;
+        }
     }
 
     didF0F2InstallProgressObtainingReadAck.installStatus = mappedStatus;
