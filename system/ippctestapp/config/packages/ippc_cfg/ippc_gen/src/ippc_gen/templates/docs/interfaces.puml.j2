@@ -1,0 +1,39 @@
+@startuml
+!pragma svginteractive true
+left to right direction
+skinparam linetype polyline
+
+{% set components = config.ports|sort(attribute="name")|map(attribute='sender')|list -%}
+{% for port in config.ports -%}
+{%  for receiver in port.receivers -%}
+{%    set _ = components.append(receiver) -%}
+{%  endfor -%}
+{% endfor -%}
+
+{% set locations = components|map(attribute='location')|unique|list -%}
+{% for location in locations -%}
+node "{{location}}" {
+{%  for component in components -%}
+{%      if component.location == location -%}
+component "{{component.name}}" as comp_{{component.name_c}}_{{component.location}}
+{%      endif -%}
+{%  endfor %}
+}
+
+{% endfor %}
+
+together {
+{% for port in config.ports|sort(attribute="name") -%}
+interface "{{port.name}}"
+{% endfor %}
+}
+
+{% for port in config.ports|sort(attribute="name") +%}
+comp_{{port.sender.name_c}}_{{port.sender.location}} --> "{{port.name}}"
+
+{%   for receiver in port.receivers -%}
+"{{port.name}}" -->  comp_{{receiver.name_c}}_{{receiver.location}}
+{%   endfor -%}
+{% endfor %}
+
+@enduml

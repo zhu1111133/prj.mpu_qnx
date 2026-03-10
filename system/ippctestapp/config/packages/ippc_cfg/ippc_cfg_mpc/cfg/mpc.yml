@@ -1,0 +1,100 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+registry:
+  name: mpc
+  address: 0x41600000
+  strict: true
+
+ports:
+  - name: mpc_testApp_mcu_to_mpu
+    description: test Port to send data from mcu to mpu
+    chunks:
+      include: rbdytestapptypes.h
+      type: rbdytestappIppc_Reqbuffer_tst
+      cmake_package: rbdytestapptypes
+      cmake_target: rbdytestapptypes::rbdytestapptypes
+      count: 3
+    sender:
+      name: rbDyMcuSender
+      location: RPU
+    receivers:
+      - name: rbDyMpuReceiver
+        location: APU
+    asil: ASILB
+
+  - name: mpc_testApp_mpu_to_mcu
+    description: test Port to send data from mpu to mcu
+    chunks:
+      include: rbdytestapptypes.h
+      type: rbdytestappIppc_RespBuffer_tst
+      cmake_package: rbdytestapptypes
+      cmake_target: rbdytestapptypes::rbdytestapptypes
+      count: 3
+    sender:
+      name: rbDyMpuSender
+      location: APU
+    receivers:
+      - name: rbDyMcuReceiver
+        location: RPU
+    asil: ASILB
+  # #################################### Example port #####################################
+  # # Keep those at the end!
+
+  # - name: ippc_multiple_rx_example_1
+  #   description: Example port for IPPC communication from uC to uC and uC to uP
+  #   chunks:
+  #     include: rbDyIPPCTest_types.h
+  #     type: rbDyIPPCTest_Data_st
+  #     cmake_package: rbdyippctesttypes
+  #     cmake_target: rbdyippctesttypes::rbdyippctesttypes
+  #     count: 11
+  #   sender:
+  #     name: rbDyIPPCTest
+  #     location: RPU
+  #   receivers:
+  #     - name: rbDyIPPCTest
+  #       location: RPU
+  #     - name: rbDyIPPCTestApp1
+  #       location: APU
+  #   asil: QM
+
+  # - name: ippc_multiple_rx_example_2
+  #   description: Example port for IPPC communication from uP to uP and uP to uC
+  #   chunks:
+  #     include: rbDyIPPCTest_types.h
+  #     type: rbDyIPPCTest_Data_st
+  #     cmake_package: rbdyippctesttypes
+  #     cmake_target: rbdyippctesttypes::rbdyippctesttypes
+  #     count: 11
+  #   sender:
+  #     name: rbDyIPPCTestApp1
+  #     location: APU
+  #   receivers:
+  #     - name: rbDyIPPCTest1
+  #       location: RPU
+  #     - name: rbDyIPPCTest2
+  #       location: RPU
+  #     - name: rbDyIPPCTestApp2
+  #       location: APU
+  #   asil: QM
+  # - name: example_QM
+  #   description: Example port
+  #   chunks:
+  #     include: rbDyIPPCTest_types.h
+  #     type: rbDyIPPCTest_Data_st
+  #     cmake_package: rbdyippctesttypes
+  #     cmake_target: rbdyippctesttypes::rbdyippctesttypes
+  #     count: 3
+  #   sender:
+  #     name: ippc_example_uP
+  #     location: APU
+  #   receivers:
+  #     - name: ippc_example
+  #       location: APU
+  #   asil: QM
+  # #################################### Example port #####################################

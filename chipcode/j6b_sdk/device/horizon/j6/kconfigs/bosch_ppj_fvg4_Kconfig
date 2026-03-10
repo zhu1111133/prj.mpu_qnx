@@ -16,9 +16,10 @@ source "boschadpter/packages/persistency_manager/Kconfig"
 
 source "boschadpter/packages/ota/Kconfig"
 
-endmenu
-
 # Place Non-VRTE based app below
+source "boschadpter/packages/ippctestapp/Kconfig"
+
+endmenu
 
 source "boschadpter/packages/secmanager/Kconfig"
 

@@ -52,6 +52,9 @@ function install_package()
     # copy ecu-cfg files of persistency_manager
     mkdir -p ${RB_INSTALL_PATH}/opt/app/persistency_manager/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/* ${RB_INSTALL_PATH}/opt/app/persistency_manager/
+    # copy ecu-cfg files of ippctestapp
+    # mkdir -p ${RB_INSTALL_PATH}/opt/app/ippctestapp/
+    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/ippctestapp/* ${RB_INSTALL_PATH}/opt/app/ippctestapp/
 
     cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh
     

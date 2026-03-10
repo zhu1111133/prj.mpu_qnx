@@ -1,0 +1,38 @@
+import os
+
+project = "ippc_cfg_{{config.registry.name|lower}} Documentation"
+copyright = "2024-{{ current_year }}, Robert Bosch GmbH"  # noqa: A001
+author = "Robert Bosch GmbH"
+
+master_doc = "ippc_cfg_{{config.registry.name|lower}}"
+
+extensions = [
+    "sphinx_needs",
+    "sphinxcontrib.plantuml",
+    "sphinx.ext.todo",
+    "sphinx_copybutton",
+    "breathe",
+    "sphinx.ext.intersphinx",
+]
+
+templates_path = ["_templates"]
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+
+html_theme = "sphinx_rtd_theme"
+html_static_path = ["_static"]
+
+html_css_files = ["custom.css", "theme_override.css"]
+
+plantuml = "java -Djava.awt.headless=true -jar /opt/plantuml/plantuml.jar"
+plantuml_output_format = "svg"
+
+# -- Options for breathe -----------------------------------------------
+
+_base_dir = os.path.abspath(os.path.dirname(__file__))
+
+_doxygen_xml_path = os.path.abspath(os.path.join(_base_dir, "_build", "doxygen", "xml"))
+
+breathe_projects = {"ippc_cfg": _doxygen_xml_path}
+
+breathe_show_include = False
+breathe_default_project = "ippc_cfg"

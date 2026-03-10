@@ -1,0 +1,19 @@
+SPHINXOPTS    ?= -W
+SPHINXBUILD   ?= sphinx-build
+SOURCEDIR     = .
+BUILDDIR      = _build
+
+html: Makefile $(BUILDDIR)/doxygen/xml/index.xml
+	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+
+$(BUILDDIR)/doxygen/xml/index.xml: Doxyfile
+	mkdir -p $(BUILDDIR)/doxygen/xml
+	doxygen
+
+clean::
+	rm -rf "$(BUILDDIR)"
+
+help:
+	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+
+.PHONY: help clean html Makefile

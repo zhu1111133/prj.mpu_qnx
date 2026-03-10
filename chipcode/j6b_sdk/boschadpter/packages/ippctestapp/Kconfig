@@ -1,0 +1,37 @@
+menu "ippctestapp"
+
+config HB_PKG_IPPCTESTAPP
+    depends on HB_COMP_VRTES
+    bool "Build package ippctestapp"
+    default y
+
+config HB_PKG_IPPCTESTAPP_USE_REMOTE
+    depends on HB_PKG_IPPCTESTAPP
+    bool "Using remote packages"
+    default n
+
+config HB_PKG_IPPCTESTAPP_VERSION
+    depends on HB_PKG_IPPCTESTAPP
+    string "deb version"
+    default "1.0.0"
+
+config HB_PKG_IPPCTESTAPP_DEV_DEB 
+    depends on HB_PKG_IPPCTESTAPP && !HB_PKG_IPPCTESTAPP_USE_REMOTE
+    bool "dev-deb"
+    default y
+
+config HB_PKG_IPPCTESTAPP_RUNTIME_DEB 
+    depends on HB_PKG_IPPCTESTAPP && !HB_PKG_IPPCTESTAPP_USE_REMOTE
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_IPPCTESTAPP_SRC_TAR
+    depends on HB_PKG_IPPCTESTAPP && !HB_PKG_IPPCTESTAPP_USE_REMOTE
+    bool "src-tar"
+
+config HB_PKG_IPPCTESTAPP_PATH
+    depends on HB_PKG_IPPCTESTAPP
+    string "Path to package ippctest app"
+    default "boschadpter/packages/ippctestapp"
+
+endmenu

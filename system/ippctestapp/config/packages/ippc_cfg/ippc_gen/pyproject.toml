@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=70.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ippc_gen"
+readme = "README.md"
+requires-python = ">=3.8"
+dynamic = ["version"]
+
+dependencies = [
+    "pydantic>=2.8.2",
+    "jinja2>=3.1.4",
+    "ruamel.yaml>=0.17.33",
+    "eval-type-backport",
+    "typing_extensions"
+]
+
+[project.scripts]
+bucl="ippc_gen.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "mypy",
+    "ruff",
+    "tox"
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "ippc_gen.__version__"}
+
+[tool.setuptools.package-data]
+"ippc_gen" = ["templates/**"]
+
+[tool.mypy]
+python_version = "3.8"
+ignore_missing_imports = true
+disallow_untyped_defs = true
+show_error_codes = true
+no_implicit_optional = true
+warn_return_any = true
+warn_unused_ignores = true
+check_untyped_defs = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py38"
+
+[tool.ruff.lint]
+select = [
+    "B",    # bugbear
+    "E",    # pycodestyle (Error)
+    "W",    # pycodestyle
+    "F",    # Pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "A",    # flake8-builtins
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "EXE",  # flake8-executable
+    "FA",   # flake8-future-annotations
+    "PT",   # flake8-pytest-style
+#    "PTH",  # flake8-pathlib
+    "SIM",  # flake8-simplify
+    "SLF",  # flake8-self
+    "TRY",  # flake8-try-except-raise
+    "RET",  # flake8-return
+    "C90",  # mccabe
+    "N",    # pep8-naming
+    "PERF", # perflint
+    "PL",   # pylint
+]
+ignore = ["SIM108", "TRY400"]
+
+mccabe.max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S101", "ANN001", "INP001"]

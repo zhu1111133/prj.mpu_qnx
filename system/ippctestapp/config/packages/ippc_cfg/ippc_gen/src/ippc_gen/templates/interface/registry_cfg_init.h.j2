@@ -1,0 +1,188 @@
+//=============================================================================
+//  C O P Y R I G H T
+//-----------------------------------------------------------------------------
+/// @copyright (c) 2024-{{ current_year }} by Robert Bosch GmbH. All rights reserved.
+//
+//  The reproduction, distribution and utilization of this file as
+//  well as the communication of its contents to others without express
+//  authorization is prohibited. Offenders will be held liable for the
+//  payment of damages. All rights reserved in the event of the grant
+//  of a patent, utility model or design.
+//=============================================================================
+/// @file  ippc_cfg_{{config.registry.name|lower}}_registry_init.h
+//=============================================================================
+//
+// This file is NOT intended for direct inclusion in applications. It is
+// used only at the setup of the global registry. Which is must be done
+// only once per system and is responsibility of IPPC CSW integration
+//
+//=============================================================================
+
+#ifndef IPPC_CFG_{{config.registry.name|upper}}_REGISTRY_INIT_H
+#define IPPC_CFG_{{config.registry.name|upper}}_REGISTRY_INIT_H
+
+#ifdef IPPC_CFG_{{config.registry.name|upper}}_REGISTRY_INIT_ENABLED
+
+{% if config.cpp_required -%}
+#ifndef __cplusplus
+#error "This file is only intended for C++ compilation"
+#endif
+{% else -%}
+#ifdef __cplusplus
+extern "C" {
+#endif
+{% endif %}
+
+#include "ippc_cfg.h"
+#include "ippc_cfg_{{config.registry.name|lower}}.h"
+
+{% if config.cpp_required -%}
+extern "C" {
+{% endif -%}
+#include "ippc/ippc_buffer_debug.h"
+#include "ippc_registry/ippc_registry.h"
+#include "ippc_hw/ippc_hw.h"
+{% if config.cpp_required -%}
+} // extern "C"
+{% endif %}
+
+
+/// @brief Number of ports on {{config.registry.name|lower}} registry
+#define IPPC_REGISTRY_{{config.registry.name|upper}}_SIZE    ({{config.ports|length}}U)
+
+#define IPPC_ATTR_REGISTRY_{{config.registry.name|upper}}   __attribute__((used, section(".bss.ippc_registry_{{config.registry.name|lower}}.asilD")))
+
+/// @brief {{config.registry.name|lower}} registry meta data
+static SIppcRegistryMeta g_ippc_cfg_registry_meta_{{config.registry.name|lower}} IPPC_ATTR_REGISTRY_{{config.registry.name|upper}};
+
+/// @brief Array of entries in {{config.registry.name|lower}} registry
+static SIppcRegistryEntry g_ippc_cfg_registry_entries_{{config.registry.name|lower}}[IPPC_REGISTRY_{{config.registry.name|upper}}_SIZE] IPPC_ATTR_META_DATA_{{config.registry.asil|upper}}; /* PRQA S 3678 # Modified via IPPC function calls. */
+
+{% for port in config.ports_sorted -%}
+//=============================================================================
+// Variables and macros for {{port.name}}
+#define IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_CHUNKS {{port.chunks.count}}U
+
+{%  if port.chunks.include and port.chunks.type -%}
+{%    if config.cpp_required and not port.chunks.is_cpp %}
+extern "C" {
+#include "{{port.chunks.include}}"
+}
+{%    else %}
+#include "{{port.chunks.include}}"
+{%    endif %}
+#define IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_TYPE_SIZE sizeof({{port.chunks.type}})
+{%  else -%}
+#define IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_TYPE_SIZE {{port.chunks.size}}U
+{%  endif -%}
+
+#define IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_BUFFER_SIZE IPPC_CALC_BUFFER_SIZE(IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_TYPE_SIZE, IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_CHUNKS)
+
+// buffer where data is stored
+static IPPC_DEFINE_BUFFER(g_ippc_cfg_{{config.registry.name|lower}}_buffer_{{port.name|lower}}, IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_TYPE_SIZE, IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_CHUNKS) IPPC_ATTR_DATA_{{port.asil|upper}}; /* PRQA S 3678 # Modified via IPPC function calls. */
+
+// metadata that describes the buffer
+static SIppcBufferMeta    g_ippc_cfg_{{config.registry.name|lower}}_buffer_meta_{{port.name|lower}} IPPC_ATTR_META_DATA_{{port.asil|upper}};
+
+// metadata describing sender port
+static SIppcSenderMeta    g_ippc_cfg_{{config.registry.name|lower}}_sender_meta_{{port.name|lower}} IPPC_ATTR_META_DATA_{{port.asil|upper}};
+
+// metadata describing receiver ports
+{%  for receiver_idx in range(port.receivers|length) -%}
+static SIppcReceiverMeta  g_ippc_cfg_{{config.registry.name|lower}}_receiver_meta_{{port.name|lower}}_{{port.receivers[receiver_idx].name_c|lower}} IPPC_ATTR_META_DATA_{{port.receivers[receiver_idx].metadata_asil|upper}};
+{%  endfor -%}
+
+{%  if port.chunks.type +%}
+// generate debug struct to help debugging via GDB / T32
+{%      if port.chunks.is_cpp +%}
+using ippc_cfg_{{config.registry.name|lower}}_{{port.name|lower}}_debug_t = const ippc_cfg::CIppcDebugBuffer<{{port.chunks.type}}, IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_CHUNKS>;
+static volatile ippc_cfg_{{config.registry.name|lower}}_{{port.name|lower}}_debug_t * const g_ippc_cfg_{{config.registry.name|lower}}_{{port.name|lower}}_debug{reinterpret_cast<ippc_cfg_{{config.registry.name|lower}}_{{port.name|lower}}_debug_t * const>(g_ippc_cfg_{{config.registry.name|lower}}_buffer_{{port.name|lower}})};
+_Static_assert(sizeof(ippc_cfg_{{config.registry.name|lower}}_{{port.name|lower}}_debug_t) == IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_BUFFER_SIZE, "Debug Buffer type size mismatch");
+{%      else %}
+IPPC_BUFFER_GEN_DEBUG(ippc_cfg_{{config.registry.name|lower}}_{{port.name|lower}}_debug, {{port.chunks.type}}, IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_CHUNKS); /* PRQA S 3229 # This variable is to be read by the debugger. */
+{%      endif +%}
+{%  endif +%}
+{% endfor %}
+
+
+{% for port in config.ports_sorted %}
+//=============================================================================
+/// @brief Initialization for port: *{{port.name}}*
+{% if port.description -%}
+/// @details Port description: {{port.description}}
+{% endif -%}
+/// Port ASIL: {{port.asil}}
+{% if port.chunks.type -%}
+/// Data type:
+///    include: {{port.chunks.include}}
+///    type: {{port.chunks.type}}
+///    cmake_target: {{port.chunks.cmake_target}}
+{% if port.chunks.cmake_package -%}
+///    cmake_package: {{port.chunks.cmake_package}}
+{% endif -%}
+{% endif -%}
+/// Chunk count: {{port.chunks.count}}
+/// Sender: {{port.sender.name}} ({{port.sender.location}})
+/// Receivers:
+{%  for receiver in port.receivers -%}
+///    - {{receiver.name}} ({{receiver.location}}, {{receiver.metadata_asil}})
+{%  endfor -%}
+
+static inline void ippc_cfg_{{config.registry.name|lower}}_{{port.name|lower}}_init(void)
+{
+    // init buffer meta data
+    (void)ippc_buffer_meta_init(&g_ippc_cfg_{{config.registry.name|lower}}_buffer_meta_{{port.name|lower}}, //ptr to meta data struct
+        g_ippc_cfg_{{config.registry.name|lower}}_buffer_{{port.name|lower}}, //ptr to buffer
+        IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_BUFFER_SIZE,  //size of the buffer
+        IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_TYPE_SIZE, //size of the payload
+        IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_CHUNKS, //number of chunks in the buffer
+        E_IPPC_NON_CACHED);
+
+    // init receiver meta data
+    {%  for receiver_idx in range(port.receivers|length) -%}
+    ippc_receiver_meta_init(&g_ippc_cfg_{{config.registry.name|lower}}_receiver_meta_{{port.name|lower}}_{{port.receivers[receiver_idx].name_c|lower}});
+    {%  endfor -%}
+
+    // init sender metadata
+    (void)ippc_sender_meta_init(&g_ippc_cfg_{{config.registry.name|lower}}_sender_meta_{{port.name|lower}}, &g_ippc_cfg_{{config.registry.name|lower}}_buffer_meta_{{port.name|lower}});
+
+    // connect sender and receiver
+    {% for receiver_idx in range(port.receivers|length) -%}
+    (void)ippc_sender_meta_connect(&g_ippc_cfg_{{config.registry.name|lower}}_sender_meta_{{port.name|lower}}, &g_ippc_cfg_{{config.registry.name|lower}}_receiver_meta_{{port.name|lower}}_{{port.receivers[receiver_idx].name_c|lower}});
+    {% endfor -%}
+
+    // add port system into registry
+    (void)ippc_registry_add(&g_ippc_cfg_registry_{{config.registry.name|lower}}, &g_ippc_cfg_{{config.registry.name|lower}}_sender_meta_{{port.name|lower}}, IPPC_CFG_R{{config.registry.name|upper}}_PORTID_{{port.name|upper}});
+{%  if port.chunks.type and not port.chunks.is_cpp +%}
+    // attach debug struct to buffer meta data
+    IPPC_BUFFER_DEBUG_ATTACH_BUFFER(ippc_cfg_{{config.registry.name|lower}}_{{port.name|lower}}_debug, {{port.chunks.type}}, IPPC_CFG_R{{config.registry.name|upper}}_{{port.name|upper}}_CHUNKS, &g_ippc_cfg_{{config.registry.name|lower}}_buffer_meta_{{port.name|lower}})
+{%- endif +%}
+}
+
+{% endfor %}
+
+static inline void ippc_cfg_{{config.registry.name|lower}}_init(void)
+{
+    ippc_registry_meta_init(&g_ippc_cfg_registry_meta_{{config.registry.name|lower}}, g_ippc_cfg_registry_entries_{{config.registry.name|lower}}, IPPC_REGISTRY_{{config.registry.name|upper}}_SIZE);
+    // attach registry to registry meta data
+    (void)ippc_registry_attach(&g_ippc_cfg_registry_{{config.registry.name|lower}}, &g_ippc_cfg_registry_meta_{{config.registry.name|lower}});
+
+    {% for port in config.ports_sorted -%}
+    ippc_cfg_{{config.registry.name|lower}}_{{port.name|lower}}_init();
+    {% endfor -%}
+
+    ippc_registry_finalize(&g_ippc_cfg_registry_{{config.registry.name|lower}});
+}
+
+
+{% if not config.cpp_required -%}
+#ifdef __cplusplus
+} // extern "C"
+#endif
+{% endif -%}
+
+#else
+#error "IPPC registry init is not supposed to be integrated into applications"
+#endif // IPPC_CFG_{{config.registry.name|upper}}_REGISTRY_INIT_ENABLED
+
+#endif // IPPC_CFG_{{config.registry.name|upper}}_REGISTRY_INIT_H
