@@ -1,5 +1,5 @@
 """
-Copyright (C) 2025 Robert Bosch GmbH.
+Copyright (C) 2025-2026 Robert Bosch GmbH.
 The reproduction, distribution and utilization of this file as well
 as the communication of its contents to others without express
 authorization is prohibited. Offenders will be held liable for the
@@ -10,9 +10,11 @@ a patent, utility model or design.
 import asyncio
 import logging
 from typing import Any
+from pathlib import Path
 
 import taco
 import pandas as pd
+import yaml
 
 from .handler import GTestHandler
 from ..runner import RunnerABC
@@ -31,7 +33,19 @@ class GTestRunner(RunnerABC):
     def _set_parameters_runner(self, parameters: dict[str, Any]) -> None:
         """Set the parameters for the runner."""
         self.preset = parameters.get("preset", "")
+        self.project = parameters.get("project", "")
         self.test_object_version = parameters.get("test_object_version", "")
+
+        with (Path(__file__).parents[1] / "namespace_mapping.yaml").open("r") as file:
+            namespace_dict: dict[str, dict[str, str]] = yaml.safe_load(file)
+        if not self.project:
+            self._logger.warning("Project not set, using default namespace.")
+            self.project = "base"
+        namespace = namespace_dict.get(self.project, {}).get("namespace", "")
+        self.namespace = f"urn:{namespace}:"
+        needs_path = namespace_dict.get(self.project, {}).get("needs_path", "")
+        if needs_path:
+            self.needs_file_pipeline = Path(__file__).parents[5] / needs_path
 
     def _filter_runner(self, dataframe: pd.DataFrame) -> pd.DataFrame:
         """Filter the dataframe based on the filter string and values."""

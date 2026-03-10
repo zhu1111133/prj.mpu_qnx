@@ -15,6 +15,7 @@ from pathlib import Path
 
 import taco
 import pandas as pd
+import yaml
 
 from .handler import FAST_Distributed_Handler
 from ..runner import RunnerABC
@@ -32,6 +33,7 @@ class FAST_Distributed_Runner(RunnerABC):
         self.is_fetch = False
         self.run_id = ""
         self.config = ""
+		self.artifactory_url = ""
 
     def _set_parameters_runner(self, parameters: dict[str, Any]) -> None:
         """Set the parameters for the runner."""
@@ -39,7 +41,20 @@ class FAST_Distributed_Runner(RunnerABC):
         self.is_fetch = parameters.get("is_fetch", False)
         self.run_id = parameters.get("run_id", "")
         self.config = parameters.get("config", "")
+		self.project = parameters.get("project", "")
         self.test_object_version = parameters.get("test_object_version", "")
+        self.artifactory_url = parameters.get("artifactory_url", "")
+
+        with (Path(__file__).parents[1] / "namespace_mapping.yaml").open("r") as file:
+            namespace_dict: dict[str, dict[str, str]] = yaml.safe_load(file)
+        if not self.project:
+            self._logger.warning("Project not set, using default namespace.")
+            self.project = "base"
+        namespace = namespace_dict.get(self.project, {}).get("namespace", "")
+        self.namespace = f"urn:{namespace}:"
+        needs_path = namespace_dict.get(self.project, {}).get("needs_path", "")
+        if needs_path:
+            self.needs_file_pipeline = Path(__file__).parents[5] / needs_path
 
     def _filter_runner(self, dataframe: pd.DataFrame) -> pd.DataFrame:
         """Filter the dataframe based on the filter string and values."""
@@ -69,8 +84,10 @@ class FAST_Distributed_Runner(RunnerABC):
                     for job_handle in job_handles:
                         taco_input_file.write(json.dumps(job_handle.handle) + "\n\n")
             if self.is_fetch:
+                af_urls = self._determine_af_urls()
                 for job_handle in job_handles:
-                    job_handle.handle = f"{self.run_id}/{self.config}"
+				    job_handle.handle = af_urls
+                    #job_handle.handle = f"{self.run_id}/{self.config}"
                 job_handles = asyncio.run(self.job_handler.fetch_jobs(job_handles))
         except Exception as e:
             raise RuntimeError from e
@@ -81,3 +98,24 @@ class FAST_Distributed_Runner(RunnerABC):
             exit(0)
 
         return job_handles
+
+    def _determine_af_urls(self) -> list[str]:
+        """Determine the AF URLs for the given job handles."""
+        af_urls = []
+        if self.artifactory_url:
+            af_url =  f"https://artifactory-02.boschdevcloud.com/artifactory/api/archive/download/{self.artifactory_url.split("/artifactory/")[-1]}"
+            af_urls.append(af_url)
+
+        repo_path = Path(__file__).parents[5]
+        for report in repo_path.glob("ReportArtifact_*/report_path.txt"):
+            if not report.is_file():
+                continue
+            with report.open("r") as report_file:
+                report_path = report_file.read().strip()
+            af_url = f"https://artifactory-02.boschdevcloud.com/artifactory/api/archive/download/{report_path.split('/artifactory/')[-1]}"
+            self._logger.info(f"Artifact URL: {af_url}")
+            af_urls.append(af_url)
+            folder = report.parent
+            report.unlink()
+            folder.rmdir()
+        return af_urls

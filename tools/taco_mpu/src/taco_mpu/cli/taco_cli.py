@@ -13,7 +13,6 @@ from pathlib import Path
 
 import click
 import taco
-import yaml
 
 import taco_mpu
 
@@ -80,6 +79,7 @@ def taco_cli(*, version: bool) -> None:
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
 @click.option("-p", "--preset", required=True, help="Preset to execute gTest with")
+@click.option("--target", required=False, default="mpc4-mpu-bsw", help="Target/Project/Namespaces for the test execution.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
 @click.option("--test-object-version", required=True, default="latest", help="Test object version for the execution.")
 def gtest_command(
@@ -87,6 +87,7 @@ def gtest_command(
     test_suite: str | None,
     filter_values: str | None,
     preset: str,
+    target: str,
     no_upload: bool,
     test_object_version: str,
 ) -> None:
@@ -96,8 +97,9 @@ def gtest_command(
         taco gtest \
             -tl test/test_management/test_selections/example/example.tl.yaml \
             -ts test/test_management/test_suites/example \
-            -f "{\"test_env\": \"gTest\", \"query\": \"id.str.contains('AvoidViolationWithBorder')\"}"
-            -p ut_gcc_example_Release
+            -f "{\"test_env\": \"gTest\", \"query\": \"id.str.contains('AvoidViolationWithBorder')\"}" \
+            -p ut_gcc_example_Release \
+            --target isuzu
 
     Args:
         variant (str): Variant to execute gTest for.
@@ -112,68 +114,10 @@ def gtest_command(
         test_suite=test_suite,
         filter_str=filter_values,
         preset=preset,
+        project=target,
         test_object_version=test_object_version,
         upload_splunk=False if no_upload else True,
-    ).run()
-    clean_kafka_files()
-
-
-@taco_cli.command("fast")
-@click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
-@click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
-@click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
-@click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
-@click.option("--ct-conf-paths", required=False, default="", help="Path to the CT configuration files.")
-@click.option("--fast-pool-name", required=False, default="", help="FAST Pool Name")
-@click.option("--ci-params", required=False, default='""', help="CI parameters as JSON string.")
-@click.option("--branch", required=False, default="develop", help="Branch to use for pipeline files.")
-def fast_command(
-    test_selection: str | None,
-    test_suite: str | None,
-    filter_values: str | None,
-    no_upload: bool,
-    ct_conf_paths: str,
-    fast_pool_name: str,
-    ci_params: str,
-    branch: str,
-) -> None:
-    """Execute FAST using the provided variant, test-plan and filter.
-
-    Example usage:
-        az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/
-
-        taco fast \
-            -tl test/test_management/test_selections/example/example.tl.yaml \
-            -ts test/test_management/test_suites/example \
-            -f "{\"test_env\": \"CANoe\", \"query\": \"id.str.contains('AvoidViolationWithBorder')\"}"
-
-    Args:
-        variant (str): Variant to execute FAST for.
-        test_selection (str): Path to the test plan file.
-        test_suite (str): Path to the test suite folder.
-        filter_values (str): Filter to use on the dataframe.
-    """
-    test_selection, test_suite, filter_values = sanitize_input(test_selection, test_suite, filter_values)
-
-    if ct_conf_paths and (ct_conf_paths == "None" or ct_conf_paths.strip() in ['""', ""]):
-        ct_conf_paths = "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:686fcefbd7b77e89e3553eef:local:latest"
-    if ci_params and ci_params.strip() == '""':
-        ci_params = {}
-    else:
-        ci_params = yaml.safe_load(ci_params)
-
-    if fast_pool_name and (fast_pool_name == "None" or fast_pool_name.strip() in ['""', ""]):
-        fast_pool_name = "bsw_testbench"
-
-    taco_mpu.FAST_ADO_Runner().set_parameters(
-        test_selection=test_selection,
-        test_suite=test_suite,
-        filter_str=filter_values,
-        upload_splunk=False if no_upload else True,
-        ct_conf_paths=ct_conf_paths,
-        fast_pool_name=fast_pool_name,
-        ci_params=ci_params,
-        branch=branch,
+    
     ).run()
     clean_kafka_files()
 
@@ -216,6 +160,8 @@ def fast_command(
 @click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
+@click.option("--target", required=False, default="mpc4-mcu-bsw", help="Target/Project/Namespaces for the test execution.")
+@click.option("--artifactory-url", required=False, help="Artifactory URL to fetch the results from.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Disable upload towards Splunk.")
 @click.option("--test-object-version", required=True, default="latest", help="Test object version for the execution.")
 def fast_command(
@@ -224,6 +170,8 @@ def fast_command(
     test_selection: str | None,
     test_suite: str | None,
     filter_values: str | None,
+    target: str,
+    artifactory_url: str | None,
     no_upload: bool,
     test_object_version: str | None,
 ) -> None:
@@ -233,7 +181,8 @@ def fast_command(
         taco fast \
             -tl test/test_management/test_selections/example/example.tl.yaml \
             -ts test/test_management/test_suites/example \
-            -f "{\"test_env\": \"CANoe\", \"query\": \"id.str.contains('AvoidViolationWithBorder')\"}"
+            -f "{\"test_env\": \"CANoe\", \"query\": \"id.str.contains('AvoidViolationWithBorder')\"}" \
+            --target isuzu
 
     Args:
         test_selection (str): Path to the test plan file.
@@ -244,13 +193,15 @@ def fast_command(
     test_selection, test_suite, filter_values = sanitize_input(test_selection, test_suite, filter_values)
     taco_mpu.FAST_Distributed_Runner().set_parameters(
         config=config,
+		run_id=run_id,
         test_selection=test_selection,
         test_suite=test_suite,
         filter_str=filter_values,
         is_fetch=True,
-        run_id=run_id,
-        upload_splunk=False if no_upload else True,
+		project=target,
         test_object_version=test_object_version,
+        upload_splunk=False if no_upload else True,
+        artifactory_url=artifactory_url,
     ).run()
     clean_kafka_files()
 
@@ -294,8 +245,8 @@ def manual_command(
         test_selection=test_selection,
         test_suite=test_suite,
         filter_str=filter_values,
+        test_object_version=test_object_version,
         upload_splunk=False if no_upload else True,
-        test_object_version=test_object_version
     ).run()
     clean_kafka_files()
 
