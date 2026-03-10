@@ -77,7 +77,7 @@ struct service_context_t {
     uint32_t package_size; /* Max package size*/
     const char* ipcfhal_config; /* ipcfhal json config file */
 };
-
+/* PRQA S 2300, S 2313 # RB_DEVIATION_SINGLETON_PATTERN */
 static struct service_context_t g_ctx = {
     SMP_4KB_LEN,    // package_size
     SMP_CFG_FILE    // ipcfhal_config
@@ -487,7 +487,7 @@ void VehicleDataRequester::cleanup_ipc()
 Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& request_msg, std::vector<UInt8>& response_msg) {
     
     // 1. Send the request to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<int>(request_msg.size()));
+    Int32 send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<int>(request_msg.size()));
     if (send_ret < 0) {
         Log_Debug(m_paraRef.log) << " send to MCU failed!";
         return -1; 
@@ -516,6 +516,7 @@ Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& reque
 
 void VehicleDataRequester::write_int32(UInt8 * s, int num)
 {
+    bosch::bsw::UInt32 u_num = static_cast<bosch::bsw::UInt32>(num);
     s[0] = static_cast<bosch::bsw::UInt8>((num >> 0) & 0xFF);
     s[1] = static_cast<bosch::bsw::UInt8>((num >> 8) & 0xFF);
     s[2] = static_cast<bosch::bsw::UInt8>((num >> 16) & 0xFF);
