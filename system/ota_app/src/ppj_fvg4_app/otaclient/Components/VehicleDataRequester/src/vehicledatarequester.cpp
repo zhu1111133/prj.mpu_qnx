@@ -35,17 +35,16 @@
 #include <semaphore.h>
 #include <stdint.h>
 #include <stdlib.h>
-#include <string.h>
+
 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
 
-/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
-/* PRQA S 1050, 1060, 2009, 2311, 2322, 2328, 2336, 2427, 2442, 2528, 2641, 2976, 2981, 3143, 3168, 3400, 3700, 3702, 3722, 3726, 3803, 4117, 4126, 4140, 4151, 4208, 4400, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
-/* PRQA S 4822 ++ */
-/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
-/* generated: 2026-03-03 16:17:49 */
-/* END AUTO-GENERATED QAC SUPPRESSIONS */
+// PRQA S 2311, 2427, 2641, 4117 EOF 
+// 2311 # Global atomic flag for IPC status synchronization across modules.
+// 2427 # Casting to 'int' is required to match the signature of the underlying HAL function 'hb_ipcfhal_send'.
+// 2641 # Global atomic flag for IPC status synchronization across modules.
+// 4117 # variable is intentionally immutable. It serves as a safe unsigned intermediate
 
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/

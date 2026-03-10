@@ -28,12 +28,9 @@
 #include "diagprovider.hpp"
 #include "message_diag.hpp"
 
-/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
-/* PRQA S 1050, 2009, 2322, 2328, 2336, 2442, 2528, 2976, 2981, 3143, 3168, 3400, 3700, 3702, 3722, 3726, 3803, 4117, 4126, 4140, 4151, 4208, 4400, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
-/* PRQA S 4822 ++ */
-/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
-/* generated: 2026-03-03 16:17:49 */
-/* END AUTO-GENERATED QAC SUPPRESSIONS */
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
 namespace bosch
 {
