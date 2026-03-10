@@ -10,15 +10,15 @@
 &vin_vcon0 {
 	bus = <0>;
 	gpio_poc = <479 451 0>;
-	gpio_des = <0 0 450 455 0 0 0 0 0 0>;
+	gpio_des = <0 456 450 455 0 0 0 0 0 0>;
 	lpwm_chn = <0>;
 	rx_phy = <1 0>;
 };
 
 &vin_vcon4 {
     bus = <1 2>;
-	gpio_des = <0 0 488 487 0 0 0 0 0 0 0>;
-	gpio_ser = <0 0 452 453>;
+	gpio_des = <0 456 488 487 0 0 0 0 0 0 0>;
+	gpio_ser = <0 456 452 453>;
     lpwm_chn = <0>;
     rx_phy = <1 4>;
 };
