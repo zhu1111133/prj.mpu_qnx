@@ -6,8 +6,8 @@ DIAGNOSTICS (SYSTEM::DIAG_APP) Software Requirements
 This module contains the requirements pertaining to DIAGNOSTICS, this is application
 component which is responsible to read data from the DID.
 
-Software Requirements Summary
------------------------------
+PPJ_FVG4 Software Requirements Summary
+---------------------------------------
 
 .. needtable::
    :types: req-sw

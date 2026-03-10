@@ -1,4 +1,4 @@
-.. _otaclient_diagprovider_read_data_by_identifier:
+.. _otaclient_diagprovider_read_data_by_identifier_nissan:
 
 OTA DIA Read data by identifier
 =================================

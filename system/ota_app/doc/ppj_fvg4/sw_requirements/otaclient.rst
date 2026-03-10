@@ -1,4 +1,4 @@
-.. _ota_otaclient:
+.. _ota_otaclient_ppj_fvg4:
 
 OTAClient Software Requirements
 =================================

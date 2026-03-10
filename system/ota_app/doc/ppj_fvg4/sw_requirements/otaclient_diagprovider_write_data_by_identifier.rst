@@ -1,4 +1,4 @@
-.. _otaclient_diagprovider_write_data_by_identifier:
+.. _otaclient_diagprovider_write_data_by_identifier_ppj_fvg4:
 
 OTA DIA Write data by identifier
 ====================================================

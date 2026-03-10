@@ -1,4 +1,4 @@
-.. _otaclient_diagprovider_routine_control_service:
+.. _otaclient_diagprovider_routine_control_service_nissan:
 
 OTA DIA Routine control Service
 ==========================================

@@ -1,4 +1,4 @@
-.. _ota_otaclient_diagprovider:
+.. _ota_otaclient_diagprovider_ppj_fvg4:
 
 DiagProvider Software Requirements
 ==================================

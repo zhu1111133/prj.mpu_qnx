@@ -1,4 +1,4 @@
-.. _otaclient_diagprovider_upload_download_service :
+.. _otaclient_diagprovider_upload_download_service_chery:
 
 OTA DIA Upload download - 34/36/37/38
 ==================================

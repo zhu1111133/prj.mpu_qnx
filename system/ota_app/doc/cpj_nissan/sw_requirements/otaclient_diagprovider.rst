@@ -1,4 +1,4 @@
-.. _ota_otaclient_diagprovider:
+.. _ota_otaclient_diagprovider_nissan:
 
 DiagProvider Software Requirements
 ==================================

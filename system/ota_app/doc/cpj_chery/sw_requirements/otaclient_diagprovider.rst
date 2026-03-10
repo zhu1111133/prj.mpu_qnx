@@ -1,4 +1,4 @@
-.. _ota_otaclient_diagprovider:
+.. _ota_otaclient_diagprovider_chery:
 
 DiagProvider Software Requirements
 ==================================

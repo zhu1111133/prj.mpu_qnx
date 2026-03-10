@@ -1,4 +1,4 @@
-.. _ota_otaclient:
+.. _ota_otaclient_nissan:
 
 OTAClient Software Requirements
 =================================
