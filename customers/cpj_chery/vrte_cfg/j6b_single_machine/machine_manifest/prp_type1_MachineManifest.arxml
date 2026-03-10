@@ -1699,6 +1699,7 @@
                           </TP-CONFIGURATION>
                         </AP-APPLICATION-ENDPOINT>
                       </AP-APPLICATION-ENDPOINTS>
+                      <UNICAST-NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/EthernetPhysicalChannel_DoIP/NetworkEndpoint_DoIP</UNICAST-NETWORK-ENDPOINT-REF>
                     </ETHERNET-COMMUNICATION-CONNECTOR>
                   </COMMUNICATION-CONNECTORS>
                   <PN-RESET-TIMER>3.0</PN-RESET-TIMER>
@@ -1727,7 +1728,7 @@
                               <SHORT-NAME>FlexibleSafety_MD_NetworkEndpoint</SHORT-NAME>
                               <NETWORK-ENDPOINT-ADDRESSES>
                                 <IPV-4-CONFIGURATION>
-                                  <IPV-4-ADDRESS>192.168.69.11</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS>10.44.0.28</IPV-4-ADDRESS>
                                   <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
                                   <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
                                 </IPV-4-CONFIGURATION>
@@ -1746,6 +1747,25 @@
                               <PRIORITY>1</PRIORITY>
                             </NETWORK-ENDPOINT>
                           </NETWORK-ENDPOINTS>
+                        </ETHERNET-PHYSICAL-CHANNEL>
+                        <ETHERNET-PHYSICAL-CHANNEL>
+                          <SHORT-NAME>EthernetPhysicalChannel_DoIP</SHORT-NAME>
+                          <NETWORK-ENDPOINTS>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>NetworkEndpoint_DoIP</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>192.168.69.11</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                  <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                            </NETWORK-ENDPOINT>
+                          </NETWORK-ENDPOINTS>
+                          <VLAN>
+                            <SHORT-NAME>VlanConfig_DoIP</SHORT-NAME>
+                            <VLAN-IDENTIFIER>69</VLAN-IDENTIFIER>
+                          </VLAN>
                         </ETHERNET-PHYSICAL-CHANNEL>
                       </PHYSICAL-CHANNELS>
                     </ETHERNET-CLUSTER-CONDITIONAL>
