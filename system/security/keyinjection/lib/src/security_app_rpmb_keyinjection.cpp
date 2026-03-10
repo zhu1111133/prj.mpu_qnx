@@ -56,7 +56,7 @@ KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int
 }
 
 // Initialize key injection process, validate payload and key parameters
-int KeyInjectHandle::InitKeyInjection(uint8_t* f_key_payload) {
+int64_t KeyInjectHandle::InitKeyInjection(uint8_t* f_key_payload) {
     std::cout << "Entering InitKeyInjection" << std::endl;
     if (!f_key_payload) return static_cast<int>(E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR);
 
@@ -85,7 +85,7 @@ int KeyInjectHandle::InitKeyInjection(uint8_t* f_key_payload) {
 }
 
 // Inject key into RPMB secure storage
-int KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size) {
+int64_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size) {
     std::cout << "Entering InjectKeyIntoRPMB" << std::endl;
     int64_t hb_res = 0x00u;
     // Compose key file name using key id
@@ -121,17 +121,19 @@ int KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_si
             return static_cast<int>(E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR);
         }
 
-        // Step 2: Read the device-KEK-encrypted blob out of TEE via hb_st_skey_read.
-        char read_buf[512];
-        long enc_len = hb_st_skey_read(key_ser, read_buf, sizeof(read_buf));
+        // Step 2: Read the device-KEK-encrypted out of TEE via hb_st_skey_read.
+        uint8_t readbuf_len = 48u; //minimum length required for AES128 key
+        char read_buf[readbuf_len];
+        int64_t enc_len = hb_st_skey_read(key_ser, read_buf, sizeof(read_buf));
+        std::cout<<"encrypted key len is " <<enc_len<<std::endl;
+
         if (enc_len < 0) {
             std::cout << "hb_st_skey_read failed: " << enc_len << std::endl;
             hb_st_key_deinit();
             return static_cast<int>(E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR);
         }
 
-        // Step 3: Store the device-KEK-encrypted blob to RPMB.
-        // key_st_type=0b1: payload is now encrypted by device KEK.E
+        // Step 3: Store the device-KEK-encrypted key to RPMB.
         hb_key_meta_data *enc_meta_data = (hb_key_meta_data*)malloc(sizeof(hb_key_meta_data) + enc_len);
         if (!enc_meta_data) {
             hb_st_key_invalidate(key_ser);
@@ -142,7 +144,7 @@ int KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_si
         enc_meta_data->version     = 0xbadbeef;
         enc_meta_data->key_src     = 0;
         enc_meta_data->export_type = 0;
-        enc_meta_data->key_st_type = 0b1; // device-KEK-encrypted blob
+        enc_meta_data->key_st_type = 0b1; // device-KEK-encrypted key
         enc_meta_data->key_type    = std::get<0>(KeyList.at(keyid));
         enc_meta_data->keysize     = std::get<2>(KeyList.at(keyid));
         enc_meta_data->keydata_len = static_cast<uint16_t>(enc_len);
@@ -187,10 +189,10 @@ int KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_si
 }
 
 // Main entry for key injection subfunction 01
-int KeyInjectHandle::security_app_subfunc01(uint8_t* f_key_payload)
+int64_t KeyInjectHandle::security_app_subfunc01(uint8_t* f_key_payload)
 {
     // Initialize key injection
-    int retVal = InitKeyInjection(f_key_payload);
+    int64_t retVal = InitKeyInjection(f_key_payload);
     if (retVal != 0) {
         std::cout << "InitKeyInjection failed with return value " << retVal << std::endl;
         return retVal;
@@ -202,9 +204,9 @@ int KeyInjectHandle::security_app_subfunc01(uint8_t* f_key_payload)
 }
 
 // Return last RPMB response for subfunction 03
-int KeyInjectHandle::security_app_subfunc03()
+int64_t KeyInjectHandle::security_app_subfunc03()
 {
-    int retVal = static_cast<int>(g_respRPMB);
+    int64_t retVal = static_cast<int>(g_respRPMB);
     std::cout << "retVal is " << retVal << std::endl;
     return retVal;
 }

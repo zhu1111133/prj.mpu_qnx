@@ -12,7 +12,7 @@ namespace security_app {
 class KeyInjectHandle {
  public:
     // Return values for RPMB key injection operations
-    enum class E_rpmb_keyinject_ret_value : int
+    enum class E_rpmb_keyinject_ret_value : int64_t
     {
         E_RESP_OK = 0x00,             // Operation successful
         E_KEYID_INVALID = 0x01,       // Invalid key ID
@@ -47,16 +47,16 @@ class KeyInjectHandle {
     E_rpmb_keyinject_ret_value InjectKeyResult(int64_t f_key_result);
 
     // Initialize key injection with the provided key payload
-    int InitKeyInjection(uint8_t* f_key_payload);
+    int64_t InitKeyInjection(uint8_t* f_key_payload);
 
     // Inject the key into RPMB with the given payload and size
-    int InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size);
+    int64_t InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size);
 
     // Subfunction 01 for key injection 
-    int security_app_subfunc01(uint8_t* f_key_payload);
+    int64_t security_app_subfunc01(uint8_t* f_key_payload);
 
     // Subfunction 03 for key injection 
-    int security_app_subfunc03();
+    int64_t security_app_subfunc03();
 };
 
 } // namespace security_app
