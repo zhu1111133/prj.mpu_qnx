@@ -17,6 +17,11 @@ project(${PROJECT_NAME} LANGUAGES CXX)
 add_executable(${PROJECT_NAME} 
     #${CMAKE_CURRENT_SOURCE_DIR}/dvtest_app.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/emmctestapp.cpp     # DVTEST App
+    ${CMAKE_CURRENT_SOURCE_DIR}/inc/emmctestapp.hpp
+)
+
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/inc
 )
 
 list(APPEND HEADER_FILES
