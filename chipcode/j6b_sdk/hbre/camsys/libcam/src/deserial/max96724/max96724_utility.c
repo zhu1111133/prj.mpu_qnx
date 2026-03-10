@@ -31,29 +31,6 @@
 #define LINK_ALL_FLAG 0x0f
 #define INVALID_DESERIAL_ADDR 0xff
 
-typedef enum {
-	I2C_ADDR_WIDTH_8 = 0,
-	I2C_ADDR_WIDTH_16 = 1,
-} i2c_addr_width_e;
-
-typedef enum {
-	I2C_READ_ACCESS = 0,
-	I2C_WRITE_ACCESS,
-	I2C_READ_ACCESS_MATCH
-} i2c_access_type_e;
-
-typedef struct
-{
-    uint16_t   regAddr;
-    uint8_t    regData;
-	i2c_addr_width_e  i2c_addr_width;
-	int32_t    i2c_addr;
-    uint32_t   delay;       // Delay in micro seconds after command execution. A value of 0 will skip the delay
-	i2c_access_type_e access_type;
-} rb_i2c_reg_t;
-
-#define REG_ARR_SIZE(arr) sizeof(arr) / sizeof(rb_i2c_reg_t)
-
 typedef struct pipe_info_s {
 	uint32_t pipe_num;
 	uint32_t pipe_config_index;
@@ -977,8 +954,6 @@ static int32_t deserial_init_rec_check(deserial_info_t *deserial_if)
 
 static int32_t deserializer_stream_on(deserial_info_t *max96724_info, uint32_t port)
 {
-	if (DES_ATTR_GMSL1_ENABLE == (max96724_info->deserial_attr & DES_ATTR_GMSL1_ENABLE))
-		return RET_OK;
 	int32_t ret = RET_OK;
 	int32_t setting_size;
 	uint32_t *pdata = NULL;
@@ -1034,8 +1009,6 @@ static int32_t deserializer_stream_on(deserial_info_t *max96724_info, uint32_t p
 
 static int32_t deserializer_stream_off(deserial_info_t *max96724_info, uint32_t port)
 {
-	if (DES_ATTR_GMSL1_ENABLE == (max96724_info->deserial_attr & DES_ATTR_GMSL1_ENABLE))
-		return RET_OK;
 	int32_t ret = RET_OK;
 	int32_t setting_size = 0;
 	uint32_t *pdata = NULL;
@@ -1171,8 +1144,6 @@ static int32_t  max96724_init(deserial_info_t *deserial_if)
 
 static int32_t deserializer_deinit(deserial_info_t *max96724_info)
 {
-	if (DES_ATTR_GMSL1_ENABLE == (max96724_info->deserial_attr & DES_ATTR_GMSL1_ENABLE))
-		return RET_OK;
 	int32_t ret = RET_OK;
 
 	if (max96724_addr_check(max96724_info->deserial_addr) < 0) {
@@ -1184,290 +1155,8 @@ static int32_t deserializer_deinit(deserial_info_t *max96724_info)
 	return ret;
 }
 
-static int32_t write_i2c_config(int32_t f_bus, const rb_i2c_reg_t* f_config, uint32_t f_size)
-{
-	int32_t ret = RET_OK;
-
-	for(uint32_t idx = 0; idx < f_size; idx++)
-	{
-		if (f_config[idx].access_type == I2C_WRITE_ACCESS)
-		{
-			if (f_config[idx].i2c_addr_width == I2C_ADDR_WIDTH_8)
-			{
-				ret = camera_i2c_write_reg8_data8(f_bus, f_config[idx].i2c_addr, (uint8_t)f_config[idx].regAddr, f_config[idx].regData);
-			}
-			else
-			{
-				ret = camera_i2c_write_reg16_data8(f_bus, f_config[idx].i2c_addr, f_config[idx].regAddr, f_config[idx].regData);
-			}
-
-			if (ret < 0) {
-				vin_err("write_i2c_config error - idx:%d bus:%d, chip_addr:0x%.2x reg:0x%.4x value:0x%.2x\n", idx,
-					f_bus, f_config[idx].i2c_addr, f_config[idx].regAddr, f_config[idx].regData);
-				return ret;
-			}
-		}
-		else if (f_config[idx].access_type == I2C_READ_ACCESS)
-		{
-			int32_t reg_data = 0;
-			if (f_config[idx].i2c_addr_width == I2C_ADDR_WIDTH_8)
-			{
-				reg_data = camera_i2c_read_reg8_data8(f_bus, f_config[idx].i2c_addr, (uint8_t)f_config[idx].regAddr);
-			}
-			else
-			{
-				reg_data = camera_i2c_read_reg16_data8(f_bus, f_config[idx].i2c_addr, f_config[idx].regAddr);
-			}
-
-			if (reg_data < 0) {
-				vin_err("write_i2c_config read error - idx:%d bus:%d, chip_addr:0x%.2x reg:0x%.4x\n", idx,
-					f_bus, f_config[idx].i2c_addr, f_config[idx].regAddr);
-				return reg_data;
-			}
-			else
-			{
-				vin_info("write_i2c_config read register - idx:%d bus:%d, chip_addr:0x%.2x reg:0x%.4x value:0x%.2x\n", idx,
-				f_bus, f_config[idx].i2c_addr, f_config[idx].regAddr, reg_data);
-			}
-		}
-
-		if (f_config[idx].access_type != I2C_READ_ACCESS_MATCH)
-		{
-			if (f_config[idx].delay > 0) {
-				camera_sys_usleep(f_config[idx].delay);
-			}
-		}
-
-		if (f_config[idx].access_type == I2C_READ_ACCESS_MATCH)
-		{
-			int32_t reg_data = 0;
-			uint32_t timeout = 0;
-			const uint32_t max_timeout = f_config[idx].delay;
-			do {
-				if (f_config[idx].i2c_addr_width == I2C_ADDR_WIDTH_8) {
-					reg_data = camera_i2c_read_reg8_data8(f_bus, f_config[idx].i2c_addr, (uint8_t)f_config[idx].regAddr);
-				} else {
-					reg_data = camera_i2c_read_reg16_data8(f_bus, f_config[idx].i2c_addr, f_config[idx].regAddr);
-				}
-				if (reg_data < 0) {
-					vin_err("write_i2c_config read error - idx:%d bus:%d, chip_addr:0x%.2x reg:0x%.4x\n", idx,
-						f_bus, f_config[idx].i2c_addr, f_config[idx].regAddr);
-					return reg_data;
-				}
-				if ((reg_data & f_config[idx].regData) == f_config[idx].regData) {
-					vin_info("write_i2c_config read match - idx:%d bus:%d, chip_addr:0x%.2x reg:0x%.4x value:0x%.2x\n", idx,
-						f_bus, f_config[idx].i2c_addr, f_config[idx].regAddr, reg_data);
-					break;
-				}
-				camera_sys_usleep(1000); // sleep 1ms
-				timeout += 1000;
-			} while (timeout < max_timeout);
-			if ((reg_data & f_config[idx].regData) != f_config[idx].regData) {
-				vin_err("write_i2c_config read match timeout - idx:%d bus:%d, chip_addr:0x%.2x reg:0x%.4x expected:0x%.2x got:0x%.2x\n", idx,
-					f_bus, f_config[idx].i2c_addr, f_config[idx].regAddr, f_config[idx].regData, reg_data & 0xFF);
-				return -1;
-			}
-		}
-	}
-
-	return ret;
-}
-
-static int32_t deserializer_init_patch(deserial_info_t *max96724_info)
-{
-	int32_t ret = RET_OK;
-	uint8_t val;
-	uint32_t bus_num = max96724_info->bus_num;
-
-	// unfortunetly we cannot use any max_serial fucntions or max96724 fucntions here,
-	// due to lack of GMSL1 support and hardcoded logic for GMSL2 links.
-	// so we will just let the init of deserializer to be done, to configure SoC specific
-	// pipe and d-phy. and here we will do all the link related work from scratch here.
-
-	// technically we should set HIM mode, but it set by default due to HW design.
-
-	const rb_i2c_reg_t deser_init_link0[] = {
-		{ 0x0013, 0x40, I2C_ADDR_WIDTH_16, 0x27, 100000, I2C_WRITE_ACCESS}, // Reset all links (0x40), sleep 100ms.
-		// Device reset need to replace with one shot reset once driver is structured correctly
-		// { 0x0018, 0x0F, I2C_ADDR_WIDTH_16, 0x27, 50000, I2C_WRITE_ACCESS }, // one-shot reset all links
-
-		{ 0x0010, 0x11, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // 3Gbps mode
-		{ 0x0011, 0x11, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // 3Gbps mode
-
-		//{ 0x0018, 0x0f, I2C_ADDR_WIDTH_16, 100000, I2C_WRITE_ACCESS }, // one shot reset all links
-		//{ 0x0005, 0xe0, I2C_ADDR_WIDTH_16, 15000, I2C_WRITE_ACCESS },  // GMSL2 link lock reg???
-		//{ 0x040B, 0x40, I2C_ADDR_WIDTH_16, 15000, I2C_WRITE_ACCESS },  // 0x8: Data types = 0x2A, 0x10-12, 0x31-37
-
-		{ 0x0006, 0x01, I2C_ADDR_WIDTH_16, 0x27, 5000, I2C_WRITE_ACCESS }, // enable link A
-		{ 0x0000, 0x82, I2C_ADDR_WIDTH_8,  0x40, 1000, I2C_WRITE_ACCESS }, // Link A serializer address map to 0x41
-		{ 0x0009, 0x62, I2C_ADDR_WIDTH_8,  0x41, 1000, I2C_WRITE_ACCESS }, // Link A imager address map to 0x31
-		{ 0x000A, 0x60, I2C_ADDR_WIDTH_8,  0x41, 1000, I2C_WRITE_ACCESS }, // Link A translate address 0x31 to 0x30
-		{ 0x0004, 0x47, I2C_ADDR_WIDTH_8,  0x41, 1000, I2C_WRITE_ACCESS }, // Link A serializer enable configuration link
-
-		{ 0x0006, 0x03, I2C_ADDR_WIDTH_16, 0x27, 5000, I2C_WRITE_ACCESS }, // enable link A, link B
-		{ 0x0000, 0x84, I2C_ADDR_WIDTH_8,  0x40, 1000, I2C_WRITE_ACCESS }, // Link B serializer address map to 0x42
-		{ 0x0009, 0x64, I2C_ADDR_WIDTH_8,  0x42, 1000, I2C_WRITE_ACCESS }, // Link B imager address map to 0x32
-		{ 0x000A, 0x60, I2C_ADDR_WIDTH_8,  0x42, 1000, I2C_WRITE_ACCESS }, // Link B translate address 0x32 to 0x30
-		{ 0x0004, 0x47, I2C_ADDR_WIDTH_8,  0x42, 1000, I2C_WRITE_ACCESS }, // Link B serializer enable configuration link
-
-		{ 0x0006, 0x07, I2C_ADDR_WIDTH_16, 0x27, 5000, I2C_WRITE_ACCESS }, // enable link A, link B, link C
-		{ 0x0000, 0x86, I2C_ADDR_WIDTH_8,  0x40, 1000, I2C_WRITE_ACCESS }, // Link C serializer address map to 0x43
-		{ 0x0009, 0x66, I2C_ADDR_WIDTH_8,  0x43, 1000, I2C_WRITE_ACCESS }, // Link C imager address map to 0x33
-		{ 0x000A, 0x60, I2C_ADDR_WIDTH_8,  0x43, 1000, I2C_WRITE_ACCESS }, // Link C translate address 0x33 to 0x30
-		{ 0x0004, 0x47, I2C_ADDR_WIDTH_8,  0x43, 1000, I2C_WRITE_ACCESS }, // Link C serializer enable configuration link
-
-		{ 0x0006, 0x0F, I2C_ADDR_WIDTH_16, 0x27, 5000, I2C_WRITE_ACCESS }, // enable link A, link B, link C, link D
-		{ 0x0000, 0x88, I2C_ADDR_WIDTH_8,  0x40, 1000, I2C_WRITE_ACCESS }, // Link D serializer address map to 0x44
-		{ 0x0009, 0x68, I2C_ADDR_WIDTH_8,  0x44, 1000, I2C_WRITE_ACCESS }, // Link D imager address map to 0x34
-		{ 0x000A, 0x60, I2C_ADDR_WIDTH_8,  0x44, 1000, I2C_WRITE_ACCESS }, // Link D translate address 0x34 to 0x30
-		{ 0x0004, 0x47, I2C_ADDR_WIDTH_8,  0x44, 1000, I2C_WRITE_ACCESS }, // Link D serializer enable configuration link
-
-		//{ 0x0006, 0x0F, I2C_ADDR_WIDTH_16, 0x27, 50000, I2C_WRITE_ACCESS }, // enable all links
-
-		// overriden later { 0x0418, 0x2f, I2C_ADDR_WIDTH_16, 0, I2C_WRITE_ACCESS }, // default, PHY1
-		// overriden later { 0x041b, 0x2f, I2C_ADDR_WIDTH_16, 0, I2C_WRITE_ACCESS }, // default, PHY2
-
-		// { 0x00F4, 0x1F }, // default, enable all pipes
-		{ 0x040B, 0x80, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // soft_bpp_0=0x10, CSI_OUT_EN=0
-		// { 0x0B0F, 0x01, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // DE_EN=0
-		// { 0x0C0F, 0x01, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // DE_EN=0
-		// { 0x0D0F, 0x01, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // DE_EN=0
-		// { 0x0E0F, 0x01, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // DE_EN=0
-		{ 0x041A, 0xF0, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // yuv_8_10_mux_mode=1 for all pipes
-
-		{ 0x040C, 0x10, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // pipe 0 -> VC0 and pipe 1 -> VC1
-		{ 0x040D, 0x32, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // pipe 2 -> VC2 and pipe 3 -> VC3
-		{ 0x040E, 0x5E, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // dt for pipe 0/1 set as YUV422
-		{ 0x040F, 0x7E, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // dt for pipe 1/2 set as YUV422
-		{ 0x0410, 0x7A, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // dt for pipe 2/3 set as YUV422
-		{ 0x0411, 0x90, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // BPP for pipe line 1/2 set as 1E(YUV422)
-		{ 0x0412, 0x40, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // BPP for pipe line 2/3 set as 1E(YUV422)
-		{ 0x0415, 0xE6, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // override bpp,vc,dt for pipe 0,1
-		{ 0x0418, 0xE6, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // override bpp,vc,dt for pipe 2,3
-
-		// { 0x08A0, 0x04, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // default, 2x4 mode
-		// { 0x08A3, 0xE4, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // default, 2x4 mode
-		// { 0x08A4, 0xE4, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // default, 2x4 mode
-
-		// set up mipi
-		// { 0x094A, 0xD0, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // PHY1 4xlanes
-		// { 0x098A, 0xD0, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // PHY2 4xlanes
-
-		{ 0x0943, 0x07, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // PHY1 Auto initial deskew off
-		{ 0x0944, 0x01, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // PHY1 Periodic deskew off
-		{ 0x0983, 0x07, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // PHY2 Auto initial deskew off
-		{ 0x0984, 0x01, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // PHY2 Periodic deskew off
-
-		{ 0x1D00, 0xF4, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // (config_soft_rst_n - PHY1): 0x0
-		{ 0x1E00, 0xF4, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // (config_soft_rst_n - PHY2): 0x0
-		{ 0x0418, 0xEA, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // PHY1 set to 1000Mbps/lane
-		{ 0x041B, 0x2A, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // PHY2 set to 1000Mbps/lane
-		{ 0x1D00, 0xF5, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // (config_soft_rst_n - PHY1): 0x1
-		{ 0x1E00, 0xF5, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // (config_soft_rst_n - PHY2): 0x1
-
-		// { 0x00f0, 0x62, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS },
-		// { 0x00f1, 0xea, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS },
-
-		// { 0x0913, 0x12, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS },
-		// { 0x0914, 0x12, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS },
-		// { 0x00f4, 0x01, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS },
-
-		// --- MIPI Lane Polarity & Copy ---
-		{ 0x08a5, 0x08, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS },  // Invert the polarity on Data line 0
-		{ 0x08A9, 0xC8, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS },  // PHY Copy 0: Copy from PHY1 to PHY2
-
-		// Pipe 0 routing
-		{ 0x090B, 0x07, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // enable 3 mappings
-		{ 0x092D, 0x15, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // map to destination controller 1
-		{ 0x090D, 0x1E, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // source dt (1E) and vc(0)
-		{ 0x090E, 0x1E, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // destination dt(1E) and vc(0)
-		{ 0x090F, 0x00, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // source dt(00,frame start) and vc(0)
-		{ 0x0910, 0x00, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // destination dt(00,frame start) and vc(0)
-		{ 0x0911, 0x01, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // source dt(01,frame end) and vc(0)
-		{ 0x0912, 0x01, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // destination dt(01,frame end) and vc(0)
-
-		// Pipe 1 routing
-		{ 0x094B, 0x07, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // enable 3 mappings
-		{ 0x096D, 0x15, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS },	// map to destination controller 1
-		{ 0x094D, 0x5E, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // source dt (1E) and vc(1)
-		{ 0x094E, 0x5E, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // destination dt(1E) and vc(1)
-		{ 0x094F, 0x40, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // source dt(00,frame start) and vc(1)
-		{ 0x0950, 0x40, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // destination dt(00,frame start) and vc(1)
-		{ 0x0951, 0x41, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // source dt(01,frame end) and vc(1)
-		{ 0x0952, 0x41, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // destination dt(01,frame end) and vc(1)
-
-		// Pipe 2 routing
-		{ 0x098B, 0x07, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // enable 3 mappings
-		{ 0x09AD, 0x15, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // map to destination controller 1
-		{ 0x098D, 0x9E, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // source dt (1E) and vc(2)
-		{ 0x098E, 0x9E, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // destination dt(1E) and vc(2)
-		{ 0x098F, 0x80, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // source dt(00,frame start) and vc(2)
-		{ 0x0990, 0x80, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // destination dt(00,frame start) and vc(2)
-		{ 0x0991, 0x81, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // source dt(01,frame end) and vc(2)
-		{ 0x0992, 0x81, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // destination dt(01,frame end) and vc(2)
-
-		// Pipe 3 routing
-		{ 0x09CB, 0x07, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // enable 3 mappings
-		{ 0x09ED, 0x15, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // map to destination controller 1
-		{ 0x09CD, 0xDE, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // source dt (1E) and vc(3)
-		{ 0x09CE, 0xDE, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // destination dt(1E) and vc(3)
-		{ 0x09CF, 0xC0, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // source dt(00,frame start) and vc(3)
-		{ 0x09D0, 0xC0, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // destination dt(00,frame start) and vc(3)
-		{ 0x09D1, 0xC1, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // source dt(01,frame end) and vc(3)
-		{ 0x09D2, 0xC1, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // destination dt(01,frame end) and vc(3)
-
-		{ 0x0B07, 0x84, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // DBL, HVEN
-		{ 0x0C07, 0x84, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // DBL, HVEN
-		{ 0x0D07, 0x84, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // DBL, HVEN
-		{ 0x0E07, 0x84, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // DBL, HVEN
-
-		{ 0x0B96, 0x1B, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // DATATYPE=0x03, CONV_GMSL1_EN=1
-		{ 0x0C96, 0x1B, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // DATATYPE=0x03, CONV_GMSL1_EN=1
-		{ 0x0D96, 0x1B, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // DATATYPE=0x03, CONV_GMSL1_EN=1
-		{ 0x0E96, 0x1B, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // DATATYPE=0x03, CONV_GMSL1_EN=1
-
-		{ 0x04A2, 0x00, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // Turn off auto master link selection
-		{ 0x04AF, 0xCF, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // use 25MHz XTAL; AUTO_FS_LINKS = 0, FS_USE_XTAL = 1, FS_LINK_x[3:0] = 1, GMSL1
-
-		// Set FSYNC period to 25M/25 clock cycles. PCLK = 25MHz. Sync freq = 25Hz
-		{ 0x04A7, 0x0F, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS },
-		{ 0x04A6, 0x42, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS },
-		{ 0x04A5, 0x40, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS },
-
-		{ 0x04A0, 0x04, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // FSYNC_MODE=on, use gpio, EN_VS_GEN=1
-		{ 0x040B, 0x82, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS },	// soft_bpp_0 = 0x08, CSI_OUT_EN = 1
-
-		{ 0x0004, 0x83, I2C_ADDR_WIDTH_8,  0x41, 5000, I2C_WRITE_ACCESS },
-		{ 0x0004, 0x83, I2C_ADDR_WIDTH_8,  0x42, 5000, I2C_WRITE_ACCESS },
-		{ 0x0004, 0x83, I2C_ADDR_WIDTH_8,  0x43, 5000, I2C_WRITE_ACCESS },
-		{ 0x0004, 0x83, I2C_ADDR_WIDTH_8,  0x44, 5000, I2C_WRITE_ACCESS },
-		{ 0x0018, 0x0F, I2C_ADDR_WIDTH_16, 0x27, 0,    I2C_WRITE_ACCESS },   // one-shot reset all links
-
-		{ 0xBCB, 0x01, I2C_ADDR_WIDTH_16, 0x27, 50000, I2C_WRITE_ACCESS },
-		{ 0xCCB, 0x01, I2C_ADDR_WIDTH_16, 0x27, 50000, I2C_WRITE_ACCESS },
-		{ 0xDCB, 0x01, I2C_ADDR_WIDTH_16, 0x27, 50000, I2C_WRITE_ACCESS },
-		{ 0xECB, 0x01, I2C_ADDR_WIDTH_16, 0x27, 50000, I2C_WRITE_ACCESS },
-
-		{ 0x0B08, 0x31, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // enable FSync transmit on gpi_0
-		{ 0x0C08, 0x31, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // enable FSync transmit on gpi_0
-		{ 0x0D08, 0x31, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // enable FSync transmit on gpi_0
-		{ 0x0E08, 0x31, I2C_ADDR_WIDTH_16, 0x27, 0, I2C_WRITE_ACCESS }, // enable FSync transmit on gpi_0
-	};
-	ret = write_i2c_config(bus_num, deser_init_link0, REG_ARR_SIZE(deser_init_link0));
-	if (ret < 0) {
-		vin_err("write deser_init_link0 error\n");
-		return ret;
-	}
-
-	// TODO: poll the status of VID_LOCK on register address 0x108, 0x11A, 0x12C, 0x13E during run time
-
-	return ret;
-}
-
 static int32_t deserializer_init(deserial_info_t *max96724_info)
 {
-	if (DES_ATTR_GMSL1_ENABLE == (max96724_info->deserial_attr & DES_ATTR_GMSL1_ENABLE))
-		return RET_OK;
 	int32_t req, ret = RET_OK;
 	int32_t setting_size = 0;
 	uint32_t *pdata = NULL;
@@ -1518,18 +1207,11 @@ static int32_t deserializer_init(deserial_info_t *max96724_info)
 		vin_err("max96724 change to gmsl2 fail!!!\n");
 	}
 
-	ret = deserializer_init_patch(max96724_info);
-	if (ret < 0) {
-		vin_err("deserial%d %s init patch fail\n",
-			max96724_info->index, max96724_info->deserial_name);
-	}
 	return ret;
 }
 
 static int32_t deserializer_start_physical(const deserial_info_t *max96724_info)
 {
-	if (DES_ATTR_GMSL1_ENABLE == (max96724_info->deserial_attr & DES_ATTR_GMSL1_ENABLE))
-		return RET_OK;
 	int32_t ret = RET_OK;
 
 	if (max96724_addr_check(max96724_info->deserial_addr) < 0) {
@@ -1543,8 +1225,6 @@ static int32_t deserializer_start_physical(const deserial_info_t *max96724_info)
 
 static int32_t deserializer_reset(const deserial_info_t *max96724_info)
 {
-	if (DES_ATTR_GMSL1_ENABLE == (max96724_info->deserial_attr & DES_ATTR_GMSL1_ENABLE))
-		return RET_OK;
 	int32_t ret = RET_OK;
 	uint32_t gpio;
 

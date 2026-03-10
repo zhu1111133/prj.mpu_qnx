@@ -1268,7 +1268,7 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 		return ret;
 	}
 
-	if (!strcmp(sensor_info->sensor_name, "ovx8dstd") )
+	if (!strcmp(sensor_info->sensor_name, "ovx8dstd") ) 
 	{
 		// max96717 config
 		vin_info("ovx8dstd swap data lane!!!\n");
@@ -1307,10 +1307,7 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 		}
 		usleep(1000);
 	}
-// RBHACK: we need to remove this,
-// because the underlying functions are hardcoded for 16bit register address
-// and GMSL1 is 8bit only
-#if 0
+
 	/* Serial pipeline config */
 	ret = serial_pipeline_init(sensor_info);
 	if (ret < 0) {
@@ -1387,7 +1384,7 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 		vin_err("port:%02d serial local control enable fail\n", sensor_info->port);
 		return ret;
 	}
-#endif
+
 	return ret;
 }
 

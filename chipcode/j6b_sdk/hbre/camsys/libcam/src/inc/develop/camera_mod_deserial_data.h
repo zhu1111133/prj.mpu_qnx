@@ -99,7 +99,6 @@ extern "C" {
 #define DES_ATTR_MCU_INIT_ENABLE	(0x1U << 5U)
 #define DES_ATTR_I2C1_ENABLE		(0x1U << 6U)
 #define DES_ATTR_I2C2_ENABLE		(0x1U << 7U)
-#define DES_ATTR_GMSL1_ENABLE		(0x1U << 30U)
 
 /**
  * @struct deserial_info_s
