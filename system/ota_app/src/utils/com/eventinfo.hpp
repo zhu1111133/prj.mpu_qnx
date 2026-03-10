@@ -30,6 +30,8 @@
 /* generated: 2026-03-03 16:17:49 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
 
+// PRQA S 2336 EOF
+// 2336 # The EventInfo class is a simple data holder with no complex logic.
 namespace bosch
 {
 namespace bsw

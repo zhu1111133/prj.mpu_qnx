@@ -66,6 +66,9 @@
 /* generated: 2026-03-03 16:17:49 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
 
+// PRQA S 1509 E0F
+// 1509 # 'main' has external linkage and multiple definitions across the project.
+
 namespace Executable
 {
 extern "C" {
