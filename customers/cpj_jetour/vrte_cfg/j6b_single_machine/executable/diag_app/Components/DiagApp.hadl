@@ -7,15 +7,9 @@ package RB.DiagApp namespace DiagApp {
     	read(value of uint8_t)
     }
     
-    interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
-    interface<DiagnosticSecurityLevelInterface> DiagnosticSecurityLevelInterface
-    
     component DiagApp {
 
         provide pMyPort for DataIdentifier_MyPort
-	provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
-        provide PPortPrototype_EcuSoftReset for DiagnosticEcuResetInterface
-        provide PPortPrototype_SecaLvl1 for DiagnosticSecurityLevelInterface
     }
 }
 
