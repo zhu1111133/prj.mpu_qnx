@@ -1,6 +1,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
+#include <sys/statvfs.h>
 #include <cstdint>
 #include <cerrno>
 #include <cstring>
@@ -29,9 +30,38 @@ static bool ensure_log_dir()
     return false;
 }
 
+static bool has_enough_space(const char* dir_path, std::size_t required_bytes)
+{
+    struct statvfs vfs {};
+    if (statvfs(dir_path, &vfs) != 0)
+    {
+        std::cout << "[eMMC Test] Failed to query free space for " << dir_path
+                  << ": " << std::strerror(errno) << "\n";
+        return false;
+    }
+
+    const std::uint64_t free_bytes =
+        static_cast<std::uint64_t>(vfs.f_bavail) * static_cast<std::uint64_t>(vfs.f_frsize);
+    if (free_bytes < static_cast<std::uint64_t>(required_bytes))
+    {
+        std::cout << "[eMMC Test] Not enough space in partition " << dir_path
+                  << ": required=" << required_bytes
+                  << " bytes, available=" << free_bytes << " bytes\n";
+        errno = ENOSPC;
+        return false;
+    }
+
+    return true;
+}
+
 // --------------------------------------------------
 static bool write_pattern_file(const char* path)
 {
+    if (!has_enough_space("/log", FILE_SIZE))
+    {
+        return false;
+    }
+
     int fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0644);
     if (fd < 0)
     {
@@ -68,6 +98,11 @@ static bool write_pattern_file(const char* path)
 // --------------------------------------------------
 static bool write_random_file(const char* path)
 {
+    if (!has_enough_space("/log", FILE_SIZE))
+    {
+        return false;
+    }
+
     int fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0644);
     if (fd < 0)
     {
