@@ -100,13 +100,13 @@ stages:
 
         - job: taco_${{ parameters.VARIANT.name }}_fetch
           timeoutInMinutes: 120
-          dependsOn: [SendHealthKPI, "taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}"]
+          condition: always()
+          dependsOn: [SendHealthKPI]
           pool:
             name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
           workspace:
             clean: all
           container: ${{ parameters.VARIANT.taco.docker_image }}
-          condition: always()
 
           steps:
             - checkout: self

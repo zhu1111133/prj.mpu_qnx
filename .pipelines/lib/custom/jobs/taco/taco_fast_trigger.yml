@@ -49,7 +49,7 @@ steps:
       echo $(cat taco_input)
       rm taco_input
     name: taco_trigger
-    displayName: Run Taco FAST for ${{ parameters.VARIANT.taco.variant }}
+    displayName: Run Taco FAST for ${{ parameters.VARIANT.name }}
     target: ${{ parameters.VARIANT.taco.docker_image }}
     env:
       TACO_GIT_BRANCH: $(source_branch)

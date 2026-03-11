@@ -22,6 +22,7 @@ steps:
   - template: /.pipelines/lib/custom/jobs/docs/build.yml
     parameters:
       config: ${{ parameters.VARIANT.taco }}
+      docs_build: ${{ parameters.VARIANT.taco.target }}
 
   # Fetch FAST
   - bash: |
@@ -41,8 +42,9 @@ steps:
         --test-suite ${{ coalesce(replace(parameters.VARIANT.taco.test_suite, '\', '/'), '""') }} \
         --run-id $(Build.BuildNumber) \
         --config ${{ parameters.FAST_VARIANT }} \
+        --target ${{ parameters.VARIANT.taco.target }} \
         --test-object-version ${{ parameters.VARIANT.name }}
-    displayName: Run Taco FAST for ${{ parameters.VARIANT.taco.variant }}
+    displayName: Run Taco FAST for ${{ parameters.VARIANT.name }}
     target: ${{ parameters.VARIANT.taco.docker_image }}
     env:
       TACO_GIT_BRANCH: $(source_branch)

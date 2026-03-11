@@ -16,6 +16,8 @@ parameters:
   #     needs_upload: true
   - name: config
     type: object
+  - name: docs_build
+    type: string
 
 steps:
   - bash: |
@@ -31,25 +33,6 @@ steps:
   # Build the documentation
   - bash: |
       set -eo pipefail
-      ./tools/docs/generate_sphinx_doc.sh
+      ./tools/docs/generate_sphinx_doc.sh --${{ parameters.docs_build }}
     displayName: Build documentation
 
-  - ${{ if eq(parameters.config.needs_upload, true) }}:
-      - template: ../taco/setup_env_kafka.yml
-        parameters:
-          origin: docs
-          pool_name: ${{ parameters.config.pool }}
-
-      - bash: |
-          set -eo pipefail
-
-          # Export kafka file
-          export KAFKA_FILE=$(codey_kafka_file)
-
-          # Publish needs
-          tools/taco_mpu/src/taco_mpu/scripts/taco.sh publish
-        displayName: Publish Needs
-        env:
-          TACO_GIT_BRANCH: $(source_branch)
-          TACO_GIT_COMMIT: $(source_commit)
-          TACO_RELEASE_CONTEXT: $(source_branch)
