@@ -84,6 +84,7 @@ bool JsonParserValueItem::store_simple_value(JsonParserBaseItem* item) noexcept
 JsonError JsonParserValueItem::parse(JsonInputInterface& input) noexcept
 {
     char c;
+    // coverity[unused_value] : Intentional re-initialization pattern.
     JsonError result = JSON_PARSE_ERROR;
     if (input.get(c)) {
         input.unget();
