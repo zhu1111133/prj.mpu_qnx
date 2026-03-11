@@ -22,8 +22,10 @@
 
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
 #include <ara/diag/generic_data_identifier.h>   /*PRQA S 1012 ++*/
+#include <algorithm>
 #include <memory>
 #include <cctype>
+#include <iomanip>
 #include <fstream>
 #include <sys/stat.h>
 #include "didmessage.hpp"
@@ -47,6 +49,50 @@ inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload
     //std::ignore = out.flags(ostFlag);
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
+}
+
+inline std::string bytesToHex(const bosch::bsw::Vector<bosch::bsw::UInt8>& data)
+{
+    std::ostringstream out{};
+    out << std::hex << std::setfill('0');
+    for (const auto byte : data) {
+        out << std::setw(2) << static_cast<unsigned int>(byte);
+    }
+    return out.str();
+}
+
+inline int hexNibble(const char c)
+{
+    if ((c >= '0') && (c <= '9')) {
+        return c - '0';
+    }
+    if ((c >= 'a') && (c <= 'f')) {
+        return (c - 'a') + 10;
+    }
+    if ((c >= 'A') && (c <= 'F')) {
+        return (c - 'A') + 10;
+    }
+    return -1;
+}
+
+inline bool hexToBytes(const bosch::bsw::String& hex, bosch::bsw::Vector<bosch::bsw::UInt8>& out)
+{
+    if (hex.empty() || (hex.size() % 2U != 0U)) {
+        return false;
+    }
+
+    out.clear();
+    out.reserve(hex.size() / 2U);
+    for (size_t i = 0; i < hex.size(); i += 2U) {
+        const int hi = hexNibble(hex[i]);
+        const int lo = hexNibble(hex[i + 1U]);
+        if ((hi < 0) || (lo < 0)) {
+            out.clear();
+            return false;
+        }
+        out.push_back(static_cast<bosch::bsw::UInt8>((hi << 4) | lo));
+    }
+    return true;
 }
 }  // namespace
 
@@ -219,8 +265,25 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         String strData{""};
         strData = OtaPersistence::getFingerprintDataF0FF(m_paraRef.persistence, strData);
 
-        if (strData.size() >= static_cast<size_t>(UDS_F0FFCMD_FINGERPRINT_TOTAL_LEN)) {
-            Vector<UInt8> raw(strData.begin(), strData.end());
+        Vector<UInt8> raw{};
+        if (!hexToBytes(strData, raw)) {
+            raw.assign(strData.begin(), strData.end());
+        }
+
+        if (raw.empty()) {
+            String defaultData{};
+            handleFingerPrintF0FFReadData(readYear, readMonth, readDay, readHour, readMinute, readSecond, defaultData);
+            raw.assign(defaultData.begin(), defaultData.end());
+        }
+
+        if (raw.size() < UDS_F0FFCMD_FINGERPRINT_TOTAL_LEN) {
+            Vector<UInt8> filled(UDS_F0FFCMD_FINGERPRINT_TOTAL_LEN, 0xFF);
+            const size_t copyLen = (raw.size() < filled.size()) ? raw.size() : filled.size();
+            std::copy(raw.begin(), raw.begin() + static_cast<std::ptrdiff_t>(copyLen), filled.begin());
+            raw = std::move(filled);
+        }
+
+        if (raw.size() >= static_cast<size_t>(UDS_F0FFCMD_FINGERPRINT_TOTAL_LEN)) {
             readYear = static_cast<UInt8>(raw[0]);
             readMonth = static_cast<UInt8>(raw[1]);
             readDay = static_cast<UInt8>(raw[2]);
@@ -229,11 +292,11 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             readSecond = static_cast<UInt8>(raw[5]);
             //Vector<UInt8> rest{raw.begin() + 6, raw.begin() + 48};
             //DID_F0FF_FingerPrintDataReadingAck fingerPrintDataReading(readYear, readMonth, readDay, readHour, readMinute, readSecond, std::move(rest));
-            Vector<UInt8> testerSupplierId{raw.begin() + 6, raw.begin() + 10};
-            Vector<UInt8> testerSerialNumber{raw.begin() + 10, raw.begin() + 16};
-            Vector<UInt8> shopOrGarageCoding{raw.begin() + 16, raw.begin() + 20};
-            Vector<UInt8> supplierSpecificFingerPrintData{raw.begin() + 20, raw.begin() + 26};
-            Vector<UInt8> fotaMasterNodeSerialNumber{raw.begin() + 26, raw.begin() + 48};
+            Vector<UInt8> testerSupplierId(raw.begin() + 6, raw.begin() + 10);
+            Vector<UInt8> testerSerialNumber(raw.begin() + 10, raw.begin() + 16);
+            Vector<UInt8> shopOrGarageCoding(raw.begin() + 16, raw.begin() + 20);
+            Vector<UInt8> supplierSpecificFingerPrintData(raw.begin() + 20, raw.begin() + 26);
+            Vector<UInt8> fotaMasterNodeSerialNumber(raw.begin() + 26, raw.begin() + 48);
             DID_F0FF_FingerPrintDataReadingAck fingerPrintDataReading(readYear,
                                                                      readMonth,
                                                                      readDay,
@@ -252,42 +315,6 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             Log_Trace(m_paraRef.log) << toString(data);
             break;
         }
-
-        handleFingerPrintF0FFReadData(readYear, readMonth, readDay, readHour, readMinute, readSecond, strData);
-        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint F0FF (default): " << strData;
-        Vector<UInt8> vData(strData.begin(), strData.end());
-        //Vector<UInt8> rest(UDS_F0FFCMD_FINGERPRINT_TOTAL_LEN - 6, 0xFF);
-        Vector<UInt8> testerSupplierId(4, 0xFF);
-        Vector<UInt8> testerSerialNumber(6, 0xFF);
-        Vector<UInt8> shopOrGarageCoding(4, 0xFF);
-        Vector<UInt8> supplierSpecificFingerPrintData(6, 0xFF);
-        Vector<UInt8> fotaMasterNodeSerialNumber(22, 0xFF);
-        
-        if (vData.size() >= UDS_F0FFCMD_FINGERPRINT_TOTAL_LEN) {
-            //rest.assign(vData.begin() + 6, vData.begin() + 48);
-            testerSupplierId.assign(vData.begin() + 6, vData.begin() + 10);
-            testerSerialNumber.assign(vData.begin() + 10, vData.begin() + 16);
-            shopOrGarageCoding.assign(vData.begin() + 16, vData.begin() + 20);
-            supplierSpecificFingerPrintData.assign(vData.begin() + 20, vData.begin() + 26);
-            fotaMasterNodeSerialNumber.assign(vData.begin() + 26, vData.begin() + 48);
-        }
-        //DID_F0FF_FingerPrintDataReadingAck fingerPrintDataReading(readYear, readMonth, readDay, readHour, readMinute, readSecond, std::move(rest));
-        DID_F0FF_FingerPrintDataReadingAck fingerPrintDataReading(readYear,
-                                                                 readMonth,
-                                                                 readDay,
-                                                                 readHour,
-                                                                 readMinute,
-                                                                 readSecond,
-                                                                 std::move(testerSupplierId),
-                                                                 std::move(testerSerialNumber),
-                                                                 std::move(shopOrGarageCoding),
-                                                                 std::move(supplierSpecificFingerPrintData),
-                                                                 std::move(fotaMasterNodeSerialNumber));
-        Vector<UInt8> data{fingerPrintDataReading.getPayload()};
-        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint F0FF: return data size: " << data.size();
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
 case DID_SW_VERSION_gwm: {
@@ -781,7 +808,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
                                   fingerPrintDataWriting.fotaMasterNodeSerialNumber.end(),
                                   raw.begin() + 26);
                     }
-                    const String combinedData(raw.begin(), raw.end());
+                    const String combinedData = bytesToHex(raw);
                     OtaPersistence::setFingerprintDataF0FF(m_paraRef.persistence, combinedData);
                     promise.set_value();
                 }
