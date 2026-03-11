@@ -13,8 +13,6 @@
 #include "diag_app_hard_reset.h"
 #include "diag_app_soft_reset.h"
 #include "diag_app_secure_access.h"
-#include "diag_app_reportsupportdtc.h"
-#include "diag_app_cleardtc.h"
 
 // QNX logging includes
 //#include <sys/slog.h>
