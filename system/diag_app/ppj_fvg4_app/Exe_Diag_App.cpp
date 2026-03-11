@@ -1,22 +1,24 @@
-#include <cstring>
-#include <cstdio>          // Added for printf
+//#include <cstring>
+//#include <cstdio>          // Added for printf
 #include <ara/core/initialization.h>
 #include <ara/exec/execution_client.h>
 #include <ara/log/logger.h>
 #include <csignal>
 #include <thread>
 #include <atomic>
-#include <cstdint>
-#include <iostream>
+//#include <cstdint>
+//#include <iostream>
 #include "diag_app_read.h"
 #include "diag_app_ipc.h"
 #include "diag_app_hard_reset.h"
 #include "diag_app_soft_reset.h"
 #include "diag_app_secure_access.h"
+#include "diag_app_reportsupportdtc.h"
+#include "diag_app_cleardtc.h"
 
 // QNX logging includes
-#include <sys/slog.h>
-#include <sys/slogcodes.h>
+//#include <sys/slog.h>
+//#include <sys/slogcodes.h>
 
 //ipc header files 
 #include "hb_ipcf_hal.h"
@@ -29,55 +31,55 @@
 #include <sys/socket.h>
 
 // Define logging macros if not already defined
-#ifndef pr_debug_with_tag
-#define pr_debug_with_tag(tag, fmt, ...) printf("[DEBUG] " tag ": " fmt, ##__VA_ARGS__)
-#endif
+//#ifndef pr_debug_with_tag
+//#define pr_debug_with_tag(tag, fmt, ...) printf("[DEBUG] " tag ": " fmt, ##__VA_ARGS__)
+//#endif
 
-#ifndef pr_info_with_tag
-#define pr_info_with_tag(tag, fmt, ...) printf("[INFO] " tag ": " fmt, ##__VA_ARGS__)
-#endif
+//#ifndef pr_info_with_tag
+//#define pr_info_with_tag(tag, fmt, ...) printf("[INFO] " tag ": " fmt, ##__VA_ARGS__)
+//#endif
 
-#ifndef pr_err_with_tag
-#define pr_err_with_tag(tag, fmt, ...) fprintf(stderr, "[ERROR] " tag ": " fmt, ##__VA_ARGS__)
-#endif
+//#ifndef pr_err_with_tag
+//#define pr_err_with_tag(tag, fmt, ...) fprintf(stderr, "[ERROR] " tag ": " fmt, ##__VA_ARGS__)
+//#endif
 
 #define MODULE_NAME         "Exe_Diag_App"
 
-#define SMP_1KB_LEN		    (1024)/**< sample send and recv data length*/
+//#define SMP_1KB_LEN		    (1024)/**< sample send and recv data length*/
 #define SMP_4KB_LEN         (1024*4)/**< sample send and recv data length*/
-#define PAYLOAD_LENGTH      4
-#define SMP_TIMEOUT_VAL		(1000)/**< sample recv timeout value*/
+//#define PAYLOAD_LENGTH      4
+//#define SMP_TIMEOUT_VAL		(1000)/**< sample recv timeout value*/
 #define SMP_SLEEP_1S		(1u)/**< sample sleep 1s*/
-#define SMP_SLEEP_10S       (10u)/**< sample sleep 10s*/
-#define SMP_100CNT          (100u)/**< sample 100 counts*/
-#define SMP_CHAN_NUM        (2)/**< sample channel number*/
-#define SMP_THREAD_NUM_IPC   (2)/**< sample thread number*/
-#define SMP_THREAD_NUM_MAX   (2)/**< sample thread number*/
-#define SMP_ROLL_POS		(4)/**< sample rolling count position*/
+//#define SMP_SLEEP_10S       (10u)/**< sample sleep 10s*/
+//#define SMP_100CNT          (100u)/**< sample 100 counts*/
+//#define SMP_CHAN_NUM        (2)/**< sample channel number*/
+//#define SMP_THREAD_NUM_IPC   (2)/**< sample thread number*/
+//#define SMP_THREAD_NUM_MAX   (2)/**< sample thread number*/
+//#define SMP_ROLL_POS		(4)/**< sample rolling count position*/
 #define SMP_CFG_FILE        "/opt/app/diag_app/etc/EvM_ipcfhal_config.json"  // need to be checked 
-#define DATA_HEADER         "Exe_Diag_App"
-#define CONTROL_MSG_START   "start"
-#define CONTROL_MSG_STOP    "stop"
-#define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
+//#define DATA_HEADER         "Exe_Diag_App"
+//#define CONTROL_MSG_START   "start"
+//#define CONTROL_MSG_STOP    "stop"
+//#define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
 #define RES_TIMEOUT_VAL      (1800)/**< recv timeout value*/
 
 #pragma clang diagnostic push             //PRQA S 1040
 #pragma clang diagnostic ignored "-Wconversion"  //PRQA S 1040
 
 // Define the custom ioctl commands
-#define DWCEQOS_CMD_TESTMODE1       1000  // write command
-#define DWCEQOS_CMD_TESTMODE2       1001
-#define DWCEQOS_CMD_TESTMODE4       1003
-#define DWCEQOS_CMD_TESTMODE5       1004
-#define DWCEQOS_CMD_EXITTESTMODE    1005
-#define DWCEQOS_CMD_LINKSTATUS 1006  // write command
-#define DWCEQOS_CMD_SQI 1007 // write command
+//#define DWCEQOS_CMD_TESTMODE1       1000  // write command
+//#define DWCEQOS_CMD_TESTMODE2       1001
+//#define DWCEQOS_CMD_TESTMODE4       1003
+//#define DWCEQOS_CMD_TESTMODE5       1004
+//#define DWCEQOS_CMD_EXITTESTMODE    1005
+//#define DWCEQOS_CMD_LINKSTATUS 1006  // write command
+//#define DWCEQOS_CMD_SQI 1007 // write command
 
-static bool g_thread_running = false;
-static char g_link_status; //PRQA S 2300,2313 //Dv test
-static char g_SQI_status;  //PRQA S 2300,2313 //Dv test
-static uint32_t g_test_mode_value;  //PRQA S 2300,2313 //Dv test
-static std::atomic<std::uint8_t> g_send_requested{0};
+//static bool g_thread_running = false;
+//static char g_link_status; //PRQA S 2300,2313 //Dv test
+//static char g_SQI_status;  //PRQA S 2300,2313 //Dv test
+//static uint32_t g_test_mode_value;  //PRQA S 2300,2313 //Dv test
+//static std::atomic<std::uint8_t> g_send_requested{0};
 
 // definition for the global IPC status flag.
 // It is declared with 'extern' in diag_app_ipc.h to be made visible to other source files.
@@ -87,11 +89,11 @@ std::atomic<bool> g_ipc_is_ready{false};
 static void cleanup_ipc();
 
 /*thread arg*/
-struct th_arg_t {
+/*struct th_arg_t {
     int num; // thread number
     bool is_running; // running status
 	const char *device; // ShareMeM or IPC device name
-};
+};*/
 
 struct service_context_t {
     uint32_t package_size; /* Max package size*/
@@ -103,14 +105,14 @@ static struct service_context_t g_ctx {
     .ipcfhal_config=SMP_CFG_FILE,
 };
 
-static th_arg_t g_thread_arg[SMP_THREAD_NUM_MAX];
-static pthread_t g_thread_tid[SMP_THREAD_NUM_IPC];
+//static th_arg_t g_thread_arg[SMP_THREAD_NUM_MAX];
+//static pthread_t g_thread_tid[SMP_THREAD_NUM_IPC];
 static ipcfhal_chan_t ipcf_generic_ch;
 static bool flag_initialized = false;
 static ipcfhal_chan_t ipcf_generic_ch_tx;
 static bool flag_initialized_tx = false;
 
-static void PrintBuffer(void* pBuff, unsigned int len, int num)
+/*static void PrintBuffer(void* pBuff, unsigned int len, int num)
 {
     if (NULL == pBuff || 0 == len)
     {
@@ -142,15 +144,15 @@ static void PrintBuffer(void* pBuff, unsigned int len, int num)
         pr_debug_with_tag(MODULE_NAME, "Thread[%d] payload: %s\n", num, szHex);
         printf("Thread[%d] payload: %s\n", num, szHex);
     }
-}
+}*/
 
-static void write_int32(uint8_t * s, int num)
+/*static void write_int32(uint8_t * s, int num)
 {
     s[0] = (num >> 0) & 0xFF;
     s[1] = (num >> 8) & 0xFF;
     s[2] = (num >> 16) & 0xFF;
     s[3] = (num >> 24) & 0xFF;
-}
+}*/
 
 static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 {
@@ -172,7 +174,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 
 // Function to set test mode
 //PRQA S 2000,2314,2427 ++ 
-static int set_test_mode(int fd, uint8_t current_request) 
+/*static int set_test_mode(int fd, uint8_t current_request) 
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
@@ -204,11 +206,11 @@ static int set_test_mode(int fd, uint8_t current_request)
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
 	//PRQA S 2000,2314,2427 --
-}
+}*/
 
 // Function to read link status
 //PRQA S 2000,2314,2427 ++ 
-static int read_link_status(int fd)
+/*static int read_link_status(int fd)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
@@ -567,7 +569,7 @@ static void start_rx()
     } else {
         printf("TX thread created successfully with ID: %lu\n", g_thread_tid[1]);
     }
-}
+}*/
 
 namespace Executable
 {
@@ -577,7 +579,7 @@ namespace Executable
     class App
     {
     public:
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx})
+       App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx})
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -589,6 +591,7 @@ namespace Executable
             mEcuResetHandlerHard.Offer();
             mEcuResetHandlerSoft.Offer();
 			mSecurityAccessAppl.Offer();
+           
             printf("[INFO] Service offered\n");
         }
 
@@ -601,6 +604,7 @@ namespace Executable
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
+        
     };
 
     static void signalHandler(std::int32_t signal)
@@ -611,7 +615,7 @@ namespace Executable
     }
 } // namespace Executable
 
-#ifdef DV_TEST
+/*#ifdef DV_TEST
 int main(int argc, char **argv)
 {
     std::ignore = argc;
@@ -672,7 +676,7 @@ int main(int argc, char **argv)
 
     return EXIT_SUCCESS;
 }
-#endif
+#endif*/
 
 
 

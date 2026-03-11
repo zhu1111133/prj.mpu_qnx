@@ -1,4 +1,10 @@
 cmake_minimum_required(VERSION 3.21)
+if("$ENV{DV_TEST}" STREQUAL "y")
+    add_executable(dv_test_main dv_test_main.cpp)
+ 
+
+endif()
+
 
 add_library(diag_app_test STATIC ${CMAKE_CURRENT_SOURCE_DIR}/../diag_app_read.cpp)
 
