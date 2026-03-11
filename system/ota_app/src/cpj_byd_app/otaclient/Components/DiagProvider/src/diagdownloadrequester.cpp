@@ -55,7 +55,6 @@ DiagDownloadRequester::DiagDownloadRequester(ComponentParameterRef& paraRef, ara
 }
 
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput>
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                                      ara::core::Span<const std::uint8_t> requestData,
                                      const ara::diag::MetaInfo& metaInfo,

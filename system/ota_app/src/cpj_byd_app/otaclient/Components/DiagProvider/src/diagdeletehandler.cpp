@@ -40,7 +40,6 @@ DiagDeleteHandler::DiagDeleteHandler(ComponentParameterRef& paraRef, std::shared
                                          std::bind(&DiagDeleteHandler::slaveFileTransferDeleteRes, this, std::placeholders::_1));
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_38_RequestingtoTransferFile& transferFile)
 {
     STUB;
@@ -82,7 +81,6 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_3
     return f;
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_34_RequestingtoDownloadAck> DiagDeleteHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
 {
     STUB;
@@ -90,7 +88,6 @@ Future<UDS_34_RequestingtoDownloadAck> DiagDeleteHandler::transferReq(UDS_34_Req
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
     return f;
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_36_TransmittingDataAck> DiagDeleteHandler::transferData(UDS_36_TransmittingData& transmittingData)
 {
     STUB;
@@ -99,7 +96,6 @@ Future<UDS_36_TransmittingDataAck> DiagDeleteHandler::transferData(UDS_36_Transm
     Future<UDS_36_TransmittingDataAck> f = p.get_future();
     return f;
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagDeleteHandler::transferExit(UInt64 size)
 {
     STUB;
@@ -108,7 +104,6 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagDeleteHandler::transferExi
     Future<UDS_37_RequestingtoExitDownloadingModeAck> f = p.get_future();
     return f;
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
 {
     STUB;

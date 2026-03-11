@@ -107,7 +107,13 @@ inline DaGetResultInd::DaGetResultDef upgradeResultType2DaResult(swupdate::com::
 
 inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(swupdate::com::UpgradeResultType upgradeResult, bool enableRollback, bool startedActivate)
 {
-
+    // diag upgrade result values:
+    // 00 - upgrade success
+    // 01 - other failures
+    // 02 - installing
+    // 03 - verifying(activating)
+    // 04 - install failed
+    // 05 - verify failed(activate failed)
     static Map<swupdate::com::UpgradeResultType, DiagGetResultInd::DiagGetResultDef> diagResultMap{
         {swupdate::com::UpgradeResultType::kTransferring, DiagGetResultInd::DiagGetResultDef::kInstalling},
         {swupdate::com::UpgradeResultType::kTransferSucceed, DiagGetResultInd::DiagGetResultDef::kInstalling},
@@ -125,35 +131,20 @@ inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(swupdate:
         {swupdate::com::UpgradeResultType::kActivating, DiagGetResultInd::DiagGetResultDef::kVerifying},
         {swupdate::com::UpgradeResultType::kActivateSucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},  // return kVerifying for DoIp
         {swupdate::com::UpgradeResultType::kActivateFailed, DiagGetResultInd::DiagGetResultDef::kVerifyFailed},
-        {swupdate::com::UpgradeResultType::kCloning, DiagGetResultInd::DiagGetResultDef::kPartitionSyncing},            // not use for otaclient now
-        {swupdate::com::UpgradeResultType::kCloneSucceed, DiagGetResultInd::DiagGetResultDef::kPartitionSyncSucceed},  // not use for otaclient now
-        {swupdate::com::UpgradeResultType::kCloneFailed, DiagGetResultInd::DiagGetResultDef::kPartitionSyncFailed},    // not use for otaclient now
-        {swupdate::com::UpgradeResultType::kReverting, DiagGetResultInd::DiagGetResultDef::kReverting},
-        {swupdate::com::UpgradeResultType::kRevertSucceed, DiagGetResultInd::DiagGetResultDef::kRevertSucceed},
-        {swupdate::com::UpgradeResultType::kRevertFailed, DiagGetResultInd::DiagGetResultDef::kRevertFailed},
+        {swupdate::com::UpgradeResultType::kCloning, DiagGetResultInd::DiagGetResultDef::kVerifying},            // not use for otaclient now
+        {swupdate::com::UpgradeResultType::kCloneSucceed, DiagGetResultInd::DiagGetResultDef::kInstallSucceed},  // not use for otaclient now
+        {swupdate::com::UpgradeResultType::kCloneFailed, DiagGetResultInd::DiagGetResultDef::kOtherFailures},    // not use for otaclient now
+        {swupdate::com::UpgradeResultType::kReverting, DiagGetResultInd::DiagGetResultDef::kVerifying},
+        {swupdate::com::UpgradeResultType::kRevertSucceed, DiagGetResultInd::DiagGetResultDef::kOtherFailures},
+        {swupdate::com::UpgradeResultType::kRevertFailed, DiagGetResultInd::DiagGetResultDef::kOtherFailures},
         {swupdate::com::UpgradeResultType::kRollbacking, DiagGetResultInd::DiagGetResultDef::kVerifying},
         {swupdate::com::UpgradeResultType::kRollbackSucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},
         {swupdate::com::UpgradeResultType::kRollbackFailed, DiagGetResultInd::DiagGetResultDef::kOtherFailures},
         {swupdate::com::UpgradeResultType::kOtherFailures, DiagGetResultInd::DiagGetResultDef::kOtherFailures},
         {swupdate::com::UpgradeResultType::kInvalid, DiagGetResultInd::DiagGetResultDef::kInvalid},
         {swupdate::com::UpgradeResultType::kIdle, DiagGetResultInd::DiagGetResultDef::kInvalid},
-        {swupdate::com::UpgradeResultType::kFinalSucceed, DiagGetResultInd::DiagGetResultDef::kUpdateSucceed},
+        {swupdate::com::UpgradeResultType::kFinalSucceed, DiagGetResultInd::DiagGetResultDef::kInstallSucceed},
     };
-
-        // kUpdateSucceed = 0x00,
-        // kInstalling = 0x01,      
-        // kInstallFailed = 0x02,  
-        // kInstallSucceed = 0x03,  
-        // kVerifying = 0x04,
-        // kVerifyFailed = 0x05,
-        // kPartitionSyncing = 0x04,
-        // kPartitionSyncFailed = 0x05,
-        // kPartitionSyncSucceed = 0x06,
-        // kReverting = 0x07,
-        // kRevertFailed = 0x08,
-        // kRevertSucceed = 0x09,
-        // kOtherFailures = 0x0A,   // other failures
-        // kInvalid = 0xFF,  // invalid value
 
     static Map<swupdate::com::UpgradeResultType, DiagGetResultInd::DiagGetResultDef> enableRollbackDiagResultMap{
         {swupdate::com::UpgradeResultType::kTransferring, DiagGetResultInd::DiagGetResultDef::kInstalling},
@@ -164,40 +155,40 @@ inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(swupdate:
         {swupdate::com::UpgradeResultType::kPreInstallFailed, DiagGetResultInd::DiagGetResultDef::kInstallFailed},
         {swupdate::com::UpgradeResultType::kInstalling, DiagGetResultInd::DiagGetResultDef::kInstalling},
         {swupdate::com::UpgradeResultType::kInstallSucceed, DiagGetResultInd::DiagGetResultDef::kInstallSucceed},
-        {swupdate::com::UpgradeResultType::kInstallFailed, DiagGetResultInd::DiagGetResultDef::kInstallFailed},
+        {swupdate::com::UpgradeResultType::kInstallFailed, DiagGetResultInd::DiagGetResultDef::kInstalling},
         // following states are under system restarts
         {swupdate::com::UpgradeResultType::kVerifying, DiagGetResultInd::DiagGetResultDef::kVerifying},
         {swupdate::com::UpgradeResultType::kVerifySucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},
-        {swupdate::com::UpgradeResultType::kVerifyFailed, DiagGetResultInd::DiagGetResultDef::kVerifyFailed},
+        {swupdate::com::UpgradeResultType::kVerifyFailed, DiagGetResultInd::DiagGetResultDef::kVerifying},
         {swupdate::com::UpgradeResultType::kActivating, DiagGetResultInd::DiagGetResultDef::kVerifying},
         {swupdate::com::UpgradeResultType::kActivateSucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},  // return kVerifying for DoIp
-        {swupdate::com::UpgradeResultType::kActivateFailed, DiagGetResultInd::DiagGetResultDef::kVerifyFailed},
-        {swupdate::com::UpgradeResultType::kCloning, DiagGetResultInd::DiagGetResultDef::kPartitionSyncing},          // not use for otaclient now
-        {swupdate::com::UpgradeResultType::kCloneSucceed, DiagGetResultInd::DiagGetResultDef::kPartitionSyncSucceed},     // not use for otaclient now
-        {swupdate::com::UpgradeResultType::kCloneFailed, DiagGetResultInd::DiagGetResultDef::kPartitionSyncFailed},  // not use for otaclient now
-        {swupdate::com::UpgradeResultType::kReverting, DiagGetResultInd::DiagGetResultDef::kReverting},
-        {swupdate::com::UpgradeResultType::kRevertSucceed, DiagGetResultInd::DiagGetResultDef::kRevertSucceed},  // for DoIP, return failed to user though revert succeed
-        {swupdate::com::UpgradeResultType::kRevertFailed, DiagGetResultInd::DiagGetResultDef::kRevertFailed},
+        {swupdate::com::UpgradeResultType::kActivateFailed, DiagGetResultInd::DiagGetResultDef::kVerifying},
+        {swupdate::com::UpgradeResultType::kCloning, DiagGetResultInd::DiagGetResultDef::kVerifying},          // not use for otaclient now
+        {swupdate::com::UpgradeResultType::kCloneSucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},     // not use for otaclient now
+        {swupdate::com::UpgradeResultType::kCloneFailed, DiagGetResultInd::DiagGetResultDef::kOtherFailures},  // not use for otaclient now
+        {swupdate::com::UpgradeResultType::kReverting, DiagGetResultInd::DiagGetResultDef::kVerifying},
+        {swupdate::com::UpgradeResultType::kRevertSucceed, DiagGetResultInd::DiagGetResultDef::kOtherFailures},  // for DoIP, return failed to user though revert succeed
+        {swupdate::com::UpgradeResultType::kRevertFailed, DiagGetResultInd::DiagGetResultDef::kOtherFailures},
         {swupdate::com::UpgradeResultType::kRollbacking, DiagGetResultInd::DiagGetResultDef::kVerifying},
         {swupdate::com::UpgradeResultType::kRollbackSucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},
         {swupdate::com::UpgradeResultType::kRollbackFailed, DiagGetResultInd::DiagGetResultDef::kOtherFailures},
         {swupdate::com::UpgradeResultType::kOtherFailures, DiagGetResultInd::DiagGetResultDef::kOtherFailures},
         {swupdate::com::UpgradeResultType::kInvalid, DiagGetResultInd::DiagGetResultDef::kInvalid},
         {swupdate::com::UpgradeResultType::kIdle, DiagGetResultInd::DiagGetResultDef::kInvalid},
-        {swupdate::com::UpgradeResultType::kFinalSucceed, DiagGetResultInd::DiagGetResultDef::kUpdateSucceed},
+        {swupdate::com::UpgradeResultType::kFinalSucceed, DiagGetResultInd::DiagGetResultDef::kInstallSucceed},
     };
 
     // Workaround for reverting convert:
     // return kInstalling if revert happens during installing process
     // return kVerifying if revert happens during activating process
-    // if (upgradeResult == swupdate::com::UpgradeResultType::kReverting) {
-    //     if (startedActivate) {
-    //         return DiagGetResultInd::DiagGetResultDef::kVerifying;
-    //     }
-    //     else {
-    //         return DiagGetResultInd::DiagGetResultDef::kInstalling;
-    //     }
-    // }
+    if (upgradeResult == swupdate::com::UpgradeResultType::kReverting) {
+        if (startedActivate) {
+            return DiagGetResultInd::DiagGetResultDef::kVerifying;
+        }
+        else {
+            return DiagGetResultInd::DiagGetResultDef::kInstalling;
+        }
+    }
 
     auto& resultMap = (enableRollback ? enableRollbackDiagResultMap : diagResultMap);
     const auto& it = resultMap.find(upgradeResult);

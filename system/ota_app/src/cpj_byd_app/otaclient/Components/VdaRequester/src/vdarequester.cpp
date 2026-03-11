@@ -27,13 +27,6 @@
 #include "typeconvert.hpp"
 #include "commonconst.hpp"
 
-/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
-/* PRQA S 1050, 2009, 2322, 2328, 2336, 2442, 2528, 2976, 2981, 3143, 3168, 3400, 3700, 3702, 3722, 3726, 3803, 4117, 4126, 4140, 4151, 4208, 4400, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
-/* PRQA S 4822 ++ */
-/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
-/* generated: 2026-03-03 16:17:49 */
-/* END AUTO-GENERATED QAC SUPPRESSIONS */
-
 namespace
 {
 inline std::string toString(const SafetyStatesType& safetyStatesType)
@@ -136,7 +129,6 @@ void VdaRequester::logCnt()
     Log_Debug(m_paraRef.log) << "called GetSwProcessProgress cnt: " << m_reqCounter.swProcessProgressCnt;
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::start()
 {
     EventService::start();
@@ -150,7 +142,6 @@ void VdaRequester::start()
     }
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::stop()
 {
     EventService::stop();
@@ -169,15 +160,13 @@ void VdaRequester::stopQueryThread()
     }
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::init() /*PRQA S 2755 EOF*/
 {
     Log_Debug(m_paraRef.log) << "Enter Init().";
     {
-        /* coverity[UNINIT] SYSSW_V_UNINIT_01: ara::com::InstanceIdentifier is fully initialized from valid std::string per AUTOSAR AP spec. */
         const ara::com::InstanceIdentifier instance_("6829");
         Log_Debug(m_paraRef.log) << "Finding service for instance(" << instance_.ToString() << ")... ";
-        /* coverity[UNINIT] SYSSW_V_UNINIT_01: ara::com::InstanceIdentifier is fully initialized from valid std::string per AUTOSAR AP spec. */
+
         const auto FindServiceResult = ::ara::ucm::pkgmgr::vdi::proxy::VehicleDriverApplicationProxy::FindService(instance_);
 
         if (FindServiceResult.HasValue()) {
@@ -223,7 +212,6 @@ void VdaRequester::init() /*PRQA S 2755 EOF*/
         Log_Debug(m_paraRef.log) << "End Init().";
     }
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::approvalRequiredEventReceived()
 {
     /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
@@ -241,7 +229,6 @@ void VdaRequester::approvalRequiredEventReceived()
         1);
     std::ignore = result;
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::campaignStateEventReceived()
 {
     const auto result = m_araproxy->CampaignState.GetNewSamples(
@@ -252,7 +239,6 @@ void VdaRequester::campaignStateEventReceived()
         1);
     std::ignore = result;
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::safetyConditionsEventReceived()
 {
     STUB;
@@ -267,7 +253,6 @@ void VdaRequester::safetyConditionsEventReceived()
         1);
     std::ignore = result;
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::safetyStateEventReceived()
 {
     const auto result = m_araproxy->SafetyState.GetNewSamples(
@@ -317,7 +302,6 @@ void VdaRequester::funcGetCampaignStateReq(const Message& msg)
     getEvent().sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<FuncGetCampaignStateRes>(static_cast<VdaCampaignStateType>(m_campaignStatus)));
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::swProcessProgressInd(Message& msg)
 {
     Log_Info(m_paraRef.log) << "calling swProcessProgressInd";
@@ -340,7 +324,6 @@ void VdaRequester::resetInd(const Message& msg)
     m_endSwProgressFlag = true;
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::getSwProcessProgress()
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("Progress");
@@ -376,7 +359,7 @@ void VdaRequester::getSwProcessProgress()
             // Do not notifyProgress to diag in case that for DOIP scenario diag trigger mcu hard reset system when sw progress comes to 100%, but ucmmrequester does not get kInstallSucceed.
             // As a result ucmm does not have chance to request mcu to back to normal state.
             // we only set progress to datamgr here, and only call notifyProgress() in ucmm requester.
-            notifyProgress();
+            // notifyProgress();
         }
         // UCMM return 0xFF when progress is not valid
         if (currentPercent >= 100 && currentPercent != 0xFF) {
@@ -387,22 +370,20 @@ void VdaRequester::getSwProcessProgress()
     Log_Info(m_paraRef.log) << "GetSwProcessProgressThread exit";
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::notifyProgress()
 {
     Log_Trace(m_paraRef.log) << "notifyProgress";
 
     DiagGetResultInd::DiagGetResultDef diagResult = upgradeResultType2DiagResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
-/* PRQA S 3803 ++ */
     Percent progress = m_paraRef.dataMgr->getProgress();
+    DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
     String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
     ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
+    Bool notify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
 
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
-    auto msgPtr = std::make_unique<DiagGetResultInd>(diagResult, progress);
-    msgPtr->setErrCode(errorCode);
     getEvent().sendEvent(swupdate::com::kNewSeqId, swupdate::com::EventId::EventDiagProvider, std::make_unique<DiagGetResultInd>(diagResult, progress));
-    getEvent().sendEvent(swupdate::com::kNewSeqId, swupdate::com::EventId::EventMcuCanFlash, std::move(msgPtr));
+    getEvent().sendEvent(swupdate::com::kNewSeqId, swupdate::com::EventId::EventDaProvider, std::make_unique<DaGetResultInd>(daResult, detailInfo, errorCode, m_paraRef.dataMgr->getUpgradeResult(), progress, notify));
 }
 
 }  // namespace otaclient

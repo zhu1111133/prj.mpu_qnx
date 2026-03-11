@@ -70,16 +70,14 @@ VsmRequester::VsmRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 {
     Log_Debug(m_paraRef.log) << "create VsmRequester";
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmRequester::init()
 {
     Log_Info(m_paraRef.log) << "[VSM APP] Enter Init().";
 
     {
-        /* coverity[UNINIT] SYSSW_V_UNINIT_01: ara::com::InstanceIdentifier is fully initialized from valid std::string per AUTOSAR AP spec. */
         const ara::com::InstanceIdentifier instance_("6230");
         Log_Info(m_paraRef.log) << "[VSM APP] Finding service for instance(" << instance_.ToString() << ")... ";
-        /* coverity[UNINIT] SYSSW_V_UNINIT_01: ara::com::InstanceIdentifier is fully initialized from valid std::string per AUTOSAR AP spec. */
+
         const auto FindServiceResult = ::ara::ucm::pkgmgr::proxy::VehicleStateManagerProxy::FindService(instance_);
 
         if (FindServiceResult.HasValue()) {
@@ -111,7 +109,6 @@ void VsmRequester::init()
     }
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmRequester::start()
 {
     EventService::start();
@@ -124,14 +121,12 @@ void VsmRequester::start()
         Log_Warn(m_paraRef.log) << "vsm is not ready";
     }
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmRequester::stop()
 {
     EventService::stop();
     Log_Debug(m_paraRef.log) << "stop";
     unregisterService();
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmRequester::safetyConditionsSubscription()
 {
     const auto result = m_araproxy->SafetyConditions.GetNewSamples(

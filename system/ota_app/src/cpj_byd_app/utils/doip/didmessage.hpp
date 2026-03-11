@@ -30,11 +30,11 @@ namespace bsw
 {
 namespace otaclient
 {
-constexpr UInt8 SID_DID_22_READ = 0x22;
-constexpr UInt8 SID_DID_22_READ_ACK = 0x62;
+static constexpr UInt8 SID_DID_22_READ = 0x22;
+static constexpr UInt8 SID_DID_22_READ_ACK = 0x62;
 
-constexpr UInt8 SID_DID_2E_WRITE = 0x2E;
-constexpr UInt8 SID_DID_2E_WRITE_ACK = 0x6E;
+static constexpr UInt8 SID_DID_2E_WRITE = 0x2E;
+static constexpr UInt8 SID_DID_2E_WRITE_ACK = 0x6E;
 
 class DID_MessageBaseRead : public UDSMessage
 {
@@ -70,7 +70,6 @@ public:
         , m_did{did}
     {
     }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_did);
@@ -89,7 +88,6 @@ public:
         , m_did{did}
     {
     }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_did);
@@ -111,21 +109,18 @@ public:
     }
 
 protected:
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool parseMsg(const Vector<UInt8>& buffer) override
     {
         Bool bRet = Deserialzers::parseMsg(buffer);
         /* PRQA S 3230 EOF #RB_DEVIATION_PJ-W3_qacpp_3230 */
-        bRet = bRet && getValue(supplierId);
         bRet = bRet && getValue(year);
         bRet = bRet && getValue(month);
         bRet = bRet && getValue(day);
-        bRet = bRet && getValue(data, 6);
+        bRet = bRet && getValue(data, 16);
         return bRet;
     }
 
 public:
-    UInt8 supplierId{};
     UInt8 year{};
     UInt8 month{};
     UInt8 day{};
@@ -139,7 +134,6 @@ public:
         : DID_MessageBaseRead{DID_INSTALLATION_PROGRESS}
     {
     }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_sid);
@@ -153,19 +147,16 @@ class DID_F184_FingerPrintDataReadingAck : public DID_MessageBaseReadAck
 {
 public:
     DID_F184_FingerPrintDataReadingAck() = delete;
-    DID_F184_FingerPrintDataReadingAck(UInt8 inSupplier,
-                                       UInt8 inYear,
+    DID_F184_FingerPrintDataReadingAck(UInt8 inYear,
                                        UInt8 inMonth,
                                        UInt8 inDay,
                                        Vector<UInt8> inData)
-        : DID_MessageBaseReadAck{DID_SOFTWARE_FINGERPRINT}, supplierId{inSupplier}, year{inYear}, month{inMonth}, day{inDay}, data(std::move(inData))
+        : DID_MessageBaseReadAck{DID_SOFTWARE_FINGERPRINT}, year{inYear}, month{inMonth}, day{inDay}, data(std::move(inData))
     {
     }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
-        std::ignore = setValue(supplierId);
         std::ignore = setValue(year);
         std::ignore = setValue(month);
         std::ignore = setValue(day);
@@ -173,10 +164,8 @@ public:
         return Serialzers::serialzeMsg();
     }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
-        std::ignore = setValue(supplierId);
         std::ignore = setValue(year);
         std::ignore = setValue(month);
         std::ignore = setValue(day);
@@ -185,7 +174,6 @@ public:
     }
 
 public:
-    UInt8 supplierId{};
     UInt8 year{};
     UInt8 month{};
     UInt8 day{};
@@ -202,14 +190,12 @@ public:
     {
     }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(counter_);
         return Serialzers::serialzeMsg();
     }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(counter_);
@@ -229,7 +215,6 @@ public:
     {
     }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(installStatus);
@@ -237,7 +222,6 @@ public:
         return Serialzers::serialzeMsg();
     }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(installStatus);
@@ -260,14 +244,12 @@ public:
     {
     }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(counter_);
         return Serialzers::serialzeMsg();
     }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(counter_);
@@ -290,14 +272,12 @@ public:
     {
     }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(data);
         return Serialzers::serialzeMsg();
     }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(data);

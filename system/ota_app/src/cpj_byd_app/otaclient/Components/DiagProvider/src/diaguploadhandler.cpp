@@ -60,7 +60,6 @@ DiagUploadHandler::DiagUploadHandler(ComponentParameterRef& paraRef, std::shared
         Log_Error(m_paraRef.log) << "DiagUploadHandler::DiagUploadHandler() m_providerPtr is null!";
     }
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_38_RequestingtoTransferFile& transferFile)
 {
     STUB;
@@ -117,7 +116,6 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
 
     return f;
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_34_RequestingtoDownloadAck> DiagUploadHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
 {
     STUB;
@@ -125,7 +123,6 @@ Future<UDS_34_RequestingtoDownloadAck> DiagUploadHandler::transferReq(UDS_34_Req
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
     return f;
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_36_TransmittingDataAck> DiagUploadHandler::transferData(UDS_36_TransmittingData& transmittingData) /*PRQA S 2755 EOF*/
 {
     STUB;
@@ -168,7 +165,6 @@ Future<UDS_36_TransmittingDataAck> DiagUploadHandler::transferData(UDS_36_Transm
 
     return f;
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagUploadHandler::transferExit(UInt64 size)
 {
     STUB;
@@ -273,7 +269,6 @@ Bool DiagUploadHandler::diagTransferExit()
     return bSuccess;
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagUploadHandler::slaveFileTransferUploadRes(Message& msg)
 {
     STUB;
@@ -316,7 +311,6 @@ void DiagUploadHandler::slaveFileTransferUploadRes(Message& msg)
     }
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagUploadHandler::slaveFileTransferDataRes(Message& msg)
 {
     STUB;
@@ -353,7 +347,6 @@ void DiagUploadHandler::slaveFileTransferDataRes(Message& msg)
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagUploadHandler::slaveFileTransferExitRes(Message& msg)
 {
     STUB;

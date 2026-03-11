@@ -399,50 +399,17 @@ public:
 private:
 };
 
-class DiagGetVehicleStatusReq : public MessageDiag
-{
-public:
-    DiagGetVehicleStatusReq()
-        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagVehicleStatusCheck)}
-    {
-    }
-    ~DiagGetVehicleStatusReq() override = default;
-};
-
-class DiagGetVehicleStatusRes : public MessageDiag
-{
-public:
-    explicit DiagGetVehicleStatusRes(Bool vehicleStatus)
-        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagVehicleStatusCheck)}
-        , m_vehicleStatus{vehicleStatus}
-    {
-    }
-    Bool getVehicleStatus() const
-    {
-        return m_vehicleStatus;
-    }
-private:
-    Bool m_vehicleStatus{false};
-};
-
 class DiagGetResultInd : public MessageDiag
 {
 public:
     using DiagGetResultDef = enum class DiagGetResultDef : UInt8  /// install status
     {
-        kUpdateSucceed = 0x00,
-        kInstalling = 0x01,      
-        kInstallFailed = 0x02,  
-        kInstallSucceed = 0x03,  
-        kVerifying = 0x04,
+        kInstallSucceed = 0x00,  // install successed
+        kOtherFailures = 0x01,   // other failures
+        kInstalling = 0x02,      // is installing
+        kVerifying = 0x03,       // is being verified
+        kInstallFailed = 0x04,   // install failed
         kVerifyFailed = 0x05,
-        kPartitionSyncing = 0x06,
-        kPartitionSyncFailed = 0x07,
-        kPartitionSyncSucceed = 0x08,
-        kReverting = 0x09,
-        kRevertFailed = 0x0A,
-        kRevertSucceed = 0x0B,
-        kOtherFailures = 0xFE,   // other failures
         kInvalid = 0xFF,  // invalid value
     };
     DiagGetResultInd(DiagGetResultDef status, UInt8 progress)
@@ -456,19 +423,12 @@ public:
         std::stringstream out;
         /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
         static Map<DiagGetResultDef, String> resultStrMap{
-            {DiagGetResultDef::kUpdateSucceed, "kUpdateSucceed"},
-            {DiagGetResultDef::kInstalling, "kInstalling"},
-            {DiagGetResultDef::kInstallFailed, "kInstallFailed"},
             {DiagGetResultDef::kInstallSucceed, "kInstallSucceed"},
-            {DiagGetResultDef::kVerifying, "kVerifying"},
-            {DiagGetResultDef::kVerifyFailed, "kVerifyFailed"},
-            {DiagGetResultDef::kPartitionSyncing, "kPartitionSyncing"},
-            {DiagGetResultDef::kPartitionSyncFailed, "kPartitionSyncFailed"},
-            {DiagGetResultDef::kPartitionSyncSucceed, "kPartitionSyncSucceed"},
-            {DiagGetResultDef::kReverting, "kReverting"},
-            {DiagGetResultDef::kRevertFailed, "kRevertFailed"},
-            {DiagGetResultDef::kRevertSucceed, "kRevertSucceed"},
             {DiagGetResultDef::kOtherFailures, "kOtherFailures"},
+            {DiagGetResultDef::kInstalling, "kInstalling"},
+            {DiagGetResultDef::kVerifying, "kVerifying"},
+            {DiagGetResultDef::kInstallFailed, "kInstallFailed"},
+            {DiagGetResultDef::kVerifyFailed, "kVerifyFailed"},
             {DiagGetResultDef::kInvalid, "kInvalid"},
         };
 

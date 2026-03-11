@@ -59,7 +59,6 @@ CampaignPhaseVp::~CampaignPhaseVp() noexcept
     }
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -86,7 +85,6 @@ PhaseId CampaignPhaseVp::changeSts(const CampaignPhaseVp::StsId stsId)
     }
     return phaseid;
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::startVehiclePackageReq(const Message& msg)
 {
     Log_Trace(m_paraRef.log) << "startVehiclePackageReq";
@@ -130,7 +128,6 @@ PhaseId CampaignPhaseVp::startVehiclePackageReq(const Message& msg)
 
     return changeSts(stsId);
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::transferVehiclePackageDataReq(const Message& msg)
 {
     Log_Trace(m_paraRef.log) << "transferVehiclePackageDataReq";
@@ -153,7 +150,6 @@ PhaseId CampaignPhaseVp::transferVehiclePackageDataReq(const Message& msg)
 
 //
 //
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::transferVehiclePackageRes(const Message& msg)
 {
     Log_Trace(m_paraRef.log) << "transferVehiclePackageRes";
@@ -167,7 +163,6 @@ PhaseId CampaignPhaseVp::transferVehiclePackageRes(const Message& msg)
         return changeSts(stsId);
     }
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::transferVehiclePackageDataRes(const Message& msg)
 {
     Log_Trace(m_paraRef.log) << "transferVehiclePackageDataRes";

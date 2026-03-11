@@ -55,7 +55,6 @@ Bool PkgInfoTar::open()
 
 //
 //
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 size_t PkgInfoTar::read(Vector<uint8_t>& dataBlock, UInt32 blockSize)
 {
     if (!m_ifs.good() || m_ifs.eof()) {
