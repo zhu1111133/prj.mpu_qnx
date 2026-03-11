@@ -91,10 +91,12 @@ function post_build() {
 
     if [ "${HB_PKG_VRTE_RUNTIME_DEB}" == "y" ]; then
         mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/etc"
 
     # Copy binaries
     echo "Failing after this"
-    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
+    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/bin"* "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
+    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/app/keyinject_app/etc"* "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/etc"
 
     mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type runtime \
@@ -104,10 +106,13 @@ function post_build() {
     fi
 
     if [ "${HB_PKG_VRTE_DEV_DEB}" == "y" ]; then
-        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
+        mkdir -p "${MODULE_DEV_DIR}/opt/app/secmanager/keyinjection/bin"
+        mkdir -p "${MODULE_DEV_DIR}/opt/app/secmanager/keyinjection/etc"
+        
 
     # Copy binaries
-    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/bin/"*  "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
+    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/bin"*  "${MODULE_DEV_DIR}/opt/app/secmanager/keyinjection/bin"
+    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/app/keyinject_app/etc"*  "${MODULE_DEV_DIR}/opt/app/secmanager/keyinjection/etc"
 
     mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type dev \

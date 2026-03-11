@@ -4,6 +4,9 @@
 #include <chrono>
 #include <thread>
 #include <atomic>
+//ipc header files 
+#include "hb_ipcf_hal.h"
+#include "ipcf_hal_errno.h"
 // stub values for testing 
 /******************************************/
 uint8_t g_rootPubKey[181] = {0x02,0x00, 0xB2, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0x47, 0x49, 0x4E, 0x20, 0x50, 0x55, 0x42, 
@@ -22,6 +25,26 @@ uint8_t aes_key[19] = {0x01, 0x00, 0x10, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x0
 int64_t retVal = 0;
 int trigger = 1;
 int subfunction = 1;
+
+// IPC variabled
+#define SMP_4KB_LEN         (1024*4)//< sample send and recv data length
+#define SMP_CFG_FILE        "/opt/app/keyinject_app/etc/Sec_ipcfhal_config.json"  // need to be checked 
+static bool flag_initialized = false;
+struct service_context_t {
+    uint32_t package_size; //Max package size
+    const char* ipcfhal_config; //ipcfhal json config file 
+};
+static struct service_context_t g_ctx {
+    .package_size=SMP_4KB_LEN,
+    .ipcfhal_config=SMP_CFG_FILE,
+};
+
+static ipcfhal_chan_t ipcf_generic_ch;
+static ipcfhal_chan_t ipcf_generic_ch_tx;
+static bool flag_initialized_tx = false;
+// definition for the global IPC status flag.
+std::atomic<bool> g_ipc_is_ready{false};
+
 /******************************************/
 namespace Executable
 {
@@ -75,12 +98,109 @@ namespace Executable
         };
 } // namespace Executable
 
+
+
+bool initialize_ipc_sec()
+{
+    bool is_ok = true; 
+    const char *json_path = g_ctx.ipcfhal_config;
+    int32_t ret = 0;
+
+    // --- Initialize RX channel ---
+    if (!flag_initialized)
+    {
+        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins3ch0", &ipcf_generic_ch, json_path);
+        if (ret < 0)
+        {
+            printf("[ERROR] RX channel getchan failed!\n");
+            is_ok = false; // On failure, set the flag to false.
+        }
+
+        if (is_ok) // Only proceed if the previous step was successful.
+        {
+            ret = hb_ipcfhal_init(&ipcf_generic_ch);
+            if (ret < 0) {
+                printf("[ERROR] RX channel init failed!\n");
+                is_ok = false;
+            }
+        }
+
+        if (is_ok)
+        {
+           ret = hb_ipcfhal_config(&ipcf_generic_ch);
+           if (ret < 0) {
+                printf("[ERROR] RX channel config failed!\n");
+                is_ok = false;
+           }
+        }
+
+        if(is_ok) {
+            flag_initialized = true;
+        }
+    }
+
+    // --- Initialize TX channel ---
+    if (!flag_initialized_tx && is_ok) // Only proceed if everything is still ok.
+    {
+        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins3ch1", &ipcf_generic_ch_tx, json_path);
+        if (ret < 0)
+        {
+            printf("[ERROR] TX channel getchan failed!\n");
+            is_ok = false;
+        }
+
+        if (is_ok) 
+        {
+             ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
+            if (ret < 0) { 
+            printf(" Channel[] failed with hb_ipcfhal_init!\n"); 
+             is_ok = false;
+            }
+        }
+
+        if(is_ok)
+        {
+          ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
+          if (ret < 0)
+          {
+            printf("Channel failed with hb_ipcfhal_config!\n");
+             is_ok = false;
+           
+           }  
+        }
+
+        if(is_ok) {
+            flag_initialized_tx = true;
+        }
+    }
+
+    if (is_ok) {
+        printf("[INFO] IPC channels initialized successfully.\n");
+    }
+
+    return is_ok; 
+}
+
+
+
 int main(int argc, char *argv[])
 {
         // Suppress unused parameter warnings
         std::ignore = argc;
         std::ignore = argv;
         // Create and initialize the KeyInjectionApp instance
+        if (initialize_ipc_sec())
+        {
+            // Set the global flag to true only on complete success.
+            g_ipc_is_ready = true;
+            printf(" IPC channels initialized successfully at startup.\n");
+        }
+        else
+        {
+            // If initialization fails, the application exits.
+            fprintf(stderr, "[ERROR] IPC initialization failed. Application exits.\n");
+            return EXIT_FAILURE; // Exit immediately.
+        }
         Executable::KeyInjectionApp KeyInjectionApp_o;
         KeyInjectionApp_o.Init();
 
