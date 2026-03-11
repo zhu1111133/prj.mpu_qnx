@@ -17,13 +17,13 @@ import glob
 
 class J6BSDKConanfile(ConanFile):
     name = "j6bsdk"
-    version = "0.8.0.2602.5.0"
+    version = "0.8.0.trim_1.2.0_conan1"
     user = "horizon"
     channel = "release"
     settings = "os", "compiler", "arch", "build_type"
 
     def package(self):
-        sdk_root_path = "../../chipcode/j6b_sdk/"
+        sdk_root_path = "../../../chipcode/j6b_sdk/"
 
         # Exclude all header files from camsys (files are owned by HR Camera Stack Repo)
         camSysHeaderList = ([os.path.basename(p) for p in glob.glob(os.path.join(sdk_root_path, "hbre/camsys/**/*.h"), recursive=True) if os.path.isfile(p)])
