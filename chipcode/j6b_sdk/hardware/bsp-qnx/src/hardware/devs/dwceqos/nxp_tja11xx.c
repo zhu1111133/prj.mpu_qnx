@@ -672,6 +672,34 @@ int tja11xx_get_link_status(struct dwceqos_softc *sc, struct ifdrv *ifd){
 	return 0;
 }
 
+int tja11xx_read_polarity_detection(struct dwceqos_softc *sc, struct ifdrv *ifd){
+
+	printf("read polarity detection\n");
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+	
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(char)){
+		return ENOBUFS;
+	}
+
+	int value = PHY_READEXT(phy, CL45_MMD_VEND1, PHY_STATUS_REG);
+
+	printf("Polarity detection value is 0x%X\n", value);
+
+	char retval = (value & (1<<7)) >> 7;
+
+	if (copyout(&retval, ifd->ifd_data, sizeof(char))){
+		return EFAULT;
+	}
+
+	return 0;
+}
+
 int tja11xx_get_link_losses_counter(struct dwceqos_softc *sc, struct ifdrv *ifd){
 
 	printf("get link losses counter\n");
@@ -895,33 +923,77 @@ int tja11xx_get_cable_fault(struct dwceqos_softc *sc, struct ifdrv *ifd){
 
 	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 1<<1);//0x8108, enable test mode
 
-	int value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_REG);
-
-	printf("CABLE_TEST_REG value is 0x%X\n", value);
-
-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_REG, CABLE_TEST_EN);
-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_REG, CABLE_TEST_START);
-
-	while(1)
+	if(phy->mii_mpd_model == MII_MODEL_xxNXP_1103)
 	{
-		value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_REG);
-		if(value & CABLE_TEST_VALID)
+		int value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_REG);
+
+		printf("CABLE_TEST_REG value is 0x%X\n", value);
+
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_REG, CABLE_TEST_EN);
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_REG, CABLE_TEST_START);
+
+		while(1)
 		{
-			printf("CABLE_TEST_VALID is 0x%X\n", value);
-			break;
+			value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_REG);
+			if(value & CABLE_TEST_VALID)
+			{
+				printf("CABLE_TEST_VALID is 0x%X\n", value);
+				break;
+			}
+			DELAY(500);
+		}	
+
+		printf("After enable, CABLE_TEST_REG value is 0x%X\n", value);
+
+		char retvalid = (value & (0x1 << 13)) >> 13;
+
+		char retval = (value & (1<<2 | 1<<1 | 1<<0)) | (retvalid << 3);
+
+		if (copyout(&retval, ifd->ifd_data, sizeof(char))){
+			return EFAULT;
 		}
-		DELAY(500);
-	}	
 
-	printf("After enable, CABLE_TEST_REG value is 0x%X\n", value);
+		phy_clear_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_REG, CABLE_TEST_EN);
+	}
+	else
+	{
+		int valueControl = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL);
+		int value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_STATUS);
+		printf("CABLE_TEST_TDR_CONTROL value is 0x%X, CABLE_TEST_TDR_STATUS value is 0x%X\n", valueControl, value);
 
-	char retval = value & (1<<2 | 1<<1 | 1<<0);
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, WAVELET_CONFIG_REG, LOG2_T1);
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL, CABLE_TEST_TDR_LINK_TEST);
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL, CABLE_TEST_TDR_EN);	
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL, CABLE_TEST_TDR_START);		
 
-	if (copyout(&retval, ifd->ifd_data, sizeof(char))){
-		return EFAULT;
+		valueControl = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL);
+		value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_STATUS);
+		printf("After enable, CABLE_TEST_TDR_CONTROL value is 0x%X, CABLE_TEST_TDR_STATUS value is 0x%X\n", valueControl, value);
+		
+		while(1)
+		{
+			value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_STATUS);
+			if(value & CABLE_TEST_TDR_VALID)
+			{
+				printf("CABLE_TEST_TDR_VALID is 0x%X\n", value);
+				break;
+			}
+			DELAY(500);
+		}
+
+		char tdr_state = (value & (0x7 << 12)) >> 12;
+		char retval = (value & (1<<2 | 1<<1 | 1<<0)) | (tdr_state << 3);
+
+		if (copyout(&retval, ifd->ifd_data, sizeof(char))){
+			return EFAULT;
+		}
+
+		phy_clear_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL, CABLE_TEST_TDR_EN);
+		phy_clear_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL, CABLE_TEST_TDR_START);	
+		phy_clear_bits_mmd(phy, CL45_MMD_VEND1, WAVELET_CONFIG_REG, LOG2_T1);			
 	}
 
-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 0<<1);//0x8108, disable test mode
+	phy_clear_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 1<<1);//0x8108, disable test mode
 
 	return 0;
 }

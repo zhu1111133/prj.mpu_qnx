@@ -81,6 +81,17 @@
 #define CABLE_TEST_START BIT(14)
 #define CABLE_TEST_VALID BIT(13)
 
+#define CABLE_TEST_TDR_CONTROL   0x8360
+#define CABLE_TEST_TDR_EN    BIT(15)
+#define CABLE_TEST_TDR_START BIT(14)
+#define CABLE_TEST_TDR_LINK_TEST BIT(12)
+
+#define CABLE_TEST_TDR_STATUS   0x8361
+#define CABLE_TEST_TDR_VALID    BIT(15)
+
+#define WAVELET_CONFIG_REG 0x8367
+#define LOG2_T1 BIT(3)
+
 #define PMA_CONTROL_REG   0x834
 
 #define PORT_FUNC_ENABLE   0x8048
@@ -141,6 +152,7 @@
 #define DWCEQOS_CMD_SQI_WORST  1016
 #define DWCEQOS_CMD_READ_TESTMODE  1017
 #define DWCEQOS_CMD_READ_MASTER_SLAVE  1018
+#define DWCEQOS_CMD_READ_POLARITY_DETECTION  1019
 #define DWCEQOS_CMD_READ_IPACKETS  1100
 #define DWCEQOS_CMD_READ_IDROPPACKETS  1101
 
@@ -196,6 +208,9 @@ int tja11xx_get_sqi_worst(struct dwceqos_softc *sc, struct ifdrv *ifd);
 //Phy master slave
 int tja11xx_set_master_slave(struct dwceqos_softc *sc, struct ifdrv *ifd);
 int tja11xx_read_master_slave(struct dwceqos_softc *sc, struct ifdrv *ifd);
+
+//Polarity detection
+int tja11xx_read_polarity_detection(struct dwceqos_softc *sc, struct ifdrv *ifd);
 
 //Phy activate deactivate
 int tja11xx_activate_deactivate_phy(struct dwceqos_softc *sc, struct ifdrv *ifd);
