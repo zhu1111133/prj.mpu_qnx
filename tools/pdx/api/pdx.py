@@ -54,22 +54,22 @@ class pdx:
         return ota_zip_path
     
     def getZipSizes(self, zip_path):
-        total_uncomp, total_comp = 0, 0
+        # total_uncomp, total_comp = 0, 0
 
         # Get sizes of files in the zip
-        with zipfile.ZipFile(zip_path) as z:
-            for info in z.infolist():
-                if info.is_dir():
-                    continue
-                # print(f"{info.filename}: uncompressed={info.file_size} bytes, compressed={info.compress_size} bytes")
-            total_uncomp = sum(i.file_size for i in z.infolist() if not i.is_dir())
-            # total_comp = sum(i.compress_size for i in z.infolist() if not i.is_dir())
-            print(f"TOTAL: uncompressed={total_uncomp} bytes, compressed={total_comp} bytes")
+        # with zipfile.ZipFile(zip_path) as z:
+        #     for info in z.infolist():
+        #         if info.is_dir():
+        #             continue
+        #         # print(f"{info.filename}: uncompressed={info.file_size} bytes, compressed={info.compress_size} bytes")
+        #     total_uncomp = sum(i.file_size for i in z.infolist() if not i.is_dir())
+        #     # total_comp = sum(i.compress_size for i in z.infolist() if not i.is_dir())
+        #     print(f"TOTAL: uncompressed={total_uncomp} bytes, compressed={total_comp} bytes")
 
-        # customer requires to export the compres size on window
+        # customer requires to export the compressed size on window
         total_comp_explorer = os.path.getsize(zip_path)
 
-        return total_uncomp, total_comp_explorer
+        return total_comp_explorer, total_comp_explorer
     
 if __name__ == "__main__":
     if len(sys.argv) != 5:

@@ -226,14 +226,9 @@ class parseXml_DFL:
             child.text = str(self.otaPackageCompressedSize)
             break
 
-        # # Update UNCOMPRESSED-SIZE fields
-        # for child in root.iter('UNCOMPRESSED-SIZE'):
-        #     child.text = str(self.otaPackageUncompressedSize)
-        #     break
-
         # Update UNCOMPRESSED-SIZE fields
         for child in root.iter('UNCOMPRESSED-SIZE'):
-            child.text = str(self.otaPackageCompressedSize)
+            child.text = str(self.otaPackageUncompressedSize)
             break
 
         # Update DATAFILE fields
