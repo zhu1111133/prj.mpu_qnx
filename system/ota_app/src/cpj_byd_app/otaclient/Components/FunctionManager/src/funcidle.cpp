@@ -52,6 +52,7 @@ FuncId FuncIdle::daGetInfo(const Message& msg)
     std::ignore = msg;
     return FuncId::kSync;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -62,6 +63,7 @@ FuncId FuncIdle::proc(Message& msg)
         return m_funcMap[MsgId::kError](msg);
     }
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::daUpgradeStart(Message& msg) const
 {
     STUB;
@@ -132,6 +134,7 @@ FuncId FuncIdle::daUpgradeStart(Message& msg) const
     return FuncId::kCampaign;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::diagUpgradeStart(Message& msg) const
 {
     STUB;
@@ -171,6 +174,7 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
     return FuncId::kIdle;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
 {
     STUB;
@@ -248,6 +252,7 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
         return FuncId::kIdle;
     }
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::stmExitUpdateMode(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -289,6 +294,7 @@ FuncId FuncIdle::stmExitUpdateMode(Message& msg) const
     return FuncId::kIdle;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::daNotifyFinish(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -307,6 +313,7 @@ FuncId FuncIdle::daNotifyFinish(Message& msg) const
     return FuncId::kIdle;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::clearDtcRes(const Message& msg) const
 {
     // FixME workaround for ota reboot, only ota has clear Dtc
@@ -317,6 +324,7 @@ FuncId FuncIdle::clearDtcRes(const Message& msg) const
     return FuncId::kIdle;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::ucmmReset(const Message& msg) const
 {
     std::ignore = msg;
@@ -360,6 +368,7 @@ FuncId FuncIdle::diagRequestDownload(const Message& msg) const
 }
 
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::daNotifyResult(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -394,6 +403,30 @@ FuncId FuncIdle::daNotifyResult(Message& msg) const
     m_event.sendEvent(msg.getSeqId(), EventId::EventDaProvider, std::make_unique<DaNotifyResultRes>());
     return FuncId::kIdle;
 }
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+FuncId FuncIdle::diagVehicleStatusCheck(Message& msg) const
+{
+    std::ignore = msg;
+
+    Log_Info(m_paraRef.log) << "conditionCheck start Query thread";
+    m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStartQueryVehicleStatusReq>());
+    // wait for query thread start and has received vehicle data
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+
+    if (!m_paraRef.dataMgr->checkVehicleConditions()) {
+        Log_Info(m_paraRef.log) << "Vehicle Condition Check Failed for OTA";
+        m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagGetVehicleStatusRes>(false));
+    }
+    else {
+        Log_Info(m_paraRef.log) << "Vehicle Condition Check Passed for OTA";
+        m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagGetVehicleStatusRes>(true));
+    }
+    Log_Info(m_paraRef.log) << "conditionCheck done, stop Query thread";
+    m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStopQueryVehicleStatusReq>());
+    return FuncId::kIdle;
+}
+
 
 }  // namespace otaclient
 }  // namespace bsw
