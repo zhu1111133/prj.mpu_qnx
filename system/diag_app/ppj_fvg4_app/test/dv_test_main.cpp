@@ -822,7 +822,7 @@ int main(int argc, char **argv)
 }*/
 
 // Generic IPC send helper
-int ipc_send_msg(const std::vector<uint8_t>& transmit_msg) 
+/*int ipc_send_msg(const std::vector<uint8_t>& transmit_msg) 
 {
     // Send the message to MCU
     int send_ret = ipcfhal_sendDiag(&ipcf_generic_ch_tx, transmit_msg.data(), transmit_msg.size());
@@ -831,7 +831,7 @@ int ipc_send_msg(const std::vector<uint8_t>& transmit_msg)
         return -1; 
     }
     return send_ret; // Return the result 
-}
+}*/
 
 // Generic IPC receive helper
 /*int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
