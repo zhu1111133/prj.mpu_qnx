@@ -79,7 +79,7 @@ function install_package()
         cp -rfP "${ROOT_PROJECT_PATH}/test/camera_dv_test/." "${RB_INSTALL_PATH}/opt/camera_dv_test/"
     fi
     if [ "$RB_CUSTOMER_NAME" = "cpj_isuzu" ]; then
-        cp -f arch/$TARGET_ARCHITECTURE/init_isuzu.sh ${RB_INSTALL_PATH}/opt/init.sh
+        cp -f arch/$TARGET_ARCHITECTURE/init_cpj_isuzu.sh ${RB_INSTALL_PATH}/opt/init.sh
     else
         cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
     fi  
