@@ -41,6 +41,7 @@ System
    system/security/index.rst
    system/diag_app/doc/index.rst
    system/qnx_bsp/doc/index.rst
+   system/aracom_gw/doc/index.rst
 
 .. toctree::
    :numbered:
