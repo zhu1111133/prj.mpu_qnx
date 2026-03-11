@@ -9,4 +9,4 @@ Complete cpj_byd documentation of the OTA component.
     :maxdepth: 2
     :caption: Content
 
-    sw_requirements/otaclient.rst
+    sw_requirements/ota_byd_sw_req.rst

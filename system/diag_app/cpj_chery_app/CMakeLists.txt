@@ -78,6 +78,8 @@ add_executable(${PROJECT_NAME}
     # Local implementations for SecurityAccess handlers (located in 0x27)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x27/diag_app_secure_access.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/0x31/diag_app_routine_control.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/did_read_write/diag_app_read_write_did.cpp
+
 )
 
 add_dependencies(${PROJECT_NAME} generate_sources)
@@ -97,6 +99,7 @@ target_include_directories(${PROJECT_NAME}
         ${CMAKE_CURRENT_SOURCE_DIR}/0x11
         ${CMAKE_CURRENT_SOURCE_DIR}/0x27
         ${CMAKE_CURRENT_SOURCE_DIR}/0x31
+        ${CMAKE_CURRENT_SOURCE_DIR}/did_read_write
         ${CMAKE_BINARY_DIR}/gen
         ${dia_diagnostic_manager_INCLUDE_DIRS}
 )
