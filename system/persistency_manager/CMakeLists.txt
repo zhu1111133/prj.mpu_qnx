@@ -6,8 +6,9 @@ project(${PROJECT_NAME} LANGUAGES CXX)
 find_package(per-lib REQUIRED)
 find_package(exm-executionclient-lib REQUIRED)
 
-add_executable(${PROJECT_NAME} 
+add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/src/persistency.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp
 )
 
 add_library(acl INTERFACE)

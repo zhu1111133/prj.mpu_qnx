@@ -25,6 +25,8 @@
 #include <unistd.h>
 #include <signal.h>
 
+#include "persistency.h"
+
 using namespace ara::per;
 
 // database and file access short names
@@ -223,130 +225,65 @@ bool ReadFromDatabase(const ara::core::StringView database, ara::core::StringVie
 
 namespace Executable
 {
-	static const ara::core::StringView COMPONENT_CONTEXT(ara::core::StringView("persistency_manager/app"));
-	static volatile std::atomic<bool> stopMain{false};
+	const ara::core::StringView COMPONENT_CONTEXT(ara::core::StringView("persistency_manager/app"));
+	volatile std::atomic<bool> stopMain{false};
 
-	class PersistencyApp
+	PersistencyApp::PersistencyApp(const ara::core::StringView &root_ctx)
 	{
+		std::cout << "[INFO] PersistencyApp constructor called with context: " << root_ctx.data() << std::endl;
+	}
 
-	public:
-		PersistencyApp(const ara::core::StringView &root_ctx)
-		{
-			std::cout << "[INFO] PersistencyApp constructor called with context: " << root_ctx.data() << std::endl;
-		}
+	void PersistencyApp::Init() const
+	{
+		std::cout << "[INFO] Initializing Persistency_manager application" << std::endl;
+	}
 
-		void Init() const
+	void PersistencyApp::Run()
+	{
+		std::uint32_t result = EXIT_FAILURE;
+		std::uint32_t result2 = EXIT_FAILURE;
+		bool firstRun = true;
+		if (firstRun)
 		{
-			std::cout << "[INFO] Initializing Persistency_manager application" << std::endl;
-		}
-
-		void Run()
-		{
-			std::uint32_t result = EXIT_FAILURE;
-			std::uint32_t result2 = EXIT_FAILURE;
-			bool firstRun = true;
-			if (firstRun)
+			firstRun = false;
+			// Write to database
+			result = WriteToDatabase(shortNameDB, "test_key", "Hello This is persistency app");
+			if (result != EXIT_SUCCESS)
 			{
-				firstRun = false;
-				// Write to database
-				result = WriteToDatabase(shortNameDB, "test_key", "Hello This is persistency app");
-				if (result != EXIT_SUCCESS)
-				{
-					std::cerr << "[ERROR] WriteToDatabase failed!" << std::endl;
-					return;
-				}
-
-				// Read from database
-				if (ReadFromDatabase(shortNameDB, "test_key"))
-				{
-					std::cout << "[INFO] ReadFromDatabase: successful" << std::endl;
-				}
-				else
-				{
-					std::cerr << "[ERROR] ReadFromDatabase failed!" << std::endl;
-					return;
-				}
-
-				// Update spare part number
-				result2 = UpdateSparePartNumber(shortNameDB2, "702000381AA");
-				if (result2 != EXIT_SUCCESS)
-				{
-					std::cerr << "[ERROR] UpdateSparePartNumber failed!" << std::endl;
-					return;
-				}
-
-				// Write to file
-				WriteToFile(shortNameF, ara::core::StringView("FileStorageTestFile"), "Hello World", OpenMode::kTruncate);
-				std::cout << "[INFO] WriteToFile completed" << std::endl;
+				std::cerr << "[ERROR] WriteToDatabase failed!" << std::endl;
+				return;
 			}
-		}
-	};
 
-	static void signalHandler(std::int32_t signal)
+			// Read from database
+			if (ReadFromDatabase(shortNameDB, "test_key"))
+			{
+				std::cout << "[INFO] ReadFromDatabase: successful" << std::endl;
+			}
+			else
+			{
+				std::cerr << "[ERROR] ReadFromDatabase failed!" << std::endl;
+				return;
+			}
+
+			// Update spare part number
+			result2 = UpdateSparePartNumber(shortNameDB2, "702000381AA");
+			if (result2 != EXIT_SUCCESS)
+			{
+				std::cerr << "[ERROR] UpdateSparePartNumber failed!" << std::endl;
+				return;
+			}
+
+			// Write to file
+			WriteToFile(shortNameF, ara::core::StringView("FileStorageTestFile"), "Hello World", OpenMode::kTruncate);
+			std::cout << "[INFO] WriteToFile completed" << std::endl;
+		}
+	}
+
+	void signalHandler(std::int32_t signal)
 	{
 		static_cast<void>(signal);
 		std::cout << "[INFO] Received signal, shutting down..." << std::endl;
 		Executable::stopMain = true;
 	}
+
 } // namespace Executable
-
-int main(int argc, char *argv[])
-{
-
-	std::ignore = argc;
-	std::ignore = argv;
-
-	// Initialize adaptive AUTOSAR middleware components
-	ara::core::Result<void> rt{ara::core::Initialize()};
-	if (rt.HasValue() == false)
-	{
-		std::cerr << "[ERROR] Failed to initialize AUTOSAR middleware" << std::endl;
-		ara::core::ErrorCode ec{rt.Error()};
-		return EXIT_FAILURE;
-	}
-
-	// Register signal handlers
-	auto signal_ret = signal(SIGINT, &Executable::signalHandler);
-	if (signal_ret == SIG_ERR)
-	{
-		std::cerr << "[ERROR] Failed to register SIGINT handler" << std::endl;
-		return EXIT_FAILURE;
-	}
-	signal_ret = signal(SIGTERM, &Executable::signalHandler);
-	if (signal_ret == SIG_ERR)
-	{
-		std::cerr << "[ERROR] Failed to register SIGINT Two handler" << std::endl;
-		return EXIT_FAILURE;
-	}
-
-	Executable::PersistencyApp persistencyApp(Executable::COMPONENT_CONTEXT);
-	persistencyApp.Init();
-
-	// Report running state
-	ara::exec::ExecutionClient exec_client;
-	auto ret = exec_client.ReportExecutionState(ara::exec::ExecutionState::kRunning);
-	if (!ret)
-	{
-		std::cerr << "[ERROR] Failed to report running state" << std::endl;
-		ara::core::Deinitialize();
-		return EXIT_FAILURE;
-	}
-
-	// Main loop
-	while (Executable::stopMain == false)
-	{
-		persistencyApp.Run();
-		std::this_thread::sleep_for(std::chrono::seconds(200)); // Using 1 second interval for simplicity
-	}
-
-	// Cleanup
-	std::cout << "[INFO] Application shutting down" << std::endl;
-	auto deinit_ret = ara::core::Deinitialize();
-	if (deinit_ret.HasValue() == false)
-	{
-		std::cerr << "[ERROR] Failed to Deinitialize" << std::endl;
-		return EXIT_FAILURE;
-	}
-
-	return EXIT_SUCCESS;
-}
