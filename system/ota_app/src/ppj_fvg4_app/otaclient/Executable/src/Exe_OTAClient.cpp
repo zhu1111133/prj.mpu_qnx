@@ -66,9 +66,6 @@
 /* generated: 2026-03-03 16:17:49 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
 
-// PRQA S 1509 EOF
-// 1509 # 'main' has external linkage and multiple definitions across the project.
-
 namespace Executable
 {
 extern "C" {
@@ -129,7 +126,7 @@ using bosch::bsw::UInt32;
 // PRQA S 1510 ++ // Auto-added QAC suppression
 // PRQA S 2427 ++ // Auto-added QAC suppression
 // PRQA S 1509 ++ // Auto-added QAC suppression
-int main(int argc, char* argv[])
+int main(int argc, char* argv[]) // PRQA S 1509 ++ // Auto-added QAC suppression
 {
     try {
         bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("Main");
