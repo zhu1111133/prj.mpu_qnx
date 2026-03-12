@@ -110,6 +110,27 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
         else if (SID_REQ_DOWNLOAD_34 == sid) {
             //XBE3SZH - 20251028
             //need implement 34 service condition check here
+            const std::string ucmDirPath = "/ota/bsw/ucm";
+            const std::string updateZipPath = "/ota/bsw/update.zip";
+
+            std::string rmDirCmd = "rm -rf " + ucmDirPath;
+            int dirRet = system(rmDirCmd.c_str());
+            if (dirRet == 0) {
+                Log_Debug(m_paraRef.log) << "[OTA] Deleted directory via system cmd: " << ucmDirPath;
+            } else {
+                int exitCode = WEXITSTATUS(dirRet);
+                Log_Warn(m_paraRef.log) << "[OTA] Failed to delete dir (cmd exit code: " << exitCode << "): " << ucmDirPath;
+            }
+
+            std::string rmFileCmd = "rm -f " + updateZipPath;
+            int fileRet = system(rmFileCmd.c_str());
+            if (fileRet == 0) {
+                Log_Debug(m_paraRef.log) << "[OTA] Deleted file via system cmd: " << updateZipPath;
+            } else {
+                int exitCode = WEXITSTATUS(fileRet);
+                Log_Warn(m_paraRef.log) << "[OTA] Failed to delete file (cmd exit code: " << exitCode << "): " << updateZipPath;
+            }
+
             up_or_down = SID_REQ_DOWNLOAD_34;
             Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request download - 34";
             if (reqData.size() < SID_34_MINIUM_DATA_LENGTH - 1) {
