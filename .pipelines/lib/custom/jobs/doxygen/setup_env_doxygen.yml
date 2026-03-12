@@ -4,10 +4,8 @@
 # authorization is prohibited. Offenders will be held liable for the
 # payment of damages. All rights reserved in the event of the grant of
 # a patent, utility model or design.
-parameters:
-- name: VARIANT
-  type: object
 
+#=================================================================================
 steps:
   - template: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
 
@@ -16,5 +14,5 @@ steps:
 # This is just work around solution, gtest_rabbit pacakge must be fixed to build with GHS ARM 2023.1.4
   - bash: |
       set -eo pipefail
-      conan install . -pr:h tools/conan/profiles/doxygen_${{ parameters.VARIANT }} --build=missing
+      conan install . -pr:h tools/conan/profiles/doxygen_ppj_fvg4 --build=missing
     displayName: Temporarily fixing conan install for GHS arm doxygen
