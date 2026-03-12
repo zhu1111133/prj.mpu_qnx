@@ -91,7 +91,7 @@ Check System Partition
     Should Contain  ${mount}    /userdata type qnx6
     ${devhd0}=    Run Command    ls -l /dev/hd0*
     Log To File And Console    ${devhd0}
-    Should Contain X Times    ${devhd0}    /dev/hd0.    27
+    Should Contain X Times    ${devhd0}    /dev/hd0.    29
     [Teardown]    simple_ssh.Close Connection
 
 Check Pinmux Configuration
