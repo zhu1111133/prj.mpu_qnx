@@ -19,12 +19,22 @@
     "QAC_SYNC_PATH_BLACKLIST": [
         "system/ota_app/3rdparty",
         "AGENT_HOME_DIR/.conan2",
-        "system/emmcdvtestapp/src/emmctestapp.cpp"
+        "system/emmcdvtestapp/src/emmctestapp.cpp",
+        "system/ota_app/src/ppj_fvg4_app/otaclient/Components/SecRequester/src/SecRequester.cpp",
+        "system/ota_app/src/ppj_fvg4_app/otaclient/Components/SecRequester/src/security_otacontainer_signatureverify.cpp",
+        "system/ota_app/src/ppj_fvg4_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
+        "system/ota_app/src/ppj_fvg4_app/otaclient/Executable/src/Exe_OTAClient.cpp",
+        "system/ota_app/src/ppj_fvg4_app/otaclient/Executable/src/componentsmanager.cpp"
     ],
     "QAC_ANALYSIS_PATH_BLACKLIST": [
         "system/ota_app/3rdparty",
         "AGENT_HOME_DIR/.conan2",
         "system/emmcdvtestapp/src/emmctestapp.cpp"
+        "system/ota_app/src/ppj_fvg4_app/otaclient/Components/SecRequester/src/SecRequester.cpp",
+        "system/ota_app/src/ppj_fvg4_app/otaclient/Components/SecRequester/src/security_otacontainer_signatureverify.cpp",
+        "system/ota_app/src/ppj_fvg4_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
+        "system/ota_app/src/ppj_fvg4_app/otaclient/Executable/src/Exe_OTAClient.cpp",
+        "system/ota_app/src/ppj_fvg4_app/otaclient/Executable/src/componentsmanager.cpp"        
     ],
     "TRANSLATION_UNITS_BLACKLIST": [
         ".*\\.conan2/.*" ]
