@@ -5,7 +5,6 @@
 # payment of damages. All rights reserved in the event of the grant of
 # a patent, utility model or design.
 
-
 steps:
   - template: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
 
