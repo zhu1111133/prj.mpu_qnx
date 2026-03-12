@@ -14,6 +14,7 @@
 #include "diag_app_soft_reset.h"
 #include "diag_app_secure_access.h"
 #include "diag_app_reportsupportdtc.h"
+#include "diag_app_communicationcontrol.h"
 #include "diag_app_cleardtc.h"
 
 // QNX logging includes
@@ -580,7 +581,7 @@ namespace Executable
     {
     public:
         // PRQA S 2203,2323,3803 EOF
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx}),mGenericReadDtcUdsServiceAppl(root_ctx),mGenericClearDtcUdsServiceAppl(root_ctx)
+        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx}),mGenericReadDtcUdsServiceAppl(root_ctx),mGenericClearDtcUdsServiceAppl(root_ctx),mGenericComControlDtcUdsServiceAppl(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -594,6 +595,7 @@ namespace Executable
 			mSecurityAccessAppl.Offer();
             mGenericReadDtcUdsServiceAppl.Offer();
             mGenericClearDtcUdsServiceAppl.Offer();
+            mGenericComControlDtcUdsServiceAppl.Offer();
             printf("[INFO] Service offered\n");
         }
 
@@ -608,6 +610,7 @@ namespace Executable
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
         diagapp::GenericReadDtcUdsServiceAppl mGenericReadDtcUdsServiceAppl;
         diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
+        diagapp::GenericComControlDtcUdsServiceAppl mGenericComControlDtcUdsServiceAppl;
     };
 
     static void signalHandler(std::int32_t signal)
