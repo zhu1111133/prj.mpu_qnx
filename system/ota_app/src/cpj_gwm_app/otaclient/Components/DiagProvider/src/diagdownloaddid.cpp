@@ -481,6 +481,7 @@ case DID_SW_VERSION_gwm: {
                 const Bool rebooted = OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false);
                 if (!rebooted) {
                     if (data.size() > 5) {
+                        data[4] = 0x02; // make status "installing"
                         data[5] = 0x62;
                     }
                     OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, true);
