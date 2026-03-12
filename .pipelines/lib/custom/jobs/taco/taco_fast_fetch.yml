@@ -81,6 +81,6 @@ steps:
     env:
       TACO_GIT_BRANCH: $(source_branch)
       TACO_GIT_COMMIT: $(source_commit)
-      TACO_RELEASE_CONTEXT: $(source_branch)
+      TACO_RELEASE_CONTEXT: $(source_reference)
       LOGIN_USER: $(technical-user-name)
       ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)

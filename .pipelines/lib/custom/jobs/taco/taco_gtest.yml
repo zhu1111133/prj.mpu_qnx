@@ -33,7 +33,7 @@ steps:
       conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.VARIANT.taco.gtest.preset }} --build=missing
       cmake --preset ${{parameters.VARIANT.taco.gtest.preset}}
       cmake --build --preset ${{ parameters.VARIANT.taco.gtest.preset }} --target ${{ parameters.VARIANT.taco.gtest.target }}
-    displayName: Build and run unittest for ${{ parameters.VARIANT.name }}
+    displayName: Build unittest for ${{ parameters.VARIANT.name }}
     target: ${{ parameters.VARIANT.taco.docker_image }}
 
   - bash: |
@@ -59,4 +59,4 @@ steps:
     env:
       TACO_GIT_BRANCH: $(source_branch)
       TACO_GIT_COMMIT: $(source_commit)
-      TACO_RELEASE_CONTEXT: $(source_branch)
+      TACO_RELEASE_CONTEXT: $(source_reference)
