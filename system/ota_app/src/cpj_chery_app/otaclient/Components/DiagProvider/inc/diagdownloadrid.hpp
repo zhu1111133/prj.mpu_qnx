@@ -64,6 +64,9 @@ public:
     ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
     Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) override;
 
+    ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+    RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) override;
+
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "DiagRid"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
