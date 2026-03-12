@@ -38,6 +38,7 @@ static constexpr UInt16 DID_SUPPLIER_IDENTIFIER = 0xF18A;
 static constexpr UInt16 DID_SERIAL_NUMBER = 0xF18C;
 static constexpr UInt16 DID_VIN_DATA_IDENTIFIER = 0xF190;
 static constexpr UInt16 DID_HASH_VALUE = 0xF162;
+static constexpr UInt16 DID_SIGNATURE_PUB_KEY_STATUS = 0xF160;
 
 // ReadDataByIdentifier
 static constexpr UInt16 DID_SOFTWARE_FINGERPRINT = 0xF184;
