@@ -1763,6 +1763,7 @@ allow_attach devb_sdmmc_hobotj6x_t {
     /reserved
     /userdata
 	/dev/qtd-system
+    /dataset
 };
 allow devb_sdmmc_hobotj6x_t self:ability {
     pathspace
