@@ -19,13 +19,9 @@ import json
 class PackageVersions:
     def __init__(self, conanfile: ConanFile):
         p = os.path.dirname(os.path.abspath(__file__))
-        try:
-            with open(f"{p}/tools/conan/config/conan_versions.json", "r") as json_file:
-                self.version_data = json.load(json_file)
-            self.conanfile = conanfile
-        except FileNotFoundError:
-            print("Please checkout latest submodule or copy conan_versions.json manually to the package directory")
-            raise FileNotFoundError
+        with open(f"{p}/tools/conan/config/conan_versions.json", "r") as json_file:
+            self.version_data = json.load(json_file)
+        self.conanfile = conanfile
     
     def _get_package_ref(self, pkg: str):
         pkgVersion = self.version_data['versions'][pkg]
@@ -99,6 +95,10 @@ class Mpc4MpuConanfile(ConanFile):
                 self.pkg_versions.requires("ppj_fvg4_app_1b")
                 self.pkg_versions.requires("ppj_fvg4_app_2b")
                 self.pkg_versions.requires("ppj_fvg4_sbl")
+                self.pkg_versions.requires("ppj_fvg4_app_1bb_b2")
+                self.pkg_versions.requires("ppj_fvg4_app_2bb_b2")
+                self.pkg_versions.requires("ppj_fvg4_app_2bb_b1_svc")
+                self.pkg_versions.requires("ppj_fvg4_app_2bb_b2_svc")
     
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
@@ -136,15 +136,32 @@ class Mpc4MpuConanfile(ConanFile):
 
 
             ### MCU bin integration ###
-            app_1b_mcu_bin_path = self.dependencies["ppj_fvg4_app_1b"].package_folder
-            app_2b_mcu_bin_path = self.dependencies["ppj_fvg4_app_2b"].package_folder
-            sbl_mcu_bin_path = self.dependencies["ppj_fvg4_sbl"].package_folder
+            # integrate MCU binaries
+            customer = self.conf.get("user.mpc4_mpu:customer", "")
+            if customer == "ppj_fvg4":
+                app_1b_mcu_bin_path = self.dependencies["ppj_fvg4_app_1b"].package_folder
+                app_2b_mcu_bin_path = self.dependencies["ppj_fvg4_app_2b"].package_folder
+                sbl_mcu_bin_path = self.dependencies["ppj_fvg4_sbl"].package_folder
+                app_1bb_b2_bin_path = self.dependencies["ppj_fvg4_app_1bb_b2"].package_folder
+                app_2bb_b2_bin_path = self.dependencies["ppj_fvg4_app_2bb_b2"].package_folder
+                app_2bb_b1_svc_bin_path = self.dependencies["ppj_fvg4_app_2bb_b1_svc"].package_folder
+                app_2bb_b2_svc_bin_path = self.dependencies["ppj_fvg4_app_2bb_b2_svc"].package_folder
+
             with open("mcu_bin_setup.sh", "w") as f:
                 f.write(f"#!/bin/bash\n")
-                f.write(f"# MCU binary integration setup\n")
-                f.write(f"export APP_1B_MCU_BIN_PATH=\"{app_1b_mcu_bin_path}\"\n")
-                f.write(f"export APP_2B_MCU_BIN_PATH=\"{app_2b_mcu_bin_path}\"\n")
-                f.write(f"export SBL_MCU_BIN_PATH=\"{sbl_mcu_bin_path}\"\n")
+                if customer == "ppj_fvg4":
+                    f.write(f"# Take MCU binaries from following Conan packages:\n")
+                    f.write(f"export CONSUME_MCU_BINS_FROM_CONAN=\"True\"\n")
+                    f.write(f"export APP_1B_MCU_BIN_PATH=\"{app_1b_mcu_bin_path}\"\n")
+                    f.write(f"export APP_2B_MCU_BIN_PATH=\"{app_2b_mcu_bin_path}\"\n")
+                    f.write(f"export SBL_MCU_BIN_PATH=\"{sbl_mcu_bin_path}\"\n")
+                    f.write(f"export APP_1BB_B2_MCU_BIN_PATH=\"{app_1bb_b2_bin_path}\"\n")
+                    f.write(f"export APP_2BB_B2_MCU_BIN_PATH=\"{app_2bb_b2_bin_path}\"\n")
+                    f.write(f"export APP_2BB_B1_SVC_MCU_BIN_PATH=\"{app_2bb_b1_svc_bin_path}\"\n")
+                    f.write(f"export APP_2BB_B2_SVC_MCU_BIN_PATH=\"{app_2bb_b2_svc_bin_path}\"\n")
+                else:
+                    f.write(f"# Take MCU binaries from repository\n")
+                    f.write(f"export CONSUME_MCU_BINS_FROM_CONAN=\"False\"\n")
 
         # rabit toolchain quality builds
         else:
