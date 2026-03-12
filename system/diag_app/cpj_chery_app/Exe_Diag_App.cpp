@@ -14,6 +14,8 @@
 #include "diag_app_secure_access.h"
 #include "diag_app_routine_control.h"
 #include "diag_app_read_write_did.h"
+#include "diag_app_reportsupportdtc.h"
+#include "diag_app_cleardtc.h"
 
 // QNX logging includes
 #include <sys/slog.h>
@@ -102,7 +104,9 @@ namespace Executable
             mEcuResetHandlerHard(root_ctx),
             mSecurityAccessAppl(ara::core::String{root_ctx}),
             mSecurityAccessProg(ara::core::String{root_ctx}),
-            mDiag_RoutineControl_0203(root_ctx)
+            mDiag_RoutineControl_0203(root_ctx),
+            mGenericReadDtcUdsServiceAppl(root_ctx),
+            mGenericClearDtcUdsServiceAppl(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -115,6 +119,8 @@ namespace Executable
             mSecurityAccessAppl.Offer();
             mSecurityAccessProg.Offer();
             mDiag_RoutineControl_0203.Offer();
+            mGenericReadDtcUdsServiceAppl.Offer();
+            mGenericClearDtcUdsServiceAppl.Offer();
 
             auto VehicleManufacturerCalibPNPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleManufacturerCalibPN_F031_Data"));
             m_diagCustomerDidVector.push_back(std::move(VehicleManufacturerCalibPNPtr));
@@ -176,6 +182,8 @@ namespace Executable
         ara::diag::swc1::SecurityAccessProg mSecurityAccessProg;
         diagapp::Diag_RoutineControl_0203 mDiag_RoutineControl_0203;
         std::vector<diagapp::DiagCustomerDid::Ptr> m_diagCustomerDidVector{};
+        diagapp::GenericReadDtcUdsServiceAppl mGenericReadDtcUdsServiceAppl;
+        diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
     };
 
     static void signalHandler(std::int32_t signal)
