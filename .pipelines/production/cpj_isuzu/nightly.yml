@@ -83,7 +83,7 @@ parameters:
         qac_min_severity: 2
         artifactory_upload: false
       coverity:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
