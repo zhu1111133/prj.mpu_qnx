@@ -160,7 +160,65 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
+    case RID_FILE_MD5_VALIDATION: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() File MD5 validation";
+        
+        RID_FF11_FileMD5ValidationStartAck fileMD5Validation{};
+        Vector<UInt8> data{fileMD5Validation.getPayload()};
+
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() File MD5 validation end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
+    case RID_UPDATE_PRECONDITION_CHECK: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Update Precondition Check";
+        
+        RID_0203_PreConditionCheckStartAck updatePreconditionCheck{};
+        Vector<UInt8> data{updatePreconditionCheck.getPayload()};
+
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Update Precondition Check end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
+    case RID_DIGITAL_SIGNATURE: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Digital Signature";
+        
+        RID_0204_DigitalSignatureStartAck digitalSignature{};
+        Vector<UInt8> data{digitalSignature.getPayload()};
+
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Digital Signature Check";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
+    case RID_ENCRYPTION_FACTOR_DISTRIBUTION: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Encryption Factor Distribution";
+        
+        RID_FF15_EncryptionFactorDistributionStartAck encryptionFactorDistribution{};
+        Vector<UInt8> data{encryptionFactorDistribution.getPayload()};
+
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Encryption Factor Distribution end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
     default: {
+        Log_Error(m_paraRef.log) << "[DiagDownloadRid] Unsupported RID: " << std::hex << routineId;
+        promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
         break;
     }
     }

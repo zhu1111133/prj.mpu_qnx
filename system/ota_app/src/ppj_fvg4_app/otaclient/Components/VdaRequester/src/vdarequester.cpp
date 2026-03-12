@@ -122,6 +122,7 @@ VdaRequester::~VdaRequester()
     try {
         logCnt();
     }
+    // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
     }

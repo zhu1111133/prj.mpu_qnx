@@ -210,7 +210,6 @@ void DiagDownloadHandler::diagRequestingtoDownloadRes(const Message& msg)
 void DiagDownloadHandler::diagRequestingtoTransferFileRes(Message& msg)
 {
     STUB;
-    UInt16 servicemode = 0;
     UDS_38_RequestingtoTransferFileAck udsRequestingtoTransferFileAck{};
 
     if (!msg.isError()) {
