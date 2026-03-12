@@ -59,8 +59,8 @@ class J6BSDKConanfile(ConanFile):
         conan_package_dst_folder = os.path.join(self.package_folder, "conan/conan_profiles")
         copy(self, "*", 
              dst=conan_package_dst_folder, 
-             src=os.path.join(os.getcwd(), "conan_profiles"))
-        conan_cache_profiles = os.path.join(os.environ.get("CONAN_HOME"), "profiles")
+             src=os.path.join(os.getcwd(), "..", "conan_profiles"))
+        conan_cache_profiles = os.path.expanduser(os.path.join(os.environ.get("CONAN_HOME"), "profiles"))
         copy(self, "gcc-8-linux-x86_64", 
              dst=conan_package_dst_folder, 
              src=conan_cache_profiles)

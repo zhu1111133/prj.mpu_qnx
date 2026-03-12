@@ -46,8 +46,8 @@ class J6BSDKConanfile(ConanFile):
         self.copy("make_sdk_package.sh", dst="conan", src=".")
         #copy used profiles
         conan_package_dst_folder = "conan/conan_profiles"
-        self.copy("*", dst=conan_package_dst_folder, src="conan_profiles")
-        conan_cache_profiles = os.path.join(os.environ.get("CONAN_USER_HOME"), ".conan/profiles")
+        self.copy("*", dst=conan_package_dst_folder, src="../conan_profiles")
+        conan_cache_profiles = os.path.expanduser(os.path.join(os.environ.get("CONAN_USER_HOME"), ".conan/profiles"))
         self.copy("gcc-8-linux-x86_64", dst=conan_package_dst_folder, src=conan_cache_profiles)
         self.copy("neutrino_armv8_qcc122", dst=conan_package_dst_folder, src=conan_cache_profiles)
 
