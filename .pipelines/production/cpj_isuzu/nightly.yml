@@ -109,7 +109,7 @@ parameters:
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/doxygen/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
