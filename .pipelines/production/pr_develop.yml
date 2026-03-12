@@ -147,6 +147,7 @@ parameters:
           target: mpc4_mcu_app_all_unit_tests
         fast:
           enabled: true
+          pr: true
           ctConfPaths: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:699befb4ead4b6ba8f3e6095:remote:latest
           ciParams:
             COMPONENT: int_smoke
