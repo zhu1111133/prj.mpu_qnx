@@ -38,6 +38,7 @@ EcuResetSoftResetHandler::~EcuResetSoftResetHandler()
  
 }
 
+//PRQA S 2008 EOF
 ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
     std::ignore = enable;
@@ -53,17 +54,14 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
   
-     std::cout << "[INFO] EcuResetSoftResetHandler::RequestReset called, resetType: "
+    std::cout << "[INFO] EcuResetSoftResetHandler::RequestReset called, resetType: "
               << static_cast<uint32_t>(resetType) << ", id: ";
 
-  
     std::ignore = id;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
 
     ara::core::Promise<void, ara::core::ErrorCode> promise;
-    
-
       
     // UDS ECU Reset request (SID + subfunction)
     std::vector<uint8_t> request_msg;
