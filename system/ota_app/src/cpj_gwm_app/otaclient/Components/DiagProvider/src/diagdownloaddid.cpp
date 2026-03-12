@@ -26,9 +26,15 @@
 #include <memory>
 #include <cctype>
 #include <iomanip>
+#include <filesystem>
 #include <fstream>
 #include <sys/stat.h>
 #include "didmessage.hpp"
+
+// PRQA S 5003, 2442 EOF
+// PRQA S 2442, 5003 EOF
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
 #ifdef __cplusplus
 extern "C" {
@@ -225,14 +231,21 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
     Log_Info(m_paraRef.log) << "[DiagDownloadDid] Final SW version (size=" << data.size() << "): " << data;
 }
 
-static bool execCpCmd(const std::string& src, const std::string& dst) {
-    std::string cmd = "cp " + src + " " + dst;
-    int ret = system(cmd.c_str());
-    // if (ret != 0) Log_Error(m_paraRef.log) << "cp failed: " << src << " -> " << dst;
-    return ret == 0;
+bool execCpCmd(const std::string& src, const std::string& dst) {
+    //std::string cmd = "cp " + src + " " + dst;
+    //int ret = system(cmd.c_str());
+    //// if (ret != 0) Log_Error(m_paraRef.log) << "cp failed: " << src << " -> " << dst;
+    //return ret == 0;
+    
+    // avoid use of system() for better security and reliability, 
+    // use std::filesystem instead (C++17)
+    std::error_code ec;
+    const bool ok = std::filesystem::copy_file(src, dst, std::filesystem::copy_options::overwrite_existing, ec);
+    // if (!ok) Log_Error(m_paraRef.log) << "copy failed: " << src << " -> " << dst << ", ec=" << ec.message();
+    return ok && !ec;
 }
 
-static UInt32 getFileSize(const std::string& filePath) {
+UInt32 getFileSize(const std::string& filePath) {
     struct stat st;
     if (stat(filePath.c_str(), &st) != 0) {
         // Log_Error(m_paraRef.log) << "get size failed: " << filePath;
@@ -327,54 +340,58 @@ case DID_SW_VERSION_gwm: {
     Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: " << strData;
     Vector<UInt8> customData{};
     customData.push_back(0x02);
-    customData.insert(customData.end(), std::begin(fixedHeader), std::end(fixedHeader));
+    customData.insert(customData.cend(), std::begin(fixedHeader), std::end(fixedHeader));
     //Node Address
     for (int i = 0; i < 9; ++i) {
-        customData.push_back('0');
+        customData.push_back(static_cast<UInt8>('0'));
     }
     //SWID
-    const char* swid = "S019A04XKN71-FW";
-    for (int i = 0; i < 15; ++i) {
-        customData.push_back(swid[i]);
+    constexpr char swid[] = "S019A04XKN71-FW";
+    for (size_t i = 0; i < (sizeof(swid) - 1U); ++i) {
+        const unsigned char swidChar = static_cast<unsigned char>(swid[i]);
+        customData.push_back(static_cast<UInt8>(swidChar));
     }
     customData.push_back(0x2F);
     customData.push_back(0x2F);
     // Tool Version 
     for (int i = 0; i < 8; ++i) {
-        customData.push_back('0');
+        customData.push_back(static_cast<UInt8>('0'));
     }
     // SW Version
     if (strData.length() == 15) {
-        for (char c : strData) {
-            customData.push_back(static_cast<UInt8>(c));
+        for (const char c : strData) {
+            const unsigned char dataChar = static_cast<unsigned char>(c);
+            customData.push_back(static_cast<UInt8>(dataChar));
         }
     }
     // Stop
     customData.push_back(0x2F);
     customData.push_back(0x2A);
-    customData.insert(customData.end(), std::begin(fixedHeader), std::end(fixedHeader));
+    customData.insert(customData.cend(), std::begin(fixedHeader), std::end(fixedHeader));
     // NodeAddress
     for (int i = 0; i < 9; ++i) {
-        customData.push_back('0');
+        customData.push_back(static_cast<UInt8>('0'));
     }
     // SWID
-    for (int i = 0; i < 15; ++i) {
-        customData.push_back(swid[i]);
+    for (size_t i = 0; i < (sizeof(swid) - 1U); ++i) {
+        const unsigned char swidChar = static_cast<unsigned char>(swid[i]);
+        customData.push_back(static_cast<UInt8>(swidChar));
     }
     // End
     customData.push_back(0x2F);
     customData.push_back(0x2F);
     // Tool Version
     for (int i = 0; i < 8; ++i) {
-        customData.push_back('0');
+        customData.push_back(static_cast<UInt8>('0'));
     }
     // SW Version 
-    const char* strData1 = "GWM_BL01V4";
-    for (int i = 0; i < 10; ++i) {
-        customData.push_back(strData1[i]);
+    constexpr char strData1[] = "GWM_BL01V4";
+    for (size_t i = 0; i < (sizeof(strData1) - 1U); ++i) {
+        const unsigned char dataChar = static_cast<unsigned char>(strData1[i]);
+        customData.push_back(static_cast<UInt8>(dataChar));
     }
     for (int i = 0; i < 5; ++i) {
-        customData.push_back(0x20);
+        customData.push_back(static_cast<UInt8>(0x20));
     }
     customData.push_back(0x2F);
     customData.push_back(0x2A);
@@ -453,7 +470,7 @@ case DID_SW_VERSION_gwm: {
             Log_Info(m_paraRef.log) << "[DiagDownloadDid] now actually progress is " << static_cast<int>(progressValue) << "%.";
             Log_Info(m_paraRef.log) << "[DiagDownloadDid] get Data is : " << toString(data);
 
-            auto triggerReboot = [this]() {
+            const auto triggerReboot = [this]() {
                 if (m_providerPtr) {
                     m_providerPtr->requestSystemReboot();
                     //OtaPersistence::setRebootAfterActivateFlag(m_paraRef.persistence, true);
@@ -515,15 +532,17 @@ case DID_SW_VERSION_gwm: {
                 for (int i = 0; i < 9; ++i) {
                     data.push_back('0');
                 }
-                const char* partNumber = "3609104XKN71A";
-                for (int i = 0; i < 13; ++i) {
-                    data.push_back(partNumber[i]);
+                constexpr char partNumber[] = "3609104XKN71A";
+                for (size_t i = 0; i < (sizeof(partNumber) - 1U); ++i) {
+                    const unsigned char partChar = static_cast<unsigned char>(partNumber[i]);
+                    data.push_back(static_cast<UInt8>(partChar));
                 }
                 data.push_back(0x2F);
                 data.push_back(0x2F);
-                const char* serialNumber = "260306FFFF";
-                for (int i = 0; i < 10; ++i) {
-                    data.push_back(serialNumber[i]);
+                constexpr char serialNumber[] = "260306FFFF";
+                for (size_t i = 0; i < (sizeof(serialNumber) - 1U); ++i) {
+                    const unsigned char serialChar = static_cast<unsigned char>(serialNumber[i]);
+                    data.push_back(static_cast<UInt8>(serialChar));
                 }
                 data.push_back(0x2F);
                 data.push_back(0x2A);
@@ -558,11 +577,11 @@ case DID_SW_VERSION_gwm: {
                 Log_Info(m_paraRef.log) << "Start() DID_LOGFILE_INFORMATION 1";
 
                 Vector<SingleLogFileInfo> logFiles = {
-                    // otaclient.log: 151KB=154624字节
+                    // otaclient.log:151KB=154624 bytes
                     {0x2A2F, 0x00000000,0, "otaclien.log", 0x2F2A},
-                    // pkg_manager.log: 30KB=30720字节
+                    // pkg_manager.log:30KB=30720 bytes
                     {0x2A2F, 0x00010000,0, "pkg_manage.log", 0x2F2A},
-                    // vpkg_manager.log: 34KB=34816字节
+                    // vpkg_manager.log:34KB=34816 bytes
                     {0x2A2F, 0x00020000,0, "vpkg_manage.log", 0x2F2A}
                 };
                 Vector<std::string> log1Paths = {
@@ -582,7 +601,7 @@ case DID_SW_VERSION_gwm: {
                 }
                 DID_F1BB_SwVersionReadingAck logAck(std::move(logFiles));
                 data = logAck.getPayload();
-                Log_Info(m_paraRef.log) << "data.size"<<data.size();;
+                Log_Info(m_paraRef.log) << "data.size" << data.size();
                 operationOutput.responseData.assign(data.begin(), data.end());
                 promise.set_value(operationOutput);
                 Log_Trace(m_paraRef.log) << toString(data);
@@ -709,7 +728,7 @@ Bool DiagDownloadDid::JudgeFingerPrintF0FFWriteData(UInt8 month,
         return false;
     }
 
-    auto allBytesAreFF = [this](const Vector<UInt8>& dataField, const char* fieldName) {
+    const auto allBytesAreFF = [this](const Vector<UInt8>& dataField, const char* fieldName) {
         for (const auto item : dataField) {
             if (item != 0xFF) {
                 Log_Error(m_paraRef.log) << "Fingerprint F0FF " << fieldName << " is illegal!";

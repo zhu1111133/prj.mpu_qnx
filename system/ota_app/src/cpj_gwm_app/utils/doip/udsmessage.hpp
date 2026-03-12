@@ -239,8 +239,8 @@ protected:
         bRet = bRet && getValue(dataForamtId);
         bRet = bRet && getValue(addressAndLengthForamtId);
         //Based on the addressAndLengthForamtId to parse the address and length
-        UInt8 lenBytes = (addressAndLengthForamtId >> 4) & 0x0F;
-        UInt8 addrBytes = addressAndLengthForamtId & 0x0F;
+        const UInt8 lenBytes = static_cast<UInt8>((addressAndLengthForamtId >> 4U) & 0x0FU);
+        const UInt8 addrBytes = static_cast<UInt8>(addressAndLengthForamtId & 0x0FU);
         bRet = bRet && getValue(memoryAddress,addrBytes);
         bRet = bRet && getValue(memorySize,lenBytes);
         bRet = bRet && convertFileSize(fileSize, memorySize);
@@ -283,8 +283,9 @@ private:
         /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
         UInt8* const dest = reinterpret_cast<UInt8*>(&output);
         /* PRQA S 4297 EOF #RB_DEVIATION_PJ-W3_qacpp_4297 */
-        for (UInt8 i = 0; i < data.size(); i++) {
-            dest[data.size() - 1 - i] = data[i];  // MSB
+        const size_t dataSize = data.size();
+        for (size_t i = 0; i < dataSize; ++i) {
+            dest[dataSize - 1U - i] = data[i];  // MSB
         }
         return true;
     }
@@ -581,10 +582,10 @@ public:
         std::ignore = setValue(m_sid);
         std::ignore = setValue(m_lengthFormatIdentifier);
         Vector<UInt8> blockLengthBytes;
-        // 按m字节截取maxBlockLength的高位字节（MSB在前）
+        // Extract the high-order bytes of maxBlockLength using m bytes (MSB first)
         for (size_t i = 0; i < m_blockLengthBytes; i++) {
-            size_t shift = 8 * (m_blockLengthBytes - 1 - i);
-            UInt8 byteVal = static_cast<UInt8>((m_maxNumberOfBlockLength >> shift) & 0xFF);
+            const size_t shift = 8 * (m_blockLengthBytes - 1 - i);
+            const UInt8 byteVal = static_cast<UInt8>((m_maxNumberOfBlockLength >> shift) & 0xFFU);
             blockLengthBytes.push_back(byteVal);
         }
         std::ignore = setValue(blockLengthBytes);
@@ -597,8 +598,8 @@ public:
         std::ignore = setValue(m_lengthFormatIdentifier);
         Vector<UInt8> blockLengthBytes;
         for (size_t i = 0; i < m_blockLengthBytes; i++) {
-            size_t shift = 8 * (m_blockLengthBytes - 1 - i);
-            UInt8 byteVal = static_cast<UInt8>((m_maxNumberOfBlockLength >> shift) & 0xFF);
+            const size_t shift = 8 * (m_blockLengthBytes - 1 - i);
+            const UInt8 byteVal = static_cast<UInt8>((m_maxNumberOfBlockLength >> shift) & 0xFFU);
             blockLengthBytes.push_back(byteVal);
         }
         std::ignore = setValue(blockLengthBytes);
@@ -630,7 +631,7 @@ public:
         }
         
         m_maxNumberOfBlockLength = 0;
-        for (UInt8 byteVal : blockLengthBytes) {
+        for (const UInt8 byteVal : blockLengthBytes) {
             m_maxNumberOfBlockLength = (m_maxNumberOfBlockLength << 8) | byteVal;
         }
         return true;
@@ -641,9 +642,9 @@ public:
 
 public:
 
-    UInt8 m_lengthFormatIdentifier{0};    // 2：LengthFormatIdentifier
-    UInt64 m_maxNumberOfBlockLength{0};   // 最大块长度数值
-    size_t m_blockLengthBytes{0};         // m：MaxNumberOfBlockLength的字节数
+    UInt8 m_lengthFormatIdentifier{0};    // 2:LengthFormatIdentifier
+    UInt64 m_maxNumberOfBlockLength{0};
+    size_t m_blockLengthBytes{0};         // m:MaxNumberOfBlockLength byte nums.
 };
 
 class UDS_38_RequestingtoTransferFileAck : public UDSMessage
