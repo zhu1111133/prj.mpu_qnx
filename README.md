@@ -120,7 +120,13 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_partition_hr0.
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_qnx_basic_configuration_hr0.6.0_v2.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_temp_mcu_predelivery_hr0.6.0_v2.patch
 ```
+## PDM patches
+PDM patches were provided in this PR:<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/736
 
+```sh
+git apply --directory=chipcode/j6b_sdk chipcode/j6b_sdk/boschadpter/packages/emmcdvtestapp/patches/supplier_memory_changes.patch --whitespace=nowarn
+```
 ## ota patches
 ota patches were provided in this PR:<br>
 https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/pull/139
@@ -215,12 +221,6 @@ Compile in devcontainer and build SW from root
 ./build.sh -P cpj_byd
 ```
 
-#### cpj_ghac variant
-Compile in devcontainer and build SW from root
-
-```sh
-./build.sh -P cpj_ghac
-```
 
 #### cpj_chery variant
 Compile in devcontainer and build SW from root

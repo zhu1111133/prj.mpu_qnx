@@ -5,17 +5,45 @@
 
 The following chapter describes all requirements for `memory allocation`.
 
-.. req-sw:: Memory Allocation XXX.
+.. req-sw:: Reserved memory allocation
    :id: REQ_SW_QNXBSP_MEM_01
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: draft
-   :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
+   :da_status: Submitted
+   :da_verification_criteria: start the system and wait 30 seconds; check using:"cat /sys/kernel/debug/ion/heaps/all_heap_info"
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
 
-   1.Memory Allocation XXX.
+	1b-b0:
 
-   2.Memory Allocation XXX.
+   ion_reserved: 256M
+
+   ion_carveout: 224M
+
+   ion_cma: 24M
+
+	2b-b0:
+
+   ion_reserved: 256M
+
+   ion_carveout: 224M
+
+   ion_cma: 24M
+
+	2b-b1-b2:
+
+   ion_reserved: 256M
+
+   ion_carveout: 224M
+
+   ion_cma: 24M
+
+	2bb-svc:
+
+   ion_reserved: 512M
+
+   ion_carveout: 256M
+
+   ion_cma: 256M

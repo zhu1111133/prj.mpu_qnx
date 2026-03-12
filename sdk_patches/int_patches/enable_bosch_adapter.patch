@@ -133,6 +133,8 @@ index 0000000000..616815fcbf
 +
 +source "boschadpter/packages/secmanager/Kconfig"
 +
++source "boschadpter/packages/emmcdvtestapp/Kconfig"
++
 +menu "dbg"
 +
 +config HB_COMP_DBG

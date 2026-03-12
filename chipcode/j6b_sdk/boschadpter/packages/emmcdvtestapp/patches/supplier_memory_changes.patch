@@ -1,0 +1,30 @@
+diff --git a/hardware/minsys-qnx/images/hobot_j6b.build b/hardware/minsys-qnx/images/hobot_j6b.build
+index e421f1983d..f56cbc4326 100755
+--- a/hardware/minsys-qnx/images/hobot_j6b.build
++++ b/hardware/minsys-qnx/images/hobot_j6b.build
+@@ -415,6 +415,7 @@ qnxdriver:x:1001
+ [uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
+ [uid=0 gid=0 perms=0744] /etc/init.d/firewall.sh = ../../../install/etc/init.d/firewall.sh
+ [uid=0 gid=0 perms=0755] /sbin/regmap=../../../install/aarch64le/sbin/regmap
++[uid=0 gid=0 perms=0755] /sbin/emmcdvtestapp=../../../out/debug-qnx-64/build/boschadpter/packages/emmcdvtestapp/_bin_qnx8_aarch64/opt/app/emmcdvtestapp/bin/emmcdvtestapp
+ 
+ # for emmc booting and root fs mount
+ [uid=0 gid=0 type=dir dperms=0755] /boot
+diff --git a/hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc b/hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc
+index 1e9d9ee4c2..d2a5db1163 100644
+--- a/hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc
++++ b/hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc
+@@ -83,6 +83,13 @@ service regmap /sbin/regmap
+     depend service slog
+     depend service secpolpush
+ 
++# Disable the comment to enable the Supplier Memory test for EMMC 
++service emmcdvtestapp /sbin/emmcdvtestapp
++    depend emmc
++    depend service slog
++    depend service mount
++    depend service secpolpush
++
+ service interrupt /system/sbin/interrupt
+     waitfor /dev/irq_router
+     id 1001 1001

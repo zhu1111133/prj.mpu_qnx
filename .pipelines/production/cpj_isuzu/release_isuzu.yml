@@ -29,20 +29,28 @@ variables:
   - group: kafka-credentials
   - template: /.pipelines/vars/global_variables.yml
   - template: /.pipelines/vars/containers.yml
-  - name: artifactory_base_path
-    ${{ if eq(parameters.upload_release, true) }}:
-      value: $(artifactory_dev_base_path)
-    ${{ else }}:
-      value: $(artifactory_temp_base_path)
+
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+
+  repositories:
+    - repository: FASTPipelineTemplates
+      type: githubenterprise
+      name: FASTDX/fast-az-pipelines-templates
+      endpoint: bdc-github
+      ref: refs/heads/feature/taco-inline
 
 parameters:
   - name: sw_release_version
     type: string
     default: 'FVG4_2503'
-
-  - name: upload_release
-    type: boolean
-    default: false
   
   - name: VARIANTS
     displayName: Stage Configuration of Variants
@@ -55,27 +63,32 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
         qac_variants: ["cpj_isuzu_CPP"]
-        splunk_upload: false
+        splunk_upload: true
         splunk_variant: "cpj_isuzu"
-        splunk_oem: "Customer"
+        splunk_oem: "Platform"
         artifactory_upload: false
       coverity:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
-        splunk_upload: false
+        splunk_upload: true
+        splunk_variant: "cpj_isuzu"
+        splunk_oem: "Platform"
         artifactory_upload: false
       compiler_warnings:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
+        splunk_upload: true
+        splunk_variant: "cpj_isuzu"
+        splunk_oem: "Platform"
         artifactory_upload: false
       doxygen:
         enabled: false
@@ -87,67 +100,84 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
-        coverage_variants: ["dummy"]
-        splunk_coverage_variants: ["dummy"]
-        splunk_upload: false
+        coverage_variants: ["coco_gcc_cpj_isuzu"]
+        splunk_coverage_variants: ["coco_gcc_cpj_isuzu"]
+        splunk_upload: true
+        splunk_variant: "cpj_isuzu"
+        splunk_oem: "Platform"
         artifactory_upload: false
       unittests:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["dummy"]
+        unittest_variants: ["ut_gcc_cpj_isuzu"]
+        splunk_upload: true
         artifactory_upload: false
       taco:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        variant: mpc4_base
+        test_selection: test/test_management/platform/test_selections/sw_int_test/test_selections/nightly/testselection_nightly.tl.yaml
+        test_suite: test/test_management/platform/test_suites/sw_int_test/test_suites/smoke-tests
+        needs_upload: false
+        smoketest_upload: false
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
-          preset: dummy
-          target: dummy
+          preset: ut_gcc_cpj_isuzu
+          target: mpc4_mcu_app_all_unit_tests
         fast:
           enabled: false
-
-resources:
-  containers:
-    - container: default_image
-      image: "${{variables.buildContainer}}"
-      endpoint: bdc-artifactory-02-docker-registry
-      env:
-        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
-        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
-        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+          ctConfPaths: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configfolders:68a59c8194408844b2d00d2b:remote:latest
+          ciParams:
+            COMPONENT: int_smoke
+            STATUS: WILL_BE_ADDED_FROM_FAST_VARIANTS
+            HW_VERSION: EV5.0
+            SW_VERSION: release_develop
+          fastPoolName: "pfint_testbench"
+          fast_variants: ["release_1box", "release_2box"]
 
 stages:
-  - stage: build_mpu_qnx_version_info
-    displayName: 'MPU QNX Build Version Info' 
+  - stage: upload_release_version
+    displayName: 'Store and Publish Release Version'
     jobs:
       - job: archive_tag
-        displayName: 'Archive Release Version Info'
-        pool: mdp-mpc4-ubuntu-small
+        displayName: 'Archive Release Version'
+        pool: $(small_pool)
         container: default_image
         steps:
           - checkout: none
           - script: |
               echo "${{ parameters.sw_release_version }}" > $(Build.ArtifactStagingDirectory)/version.txt
-            displayName: 'Store release version'
+            displayName: 'Store Release Version'
           - task: PublishBuildArtifacts@1
-            displayName: 'Publish version artifact'
+            displayName: 'Publish Version Artifact'
             inputs:
               PathtoPublish: '$(Build.ArtifactStagingDirectory)/version.txt'
               ArtifactName: 'VersionInfo'
               publishLocation: 'Container'
+
   - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
+
   - ${{ each variant in parameters.VARIANTS }}:
     - template: /.pipelines/lib/custom/stages/build/build.yml
       parameters:
         VARIANT: ${{ variant }}
         SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
+
+    - ${{ if eq(variant.taco.enabled, 'true') }}:
+      - template: /.pipelines/lib/custom/stages/taco/taco.yml
+        parameters:
+          VARIANT: ${{ variant }}
+
   - template: /.pipelines/lib/custom/stages/upload/upload_artifactory.yml
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
-      ARTIFACT_PATH: $(artifactory_base_path)
+      ${{ if or(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')) }}:
+        ARTIFACT_PATH: $(artifactory_dev_base_path)
+      ${{ else }}:
+        ARTIFACT_PATH: $(artifactory_temp_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}

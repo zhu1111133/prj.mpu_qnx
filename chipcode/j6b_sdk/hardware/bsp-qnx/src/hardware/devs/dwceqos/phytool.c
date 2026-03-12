@@ -13,22 +13,24 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 	if (strcmp(ifd->ifd_name, ifp->if_xname) != 0)
 		return EINVAL;
 
+	int ret = 0;
+	
 	uint64_t ipackets = 0;
 
-	int ret = 0;
-
 	switch (ifd->ifd_cmd) {
-#ifdef DV_TEST
 		case DWCEQOS_CMD_TESTMODE1:
 		case DWCEQOS_CMD_TESTMODE2:
 		case DWCEQOS_CMD_TESTMODE4:
 		case DWCEQOS_CMD_TESTMODE5:
 			ret = tja11xx_enable_test_mode(sc, ifd->ifd_cmd - DWCEQOS_CMD_TESTMODE1 + 1);
 			break;
+		case DWCEQOS_CMD_TESTMODE6_1120:
+		case DWCEQOS_CMD_TESTMODE7_1120:
+			ret = tja11xx_enable_test_mode(sc, ifd->ifd_cmd - DWCEQOS_CMD_TESTMODE1_1120 + 1);
+			break;
 		case DWCEQOS_CMD_EXITTESTMODE:
 			ret = tja11xx_disable_test_mode(sc);
 			break;
-#endif
 		case DWCEQOS_CMD_LINKSTATUS:
 			ret = tja11xx_get_link_status(sc, ifd);
 			break;
@@ -62,6 +64,15 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 		case DWCEQOS_CMD_SQI_WORST:
 			ret = tja11xx_get_sqi_worst(sc, ifd);
 			break;
+		case DWCEQOS_CMD_READ_TESTMODE:
+			ret = tja11xx_read_test_mode(sc, ifd);
+			break;
+		case DWCEQOS_CMD_READ_MASTER_SLAVE:
+			ret = tja11xx_read_master_slave(sc, ifd);
+			break;
+		case DWCEQOS_CMD_READ_POLARITY_DETECTION:
+			ret = tja11xx_read_polarity_detection(sc, ifd);
+			break;
 		case DWCEQOS_CMD_READ_IPACKETS:
 			ipackets = ifp->if_get_counter(ifp, IFCOUNTER_IPACKETS);
 			ret = copyout(&ipackets, ifd->ifd_data, sizeof(ipackets));
@@ -73,8 +84,7 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 		default:
 			ret = EOPNOTSUPP;
 			break;
-}
+	}
 
-return ret;
-
+	return ret;
 }

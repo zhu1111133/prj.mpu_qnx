@@ -81,8 +81,12 @@ function install_package()
 }
 
 function update_software_version()
-{
-    HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}/build_version_info.h"
+{   
+    if [ "$DV_TEST" = "y" ]; then
+        HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}_dv/build_version_info.h"
+    else
+        HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}/build_version_info.h"
+    fi
     if [ -f "$HEADER_FILE" ]; then
         MCU_commit=$(grep "RBVINFO_BUILD_GIT_COMMIT_ID" "$HEADER_FILE" \
         | sed -E "s/.*\{(.*)\}.*/\1/" \
@@ -95,11 +99,16 @@ function update_software_version()
     if [ -n "${SW_version}" ]; then
         sw_version="${SW_version}"
     fi
+	version="$ID_NAME@$(hostname) ${HR_TARGET_MODE}"
+	if [ -n "${TAG_NAME}" ]; then
+		version="${TAG_NAME} ${HR_TARGET_MODE}"
+	fi
     if [ "$qnx" = "y" ]; then
         if [ ! -d "${TARGET_DEPLOY_DIR}/opt" ]; then
             mkdir -p "${TARGET_DEPLOY_DIR}"/opt
         fi
-        echo "SW_Version: ${sw_version}" > "${TARGET_DEPLOY_DIR}"/opt/version
+        echo "SDK version:    ${version}"     > "${TARGET_DEPLOY_DIR}"/opt/version
+        echo "SW_Version: ${sw_version}" >> "${TARGET_DEPLOY_DIR}"/opt/version
         echo "MCU_commit: ${MCU_commit}" >> "${TARGET_DEPLOY_DIR}"/opt/version
         echo "MPU_commit: ${MPU_commit}" >> "${TARGET_DEPLOY_DIR}"/opt/version
     fi    

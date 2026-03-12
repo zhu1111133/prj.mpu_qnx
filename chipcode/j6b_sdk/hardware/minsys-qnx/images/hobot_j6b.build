@@ -80,11 +80,13 @@
 	# For uptime command
 	touch /var/log/utmp
 
-	/etc/init.d/hobot-appinit.sh &
-
-	waitfor /dev/io-sock/devs-dwceqos.so/dwceqos0
+	waitfor /system/sbin/io-sock -m fdt -m phy_fdt -d dwceqos
 
 	start_sshd
+
+	/bin/pinctrl.sh &
+
+	/etc/init.d/hobot-appinit.sh &
 
 	qconn port=8133
 }
