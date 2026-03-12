@@ -935,6 +935,8 @@ int tja11xx_get_cable_fault(struct dwceqos_softc *sc, struct ifdrv *ifd){
 		while(1)
 		{
 			value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_REG);
+			printf("CABLE_TEST_READ val is 0x%X, anding with 0x%X\n", value, CABLE_TEST_VALID );
+
 			if(value & CABLE_TEST_VALID)
 			{
 				printf("CABLE_TEST_VALID is 0x%X\n", value);
