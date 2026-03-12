@@ -32,5 +32,5 @@ jobs:
   docs:
     uses: ./.github/workflows/docs.yml
     with:
-      publish_to_kafka: true    
+      publish_to_kafka: false    
     secrets: inherit
