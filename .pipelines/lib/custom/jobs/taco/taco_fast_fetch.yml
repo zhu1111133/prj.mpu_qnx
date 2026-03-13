@@ -72,8 +72,6 @@ steps:
       tools/taco_mpu/src/taco_mpu/scripts/taco.sh fast-fetch \
         --test-selection ${{ coalesce(replace(parameters.VARIANT.taco.test_selection, '\', '/'), '""') }} \
         --test-suite ${{ coalesce(replace(parameters.VARIANT.taco.test_suite, '\', '/'), '""') }} \
-        --run-id $(Build.BuildNumber) \
-        --config ${{ parameters.FAST_VARIANT }} \
         --target ${{ parameters.VARIANT.taco.target }} \
         --test-object-version ${{ parameters.VARIANT.name }}
     displayName: Run Taco FAST for ${{ parameters.VARIANT.name }}

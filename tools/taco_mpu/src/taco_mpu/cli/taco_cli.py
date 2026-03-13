@@ -155,8 +155,6 @@ def fast_command(
 
 
 @taco_cli.command("fast-fetch")
-@click.option("--config", required=True, help="Config for which the result shall be fetched (1Box, 2Box,...).")
-@click.option("-id", "--run-id", required=True, help="Run ID to fetch results for.")
 @click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
@@ -165,8 +163,6 @@ def fast_command(
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Disable upload towards Splunk.")
 @click.option("--test-object-version", required=True, default="latest", help="Test object version for the execution.")
 def fast_command(
-    config: str,
-    run_id: str,
     test_selection: str | None,
     test_suite: str | None,
     filter_values: str | None,
@@ -188,12 +184,9 @@ def fast_command(
         test_selection (str): Path to the test plan file.
         test_suite (str): Path to the test suite folder.
         filter_values (str): Filter to use on the dataframe.
-        run_id (str): Run ID to fetch results for.
     """
     test_selection, test_suite, filter_values = sanitize_input(test_selection, test_suite, filter_values)
     taco_mpu.FAST_Distributed_Runner().set_parameters(
-        config=config,
-		run_id=run_id,
         test_selection=test_selection,
         test_suite=test_suite,
         filter_str=filter_values,

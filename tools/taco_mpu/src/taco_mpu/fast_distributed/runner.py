@@ -31,17 +31,13 @@ class FAST_Distributed_Runner(RunnerABC):
         self.job_handler = FAST_Distributed_Handler
         self.is_trigger = False
         self.is_fetch = False
-        self.run_id = ""
-        self.config = ""
-		self.artifactory_url = ""
+        self.artifactory_url = ""
 
     def _set_parameters_runner(self, parameters: dict[str, Any]) -> None:
         """Set the parameters for the runner."""
         self.is_trigger = parameters.get("is_trigger", False)
         self.is_fetch = parameters.get("is_fetch", False)
-        self.run_id = parameters.get("run_id", "")
-        self.config = parameters.get("config", "")
-		self.project = parameters.get("project", "")
+        self.project = parameters.get("project", "")
         self.test_object_version = parameters.get("test_object_version", "")
         self.artifactory_url = parameters.get("artifactory_url", "")
 
@@ -86,8 +82,7 @@ class FAST_Distributed_Runner(RunnerABC):
             if self.is_fetch:
                 af_urls = self._determine_af_urls()
                 for job_handle in job_handles:
-				    job_handle.handle = af_urls
-                    #job_handle.handle = f"{self.run_id}/{self.config}"
+                    job_handle.handle = af_urls
                 job_handles = asyncio.run(self.job_handler.fetch_jobs(job_handles))
         except Exception as e:
             raise RuntimeError from e
