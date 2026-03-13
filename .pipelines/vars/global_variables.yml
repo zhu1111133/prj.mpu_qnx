@@ -101,3 +101,16 @@ variables:
     value: $(artifactory_release_base_path)
   - name: artifactory_server_url
     value: "https://artifactory-02.boschdevcloud.com/artifactory/"
+
+  - name: artifactory_dev_conan_registry
+    value: mpc4-develop
+  - name: artifactory_temp_conan_registry
+    value: mpc4-temp
+  - name: artifactory_release_conan_registry
+    value: mpc4-release
+  - name: conan_dev_channel
+    value: test
+  - name: conan_test_channel
+    value: temp
+  - name: conan_release_channel
+    value: stable
