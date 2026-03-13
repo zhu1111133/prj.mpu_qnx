@@ -23,6 +23,8 @@
 parameters:
 - name: VARIANT
   type: object
+- name: SW_RELEASE_VERSION
+  type: string
 
 stages:
   - stage: collect_file_scan_for_${{ parameters.VARIANT.name }}
@@ -44,7 +46,43 @@ stages:
 
           - bash: |
               set -exo pipefail
-              $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
+              DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
+              SBL_VARIANT=$(echo "${{ parameters.VARIANT.build.sbl }}" )
+
+              # Use parameter if provided, otherwise use Build.BuildNumber
+              SW_RELEASE_VERSION="${{ parameters.SW_RELEASE_VERSION }}"
+
+              if [ -z "$SW_RELEASE_VERSION" ]; then
+                SW_RELEASE_VERSION="$(Build.BuildNumber)"
+                echo "SW_RELEASE_VERSION not provided, using Build.BuildNumber: $SW_RELEASE_VERSION"
+              fi
+
+              if [ "$DV_VARIANT" = "true" ]; then
+                $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $SW_RELEASE_VERSION
+              else
+                VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
+                VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
+                if [ -n "${VARIANT_name_suffix}" ]; then
+                  $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -v ${VARIANT_name_suffix} -s $SW_RELEASE_VERSION
+                else
+                  if [ "$SBL_VARIANT" = "4GB" ]; then
+                    $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -s $SW_RELEASE_VERSION -b 4GB
+
+                    # Rename 4GB DDR
+                    IMG_PACKAGES_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages"
+                    SRC1="${IMG_PACKAGES_DIR}/flash_all_1b_b0.sh"
+                    SRC2="${IMG_PACKAGES_DIR}/flash_all_2b_b0.sh"
+                    DST1="${IMG_PACKAGES_DIR}/flash_all_1b_b1.sh"
+                    DST2="${IMG_PACKAGES_DIR}/flash_all_2b_b1.sh"
+                    mv -f "$SRC1" "$DST1"
+                    mv -f "$SRC2" "$DST2"
+                    echo "Renamed: $SRC1 -> $DST1 and $SRC2 -> $DST2"
+                    ls -l "$DST2"
+                  else
+                    $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s $SW_RELEASE_VERSION
+                  fi
+                fi
+              fi
             displayName: Build ${{ parameters.VARIANT.name }}
             env:
               TERM: xterm-256color
