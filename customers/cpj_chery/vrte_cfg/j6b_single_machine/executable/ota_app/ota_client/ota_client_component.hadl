@@ -37,6 +37,16 @@ package ota_app {
 			provide PP_Prevent_Partition_Switch for Update_Diag_RID
 			/*Port for Version Switchover rid DD04*/
 			provide PP_Version_Switchover for Update_Diag_RID
+			/*Port for BootLoaderVersion data did f180*/
+			provide PP_BootLoaderVersion_Data for Update_Diag_DID
+			/*Port for SparePartNumber data did f187*/
+			provide PP_SparePartNumber_Data for Update_Diag_DID
+			/*Port for HWVersion data did f089*/
+			provide PP_HWVersion_Data for Update_Diag_DID
+			/*Port for SupplierID data did f187*/
+			provide PP_SupplierID_Data for Update_Diag_DID
+			/*Port for SignaturePubKeyStatus data did f160*/
+			provide PP_SignaturePubKeyStatus_Data for Update_Diag_DID
 
 			}
     

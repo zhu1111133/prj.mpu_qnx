@@ -1,0 +1,612 @@
+diff --git a/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_32g_debug_defconfig b/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_32g_debug_defconfig
+index b7ec029263..96c444268a 100644
+--- a/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_32g_debug_defconfig
++++ b/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_32g_debug_defconfig
+@@ -26,7 +26,7 @@ export J6B=y
+ export HR_TARGET_VENDOR="horizon"
+ export HR_TARGET_PROJECT="j6b"
+ export HR_CHIP_DIR="j6"
+-export TAG_NAME="BSP_V0.8.0_1b_2b_v3.1"
++export TAG_NAME="BSP_V0.8.0_1b_2b_v3.2"
+ 
+ #
+ # src directory configuration
+diff --git a/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_debug_defconfig b/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_debug_defconfig
+index cf1432651a..c560f091d2 100644
+--- a/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_debug_defconfig
++++ b/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_debug_defconfig
+@@ -26,7 +26,7 @@ export J6B=y
+ export HR_TARGET_VENDOR="horizon"
+ export HR_TARGET_PROJECT="j6b"
+ export HR_CHIP_DIR="j6"
+-export TAG_NAME="BSP_V0.8.0_1b_2b_v3.1"
++export TAG_NAME="BSP_V0.8.0_1b_2b_v3.2"
+ 
+ #
+ # src directory configuration
+diff --git a/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/nxp_tja11xx.c b/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/nxp_tja11xx.c
+index b54354ce55..2461578f76 100644
+--- a/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/nxp_tja11xx.c
++++ b/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/nxp_tja11xx.c
+@@ -672,6 +672,34 @@ int tja11xx_get_link_status(struct dwceqos_softc *sc, struct ifdrv *ifd){
+ 	return 0;
+ }
+ 
++int tja11xx_read_polarity_detection(struct dwceqos_softc *sc, struct ifdrv *ifd){
++
++	printf("read polarity detection\n");
++
++	// get first phy
++	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
++	
++	if (!phy) {
++		return ENODEV;
++	}
++
++	if(ifd->ifd_len != sizeof(char)){
++		return ENOBUFS;
++	}
++
++	int value = PHY_READEXT(phy, CL45_MMD_VEND1, PHY_STATUS_REG);
++
++	printf("Polarity detection value is 0x%X\n", value);
++
++	char retval = (value & (1<<7)) >> 7;
++
++	if (copyout(&retval, ifd->ifd_data, sizeof(char))){
++		return EFAULT;
++	}
++
++	return 0;
++}
++
+ int tja11xx_get_link_losses_counter(struct dwceqos_softc *sc, struct ifdrv *ifd){
+ 
+ 	printf("get link losses counter\n");
+@@ -895,33 +923,77 @@ int tja11xx_get_cable_fault(struct dwceqos_softc *sc, struct ifdrv *ifd){
+ 
+ 	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 1<<1);//0x8108, enable test mode
+ 
+-	int value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_REG);
++	if(phy->mii_mpd_model == MII_MODEL_xxNXP_1103)
++	{
++		int value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_REG);
+ 
+-	printf("CABLE_TEST_REG value is 0x%X\n", value);
++		printf("CABLE_TEST_REG value is 0x%X\n", value);
+ 
+-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_REG, CABLE_TEST_EN);
+-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_REG, CABLE_TEST_START);
++		phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_REG, CABLE_TEST_EN);
++		phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_REG, CABLE_TEST_START);
+ 
+-	while(1)
++		while(1)
++		{
++			value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_REG);
++			if(value & CABLE_TEST_VALID)
++			{
++				printf("CABLE_TEST_VALID is 0x%X\n", value);
++				break;
++			}
++			DELAY(500);
++		}	
++
++		printf("After enable, CABLE_TEST_REG value is 0x%X\n", value);
++
++		char retvalid = (value & (0x1 << 13)) >> 13;
++
++		char retval = (value & (1<<2 | 1<<1 | 1<<0)) | (retvalid << 3);
++
++		if (copyout(&retval, ifd->ifd_data, sizeof(char))){
++			return EFAULT;
++		}
++
++		phy_clear_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_REG, CABLE_TEST_EN);
++	}
++	else
+ 	{
+-		value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_REG);
+-		if(value & CABLE_TEST_VALID)
++		int valueControl = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL);
++		int value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_STATUS);
++		printf("CABLE_TEST_TDR_CONTROL value is 0x%X, CABLE_TEST_TDR_STATUS value is 0x%X\n", valueControl, value);
++
++		phy_set_bits_mmd(phy, CL45_MMD_VEND1, WAVELET_CONFIG_REG, LOG2_T1);
++		phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL, CABLE_TEST_TDR_LINK_TEST);
++		phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL, CABLE_TEST_TDR_EN);	
++		phy_set_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL, CABLE_TEST_TDR_START);		
++
++		valueControl = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL);
++		value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_STATUS);
++		printf("After enable, CABLE_TEST_TDR_CONTROL value is 0x%X, CABLE_TEST_TDR_STATUS value is 0x%X\n", valueControl, value);
++		
++		while(1)
+ 		{
+-			printf("CABLE_TEST_VALID is 0x%X\n", value);
+-			break;
++			value = PHY_READEXT(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_STATUS);
++			if(value & CABLE_TEST_TDR_VALID)
++			{
++				printf("CABLE_TEST_TDR_VALID is 0x%X\n", value);
++				break;
++			}
++			DELAY(500);
+ 		}
+-		DELAY(500);
+-	}	
+ 
+-	printf("After enable, CABLE_TEST_REG value is 0x%X\n", value);
++		char tdr_state = (value & (0x7 << 12)) >> 12;
++		char retval = (value & (1<<2 | 1<<1 | 1<<0)) | (tdr_state << 3);
+ 
+-	char retval = value & (1<<2 | 1<<1 | 1<<0);
++		if (copyout(&retval, ifd->ifd_data, sizeof(char))){
++			return EFAULT;
++		}
+ 
+-	if (copyout(&retval, ifd->ifd_data, sizeof(char))){
+-		return EFAULT;
++		phy_clear_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL, CABLE_TEST_TDR_EN);
++		phy_clear_bits_mmd(phy, CL45_MMD_VEND1, CABLE_TEST_TDR_CONTROL, CABLE_TEST_TDR_START);	
++		phy_clear_bits_mmd(phy, CL45_MMD_VEND1, WAVELET_CONFIG_REG, LOG2_T1);			
+ 	}
+ 
+-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 0<<1);//0x8108, disable test mode
++	phy_clear_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 1<<1);//0x8108, disable test mode
+ 
+ 	return 0;
+ }
+diff --git a/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/nxp_tja11xx.h b/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/nxp_tja11xx.h
+index 7deab14e1f..6e85980056 100644
+--- a/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/nxp_tja11xx.h
++++ b/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/nxp_tja11xx.h
+@@ -81,6 +81,17 @@
+ #define CABLE_TEST_START BIT(14)
+ #define CABLE_TEST_VALID BIT(13)
+ 
++#define CABLE_TEST_TDR_CONTROL   0x8360
++#define CABLE_TEST_TDR_EN    BIT(15)
++#define CABLE_TEST_TDR_START BIT(14)
++#define CABLE_TEST_TDR_LINK_TEST BIT(12)
++
++#define CABLE_TEST_TDR_STATUS   0x8361
++#define CABLE_TEST_TDR_VALID    BIT(15)
++
++#define WAVELET_CONFIG_REG 0x8367
++#define LOG2_T1 BIT(3)
++
+ #define PMA_CONTROL_REG   0x834
+ 
+ #define PORT_FUNC_ENABLE   0x8048
+@@ -141,6 +152,7 @@
+ #define DWCEQOS_CMD_SQI_WORST  1016
+ #define DWCEQOS_CMD_READ_TESTMODE  1017
+ #define DWCEQOS_CMD_READ_MASTER_SLAVE  1018
++#define DWCEQOS_CMD_READ_POLARITY_DETECTION  1019
+ #define DWCEQOS_CMD_READ_IPACKETS  1100
+ #define DWCEQOS_CMD_READ_IDROPPACKETS  1101
+ 
+@@ -197,6 +209,9 @@ int tja11xx_get_sqi_worst(struct dwceqos_softc *sc, struct ifdrv *ifd);
+ int tja11xx_set_master_slave(struct dwceqos_softc *sc, struct ifdrv *ifd);
+ int tja11xx_read_master_slave(struct dwceqos_softc *sc, struct ifdrv *ifd);
+ 
++//Polarity detection
++int tja11xx_read_polarity_detection(struct dwceqos_softc *sc, struct ifdrv *ifd);
++
+ //Phy activate deactivate
+ int tja11xx_activate_deactivate_phy(struct dwceqos_softc *sc, struct ifdrv *ifd);
+ 
+diff --git a/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/phytool.c b/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/phytool.c
+index 17c71cff1f..7f2a418943 100644
+--- a/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/phytool.c
++++ b/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/phytool.c
+@@ -13,12 +13,11 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
+ 	if (strcmp(ifd->ifd_name, ifp->if_xname) != 0)
+ 		return EINVAL;
+ 
+-	uint64_t ipackets = 0;
+-
+ 	int ret = 0;
++	
++	uint64_t ipackets = 0;
+ 
+ 	switch (ifd->ifd_cmd) {
+-#ifdef DV_TEST
+ 		case DWCEQOS_CMD_TESTMODE1:
+ 		case DWCEQOS_CMD_TESTMODE2:
+ 		case DWCEQOS_CMD_TESTMODE4:
+@@ -32,7 +31,6 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
+ 		case DWCEQOS_CMD_EXITTESTMODE:
+ 			ret = tja11xx_disable_test_mode(sc);
+ 			break;
+-#endif
+ 		case DWCEQOS_CMD_LINKSTATUS:
+ 			ret = tja11xx_get_link_status(sc, ifd);
+ 			break;
+@@ -66,6 +64,15 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
+ 		case DWCEQOS_CMD_SQI_WORST:
+ 			ret = tja11xx_get_sqi_worst(sc, ifd);
+ 			break;
++		case DWCEQOS_CMD_READ_TESTMODE:
++			ret = tja11xx_read_test_mode(sc, ifd);
++			break;
++		case DWCEQOS_CMD_READ_MASTER_SLAVE:
++			ret = tja11xx_read_master_slave(sc, ifd);
++			break;
++		case DWCEQOS_CMD_READ_POLARITY_DETECTION:
++			ret = tja11xx_read_polarity_detection(sc, ifd);
++			break;
+ 		case DWCEQOS_CMD_READ_IPACKETS:
+ 			ipackets = ifp->if_get_counter(ifp, IFCOUNTER_IPACKETS);
+ 			ret = copyout(&ipackets, ifd->ifd_data, sizeof(ipackets));
+@@ -77,8 +84,7 @@ int phytool_ioctl(struct ifnet *ifp, caddr_t data)
+ 		default:
+ 			ret = EOPNOTSUPP;
+ 			break;
+-}
+-
+-return ret;
++	}
+ 
++	return ret;
+ }
+diff --git a/chipcode/j6b_sdk/hardware/minsys-qnx/images/hobot_j6b.build b/chipcode/j6b_sdk/hardware/minsys-qnx/images/hobot_j6b.build
+index e421f1983d..10c516d945 100755
+--- a/chipcode/j6b_sdk/hardware/minsys-qnx/images/hobot_j6b.build
++++ b/chipcode/j6b_sdk/hardware/minsys-qnx/images/hobot_j6b.build
+@@ -70,12 +70,14 @@
+ 	# For uptime command
+ 	touch /var/log/utmp
+ 
+-	/etc/init.d/hobot-appinit.sh &
+-
+-	waitfor /dev/io-sock/devs-dwceqos.so/dwceqos0
++	waitfor /system/sbin/io-sock -m fdt -m phy_fdt -d dwceqos
+ 
+ 	start_sshd
+ 
++	/bin/pinctrl.sh &
++
++	/etc/init.d/hobot-appinit.sh &
++
+ 	qconn port=8133
+ }
+ 
+diff --git a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh
+index 10203defc3..425874839d 100755
+--- a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh
++++ b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh
+@@ -33,6 +33,30 @@ if [ -f /opt/ip_dwceqos0 ];then
+ else
+ 	ifconfig dwceqos0 $board_ip_addrss netmask $board_netmask
+ fi
++
++if [ -f /opt/vlan0 ];then
++    while IFS=',' read -r IP VLANID PCP MASK || [ -n "$IP" ]
++	do
++    #ignore # line
++    case "$IP" in ""|\#*) continue ;; esac
++    
++    #delete CR
++    IP=$(echo "$IP" | tr -d '\r')
++    VLANID=$(echo "$VLANID" | tr -d '\r')
++    PCP=$(echo "$PCP" | tr -d '\r')
++    MASK=$(echo "$MASK" | tr -d '\r')
++    
++    echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK"
++
++	ifconfig vlan$VLANID create
++	ifconfig vlan$VLANID vlan $VLANID vlandev dwceqos0
++	ifconfig vlan$VLANID $IP netmask $MASK up
++	ifconfig vlan$VLANID vlanpcp $PCP
++	done < /opt/vlan0
++else
++	echo "No vlan0"
++fi
++
+ ifconfig dwceqos0 up
+ ifconfig dwceqos0 tso
+ 
+@@ -59,6 +83,29 @@ if [ -e "$DEBUG_ETH_NODE" ]; then
+ 	else
+ 		ifconfig dwceqos1 $debug_ip_addrss netmask $debug_netmask
+ 	fi
++
++	if [ -f /opt/vlan1 ];then
++    while IFS=',' read -r IP VLANID PCP MASK || [ -n "$IP" ]
++  	do
++		#ignore # line
++		case "$IP" in ""|\#*) continue ;; esac
++		
++		#delete CR
++		IP=$(echo "$IP" | tr -d '\r')
++		VLANID=$(echo "$VLANID" | tr -d '\r')
++		PCP=$(echo "$PCP" | tr -d '\r')
++		MASK=$(echo "$MASK" | tr -d '\r')
++		
++		echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK"
++  
++  		ifconfig vlan$VLANID create
++  		ifconfig vlan$VLANID vlan $VLANID vlandev dwceqos1
++  		ifconfig vlan$VLANID $IP netmask $MASK up
++  		ifconfig vlan$VLANID vlanpcp $PCP
++		done < /opt/vlan1
++	else
++		echo "No vlan1"
++	fi
+ 	ifconfig dwceqos1 up
+ 	ifconfig dwceqos1 tso
+ fi
+diff --git a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/pinctrl.sh b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/pinctrl.sh
+index 6e4d94af1c..e9945cc0cb 100755
+--- a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/pinctrl.sh
++++ b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/pinctrl.sh
+@@ -15,9 +15,13 @@ case "$board_id" in
+ 		devmem 0x25008028 0x14 > /dev/null  2>&1 &
+ 		devmem 0x25008034 0x12 > /dev/null  2>&1 &
+ 		devmem 0x2500803c 0x12 > /dev/null  2>&1 &
++		devmem 0x2500805c 0x32 > /dev/null  2>&1 &
++		devmem 0x25008060 0x12 > /dev/null  2>&1 &
+ 		devmem 0x25008064 0x12 > /dev/null  2>&1 &
++		devmem 0x25008068 0x12 > /dev/null  2>&1 &
+ 		devmem 0x2500806c 0x12 > /dev/null  2>&1 &
+ 		devmem 0x25008070 0x12 > /dev/null  2>&1 &
++		devmem 0x25008074 0x12 > /dev/null  2>&1 &
+ 		devmem 0x250080a8 0x18 > /dev/null  2>&1 &
+ 		devmem 0x250080ac 0x18 > /dev/null  2>&1 &
+ 		devmem 0x250080b4 0x18 > /dev/null  2>&1 &
+@@ -31,7 +35,7 @@ case "$board_id" in
+ 		devmem 0x24061024 0x12 > /dev/null  2>&1 &
+ 		devmem 0x24061028 0x12 > /dev/null  2>&1 &
+         ;;
+-    0x14|0xCC1|0xCC2)
++    0x14|0xCC1|0xCC2|0x114)
+         echo "2Box B2 pinctrl adaption"
+ 		#peri pin conf configuration
+ 		devmem 0x25008010 0x14 > /dev/null  2>&1 &
+@@ -51,14 +55,14 @@ case "$board_id" in
+ 		devmem 0x25008068 0x12 > /dev/null  2>&1 &
+ 		devmem 0x2500806c 0x12 > /dev/null  2>&1 &
+ 		devmem 0x25008070 0x12 > /dev/null  2>&1 &
+-		devmem 0x25008074 0x12 > /dev/null  2>&1 &	
+-		devmem 0x250080a4 0x12 > /dev/null  2>&1 &		
+-		devmem 0x250080a8 0x12 > /dev/null  2>&1 &
+-		devmem 0x250080ac 0x12 > /dev/null  2>&1 &
+-		devmem 0x250080b0 0x12 > /dev/null  2>&1 &		
+-		devmem 0x250080b4 0x12 > /dev/null  2>&1 &
+-		devmem 0x250080b8 0x12 > /dev/null  2>&1 &
+-		devmem 0x250080bc 0x12 > /dev/null  2>&1 &
++		devmem 0x25008074 0x12 > /dev/null  2>&1 &
++		devmem 0x250080a4 0x18 > /dev/null  2>&1 &
++		devmem 0x250080a8 0x18 > /dev/null  2>&1 &
++		devmem 0x250080ac 0x18 > /dev/null  2>&1 &
++		devmem 0x250080b0 0x18 > /dev/null  2>&1 &
++		devmem 0x250080b4 0x18 > /dev/null  2>&1 &
++		devmem 0x250080b8 0x18 > /dev/null  2>&1 &
++		devmem 0x250080bc 0x18 > /dev/null  2>&1 &
+ 		devmem 0x250080dc 0x12 > /dev/null  2>&1 &
+ 		devmem 0x250080e8 0x12 > /dev/null  2>&1 &
+ 		#cam pin conf configuration
+diff --git a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc
+index 1e9d9ee4c2..d7bcff0bac 100644
+--- a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc
++++ b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc
+@@ -275,12 +275,6 @@ service remoteproctsync /system/bin/hrut_remoteproc_timesync
+     type hrut_remoteproc_timesync_t
+     id 1001 1001
+ 
+-service pinctrl_adaption /bin/pinctrl.sh
+-    depend service pinctrl
+-    depend service eth_ready
+-    waitfor /sys/class/boardinfo/adc_boardid
+-    oneshot
+-
+ service ptp /system/sbin/ptp
+     depend service eth_ready
+     type ptp_t
+diff --git a/chipcode/j6b_sdk/rb/Ethernet/Vlan/defaultip.sh b/chipcode/j6b_sdk/rb/Ethernet/Vlan/defaultip.sh
+new file mode 100755
+index 0000000000..425874839d
+--- /dev/null
++++ b/chipcode/j6b_sdk/rb/Ethernet/Vlan/defaultip.sh
+@@ -0,0 +1,113 @@
++#!/bin/ksh
++
++echo "Starting IP config ..."
++
++board_id=$(cat /sys/class/boardinfo/adc_boardid | tr -d ' \n')
++
++echo "Detected board_id = $board_id"
++
++board_mac_addrss=02:50:51:00:00:0B
++debug_mac_addrss=02:50:51:00:00:02
++board_ip_addrss=10.44.0.28
++debug_ip_addrss=10.43.0.28
++board_netmask=255.255.255.0
++debug_netmask=255.255.255.0
++
++ifconfig dwceqos0 down
++if [ -f /opt/mac_addr_dwceqos0 ];then
++	MAC_0=`cat /opt/mac_addr_dwceqos0`
++	ifconfig dwceqos0 ether $MAC_0
++else
++	ifconfig dwceqos0 ether $board_mac_addrss
++fi
++
++if [ -f /opt/ip_mask_dwceqos0 ];then
++	MASK_0=`cat /opt/ip_mask_dwceqos0`
++else
++	MASK_0=$board_netmask
++fi
++
++if [ -f /opt/ip_dwceqos0 ];then
++	IP_0=`cat /opt/ip_dwceqos0`
++	ifconfig dwceqos0 $IP_0 netmask $MASK_0
++else
++	ifconfig dwceqos0 $board_ip_addrss netmask $board_netmask
++fi
++
++if [ -f /opt/vlan0 ];then
++    while IFS=',' read -r IP VLANID PCP MASK || [ -n "$IP" ]
++	do
++    #ignore # line
++    case "$IP" in ""|\#*) continue ;; esac
++    
++    #delete CR
++    IP=$(echo "$IP" | tr -d '\r')
++    VLANID=$(echo "$VLANID" | tr -d '\r')
++    PCP=$(echo "$PCP" | tr -d '\r')
++    MASK=$(echo "$MASK" | tr -d '\r')
++    
++    echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK"
++
++	ifconfig vlan$VLANID create
++	ifconfig vlan$VLANID vlan $VLANID vlandev dwceqos0
++	ifconfig vlan$VLANID $IP netmask $MASK up
++	ifconfig vlan$VLANID vlanpcp $PCP
++	done < /opt/vlan0
++else
++	echo "No vlan0"
++fi
++
++ifconfig dwceqos0 up
++ifconfig dwceqos0 tso
++
++DEBUG_ETH_NODE="/dev/io-sock/devs-dwceqos.so/dwceqos1"
++
++if [ -e "$DEBUG_ETH_NODE" ]; then
++	ifconfig dwceqos1 down
++	if [ -f /opt/mac_addr_dwceqos1 ];then
++		MAC_1=`cat /opt/mac_addr_dwceqos1`
++		ifconfig dwceqos1 ether $MAC_1
++	else
++		ifconfig dwceqos1 ether $debug_mac_addrss
++	fi
++	
++	if [ -f /opt/ip_mask_dwceqos1 ];then
++		MASK_1=`cat /opt/ip_mask_dwceqos1`
++	else
++		MASK_1=$debug_netmask
++	fi
++	
++	if [ -f /opt/ip_dwceqos1 ];then
++		IP_1=`cat /opt/ip_dwceqos1`
++		ifconfig dwceqos1 $IP_1 netmask $MASK_1
++	else
++		ifconfig dwceqos1 $debug_ip_addrss netmask $debug_netmask
++	fi
++
++	if [ -f /opt/vlan1 ];then
++    while IFS=',' read -r IP VLANID PCP MASK || [ -n "$IP" ]
++  	do
++		#ignore # line
++		case "$IP" in ""|\#*) continue ;; esac
++		
++		#delete CR
++		IP=$(echo "$IP" | tr -d '\r')
++		VLANID=$(echo "$VLANID" | tr -d '\r')
++		PCP=$(echo "$PCP" | tr -d '\r')
++		MASK=$(echo "$MASK" | tr -d '\r')
++		
++		echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK"
++  
++  		ifconfig vlan$VLANID create
++  		ifconfig vlan$VLANID vlan $VLANID vlandev dwceqos1
++  		ifconfig vlan$VLANID $IP netmask $MASK up
++  		ifconfig vlan$VLANID vlanpcp $PCP
++		done < /opt/vlan1
++	else
++		echo "No vlan1"
++	fi
++	ifconfig dwceqos1 up
++	ifconfig dwceqos1 tso
++fi
++
++exit 0
+diff --git a/chipcode/j6b_sdk/rb/Ethernet/Vlan/vlan0 b/chipcode/j6b_sdk/rb/Ethernet/Vlan/vlan0
+new file mode 100644
+index 0000000000..a8f4cca29f
+--- /dev/null
++++ b/chipcode/j6b_sdk/rb/Ethernet/Vlan/vlan0
+@@ -0,0 +1,4 @@
++#IP,VLANID,PCP,MASK
++192.168.1.10,101,1,255.255.255.0
++192.168.2.10,150,2,255.255.255.0
++192.168.3.10,140,2,255.255.255.0
+\ No newline at end of file
+diff --git a/chipcode/j6b_sdk/rb/Ethernet/Vlan/vlan1 b/chipcode/j6b_sdk/rb/Ethernet/Vlan/vlan1
+new file mode 100644
+index 0000000000..09bbd0a0b2
+--- /dev/null
++++ b/chipcode/j6b_sdk/rb/Ethernet/Vlan/vlan1
+@@ -0,0 +1,3 @@
++#IP,VLANID,PCP,MASK
++192.168.3.10,100,1,255.255.255.0
++192.168.4.10,151,2,255.255.255.0
+\ No newline at end of file
+diff --git a/chipcode/j6b_sdk/rb/Ethernet/test_mode_sample/read_polarity_detection_sapmle.c b/chipcode/j6b_sdk/rb/Ethernet/test_mode_sample/read_polarity_detection_sapmle.c
+new file mode 100644
+index 0000000000..76f224b1e3
+--- /dev/null
++++ b/chipcode/j6b_sdk/rb/Ethernet/test_mode_sample/read_polarity_detection_sapmle.c
+@@ -0,0 +1,46 @@
++#include <stdio.h>
++#include <string.h>
++#include <unistd.h>
++#include <sys/ioctl.h>
++#include <sys/socket.h>
++#include <net/if.h>
++
++
++
++#define DWCEQOS_CMD_TESTMODE1    1000
++#define DWCEQOS_CMD_TESTMODE2    1001
++#define DWCEQOS_CMD_TESTMODE3    1002
++#define DWCEQOS_CMD_TESTMODE4    1003
++#define DWCEQOS_CMD_TESTMODE5    1004
++#define DWCEQOS_CMD_EXITTESTMODE    1005
++#define DWCEQOS_CMD_LINKSTATUS    1006
++#define DWCEQOS_CMD_SQI    1007
++#define DWCEQOS_CMD_READ_POLARITY_DETECTION  1019
++
++int main() {
++    int fd;
++    struct ifdrv ifd;
++
++    fd = socket(AF_INET, SOCK_DGRAM, 0);
++    if (fd < 0) {
++        perror("socket");
++        return 1;
++    }
++	char value;
++	
++    memset(&ifd, 0, sizeof(ifd));
++    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ); 
++    ifd.ifd_cmd = DWCEQOS_CMD_READ_POLARITY_DETECTION;          
++    ifd.ifd_len = sizeof(char);                             // for DWCEQOS_CMD_LINKSTATUS and DWCEQOS_CMD_SQI must add ifd_len and ifd_data!!!!!!! for testmode, ifd_len is 0 and ifd_data is null
++    ifd.ifd_data = &value;
++
++    if (ioctl(fd, SIOCSDRVSPEC, &ifd) < 0) {
++        perror("ioctl SIOCSDRVSPEC");
++        return 1;
++    }
++
++    printf("testmode ioctl sent successfully!\n");
++	printf("returnval is %d\n",value);
++	close(fd);
++    return 0;
++}
+diff --git a/chipcode/j6b_sdk/rb/robot_framework/tests/SDK_Checklist_Test.robot b/chipcode/j6b_sdk/rb/robot_framework/tests/SDK_Checklist_Test.robot
+index 403f0dc54d..f5c90e267c 100644
+--- a/chipcode/j6b_sdk/rb/robot_framework/tests/SDK_Checklist_Test.robot
++++ b/chipcode/j6b_sdk/rb/robot_framework/tests/SDK_Checklist_Test.robot
+@@ -91,7 +91,7 @@ Check System Partition
+     Should Contain  ${mount}    /userdata type qnx6
+     ${devhd0}=    Run Command    ls -l /dev/hd0*
+     Log To File And Console    ${devhd0}
+-    Should Contain X Times    ${devhd0}    /dev/hd0.    27
++    Should Contain X Times    ${devhd0}    /dev/hd0.    29
+     [Teardown]    simple_ssh.Close Connection
+ 
+ Check Pinmux Configuration
