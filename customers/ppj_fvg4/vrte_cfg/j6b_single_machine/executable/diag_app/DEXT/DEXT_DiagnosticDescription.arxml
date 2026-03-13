@@ -155,10 +155,10 @@
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_ClearDiagInfo</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
-              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_ComCtrl_EnableRxTx</DIAGNOSTIC-COMMON-ELEMENT-REF>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_EnableRxTx</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
-              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_ComCtrl_EnableRxDisableTx</DIAGNOSTIC-COMMON-ELEMENT-REF>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_EnableRxDisableTx</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_EnableDTC</DIAGNOSTIC-COMMON-ELEMENT-REF>
@@ -371,7 +371,7 @@
                     <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
                  </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
                     <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
-                      <SHORT-NAME>DiagnosticServiceGenericMapping_ComCtrl_EnableRxTx</SHORT-NAME>
+                      <SHORT-NAME>DiagnosticServiceGenericMapping_EnableRxTx</SHORT-NAME>
                       <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-COM-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/ENABLE_RX_AND_TX_0</DIAGNOSTIC-SERVICE-INSTANCE-REF>
                       <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                         <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
@@ -381,7 +381,7 @@
                       <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
                     </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
                     <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
-                      <SHORT-NAME>DiagnosticServiceGenericMapping_ComCtrl_EnableRxDisableTx</SHORT-NAME>
+                      <SHORT-NAME>DiagnosticServiceGenericMapping_EnableRxDisableTx</SHORT-NAME>
                       <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-COM-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/ENABLE_RX_AND_DISABLE_TX_0</DIAGNOSTIC-SERVICE-INSTANCE-REF>
                       <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                         <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
