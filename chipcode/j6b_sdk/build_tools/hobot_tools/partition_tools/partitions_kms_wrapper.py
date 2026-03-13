@@ -29,40 +29,47 @@ import json
 
 
 def validate_kms_signed_images():
-    """Validate that all required KMS-signed images exist in PRODUCT_IMAGE_DIR"""
+    """
+    Validate that all required KMS-signed images exist.
+
+    sign_secure_boot_images() / create_signed_images.py writes signed images to
+    ${PRODUCT_IMAGE_DIR}/img_packages/.  partitions.py then uses PRODUCT_IMAGE_DIR
+    as its image_out_dir, so both locations must be checked.
+    """
     product_dir = os.getenv('PRODUCT_IMAGE_DIR')
     if not product_dir:
         print("[ERROR] PRODUCT_IMAGE_DIR environment variable not set")
         return False
-    
-    # required_images = [
-    #     'bl31.img', 'bl31_r.img',
-    #     'optee.img', 'optee_r.img',
-    #     'uboot.img', 'uboot_r.img',
-    #     'acore_cfg.img', 'acore_cfg_r.img',
-    #     # 'vbmeta.img', 'vbmeta_r.img',
-    #     # 'boot.img', 'boot_r.img'
-    # ]
+
+    # Primary location: img_packages/ sub-directory written by create_signed_images.py
+    img_packages_dir = os.path.join(product_dir, 'img_packages')
+
     required_images = [
-        'bl31.img', 'optee.img', 'uboot.img', 'acore_cfg.img'
-        # 'vbmeta.img', 'vbmeta_r.img',
-        # 'boot.img', 'boot_r.img'
+        'bl31.img',
+        'optee.img',
+        'uboot.img',
+        'acore_cfg.img',
     ]
+
     missing_images = []
     for img in required_images:
-        img_path = os.path.join(product_dir, img)
-        if not os.path.exists(img_path):
+        # Accept the image if it exists in either img_packages/ or PRODUCT_IMAGE_DIR
+        found = (os.path.exists(os.path.join(img_packages_dir, img)) or
+                 os.path.exists(os.path.join(product_dir, img)))
+        if not found:
             missing_images.append(img)
-    
+
     if missing_images:
-        print(f"[ERROR] Missing KMS-signed images in {product_dir}:")
+        print(f"[ERROR] Missing KMS-signed images. Checked:")
+        print(f"  - {img_packages_dir}")
+        print(f"  - {product_dir}")
         for img in missing_images:
             print(f"  ✗ {img}")
         print("\nEnsure sign_secure_boot_images() completed successfully")
         print("before running partitions.py in KMS mode")
         return False
-    
-    print(f"[INFO] ✓ All KMS-signed images found in {product_dir}")
+
+    print(f"[INFO] ✓ All KMS-signed images found (img_packages or PRODUCT_IMAGE_DIR)")
     return True
 
 
@@ -143,17 +150,55 @@ def modify_gpt_config_for_kms(gpt_config_path, sub_config_dir):
         print(f"[WARNING] Could not modify GPT config: {e}")
 
 
+def regenerate_gpt_config_for_kms(script_dir):
+    """
+    Regenerate the GPT config JSON (out_gpt_config) using PARTITION_SUB_CONFIG_DIR.
+
+    build.sh calls build_gpt (GPTParse.py -p) BEFORE build_img, so j6b-gpt.json is
+    already written from sub_config/ at that point.  When KMS mode is active we must
+    regenerate it so that partitions.py reads make_by_other:true from sub_config_kms/.
+
+    PARTITION_SUB_CONFIG_DIR must already be set in os.environ before calling this.
+    """
+    print("[INFO] KMS mode: regenerating GPT config with sub_config_kms/ overrides...")
+    gpt_parse_script = os.path.join(script_dir, 'GPTParse.py')
+    if not os.path.exists(gpt_parse_script):
+        print(f"[WARNING] GPTParse.py not found at {gpt_parse_script}, "
+              "skipping GPT config regeneration")
+        return
+
+    cmd = [sys.executable, gpt_parse_script, '-p']
+    env = os.environ.copy()  # PARTITION_SUB_CONFIG_DIR is already in os.environ
+    try:
+        result = subprocess.run(cmd, env=env)
+        if result.returncode != 0:
+            print(f"[ERROR] GPTParse.py -p failed with code {result.returncode}")
+            sys.exit(result.returncode)
+        print("[INFO] GPT config regenerated with sub_config_kms/ overrides.")
+    except Exception as e:
+        print(f"[ERROR] Failed to run GPTParse.py -p: {e}")
+        sys.exit(1)
+
+
 def main():
     """Main wrapper function"""
     print("=" * 70)
     print("KMS-Aware Partitions Wrapper")
     print("=" * 70)
     
-    # Setup partition config directory
+    # Setup partition config directory (sets PARTITION_SUB_CONFIG_DIR in os.environ)
     sub_config_dir = setup_partition_config_dir()
-    
+
     # Get path to original partitions.py
     script_dir = os.path.dirname(os.path.abspath(__file__))
+
+    # In KMS mode: regenerate j6b-gpt.json now that PARTITION_SUB_CONFIG_DIR is set.
+    # build_gpt (GPTParse.py -p) ran earlier from sub_config/ — we must rerun it so
+    # that partitions.py sees make_by_other:true from sub_config_kms/*.json.
+    kms_mode = os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n').lower()
+    if kms_mode == 'y':
+        regenerate_gpt_config_for_kms(script_dir)
+
     original_partitions = os.path.join(script_dir, 'partitions_original.py')
     
     if not os.path.exists(original_partitions):

@@ -420,19 +420,24 @@ def get_signature_by_swsigningclient(
     sw_signing_lib = init_swsigning_client(smart_card_pin)
 
     # Output pointers for signature
+    # SDK: uint8_t** signature, size_t* signatureLen
     signature_ptr = ctypes.POINTER(ctypes.c_uint8)()
-    signature_len = ctypes.c_uint64()
+    signature_len = ctypes.c_size_t()  # SDK uses size_t*, not uint64_t*
 
-    # Set up function signature (data, data_len, keyId, padding, hash, signature, signature_len)
+    # Set up function signature matching SDK exactly:
+    # int32_t escrypt_sw_signing_client_signHashBinary(
+    #     const uint8_t* binaryHash, size_t binaryHashLen, int64_t keyId,
+    #     const char* paddingScheme, const char* hashAlgorithm,
+    #     uint8_t** signature, size_t* signatureLen)
     sw_signing_lib.escrypt_sw_signing_client_signHashBinary.restype = ctypes.c_int32
     sw_signing_lib.escrypt_sw_signing_client_signHashBinary.argtypes = [
-        ctypes.POINTER(ctypes.c_uint8),                 # binaryHash
-        ctypes.c_uint64,                                # binaryHashLen
-        ctypes.c_int64,                                 # keyId
-        ctypes.c_char_p,                                # paddingScheme
-        ctypes.c_char_p,                                # hashAlgorithm
-        ctypes.POINTER(ctypes.POINTER(ctypes.c_uint8)), # signature out
-        ctypes.POINTER(ctypes.c_uint64),                # signature length out
+        ctypes.POINTER(ctypes.c_uint8),                 # binaryHash       (const uint8_t*)
+        ctypes.c_size_t,                                # binaryHashLen    (size_t)
+        ctypes.c_int64,                                 # keyId            (int64_t)
+        ctypes.c_char_p,                                # paddingScheme    (const char*)
+        ctypes.c_char_p,                                # hashAlgorithm    (const char*)
+        ctypes.POINTER(ctypes.POINTER(ctypes.c_uint8)), # signature        (uint8_t**)
+        ctypes.POINTER(ctypes.c_size_t),                # signatureLen     (size_t*)
     ]
 
     # Convert data to C buffer
@@ -445,16 +450,17 @@ def get_signature_by_swsigningclient(
         key_id, sign_algo, hash_algo, padding_algo, len(data)
     )
 
-    # Call signing function with progress spinner (argument order)
+    # Call signing function matching SDK argument order exactly:
+    # (binaryHash, binaryHashLen, keyId, paddingScheme, hashAlgorithm, signature, signatureLen)
     with with_spinner(f"Signing with SW Signing Client (key {key_id})"):
         ret = sw_signing_lib.escrypt_sw_signing_client_signHashBinary(
             data_buf,
-            ctypes.c_uint64(len(data)),
+            ctypes.c_size_t(len(data)),   # SDK: size_t binaryHashLen
             ctypes.c_int64(key_id),
             ctypes.c_char_p(padding_algo.encode('utf-8')),
             ctypes.c_char_p(hash_algo.encode('utf-8')),
             ctypes.byref(signature_ptr),
-            ctypes.byref(signature_len),
+            ctypes.byref(signature_len),  # SDK: size_t* signatureLen
         )
     print_info(f"[DEBUG] SW Signing Client signHashBinary returned: {ret}")
     print(f"escrypt_sw_signing_client_signHashBinary() return value: {ret}")
@@ -474,10 +480,28 @@ def get_signature_by_swsigningclient(
     # Success - copy signature data
     print_info(f"Signature generated successfully (length={signature_len.value} bytes)")
     logging.info("Signature generated successfully (len=%d bytes, key_id=%s)", signature_len.value, key_id)
+
+    # Sanity-check: RSA-4096 signature must be exactly 512 bytes.
+    # If the library returned a different length the image would be silently corrupted.
+    if key_use_case_id == SigKey_use_case_id.SECURE_BOOT_SIGN_KEY:
+        expected_sig_len = 512  # RSA-4096 = 4096/8 bytes
+        if signature_len.value != expected_sig_len:
+            sw_signing_lib.escrypt_sw_signing_client_cleanup()
+            raise RuntimeError(
+                f"RSA-4096 signature must be exactly {expected_sig_len} bytes, "
+                f"but KMS returned {signature_len.value} bytes. "
+                "This would silently corrupt the image. Aborting."
+            )
+
     signature = bytes(signature_ptr[:signature_len.value])
-    print_info(f"[DEBUG] signature (hex): {binascii.hexlify(signature)}")
+    print_info(f"[DEBUG] signature first 16 bytes (hex): {binascii.hexlify(signature[:16])}")
+    print_info(f"[DEBUG] signature last  16 bytes (hex): {binascii.hexlify(signature[-16:])}")
+    print_info(f"[DEBUG] signature full  (hex): {binascii.hexlify(signature)}")
     # Free memory allocated by SW Signing Client
-    sw_signing_lib.escrypt_sw_signing_client_free(signature_ptr)
+    # SDK: void escrypt_sw_signing_client_free(void* ptr)
+    sw_signing_lib.escrypt_sw_signing_client_free.argtypes = [ctypes.c_void_p]
+    sw_signing_lib.escrypt_sw_signing_client_free.restype = None
+    sw_signing_lib.escrypt_sw_signing_client_free(ctypes.cast(signature_ptr, ctypes.c_void_p))
     # Cleanup library
     sw_signing_lib.escrypt_sw_signing_client_cleanup()
     return signature

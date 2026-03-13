@@ -1,14 +1,16 @@
 {
-	"bl31_common": {
-		"components": ["${TARGET_DEPLOY_DIR}/bl31/bl31.img.bin:2m"],
-		// NOTE: For KMS ON, signing is performed by create_signed_images.py and mk_hb_img_bosch_adapted.py. This pre_cmd is not used.
-		"fs_type": null,
-		"medium": "emmc",
-		"load_addr": "0xA0100000",
-		"ota_update_mode": "image",
-		"ota_is_update": true,
-		"part_type": "AB",
-		"magic": "BL31",
-		"size": "2m"
-	}
+    "bl31_common": {
+        "make_by_other": true,
+        "components": [
+            "${PRODUCT_IMAGE_DIR}/img_packages/bl31.img:2m"
+        ],
+        "fs_type": null,
+        "medium": "emmc",
+        "load_addr": "0xA0100000",
+        "ota_update_mode": "image",
+        "ota_is_update": true,
+        "part_type": "AB",
+        "magic": "BL31",
+        "size": "2m"
+    }
 }

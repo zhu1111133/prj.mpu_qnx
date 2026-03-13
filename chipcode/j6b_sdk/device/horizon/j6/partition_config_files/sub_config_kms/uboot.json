@@ -1,14 +1,16 @@
 {
-	"uboot_common": {
-		"components": ["${TARGET_DEPLOY_DIR}/uboot/u-boot.img.bin:4m"],
-		// NOTE: For KMS ON, signing is performed by create_signed_images.py and mk_hb_img_bosch_adapted.py. This pre_cmd is not used.
-		"fs_type": null,
-		"medium": "emmc",
-		"load_addr": "0xAB200000",
-		"ota_is_update": true,
-		"ota_update_mode": "image",
-		"part_type": "AB",
-		"magic": "BL33",
-		"size": "8m"
-	}
+    "uboot_common": {
+        "make_by_other": true,
+        "components": [
+            "${PRODUCT_IMAGE_DIR}/img_packages/uboot.img:8m"
+        ],
+        "fs_type": null,
+        "medium": "emmc",
+        "load_addr": "0xAB200000",
+        "ota_is_update": true,
+        "ota_update_mode": "image",
+        "part_type": "AB",
+        "magic": "BL33",
+        "size": "8m"
+    }
 }

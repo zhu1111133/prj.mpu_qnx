@@ -35,9 +35,10 @@ RSA4096_PEM_PUB_KEY_LEN = 800
 RSA2048_PUB_KEY_LEN = 294
 
 def calculate_sha256(file_path):
+    # Hash the entire signed image from byte 0 - matches KMS OFF (mk_hb_img.py)
+    # and matches SPL hb_auth_post_hash() which also hashes from byte 0.
     sha256_hash = hashlib.sha256()
     with open(file_path, "rb") as f:
-        f.seek(HbBaseImage.RSA_SIGN_SIZE * 2)
         for byte_block in iter(lambda: f.read(4096), b""):
             sha256_hash.update(byte_block)
     hex_hash = sha256_hash.hexdigest()
@@ -320,7 +321,7 @@ class HBIMG_V3(HbBaseImage):
         print("[DEBUG] Calling do_rsa_pss_hsm with:")
         print("  Data length:", len(blob_header_sign + self.blob_file + self.pad_blob))
         print("  Hash type: sha256")
-        # Use KMS SW Signing Client for RSA-PSS
+        # Use KMS SW Signing Client for RSA PKCS#1 v1.5 (matches SPL verifier)
         data_to_sign = blob_header_sign + self.blob_file + self.pad_blob
         # Compute SHA-256 digest as required by KMS API
         digest = hashlib.sha256(data_to_sign).digest()
@@ -329,16 +330,34 @@ class HBIMG_V3(HbBaseImage):
             digest,
             SigKey_use_case_id.SECURE_BOOT_SIGN_KEY,
             hash_algo="SHA2_256",
-            padding_algo="PSS"
+            padding_algo="PKCS_V1_5"
         )
         self.header['signature_i'] = sign
         print("[DEBUG] Signature length:", len(sign))
         print("[DEBUG] BL31 signing complete. Proceeding to next image signing step.")
 
-        pks_pad = b'\xff' + b'\x00'
-        reserve_pad = HbBaseImage.HB_PADDING_SIZE * b'\x00'
-        return self.header['signature_i'] + blob_header_sign + \
+        # ── Post-signing diagnostics ──────────────────────────────────────────
+        # These values allow manual off-board verification:
+        #   python3 -c "from cryptography.hazmat.primitives.serialization import ..."
+        #   or: openssl rsautl -verify -pubin -inkey avb_root_pub_key.pem -raw -in sig.bin
+        print("[SIGN_DIAG] ── HBIMG_V3 signing summary ──")
+        print(f"[SIGN_DIAG] data_to_sign length : {len(data_to_sign)} bytes")
+        print(f"[SIGN_DIAG] SHA-256 digest      : {digest.hex()}")
+        print(f"[SIGN_DIAG] signature length    : {len(sign)} bytes")
+        print(f"[SIGN_DIAG] signature (first 16B): {sign[:16].hex()}")
+        print(f"[SIGN_DIAG] signature (last  16B): {sign[-16:].hex()}")
+        img_out = self.header['signature_i'] + blob_header_sign + \
             self.blob_file + self.pad_blob
+        print(f"[SIGN_DIAG] image layout:")
+        print(f"[SIGN_DIAG]   0x000–0x{len(self.header['signature_i'])-1:03X}  "
+              f"signature ({len(self.header['signature_i'])} B)")
+        print(f"[SIGN_DIAG]   0x{len(self.header['signature_i']):03X}–0x{len(self.header['signature_i'])+len(blob_header_sign)-1:03X}  "
+              f"header ({len(blob_header_sign)} B)  ← signed data starts here")
+        print(f"[SIGN_DIAG]   0x{len(self.header['signature_i'])+len(blob_header_sign):03X}–end  "
+              f"image+pad ({len(self.blob_file)+len(self.pad_blob)} B)")
+        print(f"[SIGN_DIAG]   total image size  : {len(img_out)} bytes (0x{len(img_out):X})")
+        print(f"[SIGN_DIAG] Verifier must read: SHA-256(file[0x{len(self.header['signature_i']):03X}:]) == digest above")
+        return img_out
 
     def __str__ (self):
         return 'HBIMG_V3(load_addr= 0x%08x, antirollback_version=%d)' % \
@@ -418,7 +437,7 @@ class HBIMG_V4_POST_HASH(HbBaseImage):
         print("[DEBUG] Calling do_rsa_pss_hsm with:")
         print("  Data length:", len(blob_header_sign + self.blob_file + self.pad_blob))
         print("  Hash type: sha256")
-        # Use KMS SW Signing Client for RSA-PSS
+        # Use KMS SW Signing Client for RSA PKCS#1 v1.5 (matches SPL verifier)
         data_to_sign = blob_header_sign + self.blob_file + self.pad_blob
         # Compute SHA-256 digest as required by KMS API
         digest = hashlib.sha256(data_to_sign).digest()
@@ -426,20 +445,37 @@ class HBIMG_V4_POST_HASH(HbBaseImage):
             digest,
             SigKey_use_case_id.SECURE_BOOT_SIGN_KEY,
             hash_algo="SHA2_256",
-            padding_algo="PSS"
+            padding_algo="PKCS_V1_5"
         )
         self.header['signature_i'] = sign
         print("[DEBUG] Signature length:", len(sign))
-        print("[DEBUG] BL31 signing complete. Proceeding to next image signing step.")
+        print("[DEBUG] ACFG signing complete.")
 
-        # Print debug for OPTEE and U-Boot signing start (if present)
-        if os.path.exists(self.header.get('optee_sha256_d', b'')):
-            print("[DEBUG] Starting OPTEE image signing...")
-        if os.path.exists(self.header.get('uboot_sha256_d', b'')):
-            print("[DEBUG] Starting U-Boot image signing...")
-
-        return self.header['signature_i'] + blob_header_sign + \
+        # ── Post-signing diagnostics ──────────────────────────────────────────
+        print("[SIGN_DIAG] ── HBIMG_V4_POST_HASH (acore_cfg) signing summary ──")
+        print(f"[SIGN_DIAG] data_to_sign length : {len(data_to_sign)} bytes")
+        print(f"[SIGN_DIAG] SHA-256 digest      : {digest.hex()}")
+        print(f"[SIGN_DIAG] signature length    : {len(sign)} bytes")
+        print(f"[SIGN_DIAG] signature (first 16B): {sign[:16].hex()}")
+        print(f"[SIGN_DIAG] signature (last  16B): {sign[-16:].hex()}")
+        img_out = self.header['signature_i'] + blob_header_sign + \
             self.blob_file + self.pad_blob
+        print(f"[SIGN_DIAG] image layout:")
+        print(f"[SIGN_DIAG]   0x000–0x{len(self.header['signature_i'])-1:03X}  "
+              f"signature ({len(self.header['signature_i'])} B)")
+        print(f"[SIGN_DIAG]   0x{len(self.header['signature_i']):03X}–0x{len(self.header['signature_i'])+len(blob_header_sign)-1:03X}  "
+              f"header ({len(blob_header_sign)} B)  ← signed data starts here")
+        print(f"[SIGN_DIAG]     0x{len(self.header['signature_i'])+28:03X}  bl31  SHA-256: "
+              f"{self.header['bl31_sha256_d'].hex()}")
+        print(f"[SIGN_DIAG]     0x{len(self.header['signature_i'])+60:03X}  optee SHA-256: "
+              f"{self.header['optee_sha256_d'].hex()}")
+        print(f"[SIGN_DIAG]     0x{len(self.header['signature_i'])+92:03X}  uboot SHA-256: "
+              f"{self.header['uboot_sha256_d'].hex()}")
+        print(f"[SIGN_DIAG]   0x{len(self.header['signature_i'])+len(blob_header_sign):04X}–end  "
+              f"image+pad ({len(self.blob_file)+len(self.pad_blob)} B)")
+        print(f"[SIGN_DIAG]   total image size  : {len(img_out)} bytes (0x{len(img_out):X})")
+        print(f"[SIGN_DIAG] Verifier must read: SHA-256(file[0x{len(self.header['signature_i']):03X}:]) == digest above")
+        return img_out
 
     def __str__(self):
         return 'HBIMG_V4(load_addr= 0x%08x, antirollback_version=%d)' % \

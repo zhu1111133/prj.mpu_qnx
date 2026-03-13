@@ -1,19 +1,21 @@
 {
-	"acore_cfg_common": {
-		"components": ["${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.img.dtb:2m"],
-		// NOTE: For KMS ON, signing is performed by create_signed_images.py and mk_hb_img_bosch_adapted.py. This pre_cmd is not used.
-		"depends": [
-			"bl31_a",
-			"optee_a",
-			"uboot_a"
-		],
-		"fs_type": null,
-		"medium": "emmc",
-		"load_addr": "0xAB000000",
-		"ota_update_mode": "image",
-		"ota_is_update": true,
-		"part_type": "AB",
-		"magic": "ACFG",
-		"size": "2m"
-	}
+    "acore_cfg_common": {
+        "make_by_other": true,
+        "components": [
+            "${PRODUCT_IMAGE_DIR}/acore_cfg.img:2m"
+        ],
+        "depends": [
+            "bl31_a",
+            "optee_a",
+            "uboot_a"
+        ],
+        "fs_type": null,
+        "medium": "emmc",
+        "load_addr": "0xAB000000",
+        "ota_update_mode": "image",
+        "ota_is_update": true,
+        "part_type": "AB",
+        "magic": "ACFG",
+        "size": "2m"
+    }
 }

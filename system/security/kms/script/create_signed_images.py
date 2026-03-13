@@ -22,9 +22,8 @@ print(f"[DEBUG:create_signed_images.py] KMS_ENABLED = {KMS_ENABLED}")
 
 if not KMS_ENABLED:
     print("[ERROR:create_signed_images.py] This script should only be called when PART_BUILD_WITH_KMS_KEYS=y")
-    print("[ERROR:create_signed_images.py] For non-KMS builds, signing is disabled (same as develop branch)")
+    print("[ERROR:create_signed_images.py] For non-KMS builds, signing is disabled")
     sys.exit(1)
-
 
 # Print environment variables for debugging
 print(f"[DEBUG:create_signed_images.py] Environment Variables:")
@@ -305,8 +304,9 @@ def sign_bootloader_image(args, configs):
     sign_cmd[1] = tmp_img
     
     # KMS signing with smartcard
-    # Pass KEY_ID (sec_boot_sign) and PIN (smartcard_pw) as last arguments
-    sign_cmd = ["python3", sign_script] + sign_cmd + [key_id, pin_code]
+    # Pass PIN (smartcard_pw) then KEY_ID (sec_boot_sign) — must match argparse order in
+    # mk_hb_img_bosch_adapted.py: positional arg 8 = pincode, positional arg 9 = key_id
+    sign_cmd = ["python3", sign_script] + sign_cmd + [pin_code, key_id]
     
     # Add post-hash images for ACFG
     if img_cfg[7] == "ACFG":
