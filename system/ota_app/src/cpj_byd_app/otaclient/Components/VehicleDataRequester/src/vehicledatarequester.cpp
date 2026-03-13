@@ -281,8 +281,8 @@ void VehicleDataRequester::queryMcuVehicleData()
         //Log_Debug(m_paraRef.log) << "[resp] Vehicle Speed Raw = " << vehicleSpeed << ", Phy = " << static_cast<Double>((vehicleSpeed) * g_vehicleSpeed_factor_f32);
         vectorVehicleData.push_back({"Speed", std::to_string(static_cast<Double>(vehicleSpeed) * g_vehicleSpeed_factor_f32)});
         
-        const ActualGearEnum actualGear = static_cast<ActualGearEnum>(reqPowerMode());
-        //Log_Debug(m_paraRef.log) << "[resp] Power Mode: " << std::hex << static_cast<int>(actualGear) << std::dec;
+        const ActualGearEnum actualGear = static_cast<ActualGearEnum>(reqGearPosition());
+        //Log_Debug(m_paraRef.log) << "[resp] GearPosition: " << std::hex << static_cast<int>(actualGear) << std::dec;
         static Map<ActualGearEnum, String> sActualGearMap{
             {ActualGearEnum::GearP, "P"},
             {ActualGearEnum::GearR, "R"},
@@ -293,6 +293,10 @@ void VehicleDataRequester::queryMcuVehicleData()
             vectorVehicleData.push_back({"Gear", sActualGearMap.at(actualGear)});
         }
         
+        const UInt16 voltage = reqVoltage();
+        //Log_Debug(m_paraRef.log) << "[resp] Voltage = " << static_cast<UInt16>(voltage);
+        vectorVehicleData.push_back({"Voltage", std::to_string(static_cast<UInt16>(voltage) )});
+
         // Fill Vehicle Data into map
         for (const auto& item : vectorVehicleData) {
             m_paraRef.dataMgr->updateVehicleStatus(item.key, item.value);
@@ -329,20 +333,20 @@ UInt32 VehicleDataRequester::reqVehicleSpeed()
     }
 }
 
-UInt8 VehicleDataRequester::reqPowerMode()
+UInt8 VehicleDataRequester::reqGearPosition()
 {
-    //Log_Debug(m_paraRef.log) << "[req] Power Mode from MCU";
+    //Log_Debug(m_paraRef.log) << "[req] Gear Position from MCU";
     Vector<UInt8> request_msg;
-    request_msg.push_back(static_cast<UInt8>(IPCRequesID::PowerMode));
+    request_msg.push_back(static_cast<UInt8>(IPCRequesID::GearPosition));
     Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
 
     Int32 result = ipc_request_response(request_msg, response_msg);
 
-    if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::PowerMode)) {
+    if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::GearPosition)) {
         UInt8 resp_length = response_msg[1];
         if(resp_length == 1) {
-            UInt8 l_PowerMode = static_cast<UInt8>(response_msg[2]);
-            return l_PowerMode;
+            UInt8 l_GearPosition = static_cast<UInt8>(response_msg[2]);
+            return l_GearPosition;
         } else {
             Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
             return g_signal_ErrorValue_u8;
@@ -350,6 +354,31 @@ UInt8 VehicleDataRequester::reqPowerMode()
     } else {
         Log_Warn(m_paraRef.log) << "[resp] wrong Resp_ID" << static_cast<UInt8>(response_msg[0]) << "received from MCU";
         return g_signal_ErrorValue_u8;
+    }
+}
+
+UInt16 VehicleDataRequester::reqVoltage()
+{
+    //Log_Debug(m_paraRef.log) << "[req] ECU Voltage from MCU";
+    Vector<UInt8> request_msg;
+    request_msg.push_back(static_cast<UInt8>(IPCRequesID::Voltage));
+    Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
+
+    Int32 result = ipc_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::Voltage)) {
+        UInt8 resp_length = response_msg[1];
+        if(resp_length == 2) {
+            UInt16 l_voltageRaw = ((static_cast<UInt16>(response_msg[2]) << 8)  |
+                                         (static_cast<UInt16>(response_msg[3])));      
+            return l_voltageRaw;
+        } else {
+            Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
+            return g_signal_ErrorValue_u16;
+        }
+    } else {
+        Log_Warn(m_paraRef.log) << "[resp] wrong Resp_ID" << static_cast<Int8>(response_msg[0]) << "received from MCU";
+        return g_signal_ErrorValue_u16;
     }
 }
 

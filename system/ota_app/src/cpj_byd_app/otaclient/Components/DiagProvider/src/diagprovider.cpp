@@ -193,9 +193,6 @@ void DiagProvider::startServer()
     auto fileMD5ValidationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_File_MD5_Validation"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(fileMD5ValidationPtr));
 
-    auto updatePreconditionCheckPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_PreCondition_Check"), this->shared_from_this());
-    m_diagDownloadRidVector.push_back(std::move(updatePreconditionCheckPtr));
-
     auto digitalSignaturePtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Digital_Signature"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(digitalSignaturePtr));
 
@@ -438,14 +435,14 @@ UDS_37_RequestingtoExitDownloadingModeAck DiagProvider::handlerDiagRequestingtoE
     return uds37RequestingtoExitDownloadingModeAck;
 }
 
-Future<RID_FF01_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenceCheck(const Vector<UInt8>& payload)
+Future<RID_0203_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenceCheck(const Vector<UInt8>& payload)
 {
-    RID_FF01_ProgramDepedenceCheckStart ridFf01ProgramDepedenceCheckStart{};
-    std::ignore = ridFf01ProgramDepedenceCheckStart.deserialzeMsg(payload);
+    RID_0203_ProgramDepedenceCheckStart rid0203ProgramDepedenceCheckStart{};
+    std::ignore = rid0203ProgramDepedenceCheckStart.deserialzeMsg(payload);
     Log_Debug(m_paraRef.log) << "DiagVehicleStatusCheck";
 
-    Promise<RID_FF01_ProgramDepedenceCheckStartAck> p;
-    Future<RID_FF01_ProgramDepedenceCheckStartAck> f = p.get_future();
+    Promise<RID_0203_ProgramDepedenceCheckStartAck> p;
+    Future<RID_0203_ProgramDepedenceCheckStartAck> f = p.get_future();
 
     auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
@@ -464,26 +461,39 @@ void DiagProvider::diagGetVehicleStatusRes(Message& msg)
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagGetVehicleStatusRes* const diagGetVehicleStatusRes = dynamic_cast<DiagGetVehicleStatusRes*>(&msg);
         if (diagGetVehicleStatusRes != nullptr) {
-            RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType type{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
+            RID_0203_ProgramDepedenceCheckStartAck::IndicatesType type{RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
+            //Log_Warn(m_paraRef.log) << "diagGetVehicleStatusRes->getVehicleStatus()" << std::hex << static_cast<int>(diagGetVehicleStatusRes->getVehicleStatus()) << std::dec;
 
-            if (false == diagGetVehicleStatusRes->getVehicleStatus()) 
+            if (VEHICLE_SPEED_RESULT == diagGetVehicleStatusRes->getVehicleStatus()) 
             {
-                type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::VehicleStatusFail;
+                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::VehicleSpeedFail;
             }
-            else if (3000 <= OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00))
+            else if (GEAR_POSITION_RESULT == diagGetVehicleStatusRes->getVehicleStatus()) 
             {
-                type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::ProgramCounterFail; 
+                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::GearPositionFail;
             }
+            else if (VOLTAGE_LOW_RESULT == diagGetVehicleStatusRes->getVehicleStatus()) 
+            {
+                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::VoltageLowFail;
+            }
+            else if (VOLTAGE_HIGH_RESULT == diagGetVehicleStatusRes->getVehicleStatus()) 
+            {
+                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::VoltageHighFail;
+            }
+            /*else if (3000 <= OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00))
+            {
+                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::ProgramCounterFail; 
+            } BYD has no such requirements*/
             else 
             {    
-                type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful;
+                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::Successful;
             }
 
-            const RID_FF01_ProgramDepedenceCheckStartAck ff01ProgramDepedenceCheckStartAck{type};
+            const RID_0203_ProgramDepedenceCheckStartAck l_ProgramDepedenceCheckStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
-            auto* p = &ara::core::get<ara::core::Promise<RID_FF01_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  
+            auto* p = &ara::core::get<ara::core::Promise<RID_0203_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  
             if (nullptr != p) {
-                p->set_value(ff01ProgramDepedenceCheckStartAck);
+                p->set_value(l_ProgramDepedenceCheckStartAck);
                 safeMapErase(msg.getSeqId());
             }
             else {

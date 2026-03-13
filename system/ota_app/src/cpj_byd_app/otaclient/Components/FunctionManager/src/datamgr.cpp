@@ -43,10 +43,13 @@ DataMgr::DataMgr(swupdate::log::Logger::Ptr logger, swupdate::per::Persistence::
     , m_progressMap{{Step::kExtract, 0}, {Step::kTransfer, 0}, {Step::kUcmmProcess, 0}}
 {
     // only check:
-    // 1. Speed <= 5(km/h)
+    // 1. Speed < 3(km/h)
     // 2. Gear = P
-    setVehicleSafeCondition(ota_const::VEHICLE_SPEED, "5", "<=");
-    setVehicleSafeCondition(ota_const::VEHICLE_GEAR, "P", "=");
+    // 3. Voltage in the range of [8.5V,16.5V]
+    setVehicleSafeCondition(ota_const::VEHICLE_SPEED, "3", "<", VEHICLE_SPEED_RESULT);
+    setVehicleSafeCondition(ota_const::VEHICLE_GEAR, "P", "=", GEAR_POSITION_RESULT);
+    setVehicleSafeCondition(ECU_VOLTAGE, "8500", ">=", VOLTAGE_LOW_RESULT);
+    setVehicleSafeCondition(ECU_VOLTAGE, "16500", "<=", VOLTAGE_HIGH_RESULT);
 }
 
 //
@@ -59,7 +62,7 @@ void DataMgr::updateVehicleStatus(const String& key, const String& value)
 
 //
 //
-void DataMgr::setVehicleSafeCondition(const String& key, const String& value, const String& oper)
+void DataMgr::setVehicleSafeCondition(const String& key, const String& value, const String& oper, const UInt8& result)
 {
     const Lock lock(m_gate);
     // default operation ">"
@@ -76,30 +79,33 @@ void DataMgr::setVehicleSafeCondition(const String& key, const String& value, co
     else {
         Log_Warn(m_logger) << "unkown operator! " << oper;
     }
-    const VehicleCondition con{key, value, oper, func};
-    Log_Info(m_logger) << "condition: " << key << " " << oper << value;
+    const VehicleCondition con{key, value, oper, func, result};
+    Log_Info(m_logger) << "condition: " << key << " " << oper << value << "result: " << std::hex << static_cast<int>(result) << std::dec;
     m_vehicleConditionVec.push_back(con);
 }
 
-Bool DataMgr::checkVehicleConditions()
+UInt8 DataMgr::checkVehicleConditions()
 {
     const Lock lock(m_gate);
     for (auto& con : m_vehicleConditionVec) {
         const auto it = m_vehicleStatusMap.find(con.key);
         if (it == m_vehicleStatusMap.end()) {
             Log_Warn(m_logger) << "no vehicle data for " << con.key;
-            return false;
+            Log_Warn(m_logger) << "checkVehicleConditions() return value " << std::hex << static_cast<int>(con.result) << std::dec; // temp debug
+            return con.result;
         }
         if (nullptr == con.check) {
             Log_Warn(m_logger) << "condition function null for " << con.key;
-            return false;
+            Log_Warn(m_logger) << "checkVehicleConditions() return value " << std::hex << static_cast<int>(con.result) << std::dec; // temp debug
+            return con.result;
         }
         if (!con.check(it->second, con.value)) {
             Log_Warn(m_logger) << "vehicle condition check not pass, condition(" << con.key << " " << con.oper << " " << con.value << "), vehicle data(" << it->first << " " << it->second << ")";
-            return false;
+            Log_Warn(m_logger) << "checkVehicleConditions() return value " << std::hex << static_cast<int>(con.result) << std::dec; // temp debug
+            return con.result;
         }
     }
-    return true;
+    return RESULT_OK;
 }
 
 /* PRQA S 4212 EOF #RB_DEVIATION_PJ-W3_qacpp_4212 */

@@ -48,17 +48,17 @@ enum class IPCRequesID : UInt8
 {
     NotRequest = 0x00,
     VehicleSpeed = 0x01,
-    PowerMode = 0x02, 
+    GearPosition = 0x02, 
     McuSoftwareVersion = 0x03,
+    Voltage = 0x04,
 };
 
 using ActualGearEnum = enum class ActualGearEnumType : UInt8 {
     NotRequest = 0x00,
     GearP = 0x01,
-    GearR = 0x02,
-    GearN = 0x03,
+    GearN = 0x02,
+    GearR = 0x03,
     GearD = 0x04,
-    Invalid = 0x07,
 };
 
 /// Constant expressions to handle Error value
@@ -66,6 +66,7 @@ using ActualGearEnum = enum class ActualGearEnumType : UInt8 {
 const FLoat g_vehicleSpeed_factor_f32 = 0.01;
 /// Constant expressions to handle Error value
 const UInt32 g_signal_ErrorValue_u32 = 0xFFFFFFFE;
+const UInt16 g_signal_ErrorValue_u16 = 0xFFFE;
 const UInt8 g_signal_ErrorValue_u8 = 0xFE;
 
 /* PRQA S 1040 EOF #RB_DEVIATION_PJ-W3_qacpp_1040 */
@@ -101,7 +102,8 @@ private:
 
     void queryMcuVehicleData();
     UInt32 reqVehicleSpeed();
-    UInt8 reqPowerMode();
+    UInt8 reqGearPosition();
+    UInt16 reqVoltage();
     void reqMcuSoftwareVersion();
     void processVehicleData(const Vector<UInt8>& data);
 

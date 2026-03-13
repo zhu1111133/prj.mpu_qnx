@@ -412,17 +412,17 @@ public:
 class DiagGetVehicleStatusRes : public MessageDiag
 {
 public:
-    explicit DiagGetVehicleStatusRes(Bool vehicleStatus)
+    explicit DiagGetVehicleStatusRes(UInt8 vehicleStatus)
         : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagVehicleStatusCheck)}
         , m_vehicleStatus{vehicleStatus}
     {
     }
-    Bool getVehicleStatus() const
+    UInt8 getVehicleStatus() const
     {
         return m_vehicleStatus;
     }
 private:
-    Bool m_vehicleStatus{false};
+    UInt8 m_vehicleStatus{0x00};
 };
 class DiagGetResultInd : public MessageDiag
 {

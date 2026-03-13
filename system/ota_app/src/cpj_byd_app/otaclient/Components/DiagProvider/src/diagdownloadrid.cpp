@@ -75,14 +75,14 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     case RID_PROGRAM_DEPENDENCY_CHECK: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        Log_Info(m_paraRef.log) << "Start() Programming Dependency check";
+        Log_Info(m_paraRef.log) << "Start() Programming Dependency check 0203";
 
         auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
         Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
 
         promise.set_value(operationOutput);
-        Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end";
+        Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end 0203";
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
@@ -160,20 +160,6 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() File MD5 validation end";
-        Log_Trace(m_paraRef.log) << toString(data);
-        break;
-    }
-    case RID_UPDATE_PRECONDITION_CHECK: {
-        // Response data of positive respone message
-        ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        Log_Info(m_paraRef.log) << "Start() Update Precondition Check";
-        
-        RID_0203_PreConditionCheckStartAck updatePreconditionCheck{};
-        Vector<UInt8> data{updatePreconditionCheck.getPayload()};
-
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        Log_Warn(m_paraRef.log) << "Start() Update Precondition Check end";
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
