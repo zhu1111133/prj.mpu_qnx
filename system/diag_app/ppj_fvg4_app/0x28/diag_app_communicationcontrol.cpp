@@ -16,7 +16,7 @@
 namespace diagapp { 
 //PRQA S 2017,2323,4632,4331,2008,1800,4117,4102 EOF
 GenericCommunicationControlUdsServiceAppl::GenericCommunicationControlUdsServiceAppl(const ara::core::StringView& root_ctx)
-   : ara::diag::GenericUDSService(ara::core::InstanceSpecifier(ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/pCommunicationControl"))
+   : ara::diag::GenericUDSService(ara::core::InstanceSpecifier(ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x28"))
 {
     std::cout << "[INFO] Communication Control constructor called" << std::endl;
 }
