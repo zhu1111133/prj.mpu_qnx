@@ -91,17 +91,14 @@ UInt8 DataMgr::checkVehicleConditions()
         const auto it = m_vehicleStatusMap.find(con.key);
         if (it == m_vehicleStatusMap.end()) {
             Log_Warn(m_logger) << "no vehicle data for " << con.key;
-            Log_Warn(m_logger) << "checkVehicleConditions() return value " << std::hex << static_cast<int>(con.result) << std::dec; // temp debug
             return con.result;
         }
         if (nullptr == con.check) {
             Log_Warn(m_logger) << "condition function null for " << con.key;
-            Log_Warn(m_logger) << "checkVehicleConditions() return value " << std::hex << static_cast<int>(con.result) << std::dec; // temp debug
             return con.result;
         }
         if (!con.check(it->second, con.value)) {
             Log_Warn(m_logger) << "vehicle condition check not pass, condition(" << con.key << " " << con.oper << " " << con.value << "), vehicle data(" << it->first << " " << it->second << ")";
-            Log_Warn(m_logger) << "checkVehicleConditions() return value " << std::hex << static_cast<int>(con.result) << std::dec; // temp debug
             return con.result;
         }
     }
