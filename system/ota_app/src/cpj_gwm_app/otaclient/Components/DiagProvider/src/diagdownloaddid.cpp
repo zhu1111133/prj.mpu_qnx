@@ -467,9 +467,9 @@ case DID_SW_VERSION_gwm: {
             auto installProgressObtaining = m_providerPtr->diagInstallationProgressandResultObtaining().get(); /*PRQA S 0469 ++*/
             Vector<UInt8> data{installProgressObtaining.getPayload()};
             const UInt8 progressValue = installProgressObtaining.installProgress;
-            Log_Info(m_paraRef.log) << "[DiagDownloadDid] now actually progress is " << static_cast<int>(progressValue) << "%.";
+            Log_Info(m_paraRef.log) << "[DiagDownloadDid] now actually progress is" << static_cast<int>(progressValue) << "%.";
             Log_Info(m_paraRef.log) << "[DiagDownloadDid] get Data is : " << toString(data);
-
+            
             const auto triggerReboot = [this]() {
                 if (m_providerPtr) {
                     m_providerPtr->requestSystemReboot();
@@ -486,15 +486,17 @@ case DID_SW_VERSION_gwm: {
                 progressByte = data[5];
             }
             
-            // if rebooted, send 100%
+            // if rebooted, send 100%, only install succeed.
             if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
-                if (data.size() > 5) {
+                if (data.size() > 5 && data[4] == 0x00) {
                     data[5] = 0x64;
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] rebooted, sent 100%.";
                 }
-                Log_Info(m_paraRef.log) << "[DiagDownloadDid] rebooted, sent 100%.";
+                //Log_Info(m_paraRef.log) << "[DiagDownloadDid] rebooted, sent 100%.";
             }
 
-            if (progressByte >= 0x64) {
+            if (progressByte >= 0x64 && data[4] == 0x00) {
+                // make sure success
                 const Bool rebooted = OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false);
                 if (!rebooted) {
                     if (data.size() > 5) {
@@ -502,7 +504,7 @@ case DID_SW_VERSION_gwm: {
                         data[5] = 0x62;
                     }
                     OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, true);
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Installation complete, triggering reboot, sent 98%.";
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Installation complete, triggering reboot first, sent 98%, it will reboot tiwce.";
                     triggerReboot();
                 }
             } else {

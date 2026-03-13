@@ -26,6 +26,8 @@
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
 
+#include <cstdlib>
+
 // PRQA S 5003, 2442 EOF
 // PRQA S 2442, 5003 EOF
 // 2442 # Lambda return type deduction enables efficient logging chaining
@@ -640,7 +642,7 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
 
     //auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
     // disable reboot, because rebooted called by install progress.
-    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SW_PACKAGE_PATH);
+    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
