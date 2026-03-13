@@ -1,3 +1,34 @@
+menu "Bosch Pakcage Configurations"
 
-source "../../boschadpter/bosch_ppj_fvg4_Kconfig"
+menu "vrtes"
 
+config HB_COMP_VRTES
+    bool "Build package vrtes"
+    default y
+
+source "../../boschadpter/packages/vrte/Kconfig"
+
+# Place VRTE based app below
+
+source "../../boschadpter/packages/diag_app/Kconfig"
+
+source "../../boschadpter/packages/persistency_manager/Kconfig"
+
+source "../../boschadpter/packages/ota/Kconfig"
+
+endmenu
+
+# Place Non-VRTE based app below
+
+source "../../boschadpter/packages/secmanager/Kconfig"
+
+source "../../boschadpter/packages/emmcdvtestapp/Kconfig"
+
+menu "dbg"
+
+config HB_COMP_DBG
+    bool "Build debug tools"
+    default y
+endmenu
+
+endmenu
