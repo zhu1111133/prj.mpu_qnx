@@ -43,10 +43,10 @@ DataMgr::DataMgr(swupdate::log::Logger::Ptr logger, swupdate::per::Persistence::
     , m_progressMap{{Step::kExtract, 0}, {Step::kTransfer, 0}, {Step::kUcmmProcess, 0}}
 {
     // only check:
-    // 1. Speed <= 5(km/h)
-    // 2. Gear = P
-    setVehicleSafeCondition(ota_const::VEHICLE_SPEED, "5", "<=");
-    setVehicleSafeCondition(ota_const::VEHICLE_GEAR, "P", "=");
+    // 1. Speed <= 0.5 (km/h)
+    // 2. Vehicle State = autoAccBatTempo
+    setVehicleSafeCondition(ota_const::VEHICLE_SPEED, "0.5", "<=");
+    setVehicleSafeCondition(ota_const::VEHICLE_STATE, "autoAccBatTempo", "=");
 }
 
 //
