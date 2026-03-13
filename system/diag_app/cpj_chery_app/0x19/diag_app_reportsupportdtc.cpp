@@ -32,12 +32,11 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
 {
-   std::ignore = sid;
-   std::ignore = meta_info;
-   std::ignore = cancellation_handler;
+    std::ignore = sid;
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
 
-   ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
-
+    ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
 
     if (request_data.size() > 0) {
         std::vector<uint8_t> response = {0x0A, 0x00};
@@ -50,10 +49,6 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
         return promise.get_future();
     }
 
-
 }
-
-
-
 
 } // namespace diagapp
