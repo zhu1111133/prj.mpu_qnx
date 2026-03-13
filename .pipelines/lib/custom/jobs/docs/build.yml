@@ -14,8 +14,6 @@ parameters:
   #     docker_image: default_image
   #     pool: default_pool
   #     needs_upload: true
-  - name: config
-    type: object
   - name: docs_build
     type: string
 
