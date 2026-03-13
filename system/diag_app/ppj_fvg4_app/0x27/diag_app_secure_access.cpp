@@ -8,6 +8,14 @@
 #include <diag_app_secure_access.h>
 #include "diag_app_ipc.h"
 
+using diagapp::SEC_LEVEL1_SUBFUN_01;
+using diagapp::SEC_LEVEL1_SUBFUN_02;
+using diagapp::SID_SECURITY_ACCESS;
+using diagapp::MAX_RESP_BUFFER_SIZE;
+using diagapp::ARRAY_INDEX_0;
+using diagapp::ARRAY_INDEX_1;
+using diagapp::POS_RESP_SECURITY_ACCESS;
+
 namespace ara {
 namespace diag {
 namespace swc1 {

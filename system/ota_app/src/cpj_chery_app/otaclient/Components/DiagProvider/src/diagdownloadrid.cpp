@@ -162,6 +162,36 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     return promise.get_future();
 }
 
+ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
+{
+    Log_Debug(m_paraRef.log) << "RequestResults() rid is " << routineId;
+
+    std::ignore = requestData;
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
+
+    ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
+
+    switch (routineId) {
+    case RID_VERSION_SWITCHOVER: {
+        Log_Info(m_paraRef.log) << "RequestResults() Version switchover end";
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        // Dummy response: Successful = 0x00
+        operationOutput.responseData.push_back(0x00);
+        promise.set_value(operationOutput);
+        Log_Info(m_paraRef.log) << "RequestResults() Version switchover end";
+        break;
+    }
+    default: {
+        Log_Warn(m_paraRef.log) << "RequestResults() unsupported routineId: " << routineId;
+        promise.SetError(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported);
+        break;
+    }
+    }
+    return promise.get_future();
+}
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
