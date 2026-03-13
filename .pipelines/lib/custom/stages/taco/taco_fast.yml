@@ -105,7 +105,7 @@ stages:
           timeoutInMinutes: 120
           dependsOn: 
             - SendHealthKPI
-            - manual_trigger_ct_${{ parameters.VARIANT.name }}
+            - manual_trigger_ct_${{ fast_variant }}
           variables:
             - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
                 - name: fast_targets_${{ parameters.VARIANT.name }}_${{ job }}
