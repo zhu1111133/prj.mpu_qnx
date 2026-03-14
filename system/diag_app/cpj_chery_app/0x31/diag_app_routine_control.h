@@ -1,17 +1,49 @@
 #ifndef SRC_DIAG_APP_ROUTINE_CONTROL_H_
 #define SRC_DIAG_APP_ROUTINE_CONTROL_H_
 
-#include <diagapp/diagnosticroutineinterface.h>
+#include <ara/diag/generic_routine.h> /*PRQA S 1012 ++*/
 
 namespace diagapp {
 
-class Diag_RoutineControl_0203 : public DiagnosticRoutineInterface {
-public:
-    Diag_RoutineControl_0203(const ara::core::StringView& root_ctx);
+constexpr std::uint16_t RID_0203 = 0x0203;
+constexpr std::uint16_t RID_4081 = 0x4081;
+constexpr std::uint16_t RID_4084 = 0x4084;
+constexpr std::uint16_t RID_4085 = 0x4085;
+constexpr std::uint16_t RID_4086 = 0x4086;
+constexpr std::uint16_t RID_4087 = 0x4087;
 
-    ara::core::Future<DiagnosticRoutineInterface::StartOutput> Start(
-        const ara::diag::MetaInfo& meta_info,
-        ara::diag::CancellationHandler cancellation_handler) override;
+class DiagCustomerRid : public ara::diag::GenericRoutine
+{
+public:
+    using Ptr = std::unique_ptr<DiagCustomerRid>;
+
+    DiagCustomerRid() = delete;
+    /// Explicit parameterized constructor
+    DiagCustomerRid(ara::core::InstanceSpecifier insSpecifier);
+
+    /// Copy Semantics
+    DiagCustomerRid(const DiagCustomerRid&) = delete;
+    /// Move Semantics
+    DiagCustomerRid(DiagCustomerRid&& that) noexcept = delete;
+
+    /// Copy Semantics
+    DiagCustomerRid& operator=(const DiagCustomerRid& that) = delete;
+    /// Move Semantics
+    DiagCustomerRid& operator=(DiagCustomerRid&&) = delete;
+
+    /// Virtual destructor
+    ~DiagCustomerRid() override = default; /*PRQA S 0204 EOF*/
+
+    ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+    Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) override;
+
+    ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+    Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) override;
+
+    ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+    RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) override;
+
+private:
 };
 
 } // namespace diagapp

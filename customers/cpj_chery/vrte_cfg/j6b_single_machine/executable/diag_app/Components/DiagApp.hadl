@@ -10,10 +10,8 @@ package RB.DiagApp namespace DiagApp {
     /* doip customer did interface */
     interface <DiagnosticDataIdentifierGenericInterface> DataIdentifierInterface
 
-    interface<DiagnosticRoutineInterface> DiagnosticRoutineInterface 
-    {
-        start(out value of uint8_t)
-    }
+    /* doip customer rid interface */
+    interface <DiagnosticRoutineGenericInterface> DiagnosticRoutineInterface
 
     interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
     interface<DiagnosticSecurityLevelInterface> DiagnosticSecurityLevelInterface
@@ -65,10 +63,32 @@ package RB.DiagApp namespace DiagApp {
         provide PP_SystemSupplierECUHWVersion_F193_Data for DataIdentifierInterface          
         /*Port for System Supplier ECU Software Version Number DID F195*/
         provide PP_SystemSupplierECUSWVersion_F195_Data for DataIdentifierInterface    
+        /*Port for ECU Serial Number DID F18C*/
+        provide PP_ECUSerialNumber_F18C_Data for DataIdentifierInterface    
+        /*Port for System Name DID F197*/
+        provide PP_SystemName_F197_Data for DataIdentifierInterface    
+        /*Port for Read EOL Parameter DID 4007*/
+        provide PP_ReadEOLParameter_4007_Data for DataIdentifierInterface   
+        /*Port for Read IOCAL Parameter DID 4C0F*/
+        provide PP_ReadIOCALParameter_4C0F_Data for DataIdentifierInterface 
+        /*Port for Read Config Code In Dataset DID 470B*/
+        provide PP_ConfigCodeInDataset_470B_Data for DataIdentifierInterface 
+        
 
         /*Port for check programming preconditions rid 0203*/
         provide PPortPrototype_Routine0203 for DiagnosticRoutineInterface
- 
+        /*Port for EOL rid 4081*/
+        provide PPortPrototype_Routine4081 for DiagnosticRoutineInterface
+        /*Port for IOCAL rid 4084*/
+        provide PPortPrototype_Routine4084 for DiagnosticRoutineInterface
+        /*Port for Ethernet Cable Diag rid 4085*/
+        provide PPortPrototype_Routine4085 for DiagnosticRoutineInterface
+        /*Port for Master Slave Mode rid 4086*/
+        provide PPortPrototype_Routine4086 for DiagnosticRoutineInterface
+        /*Port for Ethernet Enable Test Mode rid 4087*/
+        provide PPortPrototype_Routine4087 for DiagnosticRoutineInterface        
+
+
         provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
         provide PPortPrototype_SecaLvl1 for DiagnosticSecurityLevelInterface
         provide PPortPrototype_SecaLvl3 for DiagnosticSecurityLevelInterface

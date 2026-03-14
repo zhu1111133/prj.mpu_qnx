@@ -104,7 +104,6 @@ namespace Executable
             mEcuResetHandlerHard(root_ctx),
             mSecurityAccessAppl(ara::core::String{root_ctx}),
             mSecurityAccessProg(ara::core::String{root_ctx}),
-            mDiag_RoutineControl_0203(root_ctx),
             mGenericReadDtcUdsServiceAppl(root_ctx),
             mGenericClearDtcUdsServiceAppl(root_ctx)
         {
@@ -118,7 +117,6 @@ namespace Executable
             mEcuResetHandlerHard.Offer();
             mSecurityAccessAppl.Offer();
             mSecurityAccessProg.Offer();
-            mDiag_RoutineControl_0203.Offer();
             mGenericReadDtcUdsServiceAppl.Offer();
             mGenericClearDtcUdsServiceAppl.Offer();
 
@@ -164,10 +162,38 @@ namespace Executable
             m_diagCustomerDidVector.push_back(std::move(SystemSupplierECUHWVersionPtr));
             auto SystemSupplierECUSWVersionPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_SystemSupplierECUSWVersion_F195_Data"));
             m_diagCustomerDidVector.push_back(std::move(SystemSupplierECUSWVersionPtr));
+            auto ECUSerialNumberPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ECUSerialNumber_F18C_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ECUSerialNumberPtr));
+            auto SystemNamePtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_SystemName_F197_Data"));
+            m_diagCustomerDidVector.push_back(std::move(SystemNamePtr));
+            auto ReadEOLParameterPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ReadEOLParameter_4007_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ReadEOLParameterPtr));
+            auto ReadIOCALParameterPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ReadIOCALParameter_4C0F_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ReadIOCALParameterPtr));
+            auto ConfigCodeInDatasetPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ConfigCodeInDataset_470B_Data"));
+            m_diagCustomerDidVector.push_back(std::move(ConfigCodeInDatasetPtr));
             for (auto& diagCustomerDid : m_diagCustomerDidVector)
             {
                 std::ignore = diagCustomerDid->Offer();
             }
+
+            auto CheckProgrammingPreconditionsPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine0203"));
+            m_diagCustomerRidVector.push_back(std::move(CheckProgrammingPreconditionsPtr));
+            auto EOLPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine4081"));
+            m_diagCustomerRidVector.push_back(std::move(EOLPtr));
+            auto IOCALPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine4084"));
+            m_diagCustomerRidVector.push_back(std::move(IOCALPtr));
+            auto EthernetCableDiagPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine4085"));
+            m_diagCustomerRidVector.push_back(std::move(EthernetCableDiagPtr));
+            auto MasterSlaveModePtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine4086"));
+            m_diagCustomerRidVector.push_back(std::move(MasterSlaveModePtr));
+            auto EthernetEnableTestModePtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine4087"));
+            m_diagCustomerRidVector.push_back(std::move(EthernetEnableTestModePtr));
+            for (auto& diagCustomerRid : m_diagCustomerRidVector)
+            {
+                std::ignore = diagCustomerRid->Offer();
+            }
+
             printf("[INFO] Service offered\n");
         }
 
@@ -180,7 +206,7 @@ namespace Executable
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
         ara::diag::swc1::SecurityAccessProg mSecurityAccessProg;
-        diagapp::Diag_RoutineControl_0203 mDiag_RoutineControl_0203;
+        std::vector<diagapp::DiagCustomerRid::Ptr> m_diagCustomerRidVector{};
         std::vector<diagapp::DiagCustomerDid::Ptr> m_diagCustomerDidVector{};
         diagapp::GenericReadDtcUdsServiceAppl mGenericReadDtcUdsServiceAppl;
         diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
