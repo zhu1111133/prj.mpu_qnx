@@ -40,7 +40,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
 
     if (request_data.size() > 0) 
     {
-        const std::vector<std::uint8_t> reqData{requestData.begin(), requestData.end()};
+        const std::vector<std::uint8_t> reqData{request_data.begin(), request_data.end()};
         std::vector<uint8_t> response;
         response.push_back(reqData[0]);
         
