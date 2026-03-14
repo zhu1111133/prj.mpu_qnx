@@ -24,9 +24,9 @@
 // #include "message_fun.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
-#include <fstream>
 #include <string>
-#include <regex>
+#include <cstdio>
+#include <cstdlib>
 
 namespace
 {
@@ -105,7 +105,8 @@ void DiagProvider::start()
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
     startServer();
-    m_DiagProviderFOTAStatus = getLastFOTAStatus();
+    auto lastFOTAStatus = getLastFOTAStatus();
+    m_DiagProviderFOTAStatus = (lastFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kActivationComplete) ? DiagFOTAStatus::DiagFOTAStatusDef::kIdle : lastFOTAStatus;
     Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
 }
 void DiagProvider::stop()
@@ -150,7 +151,6 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
         m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
     }
     Log_Info(m_paraRef.log) << "sync update state to --> " << static_cast<UInt32>(m_installStatus) << " " << DiagGetResultInd::str(m_installStatus);
-    Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
 
     registerEventCallback(MsgId::kDiagGetResultInd,
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
@@ -652,7 +652,10 @@ void DiagProvider::diagFOTAStatusChangeCallback(Message& msg)
             Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
             if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress)
             {
-                // kVehicleConditionCheckInProgress
+                // temporary bypass - will be fixed when MCU data is available
+                m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kReadyForActivation;
+
+                // for debugging only 
                 m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<GetNissanStateReq>());
             }
         }
@@ -665,7 +668,7 @@ void DiagProvider::diagFOTAStatusChangeCallback(Message& msg)
     }
 }
 
-// debug only
+// for debugging only 
 void DiagProvider::diagkNissanGetStateCallback(Message& msg)
 {
     Log_Debug(m_paraRef.log) << "diagkNissanGetStateCallback()";
@@ -1224,31 +1227,30 @@ void DiagProvider::setDiagSession(UInt8 input)
 
 DiagFOTAStatus::DiagFOTAStatusDef DiagProvider::getLastFOTAStatus()
 {
-    std::string path = "/ota/bsw/log/otaclient.log";
-    std::ifstream f(path);
-    if (!f.is_open()) 
+    // Workaround solution to get status from previous operatioin cycle: 
+    std::string cmd = "awk '/m_DiagProviderFOTAStatus/ {match($0, /m_DiagProviderFOTAStatus[ ]+([0-9]+)/, arr); num=arr[1]} END {print num}' /ota/bsw/log/otaclient.log";
+    FILE* pipe = popen(cmd.c_str(), "r");
+    if (!pipe) 
     {
-        Log_Debug(m_paraRef.log) << "Can not open log file";
+        Log_Debug(m_paraRef.log) << "Can not read log file";
         return DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
     }
-    std::string line, last;
-    std::regex re("m_DiagProviderFOTAStatus\\s+(\\d+)");
-
-    std::smatch m;
-    while (std::getline(f, line)) 
+    char buffer[4];
+    std::string result;
+    if (fgets(buffer, sizeof(buffer), pipe) != nullptr) 
     {
-        if (std::regex_search(line, m, re)) 
-        {
-            last = m[1];
-        }
+        result = buffer;
+        pclose(pipe);
+        auto statusNum = std::atoi(result.c_str());
+        Log_Debug(m_paraRef.log) << "Found status from log file: " << statusNum;
+        return static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(statusNum);
     }
-
-    if (last.empty()) 
+    else
     {
-        Log_Debug(m_paraRef.log) << "No status found in log";
+        Log_Debug(m_paraRef.log) << "No status found from log file";
+        pclose(pipe);
         return DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
     }
-    return static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(std::stoi(last));
 }
 
 }  // namespace otaclient
