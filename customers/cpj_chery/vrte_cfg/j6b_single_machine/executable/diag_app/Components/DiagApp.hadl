@@ -94,6 +94,8 @@ package RB.DiagApp namespace DiagApp {
         provide PPortPrototype_SecaLvl3 for DiagnosticSecurityLevelInterface
         provide PPortPrototype_CustomService_0x19 for DiagnosticGenericUdsInterface
         provide PPortPrototype_CustomService_0x14 for DiagnosticGenericUdsInterface
+        provide PPortPrototype_CustomService_0x28 for DiagnosticGenericUdsInterface
+        provide PPortPrototype_CustomService_0x85 for DiagnosticGenericUdsInterface
     }
 }
 

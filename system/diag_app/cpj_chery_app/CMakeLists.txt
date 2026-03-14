@@ -82,6 +82,10 @@ add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/0x19/diag_app_reportsupportdtc.cpp
     # Local implementations for ClearDTC handlers (located in 0x14)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x14/diag_app_cleardtc.cpp
+    # Local implementations for Communication control handlers (located in 0x28)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x28/diag_app_communicationcontrol.cpp
+    # Local implementations for ControlDTCSetting  handlers (located in 0x85)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x85/diag_app_controldtcsetting.cpp
 )
 
 add_dependencies(${PROJECT_NAME} generate_sources)
@@ -103,6 +107,8 @@ target_include_directories(${PROJECT_NAME}
         ${CMAKE_CURRENT_SOURCE_DIR}/0x19
         ${CMAKE_CURRENT_SOURCE_DIR}/0x14
         ${CMAKE_CURRENT_SOURCE_DIR}/0x31
+        ${CMAKE_CURRENT_SOURCE_DIR}/0x28
+        ${CMAKE_CURRENT_SOURCE_DIR}/0x85
         ${CMAKE_CURRENT_SOURCE_DIR}/did_read_write
         ${CMAKE_BINARY_DIR}/gen
         ${dia_diagnostic_manager_INCLUDE_DIRS}

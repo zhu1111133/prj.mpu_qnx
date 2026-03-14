@@ -16,6 +16,8 @@
 #include "diag_app_read_write_did.h"
 #include "diag_app_reportsupportdtc.h"
 #include "diag_app_cleardtc.h"
+#include "diag_app_communicationcontrol.h"
+#include "diag_app_controldtcsetting.h"
 
 // QNX logging includes
 #include <sys/slog.h>
@@ -105,7 +107,9 @@ namespace Executable
             mSecurityAccessAppl(ara::core::String{root_ctx}),
             mSecurityAccessProg(ara::core::String{root_ctx}),
             mGenericReadDtcUdsServiceAppl(root_ctx),
-            mGenericClearDtcUdsServiceAppl(root_ctx)
+            mGenericClearDtcUdsServiceAppl(root_ctx),
+            mGenericCommunicationControlUdsServiceAppl(root_ctx),
+            mGenericControlDtcSettingUdsServiceAppl(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -119,6 +123,8 @@ namespace Executable
             mSecurityAccessProg.Offer();
             mGenericReadDtcUdsServiceAppl.Offer();
             mGenericClearDtcUdsServiceAppl.Offer();
+            mGenericCommunicationControlUdsServiceAppl.Offer();
+            mGenericControlDtcSettingUdsServiceAppl.Offer();
 
             auto VehicleManufacturerCalibPNPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_VehicleManufacturerCalibPN_F031_Data"));
             m_diagCustomerDidVector.push_back(std::move(VehicleManufacturerCalibPNPtr));
@@ -210,6 +216,8 @@ namespace Executable
         std::vector<diagapp::DiagCustomerDid::Ptr> m_diagCustomerDidVector{};
         diagapp::GenericReadDtcUdsServiceAppl mGenericReadDtcUdsServiceAppl;
         diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
+        diagapp::GenericCommunicationControlUdsServiceAppl mGenericCommunicationControlUdsServiceAppl;
+        diagapp::GenericControlDtcSettingUdsServiceAppl mGenericControlDtcSettingUdsServiceAppl;
     };
 
     static void signalHandler(std::int32_t signal)
