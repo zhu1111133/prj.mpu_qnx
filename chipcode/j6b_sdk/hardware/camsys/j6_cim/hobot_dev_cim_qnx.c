@@ -9,7 +9,6 @@
 #include "hobot_dev_cim.h"
 #include "osal.h"
 #include "camsys.h"
-#include "global_time.h"
 
 extern uint32_t g_cim_tp_blank;
 extern int g_clk_freq;
@@ -310,11 +309,9 @@ void *cim_thread(void *arg)
 	}
 	struct platform_device *pdev = NULL;
 	char path[128];
-#ifdef CIM_TIME_SYNC
-	hobot_global_time_init();
-#endif
 
 	index = cim_entity->index;
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	ret = snprintf(path, sizeof(path), "/sys/devices/platform/soc/%s/", cim_of_node[index]);
 	pdev = qnx_drv_register_device_sysfs(cim_of_node[index], NULL, j6_cim_probe, path);
 	if (pdev != NULL) {

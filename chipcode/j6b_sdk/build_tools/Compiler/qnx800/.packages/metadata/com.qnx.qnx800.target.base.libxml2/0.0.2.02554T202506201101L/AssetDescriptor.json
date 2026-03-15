@@ -1,0 +1,448 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.libxml2/0.0.2.02554T202506201101L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1211",
+      "digestSHA512": "XAEKvV0Jdce/eqed57LzhDbZFYiQhKz6B5Tmjq111xpotnkvHWjaaoCUK2xcbQlYqJfoe8t4lIyUuabtN6G9YA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.libxml2/0.0.2.02554T202506201101L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "2419",
+      "digestSHA512": "u+GQaI53Vnuzp3fY1xCcBLaatc3PhwU2vo71oPn68h52AfOH2vYVDP8v5PZzUOgQb6w4LDiPI4juqw5EgWATEg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libxml2.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "10116188",
+      "digestSHA512": "hpYrAz5O4lNClXP/gPbCOtNpL8ZwwPEF/5LNhT7sKIbRWlPh1hitTCSMvrO6vPSn38uDyHFfMD+Jjv8SYpcuhw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libxml2.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "10126508",
+      "digestSHA512": "2HuTXzaFGcpMaORDuBoF8e+Y1Hm9+6wrSW13DULwBjKQ3xQ6FBk5JVb3rBFw6v32cg/k3eg92RHXDkHpI/5hvg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libxml2.so.2.13.8.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "4887992",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "26fnrUozUf7IcGVLKwSNkRG+YdJXtDUUVD5mF7WWlopYOQ5O2C0+jdVqwJkJ2LUDVl2Pu82sNXjzz/TCKSjXTw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libxml2.so.2.13.8",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "1493056",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Kmz6/cBDeVK0ifIuaN8wm9o7J+pyaYNYdtcG1v+dDgNSC/tq9Gpn58xh44VIDvLLIZA/cJWhqMnE6JUGJA0dkg==",
+      "buildID": "0e8de2edd5f8773e5670ad3a45636a74",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libxml2.so.2.13.8.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "5105216",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FxA/8n0GzbsUQAuSKz74+VQKGnbXRJ4RE2yrxFOYfn/201DIdajhrMombxN6STcfrHEzWfZP7Ooag8MKkZuoig=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libxml2.so.2.13.8",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "1519848",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Px8OR3po4p0OrBmDMVg+nP2sVVfcRIR/0xjDsc0zIdYxSCjh6rF7sDS8jY+aQ5IvpI3hRnUzG2u9kXEwdXGfeg==",
+      "buildID": "473f4ee34bd7225d8c330a9e6283d202",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libxml2S.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "9928024",
+      "digestSHA512": "ftTXIvobuGybUzBW0Y1TR5uM3rO/D9LPGzcboxZQ9QEvS8e7h2kqsyPeLyxot8bcgBCoRUlTRMmWcXocB5x24w=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libxml2S.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "9938024",
+      "digestSHA512": "SSYhyhRSD09TaMNHu+zCwNG1SiU1uI3BGwsVDHfN46yPL8y4gXreUG46NXwFkI0qK/jyliKtVksrb2xik0eKyg=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/pattern.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "2845",
+      "digestSHA512": "DLEgZi4EvQYJjdrVYWNrqxPJjTxd257Oiz+ARW4icSJvipq8B/WziLcMUOrABjE/CrUHAH60wuBzV/3Da8tHdQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlversion.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "5399",
+      "digestSHA512": "j10chNDc36JX08Hidpjghd521IkT0m5eUVGMdF7F2nWppaImittLURYrGi7LHPPQXWIkFReYs93AjvlUkW95DA=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/tree.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "39072",
+      "digestSHA512": "hmubj7kXF+T9b/MtL7bloe0GIMU6qepIuhfzS6LhVDwhgZQST5LJPumTCXfK7ca484wXszmhjRrWd8vhjd/xYA=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/c14n.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "2943",
+      "digestSHA512": "DQVwvbr2wg/0aqNus2Pbz4VQHLoVpGVif3JL9sdeoU5unKNcMdkBG7/GUCtav91Y3olYkYlgwR8oCjjIrp6gvg=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlmodule.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "1345",
+      "digestSHA512": "8mZ6CQGyQL2XZvfsP/qDnVE91P3yAazJTX6QfBe4P7FQfRg3v0D1UWNNf4pg5abvSJl0QNXUBxlkCDDxA9r+qw=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xpathInternals.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "18631",
+      "digestSHA512": "BS/39c1zFJoVsMqBFb8FoH9XpNxIZphqNA6cddhj+YhLve6cKAB28GlSPDchqUs0EObteU5O/Q2wGPhPMB1uAQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/dict.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "1972",
+      "digestSHA512": "ihVXF6uNCsFmIc7FAGDNT1z3tmeh9qvwBulEEQaQM7CQr40bSkl7z8ir9WgcEMQxRh/C93W8j/6ca165FP+7fg=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/HTMLparser.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "10057",
+      "digestSHA512": "Tv3XqvCJ0H8QP7YfdQa65d5BDTi3JYOVh1tbVe8Y9KpTq08NYmFnoV/1wGhyC5eRfplyH22vWEWgDuJ+UyxO/g=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xinclude.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "3315",
+      "digestSHA512": "Vj7bwn5mtADSqaDLJLCeD1o4kdM6zKylZKTjeTmhX29DMO0TWZA7CQTIN/I2gTwYGXM22O2zY0eus99oC5raRQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/schematron.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "4463",
+      "digestSHA512": "ECmQHyon+0VUl0C9wOLoPL3DHe6jOAhCzliLg+zh8RSkGkMtXzdSrMgvoVuxEzTKJCBHqNMYa7Vea0xn1tjZ4w=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/schemasInternals.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "26447",
+      "digestSHA512": "kCeixqW19UYrQQxGC9iOH+ma/dhHQ+LBk+dCLfpqePByB50GJmToRg4nTMVA80u9O1VplRI2xznRQSkB/GVfcw=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/list.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "3330",
+      "digestSHA512": "O2tTJQBuI1iGbounjV9ojpaaXUjJ95U2XfUX1oolcJEti3mhdz3eWqlV+zqC7fvjYP4rXA7GAD7SC+DIwpQFmQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlmemory.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "5110",
+      "digestSHA512": "Yu9UxZZus0drt9kqfsWzajGpf/jy+YdjDhtb+8KuMF+NFyRTRDsC+4ZJ4kv8EVgWa2dTxBDYml5BtwklKIt+Rw=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/debugXML.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "5140",
+      "digestSHA512": "QhoKMA2H/5pUK7GWCb3lBexsfd3w+uN7UhLMt6o2NegCyK01+uy/18w3N6U7S+7Ubc3DTABfjw0OjNpGwDrSqw=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xpointer.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "3853",
+      "digestSHA512": "wPwobbPNcJm+h+rBVWTzTGGfRhwkbnW6oLFRhkTNA1fsTGdjOoie/BLzoPcj+ti2/er5NzHqihjEdED46VqFxA=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/parser.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "44357",
+      "digestSHA512": "PUf9vxx8RqpHG7NL5N+tn3dKG7lq8otPRoanX3J90lFCrsVl6g1VwS6C6LQcbyKocA5IHgeiLfS9zaUnZwqp8g=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/parserInternals.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "17023",
+      "digestSHA512": "K87VYeb29uCxfjDCxxwC4RuY/x1mrlrYdaiuedk9EaW5StZz/WkEAHes24S0PXMH88JDj4sC1tIULcrXvxTO2g=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlsave.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "2771",
+      "digestSHA512": "Jj+1ijjT3CKu9MsjjMhoKXO1IjrVKEQL/DLyIMYX6ZrVfDFiMwE8t8t9NecPqIyC/lMSpHQoS/mcS3b1xdZ2sw=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/HTMLtree.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "3707",
+      "digestSHA512": "yLr/QYKEL1WBmtO2ZWwyIN9Sjshox9CzeablUd4yX46a//M0Qbpn3Ec72NR3k5zV8Lj9BNnOKmJYQ02EY7wD0Q=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/SAX2.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "4632",
+      "digestSHA512": "+v8Ree6Em3NHU4Pdz7g38JiCqCN4E06te4j6L96ME66+7D88e75cbwb8jFSaPfFWDZlX6RYV+OG7TBwt6I2ORg=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/globals.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "1095",
+      "digestSHA512": "2W6syzdrDBGx/V7BGnzuKEayyRrdVe7Ykf1RCklb/QT1hvfS6xrZ6ao/kU4kJgQoOEcfRfWj3cDC5n+/5HdE6Q=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlschemas.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "7110",
+      "digestSHA512": "INM4PrPmpmbClUcsmwkmVvOzEk0yVV83BqVkrOGa6TmekoNNJOSrTEec6CgpdhXQzG7RFIbLmHP1lQzRxawi/A=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/nanoftp.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "4218",
+      "digestSHA512": "8XCaZia9h5gA6iJo7gDlheuI2ijDet3ultsGRxnPaeQbt7StXY+fdUOYXx1ME7g1/NxG9JI8aahxL55Sk3MD4g=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlreader.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "12411",
+      "digestSHA512": "LGSQXAveq2FkpQx3MIJZ+WE9IWAbjUs6iprRTv9ZeZkb/pOioQ/IR3GvwZ58NaRf6OMHRXQUSzV4mWcUgefQmQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlwriter.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "20895",
+      "digestSHA512": "Ckxuo0IUJqnxqRECMB8icoitryTH+eF//TW3/f+rO9QHY9UASS0qsvddTup7/9+mdck1z/oHjQTMpvz8sMNVEQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlstring.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "5478",
+      "digestSHA512": "UPt7gRVcjJNAQDT1gS3gVXw02B0ZkOWnShCkw7nVZ95HPVYOpceMuDElAtpTrPgGpr+EsJ57KIlmr+LQbd2rhA=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/valid.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "13508",
+      "digestSHA512": "sPDyTuzae8a8bR1AmHIaUpMy0BDZNttfgaztO7JjRNgo/S99JG7wl+2BVlOaRfZQ07nMQ0mhztvRhwEsoXmJBA=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlerror.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "37909",
+      "digestSHA512": "vlGqPcjE9oxz36C0RuZ85WFw/Pb4jCMBBNvsfQ6L0kIBcz8oZhrYgKRzKmpiKZboUfOsahCx0qJX2/ZA5kGuZg=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlIO.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "12658",
+      "digestSHA512": "Bm27awDvPEUnUOVOVIDpjtApcOgfWCTcZFnGh0FWrJIWraMcWFXTBjuTNxejMpMmQ2SpN57UbQ1ILkDaapYX6Q=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/entities.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "5113",
+      "digestSHA512": "VfYJlbCcuVJ3f1FlApXLzGxLU+Qvf7UC/ENWakW1uABALqaEpBLV23Yu1b/zaMusoQotY+19KJaHDG0xnlUoyA=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/catalog.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "4823",
+      "digestSHA512": "01THCx9Kv3SMe1aIULJ1aIogLVLt+o4Cx/TFH5F6B1ilLP4wuDcu/O4YQB3PwL2pY6KWXgAuT2RUUWWE1b7DRA=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlregexp.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "5356",
+      "digestSHA512": "2p79hpMvGPz2TkNOn/v5Y35ZdsIKlFAwLFE9qc0uY+8QvqKHSW1eY8k6f/rthENcL1Ud406TMergUmXbVyy0+Q=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/nanohttp.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "2330",
+      "digestSHA512": "fB1md9acVLUN08GGAXhO4Q9jVvZm7nFm6r6+to21S5b5ylrrrF3nirjzUguxzgAjBYPCxDyqY6a8GSVG8IaAVg=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/chvalid.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "5292",
+      "digestSHA512": "ctmI3QqlPkwWrYyfuIwXSXRvbJFFccxoBLkCu+7X7JZjrKmY88zUYLjxc+qE8hhYD+GZD7nKNhcc0AXj9KHO4g=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xlink.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "5205",
+      "digestSHA512": "OpAb9SmhmQoRqLX8lm5eleoFlhbXdyu4tEn2OLQyPMnopeo1IzvAw8FMAUuIc3BA2z8sRNCDdTpkDQqRFMp+mQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xpath.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "16781",
+      "digestSHA512": "YEdx0zbnlrMSyqKk+/XjyI2Ynk1I8GDkSovJdJ9qqx8UTGKipS9k4mtserzIhF+qOdW8bq7WG20oDth5xC4lZQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/uri.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "3056",
+      "digestSHA512": "0QATx9ezidh5snlij5TOggBck0LI1EPtavPsWBJSzRTI3eAiUdkLmlaTw88YEdRzDuVQJD6O3H04HNLQ6toUsA=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlautomata.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "3996",
+      "digestSHA512": "HcYl/CZAWGpA0w/3B58zwA0yjTK+dhfapMIrMiRnekUzwCVyMZVw/zW2xo3xhv1Skr3LbC5Veh4Cmc2z1si+1Q=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/encoding.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "8575",
+      "digestSHA512": "tCFf7zENd6P0RH1OgKa8CPUYIaxwRtRcc8xo1Ll+JEaZWlTFOGYqZ/0pU2J9IRHXwEs/VqdQCD5j9m+J0BGrIA=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlexports.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "3486",
+      "digestSHA512": "to2ujE0GCGryGOc4+DICijJ1daU3k+BcGxdRg877TggdGCI5gpakvkIhNY6rOwjPfxiw2QYBX/+S6fFH8WN3bg=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlunicode.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "11333",
+      "digestSHA512": "yyi14NC9m82QP3UzPVk7Mjf0TmKAhmsQB3jG3QeRkgFnDtIiwbE+2ZQw5ECEoIh9+41NnHiySCr95Lfyk+07hQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/hash.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "7219",
+      "digestSHA512": "vnX/cwJGOq6XBQS3H/RQKMDuZMADPfUu1whEQ4+aLvODURZGH3UhEunh/xq4PDI3q/G6usEuhDfw4qftVjmXew=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/xmlschemastypes.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "4796",
+      "digestSHA512": "Ca9zbqHzbeyQnAVyNTvAcdPoL/pjZDJ1QjfMNK7AkkEivvB3z5Zd4/s8DGhUgXELarURRKh6yvrtzHLF/aspLQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/SAX.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "4619",
+      "digestSHA512": "5f0nsmznDJ/P6ZFkawvtV3/jPuzcxEtk3o9ocYZ7ndtPsXSgV9lSiWy5HKx+JCo6bJLuOT3eiM9cnLbtTXFztw=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/relaxng.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "6035",
+      "digestSHA512": "/KS3XgeF/ocIxYsLik5OCZcIJO75EUbN9z7a64G9ZLh9hrE57+7K2OSDM2B3Xcq3HB8TlIFWmn8aWEvoqLsS7A=="
+    },
+    {
+      "name": "target/qnx/usr/include/libxml/threads.h",
+      "originalHostPath": "target/qnx/usr/include/libxml/",
+      "runtime": "false",
+      "size": "1935",
+      "digestSHA512": "iQZyhDXeQLhgpyLrXWl2ybK/QtQlsnfT7SXQNJMEHOYwM/B/6WCtbTuAx94wCmR74CWaf1l97ZvsWeR7Nnr2qg=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.libxml2/0.0.2.02554T202506201101L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4303",
+      "digestSHA512": "0pD1Qkcql6pHqKEZ7KXcRNgfZPNvuqX8tuNI3oI6rnzDLREwnJU9pExEdGpISdeBqvBxO9qLvTx2KIsTiVaBGA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libxml2.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "1492984",
+      "linkto": "libxml2.so.2.13.8",
+      "digestSHA512": "X7e2iI5KHxGWr6gmNoXVYXWvWcNapsea08M8AGRI1+ef1370uAmAkkjzkyuCuLgLZkGLpn9+bxgE52ZCDGgi/A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libxml2.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "1519776",
+      "linkto": "libxml2.so.2.13.8",
+      "digestSHA512": "X7e2iI5KHxGWr6gmNoXVYXWvWcNapsea08M8AGRI1+ef1370uAmAkkjzkyuCuLgLZkGLpn9+bxgE52ZCDGgi/A=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libxml2.so.2",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "1492984",
+      "linkto": "libxml2.so.2.13.8",
+      "digestSHA512": "X7e2iI5KHxGWr6gmNoXVYXWvWcNapsea08M8AGRI1+ef1370uAmAkkjzkyuCuLgLZkGLpn9+bxgE52ZCDGgi/A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libxml2.so.2",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "1519776",
+      "linkto": "libxml2.so.2.13.8",
+      "digestSHA512": "X7e2iI5KHxGWr6gmNoXVYXWvWcNapsea08M8AGRI1+ef1370uAmAkkjzkyuCuLgLZkGLpn9+bxgE52ZCDGgi/A=="
+    }
+  ]
+}

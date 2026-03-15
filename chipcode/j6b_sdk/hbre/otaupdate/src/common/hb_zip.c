@@ -119,6 +119,8 @@ static void change_file_date(const char *filename, uLong dosdate,
 		newdate.tm_year = tmu_date.tm_year;
 	newdate.tm_isdst = -1;
 
+	// coverity[cert_env33_c_violation:SUPPRESS]
+	// coverity[cert_err33_c_violation:SUPPRESS]
 	ut.actime = ut.modtime = mktime(&newdate);
 	utime(filename, &ut);
 }
@@ -307,7 +309,7 @@ static int32_t do_extract_currentfile(unzFile	     uf,
 			FILE *ftestexist;
 			ftestexist = fopen64(write_filename, "rb");
 			if (ftestexist != NULL) {
-				fclose(ftestexist);
+				(void)fclose(ftestexist);
 				do {
 					char	answer[128];
 					int32_t ret;
@@ -335,6 +337,7 @@ static int32_t do_extract_currentfile(unzFile	     uf,
 		if ((file_info.external_fa & 0xF0000000) == 0xA0000000) {
 			int32_t filename_len =
 				unzReadCurrentFile(uf, g_zip_buf, size_buf);
+			// coverity[cert_str31_c_violation:SUPPRESS]
 			g_zip_buf[filename_len] = '\0';
 			OTA_LOGINFO("g_zip_buf is %s, filename_inzip = %s\n",
 				    g_zip_buf, filename_inzip);
@@ -393,7 +396,7 @@ static int32_t do_extract_currentfile(unzFile	     uf,
 					}
 			} while (err > 0);
 			if (fout != NULL)
-				fclose(fout);
+				(void)fclose(fout);
 
 			if (err == 0)
 				change_file_date(write_filename,
@@ -485,6 +488,8 @@ void change_data_of_file(const char *filename, uLong dosdate, tm_unz tmu_date) {
 		date_new.tm_year = tmu_date.tm_year;
 	date_new.tm_isdst = -1;
 
+	// coverity[cert_env33_c_violation:SUPPRESS]
+	// coverity[cert_err33_c_violation:SUPPRESS]
 	ut.actime = ut.modtime = mktime(&date_new);
 	utime(filename, &ut);
 }
@@ -962,7 +967,7 @@ int32_t hb_uncompress_one(const char *src, const char *dest,
 
 	char output_img_path[ARRAY_256];
 
-	snprintf(output_img_path, ARRAY_256, "%s/%s", dest, file_name);
+	(void)snprintf(output_img_path, ARRAY_256, "%s/%s", dest, file_name);
 	size_t len = strlen(output_img_path);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01

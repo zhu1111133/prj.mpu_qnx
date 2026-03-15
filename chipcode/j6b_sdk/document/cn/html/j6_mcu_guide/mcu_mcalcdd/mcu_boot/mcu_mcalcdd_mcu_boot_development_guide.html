@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.24.6. 应用程序接口" href="mcu_mcalcdd_mcu_boot_api_guide.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -491,6 +491,8 @@
         <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.24.5.16.3. 如何使用该框架</a>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ddr" class="md-nav__link">3.24.5.17. DDR 耗时场景下自动关闭看门狗</a>
         </li></ul>
             </nav>
         </li>
@@ -551,6 +553,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -600,6 +609,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -658,6 +681,8 @@
         <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.24.5.16.3. 如何使用该框架</a>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ddr" class="md-nav__link">3.24.5.17. DDR 耗时场景下自动关闭看门狗</a>
         </li></ul>
             </nav>
         </li>
@@ -679,7 +704,7 @@
 <img alt="../../../_images/bootflow_b.png" class="align-center" src="../../../_images/bootflow_b.png"/>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>BootROM 通过Aon_reg和IVF选择A/B/R Slot，在HSM_FW校验IVF镜像数据，判断是否需要更新IVF镜像数据。</p>
+<p>BootROM 通过Aon_reg和IVF选择A/B/R Slot，在MCU阶段校验IVF镜像数据，判断是否需要更新IVF镜像数据。</p>
 </div>
 </section>
 <section id="flashboard-id">
@@ -718,7 +743,7 @@
 <section id="bootinfo">
 <h2 id="bootinfo"><span class="section-number">3.24.5.5. </span>获取BootInfo<a class="headerlink" href="#bootinfo" title="Link to this heading">¶</a></h2>
 <p>MCU Boot获取BootInfo流程如下图所示：</p>
-<img alt="../../../_images/BootInfo.png" class="align-center" src="../../../_images/BootInfo.png"/>
+<img alt="../../../_images/BootInfo_j6b.png" class="align-center" src="../../../_images/BootInfo_j6b.png"/>
 <p>BootStrap 根据硬件拨码开关配置启动参数。AonBootInfo 的值存储在 Aon_reg 中，默认状态为无效。</p>
 <p>当检测到 BootMode3 时，启动模式设置为 Non-Secure；当检测到 BootMode1 时，启动模式设置为 Secure。</p>
 </section>
@@ -728,10 +753,10 @@
 </section>
 <section id="id4">
 <h2 id="id4"><span class="section-number">3.24.5.7. </span>加载镜像<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-<p>根据BootInfo选择加载镜像的方式：</p>
+<p>根据BootInfo选择加载镜像的方式。</p>
 <ul class="simple">
-<li><p>BootDownloadSrc 分为 Flash 和 Serial两种类型；</p></li>
-<li><p>Serial模式根据 BootSrc 进一步分为：UART 和 CAN 两种。</p></li>
+<li><p><cite>BootDownloadSrc</cite> 分为 Flash 和 Serial两种类型。</p></li>
+<li><p>Serial模式根据 <cite>BootSrc</cite> 进一步分为：UART 和 CAN 两种。</p></li>
 </ul>
 </section>
 <section id="id5">
@@ -740,14 +765,14 @@
 <p>Non-Secure Flash模式需要分别对镜像的Header和Code做Crc校验。</p>
 <p>Secure模式下：</p>
 <ul class="simple">
-<li><p>首先计算镜像 Header 的哈希值；然后使用签名验证算法对该哈希值进行验签。</p></li>
-<li><p>镜像 Header 校验通过后，再对镜像 Code 执行相同的操作：计算镜像 Code 的哈希值，并对该哈希值进行验签。</p></li>
+<li><p>首先对镜像 Header 进行解密和校验。</p></li>
+<li><p>镜像 Header 校验通过后，再对镜像 Code 执行相同的操作：对镜像 Code 进行解密和校验。</p></li>
 <li><p>镜像 Header 和 Code 的校验均通过后，跳转到对应镜像的执行函数。</p></li>
 </ul>
 </section>
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.24.5.9. </span>密钥更换<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<p>SBL侧使用的密钥更换流程可参考 <a class="reference internal" href="../../../j6_security/secure_boot/j6_security_secure_boot_introduction_zh_CN_qnx.html#sbl"><span class="std std-ref">SBL安全启动介绍</span></a></p>
+<p>SBL侧使用的密钥更换流程可参考 <a class="reference internal" href="../../../j6_security/secure_boot/j6_security_secure_boot_introduction_zh_CN.html#sbl"><span class="std std-ref">SBL安全启动介绍</span></a></p>
 </section>
 <section id="id7">
 <h2 id="id7"><span class="section-number">3.24.5.10. </span>MCU Boot<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
@@ -756,26 +781,26 @@
 <p>在 Serial下载模式，SBL 阶段会下载并校验 SPL 和 MCU镜像，然后运行MCU镜像。SPL 镜像加载完成后并不会立刻运行，而是延迟到 MCU Boot 阶段再运行。</p>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>Secure模式，Flash启动时MCU镜像需要保证Crypto以及Crypto使用到的IPC、相关中断正常使用，否则MCU镜像在校验SPL镜像时会出现验签失败的情况。</p>
+<p>Secure模式，Flash启动时MCU镜像需要保证Crypto以及Crypto使用到的IPC、相关中断正常使用，否则MCU镜像在校验SPL镜像时会出现校验失败的情况。</p>
 </div>
 </section>
 <section id="main-boot">
 <h2 id="main-boot"><span class="section-number">3.24.5.11. </span>Main Boot<a class="headerlink" href="#main-boot" title="Link to this heading">¶</a></h2>
 <p>SPL 镜像完成 DDR 初始化后会在 AON SRAM 中写入一个标记。MCU镜像有一个任务在循环监测该标记。一旦检测到标记被设置，那些 依赖 DDR 的模块（如PwrId、SCMI）才会进行初始化。
-SPL 镜像运行结束，Main Boot 进入到 BL31 阶段时，会判断 MCU 镜像中的 ScmiProcess 是否已在运行，并设置最长 10 秒的等待时间。
-当 MCU 镜像中的 SCMI 完成初始化并且 ScmiProcess 开始运行后，BL31 才会继续执行后续流程。</p>
+SPL 镜像运行结束，Main Boot 进入到 BL31 阶段时，会判断 MCU 镜像中的 <cite>ScmiProcess</cite> 是否已在运行，并设置最长 10 秒的等待时间。
+当 MCU 镜像中的 <cite>SCMI</cite> 完成初始化并且 <cite>ScmiProcess</cite> 开始运行后， <cite>BL31</cite> 才会继续执行后续流程。</p>
 </section>
 <section id="id8">
 <h2 id="id8"><span class="section-number">3.24.5.12. </span>异常重启说明<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
-<p>MCU Boot阶段记录的异常重启原因统一用SBL Panic记录，启动过程在镜像下载、校验失败情况下执行异常重启流程。</p>
+<p>MCU Boot阶段记录的异常重启原因统一用 <cite>SBL Panic</cite> 记录，启动过程在镜像下载、校验失败情况下执行异常重启流程。</p>
 <p>镜像下载失败场景举例：
 1.  解析出来的镜像地址是个异常地址，比如使用32M flash，但是镜像地址在32M~64M之间；
 2.  镜像length是个异常数据，导致超出flash地址范围。</p>
 <p>镜像校验失败场景举例：
 1.  镜像文件损坏；
 2.  镜像存放的 SRAM 异常，比如存放SPL镜像的 VDSP SRAM 异常或未正常初始化导致SPL镜像校验失败；
-3.  密钥更换导致镜像验签失败；
-4.  Crypto使用的中断关闭，导致调用Crypto接口进行Hash计算、验签失败。</p>
+3.  密钥更换导致镜像校验失败；
+4.  Crypto使用的中断关闭，导致调用Crypto接口，返回校验失败。</p>
 </section>
 <section id="mcu-bootrecovery">
 <h2 id="mcu-bootrecovery"><span class="section-number">3.24.5.13. </span>MCU Boot进入Recovery分区机制<a class="headerlink" href="#mcu-bootrecovery" title="Link to this heading">¶</a></h2>
@@ -826,15 +851,25 @@ SPL 镜像运行结束，Main Boot 进入到 BL31 阶段时，会判断 MCU 镜�
 <section id="id13">
 <h3 id="id13"><span class="section-number">3.24.5.16.3. </span>如何使用该框架<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>本节以PORT模块为例，介绍如何使用该框架进行定制化开发。除非特殊说明，以下涉及的代码路径均位于 BootLoader/BoardId/ 目录下。</p></li>
-<li><p>首先准备好配置文件Port_PBcfg.c，参考 Config/&lt;BoardType&gt;/&lt;Variant&gt;/Port/src路径下的Port_PBcfg.c。</p></li>
-<li><p>修改 Port_PBcfg.c 文件，Port_McuPinConfigs 只需放置需要用到的IO配置即可。</p></li>
-<li><p>在 sys/J6X/src 路径下定义Board_Customer.c，并仿照其他板级源文件具体编码即可。</p></li>
-<li><p>在 Board_main.c 文件的 Board_GetType 函数中，根据读取到的板子 Board ID，返回对应 BoardData_Type 类型全局变量的地址。这里假设全局变量名为 Customer_Data。</p></li>
-<li><p>Handler_General_Init 的调用：需要确保在 SBL 读取 Board ID 之后调用此函数，SBL 源码路径下 main.c 有示例调用代码可供参考。</p></li>
-<li><p>在 SBL 完成使用这些外设的功能后，必须调用 Handler_General_Deinit 来注销相应外设资源。否则，未释放的外设资源可能会影响 后续 AUTOSAR 软件的正常运行。</p></li>
+<li><p>本节以PORT模块为例，介绍如何使用该框架进行定制化开发。除非特殊说明，以下涉及的代码路径均位于 <cite>BootLoader/BoardId/</cite> 目录下。</p></li>
+<li><p>首先准备好配置文件，参考 <cite>Config/&lt;BoardType&gt;/&lt;Variant&gt;/Port/src</cite> 路径下的 <cite>Port_PBcfg.c</cite>。</p></li>
+<li><p>修改 <cite>Port_PBcfg.c</cite> 文件，Port_McuPinConfigs 只需放置需要用到的IO配置即可。</p></li>
+<li><p>在 <cite>sys/J6X/src</cite> 路径下定义 <cite>Board_Customer.c</cite>，并仿照其他板级源文件具体编码即可。</p></li>
+<li><p>在 <cite>Board_main.c</cite> 文件的 <cite>Board_GetType</cite> 函数中，根据读取到的板子 Board ID，返回对应 <cite>BoardData_Type</cite> 类型全局变量的地址。这里假设全局变量名为 <cite>Customer_Data</cite>。</p></li>
+<li><p>Handler_General_Init 的调用：需要确保在 SBL 读取 Board ID 之后调用此函数， <cite>SBL</cite> 源码路径下 <cite>main.c</cite> 有示例调用代码可供参考。</p></li>
+<li><p>在 SBL 完成使用这些外设的功能后，必须调用 <cite>Handler_General_Deinit</cite> 来注销相应外设资源。否则，未释放的外设资源可能会影响 后续 AUTOSAR 软件的正常运行。</p></li>
 </ul>
 </section>
+</section>
+<section id="ddr">
+<h2 id="ddr"><span class="section-number">3.24.5.17. </span>DDR 耗时场景下自动关闭看门狗<a class="headerlink" href="#ddr" title="Link to this heading">¶</a></h2>
+<p>在启用 PMIC 看门狗的场景中，SBL 阶段的 DDR 初始化在某些场景下耗时较长，存在触发 PMIC 看门狗超时，导致系统异常重启的风险。</p>
+<p>为避免 PMIC 看门狗误触发，可基于 <a class="reference internal" href="#id11"><span class="std std-ref">SBL内板级特制化架构</span></a> 实现并注册 <cite>Handler_p_CloseDog</cite> 相关函数。</p>
+<p>同时，在编译 SBL 时需定义编译宏 <cite>SBL_PMIC_WDT_ENABLE</cite>，以启用对 PMIC 看门狗的操作支持。</p>
+<p>DDR 驱动将在以下关键耗时阶段 <strong>自动关闭看门狗</strong>：
+1. 正常启动流程中的 DDR 初始化（Normal Boot）；
+2. DDR 眼图测试。</p>
+<p>待初始化完成并进入稳定运行阶段后，由后续软件阶段重新启用看门狗。</p>
 </section>
 </section>
 

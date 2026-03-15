@@ -22,19 +22,7 @@
 						0x0 0x25820000 0x0 0x1EC0>;
 		};
 
-		ddr_axi_mcu_firewall@27860000 {
-			#address-cells = <2>;
-			#size-cells = <2>;
-
-			compatible = "hobot,j6x,axi-firewall";
-			recovery-id = <RECOVERY_IDX_TOP>;
-			sys_info_bit = <SYS_MASK_DDR0>;
-			hobot,bypass;
-			reg =   <0x0 0x1 0x0 0x0
-						0x0 0x27860000 0x0 0x1EC0>;
-		};
-
-		ddr_axi_main_firewall@40000000 {
+		ddr_axi_cpu_firewall@27850000 {
 			#address-cells = <2>;
 			#size-cells = <2>;
 
@@ -43,7 +31,132 @@
 			sys_info_bit = <SYS_MASK_DDR0>;
 			hobot,bypass;
 			reg =   <0x0 0x40000000 0x3 0xC0000000
-						0x0 0x27850000 0x0 0x1EC0
+						0x0 0x27850000 0x0 0x1EC0>;
+
+			/* supported id remap width */
+			hobot,remap_id_width = <0x5>;
+			/* <ori_id remap_id ...> */
+			hobot,id_remap = <MASTER_ID_BPU 0x00
+					  MASTER_ID_BPU_RV 0x01
+					  MASTER_ID_VDSP_VDSP0M0 0x02
+					  MASTER_ID_VDSP_VDSP0M1 0x03
+					  MASTER_ID_VDSP_CSIGHT 0x04
+					  MASTER_ID_PERI_ETH0_RGMII 0x05
+					  MASTER_ID_PERI_ETH1_RGMII 0x06
+					  MASTER_ID_NOC_DMA 0x07>;
+
+			optee_non_sec_disable_region@a2000000 {
+				reg = <0x0 0xa2000000 0x0 0x8000>;
+				/* non-secure disable */
+				security_cfg = <0x3>;
+				/* enable all masters */
+				read_disable = <0x0>;
+				write_disable = <0x0>;
+			};
+
+			reserved_region@100000000 {
+					reg = <0x1 0x0 0x1 0x0>;
+					/* non-secure disable */
+					security_cfg = <0x3>;
+					/* disable all masters */
+					read_disable = <0xffffffff>;
+					write_disable = <0xffffffff>;
+			};
+
+			/* Limit bpu disable ddr region */
+			/* 0x4000_0000 ~ 0xAC00_0000 */
+			bpu_disable_region0@40000000 {
+					reg = <0x0 0x40000000 0x0 0x6C000000>;
+					security_cfg = <0x0>;
+					/* disable bpu masters */
+					read-disable-ids = <0x0 0x1>;
+					write-disable-ids = <0x0 0x1>;
+			};
+			/* Limit vdsp disable ddr region */
+			/* 0x4000_0000 ~ 0xB240_0000 */
+			vdsp_disable_region0@40000004 {
+					reg = <0x0 0x40000000 0x0 0x72400000>;
+					security_cfg = <0x0>;
+					/* disable vdsp masters */
+					read-disable-ids = <0x2 0x3 0x4>;
+					write-disable-ids = <0x2 0x3 0x4>;
+			};
+			/* Limit peri mmc/eth0/eth1 and noc dma disable os region */
+			/* 0x8907_6000 ~ 0x8914_7000 */
+			os_disable_region@89076000 {
+					reg = <0x0 0x89076000 0x0 0xD1000>;
+					security_cfg = <0x0>;
+					/* disable peri mmc/eth0/eth1 and noc dma masters */
+					read-disable-ids = <0x5 0x6 0x7>;
+					write-disable-ids = <0x5 0x6 0x7>;
+			};
+			/* J6B Evm Base */
+			/* 0xAEA0_0000 ~ 0xC000_0000 */
+			bpu_base_disable_region1@AEA00007 {
+					reg = <0x0 0xAEA00000 0x0 0x11600000>;
+					security_cfg = <0x0>;
+					/* disable bpu masters */
+					read-disable-ids = <0x0 0x1>;
+					write-disable-ids = <0x0 0x1>;
+					boardid = <0x7>;
+			};
+			/* 0xE000_0000 ~ 0x4_0000_0000 */
+			bpu_base_disable_region2@E0000000 {
+					reg = <0x0 0xE0000000 0x3 0x20000000>;
+					security_cfg = <0x0>;
+					read_disable = <0x0>;
+					/* disable bpu masters write */
+					write-disable-ids = <0x0 0x1>;
+					boardid = <0x7>;
+			};
+			/* 0xB440_0000 ~ 0xC000_0000 */
+			vdsp_base_disable_region1@B4400000 {
+					reg = <0x0 0xB4400000 0x0 0x0BC00000>;
+					security_cfg = <0x0>;
+					/* disable vdsp masters */
+					read-disable-ids = <0x2 0x3 0x4>;
+					write-disable-ids = <0x2 0x3 0x4>;
+					boardid = <0x7>;
+			};
+			/* J6B Evm Plus */
+			/* 0xAEA0_0000 ~ 0x2_8000_0000 */
+			bpu_plus_disable_region1@AEA00004 {
+					reg = <0x0 0xAEA00000 0x1 0xD1600000>;
+					security_cfg = <0x0>;
+					/* disable bpu masters */
+					read-disable-ids = <0x0 0x1>;
+					write-disable-ids = <0x0 0x1>;
+					boardid = <0x4>;
+			};
+			/* 0x2_B000_0000 ~ 0x4_0000_0000 */
+			bpu_plus_disable_region2@2B0000000 {
+					reg = <0x2 0xB0000000 0x1 0x50000000>;
+					security_cfg = <0x0>;
+					read_disable = <0x0>;
+					/* disable bpu masters write */
+					write-disable-ids = <0x0 0x1>;
+					boardid = <0x4>;
+			};
+			/* 0xB440_0000 ~ 0x2_8000_0000 */
+			vdsp_plus_disable_region1@B4400004 {
+					reg = <0x0 0xB4400000 0x1 0xCBC00000>;
+					security_cfg = <0x0>;
+					/* disable vdsp masters */
+					read-disable-ids = <0x2 0x3 0x4>;
+					write-disable-ids = <0x2 0x3 0x4>;
+					boardid = <0x4>;
+			};
+		};
+
+		ddr_axi_cam_firewall@27890000 {
+			#address-cells = <2>;
+			#size-cells = <2>;
+
+			compatible = "hobot,j6x,axi-firewall";
+			recovery-id = <RECOVERY_IDX_TOP>;
+			sys_info_bit = <SYS_MASK_DDR0>;
+			hobot,bypass;
+			reg =   <0x0 0x40000000 0x3 0xC0000000
 						0x0 0x27890000 0x0 0x1EC0>;
 
 			optee_non_sec_disable_region@a2000000 {

@@ -1,22 +1,10 @@
-System DTS的定义和适配
+OS DTS的定义和适配
 *************************
 
-$TOPDIR/hbbin/qnxdts/hobot-j6b-soc.dtsi为我们对J6B芯片的基本配置，可引用后对有需要的部分进行修改，可以参考已有单板，如下：
+``$TOPDIR/hbbin/qnxdts/hobot-[chip]-soc.dtsi`` 为我们对芯片的基本配置，可引用后对有需要的部分进行修改，可以参考已有单板配置，如： ``$TOPDIR/hbbin/qnxdts/hobot-[chip]-[board].dts``。
 
-.. code:: bash
+.. note::
 
-    /dts-v1/;
-
-    #include "hobot-j6b-soc.dtsi"
-
-    ...
-    &video_port0{
-        status = "okay";
-        io-ext-reset-hog {
-            gpio-hog;
-            gpios = <0 GPIO_ACTIVE_HIGH>;
-            output-high;
-            line-name = "io-ext-reset";
-        };
-    };
-
+	1. ``$TOPDIR`` 是指示SDK根目录的环境变量。
+	2. chip：芯片类型。
+	3. board：单板类型。

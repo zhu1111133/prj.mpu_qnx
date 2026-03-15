@@ -7,4 +7,5 @@ Power Management User Manual
    :caption: Contents:
 
    ./power_management_0_introduction_en.rst
+   ./power_management_1_api_v2_en.rst
    ./power_management_2_integration_en.rst

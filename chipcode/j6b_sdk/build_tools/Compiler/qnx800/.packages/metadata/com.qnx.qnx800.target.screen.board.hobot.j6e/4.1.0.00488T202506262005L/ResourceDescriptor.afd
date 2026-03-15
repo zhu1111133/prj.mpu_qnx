@@ -1,0 +1,53 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "addon",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.screen.board.hobot.j6e",
+  "name": "QNX® SDP 8.0 Screen Board Support for Horizon Robotics J6E",
+  "version": "4.1.0.00488T202506262005L",
+  "locale": "en",
+  "properties": {
+    "f.subsystem": "Screen Board Support",
+    "f.swtype": "I",
+    "runtime": "true",
+    "com.qnx.category": "Screen Board Support",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 488 - June 26, 2025",
+    "com.qnx.buildTag": "jenkins-Graphics_br-4xx_be-800-488",
+    "com.qnx.buildNumber": "488",
+    "com.qnx.buildTimestamp": "202506262005",
+    "product": "QNX Software Development Platform",
+    "f.support": "Full"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.screen.board.hobot.j6e (8.0.488)",
+    "library: libmali_cl_g.so.sym (4.1.0.0488202506262005)",
+    "library: libmali_cl_g.so (4.1.0.0488202506262005)",
+    "library: libmali_gles_g.so.sym (4.1.0.0488202506262005)",
+    "library: libmali_gles_g.so (4.1.0.0488202506262005)",
+    "library: libmali_kbase_TBAX_g.so (4.1.0.0488202506262005)",
+    "library: libmali_cl.so.sym (4.1.0.0488202506262005)",
+    "library: libmali_cl.so (4.1.0.0488202506262005)",
+    "library: libmali_gles.so.sym (4.1.0.0488202506262005)",
+    "library: libmali_gles.so (4.1.0.0488202506262005)",
+    "library: libmali_kbase_TBAX.so (4.1.0.0488202506262005)",
+    "primary: com.qnx.qnx800.target.screen.board.hobot.j6e (4.1.0.0488202506262005)"
+  ],
+  "requires": [
+    "implementation: screen (>=4.1)",
+    "eula: qdl (0.4)",
+    "library: libeventfd.so.1",
+    "library: libc__.so.2",
+    "library: libm.so.3",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1",
+    "library: libscreen.so.1",
+    "library: libscrmem.so.1",
+    "library: libmemobj.so.1"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "product",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.qos.group",
+  "name": "QNX OS for Safety 8.0.2",
+  "description": "QNX OS for Safety 8.0.2 is a pre-certified product supported on Windows and Linux hosts.",
+  "version": "1.0.0.02148T202506051259L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "f.subsystem": "Safety Certified OS Technology",
+    "com.qnx.baselineseed": "true",
+    "com.qnx.folderName": "qos802",
+    "com.qnx.category": "Safety Microkernel",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "QOS 8.0.2 Build 2148 - June 5, 2025",
+    "com.qnx.buildTag": "jenkins-QNXOS_qos800-2148",
+    "com.qnx.buildNumber": "2148",
+    "com.qnx.buildTimestamp": "202506051259",
+    "product": "QNX OS for Safety"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.qos.group (8.0.2148)",
+    "primary: com.qnx.qnx800.target.qos.group (1.0.0.02148202506051259)"
+  ],
+  "requires": [
+    "package: com.qnx.qnx800 (~8.0)",
+    "package: com.qnx.qnx800.target.microkernel.core (==2.0.6.02148T202506051259L)",
+    "package: com.qnx.qnx800.target.microkernel.slogger2 (==0.0.2.02005T202411230033L)",
+    "package: com.qnx.qnx800.target.base.libm (==0.0.2.02005T202411230033L)",
+    "package: com.qnx.qnx800.target.drivers.libfdt (==0.1.0.00392T202406181101L)",
+    "package: com.qnx.qnx800.target.os_services.smmu.api (==0.0.2.02005T202411230033L)",
+    "package: com.qnx.qnx800.target.os_services.smmu.core (==0.0.2.02005T202411230033L)",
+    "package: com.qnx.qnx800.target.os_services.server_monitor (==0.0.2.02005T202411230033L)",
+    "package: com.qnx.qnx800.target.pci.srvrmod_qvm_support (==3.0.2.02005T202411230033L)",
+    "package: com.qnx.qnx800.target.security.secpol (==0.0.3.02148T202506051259L)",
+    "package: com.qnx.qnx800.target.security.crypto.qcrypto.core (==0.0.2.02005T202411230033L)",
+    "package: com.qnx.qnx800.target.utils.libqnxnoexcept (==0.0.5.00002T202502281449L)",
+    "package: com.qnx.qnx800.target.base.cpp (==18.0.0.01000T202502271732L)",
+    "package: com.qnx.qnx800.target.tools.cpp (==12.2.0.00102T202411221616L)",
+    "package: com.qnx.qnx800.host.linux.x86_64.binutils (==2.43.0.00101T202411221147L) [(&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))]",
+    "package: com.qnx.qnx800.host.linux.x86_64.gcc (==12.2.0.00102T202411221616L) [(&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))]",
+    "package: com.qnx.qnx800.host.linux.x86_64.mkxfs (==0.0.2.00007T202411221949L) [(&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))]",
+    "package: com.qnx.qnx800.host.linux.x86_64.qcc (==8.0.0.00120T202411231804L) [(&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))]",
+    "package: com.qnx.qnx800.host.linux.x86_64.secpol (==0.0.2.02005T202411230033L) [(&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))]",
+    "package: com.qnx.qnx800.host.win.x86_64.binutils (==2.43.0.00101T202411221147L) [(&(osgi.arch=x86_64)(osgi.os=win32)(osgi.ws=win32))]",
+    "package: com.qnx.qnx800.host.win.x86_64.gcc (==12.2.0.00102T202411221616L) [(&(osgi.arch=x86_64)(osgi.os=win32)(osgi.ws=win32))]",
+    "package: com.qnx.qnx800.host.win.x86_64.mkxfs (==0.0.2.00007T202411221949L) [(&(osgi.arch=x86_64)(osgi.os=win32)(osgi.ws=win32))]",
+    "package: com.qnx.qnx800.host.win.x86_64.qcc (==8.0.0.00120T202411231804L) [(&(osgi.arch=x86_64)(osgi.os=win32)(osgi.ws=win32))]",
+    "package: com.qnx.qnx800.host.win.x86_64.secpol (==0.0.2.02005T202411230033L) [(&(osgi.arch=x86_64)(osgi.os=win32)(osgi.ws=win32))]",
+    "eula: qdl (0.4)"
+  ]
+}

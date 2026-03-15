@@ -20,10 +20,19 @@ Code location and directory structure
 
     1. Code location: /test/samples/platform_samples/source/S83_Sample/S83E02_Communication/libhbmem_sample
     2. directory structure:
-        ./
+        .
+        ├── aarch64
+        │   ├── le
+        │   │   └── Makefile
+        │   └── Makefile
+        ├── common.mk
+        ├── extra.mk
         ├── Kconfig
+        ├── libhbmem_sample.use
         ├── Makefile
         ├── Makefile.in
+        ├── Makefile.lnx
+        ├── Makefile.qnx
         └── src
             ├── Makefile
             ├── sample_alloc.c
@@ -36,7 +45,7 @@ Code location and directory structure
             └── sample_share_pool.c
         The root directory contains Kconfig and the makefile of the external interface.
         Kconfig is used to control whether the demo is added to the overall compilation.
-        the makefile in the src directory is used for compilation in the src directory.
+        The makefile in the src directory is used for compilation in the src directory.
         The sample.c in the src directory is the file where the main function is located.
 
 API process description
@@ -84,9 +93,9 @@ The libraries that compilation depends on are as follows:
 
 .. code:: makefile
 
-        LIBS += -lhbmem -lpthread -lalog -ldl -lstdc++
+        LIBS += hbmem alog socket
 
-Compilation command
+Compilation command:
 
 .. code:: bash
 
@@ -94,7 +103,7 @@ Compilation command
         # compile libhbmem sample:
         bdm libhbmem-sample
         # output file:
-        {sdk_dir}/out/debug-qnx-64/build/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/libhbmem_sample
+        $(sdk_dir}/install/aarch64le/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample
 
 Execution
 ~~~~~~~~~~~
@@ -348,7 +357,7 @@ Create graph buffer
         sample_alloc_graph_buf done
         =================================================
 
-Create graph buffers in different heapsz
+Create graph buffers in different heaps
 
 .. code:: text
 

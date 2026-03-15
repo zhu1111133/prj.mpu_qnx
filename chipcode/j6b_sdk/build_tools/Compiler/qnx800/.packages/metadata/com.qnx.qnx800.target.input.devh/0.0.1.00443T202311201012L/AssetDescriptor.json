@@ -1,0 +1,162 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.input.devh/0.0.1.00443T202311201012L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "QRbQNL6+a3s8djxk/Pzb7T3BwhzxqmLI+8ntifi1+ftYE9pRx31/DAadvDe65tXS+yAQrBLNDL7fVgi7SSYMBw==",
+      "size": "1460"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.input.devh/0.0.1.00443T202311201012L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "8Dra0HjX7DMmWDhCt3e2HVpHaiqxl5VneindvB0WZkYrWV0HhpXwdkqDxS1n/uzmu6MLPnm8VXl+cNvTC8khkw==",
+      "size": "654"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devh-usb.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "84640",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "rJxLs3aGenIkSNFkbzagLzpYzMxL5EdXJ3Rpg7QrV1fSch7RfwJVHE6LGoivM9eVW5MFlYzgXyIfgIyBXILsaQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devh-usb.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "30336",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "px1kAVQeQYjPzepTCtSV4dL84YPnteYYNAQQW0ORPL6vrUUioaCekSjvIe+Bf9Oin1r789i5mc1XdG+nab+7/A==",
+      "buildID": "31247ae47346efb822faa7108626af15",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devh-usb.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "84816",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "VoCW7YxpEOT6/8pbn3apY3V440Uql3aNluQRcaWGuZG8k5g1vWnTv7DQovnB7yUBzS4RpMn7zvVkBtKiOod5Tw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devh-usb.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "30728",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "YxF46wy7HE3009nPiTY6TjNghDJ/y19kamxyAzBB9YmVOfFHYtwxvPfloPqZY7oF1WkP6zsAKmr3xW3r7M+qEQ==",
+      "buildID": "e12bc19ef27072d8b74ccc6774c9f6cf",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devh-ps2ser.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "397832",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6Hu7N/uX1o2tCbOE861iazVEMEY5MQGVKKbsYkrNaign5O2Ya9MoR2EwCdpcKntK+tIfjq85smHGnZLhji7x5Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devh-ps2ser.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "78816",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qfi3fUX30DIBzycRyytf+FUI68gWauseQL4LhSzeYcM+wiq0+C1iWR8qn1aouEhoQ8M2XoalN2ebZurNRwRdUA==",
+      "buildID": "b76ef5397f803975597d9d7dedda52da",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devh-ps2ser-vm.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "421968",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "2CkDrVDmuU3tEzRrGJgdeaWj8icosQdZ63VIbJ2wkd43sg3s+s9U6bzn8n+Mmbo7IvTvbgmR+QKUYK9c7PkBSA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devh-ps2ser-vm.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "83664",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "VUbHxHYlJdcXsRDZRqYlJxOnKqfdYVsMiPncE27Fz8SAYSLeEsPbG5rcDDdsjTxifWACwcEwzzGlHAe37qpaOA==",
+      "buildID": "a133b0f4c6380080778bb995d73729e6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libvmmouse.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "20728",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Db2Q4EmV5jyhT5xXfs32Q69t5GilAzFFJ7CfHt6ArMfIRaxGu1sulf3LMRg7FVwVbJpGktDj7MSKVkR5ua7JAg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libvmmouse.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "7944",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NHCtVdDLBek0Iim2E6nlZFlrJWTGCry8kEVKBWxoEBUMicWI3kovgg+VHEcUr4bMo7KXFlEFBZ4q+TKkjCwHWA==",
+      "buildID": "27784bf4ce593cdd0c62da9c0fdfa0d7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/devi-hid.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "729960",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Fu2n/tnm3JJunWO5uu/dlBUbf3Qcksc3pjs0Pl0j6pRu9QtxMk+3Fx0VJ/kkLjKG+fkonbvCGscg0G/yOLV1mw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/devi-hid",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "123616",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "obTbU3/4pz9JRjK9xMrrXcvOtOgifq8sliEMyGGUDo2wZb3WMbQmyTzQ+SelXIOAMacDHgT2BAMX+YmZbWbs9Q==",
+      "buildID": "8dfc9caf81a9ccea164af4d4ab6210d3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/devi-hid.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "734400",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "vMGzr7R0W5/vhqNZVkGHcL4sBqhjpjvMENx2dB/Wn+niYsHKNMbj5Fzp+61N/0QV+8aBQTMUTtuBGYecxp3lHg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/devi-hid",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "126616",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6O3DYH0ALgxx0cqyQuW9OsghptZKjxWEn6ExfZLoMI4QqKgEYWXqWesMrUo9GCuNVceV0ro9BY578QprQ7N+wg==",
+      "buildID": "cbdd3ba0d07d6998d8c3de9ef7899da8",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.input.devh/0.0.1.00443T202311201012L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "137",
+      "digestSHA512": "kep5TRVI0kSgwLdwsGbRs10bj5Q5w3kaSQ3cAv0Rn5WYR+3aBD0TFpiEKcu7uIo3y+N4G16VLrfFRmmupFixWQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libvmmouse.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "15",
+      "linkto": "libvmmouse.so.1",
+      "digestSHA512": "TRc77jV/TQEEUqqs5OSzAztDtV1LQZd2v0s4E4Fl+ul+QDGXxYZi7l2e166Ke884wIf9urybtTyZyinmts3bOw=="
+    }
+  ]
+}

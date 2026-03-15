@@ -6,7 +6,6 @@ if [ -f /userdata/init.sh ]; then
 	grep -wq debug /etc/version && /userdata/init.sh &
 fi
 
-# BSP trigger BSW script
-if [ -f /opt/init.sh ]; then
-	/opt/init.sh
+if [ -f /app/init.sh ]; then
+	/app/init.sh
 fi

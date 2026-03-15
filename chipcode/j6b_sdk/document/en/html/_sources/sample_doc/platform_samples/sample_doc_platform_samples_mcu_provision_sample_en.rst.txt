@@ -4,7 +4,7 @@ MCU Provision Sample
 Overview
 ----------
 
-This document's sample implements the Provision functionality via commands provided on the MCU side.
+This document's sample implements the provision functionality via commands provided on the MCU side.
 
 Software Architecture Description
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -15,7 +15,7 @@ Sample Software Architecture
    :align: center
    :alt: 
 
-In the Sample software architecture, the MCU calls interfaces provided by the Service module to communicate with the crypto module and HSM, thereby implementing the Provision functionality.
+In the Sample software architecture, the MCU calls interfaces provided by the Service module to communicate with the Crypto module and HSM, thereby implementing the provision functionality.
 
 Hardware Data Flow Description
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -26,9 +26,9 @@ Sample Data Flow
    :align: center
    :alt: 
 
-- The MCU calls interfaces from the Service module to communicate with the crypto module and HSM, enabling eFuse read and write operations.
+- The MCU calls interfaces from the Service module to communicate with the Crypto module and HSM, enabling eFuse read and write operations.
 - The MCU calls interfaces from the Service module to perform Flash read and write operations via the FLS driver.
-- The MCU calls interfaces from the Service module to communicate with the crypto module and HSM, implementing image re-encryption.
+- The MCU calls interfaces from the Service module to communicate with the Crypto module and HSM, implementing image re-encryption.
 
 Code Location and Directory Structure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -44,7 +44,7 @@ Code Path
 	mcu/samples/Provision
 
 
-目录结构
+Directory Structure
 
 .. code:: bash
 
@@ -99,14 +99,18 @@ J6B Evm
 Hardware Environment Setup
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-NA
+Use the hardware corresponding to the platform
 
 Running Guide
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-MCU-side command
+MCU-side command:
 
 .. code:: bash
+
+        prov_eFusepwron # Use this command to power on the eFuse before provisioning. It is only available in the J6B Plus EVM image.
+
+        prov_eFusepwroff # Use this command to power off the eFuse before provisioning. It is only available in the J6B Plus EVM image.
 
         prov_setmode 0 # Set the current mode to debug mode, where eFuse operations will not physically burn to the eFuse hardware, intended for functional development and debugging.
 
@@ -122,10 +126,6 @@ MCU-side command
 
         prov_keepautosense # In debug mode, ensure the current eFuse operation remains effective after reboot
 
-Running Parameter Description
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-NA
 
 Running Result Description
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -133,7 +133,7 @@ Note: The following log is for reference only. Actual runtime logs from the user
 
 Mode setting on the MCU side
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ prov_setmode 0
         [013.438882 0][Prov Sam] Start setting the mode to debug mode.
@@ -148,7 +148,7 @@ Program output result description
 
 Get the lifecycle state from the MCU side
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ prov_getlifecycle
         [0226.423871 0][Prov Sam] Start to get lifecycle.
@@ -161,7 +161,7 @@ Program output result description
 
 Maintain eFuse settings on the MCU during debug mode
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ prov_keepautosense
         [07251.306885 0][Prov Sam] Start to keep autosense.
@@ -174,9 +174,35 @@ Program output result description
 
 - This command preserves debug eFuse values in debug mode. In debug mode, these values are not written to the actual eFuse hardware. After reboot, the previously used debug eFuse values remain effective.
 
+
+Power on the eFuse from the MCU side (for J6B Plus EVM board only)
+
+.. code:: console
+
+        horizon:/$ prov_eFusepwron 
+        [036.408101 0][Prov Sam] eFuse is powered on.
+        Return: 0, 0x00000000
+
+Program output result description
+
+- This command can power on the eFuse. This sample uses a fixed delay to ensure the hardware is powered on. It is recommended to use ADC or other methods to confirm whether the hardware is powered on.
+
+Power off the eFuse from the MCU side (for J6B Plus EVM board only)
+
+.. code:: console
+
+        horizon:/$ prov_eFusepwroff
+        [020.946511 0][Prov Sam] eFuse is powered off.
+        Return: 0, 0x00000000
+
+
+Program output result description
+
+- This command can power off the eFuse. This sample uses a fixed delay to ensure the hardware is powered down. It is recommended to use ADC or other methods to confirm whether the hardware is powered down.
+
 The MCU starts the provisioning process using a non-unique key per device scheme.
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ prov_startprov 0
         [019.330281 0]!!!!!!! Attention: !!!!!!!!!
@@ -188,7 +214,7 @@ The MCU starts the provisioning process using a non-unique key per device scheme
         [042.272782 0]start provisioning using a non-unique key per device scheme in debug mode.
         Return: 1, 0x00000001
 
-        horizon:/$ [075.182098 0][Prov Sam] Start to provision image and efuse.
+        horizon:/$ [075.182098 0][Prov Sam] Start to provision image and eFuse.
         [HSM:1970:1:1:0:1:15:241733] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-3ff81ca8
         [HSM:1970:1:1:0:1:15:243075] [HSM_HostProv_IpcDist, 386]HSM_HostProv_IpcDist 386:efusemap Fw Addr 0x3ff81ca8, Paddr 0x3ff81ca8, size 0xe0, crc 0xa4290f56
         [HSM:1970:1:1:0:1:15:244937] [HSM_HCK_prov, 325]HCK provision start
@@ -306,7 +332,7 @@ The MCU starts the provisioning process using a non-unique key per device scheme
         [HSM:1970:1:1:0:1:39:483038] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
         [HSM:1970:1:1:0:1:39:484412] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
         [HSM:1970:1:1:0:1:44:336247] [HSM_FwProv_ProvFwFinish, 491]CUSTOMER_LOCKBANK: 0
-        [0104.280329 0][Prov Sam] Provision image and efuse Done.
+        [0104.280329 0][Prov Sam] Provision image and eFuse Done.
 
 Program output result description
 
@@ -314,7 +340,7 @@ Program output result description
 
 The MCU starts the provisioning process with a unique key per device scheme.
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ prov_startprov 1
         [026.094313 0]!!!!!!! Attention: !!!!!!!!!
@@ -326,7 +352,7 @@ The MCU starts the provisioning process with a unique key per device scheme.
         [033.925226 0]start provisioning using the unique key per device scheme in debug mode.
         Return: 1, 0x00000001
 
-        horizon:/$ [092.317966 0][Prov Sam] Start to provision image and efuse.
+        horizon:/$ [092.317966 0][Prov Sam] Start to provision image and eFuse.
         [HSM:1970:1:1:0:1:32:374394] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-3ff81bc8
         [HSM:1970:1:1:0:1:32:375737] [HSM_HostProv_IpcDist, 386]HSM_HostProv_IpcDist 386:efusemap Fw Addr 0x3ff81bc8, Paddr 0x3ff81bc8, size 0xe0, crc 0xd81b0e95
         [HSM:1970:1:1:0:1:32:377599] [HSM_HCK_prov, 325]HCK provision start
@@ -443,7 +469,7 @@ The MCU starts the provisioning process with a unique key per device scheme.
         [HSM:1970:1:1:0:1:56:701028] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
         [HSM:1970:1:1:0:1:56:702402] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
         [HSM:1970:1:1:0:2:1:560249] [HSM_FwProv_ProvFwFinish, 491]CUSTOMER_LOCKBANK: 0
-        [0121.509737 0][Prov Sam] Provision image and efuse Done.
+        [0121.509737 0][Prov Sam] Provision image and eFuse Done.
 
 Program output result description
 
@@ -453,9 +479,7 @@ Program output result description
 Notes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- When using this sample for the provision operation, as the process involves the burning of efuse, it is essential to ensure that the efuse module is stably powered on. Please ask the customer to raise the corresponding efuse power enable pins in advance according to the specific board-level electrical design And add the necessary power-on delay as required to ensure that the efuse power supply reaches a stable state before performing subsequent operations.
-
-- This sample is not compiled into the image by default. If you need to use this sample, modify the file Target/Target_J6B/Target-hobot/target/SoftwareFeatures.h and change the following macro to STD_ON.
+- This sample is not compiled into the image by default. If you need to use this sample, modify the file ``Target/Target_J6B/Target-hobot/target/SoftwareFeatures.h`` and change the following macro to STD_ON.
 
 .. code:: c
 
@@ -464,8 +488,8 @@ Notes
 
 - In normal mode, all eFuse operations are irreversible. Before performing any write operation, ensure that the value to be written is correct.
 - During software debugging, you can use the Provision_SetMode API to set the current mode to debug mode.
-- The Provision_ImageEfuse API involves extensive Flash read and write operations and is time-consuming. It is recommended to call this function in a low-priority task. Since Flash usage has limitations (see the :ref:Assumptions and Limitations <section-fls-constraints> and :ref:Multi-core Support <section-fls-Multicore> sections in the Flash documentation), the Provision functionality must be executed within the same task as other Flash operations.
-- The Provision functionality depends on multiple modules. When using the Provision feature, ensure that the following interfaces are called successfully. For details on the calling sequence, refer to Target/Target_J6B/Target-hobot/target/HorizonBswTask.c. For the OTA module, the Provision feature only depends on the partition table obtained by the MCU OTA during the initialization phase, and is independent of Acore's OTA.
+- The Provision_ImageEfuse API involves extensive Flash read and write operations and is time-consuming. It is recommended to call this function in a low-priority task. Since Flash usage has limitations (see the :ref:`Assumptions and Limitations <section-fls-constraints-en>` and :ref:`Multi-core Support <section-fls-Multicore-en>` sections in the Flash documentation), the provision functionality must be executed within the same task as other Flash operations.
+- The provision functionality depends on multiple modules. When using the provision feature, ensure that the following interfaces are called successfully. For details on the calling sequence, refer to ``Target/Target_J6B/Target-hobot/target/HorizonBswTask.c``. For the OTA module, the provision feature only depends on the partition table obtained by the MCU OTA during the initialization phase, and is independent of Acore's OTA.
 
 .. code:: c
 
@@ -475,7 +499,7 @@ Notes
         Crypto_Init(NULL_PTR);
         OtaFlash_MainFunction();
 
-- In this sample, the efusemap is embedded into the MCU code as an array. Customers can also receive the efusemap externally through other methods (e.g., via communication interfaces) for provisioning. Simply adapt and modify the implementation according to actual requirements.
+- In this sample, the eFuse map is embedded into the MCU code as an array. Customers can also receive the eFuse map externally through other methods (e.g., via communication interfaces) for provisioning. Simply adapt and modify the implementation according to actual requirements.
 
 .. code:: c
 
@@ -517,7 +541,7 @@ Notes
                 0x18, 0x6F, 0x90, 0xEB, 0x9D, 0xD5, 0xB7, 0xF3, 0x1E, 0x17, 0xE6, 0xB5, 0x71, 0x90, 0x81, 0x1A,
         };
 
-- When debugging provisioning with the non-unique key per device scheme based on this sample, use the following command sequence:
+- When debugging provisioning with the non-unique key per device scheme based on this sample, the J6B Base EVM board can use the following command sequence:
 
 .. code:: bash
 
@@ -529,7 +553,7 @@ Notes
         prov_keepautosense    # In debug mode, keep eFuse operations effective after reboot
         mcureboot             # Reboot
 
-- When debugging provisioning with the unique key per device scheme based on this sample, use the following command sequence:
+- When debugging provisioning with the unique key per device scheme based on this sample, the J6B Base EVM board can use the following command sequence:
 
 .. code:: bash
 
@@ -541,7 +565,7 @@ Notes
         prov_keepautosense    # In debug mode, keep eFuse operations effective after reboot
         mcureboot             # Reboot
 
-- When performing formal provisioning with the non-unique key per device scheme based on this sample, use the following command sequence:
+- When performing formal provisioning with the non-unique key per device scheme based on this sample, the J6B Base EVM board can use the following command sequence:
 
 .. attention:: Formal provisioning will burn the eFuse hardware, which is irreversible. Ensure the eFuse map data is correct before proceeding.
 
@@ -554,7 +578,7 @@ Notes
         prov_getlifecycle     # Get current lifecycle; it should be 4
         mcureboot             # Reboot
 
-- When performing formal provisioning with the unique key per device scheme based on this sample, use the following command sequence:
+- When performing formal provisioning with the unique key per device scheme based on this sample, the J6B Base EVM board can use the following command sequence:
 
 .. attention:: Formal provisioning will burn the eFuse hardware, which is irreversible. Ensure the eFuse map data is correct before proceeding.
 
@@ -567,8 +591,70 @@ Notes
         prov_getlifecycle     # Get current lifecycle; it should be 4
         mcureboot             # Reboot
 
-- If the board has a recovery partition, the Provision function requires that the images for the A/B/R partitions have been successfully burned. Otherwise, the Provision function may behave abnormally. If the board does not have a recovery partition, the Provision function requires that the images for the A/B partitions have been successfully burned. Otherwise, the Provision function may behave abnormally.
-- The current Provision function uses partition names to look up partition parameters. If the partition names are modified, the following macros need to be updated. Code path: Service/Provision/inc/Provision.h.
+- When debugging provisioning with the non-unique key per device scheme based on this sample, the J6B Plus EVM board can use the following command sequence:
+
+.. attention:: The eFuse on the J6B Plus EVM board requires GPIO for power sequencing. Therefore, the `prov_eFusepwron` and `prov_eFusepwroff` commands must be used to power on/off the eFuse before and after provisioning.
+
+.. code:: bash
+
+        prov_getlifecycle     # Get current lifecycle; it should be 0
+        prov_setmode 0        # Set mode to debug
+        prov_eFusepwron       # Power on the eFuse
+        prov_startprov 0      # Ready to start provisioning using non-unique key per device scheme
+        prov_confirmstartprov # After executing the prov_startprov command, you need to use this command to confirm the provisioning process.
+        prov_getlifecycle     # Get current lifecycle; it should be 4
+        prov_eFusepwroff      # Power off the eFuse
+        prov_keepautosense    # In debug mode, keep eFuse operations effective after reboot
+        mcureboot             # Reboot
+
+- When debugging provisioning with the unique key per device scheme based on this sample, the J6B Plus EVM board can use the following command sequence:
+
+.. attention:: The eFuse on the J6B Plus EVM board requires GPIO for power sequencing. Therefore, the `prov_eFusepwron` and `prov_eFusepwroff` commands must be used to power on/off the eFuse before and after provisioning.
+
+.. code:: bash
+
+        prov_getlifecycle     # Get current lifecycle; it should be 0
+        prov_setmode 0        # Set mode to debug
+        prov_eFusepwron       # Power on the eFuse
+        prov_startprov 1      # Ready to start provisioning using unique key per device scheme
+        prov_confirmstartprov # After executing the prov_startprov command, you need to use this command to confirm the provisioning process.
+        prov_getlifecycle     # Get current lifecycle; it should be 4
+        prov_eFusepwroff      # Power off the eFuse
+        prov_keepautosense    # In debug mode, keep eFuse operations effective after reboot
+        mcureboot             # Reboot
+
+- When performing formal provisioning with the non-unique key per device scheme based on this sample, the J6B Plus EVM board can use the following command sequence:
+
+.. attention:: The eFuse on the J6B Plus EVM board requires GPIO for power sequencing. Therefore, the `prov_eFusepwron` and `prov_eFusepwroff` commands must be used to power on/off the eFuse before and after provisioning. Formal provisioning will burn the eFuse hardware, which is irreversible. Ensure the eFuse map data is correct before proceeding.
+
+.. code:: bash
+
+        prov_getlifecycle     # Get current lifecycle; it should be 0
+        prov_setmode 1        # Set mode to normal
+        prov_eFusepwron       # Power on the eFuse
+        prov_startprov 0      # Ready to start provisioning using non-unique key per device scheme
+        prov_confirmstartprov # After executing the prov_startprov command, you need to use this command to confirm the provisioning process.
+        prov_getlifecycle     # Get current lifecycle; it should be 4
+        prov_eFusepwroff      # Power off the eFuse
+        mcureboot             # Reboot
+
+- When performing formal provisioning with the unique key per device scheme based on this sample, the J6B Plus EVM board can use the following command sequence:
+
+.. attention:: The eFuse on the J6B Plus EVM board requires GPIO for power sequencing. Therefore, the `prov_eFusepwron` and `prov_eFusepwroff` commands must be used to power on/off the eFuse before and after provisioning. Formal provisioning will burn the eFuse hardware, which is irreversible. Ensure the eFuse map data is correct before proceeding.
+
+.. code:: bash
+
+        prov_getlifecycle     # Get current lifecycle; it should be 0
+        prov_setmode 1        # Set mode to normal
+        prov_eFusepwron       # Power on the eFuse
+        prov_startprov 1      # Ready to start provisioning using unique key per device scheme
+        prov_confirmstartprov # After executing the prov_startprov command, you need to use this command to confirm the provisioning process.
+        prov_getlifecycle     # Get current lifecycle; it should be 4
+        prov_eFusepwroff      # Power off the eFuse
+        mcureboot             # Reboot
+
+- If the board has a recovery partition, the provision function requires that the images for the A/B/R partitions have been successfully burned. Otherwise, the provision function may behave abnormally. If the board does not have a recovery partition, the provision function requires that the images for the A/B partitions have been successfully burned. Otherwise, the provision function may behave abnormally.
+- The current provision function uses partition names to look up partition parameters. If the partition names are modified, the following macros need to be updated. Code path: ``Service/Provision/inc/Provision.h``.
 
 .. code:: c
 
@@ -584,6 +670,85 @@ Notes
         #define XSPI_MCU_A_NAME             ((uint8 *)"MCU_a")
         #define XSPI_MCU_B_NAME             ((uint8 *)"MCU_b")
         #define XSPI_RECOVERY_NAME          ((uint8 *)"recovery")
+
+.. _section-efusepwr:
+
+eFuse Power Control
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- When using this sample for the provision operation, as the process involves the burning of eFuse, it is essential to ensure that the eFuse module is stably powered on. Please ask the customer to raise the corresponding eFuse power enable pins in advance according to the specific board-level electrical design And add the necessary power-on delay as required to ensure that the eFuse power supply reaches a stable state before performing subsequent operations.
+
+- In this sample, the J6B Plus EVM uses extended IO to control eFuse power sequencing, as defined by the macro below. Users need to confirm the specific IO according to their actual hardware design. Additionally, this sample implements the Sam_OperateIO function to control the GPIO state. This interface serves as an implementation example, and users should adapt it according to their specific requirements.
+  If using the J6 MCU's GPIO, you can call the Dio_WriteChannel interface to control the GPIO output level. If using expanded GPIO, refer to the implementation of TCA9539_WriteChannel to develop the control driver for the expanded GPIO.
+
+.. code:: c
+
+        /*The GPIO number controls the eFuse power sequencing. It must be adapted to the actual hardware configuration.*/
+        #define SAM_EFUSE_POWER_IO    (75U)
+
+        /*
+        This function is a sample implementation.
+        If controlling the eFuse power via the MCU's GPIO, the correct pin ID (PinId) must be provided
+        according to the actual hardware configuration. If using expanded GPIO to control the eFuse power,
+        the expanded GPIO driver adaptation must be implemented independently.
+        */
+
+        static Std_ReturnType Sam_OperateIO(uint32 PinId, uint8 Level)
+        {
+                Std_ReturnType RetVal = E_NOT_OK;
+                if (Level == STD_LOW || Level == STD_HIGH)
+                {
+                        if (PinId < J6_GPIO_MCU_CHANNEL_NUM + J6_GPIO_AON_CHANNEL_NUM)
+                        {
+                                // coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+                                Dio_WriteChannel(PinId, Level);
+                                RetVal = E_OK;
+                        }
+                        else if (PinId < J6_GPIO_MCU_CHANNEL_NUM + J6_GPIO_AON_CHANNEL_NUM + TCA9539_CHANNEL_NUM * (uint8)TCA9539_DEVICE_MAX)
+                        {
+                                /*If using expanded GPIO to control the eFuse power, the expanded GPIO driver adaptation must be implemented independently.*/
+                                PinId -= J6_GPIO_MCU_CHANNEL_NUM + J6_GPIO_AON_CHANNEL_NUM;
+                                // coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+                                // coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+                                TCA9539_DEVICE DeviceId = (TCA9539_DEVICE)(PinId / 16U);
+                                // coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+                                uint8 TCA9539_PinId = PinId % 16U;
+                                RetVal = TCA9539_WriteChannel(DeviceId, TCA9539_PinId, Level);
+                        }
+                        else
+                        {
+                                RetVal = E_NOT_OK;
+                        }
+                }
+                return RetVal;
+        }
+
+- In this sample, the Sam_OperateIO function is implemented to control the GPIO state. This interface is an example implementation, and users should adapt it according to their specific requirements.
+
+- In this sample, after controlling eFuse power-on, a delay of 5ms is used to assume the hardware has completed power-on; after controlling eFuse power-off, a delay of 5ms is used to assume the hardware has completed power-off.
+
+.. attention:: Using a fixed delay is not recommended for mass production. It is recommended to use ADC or other methods to check whether the hardware has truly completed power sequencing. Ensure the hardware has truly completed power sequencing before proceeding with subsequent steps.
+
+.. code:: c
+
+        /*
+        Power-on/off delay time.
+        Due to hardware characteristics, a delay is required after operating the GPIO
+        for power switching to ensure the power state transition is fully completed.
+        This waiting period must be adjusted according to the actual hardware.
+        It is recommended to use hardware such as ADC to verify power state completion, rather than relying solely on a fixed delay.
+        */
+        #define SAM_EFUSE_PWROP_DELAY (5*1000U)/*5000us*/
+
+- In this sample, for the J6B Plus EVM hardware, ``prov_eFusepwron`` and ``prov_eFusepwroff`` are used to implement eFuse power-on and power-off, respectively. Additionally, the ``prov_startprov`` and ``prov_confirmstartprov`` commands check whether ``prov_eFusepwron`` has been executed. Only after ``prov_eFusepwron`` has been executed is provisioning allowed to continue. This ensures that the eFuse is properly powered on before provisioning begins. Users can also implement this logic using other methods, such as a state machine.
+
+.. attention:: Ensure the eFuse power supply state is correct before and after provisioning. Confirm that the hardware has truly completed power sequencing before executing subsequent steps. Provisioning and eFuse power sequencing diagram:
+
+.. image:: ./media_en/mcu_prov/efuse_on_off_flow.png
+   :align: center
+   :alt: 
+
+- J6B supports provisioning from either the acore side or the MCU side, but only one side can be active at a time. Concurrent provisioning from both the acore and MCU sides is not allowed.
 
 More
 --------------------------------------------------

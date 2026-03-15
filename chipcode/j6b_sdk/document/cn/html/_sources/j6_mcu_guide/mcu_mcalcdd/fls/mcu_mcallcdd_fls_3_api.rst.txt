@@ -41,7 +41,7 @@ Fls_ConfigType
 |                  |                                      |                          |                                 |
 +------------------+--------------------------------------+--------------------------+---------------------------------+
 |                  |                                      | Fls_ModeCfg              | Fls Mode Configuration          |
-| **Elemnt:**      | Fls_ModeCfgType                      |                          |                                 |
+| **Element:**     | Fls_ModeCfgType                      |                          |                                 |
 |                  |                                      |                          |                                 |
 +------------------+--------------------------------------+--------------------------+---------------------------------+
 |                  |                                      | SectorCnt                | number of configured logical    |
@@ -717,101 +717,101 @@ Fls_GetVersionInfo
 
 Fls_BlankCheck
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+-----------------+-----------------------+-------------+-----+
-| **Service       | Fls_BlankCheck        |             |     |
-| Name**          |                       |             |     |
-+-----------------+-----------------------+-------------+-----+
-| **Syntax**      | Std_ReturnType Fls_BlankCheck(            |
-|                 | Fls_AddressType TargetAddress,            |
-|                 | Fls_LengthType Length )                   |
-|                 |                                           |
-|                 |                                           |
-|                 |                                           |
-+-----------------+-----------------------+-------------+-----+
-| **Service       | 0x0a                  |             |     |
-| Id[hex]**       |                       |             |     |
-+-----------------+-----------------------+-------------+-----+
-| **Source**      | AUTOSAR specification |             |     |
-+-----------------+-----------------------+-------------+-----+
-|                 | Asynchronous          |             |     |
-| **Sync/Async**  |                       |             |     |
-+-----------------+-----------------------+-------------+-----+
-|                 | Non Reentrant         |             |     |
-| **Reentrancy**  |                       |             |     |
-+-----------------+-----------------------+-------------+-----+
-|                 | TargetAddress         | Address in  |     |
-| **Parameters    |                       | flash       |     |
-| (in)**          |                       | memory from |     |
-|                 |                       | which the   |     |
-|                 |                       | blank check |     |
-|                 |                       | should be   |     |
-|                 |                       | started.    |     |
-|                 |                       | Min.: 0     |     |
-|                 |                       |             |     |
-|                 |                       | Max.:       |     |
-|                 |                       | FLS_SIZE -  |     |
-|                 |                       | 1           |     |
-+-----------------+-----------------------+-------------+-----+
-|                 | Length                | Number of   |     |
-|                 |                       | bytes to be |     |
-|                 |                       | checked for |     |
-|                 |                       | erase       |     |
-|                 |                       | pattern.    |     |
-|                 |                       | Min.: 1     |     |
-|                 |                       | Max.:       |     |
-|                 |                       | FLS_SIZE -  |     |
-|                 |                       | Ta          |     |
-|                 |                       | rgetAddress |     |
-+-----------------+-----------------------+-------------+-----+
-|                 | None                  |             |     |
-| **Parameters    |                       |             |     |
-| (inout)**       |                       |             |     |
-+-----------------+-----------------------+-------------+-----+
-|                 | None                  |             |     |
-| **Parameters    |                       |             |     |
-| (out):**        |                       |             |     |
-+-----------------+-----------------------+-------------+-----+
-| **Return        | Std_ReturnType        | E_OK:       |     |
-| value**         |                       | request for |     |
-|                 |                       | blank       |     |
-|                 |                       | checking    |     |
-|                 |                       | has been    |     |
-|                 |                       | accepted by |     |
-|                 |                       | the module  |     |
-|                 |                       |             |     |
-|                 |                       | E_NOT_OK:   |     |
-|                 |                       | request for |     |
-|                 |                       | blank       |     |
-|                 |                       | checking    |     |
-|                 |                       | has not     |     |
-|                 |                       | been        |     |
-|                 |                       | accepted by |     |
-|                 |                       | the module  |     |
-+-----------------+-----------------------+-------------+-----+
-|                 | The function          |             |     |
-| **Description** | Fls_BlankCheck        |             |     |
-|                 | shall verify,         |             |     |
-|                 | whether a given       |             |     |
-|                 | memory area has       |             |     |
-|                 | been erased but       |             |     |
-|                 | not (yet)             |             |     |
-|                 | programmed. The       |             |     |
-|                 | function shall        |             |     |
-|                 | limit the maximum     |             |     |
-|                 | number of checked     |             |     |
-|                 | flash cells per       |             |     |
-|                 | main function         |             |     |
-|                 | cycle to the          |             |     |
-|                 | configured value      |             |     |
-|                 | FlsMaxReadNormalMode  |             |     |
-|                 | or                    |             |     |
-|                 | FlsMaxReadFastMode    |             |     |
-|                 | respectively.         |             |     |
-+-----------------+-----------------------+-------------+-----+
-|                 | Fls.h                 |             |     |
-| **Available     |                       |             |     |
-| via**           |                       |             |     |
-+-----------------+-----------------------+-------------+-----+
++-----------------+-----------------------+---------------+-----+
+| **Service       | Fls_BlankCheck        |               |     |
+| Name**          |                       |               |     |
++-----------------+-----------------------+---------------+-----+
+| **Syntax**      | Std_ReturnType Fls_BlankCheck(              |
+|                 | Fls_AddressType TargetAddress,              |
+|                 | Fls_LengthType Length )                     |
+|                 |                                             |
+|                 |                                             |
+|                 |                                             |
++-----------------+-----------------------+---------------+-----+
+| **Service       | 0x0a                  |               |     |
+| Id[hex]**       |                       |               |     |
++-----------------+-----------------------+---------------+-----+
+| **Source**      | AUTOSAR specification |               |     |
++-----------------+-----------------------+---------------+-----+
+|                 | Asynchronous          |               |     |
+| **Sync/Async**  |                       |               |     |
++-----------------+-----------------------+---------------+-----+
+|                 | Non Reentrant         |               |     |
+| **Reentrancy**  |                       |               |     |
++-----------------+-----------------------+---------------+-----+
+|                 | TargetAddress         | Address in    |     |
+| **Parameters    |                       | flash         |     |
+| (in)**          |                       | memory from   |     |
+|                 |                       | which the     |     |
+|                 |                       | blank check   |     |
+|                 |                       | should be     |     |
+|                 |                       | started.      |     |
+|                 |                       | Min.: 0       |     |
+|                 |                       |               |     |
+|                 |                       | Max.:         |     |
+|                 |                       | FLS_SIZE -1   |     |
+|                 |                       |               |     |
++-----------------+-----------------------+---------------+-----+
+|                 | Length                | Number of     |     |
+|                 |                       | bytes to be   |     |
+|                 |                       | checked for   |     |
+|                 |                       | erase         |     |
+|                 |                       | pattern.      |     |
+|                 |                       | Min.: 1       |     |
+|                 |                       | Max.:         |     |
+|                 |                       | FLS_SIZE -    |     |
+|                 |                       | TargetAddress |     |
+|                 |                       |               |     |
++-----------------+-----------------------+---------------+-----+
+|                 | None                  |               |     |
+| **Parameters    |                       |               |     |
+| (inout)**       |                       |               |     |
++-----------------+-----------------------+---------------+-----+
+|                 | None                  |               |     |
+| **Parameters    |                       |               |     |
+| (out):**        |                       |               |     |
++-----------------+-----------------------+---------------+-----+
+| **Return        | Std_ReturnType        | E_OK:         |     |
+| value**         |                       | request for   |     |
+|                 |                       | blank         |     |
+|                 |                       | checking      |     |
+|                 |                       | has been      |     |
+|                 |                       | accepted by   |     |
+|                 |                       | the module    |     |
+|                 |                       |               |     |
+|                 |                       | E_NOT_OK:     |     |
+|                 |                       | request for   |     |
+|                 |                       | blank         |     |
+|                 |                       | checking      |     |
+|                 |                       | has not       |     |
+|                 |                       | been          |     |
+|                 |                       | accepted by   |     |
+|                 |                       | the module    |     |
++-----------------+-----------------------+---------------+-----+
+|                 | The function          |               |     |
+| **Description** | Fls_BlankCheck        |               |     |
+|                 | shall verify,         |               |     |
+|                 | whether a given       |               |     |
+|                 | memory area has       |               |     |
+|                 | been erased but       |               |     |
+|                 | not (yet)             |               |     |
+|                 | programmed. The       |               |     |
+|                 | function shall        |               |     |
+|                 | limit the maximum     |               |     |
+|                 | number of checked     |               |     |
+|                 | flash cells per       |               |     |
+|                 | main function         |               |     |
+|                 | cycle to the          |               |     |
+|                 | configured value      |               |     |
+|                 | FlsMaxReadNormalMode  |               |     |
+|                 | or                    |               |     |
+|                 | FlsMaxReadFastMode    |               |     |
+|                 | respectively.         |               |     |
++-----------------+-----------------------+---------------+-----+
+|                 | Fls.h                 |               |     |
+| **Available     |                       |               |     |
+| via**           |                       |               |     |
++-----------------+-----------------------+---------------+-----+
 
 Fls_BpLock
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

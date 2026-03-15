@@ -1,0 +1,43 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "addon",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.osr.sqlite3",
+  "name": "QNX® SDP 8.0 SQLite Database",
+  "version": "0.0.1.00478T202409051224L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Custom",
+    "f.swtype": "III",
+    "f.engage": "A",
+    "com.qnx.category": "Database",
+    "f.subsystem": "Database",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 478 - September 5, 2024",
+    "com.qnx.buildTag": "jenkins-QNXOS_800-478",
+    "com.qnx.buildNumber": "478",
+    "com.qnx.buildTimestamp": "202409051224",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.osr.sqlite3 (8.0.478)",
+    "library: libsqlite3.so.1 (0.0.1.0478202409051224)",
+    "library: libsqlite3_noicu.so.1 (0.0.1.0478202409051224)",
+    "binary: sqlite3 (0.0.1.0478202409051224)",
+    "primary: com.qnx.qnx800.osr.sqlite3 (0.0.1.0478202409051224)"
+  ],
+  "requires": [
+    "eula: qdl (0.4)",
+    "library: libsqlite3.so.1",
+    "library: libz.so.2",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1",
+    "library: libicui18n.so.67",
+    "library: libm.so.3"
+  ]
+}

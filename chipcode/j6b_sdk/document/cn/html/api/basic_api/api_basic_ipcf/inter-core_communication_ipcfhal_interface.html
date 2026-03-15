@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="1.11. 诊断API" href="../api_basic_diagnosis.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -433,6 +433,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -527,12 +541,12 @@
 <span class="cp">#define IPCF_HAL_E_BUFFER_OVERFLOW      9</span><span class="cm">/**&lt; Source address or destination address Buffer overflow*/</span>
 <span class="cp">#define IPCF_HAL_E_ALLOC_FAIL           10</span><span class="cm">/**&lt; Source alloc fail*/</span>
 <span class="cp">#define IPCF_HAL_E_TIMEOUT              11</span><span class="cm">/**&lt; Expired the time out*/</span>
-<span class="cp">#define IPCF_HAL_E_REINIT               12</span><span class="cm">/**&lt; Re initilize*/</span>
+<span class="cp">#define IPCF_HAL_E_REINIT               12</span><span class="cm">/**&lt; Re initialize*/</span>
 <span class="cp">#define IPCF_HAL_E_BUSY                 13</span><span class="cm">/**&lt; Busy*/</span>
 <span class="cp">#define IPCF_HAL_E_CHANNEL_INVALID      14</span><span class="cm">/**&lt; Channel is invalid*/</span>
 </pre></div>
 </div>
-<p>API返回值为上述宏定义取负值。</p>
+<p>API返回值为上述宏定义的负值。</p>
 </section>
 <section id="ipcfhal-acore-api">
 <h2 id="ipcfhal-acore-api"><span class="section-number">1.10.2.3. </span>核间通信IPCFHAL(Acore侧) API<a class="headerlink" href="#ipcfhal-acore-api" title="Link to this heading">¶</a></h2>
@@ -672,7 +686,7 @@
 <span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_ipcfhal_send</span><span class="p">(</span><span class="n">tx_data</span><span class="p">,</span><span class="w"> </span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">data_len</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">ch</span><span class="p">);</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">data_len</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="cm">/*return data_len*/</span>
 <span class="w">                        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Ins[%u]Ch[%u]TxCnt[%u] send failed</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<span class="w">                                </span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">ch</span><span class="p">.</span><span class="n">instance</span><span class="p">,</span><span class="w"> </span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">ch</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">tx_cnt</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="w">                                </span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">ch</span><span class="p">.</span><span class="n">instance</span><span class="p">,</span><span class="w"> </span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">ch</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">tx_cnt</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
 <span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tx_cnt</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">SMP_100CNT</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                                </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\t</span><span class="s">Ins[%u]Ch[%u]</span><span class="se">\t</span><span class="s">TxCnt[%u]</span><span class="se">\t</span><span class="s">-------</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
@@ -759,7 +773,7 @@
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"ipcfhal verion: %u.%u.%u</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="n">minor</span><span class="p">,</span><span class="w"> </span><span class="n">patch</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"ipcfhal version: %u.%u.%u</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="n">minor</span><span class="p">,</span><span class="w"> </span><span class="n">patch</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="cm">/*step1: get channel info by json file*/</span>
 <span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_ipcfhal_getchan_byjson</span><span class="p">(</span>
@@ -886,7 +900,7 @@
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">hb_ipcfhal_recv(uint8_t</span> <span class="pre">*data,</span> <span class="pre">uint32_t</span> <span class="pre">length,</span> <span class="pre">int32_t</span> <span class="pre">timeout,</span> <span class="pre">ipcfhal_chan_t</span> <span class="pre">*channel);</span></code></p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] length：buffer最大长度</p></li>
+<li><p>[IN] length：接收buffer最大长度</p></li>
 <li><p>[IN] timeout：0 非阻塞, &gt;0 阻塞超时ms, -1 阻塞</p></li>
 <li><p>[IN] channel：channel信息</p></li>
 <li><p>[OUT] data：接收的数据buffer</p></li>
@@ -898,6 +912,8 @@
 </ul>
 <p>【功能描述】</p>
 <p>IPCFHAL接收消息</p>
+<p>【说明】</p>
+<p>同一个通道不支持多线程接收。</p>
 <p>【示例代码】</p>
 <p>参考 <a class="reference internal" href="#id2"><span class="std std-ref">hb_ipcfhal_init IPCFHAL初始化</span></a></p>
 </section>
@@ -1094,7 +1110,7 @@
 <span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HorizonHal_IPCF_Send</span><span class="p">(</span><span class="n">tx_data</span><span class="p">,</span><span class="w"> </span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">data_len</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">ch</span><span class="p">);</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">data_len</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="cm">/*return data_len*/</span>
 <span class="w">                        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Ins[%u]Ch[%u]TxCnt[%u] send failed</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<span class="w">                                </span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">ch</span><span class="p">.</span><span class="n">instance</span><span class="p">,</span><span class="w"> </span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">ch</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">tx_cnt</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="w">                                </span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">ch</span><span class="p">.</span><span class="n">instance</span><span class="p">,</span><span class="w"> </span><span class="n">pth_arg</span><span class="o">-&gt;</span><span class="n">ch</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">tx_cnt</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
 <span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tx_cnt</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">SMP_100CNT</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                                </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\t</span><span class="s">Ins[%u]Ch[%u]</span><span class="se">\t</span><span class="s">TxCnt[%u]</span><span class="se">\t</span><span class="s">-------</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
@@ -1296,7 +1312,7 @@
 <p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">HorizonHal_IPCF_Recv(uint8_t</span> <span class="pre">*data,</span> <span class="pre">uint32_t</span> <span class="pre">length,</span> <span class="pre">int32_t</span> <span class="pre">timeout,</span> <span class="pre">IPCFHAL_Channel</span> <span class="pre">*channel);</span></code></p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] length：buffer最大长度</p></li>
+<li><p>[IN] length：接收buffer最大长度</p></li>
 <li><p>[IN] timeout：0 非阻塞, &gt;0 阻塞超时ms, -1 阻塞</p></li>
 <li><p>[IN] channel：channel信息</p></li>
 <li><p>[OUT] data：接收的数据buffer</p></li>
@@ -1308,6 +1324,8 @@
 </ul>
 <p>【功能描述】</p>
 <p>IPCF HorizonHal接收消息</p>
+<p>【说明】</p>
+<p>同一个通道不支持多线程接收。</p>
 <p>【示例代码】</p>
 <p>参考 <a class="reference internal" href="#hb-ipcf-horizonhal-init"><span class="std std-ref">HorizonHal_IPCF_Init IPCF HorizonHal初始化</span></a></p>
 </section>

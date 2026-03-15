@@ -1,0 +1,41 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.fs.extfs",
+  "name": "QNX® SDP 8.0 Filesystems - EXT2 (Linux) Filesystem and Utilities",
+  "description": "EXT2 Filesystem support.",
+  "version": "0.0.3.00600T202507302003L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "f.subsystem": "Compatibility Filesystems",
+    "com.qnx.category": "Filesystems",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 600 - July 30, 2025",
+    "com.qnx.buildTag": "jenkins-QNXOS_803-600",
+    "com.qnx.buildNumber": "600",
+    "com.qnx.buildTimestamp": "202507302003",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "implementation: ext2_UDS (1.0)",
+    "buildversion: com.qnx.qnx800.target.fs.extfs (8.0.600)",
+    "library: fs_ext2.so (0.0.3.0600202507302003)",
+    "primary: com.qnx.qnx800.target.fs.extfs (0.0.3.0600202507302003)"
+  ],
+  "requires": [
+    "protocol: BLKIO_VERSION (=0.0.0)",
+    "package: com.qnx.qnx800.target.microkernel.core (2.0.3)",
+    "eula: qdl (0.4)",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1"
+  ]
+}

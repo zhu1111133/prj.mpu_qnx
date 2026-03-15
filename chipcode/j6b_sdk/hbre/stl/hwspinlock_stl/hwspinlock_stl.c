@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*************************************************************************
  *                     COPYRIGHT NOTICE
  *            Copyright (C) 2022-2024, Horizon Robotics Co., Ltd.
@@ -528,6 +529,8 @@ static int32_t lockstep_uio_handle(struct hwlock_uio_info *uio_info)
 #ifdef __QNX__
 static int32_t parity_uio_init(struct hwlock_uio_info *uio_info, struct user_stl_func *stl_info)
 #else
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 static int32_t parity_uio_init(struct hwlock_uio_info *uio_info)
 #endif
 {
@@ -545,12 +548,14 @@ static int32_t parity_uio_init(struct hwlock_uio_info *uio_info)
 	hb_stl_uio_unlock(uio_info->module_id);
 	uio_fd = open(uio_info->node_uio_dev, O_RDWR);
 	if (uio_fd < 0) {
+		//coverity[misra_c_2012_rule_22_10_violation:SUPPRESS], ## violation reason SYSSW_V_22.10_01
 		hwlock_stl_err("uio_fd open failed, fd = %d, errno = %d\n", uio_fd, errno);
 		hb_stl_uio_lock(uio_info->module_id);
 		return HWLOCK_STL_ERR;
 	}
 	size_fd = open(uio_info->node_uio_size, O_RDONLY);
 	if (size_fd < 0) {
+		//coverity[misra_c_2012_rule_22_10_violation:SUPPRESS], ## violation reason SYSSW_V_22.10_01
 		hwlock_stl_err("size_fd open failed, fd = %d, errno = %d\n", size_fd, errno);
 		close(uio_fd);
 		hb_stl_uio_lock(uio_info->module_id);
@@ -558,6 +563,7 @@ static int32_t parity_uio_init(struct hwlock_uio_info *uio_info)
 	}
 	ret = (int32_t)read(size_fd, uio_size_buf, sizeof(uio_size_buf));
 	if (ret < 0) {
+		//coverity[misra_c_2012_rule_22_10_violation:SUPPRESS], ## violation reason SYSSW_V_22.10_01
 		hwlock_stl_err("uio_size_buf read failed, errno = %d, ret = %d\n", errno, ret);
 		close(uio_fd);
 		close(size_fd);
@@ -574,6 +580,7 @@ static int32_t parity_uio_init(struct hwlock_uio_info *uio_info)
 	access_addr = mmap(NULL, (size_t)uio_size, (uint32_t)PROT_READ | (uint32_t)PROT_WRITE, MAP_SHARED, uio_fd, 0);
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	if (access_addr == MAP_FAILED) {
+		//coverity[misra_c_2012_rule_22_10_violation:SUPPRESS], ## violation reason SYSSW_V_22.10_01
 		hwlock_stl_err("UIO mmap failed, errno = %d\n", errno);
 		close(uio_fd);
 		close(size_fd);
@@ -757,6 +764,9 @@ static int32_t hwlock_uio_init(struct hwlock_uio_info *uio_info)
 #ifdef __QNX__
 	ret = parity_uio_init(uio_info, stl_info);
 #else
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+	//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 	ret = parity_uio_init(uio_info);
 #endif
 	if (ret < 0) {
@@ -792,7 +802,7 @@ static int32_t hwlock_uio_deinit(struct hwlock_uio_info *uio_info)
 
 	return ret;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 static int32_t hwlock_uio_selfcheck(struct hwlock_uio_info *uio_info)
 {
 	int32_t ret = 0;
@@ -884,7 +894,7 @@ static int32_t hwlock_uio_clear(struct hwlock_uio_info *uio_info)
 
 	return ret;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 static int32_t hwlock_uio_inject(struct hwlock_uio_info *uio_info)
 {
 	int32_t ret = 0;
@@ -973,6 +983,7 @@ static int32_t hwlock_uio_handle(struct hwlock_uio_info *uio_info)
 	return ret;
 }
 #endif /*HWLOCK_STL_DEBUG*/
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hwspinlock_stl_init(struct user_stl_func *stl_info)
 {
@@ -1009,6 +1020,7 @@ int32_t hwspinlock_stl_init(struct user_stl_func *stl_info)
 
 	return ret;
 }
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hwspinlock_stl_deinit(struct user_stl_func *stl_info)
 {
@@ -1040,6 +1052,7 @@ int32_t hwspinlock_stl_deinit(struct user_stl_func *stl_info)
 
 	return ret;
 }
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hwspinlock_stl_selfcheck(struct user_stl_func *stl_info)
 {
@@ -1107,6 +1120,7 @@ int32_t hwspinlock_stl_clear(struct user_stl_func *stl_info)
 
 	return ret;
 }
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hwspinlock_stl_inject(struct user_stl_func *stl_info)
 {

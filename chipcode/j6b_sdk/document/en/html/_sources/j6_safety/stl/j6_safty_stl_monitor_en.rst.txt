@@ -1,4 +1,4 @@
-J6X Soc Internal and External Monitoring Mechanisms
+J6X SoC Internal and External Monitoring Mechanisms
 ============================================================================================
 
 Monitoring Mechanism Block Diagram
@@ -32,17 +32,9 @@ J6X Internal Monitoring
 Watchdog Monitoring
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The J6X Watchdog supports both window mode and normal mode. In normal mode, the watchdog must be fed before the timer counts down to 0. In window mode, the watchdog must be fed within a defined window period, that is, between the first timeout and the second timeout. It can be configured to generate an interrupt signal at the first timeout. If the watchdog is not fed within the window or is fed outside the window, an FCHM signal will be sent to the MCU, which will then control the system reset.
 
 
-
-HardLockup Monitoring
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-:doc:`Please refer to watchdog chapter <../../j6_sysdev/soc/watchdog/j6_sysdev_soc_watchdog_summary_qnx_en>`
-
-SoftLockup Monitoring
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-:doc:`Please refer to watchdog chapter <../../j6_sysdev/soc/watchdog/j6_sysdev_soc_watchdog_summary_qnx_en>`
+Watchdog0 is enabled by default to monitor the corresponding QNX process scheduling. The wdtkick process is scheduled to kick the watchdog every 5000 ms. If the scheduling and execution are not performed for more than 20648 ms, a watchdog timeout will be triggered, followed by a system restart controlled by the MCU.
 
 Heartbeat Monitoring
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -65,21 +57,17 @@ The Acore heartbeat monitoring process is illustrated below:
 
 Notes:
 
-① After the Acore heartbeat is triggered, the J6X MCU controls the SoC restart.
-
-② In sleep/wake-up scenarios, the heartbeat monitoring function resumes after the Acore Heartbeat driver wakes up.
-
-③ Driver-layer interrupt heartbeat monitoring and Watchdog monitoring provide a dual safeguard for J6X Acore timeout monitoring. The two mechanisms operate in a logical OR relationship: if either or both detect an abnormality, the J6X Acore is considered to have an IRQ exception.
-
+① When an Acore heartbeat anomaly occurs, the J6X MCU controls the SoC restart.
+② Driver-layer interrupt heartbeat monitoring and Watchdog monitoring provide a dual safeguard for J6X Acore timeout monitoring. The two mechanisms operate in a logical OR relationship: if either or both detect an abnormality, the J6X Acore is considered to have an IRQ exception.
 
 (2) VDSP Heartbeat Monitoring
 
-The J6X Acore monitors the VDSP using a heartbeat mechanism. If the Acore detects an abnormal VDSP heartbeat, the VDSP is considered to be malfunctioning, and a fault report is generated. The monitoring frequency and timeout handling for VDSP heartbeat monitoring are as follows:
+The J6X Acore monitors the VDSP using a heartbeat mechanism. If the Acore detects an abnormal VDSP heartbeat, the VDSP is considered to be malfunctioning, and a fault report is generated. The monitoring object and timeout handling for VDSP heartbeat monitoring are as follows:
 
 +-------------------+---------------------+----------------+
 | Monitored Object  | Timeout Handling    | Default Status |
 +===================+=====================+================+
-| VDSP Heartbeat    | Acore restarts VDSP | Disabled       |
+| VDSP Heartbeat    | Acore restarts VDSP | Enabled        |
 +-------------------+---------------------+----------------+
 | VDSP WWDT         | Acore restarts VDSP | Enabled        |
 +-------------------+---------------------+----------------+
@@ -96,7 +84,7 @@ For the steps to enable, please refer to :ref:`Operating VDSP via Function Inter
 (3) BPU Heartbeat Monitoring
 
 
-The BPU driver on the J6B Acore side uses a heartbeat mechanism to monitor the APM. If the BPU driver detects an abnormal heartbeat update, it considers the APM to be malfunctioning. The Acore BPU driver will control the restart of the APM by reloading their images, and it will trigger a FuSa error and report the fault information. The monitoring and timeout handling for BPU heartbeat monitoring are as follows:
+The BPU driver on the J6X Acore side uses a heartbeat mechanism to monitor the APM. If the BPU driver detects an abnormal heartbeat update, it considers the APM to be malfunctioning. The Acore BPU driver will control the restart of the APM by reloading their images, and it will trigger a FuSa error and report the fault information. The monitoring and timeout handling for BPU heartbeat monitoring are as follows:
 
 +------------------------+---------------------+----------------+
 | Monitored Object       | Timeout Handling    | Default Status |
@@ -109,16 +97,10 @@ The BPU driver on the J6B Acore side uses a heartbeat mechanism to monitor the A
 
 The BPU heartbeat monitoring process is illustrated in the following figure:
 
-
 .. image:: ./media_en/bpu_heartbeat_j6b_en.jpg
    :align: center
    :alt:
 
-
-.. PVT Monitoring
-.. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. :doc:`Refer to PVT Monitoring <../../j6_mcu_guide/mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_1_overview_en>`
 
 J6X External Monitoring
 ---------------------------------------------------------------------
@@ -159,13 +141,13 @@ The J6X outputs two Error PINs to the external PMIC, named EOUT0 and EOUT1. When
 |                    | EOUT1=0     | EOUT1=1    |                 |
 +--------------------+-------------+------------+-----------------+
 
-The Soc Error PIN will be asserted under the following conditions:
+The SoC Error PIN will be asserted under the following conditions:
 
-1. Soc LBIST or MBIST failure during startup.
+1. SoC LBIST or MBIST failure during startup.
 
 2. A severe FCHM error occurs and the Error PIN output is enabled (currently, no FCHM CF errors are configured to enable the Error PIN output by default).
 
-3. A severe fault bypassing the Soc FCHM occurs due to hardware design. The chip enables the Error PIN output by default. For specific fault information, refer to the following list:
+3. A severe fault bypassing the SoC FCHM occurs due to hardware design. The chip enables the Error PIN output by default. For specific fault information, refer to the following list:
 
 .. csv-table::
     :header: "No.", "IP", "Chip Default Status", "Error Description"
@@ -182,7 +164,7 @@ The Soc Error PIN will be asserted under the following conditions:
     9,	MCU PLL,	Enable,	MCU PLL/clk_rf register parity fault
     10,	MCU Clock, 	Enable,	MCU PERI CLK register parity fault
     11,	MCU Clock, 	Enable,	MCU CLK register parity fault
-    12,	MCU ADC, 	Enable,	Voltage sampling value beyond/below up limit (HW Alarm limit)
+    12,	MCU ADC, 	Enable,	Voltage sampling value beyond/below limit (HW Alarm limit)
 
 
 External PMIC WWDT Monitoring
@@ -194,16 +176,13 @@ The external PMIC of the J6X includes a Watchdog module, which is configured in 
    :align: center
    :alt:
 
-inline-ecc
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
 
 
 
 J6X Reset Solution
 ------------------------------------------------------------------------
 
-Soc Reset Software Design
+SoC Reset Software Design
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **(1) Normal SoC Reset**
@@ -218,27 +197,5 @@ The OS triggers a full system reboot via the reboot command. The call process is
 
 When the MCU-side diagnostic system SafetyLib detects a CF error and a full system reboot is required, it first saves the reboot reason and then calls the underlying driver interface Mcu_PerformReset to perform the reboot.
 
-The SoC reset process is illustrated as follows:
+Please refer to the detailed processing procedure :doc:`Power Management User Manual<../../../j6_mcu_guide/mcu_mcalcdd/power_management/index>`
 
-.. image:: ./media_en/SOC_Reset.png
-   :align: center
-   :alt:
-
-Main Domain Reset Software Design
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-**(1) Normal Main Domain Reset**
-
-The OS triggers a Main Domain reboot via the reboot main command. The call process is as follows:
-  - The reboot main command invokes the driver's reboot system call through the systemd process.
-  - The reboot system call first writes the rebootmode flag, then sends a reboot command to the ATF firmware via SMC.
-  - After receiving the reboot command, the ATF firmware reads the rebootmode flag and sends a Main Domain reboot command to the MCU-side SCMI server via SCMI.
-  - Once the MCU-side SCMI server receives the SCMI command, it calls the underlying driver interface Pmu_PerformMainDomainReset to complete the Main Domain reboot.
-
-**(2) Abnormal Main Domain Reset**
-
-When the MCU-side diagnostic system SafetyLib detects a CF error and a Main Domain reboot is required, it directly calls the underlying driver interface Pmu_PerformMainDomainReset to perform the Main Domain reboot.
-
-.. image:: ./media_en/Main_Reboot.png
-   :align: center
-   :alt:

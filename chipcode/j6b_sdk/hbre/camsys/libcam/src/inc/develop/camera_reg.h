@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -20,8 +21,13 @@
 extern "C" {
 #endif
 
+#ifdef RLC_SERDES_SUPPORT
+#define CAM_I2C_RETRY_MAX	10
+#define CAM_I2C_RETRY_SLEEP_MS	20
+#else
 #define CAM_I2C_RETRY_MAX	20
 #define CAM_I2C_RETRY_SLEEP_MS	10
+#endif
 
 #define DELAY_FLAG              (0xFFFFU)
 

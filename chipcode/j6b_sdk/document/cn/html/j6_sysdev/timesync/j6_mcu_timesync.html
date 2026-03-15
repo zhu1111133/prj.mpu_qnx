@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="12.5. PPS说明" href="j6_pps.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -416,7 +416,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -513,6 +513,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -559,35 +573,35 @@
 <section id="id1">
 <h2 id="id1"><span class="section-number">12.4.1. </span>MCU支持的时间类型<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>PHC时间：网卡内部的一个计时器 ；</p></li>
-<li><p>RTC时间：J6X MCU侧带的一个实时时钟，不支持通过纽扣电池供电 ；</p></li>
-<li><p>Stbm时间：AUTOSAR基于硬件时间抽象出来的软件时间，Stbm底层的硬件可以是PHC或者Gpt。</p></li>
+<li><p>PHC时间：网卡内部的一个计时器；</p></li>
+<li><p>RTC时间：J6X MCU侧带的一个实时时钟，不支持通过纽扣电池供电；</p></li>
+<li><p>StbM时间：AUTOSAR基于硬件时间抽象出来的软件时间，StbM底层的硬件可以是PHC或者Gpt。</p></li>
 </ul>
 </section>
 <section id="id2">
 <h2 id="id2"><span class="section-number">12.4.2. </span>MCU支持的时间同步方式<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<p>MCU支持下面三种时间同步方式 :</p>
+<p>MCU支持下面三种时间同步方式：</p>
 <ul class="simple">
-<li><p>AUTOSAR CANTsync： 时间同步协议使用的是Stbm时间 ；</p></li>
-<li><p>AUTOSAR EthTsync： 时间同步协议使用的是Stbm时间，推荐使用基于PHC的Stbm时间， 因为网卡可以给时间同步报文打硬件时间戳，这样减小时间同步误差 ；</p></li>
-<li><p>基于PPS的Timesync： 在秒脉冲上升沿捕捉到两个时间的snapshot，根据snapshot计算误差， 根据误差进行时间同步。</p></li>
+<li><p>AUTOSAR CANTsync：时间同步协议使用的是StbM时间；</p></li>
+<li><p>AUTOSAR EthTsync：时间同步协议使用的是StbM时间，推荐使用基于PHC的StbM时间，因为网卡可以给时间同步报文打硬件时间戳，这样减小时间同步误差；</p></li>
+<li><p>基于PPS的Timesync：在秒脉冲上升沿捕捉到两个时间的snapshot，根据snapshot计算误差，根据误差进行时间同步。</p></li>
 </ul>
 </section>
 <section id="ppstimesync">
 <h2 id="ppstimesync"><span class="section-number">12.4.3. </span>基于PPS的Timesync<a class="headerlink" href="#ppstimesync" title="Link to this heading">¶</a></h2>
-<p>代码目录： mcu/Service/TimeSync/。</p>
+<p>代码目录：<code class="docutils literal notranslate"><span class="pre">mcu/Service/TimeSync/</span></code>。</p>
 <section id="id3">
 <h3 id="id3"><span class="section-number">12.4.3.1. </span>支持的时间<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>RTC</p></li>
-<li><p>Stbm(PHC)</p></li>
-<li><p>Stbm(Gpt)</p></li>
+<li><p>StbM(PHC)</p></li>
+<li><p>StbM(Gpt)</p></li>
 <li><p>PHC</p></li>
 </ul>
 </section>
 <section id="id4">
 <h3 id="id4"><span class="section-number">12.4.3.2. </span>配置方法<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
-<p>通过修改配置决定使用哪种时间同步方式。配置代码在./Service/TimeSync/src/Hobot_TimeSync.c文件中。</p>
+<p>通过修改配置决定使用哪种时间同步方式。配置代码在 <code class="docutils literal notranslate"><span class="pre">./Service/TimeSync/src/Hobot_TimeSync.c</span></code> 文件中。</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="cm">/*Timesync Config Begin*/</span>
 <span class="n">uint8</span><span class="w"> </span><span class="n">ConfigSource</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">TIMEKEEPER_STBMPHC_INDEX</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperRTC Source</span>
@@ -616,8 +630,8 @@
 <span class="cm">/*TimeSync Config End*/</span>
 </pre></div>
 </div>
-<p>ConfigSource： 配置每个时间的时间源，如果一个时间不需要和其他时间同步，时间源配置成TIMEKEEPER_NONE。</p>
-<p>可以配置的时间源为 ：</p>
+<p>ConfigSource：配置每个时间的时间源，如果一个时间不需要和其他时间同步，时间源配置成TIMEKEEPER_NONE。</p>
+<p>可以配置的时间源为：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">TimeKeeperIndexEnum</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">TIMEKEEPER_RTC_INDEX</span><span class="p">,</span>
 <span class="w">    </span><span class="n">TIMEKEEPER_GPS_INDEX</span><span class="p">,</span>
@@ -631,12 +645,12 @@
 <span class="p">}</span><span class="w"> </span><span class="n">TimeKeeperIndex</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>EnableTimeKeeper： 配置时间是否打开 ；</p>
-<p>Enable_HobotTimesync_Debug： 配置是否开启打印 ；</p>
-<p>TimeSync_PPS_Index： 配置使用哪个PPS进行时间同步，可以使用的PPS如下 ：</p>
+<p>EnableTimeKeeper：配置时间是否打开；</p>
+<p>Enable_HobotTimesync_Debug：配置是否开启打印；</p>
+<p>TimeSync_PPS_Index：配置使用哪个PPS进行时间同步，可以使用的PPS如下：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define TIMESYNC_AON_RTC_PPS        0</span>
-<span class="cp">#define TIMESYNC_PPS0               2</span>
-<span class="cp">#define TIMESYNC_PPS2               4</span>
+<span class="cp">#define TIMESYNC_PPS1               2</span>
+<span class="cp">#define TIMESYNC_PPS0               4</span>
 <span class="cp">#define TIMESYNC_ACORE_ETH0_PPS     8</span>
 <span class="cp">#define TIMESYNC_ACORE_ETH1_PPS     9</span>
 <span class="cp">#define TIMESYNC_MCU_ETH0_PPS       10</span>
@@ -646,7 +660,7 @@
 </section>
 <section id="id5">
 <h3 id="id5"><span class="section-number">12.4.3.3. </span>配置举例<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<p>如果想配置RTC和GPS进行时间同步， 配置如下：</p>
+<p>如果想配置RTC和GPS进行时间同步，配置如下：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*TimeSync Config Begin*/</span>
 <span class="n">uint8</span><span class="w"> </span><span class="n">ConfigSource</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">TIMEKEEPER_GPS_INDEX</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperRTC Source</span>

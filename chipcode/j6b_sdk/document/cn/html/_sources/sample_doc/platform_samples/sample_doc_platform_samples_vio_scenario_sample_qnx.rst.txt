@@ -306,6 +306,7 @@ J6B Plus Evm
 
 
 连接方式：
+
 一路OVX8D FOV120通过4合1线束的C口连接到板子的DES1；
 
 一路IMX623 FOV60通过4合1线束的D口连接到板子的DES1；
@@ -468,7 +469,7 @@ vio_scenario_sample：应用程序名字。
 ``lpwm.json`` 配置文件中其他参数的功能说明和设置方法可参考：
 :ref:`LPWM使用 <LPWM使用>` 。
 
-以6V测试为例，本sample提供了设为 :ref:`LPWM使用 <LPWM使用>` 中25fps场景推荐使用配置的 ``lpwm_25fps.json`` 文件：
+以6V测试为例，本sample提供了 :ref:`LPWM使用 <LPWM使用>` 中设为25fps场景使用的 ``lpwm_25fps.json`` 配置文件：
 ``/app/sample/S83_Sample/S83E04_Module/vio_scenario_sample/cfg/case_j6evm/6V_1xOVX8D_1xIMX623_RX0_4xISX031_RX4_SYNC/lpwm_25fps.json`` ，\
 及指定使用该 ``lpwm.json`` 的 ``vpm_config.json`` 文件： ``/app/sample/S83_Sample/S83E04_Module/vio_scenario_sample/cfg/Scenario_6V_cpe04_sen_cim04_isp0_pym04_sample/vpm_config.json``
 可以直接使用或参考修改；

@@ -111,7 +111,7 @@ ssize_t simple_attr_read(struct file *file_flag, char __user *buf,
 		if (ret)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto out;
-
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		size = (size_t)snprintf(attr->get_buf, sizeof(attr->get_buf),
 				 attr->fmt, (unsigned long long)val);
 	}
@@ -276,6 +276,7 @@ struct dentry *debugfs_create_dir(const char *name, struct dentry *parent)
 		entry->sys_fs = sys_fs;
 
 		strncpy(entry->name, name, sizeof(entry->name) - 1U);
+		entry->name[sizeof(entry->name) - 1U] = '\0';
 		entry->child_cnt = 0;
 		entry->is_dir = true;
 
@@ -376,6 +377,7 @@ struct dentry *debugfs_create_file(const char *name, umode_t mode,
 	sys_fs = parent->sys_fs;
 
 	strncpy(entry->name, name, sizeof(entry->name) - 1U);
+	entry->name[sizeof(entry->name) - 1U] = '\0';
 	entry->child_cnt = 0;
 	entry->is_dir = false;
 

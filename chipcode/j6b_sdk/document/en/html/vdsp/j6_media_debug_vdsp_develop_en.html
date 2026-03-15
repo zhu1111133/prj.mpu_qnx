@@ -61,7 +61,7 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="2. Simulation Environment and Hardware Performance" href="j6_media_debug_vdsp_sim_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -234,7 +234,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -378,14 +378,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -440,7 +447,7 @@
 <h2 id="cpu-side-development"><span class="section-number">1.1. </span>CPU-side Development<a class="headerlink" href="#cpu-side-development" title="Link to this heading">¶</a></h2>
 <section id="image-loading-and-unloading">
 <h3 id="image-loading-and-unloading"><span class="section-number">1.1.1. </span>Image Loading and Unloading<a class="headerlink" href="#image-loading-and-unloading" title="Link to this heading">¶</a></h3>
-<p>J6X vdsp core0 and vdsp core1 share one firmware, and the default name is vdsp0. By default, the J6X system does not start VDSP FW (Firmware) during startup. Users must manually load and unload the firmware using the following commands:</p>
+<p>J6X VDSP all cores share one firmware, and the default name is vdsp0. By default, the J6X system does not start VDSP FW (Firmware) during startup. Users must manually load and unload the firmware using the following commands:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span>&lt;firmware<span class="w"> </span>path&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
 
 <span class="c1">#J6X VDSP0</span>
@@ -491,7 +498,7 @@ cat<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state<span class="w
 </section>
 <section id="operating-vdsp-via-function-interfaces">
 <span id="vdsp-func-so"></span><h3 id="operating-vdsp-via-function-interfaces"><span class="section-number">1.1.2. </span>Operating VDSP via Function Interfaces<a class="headerlink" href="#operating-vdsp-via-function-interfaces" title="Link to this heading">¶</a></h3>
-<p>The DSP program can be loaded through the dynamic library libvdsp.so, enabling features such as loading, starting, stopping, resetting, and retrieving the DSP status. For details, please refer to the external API documentation: <a class="reference internal" href="../api/basic_api/api_basic_VDSP_en.html"><span class="doc">VDSP Interface Description</span></a>.</p>
+<p>The DSP program can be loaded through the dynamic library libvdsp.so, enabling features such as loading, starting, stopping, resetting, and retrieving the DSP status. For details, please refer to the external API documentation: <a class="reference internal" href="../api/basic_api/api_basic_VDSP_en.html"><span class="doc">VDSP API</span></a>.</p>
 <p>The following table lists the APIs available for user use:</p>
 <table>
 <thead>
@@ -662,11 +669,11 @@ By Default</p></th>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>hb_mem_heap_initialize</p></td>
-<td><p>Initialize mem alloctor interface.</p></td>
+<td><p>Initialize mem allocator interface.</p></td>
 <td><p>hb_mem_allocator.h</p></td>
 </tr>
 <tr class="row-odd"><td><p>hb_mem_heap_deinitialize</p></td>
-<td><p>Deinitialize mem alloctor interface.</p></td>
+<td><p>Deinitialize mem allocator interface.</p></td>
 <td><p>hb_mem_allocator.h</p></td>
 </tr>
 <tr class="row-even"><td><p>hb_mem_heap_alloc</p></td>
@@ -691,7 +698,7 @@ By Default</p></th>
 <h3 id="vdsp-development-environment-setup-and-compilation"><span class="section-number">1.2.1. </span>VDSP Development Environment Setup and Compilation<a class="headerlink" href="#vdsp-development-environment-setup-and-compilation" title="Link to this heading">¶</a></h3>
 <p>The steps for obtaining the code are as follows:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(1) First, obtain the release package and confirm that the VDSP source code is included after extraction.
-(2) The VDSP source code can be found under the vdsp directory.
+(2) The VDSP source code can be found under the VDSP directory.
 </pre></div>
 </div>
 <p>The way to obtain the DSP toolkit is as follows:</p>
@@ -700,7 +707,7 @@ By Default</p></th>
 (3) The DSP tools and manuals mentioned in this document are all released through toolkits.
 </pre></div>
 </div>
-<p>Xtensa Xplorer is an IDE (integrated development environment) for VDSP provided by Cadence. Users can use this IDE to perform code development, compilation, debugging, software analysis, performance analysis, and more. Xtensa Xplorer supports both Windows and Linux environments, and users can choose based on their needs. For environment setup, refer to <a class="reference internal" href="../pc_tools/vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_en.html#xplorer-guide"><span class="std std-ref">Xplorer Installation</span></a>. For external API documentation, refer to <a class="reference internal" href="../api/basic_api/api_basic_VDSP_en.html"><span class="doc">VDSP Interface Description</span></a>.</p>
+<p>Xtensa Xplorer is an IDE (integrated development environment) for VDSP provided by Cadence. Users can use this IDE to perform code development, compilation, debugging, software analysis, performance analysis, and more. Xtensa Xplorer supports both Windows and Linux environments, and users can choose based on their needs. For environment setup, refer to <a class="reference internal" href="../pc_tools/vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_en.html#xplorer-guide"><span class="std std-ref">Xplorer Project Import Guide</span></a>. For external API documentation, refer to <a class="reference internal" href="../api/basic_api/api_basic_VDSP_en.html"><span class="doc">VDSP API</span></a>.</p>
 <p>Development is also supported in the Linux environment. After obtaining the source code, follow the steps below to compile:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(1) cd vdsp_fw
 (2) bash make.sh
@@ -765,7 +772,7 @@ By Default</p></th>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

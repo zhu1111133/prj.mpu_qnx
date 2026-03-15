@@ -119,11 +119,13 @@ int request_firmware(const struct firmware **firmware_p,
 		if (!fw_path[i][0])
 			continue;
 
-		len = snprintf(path, PATH_MAX, "%s/%s", fw_path[i], name);
-		if (len >= PATH_MAX) {
+		len = snprintf(path, sizeof(path), "%s/%s", fw_path[i], name);
+		if (len >= sizeof(path)) {
 			ret = -ENAMETOOLONG;
 			break;
 		}
+
+		path[sizeof(path) - 1] = '\0';
 
 		if (access(path, F_OK) != 0) {
 			osal_pr_info("%s is not exist!\n", path);
@@ -147,6 +149,7 @@ int request_firmware(const struct firmware **firmware_p,
 		fd = open(path, O_RDONLY);
 		if (fd <= 0) {
 			osal_pr_info("firmware:%s, open error,fd:%d\n", path, fd);
+			osal_free(fw_data);
 			continue;
 		}
 
@@ -159,8 +162,14 @@ int request_firmware(const struct firmware **firmware_p,
 			break;
 		}
 		osal_pr_err("read file %s error! read size:%d, need size:%ld\n", path, read_size, fw_size);
+		osal_free(fw_data);
 	}
 
+	if (i == ARRAY_SIZE(fw_path)) {
+		osal_pr_err("request_firmware fail\n");
+		osal_kfree(firmware);
+		return -ENODEV;
+	}
 	// firmware->priv = fw_priv;
 	firmware->size = fw_size;
 	firmware->data = fw_data;

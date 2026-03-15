@@ -1,0 +1,6 @@
+JOB_NAME=OSR-libexpat-git_br-qnx-master_be-800
+BUILD_NUMBER=346
+CODE LOCATION=git@gitlab.rim.net:qnx/osr/libexpat.git
+
+CODE REVISION=5a4b050bd527efce68d70065d7c0744352238b46
+

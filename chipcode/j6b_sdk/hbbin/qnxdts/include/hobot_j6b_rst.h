@@ -28,7 +28,9 @@
 #define RST_IDX_CPU0_WWDT_1 (24)
 #define RST_IDX_CPU0_WWDT_2 (25)
 #define RST_IDX_CPU0_WWDT_3 (26)
+#define RST_IDX_CMM_MIPI_TX0_LANEBYTE (27)
+#define RST_IDX_BPU (28)
 
-#define RST_IDX_NO_MAX (27)
+#define RST_IDX_NO_MAX (29)
 
 #endif

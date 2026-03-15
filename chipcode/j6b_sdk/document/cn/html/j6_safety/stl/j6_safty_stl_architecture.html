@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.4. J6X BOOT自检" href="j6_safty_stl_bootcheck.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -364,14 +364,14 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_safty_stl_handler_strategy.html" class="md-nav__link">1.7. J6X FUSA错误集成策略</a>
+      <a href="j6_safty_stl_handler_strategy.html" class="md-nav__link">1.7. J6X FuSa错误集成策略</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_safty_stl_monitor.html" class="md-nav__link">1.8. J6X SOC内外部监控机制</a>
+      <a href="j6_safty_stl_monitor.html" class="md-nav__link">1.8. J6X SoC内外部监控机制</a>
       
     
     </li></ul>
@@ -411,6 +411,20 @@
     
     
       <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -482,15 +496,15 @@
 <p>J6X现有的QNX基础方案：ACore上直接运行QNX操作系统，同时有VDSP固件和BPU固件，MCU运行在Autosar OS上，
 内置MCU对ACore上的软件进行监控，处理安全故障同时向上层应用报错。</p>
 <p>L2-L3域控制器上的 ASIL-D相关任务，都由内部ASIL-D MCU完成。</p>
-<img alt="../../_images/3030237ac93ccb26f8cd20f72fdbe1b1_qnx.jpg" src="../../_images/3030237ac93ccb26f8cd20f72fdbe1b1_qnx.jpg"/>
+<img alt="../../_images/J6X-qnx-bsp.png" src="../../_images/J6X-qnx-bsp.png"/>
 </section>
 <section id="fusa">
 <span id="lable-fusa"></span><h2 id="fusa"><span class="section-number">1.3.2. </span>FuSa诊断软件架构概述<a class="headerlink" href="#fusa" title="Link to this heading">¶</a></h2>
-<img alt="" class="img-zoomable align-center" src="../../_images/3-2-1-FuSaDiagnoseSWFrame_qnx.jpg"/>
-<p>J6X FuSa故障诊断驱动模块是功能安全执行者，与功能安全硬件配合来保障J6X SOC的功能安全目标。J6X
+<img alt="" class="align-center" src="../../_images/3-2-1-FuSaDiagnoseSWFrame-qnx.png"/>
+<p>J6X FuSa故障诊断驱动模块是功能安全执行者，与功能安全硬件配合来保障J6X SoC的功能安全目标。J6X
 FuSa软件主要包括：Acore功能安全软件、MCU功能安全软件和IP Safety Test Library（以下简称，STL）。其描述分别如下：</p>
 <p>（1）Acore功能安全软件：作为Acore的功能安全中枢，实现Acore功能安全框架功能；</p>
-<p>（2）MCU域功能安全软件：作为J6X SOC的安全岛；</p>
+<p>（2）MCU域功能安全软件：作为J6X SoC的安全岛；</p>
 <p>（3）IP STL：作为IP模块上FuSa功能的软件执行单元。</p>
 </section>
 <section id="mcu-safetylib">
@@ -501,7 +515,7 @@ FuSa软件主要包括：Acore功能安全软件、MCU功能安全软件和IP Sa
 </div>
 <section id="id1">
 <h3 id="id1"><span class="section-number">1.3.3.1. </span>MCU SafetyLib软件架构概述<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
-<p>MCU SafetyLib是J6X的功能安全中枢，它与Acore FuSa软件一起，实现整个J6X SOC的功能安全目标。
+<p>MCU SafetyLib是J6X的功能安全中枢，它与Acore FuSa软件一起，实现整个J6X SoC的功能安全目标。
 MCU SafetyLib主要由以下几部分组成：</p>
 <p>（1）StlFramework：StlFramework作为MCU SafetyLib核心组成单元，与FCHM驱动、StlLib一起实现MCU域FCHM错误检测、收集和处理功能；</p>
 <p>（2）MCU FCHM驱动；</p>
@@ -522,7 +536,7 @@ MCU SafetyLib主要由以下几部分组成：</p>
 </section>
 <section id="mcu-fchm">
 <h3 id="mcu-fchm"><span class="section-number">1.3.3.3. </span>MCU FCHM驱动<a class="headerlink" href="#mcu-fchm" title="Link to this heading">¶</a></h3>
-<p>FCHM是故障收集和处理模块，是地平线为FuSa设计的专用IP。每个FCHM模块，根据集成需要提供不同个数的下游端口，收集来自SOC内部IP的硬件错误、SOC外部IP的硬件错误以及软件错误。
+<p>FCHM是故障收集和处理模块，是地平线为FuSa设计的专用IP。每个FCHM模块，根据集成需要提供不同个数的下游端口，收集来自SoC内部IP的硬件错误、SoC外部IP的硬件错误以及软件错误。
 当FCHM模块检测到下游端口的错误信号输入时，记录端口号，即ErrCode，然后上报输出信号给上游端口，如下图所示：</p>
 <img alt="" class="align-center" src="../../_images/FCHM_Schematic.png"/>
 <p>J6X采用二级FCHM硬件框架，L2FCHM收集错误，然后输出电信号给上游L1FCHM。
@@ -540,7 +554,7 @@ MCU SafetyLib主要由以下几部分组成：</p>
 <section id="mcu-stllib">
 <h3 id="mcu-stllib"><span class="section-number">1.3.3.4. </span>MCU StlLib<a class="headerlink" href="#mcu-stllib" title="Link to this heading">¶</a></h3>
 <p>MCU StlLib是IP FuSa具体错误的执行单元。</p>
-<p>MCU SafetyLib根据J6X SOC实际情况，将整个StlLib划分为60多个模块，每个模块根据StlFramework要求，
+<p>MCU SafetyLib根据J6X SoC实际情况，将整个StlLib划分为60多个模块，每个模块根据StlFramework要求，
 提供模块初始化、去初始化、故障注入、故障处理等函数，这些函数供StlFramework调用，一起实现模块的故障诊断功能。</p>
 <img alt="" class="align-center" src="../../_images/MCU_StlLib.png"/>
 </section>
@@ -575,29 +589,29 @@ Acore功能安全软件主要由以下5部分组成：</p>
 <p>（3）AFCHM驱动：由A_FCHM与L2_FCHM驱动组成，是J6X Acore硬件IP FuSa错误信号收集模块；</p>
 <p>（4）Acore心跳驱动：Acore-MCU心跳模块，用于监控Acore软件系统稳定性；</p>
 <p>（5）IP STL：IP Safety Test Library，IP FuSa软件功能的执行单元。</p>
-<img alt="" class="align-center" src="../../_images/3-4-1-AcoreFuSa_qnx.jpg"/>
+<img alt="" class="align-center" src="../../_images/3-4-1-AcoreFuSa.jpg"/>
 </section>
 <section id="id3">
 <h3 id="id3"><span class="section-number">1.3.4.2. </span>诊断驱动<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
-<p>诊断驱动是A-Core驱动层功能安全软件的核心，用于处理驱动层IP STL上报的诊断消息，提供FuSa软件功能框架等功能。诊断驱动的主要功能包括：</p>
+<p>诊断驱动是Acore驱动层功能安全软件的核心，用于处理驱动层IP STL上报的诊断消息，提供FuSa软件功能框架等功能。诊断驱动的主要功能包括：</p>
 <p>（1）诊断上报功能；</p>
 <p>（2）错误处理恢复框架；</p>
 <p>（3）周期自检框架；</p>
 <p>（4）上电自检框架；</p>
 <p>（5）MCU交互通信；</p>
 <p>（6）Acore心跳功能；</p>
-<img alt="" class="align-center" src="../../_images/3-4-3-DiagDriver_qnx.jpg"/>
+<img alt="" class="align-center" src="../../_images/3-4-3-DiagDriver.jpg"/>
 </section>
 <section id="stl">
 <h3 id="stl"><span class="section-number">1.3.4.3. </span>STL服务<a class="headerlink" href="#stl" title="Link to this heading">¶</a></h3>
-<p>STL服务是A-Core用户层功能安全软件的核心，用于处理用户层IP STL上报的诊断消息，提供FuSa软件功能框架等功能；
+<p>STL服务是Acore用户层功能安全软件的核心，用于处理用户层IP STL上报的诊断消息，提供FuSa软件功能框架等功能；
 组件包括：Diaglib以及STL Service。其主要功能有：</p>
 <p>（1）诊断上报功能；</p>
 <p>（2）错误处理恢复框架；</p>
 <p>（3）周期自检框架；</p>
 <p>（4）上电自检框架；</p>
 <p>（5）诊断驱动交互；</p>
-<img alt="" class="align-center" src="../../_images/3-4-3-STLService_qnx.jpg"/>
+<img alt="" class="align-center" src="../../_images/3-4-3-STLService.jpg"/>
 </section>
 <section id="afchm">
 <h3 id="afchm"><span class="section-number">1.3.4.4. </span>AFCHM<a class="headerlink" href="#afchm" title="Link to this heading">¶</a></h3>
@@ -610,7 +624,7 @@ Acore功能安全软件主要由以下5部分组成：</p>
 </section>
 <section id="ip-stl">
 <h3 id="ip-stl"><span class="section-number">1.3.4.5. </span>IP STL<a class="headerlink" href="#ip-stl" title="Link to this heading">¶</a></h3>
-<p>IP STL是IP FuSa软件功能的执行单元，在FuSa软件架构中承担着非常重要的作用，请参考 <a class="reference internal" href="j6_safty_main_stl.html"><span class="doc">Main域Safetylib主要功能介绍</span></a></p>
+<p>IP STL是IP FuSa软件功能的执行单元，在FuSa软件架构中承担着非常重要的作用，请参考 <a class="reference internal" href="j6_safty_main_stl.html"><span class="doc">J6X Main域SafetyLib主要功能介绍</span></a></p>
 </section>
 </section>
 </section>

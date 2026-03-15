@@ -84,6 +84,7 @@ enum bpu_core_status_cmd {
 	DEBUG_USER_TASK,
 	BPU_EXCEPTION,
 	STATUS_CMD_MAX,
+	FW_HEARTBEAT_TIME,
 };
 
 struct bpu_buf_time_info {
@@ -311,9 +312,11 @@ struct bpu_core {
 	struct proc_dir_entry *log_msg_proc;
 	struct proc_dir_entry *spu_log_msg_proc;
 	struct proc_dir_entry *trace_msg_proc;
+	struct proc_dir_entry *spu_trace_msg_proc;
 	struct bpu_core_mem log_mem;
 	struct bpu_core_mem spu_log_mem;
 	struct bpu_core_mem trace_mem;
+	struct bpu_core_mem spu_trace_mem;
 #ifdef CONFIG_HOBOT_XJ3
 	struct pm_qos_request pm_qos_req;
 #endif

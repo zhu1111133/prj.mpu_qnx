@@ -1,0 +1,293 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.qnx6fs/0.0.3.00600T202507302003L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1634",
+      "digestSHA512": "zoIJSQt5/cw6p62l5YGRIoBMQQpwUKV1dewX4NRqsDt0gf2Qsnfn0HJ0CZuc4mgSuWQ6MhEgZSs/bGoSZgfd9A=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.qnx6fs/0.0.3.00600T202507302003L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1105",
+      "digestSHA512": "kfB9rQx7V3Ym03Q3rpB/zSKIvPt/0RZ4UUBNDTl4XiMdtzua2XLksXdFopNi6Ci6c67SuYa3aC9M1qI1N8P2QQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/sys/fs_qnx6.h",
+      "f.subsystem": "Core Filesystems",
+      "runtime": "false",
+      "size": "14918",
+      "digestSHA512": "A6GdoW1z2TV09KkElQDRxrAHrYsdNoqjMfMmPCi+4ZrPvK960sGwPxeOoac8ZjDunqkkhKpk/emQ7yEnJUl8Lg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/fs-qnx6.so.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1579896",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qSxxDIEFw8A89UJC0jxng3FZyW8IljzvrqAuPcKLj1Exz7/naGvRvqhSGI4L4NlPOYyqcVU7R0DVAUzDnwhIEQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/fs-qnx6.so",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "247096",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FsyKXUoHZB1tyZPSwF0chdPC/eh1mcOoWCqUktUUlUKIxXew0Z2LfDAxDEGwtVZpA5F+yrnaWG3EKypXdPbrXA==",
+      "buildID": "6dec39d8cba34a258ded50762fb42991",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/fs-qnx6.so.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1578768",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "tiXWBGZcdmEBdn4FclAm6kgNXGm0s1I/oQBlM1VbWCv0PoXzWL2hqMg4758oX2yAVxMlqjIaYsJdjVtcWoa7XQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/fs-qnx6.so",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "250520",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "v3j3cImSoTx+9s5wERast9GjqJQ3OhyTIwesvjOlK+n1Vqp3oAQIreKo/C5oWToZwrvzDzA0Wo+pnEnsIYqekw==",
+      "buildID": "55fb809f4634ddb042263deeae8d79d9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/chkqnx6fs.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "156952",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6+d2XlNhu9x4+WIxKgtznSVEf7sJiwrTNUuOB5lfmS+i083G/cqt8HgveDxx7tw3BvymFX5JE6BCXpCi450jkg=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/chkqnx6fs",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "48808",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "WKEnzkBbJruyA0ITIqfe5bAi59KZmClmfksQTmi58gNQxC9OPyDx7VhJPgW2bKzwQu5Dh4gGJGxwfqh8STkNVA==",
+      "buildID": "daae94f703b9560ff05d036cdc13ae51",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/chkqnx6fs.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "158864",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "35r/6c5ebsbCZL9YdmZPMEk32cfSnFeAetTHdmsJ8G7/NdW+aov/WW8zKpX0QQB+R+LoC17r5lG4fpE4DLEKng=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/chkqnx6fs",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "50064",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0yUKbWFea2C4ST5WgJ8rf4wrrad/l4rGiVECffp8yltNF5G76XzZkSCpSMs5n4gkTqJDGOhsep4qwc8Q00FX+Q==",
+      "buildID": "bcd7c9fd17dba1c463caa3a7ecdc61ed",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/mkqnx6fs.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "290480",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0pWK4Qi9BBUwZ1zpkz4M57HM67IiDyxbOXBS3s4LxlPCi58N45OzpNi93tGFbqyTTi+bU74WMUkjCqPHwEMATw=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/mkqnx6fs",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "85360",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "DPnuwZWJJSui2cE283TvqneAliyXjAa6SmTdKNN6xM50Q3h6BHrAiOjyxXJZtiIZ9IpyUk1MB9rKes7yAEsDAA==",
+      "buildID": "40ff06f42a4935344137000cfbbd101c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/mkqnx6fs.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "290592",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "utWG37arY239zW0fpofsoULpkQhQ5SomHlwoHoGZd3lACPwiTjKe1WwcjZbpabAPhck4+cMx4pDk9/DeP1CRrg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/mkqnx6fs",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "83416",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "PTea5GvNqlgWv+f6k2/xiKH2WN/gWgbpaQXdefJ5hP1j1XVBwBVrr8SvYrj/1wMCCAVYs8XSiaWQuYzT9mj6Mw==",
+      "buildID": "feec2f4aead74397d4490faaa90f6ee3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libfscrypto.so.1.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "123256",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/3c5fYYYEXufLCCBBXvboKcy+X9ci0pB2KOnoDnMAQTDmddodGvbKFoLKNFghM6ZQ0o6WgegCOiv40lIRWsr9g=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libfscrypto.so.1",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "35040",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "b4Hh/zcC47TDyN7yRMglNs1uWQzuHXuTnCsSdMFRxUMa6kJ3wmhnop/f98SDdPHerTkcO2KAwYOc2Z4hEmcTwQ==",
+      "buildID": "e4fa1399ca35cf6111d33f42d537f23c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libfscrypto.so.1.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "123520",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "gXMR6gprb2H1FanGRqoUZkFQql4dzdZthbKMZPlq5NWFIavMGibSVs75Ewo0ARyQX/ScDh3TJJrAV2a6r0C37Q=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libfscrypto.so.1",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "36120",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "4wwtZdqgnP3Dk36pgNCiOyPHcEC5ZPivYkHH/IiYZlntpJAWdvwt7/j0Hd5HdxSH3Hqq0QNZCrxoyS8TOgFsEg==",
+      "buildID": "ab55347973f194ee4b4e4a5849566745",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libfscrypto.a",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "196520",
+      "digestSHA512": "ihiSZKDCb4AnDtVfvh7rqWLKPJGbBD/lxGraDldJuHYoF6ifR1OTmBK2MiV8i0bFEzCL6iw18u/9q+7BoWYsLA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libfscrypto.a",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "201072",
+      "digestSHA512": "6SXn7OJJZkEqkIAT50Ze/tWllBt/iPshvr3NHHtWlcrsoPB9+O4bFGHDPgnKvjHfLBdnw03WMlcAK7TdVBO2ZQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/fsencrypt.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "85048",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "P1XXomDOhmVb/itIg81kfApF5bt6uctu6b9eJz394MVgjbVY3F9PRWBPjAgxnWzYrV9NXZ726E51FY+1JV7vmA=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/fsencrypt",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "36720",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "3GtFqCdot+xYFafmRIxIKvpoEPZJ5XfVZVgkiO7Umml5jStHqqzEOian+fu6i1IYb1jIK1Q2Cwh0M70U5A4Ofw==",
+      "buildID": "7006d1ff305cbaea74a133d1537c6374",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/fsencrypt.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "85744",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "I2wwBhW/uZ9OObf5Psreq20bXpOTT0mhUswAF5wm5q4qFNEdw1de53kk7xj+pGyXReY6j9O4WUrpOorT/IW4gA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/fsencrypt",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "37872",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Cwrr2Vv4UQvUhXNNHD6h1pl8f8yup1MjuuCaB+OKukIz9QlA44e68/nnckSjutdAVG5IP+k2MgbEYpk/EBON7A==",
+      "buildID": "192b3fb7e29e0db55797f4eccd28b643",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/fs_crypto_api.h",
+      "f.subsystem": "Core Filesystems",
+      "runtime": "false",
+      "size": "4684",
+      "digestSHA512": "Myyb4wvIkHdvOmt6ZhWXCpivkI/rAEgRn8S4yygfkVm1AkkhvdqaWNPx8BnflP0WekA0E+CXh7K2GYmJY4pb9g=="
+    },
+    {
+      "name": "target/qnx/usr/include/sys/fs_crypto.h",
+      "f.subsystem": "Core Filesystems",
+      "runtime": "false",
+      "size": "16327",
+      "digestSHA512": "yQqBnNw97m2oyNijcq2uwfVdVhFwP65pHopSwDjzEi1lRFgJEt5Co5t+4j2uGjtiozC37EMwPSAf9F3QpxylXQ=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.qnx6fs/0.0.3.00600T202507302003L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "3636",
+      "digestSHA512": "SwnoRtq0kQCJrKuweGzNrhugkZDYxRlB1MwwPN2UxUiCy56I4QTSscb45pVnpqP9Fcsc68aUJIWujnke7AJwSQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libfscrypto.so",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "34968",
+      "linkto": "libfscrypto.so.1",
+      "digestSHA512": "SJhp0xrb3f3utb0WZlE8CmSUs+fk5xptv0FlbCmXewiuEN4ULld0HPBWVe72+22/UgE4n9VW4hh0vSHVEWxp5w=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libfscrypto.so",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "36048",
+      "linkto": "libfscrypto.so.1",
+      "digestSHA512": "SJhp0xrb3f3utb0WZlE8CmSUs+fk5xptv0FlbCmXewiuEN4ULld0HPBWVe72+22/UgE4n9VW4hh0vSHVEWxp5w=="
+    }
+  ]
+}

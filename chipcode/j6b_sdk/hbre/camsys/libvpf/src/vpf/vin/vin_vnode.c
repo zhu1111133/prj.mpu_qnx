@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
 
 #include "vpf_inter_data_info.h"
 #include <sys/stat.h>
@@ -33,8 +39,8 @@ int32_t vin_vnode_open(vnode_entity_t *vnode)
 	char name[60];
 	int32_t ret;
 
-	snprintf(vnode->name, sizeof(vnode->name), "vin%d", vnode->hw_id);
-	snprintf(name, sizeof(name), "/dev/vin%d_src", vnode->hw_id);
+	(void)snprintf(vnode->name, sizeof(vnode->name), "vin%d", vnode->hw_id);
+	(void)snprintf(name, sizeof(name), "/dev/vin%d_src", vnode->hw_id);
 	vnode->ichn_fd[VIN_MAIN_FRAME] = vpf_node_open(name);
 	if (vnode->ichn_fd[VIN_MAIN_FRAME] < 0) {
 		vpf_err("Can't open vin_node src fd [file path = %s]\n", name);
@@ -44,7 +50,7 @@ int32_t vin_vnode_open(vnode_entity_t *vnode)
 	}
 	vnode->ichn_active |= 1u << (uint8_t)VIN_MAIN_FRAME;
 
-	snprintf(name, sizeof(name), "/dev/vin%d_cap", vnode->hw_id);
+	(void)snprintf(name, sizeof(name), "/dev/vin%d_cap", vnode->hw_id);
 	vnode->ochn_fd[VIN_MAIN_FRAME] = vpf_node_open(name);
 	if (vnode->ochn_fd[VIN_MAIN_FRAME] < 0) {
 		vpf_err("Can't open vin_node cap fd [file path = %s]\n", name);
@@ -54,7 +60,7 @@ int32_t vin_vnode_open(vnode_entity_t *vnode)
 	}
 	vnode->ochn_active |= 1u << (uint8_t)VIN_MAIN_FRAME;
 
-	snprintf(name, sizeof(name), "/dev/vin%d_emb", vnode->hw_id);
+	(void)snprintf(name, sizeof(name), "/dev/vin%d_emb", vnode->hw_id);
 	vnode->ochn_fd[VIN_EMB] = vpf_node_open(name);
 	if (vnode->ochn_fd[VIN_EMB] < 0) {
 		vpf_err("Can't open vin_node emb fd [file path = %s]\n", name);
@@ -64,7 +70,7 @@ int32_t vin_vnode_open(vnode_entity_t *vnode)
 	}
 	vnode->ochn_active |= 1u << (uint8_t)VIN_EMB;
 
-	snprintf(name, sizeof(name), "/dev/vin%d_roi", vnode->hw_id);
+	(void)snprintf(name, sizeof(name), "/dev/vin%d_roi", vnode->hw_id);
 	vnode->ochn_fd[VIN_ROI] = vpf_node_open(name);
 	if (vnode->ochn_fd[VIN_ROI] < 0) {
 		vpf_err("Can't open vin_node cap fd [file path = %s]\n", name);

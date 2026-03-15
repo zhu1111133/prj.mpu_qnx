@@ -64,5 +64,5 @@ int32_t bpu_core_hp_iommu_map_fd(struct bpu_core *core,
 	struct ion_dma_buf_data *dma, int32_t fd, int32_t iommu_prot);
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS] ## violation reason SYSSW_V_8.6_01
 void bpu_core_hp_iommu_unmap_fd(struct bpu_core *core, struct ion_dma_buf_data *dma);
-
+uint64_t bpu_core_fw_heartbeat_timestamp(struct bpu_core *core);
 #endif

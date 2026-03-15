@@ -7,6 +7,28 @@ Mcal Flash的驱动集成
 OTA service中有flash的读、写、擦的相关操作，OTA的功能需要依赖flash的驱动被集成。
 集成参考HorizonTask.c，具体如下：
 
+在Target/Target_J6B/Target-hobot/target/HorizonBswTask.c中的TASK中增加Fls_Init(NULL_PTR)，如下所示：
+
+.. code:: c
+
+    TASK(Core0_OsTask_Init)
+    {
+        ...
+        Fls_Init(NULL_PTR);
+        ...
+    }
+
+
+在Target/Target_J6B/Target-hobot/target/HorizonBswTask.c中的TASK中增加Fls_MainFunction()，如下所示：
+
+.. code:: c
+
+    TASK(Core0_OsTask_BswBg_10ms)
+    {
+        ...
+        Fls_MainFunction();
+        ...
+    }
 
 
 OTA service的集成
@@ -14,12 +36,66 @@ OTA service的集成
 
 集成ota service相关的初始化和mainloop函数。
 
+在Target/Target_J6B/Target-hobot/target/HorizonBswTask.c中的TASK中增加OtaFlashIpc_Init()，如下所示：
+
+.. code:: c
+
+    TASK(Core0_OsTask_Init)
+    {
+        ...
+        OtaFlashIpc_Init();
+        ...
+    }
+
+
+
+在Target/Target_J6B/Target-hobot/target/HorizonBswTask.c中的TASK中增加OtaFlash_MainFunction()，如下所示：
+
+.. code:: c
+
+    TASK(Core0_OsTask_BswBg_10ms)
+    {
+        ...
+        OtaFlash_MainFunction();
+        ...
+    }
 
 
 需要注册中断处理函数：
+
+
+在Target/Target_J6B/Target-hobot/target/HorizonISR.c中的 ISR(Ipc_CpuIpc0Ch8Isr) 函数增加 Ipc_Driver_CpuIpc0Ch8Isr()，如下所示：
+
+.. code:: c
+
+    ISR(Ipc_CpuIpc0Ch8Isr) {
+        // LogSync("Ipc_CpuIpc0Ch8Isr\r\n");
+        Ipc_Driver_CpuIpc0Ch8Isr();
+    }
 
 
 crypto的集成
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 如果是secure版本，还需要依赖crypto驱动，集成步骤如下:
+
+在Target/Target_J6B/Target-hobot/target/HorizonBswTask.c中的TASK函数增加Ipc_Init(&Ipc_PrivShmCfgInstance0, IpcConf_Priv_IpcInstance_IpcInstance_0)和Crypto_Init(NULL_PTR)，如下所示：
+
+.. code:: c
+
+    TASK(Core0_OsTask_Init)
+    {
+        ...
+        Ipc_Init(&Ipc_PrivShmCfgInstance0, IpcConf_Priv_IpcInstance_IpcInstance_0);
+        Crypto_Init(NULL_PTR);
+        ...
+    }
+
+另外需要注册一下中断处理函数，Target/Target_J6B/Target-hobot/target/HorizonISR.c中的 ISR(Ipc_HsmIpc1Ch4Isr)  函数增加 Ipc_Driver_HSMIpc1Ch4Isr，如下所示：
+
+.. code:: c
+
+    ISR(Ipc_HsmIpc1Ch4Isr) {
+        // LogSync("Ipc_HsmIpc1Ch4Isr\r\n");
+        Ipc_Driver_HSMIpc1Ch4Isr();
+    }

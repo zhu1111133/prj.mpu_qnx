@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2022 Horizon Robotics, Inc.
@@ -18,20 +19,17 @@ enum poc_common_mode {
 	POC_MODE_MAX20087,	/* 0: default */
 	POC_MODE_MPQ5862,
 	POC_MODE_MPQ77240,
-	POC_MODE_MPQ5864,
 	POC_MODE_COMM_MAX,
 };
 #define POC_MODE_ADDR_DEFT		{ \
 	POC_ADDR_DEFT, /* common poc mode 0: max20087 */ \
 	POC_MPQ_ADDR_DEFT, /* common poc mode 1: mpq5862 */ \
 	POC_MPQ_ADDR_DEFT, /* common poc mode 2: mpq77240 */ \
-	POC_MPQ_ADDR_DEFT, /* common poc mode 3: mpq5864 */ \
 	}
 #define POC_MODE_OPBITS			{ \
 	0x3210, /* common poc mode 0: max20087 */ \
 	0x7531, /* common poc mode 1: mpq5862 */ \
 	0x3210, /* common poc mode 2: mpq77240 */ \
-	0x0123, /* common poc mode 3: mpq5864 */ \
 	}
 #define POC_OP_MASK(m, op, i)		((uint8_t)(1 << (((op) >> ((((m) >> ((i) * 4)) & 0xf) * 4)) & 0xf)))    // m:poc_map, p:opbit, i:Link_index
 

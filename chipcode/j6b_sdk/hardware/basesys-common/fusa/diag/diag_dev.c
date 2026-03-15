@@ -295,6 +295,7 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
             to_user_fchm_info.module_id, to_user_fchm_info.fchm_id, to_user_fchm_info.fchm_err_code);
         //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
         if (osal_copy_to_app((void __user *)arg, &to_user_fchm_info, sizeof(struct diag_fchm_info))) {
+            ret = -EINVAL;
             osal_pr_err("diag dev: IOCS_GET_FCHM_INFO_OK copy to user error\n");
             break;
         }
@@ -397,6 +398,13 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
         fchm_id = stl_inject.fchm_id;
         fchm_err_code = stl_inject.fchm_err_code;
         err_bit = stl_inject.err_bit;
+
+        //coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01    
+        if ((uint8_t)SELFCHECK_PHASE == diag_get_stl_phase(module_id)) {
+            osal_pr_err("INJECT Failed! module_id %d is still under selfcheck\n", module_id);
+            ret = -EINVAL;
+            break;
+        }
 
         osal_pr_info("[INJECT] module_id(%d), magic1_id(%d) , magic2_id(%d) begin inject fault!\n", module_id, fchm_id, fchm_err_code);
         ret = diag_driver_inject_cb(module_id, fchm_id, fchm_err_code, source_id, err_bit);
@@ -630,8 +638,8 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
             ret = -EINVAL;
             break;
         }
-        if (period_permit.module_id != 0U) {
-            diag_wake_up_peiodic_notify(period_permit.module_id);
+        if ((period_permit.module_id != 0U) && (period_permit.flag == STL_PERIOD_WAKEUP)) {
+            diag_wake_up_period_notify(period_permit.module_id);
         }
 #endif
         period_permit.all_period_permit = TURN_OFF_STL_PERIOD_CHECK;
@@ -696,6 +704,10 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
             if_selfcheck_t = diag_get_selfcheck_by_errcode(module_error->fchm_id, module_error->fchm_err_code);
             partion_name = diag_dev_get_partion_name(partion_id);
             err_info = diag_get_info_by_errcode(module_error->fchm_id, module_error->fchm_err_code);
+            if (err_info == NULL) {
+                osal_pr_err("[%s, %d] code_enable NULL\n", __func__, __LINE__);
+                break;
+            }
             code_enable = fchm_code_get_enable(module_error->fchm_id, module_error->fchm_err_code);
             //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
             osal_pr_info("%3d %6d %8d %10u %12s %10s %12s %15d %10d\n", i, module_error->fchm_id, module_error->fchm_err_code,

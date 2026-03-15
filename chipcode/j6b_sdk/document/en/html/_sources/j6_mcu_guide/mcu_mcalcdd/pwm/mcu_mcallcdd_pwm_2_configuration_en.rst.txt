@@ -11,17 +11,17 @@ Configuration Classes
 |       Item       |                  Description                   |
 +==================+================================================+
 | Pre-compile time | All code and data are decided before the       |
-|                  | compiler runs                                  |
+|                  | compiler runs.                                 |
 +------------------+------------------------------------------------+
 | Link time        | No data is added when compiling code. The      |
 |                  | data is added from other modules by the linker |
-|                  | during the linking phase                       |
+|                  | during the linking phase.                      |
 +------------------+------------------------------------------------+
 | Post-build time  | The data used in the code is not added to the  |
 |                  | code after the compilation and linking are     |
 |                  | completed, but the code points to a flash      |
 |                  | address by means of a pointer, and the data is |
-|                  | usually provide during the manufacture process |
+|                  | usually provided during the manufacture process|
 |                  | or at a later stage.                           |
 +------------------+------------------------------------------------+
 
@@ -32,7 +32,7 @@ Variant
 +=====================+===============================================+
 | VARIANT-PRE-COMPILE | This variant is only allowed to include       |
 |                     | parameters that are configured to be          |
-|                     | pre-compile time                              |
+|                     | pre-compile time.                             |
 +---------------------+-----------------------------------------------+
 | VARIANT-LINK-TIME   | This variant is only allowed to include       |
 |                     | parameters that are configured as Pre-compile |
@@ -116,72 +116,67 @@ EB Tresos Configurations
 
 1.1.1 **Parameter: PwmChannelId**
 
-+-----------------+-----------------+-----------------+-----------------+
-| **Name**        | PwmChannelId    |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Parent        | PwmChannel      |                 |                 |
-| Container**     |                 |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Description** | Channel Id of the PWM channel.                      |
-|                 |                                                     |
-|                 | This value will be assigned to the symbolic name    |
-|                 | derived from the PwmChannel container short name.   |
-|                 |                                                     |
-+-----------------+-----------------+-----------------+-----------------+
-| **Multiplicit** | 1               |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Type**        | Ecuc            |                 |                 |
-|                 | IntegerParamDef |                 |                 |
-|                 | (Symbolic Name  |                 |                 |
-|                 | generated for   |                 |                 |
-|                 | this parameter) |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Range**       | 0 .. 1          |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Default       | 0               |                 |                 |
-| value**         |                 |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Scope**       | local           |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Dependency**  | None            |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-
-1.1.2 **Parameter: PwmChannelClass**
-
 +------------------+-----------------+-----------------+-----------------+
-| **Name**         | PwmChannelClass |                 |                 |
+| **Name**         | PwmChannelId    |                 |                 |
 +------------------+-----------------+-----------------+-----------------+
 | **Parent         | PwmChannel      |                 |                 |
 | Container**      |                 |                 |                 |
 +------------------+-----------------+-----------------+-----------------+
-| **Description**  | Class of PWM    |                 |                 |
-|                  | Channel.        |                 |                 |
-|                  |                 |                 |                 |
-|                  | Impl\           |                 |                 |
-|                  | ementationType: |                 |                 |
-|                  | Pwm_C\          |                 |                 |
-|                  | hannelClassType |                 |                 |
+| **Description**  | Channel Id of the PWM channel.                      |
+|                  |                                                     |
+|                  | This value will be assigned to the symbolic name    |
+|                  | derived from the PwmChannel container short name.   |
+|                  |                                                     |
 +------------------+-----------------+-----------------+-----------------+
-| **Multiplicity** | 0..1            |                 |                 |
+| **Multiplicity** | 1               |                 |                 |
 +------------------+-----------------+-----------------+-----------------+
-| **Type**         | EcucEnum\       |                 |                 |
-|                  | erationParamDef |                 |                 |
+| **Type**         | Ecuc            |                 |                 |
+|                  | IntegerParamDef |                 |                 |
+|                  | (Symbolic Name  |                 |                 |
+|                  | generated for   |                 |                 |
+|                  | this parameter) |                 |                 |
 +------------------+-----------------+-----------------+-----------------+
-| **Range**        | --              |                 |                 |
+| **Range**        | 0 .. 1          |                 |                 |
 +------------------+-----------------+-----------------+-----------------+
-| **Default Value**| PWM_FIXED_PERIOD| PWM_FIXED\      | Only the duty   |
-|                  |                 | cycle can be    |                 |
-|                  |                 |                 |                 |
-|                  |                 | changed. The    |                 |
-|                  |                 | period is       |                 |
-|                  |                 | shifted (only   |                 |
-|                  |                 | if supported by |                 |
-|                  |                 | hardware).      |                 |
+| **Default        | 0               |                 |                 |
+| value**          |                 |                 |                 |
 +------------------+-----------------+-----------------+-----------------+
 | **Scope**        | local           |                 |                 |
 +------------------+-----------------+-----------------+-----------------+
 | **Dependency**   | None            |                 |                 |
 +------------------+-----------------+-----------------+-----------------+
+
+1.1.2 **Parameter: PwmChannelClass**
+
++------------------+------------------------+-----------------+-----------------+
+| **Name**         | PwmChannelClass        |                 |                 |
++------------------+------------------------+-----------------+-----------------+
+| **Parent         | PwmChannel             |                 |                 |
+| Container**      |                        |                 |                 |
++------------------+------------------------+-----------------+-----------------+
+| **Description**  | Class of PWM           |                 |                 |
+|                  | Channel.               |                 |                 |
+|                  |                        |                 |                 |
+|                  | Impl\                  |                 |                 |
+|                  | ementationType:        |                 |                 |
+|                  | Pwm_C\                 |                 |                 |
+|                  | hannelClassType        |                 |                 |
++------------------+------------------------+-----------------+-----------------+
+| **Multiplicity** | 0..1                   |                 |                 |
++------------------+------------------------+-----------------+-----------------+
+| **Type**         | EcucEnum\              |                 |                 |
+|                  | erationParamDef        |                 |                 |
++------------------+------------------------+-----------------+-----------------+
+| **Range**        | --                     |                 |                 |
++------------------+------------------------+-----------------+-----------------+
+| **Default Value**| PWM_VARIABLE_PERIOD    | Duty Cycle and  |                 |
+|                  |                        | period can be   |                 |
+|                  |                        | changed.        |                 |
++------------------+------------------------+-----------------+-----------------+
+| **Scope**        | local                  |                 |                 |
++------------------+------------------------+-----------------+-----------------+
+| **Dependency**   | None                   |                 |                 |
++------------------+------------------------+-----------------+-----------------+
 
 1.1.3 **Parameter: PwmHwChannels**
 
@@ -191,7 +186,7 @@ EB Tresos Configurations
 | **Parent        | PwmChannel      |                 |                 |
 | Container**     |                 |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
-| **Description** | Configuration path for PWM parameters.              |
+| **Description** | Configure PWM hardware channel parameters.          |
 +-----------------+-----------------+-----------------+-----------------+
 |**Multiplicity** | 0..\*           |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
@@ -241,7 +236,7 @@ EB Tresos Configurations
 | **Parent         | PwmModule                  |         |           |
 | Container**      |                            |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Description**  | Specifies the chip core on which the PWM IP runs |
+| **Description**  | Specifies the chip core on which the PWM IP runs.|
 +------------------+----------------------------+---------+-----------+
 | **Multiplicity** | 1                          |         |           |
 +------------------+----------------------------+---------+-----------+
@@ -521,7 +516,7 @@ EB Tresos Configurations
 | Container**      |                            |         |           |
 +------------------+----------------------------+---------+-----------+
 | **Description**  | Hardware trigger pulse width                     |
-|                  | = (PwmHwChTrigerWidth+1)*T_clk_pwm               |
+|                  | = (PwmHwChTrigerWidth+1)*T_clk_pwm.              |
 +------------------+----------------------------+---------+-----------+
 | **Multiplicity** | 1                          |         |           |
 +------------------+----------------------------+---------+-----------+
@@ -545,7 +540,7 @@ EB Tresos Configurations
 | **Parent         | PwmHwChannels                |         |           |
 | Container**      |                              |         |           |
 +------------------+------------------------------+---------+-----------+
-| **Description**  | --                           |         |           |
+| **Description**  | The switch of PWM interrupt notification.          |
 +------------------+------------------------------+---------+-----------+
 | **Multiplicity** | 1                            |         |           |
 +------------------+------------------------------+---------+-----------+
@@ -593,7 +588,7 @@ EB Tresos Configurations
 | **Parent         | PwmHwChannels                     |         |           |
 | Container**      |                                   |         |           |
 +------------------+-----------------------------------+---------+-----------+
-| **Description**  | The switch of dma complete notification.                |
+| **Description**  | The switch of DMA complete notification.                |
 +------------------+-----------------------------------+---------+-----------+
 | **Multiplicity** | 1                                 |         |           |
 +------------------+-----------------------------------+---------+-----------+
@@ -617,7 +612,7 @@ EB Tresos Configurations
 | **Parent         | PwmHwChannels                   |         |           |
 | Container**      |                                 |         |           |
 +------------------+---------------------------------+---------+-----------+
-| **Description**  | The callback of dma complete notification             |
+| **Description**  | The callback of DMA complete notification.            |
 +------------------+---------------------------------+---------+-----------+
 | **Multiplicity** | 1                               |         |           |
 +------------------+---------------------------------+---------+-----------+
@@ -643,7 +638,7 @@ EB Tresos Configurations
 | **Parent         | PwmGeneral                 |         |           |
 | Container**      |                            |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Description**  | No used, set as default false.                   |
+| **Description**  | Not used, set to false by default.               |
 +------------------+----------------------------+---------+-----------+
 | **Multiplicity** | 1                          |         |           |
 +------------------+----------------------------+---------+-----------+
@@ -667,7 +662,7 @@ EB Tresos Configurations
 | **Parent         | PwmGeneral                 |         |           |
 | Container**      |                            |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Description**  | No used, set as default true.                    |
+| **Description**  | Not used, set to true by default.                |
 +------------------+----------------------------+---------+-----------+
 | **Multiplicity** | 1                          |         |           |
 +------------------+----------------------------+---------+-----------+
@@ -691,7 +686,7 @@ EB Tresos Configurations
 | **Parent         | PwmGeneral                 |         |           |
 | Container**      |                            |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Description**  | No used, set as default false.                   |
+| **Description**  | Not used, set to false by default.               |
 +------------------+----------------------------+---------+-----------+
 | **Multiplicity** | 1                          |         |           |
 +------------------+----------------------------+---------+-----------+
@@ -763,7 +758,7 @@ EB Tresos Configurations
 | **Parent         | PwmGeneral                 |         |           |
 | Container**      |                            |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Description**  | No used, no set.           |         |           |
+| **Description**  | Currently not activated.   |         |           |
 +------------------+----------------------------+---------+-----------+
 | **Multiplicity** | 1                          |         |           |
 +------------------+----------------------------+---------+-----------+
@@ -836,7 +831,7 @@ EB Tresos Configurations
 | **Parent         | PwmGeneral                 |         |           |
 | Container**      |                            |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Description**  | No used.                   |         |           |
+| **Description**  | Currently not activated.   |         |           |
 +------------------+----------------------------+---------+-----------+
 | **Multiplicity** | 1                          |         |           |
 +------------------+----------------------------+---------+-----------+
@@ -880,28 +875,28 @@ EB Tresos Configurations
 
 3.2 **Parameter: PwmGetOutputState**
 
-+-----------------+-----------------+-----------------+-----------------+
-| **Name**        | PwmGetOutputState                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Parent        | PwmConfigurationOfOptApiServices  |                 |
-| Container**     |                                   |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Description** | Whether to enable Pwm_GetOutputState API.           |
-+-----------------+-----------------+-----------------+-----------------+
-| *Multiplicity** | 1               |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Type**        | Ecuc            |                 |                 |
-|                 | BooleanParamDef |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Range**       | true or false   |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Default       | false, but recommend true         |                 |
-| value**         |                                   |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Scope**       | local           |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| **Dependency**  | None            |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
++------------------+-----------------+-----------------+-----------------+
+| **Name**         | PwmGetOutputState                 |                 |
++------------------+-----------------+-----------------+-----------------+
+| **Parent         | PwmConfigurationOfOptApiServices  |                 |
+| Container**      |                                   |                 |
++------------------+-----------------+-----------------+-----------------+
+| **Description**  | Whether to enable Pwm_GetOutputState API.           |
++------------------+-----------------+-----------------+-----------------+
+| **Multiplicity** | 1               |                 |                 |
++------------------+-----------------+-----------------+-----------------+
+| **Type**         | Ecuc            |                 |                 |
+|                  | BooleanParamDef |                 |                 |
++------------------+-----------------+-----------------+-----------------+
+| **Range**        | true or false   |                 |                 |
++------------------+-----------------+-----------------+-----------------+
+| **Default        | false, but recommend true         |                 |
+| value**          |                                   |                 |
++------------------+-----------------+-----------------+-----------------+
+| **Scope**        | local           |                 |                 |
++------------------+-----------------+-----------------+-----------------+
+| **Dependency**   | None            |                 |                 |
++------------------+-----------------+-----------------+-----------------+
 
 3.3 **Parameter: PwmSetPeriodAndDuty**
 
@@ -987,7 +982,6 @@ EB Tresos Configurations
 +------------------+----------------------------+---------+-----------+
 | **Description**  | Major version number of                          |
 |                  | AUTOSAR specification on                         |
-|                  |                                                  |
 |                  | which the driver is based on.                    |
 +------------------+----------------------------+---------+-----------+
 | **Multiplicity** | 1                          |         |           |
@@ -1014,7 +1008,6 @@ EB Tresos Configurations
 +------------------+----------------------------+---------+-----------+
 | **Description**  | Minor version number of                          |
 |                  | AUTOSAR specification on                         |
-|                  |                                                  |
 |                  | which the driver is                              |
 |                  | based on.                                        |
 +------------------+----------------------------+---------+-----------+
@@ -1042,7 +1035,6 @@ EB Tresos Configurations
 +------------------+----------------------------+---------+-----------+
 | **Description**  | Revision version number                          |
 |                  | of AUTOSAR specification                         |
-|                  |                                                  |
 |                  | on which the driver is                           |
 |                  | based on.                                        |
 +------------------+----------------------------+---------+-----------+
@@ -1164,7 +1156,11 @@ EB Tresos Configurations
 | **Parent         | CommonPublishedInformation |         |           |
 | Container**      |                            |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Description**  | --                         |         |           |
+| **Description**  | In driver modules that can be instantiated       |
+|                  | multiple times on a single ECU, the API name is  |
+|                  | extended by the supplier ID and supplier         |
+|                  | specific name. This parameter is used to         |
+|                  | specify a supplier specific name.                |
 +------------------+----------------------------+---------+-----------+
 | **Multiplicity** | 1                          |         |           |
 +------------------+----------------------------+---------+-----------+
@@ -1188,7 +1184,9 @@ EB Tresos Configurations
 | **Parent         | CommonPublishedInformation |         |           |
 | Container**      |                            |         |           |
 +------------------+----------------------------+---------+-----------+
-| **Description**  | --                         |         |           |
+| **Description**  | The vendor id specifically implemented for       |
+|                  | this module is determined based on the AUTOSAR   |
+|                  | vendor list.                                     |
 +------------------+----------------------------+---------+-----------+
 | **Multiplicity** | 1                          |         |           |
 +------------------+----------------------------+---------+-----------+

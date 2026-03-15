@@ -421,21 +421,23 @@ int32_t hb_ide_wrppaer_reset_dpi(uint32_t id)
 	if (id == (uint32_t)TX_WRAP0) {
 		ret = reset_control_reset(ide_wrapper->dpi0_rst);
 		if (ret != 0) {
-			dev_err(ide_wrapper->dev, "failed to reset dpi0\n");
 			osal_raw_spin_unlock(&ide_wrapper->reset_lock);
+			dev_err(ide_wrapper->dev, "failed to reset dpi0\n");
 			return ret;
 		}
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	} else if (id == (uint32_t)TX_WRAP1) {
 		ret = reset_control_reset(ide_wrapper->dpi1_rst);
 		if (ret != 0) {
-			dev_err(ide_wrapper->dev, "failed to reset dpi1\n");
 			osal_raw_spin_unlock(&ide_wrapper->reset_lock);
+			dev_err(ide_wrapper->dev, "failed to reset dpi1\n");
 			return ret;
 		}
 #endif
 	} else {
+#ifdef __linux__
 		dev_err(ide_wrapper->dev, "invalid id %d\n", id);
+#endif
 		ret = -EINVAL;
 	}
 	osal_raw_spin_unlock(&ide_wrapper->reset_lock);
@@ -472,7 +474,9 @@ int32_t hb_ide_wrppaer_reset_idi(uint32_t id)
 		}
 #endif
 	} else {
+#ifdef __linux__
 		dev_err(ide_wrapper->dev, "invalid id %d\n", id);
+#endif
 		ret = -EINVAL;
 	}
 	osal_raw_spin_unlock(&ide_wrapper->reset_lock);

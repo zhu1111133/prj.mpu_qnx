@@ -1,0 +1,35 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.graphics.group",
+  "name": "QNX® SDP 8.0 Screen",
+  "description": "The Screen Graphics Subsystem",
+  "version": "4.0.1.00106T202312020421L",
+  "locale": "en",
+  "properties": {
+    "f.subsystem": "Base Graphics",
+    "com.qnx.category": "Base Graphics",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 106 - December 2, 2023",
+    "com.qnx.buildTag": "jenkins-Graphics_br-401_be-800-106",
+    "com.qnx.buildNumber": "106",
+    "com.qnx.buildTimestamp": "202312020421",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.graphics.group (8.0.106)",
+    "primary: com.qnx.qnx800.target.graphics.group (4.0.1.0106202312020421)"
+  ],
+  "requires": [
+    "package: com.qnx.qnx800.target.screen.docs.plugins [?]",
+    "package: com.qnx.qnx800.target.screen.base",
+    "package: com.qnx.qnx800.target.screen.video_capture (>=4.0.1)",
+    "eula: qdl (0.4)"
+  ]
+}

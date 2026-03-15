@@ -10,3 +10,4 @@ J6X MCU Guide
    ./mcu_os_dev_guide/index.rst
    ./mcu_intergration_en.rst
    ./mcu_mcalcdd/index.rst
+   ./mcu_sample/index.rst

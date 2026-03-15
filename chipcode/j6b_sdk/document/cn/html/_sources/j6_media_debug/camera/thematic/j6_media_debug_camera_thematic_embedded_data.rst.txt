@@ -18,7 +18,7 @@ Camera专题: EMB DATA接收解析
 
 除上述本义的EMB DATA外，还引申出图像数据内嵌的EMB DATA数据，差异是该几行数据所用的数据格式不是0x12，而是使用与图像数据同样的格式(如: RAW12-0x2C,YUV422-0x1E)，该类数据可以被当做图像数据接入(分辨率会多几行)再解析使用。
 
-为描述方便并做区分，以下将原生EMB DATA(与图像格式分开，为0x12)称为 **EEMB** (Extra Embedded data)，将内嵌EMB DATA(与图像数据格式相同)成为 **IEMB** (Internal Embedded data)。
+为描述方便并做区分，以下将原生EMB DATA(与图像格式分开，为0x12)称为 **EEMB** (Extra Embedded data)，将内嵌EMB DATA(与图像数据格式相同)称为 **IEMB** (Internal Embedded data)。
 
 J6要接入EMB DATA数据的场景，对于该原生0x12类型的EEMB，CIM可支持直接接入，对于图像嵌入的IEMB，则需一定的裁剪配置。
 
@@ -312,7 +312,7 @@ API使用
    ret = hb_cam_get_data(pipe, HB_CAM_EMB_INFO, &embed_info);
    if (ret < 0)
    {
-       prinf("hb_cam_get_data pipe%d EMB INFO failed %d\n", pipe, ret);
+       printf("hb_cam_get_data pipe%d EMB INFO failed %d\n", pipe, ret);
        return ret;
    }
    /* use emb info */
@@ -345,7 +345,7 @@ API使用
    ret = hb_cam_get_data(pipe, HB_CAM_EMB_DATA, &embed_data);
    if (ret < 0)
    {
-       prinf("hb_cam_get_data pipe%d EMB DATA failed %d\n", pipe, ret);
+       printf("hb_cam_get_data pipe%d EMB DATA failed %d\n", pipe, ret);
        return ret;
    }
    /* if need emb cust info: isx021 */
@@ -356,7 +356,7 @@ API使用
    ret = hb_cam_parse_embed_data(pipe, embed_data.img_addr.addr[0], &embed_info);
    if (ret < 0)
    {
-       prinf("hb_cam_parse_embed_data pipe%d EMB INFO failed %d\n", pipe, ret);
+       printf("hb_cam_parse_embed_data pipe%d EMB INFO failed %d\n", pipe, ret);
        hb_cam_free_data(pipe, HB_CAM_EMB_DATA, &embed_data);
        return ret;
    }
@@ -467,7 +467,7 @@ EMB DATA信息结构如下：
        0x04, 0x90, 0x03, 0x23, 0x2c, // PortB: 1.2G
        // y map to vc0 of PortA.
        0x04, 0x90, 0x04, 0x4B, 0x07, // Enable 3 Mappings
-       0x04, 0x90, 0x04, 0x6D, 0x15, // Destionation Controller = Controller 1. Controller 1 sends data to MIPI Port A
+       0x04, 0x90, 0x04, 0x6D, 0x15, // Destination Controller = Controller 1. Controller 1 sends data to MIPI Port A
        // For the following MSB 2 bits = VC, LSB 6 bits =DT
        0x04, 0x90, 0x04, 0x4D, 0x2c, // SRC 0b00101100, DT = 0x2C VC=0
        0x04, 0x90, 0x04, 0x4E, 0x2c, // DEST 0b00101100, DT = 0x2C VC=0
@@ -477,7 +477,7 @@ EMB DATA信息结构如下：
        0x04, 0x90, 0x04, 0x52, 0x01, // DEST DT = Frame End
        // z map to vc0 of PortA.
        0x04, 0x90, 0x04, 0x8B, 0x01, // Enable 1 Mappings
-       0x04, 0x90, 0x04, 0xAD, 0x01, // Destionation Controller = Controller 1. Controller 2 sends data to MIPI Port A
+       0x04, 0x90, 0x04, 0xAD, 0x01, // Destination Controller = Controller 1. Controller 2 sends data to MIPI Port A
        // For the following MSB 2 bits = VC, LSB 6 bits = DT
        0x04, 0x90, 0x04, 0x8D, 0x52, // SRC 0b01010010, DT = 0x12 VC=1
        0x04, 0x90, 0x04, 0x8E, 0x12, // DEST 0b00010010, DT = 0x12 VC=0
@@ -632,9 +632,9 @@ sensor输出的EMB DATA信息的接收与解析，涉及以下工作：
 
 -  确认要接入的EMB的类型：IEMB or EEMB?
 
--  IEMB: 嵌入图像数据类型的EMB。
+	-  IEMB: 嵌入图像数据类型的EMB。
 
--  EEMB: 原生数据类型(0x12)的EMB。
+	-  EEMB: 原生数据类型(0x12)的EMB。
 
 -  点亮配置，使能EMB接入:
 

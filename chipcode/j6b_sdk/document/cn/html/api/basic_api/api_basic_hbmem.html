@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.6. J6X OTA API介绍" href="api_basic_ota.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -463,20 +463,16 @@
         <li class="md-nav__item"><a href="#hb-mem-set-buf-rw-permission" class="md-nav__link">1.5.3.80. hb_mem_set_buf_rw_permission</a>
         </li>
         <li class="md-nav__item"><a href="#hb-mem-set-buf-gid" class="md-nav__link">1.5.3.81. hb_mem_set_buf_gid</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-heap-size" class="md-nav__link">1.5.3.82. hb_mem_get_heap_size</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-mem-scatter-alloc-com-buf-with-label" class="md-nav__link">1.5.3.83. hb_mem_scatter_alloc_com_buf_with_label</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buffer-process-cons-info-with-share-id" class="md-nav__link">1.5.3.84. hb_mem_get_buffer_process_cons_info_with_share_id</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id24" class="md-nav__link">1.5.4. Hbmem返回值</a>
+        <li class="md-nav__item"><a href="#id21" class="md-nav__link">1.5.4. Hbmem返回值</a>
         </li>
         <li class="md-nav__item"><a href="#hbmem-alloc-att" class="md-nav__link">1.5.5. Hbmem内存分配属性</a>
         </li>
         <li class="md-nav__item"><a href="#hbmem-graphic-buffer-format" class="md-nav__link">1.5.6. Hbmem graphic buffer format</a>
+        </li>
+        <li class="md-nav__item"><a href="#id23" class="md-nav__link">1.5.7. 注意点</a>
         </li></ul>
             </nav>
         </li>
@@ -507,7 +503,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#id24" class="md-nav__link">1.5.4. Hbmem返回值</a>
+      <a href="#id21" class="md-nav__link">1.5.4. Hbmem返回值</a>
       
     
     </li>
@@ -522,6 +518,13 @@
     
     
       <a href="#hbmem-graphic-buffer-format" class="md-nav__link">1.5.6. Hbmem graphic buffer format</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id23" class="md-nav__link">1.5.7. 注意点</a>
       
     
     </li></ul>
@@ -619,6 +622,20 @@
     
     
       <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -823,20 +840,16 @@
         <li class="md-nav__item"><a href="#hb-mem-set-buf-rw-permission" class="md-nav__link">1.5.3.80. hb_mem_set_buf_rw_permission</a>
         </li>
         <li class="md-nav__item"><a href="#hb-mem-set-buf-gid" class="md-nav__link">1.5.3.81. hb_mem_set_buf_gid</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-heap-size" class="md-nav__link">1.5.3.82. hb_mem_get_heap_size</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-mem-scatter-alloc-com-buf-with-label" class="md-nav__link">1.5.3.83. hb_mem_scatter_alloc_com_buf_with_label</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buffer-process-cons-info-with-share-id" class="md-nav__link">1.5.3.84. hb_mem_get_buffer_process_cons_info_with_share_id</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id24" class="md-nav__link">1.5.4. Hbmem返回值</a>
+        <li class="md-nav__item"><a href="#id21" class="md-nav__link">1.5.4. Hbmem返回值</a>
         </li>
         <li class="md-nav__item"><a href="#hbmem-alloc-att" class="md-nav__link">1.5.5. Hbmem内存分配属性</a>
         </li>
         <li class="md-nav__item"><a href="#hbmem-graphic-buffer-format" class="md-nav__link">1.5.6. Hbmem graphic buffer format</a>
+        </li>
+        <li class="md-nav__item"><a href="#id23" class="md-nav__link">1.5.7. 注意点</a>
         </li></ul>
             </nav>
         </li>
@@ -853,9 +866,9 @@
 <h1 id="api-basic-api-api-basic-hbmem--page-root"><span class="section-number">1.5. </span>Hbmem API<a class="headerlink" href="#api-basic-api-api-basic-hbmem--page-root" title="Link to this heading">¶</a></h1>
 <section id="hbmem">
 <h2 id="hbmem"><span class="section-number">1.5.1. </span>Hbmem接口说明<a class="headerlink" href="#hbmem" title="Link to this heading">¶</a></h2>
-<p>Hbmem主要用于实现系统内存分配、内存共享、内存队列管理、内存池、共享内存池与共享内存权限控制等功能，便于用户操作系统物理内存。</p>
+<p>Hbmem主要用于实现系统内存分配、内存共享、内存队列管理、内存池、共享内存池与共享内存权限控制等功能，便于用户操作系统的物理内存。</p>
 <p>内存分配功能为用户提供接口从内置的Heap上分配连续物理内存；内存共享功能支持用户使用内存handle在不同的线程或进程间共享内存空间，且自动管理内存引用计数，保证使用中的内存不被意外释放；内存队列管理功能提供输入输出队列管理，内存分配端将内存送入输入队列供内存消费端使用，内存消费端将不再使用的内存送入输出队列由分配端释放；内存池功能支持用户通过内存分配功能创建本地内存池，再从该内存池中分配和释放小块的内存。</p>
-<p>共享内存权限控制支持用户可以利用buffer的owner进程控制其他使用该buffer进程针对该buffer内存的访问权限。</p>
+<p>共享内存权限控制支持利用buffer的owner进程控制其他使用该buffer进程针对该buffer内存的访问权限。</p>
 <p>该模块生成的链接库是libhbmem.so，需要的头文件是：hb_mem_mgr.h、hbmem.h和hb_mem_err.h。</p>
 <section id="id1">
 <h3 id="id1"><span class="section-number">1.5.1.1. </span>Hbmem限制<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
@@ -943,7 +956,7 @@
 <span class="cm">* Define the descriptor of buffer queue.</span>
 <span class="cm">*/</span>
 <span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">hb_mem_buf_queue_t</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">unique_id</span><span class="p">;</span><span class="w">     </span><span class="cm">/**&lt; Uinque id specified by memory manager. Should no be modified.*/</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">unique_id</span><span class="p">;</span><span class="w">     </span><span class="cm">/**&lt; Unique id specified by memory manager. Should no be modified.*/</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w">         </span><span class="cm">/**&lt; Total items of the buffer queue.*/</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">item_size</span><span class="p">;</span><span class="w">     </span><span class="cm">/**&lt; Size of each item.*/</span>
 <span class="p">}</span><span class="w"> </span><span class="n">hb_mem_buf_queue_t</span><span class="p">;</span>
@@ -995,17 +1008,17 @@
 <h3 id="hb-mem-get-version"><span class="section-number">1.5.3.1. </span>hb_mem_get_version<a class="headerlink" href="#hb-mem-get-version" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_version(uint32_t *major, uint32_t *minor,
-uint32_t *patch);</p>
+uint32_t *patch_version);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[OUT] major：主版本号</p></li>
 <li><p>[OUT] minor：次版本号</p></li>
-<li><p>[OUT] patch：补丁版本号</p></li>
+<li><p>[OUT] patch_version：补丁版本号</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 </ul>
 <p>【功能描述】</p>
 <p>获取模块版本号。</p>
@@ -1078,7 +1091,7 @@ hb_mem_common_buf_t * buf);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD：文件句柄个数超过上限，无法分配更多文件句柄，建议使用ulimit增加用户可打开的文件句柄上限</p></li>
@@ -1108,7 +1121,7 @@ hb_mem_common_buf_t * buf);</p>
 <span class="w">    </span><span class="c1">// test cached common buffer</span>
 <span class="w">    </span><span class="n">hb_mem_alloc_com_buf</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">);</span>
 <span class="w">    </span><span class="n">offset_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">;</span>
-<span class="w">    </span><span class="n">hb_mem_get_com_buf</span><span class="p">(</span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">com_buf_info</span><span class="p">);</span>
+<span class="w">    </span><span class="n">hb_mem_get_com_buf</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">com_buf_info</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hb_mem_invalidate_buf</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="n">offset</span><span class="p">,</span><span class="w"> </span><span class="n">offset_size</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hb_mem_free_buf</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
@@ -1130,7 +1143,7 @@ hb_mem_common_buf_t * buf);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1146,19 +1159,19 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 * buf);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] w：图像宽度，(0， )</p></li>
-<li><p>[IN] h：图像高度，(0， )</p></li>
+<li><p>[IN] w：图像宽度，&gt;0</p></li>
+<li><p>[IN] h：图像高度，&gt;0</p></li>
 <li><p>[IN] format：图像格式，见 <a class="reference internal" href="#hbmem-alloc-format"><span class="std std-ref">Hbmem graphic buffer format</span></a></p></li>
 <li><p>[IN] flags：buffer属性，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a></p></li>
-<li><p>[IN] stride：图像水平跨距，0或者[w， )，0表示内部决定</p></li>
-<li><p>[IN] vstride：图像垂直跨距，0或者[h， )，0表示内部决定</p></li>
+<li><p>[IN] stride：图像水平跨距，0或者&gt;=w，0表示内部决定</p></li>
+<li><p>[IN] vstride：图像垂直跨距，0或者&gt;=h，0表示内部决定</p></li>
 <li><p>[OUT] buf：graphic buffer</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD：文件句柄个数超过上限，无法分配更多文件句柄，建议使用ulimit增加用户可打开的文件句柄上限</p></li>
@@ -1189,14 +1202,14 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 <p>int32_t hb_mem_get_graph_buf(int32_t fd, hb_mem_graphic_buf_t *buf);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：buffer相关文件描述符，取值范围[0, )</p></li>
+<li><p>[IN] fd：buffer相关文件描述符，取值范围&gt;=0</p></li>
 <li><p>[OUT] buf：graphic buffer</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1210,13 +1223,13 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 <p>int32_t hb_mem_free_buf(int32_t fd);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：buffer相关文件描述符，取值范围[0, )</p></li>
+<li><p>[IN] fd：buffer相关文件描述符，取值范围&gt;=0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1231,21 +1244,21 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 size);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：buffer相关文件描述符，取值范围是[0, )</p></li>
-<li><p>[IN] offset：需要invalidate的buffer地址偏移，取值范围是[0, )</p></li>
-<li><p>[IN] size：需要invalidate的buffer大小，取值范围是(0, )</p></li>
+<li><p>[IN] fd：buffer相关文件描述符，取值范围是&gt;=0</p></li>
+<li><p>[IN] offset：需要invalidate的buffer地址偏移，取值范围是&gt;=0</p></li>
+<li><p>[IN] size：需要invalidate的buffer大小，取值范围是&gt;0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
 <p>使fd对应的缓冲区无效，当用户分配的buffer属性，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a>，
 带有HB_MEM_USAGE_CACHED时，表明该buffer具备cache属性，如果该buffer在CPU和IO之间存在数据交互，用户需要在读取buffer之前执行该操作。
-此外需要注意，由于ARM指令集的影响该接口实际会进行clean + invalid操作。</p>
+此外需要注意，由于ARM指令集特性，该接口实际会进程clean + invalid操作，而非仅invalid。</p>
 <p>【示例代码】</p>
 <p>参考 <a class="reference internal" href="#id5"><span class="std std-ref">hb_mem_alloc_com_buf</span></a></p>
 </section>
@@ -1255,19 +1268,19 @@ size);</p>
 <p>int32_t hb_mem_flush_buf(int32_t fd, uint64_t offset, uint64_t size);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：buffer相关文件描述符，取值范围[0, )</p></li>
-<li><p>[IN] offset：需要flush的buffer地址偏移，取值范围是[0, )</p></li>
-<li><p>[IN] size：需要flush的buffer大小，取值范围是(0, )</p></li>
+<li><p>[IN] fd：buffer相关文件描述符，取值范围&gt;=0</p></li>
+<li><p>[IN] offset：需要flush的buffer地址偏移，取值范围是&gt;=0</p></li>
+<li><p>[IN] size：需要flush的buffer大小，取值范围是&gt;0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>Flush fd 对应的缓冲区，当用户分配的buffer属性，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a>，
+<p>Flush 文件描述符（fd）对应的缓冲区，当用户分配的buffer属性，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a>，
 带有HB_MEM_USAGE_CACHED时，表明该buffer具备cache属性，如果该buffer在CPU和IO之间存在数据交互，则用户需要在写入buffer之后执行该操作。</p>
 <p id="id7">【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
@@ -1303,15 +1316,15 @@ size);</p>
 int32_t *valid);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )</p></li>
-<li><p>[IN] size：buffer大小，取值范围是(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是&gt;0</p></li>
+<li><p>[IN] size：buffer大小，取值范围是&gt;0</p></li>
 <li><p>[OUT] valid：该虚拟地址是否有效，0：无效，1：有效</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 </ul>
 <p>【功能描述】</p>
 <p>判断输入的虚拟地址是否为从memory module分配的有效地址。</p>
@@ -1325,14 +1338,14 @@ int32_t *valid);</p>
 phys_addr);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )</p></li>
-<li><p>[OUT] phys_addr：对应的物理地址，取值范围是(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是&gt;0</p></li>
+<li><p>[OUT] phys_addr：对应的物理地址，取值范围是&gt;0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1347,16 +1360,16 @@ phys_addr);</p>
 uint64_t *size, int64_t *flags);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )</p></li>
-<li><p>[OUT] start：对应的起始虚拟地址，取值范围是(0, )</p></li>
-<li><p>[OUT] size：对应的buffer大小，取值范围是(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是&gt;0</p></li>
+<li><p>[OUT] start：对应的起始虚拟地址，取值范围是&gt;0</p></li>
+<li><p>[OUT] size：对应的buffer大小，取值范围是&gt;0</p></li>
 <li><p>[OUT] flags：对应的buffer属性，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a></p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1371,20 +1384,20 @@ uint64_t *size, int64_t *flags);</p>
 size);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )</p></li>
-<li><p>[IN] size：需要invalidate的buffer大小，取值范围是(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是&gt;0</p></li>
+<li><p>[IN] size：需要invalidate的buffer大小，取值范围是&gt;0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
 <p>使虚拟地址对应的缓冲区无效，当用户分配的buffer属性，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a>，
 带有HB_MEM_USAGE_CACHED时，表明该buffer具备cache属性，如果该buffer在CPU和IO之间存在数据交互，用户需要在读取buffer之前执行该操作。
-此外需要注意，由于ARM指令集的影响该接口实际会进行clean + invalid操作。</p>
+此外需要注意，由于ARM指令集特性，该接口实际会进程clean + invalid操作，而非仅invalid。</p>
 <p>【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
 <span class="p">{</span>
@@ -1409,14 +1422,14 @@ size);</p>
 size);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )</p></li>
-<li><p>[IN] size：需要flush的buffer大小，取值范围是(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是&gt;0</p></li>
+<li><p>[IN] size：需要flush的buffer大小，取值范围是&gt;0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1448,14 +1461,14 @@ size);</p>
 hb_mem_common_buf_t *buf);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是&gt;0</p></li>
 <li><p>[OUT] buf：common buffer</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1470,14 +1483,14 @@ hb_mem_common_buf_t *buf);</p>
 hb_mem_graphic_buf_t *buf);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是&gt;0</p></li>
 <li><p>[OUT] buf：graphic buffer</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1511,13 +1524,13 @@ hb_mem_graphic_buf_t *buf);</p>
 <p>int32_t hb_mem_free_buf_with_vaddr(uint64_t virt_addr);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是&gt;0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1539,7 +1552,7 @@ hb_mem_common_buf_t * out_buf);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD：文件句柄个数超过上限，无法分配更多文件句柄，建议使用ulimit增加用户可打开的文件句柄上限</p></li>
 </ul>
@@ -1640,7 +1653,7 @@ hb_mem_graphic_buf_t * out_buf);</p>
 <li><p>0：操作成功</p></li>
 <li><p>HB_MEM_ERR_UNKNOWN： 未知的错误</p></li>
 <li><p>HB_MEM_ERR_NOT_ALLOW：操作不允许</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 </ul>
 <p>【功能描述】</p>
 <p>导入graphic buffer的共享内存，获取新的graphic buffer信息。</p>
@@ -1749,14 +1762,14 @@ hb_mem_graphic_buf_t * out_buf);</p>
 share_client_cnt);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：buffer相关文件描述符，取值范围[0, )</p></li>
-<li><p>[OUT] share_client_cnt：fd对应buffer的共享客户端的个数，取值范围[0, )</p></li>
+<li><p>[IN] fd：buffer相关文件描述符，取值范围&gt;=0</p></li>
+<li><p>[OUT] share_client_cnt：fd对应buffer的共享客户端的个数，取值范围&gt;=0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1809,14 +1822,14 @@ share_client_cnt);</p>
 * share_client_cnt);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
-<li><p>[OUT] share_client_cnt：fd对应buffer的共享客户端的个数，取值范围[0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
+<li><p>[OUT] share_client_cnt：fd对应buffer的共享客户端的个数，取值范围&gt;=0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1848,15 +1861,15 @@ share_client_cnt);</p>
 share_client_cnt, int64_t timeout);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：buffer相关文件描述符，取值范围[0, )</p></li>
-<li><p>[IN] share_client_cnt：目标共享客户端的个数，取值范围[0, )</p></li>
+<li><p>[IN] fd：buffer相关文件描述符，取值范围&gt;=0</p></li>
+<li><p>[IN] share_client_cnt：目标共享客户端的个数，取值范围&gt;=0</p></li>
 <li><p>[IN] timeout：超时时间（ms），&lt;0：阻塞等待；=0：立即返回；&gt;0：超时时间</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 <li><p>HB_MEM_ERR_TIMEOUT：等待超时，共享客户端个数没有在预设时间内达到目标值</p></li>
 <li><p>HB_MEM_ERR_WAIT_SHARE_FAILURE：等待share client状态失败</p></li>
@@ -1873,15 +1886,15 @@ share_client_cnt, int64_t timeout);</p>
 int32_t share_client_cnt, int64_t timeout);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
-<li><p>[IN] share_client_cnt：目标共享客户端的个数，取值范围[0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
+<li><p>[IN] share_client_cnt：目标共享客户端的个数，取值范围&gt;=0</p></li>
 <li><p>[IN] timeout：超时时间（ms），&lt;0：阻塞等待；=0：立即返回；&gt;0：超时时间</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 <li><p>HB_MEM_ERR_TIMEOUT：等待超时，共享客户端个数没有在预设时间内达到目标值</p></li>
 <li><p>HB_MEM_ERR_WAIT_SHARE_FAILURE：等待share client状态失败</p></li>
@@ -1897,15 +1910,15 @@ int32_t share_client_cnt, int64_t timeout);</p>
 <p>int32_t hb_mem_create_buf_queue(hb_mem_buf_queue_t *queue);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] queue-&gt;count：内存队列元素数量，取值范围(0, ]</p></li>
-<li><p>[IN] queue-&gt;item_size：内存队列元素size，取值范围(0, ]</p></li>
+<li><p>[IN] queue-&gt;count：内存队列元素数量，取值范围&gt;0</p></li>
+<li><p>[IN] queue-&gt;item_size：内存队列元素size，取值范围&gt;0</p></li>
 <li><p>[OUT] queue-&gt;unique_id：内存队列标识符</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况</p></li>
 <li><p>HB_MEM_ERR_QUEUE_ALREADY_EXIST：内存队列已经创建</p></li>
 </ul>
@@ -1967,7 +1980,7 @@ int32_t share_client_cnt, int64_t timeout);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_QUEUE_NOT_FOUND：无法找到指定的queue，请检查queue的参数是否正常</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -1991,7 +2004,7 @@ int32_t share_client_cnt, int64_t timeout);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_QUEUE_NOT_FOUND：无法找到指定的queue，请检查queue的参数是否正常</p></li>
 <li><p>HB_MEM_ERR_QUEUE_DESTROYED：queue已经被销毁，建议检查代码逻辑</p></li>
 <li><p>HB_MEM_ERR_QUEUE_NO_AVAILABLE_SLOT：没有可用的slot，建议继续dequeue</p></li>
@@ -2010,14 +2023,14 @@ const void * buf);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] queue：内存队列，参数应该非空</p></li>
-<li><p>[IN] slot：内存队列元素索引，取值范围[0, )</p></li>
+<li><p>[IN] slot：内存队列元素索引，取值范围&gt;=0</p></li>
 <li><p>[IN] buf：元素信息，大小为创建内存队列时指定的item_size，参数应该非空</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_QUEUE_NOT_FOUND：无法找到指定的queue，请检查queue的参数是否正常</p></li>
 <li><p>HB_MEM_ERR_QUEUE_DESTROYED：queue已经被销毁，建议检查代码逻辑</p></li>
 <li><p>HB_MEM_ERR_QUEUE_WRONG_SLOT：slot异常，建议检查slot是否为dequeue获得</p></li>
@@ -2043,7 +2056,7 @@ const void * buf);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_QUEUE_NOT_FOUND：无法找到指定的queue，请检查queue的参数是否正常</p></li>
 <li><p>HB_MEM_ERR_QUEUE_DESTROYED：queue已经被销毁，建议检查代码逻辑</p></li>
 <li><p>HB_MEM_ERR_QUEUE_NO_AVAILABLE_SLOT：没有可用的slot，建议继续request</p></li>
@@ -2068,7 +2081,7 @@ slot);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_QUEUE_NOT_FOUND：无法找到指定的queue，请检查queue的参数是否正常</p></li>
 <li><p>HB_MEM_ERR_QUEUE_DESTROYED：queue已经被销毁，建议检查代码逻辑</p></li>
 <li><p>HB_MEM_ERR_QUEUE_WRONG_SLOT：slot异常，建议检查slot是否为request获得</p></li>
@@ -2091,7 +2104,7 @@ slot);</p>
 <ul class="simple">
 <li><p>0：操作成功</p></li>
 <li><p>HB_MEM_ERR_UNKNOWN：未知的错误</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 </ul>
 <p>【功能描述】</p>
 <p>生产者取消dequeue获得的slot或者消费者取消request获得的slot信息。</p>
@@ -2105,7 +2118,7 @@ slot);</p>
 hb_mem_pool_t * pool);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] size：Memory pool的大小，取值范围(0, ]</p></li>
+<li><p>[IN] size：Memory pool的大小，取值范围&gt;0</p></li>
 <li><p>[IN] flags：Memory pool的buffer属性，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a></p></li>
 <li><p>[OUT] pool：导出的memory pool</p></li>
 </ul>
@@ -2113,7 +2126,7 @@ hb_mem_pool_t * pool);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD：文件句柄个数超过上限，无法分配更多文件句柄，建议使用ulimit增加用户可打开的文件句柄上限</p></li>
@@ -2159,13 +2172,13 @@ hb_mem_pool_t * pool);</p>
 <p>int32_t hb_mem_pool_destroy(int32_t fd);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：Memory pool的文件描述符，取值范围[0, )</p></li>
+<li><p>[IN] fd：Memory pool的文件描述符，取值范围&gt;=0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED：内存池已被销毁，建议检查代码逻辑</p></li>
 <li><p>HB_MEM_ERR_POOL_BUSY：内存池无法销毁，内存池中有未释放内存片，建议用户先释放从内存池中分配的内存片，再销毁内存池</p></li>
@@ -2182,15 +2195,15 @@ hb_mem_pool_t * pool);</p>
 hb_mem_common_buf_t * buf);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：Memory pool的文件描述符，取值范围[0, )</p></li>
-<li><p>[IN] size：Buffer的大小，取值范围[0, )</p></li>
+<li><p>[IN] fd：Memory pool的文件描述符，取值范围&gt;=0</p></li>
+<li><p>[IN] size：Buffer的大小，取值范围&gt;=0</p></li>
 <li><p>[OUT] buf：common buffer</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况</p></li>
 <li><p>HB_MEM_ERR_POOL_NOT_FOUND：无法找到指定的memory pool，请检查参数是否正常</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED：内存池已被销毁，建议检查代码逻辑</p></li>
@@ -2206,13 +2219,13 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_pool_free_buf(uint64_t virt_addr);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，取值范围(0, ]</p></li>
+<li><p>[IN] virt_addr：虚拟地址，取值范围&gt;0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED：内存池已被销毁，建议检查代码逻辑</p></li>
 <li><p>HB_MEM_ERR_POOL_NOT_FOUND：无法找到指定的memory pool，请检查参数是否正常</p></li>
@@ -2228,14 +2241,14 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_pool_get_info(int32_t fd, hb_mem_pool_t * pool);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：Memory pool的文件描述符，取值范围[0, )</p></li>
+<li><p>[IN] fd：Memory pool的文件描述符，取值范围&gt;=0</p></li>
 <li><p>[OUT] pool：memory pool信息</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED：内存池已被销毁，建议检查代码逻辑</p></li>
 <li><p>HB_MEM_ERR_POOL_NOT_FOUND：无法找到指定的memory pool，请检查参数是否正常</p></li>
 </ul>
@@ -2251,8 +2264,8 @@ hb_mem_common_buf_t * buf);</p>
 hb_mem_share_pool_t * pool);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] num：Memory share pool分配的buffer个数，取值范围(0, ]</p></li>
-<li><p>[IN] size：Memory share pool分配的Buffer大小，取值范围(0, ]</p></li>
+<li><p>[IN] num：Memory share pool分配的buffer个数，取值范围&gt;0</p></li>
+<li><p>[IN] size：Memory share pool分配的Buffer大小，取值范围&gt;0</p></li>
 <li><p>[IN] flags：Memory share pool的buffer属性，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a></p></li>
 <li><p>[OUT] pool：导出的memory share pool</p></li>
 </ul>
@@ -2260,7 +2273,7 @@ hb_mem_share_pool_t * pool);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD：文件句柄个数超过上限，无法分配更多文件句柄，建议使用ulimit增加用户可打开的文件句柄上限</p></li>
@@ -2299,13 +2312,13 @@ hb_mem_share_pool_t * pool);</p>
 <p>int32_t hb_mem_share_pool_destroy(int32_t fd);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：Memory share pool的文件描述符，取值范围[0, )</p></li>
+<li><p>[IN] fd：Memory share pool的文件描述符，取值范围&gt;=0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED：内存池已被销毁，建议检查代码逻辑</p></li>
 <li><p>HB_MEM_ERR_POOL_BUSY：内存池无法销毁，内存池中有未释放内存片，建议用户先释放从内存池中分配的内存片，再销毁内存池</p></li>
@@ -2322,14 +2335,14 @@ hb_mem_share_pool_t * pool);</p>
 hb_mem_common_buf_t * buf);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：Memory share pool的文件描述符，取值范围[0, )</p></li>
+<li><p>[IN] fd：Memory share pool的文件描述符，取值范围&gt;=0</p></li>
 <li><p>[OUT] buf：common buffer</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况</p></li>
 <li><p>HB_MEM_ERR_POOL_NOT_FOUND：无法找到指定的memory share pool，请检查参数是否正常</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED：内存池已被销毁，建议检查代码逻辑</p></li>
@@ -2345,13 +2358,13 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_share_pool_free_buf(uint64_t virt_addr);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，取值范围(0, ]</p></li>
+<li><p>[IN] virt_addr：虚拟地址，取值范围&gt;0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED：内存池已被销毁，建议检查代码逻辑</p></li>
 <li><p>HB_MEM_ERR_POOL_NOT_FOUND：无法找到指定的memory share pool，请检查参数是否正常</p></li>
@@ -2367,14 +2380,14 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_share_pool_get_info(int32_t fd, hb_mem_share_pool_t * pool);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：Memory share pool的文件描述符，取值范围[0, )</p></li>
+<li><p>[IN] fd：Memory share pool的文件描述符，取值范围&gt;=0</p></li>
 <li><p>[OUT] pool：memory share pool信息</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED：内存池已被销毁，建议检查代码逻辑</p></li>
 <li><p>HB_MEM_ERR_POOL_NOT_FOUND：无法找到指定的memory share pool，请检查参数是否正常</p></li>
 </ul>
@@ -2389,14 +2402,14 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_buf_type_with_vaddr(uint64_t virt_addr, hb_mem_buffer_type_t * type);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
 <li><p>[OUT] type：buffer类型</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -2427,7 +2440,7 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_buf_type_and_buf_with_vaddr(uint64_t virt_addr, hb_mem_buffer_type_t * type, hb_mem_common_buf_t * com_buf, hb_mem_graphic_buf_t * graph_buf);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
 <li><p>[OUT] type：buffer类型</p></li>
 <li><p>[OUT] com_buf：common buffer</p></li>
 <li><p>[OUT] graph_buf：graph buffer</p></li>
@@ -2436,7 +2449,7 @@ hb_mem_common_buf_t * buf);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -2469,16 +2482,16 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_buffer_process_info(uint64_t virt_addr, int32_t * pid, int32_t num, int32_t * ret_num);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
 <li><p>[IN] pid：进程pid数组，存储返回的进程pid</p></li>
-<li><p>[IN] num：进程pid数组大小，取值范围(0, )</p></li>
-<li><p>[OUT] ret_num：持有virt_addr对应buffer的进程个数，取值范围[0, )</p></li>
+<li><p>[IN] num：进程pid数组大小，取值范围&gt;0</p></li>
+<li><p>[OUT] ret_num：持有virt_addr对应buffer的进程个数，取值范围&gt;=0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -2510,16 +2523,16 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_buffer_process_info_with_share_id(int32_t share_id, int32_t * pid, int32_t num, int32_t * ret_num);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] share_id：取值范围(0, )</p></li>
+<li><p>[IN] share_id：取值范围&gt;0</p></li>
 <li><p>[IN] pid：进程pid数组，存储返回的进程pid</p></li>
-<li><p>[IN] num：进程pid数组大小，取值范围(0, )</p></li>
-<li><p>[OUT] ret_num：持有share_id对应buffer的进程个数，取值范围[0, )</p></li>
+<li><p>[IN] num：进程pid数组大小，取值范围&gt;0</p></li>
+<li><p>[OUT] ret_num：持有share_id对应buffer的进程个数，取值范围&gt;=0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 </ul>
 <p>【功能描述】</p>
 <p>通过share_id获取持有对应buffer的进程pid。</p>
@@ -2550,14 +2563,14 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_consume_info(int32_t fd, int32_t * share_consume_cnt);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：buffer fd，取值范围(0, )</p></li>
-<li><p>[OUT] share_consume_cnt：buffer consume cnt，取值范围[0, )</p></li>
+<li><p>[IN] fd：buffer fd，取值范围&gt;0</p></li>
+<li><p>[OUT] share_consume_cnt：buffer consume cnt，取值范围&gt;=0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -2588,14 +2601,14 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_consume_info_with_vaddr(uint64_t virt_addr, int32_t * share_consume_cnt);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
-<li><p>[OUT] share_consume_cnt：buffer consume cnt，取值范围[0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
+<li><p>[OUT] share_consume_cnt：buffer consume cnt，取值范围&gt;=0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -2626,15 +2639,15 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_wait_consume_status(int32_t fd, int32_t share_consume_cnt, int64_t timeout);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：buffer fd，取值范围(0, )</p></li>
-<li><p>[IN] share_consume_cnt：buffer consume cnt，取值范围[0, )</p></li>
-<li><p>[IN] timeout：超时时间，取值范围[0, )</p></li>
+<li><p>[IN] fd：buffer fd，取值范围&gt;0</p></li>
+<li><p>[IN] share_consume_cnt：buffer consume cnt，取值范围&gt;=0</p></li>
+<li><p>[IN] timeout：超时时间，取值范围&gt;=0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 <li><p>HB_MEM_ERR_WAIT_SHARE_FAILURE：等待share client状态失败</p></li>
 </ul>
@@ -2667,15 +2680,15 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_wait_consume_status_with_vaddr(uint64_t virt_addr, int32_t share_consume_cnt, int64_t timeout);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
-<li><p>[IN] share_consume_cnt：consume cnt，取值范围[0, )</p></li>
-<li><p>[IN] timeout：超时时间，取值范围[0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
+<li><p>[IN] share_consume_cnt：consume cnt，取值范围&gt;=0</p></li>
+<li><p>[IN] timeout：超时时间，取值范围&gt;=0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 <li><p>HB_MEM_ERR_WAIT_SHARE_FAILURE：等待share client状态失败</p></li>
 </ul>
@@ -2714,7 +2727,7 @@ hb_mem_common_buf_t * buf);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 </ul>
 <p>【功能描述】</p>
 <p>增加对应common buffer的consume cnt。</p>
@@ -2751,7 +2764,7 @@ hb_mem_common_buf_t * buf);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 </ul>
 <p>【功能描述】</p>
 <p>增加对应graphic buffer的consume cnt。</p>
@@ -2782,13 +2795,13 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_dec_consume_cnt(int32_t fd);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：buffer fd，取值范围(0, )</p></li>
+<li><p>[IN] fd：buffer fd，取值范围&gt;0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -2802,13 +2815,13 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_dec_consume_cnt_with_vaddr(uint64_t virt_addr);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -2843,16 +2856,16 @@ hb_mem_common_buf_t * buf);</p>
 </dl>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] phys_addr：需要import的buffer的地址，可以带偏移量，取值范围(0, )</p></li>
-<li><p>[IN] size：import的buffer size，需要针对PAGE_SIZE对齐，取值范围(0, )</p></li>
-<li><p>[IN] flags：import的buffer flag，取值范围[0, )</p></li>
+<li><p>[IN] phys_addr：需要import的buffer的地址，可以带偏移量，取值范围&gt;0</p></li>
+<li><p>[IN] size：import的buffer size，需要针对PAGE_SIZE对齐，取值范围&gt;0</p></li>
+<li><p>[IN] flags：import的buffer flag，取值范围&gt;=0</p></li>
 <li><p>[OUT] buf：import返回的common buffer</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD：文件句柄个数超过上限，无法分配更多文件句柄，建议使用ulimit增加用户可打开的文件句柄上限</p></li>
@@ -2865,14 +2878,14 @@ hb_mem_common_buf_t * buf);</p>
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">out_size</span><span class="p">;</span><span class="w"> </span><span class="c1">// 8k</span>
 <span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">flags</span><span class="p">;</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
 <span class="w">    </span><span class="n">hbmem_addr_t</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">vaddr</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">paddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">com_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
 <span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">out_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
 
 <span class="w">    </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BACKEND_TYPE</span><span class="p">(</span><span class="n">BACKEND_ION_CMA</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">MEM_CACHEABLE</span><span class="p">;</span>
-<span class="w">    </span><span class="n">vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">lable</span><span class="p">);</span>
+<span class="w">    </span><span class="n">vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hbmem_info</span><span class="p">(</span><span class="n">vaddr</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">out_size</span><span class="p">);</span>
 <span class="w">    </span><span class="n">paddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_phyaddr</span><span class="p">(</span><span class="n">vaddr</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hb_mem_get_com_buf_with_vaddr</span><span class="p">(</span><span class="n">vaddr</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">);</span>
@@ -2890,15 +2903,15 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_dma_copy(uint64_t dst_vaddr, uint64_t src_vaddr, uint64_t size);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] dst_vaddr：目的虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
-<li><p>[IN] src_vaddr：源虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
-<li><p>[IN] size：dma的内存大小，取值范围(0, )</p></li>
+<li><p>[IN] dst_vaddr：目的虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
+<li><p>[IN] src_vaddr：源虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
+<li><p>[IN] size：dma的内存大小，取值范围&gt;0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -2947,7 +2960,7 @@ hb_mem_common_buf_t * buf);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD：文件句柄个数超过上限，无法分配更多文件句柄，建议使用ulimit增加用户可打开的文件句柄上限</p></li>
@@ -3015,7 +3028,7 @@ hb_mem_common_buf_t * buf);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD：文件句柄个数超过上限，无法分配更多文件句柄，建议使用ulimit增加用户可打开的文件句柄上限</p></li>
 </ul>
@@ -3152,14 +3165,14 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_graph_buf_group(int32_t fd, hb_mem_graphic_buf_group_t * buf_group);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：buffer fd，graphic buffer group中任意一个fd，取值范围(0, )</p></li>
+<li><p>[IN] fd：buffer fd，graphic buffer group中任意一个fd，取值范围&gt;0</p></li>
 <li><p>[OUT] buf_group：通过fd获取到的graphic buffer group</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -3173,14 +3186,14 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_graph_buf_group_with_vaddr(uint64_t virt_addr, hb_mem_graphic_buf_group_t * buf_group);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，graphic buffer group中任意一个虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，graphic buffer group中任意一个虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
 <li><p>[OUT] buf_group：通过虚拟地址获取到的graphic buffer group</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -3200,7 +3213,7 @@ hb_mem_common_buf_t * buf);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 </ul>
 <p>【功能描述】</p>
 <p>增加graphic buffer group中所有buffer的consume cnt。</p>
@@ -3214,7 +3227,7 @@ hb_mem_common_buf_t * buf);</p>
 hb_mem_graphic_buf_t * graph_buf, hb_mem_graphic_buf_group_t * graph_group);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
 <li><p>[OUT] type：buffer类型</p></li>
 <li><p>[OUT] com_buf：common buffer</p></li>
 <li><p>[OUT] graph_buf：graphic buffer</p></li>
@@ -3224,7 +3237,7 @@ hb_mem_graphic_buf_t * graph_buf, hb_mem_graphic_buf_group_t * graph_group);</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -3249,14 +3262,14 @@ label);</p>
 <li><p>非0：申请成功，该hbmem_addr_t的值可作为虚拟地址被用户直接使用</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>分配hobot memory, 分配出地平线系统平台中物理连续的内存空间（兼容性接口，新功能开发时不建议使用）。</p>
+<p>分配hobot memory，分配出地平线系统平台中物理连续的内存空间（兼容性接口，新功能开发时不建议使用）。</p>
 <p id="id17">【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="n">minor</span><span class="p">,</span><span class="w"> </span><span class="n">patch</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">out_size</span><span class="p">,</span><span class="w"> </span><span class="n">size2</span><span class="p">;</span><span class="w"> </span><span class="c1">// 8k</span>
 <span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BACKEND_ION_CMA</span><span class="p">;</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
 <span class="w">    </span><span class="n">hbmem_addr_t</span><span class="w"> </span><span class="n">dst_vaddr</span><span class="p">,</span><span class="w"> </span><span class="n">src_vaddr</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">vaddr</span><span class="p">,</span><span class="w"> </span><span class="n">vaddr2</span><span class="p">,</span><span class="w"> </span><span class="n">vaddr_out</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">paddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">tmp_vaddr</span><span class="p">;</span>
@@ -3265,7 +3278,7 @@ label);</p>
 <span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">com_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
 <span class="w">    </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BACKEND_TYPE</span><span class="p">(</span><span class="n">BACKEND_ION_CMA</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">MEM_CACHEABLE</span><span class="p">;</span>
 <span class="w">    </span><span class="n">hbmem_version</span><span class="p">(</span><span class="o">&amp;</span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">minor</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">patch</span><span class="p">);</span>
-<span class="w">    </span><span class="n">vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">lable</span><span class="p">);</span>
+<span class="w">    </span><span class="n">vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hbmem_info</span><span class="p">(</span><span class="n">vaddr</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">out_size</span><span class="p">);</span>
 <span class="w">    </span><span class="n">paddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_phyaddr</span><span class="p">(</span><span class="n">vaddr</span><span class="p">);</span>
 <span class="w">    </span><span class="n">vaddr_out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_virtaddr</span><span class="p">(</span><span class="n">vaddr</span><span class="p">);</span>
@@ -3281,8 +3294,8 @@ label);</p>
 <span class="w">    </span><span class="n">vaddr2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_mmap</span><span class="p">(</span><span class="n">paddr</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hbmem_munmap</span><span class="p">(</span><span class="n">vaddr2</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hbmem_free</span><span class="p">(</span><span class="n">vaddr</span><span class="p">);</span>
-<span class="w">    </span><span class="n">dst_vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">lable</span><span class="p">);</span>
-<span class="w">    </span><span class="n">src_vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">lable</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dst_vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">);</span>
+<span class="w">    </span><span class="n">src_vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">);</span>
 <span class="w">    </span><span class="n">tmp_vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">src_vaddr</span><span class="p">;</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">tmp_vaddr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
@@ -3434,12 +3447,12 @@ size);</p>
 <h3 id="hbmem-version"><span class="section-number">1.5.3.70. </span>hbmem_version<a class="headerlink" href="#hbmem-version" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hbmem_version(uint32_t *major, uint32_t *minor, uint32_t
-*patch);</p>
+*patch_version);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[OUT] major：版本major值</p></li>
 <li><p>[OUT] minor：版本minor值</p></li>
-<li><p>[OUT] patch：版本patch值</p></li>
+<li><p>[OUT] patch_version：版本patch值</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -3556,7 +3569,7 @@ size,</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -3643,7 +3656,7 @@ size,</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -3657,13 +3670,13 @@ size,</p>
 <p>int32_t hb_mem_inc_user_consume_cnt_with_vaddr(uint64_t virt_addr);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -3677,13 +3690,13 @@ size,</p>
 <p>int32_t hb_mem_dec_user_consume_cnt_with_vaddr(uint64_t virt_addr);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )</p></li>
+<li><p>[IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围&gt;0</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -3706,7 +3719,7 @@ size,</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -3773,7 +3786,7 @@ size,</p>
 <ul class="simple">
 <li><p>0：成功</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
@@ -3825,217 +3838,9 @@ size,</p>
 </pre></div>
 </div>
 </section>
-<section id="hb-mem-get-heap-size">
-<h3 id="hb-mem-get-heap-size"><span class="section-number">1.5.3.82. </span>hb_mem_get_heap_size<a class="headerlink" href="#hb-mem-get-heap-size" title="Link to this heading">¶</a></h3>
-<p>【函数声明】</p>
-<p>int32_t hb_mem_get_heap_size(uint64_t flag, uint64_t *size);</p>
-<p>【参数描述】</p>
-<ul class="simple">
-<li><p>[IN] flag: buffer属性，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a></p></li>
-<li><p>[OUT] size: heap的总大小</p></li>
-</ul>
-<p>【返回值】</p>
-<ul class="simple">
-<li><p>0：成功</p></li>
-<li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
-</ul>
-<p>【功能描述】</p>
-<p>通过heap flag获取指定heap的size总大小。</p>
-<p id="id21">【示例代码】</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_MEM_USAGE_PRIV_HEAP_DMA</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">size</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_open</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_open failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_get_heap_size</span><span class="p">(</span><span class="n">flag</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">size</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_get_heap_size failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_close failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
-</div>
 </section>
-<section id="hb-mem-scatter-alloc-com-buf-with-label">
-<h3 id="hb-mem-scatter-alloc-com-buf-with-label"><span class="section-number">1.5.3.83. </span>hb_mem_scatter_alloc_com_buf_with_label<a class="headerlink" href="#hb-mem-scatter-alloc-com-buf-with-label" title="Link to this heading">¶</a></h3>
-<p>【函数声明】</p>
-<p>int32_t hb_mem_scatter_alloc_com_buf_with_label(uint64_t* sizes, int64_t* flags, uint32_t num, const char* label, bool shared, hb_mem_common_buf_t * buf);</p>
-<p>【参数描述】</p>
-<ul class="simple">
-<li><p>[IN] sizes: buffer大小数组</p></li>
-<li><p>[IN] flags: buffer属性数组，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a></p></li>
-<li><p>[IN] num: scatter buffer数量，取值范围 [1,1]</p></li>
-<li><p>[IN] label: 字符串以标识该内存空间</p></li>
-<li><p>[IN] shared: 是否共享</p></li>
-<li><p>[OUT] buf: 分配得到的common buffer</p></li>
-</ul>
-<p>【返回值】</p>
-<ul class="simple">
-<li><p>0：成功</p></li>
-<li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
-<li><p>HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况</p></li>
-<li><p>HB_MEM_ERR_TOO_MANY_FD：文件句柄个数超过上限，无法分配更多文件句柄，建议使用ulimit增加用户可打开的文件句柄上限</p></li>
-</ul>
-<p>【功能描述】</p>
-<p>申请指定大小内存，或者import对应buffer。在shared为false时，只申请内存；在shared为true时，如果对应label已经存在buffer与之关联则执行内存共享，否则执行内存申请</p>
-<p id="id22">【示例代码】</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">sizes</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">flags</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">num</span><span class="p">;</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">test_label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"horizon"</span><span class="p">;</span>
-<span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
-<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">shared</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_open</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_open failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">shared</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
-<span class="w">    </span><span class="n">num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="w">    </span><span class="n">sizes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
-<span class="w">    </span><span class="n">flags</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_READ_OFTEN</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_WRITE_OFTEN</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_scatter_alloc_com_buf_with_label</span><span class="p">(</span><span class="n">sizes</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">num</span><span class="p">,</span><span class="w"> </span><span class="n">test_label</span><span class="p">,</span><span class="w"> </span><span class="n">shared</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">buf</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_scatter_alloc_com_buf_with_label failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_free_buf</span><span class="p">(</span><span class="n">buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_free_buf failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_close failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</section>
-<section id="hb-mem-get-buffer-process-cons-info-with-share-id">
-<h3 id="hb-mem-get-buffer-process-cons-info-with-share-id"><span class="section-number">1.5.3.84. </span>hb_mem_get_buffer_process_cons_info_with_share_id<a class="headerlink" href="#hb-mem-get-buffer-process-cons-info-with-share-id" title="Link to this heading">¶</a></h3>
-<p>【函数声明】</p>
-<p>int32_t hb_mem_get_buffer_process_cons_info_with_share_id(int32_t share_id, int32_t * hb_pid, int32_t * cnt, int32_t num, int32_t * ret_num);</p>
-<p>【参数描述】</p>
-<ul class="simple">
-<li><p>[IN] share_id: buffer的share id，取值范围(0, )</p></li>
-<li><p>[OUT] hb_pid: 持有指定buffer consume cnt的进程ID</p></li>
-<li><p>[OUT] cnt: 持有指定buffer consume cnt的值</p></li>
-<li><p>[IN] num: 期望获取的进程数量，取值范围[1:16]</p></li>
-<li><p>[OUT] ret_num: 实际持有consume cnt的进程数量</p></li>
-</ul>
-<p>【返回值】</p>
-<ul class="simple">
-<li><p>0：成功</p></li>
-<li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
-</ul>
-<p>【功能描述】</p>
-<p>根据输入buffer的share id，获取持有该buffer的consume cnt的进程信息与对应count值</p>
-<p id="id23">【示例代码】</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_READ_OFTEN</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_WRITE_OFTEN</span><span class="p">;</span>
-<span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">com_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
-<span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">out_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
-<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">hb_pid</span><span class="p">[</span><span class="mi">16</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">cnt</span><span class="p">[</span><span class="mi">16</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret_num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_open</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_open failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_alloc_com_buf</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_alloc_com_buf failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_import_com_buf</span><span class="p">(</span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">out_buf</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_import_com_buf failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_inc_com_buf_consume_cnt</span><span class="p">(</span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_inc_com_buf_consume_cnt failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_get_buffer_process_cons_info_with_share_id</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">share_id</span><span class="p">,</span><span class="w"> </span><span class="n">hb_pid</span><span class="p">,</span><span class="w"> </span><span class="n">cnt</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ret_num</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_get_buffer_process_cons_info_with_share_id failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_dec_consume_cnt</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_dec_consume_cnt failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_free_buf</span><span class="p">(</span><span class="n">out_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_free_buf import buffer failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_free_buf</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_free_buf alloca buffer failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_close failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="id24">
-<h2 id="id24"><span class="section-number">1.5.4. </span>Hbmem返回值<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h2>
+<section id="id21">
+<h2 id="id21"><span class="section-number">1.5.4. </span>Hbmem返回值<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h2>
 <p>错误码信息参考。</p>
 <table>
 <tbody>
@@ -4139,7 +3944,7 @@ size,</p>
 </table>
 </section>
 <section id="hbmem-alloc-att">
-<span id="id25"></span><h2 id="hbmem-alloc-att"><span class="section-number">1.5.5. </span>Hbmem内存分配属性<a class="headerlink" href="#hbmem-alloc-att" title="Link to this heading">¶</a></h2>
+<span id="id22"></span><h2 id="hbmem-alloc-att"><span class="section-number">1.5.5. </span>Hbmem内存分配属性<a class="headerlink" href="#hbmem-alloc-att" title="Link to this heading">¶</a></h2>
 <p>内存分配属性参考。</p>
 <table>
 <tbody>
@@ -4188,7 +3993,8 @@ size,</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>HB_MEM_USAGE_HW_STITCH</p></td>
-<td><p>表明该内存用于stitch相关模块，不影响内存分配，用于debug信息</p></td>
+<td><p>表明该内存用于stitch相关模块，不影响内存分配，用于debug信息。
+J6B 不支持stitch功能，此属性仅作兼容保留。</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_HW_OPTICAL_FLOW</p></td>
 <td><p>表明该内存用于optical flow相关模块，不影响内存分配，用于debug信息</p></td>
@@ -4215,10 +4021,12 @@ size,</p>
 <td><p>表明该内存用于ipc相关模块，不影响内存分配，用于debug信息</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_HW_PCIE</p></td>
-<td><p>表明该内存用于PCIe相关模块，不影响内存分配，用于debug信息</p></td>
+<td><p>表明该内存用于PCIe相关模块，不影响内存分配，用于debug信息。
+J6B 不支持 PCIe功能，此属性仅作兼容保留。</p></td>
 </tr>
 <tr class="row-even"><td><p>HB_MEM_USAGE_HW_YNR</p></td>
-<td><p>表明该内存用于YNR相关模块，不影响内存分配，用于debug信息</p></td>
+<td><p>表明该内存用于YNR相关模块，不影响内存分配，用于debug信息。
+J6B 不支持 YNR功能，此属性仅作兼容保留。</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_HW_MASK</p></td>
 <td><p>用于获取硬件相关属性的掩码，该掩码下的属性互斥，从上到下优先</p>
@@ -4268,7 +4076,7 @@ size,</p>
 <tr class="row-even"><td><p>HB_MEM_USAGE_PRIV_HEAP_RESERVERD</p>
 <p>/HB_MEM_USAGE_PRIV_HEAP_RESERVED</p>
 </td>
-<td><p>指定从Carveoutheap分配内存，第一个是原始定义(兼容客户已使用的枚举)，</p>
+<td><p>指定从Carveout heap分配内存，第一个是原始定义(兼容客户已使用的枚举)，</p>
 <p>第二个是最新定义，建议使用第二个</p>
 </td>
 </tr>
@@ -4451,6 +4259,12 @@ size,</p>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="id23">
+<h2 id="id23"><span class="section-number">1.5.7. </span>注意点<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>BPU需要指定从carveout heap或者cma heap上分配内存，在调用libhbmem的内存申请接口时，flags的入参中需要添加HB_MEM_USAGE_PRIV_HEAP_RESERVERD。</p></li>
+</ol>
 </section>
 </section>
 

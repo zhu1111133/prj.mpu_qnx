@@ -1,0 +1,126 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.iperf3/0.0.2.00417T202407041502L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "lXbuv4mC6P3noACVU2sYqnAdsUX5OrCtcDNK1ZoxjNt4oLClSZB5OeXtH5QaJYevq3lkgsSe0lFCRen/aNUl6Q==",
+      "size": "1237"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.iperf3/0.0.2.00417T202407041502L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "/wrZt0iqqc9haXkx9gn2xcdilty0NkujdUwTIyJHyhTJjIH+NA9XtEuLvr17rxlZoXI61UaabW1mAeon5KFM4w==",
+      "size": "474"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/iperf3.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "77840",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "9rO6Bi0LyjkrqgXN+FtIfu5jMaoRMA17K+y+pUW1MG5XMo/FDQKbuBD3hXiIikhlH3vMvvyTrcrY4E41w7HZvw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/iperf3",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "40632",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "bTtWEEhkfOyonChZgAQUnNokwPkEwuW6zvgI+F0iv83YpHzFWnKvgQK0MiCSRq9y5wWDyETIunnZQobcemRdPQ==",
+      "buildID": "83fcec5b48220b42a2e7a7ad103d518e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/iperf3.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "183440",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "nYN7AjwHZfcZfevMwgYMCByOm8q5cXkr4/mbOBXQM4eIE5aiEHM6F1rOW/eYuv9geQ4XXvM+e7BEZMXXrfsq0A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/iperf3",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "59792",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "s0bbwNe/kc/36OhMwjmr+TXjrIS+tKT9taZ+qvhmbqFOmisZDOR0ugAf1s2jeZ+7MiQYgkoIc9OdkUDitMk7Rg==",
+      "buildID": "375fb33ed04635d465d307d34cd7763b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libiperf.so.0.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "634584",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZskkT9iloF9kfH4vMjDtEsZybiKgd3I5iXauL26ZvXQ3a5FzPb7Pk4UhJLUhGLGSkYdY0SutFr/ZI9tCoQFTiQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libiperf.so.0",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "215128",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UPGfzYKOFEz5yoSumclSaul+uyc8yK8e4sDq31yf7yZ0vSqGLogFXL/z+moE1CNYcQ+TEgoDZCLMoP5hHGuyuw==",
+      "buildID": "48fdcf0f0c755be94c0d97114eca0ee0",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libiperf.so.0.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "736064",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Pm3zNNaqDJM3fjjdlRBY8lENrwxKa3nsiTJpr08thOFJ+rstTaOvXu42YTUUDxdo4h3Nivp42eaW0rUZXvdwXw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libiperf.so.0",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "227344",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "cDnJvhpC6Y6M13MqMKaXdTjCt4DZzIFPgAPLsYVx0w/2sUjZ1uG/89IR0RbU/e/hVzEXKhAKBIe4oovK7tkMpQ==",
+      "buildID": "b367f08cf5457d4fd4303be9326fc0c2",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/iperf_api.h",
+      "size": "23717",
+      "digestSHA512": "RLpJGfWDV6tkW5q1XkJXb5JiUx6Ta/rBNN1bxMvdNo3FEgbj2kiCK0S+qzNoNAB8PFdC0T2NoQFHWzdYl8Xp1Q==",
+      "runtime": "false"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.iperf3/0.0.2.00417T202407041502L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6560",
+      "digestSHA512": "NAIlwyDKKOeD1wZr+sjwVsU0a+wUjFrsgvzRzWmMjpufrIGkxAp9s9FvJhx7QHm1tooDYcq4kSqRmrj2o+HtzQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libiperf.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "13",
+      "linkto": "libiperf.so.0",
+      "digestSHA512": "sBN9Dzylo7IvcAAWcO6opvyg5dwHlU8EMwyoO4fbp1SHZJYSS8L+bg7r+HLTLwDHXmppTWDHTiMgWqkUmz8oGQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libiperf.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "13",
+      "linkto": "libiperf.so.0",
+      "digestSHA512": "sBN9Dzylo7IvcAAWcO6opvyg5dwHlU8EMwyoO4fbp1SHZJYSS8L+bg7r+HLTLwDHXmppTWDHTiMgWqkUmz8oGQ=="
+    }
+  ]
+}

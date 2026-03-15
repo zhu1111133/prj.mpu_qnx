@@ -43,11 +43,17 @@ enum stl_register_status {
     STL_REGISTER_NOT_OK
 };
 
+enum stl_period_wakeup_flag {
+    STL_PERIOD_WAKEUP = 1,
+    STL_PERIOD_NOT_WAKEUP
+};
+
 struct fusalib_driver_period_permit {
     uint32_t all_period_permit;
     uint32_t period_time;
     uint16_t module_id;
     uint16_t module_permit;
+    enum stl_period_wakeup_flag flag;
 };
 struct fusa_lib_driver_q {
     osal_waitqueue_t stl_ops_queue;

@@ -456,11 +456,13 @@ int32_t vpu_free_physical_memory(
 int32_t vpu_reserved_work_buffer_init(const struct platform_device *pdev, hb_vpu_dev_t *dev)
 {
 	int32_t ret = 0;
-	uint64_t i, tmp_offset = 0;
+	uint64_t i, vpu_instance_limit, tmp_offset = 0;
 
 	hb_vpu_drv_buffer_t *vbwork = &dev->codec_mem_reserved3;
 	(void)memset((void *)vbwork, 0x00, sizeof(*vbwork));
-	vbwork->size = (uint32_t)SIZE_WORK;
+	// vbwork->size = (uint32_t)SIZE_WORK;
+	vpu_instance_limit = (uint64_t)dev->instance_limit;
+	vbwork->size = (uint32_t)(vpu_instance_limit*(WAVE521DEC_WORKBUF_SIZE+WAVE521ENC_WORKBUF_SIZE));
 	vbwork->flags = (VPU_ION_TYPE << VPU_ION_TYPE_BIT_OFFSET) | 0U;
 	ret = vpu_alloc_dma_buffer(dev, vbwork);
 	if (ret != 0) {
@@ -477,7 +479,7 @@ int32_t vpu_reserved_work_buffer_init(const struct platform_device *pdev, hb_vpu
 		return ret;
 	}
 
-	for (i = 0; i < MAX_NUM_VPU_INSTANCE; i++) {
+	for (i = 0; i < vpu_instance_limit; i++) {
 		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		tmp_offset = (uint64_t)i * (uint64_t)WAVE521DEC_WORKBUF_SIZE;
 		dev->dec_work_memory[i].base = vbwork->base + tmp_offset;
@@ -488,9 +490,9 @@ int32_t vpu_reserved_work_buffer_init(const struct platform_device *pdev, hb_vpu
 		// VPU_INFO_DEV(&pdev->dev, "Reserverd Codec Dec MEM[%02d] phys 0x%llx, iova 0x%llx, size %d\n",
 		// 	i, dev->dec_work_memory[i].phys_addr, dev->dec_work_memory[i].iova, dev->dec_work_memory[i].size);
 	}
-	for (i = 0; i < MAX_NUM_VPU_INSTANCE; i++) {
+	for (i = 0; i < vpu_instance_limit; i++) {
 		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		tmp_offset = (uint64_t)MAX_NUM_VPU_INSTANCE * (uint64_t)WAVE521DEC_WORKBUF_SIZE + (uint64_t)i * (uint64_t)WAVE521ENC_WORKBUF_SIZE;
+		tmp_offset = (uint64_t)vpu_instance_limit * (uint64_t)WAVE521DEC_WORKBUF_SIZE + (uint64_t)i * (uint64_t)WAVE521ENC_WORKBUF_SIZE;
 		dev->enc_work_memory[i].base = vbwork->base + tmp_offset;
 		dev->enc_work_memory[i].phys_addr = vbwork->phys_addr + tmp_offset;
 		dev->enc_work_memory[i].iova = vbwork->iova + tmp_offset;
@@ -615,10 +617,10 @@ int32_t vpu_init_system_device(const struct platform_device *pdev,
 {
 	int32_t err;
 
-	snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", VPU_DEV_NAME);
+	(void)snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", VPU_DEV_NAME);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	if (dev->hw_idx > 0) {
-		snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", VPU_DEV_NAME, dev->hw_idx);
+		(void)snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", VPU_DEV_NAME, dev->hw_idx);
 	}
 #endif
 

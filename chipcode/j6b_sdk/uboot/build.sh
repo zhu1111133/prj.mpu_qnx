@@ -11,20 +11,8 @@ function selecte_config
 {
 	export UBOOT_DEFCONFIG="hobot_${HR_TARGET_PROJECT}_defconfig"
 
-	if [ "$HR_BASE_BOARD_TYPE" = "mpc4" ]
-	then
-		export UBOOT_DEFCONFIG="hobot_${HR_TARGET_PROJECT}_${HR_BASE_BOARD_TYPE}_defconfig"
-	else
-		export UBOOT_DEFCONFIG="hobot_${HR_TARGET_PROJECT}_defconfig"
-	fi
-
 	if [ "${HR_TARGET_MODE}" == "release" ]; then
-		if [ "$HR_BASE_BOARD_TYPE" = "mpc4" ]
-		then
-			cat ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_${HR_BASE_BOARD_TYPE}_defconfig > ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_rel_tmp_defconfig
-		else
-			cat ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_defconfig > ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_rel_tmp_defconfig
-		fi
+		cat ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_defconfig > ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_rel_tmp_defconfig
 		cat ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_rel_defconfig >> ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_rel_tmp_defconfig
 		export UBOOT_DEFCONFIG="hobot_${HR_TARGET_PROJECT}_rel_tmp_defconfig"
 	fi

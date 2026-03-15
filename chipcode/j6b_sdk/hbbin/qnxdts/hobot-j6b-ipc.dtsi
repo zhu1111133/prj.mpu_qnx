@@ -163,13 +163,13 @@
 			status = "okay";
 			compatible = "hobot,hobot-ipc";
 			mbox-names = "mbox-chan";
-			mboxes = <&mailbox0 5 21 5>;
+			mboxes = <&mailbox0 5 21 22>;
 			instance = <5>;
-			data_local_addr = /bits/ 64 <IPC_INS5_DATA_LOCAL>;
-			data_remote_addr = /bits/ 64 <IPC_INS5_DATA_REMOTE>;
+			data_local_addr = /bits/ 64 <IPC_DEF_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_DEF_DATA_REMOTE>;
 			data_size = <IPC_SINGLE_DATA_SIZE>;
-			ctrl_local_addr = /bits/ 64 <IPC_INS5_CTRL_LOCAL>;//move to ddr memory
-			ctrl_remote_addr = /bits/ 64 <IPC_INS5_CTRL_REMOTE>;//move to ddr memory
+			ctrl_local_addr = /bits/ 64 <IPC_DEF_CTRL_LOCAL>;//move to ddr memory
+			ctrl_remote_addr = /bits/ 64 <IPC_DEF_CTRL_REMOTE>;//move to ddr memory
 			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
 		};
 		/*Used by testcase*/
@@ -177,13 +177,13 @@
 			status = "okay";
 			compatible = "hobot,hobot-ipc";
 			mbox-names = "mbox-chan";
-			mboxes = <&mailbox0 6 22 6>;
+			mboxes = <&mailbox0 6 22 21>;
 			instance = <6>;
-			data_local_addr = /bits/ 64 <IPC_INS6_DATA_LOCAL>;
-			data_remote_addr = /bits/ 64 <IPC_INS6_DATA_REMOTE>;
+			data_local_addr = /bits/ 64 <IPC_DEF_DATA_REMOTE>;
+			data_remote_addr = /bits/ 64 <IPC_DEF_DATA_LOCAL>;
 			data_size = <IPC_SINGLE_DATA_SIZE>;
-			ctrl_local_addr = /bits/ 64 <IPC_INS6_CTRL_LOCAL>;//move to ddr memory
-			ctrl_remote_addr = /bits/ 64 <IPC_INS6_CTRL_REMOTE>;//move to ddr memory
+			ctrl_local_addr = /bits/ 64 <IPC_DEF_CTRL_REMOTE>;//move to ddr memory
+			ctrl_remote_addr = /bits/ 64 <IPC_DEF_CTRL_LOCAL>;//move to ddr memory
 			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
 		};
 		/*Not used, User can apply for it*/

@@ -66,11 +66,13 @@ static int sd_parse_cid( sdio_dev_t * const dev, sdio_cid_t *cid, uint32_t * con
 	cid->psn	= sdio_extract_bits( rsp, 128, 24, 32 );
 	cid->prv	= sdio_extract_bits( rsp, 128, 56, 8 );
 	cid->month	= sdio_extract_bits( rsp, 128, 8, 4 );
-	cid->year	= sdio_extract_bits( rsp, 128, 12, 8 ) + 2000;
+	cid->year	= sdio_extract_bits( rsp, 128, 12, 8 ) + 2000U;
 
 	return( EOK );
 }
 
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 static int sd_parse_csd( sdio_dev_t *dev, sdio_csd_t *csd, uint32_t * const rsp )
 {
 	uint32_t				blksz;
@@ -100,15 +102,15 @@ static int sd_parse_csd( sdio_dev_t *dev, sdio_csd_t *csd, uint32_t * const rsp 
 			csd->vdd_w_curr_min	= (uint8_t)sdio_extract_bits( rsp, 128, 53, 3 );
 			csd->vdd_w_curr_max	= (uint8_t)sdio_extract_bits( rsp, 128, 50, 3 );
 			csd->c_size_mult	= (uint8_t)sdio_extract_bits( rsp, 128, 47, 3 );
-			blksz				= 1 << csd->read_bl_len;
-			csize				= csd->c_size + 1;
-			csizem				= 1 << ( csd->c_size_mult + 2 );
+			blksz				= (uint32_t)1U << csd->read_bl_len;
+			csize				= csd->c_size + 1U;
+			csizem				= (uint32_t)1U << ( csd->c_size_mult + 2U );
 			break;
 
 		case CSD_STRUCT_VER_20:			// High Capacity / Extended Capacity
 			csd->c_size			= sdio_extract_bits( rsp, 128, 48, 22 );
 			blksz				= SDIO_DFLT_BLKSZ;
-			csize				= csd->c_size + 1;
+			csize				= csd->c_size + 1U;
 			csizem				= 1024;
 			dev->caps			|= DEV_CAP_HC;
 			break;
@@ -122,7 +124,7 @@ static int sd_parse_csd( sdio_dev_t *dev, sdio_csd_t *csd, uint32_t * const rsp 
 			}
 #endif
 			blksz				= SDIO_DFLT_BLKSZ;
-			csize				= csd->c_size + 1;
+			csize				= csd->c_size + 1U;
 			csizem				= 1024;
 			dev->caps			|= DEV_CAP_HC | DEV_CAP_UC;
 			break;
@@ -144,16 +146,16 @@ static int sd_parse_csd( sdio_dev_t *dev, sdio_csd_t *csd, uint32_t * const rsp 
 //	csd->file_format		= (uint8_t)sdio_extract_bits( rsp, 128, 10, 2 );
 
 		// force to 512 byte block
-	if( ( blksz > SDIO_DFLT_BLKSZ ) && ( ( blksz % SDIO_DFLT_BLKSZ ) == 0 ) ) {
+	if( ( blksz > SDIO_DFLT_BLKSZ ) && ( ( blksz % SDIO_DFLT_BLKSZ ) == 0U ) ) {
 		csize = csize * ( blksz / SDIO_DFLT_BLKSZ );
 		blksz = SDIO_DFLT_BLKSZ;
 	}
 
 	csd->blksz		= blksz;
-	csd->sectors	= csize * csizem;
+	csd->sectors	= (unsigned long)csize * (unsigned long)csizem;
 
-	csd->dtr_max	= sd_tran_speed_fu[csd->tran_speed & 0x7] *
-						sd_tran_speed_mf[(csd->tran_speed >> 3 ) & 0xf];
+	csd->dtr_max	= sd_tran_speed_fu[csd->tran_speed & 0x7U] *
+						sd_tran_speed_mf[(csd->tran_speed >> 3 ) & 0xfU];
 
 	return( EOK );
 }
@@ -189,7 +191,7 @@ static int sd_rw_extr( sdio_dev_t * const dev, const int dir, const int mio, con
 {
 	sdio_cmd_t		*cmd;
 	int				cc;
-	int				arg;
+	unsigned int	arg;
 	uint8_t			*ebuf;
 	int				status;
 	sdio_sge_t		sge;
@@ -199,6 +201,7 @@ static int sd_rw_extr( sdio_dev_t * const dev, const int dir, const int mio, con
 		return( ENOMEM );
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ebuf = sdio_alloc( SD_EXTR_SIZE );
 	if( ebuf == NULL ) {
 		sdio_free_cmd( cmd );
@@ -207,7 +210,7 @@ static int sd_rw_extr( sdio_dev_t * const dev, const int dir, const int mio, con
 
 	memset( ebuf, 0, SD_EXTR_SIZE );
 
-	cc = ( dir & SCF_DIR_OUT ) ? SD_WRITE_EXTR_SINGLE : SD_READ_EXTR_SINGLE;
+	cc = (( (unsigned int)dir & SCF_DIR_OUT ) != 0U) ? SD_WRITE_EXTR_SINGLE : SD_READ_EXTR_SINGLE;
 
 #if 0
 [31]MIO 0:Memory, 1:I/O
@@ -217,31 +220,33 @@ static int sd_rw_extr( sdio_dev_t * const dev, const int dir, const int mio, con
 [8:0] LEN/MASK mw=1 8bits, mw=0 9bits
 #endif
 
-	arg = SD_EXTR_MIO( mio );
-	arg |= SD_EXTR_FNO( fno );
-	arg |= ( SD_EXTR_MWM( mw ) );
-	arg |= ( SD_EXTR_ADDR( addr ) );
-	arg |= ( SD_EXTR_LEN_MSK( len_msk, mw ) );
+	arg = (unsigned int)SD_EXTR_MIO( (unsigned int)mio );
+	arg |= (unsigned int)SD_EXTR_FNO( (unsigned int)fno );
+	arg |= (unsigned int)( SD_EXTR_MWM( (unsigned int)mw ) );
+	arg |= (unsigned int)( SD_EXTR_ADDR( addr ) );
+	arg |= ( SD_EXTR_LEN_MSK( (unsigned int)len_msk, mw != 0 ) );
 
-	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1, cc, arg );
+	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1, (unsigned int)cc, arg );
 	sge.sg_count	= SD_EXTR_SIZE;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 	sge.sg_address	= SDIO_DATA_PTR_P( ebuf );
-	sdio_setup_cmd_io( cmd, dir, 1, SD_EXTR_SIZE, &sge, 1, NULL );
+	sdio_setup_cmd_io( cmd, (unsigned int)dir, 1, SD_EXTR_SIZE, &sge, 1, NULL );
 
-	if( ( dir & SCF_DIR_OUT ) ) {
-		memcpy( ebuf, extr, mw ? 1 : len_msk );
+	if( ( (unsigned int)dir & SCF_DIR_OUT ) != 0U ) {
+		memcpy( ebuf, extr, (mw != 0) ? (size_t)1 : (size_t)len_msk );
 	}
 
 	status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT, 0 );
 	if( status == EOK ) {
-		if( ( dir & SCF_DIR_IN ) ) {
-			memcpy( extr, ebuf, mw ? 1 : len_msk );
+		if( ( (unsigned int)dir & SCF_DIR_IN ) != 0U ) {
+			memcpy( extr, ebuf, (mw != 0) ? (size_t)1 : (size_t)len_msk );
 		}
 	}
 	else {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 0, 0, "%s: Error %s %s extention register (%d) - fno %d, addr 0x%x, %s 0x%x",
-			__FUNCTION__,  ( dir & SCF_DIR_OUT ) ? "writting" : "reading", mio ? "io" : "memory", status, fno, addr,
-			mw ? "mask" : "len", len_msk );
+			__FUNCTION__,  (( (unsigned int)dir & SCF_DIR_OUT ) != 0U) ? "writting" : "reading", (mio != 0) ? "io" : "memory", status, fno, addr,
+			(mw != 0) ? "mask" : "len", len_msk );
 
 	}
 
@@ -254,14 +259,18 @@ static int sd_rw_extr( sdio_dev_t * const dev, const int dir, const int mio, con
 
 static int sd_extr_wr( sdio_dev_t * const dev, const uint32_t rsa, const uint32_t reg, uint8_t wval )
 {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	return( sd_rw_extr( dev, SCF_DIR_OUT, SD_EXTR_MEM, SD_FCN_EXT_FNO( rsa ), 0, SD_FCN_EXT_SADDR( rsa ) + reg, 1, &wval ) );
 }
 
 static int sd_extr_rd( sdio_dev_t * const dev, const uint32_t rsa, const uint32_t reg, uint8_t * const rval )
 {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	return( sd_rw_extr( dev, SCF_DIR_IN, SD_EXTR_MEM, SD_FCN_EXT_FNO( rsa ), 0, SD_FCN_EXT_SADDR( rsa ) + reg, 1, rval ) );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int sdio_send_relative_addr( sdio_hc_t *hc, uint32_t *rca )
 {
 	sdio_dev_t	*dev;
@@ -286,12 +295,12 @@ static int sdio_send_relative_addr( sdio_hc_t *hc, uint32_t *rca )
 		}
 
 		*rca = cmd->rsp[0] >> 16;
-		if( *rca != 0 ) {							// wait for non-zero RCA
+		if( *rca != 0U ) {							// wait for non-zero RCA
 			break;
 		}
 	} while( retries-- );
 
-	if( *rca == 0 ) {								// validate RCA
+	if( *rca == 0U ) {								// validate RCA
 		status = EIO;
 	}
 
@@ -331,7 +340,7 @@ int sd_pwroff_notify( sdio_dev_t * const dev, const int op, int timeout )
 		delay( 1 );
 	}
 
-	if( !timeout ) {
+	if( timeout == 0 ) {
 		status = ETIMEDOUT;
 	}
 
@@ -368,7 +377,7 @@ int sd_cache( sdio_dev_t *dev, const int op, uint32_t timeout )
 				for( timeout = 1000; timeout; timeout-- ) {
 					status = sd_extr_rd( dev, dev->perf_enh_fcn_rsa, PERF_ENH_CACHE_FLUSH, &rval );
 					if( status == EOK ) {
-						if( ( rval & PERF_ENH_CACHE_FLUSH_START ) == 0 ) {
+						if( ( rval & (uint8_t)PERF_ENH_CACHE_FLUSH_START ) == 0U ) {
 							status = EOK;
 							break;
 						}
@@ -376,7 +385,7 @@ int sd_cache( sdio_dev_t *dev, const int op, uint32_t timeout )
 					}
 				}
 
-				if( !timeout ) {
+				if( timeout == 0U ) {
 					status = ETIMEDOUT;
 				}
 			}
@@ -393,6 +402,8 @@ int sd_cache( sdio_dev_t *dev, const int op, uint32_t timeout )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int sd_voltage_switch( sdio_hc_t *hc )
 {
 	sdio_dev_t		*dev;
@@ -412,6 +423,7 @@ static int sd_voltage_switch( sdio_hc_t *hc )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
 int sd_switch( sdio_dev_t * const dev, const int mode, const int grp, const uint8_t val, uint8_t * const switch_status )
 {
 	sdio_cmd_t		*cmd;
@@ -426,18 +438,20 @@ int sd_switch( sdio_dev_t * const dev, const int mode, const int grp, const uint
 		return( ENOMEM );
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	sbuf = sdio_alloc( SD_SF_STATUS_SIZE );
 	if( sbuf == NULL ) {
 		sdio_free_cmd( cmd );
 		return( ENOMEM );
 	}
 
-	arg = ( mode << 31 ) | 0x00ffffffU;
-	arg &= ~( 0xf << ( grp * 4 ) );
-	arg |= ( val << ( grp * 4 ) );
+	arg = ( (unsigned int)mode << 31 ) | 0x00ffffffU;
+	arg &= ~( (uint32_t)0xfU << ( (unsigned int)grp * 4U ) );
+	arg |= ( (uint32_t)val << ( (unsigned int)grp * 4U ) );
 
 	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1, SD_SWITCH_FUNC, arg );
 	sge.sg_count = SD_SF_STATUS_SIZE;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 	sge.sg_address = SDIO_DATA_PTR_P( sbuf );
 	sdio_setup_cmd_io( cmd, SCF_DIR_IN, 1, SD_SF_STATUS_SIZE, &sge, 1, NULL );
 
@@ -447,13 +461,14 @@ int sd_switch( sdio_dev_t * const dev, const int mode, const int grp, const uint
 
 		if( mode == SD_SF_MODE_SET ) {
 				// check function busy status
-			sw_status = switch_status[29 - ( grp * 2 )] | ( switch_status[28 - ( grp * 2 )] << 8 );
-			if( sw_status & ( 1 << val ) ) {
+			sw_status = (uint16_t)switch_status[29 - ( grp * 2 )] | ( (uint16_t)switch_status[28 - ( grp * 2 )] << 8 );
+			if( sw_status & ( (uint16_t)1U << val ) ) {
 				status = EBUSY;
 			}
 		}
 	}
 	else {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 0, 0, "%s: Error Switching %d", __FUNCTION__, status );
 	}
 
@@ -463,10 +478,12 @@ int sd_switch( sdio_dev_t * const dev, const int mode, const int grp, const uint
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 int sd_app_cmd( sdio_dev_t * const dev )
 {
 	sdio_cmd_t		*cmd;
-	int				ctype;
+	unsigned int	ctype;
 	int				status;
 
 	cmd = sdio_alloc_cmd( );
@@ -474,7 +491,7 @@ int sd_app_cmd( sdio_dev_t * const dev )
 		return( ENOMEM );
 	}
 
-	ctype = dev->rca ? SCF_CTYPE_BCR : SCF_CTYPE_BC;
+	ctype = (dev->rca != 0U) ? SCF_CTYPE_BCR : SCF_CTYPE_BC;
 
 	sdio_setup_cmd( cmd, ctype | SCF_RSP_R1, SD_APP_CMD, dev->rca << 16 );
 	status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT, 0 );
@@ -483,6 +500,8 @@ int sd_app_cmd( sdio_dev_t * const dev )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int sd_app_send_scr( sdio_dev_t * const dev, uint32_t * const scr )
 {
 	sdio_cmd_t		*cmd;
@@ -495,6 +514,7 @@ static int sd_app_send_scr( sdio_dev_t * const dev, uint32_t * const scr )
 		return( ENOMEM );
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	sbuf = sdio_alloc( SD_SCR_SIZE );
 	if( sbuf == NULL ) {
 		sdio_free_cmd( cmd );
@@ -502,8 +522,10 @@ static int sd_app_send_scr( sdio_dev_t * const dev, uint32_t * const scr )
 	}
 
 	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1 | SCF_APP_CMD, SD_AC_SEND_SCR, 0 );
-	sge.sg_count = SD_SCR_SIZE;
+	sge.sg_count = (uint32_t)SD_SCR_SIZE;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 	sge.sg_address = SDIO_DATA_PTR_P( sbuf );
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	sdio_setup_cmd_io( cmd, SCF_DIR_IN, 1, SD_SCR_SIZE, &sge, 1, NULL );
 	status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT, 0 );
 	if( status == EOK ) {
@@ -516,6 +538,8 @@ static int sd_app_send_scr( sdio_dev_t * const dev, uint32_t * const scr )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int sd_app_sd_status( sdio_dev_t * const dev, uint32_t * const sds )
 {
 	sdio_cmd_t		*cmd;
@@ -528,6 +552,7 @@ static int sd_app_sd_status( sdio_dev_t * const dev, uint32_t * const sds )
 		return( ENOMEM );
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	sbuf = sdio_alloc( SD_STATUS_SIZE );
 	if( sbuf == NULL ) {
 		sdio_free_cmd( cmd );
@@ -536,6 +561,7 @@ static int sd_app_sd_status( sdio_dev_t * const dev, uint32_t * const sds )
 
 	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1 | SCF_APP_CMD, SD_AC_SD_STATUS, 0 );
 	sge.sg_count = SD_STATUS_SIZE;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 	sge.sg_address = SDIO_DATA_PTR_P( sbuf );
 	sdio_setup_cmd_io( cmd, SCF_DIR_IN, 1, SD_STATUS_SIZE, &sge, 1, NULL );
 	status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT, 0 );
@@ -557,7 +583,7 @@ static uint64_t sd_erase_grp_size( sdio_dev_t * const dev )
 		erase_grp_size = 512;
 	}
 	else {
-		erase_grp_size = ( dev->csd.sector_size + 1 ) * ( 1 << dev->csd.write_bl_len );
+		erase_grp_size = ( (uint64_t)(dev->csd.sector_size) + 1U ) * ( 1U << dev->csd.write_bl_len );
 	}
 
 	return( erase_grp_size );
@@ -568,10 +594,10 @@ uint64_t sd_erase_timeout( sdio_dev_t * const dev, const uint32_t etype, const u
 	uint64_t		timeout;
 
 	if( dev->sds.erase_timeout ) {
-		timeout = ( dev->sds.erase_timeout * nlba ) + dev->sds.erase_offset;
+		timeout = ( (uint64_t)(dev->sds.erase_timeout) * nlba ) + dev->sds.erase_offset;
 	}
 	else {
-		timeout = SD_ERASE_TIMEOUT * nlba;
+		timeout = (uint64_t)SD_ERASE_TIMEOUT * nlba;
 	}
 
 	return( timeout );
@@ -592,8 +618,8 @@ int sd_erase( sdio_dev_t * const dev, const uint32_t flgs, uint64_t lba, uint32_
 	}
 
 	while( nlba ) {
-		addr = ( dev->caps & DEV_CAP_HC ) ? lba : ( lba * dev->csd.blksz );
-		sdio_setup_cmd( cmd, SCF_CTYPE_AC | SCF_RSP_R1, SD_ERASE_WR_BLK_START, addr );
+		addr = (( dev->caps & DEV_CAP_HC ) != 0U) ? lba : ( lba * dev->csd.blksz );
+		sdio_setup_cmd( cmd, SCF_CTYPE_AC | SCF_RSP_R1, SD_ERASE_WR_BLK_START, (unsigned int)addr );
 		status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT, 0 );
 		if( status != EOK ) {
 			break;
@@ -604,15 +630,15 @@ int sd_erase( sdio_dev_t * const dev, const uint32_t flgs, uint64_t lba, uint32_
 		nlba	-= nlba;
 		lba--;
 
-		addr = ( dev->caps & DEV_CAP_HC ) ? lba : ( lba * dev->csd.blksz );
-		sdio_setup_cmd( cmd, SCF_CTYPE_AC | SCF_RSP_R1, SD_ERASE_WR_BLK_END, addr );
+		addr = (( dev->caps & DEV_CAP_HC ) != 0U) ? lba : ( lba * dev->csd.blksz );
+		sdio_setup_cmd( cmd, SCF_CTYPE_AC | SCF_RSP_R1, SD_ERASE_WR_BLK_END, (unsigned int)addr );
 		status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT, 0 );
 		if( status != EOK ) {
 			break;
 		}
 
 		sdio_setup_cmd( cmd, SCF_CTYPE_AC | SCF_RSP_R1B | SCF_WAIT_DRDY, SD_ERASE, flgs );
-		status = _sdio_send_cmd( dev, cmd, NULL, timeout, 0 );
+		status = _sdio_send_cmd( dev, cmd, NULL, (uint32_t)timeout, 0 );
 		if( status != EOK ) {
 			break;
 		}
@@ -623,6 +649,9 @@ int sd_erase( sdio_dev_t * const dev, const uint32_t flgs, uint64_t lba, uint32_
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 int sd_send_if_cond( sdio_hc_t *hc, const uint32_t vhs )
 {
 	sdio_dev_t		*dev;
@@ -639,7 +668,7 @@ int sd_send_if_cond( sdio_hc_t *hc, const uint32_t vhs )
 	sdio_setup_cmd( cmd, SCF_CTYPE_BCR | SCF_RSP_R7, SD_SEND_IF_COND, ( vhs << 8 ) | SD_SIC_TEST_PATTERN );
 	status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT, 0 );
 	if( status == EOK ) {
-		if( ( cmd->rsp[0] & 0xff ) != SD_SIC_TEST_PATTERN ) {
+		if( ( cmd->rsp[0] & 0xffU ) != SD_SIC_TEST_PATTERN ) {
 			status = EIO;
 		}
 	}
@@ -657,6 +686,8 @@ int sd_send_if_cond( sdio_hc_t *hc, const uint32_t vhs )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int sd_app_send_op_cond( sdio_hc_t *hc, const uint32_t ocr, uint32_t *rocr )
 {
 	sdio_dev_t		*dev;
@@ -680,7 +711,7 @@ static int sd_app_send_op_cond( sdio_hc_t *hc, const uint32_t ocr, uint32_t *roc
 			break;
 		}
 
-		if( !ocr ) {
+		if( ocr == 0U ) {
 			break;
 		}
 
@@ -692,22 +723,25 @@ static int sd_app_send_op_cond( sdio_hc_t *hc, const uint32_t ocr, uint32_t *roc
 	}
 
 	if( hc->cfg.verbosity > 3 ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, hc->cfg.verbosity, 0, "%s: retries %d, rsp0 0x%x", __FUNCTION__, OCR_BUSY_RETRIES - retry, cmd->rsp[0] );
 	}
 
-	if( rocr ) {
+	if( rocr != NULL ) {
 		*rocr = cmd->rsp[0];
 	}
 
 	sdio_free_cmd( cmd );
 
-	if( !retry ) {
+	if( retry == 0 ) {
 		status = ETIMEDOUT;
 	}
 
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int sd_read_switch( sdio_dev_t *dev )
 {
 	sdio_hc_t			*hc;
@@ -718,7 +752,7 @@ static int sd_read_switch( sdio_dev_t *dev )
 	hc		= dev->hc;
 	swcaps	= &dev->swcaps;
 
-	if( !( dev->csd.ccc & CCC_SWITCH ) ) {
+	if( ( dev->csd.ccc & CCC_SWITCH ) == 0U ) {
 		return( EOK );
 	}
 
@@ -727,7 +761,7 @@ static int sd_read_switch( sdio_dev_t *dev )
 		return( status );
 	}
 
-	if( ( ss[13] & 0x2 ) ) {
+	if( ( ss[13] & 0x2U ) ) {
 		swcaps->dtr_max_hs	= 50000000;
 
 		if( ( hc->caps & HC_CAP_HS ) ) {
@@ -736,9 +770,9 @@ static int sd_read_switch( sdio_dev_t *dev )
 	}
 
 	if( dev->scr.sd_spec3 ) {
-		swcaps->bus_mode = ss[13] & SD_BUS_MODE_MSK;
-		swcaps->drv_type = ss[9] & SD_DRV_TYPE_MSK;
-		swcaps->curr_limit = ss[7] & SD_CURR_LIMIT_MSK;
+		swcaps->bus_mode = (unsigned int)ss[13] & SD_BUS_MODE_MSK;
+		swcaps->drv_type = (unsigned int)ss[9] & SD_DRV_TYPE_MSK;
+		swcaps->curr_limit = (unsigned int)ss[7] & SD_CURR_LIMIT_MSK;
 
 		if( ( swcaps->bus_mode & SD_BUS_MODE_UHS ) ) {
 			dev->caps |= DEV_CAP_UHS;
@@ -747,13 +781,14 @@ static int sd_read_switch( sdio_dev_t *dev )
 
 	swcaps->cmd_sys = ss[11];
 
-	if( ( ss[11] & SD_CMD_SYS_EC ) || ( ss[11] & SD_CMD_SYS_ASSD ) ) {
+	if( (( ss[11] & SD_CMD_SYS_EC ) != 0U) || (( ss[11] & SD_CMD_SYS_ASSD ) != 0U) ) {
 		dev->caps |= DEV_CAP_ASSD;
 	}
 
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
 static int sd_read_status( sdio_dev_t *dev )
 {
 	int				idx;
@@ -765,7 +800,7 @@ static int sd_read_status( sdio_dev_t *dev )
 	uint32_t		sds[SD_STATUS_SIZE / 4];
 
 
-	if( !( dev->csd.ccc & CCC_APP_SPEC ) ) {
+	if( ( dev->csd.ccc & CCC_APP_SPEC ) == 0U ) {
 		return( EOK );
 	}
 
@@ -779,14 +814,14 @@ static int sd_read_status( sdio_dev_t *dev )
 
 	au = sdio_extract_bits( sds, 512, 428, 4 );
 	if( au ) {
-		dev->sds.au_size = 1 << ( au + 4 );
+		dev->sds.au_size = (unsigned int)1U << ( au + 4U );
 
 		e_size			= sdio_extract_bits( sds, 512, 408, 16 );
 		e_offset		= sdio_extract_bits( sds, 512, 400, 2 );
 		e_timeout		= sdio_extract_bits( sds, 512, 402, 6 );
-		if( e_size && e_timeout ) {
-			dev->sds.erase_offset		= e_offset * 1000;
-			dev->sds.erase_timeout		= ( e_timeout * 1000 ) / e_size;
+		if( ( e_size != 0U ) && ( e_timeout != 0U ) ) {
+			dev->sds.erase_offset		= e_offset * 1000U;
+			dev->sds.erase_timeout		= ( e_timeout * 1000U ) / e_size;
 		}
 	}
 
@@ -802,6 +837,7 @@ static int sd_read_status( sdio_dev_t *dev )
 	return( status );
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 __attribute__((used))
 static int sd_parse_extended_fcn( sdio_dev_t *dev )
 {
@@ -813,21 +849,26 @@ static int sd_parse_extended_fcn( sdio_dev_t *dev )
 	uint8_t			efb[SD_FCN_PG_SZ * 2] = { 0 };	// 512 * 2
 
 	feh		= (sd_fcn_ext_hdr *)efb;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 	fext	= (sd_fcn_ext *)(feh + 1);
 
-	if( !( dev->scr.cmd_support & SCR_CMD48_49_SUP ) ) {
+	if( ( dev->scr.cmd_support & SCR_CMD48_49_SUP ) == 0U ) {
 		return( ENOTSUP );
 	}
 
 		// read general information page 0
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	if( ( status = sd_rw_extr( dev, SCF_DIR_IN, SD_EXTR_MEM, 0, 0, 0, SD_FCN_PG_SZ, efb ) ) ) {
 		return( status );
 	}
 
 		// read general information page 1 (optional no error check)
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	sd_rw_extr( dev, SCF_DIR_IN, SD_EXTR_MEM, 0, 0, SD_FCN_PG_SZ, SD_FCN_PG_SZ, efb +  SD_FCN_PG_SZ );
 
 	for( fcn = 1; fcn <= feh->number_extensions; fcn++ ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, dev->hc->cfg.verbosity, 0, "%s: fcn %d, sfc %d, fcc %d, fmc %d, fmn %s, pfc %d, fn %s, pne %d, nrs %d, rsa 0x%x, fno %d, saddr 0x%x",
 			__FUNCTION__, fcn, fext->sfc, fext->fcc, fext->fmc, fext->fmn, fext->pfc, fext->fn, fext->pne, fext->nrs,
 			fext->rsa[0], SD_FCN_EXT_FNO( fext->rsa[0] ), SD_FCN_EXT_SADDR( fext->rsa[0] ) );
@@ -851,12 +892,16 @@ static int sd_parse_extended_fcn( sdio_dev_t *dev )
 				}
 				break;
 			default:
+				//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 				break;
 		}
 		fext = (sd_fcn_ext *)&efb[fext->pne];
 
 			// range check
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		if( ( (uintptr_t)fext + sizeof( sd_fcn_ext ) ) > (uintptr_t)( efb + sizeof( efb ) ) ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, dev->hc->cfg.verbosity, 0, "%s: Range limit", __FUNCTION__ );
 			break;
 		}
@@ -865,6 +910,8 @@ static int sd_parse_extended_fcn( sdio_dev_t *dev )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int sd_switch_hs( sdio_dev_t * const dev )
 {
 	sdio_hc_t	*hc;
@@ -875,18 +922,21 @@ static int sd_switch_hs( sdio_dev_t * const dev )
 
 	status = sd_switch( dev, SD_SF_MODE_SET, SD_SF_GRP_BUS_SPD, 1, sw_status );
 	if( status == EOK ) {
-		if( ( sw_status[16] & 0xF ) != 0x1 ) {
+		if( ( sw_status[16] & 0xFU ) != 0x1U ) {
 			status = EIO;
 		}
 	}
 
 	if( status ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: Error Switching", __FUNCTION__ );
 	}
 
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int sd_app_set_bus_width( sdio_dev_t * const dev, const uint32_t width )
 {
 	sdio_cmd_t		*cmd;
@@ -904,6 +954,7 @@ static int sd_app_set_bus_width( sdio_dev_t * const dev, const uint32_t width )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
 static int sd_set_bus_width( sdio_dev_t * const dev, const uint32_t width )
 {
 	sdio_hc_t	*hc;
@@ -919,7 +970,7 @@ static int sd_set_bus_width( sdio_dev_t * const dev, const uint32_t width )
 			break;
 
 		case BUS_WIDTH_4:
-			if( ( hc->caps & HC_CAP_BW4 ) && ( dev->scr.sd_bus_widths & SCR_BUS_WIDTH_4 ) ) {
+			if( ( ( hc->caps & HC_CAP_BW4 ) != 0U ) && ( ( dev->scr.sd_bus_widths & SCR_BUS_WIDTH_4 ) != 0U ) ) {
 				bus_width = SD_BUS_WIDTH_4;
 			}
 			else {
@@ -940,12 +991,15 @@ static int sd_set_bus_width( sdio_dev_t * const dev, const uint32_t width )
 		}
 	}
 	else {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: Error Setting Bus Width %d", __FUNCTION__, width );
 	}
 
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int sd_set_drv_type( sdio_dev_t * const dev, const int bus_spd, uint32_t drv_type )
 {
 	sdio_hc_t	*hc;
@@ -958,21 +1012,21 @@ static int sd_set_drv_type( sdio_dev_t * const dev, const int bus_spd, uint32_t 
 
 	hc = dev->hc;
 
-	if( !HC_CAP_DRV_TYPES( hc->caps ) || !hc->entry.driver_strength ) {
+	if( (HC_CAP_DRV_TYPES( hc->caps ) == 0U) || (hc->entry.driver_strength == NULL) ) {
 		return( EOK );
 	}
 
-	idx			= ( bus_spd ) ? ( fls( bus_spd ) ) - 1 : 0;
+	idx			= ( bus_spd != 0 ) ? ( fls( bus_spd ) ) - 1 : 0;
 
-	if( idx >= SDIO_NELEMS( timing ) ) {
+	if( (unsigned int)idx >= SDIO_NELEMS( timing ) ) {
 		return( EINVAL );
 	}
 
-	drv_type		= hc->entry.driver_strength( hc, timing[idx], drv_type | SD_DRV_TYPE_B );
-	driver_strength	= fls( drv_type ) - 1;
-	status			= sd_switch( dev, SD_SF_MODE_SET, SD_SF_GRP_DRV_STR, driver_strength, sw_status );
+	drv_type		= (uint32_t)(hc->entry.driver_strength( hc, timing[idx], drv_type | SD_DRV_TYPE_B ));
+	driver_strength	= fls( (int)drv_type ) - 1;
+	status			= sd_switch( dev, SD_SF_MODE_SET, SD_SF_GRP_DRV_STR, (uint8_t)driver_strength, sw_status );
 	if( status == EOK ) {
-		if( ( sw_status[15] & 0xF ) == driver_strength ) {
+		if( ( (unsigned int)sw_status[15] & 0xFU ) == (unsigned int)driver_strength ) {
 			sdio_drv_type( hc, drv_type );
 		}
 		else {
@@ -981,12 +1035,14 @@ static int sd_set_drv_type( sdio_dev_t * const dev, const int bus_spd, uint32_t 
 	}
 
 	if( status ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: Error Switching drive strength %d", __FUNCTION__, driver_strength );
 	}
 
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
 static int sd_set_bus_speed_mode( sdio_dev_t * const dev, const int bus_spd )
 {
 	sdio_hc_t		*hc;
@@ -998,20 +1054,20 @@ static int sd_set_bus_speed_mode( sdio_dev_t * const dev, const int bus_spd )
 									TIMING_SDR104, TIMING_DDR50 };
 	uint8_t			sw_status[64] = { 0 };
 
-	if( !bus_spd ) {
+	if( bus_spd == 0) {
 		return( EOK );
 	}
 
 	hc	= dev->hc;
 	idx	= fls( bus_spd ) - 1;		// get index to fastest speed
 
-	if( idx >= SDIO_NELEMS( timing ) ) {
+	if( (unsigned int)idx >= SDIO_NELEMS( timing ) ) {
 		return( EINVAL );
 	}
 
-	status = sd_switch( dev, SD_SF_MODE_SET, SD_SF_GRP_BUS_SPD, idx, sw_status );
+	status = sd_switch( dev, SD_SF_MODE_SET, SD_SF_GRP_BUS_SPD, (uint8_t)idx, sw_status );
 	if( status == EOK ) {
-		if( ( sw_status[16] & 0xF ) == idx ) {
+		if( ( (unsigned int)sw_status[16] & 0xFU ) == (unsigned int)idx ) {
 			sdio_timing( hc, timing[idx] );
 			sdio_clock( hc, dtr[idx] );
 		}
@@ -1021,12 +1077,15 @@ static int sd_set_bus_speed_mode( sdio_dev_t * const dev, const int bus_spd )
 	}
 
 	if( status ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: Error Switching speed %d", __FUNCTION__, idx );
 	}
 
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int sd_set_current_limit( sdio_dev_t * const dev, const int bus_spd, int curr_limit )
 {
 	sdio_hc_t	*hc;
@@ -1038,26 +1097,32 @@ static int sd_set_current_limit( sdio_dev_t * const dev, const int bus_spd, int 
 	idx			= 0;
 
 		// reconcile hc and device current limits
-	curr_limit	= HC_CAP_CURRENT( hc->caps ) & curr_limit;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	curr_limit	= (HC_CAP_CURRENT( hc->caps ) & curr_limit);
 
-	if( curr_limit && ( bus_spd & ( SD_BUS_MODE_SDR50 | SD_BUS_MODE_SDR104 | SD_BUS_MODE_DDR50 ) ) ) {
+	if( (curr_limit != 0) && (( (unsigned int)bus_spd & ( SD_BUS_MODE_SDR50 | SD_BUS_MODE_SDR104 | SD_BUS_MODE_DDR50 ) ) != 0U) ) {
 		idx = fls( curr_limit ) - 1;	// get index to highest current
 	}
 
-	status = sd_switch( dev, SD_SF_MODE_SET, SD_SF_GRP_CUR_LMT, idx, sw_status );
+	status = sd_switch( dev, SD_SF_MODE_SET, SD_SF_GRP_CUR_LMT, (uint8_t)idx, sw_status );
 	if( status == EOK ) {
-		if( ( ( sw_status[15] >> 4 ) & 0x0F ) != idx ) {
+		if( ( ( (unsigned int)sw_status[15] >> 4 ) & 0x0FU ) != (unsigned int)idx ) {
 			status = EIO;
 		}
 	}
 
 	if( status ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: Error Switching speed %d, current %d", __FUNCTION__, bus_spd, idx );
 	}
 
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int sd_init_assd( sdio_dev_t *dev )
 {
 	sdio_hc_t			*hc;
@@ -1070,10 +1135,11 @@ static int sd_init_assd( sdio_dev_t *dev )
 	swcaps	= &dev->swcaps;
 
 		// get index to eC/ASSD
-	idx		= ffs( swcaps->cmd_sys & ( SD_CMD_SYS_EC | SD_CMD_SYS_ASSD ) ) - 1;
-	status	= sd_switch( dev, SD_SF_MODE_SET, SD_SF_GRP_CMD_EXT, idx, sw_status );
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	idx		= ffs( (swcaps->cmd_sys & ( SD_CMD_SYS_EC | SD_CMD_SYS_ASSD )) ) - 1;
+	status	= sd_switch( dev, SD_SF_MODE_SET, SD_SF_GRP_CMD_EXT, (uint8_t)idx, sw_status );
 	if( status == EOK ) {
-		if( ( ( sw_status[16] >> 4 ) & 0x0F ) != idx ) {
+		if( ( ( (unsigned int)sw_status[16] >> 4 ) & 0x0FU ) != (unsigned int)idx ) {
 			status = EIO;
 		}
 		else {
@@ -1084,6 +1150,7 @@ static int sd_init_assd( sdio_dev_t *dev )
 	}
 
 	if( status ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: Error Switching ASSD %d, sw_status 0x%x, status %d", __FUNCTION__, idx, sw_status[16] >> 4, status );
 	}
 
@@ -1097,25 +1164,32 @@ static int sd_select_bus_mode( sdio_dev_t * const dev, const int bus_mode )
 
 	hc				= dev->hc;
 
-	if( (bus_mode & SD_BUS_MODE_SDR104) && (hc->caps & HC_CAP_SDR104) ) {
+	if( (((unsigned int)bus_mode & SD_BUS_MODE_SDR104) != 0U) && ((hc->caps & HC_CAP_SDR104) != 0U) ) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		bus_spd_mode = SD_BUS_MODE_SDR104;
 	}
-	else if( (bus_mode & SD_BUS_MODE_DDR50) && (hc->caps & HC_CAP_DDR50) ) {
+	else if( (((unsigned int)bus_mode & SD_BUS_MODE_DDR50) != 0U) && ((hc->caps & HC_CAP_DDR50) != 0U) ) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		bus_spd_mode = SD_BUS_MODE_DDR50;
 	}
-	else if( (bus_mode & SD_BUS_MODE_SDR50) && (hc->caps & HC_CAP_SDR50) ) {
+	else if( (((unsigned int)bus_mode & SD_BUS_MODE_SDR50) != 0U) && ((hc->caps & HC_CAP_SDR50) != 0U) ) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		bus_spd_mode = SD_BUS_MODE_SDR50;
 	}
-	else if( (bus_mode & SD_BUS_MODE_SDR25) && (hc->caps & HC_CAP_SDR25) ) {
+	else if( (((unsigned int)bus_mode & SD_BUS_MODE_SDR25) != 0U) && ((hc->caps & HC_CAP_SDR25) != 0U) ) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		bus_spd_mode = SD_BUS_MODE_SDR25;
 	}
 	else {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		bus_spd_mode = SD_BUS_MODE_SDR12;
 	}
 
 	return( bus_spd_mode );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int sd_init_uhs( sdio_dev_t *dev )
 {
 	sdio_hc_t			*hc;
@@ -1131,14 +1205,14 @@ static int sd_init_uhs( sdio_dev_t *dev )
 		return( status );
 	}
 
-	bus_spd_mode = sd_select_bus_mode( dev, swcaps->bus_mode );
+	bus_spd_mode = sd_select_bus_mode( dev, (int)(swcaps->bus_mode) );
 
 	status = sd_set_drv_type( dev, bus_spd_mode, swcaps->drv_type );
 	if( status != EOK ) {
 		return( status );
 	}
 
-	status = sd_set_current_limit( dev, bus_spd_mode, swcaps->curr_limit );
+	status = sd_set_current_limit( dev, bus_spd_mode, (int)(swcaps->curr_limit) );
 	if( status != EOK ) {
 		return( status );
 	}
@@ -1148,11 +1222,13 @@ static int sd_init_uhs( sdio_dev_t *dev )
 		return( status );
 	}
 
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	sdio_preset( hc, SDIO_TRUE );
 	status = sdio_tune( hc, SD_SEND_TUNING_BLOCK );
 	if( status != EOK ) {
 			// tuning may have failed, but we should should be able to continue.
 			// ie hc will use defaults an we will re-tune if we get a CRC error
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: tuning failure %s (%d)", __FUNCTION__, strerror( status ), status );
 	}
 
@@ -1161,6 +1237,8 @@ static int sd_init_uhs( sdio_dev_t *dev )
 	return( EOK );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int sd_init_bus( sdio_hc_t *hc )
 {
 	sdio_dev_t		*dev;
@@ -1190,7 +1268,7 @@ static int sd_init_bus( sdio_hc_t *hc )
 			dev->flags	|= DEV_FLAG_HS;
 		}
 
-		if( ( hc->caps & HC_CAP_BW4 ) && ( dev->scr.sd_bus_widths & SCR_BUS_WIDTH_4 ) ) {
+		if( (((hc->caps & HC_CAP_BW4) != 0U) && ((dev->scr.sd_bus_widths & SCR_BUS_WIDTH_4) != 0U)) ) {
 			status = sd_set_bus_width( dev, BUS_WIDTH_4 );
 			if( status != EOK ) {
 				return( status );
@@ -1213,6 +1291,7 @@ static int sd_init_bus( sdio_hc_t *hc )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
 static int sd_capabilities( sdio_dev_t *dev )
 {
 	int		status;
@@ -1237,7 +1316,7 @@ static int sd_capabilities( sdio_dev_t *dev )
 		return( status );
 	}
 
-	dev->erase_size		= sd_erase_grp_size( dev );
+	dev->erase_size		= (unsigned int)sd_erase_grp_size( dev );
 
 #ifdef SDIO_APP_SPEC_FCN_EXT
 	sd_parse_extended_fcn( dev );
@@ -1250,7 +1329,7 @@ int sd_lock_unlock( sdio_dev_t *dev, const int action, uint8_t * const pwd, cons
 {
 	sdio_hc_t	*hc;
 	uint32_t	oflags;
-	uint32_t	status;
+	int	status;
 
 	hc		= dev->hc;
 	oflags	= dev->flags;
@@ -1283,6 +1362,7 @@ int sd_lock_unlock( sdio_dev_t *dev, const int action, uint8_t * const pwd, cons
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
 static int sd_unlock( sdio_dev_t * const dev )
 {
 	sdio_hc_t	*hc;
@@ -1291,9 +1371,10 @@ static int sd_unlock( sdio_dev_t * const dev )
 	hc		= dev->hc;
 	status	= EOK;
 
-	if( ( dev->flags & DEV_FLAG_LOCKED ) && dev->pwd_len ) {
+	if( (( dev->flags & DEV_FLAG_LOCKED ) != 0U) && (dev->pwd_len != 0U) ) {
 		status = _sdio_lock_unlock( dev, SD_LU_UNLOCK, dev->pwd, dev->pwd_len );
 		if( status != EOK ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: SD UNLOCK failure", __FUNCTION__ );
 		}
 	}
@@ -1301,6 +1382,9 @@ static int sd_unlock( sdio_dev_t * const dev )
 	return( status );
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 int sd_init_device( sdio_hc_t *hc, uint32_t ocr, const int flgs )
 {
 	sdio_dev_t					*dev;
@@ -1337,8 +1421,8 @@ int sd_init_device( sdio_hc_t *hc, uint32_t ocr, const int flgs )
 	}
 
 		// HC supports 1.8V signalling
-	if( !( dev->flags & DEV_FLAG_SIG_ERR ) && HC_CAP_UHS( hc->caps ) && ( hc->caps & HC_CAP_SV_1_8V ) ) {
-		if( !flgs || ( flgs && dev->swcaps.bus_mode ) ) {
+	if( (( dev->flags & DEV_FLAG_SIG_ERR ) == 0U) && (HC_CAP_UHS( hc->caps ) != 0U) && (( hc->caps & HC_CAP_SV_1_8V ) != 0U) ) {
+		if( (flgs == 0) || ( (flgs != 0) && (dev->swcaps.bus_mode != 0U) ) ) {
 			ocr |= OCR_S18R;
 		}
 	}
@@ -1377,7 +1461,7 @@ int sd_init_device( sdio_hc_t *hc, uint32_t ocr, const int flgs )
 		return( status );
 	}
 
-	if( flgs && memcmp( dev->raw_cid, cid, sizeof( cid ) ) ) {
+	if( (flgs != 0) && (memcmp( dev->raw_cid, cid, sizeof( cid ) ) != 0) ) {
 		return( ENXIO );
 	}
 
@@ -1390,7 +1474,7 @@ int sd_init_device( sdio_hc_t *hc, uint32_t ocr, const int flgs )
 
 	sdio_bus_mode( hc, BUS_MODE_PUSH_PULL );
 
-	if( !flgs ) {
+	if( flgs == 0 ) {
 		status = sd_parse_cid( dev, &dev->cid, dev->raw_cid );
 		if( status != EOK ) {
 			return( status );
@@ -1426,7 +1510,7 @@ int sd_init_device( sdio_hc_t *hc, uint32_t ocr, const int flgs )
 		return( EOK );
 	}
 
-	if( !flgs ) {
+	if( flgs == 0 ) {
 		status = sd_capabilities( dev );
 		if( status != EOK ) {
 			return( status );
@@ -1435,13 +1519,15 @@ int sd_init_device( sdio_hc_t *hc, uint32_t ocr, const int flgs )
 
 		// Attempt to detect hardware/drivers that don't support a power cycle.
 		// Read switch to determine if the device is still in 1.8V signaling.
-	if( ( hc->caps & HC_CAP_SV_1_8V ) && ( hc->signal_voltage != SIGNAL_VOLTAGE_1_8 ) ) {
+	if( (( hc->caps & HC_CAP_SV_1_8V ) != 0U) && ( hc->signal_voltage != SIGNAL_VOLTAGE_1_8 ) ) {
 		status = sd_read_switch( dev );
 		if( status == EOK ) {
 			if( ( dev->swcaps.bus_mode & SD_BUS_MODE_UHS ) ) {
+				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 				sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s:  Device still in 1.8V signaling", __FUNCTION__ );
 				status = sdio_signal_voltage( hc, SIGNAL_VOLTAGE_1_8 );
 				if( status != EOK ) {
+					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 					sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s:  sdio_signal_voltage failure", __FUNCTION__ );
 				}
 			}
@@ -1463,7 +1549,7 @@ int sd_bus_error( sdio_dev_t *dev )
 
 	if( ( dev->flags & DEV_FLAG_UHS ) ) {
 		dev->flags &= ~DEV_FLAG_UHS;
-		swcaps->bus_mode &= ~sd_select_bus_mode( dev, swcaps->bus_mode );
+		swcaps->bus_mode &= ~(unsigned int)sd_select_bus_mode( dev, (int)(swcaps->bus_mode) );
 	}
 	else if( ( dev->flags & DEV_FLAG_HS ) ) {
 		dev->flags	&= ~DEV_FLAG_HS;
@@ -1471,7 +1557,7 @@ int sd_bus_error( sdio_dev_t *dev )
 	}
 	else {
 			//	If low speed card, reduce the speed by 10%
-		csd->dtr_max -= ( csd->dtr_max + 9 ) / 10;
+		csd->dtr_max -= ( csd->dtr_max + 9U ) / 10U;
 		if( csd->dtr_max < DTR_MIN_LS ) {
 			csd->dtr_max = DTR_MIN_LS;
 		}
@@ -1495,6 +1581,7 @@ int sd_ident( sdio_hc_t *hc )
 	if( status == EOK ) {
 		status = sdio_select_voltage( hc, ocr );
 		if( status == EOK ) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 			status = sd_init_device( hc, dev->ocr, SDIO_FALSE );
 			if( status == EOK ) {
 				return( status );

@@ -165,8 +165,10 @@ void l2_fchm_ctrl_enable(uint16_t fchm_id)
         return;
     }
     fchm_ncf_en = (void __iomem *)l2_fchm_ctrl[fchm_id].fchm_err_code_en;
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(L2_FCHM_CTRL_NCF_EN_FIELD, fchm_ncf_en);
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     if (L2_FCHM_CTRL_NCF_EN_FIELD != __raw_readl(fchm_ncf_en)) {
         return;
     }
@@ -183,6 +185,7 @@ static void l2_fchm_ctrl_disable(int16_t fchm_id)
         osal_pr_err("[%s, %d]fchm_ncf_en is NULL\n", __func__, __LINE__);
         return;
     }
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(val, fchm_ncf_en);
     // osal_pr_info("[%s, %d]Disable magic1_id(%d) collect error succ\n", __func__, __LINE__, fchm_id);
     return;
@@ -210,8 +213,10 @@ int32_t l2_fchm_assert_sw_error(uint16_t fchm_id, uint16_t fchm_err_code)
     bit = (uint32_t)fchm_err_code % (uint32_t)VAL_32;
     //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
     addr = l2_fchm_ctrl[fchm_id].fchm_sw_assert + count * VAL_4;
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     val = __raw_readl(addr);
     val |= ((uint32_t)L2_FCHM_CTRL_SW_ERR_FIELD << bit);
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(val, addr);
     osal_pr_warn("[%s, %d][warn] Now! Assert magic1_id:%d, magic2_id:%d Software\n", __func__, __LINE__, fchm_id, errcode);
     return 0;
@@ -239,8 +244,10 @@ int32_t l2_fchm_deassert_sw_error(uint16_t fchm_id, uint16_t fchm_err_code)
     bit = (uint32_t)fchm_err_code % (uint32_t)VAL_32;
     //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
     addr = l2_fchm_ctrl[fchm_id].fchm_sw_assert + count * VAL_4;
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     val = __raw_readl(addr);
     val &= ~((uint32_t)L2_FCHM_CTRL_SW_ERR_FIELD << bit);
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(val, addr);
     osal_pr_warn("[%s, %d][warn] Now! Disassert magic1_id:%d, magic2_id:%d Software code\n",
         __func__, __LINE__,fchm_id, errcode);
@@ -257,6 +264,7 @@ void l2_fchm_clear_errcode(uint16_t fchm_id)
         osal_pr_err("[%s, %d]magic1_id(%d) hw dosn't init ok\n", __func__, __LINE__, fchm_id);
         return;
     }
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(L2_FCHM_CLEAR_ERRCODE, l2_fchm_ctrl[fchm_id].fchm_err_code);
 }
 
@@ -388,6 +396,7 @@ int32_t fchm_code_get_enable(uint16_t fchm_id, uint16_t fchm_err_code)
         addr = l2_fchm_ctrl[fchm_id].fchm_sw_en_set + count*VAL_4;
     }
     osal_raw_spin_lock_irqsave(&g_l2fchm_switch_spinlock, &flags);
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     val = __raw_readl(addr);
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -453,6 +462,7 @@ int32_t fchm_code_detect_switch(uint16_t fchm_id, uint16_t fchm_err_code,
     }
 
     osal_raw_spin_lock_irqsave(&g_l2fchm_switch_spinlock, &flags);
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     val = __raw_readl(addr);
     if (on_off_flag == (int8_t)FCHM_INT_ON) {
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
@@ -461,8 +471,10 @@ int32_t fchm_code_detect_switch(uint16_t fchm_id, uint16_t fchm_err_code,
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
         val &= ~ BIT(bit);
     }
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(val, addr);
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     rd_val = __raw_readl(addr);
     if (val != rd_val) {
         osal_raw_spin_unlock_irqrestore(&g_l2fchm_switch_spinlock, &flags);
@@ -481,6 +493,7 @@ int32_t fchm_code_detect_switch(uint16_t fchm_id, uint16_t fchm_err_code,
 EXPORT_SYMBOL(fchm_code_detect_switch);
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t fchm_code_set_vm(uint16_t fchm_id, uint16_t fchm_err_code,
     uint32_t vm_id)
 {
@@ -500,13 +513,13 @@ int32_t fchm_code_set_vm(uint16_t fchm_id, uint16_t fchm_err_code,
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     if (fchm_id == (uint16_t)0 || fchm_id >= (uint16_t)g_acore_fchmid_max ||
         vm_id > (uint32_t)RCORE_VM7 || fchm_err_code == (uint16_t)0) {
-        osal_pr_err("[%s, %d]magic1_id:%d or magic2_id:%d, vmid:%d is wrong\n",
+        diag_debug_info("[%s, %d]magic1_id:%d or magic2_id:%d, vmid:%d is wrong\n",
             __func__, __LINE__, fchm_id, fchm_err_code, vm_id);
         return -2;
     }
     max_errcode = diag_get_max_errorcod(fchm_id);
     if (fchm_err_code >= max_errcode) {
-        osal_pr_err("[%s, %d] l2_fchm driver(%d)isn't load OK or magic2_id:%d\n", __func__, __LINE__, fchm_id, fchm_err_code);
+        diag_debug_info("[%s, %d] l2_fchm driver(%d)isn't load OK or magic2_id:%d\n", __func__, __LINE__, fchm_id, fchm_err_code);
         return -1;
     }
     if (l2fchm_hw_config[fchm_id].status != (uint8_t)enable) {
@@ -538,9 +551,11 @@ int32_t fchm_code_set_vm(uint16_t fchm_id, uint16_t fchm_err_code,
     }
     core_bit = bit * (uint32_t)VAL_4;
     osal_raw_spin_lock_irqsave(&g_l2fchm_switch_spinlock, &flags);
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     val = __raw_readl(addr);
     val &= ~((uint32_t)L2_FCHM_VID_VM_FIELD << (core_bit));
     val |= ((uint32_t)vm_id & (uint32_t)L2_FCHM_VID_VM_FIELD) << core_bit;
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(val, addr);
     osal_raw_spin_unlock_irqrestore(&g_l2fchm_switch_spinlock, &flags);
     diag_debug_info("[%s, %d][warn]magic1_id:%d, magic2_id:%d set vm(%d) succ\n", __func__, __LINE__, fchm_id, errcode, vm_id);
@@ -563,8 +578,13 @@ void l2_fchm_enable_errcode(uint16_t fchm_id)
     max_errcode = diag_get_max_errorcod(fchm_id);
     for (errcode = 1; errcode <= max_errcode; errcode++) {
         code_info = diag_get_info_by_errcode(fchm_id, errcode);
-        if (code_info->fusa_enable == (uint8_t)Enable && code_info->selfcheck_core == (uint8_t)Acore)
+        if (code_info == NULL) {
+            osal_pr_err("[%s, %d] code_info NULL for errcode:%d\n", __func__, __LINE__, errcode);
+            continue;
+        }
+         if (code_info->fusa_enable == (uint8_t)Enable && code_info->selfcheck_core == (uint8_t)Acore) {
             (void)fchm_code_detect_switch(fchm_id, errcode, (int8_t)FCHM_INT_ON);
+        }
     }
     return;
 }
@@ -582,8 +602,13 @@ void l2_fchm_disable_errcode(uint16_t fchm_id)
     max_errcode = diag_get_max_errorcod(fchm_id);
     for (errcode = 1; errcode <= max_errcode; errcode++) {
         code_info = diag_get_info_by_errcode(fchm_id, errcode);
-        if (code_info->fusa_enable == (uint8_t)Enable)
+        if (code_info == NULL) {
+            osal_pr_err("[%s, %d] code_info NULL for errcode:%d\n", __func__, __LINE__, errcode);
+            continue;
+        }
+        if (code_info->fusa_enable == (uint8_t)Enable) {
             (void)fchm_code_detect_switch(fchm_id, errcode, (int8_t)FCHM_INT_OFF);
+        }
     }
     return;
 }
@@ -601,13 +626,18 @@ void l2_fchm_vid_init(uint16_t fchm_id, int8_t core_flag)
     max_code = diag_get_max_errorcod(fchm_id);
     for (i = 1; i <= max_code; i++) {
         code_info = diag_get_info_by_errcode(fchm_id, i);
-        if (code_info->fusa_enable == (uint8_t)Disable)
+        if (code_info == NULL) {
+            osal_pr_err("[%s, %d] code_info NULL\n", __func__, __LINE__);
             continue;
-        //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
-        if (code_info->partion_id == (uint8_t)g_os_vm_id) {
-            (void)fchm_code_set_vm(fchm_id, i, (uint32_t)code_info->partion_id);
-            if (code_info->err_level == (uint8_t)CF && code_info->selfcheck_core == (uint8_t)Acore)
-                (void)fchm_code_set_answer_core(fchm_id, i, core_flag);
+        } else if (code_info->fusa_enable == (uint8_t)Disable) {
+            continue;
+        } else {
+            //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+            if (code_info->partion_id == (uint8_t)g_os_vm_id) {
+                (void)fchm_code_set_vm(fchm_id, i, (uint32_t)code_info->partion_id);
+                if (code_info->err_level == (uint8_t)CF && code_info->selfcheck_core == (uint8_t)Acore)
+                    (void)fchm_code_set_answer_core(fchm_id, i, core_flag);
+            }
         }
     }
 }
@@ -657,7 +687,9 @@ int32_t l2_fchm_probe(struct platform_device *pdev)
         l2fchm_hw_config[fchm_id].status = (uint8_t)disable;
         l2fchm_hw_config[fchm_id].pm_status = 0U;
         l2fchm_hw_config[fchm_id].load_status = 0U;
+#ifdef __linux__
         osal_raw_spin_init(&l2fchm_hw_config[fchm_id].pm_sta_spinlock);
+#endif
     }
 
     osal_raw_spin_init(&g_l2fchm_switch_spinlock);
@@ -704,6 +736,7 @@ uint16_t l2_fchm_get_ncf_errcode(uint16_t fchm_id)
     }
     ncf_base = l2_fchm_ctrl[fchm_id].fchm_err_code;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     errcode = (uint16_t)__raw_readl((uint32_t *)ncf_base);
     errcode = (errcode & ((uint16_t)L2_FCHM_CTRL_NCF_ERR_CODE_FIELD <<
         (uint16_t)L2_FCHM_CTRL_NCF_ERR_CODE_BITS)) >>
@@ -731,13 +764,13 @@ int32_t fchm_code_set_answer_core(uint16_t fchm_id, uint16_t fchm_err_code, int8
     if (fchm_id == (uint16_t)0 || fchm_id >= (uint16_t)g_acore_fchmid_max ||
         answer_core > (int8_t)RCORE_ANS || answer_core < (int8_t)ACORE_ANS ||
         fchm_err_code == (uint16_t)0) {
-        osal_pr_err("[%s, %d]magic1_id:%d or magic2_id:%d, flag:%d  is wrong\n",
+        diag_debug_info("[%s, %d]magic1_id:%d or magic2_id:%d, flag:%d  is wrong\n",
             __func__, __LINE__, fchm_id, fchm_err_code, answer_core);
         return -2;
     }
     max_errcode = diag_get_max_errorcod(fchm_id);
     if (fchm_err_code > max_errcode) {
-        osal_pr_err("[%s, %d] l2_fchm driver(%d)isn't load OK or magic2_id:%d\n", __func__, __LINE__, fchm_id, fchm_err_code);
+        diag_debug_info("[%s, %d] l2_fchm driver(%d)isn't load OK or magic2_id:%d\n", __func__, __LINE__, fchm_id, fchm_err_code);
         return -1;
     }
     if (l2fchm_hw_config[fchm_id].status != (uint8_t)enable) {
@@ -769,9 +802,11 @@ int32_t fchm_code_set_answer_core(uint16_t fchm_id, uint16_t fchm_err_code, int8
     }
     core_bit = bit * VAL_4;
     osal_raw_spin_lock_irqsave(&g_l2fchm_switch_spinlock, &flags);
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     val = __raw_readl(addr);
     val &= ~((uint32_t)VAL_1 << (core_bit + (uint32_t)L2_FCHM_ANSWER_CORE_BITS));
     val |= ((uint32_t)answer_core & (uint32_t)VAL_1) << (core_bit + (uint32_t)L2_FCHM_ANSWER_CORE_BITS);
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(val, addr);
     osal_raw_spin_unlock_irqrestore(&g_l2fchm_switch_spinlock, &flags);
     return 0;
@@ -794,8 +829,13 @@ void l2_fchm_set_answer_core(uint16_t fchm_id)
     max_errcode = diag_get_max_errorcod(fchm_id);
     for (errcode = 1; errcode <= max_errcode; errcode++) {
         code_info = diag_get_info_by_errcode(fchm_id, errcode);
-        if (code_info->fusa_enable == (uint8_t)Enable && code_info->err_level == (uint8_t)CF)
+        if (code_info == NULL) {
+            osal_pr_err("[%s, %d] code_info NULL\n", __func__, __LINE__);
+            continue;
+        }
+        if (code_info->fusa_enable == (uint8_t)Enable && code_info->err_level == (uint8_t)CF) {
             (void)fchm_code_set_answer_core(fchm_id, errcode, (int8_t)RCORE_ANS);
+        }
     }
     return;
 }

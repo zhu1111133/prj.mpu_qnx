@@ -767,6 +767,30 @@ static int32_t isp_pipe_exit_update_isp_fw_ctx_t(isp_hw_ctx_t *p_hw_ctx, const u
 	return HB_SUCCESS;
 }
 
+static int32_t isp_stat_buf_deinit(uint32_t hw_id, uint32_t slot_id)
+{
+	int32_t ret;
+	int32_t retval = HB_SUCCESS;
+
+	ret = ae_stat_buf_deinit(hw_id, slot_id);
+	if (ret != HB_SUCCESS) {
+		LOG(LOG_ERR, "[hw%d][slot%d] stat ae buf deinit failed", hw_id, slot_id);
+		retval = ret;
+	}
+	ret = awb_stat_buf_deinit(hw_id, slot_id);
+	if (ret != HB_SUCCESS) {
+		LOG(LOG_ERR, "[hw%d][slot%d] stat awb buf deinit failed", hw_id, slot_id);
+		retval = ret;
+	}
+	ret = ae5bin_stat_buf_deinit(hw_id, slot_id);
+	if (ret != HB_SUCCESS) {
+		LOG(LOG_ERR, "[hw%d][slot%d] stat ae5bin buf deinit failed", hw_id, slot_id);
+		retval = ret;
+	}
+	isp_context_mem_free(hw_id, slot_id);
+
+	return retval;
+}
 /**
 * @NO{S08E01C02U}
 * @ASIL{B}
@@ -836,6 +860,11 @@ static int32_t isp_slot_exit(uint32_t hw_id, uint32_t slot_id)
 		return -ERESTARTSYS;
 	}
 
+	ret = isp_stat_buf_deinit(hw_id, slot_id);
+	if (ret != HB_SUCCESS) {
+		LOG(LOG_ERR, "[hw%d][slot%d][S%d]Exit buf deinit failed", hw_id, slot_id, p_isp_ctx->flow_id);
+	}
+
 	(HB_VOID) system_memset((HB_VOID *)&cfg->modes_table[isp_pipe], 0x00, (uint32_t)sizeof(sensor_mode_t));
 	(HB_VOID) system_memset((HB_VOID *)&p_isp_ctx->isp_attr, 0x00, (uint32_t)sizeof(isp_attr_t));
 	p_isp_ctx->slot_init = HB_FALSE;
@@ -855,6 +884,7 @@ static int32_t isp_slot_exit(uint32_t hw_id, uint32_t slot_id)
 		}
 	}
 	acamera_isp_ctx_ptr->mcfe_err_return = 0;
+
 
 	ret = isp_pipe_exit_manual_mode(slot_id, p_hw_ctx, p_isp_ctx);
 	if (ret != HB_SUCCESS) {
@@ -1183,6 +1213,67 @@ static int32_t isp_video_streamoff(struct vio_video_ctx *vctx)
 		LOG_PR_INFO("[hw%d][slot%d][S%d]isp_video_streamoff", p_hw_ctx->hw_id, slot_id, vctx->flow_id);
 	}
 	return ret;
+}
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t isp_slot_stat_init(struct vio_video_ctx *vctx)
+{
+	isp_ctx_t *p_isp_ctx = (isp_ctx_t *)HB_NULL;
+	isp_hw_ctx_t *p_hw_ctx = HB_NULL;
+	uint32_t slot_id;
+	int32_t ret;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
+	p_hw_ctx = vctx->device;
+	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
+		LOG(LOG_ERR, "[flow%d]p_hw_ctx is = %pK null", vctx->flow_id, p_hw_ctx);
+		return HB_FAILURE;
+	}
+
+	isp_get_slot_by_ctx(vctx, &slot_id);
+
+	p_isp_ctx = isp_drv_get_ctx(p_hw_ctx->hw_id, slot_id);
+	if (p_isp_ctx == (isp_ctx_t *)HB_NULL) {
+		LOG(LOG_ERR, "[hw%d][slot%d]p_isp_ctx is null", p_hw_ctx->hw_id, slot_id);
+		return HB_FAILURE;
+	}
+
+	if (0 != osal_sema_down_interruptible(&p_isp_ctx->slot_sem)) {
+		return -ERESTARTSYS;
+	}
+
+	ret = ae_stat_buf_init(p_hw_ctx->hw_id, slot_id);
+	if (HB_SUCCESS != ret) {
+		osal_sema_up(&p_isp_ctx->slot_sem);
+		return ret;
+	}
+
+	ret = awb_stat_buf_init(p_hw_ctx->hw_id, slot_id);
+	if (HB_SUCCESS != ret) {
+		(HB_VOID) ae_stat_buf_deinit(p_hw_ctx->hw_id, slot_id);
+		osal_sema_up(&p_isp_ctx->slot_sem);
+		return ret;
+	}
+
+	ret = ae5bin_stat_buf_init(p_hw_ctx->hw_id, slot_id);
+	if (HB_SUCCESS != ret) {
+		(HB_VOID) ae_stat_buf_deinit(p_hw_ctx->hw_id, slot_id);
+		(HB_VOID) awb_stat_buf_deinit(p_hw_ctx->hw_id, slot_id);
+		osal_sema_up(&p_isp_ctx->slot_sem);
+		return ret;
+	}
+	ret = isp_context_mem_init(p_hw_ctx->hw_id, slot_id);
+	if (HB_SUCCESS != ret) {
+		(HB_VOID) ae_stat_buf_deinit(p_hw_ctx->hw_id, slot_id);
+		(HB_VOID) awb_stat_buf_deinit(p_hw_ctx->hw_id, slot_id);
+		(HB_VOID) ae5bin_stat_buf_deinit(p_hw_ctx->hw_id, slot_id);
+		osal_sema_up(&p_isp_ctx->slot_sem);
+		return ret;
+	}
+	osal_sema_up(&p_isp_ctx->slot_sem);
+
+	LOG_PR_INFO("[hw%d][slot%d] stat buf init done", p_hw_ctx->hw_id, slot_id);
+	return HB_SUCCESS;
 }
 
 /**
@@ -1637,7 +1728,9 @@ static int32_t isp_get_pub_attr(struct vio_video_ctx *vctx, isp_attr_t *isp_attr
 {
 	isp_ctx_t *p_isp_ctx = (isp_ctx_t *)HB_NULL;
 	isp_hw_ctx_t *p_hw_ctx;
+	int32_t ret;
 	uint32_t slot_id;
+	uint32_t hw_id;
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
@@ -1647,6 +1740,14 @@ static int32_t isp_get_pub_attr(struct vio_video_ctx *vctx, isp_attr_t *isp_attr
 	}
 
 	isp_get_slot_by_ctx(vctx, &slot_id);
+	if (slot_id == (uint32_t)ISP_INVAILD_VALUE) {
+		ret = isp_get_hw_id_slot_id(vctx->flow_id, &hw_id, &slot_id);
+		if (ret != 0) {
+			LOG(LOG_ERR, "[S%d]get slot id failed, ret = %d", vctx->flow_id, ret);
+			return -EFAULT;
+		}
+		LOG_PR_INFO("[S%d][ctx%d][hw%d][slot%d]subprocess get stats scenario", vctx->flow_id, vctx->ctx_id, hw_id, slot_id);
+	}
 
 	p_isp_ctx = isp_drv_get_ctx(p_hw_ctx->hw_id, slot_id);
 	if (p_isp_ctx == (isp_ctx_t *)HB_NULL) {
@@ -2437,6 +2538,12 @@ static int32_t isp_streamon_fsm_cfg_start(struct vio_video_ctx *vctx)
 
 		(HB_VOID)isp_streamon_fsm_cfg_start_stl_init(hw_id, slot_id, p_hw_ctx);
 
+		ret = isp_slot_stat_init(vctx);
+		if (ret < 0) {
+			LOG(LOG_ERR, "[hw%d][slot%d]slot_ctx_init failed,ret = %d", p_hw_ctx->hw_id, slot_id, ret);
+			return ret;
+		}
+
 		ret = isp_streamon_fsm_cfg_start_save_param(vctx, p_hw_ctx, p_isp_ctx);
 		if (HB_SUCCESS != ret) {
 			LOG(LOG_ERR, "[hw%d][slot%d]isp_streamon_fsm_cfg_start_save_param signal", hw_id, slot_id);
@@ -2559,7 +2666,7 @@ static int32_t isp_video_streamon(struct vio_video_ctx *vctx)
 		isp_drv_get_module_control(p_hw_ctx->hw_id, slot_id, &p_isp_ctx->unModCtrl);
 
 
-		LOG_PR_INFO("[hw%d][slot%d][S%d]isp_video_streamon", p_hw_ctx->hw_id, slot_id, vnode->flow_id);
+		LOG_PR_INFO("[hw%d][slot%d][S%d][ctx%d]isp_video_streamon", p_hw_ctx->hw_id, slot_id, vnode->flow_id, vctx->ctx_id);
 	} else {
 		vctx->event = VIO_FRAME_NONE;
 	}
@@ -3710,7 +3817,7 @@ int32_t hobot_isp_device_node_init(uint32_t hw_id)
 #ifdef __QNX__
 	p_hw_ctx->vps_device[0].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
-	snprintf(name, (uint32_t)sizeof(name), "isp%d_src", hw_id);
+	(void)snprintf(name, (uint32_t)sizeof(name), "isp%d_src", hw_id);
 	vio_register_device_node(name, &p_hw_ctx->vps_device[0]);
 
 	p_hw_ctx->vps_device[1].vps_ops = &isp_vops;
@@ -3725,7 +3832,7 @@ int32_t hobot_isp_device_node_init(uint32_t hw_id)
 #ifdef __QNX__
 	p_hw_ctx->vps_device[1].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
-	snprintf(name, (uint32_t)sizeof(name), "isp%d_cap", hw_id);
+	(void)snprintf(name, (uint32_t)sizeof(name), "isp%d_cap", hw_id);
 	vio_register_device_node(name, &p_hw_ctx->vps_device[1]);
 
 #endif
@@ -3755,30 +3862,8 @@ int32_t hobot_isp_device_node_init(uint32_t hw_id)
 static int32_t isp_all_ctx_init_internal(uint32_t hw_id, uint32_t i)
 {
 	int32_t ret;
-	ret = ae_stat_buf_init(hw_id, i);
-	if (HB_SUCCESS != ret) {
-		return ret;
-	}
-
-	ret = awb_stat_buf_init(hw_id, i);
-	if (HB_SUCCESS != ret) {
-		(HB_VOID) ae_stat_buf_deinit(hw_id, i);
-		return ret;
-	}
-
-	ret = ae5bin_stat_buf_init(hw_id, i);
-	if (HB_SUCCESS != ret) {
-		(HB_VOID) ae_stat_buf_deinit(hw_id, i);
-		(HB_VOID) awb_stat_buf_deinit(hw_id, i);
-		return ret;
-	}
 
 	ret = isp_frameid_init(hw_id, i);
-	if (HB_SUCCESS != ret) {
-		return ret;
-	}
-
-	ret = isp_context_mem_init(hw_id, i);
 	if (HB_SUCCESS != ret) {
 		return ret;
 	}
@@ -3928,13 +4013,28 @@ int32_t isp_all_ctx_init(uint32_t hw_id)
 int32_t isp_all_ctx_deinit(uint32_t hw_id)
 {
 	uint32_t i;
+	isp_ctx_t *p_isp_ctx;
 
 	for (i = 0; i < (uint32_t)FIRMWARE_SENSOR_NUMBER; i++) {
-		(HB_VOID) ae_stat_buf_deinit(hw_id, i);
-		(HB_VOID) awb_stat_buf_deinit(hw_id, i);
-		(HB_VOID) ae5bin_stat_buf_deinit(hw_id, i);
+		p_isp_ctx = isp_drv_get_ctx(hw_id, i);
+		if (p_isp_ctx == (isp_ctx_t *)HB_NULL) {
+			LOG(LOG_ERR, "[hw%d][slot%d], p_isp_ctx is null", hw_id, i);
+			return HB_FAILURE;
+		}
 		(HB_VOID) isp_frameid_deinit(hw_id, i);
-		(HB_VOID) isp_context_mem_free(hw_id, i);
+		//sema deinit
+		osal_sema_destroy(&p_isp_ctx->slot_sem);
+		osal_sema_destroy(&p_isp_ctx->close_sem);
+	}
+
+	for (i = FIRMWARE_SENSOR_NUMBER; i < FIRMWARE_CONTEXT_NUMBER; i++) {
+		p_isp_ctx = isp_drv_get_ctx(hw_id, i);
+		if (p_isp_ctx == (isp_ctx_t *)HB_NULL) {
+			LOG(LOG_ERR, "[hw%d][slot%d], p_isp_ctx is null", hw_id, i);
+			return HB_FAILURE;
+		}
+		//sema deinit
+		osal_sema_destroy(&p_isp_ctx->close_sem); /*[12, 15] */
 	}
 
 	isp_work_item_deinit(hw_id);

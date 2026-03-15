@@ -1,10 +1,9 @@
-/*
- * Horizon Robotics
- *
- *  Copyright (C) 2023 Horizon Robotics Inc.
- *  All rights reserved.
- *
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
+ *                   All rights reserved.
+ ***/
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>

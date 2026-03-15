@@ -172,7 +172,7 @@ static const struct mipi_csi_tx_error_item_s idi_fifoctrl_reg_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x1, EventId_IntMisinfoErr, "reg_parity_err"),
 	MIPI_CSI_TX_ERR_I(0x10, EventId_IntMisinfoErr, "elastbuf_duplicate_err"),
 };
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 static const struct mipi_csi_tx_error_item_s ipi_reg_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x1, EventId_IntMisinfoErr, "reg_parity_err"),
 };
@@ -181,6 +181,7 @@ static const struct mipi_csi_tx_error_item_s ipi_fifoctrl_reg_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x1, EventId_IntMisinfoErr, "reg_parity_err"),
 	MIPI_CSI_TX_ERR_I(0x10, EventId_IntMisinfoErr, "elastbuf_duplicate_err"),
 };
+#endif
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 static const struct mipi_csi_tx_error_item_s sync_reg_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x8, EventId_IntMisinfoErr, "duplicate_err"),
@@ -195,22 +196,22 @@ static const struct mipi_csi_tx_error_item_s idi_fifo_ctrl_ecc_cf_items[] = {
 	MIPI_CSI_TX_ERR_I(0x20, EventId_IntMisinfoErr, "hddp_ecc_err"),
 	MIPI_CSI_TX_ERR_I(0x80, EventId_IntMisinfoErr, "pldp_ecc_err"),
 };
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 static const struct mipi_csi_tx_error_item_s ipi_fifo_ctrl_ecc_cf_items[] = {
 	MIPI_CSI_TX_ERR_I(0x20, EventId_IntMisinfoErr, "hddp_ecc_err"),
 	MIPI_CSI_TX_ERR_I(0x80, EventId_IntMisinfoErr, "pldp_ecc_err"),
 };
-
+#endif
 static const struct mipi_csi_tx_error_item_s idi_fifo_ctrl_ecc_ncf_items[] = {
 	MIPI_CSI_TX_ERR_I(0x40, EventId_IntMisinfoErr, "hddp_eccmul_err"),
 	MIPI_CSI_TX_ERR_I(0x100, EventId_IntMisinfoErr, "pldp_eccmul_err"),
 };
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 static const struct mipi_csi_tx_error_item_s ipi_fifo_ctrl_ecc_ncf_items[] = {
 	MIPI_CSI_TX_ERR_I(0x40, EventId_IntMisinfoErr, "hddp_eccmul_err"),
 	MIPI_CSI_TX_ERR_I(0x100, EventId_IntMisinfoErr, "pldp_eccmul_err"),
 };
-
+#endif
 static const struct mipi_csi_tx_error_item_s pkt_builder_crc_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x10, EventId_IntMisinfoErr, "pldp_crc_err"),
 };
@@ -218,11 +219,11 @@ static const struct mipi_csi_tx_error_item_s pkt_builder_crc_fault_items[] = {
 static const struct mipi_csi_tx_error_item_s idi_input_parity_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x4, EventId_IntMisinfoErr, "idi_input_parity_err"),
 };
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 static const struct mipi_csi_tx_error_item_s ipi_input_parity_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x4, EventId_IntMisinfoErr, "ipi_input_parity_err"),
 };
-
+#endif
 static const struct mipi_csi_tx_error_item_s apb_input_parity_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x4, EventId_IntMisinfoErr, "apb_input_parity_err"),
 };
@@ -263,7 +264,7 @@ static const struct mipi_csi_tx_error_item_s idi_protocol_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x20, EventId_IntMisinfoErr, "idi_fifo_overflow_err"),
 };
 #endif
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 static const struct mipi_csi_tx_error_item_s ipi_protocol_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x1, EventId_IntMisinfoErr, "ipi_errpixel"),
 	MIPI_CSI_TX_ERR_I(0x2, EventId_IntMisinfoErr, "ipi_fifo_overflow"),
@@ -283,7 +284,7 @@ static const struct mipi_csi_tx_error_item_s ipi_protocol_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x4000000, EventId_IntMisinfoErr, "ipi4_errline"),
 	MIPI_CSI_TX_ERR_I(0x8000000, EventId_IntMisinfoErr, "ipi4_fifo_underflow"),
 };
-
+#endif
 static const struct mipi_csi_tx_error_item_s vpg_protocol_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x1, EventId_IntMisinfoErr, "vpg_pkt_lost"),
 };
@@ -1274,8 +1275,8 @@ static void mipi_csi_stl_write_ide_reg(struct mipi_csi_tx_stl_priv_s *stl, enum 
 	osal_raw_spin_lock_irqsave(ide_hw_lock, &flags);
 	reg_base = ide_get_ioreg_addr();
 	if (reg_base == NULL) {
-		MIPI_ERR("[MIPITX STL]IDE base addr is NULL\n");
 		osal_raw_spin_unlock_irqrestore(ide_hw_lock, &flags);
+		MIPI_ERR("[MIPITX STL]IDE base addr is NULL\n");
 		return;
 	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -1323,7 +1324,9 @@ __attribute__((unused)) static uint32_t mipi_csi_stl_read_ide_field(enum ide_fie
 	osal_raw_spin_lock_irqsave(ide_hw_lock, &flags);
 	reg_base = ide_get_ioreg_addr();
 	if (reg_base == NULL) {
+#ifdef __linux__
 		MIPI_ERR("[MIPITX STL]IDE base addr is NULL\n");
+#endif
 	} else {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
@@ -1349,6 +1352,7 @@ static void mipi_csi_stl_write_ide_field(enum ide_field_name f, uint32_t v)
 
 	reg_base = ide_get_ioreg_addr();
 	if (reg_base == NULL) {
+		osal_raw_spin_unlock_irqrestore(ide_hw_lock, &flags);
 		MIPI_ERR("[MIPITX STL]IDE base addr is NULL\n");
 		return;
 	}
@@ -2296,7 +2300,7 @@ static int32_t hobot_mipi_csi_tx_clear_fusa(int32_t port)
 {
 	struct mipi_csi_tx_stl_priv_s *stl = NULL;
 	void __iomem *base = NULL;
-	uint32_t i, j, val;
+	uint32_t i, j;
 	struct mipi_csi_tx_error_desp_s *err = NULL;
 	const struct mipi_csi_tx_error_source_s *src = NULL;
 	struct mipi_csi_tx_error_item_s *item = NULL;
@@ -2316,7 +2320,7 @@ static int32_t hobot_mipi_csi_tx_clear_fusa(int32_t port)
 		for (j = 0; j < err->src_cnt; j++) {
 			src = &err->src_ptr[j];
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-			val = mipi_csi_stl_read_mipi_reg(base, src->reg_status);
+			mipi_csi_stl_read_mipi_reg(base, src->reg_status);
 		}
 	}
 
@@ -2414,7 +2418,11 @@ int32_t hobot_mipi_csi_tx_stl_init(void)
 	struct mipi_csi_tx_stl_priv_s *stl = NULL;
 	struct mipi_csi_dev_priv_s *csi_priv = NULL;
 	int32_t ret = 0;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t i, j;
+#else
+	uint32_t i;
+#endif
 	void *iomem;
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	for (i = 0U; i < MAX_MIPI_TX; i++) {
@@ -2458,10 +2466,12 @@ int32_t hobot_mipi_csi_tx_stl_init(void)
 		ret = hb_mipi_csi_tx_stl_init(stl);
 		if (ret) {
 			MIPI_ERR("P[%d] mipi csi tx stl init error\n", i);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 			for (j = 0; j < i; j++) {
 				stl = &g_mipi_tx_stl[j];
 				hb_mipi_csi_tx_stl_deinit(stl);
 			}
+#endif
 
 			return ret;
 		}

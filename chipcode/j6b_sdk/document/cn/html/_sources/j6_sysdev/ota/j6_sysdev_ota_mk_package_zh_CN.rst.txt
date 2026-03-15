@@ -45,20 +45,8 @@ OTA打包工具位于"img_packages/ota_tools"路径下，使用前参考build章
 
 .. code:: text
 
-    Usage: ./ota_pack_tool.sh [OPTIONS]...
-    Options:
-    -c, -create <pack_type> -d <source_dir>
-        Generate OTA package by source dir or img_packages.
-        <pack_type>: middleware, app, sys, full ... etc.
-        <source_dir>: app and middleware require the fs dir or xxx.img, sys and full require img dir.
-        (e.g.)run "./ota_pack_tool.sh -c app -d /root/app/".
-        (e.g.)run "./ota_pack_tool.sh -c sys -d /root/img_packages/"
-    -i, -inc <pack_type> -old <old_pkg> -new <new_pkg>
-        Create an incremental OTA package.
-        <pack_type>: sys, full, middleware, app ... etc.
-        <old_pkg>, <new_pkg>: ota pack, xxx.zip.
-        (e.g.)run "./ota_pack_tool.sh -inc app -old /old/app.zip -new /new/app.zip".
-    -h, -help                        Display this help message.
+    Usage: ./ota_pack_tool.sh -h...
+    ...
 
 
 ota_pack_tool.sh在使用时需要确保GPT_CONFIG环境变量设置正确，值为"img_packages"目录下的GPT json文件，如果没有设置，必须手动设置，示例如下：
@@ -118,7 +106,7 @@ OTA 制作普通升级包
     # 将/root/img_packages/目录下的分区镜像制作成full全量包（all_in_one_full.zip）
     ./ota_pack_tool.sh -c full -d /root/img_packages/
 
-    # 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_ine_one.zip）
+    # 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_in_one.zip）
     ./ota_pack_tool.sh -c mcu -d /root/img_packages/
 
     # 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_in_one_signed.zip）
@@ -139,7 +127,7 @@ OTA 制作差分升级包
 差分升级原理
 ~~~~~~~~~~~~~~
 
-利用差分算法，得出新老镜像差分镜像，升级时差分还原到对向分区（flash介质的镜像不差分，其体积仅数M，且flash读取慢）。差分库：hpatchz。支持的镜像：OTA镜像包中的所有非flash介质的镜像。
+利用差分算法，得出新老镜像差分镜像，升级时差分还原到对向分区（flash介质的镜像不差分，其体积仅数MB，且flash读取慢）。差分库：hpatchz。支持的镜像：OTA镜像包中的所有非flash介质且大于10M的镜像。
 
 限制
 ~~~~~~~~~~~
@@ -189,7 +177,7 @@ OTA 制作MCU_ONLY包
 升级 MCU_ONLY 包：
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-1. 升级：与all_in_one_singed.zip相同，通过命令ota_tool -p xxx.zip来升级。
+1. 升级：与all_in_one_signed.zip相同，通过命令ota_tool -p xxx.zip来升级。
 2. 镜像匹配问题：OTA不负责，客户需自行确保当前slot的A核镜像与待升级MCU镜像匹配。
 3. 刷写MCU镜像后，OTA自动拷贝A核当前slot镜像到对向slot，预防对向slot A核镜像无法启动。
 

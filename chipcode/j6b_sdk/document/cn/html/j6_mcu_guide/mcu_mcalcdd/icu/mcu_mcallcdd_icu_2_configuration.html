@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.9.4. 应用程序接口" href="mcu_mcallcdd_icu_3_api.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -495,6 +495,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -544,6 +551,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -610,10 +631,12 @@ during the linking phase</p></td>
 <tr class="row-even"><td><p>Post-build time</p></td>
 <td><p>The data used in the code is not added to the
 code after the compilation and linking is
-completed, but the code point to a flash
-address by means of a pointer, and the data is
-usually provide during the manufacture process
-or at a later stage.</p></td>
+completed. Instead, the code accesses the data
+via a pointer to a specific flash address. This
+data is typically provided during the
+manufacturing process or programmed
+post-manufacturing (e.g., during device
+provisioning or calibration).</p></td>
 </tr>
 </tbody>
 </table>
@@ -1753,7 +1776,7 @@ numerationParamDef</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
 <td><p>ICU_MODE_EDGE_COUNTER</p></td>
-<td><p>The channnel is used
+<td><p>The channel is used
 to count the</p>
 <p>edges which are
 configured by the
@@ -1768,7 +1791,7 @@ this mode:</p>
 <p>Icu_ResetEdgeCount()</p>
 <p>This mode can only
 be configured if
-IcuEdgeVountApi is
+IcuEdgeCountApi is
 switched on.</p>
 </td>
 <td></td>
@@ -1950,8 +1973,7 @@ configuration
 (parameters) in case
 the measurement mode
 is
-“Ic
-uSignalEdgeDetection”</p></td>
+“IcuSignalEdgeDetection”</p></td>
 </tr>
 <tr class="row-even"><td><p>IcuSignalMeasurement</p></td>
 <td><p>0..1</p></td>
@@ -2096,8 +2118,7 @@ can not be
 changed during
 runtime.</p>
 <p>ImplementationType:
-I
-cu_SignalMeasure
+Icu_SignalMeasure
 mentPropertyType</p>
 </td>
 <td></td>
@@ -2120,7 +2141,7 @@ configured to read
 values which are
 needed for</p>
 <p>calculating the duty
-cycle (coherent</p>
+cycle (related</p>
 <p><em>Active and Period
 Time).</em></p>
 </td>

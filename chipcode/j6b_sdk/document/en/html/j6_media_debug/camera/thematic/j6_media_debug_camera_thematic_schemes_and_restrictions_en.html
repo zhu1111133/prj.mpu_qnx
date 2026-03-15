@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="1.6.2. Camera Topic: EMB Data Reception and Parsing" href="j6_media_debug_camera_thematic_embedded_data_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -429,7 +429,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -464,14 +464,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -543,15 +550,14 @@
 <section id="module-descriptions">
 <h2 id="module-descriptions"><span class="section-number">1.6.1.2. </span>Module Descriptions<a class="headerlink" href="#module-descriptions" title="Link to this heading">¶</a></h2>
 <p>The following illustrates the modules within the J6 Camsys subsystem:</p>
-<p><a class="reference internal" href="../../../_images/image1_j6b1.png"><img alt="image0" src="../../../_images/image1_j6b1.png" style="width: 5.90625in; height: 3.85417in;"/></a></p>
-<p>The camera side includes the Sensor/SerDes/POC components, while the VPF side encompasses VIN/ISP/PYM/GDC/STITCH. The following lists the basic details of each module:</p>
+<p><img alt="image0" src="../../../_images/image1_j6b1.png"/></p>
+<p>The camera side includes the Sensor/SerDes components, while the VPF side encompasses VIN/ISP/PYM/GDC. The following lists the basic details of each module:</p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p>Module</p></td>
 <td><p>Device</p></td>
 <td><p>Function Description</p></td>
 <td><p>Performance Indicator</p></td>
-<td><p>Remark</p></td>
 </tr>
 <tr class="row-even"><td><p>Camera</p></td>
 <td><p>Sensor</p></td>
@@ -563,14 +569,12 @@
 <p>Data format: RAW12/YUV422</p>
 <p>Data volume calculation: width * height * fps * bit/pixel</p>
 </td>
-<td></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td></td>
 <td><p>YUV module:</p>
 <p>Internal ISP, outputs YUV data, supports synchronization.</p>
 </td>
-<td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
@@ -581,9 +585,9 @@
 <td><p>MAX9296A: 3G/6G, 2-channel integrated.</p>
 <p>MAX96718: 3G/6G, 2 independent channels.</p>
 <p>MAX96712: 3G/6G, 4 independent channels.</p>
+<p>MAX96724: 3G/6G, 4 independent channels.</p>
 <p>MAX96722: 3G, 4 channels.</p>
 </td>
-<td></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td></td>
@@ -593,7 +597,6 @@
 <td><p>UB954: 2 channels.</p>
 <p>UB960: 4 channels.</p>
 </td>
-<td></td>
 </tr>
 <tr class="row-even"><td><p>VPF</p></td>
 <td><p>MIPI RX</p></td>
@@ -607,7 +610,6 @@
 <p>Supports a maximum line width of 4096 pixels.</p>
 <p>If a YUV sensor is connected to the MIPI RX, the theoretical access bandwidth of this RX is 10.67 Gbps.</p>
 </td>
-<td></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p>MIPI TX</p></td>
@@ -617,7 +619,6 @@
 <td><p>2.5Gbps x 2lane</p>
 <p>IDU bypass can select any RX; the maximum resolution is 3840x2160.</p>
 </td>
-<td></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
 <td><p>CIM</p></td>
@@ -625,13 +626,11 @@
 <p>Supports online to ISP0 or PYM0/4, also supports offline to DDR.</p>
 </td>
 <td><p>If connected to YUV, directly connect the PYM0/PYM4, but only one channel can be used and occupy the PYM device independently.</p></td>
-<td></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p>ISP</p></td>
 <td><p>ISP0+ISP1+ISP2+ISP3, supports RAW dump, pass-through/manual mode.</p></td>
 <td><p>2 x 4K@30fps</p></td>
-<td></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
 <td><p>PYM</p></td>
@@ -641,7 +640,6 @@
 <td><p>2 x 4K@30fps + 1 x 4K@30fps</p>
 <p>SRC max resolution: 4096x4096.</p>
 </td>
-<td><p>Refer to PYM documentation for more details.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p>GDC</p></td>
@@ -652,7 +650,6 @@
 <p>Max resolution: 3840x2160.</p>
 <p>Min resolution: 100x100 (odd lines or columns not supported).</p>
 </td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -723,8 +720,8 @@
 <p class="admonition-title">Note</p>
 <p>Regarding the SerDes rate description:</p>
 <p>Maxim SerDes link rates of 3G/6G correspond to transmission rates in Gbps, with actual effective bandwidth being approximately 2.6G/5.2G. Ensure bandwidth requirements are met when connecting sensors.</p>
-<p>For example, the bandwidth required for <a class="reference external" href="mailto:8M%4030fps">8M<span>@</span>30fps</a>: 3840 * 2160 * 30fps * 12bit(raw12) = 2.99Gbps.</p>
-<p>For example, the bandwidth required for <a class="reference external" href="mailto:2M%4030fps">2M<span>@</span>30fps</a>: 1920 * 1080 * 30fps * 12bit(raw12) = 746.50Mbps.</p>
+<p>For example, the bandwidth required for 8M@30fps: 3840 * 2160 * 30fps * 12bit(raw12) = 2.99Gbps.</p>
+<p>For example, the bandwidth required for 2M@30fps: 1920 * 1080 * 30fps * 12bit(raw12) = 746.50Mbps.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -748,7 +745,7 @@
 <ul>
 <li><p>When connecting RAW modules online, RX0 can each connect to 2 channels (feeding ISP0).</p></li>
 <li><p>When connecting YUV modules online, RX0/RX4 can only online and connect to PYM0/PYM1, requiring exclusive use of the PYM device.</p></li>
-<li><p>RX0 can connecting 2 modules , RX4 can connecting 4 modules, whether RAW or YUV modules.</p></li>
+<li><p>RX0 can connect 2 modules , RX4 can connecting 4 modules, whether RAW or YUV modules.</p></li>
 </ul>
 </li>
 </ul>
@@ -813,7 +810,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

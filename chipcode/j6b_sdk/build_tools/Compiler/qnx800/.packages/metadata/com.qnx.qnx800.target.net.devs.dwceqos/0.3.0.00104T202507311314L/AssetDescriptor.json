@@ -1,0 +1,66 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devs.dwceqos/0.3.0.00104T202507311314L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1344",
+      "digestSHA512": "shHPJTq5dBpuMyVO0hYrqCICEcE0Ak04Imm98Ag6+ymy77vFPvkCvCQe1HkpLzgdUf/gwQD5C309eAva/8zmnQ=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devs.dwceqos/0.3.0.00104T202507311314L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "238",
+      "digestSHA512": "I6cd/VJgbuL8ZnvbPL5nTg0CtRoZAeEiHN5uLW2dknattX9MC1iJKXpzl3c9mxEQadicnQ4zc5LhO4OLhQL9HQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-dwceqos.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "406024",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "WVSNqCQKgASKhDpFwqV8t3zkLjMEOFo6F9/WJZKNRSBT8CIZRUv7UBQuldd3QB3xC5A1M0m+V3Jz/B05iXpV8Q=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-dwceqos.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "91656",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "TSD8dI8gTqJMOcL7nz/O41XlkiNmdHxXsMl+bkO9JnIX8weZU4uM2RkO6rXzVL/8c5zJzitdyCUqa5K1x+eEOQ==",
+      "buildID": "6398b91fb04f1e1119826dd42d2315a6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-dwceqos-diag.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "419904",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "x4fM3dw03Ts5vAax5r73qrvpELYxh3ltLqoYUEsCzggIH3Tw352BRfD1N3WrOEaDad4EFjecNc0cNMSYULa1dg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-dwceqos-diag.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "95888",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+aF7bzGsqDOk6VJxpzB8YyUiBEOc5Wv2BJkbSmyagHPhkn4MIfFM2LMCymu6ysVfhtIu96fWhJ88/0nCUNL5Og==",
+      "buildID": "0df8a4d328ade84cda7aa1652b8e89e9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devs.dwceqos/0.3.0.00104T202507311314L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "193",
+      "digestSHA512": "1+ZFDPFAF2PQoRf+47xmZR/3+3j6wgCJOkYxI1GrSe2RNRbP6n4SXbJZk+FVe6LVjBsCpFO0HODDyllfWs7BZA=="
+    }
+  ]
+}

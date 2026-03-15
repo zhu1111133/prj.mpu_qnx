@@ -23,7 +23,7 @@ EXTRA_SRCVPATH += $(PROJECT_ROOT)/../osal/linux_compat
 # EXTRA_SRCVPATH += $(PROJECT_ROOT)/../osal/linux_compat/regmap/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-common/include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/libof/include
-EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/libhb_powman/include
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../install/usr/include/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/helper
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/sysfs
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/ion_client/inc
@@ -31,3 +31,6 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/ion_client
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../osal/linux_compat
 EXTRA_INCVPATH += $(PROJECT_ROOT)/vpu/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/vpu/inc/
+
+EXTRA_MK_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
+include $(EXTRA_MK_DIR)/../basesys-qnx/dynamic_debug/mk/dynamic_debug_extra.mk

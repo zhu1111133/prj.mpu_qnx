@@ -6,19 +6,11 @@
 
 #include "openssl_provider_sample.h"
 
-key_serial_t generate_key(uint32_t keytype, uint32_t key_bitlen)
+key_serial_t generate_key(uint32_t keytype, uint32_t key_bitlen, char *key_description)
 {
 	key_serial_t key_id;
-	char key_description[32] = {0};
 	char key_type_string[11]; // 10个字符的十六进制值 + 终止空字符 '\0'
 	char payload[100];
-	struct timespec spec;
-
-	clock_gettime(CLOCK_MONOTONIC, &spec);
-	time_t seconds = spec.tv_sec;
-	long milliseconds = spec.tv_nsec;
-
-	snprintf(key_description, 32, "%ld.%ld", seconds, milliseconds);
 
 	sprintf(key_type_string, "0x%08X", keytype);
 	key_type_string[10] = '\0';
@@ -27,10 +19,15 @@ key_serial_t generate_key(uint32_t keytype, uint32_t key_bitlen)
 
 	payload[99] = '\0';
 
-	key_id = hb_st_key_add(NULL, key_description, payload, 99, 0);
+	key_id = hb_st_key_search(0, NULL, key_description, 0);
 	if (key_id < 0) {
-		printf("generate key keyid %ld payload %s fail\n", key_id, payload);
-		return -1;
+		key_id = hb_st_key_add(NULL, key_description, payload, 99, 0);
+		if (key_id < 0) {
+			printf("generate key keyid %ld payload %s fail\n", key_id, payload);
+			return -1;
+		}
+	} else {
+		printf("search key keyid %ld payload %s\n", key_id, payload);
 	}
 
 	return key_id;
@@ -82,7 +79,7 @@ int skcipher_sample(void)
 	int decryptedtext_len, ciphertext_len;
 
 	/* generate aes128 keyid */
-	keyid = generate_key(TEE_TYPE_AES, 128);
+	keyid = generate_key(TEE_TYPE_AES, 128, "skcipher-key");
 	if (keyid < 0) {
 		printf("generate aes128 keyid fail\n");
 		return -1;
@@ -132,7 +129,7 @@ int ccm_sample(void)
 	int tag_len;
 
 	/* generate aes128 keyid */
-	keyid = generate_key(TEE_TYPE_AES, 128);
+	keyid = generate_key(TEE_TYPE_AES, 128, "ccm-key");
 	if (keyid < 0) {
 		printf("generate aes128 keyid fail\n");
 		return -1;
@@ -183,7 +180,7 @@ int hmac_sample(void)
 	int ret;
 
 	/* generate sha256 hmac keyid */
-	keyid = generate_key(TEE_TYPE_HMAC_SHA256, 256);
+	keyid = generate_key(TEE_TYPE_HMAC_SHA256, 256, "hmac-key");
 	if (keyid < 0) {
 		printf("generate hmac(sha256) keyid fail\n");
 		return -1;
@@ -208,7 +205,7 @@ int rsa_sample(void)
 	int ret;
 
 	/* generate rsa 2048 keyid */
-	keyid = generate_key(TEE_TYPE_RSA_KEYPAIR, 2048);
+	keyid = generate_key(TEE_TYPE_RSA_KEYPAIR, 2048, "rsa-key");
 	if (keyid < 0) {
 		printf("generate rsa 2048 keyid fail\n");
 		return -1;
@@ -238,7 +235,7 @@ int ed25519_sample(void)
 	int ret;
 
 	/* generate ed25519 keyid */
-	keyid = generate_key(TEE_TYPE_ED25519_KEYPAIR, 256);
+	keyid = generate_key(TEE_TYPE_ED25519_KEYPAIR, 256, "ed25519-key");
 	if (keyid < 0) {
 		printf("generate ed25519 keyid fail\n");
 		return -1;
@@ -264,13 +261,13 @@ int x25519_sample(void)
 	int ret;
 
 	/* generate x25519 keyid */
-	keyid1 = generate_key(TEE_TYPE_X25519_KEYPAIR, 256);
+	keyid1 = generate_key(TEE_TYPE_X25519_KEYPAIR, 256, "x25519-key1");
 	if (keyid1 < 0) {
 		printf("generate x25519 keyid fail\n");
 		return -1;
 	}
 
-	keyid2 = generate_key(TEE_TYPE_X25519_KEYPAIR, 256);
+	keyid2 = generate_key(TEE_TYPE_X25519_KEYPAIR, 256, "x25519-key2");
 	if (keyid2 < 0) {
 		printf("generate x25519 keyid fail\n");
 		ret = -1;

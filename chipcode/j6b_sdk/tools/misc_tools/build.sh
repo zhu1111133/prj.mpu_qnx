@@ -10,11 +10,12 @@ SRC_PATH=$PWD
 
 function mk_fpt
 {
-	cp ${SRC_PATH}/fastboot_tools/*.sh ${PRODUCT_IMAGE_DIR}/
+	cpfiles ${SRC_PATH}/fastboot_tools/flash_all.sh ${PRODUCT_IMAGE_DIR}/
 	if [ ! -d "${PRODUCT_IMAGE_DIR}/provision_tool" ]; then
 		mkdir ${PRODUCT_IMAGE_DIR}/provision_tool
 	fi
 	cp ${SRC_PATH}/provision_tool/provision_tool/*.bat ${PRODUCT_IMAGE_DIR}/provision_tool/
+	cp ${SRC_PATH}/provision_tool/provision_tool/provision.sh ${HR_TOP_DIR}/install/aarch64le/bin/
 	cp ${SRC_PATH}/provision_tool/provision_tool/dh-robotics-winusb.zip ${PRODUCT_IMAGE_DIR}/provision_tool/
 	cp -rf ${SRC_PATH}/provision_tool/efusemap_parse_tool ${PRODUCT_IMAGE_DIR}/provision_tool/
 	cp ${PART_CRYPT_KEY_PATH}/efuse/* ${PRODUCT_IMAGE_DIR}/provision_tool/
@@ -27,8 +28,8 @@ function all
 
 function clean
 {
-	if [ -e "${PRODUCT_IMAGE_DIR}/*.sh" ]; then
-		rm -rf ${PRODUCT_IMAGE_DIR}/*.sh
+	if [ -e "${PRODUCT_IMAGE_DIR}/flash_all.sh" ]; then
+		rm -rf ${PRODUCT_IMAGE_DIR}/flash_all.sh
 	fi
 }
 

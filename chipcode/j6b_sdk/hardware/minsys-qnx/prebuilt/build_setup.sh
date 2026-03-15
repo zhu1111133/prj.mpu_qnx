@@ -7,10 +7,10 @@ LIB_PATH="$HR_TOP_DIR/install/aarch64le/lib"
 USR_PATH="$HR_TOP_DIR/install/aarch64le/usr"
 APP_BIN_PATH="$HR_TOP_DIR/install/aarch64le/app/bin"
 APP_LIB_PATH="$HR_TOP_DIR/install/aarch64le/app/lib"
-COMPILER_BIN_PATH="$QNX_TARGET/aarch64le"
+COMPILER_BIN_PATH="$HR_TOP_DIR/build_tools/Compiler/qnx800/target/qnx/aarch64le"
 mkdir -p $BIN_PATH $SBIN_PATH $LIB_PATH $USR_PATH $APP_BIN_PATH $APP_LIB_PATH
 
-if [ -d "$QNX_BASE" ]; then
+if [ -d "$HR_TOP_DIR/build_tools/Compiler/qnx800" ]; then
      cp $QNX_TARGET/aarch64le/usr/bin/timestamp $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/bin
 fi
 
@@ -18,7 +18,6 @@ if [ -d "$COMPILER_BIN_PATH" ]; then
     #bin
     mkdir -p $USR_PATH/bin
     mkdir -p $USR_PATH/sbin
-    cp $COMPILER_BIN_PATH/sbin/dhcpcd $SBIN_PATH
     cp $COMPILER_BIN_PATH/sbin/ifconfig $SBIN_PATH
     cp $COMPILER_BIN_PATH/sbin/io-sock $SBIN_PATH
     cp $COMPILER_BIN_PATH/sbin/io-sock.sym $SBIN_PATH
@@ -44,10 +43,6 @@ if [ -d "$COMPILER_BIN_PATH" ]; then
     cp $COMPILER_BIN_PATH/usr/sbin/ndp $USR_PATH/sbin
     cp $COMPILER_BIN_PATH/usr/sbin/traceroute $USR_PATH/sbin
     cp $COMPILER_BIN_PATH/usr/sbin/traceroute6 $USR_PATH/sbin
-    cp $COMPILER_BIN_PATH/sbin/pci-server $SBIN_PATH
-    cp $COMPILER_BIN_PATH/usr/sbin/pci-tool $USR_PATH/sbin
-    cp $COMPILER_BIN_PATH/sbin/io-usb-otg $SBIN_PATH
-    cp $COMPILER_BIN_PATH/sbin/usb $SBIN_PATH
     cp $COMPILER_BIN_PATH/sbin/devc-pty $SBIN_PATH
     cp $COMPILER_BIN_PATH/usr/bin/pdebug $USR_PATH/bin
     cp $COMPILER_BIN_PATH/usr/sbin/qconn $USR_PATH/sbin
@@ -92,6 +87,9 @@ if [ -d "$COMPILER_BIN_PATH" ]; then
     cp $COMPILER_BIN_PATH/usr/lib/libpython3.11.so.1.0 $USR_PATH/lib/
     cp -r $COMPILER_BIN_PATH/usr/lib/python3.11 $USR_PATH/lib/
     rm $USR_PATH/lib/python3.11/config-3.11/libpython3.11.a
+
+    # add bash into app/bin
+    cp $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/bin/bash $APP_BIN_PATH/
 fi
 
 if [ -d "$HR_TOP_DIR/hardware/bsp-qnx" ]; then

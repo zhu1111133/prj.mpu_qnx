@@ -1,0 +1,48 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.bsp.i2c/0.0.1.00443T202311201012L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "s1sBzurFrW7tO59ZVHufehXpPxupnYs+gyJ3plIc5xDC8u4btPid9/9f1Uork7SH70IwZY3pPzl/myzEANb3qQ==",
+      "size": "985"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.bsp.i2c/0.0.1.00443T202311201012L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "CEcp7JQuIULmgM+F9WlB8XW6YLDkGUqTYr2UpJd6iTSmh0l4P33PXdR0HVFTCC56Joad0pd4YZdeCS2D5/p/FA==",
+      "size": "151"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libi2c-master.a",
+      "arch": "x86_64",
+      "size": "656848",
+      "digestSHA512": "4MbhncweqD2+hrfVyiVrE+RQMFg1Xt7cL8NvgeuI5BD9jXf2HZUrpneODAeFoXS+oSRMs5qsajeFFfpu9uht2g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libi2c-master.a",
+      "arch": "aarch64le",
+      "size": "664304",
+      "digestSHA512": "7I54FHWogMaRX9269BitamELLPvQd689e8KUR4TwXfsRjpqAU3QJBTesii/eH6qy9ktjDx3SZ5MOvxGUXf4QmQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/hw/i2c.h",
+      "size": "9686",
+      "digestSHA512": "TqTgX/RLlNFdWyNy/CDJEDF6jrhUllEGsdn/xOjmPo+UBqg4LHpjVaCZ/X+Ky+YgC7YU3/AyjdhhlUkXT+eGwQ==",
+      "runtime": "false"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.bsp.i2c/0.0.1.00443T202311201012L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "137",
+      "digestSHA512": "kep5TRVI0kSgwLdwsGbRs10bj5Q5w3kaSQ3cAv0Rn5WYR+3aBD0TFpiEKcu7uIo3y+N4G16VLrfFRmmupFixWQ=="
+    }
+  ]
+}

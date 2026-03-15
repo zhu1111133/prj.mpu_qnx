@@ -7,7 +7,7 @@ include $(QCONFIG)
 LIBS+=jsoncpp hbipcfhal hbtimesynchal alog m socket
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sample/S83_Sample/S83E10_Timesync/timesync_sample/bin
-CCFLAGS += -g -lang-c++
+CCFLAGS += -g -x c++
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

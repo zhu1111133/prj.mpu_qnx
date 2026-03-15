@@ -41,10 +41,14 @@ static int sdhci_reg_dump( sdio_hc_t *hc, const char *func, int line )
 	sdhci_hc_t		*sdhc;
 	uintptr_t		base;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= (sdhci_hc_t *)hc->cs_hdl;
 	base	= sdhc->base;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: line %d", func, line );
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_13_2_violation:SUPPRESS], ## violation reason SYSSW_V_13.2_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: HCTL_VER %x, CAP %x, CAP2 %x, MCCAP %x",
 		__FUNCTION__,
 		sdhci_in16( base + SDHCI_HCTL_VERSION ),
@@ -52,6 +56,8 @@ static int sdhci_reg_dump( sdio_hc_t *hc, const char *func, int line )
 		sdhci_in32( base + SDHCI_CAP2 ),
 		sdhci_in32( base + SDHCI_MCCAP ) );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_13_2_violation:SUPPRESS], ## violation reason SYSSW_V_13.2_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: SDMA_ARG2 %x, ADMA %x, BLK %x, ARG %x, CMD %x, RSP10 %x, RSP32 %x, RSP54 %x,  RSP76 %x",
 		__FUNCTION__,
 		sdhci_in32( base + SDHCI_SDMA_ARG2 ),
@@ -64,6 +70,8 @@ static int sdhci_reg_dump( sdio_hc_t *hc, const char *func, int line )
 		sdhci_in32( base + SDHCI_RESP2 ),
 		sdhci_in32( base + SDHCI_RESP3 ) );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_13_2_violation:SUPPRESS], ## violation reason SYSSW_V_13.2_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: PSTATE %x, HCTL %x, HCTL2 %x, SYSCTL %x, STAT %x, IE %x, ISE %x, AC12 %x, ADMAES %x ADMASAL %x",
 		__FUNCTION__,
 		sdhci_in32( base + SDHCI_PSTATE ),
@@ -90,13 +98,14 @@ static int sdhci_waitmask( sdio_hc_t * const hc, const uint32_t reg, const uint3
 	uint32_t		rval;
 	uint32_t		iter;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base	= sdhc->base;
 	stat	= ETIMEDOUT;
 	rval	= 0;
 
 		// fast poll for 1ms - 1us intervals
-	for( cnt = min( usec, 1000 ); cnt; cnt-- ) {
+	for( cnt = min( usec, 1000U ); cnt; cnt-- ) {
 		rval = sdhci_in32( base + reg );
 		if( ( rval & mask ) == val ) {
 			stat = EOK;
@@ -105,7 +114,7 @@ static int sdhci_waitmask( sdio_hc_t * const hc, const uint32_t reg, const uint3
 		nanospin_ns( 1000L );
 	}
 
-	if( ( usec > 1000 ) && stat ) {
+	if( ( usec > 1000U ) && ( stat != 0) ) {
 		iter	= usec / 1000U;
 		for( cnt = iter; cnt; cnt-- ) {
 			rval = sdhci_in32( base + reg );
@@ -119,6 +128,7 @@ static int sdhci_waitmask( sdio_hc_t * const hc, const uint32_t reg, const uint3
 
 #ifdef SDHCI_DEBUG
 	if( !cnt ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: reg %x, mask %x, val %x, rval %x", __FUNCTION__, reg, mask, val, sdhci_in32( base + reg ) );
 	}
 #endif
@@ -126,6 +136,7 @@ static int sdhci_waitmask( sdio_hc_t * const hc, const uint32_t reg, const uint3
 	return( stat );
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int sdhci_reset( sdio_hc_t * const hc, const uint32_t rst )
 {
 	sdhci_hc_t		const *sdhc;
@@ -134,9 +145,11 @@ int sdhci_reset( sdio_hc_t * const hc, const uint32_t rst )
 	int				status;
 
 #ifdef SDHCI_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s:  rst %x", __FUNCTION__, rst );
 #endif
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base	= sdhc->base;
 
@@ -156,6 +169,7 @@ int sdhci_reset( sdio_hc_t * const hc, const uint32_t rst )
     status = sdhci_waitmask( hc, SDHCI_SYSCTL, rst, 0, 100000 );
 
 	if( status ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s:  timeout", __FUNCTION__ );
 	}
 
@@ -163,12 +177,13 @@ int sdhci_reset( sdio_hc_t * const hc, const uint32_t rst )
 	tegra_reset_all(hc, rst);
 #endif
 
-	if( ( sdhc->flags & SF_ICE_PERSIST ) != 0 ) {
+	if( ( sdhc->flags & SF_ICE_PERSIST ) != 0U ) {
 		if( rst & SDHCI_SYSCTL_SRA ) {
 			/* For SDHCI cadence ip that need a 1ms delay, to ensure SD Card has been reset properly */
 			delay( 1 );
 			sdhci_out32( base + SDHCI_SYSCTL, SDHCI_SYSCTL_ICE) ;
 			if( sdhci_waitmask( hc, SDHCI_SYSCTL, SDHCI_SYSCTL_ICS, SDHCI_SYSCTL_ICS, 20000 ) != EOK ) {
+				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 				sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s:  wait ics timeout......", __FUNCTION__ );
 			}
 		}
@@ -186,18 +201,20 @@ static int sdhci_pio_xfer( sdio_hc_t * const hc, sdio_cmd_t const * const cmd )
 	uint32_t		blksz;
 	uint8_t			*addr;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base	= sdhc->base;
-	msk		= ( cmd->flags & SCF_DIR_IN ) ? SDHCI_PSTATE_BRE : SDHCI_PSTATE_BWE;
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	msk		= (( cmd->flags & SCF_DIR_IN ) != 0U ) ? SDHCI_PSTATE_BRE : SDHCI_PSTATE_BWE;
 
-	while( ( sdhci_in32( base + SDHCI_PSTATE ) & msk ) ) {
+	while( ( sdhci_in32( base + SDHCI_PSTATE ) & (uint32_t)msk ) ) {
 		blksz	= cmd->blksz;
 		while( blksz ) {
 			if( sdio_sg_nxt( hc, &addr, &len, blksz ) ) {
 				break;
 			}
 			blksz	-= len;
-			len		/= 4;
+			len		/= 4U;
 			if( ( cmd->flags & SCF_DIR_IN ) ) {
 				sdhci_in32s( addr, len, base + SDHCI_DATA );
 			}
@@ -209,6 +226,8 @@ static int sdhci_pio_xfer( sdio_hc_t * const hc, sdio_cmd_t const * const cmd )
 	return( EOK );
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 static int sdhci_intr_event( sdio_hc_t * const hc )
 {
 	sdhci_hc_t		const *sdhc;
@@ -220,6 +239,7 @@ static int sdhci_intr_event( sdio_hc_t * const hc )
 	uint8_t			rbyte;
 	uintptr_t		base;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base	= sdhc->base;
 	cs		= CS_CMD_INPROG;
@@ -238,16 +258,20 @@ static int sdhci_intr_event( sdio_hc_t * const hc )
 	sts = sdhci_in32( base + SDHCI_IS );
 #if 1
 	if( ( sts & SDHCI_INTR_ERRI ) ) {			// Check of errors
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_13_2_violation:SUPPRESS], ## violation reason SYSSW_V_13.2_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: SDMMC_INT_ERR : is 0x%x, ie 0x%x", __FUNCTION__, sdhci_in32( base + SDHCI_IS ), sdhci_in32( base + SDHCI_IE ) );
 		sdhci_reg_dump( hc, __FUNCTION__, __LINE__ );
 	}
 	if( ( sts & SDHCI_INTR_ADMAE ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_13_2_violation:SUPPRESS], ## violation reason SYSSW_V_13.2_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s:  ADMA ERROR 0x%x :%x :%x", __FUNCTION__,
 						sdhci_in32( base + SDHCI_ADMA_ES ), sdhci_in32( base + SDHCI_ADMA_ADDRL ), sdhci_in32(base + SDHCI_ADMA_ADDRH ) );
 	}
 #endif
 
-	if( !sts ) {					// shared interrupt
+	if( sts == 0U ) {					// shared interrupt
 		return( EOK );
 	}
 
@@ -292,20 +316,24 @@ static int sdhci_intr_event( sdio_hc_t * const hc )
 			cs = CS_CMD_IDX_ERR;
 		}
 		if( sts & SDHCI_INTR_ADMAE ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s:  ADMA ES 0x%x", __FUNCTION__, sdhci_in32( base + SDHCI_ADMA_ES ) );
 			cs = CS_DATA_TO_ERR;
 {
 	sdhci_adma64_t		*adma = sdhc->adma;
 	while (adma != NULL) {
 		if( ( sdhc->flags & SF_V4_MODE ) ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: ADMA64_V4 attr x%x, len %x, addrlo %x addrhi %x, reserved %x", __FUNCTION__,
 				adma->attr, adma->len, adma->addr_lo, adma->addr_hi, ((sdhci_v4_adma64_t *)adma)->reserved );
-			if( ( adma->attr & SDHCI_ADMA2_END ) != 0 ) break;
+			if( ( adma->attr & SDHCI_ADMA2_END ) != 0U ) break;
+			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 			adma = (sdhci_adma64_t *)( (uintptr_t)adma + sizeof( sdhci_v4_adma64_t ) );
 		} else {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: ADAM64 attr x%x, len %x, addrlo %x addrhi %x", __FUNCTION__,
 				adma->attr, adma->len, adma->addr_lo, adma->addr_hi );
-			if( ( adma->attr & SDHCI_ADMA2_END ) != 0 ) break;
+			if( ( adma->attr & SDHCI_ADMA2_END ) != 0U ) break;
 			adma++;
 		}
 	}
@@ -315,7 +343,7 @@ static int sdhci_intr_event( sdio_hc_t * const hc )
 //			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s:  is 0x%x, ac12 0x%x", __FUNCTION__, sdhci_in32( base + SDHCI_IS ), sdhci_in32( base + SDHCI_AC12 ) );
 			cs = CS_DATA_TO_ERR;
 		}
-		if( !cs ) {
+		if( cs == 0U ) {
 			cs = CS_CMD_CMP_ERR;
 		}
 		sdhci_reset( hc, SDHCI_SYSCTL_SRD );
@@ -327,10 +355,10 @@ static int sdhci_intr_event( sdio_hc_t * const hc )
 					// CRC is not included in the response reg, left
 					// shift 8 bits to match the 128 CID/CSD structure
 				rbyte = 0;
-				for( idx = 0; idx < 4; idx++ ) {
-					rsp				= sdhci_in32( base + SDHCI_RESP0 + idx * 4 );
-					cmd->rsp[3 - idx] = (rsp << 8) + rbyte;
-					rbyte			= rsp >> 24;
+				for( idx = 0; idx < 4U; idx++ ) {
+					rsp				= sdhci_in32( base + SDHCI_RESP0 + idx * 4U );
+					cmd->rsp[3U - idx] = (rsp << 8) + rbyte;
+					rbyte			= (uint8_t)(rsp >> 24);
 				}
 			}
 			else if( ( cmd->flags & SCF_RSP_PRESENT ) ) {
@@ -359,7 +387,7 @@ static int sdhci_intr_event( sdio_hc_t * const hc )
 				cs = CS_CMD_CMP;
 			}
 			else {
-				cs = sdhci_pio_xfer( hc, cmd );
+				cs = (uint32_t)sdhci_pio_xfer( hc, cmd );
 			}
 		}
 	}
@@ -411,25 +439,27 @@ static int sdhci_adma_setup( sdio_hc_t *hc, sdio_cmd_t * const cmd )
 	paddr64_t			paddr;
 	sdio_hc_cfg_t		*cfg;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	cfg		= &hc->cfg;
 	sdhc	= hc->cs_hdl;
 	adma	= sdhc->adma;
 
 #ifdef SDHCI_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: ", __FUNCTION__ );
 #endif
 
 	sgc = cmd->sgc;
 	sgp = cmd->sgl;
 
-	if( !( cmd->flags & SCF_DATA_PHYS ) ) {
-		sdio_vtop_sg( sgp, sdhc->sgl, sgc, cmd->mhdl );
+	if( ( cmd->flags & SCF_DATA_PHYS ) == 0U ) {
+		sdio_vtop_sg( sgp, sdhc->sgl, (int)sgc, cmd->mhdl );
 		sgp = sdhc->sgl;
 	}
 
-	desc_sz = sizeof( sdhci_adma32_t );
+	desc_sz = (uint32_t)sizeof( sdhci_adma32_t );
 	if( ( sdhc->flags & SF_USE_ADMA64 ) ) {
-		desc_sz = SDHCI_ADMA2_64_DESC_SZ( sdhc );
+		desc_sz = (uint32_t)SDHCI_ADMA2_64_DESC_SZ( sdhc );
 	}
 
 	acnt = 0;
@@ -440,9 +470,9 @@ static int sdhci_adma_setup( sdio_hc_t *hc, sdio_cmd_t * const cmd )
 			alen			= min( sg_count, SDHCI_ADMA2_MAX_XFER );
 			adma->attr		= SDHCI_ADMA2_VALID | SDHCI_ADMA2_TRAN;
 			adma->addr_lo	= (uint32_t)paddr;
-			adma->len		= alen;
+			adma->len		= (uint16_t)alen;
 			if( ( sdhc->flags & SF_USE_ADMA64 ) ) {
-				adma->addr_hi = paddr >> 32;
+				adma->addr_hi = (uint32_t)(paddr >> 32);
 				if( ( sdhc->flags & SF_V4_MODE ) ) {
 					((sdhci_v4_adma64_t *)adma)->reserved = 0; /* SBZ */
 				}
@@ -450,6 +480,7 @@ static int sdhci_adma_setup( sdio_hc_t *hc, sdio_cmd_t * const cmd )
 			sg_count	-= alen;
 			paddr		+= alen;
 
+			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 			adma = (sdhci_adma64_t *)( (uintptr_t)adma + desc_sz );
 			if( ++acnt > ADMA_DESC_MAX ) {
 				return( ENOTSUP );
@@ -459,6 +490,7 @@ static int sdhci_adma_setup( sdio_hc_t *hc, sdio_cmd_t * const cmd )
 	}
 
 #if 1
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 	adma = (sdhci_adma64_t *)( (uintptr_t)adma - desc_sz );
 	adma->attr |= SDHCI_ADMA2_END;
 #else
@@ -484,17 +516,19 @@ static int sdhci_sdma_setup( sdio_hc_t * const hc, sdio_cmd_t * const cmd )
 	sdio_sge_t		*sgp;
 	uint32_t		sgc;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 
 #ifdef SDHCI_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: ", __FUNCTION__ );
 #endif
 
 	sgc = cmd->sgc;
 	sgp = cmd->sgl;
 
-	if( !( cmd->flags & SCF_DATA_PHYS ) ) {
-		sdio_vtop_sg( sgp, sdhc->sgl, sgc, cmd->mhdl );
+	if( ( cmd->flags & SCF_DATA_PHYS ) == 0U ) {
+		sdio_vtop_sg( sgp, sdhc->sgl, (int)sgc, cmd->mhdl );
 		sgp = sdhc->sgl;
 	}
 
@@ -503,6 +537,8 @@ static int sdhci_sdma_setup( sdio_hc_t * const hc, sdio_cmd_t * const cmd )
 	return( EOK );
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 static int sdhci_xfer_setup( sdio_hc_t * const hc, sdio_cmd_t * const cmd,
 								uint32_t *command, uint32_t *imask )
 {
@@ -512,29 +548,30 @@ static int sdhci_xfer_setup( sdio_hc_t * const hc, sdio_cmd_t * const cmd,
 	uint16_t		hctl2;
 	int				status;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc		= hc->cs_hdl;
 	status		= EOK;
 	base		= sdhc->base;
 	hctl		= sdhci_in32( base + SDHCI_HCTL ) & ~SDHCI_HCTL_DMA_MSK;
 	hctl2		= sdhci_in16( base + SDHCI_HCTL2 );
-	*command	|= ( cmd->flags & SCF_DIR_IN ) ? ( SDHCI_CMD_DP | SDHCI_CMD_DDIR ) : SDHCI_CMD_DP;
+	*command	|= (( cmd->flags & SCF_DIR_IN ) != 0U) ? ( SDHCI_CMD_DP | SDHCI_CMD_DDIR ) : SDHCI_CMD_DP;
 	*imask		|= SDHCI_INTR_TC | SDHCI_INTR_DTO | SDHCI_INTR_DCRC | SDHCI_INTR_DEB;
 
 	status = sdio_sg_start( hc, cmd->sgl, cmd->sgc );
 
-	if( cmd->sgc && ( hc->caps & HC_CAP_DMA ) ) {
+	if( ( cmd->sgc != 0U ) && (( hc->caps & HC_CAP_DMA ) != 0U) ) {
 		if( ( sdhc->flags & SF_USE_ADMA ) ) {
 			status = sdhci_adma_setup( hc, cmd );
 			if( status == EOK ) {
 				if( sdhc->flags & SF_V4_MODE ) {
 					hctl	|= SDHCI_HCTL_ADMA2;
 					hctl2	|= SDHCI_HCTL2_V4_MODE;
-					hctl2	&= ~SDHCI_HCTL2_64BIT_ADDR;
+					hctl2	&= (uint16_t)~SDHCI_HCTL2_64BIT_ADDR;
 					if( sdhc->flags & SF_USE_ADMA64 ) {
 						hctl2 |= SDHCI_HCTL2_64BIT_ADDR;
 					}
 				} else {
-					hctl	|= ( sdhc->flags & SF_USE_ADMA64 ) ? SDHCI_HCTL_ADMA64 : SDHCI_HCTL_ADMA32;
+					hctl	|= (( sdhc->flags & SF_USE_ADMA64 ) != 0U) ? SDHCI_HCTL_ADMA64 : SDHCI_HCTL_ADMA32;
 				}
 				*command	|= SDHCI_CMD_DE;
 			}
@@ -548,21 +585,21 @@ static int sdhci_xfer_setup( sdio_hc_t * const hc, sdio_cmd_t * const cmd,
 		}
 	}
 
-	if( status || !( hc->caps & HC_CAP_DMA ) ) {	// use PIO
+	if( (status != 0) || (( hc->caps & HC_CAP_DMA ) == 0U) ) {	// use PIO
 		if( ( cmd->flags & SCF_DATA_PHYS ) ) {
 			return( status );
 		}
 		status = EOK;
-		*imask |= ( cmd->flags & SCF_DIR_IN ) ? SDHCI_INTR_BRR : SDHCI_INTR_BWR;
+		*imask |= ((( cmd->flags & SCF_DIR_IN ) != 0U) ? SDHCI_INTR_BRR : SDHCI_INTR_BWR);
 	}
 
-	if( cmd->blks > 1 ) {
+	if( cmd->blks > 1U ) {
 		*command |= SDHCI_CMD_MBS | SDHCI_CMD_BCE;
-		if( ( hc->caps & HC_CAP_ACMD23 ) && ( cmd->flags & SCF_SBC ) ) {
+		if( (( hc->caps & HC_CAP_ACMD23 ) != 0U) && (( cmd->flags & SCF_SBC ) != 0U) ) {
 			*command |= SDHCI_CMD_ACMD23;
 			sdhci_out32( base + SDHCI_SDMA_ARG2, cmd->blks );
 		}
-		else if( ( hc->caps & HC_CAP_ACMD12 ) ) {
+		else if( ( hc->caps & HC_CAP_ACMD12 ) != 0U) {
 			*command |= SDHCI_CMD_ACMD12;
 		}
 		else {
@@ -572,10 +609,10 @@ static int sdhci_xfer_setup( sdio_hc_t * const hc, sdio_cmd_t * const cmd,
 
 	sdhci_out32( base + SDHCI_HCTL, hctl );
 
-	if( ( ( sdhc->flags & SF_V4_MODE ) != 0 ) && ( ( sdhc->flags & SF_USE_SDMA ) == 0 ) ) {
+	if( ( ( sdhc->flags & SF_V4_MODE ) != 0U ) && ( ( sdhc->flags & SF_USE_SDMA ) == 0U ) ) {
 		sdhci_out16( base + SDHCI_HCTL2, hctl2 );
 		sdhci_out32( base + SDHCI_32BIT_BLK_CNT, cmd->blks );
-		if( ( sdhc->flags & SF_USE_BLKCNT16 ) == 0 ) {
+		if( ( sdhc->flags & SF_USE_BLKCNT16 ) == 0U ) {
 			sdhci_out32( base + SDHCI_BLK, cmd->blksz );
 		}
 		else {
@@ -601,12 +638,13 @@ static int sdhci_cmd( sdio_hc_t * const hc, sdio_cmd_t * const cmd )
 	int				status;
 	uint32_t		command;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base	= sdhc->base;
 	imask	= SDHCI_INTR_DFLTS;
 
 #ifndef BS_GPIO_INS_RMV
-	if( !( hc->caps & HC_CAP_SLOT_TYPE_EMBEDDED ) ) {
+	if( (( hc->caps & HC_CAP_SLOT_TYPE_EMBEDDED ) == 0U) ) {
 		imask	|= SDHCI_INTR_CINS | SDHCI_INTR_CREM;
 	}
 #endif
@@ -675,16 +713,18 @@ static int sdhci_pwr( sdio_hc_t * const hc, const uint32_t vdd )
 	uint32_t		hctl;
 
 #ifdef SDHCI_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: vdd 0x%x", __FUNCTION__, vdd );
 #endif
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base	= sdhc->base;
 
 		// disable interrupts
 	sdhci_out32( base + SDHCI_IE, 0 );
 
-	if( !hc->vdd || !vdd ) {			// reset core
+	if( (hc->vdd == 0U) || (vdd == 0U) ) {			// reset core
 		sdhci_reset( hc, SDHCI_SYSCTL_SRC );
 		sdhci_reset( hc, SDHCI_SYSCTL_SRD );
 		sdhci_reset( hc, SDHCI_SYSCTL_SRA );
@@ -722,7 +762,7 @@ static int sdhci_pwr( sdio_hc_t * const hc, const uint32_t vdd )
 	}
 
 #ifndef BS_GPIO_INS_RMV
-	if( !( hc->caps & HC_CAP_SLOT_TYPE_EMBEDDED ) ) {
+	if( ( hc->caps & HC_CAP_SLOT_TYPE_EMBEDDED ) == 0U ) {
 		sdhci_out32( base + SDHCI_IE, SDHCI_INTR_CINS | SDHCI_INTR_CREM );
 	}
 #endif
@@ -735,6 +775,7 @@ static int sdhci_pwr( sdio_hc_t * const hc, const uint32_t vdd )
 static int sdhci_bus_mode( sdio_hc_t *hc, const uint32_t bus_mode )
 {
 #ifdef SDHCI_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: bus_mode %d", __FUNCTION__, bus_mode );
 #endif
 
@@ -747,20 +788,22 @@ static int sdhci_bus_width( sdio_hc_t *hc, const uint32_t width )
 {
 	sdhci_hc_t		const *sdhc;
 	uintptr_t		base;
-	uint32_t		hctl;
+	uint8_t		hctl;
 
 #ifdef SDHCI_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: width %d", __FUNCTION__, width );
 #endif
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base	= sdhc->base;
-	hctl	= sdhci_in8( base + SDHCI_HCTL ) & ~SDHCI_HCTL_DTW4;
-	hctl	&= ~( hc->version ? SDHCI_HCTL_BW8 : SDHCI_HCTL_MMC8 );
+	hctl	= sdhci_in8( base + SDHCI_HCTL ) & (uint8_t)~SDHCI_HCTL_DTW4;
+	hctl	&= ~( ( hc->version != 0U ) ? SDHCI_HCTL_BW8 : SDHCI_HCTL_MMC8 );
 
 	switch( width ) {
 		case BUS_WIDTH_8:
-			hctl |= ( hc->version ? SDHCI_HCTL_BW8 : SDHCI_HCTL_MMC8 );
+			hctl |= ( ( hc->version != 0U ) ? SDHCI_HCTL_BW8 : SDHCI_HCTL_MMC8 );
 			break;
 
 		case BUS_WIDTH_4:
@@ -769,6 +812,7 @@ static int sdhci_bus_width( sdio_hc_t *hc, const uint32_t width )
 
 		case BUS_WIDTH_1:
 		default:
+			//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 			break;
 	}
 
@@ -779,7 +823,7 @@ static int sdhci_bus_width( sdio_hc_t *hc, const uint32_t width )
 	return( EOK );
 }
 
-static int sdhci_clk( sdio_hc_t *hc, const uint32_t clk )
+static int sdhci_clk( sdio_hc_t *hc, const uint32_t clk_in )
 {
 	sdhci_hc_t		const *sdhc;
 	uintptr_t		base;
@@ -787,15 +831,17 @@ static int sdhci_clk( sdio_hc_t *hc, const uint32_t clk )
 	uint32_t		clkd;
 
 #ifdef SDHCI_DEBUG
-	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: clk %d", __FUNCTION__, clk );
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: clk_in %d", __FUNCTION__, clk_in );
 #endif
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base	= sdhc->base;
 	clkd	= 0;
 	sctl	= sdhci_in32( base + SDHCI_SYSCTL );
 
-	if ( ( sdhc->flags & SF_ICE_PERSIST ) != 0 ) {
+	if ( ( sdhc->flags & SF_ICE_PERSIST ) != 0U ) {
 		// stop clock except for ICE
 		sctl &= ~(SDHCI_SYSCTL_CEN | SDHCI_SYSCTL_DTO_MSK |
 			SDHCI_SYSCTL_CGS_PROG | SDHCI_SYSCTL_SDCLKFS_MSK);
@@ -810,9 +856,9 @@ static int sdhci_clk( sdio_hc_t *hc, const uint32_t clk )
 
 	if( hc->version >= SDHCI_SPEC_VER_3 ) {
 		if( sdhc->clk_mul ) {
-			if( !( sdhci_in16( base + SDHCI_HCTL2 ) & SDHCI_HCTL2_PRESET_VAL ) ) {
-				for( clkd = 1; clkd < 1024; clkd++ ) {
-					if( ( hc->clk_max / clkd ) <= clk ) {
+			if( ( sdhci_in16( base + SDHCI_HCTL2 ) & SDHCI_HCTL2_PRESET_VAL ) == 0U ) {
+				for( clkd = 1; clkd < 1024U; clkd++ ) {
+					if( ( hc->clk_max / clkd ) <= clk_in ) {
 						break;
 					}
 				}
@@ -822,12 +868,12 @@ static int sdhci_clk( sdio_hc_t *hc, const uint32_t clk )
 		}
 		else {
 				// 10 bit Divided Clock Mode
-			for( clkd = 2; clkd < SDHCI_CLK_MAX_DIV_SPEC_VER_3; clkd += 2 ) {
-				if( ( hc->clk_max / clkd ) <= clk ) {
+			for( clkd = 2; clkd < SDHCI_CLK_MAX_DIV_SPEC_VER_3; clkd += 2U ) {
+				if( ( hc->clk_max / clkd ) <= clk_in ) {
 					break;
 				}
 			}
-			if( hc->clk_max <= clk ) {
+			if( hc->clk_max <= clk_in ) {
 				clkd = 1;
 			}
 			clkd >>= 1;
@@ -835,8 +881,8 @@ static int sdhci_clk( sdio_hc_t *hc, const uint32_t clk )
 	}
 	else {
 			// 8 bit Divided Clock Mode
-		for( clkd = 1; clkd < SDHCI_CLK_MAX_DIV_SPEC_VER_2; clkd *= 2 ) {
-			if( ( hc->clk_max / clkd ) <= clk ) {
+		for( clkd = 1; clkd < SDHCI_CLK_MAX_DIV_SPEC_VER_2; clkd *= 2U ) {
+			if( ( hc->clk_max / clkd ) <= clk_in ) {
 				break;
 			}
 		}
@@ -855,13 +901,14 @@ static int sdhci_clk( sdio_hc_t *hc, const uint32_t clk )
 
 	delay(1);
 
-	hc->clk = clk;
+	hc->clk = clk_in;
 
 		// On some boards, the clocks may not actually have stabilized as we think they have
 	usleep(1000);
 	return( EOK );
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 static int sdhci_timing( sdio_hc_t *hc, const uint32_t timing )
 {
 	sdhci_hc_t		const *sdhc;
@@ -870,16 +917,18 @@ static int sdhci_timing( sdio_hc_t *hc, const uint32_t timing )
 	uint16_t		hctl2;
 
 #ifdef SDHCI_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: timing %d", __FUNCTION__, timing );
 #endif
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base	= sdhc->base;
 	hctl	= sdhci_in32( base + SDHCI_HCTL ) & ~SDHCI_HCTL_HSE;
 	hctl2	= 0;
 
 	if( hc->version >= SDHCI_SPEC_VER_3 ) {
-		hctl2	= sdhci_in16( base + SDHCI_HCTL2 ) & ~SDHCI_HCTL2_MODE_MSK;
+		hctl2	= (uint16_t)(sdhci_in16( base + SDHCI_HCTL2 ) & ~SDHCI_HCTL2_MODE_MSK);
 	}
 
 	switch( timing ) {
@@ -925,6 +974,7 @@ static int sdhci_timing( sdio_hc_t *hc, const uint32_t timing )
 			break;
 
 		default:
+			//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 			break;
 	}
 
@@ -950,6 +1000,7 @@ static int sdhci_timing( sdio_hc_t *hc, const uint32_t timing )
 	return( EOK );
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 static int sdhci_signal_voltage( sdio_hc_t *hc, const uint32_t signal_voltage )
 {
 	sdhci_hc_t		const *sdhc;
@@ -957,9 +1008,11 @@ static int sdhci_signal_voltage( sdio_hc_t *hc, const uint32_t signal_voltage )
 	uint32_t		sctl;
 
 #ifdef SDHCI_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: signal_voltage %d", __FUNCTION__, signal_voltage );
 #endif
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base	= sdhc->base;
 
@@ -969,24 +1022,29 @@ static int sdhci_signal_voltage( sdio_hc_t *hc, const uint32_t signal_voltage )
 
 	if( hc->signal_voltage == signal_voltage ) {
 		if( signal_voltage == SIGNAL_VOLTAGE_3_3 ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: voltage already 3.3V", __FUNCTION__ );
 		}
 		else if( signal_voltage == SIGNAL_VOLTAGE_1_8 ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: voltage already 1.8V", __FUNCTION__ );
 		}
 		else {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		    sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: voltage already: %u, return EOK", __FUNCTION__, signal_voltage );
 		}
 		return( EOK );
 	}
 
 	if( signal_voltage == SIGNAL_VOLTAGE_3_3 ) {
-		sdhci_out16( base + SDHCI_HCTL2, sdhci_in16( base + SDHCI_HCTL2 ) & ~SDHCI_HCTL2_SIG_1_8V );
+		sdhci_out16( base + SDHCI_HCTL2, (uint16_t)(sdhci_in16( base + SDHCI_HCTL2 ) & ~SDHCI_HCTL2_SIG_1_8V));
 		delay( 5 );		// wait for 3.3V regulator to stabilize
 		if( ( sdhci_in16( base + SDHCI_HCTL2 ) & SDHCI_HCTL2_SIG_1_8V ) ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: switch 3.3V failure", __FUNCTION__ );
 			return( EIO );
 		}
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: switch 3.3V OK", __FUNCTION__ );
 	}
 	else if( signal_voltage == SIGNAL_VOLTAGE_1_8 ) {
@@ -1011,8 +1069,9 @@ static int sdhci_signal_voltage( sdio_hc_t *hc, const uint32_t signal_voltage )
 				return( EOK );
 #endif
 					// If DAT[3:0] level is 1111b, then the switch succeeded
-				if( ( ( sdhci_in32( base + SDHCI_PSTATE ) & SDHCI_PSTATE_DLSL_MSK ) == SDHCI_PSTATE_DLSL_MSK ) || (hc->flags & HC_FLAG_DEV_MMC) ) {
+				if( ( ( sdhci_in32( base + SDHCI_PSTATE ) & SDHCI_PSTATE_DLSL_MSK ) == SDHCI_PSTATE_DLSL_MSK ) || ((hc->flags & HC_FLAG_DEV_MMC) != 0U) ) {
 					hc->signal_voltage = signal_voltage;
+					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 					sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: switch 1.8V OK", __FUNCTION__ );
 					return( EOK );
 				}
@@ -1020,6 +1079,7 @@ static int sdhci_signal_voltage( sdio_hc_t *hc, const uint32_t signal_voltage )
 //		}
 
 			// voltage switch failed, cycle power
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: switch 1.8V failure", __FUNCTION__ );
 
 		sdhci_out32( base + SDHCI_HCTL, sdhci_in32( base + SDHCI_HCTL ) & ~SDHCI_HCTL_SDBP );
@@ -1043,6 +1103,7 @@ static int sdhci_drv_type( sdio_hc_t *hc, const uint32_t type )
 	uint16_t		hctl2;
 
 #ifdef SDHCI_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: type %d", __FUNCTION__, type );
 #endif
 
@@ -1050,11 +1111,12 @@ static int sdhci_drv_type( sdio_hc_t *hc, const uint32_t type )
 		return( EOK );
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base	= sdhc->base;
-	hctl2	= sdhci_in16( base + SDHCI_HCTL2 ) & ~SDHCI_HCTL2_DRV_TYPE_MSK;
+	hctl2	= (uint16_t)(sdhci_in16( base + SDHCI_HCTL2 ) & ~SDHCI_HCTL2_DRV_TYPE_MSK);
 
-	if( !( hctl2 & SDHCI_HCTL2_PRESET_VAL ) ) {
+	if( ( hctl2 & SDHCI_HCTL2_PRESET_VAL ) == 0U ) {
 		switch( type ) {
 			case DRV_TYPE_A:
 				hctl2 |= SDHCI_HCTL2_DRV_TYPE_A;
@@ -1068,7 +1130,6 @@ static int sdhci_drv_type( sdio_hc_t *hc, const uint32_t type )
 			case DRV_TYPE_B:
 			default:
 				hctl2 |= SDHCI_HCTL2_DRV_TYPE_B;
-				break;
 				break;
 		}
 
@@ -1092,12 +1153,17 @@ static int sdhci_tune( sdio_hc_t *hc, const uint32_t op )
 	int					status;
 
 #ifdef SDHCI_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: ", __FUNCTION__ );
 #endif
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base	= sdhc->base;
 	tlen	= ( hc->bus_width == BUS_WIDTH_8 ) ? 128U : 64U;
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	rbuf	= alloca(tlen);
 
 	if( hc->version < SDHCI_SPEC_VER_3 ) {
@@ -1110,7 +1176,7 @@ static int sdhci_tune( sdio_hc_t *hc, const uint32_t op )
 	if( ( SDHCI_HCTL2_MODE( hctl2 ) != SDHCI_HCTL2_MODE_SDR104 ) &&
 			( SDHCI_HCTL2_MODE( hctl2 ) != SDHCI_HCTL2_MODE_HS200 ) &&
 		    ( ( SDHCI_HCTL2_MODE( hctl2 ) == SDHCI_HCTL2_MODE_SDR50 ) &&
-		    !( sdhc->flags & SF_TUNE_SDR50 ) ) ) {
+		    (( sdhc->flags & SF_TUNE_SDR50 ) == 0U) ) ) {
 		return( EOK );
 	}
 
@@ -1136,14 +1202,15 @@ static int sdhci_tune( sdio_hc_t *hc, const uint32_t op )
 		sdhci_in32s( rbuf, tlen >> 2, base + SDHCI_DATA );
 
 		hctl2 = sdhci_in16( base + SDHCI_HCTL2 );
-		if( !( hctl2 & SDHCI_HCTL2_EXEC_TUNING ) ) {
+		if( ( hctl2 & SDHCI_HCTL2_EXEC_TUNING ) == 0U ) {
 			break;
 		}
 	}
 
-	if( status || ( hctl2 & SDHCI_HCTL2_EXEC_TUNING ) ) {
-		hctl2 &= ~( SDHCI_HCTL2_TUNED_CLK | SDHCI_HCTL2_EXEC_TUNING );
+	if( ( status != EOK ) || ( ( hctl2 & SDHCI_HCTL2_EXEC_TUNING ) != 0U ) ) {
+		hctl2 &= (uint16_t)(~( SDHCI_HCTL2_TUNED_CLK | SDHCI_HCTL2_EXEC_TUNING ));
 		sdhci_out16( base + SDHCI_HCTL2, hctl2 );
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: tuning failure (%d 0x%x)", __FUNCTION__, status, hctl2 );
 		status = EIO;
 	}
@@ -1160,9 +1227,11 @@ static int sdhci_preset( sdio_hc_t * const hc, const uint32_t enable )
 	uint16_t		hctl2;
 
 #ifdef SDHCI_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: ", __FUNCTION__ );
 #endif
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base	= sdhc->base;
 
@@ -1170,8 +1239,9 @@ static int sdhci_preset( sdio_hc_t * const hc, const uint32_t enable )
 		return( EOK );
 	}
 
-	hctl2	= sdhci_in16( base + SDHCI_HCTL2 ) & ~SDHCI_HCTL2_PRESET_VAL;
-	hctl2	|= ( ( enable == SDIO_TRUE ) ? SDHCI_HCTL2_PRESET_VAL : 0 );
+	hctl2	= (uint16_t)(sdhci_in16( base + SDHCI_HCTL2 ) & ~SDHCI_HCTL2_PRESET_VAL);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	hctl2	|= ( ( enable == SDIO_TRUE ) ? SDHCI_HCTL2_PRESET_VAL : 0U );
 	sdhci_out16( base + SDHCI_HCTL2, hctl2 );
 
 	return( EOK );
@@ -1182,13 +1252,14 @@ static int sdhci_cd( sdio_hc_t * const hc )
 	sdhci_hc_t		const *sdhc;
 	uintptr_t		base;
 	uint32_t		pstate;
-	int				cstate;
+	uint32_t		cstate;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	base  	= sdhc->base;
 
 	if( ( hc->caps & HC_CAP_SLOT_TYPE_EMBEDDED ) ) {
-		return( CD_INS );
+		return( (int)CD_INS );
 	}
 
 	cstate	= CD_RMV;
@@ -1197,22 +1268,24 @@ static int sdhci_cd( sdio_hc_t * const hc )
 	if( ( pstate & SDHCI_PSTATE_CI ) ) {
 		if( sdhci_waitmask( hc, SDHCI_PSTATE, SDHCI_CARD_STABLE, SDHCI_CARD_STABLE, 100000 ) == EOK ) {
 			cstate  |= CD_INS;
-			if( !( pstate & SDHCI_PSTATE_WP ) ) {
+			if( ( pstate & SDHCI_PSTATE_WP ) == 0U ) {
 				cstate  |= CD_WP;
 			}
 		}
 	}
 
-	return( cstate );
+	return( (int)cstate );
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int sdhci_dinit( sdio_hc_t * const hc )
 {
 	sdhci_hc_t	*sdhc;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 
-	if( !sdhc ) {
+	if( sdhc == NULL ) {
 		return EOK;
 	}
 
@@ -1222,19 +1295,21 @@ int sdhci_dinit( sdio_hc_t * const hc )
 		if( hc->hc_iid != -1 ) {
 			InterruptDetach( hc->hc_iid );
 		}
-		munmap_device_memory( (void *)sdhc->base, hc->cfg.base_addr_size[0] );
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+		munmap_device_memory( (void *)sdhc->base, (size_t)hc->cfg.base_addr_size[0] );
 	}
 
-	if( sdhc->adma ) {
+	if( sdhc->adma != NULL ) {
 		size_t desc_sz = sizeof( sdhci_adma32_t );
 
-		if( ( sdhc->flags & SF_USE_ADMA64 ) ) {
+		if( ( sdhc->flags & SF_USE_ADMA64 ) != 0U ) {
 			desc_sz = SDHCI_ADMA2_64_DESC_SZ( sdhc );
 		}
 
 		sdio_free( sdhc->adma, desc_sz * ADMA_DESC_MAX );
 	}
 
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free( sdhc );
 
 	return( EOK );
@@ -1270,12 +1345,14 @@ static int sdhci_hs_args( sdio_hc_t *hc )
 
 	cfg		= &hc->cfg;
 	options	= cfg->hsoptions;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sdhc	= hc->cs_hdl;
 	status	= EOK;
 
 	while( ( options != NULL ) && ( *options != '\0' ) && ( status == EOK ) ) {
 		opt = sdio_hc_getsubopt( &options, opts, &value );
 		if( opt == -1 ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: Invalid HS option %s", __FUNCTION__, value );
 			status = EINVAL;
 			break;
@@ -1307,6 +1384,7 @@ static int sdhci_hs_args( sdio_hc_t *hc )
 				sdhc->flags	|= SF_USE_SDMA;
 				break;
 			default:
+				//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 				break;
 		}
 #if 1
@@ -1317,6 +1395,9 @@ static int sdhci_hs_args( sdio_hc_t *hc )
 	return ( status );
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 int sdhci_init( sdio_hc_t *hc )
 {
 	sdio_hc_cfg_t		*cfg;
@@ -1331,6 +1412,7 @@ int sdhci_init( sdio_hc_t *hc )
 	int					status;
 
 #ifdef SDHCI_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: ", __FUNCTION__ );
 #endif
 
@@ -1339,32 +1421,48 @@ int sdhci_init( sdio_hc_t *hc )
 
 //	memcpy( &hc->entry, &sdhci_hc_entry, sizeof( sdio_hc_entry_t ) );
 	hc->entry			= (sdio_hc_entry_t) {	.nentries			= SDIO_HC_ENTRY_NFUNCS,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.dinit				= sdhci_dinit,
 												.pm					= NULL,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.cmd				= sdhci_cmd,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.abort				= sdhci_abort,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.event				= sdhci_event,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.cd					= sdhci_cd,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.pwr				= sdhci_pwr,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.clk				= sdhci_clk,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.bus_mode			= sdhci_bus_mode,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.bus_width			= sdhci_bus_width,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.timing				= sdhci_timing,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.signal_voltage		= sdhci_signal_voltage,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.drv_type			= sdhci_drv_type,
 												.driver_strength	= NULL,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.tune				= sdhci_tune,
+		//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 												.preset				= sdhci_preset
 											};
 
-	if( !cfg->base_addr[0] ) {
+	if( cfg->base_addr[0] == 0U ) {
 		return( ENODEV );
 	}
 
-	if( !cfg->base_addr_size[0] ) {
+	if( cfg->base_addr_size[0] == 0 ) {
 		cfg->base_addr_size[0] = SDHCI_SIZE;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	sdhc = calloc( 1, sizeof( sdhci_hc_t ) );
 	if( sdhc == NULL ) {
 		return( ENOMEM );
@@ -1372,9 +1470,13 @@ int sdhci_init( sdio_hc_t *hc )
 
     hc->cs_hdl = sdhc;
 
-	base = (uintptr_t)mmap_device_memory( NULL, cfg->base_addr_size[0],
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+	base = (uintptr_t)mmap_device_memory( NULL, (size_t)cfg->base_addr_size[0],
 			PROT_READ | PROT_WRITE | PROT_NOCACHE, MAP_SHARED, cfg->base_addr[0] );
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_04
 	if( base == (uintptr_t)MAP_FAILED ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: SDHCI base mmap_device_memory (0x%" PRIx64 "x) %s", __FUNCTION__, cfg->base_addr[0], strerror( errno ) );
 		sdhci_dinit( hc );
 		return( errno );
@@ -1388,12 +1490,12 @@ int sdhci_init( sdio_hc_t *hc )
 		return( status );
 	}
 
-	if( !hc->version ) {
-		hc->version = sdhci_in16( base + SDHCI_HCTL_VERSION ) & SDHCI_SPEC_VER_MSK;
+	if( hc->version == 0U ) {
+		hc->version = (unsigned int)(sdhci_in16( base + SDHCI_HCTL_VERSION )) & SDHCI_SPEC_VER_MSK;
 	}
 
 	cap			= sdhci_in32( base + SDHCI_CAP );
-	cap2		= ( hc->version >= SDHCI_SPEC_VER_3 ) ? sdhci_in32( base + SDHCI_CAP2 ) : 0;
+	cap2		= ( hc->version >= SDHCI_SPEC_VER_3 ) ? sdhci_in32( base + SDHCI_CAP2 ) : 0U;
 	mccap		= sdhci_in32( base + SDHCI_MCCAP );
 
 	hc->clk_max = SDHCI_CAP_BASE_CLK( cap, hc->version );
@@ -1404,7 +1506,7 @@ int sdhci_init( sdio_hc_t *hc )
 		hc->caps |= HC_CAP_BW8;
 		sdhc->clk_mul = SDHCI_CAP_CLK_MULT( cap2 );
 		if( sdhc->clk_mul ) {
-			hc->clk_min	= ( hc->clk_max * sdhc->clk_mul ) / 1024;
+			hc->clk_min	= ( hc->clk_max * sdhc->clk_mul ) / 1024U;
 			hc->clk_max	= hc->clk_max * sdhc->clk_mul;
 		}
 	}
@@ -1412,7 +1514,7 @@ int sdhci_init( sdio_hc_t *hc )
 	hc->caps	|= HC_CAP_BSY | HC_CAP_BW4 | HC_CAP_CD_WP;
 	hc->caps	|= HC_CAP_ACMD12 | HC_CAP_200MA | HC_CAP_DRV_TYPE_B;
 
-	if( !( hc->caps & HC_CAP_SLOT_TYPE_EMBEDDED ) ) {
+	if( ( hc->caps & HC_CAP_SLOT_TYPE_EMBEDDED ) == 0U ) {
 		hc->caps |= HC_CAP_CD_INTR;
 	}
 
@@ -1460,17 +1562,17 @@ int sdhci_init( sdio_hc_t *hc )
 		hc->ocr			= OCR_VDD_17_195;
 		cur				= SDHCI_MCCAP_180( mccap ) * SDHCI_MCCAP_MULT;
 
-		if( cur >= 150 ) {
+		if( cur >= 150U ) {
 			hc->caps	|= HC_CAP_XPC_3_0V;
 		}
 
-		if( cur >= 800 ) {
+		if( cur >= 800U ) {
 			hc->caps 	|= HC_CAP_800MA;
 		}
-		else if( cur >= 600 ) {
+		else if( cur >= 600U ) {
 			hc->caps 	|= HC_CAP_600MA;
 		}
-		else if( cur >= 400 ) {
+		else if( cur >= 400U ) {
 			hc->caps 	|= HC_CAP_400MA;
 		}
 		else {
@@ -1480,22 +1582,25 @@ int sdhci_init( sdio_hc_t *hc )
 
 	if( ( cap & SDHCI_CAP_S30 ) ) {
 		hc->ocr			= OCR_VDD_30_31 | OCR_VDD_29_30;
-		if( ( SDHCI_MCCAP_300( mccap ) * SDHCI_MCCAP_MULT ) > 150 ) {
+		if( ( SDHCI_MCCAP_300( mccap ) * SDHCI_MCCAP_MULT ) > 150U ) {
 			hc->caps	|= HC_CAP_XPC_3_0V;
 		}
 	}
 
 	if( ( cap & SDHCI_CAP_S33 ) ) {
 		hc->ocr			= OCR_VDD_32_33 | OCR_VDD_33_34;
-		if( ( SDHCI_MCCAP_330( mccap ) * SDHCI_MCCAP_MULT ) > 150 ) {
+		if( ( SDHCI_MCCAP_330( mccap ) * SDHCI_MCCAP_MULT ) > 150U ) {
 			hc->caps	|= HC_CAP_XPC_3_3V;
 		}
 	}
 
 	if( SDHCI_CAP_TIMER_COUNT( cap2 ) ) {
-		hc->tuning_count = 1 << ( SDHCI_CAP_TIMER_COUNT( cap2 ) - 1 );
+    	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+        //coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
+		hc->tuning_count = 1U << ( SDHCI_CAP_TIMER_COUNT( cap2 ) - 1U );
 	}
 
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	sdhc->tuning_mode = SDHCI_CAP_TUNING_MODE( cap2 );
 
 	hc->caps		|= HC_CAP_SV_3_3V;
@@ -1509,20 +1614,22 @@ int sdhci_init( sdio_hc_t *hc )
 	}
 
 	if( ( cap & SDHCI_CAP_DMA ) ) {
-		if( ( hc->version >= SDHCI_SPEC_VER_2 ) && ( ( sdhc->flags & SF_USE_SDMA ) ) == 0 ) {
-			desc_sz		= sizeof( sdhci_adma32_t );
+		if( ( hc->version >= SDHCI_SPEC_VER_2 ) && ( ( sdhc->flags & SF_USE_SDMA ) ) == 0U ) {
+			desc_sz		= (uint8_t)(sizeof( sdhci_adma32_t ));
 			if( hc->version >= SDHCI_SPEC_VER_3 ) {
-				if( ( cap & SDHCI_CAP_64BIT_ADDR ) && !( sdhc->flags & SF_DIS_64BIT ) ) {
+				if( (( cap & SDHCI_CAP_64BIT_ADDR ) != 0U) && (( sdhc->flags & SF_DIS_64BIT ) == 0U) ) {
 					sdhc->flags	|= SF_USE_ADMA64;
 					hc->caps	|= HC_CAP_DMA64;
-					desc_sz		= SDHCI_ADMA2_64_DESC_SZ( sdhc );
+					desc_sz		= (uint8_t)(SDHCI_ADMA2_64_DESC_SZ( sdhc ));
 				}
 				hc->caps	|= HC_CAP_ACMD23;
 			}
 			hc->cfg.sg_max	= ADMA_DESC_MAX;
 
-			sdhc->adma = sdio_alloc( desc_sz * ADMA_DESC_MAX );
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+			sdhc->adma = sdio_alloc( (size_t)desc_sz * ADMA_DESC_MAX );
 			if( sdhc->adma == NULL ) {
+				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 				sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: ADMA mmap %s", __FUNCTION__, strerror( errno ) );
 				sdhci_dinit( hc );
 				return( errno );
@@ -1541,9 +1648,11 @@ int sdhci_init( sdio_hc_t *hc )
 
 	hc->caps	&= cfg->caps;		// reconcile command line options
 
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	SIGEV_PULSE_INIT( &event, hc->hc_coid, (short)hc->priority, HC_EV_INTR, NULL );
 	hc->hc_iid = InterruptAttachEvent( cfg->irq[0], &event, _NTO_INTR_FLAGS_TRK_MSK );
 	if( hc->hc_iid == -1 ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: InterrruptAttachEvent (irq 0x%x) - %s", __FUNCTION__, cfg->irq[0], strerror( errno ) );
 		sdhci_dinit( hc );
 		return( errno );

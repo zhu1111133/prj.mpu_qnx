@@ -1,0 +1,46 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.osr.bsdtar",
+  "name": "QNX® SDP 8.0 BSD tar -- libarchive",
+  "description": "BSD tar implementation provided by libarchive",
+  "version": "3.7.7.00051T202503101550L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Custom",
+    "f.swtype": "III",
+    "com.qnx.category": "OS Utilities",
+    "f.subsystem": "OS Utilities",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "3.7.7 Build 51 - March 10, 2025",
+    "com.qnx.buildTag": "jenkins-OSR-libarchive-git_br-qnx-master_be-800-51",
+    "com.qnx.buildNumber": "51",
+    "com.qnx.buildTimestamp": "202503101550",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.osr.bsdtar (8.0.51)",
+    "binary: bsdtar (3.7.7.051202503101550)",
+    "primary: com.qnx.qnx800.osr.bsdtar (3.7.7.051202503101550)"
+  ],
+  "requires": [
+    "removed: bsdtar",
+    "eula: qdl (0.4)",
+    "library: libiconv.so.1",
+    "library: libcrypto.so.3",
+    "library: libregex.so.1",
+    "library: libxml2.so.2",
+    "library: liblzma.so.5",
+    "library: libzstd.so.1",
+    "library: liblz4.so.1",
+    "library: libbz2.so.1",
+    "library: libz.so.2",
+    "library: libc.so.6"
+  ]
+}

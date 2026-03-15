@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2022 Horizon Robotics, Inc.
@@ -143,14 +144,6 @@ uint8_t max96724_reset_seting[]={
 	0x00, 0x64,
 	0x04, 0x90, 0x00, 0x18, 0x0F, 	// One-shot link reset for all
 	0x00, 0x64,
-};
-
-uint32_t max96724_swap_data_lane[] = {
-	0x08A5,0x08,
-};
-
-uint32_t max96724_change_to_gmsl_mode2[] = {
-	0x0006,0xff,
 };
 
 uint8_t max96724_pipe_map[16][4] = {

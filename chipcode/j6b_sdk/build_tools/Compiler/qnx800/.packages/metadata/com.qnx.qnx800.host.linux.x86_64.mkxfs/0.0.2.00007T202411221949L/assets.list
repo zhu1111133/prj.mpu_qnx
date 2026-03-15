@@ -1,0 +1,16 @@
+AssetDescriptor.json
+host/linux/x86_64/usr/bin/dumpifs
+host/linux/x86_64/usr/bin/mkefs
+host/linux/x86_64/usr/bin/mkfatfsimg
+host/linux/x86_64/usr/bin/mkifs
+host/linux/x86_64/usr/bin/mkifsf_bswap
+host/linux/x86_64/usr/bin/mkifsf_coff
+host/linux/x86_64/usr/bin/mkifsf_elf
+host/linux/x86_64/usr/bin/mkifsf_openbios
+host/linux/x86_64/usr/bin/mkifsf_srec
+host/linux/x86_64/usr/bin/mkifsf_uefi
+host/linux/x86_64/usr/bin/mkifsf_vmware
+host/linux/x86_64/usr/bin/mkqnx6fsimg
+host/linux/x86_64/usr/bin/mksquashfsimg
+host/linux/x86_64/usr/bin/mkxfs
+META-INF/buildinfo

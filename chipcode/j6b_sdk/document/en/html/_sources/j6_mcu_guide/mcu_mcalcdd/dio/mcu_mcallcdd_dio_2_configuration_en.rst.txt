@@ -225,7 +225,7 @@ Parameter: DioSupportMulticore
 +------------------+--------------------------------+-----+--------------+
 | **Description**  | Open or close macro                                 |
 |                  | switch for functions                                |
-|                  | related to multiocre.                               |
+|                  | related to multicore.                               |
 +------------------+--------------------------------+-----+--------------+
 | **Source**       | Horizon Robotics specification |     |              |
 +------------------+--------------------------------+-----+--------------+

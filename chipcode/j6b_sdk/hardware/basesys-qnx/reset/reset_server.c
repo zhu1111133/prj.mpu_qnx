@@ -112,6 +112,7 @@ static int32_t hb_reset_server_devctl(resmgr_context_t *ctp, io_devctl_t *msg, R
 
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 int main(int argc, char *argv[])
 {
 	int ret = -EINVAL;
@@ -120,6 +121,8 @@ int main(int argc, char *argv[])
 	struct hb_reset_attr *reset_attr;
 	thread_pool_attr_t pool_attr;
 	thread_pool_t *tpp;
+	static pthread_attr_t pthread_default_attr;
+
 	/*coverity[misra_c_2012_rule_21_3_violation:SUPPRESS]##violation reason SYSSW_V_21.3_02 */
 	/*coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]##violation reason SYSSW_V_11.5_03 */
 	reset_attr = (struct hb_reset_attr *)calloc(1, sizeof(struct hb_reset_attr));
@@ -191,6 +194,14 @@ int main(int argc, char *argv[])
 	pool_attr.increment = 1;
 	pool_attr.maximum = 50;
 	pool_attr.tid_name = "hb_reset_thread_pool";
+	pool_attr.attr = &pthread_default_attr;
+	ret = pthread_attr_init(pool_attr.attr);
+	if (ret != 0) {
+		osal_pr_err("<%s:%d> Fail to init pthread attr.\n", __FUNCTION__, __LINE__);
+		/* coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02 */
+		goto resmgr_detach;
+	}
+	pthread_attr_setstacksize(pool_attr.attr, 32 * 1024);
 
 	if((tpp = thread_pool_create(&pool_attr, POOL_FLAG_EXIT_SELF)) == NULL) {
 		osal_pr_err("<%s:%d> Fail to initialize thread pool.\n", __FUNCTION__, __LINE__);

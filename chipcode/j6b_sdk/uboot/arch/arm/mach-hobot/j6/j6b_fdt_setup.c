@@ -150,7 +150,7 @@ static int hb_set_adc_code(int offset)
 	regmap_read(hobot_sci_regmap(SCI_BOOT_FLAGS), HOBOT_SCI_BOARDID_CH0, &boardid_ch0);
 	regmap_read(hobot_sci_regmap(SCI_BOOT_FLAGS), HOBOT_SCI_BOARDID_CH1, &boardid_ch1);
 #endif
-	snprintf(buf, sizeof(buf), "0x%X", boardid_ch0);
+	snprintf(buf, sizeof(buf), "0x%X", (boardid_ch0 << 4) | boardid_ch1);
 	ret = hb_dtb_property_string_config(offset, prop0, buf);
 	if (ret < 0) {
 		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
@@ -523,11 +523,12 @@ int ft_board_setup(void *blob, struct bd_info *bd)
 	 * Add a subnode(membuff) under the soc node
 	 */
 #ifdef CONFIG_CONSOLE_RECORD
-	struct fdt_memory console_tables;
-	console_tables.start = (u64)(gd->console_out.start);
-	console_tables.end = (u64)(gd->console_out.start) + CONFIG_CONSOLE_RECORD_OUT_SIZE - 1;
-	fdtdec_add_reserved_memory(blob, "bootloader-recoder", &console_tables, NULL, 0, NULL, 0);
 	membuff_setup(blob);
+#if defined(CONFIG_HOBOT_CONSOLE_RECORD) && (CONFIG_CONSOLE_RECORD_OUT_ADDR > 0)
+	debug("Kernel dts to reserve this region\n");
+#else
+	fdt_add_mem_rsv(blob, (uintptr_t) gd->console_out.start, (uint64_t)CONFIG_CONSOLE_RECORD_OUT_SIZE);
+#endif
 #endif
 	bonding_setup(blob);
 	hb_fdt_setup_board_info(blob);

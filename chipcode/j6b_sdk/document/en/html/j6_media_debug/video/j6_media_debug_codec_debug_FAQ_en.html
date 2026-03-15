@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="8. Video Channel Configuration Guide" href="../vio_config/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -329,11 +329,11 @@
         </li>
         <li class="md-nav__item"><a href="#the-first-frame-s-pts-is-not-aligned-during-video-decoding" class="md-nav__link">7.5.2.3. The First Frame’s PTS is Not Aligned During Video Decoding</a>
         </li>
-        <li class="md-nav__item"><a href="#the-error-failed-to-dec-pic-hdr-ret-1-seqerr-00005000-appeared-during-decoding" class="md-nav__link">7.5.2.4. The Error <em>FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)</em> Appeared During Decoding</a>
+        <li class="md-nav__item"><a href="#the-error-failed-to-dec-pic-hdr-ret-1-seqerr-00005000-appeared-during-decoding" class="md-nav__link">7.5.2.4. The Error “FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)” Appeared During Decoding</a>
         </li>
-        <li class="md-nav__item"><a href="#the-error-bitstream-buffer-is-too-small-appeared-during-encoding" class="md-nav__link">7.5.2.5. The Error <em>Bitstream buffer is too small</em> Appeared During Encoding</a>
+        <li class="md-nav__item"><a href="#the-error-bitstream-buffer-is-too-small-appeared-during-encoding" class="md-nav__link">7.5.2.5. The Error “Bitstream buffer is too small” Appeared During Encoding</a>
         </li>
-        <li class="md-nav__item"><a href="#during-the-encoding-process-the-error-failed-to-vpu-encregisterframebuffer-1-appeared" class="md-nav__link">7.5.2.6. During the Encoding Process, the Error <em>Failed to VPU_EncRegisterFrameBuffer (1)</em> Appeared</a>
+        <li class="md-nav__item"><a href="#during-the-encoding-process-the-error-failed-to-vpu-encregisterframebuffer-1-appeared" class="md-nav__link">7.5.2.6. During the Encoding Process, the Error “Failed to VPU_EncRegisterFrameBuffer (1)” Appeared</a>
         </li>
         <li class="md-nav__item"><a href="#video-color-range-issue" class="md-nav__link">7.5.2.7. Video Color Range Issue</a>
         </li>
@@ -342,6 +342,8 @@
         <li class="md-nav__item"><a href="#cbr-or-avbr-mode-encoding-output-bitstream-does-not-meet-expectations" class="md-nav__link">7.5.2.9. CBR or AVBR mode encoding output bitstream does not meet expectations</a>
         </li>
         <li class="md-nav__item"><a href="#the-ssd-result-of-h265-vbr-encoding-is-zero" class="md-nav__link">7.5.2.10. The SSD result of H265 VBR encoding is zero</a>
+        </li>
+        <li class="md-nav__item"><a href="#driver-reserved-ion-memory-optimization-issues" class="md-nav__link">7.5.2.11. Driver Reserved ION Memory Optimization Issues</a>
         </li></ul>
             </nav>
         </li>
@@ -409,7 +411,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -444,14 +446,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -495,11 +504,11 @@
         </li>
         <li class="md-nav__item"><a href="#the-first-frame-s-pts-is-not-aligned-during-video-decoding" class="md-nav__link">7.5.2.3. The First Frame’s PTS is Not Aligned During Video Decoding</a>
         </li>
-        <li class="md-nav__item"><a href="#the-error-failed-to-dec-pic-hdr-ret-1-seqerr-00005000-appeared-during-decoding" class="md-nav__link">7.5.2.4. The Error <em>FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)</em> Appeared During Decoding</a>
+        <li class="md-nav__item"><a href="#the-error-failed-to-dec-pic-hdr-ret-1-seqerr-00005000-appeared-during-decoding" class="md-nav__link">7.5.2.4. The Error “FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)” Appeared During Decoding</a>
         </li>
-        <li class="md-nav__item"><a href="#the-error-bitstream-buffer-is-too-small-appeared-during-encoding" class="md-nav__link">7.5.2.5. The Error <em>Bitstream buffer is too small</em> Appeared During Encoding</a>
+        <li class="md-nav__item"><a href="#the-error-bitstream-buffer-is-too-small-appeared-during-encoding" class="md-nav__link">7.5.2.5. The Error “Bitstream buffer is too small” Appeared During Encoding</a>
         </li>
-        <li class="md-nav__item"><a href="#during-the-encoding-process-the-error-failed-to-vpu-encregisterframebuffer-1-appeared" class="md-nav__link">7.5.2.6. During the Encoding Process, the Error <em>Failed to VPU_EncRegisterFrameBuffer (1)</em> Appeared</a>
+        <li class="md-nav__item"><a href="#during-the-encoding-process-the-error-failed-to-vpu-encregisterframebuffer-1-appeared" class="md-nav__link">7.5.2.6. During the Encoding Process, the Error “Failed to VPU_EncRegisterFrameBuffer (1)” Appeared</a>
         </li>
         <li class="md-nav__item"><a href="#video-color-range-issue" class="md-nav__link">7.5.2.7. Video Color Range Issue</a>
         </li>
@@ -508,6 +517,8 @@
         <li class="md-nav__item"><a href="#cbr-or-avbr-mode-encoding-output-bitstream-does-not-meet-expectations" class="md-nav__link">7.5.2.9. CBR or AVBR mode encoding output bitstream does not meet expectations</a>
         </li>
         <li class="md-nav__item"><a href="#the-ssd-result-of-h265-vbr-encoding-is-zero" class="md-nav__link">7.5.2.10. The SSD result of H265 VBR encoding is zero</a>
+        </li>
+        <li class="md-nav__item"><a href="#driver-reserved-ion-memory-optimization-issues" class="md-nav__link">7.5.2.11. Driver Reserved ION Memory Optimization Issues</a>
         </li></ul>
             </nav>
         </li>
@@ -536,13 +547,13 @@
 <h2 id="configuration-and-usage"><span class="section-number">7.5.1. </span>Configuration and Usage<a class="headerlink" href="#configuration-and-usage" title="Link to this heading">¶</a></h2>
 <section id="video-encoding-performance-specification-issue">
 <h3 id="video-encoding-performance-specification-issue"><span class="section-number">7.5.1.1. </span>Video Encoding Performance Specification Issue<a class="headerlink" href="#video-encoding-performance-specification-issue" title="Link to this heading">¶</a></h3>
-<p>Issue Background: For <a class="reference external" href="mailto:4K%4030FPS">4K<span>@</span>30FPS</a> encoding on J6, does it support encoding into four independent <a class="reference external" href="mailto:1080p%4030fps">1080p<span>@</span>30fps</a> streams?</p>
+<p>Issue Background: For 4K@30FPS encoding on J6, does it support encoding into four independent 1080p@30fps streams?</p>
 <p>Issue Solution: The J6 codec supports multi-stream encoding, but the codec itself does not support cropping. To achieve 4-channel 1080p encoding, the input streams should be four 1080p sized streams.</p>
 </section>
 <section id="gop-configuration-issue">
 <h3 id="gop-configuration-issue"><span class="section-number">7.5.1.2. </span>GOP Configuration Issue<a class="headerlink" href="#gop-configuration-issue" title="Link to this heading">¶</a></h3>
 <p>Issue Background: When publishing H265 frames on J6, how are the groups of pictures (GOPs) arranged? Are P-frames used? Can each frame be independently decoded? Are SPS and PPS inserted in each frame?</p>
-<p>Issue Solution: The GOP structure needs to be configured by the user. The module supports a full I-frame  and IP-frame structure. If it’s an all IDR frame, independent decoding is supported by configuring an all I-frame GOP structure and setting Intra period=1. Whether each IDR frame should insert SPS/PPS/VPS can be selected using the interface hb_mm_mc_request_idr_header, which is enabled by default.</p>
+<p>Issue Solution: The GOP structure needs to be configured by the user. The module supports a all-I-frame or IPPP-frame structure. If it’s an all IDR frame, independent decoding is supported by configuring an all I-frame GOP structure and setting Intra period=1. Whether each IDR frame should insert SPS/PPS/VPS can be selected using the interface hb_mm_mc_request_idr_header, which is enabled by default.</p>
 </section>
 <section id="how-to-insert-userdata-information">
 <h3 id="how-to-insert-userdata-information"><span class="section-number">7.5.1.3. </span>How to Insert Userdata Information?<a class="headerlink" href="#how-to-insert-userdata-information" title="Link to this heading">¶</a></h3>
@@ -600,19 +611,19 @@ However, memory allocate failure may occur due to reaching the system ion memory
 <p>Issue Solution: When the header information and IDR frame of the first frame are sent separately, the first frame’s PTS can be aligned. However, when they are sent together, due to hardware processing characteristics, the PTS of the first frame will be 0.</p>
 </section>
 <section id="the-error-failed-to-dec-pic-hdr-ret-1-seqerr-00005000-appeared-during-decoding">
-<h3 id="the-error-failed-to-dec-pic-hdr-ret-1-seqerr-00005000-appeared-during-decoding"><span class="section-number">7.5.2.4. </span>The Error <em>FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)</em> Appeared During Decoding<a class="headerlink" href="#the-error-failed-to-dec-pic-hdr-ret-1-seqerr-00005000-appeared-during-decoding" title="Link to this heading">¶</a></h3>
-<p>Issue Background: During the video decoding process, the error <em>FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)</em> appeared.</p>
+<h3 id="the-error-failed-to-dec-pic-hdr-ret-1-seqerr-00005000-appeared-during-decoding"><span class="section-number">7.5.2.4. </span>The Error “FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)” Appeared During Decoding<a class="headerlink" href="#the-error-failed-to-dec-pic-hdr-ret-1-seqerr-00005000-appeared-during-decoding" title="Link to this heading">¶</a></h3>
+<p>Issue Background: During the video decoding process, the error “FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)” appeared.</p>
 <p>Issue Solution:</p>
 <p>This is caused by an error in parsing the frame header information. During decoding, the first frame should contain VPS SPS PPS information, but for some streams, if VPS SPS PPS are given separately, it cannot be decoded properly. Instead, VPS+SPS+PPS+IDR should be given.</p>
 </section>
 <section id="the-error-bitstream-buffer-is-too-small-appeared-during-encoding">
-<h3 id="the-error-bitstream-buffer-is-too-small-appeared-during-encoding"><span class="section-number">7.5.2.5. </span>The Error <em>Bitstream buffer is too small</em> Appeared During Encoding<a class="headerlink" href="#the-error-bitstream-buffer-is-too-small-appeared-during-encoding" title="Link to this heading">¶</a></h3>
-<p>Issue Background: During the encoding process, the error <em>Bitstream buffer is too small</em> appeared.</p>
+<h3 id="the-error-bitstream-buffer-is-too-small-appeared-during-encoding"><span class="section-number">7.5.2.5. </span>The Error “Bitstream buffer is too small” Appeared During Encoding<a class="headerlink" href="#the-error-bitstream-buffer-is-too-small-appeared-during-encoding" title="Link to this heading">¶</a></h3>
+<p>Issue Background: During the encoding process, the error “Bitstream buffer is too small” appeared.</p>
 <p>Issue Solution: Increase the size of the bitstream_buf_size to resolve the issue.</p>
 </section>
 <section id="during-the-encoding-process-the-error-failed-to-vpu-encregisterframebuffer-1-appeared">
-<h3 id="during-the-encoding-process-the-error-failed-to-vpu-encregisterframebuffer-1-appeared"><span class="section-number">7.5.2.6. </span>During the Encoding Process, the Error <em>Failed to VPU_EncRegisterFrameBuffer (1)</em> Appeared<a class="headerlink" href="#during-the-encoding-process-the-error-failed-to-vpu-encregisterframebuffer-1-appeared" title="Link to this heading">¶</a></h3>
-<p>Issue Background: During the encoding process, the error <em>Failed to VPU_EncRegisterFrameBuffer (1)</em> appeared.</p>
+<h3 id="during-the-encoding-process-the-error-failed-to-vpu-encregisterframebuffer-1-appeared"><span class="section-number">7.5.2.6. </span>During the Encoding Process, the Error “Failed to VPU_EncRegisterFrameBuffer (1)” Appeared<a class="headerlink" href="#during-the-encoding-process-the-error-failed-to-vpu-encregisterframebuffer-1-appeared" title="Link to this heading">¶</a></h3>
+<p>Issue Background: During the encoding process, the error “Failed to VPU_EncRegisterFrameBuffer (1)” appeared.</p>
 <p>Issue Solution: Increase the size of vlc_buf_size to resolve the issue.</p>
 </section>
 <section id="video-color-range-issue">
@@ -627,7 +638,7 @@ Testing Method: Using a 265 stream encoded by J6 and playing it directly with ff
 <section id="when-encoding-scenes-involving-large-areas-of-blue-sky-some-abnormal-stripes-appear">
 <h3 id="when-encoding-scenes-involving-large-areas-of-blue-sky-some-abnormal-stripes-appear"><span class="section-number">7.5.2.8. </span>When Encoding Scenes Involving Large Areas of Blue Sky, Some Abnormal Stripes Appear<a class="headerlink" href="#when-encoding-scenes-involving-large-areas-of-blue-sky-some-abnormal-stripes-appear" title="Link to this heading">¶</a></h3>
 <p>Issue Background: When encoding scenes with large areas of blue sky, some abnormal stripes appear. What is the cause of this?</p>
-<img alt="" class="align-center" src="../../_images/image141.png"/>
+<img alt="" class="align-center" src="../../_images/image142.png"/>
 <p>Issue Solution: The original image contains a lot of noise, and after compression, the distribution of noise becomes irregular, creating the appearance of stripes. This phenomenon is caused by the compression of noise and is a hardware characteristic of the codec that cannot be eliminated.</p>
 </section>
 <section id="cbr-or-avbr-mode-encoding-output-bitstream-does-not-meet-expectations">
@@ -642,6 +653,19 @@ Testing Method: Using a 265 stream encoded by J6 and playing it directly with ff
 <section id="the-ssd-result-of-h265-vbr-encoding-is-zero">
 <h3 id="the-ssd-result-of-h265-vbr-encoding-is-zero"><span class="section-number">7.5.2.10. </span>The SSD result of H265 VBR encoding is zero<a class="headerlink" href="#the-ssd-result-of-h265-vbr-encoding-is-zero" title="Link to this heading">¶</a></h3>
 <p>If the input YUV is too simple, H265 VBR may be encoded with a very small QP. In this case, it is normal for the VPU to report an SSD of 0. This indicates that the encoder has efficiently compressed the simple content and the reconstructed data is consistent with the original input data.</p>
+</section>
+<section id="driver-reserved-ion-memory-optimization-issues">
+<h3 id="driver-reserved-ion-memory-optimization-issues"><span class="section-number">7.5.2.11. </span>Driver Reserved ION Memory Optimization Issues<a class="headerlink" href="#driver-reserved-ion-memory-optimization-issues" title="Link to this heading">¶</a></h3>
+<p>The videosys process requests two types of reserved memory by default when it starts up:</p>
+<ol class="arabic simple">
+<li><p><strong>Code Buffer (fixed 3MB):</strong> Used to run VPU firmware code; there is no room for optimization.</p></li>
+<li><p><strong>Work Buffer (1.875MB * instance count):</strong> Used to store the state of each instance in the VPU. This can be adjusted based on the application scenario.</p></li>
+</ol>
+<p>Optimization Method Description:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>The<span class="w"> </span>driver<span class="w"> </span>startup<span class="w"> </span><span class="nb">command</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>init.rc<span class="w"> </span>is<span class="w"> </span><span class="s2">"videosys -i /userdata/vpu_instance.cfg"</span>.<span class="w"> </span>If<span class="w"> </span>the<span class="w"> </span>file<span class="w"> </span>does<span class="w"> </span>not<span class="w"> </span>exist<span class="w"> </span>or<span class="w"> </span>the<span class="w"> </span>value<span class="w"> </span>exceeds<span class="w"> </span>the<span class="w"> </span>range<span class="w"> </span>of<span class="w"> </span><span class="o">(</span><span class="m">1</span>,<span class="w"> </span><span class="m">32</span><span class="o">]</span>,<span class="w"> </span>the<span class="w"> </span>default<span class="w"> </span>is<span class="w"> </span><span class="m">16</span>.
+</pre></div>
+</div>
+<p>When memory resources are tight, you can modify /userdata/vpu_instance.cfg to adjust the upper limit of the number of instances according to the application scenario, thereby reducing the ION memory reservation.</p>
 </section>
 </section>
 <section id="recording-related-issues">
@@ -660,7 +684,7 @@ Testing Method: Using a 265 stream encoded by J6 and playing it directly with ff
 <section id="compression-ratio-exceeds-requirements-during-flac-encoding">
 <h3 id="compression-ratio-exceeds-requirements-during-flac-encoding"><span class="section-number">7.5.3.2. </span>Compression Ratio Exceeds Requirements During FLAC Encoding<a class="headerlink" href="#compression-ratio-exceeds-requirements-during-flac-encoding" title="Link to this heading">¶</a></h3>
 <p>Issue Background: The compression ratio exceeds the specified range during FLAC encoding.</p>
-<img alt="" class="align-center" src="../../_images/image131.png"/>
+<img alt="" class="align-center" src="../../_images/image132.png"/>
 <p>Issue Solution: When encoding FLAC, the compression level needs to be set by the user. If the mc_flac_enc_config_t is not initialized, random values will be generated.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Example</span>
 <span class="n">mc_flac_enc_config_t</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
@@ -719,7 +743,7 @@ Testing Method: Using a 265 stream encoded by J6 and playing it directly with ff
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

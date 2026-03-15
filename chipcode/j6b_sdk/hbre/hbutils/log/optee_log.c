@@ -1,10 +1,9 @@
-/*
- * Horizon Robotics
- *
- *  Copyright (C) 2024 Horizon Robotics Inc.
- *  All rights reserved.
- *
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
+ *                   All rights reserved.
+ ***/
 
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -185,10 +184,13 @@ static int rotate_logs(struct optee_log_dev *dev, ssize_t log_size)
 
 	close(dev->fd);
 	for (i = dev->max_rotated_logs; i > 0; i--) {
+        // coverity[cert_err33_c_violation:SUPPRESS]
         sprintf(file1, "%s.%d", dev->log_file, i);
         if (i - 1 == 0) {
+            // coverity[cert_err33_c_violation:SUPPRESS]
             sprintf(file0, "%s", dev->log_file);
         } else {
+            // coverity[cert_err33_c_violation:SUPPRESS]
             sprintf(file0, "%s.%d", dev->log_file, i - 1);
         }
 
@@ -318,8 +320,11 @@ static int optee_log_restore(struct optee_log_dev *dev)
 static void signal_handler(int signum)
 {
 	if (signum == SIGTERM || signum == SIGINT) {
+		// coverity[cert_sig30_c_violation:SUPPRESS]
 		optee_log_dev_deinit(&g_optee_log);
-		raise(SIGKILL);;
+		// coverity[cert_err33_c_violation:SUPPRESS]
+		// coverity[cert_sig30_c_violation:SUPPRESS]
+		raise(SIGKILL);
 	}
 }
 
@@ -426,14 +431,20 @@ int main(int argc, char *argv[])
 #endif
 #ifdef __QNX__
 	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
-	signal(SIGTERM, signal_handler);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	if (signal(SIGTERM, signal_handler) == SIG_ERR) {
+		printf("install SIGTERM failed .\n");
+	}
 	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
-	signal(SIGINT, signal_handler);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	if (signal(SIGINT, signal_handler) == SIG_ERR) {
+		printf("install SIGINT failed .\n");
+	}
 #endif
 
 	ret = optee_log_restore(&g_optee_log);
 
 	optee_log_dev_deinit(&g_optee_log);
-	return ret;;
+	return ret;
 }
 

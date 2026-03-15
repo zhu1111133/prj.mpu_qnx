@@ -1,0 +1,28 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.notify_fd/5.0.1.00101T202506131047L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1230",
+      "digestSHA512": "VGybdiiIaZAo2U+mNzhY1kmCUBmEjaG/p51bQF/IS1Crpy/x5y6bRIrdHj0wdm3wA+x1DJQRHZHAV1MfzQfTVA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.notify_fd/5.0.1.00101T202506131047L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "40",
+      "digestSHA512": "BTFYU6z4RlX5Uiq1C9MVdUkWC5QXiWXw+9Lk6mDqjNo2ZIp0J65bonybpPXwNQSmGs8S8twrABagTjSIhuKszA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.notify_fd/5.0.1.00101T202506131047L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "202",
+      "digestSHA512": "7OCuGbPMXoaCBOajgmiiR8WoTRuEqN76P08fPG9YG1SqYymf5I2FTkpbZ4y18R7853Rz1++DRMbDL04uAmuLQg=="
+    }
+  ]
+}

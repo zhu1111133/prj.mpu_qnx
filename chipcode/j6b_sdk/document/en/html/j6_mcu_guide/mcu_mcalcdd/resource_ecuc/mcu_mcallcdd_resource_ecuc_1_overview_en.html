@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.15.3. Configuration Description" href="mcu_mcallcdd_resource_ecuc_2_configuration_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -498,6 +498,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -511,7 +518,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -546,14 +553,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -611,21 +625,20 @@
 </section>
 <section id="dependencies">
 <h2 id="dependencies"><span class="section-number">3.15.2.2. </span>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading">¶</a></h2>
-<p>None.</p>
+<p>EB is independently configured and has no other dependencies.</p>
 </section>
 <section id="file-structure">
 <h2 id="file-structure"><span class="section-number">3.15.2.3. </span>File Structure<a class="headerlink" href="#file-structure" title="Link to this heading">¶</a></h2>
-<p>None.</p>
+<p>ConfigMcalCddgenResourceincResource_Cfg.h
+The name of the gen directory may be adjusted according to the actual situation.</p>
 </section>
 <section id="description">
 <h2 id="description"><span class="section-number">3.15.2.4. </span>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <section id="resource">
 <h3 id="resource"><span class="section-number">3.15.2.4.1. </span>Resource<a class="headerlink" href="#resource" title="Link to this heading">¶</a></h3>
 <p>There are different models of chips in the same series, such as Horizon’s J6B.</p>
-<p>However, although the peripheral IP of different models of chips is unique, their peripheral resources may be different, such as the number of channels.</p>
-<p>Due to the unique IP, the EB tool framework and driver code for each peripheral module are the same set.</p>
-<p>In order to adapt to the differences in the number of resources of different models, a Resource module is created.</p>
-<p>All peripheral modules can reference different resource definition files through the definition of targets.</p>
+<p>Although the peripheral IPs of different chip models are consistent, their peripheral resource configurations vary, such as the number of channels for some peripherals.</p>
+<p>Under the Resource module, there is a resource description file corresponding to the type of the chip - the properties file. Different models of chip peripherals share the same EB configuration framework and driver code, and the differences in resources are distinguished through the Resource module.</p>
 </section>
 <section id="ecuc">
 <h3 id="ecuc"><span class="section-number">3.15.2.4.2. </span>EcuC<a class="headerlink" href="#ecuc" title="Link to this heading">¶</a></h3>
@@ -638,8 +651,8 @@
 </section>
 <section id="os">
 <h3 id="os"><span class="section-number">3.15.2.4.3. </span>Os<a class="headerlink" href="#os" title="Link to this heading">¶</a></h3>
-<p>peripheral module such as: DIO, I2C, UART, WDG, SPI, CAN, ETH and so on.</p>
-<p>If multi-core used, in addition to configuring the EcuC module, it is also necessary to associate the CoreId with the EcuC configuration item in the Os module.</p>
+<p>For multi-core allocation and usage, peripheral modules such as DIO, I2C, UART, WDG, SPI, CAN, ETH, etc.,</p>
+<p>in addition to configuring the EcuC module, it is also necessary to associate the CoreId with the EcuC configuration item in the Os module.</p>
 </section>
 </section>
 </section>
@@ -691,7 +704,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

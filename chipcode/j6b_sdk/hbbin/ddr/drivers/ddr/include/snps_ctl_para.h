@@ -67,6 +67,7 @@ struct ddrctl_perf_para {
 	union reg_sched4 	sched4;
 #elif defined(CONFIG_SIGIB)
 	union reg_addrmap12	addrmap12;
+	union reg_sched5 	sched5;
 #endif
 };
 

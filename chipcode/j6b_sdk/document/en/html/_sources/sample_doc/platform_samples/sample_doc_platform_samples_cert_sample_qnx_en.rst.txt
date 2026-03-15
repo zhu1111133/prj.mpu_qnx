@@ -33,7 +33,7 @@ The main process of this sample is as follows:
 
 -  Extract the public key from the certificate, call the secure storage interface to import the public key into the HSM and obtain the public key's key ID, then perform RSA signature verification in the HSM using the public key ID.
 
--  Clean up resources.
+-  Release resources and exit.
 
 
 
@@ -44,7 +44,7 @@ The code is located at:
 
 .. code:: shell
 
-	$HR_TOP_DIR/test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/cert_sample
+	${sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/cert_sample
 
 The directory structure is as follows:
 
@@ -55,15 +55,19 @@ The directory structure is as follows:
 	│   ├── certificate.pem     #Certificate file
 	│   ├── cert_request.csr    #Certificate request file
 	│   └── private_key.pem     #Private key file
-	├── Kconfig.qnx             #Sample compilation framework
-	├── Makefile                #Sample compilation framework
-	├── cert_sample.use    	    #Sample compilation framework
-	├── common.mk               #Sample compilation framework
-	├── extra.mk                #Sample compilation framework
-	├── aarch64                 #Sample compilation framework
+	├── Kconfig.qnx             #Compilation framework configuration
+	├── Kconfig                 #Compilation framework configuration
+	├── Makefile                #Compilation framework configuration
+	├── Makefile.in             #Compilation framework configuration
+	├── Makefile.lnx            #Compilation framework configuration
+	├── cert_sample.use    	    #Compilation framework configuration
+	├── common.mk               #Compilation framework configuration
+	├── extra.mk                #Compilation framework configuration
+	├── aarch64                 #Compilation framework configuration
 	└── src
 	    ├── cert_sample.h       #Common header file
 	    ├── main.c              #Main function
+	    ├── Makefile.lnx        #Compilation framework configuration
 	    └── rsa_sign.c          #OpenSSL RSA signing
 
 
@@ -118,10 +122,11 @@ Execution Result
 
 .. code:: shell
 
-	root@hobot:/nfs# /app/sample/S83_Sample/S83E08_Crypto/cert_sample/bin/cert_sample
+	root@hobot:/# /app/sample/S83_Sample/S83E08_Crypto/cert_sample/bin/cert_sample
 	import private key success
 	rsa sign with hsm success
 	store cert into rpmb success
 	rsa verify with openssl soft success
+	import key id 203 success
 	rsa verify with hsm success
 	cert sample test success

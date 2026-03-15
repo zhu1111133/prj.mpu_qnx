@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="15.1.11. DDR Traffic Monitoring Tool" href="j6_sysdev_storage_ddr_ddr_perf_monitor_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -345,9 +345,25 @@
         </li>
         <li class="md-nav__item"><a href="#ddr-quickboot" class="md-nav__link">15.1.4. DDR Quickboot</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#flow" class="md-nav__link">15.1.4.1. Flow</a>
+        <li class="md-nav__item"><a href="#quickboot-overall-flow" class="md-nav__link">15.1.4.1. Quickboot Overall Flow</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#caller-prepares-quickboot-data" class="md-nav__link">15.1.4.1.1. Caller prepares Quickboot data</a>
         </li>
-        <li class="md-nav__item"><a href="#configuration" class="md-nav__link">15.1.4.2. Configuration</a>
+        <li class="md-nav__item"><a href="#ddr-driver-internal-decision-quickboot-or-normalboot" class="md-nav__link">15.1.4.1.2. DDR driver internal decision: Quickboot or Normalboot</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#configuration-items-ddrp" class="md-nav__link">15.1.4.2. Configuration Items (DDRP)</a>
+        </li>
+        <li class="md-nav__item"><a href="#full-training-re-run-logic" class="md-nav__link">15.1.4.3. Full Training Re-run Logic</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#principle" class="md-nav__link">15.1.4.3.1. Principle</a>
+        </li>
+        <li class="md-nav__item"><a href="#decision-order" class="md-nav__link">15.1.4.3.2. Decision Order</a>
+        </li>
+        <li class="md-nav__item"><a href="#recommended-actions-after-dram-replacement-hardware-change" class="md-nav__link">15.1.4.3.3. Recommended Actions After DRAM Replacement/Hardware Change</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li>
@@ -504,7 +520,14 @@
     <li class="md-nav__item">
     
     
-      <a href="../flash/index.html" class="md-nav__link">15.3. User Guide for Virtual xSPI NOR Flash</a>
+      <a href="../norflash/index.html" class="md-nav__link">15.3. Flash</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../flash/index.html" class="md-nav__link">15.4. User Guide for Virtual xSPI NOR Flash</a>
       
     
     </li></ul>
@@ -541,7 +564,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -585,7 +608,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -620,14 +643,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -667,9 +697,25 @@
         </li>
         <li class="md-nav__item"><a href="#ddr-quickboot" class="md-nav__link">15.1.4. DDR Quickboot</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#flow" class="md-nav__link">15.1.4.1. Flow</a>
+        <li class="md-nav__item"><a href="#quickboot-overall-flow" class="md-nav__link">15.1.4.1. Quickboot Overall Flow</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#caller-prepares-quickboot-data" class="md-nav__link">15.1.4.1.1. Caller prepares Quickboot data</a>
         </li>
-        <li class="md-nav__item"><a href="#configuration" class="md-nav__link">15.1.4.2. Configuration</a>
+        <li class="md-nav__item"><a href="#ddr-driver-internal-decision-quickboot-or-normalboot" class="md-nav__link">15.1.4.1.2. DDR driver internal decision: Quickboot or Normalboot</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#configuration-items-ddrp" class="md-nav__link">15.1.4.2. Configuration Items (DDRP)</a>
+        </li>
+        <li class="md-nav__item"><a href="#full-training-re-run-logic" class="md-nav__link">15.1.4.3. Full Training Re-run Logic</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#principle" class="md-nav__link">15.1.4.3.1. Principle</a>
+        </li>
+        <li class="md-nav__item"><a href="#decision-order" class="md-nav__link">15.1.4.3.2. Decision Order</a>
+        </li>
+        <li class="md-nav__item"><a href="#recommended-actions-after-dram-replacement-hardware-change" class="md-nav__link">15.1.4.3.3. Recommended Actions After DRAM Replacement/Hardware Change</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li>
@@ -761,11 +807,11 @@
 <p><img alt="img" src="../../../_images/image-adc-sche.png"/></p>
 <p>The DDR driver cares about the following three pieces of information:</p>
 <ul class="simple">
-<li><p><strong>DDR Type</strong>: The DDR device type: LPDDR4, LPDDR4X, or LPDDR5.</p></li>
+<li><p><strong>DDR Type</strong>: The DDR device type: LPDDR5.</p></li>
 <li><p><strong>Rank</strong>: The rank configuration of the DDR device: Single Rank or Dual Rank.</p></li>
-<li><p><strong>Swap</strong>: The pin mapping between the SoC and the DDR device. DDR signals can be wired flexibly to the DDR controller, but for software unification Horizon provides one or more reference pinout schemes. Currently there is at most 2 such schemes (and only 1 is in use). <code class="docutils literal notranslate"><span class="pre">Swap</span></code> indicates which reference pinout scheme is used.</p></li>
+<li><p><strong>Swap</strong>: The pin mapping between the SOC and the DDR device. DDR signals can be wired flexibly to the DDR controller, but for software unification Horizon provides one or more reference pinout schemes. Currently there is at most 2 such schemes (and only 1 is in use). <code class="docutils literal notranslate"><span class="pre">Swap</span></code> indicates which reference pinout scheme is used.</p></li>
 </ul>
-<p>There are 3 DDR Types, 2 Rank options, and 2 Swap options. LPDDR4/LPDDR4X only supports Single Rank, so there are at most 8 valid combinations. Horizon divides the 1.8 V range into 8 voltage windows, each window encoding one specific DDR configuration.</p>
+<p>There are 2 Rank options and 2 Swap options for LPDDR5, resulting in 4 valid combinations. Horizon divides the 1.8 V range into 8 voltage windows; codes 0x0–0x3 map to supported LPDDR5 configurations, while the remaining windows are Reserved.</p>
 <p>The mapping between ADC voltage and DDR configuration is shown below:</p>
 <table border="1">
 <thead>
@@ -809,30 +855,30 @@
 <tr>
 <td style="text-align: center;">781~1010</td>
 <td style="text-align: center;">0x4</td>
-<td style="text-align: center;">LPDDR4X</td>
-<td style="text-align: center;">Single Rank</td>
-<td style="text-align: center;">Swap0</td>
+<td style="text-align: center;">Reserved</td>
+<td style="text-align: center;">Reserved</td>
+<td style="text-align: center;">Reserved</td>
 </tr>
 <tr>
 <td style="text-align: center;">1011~1250</td>
 <td style="text-align: center;">0x5</td>
-<td style="text-align: center;">LPDDR4X</td>
-<td style="text-align: center;">Single Rank</td>
-<td style="text-align: center;">Swap1</td>
+<td style="text-align: center;">Reserved</td>
+<td style="text-align: center;">Reserved</td>
+<td style="text-align: center;">Reserved</td>
 </tr>
 <tr>
 <td style="text-align: center;">1251~1490</td>
 <td style="text-align: center;">0x6</td>
-<td style="text-align: center;">LPDDR4</td>
-<td style="text-align: center;">Single Rank</td>
-<td style="text-align: center;">Swap0</td>
+<td style="text-align: center;">Reserved</td>
+<td style="text-align: center;">Reserved</td>
+<td style="text-align: center;">Reserved</td>
 </tr>
 <tr>
 <td style="text-align: center;">1491~1800</td>
 <td style="text-align: center;">0x7</td>
-<td style="text-align: center;">LPDDR4</td>
-<td style="text-align: center;">Single Rank</td>
-<td style="text-align: center;">Swap1</td>
+<td style="text-align: center;">Reserved</td>
+<td style="text-align: center;">Reserved</td>
+<td style="text-align: center;">Reserved</td>
 </tr>
 </tbody>
 </table>
@@ -842,7 +888,7 @@
 <li><p>SBL Modification: <code class="docutils literal notranslate"><span class="pre">mcu/BootLoader/Src/j6b_ddr_config.c</span></code> file:</p></li>
 </ol>
 <ul class="simple">
-<li><p><strong>Note</strong>: <code class="docutils literal notranslate"><span class="pre">ddr</span> <span class="pre">type</span></code> and <code class="docutils literal notranslate"><span class="pre">swap</span></code>, <code class="docutils literal notranslate"><span class="pre">rank</span></code> information are hardcoded in the <code class="docutils literal notranslate"><span class="pre">DDR_Read_Adc</span></code> function of the SBL image. The encoded information has been added to the function comments.</p>
+<li><p><strong>Note</strong>: DDR type, swap, and rank information are hardcoded in the <code class="docutils literal notranslate"><span class="pre">DDR_Read_Adc</span></code> function of the SBL image. The encoded information has been added to the function comments.</p>
 <ul>
 <li><p>When <code class="docutils literal notranslate"><span class="pre">single</span> <span class="pre">rank</span></code> is passed in, dynamic detection of <code class="docutils literal notranslate"><span class="pre">single/dual</span> <span class="pre">rank</span></code> information is supported via the <code class="docutils literal notranslate"><span class="pre">uint32</span></code> composed of MR5, MR6, MR7, and MR8 registers; if <code class="docutils literal notranslate"><span class="pre">dual</span> <span class="pre">rank</span></code> is passed in, <code class="docutils literal notranslate"><span class="pre">dual</span> <span class="pre">rank</span></code> initialization is used directly.</p></li>
 </ul>
@@ -867,16 +913,15 @@
 </ol>
 <section id="ddrc">
 <h2 id="ddrc"><span class="section-number">15.1.3.1. </span>DDRC<a class="headerlink" href="#ddrc" title="Link to this heading">¶</a></h2>
-<p>The DDR control logic is called <strong>DDRC</strong>. It controls the DDR controller and DDR PHY, and obtains the required parameters from the DDR parameter image to perform DDR initialization and suspend/resume operations.</p>
+<p>The DDR control logic is called <strong>DDRC</strong>. It controls the DDR controller and DDR PHY, and obtains the required parameters from the DDR parameter image to perform DDR initialization.</p>
 <p>The DDRC image is provided as a binary file in the SDK:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">hbbin/ddr/ddrc_bin/j6b/ddrc_init_r52.bin</span></code></p></li>
 </ul>
-<p>Its source code is closed.</p>
 </section>
 <section id="ddrp">
 <h2 id="ddrp"><span class="section-number">15.1.3.2. </span>DDRP<a class="headerlink" href="#ddrp" title="Link to this heading">¶</a></h2>
-<p>The DDR parameter data is called <strong>DDRP</strong>. DDRP contains all the parameters required by the DDR controller and DDR PHY during initialization and during low‑power suspend/resume flows.</p>
+<p>The DDR parameter data is called <strong>DDRP</strong>. DDRP contains all the parameters required by the DDR controller and DDR PHY during initialization flows.</p>
 <p>The DDRP source code resides under:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">hbbin/ddr</span></code></p></li>
@@ -932,8 +977,8 @@ DDRC: INFO: ddr init spend time 0x000000000008b388
 <li><p><strong>ddrp_sw_v</strong>: DDRP image information; fields are interpreted the same as <code class="docutils literal notranslate"><span class="pre">ddrc_sw_v</span></code>.</p></li>
 <li><p><strong>CS Num</strong>: Rank configuration of the DDR device.</p></li>
 <li><p><strong>BOOT DATARATE</strong>: DDR initialization data rate.</p></li>
-<li><p><strong>DDR Type</strong>: DDR type (LPDDR5, LPDDR4X, LPDDR4). Currently only LPDDR5 is supported by software.</p></li>
-<li><p><strong>Swap Type</strong>: Pin‑swap scheme between the SoC and the DDR device. Currently only <code class="docutils literal notranslate"><span class="pre">swap0</span></code> is supported.</p></li>
+<li><p><strong>DDR Type</strong>: DDR type (LPDDR5). Currently only LPDDR5 is supported by software.</p></li>
+<li><p><strong>Swap Type</strong>: Pin‑swap scheme between the SOC and the DDR device. Currently only <code class="docutils literal notranslate"><span class="pre">swap0</span></code> is supported.</p></li>
 <li><p><strong>Board ID</strong>: Board information passed in by the DDR driver caller.</p></li>
 <li><p><strong>DDRSys</strong>: One DDRSys instance controls 32‑bit data transfer.</p></li>
 <li><p><strong>Manufacturer</strong>: Manufacturer ID read from the DDR device.</p></li>
@@ -1003,79 +1048,121 @@ DDRC: INFO: ddr init spend time 0x000000000008b388
 </section>
 <section id="ddr-quickboot">
 <h1 id="ddr-quickboot"><span class="section-number">15.1.4. </span>DDR Quickboot<a class="headerlink" href="#ddr-quickboot" title="Link to this heading">¶</a></h1>
-<section id="flow">
-<h2 id="flow"><span class="section-number">15.1.4.1. </span>Flow<a class="headerlink" href="#flow" title="Link to this heading">¶</a></h2>
-<p>During DDR initialization, the DDR PHY performs multiple training steps. At high LPDDR5 data rates (up to 6400 Mbps), additional procedures are required to ensure signal integrity compared with LPDDR4, which makes LPDDR5 initialization slower.</p>
-<p>The DDR driver uses a <strong>Quickboot</strong> mechanism to speed up boot. The basic idea is that the driver reuses the training results from the first full (“Normalboot”) initialization to accelerate subsequent DDR training. The Quickboot flow is as follows:</p>
-<ol class="arabic">
-<li><p>On every DDR initialization, the caller (e.g. SBL) must read the saved Quickboot data from Flash and copy it into SRAM. The data format is defined in <code class="docutils literal notranslate"><span class="pre">hbbin/ddr/scripts/parser_ddr_log/parser_raw_bin.c</span></code>:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">ddr_quickboot_save_buffer_head</span>
-<span class="p">{</span>
-<span class="w">	</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">magic</span><span class="p">;</span>
-<span class="w">	</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">valid</span><span class="p">;</span>
-<span class="w">	</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ddrc_version</span><span class="p">;</span>
-<span class="w">	</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ddrp_version</span><span class="p">;</span>
-<span class="w">	</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">board_id</span><span class="p">;</span>
-<span class="w">	</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">crc</span><span class="p">;</span>
-<span class="w">	</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">reserved</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span>
-<span class="p">};</span>
-
-<span class="k">struct</span><span class="w"> </span><span class="nc">ddr_quickboot_save_buffer</span>
-<span class="p">{</span>
-<span class="w">	</span><span class="k">struct</span><span class="w"> </span><span class="nc">ddr_quickboot_save_buffer_head</span><span class="w"> </span><span class="n">head</span><span class="p">;</span>
-<span class="w">	</span><span class="k">struct</span><span class="w"> </span><span class="nc">ddr_quickboot_save_buffer_data</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
-<span class="p">};</span>
-</pre></div>
-</div>
-<p>The Quickboot data consists of a <strong>Head + Data</strong> structure. The <code class="docutils literal notranslate"><span class="pre">head</span></code> fields are:</p>
-<ul>
-<li><p><strong>magic</strong>: Magic value. <code class="docutils literal notranslate"><span class="pre">0xdeadbeef</span></code> is written on initialization; when reading, the driver checks that the magic matches.</p></li>
-<li><p><strong>valid</strong>: Validity flag. Set to 1 on initialization; when reading, the driver checks that this field equals 1.</p></li>
-<li><p><strong>ddrc_version</strong>: Version of the Quickboot logic in DDRC. Written at initialization; when reading, it must match the DDRC Quickboot logic version.</p>
-<p>If the DDRC Quickboot logic changes, this check will fail and DDRC will treat the Quickboot data as invalid.</p>
-</li>
-<li><p><strong>ddrp_version</strong>: Version of the Quickboot data format in DDRP. Written at initialization; when reading, it must match the DDRP Quickboot data version.</p>
-<p>If the DDRP Quickboot data format changes, this check will fail and DDRC will treat the Quickboot data as invalid.</p>
-</li>
-<li><p><strong>board_id</strong>: Board ID to which this Quickboot data belongs. Written at initialization; when reading, it must match the current <code class="docutils literal notranslate"><span class="pre">board_id</span></code>.</p>
-<p>Quickboot data for different DDR configurations is not compatible. This field prevents failures after a DDR device is changed on the board.</p>
-</li>
-<li><p><strong>crc</strong>: CRC checksum over the entire <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">+</span> <span class="pre">data</span></code> region. Written at initialization; when reading, the driver recomputes the CRC and compares it with the stored value.</p></li>
-<li><p><strong>reserved</strong>: Reserved for future use.</p></li>
+<p>During DDR initialization, the DDR PHY needs to execute a series of training steps to obtain a stable sampling window and timing parameters. Especially at LPDDR5 speeds up to 6400 Mbps, to ensure signal quality, LPDDR5 introduces more training/calibration stages than LPDDR4, resulting in longer time for the first initialization.</p>
+<p>To shorten boot time, the DDR driver provides the Quickboot mechanism:</p>
+<ul class="simple">
+<li><p>First normal boot (Normalboot): Perform full training and save the key training results.</p></li>
+<li><p>Subsequent boots (Quickboot): Under the premise that consistency checks pass, reuse the saved training results and skip/compress some time-consuming steps, thereby significantly accelerating DDR initialization.</p></li>
 </ul>
-</li>
-<li><p>The caller invokes the DDR driver to initialize DDR and passes the SRAM address where the Quickboot data is stored.</p>
-<p>DDRC validates every field in the Quickboot header. If any check fails, DDRC falls back to the <strong>Normalboot</strong> flow.</p>
-<p>If all checks pass, the Quickboot data is considered valid and DDRC enters the <strong>Quickboot</strong> flow.</p>
-<ul>
-<li><p><strong>Normalboot flow</strong>:</p>
-<p>The DDR driver performs a full DDR training sequence. After successful training, it updates the Quickboot data at the SRAM address provided by the caller and updates the header fields.</p>
-<p>Upon return, the DDR driver informs the caller that the Quickboot data has been updated and must be written back to Flash.</p>
-</li>
-<li><p><strong>Quickboot flow</strong>:</p>
-<p>The DDR driver uses the Quickboot data to speed up initialization. During this fast path, it still performs essential steps such as recalibrating the PHY’s internal PLL and DLL and compensating for voltage and temperature drift.</p>
-</li>
-</ul>
-</li>
-<li><p>The caller must decide, based on the DDR driver’s return value, whether to write the updated Quickboot data back to Flash.</p></li>
+<section id="quickboot-overall-flow">
+<h2 id="quickboot-overall-flow"><span class="section-number">15.1.4.1. </span>Quickboot Overall Flow<a class="headerlink" href="#quickboot-overall-flow" title="Link to this heading">¶</a></h2>
+<section id="caller-prepares-quickboot-data">
+<h3 id="caller-prepares-quickboot-data"><span class="section-number">15.1.4.1.1. </span>Caller prepares Quickboot data<a class="headerlink" href="#caller-prepares-quickboot-data" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Before each DDR initialization, the caller reads Quickboot data from Flash (data generated by the last Normalboot).</p></li>
+<li><p>Place the Quickboot data into SRAM, and pass the SRAM address to the DDR driver initialization interface.</p></li>
 </ol>
 </section>
-<section id="configuration">
-<h2 id="configuration"><span class="section-number">15.1.4.2. </span>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
-<p>The DDRP configuration file provides several options related to Quickboot:</p>
+<section id="ddr-driver-internal-decision-quickboot-or-normalboot">
+<h3 id="ddr-driver-internal-decision-quickboot-or-normalboot"><span class="section-number">15.1.4.1.2. </span>DDR driver internal decision: Quickboot or Normalboot<a class="headerlink" href="#ddr-driver-internal-decision-quickboot-or-normalboot" title="Link to this heading">¶</a></h3>
+<p>The DDR driver performs integrity and consistency checks on the Quickboot data.</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">CONFIG_QUICKBOOT</span></code>: Global enable for the Quickboot feature.</p>
+<li><p>If any field check fails, it enters Normalboot (full training).</p></li>
+<li><p>If all checks pass, it enters Quickboot (fast boot).</p></li>
+</ul>
+<ol class="arabic simple">
+<li><p>Normalboot (full training)</p></li>
+</ol>
+<ul class="simple">
+<li><p>Execute the complete DDR training flow;</p></li>
+<li><p>After training succeeds, write the training results/parameters required by Quickboot back to the SRAM buffer provided by the caller, and update the header information (such as version, counter, CRC, etc.).</p></li>
+<li><p>When returning, the driver informs the caller: the updated Quickboot data needs to be written to Flash (for use on the next boot).</p></li>
+</ul>
+<ol class="arabic simple" start="2">
+<li><p>Quickboot (fast boot)</p></li>
+</ol>
+<ul class="simple">
+<li><p>Use the training results saved in Quickboot to accelerate initialization.</p></li>
+<li><p>Necessary “recalibration/compensation” steps are still performed, typically including:</p>
 <ul>
-<li><p>If enabled, the Quickboot flow is active.</p></li>
-<li><p>If disabled, every DDR initialization will go through the full Normalboot sequence.</p></li>
+<li><p>Recalibration of internal PHY PLL/DLL, etc. (to ensure loop stability after power-up).</p></li>
+<li><p>Offset calibration or compensation for voltage/temperature changes.</p></li>
 </ul>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">CONFIG_QUICKBOOT_VERSION</span></code>: Quickboot version number in DDRP.</p>
+</ul>
+<ol class="arabic simple" start="3">
+<li><p>Caller decides whether to write back to Flash</p></li>
+</ol>
+<p>The caller determines whether Flash needs to be updated based on the DDR driver return status:</p>
+<ul class="simple">
+<li><p>If this boot is Normalboot (or Quickboot data is updated/rebuilt), write back to Flash.</p></li>
+<li><p>If this boot is Quickboot and no update is needed, it may skip the write-back to reduce Flash erase/program cycles.</p></li>
+</ul>
+</section>
+</section>
+<section id="configuration-items-ddrp">
+<h2 id="configuration-items-ddrp"><span class="section-number">15.1.4.2. </span>Configuration Items (DDRP)<a class="headerlink" href="#configuration-items-ddrp" title="Link to this heading">¶</a></h2>
+<p>The DDRP configuration file includes the following Quickboot-related options:</p>
+<ul class="simple">
+<li><p>CONFIG_QUICKBOOT: Master enable switch for the Quickboot feature</p>
 <ul>
-<li><p>If the Quickboot data format changes, this version must be incremented so that the DDR image discards old Quickboot data.</p></li>
+<li><p>Enabled: Allow the Quickboot decision flow; if checks pass, use fast boot.</p></li>
+<li><p>Disabled: Always use Normalboot (full training).</p></li>
+</ul>
+</li>
+<li><p>CONFIG_QUICKBOOT_VERSION: Quickboot data format/policy version (DDRP side)</p>
+<ul>
+<li><p>When the Quickboot data structure, parameter meaning, or generation rules change, this version number needs to be incremented.</p></li>
+<li><p>A version mismatch will cause the old data to be abandoned and switch to Normalboot, to avoid misusing old training results.</p></li>
 </ul>
 </li>
 </ul>
+</section>
+<section id="full-training-re-run-logic">
+<h2 id="full-training-re-run-logic"><span class="section-number">15.1.4.3. </span>Full Training Re-run Logic<a class="headerlink" href="#full-training-re-run-logic" title="Link to this heading">¶</a></h2>
+<section id="principle">
+<h3 id="principle"><span class="section-number">15.1.4.3.1. </span>Principle<a class="headerlink" href="#principle" title="Link to this heading">¶</a></h3>
+<p>The prerequisite of Quickboot is that the training results are reusable and applicable to the current environment. Therefore, if any of the following conditions occurs, the system must abandon Quickboot, perform full training (Normalboot), and regenerate/update the Quickboot data.</p>
+</section>
+<section id="decision-order">
+<h3 id="decision-order"><span class="section-number">15.1.4.3.2. </span>Decision Order<a class="headerlink" href="#decision-order" title="Link to this heading">¶</a></h3>
+<p>During DDR initialization, Quickboot data is typically checked in the following order:</p>
+<ol class="arabic simple">
+<li><p>Basic integrity check</p></li>
+</ol>
+<ul>
+<li><p>Whether the Magic Number matches.</p></li>
+<li><p>Whether the CRC matches (to prevent Flash/SRAM data corruption).</p>
+<p>If any fails, proceed with the Normalboot flow.</p>
+</li>
+</ul>
+<ol class="arabic simple" start="2">
+<li><p>Version and counter consistency check</p></li>
+</ol>
+<ul>
+<li><p>Whether the DDRC-side Quickboot parameter calculation logic counter is consistent</p>
+<p>If a DDRC logic change causes the counter to increment, and the counter saved in Flash does not match what the current driver expects, Normalboot will be performed.</p>
+</li>
+<li><p>Whether the DDRP-side CONFIG_QUICKBOOT_VERSION is consistent</p>
+<p>If the version number saved in Flash does not match the current image configuration, Normalboot will be performed.</p>
+</li>
+</ul>
+</section>
+<section id="recommended-actions-after-dram-replacement-hardware-change">
+<h3 id="recommended-actions-after-dram-replacement-hardware-change"><span class="section-number">15.1.4.3.3. </span>Recommended Actions After DRAM Replacement/Hardware Change<a class="headerlink" href="#recommended-actions-after-dram-replacement-hardware-change" title="Link to this heading">¶</a></h3>
+<p>When the board is reworked with a different DRAM device while Flash still contains Quickboot parameters from the old device, a Normalboot must be forced once. Recommended methods:</p>
+<ul class="simple">
+<li><p>Increment CONFIG_QUICKBOOT_VERSION</p>
+<ol class="arabic simple">
+<li><p>Increase CONFIG_QUICKBOOT_VERSION by 1 and program the image.</p></li>
+<li><p>Power on and boot; a version mismatch automatically triggers Normalboot, generates new Quickboot data, and writes it to Flash.</p></li>
+<li><p>If you want to restore the original versioning policy, you can roll back the version number after confirming that the new data has been generated.</p></li>
+</ol>
+</li>
+<li><p>Corrupt/clear the Quickboot data block in Flash
+Erase the Quickboot data so that the check fails; boot will automatically enter Normalboot and rebuild the data.</p></li>
+</ul>
+</section>
 </section>
 </section>
 <section id="ddr-system-address-map-and-interleaving">
@@ -1552,7 +1639,7 @@ File: <code class="docutils literal notranslate"><span class="pre">hbbin/ddr/dri
 <h3 id="mr-read-test"><span class="section-number">15.1.8.2.7. </span>MR Read Test<a class="headerlink" href="#mr-read-test" title="Link to this heading">¶</a></h3>
 <p>This test issues MRR (Mode Register Read) commands to read a given Mode Register (MR) on specific ranks and channels.</p>
 <ol class="arabic">
-<li><p>Configuration option: <code class="docutils literal notranslate"><span class="pre">CONFIG_MR_RAED</span></code> (typo in the original option name; the actual option in code may be <code class="docutils literal notranslate"><span class="pre">CONFIG_MR_READ</span></code>).</p></li>
+<li><p>Configuration option: <code class="docutils literal notranslate"><span class="pre">CONFIG_MR_READ</span></code>.</p></li>
 <li><p>Detailed configuration:
 File: <code class="docutils literal notranslate"><span class="pre">hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c</span></code></p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#if defined(CONFIG_MR_READ)</span>
@@ -1579,48 +1666,46 @@ File: <code class="docutils literal notranslate"><span class="pre">hbbin/ddr/dri
 </section>
 <section id="configuration-file-example">
 <h3 id="configuration-file-example"><span class="section-number">15.1.8.2.8. </span>Configuration File Example<a class="headerlink" href="#configuration-file-example" title="Link to this heading">¶</a></h3>
-<p>The following example shows how to modify the configuration file so that diagnostics are globally enabled, but <code class="docutils literal notranslate"><span class="pre">CONFIG_MR_RAED</span></code> is disabled. All other diagnostic options remain enabled.</p>
+<p>The following example shows how to modify the configuration file so that diagnostics are globally enabled, but <code class="docutils literal notranslate"><span class="pre">CONFIG_MR_READ</span></code> is disabled. All other diagnostic options remain enabled.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>...
 CONFIG_DIAGNOSTIC=y
-# CONFIG_MR_RAED is not set
+# CONFIG_MR_READ is not set
 </pre></div>
 </div>
 </section>
 <section id="notes-and-usage-considerations">
 <h3 id="notes-and-usage-considerations"><span class="section-number">15.1.8.2.9. </span>Notes and Usage Considerations<a class="headerlink" href="#notes-and-usage-considerations" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>Diagnostic messages are printed directly to the MCU UART. Make sure the MCU UART is connected, and compile a <strong>Debug</strong> build to enable these logs.</p></li>
-<li><p>Once the diagnostic logic has completed, DDR is left in a state where it cannot be used for normal operation. You must reboot the device.</p></li>
-<li><p>To <strong>skip</strong> diagnostics on the next boot, hold the <code class="docutils literal notranslate"><span class="pre">'o'</span></code> key on the MCU UART during power‑on so that the diagnostic logic is bypassed and the system can boot normally.</p></li>
-<li><p>After testing is complete, flash an image with <code class="docutils literal notranslate"><span class="pre">CONFIG_DIAGNOSTIC</span></code> disabled to return to the normal boot flow.</p></li>
-</ul>
-<p>Below is an English translation with some light polishing for technical style and clarity.</p>
+<p>The diagnostic information is output directly to the serial port, so you need to connect to the MCU serial port, and you must select the Debug build when compiling the firmware.</p>
+<p>After the diagnostic logic finishes running, DDR becomes unusable. Therefore, the device needs to be rebooted, and before powering on, you should press and hold the ‘o’ key on the keyboard via the MCU serial console to skip the diagnostic logic and prevent the device from failing to boot. After testing is completed, flash an image with the CONFIG_DIAGNOSTIC option disabled to return to the normal boot flow.</p>
 </section>
 </section>
 </section>
 <section id="ddr-spread-spectrum">
 <h1 id="ddr-spread-spectrum"><span class="section-number">15.1.9. </span>DDR Spread Spectrum<a class="headerlink" href="#ddr-spread-spectrum" title="Link to this heading">¶</a></h1>
-<p><strong>Spread Spectrum (SS, or Spread-Spectrum Clocking)</strong> is commonly applied to periodic clock signals. In simple terms, it slightly modulates the clock frequency over time. Any electronic component that generates a periodic signal is a potential source of electromagnetic interference (EMI), which can affect normal system operation. Spread Spectrum is a technique to reduce EMI.</p>
+<p><strong>Spread Spectrum (SS, or Spread-Spectrum Clocking)</strong> is commonly applied to periodic clock signals. It slightly modulates the clock frequency over time. Any electronic component that generates a periodic signal is a potential source of electromagnetic interference (EMI), which can affect normal system operation. Spread Spectrum is a technique to reduce EMI.</p>
 <p>Because enabling Spread Spectrum introduces additional jitter to the DDR clock and reduces its stability, DDR stability must be thoroughly stress‑tested after Spread Spectrum is enabled.</p>
 <p>Horizon provides two methods to enable DDR Spread Spectrum:</p>
 <section id="using-the-hrut-ddr-ssmod-tool">
 <h2 id="using-the-hrut-ddr-ssmod-tool"><span class="section-number">15.1.9.1. </span>1. Using the <code class="docutils literal notranslate"><span class="pre">hrut_ddr_ssmod</span></code> Tool<a class="headerlink" href="#using-the-hrut-ddr-ssmod-tool" title="Link to this heading">¶</a></h2>
 <p>On the target board, you can configure Spread Spectrum parameters using the <code class="docutils literal notranslate"><span class="pre">hrut_ddr_ssmod</span></code> tool. This tool is typically used to find suitable Spread Spectrum parameters during bring‑up and tuning. Its source code is located in the SDK at:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">hbre/hbutils/hrut_ddr/hrut_ddr_ssmod.c</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hbre/hbutils/hrut_ddr_ecc/hrut_ddr_ssmod.c</span></code></p></li>
 </ul>
 <p>Usage:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Usage:  hrut_ddr_ssmod [OPTIONS] &lt;target&gt; &lt;value&gt;
 Example:
     hrut_ddr_ssmod g
     hrut_ddr_ssmod s on|off|invalid
+    hrut_ddr_ssmod s down 0
+    hrut_ddr_ssmod s div 1
+    hrut_ddr_ssmod s spread 1
 Options:
     g   Get ddr ssmod config
     s   Set ddr ssmod config
     h   Display this help text
 Target:
     [ on|off|invalid]  Enable or disable or invalid downspread function, default off
-    [ downspread ]  DDR downspread option
+    [ down ]  DDR downspread option
             0 : Center spread
             1 : Down spread
     [ div ]  Define Modulation Rate(MR), Max val is 0x3F.
@@ -1722,7 +1807,7 @@ Set modulation amplitude. Formula: <code class="docutils literal notranslate"><s
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics, Inc.
@@ -33,8 +34,7 @@ enum MODE_TYPE {
 	BRANDY_M24F210D4P1A1_S2T8E5,
 	LONGHORN_M24F201D4P2A2_S2R0T8E6,
 	HIKVISION_M24F217D4P0A2_S2R0T8E5O2,
-	HIRIGE_M24F190D4P0A2_S2R0T8E7,
-    MODE_TYPE_MAX,
+    	MODE_TYPE_MAX,
 	MODE_TYPE_NUM,
 };
 
