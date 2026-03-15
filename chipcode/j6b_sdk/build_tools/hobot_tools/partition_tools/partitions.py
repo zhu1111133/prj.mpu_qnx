@@ -680,6 +680,9 @@ class package:
             mod["name"] += "_" + suffix1
             mod["base"] = base_mod["out"]
             mod["base_diff"] = [diff_key + "_" + suffix1]
+            sc_key = "static_config_" + suffix1
+            if sc_key in self.mod_set:
+                mod["base_diff"].append(sc_key)             
             if suffix1.endswith("_a"):
                 b_mod = diff_key + "_" + suffix1[:-len("_a")] + "_b"
                 if b_mod not in self.mod_set.keys():
