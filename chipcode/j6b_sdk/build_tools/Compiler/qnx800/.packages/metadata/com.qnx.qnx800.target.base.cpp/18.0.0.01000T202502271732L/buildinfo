@@ -1,6 +1,0 @@
-JOB_NAME=tools_llvm-libcxx_be-800
-BUILD_NUMBER=1000
-CODE LOCATION=git@gitlab.rim.net:qnx/products/tools/llvm.git
-
-CODE REVISION=8f56a9cdccb6126d5502d610799775503a8c1bcc
-

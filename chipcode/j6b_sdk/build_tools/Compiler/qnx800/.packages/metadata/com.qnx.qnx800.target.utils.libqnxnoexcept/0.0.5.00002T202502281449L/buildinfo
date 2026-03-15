@@ -1,6 +1,0 @@
-JOB_NAME=tools_libqnxnoexcept_be-800
-BUILD_NUMBER=2
-CODE LOCATION=git@gitlab.rim.net:qnx/products/tools/libqnxnoexcept.git
-
-CODE REVISION=8b4a81e700f06dad92789eb6d73655263049e66c
-

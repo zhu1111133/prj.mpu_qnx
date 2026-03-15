@@ -1,6 +1,0 @@
-JOB_NAME=graphics-linux-porting-helpers_br-main_be-800
-BUILD_NUMBER=42
-CODE LOCATION=git@gitlab.rim.net:qnx/products/graphics/linux-porting-helpers.git
-
-CODE REVISION=0273e725ed8810ef1d34a0f43f7c389e9d68b9db
-
