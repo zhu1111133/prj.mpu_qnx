@@ -785,6 +785,8 @@ static int eqos_start(struct udevice *dev)
 		goto err_shutdown_phy;
 	}
 
+	udelay(1000 * 100);	
+
 	ret = phy_startup(eqos->phy);
 	if (ret < 0) {
 		pr_err("%s: phy_startup() failed: %d\n", dev->name, ret);

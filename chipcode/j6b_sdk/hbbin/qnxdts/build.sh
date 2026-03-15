@@ -58,9 +58,10 @@ function build_dtb () {
 }
 
 function build_dtb_all () {
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-evm-onebox.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-evm-plus.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-lemon.dts
+	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-1b-b0.dts
+	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-b0.dts
+	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-b1-b2.dts
+	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2bb-svc.dts
 }
 
 function all()

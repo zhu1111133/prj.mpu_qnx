@@ -1198,6 +1198,23 @@ static int32_t deserializer_init(deserial_info_t *max96724_info)
 			return ret;
 		}
 	}
+
+	// swap data lane
+	setting_size = sizeof(max96724_swap_data_lane) / sizeof(uint32_t) / 2;
+	ret = vin_write_array(max96724_info->bus_num, max96724_info->deserial_addr,
+			      REG16_VAL8, setting_size, max96724_swap_data_lane);
+	if(ret < 0){
+		vin_err("max96724 swap data lane fail!!!\n");
+	}
+
+	// change to gmsl2
+	setting_size = sizeof(max96724_change_to_gmsl_mode2) / sizeof(uint32_t) / 2;
+	ret = vin_write_array(max96724_info->bus_num, max96724_info->deserial_addr,
+			      REG16_VAL8, setting_size, max96724_change_to_gmsl_mode2);
+	if(ret < 0){
+		vin_err("max96724 change to gmsl2 fail!!!\n");
+	}
+
 	return ret;
 }
 

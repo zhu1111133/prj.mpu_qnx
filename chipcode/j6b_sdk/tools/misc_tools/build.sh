@@ -10,7 +10,7 @@ SRC_PATH=$PWD
 
 function mk_fpt
 {
-	cpfiles ${SRC_PATH}/fastboot_tools/flash_all.sh ${PRODUCT_IMAGE_DIR}/
+	cp ${SRC_PATH}/fastboot_tools/*.sh ${PRODUCT_IMAGE_DIR}/
 	if [ ! -d "${PRODUCT_IMAGE_DIR}/provision_tool" ]; then
 		mkdir ${PRODUCT_IMAGE_DIR}/provision_tool
 	fi
@@ -28,8 +28,8 @@ function all
 
 function clean
 {
-	if [ -e "${PRODUCT_IMAGE_DIR}/flash_all.sh" ]; then
-		rm -rf ${PRODUCT_IMAGE_DIR}/flash_all.sh
+	if [ -e "${PRODUCT_IMAGE_DIR}/*.sh" ]; then
+		rm -rf ${PRODUCT_IMAGE_DIR}/*.sh
 	fi
 }
 

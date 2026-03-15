@@ -1,0 +1,472 @@
+#
+# Automatically generated make config: don't edit
+# Horizon Build configuration
+#
+# export ADVANCE is not set
+
+#
+# Docker configurations
+#
+export DOCKER_IMG="artifactory-02.boschdevcloud.com/mpc4-docker-release-local/prj-mpu_qnx_j6b_sdk0.8.0:latest"
+
+#
+# horizon
+#
+
+#
+# j6
+#
+
+#
+# project information configuration
+#
+export HORIZION=y
+# export J6P is not set
+export J6B=y
+export HR_TARGET_VENDOR="horizon"
+export HR_TARGET_PROJECT="j6b"
+export HR_CHIP_DIR="j6"
+export TAG_NAME="BSP_V0.9.5_1b_2b_v1.0"
+
+#
+# src directory configuration
+#
+
+#
+# src code directory
+#
+export SRC_HARDWARE_DIR="${HR_TOP_DIR}/hardware"
+export SRC_INSTALL_DIR="${HR_TOP_DIR}/install/aarch64le"
+export SRC_BLD_DIR="${HR_TOP_DIR}/device/horizon/j6/buildfile"
+export SRC_HBBIN_DIR="${HR_TOP_DIR}/hbbin"
+export SRC_HBRE_DIR="${HR_TOP_DIR}/hbre"
+export SRC_UBOOT_DIR="${HR_TOP_DIR}/uboot"
+export SRC_OPTEE_DIR="${HR_TOP_DIR}/optee"
+export SRC_KERNEL_DIR="${HR_TOP_DIR}/kernel"
+export SRC_EXTERNAL_DIR="${HR_TOP_DIR}/external"
+export SRC_ROOTFS_DIR="${HR_TOP_DIR}/debian"
+export SRC_QEMU_DIR="${HR_TOP_DIR}/qemu"
+export SRC_BUILD_TOOLS_DIR="${HR_TOP_DIR}/build_tools"
+export SRC_PREBUILTS_DIR="${HR_TOP_DIR}/prebuilts"
+export SRC_HIJACK_ROOTFS_DIR="${SRC_PREBUILTS_DIR}/root_hijack"
+export HR_THIRD_PARTY_PATH="${SRC_HIJACK_ROOTFS_DIR}/third_party"
+export HR_UBUNTN_ROOTFS_PATH="${SRC_ROOTFS_DIR}/prerootfs"
+
+#
+# configuration file directory
+#
+export SRC_DEVICE_COMMON_DIR="${HR_TOP_DIR}/device/common"
+export SRC_DEVICE_CONFIG_DIR="${HR_TOP_DIR}/device/${HR_TARGET_VENDOR}/${HR_CHIP_DIR}"
+export SRC_DEFCONFIG_CONFIG_DIR="${SRC_DEVICE_CONFIG_DIR}/defconfig"
+export SRC_GPT_CONFIG_DIR="${SRC_DEVICE_CONFIG_DIR}/partition_config_files"
+export SRC_ROOTFS_CONFIG_DIR="${SRC_DEVICE_CONFIG_DIR}/rootfs_config_files"
+export SRC_SDK_CONFIG_DIR="${SRC_DEVICE_CONFIG_DIR}/SDK_config_files"
+export PART_CRYPT_KEY_PATH="${SRC_DEVICE_CONFIG_DIR}/secure_keys_files"
+
+#
+# build tools
+#
+export SRC_ANDROID_TOOLS_DIR="${SRC_BUILD_TOOLS_DIR}/android_tools"
+export SRC_AVBTOOLS_DIR="${SRC_SECURE_TOOLS_DIR}/avb"
+export SRC_BUILD_IMAGE_DIR="${SRC_ANDROID_TOOLS_DIR}/build_image"
+export SRC_HOBOT_TOOLS_DIR="${SRC_BUILD_TOOLS_DIR}/hobot_tools"
+export SRC_KBUILD_TOOLS_DIR="${SRC_BUILD_TOOLS_DIR}/kbuild_tools"
+export SRC_CORE_SCRIPTS_DIR="${SRC_HOBOT_TOOLS_DIR}/core"
+export SRC_PARTITION_TOOLS_DIR="${SRC_HOBOT_TOOLS_DIR}/partition_tools"
+export SRC_OTA_TOOLS_DIR="${SRC_HOBOT_TOOLS_DIR}/ota_tools"
+
+#
+# tools and scripts path
+#
+export COREUTILS_FUNCS="${SRC_CORE_SCRIPTS_DIR}/core-utils.sh"
+
+#
+# board configuration
+#
+# export QEMU is not set
+export MPC4=y
+export HR_BASE_BOARD_TYPE="mpc4"
+export HR_SECURE_CHIP=y
+export HR_TARGET_BIT="64"
+export HR_TARGET_MODE="debug"
+
+#
+# partition configuration
+#
+
+#
+# partition infomation
+#
+export GPT_CONFIG="${SRC_GPT_CONFIG_DIR}/j6b-gpt-32g.json"
+export BLK_SZ=512
+export NOR_IMG_HEADER_SUPPORT="true"
+
+#
+# os runtime config
+#
+export HR_RUNTIME_CONFIG="${SRC_DEVICE_CONFIG_DIR}/runtime_config_files/j6b_evm_runtime_config"
+export HR_FSTAB_CONFIG="${SRC_DEVICE_CONFIG_DIR}/fstab_config_files/j6b-evm-hb-fstab"
+
+#
+# uboot
+#
+
+#
+# ddr configuration
+#
+
+#
+# Bl31 configuration
+#
+
+#
+# vbmeata configuration
+#
+
+#
+# kernel configuration
+#
+
+#
+# rootfs configuration
+#
+export ROOTFS_USERNAME="hobot"
+export ROOTFS_USERPWD="hobot"
+export ROOTFS_ROOTPWD="root"
+export ROOTFS_HOST="mpc4"
+export APT_MIRROR="https://mirrors.tuna.tsinghua.edu.cn/debian/"
+export ROOTFS_NAMESERVER="10.9.1.2"
+export ROOTFS_BOOKWORM=y
+export ROOTFS_DEFAULT=y
+export ROOTFS_TYPE="default"
+export ROOTFS_TAR_PACKAGE="debian-rootfs-default-bookworm"
+export ROOTFS_DEV_TAR_PACKAGE="debian-rootfs-dev-bookworm"
+
+#
+# toolchain
+#
+export HR_CCACHE_SUPPORT="true"
+export ARCH="arm${HR_TARGET_BIT}"
+export ARCH_KERNEL="$ARCH"
+export ARCH_UBOOT="arm"
+export qnx=y
+export N="$(( ($(cat /proc/cpuinfo |grep 'processor'|wc -l)  + 1 ) ))"
+export REMOTE_TOOLCHAIN_NAME="aarch64-linux-hb-gcc"
+export OUT_TOOLCHAIN_DIR="${HR_TOP_DIR}/out/host/toolchain/"
+export TOOLCHAIN_PATH="${OUT_TOOLCHAIN_DIR}/${TOOLCHAIN_NAME}"
+
+#
+# out directory configuration
+#
+export OUTPUT_DIR="${HR_TOP_DIR}/out/${HR_TARGET_MODE}-${CC_VER_STR}-${HR_TARGET_BIT}"
+export OUTPUT_HOST_TOOL_DIR="${HR_TOP_DIR}/out/host"
+export OUTPUT_BUILD_DIR="${OUTPUT_DIR}/build"
+export OUTPUT_HBROOTFS_DIR="${OUTPUT_DIR}/hbrootfs"
+export OUTPUT_HBUNITTEST_DIR="${OUTPUT_DIR}/hbunittest"
+export OUTPUT_LOG_DIR="${OUTPUT_DIR}/log"
+export OUTPUT_TARGET_DIR="${OUTPUT_DIR}/target"
+export TARGET_DEPLOY_DIR="${OUTPUT_TARGET_DIR}/deploy"
+export DEPLOY_OTAPACK_DIR="${TARGET_DEPLOY_DIR}/ota_packages"
+export DEPLOY_ROOTFS_DIR="${TARGET_DEPLOY_DIR}/rootfs"
+export DEPLOY_ROOTFS_DEV_DIR="${TARGET_DEPLOY_DIR}/rootfs-dev"
+export DEPLOY_INITRAMFS_DIR="${TARGET_DEPLOY_DIR}/initramfs"
+export TARGET_PRODUCT_DIR="${OUTPUT_TARGET_DIR}/product"
+export PRODUCT_IMAGE_DIR="${TARGET_PRODUCT_DIR}/img_packages"
+export PRODUCT_OTA_DIR="${TARGET_PRODUCT_DIR}/ota_packages"
+export PRODUCT_DEB_DIR="${TARGET_PRODUCT_DIR}/deb"
+
+#
+# Pakcage Configurations
+#
+
+#
+# hbbin
+#
+export HB_PKG_HBBIN=y
+export HB_PKG_HBBIN_PATH="hbbin"
+
+#
+# uboot
+#
+export HB_PKG_UBOOT=y
+export HB_PKG_UBOOT_PATH="uboot"
+
+#
+# optee
+#
+export HB_PKG_OPTEE=y
+export HB_PKG_OPTEE_PATH="optee"
+
+#
+# hbre
+#
+export HB_COMP_HBRE=y
+
+#
+# liblog
+#
+export HB_PKG_LIBLOG=y
+export HB_PKG_LIBLOG_VERSION="1.0"
+export HB_PKG_LIBLOG_DEV_DEB=y
+export HB_PKG_LIBLOG_RUNTIME_DEB=y
+export HB_PKG_LIBLOG_SRC_TAR=y
+export HB_PKG_LIBLOG_PATH="external/liblog"
+
+#
+# diaglib
+#
+export HB_PKG_DIAGLIB=y
+export HB_PKG_DIAGLIB_VERSION="1.0"
+export HB_PKG_DIAGLIB_DEV_DEB=y
+export HB_PKG_DIAGLIB_RUNTIME_DEB=y
+export HB_PKG_DIAGLIB_SRC_TAR=y
+export HB_PKG_DIAGLIB_PATH="hbre/libfusa/diaglib"
+
+#
+# stl_service
+#
+export HB_PKG_STL_SERVICE=y
+export HB_PKG_STL_SERVICE_VERSION="1.0"
+export HB_PKG_STL_SERVICE_DEV_DEB=y
+export HB_PKG_STL_SERVICE_RUNTIME_DEB=y
+export HB_PKG_STL_SERVICE_SRC_TAR=y
+export HB_PKG_STL_SERVICE_PATH="hbre/libfusa/stl_service"
+
+#
+# stl
+#
+export HB_PKG_STL=y
+export HB_PKG_STL_VERSION="1.0"
+export HB_PKG_STL_DEV_DEB=y
+export HB_PKG_STL_RUNTIME_DEB=y
+export HB_PKG_STL_SRC_TAR=y
+export HB_PKG_STL_PATH="hbre/stl"
+
+#
+# otaupdate
+#
+export HB_PKG_OTAUPDATE=y
+export HB_PKG_OTAUPDATE_VERSION="1.0"
+export HB_PKG_OTAUPDATE_DEV_DEB=y
+export HB_PKG_OTAUPDATE_RUNTIME_DEB=y
+export HB_PKG_OTAUPDATE_SRC_TAR=n
+export HB_PKG_OTAUPDATE_PATH="hbre/otaupdate"
+
+#
+# hb-init-scripts
+#
+export HB_PKG_HB_INIT_SCRIPTS=y
+export HB_PKG_HB_INIT_SCRIPTS_VERSION="1.0"
+export HB_PKG_HB_INIT_SCRIPTS_RUNTIME_DEB=y
+export HB_PKG_HB_INIT_SCRIPTS_SRC_TAR=y
+export HB_PKG_HB_INIT_SCRIPTS_PATH="hbre/boot-utils/hb-init-scripts"
+
+#
+# hb-configs
+#
+export HB_PKG_HB_CONFIGS=y
+export HB_PKG_HB_CONFIGS_VERSION="1.0"
+export HB_PKG_HB_CONFIGS_RUNTIME_DEB=y
+export HB_PKG_HB_CONFIGS_SRC_TAR=y
+export HB_PKG_HB_CONFIGS_PATH="hbre/boot-utils/hb-configs"
+
+#
+# hb-utility
+#
+export HB_PKG_HB_UTILITY=y
+export HB_PKG_HB_UTILITY_VERSION="1.0.0"
+export HB_PKG_HB_UTILITY_RUNTIME_DEB=y
+export HB_PKG_HB_UTILITY_SRC_TAR=y
+export HB_PKG_HB_UTILITY_PATH="hbre/hbutils/hb-utility"
+
+#
+# libhbmem
+#
+export HB_PKG_LIBHBMEM=y
+export HB_PKG_LIBHBMEM_VERSION="1.0.0"
+export HB_PKG_LIBHBMEM_RUNTIME_DEB=y
+export HB_PKG_LIBHBMEM_PATH="hbre/libhbmem"
+
+#
+# libcam
+#
+export HB_PKG_LIBCAM=y
+export HB_PKG_LIBCAM_VERSION="1.0.0"
+export HB_PKG_LIBCAM_RUNTIME_DEB=y
+export HB_PKG_LIBCAM_PATH="hbre/camsys/libcam"
+
+#
+# libvpf
+#
+export HB_PKG_LIBVPF=y
+export HB_PKG_LIBVPF_VERSION="1.0.0"
+export HB_PKG_LIBVPF_RUNTIME_DEB=y
+export HB_PKG_LIBVPF_PATH="hbre/camsys/libvpf"
+
+#
+# libvio
+#
+export HB_PKG_LIBVIO=y
+export HB_PKG_LIBVIO_VERSION="1.0.0"
+export HB_PKG_LIBVIO_RUNTIME_DEB=y
+export HB_PKG_LIBVIO_PATH="hbre/camsys/libvio"
+
+#
+# vio_service
+#
+export HB_PKG_VIO_SERVICE=y
+export HB_PKG_VIO_SERVICE_VERSION="1.0.0"
+export HB_PKG_VIO_SERVICE_PATH="hbre/camsys/vio_service"
+
+#
+# tmp-files
+#
+export HB_PKG_TMP_FILES=y
+export HB_PKG_TMP_FILES_VERSION="1.0"
+export HB_PKG_TMP_FILES_RUNTIME_DEB=y
+export HB_PKG_TMP_FILES_PATH="prebuilts/root_hijack/tmp-files"
+
+#
+# libautosense
+#
+export HB_PKG_LIBAUTOSENSE=y
+export HB_PKG_LIBAUTOSENSE_VERSION="1.0"
+export HB_PKG_LIBAUTOSENSE_DEV_DEB=y
+export HB_PKG_LIBAUTOSENSE_RUNTIME_DEB=y
+export HB_PKG_LIBAUTOSENSE_SRC_TAR=y
+export HB_PKG_LIBAUTOSENSE_PATH="hbre/libautosense"
+
+#
+# libefuse
+#
+export HB_PKG_LIBEFUSE=y
+export HB_PKG_LIBEFUSE_VERSION="1.0"
+export HB_PKG_LIBEFUSE_DEV_DEB=y
+export HB_PKG_LIBEFUSE_RUNTIME_DEB=y
+export HB_PKG_LIBEFUSE_SRC_TAR=y
+export HB_PKG_LIBEFUSE_PATH="hbre/libefuse"
+
+#
+# libhsm-update
+#
+export HB_PKG_LIBHSM_UPDATE=y
+export HB_PKG_LIBHSM_UPDATE_VERSION="1.0"
+export HB_PKG_LIBHSM_UPDATE_DEV_DEB=y
+export HB_PKG_LIBHSM_UPDATE_RUNTIME_DEB=y
+export HB_PKG_LIBHSM_UPDATE_SRC_TAR=y
+export HB_PKG_LIBHSM_UPDATE_PATH="hbre/libhsm-update"
+
+#
+# liblifecycle
+#
+export HB_PKG_LIBLIFECYCLE=y
+export HB_PKG_LIBLIFECYCLE_VERSION="1.0"
+export HB_PKG_LIBLIFECYCLE_DEV_DEB=y
+export HB_PKG_LIBLIFECYCLE_RUNTIME_DEB=y
+export HB_PKG_LIBLIFECYCLE_SRC_TAR=y
+export HB_PKG_LIBLIFECYCLE_PATH="hbre/liblifecycle"
+
+#
+# libload-hbm
+#
+export HB_PKG_LIBLOAD_HBM=y
+export HB_PKG_LIBLOAD_HBM_VERSION="1.0"
+export HB_PKG_LIBLOAD_HBM_DEV_DEB=y
+export HB_PKG_LIBLOAD_HBM_RUNTIME_DEB=y
+export HB_PKG_LIBLOAD_HBM_SRC_TAR=y
+export HB_PKG_LIBLOAD_HBM_PATH="hbre/libload-hbm"
+
+#
+# libhsm-prov
+#
+export HB_PKG_LIBHSM_PROV=y
+export HB_PKG_LIBHSM_PROV_VERSION="1.0"
+export HB_PKG_LIBHSM_PROV_DEV_DEB=y
+export HB_PKG_LIBHSM_PROV_RUNTIME_DEB=y
+export HB_PKG_LIBHSM_PROV_SRC_TAR=y
+export HB_PKG_LIBHSM_PROV_PATH="hbre/libhsm-prov"
+
+#
+# libhost-prov
+#
+export HB_PKG_LIBHOST_PROV=y
+export HB_PKG_LIBHOST_PROV_VERSION="1.0"
+export HB_PKG_LIBHOST_PROV_DEV_DEB=y
+export HB_PKG_LIBHOST_PROV_RUNTIME_DEB=y
+export HB_PKG_LIBHOST_PROV_SRC_TAR=y
+export HB_PKG_LIBHOST_PROV_PATH="hbre/libhost-prov"
+
+#
+# libotfcrc
+#
+export HB_PKG_LIBOTFCRC=y
+export HB_PKG_LIBOTFCRC_VERSION="1.0"
+export HB_PKG_LIBOTFCRC_DEV_DEB=y
+export HB_PKG_LIBOTFCRC_RUNTIME_DEB=y
+export HB_PKG_LIBOTFCRC_SRC_TAR=y
+export HB_PKG_LIBOTFCRC_PATH="hbre/libotfcrc"
+
+#
+# libmm
+#
+export HB_PKG_LIBMM=y
+export HB_PKG_LIBMM_VERSION="1.0.0"
+export HB_PKG_LIBMM_RUNTIME_DEB=y
+export HB_PKG_LIBMM_PATH="hbre/libmm"
+
+#
+# cgroup
+#
+export HB_PKG_CGROUP=y
+export HB_PKG_CGROUP_VERSION="1.0.1"
+export HB_PKG_CGROUP_DEV_DEB=y
+export HB_PKG_CGROUP_RUNTIME_DEB=y
+export HB_PKG_CGROUP_SRC_TAR=y
+export HB_PKG_CGROUP_PATH="hbre/cgroup"
+
+#
+# libipcfhal
+#
+export HB_PKG_LIBIPCFHAL=y
+export HB_PKG_LIBIPCFHAL_VERSION="1.0.0"
+export HB_PKG_LIBIPCFHAL_RUNTIME_DEB=y
+export HB_PKG_LIBIPCFHAL_PATH="hbre/libipc/libipcfhal"
+
+#
+# librpmsg
+#
+export HB_PKG_LIBRPMSG=y
+export HB_PKG_LIBRPMSG_VERSION="1.0.0"
+export HB_PKG_LIBRPMSG_RUNTIME_DEB=y
+export HB_PKG_LIBRPMSG_PATH="hbre/libipc/librpmsg"
+
+
+#
+# prebuilts_third_party
+#
+
+
+#
+# sdk
+#
+export HR_SDK_ENABLE="false"
+export SDK_CONFIG="${SRC_SDK_CONFIG_DIR}/SDK_config.json"
+
+#
+# ota
+#
+export ECC_P256_PRI_KEY="${PART_CRYPT_KEY_PATH}/p256.key"
+export BOARD_CONFIG="j6b_mpc4_32g_debug_defconfig"
+export KEYMGT_V2=y
+
+
+export HB_PKG_LIBVIO_TEST=y
+export HB_PKG_GPU_API_TEST=n
+export HB_PKG_GPU_TEST=n
+export HB_PKG_LIBMM_TEST=y
+export HB_PKG_LIBCAM_TEST=y
+
+#
+# dynamic_debug
+#
+export HB_DYNAMIC_DEBUG=y

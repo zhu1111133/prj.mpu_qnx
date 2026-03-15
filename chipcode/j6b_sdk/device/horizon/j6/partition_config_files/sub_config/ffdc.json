@@ -1,0 +1,11 @@
+{
+	"ffdc_common": {
+		"components":[],
+		"fs_type": null,
+		"medium": "nor",
+		"ota_is_update": false,
+		"part_type": "PERMANENT",
+		"no_img": true,
+		"size": "32k"
+	}
+}

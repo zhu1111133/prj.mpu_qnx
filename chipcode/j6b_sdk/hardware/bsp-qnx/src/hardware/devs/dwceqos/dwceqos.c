@@ -304,6 +304,7 @@ static void dump_mac_regs(device_t dev)
 static void dwceqos_txfinish_locked(struct dwceqos_softc *sc);
 static void dwceqos_rxfinish_locked(struct dwceqos_softc *sc);
 static void dwceqos_setup_rxfilter(struct dwceqos_softc *sc);
+static int dwceqos_parse_and_config_mac_filters(struct dwceqos_softc *sc);
 
 static inline uint32_t
 next_rxidx(uint32_t curidx)
@@ -930,6 +931,10 @@ dwceqos_init_locked(struct dwceqos_softc *sc)
 
 	ifp->if_drv_flags |= IFF_DRV_RUNNING;
 
+	if (dwceqos_parse_and_config_mac_filters(sc) < 0) {
+		device_printf(sc->dev, "Config src mac filters failed\n");
+	}
+
 	dwceqos_setup_rxfilter(sc);
 
 	reg = READ4(sc, MAC_CFG);
@@ -1183,15 +1188,86 @@ dwceqos_hash_maddr(void *arg, struct sockaddr_dl *sdl, u_int cnt)
 typedef u_int iflladdr_cb_t(void *, struct sockaddr_dl *, u_int);
 
 static void
-dwceqos_set_mac_addr(struct dwceqos_softc *sc, unsigned char *addr, unsigned int i)
+dwceqos_set_mac_addr(struct dwceqos_softc *sc, unsigned char *addr, unsigned int i, bool src_filter)
 {
 	uint32_t data;
 
 	data = (addr[5] << 8) | addr[4];
-	WRITE4(sc, MAC_ADDRi_HIGH(i), data | ADDRi_HIGH_AE);
+	if (src_filter) {
+		WRITE4(sc, MAC_ADDRi_HIGH(i), data | ADDRi_HIGH_AE |  ADDRi_HIGH_SA);
+	} else {
+		WRITE4(sc, MAC_ADDRi_HIGH(i), data | ADDRi_HIGH_AE);
+	}
 
 	data = (addr[3] << 24) | (addr[2] << 16) | (addr[1] << 8) | addr[0];
 	WRITE4(sc, MAC_ADDRi_LOW(i), data);
+}
+
+static int
+dwceqos_parse_and_config_mac_filters(struct dwceqos_softc *sc)
+{
+	phandle_t node;
+	void *prop_data = NULL;
+	ssize_t prop_len;
+	int num_macs;
+	uint32_t cfg;
+
+	node = ofw_bus_get_node(sc->dev);
+	if (node == -1) {
+		device_printf(sc->dev, "Failed to get FDT node for MAC filters\n");
+		return (-1);
+	}
+
+	prop_len = OF_getproplen(node, "src-mac-filters");
+
+	if (prop_len <= 0) {
+		device_printf(sc->dev, "No valid src-mac-filters in FDT (or empty, skip config)\n");
+		return (0);
+	}
+
+	if (prop_len % ETHER_ADDR_LEN != 0) {
+		device_printf(sc->dev, "Invalid src-mac-filters length: %zd (not multiple of 6)\n", prop_len);
+		return (-1);
+	}
+
+	prop_data = malloc(prop_len, M_DEVBUF, M_WAITOK | M_ZERO);
+	if (prop_data == NULL) {
+		device_printf(sc->dev, "Failed to allocate buffer for mac filter prop_data\n");
+		return (-1);
+	}
+
+	if (prop_len != OF_getprop(node, "src-mac-filters", prop_data, prop_len)) {
+		device_printf(sc->dev, "Failed to read src-mac-filters\n");
+		free(prop_data, M_DEVBUF);
+		return (-1);
+	}
+
+	num_macs = prop_len / ETHER_ADDR_LEN;
+	device_printf(sc->dev, "Found %d source MAC addresses in FDT\n", num_macs);
+
+	cfg = READ4(sc, MAC_PACKET_FILTER);
+	cfg |= SAFE;
+	WRITE4(sc, MAC_PACKET_FILTER, cfg);
+
+	for (int i = 0; i < num_macs; i++) {
+		if (i >= MAX_SRC_MAC_FILTERS) {
+			device_printf(sc->dev, "Skip MAC %d (exceed hardware max: %d)\n", i, MAX_SRC_MAC_FILTERS);
+			break;
+		}
+
+		uint8_t *single_mac = (uint8_t *)prop_data + (i * ETHER_ADDR_LEN);
+
+		dwceqos_set_mac_addr(sc, single_mac, i + 1, true);
+		device_printf(sc->dev, "Configured src MAC %d: %02x:%02x:%02x:%02x:%02x:%02x\n",
+			i,
+			single_mac[0], single_mac[1], single_mac[2],
+			single_mac[3], single_mac[4], single_mac[5]);
+	}
+
+	free(prop_data, M_DEVBUF);
+	prop_data = NULL;
+
+	return (0);
 }
 
 static void
@@ -1239,7 +1315,7 @@ dwceqos_setup_rxfilter(struct dwceqos_softc *sc)
 	 * Set the primary address.
 	 */
 	eaddr = IF_LLADDR(ifp);
-	dwceqos_set_mac_addr(sc, eaddr, 0);
+	dwceqos_set_mac_addr(sc, eaddr, 0, false);
 
 	WRITE4(sc, MAC_PACKET_FILTER, cfg);
 }
@@ -1337,10 +1413,8 @@ dwceqos_ioctl(struct ifnet *ifp, u_long cmd, caddr_t data)
 		error = dwceqos_ioctl_ifcap(ifp, ifr);
 		break;
 	case SIOCSDRVSPEC:
-#ifdef DV_TEST
 		if(phytool_ioctl(ifp, data) == 0)
 			return 0;
-#endif
 	case SIOCGDRVSPEC:
 		ifd = (struct ifdrv *)data;
 		error = dwceqos_ptp_ioctl(sc, ifd);
@@ -2224,8 +2298,8 @@ dwceqos_set_pinctrl(device_t dev)
 	}
 	OF_getencprop(node, "index", &index, sizeof(int));
 	device_printf(dev, "Eth index %d\n", index);
-	dwceqos_gpio_rest_by_index(index);
-	dwceqos_set_pinctrl_by_index(index);
+	// dwceqos_gpio_rest_by_index(index);
+	// dwceqos_set_pinctrl_by_index(index);
 }
 
 

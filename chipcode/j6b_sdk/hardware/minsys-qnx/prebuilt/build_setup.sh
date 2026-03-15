@@ -7,10 +7,10 @@ LIB_PATH="$HR_TOP_DIR/install/aarch64le/lib"
 USR_PATH="$HR_TOP_DIR/install/aarch64le/usr"
 APP_BIN_PATH="$HR_TOP_DIR/install/aarch64le/app/bin"
 APP_LIB_PATH="$HR_TOP_DIR/install/aarch64le/app/lib"
-COMPILER_BIN_PATH="$HR_TOP_DIR/build_tools/Compiler/qnx800/target/qnx/aarch64le"
+COMPILER_BIN_PATH="$QNX_TARGET/aarch64le"
 mkdir -p $BIN_PATH $SBIN_PATH $LIB_PATH $USR_PATH $APP_BIN_PATH $APP_LIB_PATH
 
-if [ -d "$HR_TOP_DIR/build_tools/Compiler/qnx800" ]; then
+if [ -d "$QNX_BASE" ]; then
      cp $QNX_TARGET/aarch64le/usr/bin/timestamp $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/bin
 fi
 

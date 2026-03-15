@@ -16,7 +16,7 @@ from rich.progress import (
 
 
 loggers = {}
-base_path = "./out/j6b/evm"
+base_path = "./out/j6b/mpc4"
 
 
 class ImgPath:
