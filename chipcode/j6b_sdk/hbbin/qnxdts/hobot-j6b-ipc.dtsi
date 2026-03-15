@@ -377,11 +377,11 @@
 				  <&ipc_instance3	8	8	0x1000>,
 				  <&ipc_instance4	8	8	0x1000>,
 				  <&ipc_instance5	8	8	0x1000>,
-				  <&ipc_instance6	8	8	0x1000>,
-				  <&ipc_instance7	8	8	0x1000>,
-				  <&ipc_instance8	8	8	0x1000>,
-				  <&ipc_instance9	8	8	0x1000>,
-				  <&ipc_instance10	1	5	0x200>,
+				  /*<&ipc_instance6	8	8	0x1000>,
+				  *<&ipc_instance7	8	8	0x1000>,
+				  *<&ipc_instance8	8	8	0x1000>,
+				  *<&ipc_instance9	8	8	0x1000>,
+				  *<&ipc_instance10	1	5	0x200>, */
 				  <&ipc_instance22	8	8	0x1000>,
 				  <&ipc_instance23	8	8	0x1000>,
 				  <&ipc_instance24	8	8	0x1000>;

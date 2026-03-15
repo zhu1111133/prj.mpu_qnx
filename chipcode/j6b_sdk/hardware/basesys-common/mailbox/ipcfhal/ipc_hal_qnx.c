@@ -31,11 +31,11 @@ int32_t main(int32_t argc, char *argv[])
 	qnx_drv_register_device("ipc_instance3", NULL, hb_ipc_probe);
 	qnx_drv_register_device("ipc_instance4", NULL, hb_ipc_probe);
 	qnx_drv_register_device("ipc_instance5", NULL, hb_ipc_probe);
-	qnx_drv_register_device("ipc_instance6", NULL, hb_ipc_probe);
-	qnx_drv_register_device("ipc_instance7", NULL, hb_ipc_probe);
-	qnx_drv_register_device("ipc_instance8", NULL, hb_ipc_probe);
-	qnx_drv_register_device("ipc_instance9", NULL, hb_ipc_probe);
-	qnx_drv_register_device("ipc_instance10", NULL, hb_ipc_probe);
+	// qnx_drv_register_device("ipc_instance6", NULL, hb_ipc_probe);
+	// qnx_drv_register_device("ipc_instance7", NULL, hb_ipc_probe);
+	// qnx_drv_register_device("ipc_instance8", NULL, hb_ipc_probe);
+	// qnx_drv_register_device("ipc_instance9", NULL, hb_ipc_probe);
+	// qnx_drv_register_device("ipc_instance10", NULL, hb_ipc_probe);
 	qnx_drv_register_device("ipc_instance22", NULL, hb_ipc_probe);
 	qnx_drv_register_device("ipc_instance23", NULL, hb_ipc_probe);
 	qnx_drv_register_device("ipc_instance24", NULL, hb_ipc_probe);
