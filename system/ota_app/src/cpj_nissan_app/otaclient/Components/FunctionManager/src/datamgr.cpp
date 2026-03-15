@@ -25,6 +25,7 @@
 #include "otapersistence.hpp"
 #include "commonconst.hpp"
 #include "typeconvert.hpp"
+#include "otaclient_const.hpp"
 
 namespace bosch
 {

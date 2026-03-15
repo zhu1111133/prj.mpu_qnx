@@ -39,6 +39,7 @@
 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
+#include "otaclient_const.hpp"
 
 // PRQA S 2311, 2427, 2641, 4117 EOF 
 // 2311 # Global atomic flag for IPC status synchronization across modules.

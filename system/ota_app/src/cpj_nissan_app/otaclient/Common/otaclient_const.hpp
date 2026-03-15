@@ -69,6 +69,12 @@ constexpr UInt8 DID_F0A2_BANK_A = 0x01;
 constexpr UInt8 DID_F0A2_BANK_B = 0x02;
 
 }  // namespace otaclient
+
+// to prevent changes in common utils/app/commonconst.hpp, we put the common used const in otaclient_const.hpp
+namespace ota_const
+{
+    const String VEHICLE_STATE = "VehState";
+}  // namespace ota_const
 }  // namespace bsw
 }  // namespace bosch
 
