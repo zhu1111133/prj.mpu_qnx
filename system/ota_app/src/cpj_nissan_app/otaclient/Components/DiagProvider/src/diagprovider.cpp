@@ -691,6 +691,10 @@ Future<DID_F0A0_FotaStatusReadAck> DiagProvider::diagF0A0Read()
         m_DiagSession == 0x42)
     {
         m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kInstallationInProgress;
+
+        // for debugging only 
+        m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanFotaSessionReq>());
+
     }
 
     Promise<DID_F0A0_FotaStatusReadAck> p;
@@ -718,6 +722,7 @@ void DiagProvider::diagFOTAStatusChangeCallback(Message& msg)
             {
                 // temporary bypass - will be fixed when MCU data is available
                 m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kReadyForActivation;
+                Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
 
                 // for debugging only 
                 m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<GetNissanStateReq>());
@@ -927,7 +932,10 @@ Future<RID_C001_StartAck> DiagProvider::diag_RID_C001_Start(const Vector<UInt8>&
     seqidToSrcReqMap[id] = SrcReqType::RID_C001;
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    // f.wait();
+
+    // for debugging only 
+    m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanChangeToCopyingInProgressReq>());
+
     return f;
 }
 
@@ -1018,6 +1026,12 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
             Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
             p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
                                                      static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
+
+            // for debugging only 
+            // m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanCancelRequestReq>());
+            // Log_Debug(m_paraRef.log) << "m_event.sendEvent NissanCancelRequestReq";
+            // 20260315_1152: this sendEvent cause crash - will be checked later
+
             return f;
         }
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromInstallationInProgress: 
@@ -1043,7 +1057,7 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToActivationComplete: 
         {
             m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kActivationComplete;
-            Log_Info(m_paraRef.log) << "Trigger ....";
+            Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
             // msgPtr =  std::make_unique<....>();
 
             // dummy set_value 
