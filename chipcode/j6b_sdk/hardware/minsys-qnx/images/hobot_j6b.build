@@ -32,7 +32,7 @@
     ##     i.e. These are the paths searched by setuid/setgid binaries.
     ##          (confstr(_CS_PATH...) and confstr(_CS_LIBPATH...))
     #######################################################################
-    PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/app/bin
+    PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin
     # [+raw]
     LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci:/app/lib
     [+keeplinked] procnto-smp-instr -mr -bl
@@ -53,6 +53,8 @@
 	QH_LOG_CONFIG_SLOG2__camsys="high:pages=8,min_sev=warning;low:pages=128;flags:discard_newline"
 	LIBC_STRINGS=aarch64_neon
 
+    secpolgenerate -u -t 50
+
 	hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
 
 	reopen /dev/ser1
@@ -70,8 +72,15 @@
 
 	ksh -c "echo 1 > /proc/qga/qga_switch"
 
+	waitfor /system/sbin/io-sock -m fdt -m phy_fdt -d dwceqos
+
+	start_sshd
+
+	/bin/pinctrl.sh &
+
 	/etc/init.d/hobot-appinit.sh &
 
+	qconn port=8133
 }
 
 # Redirect console messages
@@ -80,6 +89,8 @@
 [type=link] /tmp=/userdata/tmp
 [type=link] /var/log=/tmp
 [type=link] /usr/tmp=/tmp
+[type=link] /data=/userdata
+[type=link] /app=/asw
 
 # linux system tools in QNX
 [type=link] /bin/killall=/bin/slay
@@ -407,13 +418,14 @@ qnxdriver:x:1001
 [uid=0 gid=0 type=dir dperms=0755] /boot
 [uid=0 gid=0 type=dir dperms=0755] /qnx6fs
 [uid=0 gid=0 type=dir dperms=0755] /system
-[uid=0 gid=0 type=dir dperms=0755] /app
+[uid=0 gid=0 type=dir dperms=0755] /asw
 [uid=0 gid=0 type=dir dperms=0755] /app_param
 [uid=0 gid=0 type=dir dperms=0755] /map
 [uid=0 gid=0 type=dir dperms=0755] /ota
 [uid=0 gid=0 type=dir dperms=0755] /userdata
 [uid=0 gid=0 type=dir dperms=0755] /backhaul
 [uid=0 gid=0 type=dir dperms=0755] /nfs
+[uid=0 gid=0 type=dir dperms=0755] /opt
 
 ################################################################################################
 ## Shared libraries for logging and debugging
@@ -450,11 +462,14 @@ ldqnx-64.so.2=ldqnx-64.so.2
 /usr/lib/libpanelw.so=libpanelw.so
 /usr/lib/libz.so=libz.so
 /usr/lib/libncursesw.so=libncursesw.so
+/usr/lib/libiperf.so=libiperf.so
 /usr/lib/fs-qtd.so=fs-qtd.so
 /usr/lib/libepoll.so=libepoll.so
 /usr/lib/libepoll.so.1=libepoll.so.1
 /usr/lib/libeventfd.so=libeventfd.so
 /usr/lib/libeventfd.so.1=libeventfd.so.1
+/usr/lib/libcurl.so=libcurl.so
+/usr/lib/libcurl.so.12=libcurl.so.12
 /usr/lib/libcares.so.8=libcares.so.8
 
 /lib/libfsnotify.so=libfsnotify.so
@@ -509,6 +524,8 @@ libiconv.so.1
 
 [uid=0 gid=0 perms=755] /sbin/boardinfo=../../../install/aarch64le/sbin/boardinfo
 [uid=0 gid=0 perms=755] /sbin/hbinitrc=../../../install/aarch64le/sbin/hbinitrc
+
+[uid=0 gid=0 perms=744] /bin/pinctrl.sh=../../../install/aarch64le/bin/pinctrl.sh
 
 ## UFS
 ## UFS
@@ -731,14 +748,16 @@ export SYSNAME=nto
 export TERM=qansi
 export HOME=/
 export LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci:/app/lib
-export PATH=/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/app/bin
+export PATH=/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/opt/bin
 export SHELL=/bin/sh
 export DISPLAY=127.1:0
 export HOSTNAME=Neutrino
 export TMPDIR=/tmp
 export LOGNAME=root
 export BMEM_CACHEABLE=true
-export PS1='$(whoami)@hobot:$(pwd)# '
+export BOARDID=`on -W 3 -w /sys/class/boardinfo cat /sys/class/boardinfo/adc_boardid`
+export BOARDNAME=`on -W 3 -w /sys/class/boardinfo cat /sys/class/boardinfo/hw_name`
+export PS1='$(whoami)@$BOARDNAME:$(pwd)# '
 export LOGLEVEL=3
 export QH_LOG_CONFIG_CTX=all:slog2=info
 export QH_LOG_CONFIG_SLOG2="high:min_sev=warning;low:pages=32;flags:discard_newline"

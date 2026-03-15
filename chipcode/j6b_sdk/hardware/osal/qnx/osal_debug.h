@@ -17,6 +17,8 @@
 
 #include <qh/log.h>
 
+#define OSAL_DISABLE_DEBUG_LOG 1
+
 /*
  * @brief print crit log
  *

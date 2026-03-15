@@ -146,6 +146,14 @@ uint8_t max96724_reset_seting[]={
 	0x00, 0x64,
 };
 
+uint32_t max96724_swap_data_lane[] = {
+	0x08A5,0x08,
+};
+
+uint32_t max96724_change_to_gmsl_mode2[] = {
+	0x0006,0xff,
+};
+
 uint8_t max96724_pipe_map[16][4] = {
 	{0, 0, 0, 0},       // 0000
 	{0, 1, 2, 3},       // 0001 Link-A

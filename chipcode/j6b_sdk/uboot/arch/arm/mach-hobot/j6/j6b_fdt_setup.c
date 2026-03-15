@@ -150,7 +150,7 @@ static int hb_set_adc_code(int offset)
 	regmap_read(hobot_sci_regmap(SCI_BOOT_FLAGS), HOBOT_SCI_BOARDID_CH0, &boardid_ch0);
 	regmap_read(hobot_sci_regmap(SCI_BOOT_FLAGS), HOBOT_SCI_BOARDID_CH1, &boardid_ch1);
 #endif
-	snprintf(buf, sizeof(buf), "0x%X", (boardid_ch0 << 4) | boardid_ch1);
+	snprintf(buf, sizeof(buf), "0x%X", boardid_ch0);
 	ret = hb_dtb_property_string_config(offset, prop0, buf);
 	if (ret < 0) {
 		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));

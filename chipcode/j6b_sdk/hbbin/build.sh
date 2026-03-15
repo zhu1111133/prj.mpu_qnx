@@ -90,11 +90,11 @@ function mk_ddr
 	pushd ddr
 	./build.py $TARGET --re_build -o=${OUT_DIR}
 	cp ${OUT_DIR}/${TARGET}/${OUT_BIN} ${OUT_DIR}
-	popd
-        python3 ${SRC_HBBIN_DIR}/mcubin/merge_bin.py \
-                ${TARGET_DEPLOY_DIR}/sbl/J6B_BootLoader_DEBUG_NoDDR.bin \
-                ${OUT_DIR}/${OUT_BIN} \
-                ${TARGET_DEPLOY_DIR}/sbl/J6_BootLoader_DEBUG.bin
+	# popd
+    #     python3 ${SRC_HBBIN_DIR}/mcubin/merge_bin.py \
+    #             ${TARGET_DEPLOY_DIR}/sbl/J6B_BootLoader_DEBUG_NoDDR.bin \
+    #             ${OUT_DIR}/${OUT_BIN} \
+    #             ${TARGET_DEPLOY_DIR}/sbl/J6_BootLoader_DEBUG.bin
 }
 
 function mk_scp

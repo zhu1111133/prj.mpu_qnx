@@ -1,0 +1,2 @@
+copy camera_sample and all the odd_even_fram files into userdata in mpc4 board, chmod 777 camera_sample and then run blow command
+./camera_sample -v ./vpm_config.json -c ./hb_j6dev.json -t b25 -r 10000 -s 1

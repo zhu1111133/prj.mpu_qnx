@@ -1828,6 +1828,8 @@ extern int32_t	debug_reg_dump;
 
 #define J6_PTP_CLK		250000000  /* 250 MHz */
 
+#define MAX_SRC_MAC_FILTERS 8
+
 struct dwceqos_mmc_counters {
 	uint32_t tx_octet_count_gb;
 	uint32_t reserved1[MMC_COUNTER_ARRAY_OFFSET(TX_BROADCAST_PKTS_G - TX_PACKET_COUNT_GB)];

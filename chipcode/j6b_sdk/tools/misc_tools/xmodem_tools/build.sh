@@ -15,7 +15,7 @@ function gen_xmodem_tools
     cp -af ${HR_TOP_DIR}/tools/misc_tools/xmodem_tools/*        ${xmodem_dir}/
     rm ${xmodem_dir}/build.sh
 
-    evm_xmodem_dir=${xmodem_dir}/out/j6b/evm/
+    evm_xmodem_dir=${xmodem_dir}/out/j6b/mpc4/
     rm -rf ${evm_xmodem_dir}/*
     mkdir -p ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/uboot/u-boot.bin                  ${evm_xmodem_dir}

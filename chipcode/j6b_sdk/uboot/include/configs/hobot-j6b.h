@@ -85,6 +85,10 @@
 		"kernel_comp_addr_r=0x8a000000\0"  \
 		"kernel_comp_size=0x6000000\0"   \
 		"qnx_addr_r=0x89000000\0"  \
+		"ethact=gmac0\0"  \
+		"ipaddr=10.44.0.28\0"  \
+		"gatewayip=10.44.0.1\0"  \
+		"netmask=255.255.255.0\0"  \
 		"qnx_fdt_addr_r=0xABA00000\0"		\
 		ENV_FDT_ADDR_R "=0xAb000000\0"		\
 		ENV_KERNEL_ADDR_R "=0x90000000\0"  \

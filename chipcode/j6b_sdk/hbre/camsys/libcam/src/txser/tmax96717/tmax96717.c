@@ -611,6 +611,7 @@ static int32_t serial_diag_nodes_init(txser_info_t *max96717_info)
 static int32_t txser_init(txser_info_t *txser_info)
 {
 	int32_t ret = RET_OK;
+	int32_t valget;
 	uint32_t index = txser_info->index;
 	uint32_t bus_num = txser_info->bus_num;
 	uint32_t txser_addr = txser_info->txser_addr;
@@ -729,6 +730,48 @@ static int32_t txser_init(txser_info_t *txser_info)
 			return ret;
 		}
 	}
+
+	/* spread spectrum setting */
+	valget = camera_i2c_read_reg16_data8(bus_num, txser_addr, MAX96717_SSC_ENREG);
+	ret = camera_i2c_write_reg16_data8(bus_num, txser_addr, MAX96717_SSC_ENREG, (uint8_t)(valget | 0x01));
+	if (ret < 0) {
+			cam_err("write max ser %d@0x%02x: 0x%02x=0x%02x error %d\n",
+					bus_num, txser_addr, MAX96717_SSC_ENREG, valget, ret);
+	}
+
+	valget = camera_i2c_read_reg16_data8(bus_num, txser_addr, MAX96717_SSC_MODE);
+	ret = camera_i2c_write_reg16_data8(bus_num, txser_addr, MAX96717_SSC_MODE, (uint8_t)(valget | 0x03));
+	if (ret < 0) {
+			cam_err("write max ser %d@0x%02x: 0x%02x=0x%02x error %d\n",
+					bus_num, txser_addr, MAX96717_SSC_MODE, valget, ret);
+	}
+
+	ret = max_setting_write_regs(txser_info, 1, max96717_spread_spectrum_setting, sizeof(max96717_spread_spectrum_setting));
+	if (ret < 0) {
+		cam_err("txser%d i2c%d@0x%02x spec perf failed\n",
+			index, bus_num, txser_addr);
+		return ret;
+	}
+
+	valget = camera_i2c_read_reg16_data8(bus_num, txser_addr, MAX96717_SSC_ENREG);
+	ret = camera_i2c_write_reg16_data8(bus_num, txser_addr, MAX96717_SSC_ENREG, (uint8_t)(valget | 0x01));
+	if (ret < 0) {
+			cam_err("write max ser %d@0x%02x: 0x%02x=0x%02x error %d\n",
+					bus_num, txser_addr, MAX96717_SSC_ENREG, valget, ret);
+	}
+	
+
+	if (MAX96717_ATTR_LANE_SWAP_ENABLE(txser_info)) {
+		/* mipi lane swap setting */
+		ret = max_setting_write_regs(txser_info, 1,
+			max96717_LANE_SWAP_init_setting, sizeof(max96717_LANE_SWAP_init_setting));
+		if (ret < 0) {
+			cam_err("txser%d i2c%d@0x%02x lane swap failed\n",
+				index, bus_num, txser_addr);
+			return ret;
+		}
+	}
+
 
 	/* init setting */
 	ret = max_setting_write_regs(txser_info, 1,
