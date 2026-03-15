@@ -37,6 +37,14 @@ package ota_app {
 			provide PP_SW_Install_Progress_Check for Update_Diag_RID
 			/*Port for Software install status check rid FF14*/
 			provide PP_SW_Install_Status_Check for Update_Diag_RID
+			/*Port for File MD5 validation rid FF11*/
+			provide PP_File_MD5_Validation for Update_Diag_RID
+			/*Port for preCondition check rid 0203*/
+			provide PP_PreCondition_Check for Update_Diag_RID
+			/*Port for digital signature rid 0204*/
+			provide PP_Digital_Signature for Update_Diag_RID
+			/*Port for encryption factor distribution rid FF15*/
+			provide PP_Encryption_Factor_Distribution for Update_Diag_RID
 
 			}
     

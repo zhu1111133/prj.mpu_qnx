@@ -83,6 +83,7 @@ PhaseId CampaignPhaseSwp::proc(Message& msg)
 
 PhaseId CampaignPhaseSwp::changeSts(const CampaignPhaseSwp::StsId stsId)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     PhaseId phaseid{getPhaseId()};
     Log_Trace(m_paraRef.log) << "CampaignPhaseSwp::changeSts " << m_stsId << "=>" << stsId;
     m_stsId = stsId;
@@ -748,6 +749,7 @@ PhaseId CampaignPhaseSwp::vpmCancel(Message& msg)
 PhaseId CampaignPhaseSwp::vpmRevert(const Message& msg)
 {
     STUB;
+    // coverity[unused_value] : Intentional initialization pattern for state tracking consistency, value overwritten immediately.
     StsId stsId{m_stsId};
     m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRevertInd>()));
     stsId = StsId::kIdle;

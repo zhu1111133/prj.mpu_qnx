@@ -23,3 +23,5 @@ Software Requirements Summary
     diagnostic-ecu-reset-service.rst
     diagnostic-security_service.rst
     diagnostic-routine-control-service.rst
+    diagnostic-read-data-by-identifier.rst
+    diagnostic-write-data-by-identifier.rst
