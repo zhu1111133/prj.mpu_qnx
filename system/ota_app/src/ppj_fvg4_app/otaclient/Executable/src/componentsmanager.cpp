@@ -46,7 +46,9 @@ ComponentsManager::ComponentsManager(std::unique_ptr<ara::exec::ExecutionClient>
 }
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
 void ComponentsManager::start(FunctionManager::Ptr functionManager,
+    #ifdef Enable_DoipFlash
                               DiagProvider::Ptr diagProvider,
+    #endif
                               //DaProvider::Ptr daProvider,
                               StmRequester::Ptr stmRequester,
                               UCMMRequester::Ptr ucmmRequester,
@@ -61,20 +63,26 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
 /* Reason: This lambda expression does have a deduced non-void return type. */
 /* PRQA S 5003 ++ */
 /* Reason: Declaration or definition of a reserved identifier. */
-                              BootChainProvider::Ptr bootChainProvider,
+                              BootChainProvider::Ptr bootChainProvider
+                                #ifdef Enable_CANFlash
                               SecRequester::Ptr SecRequester,
-                              McuCanFlash::Ptr McuCanFlash
+                              ,McuCanFlash::Ptr McuCanFlash
+                              #endif
                               )
 {
     Log_Info(m_paraRef.log) << "ComponentsManager::start";
     m_functionManager = std::move(functionManager);
+    #ifdef Enable_DoipFlash
     m_diagProvider = std::move(diagProvider);
+    #endif
     //m_daProvider = std::move(daProvider);
     m_stmRequester = std::move(stmRequester);
     m_ucmmRequester = std::move(ucmmRequester);
     //m_variantRequester = std::move(variantRequester);
     m_vehicleDataRequester = std::move(vehicleDataRequester);
+    #ifdef Enable_CANFlash
     m_McuCanFlash = std::move(McuCanFlash);
+    #endif
     m_vdaRequester = std::move(vdaRequester);
     m_vsmRequester = std::move(vsmRequester);
     //m_diagRequester = std::move(diagRequester);
@@ -103,7 +111,9 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     // These two actions guarantee diag provider has offered service before rb-dm starts up.
     // The disadvantage is that the reporting of ExecutionState::kRunning will take longer. Please DO NOT perform long-term operations in the start() function.
     m_functionManager->start();
+    #ifdef Enable_DoipFlash
     m_diagProvider->start();
+    #endif
 
     Log_Info(m_paraRef.log) << "Reporting ExecutionState::kRunning state ...";
     // Notify this application started
@@ -118,7 +128,9 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     m_ucmmRequester->start();
     //m_variantRequester->start();
     m_vehicleDataRequester->start();
+    #ifdef Enable_CANFlash
     m_McuCanFlash->start();
+    #endif
     m_vdaRequester->start();
     m_vsmRequester->start();
     //m_diagRequester->start();
@@ -142,14 +154,14 @@ void ComponentsManager::stop() const
     m_vdaRequester->stop();
     m_vehicleDataRequester->stop();
     #ifdef Enable_CANFlash
-    m_McuCanFlash->stop();
+     m_McuCanFlash->stop();
     #endif
     //m_variantRequester->stop();
     m_ucmmRequester->stop();
     m_stmRequester->stop();
     //m_daProvider->stop();
     #ifdef Enable_DoipFlash
-    m_diagProvider->stop();
+     m_diagProvider->stop();
     #endif
     m_functionManager->stop();
     m_SecRequester->stop();
