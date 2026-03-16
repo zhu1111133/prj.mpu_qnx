@@ -385,7 +385,7 @@ case DID_SW_VERSION_gwm: {
         customData.push_back(static_cast<UInt8>('0'));
     }
     // SW Version 
-    constexpr char strData1[] = "GWM_BL01V4";
+    constexpr char strData1[] = "GWM_BL01V6";
     for (size_t i = 0; i < (sizeof(strData1) - 1U); ++i) {
         const unsigned char dataChar = static_cast<unsigned char>(strData1[i]);
         customData.push_back(static_cast<UInt8>(dataChar));
