@@ -48,29 +48,17 @@ static struct service_context_t g_ctx {
     .ipcfhal_config=SMP_CFG_FILE,
 };
 
-static ipcfhal_chan_t ipcf_generic_ch;
-static ipcfhal_chan_t ipcf_generic_ch_tx;
+ipcfhal_chan_t ipcf_generic_ch;
+ipcfhal_chan_t ipcf_generic_ch_tx;
 static bool flag_initialized_tx = false;
 // definition for the global IPC status flag.
 std::atomic<bool> g_ipc_is_ready{false};
-
-/// @brief Structure representing a single IPC frame received from MCU.
-///        - subfunction : identifies the key injection operation to perform (e.g. 0x01, 0x03).
-///        - payload     : variable-length data accompanying the command
-///                        (e.g. raw key bytes for subfunction 01).
-#pragma pack(push, 1)
-struct IpcKeyInjectFrame_t
-{
-    uint8_t  subfunction;                    ///< Command / subfunction identifier
-    uint8_t  payload[SMP_4KB_LEN - 1U];     ///< Payload bytes following the subfunction byte
-};
-#pragma pack(pop)
 
 /// Maximum payload length inside one IPC frame
 #define IPC_MAX_PAYLOAD_LEN  (SMP_4KB_LEN - 1U)
 
 // Receive buffer typed as an IPC frame
-static IpcKeyInjectFrame_t g_ipc_rx_frame{};
+uint8_t g_ipc_rx_frame[SMP_4KB_LEN]={0};
 // Number of valid bytes in the last received frame (includes the subfunction byte)
 static uint16_t g_ipc_recv_len = 0U;
 // End flag to stop the IPC polling thread
@@ -83,22 +71,8 @@ static std::thread g_ipcPollThread;
 #define IPC_STARTUP_DELAY_MS (1000)///< Initial delay before starting the poll loop
 
 // Forward declarations
-static int32_t ipc_recv_keyinject(IpcKeyInjectFrame_t& frame);
-static int32_t ipc_send_keyinject(const uint8_t* data, int len);
+static int32_t ipc_recv_keyinject(uint8_t* frame);
 static void    KeyinjectIPCCmd(security_app::KeyInjectHandle& handle);
-
-// =============================================================================
-// STUB TEST — injected inside ipc_recv_keyinject() so the always-on poll loop
-// calls KeyinjectIPCCmd() naturally, exactly as in production.
-//
-// Test sequence (runs once, then returns timeout forever):
-//   Step 0: Subfunction 0x01 — inject AES key  (aes_key[] as payload)
-//   Step 1: Subfunction 0x03 — query injection status
-// =============================================================================
-#if STUB_TEST_ENABLE
-enum class StubState { SUBFUNC_01, SUBFUNC_03, DONE };
-static StubState g_stubState = StubState::SUBFUNC_01;
-#endif // STUB_TEST_ENABLE
 
 /// @brief  Continuously polls the IPC RX channel for incoming key injection commands.
 ///         Runs on a dedicated background thread started by KeyInjectionApp::StartIPCPollThread().
@@ -114,6 +88,7 @@ static StubState g_stubState = StubState::SUBFUNC_01;
 ///     first byte (command ID) and invoke the matching KeyInjectHandle subfunction.
 static void ReadIPCdataPerEachcycle_sec()
 {
+    std::cout << "[INFO] IPC polling thread: ReadIPCdataPerEachcycle_sec started." << std::endl;
     security_app::KeyInjectHandle handle;
 
     // Initial delay — allow IPC channels and dependent services to come up
@@ -124,12 +99,11 @@ static void ReadIPCdataPerEachcycle_sec()
         // Fixed polling interval between receive attempts
         std::this_thread::sleep_for(std::chrono::milliseconds(IPC_POLL_INTERVAL_MS));
 
-        int32_t recv_ret = ipc_recv_keyinject(g_ipc_rx_frame);
+        int32_t recv_ret = ipc_recv_keyinject(&g_ipc_rx_frame[0]);
 
         if (recv_ret > 0)
         {
-            printf("[INFO] IPC frame received. subfunction=0x%02X,\n",
-                   g_ipc_rx_frame.subfunction);
+            std::cout << "[INFO] IPC frame received. subfunction=0x" << (int)g_ipc_rx_frame[0] << std::endl;
             g_ipc_recv_len = static_cast<uint16_t>(recv_ret);
             KeyinjectIPCCmd(handle);
             g_ipc_recv_len = 0U;
@@ -154,35 +128,11 @@ void cleanup_ipc()
 /// @brief  Receive one IPC frame from the MCU on the RX channel.
 /// @param  frame  Reference to the IpcKeyInjectFrame_t to fill.
 /// @return Number of bytes received (> 0), 0 on timeout, or negative errno on error.
-static int32_t ipc_recv_keyinject(IpcKeyInjectFrame_t& frame)
+static int32_t ipc_recv_keyinject(uint8_t* frame)
 {
-#if STUB_TEST_ENABLE
-    // Stub: synthesise frames in sequence; poll loop dispatches them normally.
-    if (g_stubState == StubState::SUBFUNC_01)
-    {
-        printf("[STUB] Injecting frame: subfunction=0x01 (inject AES key)\n");
-        (void)memset(&frame, 0, sizeof(frame));
-        frame.subfunction = 0x01U;
-        (void)memcpy(frame.payload, aes_key, sizeof(aes_key));
-        g_stubState = StubState::SUBFUNC_03;
-        return static_cast<int32_t>(1U + sizeof(aes_key)); // subfunction byte + key bytes
-    }
-    if (g_stubState == StubState::SUBFUNC_03)
-    {
-        printf("[STUB] Injecting frame: subfunction=0x03 (query status)\n");
-        (void)memset(&frame, 0, sizeof(frame));
-        frame.subfunction = 0x03U;
-        g_stubState = StubState::DONE;
-        printf("[STUB] ========== STUB TEST DONE — now waiting for real IPC ==========\n");
-        return 1; // subfunction byte only
-    }
-    // DONE: behave like a normal timeout so the poll loop keeps running
-    std::this_thread::sleep_for(std::chrono::milliseconds(IPC_RECV_TIMEOUT_MS));
-    return 0;
-#else
     int32_t ret = hb_ipcfhal_recv(
-        reinterpret_cast<uint8_t*>(&frame),
-        static_cast<int32_t>(sizeof(IpcKeyInjectFrame_t)),
+        frame,
+        4096,
         IPC_RECV_TIMEOUT_MS,
         &ipcf_generic_ch);
     if (ret < 0 && ret != -IPCF_HAL_E_TIMEOUT)
@@ -190,26 +140,6 @@ static int32_t ipc_recv_keyinject(IpcKeyInjectFrame_t& frame)
         printf("[ERROR] ipc_recv_keyinject failed: ret = %d\n", ret);
     }
     return ret;
-#endif
-}
-
-/// @brief  Send a response frame to the MCU via the TX channel.
-/// @param  data  Pointer to the response payload.
-/// @param  len   Length of the response payload in bytes.
-/// @return 0 on success, -1 on failure.
-static int32_t ipc_send_keyinject(const uint8_t* data, int len)
-{
-    int retry = 5;
-    while ((hb_ipcfhal_send(data, len, &ipcf_generic_ch_tx) != len) && (retry-- > 0))
-    {
-        std::this_thread::sleep_for(std::chrono::seconds(1));
-    }
-    if (retry <= 0)
-    {
-        printf("[ERROR] ipc_send_keyinject failed after retries!\n");
-        return -1;
-    }
-    return 0;
 }
 
 /// @brief  Decode the IPC frame and dispatch to the appropriate KeyInjectHandle
@@ -229,11 +159,17 @@ static void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
         return;
     }
 
-    const uint8_t  subfunc     = g_ipc_rx_frame.subfunction;
-    uint8_t* const payload_ptr = g_ipc_rx_frame.payload;
+    const uint8_t  subfunc     = g_ipc_rx_frame[0];
     // Payload length = total received bytes minus the one subfunction byte
     const uint16_t payload_len = static_cast<uint16_t>(g_ipc_recv_len - 1U);
-    int64_t result = 0;
+    // copy the data to a local payload buffer
+    uint8_t payload_buf[IPC_MAX_PAYLOAD_LEN] = {0};
+    uint8_t* payload_ptr = payload_buf;
+    if (payload_len > 0U)
+    {
+        memcpy(payload_ptr, &g_ipc_rx_frame[1], payload_len);
+    }
+    uint8_t result = 0;
 
     switch (subfunc)
     {
@@ -243,10 +179,10 @@ static void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
             // payload contains the raw key bytes
             result = handle.security_app_subfunc01(payload_ptr);
             printf("[INFO] Subfunction 01 result: %lld\n", static_cast<long long>(result));
-
             // Response: [subfunction echo | result LSB]
-            int64_t response = result;
-            ipc_send_keyinject(reinterpret_cast<const uint8_t*>(&response), sizeof(response));
+            uint8_t* response = &result;
+            std::cout<<"Response is"<<(response)<<std::endl;
+            handle.ipc_send_keyinject((response), 0x01, &ipcf_generic_ch_tx);
             break;
         }
         case 0x03: // Subfunction 03 — query injection status
@@ -254,16 +190,16 @@ static void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
             printf("[INFO] IPC subfunction 0x03: query key injection status\n");
             result = handle.security_app_subfunc03();
             printf("[INFO] Subfunction 03 result: %lld\n", static_cast<long long>(result));
-
-            int64_t response = result;
-            ipc_send_keyinject(reinterpret_cast<const uint8_t*>(&response), sizeof(response));
+            uint8_t* response = &result;
+            handle.ipc_send_keyinject((response),  0x01, &ipcf_generic_ch_tx);
             break;
         }
         default:
         {
             printf("[WARN] IPC subfunction 0x%02X: unknown — sending NACK\n", subfunc);
-            uint8_t response[2] = {subfunc, 0xFFU}; // 0xFF = NACK
-            ipc_send_keyinject(response, sizeof(response));
+            result = 0xFF;
+            uint8_t* response = &result;
+            handle.ipc_send_keyinject((response),  0x01, &ipcf_generic_ch_tx);
             break;
         }
     }
@@ -421,6 +357,7 @@ int main(int argc, char *argv[])
         {
             // If initialization fails, the application exits.
             fprintf(stderr, "[ERROR] IPC initialization failed. Application exits.\n");
+            cleanup_ipc(); // Clean up any partially initialized IPC resources.
             return EXIT_FAILURE; // Exit immediately.
         }
         Executable::KeyInjectionApp KeyInjectionApp_o;
@@ -428,10 +365,6 @@ int main(int argc, char *argv[])
 
         // Start the background IPC polling thread (ReadIPCdataPerEachcycle_sec)
         KeyInjectionApp_o.StartIPCPollThread();
-
-        // Install signal handlers so SIGTERM/SIGINT trigger a clean shutdown
-        std::signal(SIGTERM, [](int) { Executable::stopMain = true; });
-        std::signal(SIGINT,  [](int) { Executable::stopMain = true; });
 
         // Block here — the real work happens in the IPC polling thread.
         // Wake up only when a shutdown signal is received.
