@@ -65,6 +65,7 @@ public:
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
         Promise<RID_FF12_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
+        Promise<RID_FF11_FileMD5ValidationStartAck>,
         Promise<void>>;  /// using ara::core::Variant
 
     /// Explicit parameterized constructor
@@ -95,7 +96,7 @@ public:
     Future<RID_FF13_SoftwareInstallProgressCheckStartAck> diagSoftwareInstallProgressCheck();
     Future<RID_FF14_SoftwareInstallStatusCheckStartAck> diagSoftwareInstallStatusCheck();
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
-
+    Future<RID_FF11_FileMD5ValidationStartAck> diagFileMd5Validation(const std::string& filePath);
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
 
     void diagVersionInstallationRes(const Message& msg);
@@ -106,7 +107,8 @@ public:
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
     void diagGetVehicleStatusRes(Message& msg);
-
+    void diagFileMd5ValidationRes(Message& msg);
+    
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "DiagProvider"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724

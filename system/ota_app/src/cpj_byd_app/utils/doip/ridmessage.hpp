@@ -211,15 +211,18 @@ public:
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_indicateStatus);
+        std::ignore = setValue(m_md5Value);
         return Serialzers::serialzeMsg();
     }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(m_indicateStatus);
+        std::ignore = setValue(m_md5Value);
         return UDSMessage::getPayload();
     }
     IndicatesType m_indicateStatus{IndicatesType::Successful};
+    Vector<UInt8> m_md5Value{};
 };
 
 class RID_0204_DigitalSignatureStartAck : public RID_MessageBaseStartAck

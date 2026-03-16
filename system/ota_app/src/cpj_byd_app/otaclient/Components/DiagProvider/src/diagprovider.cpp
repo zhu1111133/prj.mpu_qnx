@@ -138,6 +138,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVehicleStatusCheck,
                           std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagMd5Check,
+                          std::bind(&DiagProvider::diagFileMd5ValidationRes, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -710,6 +712,59 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
         Log_Error(m_paraRef.log) << "msg error";
     }
 }  // namespace otaclient
+
+Future<RID_FF11_FileMD5ValidationStartAck> DiagProvider::diagFileMd5Validation(const std::string& filePath)
+{
+    Log_Debug(m_paraRef.log) << "diagFileMd5Validation";
+
+    Promise<RID_FF11_FileMD5ValidationStartAck> p;
+    Future<RID_FF11_FileMD5ValidationStartAck> f = p.get_future();
+
+    auto msgPtr = std::make_unique<DiagMd5Req>(filePath);
+    const SeqId id = m_event.setMsgId(*msgPtr.get());
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+    f.wait();
+    return f;
+}
+
+void DiagProvider::diagFileMd5ValidationRes(Message& msg)
+{
+    STUB;
+    if (!msg.isError()) {
+        const DiagMd5Res* const diagMd5Res = dynamic_cast<DiagMd5Res*>(&msg);
+        if (diagMd5Res != nullptr) {
+            RID_FF11_FileMD5ValidationStartAck fileMD5ValidationAck{};
+
+            if (diagMd5Res->getMd5Result().empty()) {
+                fileMD5ValidationAck.m_indicateStatus = 
+                    RID_FF11_FileMD5ValidationStartAck::IndicatesType::Failure;
+            } else {
+                fileMD5ValidationAck.m_indicateStatus = 
+                    RID_FF11_FileMD5ValidationStartAck::IndicatesType::Successful;
+                fileMD5ValidationAck.m_md5Value = Vector<UInt8>(
+                    diagMd5Res->getMd5Result().begin(),
+                    diagMd5Res->getMd5Result().end());
+            }
+
+            auto pr = safeMapAt(msg.getSeqId());
+            auto* p = &ara::core::get<ara::core::Promise<RID_FF11_FileMD5ValidationStartAck, ara::core::ErrorCode>>(pr);
+            if (nullptr != p) {
+                p->set_value(fileMD5ValidationAck);
+                safeMapErase(msg.getSeqId());
+            }
+            else {
+                Log_Error(m_paraRef.log) << "This error will block the Response";
+            }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagMd5Res msg";
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "msg error";
+    }
+}
 
 Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
 {
