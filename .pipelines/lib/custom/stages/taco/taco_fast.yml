@@ -110,7 +110,7 @@ stages:
             - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
                 - name: fast_targets_${{ parameters.VARIANT.name }}_${{ job }}
                   value: $[ dependencies.manual_trigger_ct_${{ parameters.VARIANT.name }}.outputs['prepareWorkflowsJobs.manual_trigger_ct_${{ parameters.VARIANT.name }}_${{ job }}'] ]
-          condition: in(stageDependencies.build.build_${{ parameters.VARIANT.name }}.result, 'Succeeded')
+          condition: in(stageDependencies.build_${{ parameters.VARIANT.name }}.result, 'Succeeded')
           pool:
             name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
           workspace:
