@@ -1,9 +1,6 @@
-SYSTEM::SECURITY documentation
+SYSTEM::SECURITY::Firewall Requirements
 ==============================
-
-Complete documentation of the SYSTEM::SECURITY component.
-
-1. Software Requirements
+Complete software requirements of the SYSTEM::SECURITY::Firewall component.
 
 .. toctree::
     :maxdepth: 2
