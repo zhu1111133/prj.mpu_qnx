@@ -32,6 +32,6 @@ config HB_PKG_OTA_SRC_TAR
 config HB_PKG_OTA_PATH
     depends on HB_PKG_OTA && !HB_PKG_OTA_USE_REMOTE
     string "Path to package ota"
-    default "boschadpter/packages/ota"
+    default "../../boschadpter/packages/ota"
 
 endmenu

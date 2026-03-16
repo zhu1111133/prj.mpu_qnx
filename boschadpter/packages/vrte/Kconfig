@@ -32,7 +32,7 @@ config HB_PKG_VRTE_SRC_TAR
 config HB_PKG_VRTE_PATH
     depends on HB_PKG_VRTE && !HB_PKG_VRTE_USE_REMOTE
     string "Path to package VRTE"
-    default "boschadpter/packages/vrte"
+    default "../../boschadpter/packages/vrte"
 
 endmenu
 
