@@ -7,7 +7,7 @@
 
  // Global flag to indicate the status of the IPC initialization. Set to true on success.
  // Other modules should check this before attempting IPC calls.
- extern std::atomic<bool> g_diag_ipc_is_ready;
+ extern std::atomic<bool> g_ipc_is_ready;
 
 namespace diagapp {
 
@@ -51,7 +51,7 @@ constexpr uint8_t SID_ACK = 0xA0u;
   constexpr uint8_t POS_RESP_SECURITY_ACCESS = 0x67;
 
  //Maximum Response buffer size
- constexpr std::size_t DIAG_APP_MAX_RESP_BUFFER_SIZE = 4096U;
+ constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
 
  //Array index 0 - 3
  constexpr uint8_t ARRAY_INDEX_0 = 0x00U;

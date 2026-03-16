@@ -16,7 +16,7 @@
 using diagapp::SID_CLEAR_DTC;
 using diagapp::POS_RESP_CLEAR_DTC;
 using diagapp::ARRAY_INDEX_0;
-using diagapp::DIAG_APP_MAX_RESP_BUFFER_SIZE;
+using diagapp::MAX_RESP_BUFFER_SIZE;
 using diagapp::NRC_78;
 
 
@@ -73,7 +73,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
    request_msg.push_back(SID_CLEAR_DTC); // SID for ClearDTC
    
 
-   std::vector<uint8_t> response_msg(DIAG_APP_MAX_RESP_BUFFER_SIZE); 
+   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
   /* int result = ipc_request_response(request_msg, response_msg);
 
    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_CLEAR_DTC) {
@@ -91,7 +91,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
    if (result > 0 && response_msg[0] == NRC_78)
     {
       txid = response_msg[1]; 
-      std::vector<uint8_t> poll_response(DIAG_APP_MAX_RESP_BUFFER_SIZE);
+      std::vector<uint8_t> poll_response(MAX_RESP_BUFFER_SIZE);
 
        while (true) 
        {

@@ -7,8 +7,8 @@ namespace diagapp {
 
 class MyReadWrite : public DataIdentifier_MyPort {
 public:
-    MyReadWrite(const ara::core::StringView& root_ctx);
-
+     MyReadWrite(const ara::core::StringView& root_ctx);
+    
     ara::core::Future<DataIdentifier_MyPort::Output> Read(
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;

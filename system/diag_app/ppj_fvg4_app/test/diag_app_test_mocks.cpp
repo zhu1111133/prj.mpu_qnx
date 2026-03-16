@@ -6,7 +6,7 @@
 using diagapp::POS_RESP_READ_DID;
 using diagapp::MPU_DID;
 
-std::atomic<bool> g_diag_ipc_is_ready{true};
+std::atomic<bool> g_ipc_is_ready{true};
 
 // Test control variable for MC/DC
 int g_test_ipc_mode = 0;

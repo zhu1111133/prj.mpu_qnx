@@ -63,7 +63,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
    request_msg.push_back(SID_READ_DID); // SID for ReadDTCInformation
    request_msg.push_back(static_cast<uint8_t>(subfunc_to_request)); // Subfunction for ReportSupportedDTC
 
-   std::vector<uint8_t> response_msg(DIAG_APP_MAX_RESP_BUFFER_SIZE); 
+   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
    int result = ipc_request_response(request_msg, response_msg);
 
    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
