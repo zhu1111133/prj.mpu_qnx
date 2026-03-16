@@ -68,6 +68,9 @@ static constexpr UInt16 DID_FD01_SIZE = 256;
 constexpr UInt8 DID_F0A2_BANK_A = 0x01;
 constexpr UInt8 DID_F0A2_BANK_B = 0x02;
 
+// Value for mapping received data from MCU
+const String VEHICLE_STATE = "VehState";
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch

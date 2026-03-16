@@ -31,7 +31,6 @@ namespace ota_const
 constexpr UInt64 EXTRA_SPACE = 50 * 1024 * 1024;  // bytes, 50M for log increase during extracting packages
 const String VEHICLE_GEAR = "Gear";
 const String VEHICLE_SPEED = "Speed";
-const String VEHICLE_STATE = "VehState";
 const String UCM_PROCESS_NAME = "Exe_PkgManager";
 
 const String VMSTATE_PROXY_NAME = "VmState";

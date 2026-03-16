@@ -25,6 +25,7 @@
 #include "otapersistence.hpp"
 #include "commonconst.hpp"
 #include "typeconvert.hpp"
+#include "otaclient_const.hpp"
 
 namespace bosch
 {
@@ -46,7 +47,7 @@ DataMgr::DataMgr(swupdate::log::Logger::Ptr logger, swupdate::per::Persistence::
     // 1. Speed <= 0.5 (km/h)
     // 2. Vehicle State = autoAccBatTempo
     setVehicleSafeCondition(ota_const::VEHICLE_SPEED, "0.5", "<=");
-    setVehicleSafeCondition(ota_const::VEHICLE_STATE, "autoAccBatTempo", "=");
+    setVehicleSafeCondition(bosch::bsw::otaclient::VEHICLE_STATE, "autoAccBatTempo", "=");
 }
 
 //

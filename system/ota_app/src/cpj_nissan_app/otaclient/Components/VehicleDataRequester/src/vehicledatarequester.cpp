@@ -23,6 +23,7 @@
 #include "messageid.hpp"
 #include "commonconst.hpp"
 #include "typesdefine.hpp"
+#include "otaclient_const.hpp"
 
 /******************************************************************************/
 /*----------------------------------Includes----------------------------------*/
@@ -280,8 +281,7 @@ void VehicleDataRequester::queryMcuVehicleData()
 
         reqMcuSoftwareVersion();
 
-        
-        std::this_thread::sleep_for(std::chrono::seconds(30));
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
     Log_Info(m_paraRef.log) << "exit queryMcuVehicleData thread";
 }
@@ -303,7 +303,7 @@ void VehicleDataRequester::updateVehicleData(VectorVehicleData & vectorVehicleDa
         {VehicleStateEnum::NotUsed3, "NotUsed"}
     };
     if (sActualVehicleStateMap.count(l_vehicleState_en) != 0) {
-        vectorVehicleData.push_back({ota_const::VEHICLE_STATE, sActualVehicleStateMap.at(l_vehicleState_en)});
+        vectorVehicleData.push_back({bosch::bsw::otaclient::VEHICLE_STATE, sActualVehicleStateMap.at(l_vehicleState_en)});
     }
 
     // Fill Vehicle Data into map
