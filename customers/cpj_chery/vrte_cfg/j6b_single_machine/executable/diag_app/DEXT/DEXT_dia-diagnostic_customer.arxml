@@ -12,7 +12,7 @@
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_0203</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
-              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_515</DIAGNOSTIC-COMMON-ELEMENT-REF>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_0203</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_0203</DIAGNOSTIC-COMMON-ELEMENT-REF>
@@ -28,6 +28,51 @@
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/WDBI_4005</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_4081</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_4081</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_4081</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_4084</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_4084</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_4084</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_4085</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_4085</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_4085</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_4086</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_4086</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_4086</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_4087</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_4087</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_4087</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
           </ELEMENTS>
         </DIAGNOSTIC-CONTRIBUTION-SET>
@@ -46,7 +91,7 @@
                   <SHORT-NAME>ServiceInstances</SHORT-NAME>
                   <ELEMENTS>
                     <DIAGNOSTIC-ROUTINE-CONTROL>
-                      <SHORT-NAME>RoutineControl_Routine_515</SHORT-NAME>
+                      <SHORT-NAME>RoutineControl_Routine_0203</SHORT-NAME>
                       <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
                       <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_0203</ROUTINE-REF>
                     </DIAGNOSTIC-ROUTINE-CONTROL>
@@ -68,6 +113,31 @@
                       <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_4005</DATA-IDENTIFIER-REF>
                       <WRITE-CLASS-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/WriteDataByIdentifierClass</WRITE-CLASS-REF>
                     </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-ROUTINE-CONTROL>
+                      <SHORT-NAME>RoutineControl_Routine_4081</SHORT-NAME>
+                      <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
+                      <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_4081</ROUTINE-REF>
+                    </DIAGNOSTIC-ROUTINE-CONTROL>
+                    <DIAGNOSTIC-ROUTINE-CONTROL>
+                      <SHORT-NAME>RoutineControl_Routine_4084</SHORT-NAME>
+                      <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
+                      <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_4084</ROUTINE-REF>
+                    </DIAGNOSTIC-ROUTINE-CONTROL>
+                    <DIAGNOSTIC-ROUTINE-CONTROL>
+                      <SHORT-NAME>RoutineControl_Routine_4085</SHORT-NAME>
+                      <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
+                      <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_4085</ROUTINE-REF>
+                    </DIAGNOSTIC-ROUTINE-CONTROL>
+                    <DIAGNOSTIC-ROUTINE-CONTROL>
+                      <SHORT-NAME>RoutineControl_Routine_4086</SHORT-NAME>
+                      <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
+                      <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_4086</ROUTINE-REF>
+                    </DIAGNOSTIC-ROUTINE-CONTROL>
+                    <DIAGNOSTIC-ROUTINE-CONTROL>
+                      <SHORT-NAME>RoutineControl_Routine_4087</SHORT-NAME>
+                      <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
+                      <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_4087</ROUTINE-REF>
+                    </DIAGNOSTIC-ROUTINE-CONTROL>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -98,6 +168,328 @@
                         </RESPONSES>
                       </START>
                     </DIAGNOSTIC-ROUTINE>
+                    <DIAGNOSTIC-ROUTINE>
+                      <SHORT-NAME>Routine_4081</SHORT-NAME>
+                      <ID>16513</ID>
+                      <REQUEST-RESULT>
+                        <SHORT-NAME>Routine_4081_ReqResult</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_Lev1</ACCESS-PERMISSION-REF>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4081_ReqResult_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>5</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </REQUEST-RESULT>
+                      <START>
+                        <SHORT-NAME>Routine_4081_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_Lev1</ACCESS-PERMISSION-REF>
+                        <REQUESTS>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4081_Start_Req_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>3</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </REQUESTS>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4081_Start_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>4</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </START>
+                      <STOP>
+                        <SHORT-NAME>Routine_4081_Stop</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_Lev1</ACCESS-PERMISSION-REF>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4081_Stop_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </STOP>
+                    </DIAGNOSTIC-ROUTINE>
+                    <DIAGNOSTIC-ROUTINE>
+                      <SHORT-NAME>Routine_4084</SHORT-NAME>
+                      <ID>16516</ID>
+                      <REQUEST-RESULT>
+                        <SHORT-NAME>Routine_4084_ReqResult</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_Lev1</ACCESS-PERMISSION-REF>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4084_ReqResult_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>5</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </REQUEST-RESULT>
+                      <START>
+                        <SHORT-NAME>Routine_4084_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_Lev1</ACCESS-PERMISSION-REF>
+                        <REQUESTS>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4084_Start_Req_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>2</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </REQUESTS>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4084_Start_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>3</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </START>
+                      <STOP>
+                        <SHORT-NAME>Routine_4084_Stop</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_Lev1</ACCESS-PERMISSION-REF>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4084_Stop_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </STOP>
+                    </DIAGNOSTIC-ROUTINE>
+                    <DIAGNOSTIC-ROUTINE>
+                      <SHORT-NAME>Routine_4086</SHORT-NAME>
+                      <ID>16518</ID>
+                      <START>
+                        <SHORT-NAME>Routine_4086_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_Lev1</ACCESS-PERMISSION-REF>
+                        <REQUESTS>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4086_Start_Req_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </REQUESTS>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4086_Start_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </START>
+                    </DIAGNOSTIC-ROUTINE>
+                    <DIAGNOSTIC-ROUTINE>
+                      <SHORT-NAME>Routine_4085</SHORT-NAME>
+                      <ID>16517</ID>
+                      <START>
+                        <SHORT-NAME>Routine_4085_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_Lev1</ACCESS-PERMISSION-REF>
+                        <REQUESTS>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4085_Start_Req_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </REQUESTS>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4085_Start_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>6</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </START>
+                    </DIAGNOSTIC-ROUTINE>
+                    <DIAGNOSTIC-ROUTINE>
+                      <SHORT-NAME>Routine_4087</SHORT-NAME>
+                      <ID>16519</ID>
+                      <START>
+                        <SHORT-NAME>Routine_4087_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_Lev1</ACCESS-PERMISSION-REF>
+                        <REQUESTS>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4087_Start_Req_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>2</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </REQUESTS>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_4087_Start_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>2</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </START>
+                    </DIAGNOSTIC-ROUTINE>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -105,11 +497,61 @@
                   <ELEMENTS>
                     <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
                       <SHORT-NAME>DiagnosticServiceGenericMapping_0203</SHORT-NAME>
-                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_515</DIAGNOSTIC-SERVICE-INSTANCE-REF>
+                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_0203</DIAGNOSTIC-SERVICE-INSTANCE-REF>
                       <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                         <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
                         <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
                         <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_Routine0203</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                    <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                      <SHORT-NAME>DiagnosticServiceGenericMapping_4081</SHORT-NAME>
+                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_4081</DIAGNOSTIC-SERVICE-INSTANCE-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_Routine4081</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                    <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                      <SHORT-NAME>DiagnosticServiceGenericMapping_4084</SHORT-NAME>
+                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_4084</DIAGNOSTIC-SERVICE-INSTANCE-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_Routine4084</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                    <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                      <SHORT-NAME>DiagnosticServiceGenericMapping_4085</SHORT-NAME>
+                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_4085</DIAGNOSTIC-SERVICE-INSTANCE-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_Routine4085</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                    <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                      <SHORT-NAME>DiagnosticServiceGenericMapping_4086</SHORT-NAME>
+                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_4086</DIAGNOSTIC-SERVICE-INSTANCE-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_Routine4086</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                    <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                      <SHORT-NAME>DiagnosticServiceGenericMapping_4087</SHORT-NAME>
+                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_4087</DIAGNOSTIC-SERVICE-INSTANCE-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_Routine4087</TARGET-P-PORT-PROTOTYPE-REF>
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                       <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
                     </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
