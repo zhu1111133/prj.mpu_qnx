@@ -154,14 +154,14 @@ void ComponentsManager::stop() const
     m_vdaRequester->stop();
     m_vehicleDataRequester->stop();
     #ifdef Enable_CANFlash
-     m_McuCanFlash->stop();
+    m_McuCanFlash->stop();
     #endif
     //m_variantRequester->stop();
     m_ucmmRequester->stop();
     m_stmRequester->stop();
     //m_daProvider->stop();
     #ifdef Enable_DoipFlash
-     m_diagProvider->stop();
+    m_diagProvider->stop();
     #endif
     m_functionManager->stop();
     m_SecRequester->stop();
