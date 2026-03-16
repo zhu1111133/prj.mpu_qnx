@@ -389,8 +389,8 @@ static void *ipc_rx_pthread(void *argv)
                 g_send_requested = 0x0A;
                 printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
             }
-            else if (mcu_flag == 0x11){
-                g_send_requested = 0x11;
+            else if (mcu_flag == 0x0B){
+                g_send_requested = 0x0B;
                 printf("Thread[%d] Send request triggered to enable cable diagnostics\n", arg->num); //PRQA S 3804,5228
             }
             else
@@ -546,7 +546,7 @@ static void *ipc_tx_pthread(void *argv)
                 snprintf((char*)tx_data, sizeof(tx_data), "SP:%u", g_SQI_status);  //PRQA S 3803,3030,3080   //DV test
                 printf("Thread[%d] SQI_status mode set successfully to: %u\n", arg->num, g_SQI_status);   //PRQA S 5228,3804   //DV test
             }
-        }else if (current_request == 0x11) {
+        }else if (current_request == 0x0B) {
             //cable diagnostics
             int set_ret = enable_cable_diagnostics(fd); //PRQA S 4117,3000,3010,2427   //DV test
             if (set_ret < 0) {
