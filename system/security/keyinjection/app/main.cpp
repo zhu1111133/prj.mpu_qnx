@@ -10,14 +10,7 @@
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
 
-// =============================================================================
-// STUB TEST — set to 1 to enable local self-test without a real MCU.
-// Set to 0 (or remove) for production builds.
-// =============================================================================
-#define STUB_TEST_ENABLE  0
 
-// stub values for testing 
-/******************************************/
 uint8_t g_rootPubKey[181] = {0x02,0x00, 0xB2, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0x47, 0x49, 0x4E, 0x20, 0x50, 0x55, 0x42, 
                                 0x4C, 0x49, 0x43, 0x20, 0x4B, 0x45, 0x59, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x0A, 0x4D, 0x46, 0x6B, 0x77, 0x45, 
                                 0x77, 0x59, 0x48, 0x4B, 0x6F, 0x5A, 0x49, 0x7A, 0x6A, 0x30, 0x43, 0x41, 0x51, 0x59, 0x49, 0x4B, 0x6F, 0x5A, 0x49,
@@ -36,7 +29,7 @@ int trigger = 1;
 int subfunction = 1;
 
 // IPC variabled
-#define SMP_4KB_LEN         (1024*4)//< sample send and recv data length
+#define SMP_4KB_LEN         (1024*4)//send and recv data length
 #define SMP_CFG_FILE        "/opt/app/keyinject_app/etc/Sec_ipcfhal_config.json"  // need to be checked 
 static bool flag_initialized = false;
 struct service_context_t {
@@ -47,6 +40,12 @@ static struct service_context_t g_ctx {
     .package_size=SMP_4KB_LEN,
     .ipcfhal_config=SMP_CFG_FILE,
 };
+struct sec_rpmb_Msg_st{
+        uint8_t messageID; // 01 -> request to MPU, 02 -> response from MPU
+        uint8_t subfunc;
+        uint8_t data;
+    };
+static sec_rpmb_Msg_st g_sec_rpmb_Msg;
 
 ipcfhal_chan_t ipcf_generic_ch;
 ipcfhal_chan_t ipcf_generic_ch_tx;
@@ -103,7 +102,6 @@ static void ReadIPCdataPerEachcycle_sec()
 
         if (recv_ret > 0)
         {
-            std::cout << "[INFO] IPC frame received. subfunction=0x" << (int)g_ipc_rx_frame[0] << std::endl;
             g_ipc_recv_len = static_cast<uint16_t>(recv_ret);
             KeyinjectIPCCmd(handle);
             g_ipc_recv_len = 0U;
@@ -142,67 +140,68 @@ static int32_t ipc_recv_keyinject(uint8_t* frame)
     return ret;
 }
 
-/// @brief  Decode the IPC frame and dispatch to the appropriate KeyInjectHandle
-///         subfunction, then send the response back to the MCU.
-///
-/// IpcKeyInjectFrame_t layout:
-///   .subfunction  — identifies the operation:
-///       0x01  Subfunction 01: inject AES key  (payload = key bytes)
-///       0x03  Subfunction 03: query injection status (payload unused)
-///   .payload      — variable-length data for the subfunction
-///                   (valid bytes = g_ipc_recv_len - 1)
-///   other — Unknown subfunction; respond with NACK (0xFF)
+/// @brief  Decode the IPC frame, process KeyInjectHandle according to subfunction , then send the response back to the MCU.
 static void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
 {
-    if (g_ipc_recv_len == 0U)
-    {
-        return;
-    }
+        const uint8_t messageID = g_ipc_rx_frame[0];
+        printf("[INFO] message ID is %u\n\r", messageID);
+        if (1u==messageID)
+        {
+            const uint8_t subfunc = g_ipc_rx_frame[1];
+            printf("[INFO] subfunc is %u\n\r", subfunc);
+            const uint16_t payload_len = (static_cast<uint16_t>(g_ipc_rx_frame[3]) << 8U) | static_cast<uint16_t>(g_ipc_rx_frame[2]);
+            // returning 0 -> TBC
+            printf("[INFO] payload len is %u\n\r", payload_len);
+            // copy the data to a local payload buffer
+            uint8_t payload_buf[IPC_MAX_PAYLOAD_LEN] = {0};
+            uint8_t* payload_ptr = payload_buf;
+            memcpy(payload_ptr, &g_ipc_rx_frame[4], payload_len);
+            uint8_t result = 0;
 
-    const uint8_t  subfunc     = g_ipc_rx_frame[0];
-    // Payload length = total received bytes minus the one subfunction byte
-    const uint16_t payload_len = static_cast<uint16_t>(g_ipc_recv_len - 1U);
-    // copy the data to a local payload buffer
-    uint8_t payload_buf[IPC_MAX_PAYLOAD_LEN] = {0};
-    uint8_t* payload_ptr = payload_buf;
-    if (payload_len > 0U)
-    {
-        memcpy(payload_ptr, &g_ipc_rx_frame[1], payload_len);
-    }
-    uint8_t result = 0;
-
-    switch (subfunc)
-    {
-        case 0x01: // Subfunction 01 — inject key
-        {
-            printf("[INFO] IPC subfunction 0x01: key injection (payload_len=%u)\n", payload_len);
-            // payload contains the raw key bytes
-            result = handle.security_app_subfunc01(payload_ptr);
-            printf("[INFO] Subfunction 01 result: %lld\n", static_cast<long long>(result));
-            // Response: [subfunction echo | result LSB]
-            uint8_t* response = &result;
-            std::cout<<"Response is"<<(response)<<std::endl;
-            handle.ipc_send_keyinject((response), 0x01, &ipcf_generic_ch_tx);
-            break;
+            switch (subfunc)
+            {
+                case 0x01: // Subfunction 01 — inject key
+                {
+                    printf("[INFO] IPC subfunction 0x01: key injection (payload_len=%u)\n", payload_len);
+                    // payload contains the raw key bytes
+                    result = handle.security_app_subfunc01(payload_ptr);
+                    printf("[INFO] Subfunction 01 result: %lld\n", static_cast<uint8_t>(result));
+                    g_sec_rpmb_Msg.messageID = 0x02;
+                    g_sec_rpmb_Msg.subfunc = 0x01;
+                    g_sec_rpmb_Msg.data = result;
+                    handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx);
+                    break;
+                }
+                case 0x03: // Subfunction 03 — query injection status
+                {
+                    printf("[INFO] IPC subfunction 0x03: query key injection status\n");
+                    result = handle.security_app_subfunc03();
+                    printf("[INFO] Subfunction 03 result: %lld\n", static_cast<uint8_t>(result));
+                    g_sec_rpmb_Msg.messageID = 0x02;
+                    g_sec_rpmb_Msg.subfunc = 0x03;
+                    g_sec_rpmb_Msg.data = result;
+                    handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx);
+                    break;
+                }
+                default:
+                {
+                    printf("[WARN] IPC subfunction 0x%02X: unknown — sending NACK\n", subfunc);
+                    g_sec_rpmb_Msg.messageID = 0x02;
+                    g_sec_rpmb_Msg.subfunc = 0xFF;
+                    g_sec_rpmb_Msg.data = 0xFF; // Unknown subfunction
+                    handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx);
+                    break;
+                }
+            }
         }
-        case 0x03: // Subfunction 03 — query injection status
+        else
         {
-            printf("[INFO] IPC subfunction 0x03: query key injection status\n");
-            result = handle.security_app_subfunc03();
-            printf("[INFO] Subfunction 03 result: %lld\n", static_cast<long long>(result));
-            uint8_t* response = &result;
-            handle.ipc_send_keyinject((response),  0x01, &ipcf_generic_ch_tx);
-            break;
+                printf("[WARN] IPC message ID unknown — sending NACK\n");
+                g_sec_rpmb_Msg.messageID = 0x02;
+                g_sec_rpmb_Msg.subfunc = 0xFF;
+                g_sec_rpmb_Msg.data = 0xAA; // Unknown message ID
+                handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx);
         }
-        default:
-        {
-            printf("[WARN] IPC subfunction 0x%02X: unknown — sending NACK\n", subfunc);
-            result = 0xFF;
-            uint8_t* response = &result;
-            handle.ipc_send_keyinject((response),  0x01, &ipcf_generic_ch_tx);
-            break;
-        }
-    }
 }
 
 /******************************************/
