@@ -1,20 +1,16 @@
-menu "vrtes"
+config HB_COMP_VRTES
+    bool "Build package vrtes"
+    default y
 
-    config HB_COMP_VRTES
-        bool "Build package vrtes"
-        default y
+source "../../boschadpter/packages/vrte/Kconfig"
 
-    source "../../boschadpter/packages/vrte/Kconfig"
+# Place VRTE based app below
 
-    # Place VRTE based app below
+source "../../boschadpter/packages/diag_app/Kconfig"
 
-    source "../../boschadpter/packages/diag_app/Kconfig"
+source "../../boschadpter/packages/persistency_manager/Kconfig"
 
-    source "../../boschadpter/packages/persistency_manager/Kconfig"
-
-    source "../../boschadpter/packages/ota/Kconfig"
-
-endmenu
+source "../../boschadpter/packages/ota/Kconfig"
 
 # Place Non-VRTE based app below
 
@@ -22,10 +18,6 @@ source "../../boschadpter/packages/secmanager/Kconfig"
 
 source "../../boschadpter/packages/emmcdvtestapp/Kconfig"
 
-menu "dbg"
-
-    config HB_COMP_DBG
-        bool "Build debug tools"
-        default y
-
-endmenu
+config HB_COMP_DBG
+    bool "Build debug tools"
+    default y
