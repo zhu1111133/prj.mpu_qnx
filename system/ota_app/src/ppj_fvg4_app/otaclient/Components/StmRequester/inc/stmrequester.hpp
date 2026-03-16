@@ -83,7 +83,7 @@ public:
 private:
     void querySystemUpdateMode();
     void funcSystemModeChangeReq(Message& msg);
-    void funcSystemRebootReq(const Message& msg);
+    void funcSystemRebootReq(const Message&);
     void stmEnterUpdateModeReq(StmSystemMode mode = StmSystemMode::kUpdate);
     void stmExitUpdateModeReq(StmSystemMode mode = StmSystemMode::kNormal);
 

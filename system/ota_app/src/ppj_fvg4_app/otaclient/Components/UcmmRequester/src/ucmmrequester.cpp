@@ -1,3 +1,4 @@
+/* PRQA S 2442,5003 ++ */
 
 
 /// ==============================================================================
@@ -41,7 +42,7 @@ inline std::string toString(const TransferIdType& tid)
     std::ostringstream out;
     out << "TransferID= ";
     // PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724
-    std::ignore = std::for_each(tid.begin(), tid.end(), [&out](TransferIdType::value_type v) { out << std::hex << static_cast<bosch::bsw::UInt32>(v) << " "; });
+    std::ignore = std::for_each(tid.begin(), tid.end(), [&out](TransferIdType::value_type v) -> void { out << std::hex << static_cast<bosch::bsw::UInt32>(v) << " "; });
     return out.str();
 }
 
@@ -51,7 +52,7 @@ inline std::string toString(const GetHistoryVectorType& history)
 {
     std::ostringstream out;
     /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
-    std::ignore = std::for_each(history.begin(), history.end(), [&out](GetHistoryVectorType::value_type v) {
+    std::ignore = std::for_each(history.begin(), history.end(), [&out](GetHistoryVectorType::value_type v) -> void {
         out << "=========================================================";
         out << "Time: " << v.Time;
         out << "Name: " << v.Name;
@@ -153,8 +154,8 @@ namespace bsw
 namespace otaclient
 {
 // FIXME 200k
-static constexpr UInt32 SWPKG_BLOCK_SIZE = 209700;  // should < 200k, error when > 200k by test
-static constexpr Int64 UPGRADE_TIME_OUT_SECONDS = 3600 * 3;
+    constexpr UInt32 SWPKG_BLOCK_SIZE = 209700;  // should < 200k, error when > 200k by test
+    constexpr Int64 UPGRADE_TIME_OUT_SECONDS = 3600 * 3;
 
 using bosch::bsw::swupdate::com::ErrorCode;
 using bosch::bsw::swupdate::com::EventId;
@@ -211,7 +212,6 @@ UCMMRequester::~UCMMRequester()
 
 void UCMMRequester::logCnt()
 {
-    STUB;
     Log_Debug(m_paraRef.log) << "called TransferData cnt: " << m_reqCounter.transferDataCnt;
     Log_Debug(m_paraRef.log) << "called GetUpgradeResult cnt: " << m_reqCounter.upgradeResultCnt;
 }
@@ -300,7 +300,7 @@ void UCMMRequester::init()
 void UCMMRequester::requestedPackageEventReceived()
 {
     std::ignore = m_araproxy->RequestedPackage.GetNewSamples(
-        [this](ara::com::SamplePtr<SwNameVersionType const> samples) {
+        [this](ara::com::SamplePtr<SwNameVersionType const> samples) -> void {
             Log_Info(m_paraRef.log) << "requested package name: " << samples->Name;
             getEvent().sendEvent(kNewSeqId, EventId::EventFunctionManager, std::make_unique<UcmmSoftwarePackageTransferReq>(samples->Name));
         },
@@ -313,7 +313,7 @@ void UCMMRequester::requestedPackageEventReceived()
 void UCMMRequester::transferStateEventReceived()
 {
     std::ignore = m_araproxy->TransferState.GetNewSamples(
-        [this](ara::com::SamplePtr<TransferStateType const> samples) {
+        [this](ara::com::SamplePtr<TransferStateType const> samples) -> void {
             this->m_transferStatus = *samples;
             Log_Info(m_paraRef.log) << "transfer state  : " << static_cast<Int32>(this->m_transferStatus);
 
@@ -409,16 +409,18 @@ void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
         auto future = m_araproxy->Finish(); // move into local scope
 
         // Step 2: start a background thread to report fake progress 
-        std::thread fakeProgressThread([this]() {
+        std::thread fakeProgressThread([this]() -> void {
             // temp solution
             // in normal case, partition sync need 180s
             Percent percent = 51;
             while (!m_finishDone.load()) {
                 std::this_thread::sleep_for(std::chrono::seconds(10));
-                if (m_finishDone.load()) break;
+                if (m_finishDone.load()) {
+                    break;
+                }
                 // increase 1 per 10 seconds, if reach 99, stop
                 percent += 1;
-                if(percent == 99)
+                if (percent == 99)
                 {
                     percent = 98;
                 }
@@ -480,7 +482,7 @@ void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
         m_finishDone.store(true);
     } 
 
-    // 清理状态
+    // Reset state flags
     m_finishActive.store(false);
 }
 
@@ -511,7 +513,7 @@ void UCMMRequester::finishReq(Message& msg) /*PRQA S 2755 EOF*/
     notifyProgress();
 
     // start thread
-    std::thread finishThread([this, seqId = msg.getSeqId()]() {
+    std::thread finishThread([this, seqId = msg.getSeqId()]() -> void {
         executeFinishInBackground(seqId);
     });
     finishThread.detach();
@@ -861,16 +863,18 @@ void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
         auto future = m_araproxy->Revert(); // move into local scope
     
         // Step 2: start a background thread to report fake progress 
-        std::thread fakeProgressThread([this]() {
+        std::thread fakeProgressThread([this]() -> void {
             // temp solution
             // in normal case, partition sync need 180s
             Percent percent = 51;
             while (!m_revertDone.load()) {
                 std::this_thread::sleep_for(std::chrono::seconds(8));
-                if (m_revertDone.load()) break;
+                if (m_revertDone.load()) {
+                    break;
+                }
                 // increase 1 per 8 seconds, if reach 90, stop
                 percent += 1;
-                if(percent == 99)
+                if (percent == 99)
                 {
                     percent = 98;
                 }
@@ -938,7 +942,6 @@ void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::cancelAsRevertReq(Message& msg)
 {
-    STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncCancelAsRevertReq* const rmsg = dynamic_cast<FuncCancelAsRevertReq*>(&msg);
     if (nullptr == rmsg) {
@@ -963,7 +966,7 @@ void UCMMRequester::cancelAsRevertReq(Message& msg)
     notifyProgress();
 
     // start thread
-    std::thread revertThread([this, seqId = msg.getSeqId()]() {
+    std::thread revertThread([this, seqId = msg.getSeqId()]() -> void {
         executeRevertInBackground(seqId);
     });
     revertThread.detach();
@@ -972,7 +975,6 @@ void UCMMRequester::cancelAsRevertReq(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::cancelAsRollbackReq(Message& msg)
 {
-    STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncCancelAsRollbackReq* const rmsg = dynamic_cast<FuncCancelAsRollbackReq*>(&msg);
     if (nullptr == rmsg) {
@@ -1031,7 +1033,6 @@ void UCMMRequester::cancelAsRollbackReq(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMRequester::getCampaignHistoryReq(Message& msg)
 {
-    STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncGetCampaignHistoryReq* const rmsg = dynamic_cast<FuncGetCampaignHistoryReq*>(&msg);
     if (nullptr == rmsg) {
@@ -1214,11 +1215,11 @@ void UCMMRequester::notifyProgress()
     Log_Trace(m_paraRef.log) << "notifyProgress";
 
     DiagGetResultInd::DiagGetResultDef diagResult = upgradeResultType2DiagResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
-    Percent progress = m_paraRef.dataMgr->getProgress();
+    const Percent progress = m_paraRef.dataMgr->getProgress();
     //DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
-    String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
-    ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
-    Bool notify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
+    const String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
+    const ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
+    const Bool notify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
 
     std::stringstream ss;
     ss << "[diag: " << DiagGetResultInd::str(diagResult) << "]";

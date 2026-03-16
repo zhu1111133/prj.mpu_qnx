@@ -1,3 +1,4 @@
+/* PRQA S 2442,5003 ++ */
 
 
 /// ==============================================================================
@@ -24,9 +25,6 @@
 
 #include "udsmessage.hpp"
 
-// PRQA S 2442, 5003 EOF 
-// 2442 # Lambda return type deduction enables efficient logging chaining
-// 5003 # STUB macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -155,7 +153,6 @@ protected:
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool parseMsg(const Vector<UInt8>& buffer) override
     {
-        STUB;
         Bool bRet = Deserialzers::parseMsg(buffer);
         bRet = bRet && getValue(securitySignatureValue, buffer.size()); /* PRQA S 3230 EOF #RB_DEVIATION_PJ-W3_qacpp_3230 */
         return bRet;

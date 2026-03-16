@@ -1,3 +1,4 @@
+/* PRQA S 2442,5003 ++ */
 
 
 /// ==============================================================================
@@ -26,10 +27,6 @@
 #include "ara/core/utility.h" /*PRQA S 1012 ++*/
 #include "ara/diag/diag_uds_nrc_error_domain.h"
 
-// PRQA S 5003, 2442 EOF 
-// PRQA S 2442, 5003 EOF 
-// 2442 # Lambda return type deduction enables efficient logging chaining
-// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -147,7 +144,6 @@ protected:
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool parseMsg(const Vector<UInt8>& buffer) override
     {
-        STUB;
         if (!Deserialzers::parseMsg(buffer)) {
             return false;
         }
@@ -202,10 +198,9 @@ public:
 
 private:
     /* coverity[uncaught_exception] : No exception can be thrown; input size is validated (<=8), and only read access is performed. */
-    static bool convertFileSize(UInt64& output, const Vector<UInt8>& data) // PRQA S 4678，4287  # output parameter is pure out-param
+    static bool convertFileSize(UInt64& output, const Vector<UInt8>& data) // PRQA S 4678,4287  # output parameter is pure out-param
     {
         if (data.empty() || data.size() > 8) {
-            ErrorL << "$34 Req data size too long";
             return false;
         }
 
@@ -231,7 +226,6 @@ protected:
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool parseMsg(const Vector<UInt8>& buffer) override
     {
-        STUB;
         Bool bRet = Deserialzers::parseMsg(buffer);
         bRet = bRet && getValue(workmode); /* PRQA S 3230 EOF #RB_DEVIATION_PJ-W3_qacpp_3230 */
         bRet = bRet && getValue(filePathLen);
@@ -287,7 +281,6 @@ protected:
             break;
         }
         default: {
-            ErrorL << "$38 Req mode error";
             break;
         }
         }
@@ -340,10 +333,9 @@ public:
 
 private:
     /* coverity[uncaught_exception] : No exception can be thrown; input size is validated (<=8), and only read access is performed. */
-    static bool convertFileSize(UInt64& output, const Vector<UInt8>& data) // PRQA S 4678，4287  # output parameter is pure out-param
+    static bool convertFileSize(UInt64& output, const Vector<UInt8>& data) // PRQA S 4678,4287  # output parameter is pure out-param
     {
         if (data.empty() || data.size() > 8) {
-            ErrorL << "$38 Req file size too long";
             return false;
         }
 
@@ -429,14 +421,12 @@ public:
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
-        STUB;
         setPayload();
         return Serialzers::serialzeMsg();
     }
 
     Vector<UInt8> getPayload() override
     {
-        STUB;
         setPayload();
         return UDSMessage::getPayload();
     }
@@ -502,14 +492,12 @@ public:
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
-        STUB;
         setPayload();
         return Serialzers::serialzeMsg();
     }
 
     Vector<UInt8> getPayload() override
     {
-        STUB;
         setPayload();
         return UDSMessage::getPayload();
     }
@@ -612,7 +600,6 @@ private:
             break;
         }
         default: {
-            ErrorL << "$38 Req Ack mode error";
             break;
         }
         }

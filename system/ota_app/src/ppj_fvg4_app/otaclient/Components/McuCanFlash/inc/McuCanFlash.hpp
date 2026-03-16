@@ -33,7 +33,7 @@
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1040, 1050, 1074, 1091, 1800, 2324, 2427, 2502, 2524, 3143, 4212, 4403 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA S 4822 ++ */
-/* PRQA L:4403 # (optional) re-enable last rule; remove or adjust as needed */
+/* PRQA L:4403 */
 /* generated: 2026-03-03 16:17:49 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
 
@@ -90,7 +90,7 @@ class Service34_req{
 class Service34_res{
 /* PRQA S 2324 ++ */
     public:
-	uint8_t sid_resp =0x74;
+    uint8_t sid_resp{0x74};
     uint8_t nrc;    
 };
 class Service36_req{
@@ -102,7 +102,7 @@ class Service36_req{
 /* PRQA S 2324 ++ */
 class Service36_res{
     public:
-	uint8_t sid_resp =0x76;
+    uint8_t sid_resp{0x76};
     uint8_t blockSize;
     uint8_t nrc;    
 };
@@ -116,7 +116,7 @@ class Service37_req{
 
 class Service37_res{
     public:
-	uint8_t sid_resp =0x77;
+    uint8_t sid_resp{0x77};
     uint8_t nrc;     
 /* PRQA S 1800 ++ */
 };
@@ -125,13 +125,13 @@ class Service22_req{
     uint8_t sid;
 /* PRQA S 2324 ++ */
 /* PRQA S 1800 ++ */
-	uint16_t did; 
+    uint16_t did;
 };
 
 class Service22_res{
     public:
-    uint8_t sid_res =0x62;
-	uint16_t did=0xf0f2; 
+    uint8_t sid_res{0x62};
+    uint16_t did{0xf0f2};
     uint8_t status;
 /* PRQA S 1800 ++ */
     uint8_t progress;
@@ -144,24 +144,24 @@ class Service31_req{
 /* PRQA S 1800 ++ */
     uint8_t sid;
     uint8_t SubID;
-	uint16_t RID; 
+    uint16_t RID;
 };
 /* PRQA S 2324 ++ */
 
 /* PRQA S 2324 ++ */
 class Service31_res{
     public:
-    uint8_t sid_res =0x71;
-    uint8_t SubID=0x1;
-	uint16_t RID=0xdd03; 
+    uint8_t sid_res{0x71};
+    uint8_t SubID{0x1};
+    uint16_t RID{0xdd03};
     uint8_t results;// 0- Sucessful or other than failure
 };
 
 class ServiceDefault_res{
     public:
-    uint8_t sid_res =0x7f;
-    uint8_t SubID=0x1;
-    uint8_t results =0x22;// 0- Sucessful or other than failure
+    uint8_t sid_res{0x7f};
+    uint8_t SubID{0x1};
+    uint8_t results{0x22}; // 0- Sucessful or other than failure
 };
  
 

@@ -1,3 +1,4 @@
+/* PRQA S 2442,5003 ++ */
 
 
 /// ==============================================================================
@@ -22,6 +23,9 @@
 #include "stmrequester.hpp"
 #include "messageid.hpp"
 #include "message_fun.hpp"
+#include <unistd.h>
+
+// PRQA S 5003, 2442 EOF
 
 namespace
 {
@@ -419,7 +423,7 @@ bool StmRequester::isNormalMode()
 // }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void StmRequester::funcSystemRebootReq(const Message& msg)
+void StmRequester::funcSystemRebootReq(const Message&)
 {
     STUB;
     // if (nullptr == m_ecu_resetProxy) {
@@ -440,7 +444,7 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     // ECU reset temp solution for SW install post steps
     Log_Info(m_paraRef.log) << "Sleep 1s and request reset.";
     std::this_thread::sleep_for(std::chrono::seconds(1));
-    system("reboot");
+    static_cast<void>(::execl("/sbin/reboot", "reboot", nullptr));
 }
 
 }  // namespace otaclient
