@@ -8,7 +8,7 @@ The following chapter describes packetfilter(firewall) requirements for `system 
 .. req-sw:: Activation of Packet Filter Firewall.
    :id: REQ_SW_SECMANAGER_SECURITY_FIREWALL_01
    :da_safety_integrity: ASIL B
-   :derives:
+   :derives: CB_276417
    :da_general_comment: No
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -27,7 +27,7 @@ The following chapter describes packetfilter(firewall) requirements for `system 
 .. req-sw:: White List-based Firewall Ruleset.
    :id: REQ_SW_SECMANAGER_SECURITY_FIREWALL_02
    :da_safety_integrity: ASIL B
-   :derives:
+   :derives: CB_276417
    :da_general_comment: No
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -42,7 +42,7 @@ The following chapter describes packetfilter(firewall) requirements for `system 
 .. req-sw:: Blocking unwanted incoming and outgoing traffic.
    :id: REQ_SW_SECMANAGER_SECURITY_FIREWALL_03
    :da_safety_integrity: ASIL B
-   :derives:
+   :derives: CB_276417
    :da_general_comment: No
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -56,7 +56,7 @@ The following chapter describes packetfilter(firewall) requirements for `system 
 .. req-sw:: Provision of necessary Network connections.
    :id: REQ_SW_SECMANAGER_SECURITY_FIREWALL_04
    :da_safety_integrity: ASIL B
-   :derives:
+   :derives: CB_276417
    :da_general_comment: No
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -72,7 +72,7 @@ The following chapter describes packetfilter(firewall) requirements for `system 
 .. req-sw:: Dedicated firewall configurations for debug and release modes.
    :id: REQ_SW_SECMANAGER_SECURITY_FIREWALL_05
    :da_safety_integrity: ASIL B
-   :derives:
+   :derives: CB_276417
    :da_general_comment: No
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -90,7 +90,7 @@ The following chapter describes packetfilter(firewall) requirements for `system 
 .. req-sw:: Dedicated firewall configuration for release variants.
    :id: REQ_SW_SECMANAGER_SECURITY_FIREWALL_06
    :da_safety_integrity: ASIL B
-   :derives:
+   :derives: CB_276417
    :da_general_comment: No
    :da_safety_relevance: No
    :da_security_relevance: Yes
