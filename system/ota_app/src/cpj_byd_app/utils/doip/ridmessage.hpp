@@ -35,11 +35,15 @@ using swupdate::utl::Serialzers;
 static constexpr UInt8 SID_RID_31 = 0x31;
 static constexpr UInt8 SID_RID_31_ACK = 0x71;
 // RoutineControl
-static constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
-static constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
-static constexpr UInt16 RID_VERSION_INSTALLATION = 0xFF12;
-static constexpr UInt16 RID_SOFTWARE_INSTALL_PROGRESS_CHECK = 0xFF13;
-static constexpr UInt16 RID_SOFTWARE_INSTALL_STATUS_CHECK = 0xFF14;
+constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0x0203;
+constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
+constexpr UInt16 RID_VERSION_INSTALLATION = 0xFF12;
+constexpr UInt16 RID_SOFTWARE_INSTALL_PROGRESS_CHECK = 0xFF13;
+constexpr UInt16 RID_SOFTWARE_INSTALL_STATUS_CHECK = 0xFF14;
+constexpr UInt16 RID_FILE_MD5_VALIDATION = 0xFF11;
+constexpr UInt16 RID_DIGITAL_SIGNATURE = 0x0204;
+constexpr UInt16 RID_ENCRYPTION_FACTOR_DISTRIBUTION = 0xFF15;
+
 
 
 // RoutineControl
@@ -191,6 +195,87 @@ public:
     IndicatesType installStatus{IndicatesType::Successful};
 };
 
+class RID_FF11_FileMD5ValidationStartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_FF11_FileMD5ValidationStartAck()
+        : RID_MessageBaseStartAck{RID_FILE_MD5_VALIDATION}
+    {
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicateStatus);
+        return Serialzers::serialzeMsg();
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicateStatus);
+        return UDSMessage::getPayload();
+    }
+    IndicatesType m_indicateStatus{IndicatesType::Successful};
+};
+
+class RID_0204_DigitalSignatureStartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_0204_DigitalSignatureStartAck()
+        : RID_MessageBaseStartAck{RID_DIGITAL_SIGNATURE}
+    {
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicateStatus);
+        return Serialzers::serialzeMsg();
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicateStatus);
+        return UDSMessage::getPayload();
+    }
+    IndicatesType m_indicateStatus{IndicatesType::Successful};
+};
+
+class RID_FF15_EncryptionFactorDistributionStartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_FF15_EncryptionFactorDistributionStartAck()
+        : RID_MessageBaseStartAck{RID_ENCRYPTION_FACTOR_DISTRIBUTION}
+    {
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicateStatus);
+        return Serialzers::serialzeMsg();
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicateStatus);
+        return UDSMessage::getPayload();
+    }
+    IndicatesType m_indicateStatus{IndicatesType::Successful};
+};
+
 class RID_DD02_SecuritySignatureVerifyStart : public RID_MessageBaseStart
 {
 public:
@@ -252,37 +337,47 @@ private:
     IndicatesType m_indicates{IndicatesType::Successful};
 };
 
-class RID_FF01_ProgramDepedenceCheckStart : public RID_MessageBaseStart
+class RID_0203_ProgramDepedenceCheckStart : public RID_MessageBaseStart
 {
 public:
-    RID_FF01_ProgramDepedenceCheckStart()
+    RID_0203_ProgramDepedenceCheckStart()
         : RID_MessageBaseStart{RID_PROGRAM_DEPENDENCY_CHECK}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        return Serialzers::serialzeMsg();
+    }
 };
 
-class RID_FF01_ProgramDepedenceCheckStartAck : public RID_MessageBaseStartAck
+class RID_0203_ProgramDepedenceCheckStartAck : public RID_MessageBaseStartAck
 {
 public:
     enum class IndicatesType : UInt8
     {
         Successful = 0x00,
-        OtherFailureCauses = 0x01,
-        HardwareNotCompatible = 0x02,
-        ConfigurationfilesNotCompatible = 0x03,
-        CalibratedNotCompatible = 0x04,
+        VehicleSpeedFail = 0x02,
+        VoltageLowFail = 0x03,
+        VoltageHighFail = 0x04,
+        GearPositionFail = 0x05,
     };
-    explicit RID_FF01_ProgramDepedenceCheckStartAck(IndicatesType indicates)
+    explicit RID_0203_ProgramDepedenceCheckStartAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_PROGRAM_DEPENDENCY_CHECK}
         , m_indicates{indicates}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_indicates);
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(m_indicates);

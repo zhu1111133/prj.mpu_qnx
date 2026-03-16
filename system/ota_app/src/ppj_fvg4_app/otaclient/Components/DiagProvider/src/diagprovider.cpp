@@ -57,6 +57,7 @@ inline std::string toString(const bosch::bsw::otaclient::UDS_34_RequestingtoDown
 
 /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coverity[unclassified_parse_warning] : Reserved for future diagnostic logging enhancements.
 inline std::string toString(const bosch::bsw::otaclient::UDS_36_TransmittingData& transmittingData)
 {
     std::ostringstream out;

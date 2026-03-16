@@ -9,6 +9,8 @@ namespace ara {
 namespace diag {
 
 namespace swc1 {
+// seed and key length
+constexpr uint32_t SEEDKEY_LENGTH = 256U;
 
 class SecurityAccessAppl
    : public ara::diag::SecurityAccess

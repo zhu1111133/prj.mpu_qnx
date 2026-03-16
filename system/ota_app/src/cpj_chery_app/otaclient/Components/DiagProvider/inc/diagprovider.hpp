@@ -61,8 +61,11 @@ public:
 
     using DoPromiseType = Variant<
         Promise<DID_F0F2_InstallProgressObtainingReadAck>,
+        Promise<RID_FF01_ProgramDepedenceCheckStartAck>,
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
         Promise<RID_DD03_VersionInstallationStartAck>,
+        Promise<RID_DD0F_PreventPartitionSwitchStartAck>,
+        Promise<RID_DD04_VersionSwitchoverStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
         Promise<void>>;  /// using ara::core::Variant
 
@@ -89,8 +92,10 @@ public:
     UDS_38_RequestingtoTransferFileAck handlerDiagRequestingtoTransferFile(const Vector<UInt8>& payload);
     UDS_36_TransmittingDataAck handlerDiagTransmittingData(const Vector<UInt8>& payload);
     UDS_37_RequestingtoExitDownloadingModeAck handlerDiagRequestingtoExitDownloadingMode(UInt64 size) const;
-
+    Future<RID_FF01_ProgramDepedenceCheckStartAck> diagProgramDepedenceCheck(const Vector<UInt8>& payload);
     Future<RID_DD03_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
+    Future<RID_DD0F_PreventPartitionSwitchStartAck> diagPreventPartitionSwitch(const Vector<UInt8>& payload);
+    Future<RID_DD04_VersionSwitchoverStartAck> diagVersionSwitchover(const Vector<UInt8>& payload);
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
 
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
@@ -102,6 +107,7 @@ public:
     void diagInstallationProgressandResultObtainingInd(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
+    //void diagGetVehicleStatusRes(Message& msg);
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */

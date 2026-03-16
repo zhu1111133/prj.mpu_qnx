@@ -160,7 +160,7 @@ PhaseId CampaignPhaseCheck::securityLifeCycleRes(Message& msg)
         }
 
         if (rmsg->isSeriesLifeCycle()) {
-            if (!m_paraRef.dataMgr->checkVehicleConditions()) {
+            if (RESULT_OK != m_paraRef.dataMgr->checkVehicleConditions()) {
                 Log_Error(m_paraRef.log) << "Vehicle Condition Check Failed for OTA";
                 stsId = StsId::kCancelling;
                 m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, "Vehicle Condition Check error", ErrorCode::VehicleConditionNotMatch));
@@ -216,7 +216,7 @@ PhaseId CampaignPhaseCheck::vehicleStatusCheckRes(Message& msg)
          * 1. Normal case(need check vehicle condition):
          * (1) already received the speed and gear from CAN network.
          * AND
-         * (2) Satisfy: speed < 5km/s && gear == "P"
+         * (2) Satisfy: speed < 3km/s && gear == "P" && voltage in [8.5V,16.5V]
          * 2. not normal case(no need to check vehicle condition):
          * (1) received config mode = "rescue" from subda
          * AND
@@ -236,10 +236,9 @@ PhaseId CampaignPhaseCheck::vehicleStatusCheckRes(Message& msg)
                 m_event.sendEvent(msg.getSeqId(), EventId::EventSecurityRequester, std::make_unique<SecurityLifeCycleReq>());
                 return changeSts(stsId);
             }
-
             if (needCheckCondition) {
                 // XXX should we clear old data first?
-                if (!m_paraRef.dataMgr->checkVehicleConditions()) {
+                if (RESULT_OK != m_paraRef.dataMgr->checkVehicleConditions()) {
                     Log_Error(m_paraRef.log) << "Vehicle Condition Check Failed for OTA";
                     stsId = StsId::kCancelling;
                     m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, "Vehicle Condition Check error", ErrorCode::VehicleConditionNotMatch));

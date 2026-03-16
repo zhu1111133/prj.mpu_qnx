@@ -30,11 +30,11 @@ namespace bsw
 {
 namespace otaclient
 {
-static constexpr UInt8 SID_DID_22_READ = 0x22;
-static constexpr UInt8 SID_DID_22_READ_ACK = 0x62;
+constexpr UInt8 SID_DID_22_READ = 0x22;
+constexpr UInt8 SID_DID_22_READ_ACK = 0x62;
 
-static constexpr UInt8 SID_DID_2E_WRITE = 0x2E;
-static constexpr UInt8 SID_DID_2E_WRITE_ACK = 0x6E;
+constexpr UInt8 SID_DID_2E_WRITE = 0x2E;
+constexpr UInt8 SID_DID_2E_WRITE_ACK = 0x6E;
 
 class DID_MessageBaseRead : public UDSMessage
 {
@@ -286,6 +286,130 @@ public:
 
 public:
     Vector<UInt8> data{};
+};
+
+class DID_F180_BootLoaderVersionReadAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F180_BootLoaderVersionReadAck() = delete;
+    explicit DID_F180_BootLoaderVersionReadAck(Vector<UInt8> inData)
+        : DID_MessageBaseReadAck{DID_BOOT_SOFTWARE_IDENTIFIER}, data(std::move(inData))
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    Vector<UInt8> data{};
+};
+
+class DID_F187_SparePartNumberReadAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F187_SparePartNumberReadAck() = delete;
+    explicit DID_F187_SparePartNumberReadAck(Vector<UInt8> inData)
+        : DID_MessageBaseReadAck{DID_SPARE_PART_NUMBER}, data(std::move(inData))
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    Vector<UInt8> data{};
+};
+
+class DID_F089_HWVersionReadAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F089_HWVersionReadAck() = delete;
+    explicit DID_F089_HWVersionReadAck(Vector<UInt8> inData)
+        : DID_MessageBaseReadAck{DID_ECU_HARDWARE_VERSION_NUMBER}, data(std::move(inData))
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    Vector<UInt8> data{};
+};
+
+class DID_F18A_SupplierIDReadAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F18A_SupplierIDReadAck() = delete;
+    explicit DID_F18A_SupplierIDReadAck(Vector<UInt8> inData)
+        : DID_MessageBaseReadAck{DID_SUPPLIER_IDENTIFIER}, data(std::move(inData))
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    Vector<UInt8> data{};
+};
+
+class DID_F160_SignaturePubKeyStatusReadAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F160_SignaturePubKeyStatusReadAck()
+        : DID_MessageBaseReadAck{DID_SIGNATURE_PUB_KEY_STATUS}
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(signaturePubKeyStatus);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(signaturePubKeyStatus);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    UInt8 signaturePubKeyStatus{0x00};
 };
 
 }  // namespace otaclient
