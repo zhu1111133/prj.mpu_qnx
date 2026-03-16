@@ -11,7 +11,7 @@
 using diagapp::SEC_LEVEL1_SUBFUN_01;
 using diagapp::SEC_LEVEL1_SUBFUN_02;
 using diagapp::SID_SECURITY_ACCESS;
-using diagapp::MAX_RESP_BUFFER_SIZE;
+using diagapp::DIAG_APP_MAX_RESP_BUFFER_SIZE;
 using diagapp::ARRAY_INDEX_0;
 using diagapp::ARRAY_INDEX_1;
 using diagapp::POS_RESP_SECURITY_ACCESS;
@@ -48,7 +48,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    request_msg.push_back(SID_SECURITY_ACCESS);
    request_msg.push_back(static_cast<uint8_t>(subfunc_to_request));
 
-   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+   std::vector<uint8_t> response_msg(DIAG_APP_MAX_RESP_BUFFER_SIZE); 
    int result = ipc_request_response(request_msg, response_msg);
 
    m_OEMSeed = {response_msg[2], response_msg[3]}; 
@@ -86,7 +86,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
       // Unlocking the server
       const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;
       std::vector<uint8_t> request_msg;
-      std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+      std::vector<uint8_t> response_msg(DIAG_APP_MAX_RESP_BUFFER_SIZE);
 
       request_msg.push_back(SID_SECURITY_ACCESS);
       request_msg.push_back(subfunc_to_request);

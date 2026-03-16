@@ -39,7 +39,7 @@ TEST_F(DiagAppReadTest, ReadOperationCanBeCalled) {
     SUCCEED();
 }
 
-// Test: g_ipc_is_ready == false
+// Test: g_diag_ipc_is_ready == false
 TEST_F(DiagAppReadTest, ReadOperationWhenIpcNotReady)
 {
     ara::core::StringView root_ctx("/test/context");
@@ -47,14 +47,14 @@ TEST_F(DiagAppReadTest, ReadOperationWhenIpcNotReady)
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancellationHandler;
 
-    extern std::atomic<bool> g_ipc_is_ready;
-    g_ipc_is_ready = false;
+    extern std::atomic<bool> g_diag_ipc_is_ready;
+    g_diag_ipc_is_ready = false;
 
     auto future = readWrite.Read(metaInfo, cancellationHandler);
     
     SUCCEED();
 
-    g_ipc_is_ready = true; 
+    g_diag_ipc_is_ready = true; 
 }
 
 

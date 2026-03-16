@@ -16,7 +16,7 @@
 using diagapp::SID_ECU_RESET;
 using diagapp::POS_RESP_ECU_RESET;
 using diagapp::ARRAY_INDEX_0;
-using diagapp::MAX_RESP_BUFFER_SIZE;
+using diagapp::DIAG_APP_MAX_RESP_BUFFER_SIZE;
 
 namespace diagapp { 
 
@@ -69,7 +69,7 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
     request_msg.push_back(SUBFUNC_SOFT_RESET); // Soft-reset subfunction
  
 
-    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    std::vector<uint8_t> response_msg(DIAG_APP_MAX_RESP_BUFFER_SIZE); 
     // Send request over IPC and wait for the response buffer to be filled
     int result = ipc_request_response(request_msg, response_msg);
       
