@@ -12,7 +12,27 @@ set(PROJECT_VERSION 0.0.1)
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/Common/)
 
-set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester DiagProvider VehicleDataRequester StmRequester McuCanFlash SecRequester)
+# Option flags for enabling features
+set(Enable_DoipFlash ON)
+option(Enable_CANFlash "Enable CAN Flash functionality" OFF)
+
+# Set macros if flags are enabled
+if(Enable_DoipFlash)
+    add_definitions(-DEnable_DoipFlash)
+endif()
+if(Enable_CANFlash)
+    add_definitions(-DEnable_CANFlash)
+endif()
+
+
+# Set COMPONENT_LIST, add McuCanFlash if CANFlash enabled
+if(Enable_CANFlash)
+    set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester VehicleDataRequester StmRequester SecRequester McuCanFlash)
+elseif(Enable_DoipFlash)
+    set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester VehicleDataRequester StmRequester SecRequester DiagProvider)
+else()
+    set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester VehicleDataRequester StmRequester)
+endif()
 
 foreach (COMPONENT ${COMPONENT_LIST})
     include_directories(Components/${COMPONENT}/inc/)
